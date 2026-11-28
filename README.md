@@ -7,7 +7,7 @@ baseline alsnog klopt met de werkelijke stand van de app.
 
 ## Aviandra 1.27.60 · beter zichtbare introknop (29 november 2026)
 
-Open Aviandra heeft een goudkleurig vlak, een groter tikgebied en ruimte boven de onderste schermrand. De app levert het huidige vogelicoon via het bestaande manifest op hetzelfde app-adres. Android installeert wijzigingen aan het startschermicoon via Chrome. [Concept-PR #400](https://github.com/saddamsmit-source/Birdspot-Library/pull/400).
+Open Aviandra heeft een goudkleurig vlak, een groter tikgebied en ruimte boven de onderste schermrand. Het Android-icoon zit rechtstreeks in het bestaande manifest, zodat de besloten preview geen afzonderlijk icoonverzoek van Chrome nodig heeft. Het bronbeeld blijft icons/aviandra-launcher-maskable.png. Android installeert wijzigingen aan het startschermicoon via Chrome. [Concept-PR #400](https://github.com/saddamsmit-source/Birdspot-Library/pull/400).
 
 ## Aviandra 1.27.59 · snel terug uit een waarneming (28 november 2026)
 
