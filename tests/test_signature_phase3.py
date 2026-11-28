@@ -116,8 +116,11 @@ def check_insights_links(page):
     shot(page, "phase3_journal_field_audio_320.png")
     page.locator("#journalTimeline .phase3-journal-entry").click()
     expect(page.locator("#detailSightingSheet .sheet__title")).to_have_text("Houtduif")
-    page.evaluate("history.back()")
-    expect(page.locator("#detailSightingSheet")).to_have_count(0)
+    detail = page.locator("#detailSightingSheet")
+    expect(detail).to_have_class(re.compile(r".*\bopen\b.*"))
+    # Test dezelfde DOM-toestand als wanneer Back vóór het eerste animatieframe valt.
+    detail.evaluate("el => { el.classList.remove('open'); history.back(); }")
+    expect(detail).to_have_count(0)
     journal("1 resultaat", "Met eigen geluidsopname")
     back()
     expect(audio).to_be_focused()
