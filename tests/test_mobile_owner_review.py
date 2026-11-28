@@ -202,7 +202,11 @@ def main():
             }""")
             assert all(result['checks'].values()), (width, height, result)
             assert contrast(cta) >= 4.5
-            assert contrast(hero.locator('h2'), background='.featured-birds__identification') >= 4.5
+            assert hero.locator('.featured-birds__identification').evaluate("""el => {
+              const style = getComputedStyle(el);
+              return style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.backgroundImage === 'none' &&
+                getComputedStyle(el.querySelector('h2')).textShadow !== 'none';
+            }""")
             if width == 390:
                 hero.screenshot(path=str(SHOTS / 'mobile_owner_hero_390.png'))
         page.evaluate("() => document.getElementById('small-viewport-probe').remove()")

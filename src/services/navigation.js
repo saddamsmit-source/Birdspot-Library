@@ -11,7 +11,8 @@ function closeTopLayer(leavingEntry) {
   const search = document.querySelector('#appSearchDialog[open]');
   if (search) { search.querySelector('.app-search-close').click(); return true; }
   // Reverse DOM order breaks equal-z-index ties in the same way as painting.
-  const selectors = '.sheet-overlay.open,.sheet-overlay[data-route-detail],.signature-lightbox,.lightbox,.confirm-overlay,.manual-pin-dialog,#mapDetailSheet.open,#mapPinPanel';
+  // Een waarneming kan al in de DOM staan voordat de openingsanimatie begint.
+  const selectors = '.sheet-overlay.open,.sheet-overlay[data-route-detail],#detailSightingSheet:not([data-closing]),.signature-lightbox,.lightbox,.confirm-overlay,.manual-pin-dialog,#mapDetailSheet.open,#mapPinPanel';
   const layers = [...document.querySelectorAll(selectors)].filter(visible)
     .map((el,index)=>({el,index,z:Number(getComputedStyle(el).zIndex)||0}))
     .sort((a,b)=>b.z-a.z||b.index-a.index);

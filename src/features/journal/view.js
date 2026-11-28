@@ -27,7 +27,7 @@ const fmtShort=value=>{
 };
 
 export function renderJournal(el, {
-  year: initialYear, month, date, method, habitat, speciesId, filter, group, search: initialSearch = '', order: initialOrder, journalSightingId, onSearchSelect, rememberTarget,
+  year: initialYear, month, date, method, habitat, speciesId, filter, group, search: initialSearch = '', order: initialOrder, journalSightingId, resultsFirst = false, onSearchSelect, rememberTarget,
 } = {}) {
   let destroyed=false;
   let items=[],year=Number.isInteger(initialYear)?String(initialYear):'all',search=initialSearch,order=initialOrder==='oldest'?'oldest':'newest',visible=18,generation=0;
@@ -41,36 +41,40 @@ export function renderJournal(el, {
   const BATCH=18;
 
   el.classList.add('signature-screen','signature-journal','phase3-journal-screen');
+  el.classList.toggle('phase3-journal-results-first', resultsFirst);
+  const overview='<div class="phase3-journal-intro">' +
+    '<h2>Mijn verhaal in de natuur</h2>' +
+    '<p>Je eigen waarnemingen, notities en foto’s — als een digitaal veldboek.</p></div>' +
+    '<div class="signature-milestones phase3-journal-milestones" id="journalMilestones" aria-label="Mijn mijlpalen"></div>' +
+    '<section class="phase3-journal-methods" id="journalMethods" aria-labelledby="journalMethodsTitle" hidden>'+
+      '<h3 id="journalMethodsTitle">Waarnemingswijze</h3><ul class="phase3-method-list"></ul></section>'+
+    '<div class="phase3-journal-feature" id="journalFeature" hidden></div>';
+  const results='<section class="phase3-journal-search-panel" aria-labelledby="journalResultsTitle">' +
+    '<div class="signature-section-head"><h2 id="journalResultsTitle" tabindex="-1">Mijn waarnemingen</h2>'+
+      '<span id="journalResultsCount" class="signature-count" role="status"></span></div>' +
+    '<div class="phase3-journal-selection" id="journalSelection" hidden>'+
+      '<div><span id="journalSelectionKind" class="phase3-journal-selection-kind"></span>'+
+        '<p id="journalSelectionLabel"></p></div>'+
+      '<button type="button" id="journalClearSelection">Wis extra filters</button></div>'+
+    '<div class="phase3-journal-filters">' +
+      '<label>Zoeken<input id="journalSearch" type="search" placeholder="Vogel, locatie of notitie…" autocomplete="off"></label>' +
+      '<label>Jaar<select id="journalYear" aria-label="Filter dagboek op jaar"><option value="all">Alle jaren</option></select></label>' +
+      '<label>Groeperen<select id="journalGrouping"><option value="day">Per dag</option><option value="month">Per maand</option></select></label>'+
+      '<label>Volgorde<select id="journalSort" aria-label="Sorteer dagboek">' +
+        '<option value="newest">Nieuwste eerst</option><option value="oldest">Oudste eerst</option></select></label>' +
+    '</div></section>' +
+    '<div id="journalTimeline" class="signature-timeline phase3-journal-timeline" aria-live="polite">' +
+      '<div class="signature-empty">Jouw dagboek wordt geladen…</div></div>' +
+    '<button type="button" class="signature-more" id="journalMore" hidden>Meer waarnemingen bekijken</button>';
   el.innerHTML='<header class="signature-page-hero signature-page-hero--journal phase3-journal-hero">' +
-    '<span class="signature-kicker">AVIANDRA / THE FIELD JOURNAL</span>' +
+    (resultsFirst ? '' : '<span class="signature-kicker">AVIANDRA / THE FIELD JOURNAL</span>') +
     '<h1>Mijn Birding Journal</h1>' +
-    '<p>Alle ontmoetingen met vogels vertellen samen jouw eigen verhaal. Van het eerste moment tot de meest recente ontdekking.</p>' +
-    '<div class="signature-orbit" aria-hidden="true"></div>' +
+    (resultsFirst ? '' :
+      '<p>Alle ontmoetingen met vogels vertellen samen jouw eigen verhaal. Van het eerste moment tot de meest recente ontdekking.</p>' +
+      '<div class="signature-orbit" aria-hidden="true"></div>') +
     '<button type="button" class="phase3-hero-link" id="journalToInsights">Ontdek mijn Inzichten ↗</button></header>' +
     '<div class="signature-content phase3-journal-content">' +
-      '<div class="phase3-journal-intro">' +
-        '<h2>Mijn verhaal in de natuur</h2>' +
-        '<p>Je eigen waarnemingen, notities en foto’s — als een digitaal veldboek.</p></div>' +
-      '<div class="signature-milestones phase3-journal-milestones" id="journalMilestones" aria-label="Mijn mijlpalen"></div>' +
-      '<section class="phase3-journal-methods" id="journalMethods" aria-labelledby="journalMethodsTitle" hidden>'+
-        '<h3 id="journalMethodsTitle">Waarnemingswijze</h3><ul class="phase3-method-list"></ul></section>'+
-      '<div class="phase3-journal-feature" id="journalFeature" hidden></div>' +
-      '<section class="phase3-journal-search-panel" aria-label="Dagboek filters">' +
-        '<div class="signature-section-head"><h2>Mijn waarnemingen</h2>'+
-          '<span id="journalResultsCount" class="signature-count"></span></div>' +
-        '<div class="phase3-journal-selection" id="journalSelection" hidden>'+
-          '<p id="journalSelectionLabel"></p>'+
-          '<button type="button" id="journalClearSelection">Wis extra filter</button></div>'+
-        '<div class="phase3-journal-filters">' +
-          '<label>Zoeken<input id="journalSearch" type="search" placeholder="Vogel, locatie of notitie…" autocomplete="off"></label>' +
-          '<label>Jaar<select id="journalYear" aria-label="Filter dagboek op jaar"><option value="all">Alle jaren</option></select></label>' +
-          '<label>Groeperen<select id="journalGrouping"><option value="day">Per dag</option><option value="month">Per maand</option></select></label>'+
-          '<label>Volgorde<select id="journalSort" aria-label="Sorteer dagboek">' +
-            '<option value="newest">Nieuwste eerst</option><option value="oldest">Oudste eerst</option></select></label>' +
-        '</div></section>' +
-      '<div id="journalTimeline" class="signature-timeline phase3-journal-timeline" aria-live="polite">' +
-        '<div class="signature-empty">Jouw dagboek wordt geladen…</div></div>' +
-      '<button type="button" class="signature-more" id="journalMore" hidden>Meer waarnemingen bekijken</button>' +
+      (resultsFirst ? results+overview : overview+results) +
     '</div>';
 
   const timeline=el.querySelector('#journalTimeline');
@@ -196,10 +200,15 @@ export function renderJournal(el, {
     releaseUrls();
     const filtered=getFiltered();
     const monthLabel=selectedMonth&&new Intl.DateTimeFormat('nl-NL',{month:'long'}).format(new Date(2026,selectedMonth-1,1));
+    const query=search.trim();
     const labels=[selectedDay&&fmtDay(selectedDay),monthLabel,OBSERVATION_BREAKDOWN[selectedMethod],selectedHabitat,
-      selectedSpecies&&items.find(s=>s.speciesId===selectedSpecies)?.speciesName,FIELD_FILTERS[selectedFilter]?.label].filter(Boolean);
-    selection.hidden=!labels.length;
-    selection.querySelector('p').textContent=labels.join(' · ');
+      selectedSpecies&&items.find(s=>s.speciesId===selectedSpecies)?.speciesName,
+      FIELD_FILTERS[selectedFilter]?.label,query&&`Zoekterm ‘${query}’`].filter(Boolean);
+    selection.hidden=!labels.length && !(resultsFirst && year!=='all');
+    selection.querySelector('#journalSelectionKind').textContent=labels.length?'Actieve filters':'Geselecteerd jaar';
+    selection.querySelector('#journalSelectionLabel').textContent=
+      [...(year==='all'?[]:[year]),...labels].join(' · ');
+    selection.querySelector('button').hidden=!labels.length;
     count.textContent=filtered.length+(filtered.length===1?' resultaat':' resultaten');
     updateMilestones(filtered);
     updateFeature(filtered);
@@ -255,7 +264,11 @@ export function renderJournal(el, {
     if(e.target.closest('#journalClearSelection')){
       clearDate();
       selectedMethod=selectedHabitat=selectedSpecies=selectedFilter=null;
-      rememberSelection();visible=BATCH;draw();el.querySelector('#journalSearch').focus();return;
+      search='';
+      el.querySelector('#journalSearch').value='';
+      rememberSelection();visible=BATCH;draw();
+      el.querySelector('#journalResultsTitle').focus({preventScroll:true});
+      return;
     }
     if(e.target.closest('#journalMore')){visible+=BATCH;draw();return;}
     const target=e.target.closest('[data-journal-id]');

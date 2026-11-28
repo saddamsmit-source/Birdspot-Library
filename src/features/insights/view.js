@@ -81,18 +81,20 @@ function methodTotals(stats, methods, action) {
 function fieldworkMarkup(stats, action) {
   const { audioCount, notesCount, gpsCount, sourceReviewCount }=stats.fieldwork;
   const facts=[
-    ['calendar','Dagen met waarnemingen',stats.activeDays,{group:'day'}],
-    ['year','Maanden met waarnemingen',stats.activeMonths,{group:'month'}],
+    ['calendar','Dagen met waarnemingen',stats.activeDays,{group:'day',resultsFirst:true}],
+    ['year','Maanden met waarnemingen',stats.activeMonths,{group:'month',resultsFirst:true}],
     ['pin','Waarnemingen met GPS',gpsCount,{route:'map',calendarYear:stats.year}],
-    ['book','Waarnemingen met notities',notesCount,{filter:'notes'}],
-    ['soundwave','Waarnemingen met eigen geluidsopname',audioCount,{filter:'audio'}],
-    ['shield','Zelf gecontroleerde geluidssuggesties',sourceReviewCount,{filter:'reviewed'}],
+    ['book','Waarnemingen met notities',notesCount,{filter:'notes',resultsFirst:true}],
+    ['soundwave','Waarnemingen met eigen geluidsopname',audioCount,{filter:'audio',resultsFirst:true}],
+    ['shield','Zelf gecontroleerde geluidssuggesties',sourceReviewCount,{filter:'reviewed',resultsFirst:true}],
   ];
   return `<section class="phase3-panel phase3-fieldwork">
     <div class="phase3-panel-head"><h3>In het veld</h3></div>
     <ul class="phase3-field-rows">${facts.map(([icon,label,count,target])=>`<li>${action(
-      `field-${icon}`,`<span class="phase3-field-label">${appIcon(icon)}<span>${label}</span></span><strong>${count}</strong>`,
-      target,'phase3-field-link phase3-link-arrow')}</li>`).join('')}</ul>
+      `field-${icon}`,`<span class="phase3-field-label">
+        <span class="phase3-field-icon">${appIcon(icon)}</span><span>${label}</span>
+      </span><strong>${count}</strong><span class="phase3-field-arrow" aria-hidden="true">›</span>`,
+      target,'phase3-field-link')}</li>`).join('')}</ul>
   </section>`;
 }
 
@@ -241,8 +243,10 @@ export function renderInsights(el, { year: initialYear, chartMode, detailsOpen: 
       }
       return;
     }
-    const key=e.target.closest('[data-insights-action]')?.dataset.insightsAction;
+    const trigger=e.target.closest('[data-insights-action]');
+    const key=trigger?.dataset.insightsAction;
     if(destinations.has(key)) {
+      trigger.focus({preventScroll:true});
       const details=body.querySelector('.phase3-month-detail');
       rememberTarget?.({year,chartMode:mode,detailsOpen:details?.open});
       onSearchSelect?.(destinations.get(key));
