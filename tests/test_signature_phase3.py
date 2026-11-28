@@ -106,6 +106,7 @@ def check_insights_links(page):
     tap("field-soundwave")
     journal("1 resultaat", "2026 · Met eigen geluidsopname")
     expect(page.locator("#journalSelectionKind")).to_have_text("Actieve filters")
+    assert page.locator(".phase3-journal-hero").bounding_box()["height"] < 165
     for selector in ("#journalResultsCount", "#journalSelectionLabel", "#journalClearSelection"):
         expect(page.locator(selector)).to_be_in_viewport()
     assert page.locator("#journalTimeline").evaluate(

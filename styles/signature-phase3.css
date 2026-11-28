@@ -37,7 +37,7 @@
   border-color:#ead3a0;background:rgba(235,246,233,.19);transform:translateY(-2px);
 }
 .phase3-journal-content {padding-top:30px;}
-.phase3-journal-results-first .phase3-journal-hero {padding:22px 20px;}
+.phase3-journal-results-first .phase3-journal-hero {min-height:0;padding:22px 20px;}
 .phase3-journal-results-first .phase3-journal-hero h1 {font-size:clamp(1.625rem, 6vw, 2.25rem);}
 .phase3-journal-results-first .phase3-hero-link {margin-top:12px;}
 .phase3-journal-results-first .phase3-journal-content {padding-top:14px;}
