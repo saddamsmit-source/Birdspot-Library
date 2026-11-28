@@ -29,6 +29,26 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 class Server(socketserver.TCPServer):
     allow_reuse_address=True
 
+def assert_open_button(page):
+    button = page.get_by_role("button", name="Open Aviandra")
+    assert button.is_visible()
+    box = button.evaluate("""el => {
+        const rect = el.getBoundingClientRect();
+        const viewport = window.visualViewport;
+        const left = viewport?.offsetLeft ?? 0;
+        const top = viewport?.offsetTop ?? 0;
+        const right = left + (viewport?.width ?? innerWidth);
+        const bottom = top + (viewport?.height ?? innerHeight);
+        const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+        return { width: rect.width, height: rect.height, gap: bottom - rect.bottom,
+            contained: rect.left >= left && rect.right <= right && rect.top >= top,
+            tappable: el.contains(hit) };
+    }""")
+    assert box["width"] >= 200 and box["height"] >= 54 and box["gap"] >= 23, box
+    assert box["contained"] and box["tappable"], box
+    return box["gap"]
+
+
 def assert_brand(page):
     intro = page.get_by_role("dialog", name="Aviandra")
     heading = intro.get_by_role("heading", name="Aviandra")
@@ -44,7 +64,7 @@ def assert_brand(page):
     brand = intro.locator(".birdspot-splash__brand").bounding_box()
     button = intro.get_by_role("button", name="Open Aviandra").bounding_box()
     assert brand and button and button["y"] > brand["y"] + brand["height"]
-    assert button["width"] >= 44 and button["height"] >= 44
+    assert_open_button(page)
 
 def main():
     assert IMAGE.exists(), "The still frame from the intro must be committed into GitHub."
@@ -119,7 +139,8 @@ def main():
             print("PASS: exact image, brief reduced-motion welcome, restart, skip and data preservation")
             context.close()
 
-            motion = browser.new_context(viewport={'width': 412, 'height': 892}, service_workers='block')
+            motion = browser.new_context(viewport={'width': 412, 'height': 892},
+                                         service_workers='block', is_mobile=True, has_touch=True)
             # Een eerdere installatie heeft de oude intro al gezien.
             motion.add_init_script(f"""if (!sessionStorage.getItem('welcome-test-seeded')) {{
                 localStorage.setItem('{WELCOME_KEY}', '2');
@@ -138,15 +159,19 @@ def main():
             assert (playback['width'], playback['height']) == (720, 1280), playback
             assert abs(playback['duration'] - 5) <= .1, playback
             assert playback['muted'] and playback['inline'] and not playback['loop'], playback
-            for width, height in [(320, 568), (412, 892), (667, 375)]:
+            for width, height in [(320, 568), (360, 480), (412, 892), (667, 375)]:
                 animated.set_viewport_size({"width": width, "height": height})
                 assert_brand(animated)
             animated.set_viewport_size({"width": 412, "height": 892})
+            margin = assert_open_button(animated)
+            animated.locator('#birdspotSplashSkip').evaluate("el => el.style.setProperty('--intro-safe-bottom', '32px')")
+            assert assert_open_button(animated) >= margin + 31
+            animated.locator('#birdspotSplashSkip').evaluate("el => el.style.removeProperty('--intro-safe-bottom')")
             animated.screenshot(path=str(SHOTS/'birdspot_startup_splash_video_412.png'))
             animated.locator('#birdspotSplash').wait_for(state='detached', timeout=7000)
             animated.reload(wait_until='domcontentloaded')
             animated.locator('#birdspotSplash.is-video-playing').wait_for(timeout=5000)
-            animated.locator('#birdspotSplashSkip').click()
+            animated.locator('#birdspotSplashSkip').tap()
             animated.locator('#birdspotSplash').wait_for(state='detached')
 
             animated.evaluate("""() => {
@@ -186,6 +211,7 @@ def main():
             assert not animated.locator('#app-nav').is_visible()
             for selector in ('.birdspot-splash__art', '.birdspot-splash__brand', '.birdspot-splash__emblem'):
                 assert not animated.locator('#birdspotSplash ' + selector).is_visible(), selector
+            assert_open_button(animated)
             skip.press('Escape')
             animated.locator('#birdspotSplash').wait_for(state='detached', timeout=1500)
             assert animated.locator('#screen-home').count()==0

@@ -86,26 +86,27 @@
 
 .birdspot-splash__skip {
   position: absolute;
-  inset-block-end: max(23px, calc(env(safe-area-inset-bottom, 0px) + 13px));
+  --intro-safe-bottom: env(safe-area-inset-bottom, 0px);
+  inset-block-end: calc(var(--intro-safe-bottom) + clamp(38px, 8svh, 68px));
   z-index: 3;
   inset-inline: 0;
-  width: max-content;
-  max-width: calc(100% - 24px);
+  width: min(17rem, calc(100% - 40px));
   margin-inline: auto;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  min-height: 48px;
-  padding: 8px 21px;
-  border: 1px solid #e5bf7c;
+  min-height: 54px;
+  padding: 10px 21px;
+  border: 1px solid #fff0c7;
   border-radius: 999px;
-  background: #122e25;
-  color: #fff3d7;
-  font: 700 .875rem/1.15 var(--font-body);
+  background: #f1ce8f;
+  color: #17382c;
+  box-shadow: 0 6px 22px rgba(5, 22, 17, .4);
+  font: 750 1rem/1.2 var(--font-body);
   cursor: pointer;
 }
-.birdspot-splash__skip span { color: #f2cd8b; font-size: 1rem; }
+.birdspot-splash__skip span { font-size: 1.125rem; }
 .birdspot-splash__skip:focus-visible { outline: 2px solid #f2cd8b; outline-offset: 4px; }
 
 @media (orientation: landscape) and (max-height: 540px) {
@@ -113,5 +114,5 @@
   .birdspot-splash__emblem { width: 44px; }
   .birdspot-splash__wordmark { font-size: clamp(1.875rem, 12cqw, 2.7rem); }
   .birdspot-splash__subtitle { margin-top: 6px; }
-  .birdspot-splash__skip { inset-block-end: max(9px, env(safe-area-inset-bottom, 0px)); }
+  .birdspot-splash__skip { inset-block-end: calc(var(--intro-safe-bottom) + 24px); }
 }
