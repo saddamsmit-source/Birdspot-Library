@@ -76,9 +76,7 @@
 }
 .birdspot-splash__wordmark {
   margin: 7px 0 0;
-  color: #fff3d7;
-  font: 700 clamp(2.2rem, 12cqw, 3.875rem)/1 var(--font-display);
-  letter-spacing: .025em;
+  font: 650 clamp(2.7rem, 14cqw, 4.7rem)/1 var(--font-wordmark);
 }
 .birdspot-splash__subtitle {
   margin: 9px 0 0;
@@ -113,7 +111,7 @@
 @media (orientation: landscape) and (max-height: 540px) {
   .birdspot-splash__brand { inset-block-start: max(4%, env(safe-area-inset-top, 0px)); }
   .birdspot-splash__emblem { width: 44px; }
-  .birdspot-splash__wordmark { font-size: clamp(1.5rem, 10cqw, 2.4rem); }
+  .birdspot-splash__wordmark { font-size: clamp(1.875rem, 12cqw, 2.7rem); }
   .birdspot-splash__subtitle { margin-top: 6px; }
   .birdspot-splash__skip { inset-block-end: max(9px, env(safe-area-inset-bottom, 0px)); }
 }

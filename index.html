@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#17382C">
   <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/aviandra-emblem-192.png">
-  <link rel="apple-touch-icon" href="icons/aviandra-emblem-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/aviandra-launcher-192.png">
+  <link rel="apple-touch-icon" href="icons/aviandra-launcher-192.png">
   <title>Aviandra</title>
 
   <!-- Tokens -->
@@ -42,6 +42,8 @@
   <link rel="stylesheet" href="styles/aviandra-home.css">
   <link rel="preload" as="image" type="image/avif" href="assets/aviandra-intro-still.avif" fetchpriority="low">
 
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/aviandra-wordmark.woff" crossorigin>
+
   <!-- SunCalc (offline-capable sunrise/sunset/golden hour) -->
   <script id="sunCalcScript" async src="https://cdnjs.cloudflare.com/ajax/libs/suncalc/1.9.0/suncalc.min.js"></script>
 
@@ -63,7 +65,7 @@
              muted playsinline preload="none" aria-hidden="true"></video>
       <div class="birdspot-splash__brand">
         <img class="birdspot-splash__emblem" src="icons/aviandra-emblem.svg" alt="" width="80" height="80">
-        <h1 id="introTitle" class="birdspot-splash__wordmark">Aviandra</h1>
+        <h1 id="introTitle" class="birdspot-splash__wordmark aviandra-wordmark">Aviandra</h1>
         <p id="introDescription" class="birdspot-splash__subtitle">Jouw veldboek voor vogels</p>
       </div>
     </div>

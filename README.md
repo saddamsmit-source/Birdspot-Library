@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.57 · woordmerk en telefoonicoon (28 november 2026)
+
+Home en de intro tonen Aviandra in Cormorant Garamond met een warme goudtint. De drie installatie-iconen gebruiken het bestaande vogelbeeldmerk tegen hetzelfde bosgroen als de appkop. Het manifest zoekt online eerst de nieuwste installatiegegevens en blijft offline beschikbaar. [Concept-PR #398](https://github.com/saddamsmit-source/Birdspot-Library/pull/398).
+
 ## Aviandra 1.27.56 · beeldmerk en intro (28 november 2026)
 
 Het beeldmerk combineert de A met een herkenbaar vogelprofiel in goud en groen op Home, in de intro en op de installatie-iconen. De ijsvogelintro toont ‘Jouw veldboek voor vogels’ en de knop ‘Open Aviandra’. De stilstaande intro toont een beeld uit de video met dezelfde opmaak. De app opent offline direct. [Concept-PR #397](https://github.com/saddamsmit-source/Birdspot-Library/pull/397).

@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.56';
+const APP_VERSION = '1.27.57';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 
@@ -32,10 +32,11 @@ const PRECACHE_PATHS = [
   '',
   'index.html',
   'manifest.webmanifest',
-  'icons/aviandra-emblem-192.png',
-  'icons/aviandra-emblem-512.png',
-  'icons/aviandra-emblem-maskable.png',
+  'icons/aviandra-launcher-192.png',
+  'icons/aviandra-launcher-512.png',
+  'icons/aviandra-launcher-maskable.png',
   'icons/aviandra-emblem.svg',
+  'assets/fonts/aviandra-wordmark.woff',
   'assets/species/field-guide-media.json',
   'assets/species/credits.json',
   'assets/showcase/credits.json',
@@ -275,6 +276,12 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // Het OS vraagt installatiegegevens los van de actieve app-shell op.
+  if (url.pathname === atScope('manifest.webmanifest')) {
+    event.respondWith(serveInstallManifest(request));
+    return;
+  }
+
   // Houd de actieve shell consistent tijdens een wachtende update.
   if (PRECACHE_URLS.includes(url.pathname)) {
     event.respondWith(serveAppShell(request, url.pathname));
@@ -294,6 +301,20 @@ self.addEventListener('fetch', event => {
   // App-shell: network-first met 3 s time-out
   event.respondWith(networkFirstWithTimeout(request, 3000));
 });
+
+async function serveInstallManifest(request) {
+  const cache = await caches.open(APP_CACHE);
+  const path = atScope('manifest.webmanifest');
+  try {
+    const response = await fetch(request, { cache: 'no-cache', signal: AbortSignal.timeout(3000) });
+    const mime = response.headers.get('Content-Type') || '';
+    if (response.ok && !response.redirected && /^application\/(?:manifest\+)?json\b/i.test(mime)) {
+      await cache.put(path, response.clone()).catch(() => {});
+      return response;
+    }
+  } catch (_) { /* Gebruik het gecachete manifest als het netwerk wegvalt. */ }
+  return await cache.match(path) || new Response('', { status: 503 });
+}
 
 async function serveAppShell(request, path) {
   const cache = await caches.open(APP_CACHE);

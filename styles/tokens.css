@@ -4,6 +4,34 @@
    Palet: diep bosgroen + hemelsblauw accent + warm ivoor
    ═══════════════════════════════════════════════════════ */
 
+/* Cormorant Garamond, subset to the Aviandra wordmark (SIL OFL 1.1). */
+@font-face {
+  font-family: "Aviandra Wordmark";
+  src: url("../assets/fonts/aviandra-wordmark.woff") format("woff");
+  font-style: normal;
+  font-weight: 650;
+  font-display: swap;
+}
+
+.aviandra-wordmark {
+  color: #f4d79d;
+  font-kerning: normal;
+  letter-spacing: .035em;
+}
+@supports (background-clip: text) {
+  .aviandra-wordmark {
+    background: linear-gradient(180deg, #fff5d9 15%, #f3d39a 62%, #dcae66 100%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+@media (forced-colors: active) {
+  .aviandra-wordmark {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
 :root {
   /* ── Merk ─────────────────────────────────────────── */
   --brand:        #17382C;   /* diep woudgroen */
@@ -60,6 +88,7 @@
   --media-veil:   linear-gradient(to top, rgba(0,0,0,.65) 0%, transparent 55%);
 
   /* ── Typografie ───────────────────────────────────── */
+  --font-wordmark: "Aviandra Wordmark", P052, Palatino, Georgia, serif;
   --font-display: P052, 'Palatino Linotype', Palatino, Georgia, serif;
   --font-body:    'Nimbus Sans', system-ui, -apple-system, sans-serif;
 

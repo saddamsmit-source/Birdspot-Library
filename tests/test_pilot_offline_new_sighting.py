@@ -104,6 +104,22 @@ def main():
                 assert cache_state["active"] and cache_state["shell"], cache_state
                 print("PILOT-01 PASS — installed controlling SW with actual precached shell")
 
+                manifest_state = page.evaluate("""async name => {
+                    const url = document.querySelector('link[rel="manifest"]').href;
+                    const cache = await caches.open(name);
+                    await cache.put(url, new Response('{"name":"Oude versie"}', {
+                        headers: {'Content-Type': 'application/manifest+json'}
+                    }));
+                    const live = await (await fetch(url)).json();
+                    const saved = await (await cache.match(url)).json();
+                    return {name: live.name, url: live.start_url,
+                        icon: live.icons[0].src, cached: live.icons[0].src === saved.icons[0].src};
+                }""", cache_state["active"])
+                assert manifest_state == {
+                    "name": "Aviandra", "url": "./", "icon": "./icons/aviandra-launcher-192.png", "cached": True,
+                }, manifest_state
+                print("PILOT-01 PASS — an outdated cached manifest is refreshed online")
+
                 # PILOT-02: close app, reopen *offline*, then use actual add form.
                 page.close()
                 context.set_offline(True)
@@ -131,6 +147,11 @@ def main():
                     declared == decoded for declared, decoded in decoded_icons
                 ), decoded_icons
                 print("PILOT-01 PASS — all three manifest icons decode offline at their declared sizes")
+                assert page.locator(".aviandra-wordmark").evaluate("""async el => {
+                    const faces = await document.fonts.load('650 32px "Aviandra Wordmark"', el.textContent);
+                    return faces.length === 1 && faces[0].status === "loaded";
+                }""")
+                print("PILOT-01 PASS — the Aviandra wordmark font loads offline")
                 page.locator("#fab").click();page.locator('[data-quick-action="seen"]').click()
                 page.locator("#addSightingSheet").wait_for(state="visible", timeout=12000)
                 page.locator("#speciesPickerBtn").click()
