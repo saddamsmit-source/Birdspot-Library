@@ -135,7 +135,7 @@ function buildSkeleton() {
     <header class="app-header">
       <div class="app-header__logo">
         <img class="app-header__logo-icon" src="${assetUrl('/icons/aviandra-emblem.svg')}" alt="" width="38" height="38">
-        <span class="app-header__title">Aviandra</span>
+        <span class="app-header__title aviandra-wordmark">Aviandra</span>
       </div>
 
       <button type="button" class="app-header__avatar" aria-label="Profiel" data-signature-route="profile">

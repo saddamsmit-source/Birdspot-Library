@@ -31,7 +31,14 @@ class Server(socketserver.TCPServer):
 
 def assert_brand(page):
     intro = page.get_by_role("dialog", name="Aviandra")
-    assert intro.get_by_role("heading", name="Aviandra").is_visible()
+    heading = intro.get_by_role("heading", name="Aviandra")
+    assert heading.is_visible()
+    assert heading.evaluate("""async el => {
+        const style = getComputedStyle(el);
+        const faces = await document.fonts.load('650 32px "Aviandra Wordmark"', el.textContent);
+        return style.fontFamily.includes("Aviandra Wordmark") && faces.length === 1 &&
+            faces[0].status === "loaded" && style.backgroundClip === "text";
+    }""")
     assert intro.get_by_text("Jouw veldboek voor vogels", exact=True).is_visible()
     assert intro.locator(".birdspot-splash__emblem").get_attribute("src") == EMBLEM
     brand = intro.locator(".birdspot-splash__brand").bounding_box()
