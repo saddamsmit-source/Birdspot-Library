@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#17382C">
   <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/aviandra-gold-192.png">
-  <link rel="apple-touch-icon" href="icons/aviandra-gold-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/aviandra-emblem-192.png">
+  <link rel="apple-touch-icon" href="icons/aviandra-emblem-192.png">
   <title>Aviandra</title>
 
   <!-- Tokens -->
@@ -40,7 +40,7 @@
   <link rel="stylesheet" href="styles/map-explorer.css">
   <link rel="stylesheet" href="styles/field-experience.css">
   <link rel="stylesheet" href="styles/aviandra-home.css">
-  <link rel="preload" as="image" type="image/avif" href="assets/birdspot-ijsvogel-splash.avif" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" href="assets/aviandra-intro-still.avif" fetchpriority="low">
 
   <!-- SunCalc (offline-capable sunrise/sunset/golden hour) -->
   <script id="sunCalcScript" async src="https://cdnjs.cloudflare.com/ajax/libs/suncalc/1.9.0/suncalc.min.js"></script>
@@ -55,18 +55,21 @@
 
   <!-- Optional welcome video with a still for reduced motion and slow connections. -->
   <div id="birdspotSplash" class="birdspot-splash" role="dialog" aria-modal="true" hidden
-       aria-label="Aviandra wordt geopend">
+       aria-labelledby="introTitle" aria-describedby="introDescription">
     <div class="birdspot-splash__frame">
-      <img class="birdspot-splash__art" src="assets/birdspot-ijsvogel-splash.avif"
-           alt="IJsvogel in een groen bos" fetchpriority="high" decoding="async">
+      <img class="birdspot-splash__art" src="assets/aviandra-intro-still.avif"
+           alt="" fetchpriority="low" decoding="async">
       <video class="birdspot-splash__video" data-src="assets/aviandra-intro.mp4"
              muted playsinline preload="none" aria-hidden="true"></video>
-      <span class="birdspot-splash__wordmark" aria-hidden="true">Aviandra</span>
+      <div class="birdspot-splash__brand">
+        <img class="birdspot-splash__emblem" src="icons/aviandra-emblem.svg" alt="" width="80" height="80">
+        <h1 id="introTitle" class="birdspot-splash__wordmark">Aviandra</h1>
+        <p id="introDescription" class="birdspot-splash__subtitle">Jouw veldboek voor vogels</p>
+      </div>
     </div>
-    <div class="birdspot-splash__fallback" aria-hidden="true">
-      <img src="icons/aviandra-gold-mark.svg" alt="" width="88" height="79">
-    </div>
-    <button type="button" id="birdspotSplashSkip" class="birdspot-splash__skip">Direct openen</button>
+    <button type="button" id="birdspotSplashSkip" class="birdspot-splash__skip">
+      Open Aviandra <span aria-hidden="true">→</span>
+    </button>
   </div>
 
   <!-- ══ APP ROOT ════════════════════════════════════════ -->

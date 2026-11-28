@@ -14,14 +14,13 @@
   background: var(--brand);
 }
 
-#screen-home .app-header__logo { gap: 9px; }
-#screen-home .app-header__logo-icon { width: 32px; height: 32px; object-fit: contain; }
+#screen-home .app-header__logo { gap: 8px; }
+#screen-home .app-header__logo-icon { width: 38px; height: 38px; object-fit: contain; }
 #screen-home .app-header__title {
   color: var(--focus-light);
-  font-size: clamp(1.125rem, 5.4vw, 1.5rem);
+  font-size: clamp(1.375rem, 6vw, 1.75rem);
   font-weight: 700;
-  letter-spacing: .07em;
-  text-transform: uppercase;
+  letter-spacing: .025em;
 }
 
 #screen-home .app-header__avatar { background: #244a3b; border: 1px solid #719689; }

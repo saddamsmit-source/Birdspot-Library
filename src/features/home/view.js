@@ -134,7 +134,7 @@ function buildSkeleton() {
     <!-- App-header: logo + zoekbalk + avatar -->
     <header class="app-header">
       <div class="app-header__logo">
-        <img class="app-header__logo-icon" src="${assetUrl('/icons/aviandra-gold-mark.svg')}" alt="" width="32" height="32">
+        <img class="app-header__logo-icon" src="${assetUrl('/icons/aviandra-emblem.svg')}" alt="" width="38" height="38">
         <span class="app-header__title">Aviandra</span>
       </div>
 
