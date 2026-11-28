@@ -1,104 +1,119 @@
-/* Aviandra — cinematic 9:16 kingfisher opening. */
+/* Aviandra's kingfisher welcome. The title is drawn with the same assets in each state. */
 .birdspot-splash {
-  position:fixed;
-  inset:0;
-  z-index:2147483000;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  width:100vw;
-  height:100vh;
-  height:100dvh;
-  background:#071f18;
-  isolation:isolate;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  background: #0c2820;
+  color: #fff3d7;
 }
-.birdspot-splash[hidden] {display:none;}
-.birdspot-splash.is-still:not(.image-unavailable)::before {
-  content:"";position:absolute;inset:-28px;
-  background:url("../assets/birdspot-ijsvogel-splash.avif") center center / cover no-repeat;
-  filter:blur(24px) brightness(.52);transform:scale(1.08);
-  pointer-events:none;
-}
-.birdspot-splash::after {
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(4,20,15,.23),transparent 20%,transparent 70%,rgba(3,18,12,.18));
-}
+.birdspot-splash[hidden] { display: none; }
+
 .birdspot-splash__frame {
-  position:relative;
-  z-index:2;
-  width:min(100vw,56.25vh);
-  width:min(100vw,56.25dvh);
-  aspect-ratio:9 / 16;
-  container-type:inline-size;
+  position: relative;
+  width: min(100%, 65vh);
+  width: min(100%, 65dvh);
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
 }
+.birdspot-splash__art,
 .birdspot-splash__video {
-  position:absolute;
-  z-index:2;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  opacity:0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
 }
-.birdspot-splash.is-video-playing .birdspot-splash__video {
-  opacity:1;
+.birdspot-splash.is-video-playing .birdspot-splash__video,
+.birdspot-splash.is-still:not(.image-unavailable) .birdspot-splash__art {
+  visibility: visible;
 }
-.birdspot-splash__art {
-  position:relative;z-index:1;
-  display:block;width:100%;height:100%;
-  object-fit:contain;
-  object-position:center center;
-  user-select:none;-webkit-user-select:none;
-  -webkit-user-drag:none;
-  visibility:hidden;
+
+.birdspot-splash__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg,
+    rgba(5, 22, 17, .96) 0%,
+    rgba(5, 22, 17, .9) 28%,
+    rgba(5, 22, 17, .28) 45%,
+    transparent 54%,
+    transparent 72%,
+    rgba(5, 22, 17, .92) 100%);
+  pointer-events: none;
 }
-.birdspot-splash.is-still .birdspot-splash__art {visibility:visible;}
+.birdspot-splash.is-still.image-unavailable .birdspot-splash__frame {
+  background: radial-gradient(ellipse at 50% 37%, #265b45, #0c2820 68%);
+}
+
+.birdspot-splash__brand {
+  position: absolute;
+  inset-block-start: max(8.5%, calc(env(safe-area-inset-top, 0px) + 18px));
+  inset-inline: 16px;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  visibility: hidden;
+}
+.birdspot-splash:is(.is-still, .is-video-playing) .birdspot-splash__brand {
+  visibility: visible;
+}
+.birdspot-splash.is-still.image-unavailable .birdspot-splash__brand {
+  inset-block-start: 26%;
+}
+.birdspot-splash__emblem {
+  width: clamp(48px, 19cqw, 84px);
+  height: auto;
+}
 .birdspot-splash__wordmark {
-  position:absolute;z-index:3;
-  inset:16.5% 17.5% 68%;
-  display:grid;place-items:center;
-  color:#f5ebd7;
-  font:700 clamp(20px,12cqw,58px)/1 Georgia,serif;
-  isolation:isolate;
-  visibility:hidden;
+  margin: 7px 0 0;
+  color: #fff3d7;
+  font: 700 clamp(2.2rem, 12cqw, 3.875rem)/1 var(--font-display);
+  letter-spacing: .025em;
 }
-.birdspot-splash.is-still .birdspot-splash__wordmark,
-.birdspot-splash.is-video-playing .birdspot-splash__wordmark {visibility:visible;}
-.birdspot-splash__wordmark::before {
-  content:"";position:absolute;z-index:-1;inset:0;
-  background:linear-gradient(110deg,#092719,#153b28);
-  mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent),
-    linear-gradient(180deg,transparent,#000 12%,#000 94%,transparent);
-  mask-composite:intersect;
+.birdspot-splash__subtitle {
+  margin: 9px 0 0;
+  color: #f8e6c3;
+  font: 500 clamp(.875rem, 4cqw, 1.125rem)/1.25 var(--font-body);
 }
-.birdspot-splash.is-video-playing .birdspot-splash__wordmark {
-  text-shadow:0 2px 14px #071f18,0 1px 3px #071f18;
-}
-.birdspot-splash.is-video-playing .birdspot-splash__wordmark::before {display:none;}
-.birdspot-splash.is-still.image-unavailable .birdspot-splash__frame {display:none;}
+
 .birdspot-splash__skip {
-  position:absolute;z-index:4;
-  top:max(17px,env(safe-area-inset-top,0px));
-  right:max(16px,env(safe-area-inset-right,0px));
-  display:grid;place-items:center;
-  min-height:44px;padding:8px 17px;
-  border:1px solid rgba(248,227,183,.56);
-  background:rgba(7,30,23,.58);
-  color:#f5e8d0;
-  font:700 12px/1.1 system-ui,sans-serif;
-  letter-spacing:.02em;
-  border-radius:999px;
-  backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
-  cursor:pointer;
+  position: absolute;
+  inset-block-end: max(23px, calc(env(safe-area-inset-bottom, 0px) + 13px));
+  z-index: 3;
+  inset-inline: 0;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 21px;
+  border: 1px solid #e5bf7c;
+  border-radius: 999px;
+  background: #122e25;
+  color: #fff3d7;
+  font: 700 .875rem/1.15 var(--font-body);
+  cursor: pointer;
 }
-.birdspot-splash__skip:focus-visible {
-  outline:2px solid #f1d297;outline-offset:4px;
+.birdspot-splash__skip span { color: #f2cd8b; font-size: 1rem; }
+.birdspot-splash__skip:focus-visible { outline: 2px solid #f2cd8b; outline-offset: 4px; }
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .birdspot-splash__brand { inset-block-start: max(4%, env(safe-area-inset-top, 0px)); }
+  .birdspot-splash__emblem { width: 44px; }
+  .birdspot-splash__wordmark { font-size: clamp(1.5rem, 10cqw, 2.4rem); }
+  .birdspot-splash__subtitle { margin-top: 6px; }
+  .birdspot-splash__skip { inset-block-end: max(9px, env(safe-area-inset-bottom, 0px)); }
 }
-.birdspot-splash__fallback {
-  position:absolute;inset:0;display:none;place-items:center;
-  padding:15%;text-align:center;
-  background:linear-gradient(140deg,#0b3127,#051a18);
-  color:#f5ebd7;
-}
-.birdspot-splash.is-still.image-unavailable .birdspot-splash__fallback {display:grid;}

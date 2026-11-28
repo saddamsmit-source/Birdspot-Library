@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.56 · beeldmerk en intro (28 november 2026)
+
+Het beeldmerk combineert de A met een herkenbaar vogelprofiel in goud en groen op Home, in de intro en op de installatie-iconen. De ijsvogelintro toont ‘Jouw veldboek voor vogels’ en de knop ‘Open Aviandra’. De stilstaande intro toont een beeld uit de video met dezelfde opmaak. De app opent offline direct. [Concept-PR #397](https://github.com/saddamsmit-source/Birdspot-Library/pull/397).
+
 ## Aviandra 1.27.55 · opstarten en terugnavigeren (28 november 2026)
 
 De online intro toont de video vanaf het eerste afspeelbare beeld. Bij uitval of verminderde beweging verschijnt de stilstaande versie. Het goedgekeurde logo heeft nieuwe bestandsadressen voor de geïnstalleerde app. Gelinkte schermen hebben een terugknop. De app herstelt onder meer de plek, het soorttabblad en de Dagboekselectie waar je vandaan kwam. Maanden op Home en jaarlijsten in Profiel zijn aanklikbaar. [Concept-PR #396](https://github.com/saddamsmit-source/Birdspot-Library/pull/396).

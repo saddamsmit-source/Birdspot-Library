@@ -12,7 +12,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
-IMAGE=ROOT/"assets"/"birdspot-ijsvogel-splash.avif"
+STILL="assets/aviandra-intro-still.avif"
+EMBLEM="icons/aviandra-emblem.svg"
+IMAGE=ROOT/STILL
 VIDEO="assets/aviandra-intro.mp4"
 WELCOME_KEY="aviandra-welcome-video-seen"
 SHOTS=ROOT/"tests"/"screenshots"
@@ -27,11 +29,21 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 class Server(socketserver.TCPServer):
     allow_reuse_address=True
 
+def assert_brand(page):
+    intro = page.get_by_role("dialog", name="Aviandra")
+    assert intro.get_by_role("heading", name="Aviandra").is_visible()
+    assert intro.get_by_text("Jouw veldboek voor vogels", exact=True).is_visible()
+    assert intro.locator(".birdspot-splash__emblem").get_attribute("src") == EMBLEM
+    brand = intro.locator(".birdspot-splash__brand").bounding_box()
+    button = intro.get_by_role("button", name="Open Aviandra").bounding_box()
+    assert brand and button and button["y"] > brand["y"] + brand["height"]
+    assert button["width"] >= 44 and button["height"] >= 44
+
 def main():
-    assert IMAGE.exists(), "The original image asset must be committed into GitHub."
+    assert IMAGE.exists(), "The still frame from the intro must be committed into GitHub."
     original=IMAGE.read_bytes()
-    assert len(original)==21449, f"Unexpected optimized image size: {len(original)}"
-    assert hashlib.sha256(original).hexdigest()=="78a7930e4f4101e03461f9429426555294327b207281a8673374032712ad335a"
+    assert len(original)==20178, f"Unexpected optimized image size: {len(original)}"
+    assert hashlib.sha256(original).hexdigest()=="3f33a247ff8e5add26a0bd80d73b19173bf226cc9d8dc2694b29096fe4ba98fd"
     assert b"ftypavif" in original[:80]
     # Offline PWA must store the real binary asset and startup controller.
     # sw.js builds every precache URL as SCOPE_PATH + <scope-relative path>
@@ -41,7 +53,8 @@ def main():
     # literal "/assets/..." check here would test the pre-subpath-fix
     # format, not what the file actually precaches now.
     sw=(ROOT/"sw.js").read_text(encoding="utf-8")
-    assert "'assets/birdspot-ijsvogel-splash.avif'" in sw
+    assert f"'{STILL}'" in sw
+    assert f"'{EMBLEM}'" in sw
     assert "'src/services/startup-splash.js'" in sw
     assert "'styles/startup-splash.css'" in sw
     assert VIDEO not in sw.split('const PRECACHE_PATHS = [', 1)[1].split('];', 1)[0]
@@ -60,16 +73,19 @@ def main():
             page.locator("#birdspotSplash").wait_for(state="visible",timeout=5000)
             page.locator("#screen-home").wait_for(timeout=7500)
             page.wait_for_function("""() => {
-                const img=document.querySelector('#birdspotSplash img');
+                const img=document.querySelector('.birdspot-splash__art');
                 return img && img.complete && img.naturalWidth>=600 && img.naturalHeight>=1000;
             }""",timeout=6000)
             assert page.locator("#birdspotSplash").is_visible()
             assert page.locator("#birdspotSplashSkip").is_visible()
             assert page.locator("#birdspotSplash").get_attribute("aria-modal")=="true"
             assert not page.locator('.birdspot-splash__video').get_attribute('src')
+            assert_brand(page)
             page.screenshot(path=str(SHOTS/"birdspot_startup_splash_390.png"),animations="disabled")
             page.locator("#birdspotSplash").wait_for(state="detached",timeout=2500)
             assert page.locator("#screen-home").is_visible()
+            assert page.locator(".app-header__logo-icon").evaluate("el => el.complete && el.naturalWidth > 0")
+            assert page.locator(".app-header__logo-icon").get_attribute("src").endswith(EMBLEM)
             assert not errors, errors
 
             # Returning users still see the intro and keep their saved sightings.
@@ -87,7 +103,7 @@ def main():
                 localStorage.getItem('birdspot-sightings')).sightings[0].id
             """)=="splash-test"
             page.reload(wait_until="domcontentloaded")
-            page.get_by_role('button', name='Direct openen').click()
+            page.get_by_role('button', name='Open Aviandra').click()
             page.locator("#birdspotSplash").wait_for(state="detached",timeout=2400)
             page.locator(".nav-item[data-route='map']").click()
             assert page.locator("#mapScreen").count()==1
@@ -115,6 +131,10 @@ def main():
             assert (playback['width'], playback['height']) == (720, 1280), playback
             assert abs(playback['duration'] - 5) <= .1, playback
             assert playback['muted'] and playback['inline'] and not playback['loop'], playback
+            for width, height in [(320, 568), (412, 892), (667, 375)]:
+                animated.set_viewport_size({"width": width, "height": height})
+                assert_brand(animated)
+            animated.set_viewport_size({"width": 412, "height": 892})
             animated.screenshot(path=str(SHOTS/'birdspot_startup_splash_video_412.png'))
             animated.locator('#birdspotSplash').wait_for(state='detached', timeout=7000)
             animated.reload(wait_until='domcontentloaded')
@@ -137,7 +157,15 @@ def main():
             animated.route('**/' + VIDEO, lambda route: route.abort())
             animated.reload(wait_until='domcontentloaded')
             animated.locator('#birdspotSplash .birdspot-splash__art').wait_for(state='visible', timeout=1100)
+            assert_brand(animated)
             animated.locator('#birdspotSplash').wait_for(state='detached', timeout=2300)
+            animated.route('**/' + STILL, lambda route: route.abort())
+            animated.reload(wait_until='domcontentloaded')
+            animated.locator('#birdspotSplash.is-still.image-unavailable').wait_for(timeout=2300)
+            assert_brand(animated)
+            assert not animated.locator('.birdspot-splash__art').is_visible()
+            animated.locator('#birdspotSplash').wait_for(state='detached', timeout=2400)
+            animated.unroute('**/' + STILL)
             animated.unroute('**/' + VIDEO)
 
             pending_video = []
@@ -145,11 +173,11 @@ def main():
             animated.route('**/' + VIDEO, lambda route: pending_video.append(route))
             animated.route('**/src/app.js', lambda route: pending_app.append(route))
             animated.reload(wait_until='commit')
-            skip = animated.get_by_role('button', name='Direct openen')
+            skip = animated.get_by_role('button', name='Open Aviandra')
             assert skip.evaluate("el => document.activeElement === el && document.getElementById('app').inert")
             assert animated.locator('#boot-screen').count() == 0
             assert not animated.locator('#app-nav').is_visible()
-            for selector in ('.birdspot-splash__art', '.birdspot-splash__wordmark', '.birdspot-splash__fallback'):
+            for selector in ('.birdspot-splash__art', '.birdspot-splash__brand', '.birdspot-splash__emblem'):
                 assert not animated.locator('#birdspotSplash ' + selector).is_visible(), selector
             skip.press('Escape')
             animated.locator('#birdspotSplash').wait_for(state='detached', timeout=1500)
@@ -219,7 +247,7 @@ def subpath_offline_check():
                 return reqs.map(r => new URL(r.url).pathname);
             }""")
             prefix=SubpathHandler.PREFIX
-            required=[prefix+"/assets/birdspot-ijsvogel-splash.avif",
+            required=[f"{prefix}/{STILL}", f"{prefix}/{EMBLEM}",
                       prefix+"/src/services/startup-splash.js",
                       prefix+"/styles/startup-splash.css"]
             missing=[p for p in required if p not in cached_paths]
@@ -243,7 +271,7 @@ def subpath_offline_check():
                 pass  # een afgebroken navigatie is oké zodra de SW zelf al antwoordde
             page2.locator("#birdspotSplash").wait_for(state="visible",timeout=5000)
             page2.wait_for_function("""() => {
-                const img=document.querySelector('#birdspotSplash img');
+                const img=document.querySelector('.birdspot-splash__art');
                 return img && img.complete && img.naturalWidth>=600 && img.naturalHeight>=1000;
             }""",timeout=6000)
             assert not offline_errors, offline_errors
