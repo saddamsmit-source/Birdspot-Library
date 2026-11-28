@@ -97,9 +97,43 @@ def check_insights_links(page):
     expect(page.locator("#journalTimeline h3").first).to_contain_text("maart 2026")
     expect(page.locator("#journalTimeline h3")).to_have_count(2)
     back()
+    old_view = page.viewport_size
+    page.set_viewport_size({"width": 320, "height": 568})
+    audio = page.locator('[data-insights-action="field-soundwave"]')
+    expect(audio.locator('.phase3-field-arrow')).to_be_visible()
+    audio.scroll_into_view_if_needed()
+    position = page.locator("#main-view").evaluate("el => el.scrollTop")
+    tap("field-soundwave")
+    journal("1 resultaat", "2026 · Met eigen geluidsopname")
+    expect(page.locator("#journalSelectionKind")).to_have_text("Actieve filters")
+    for selector in ("#journalResultsCount", "#journalSelectionLabel", "#journalClearSelection"):
+        expect(page.locator(selector)).to_be_in_viewport()
+    assert page.locator("#journalTimeline").evaluate(
+        "el => Boolean(el.compareDocumentPosition(document.getElementById('journalMilestones')) & Node.DOCUMENT_POSITION_FOLLOWING)"
+    )
+    expect(page.locator("#journalTimeline .phase3-journal-entry")).to_have_count(1)
+    shot(page, "phase3_journal_field_audio_320.png")
+    page.locator("#journalTimeline .phase3-journal-entry").click()
+    expect(page.locator("#detailSightingSheet .sheet__title")).to_have_text("Houtduif")
+    page.evaluate("history.back()")
+    expect(page.locator("#detailSightingSheet")).to_have_count(0)
+    journal("1 resultaat", "Met eigen geluidsopname")
+    back()
+    expect(audio).to_be_focused()
+    assert abs(page.locator("#main-view").evaluate("el => el.scrollTop") - position) < 4
+    tap("field-soundwave")
+    page.locator("#journalSearch").fill("bestaat niet")
+    journal("0 resultaten", "Zoekterm")
+    page.locator("#journalClearSelection").click()
+    journal("4 resultaten", "2026")
+    expect(page.locator("#journalSelectionKind")).to_have_text("Geselecteerd jaar")
+    expect(page.locator("#journalSearch")).to_have_value("")
+    expect(page.locator("#journalClearSelection")).to_be_hidden()
+    back()
+    page.set_viewport_size(old_view)
+
     for key, count, label in (
         ("field-book", "2 resultaten", "Met notities"),
-        ("field-soundwave", "1 resultaat", "Met eigen geluidsopname"),
         ("field-shield", "1 resultaat", "Zelf gecontroleerd geluid"),
         ("method-seen", "1 resultaat", "Alleen gezien"),
         ("moment-year", "2 resultaten", "januari"),

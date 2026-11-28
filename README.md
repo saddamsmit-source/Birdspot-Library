@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.58 · veldcijfers, gefilterd Dagboek en foto (28 november 2026)
+
+Veldcijfers hebben een eigen icoon en een gouden pijl. Via In het veld staan het aantal resultaten en het actieve filter direct bovenaan in het Dagboek. Wis extra filters behoudt het gekozen jaar en Terug herstelt het aangeklikte veldcijfer. Foto van de dag toont de soorttekst rechtstreeks op de foto met tekstschaduw. [Concept-PR #399](https://github.com/saddamsmit-source/Birdspot-Library/pull/399).
+
 ## Aviandra 1.27.57 · woordmerk en telefoonicoon (28 november 2026)
 
 Home en de intro tonen Aviandra in Cormorant Garamond met een warme goudtint. De drie installatie-iconen gebruiken het bestaande vogelbeeldmerk tegen hetzelfde bosgroen als de appkop. Het manifest zoekt online eerst de nieuwste installatiegegevens en blijft offline beschikbaar. [Concept-PR #398](https://github.com/saddamsmit-source/Birdspot-Library/pull/398).
