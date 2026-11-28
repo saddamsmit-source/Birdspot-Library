@@ -7,6 +7,7 @@ Never uses actual user data, external network or a public deployment.
 """
 import base64
 import http.server
+import json
 import threading
 from pathlib import Path
 
@@ -66,6 +67,14 @@ def check_real_photo(page, photo_id):
 
 
 def main():
+    # The protected preview can serve the Android icon without a separate icon request.
+    manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
+    maskable = next(icon for icon in manifest["icons"] if icon.get("purpose") == "maskable")
+    prefix = "data:image/png;base64,"
+    assert maskable["src"].startswith(prefix)
+    assert base64.b64decode(maskable["src"][len(prefix):], validate=True) == (
+        ROOT / "icons" / "aviandra-launcher-maskable.png"
+    ).read_bytes()
     SHOTS.mkdir(parents=True, exist_ok=True)
     with Server(("127.0.0.1", 0), Quiet) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
