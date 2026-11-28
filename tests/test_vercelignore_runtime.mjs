@@ -48,7 +48,19 @@ const pre = sw.match(/const PRECACHE_PATHS = \[([\s\S]*?)\];/)[1];
 for (const [, p] of pre.matchAll(/'([^']*)'/g)) need(p || 'index.html', 'sw.js');
 for (const [, p] of sw.matchAll(/atScope\('([^']+\.[a-z0-9]+)'\)/g)) need(p, 'sw.js'); // prefixen als 'photos/' en 'api/' zijn routes, geen bestanden
 // 3. Manifesticonen
-for (const icon of JSON.parse(readFileSync(join(ROOT, 'manifest.webmanifest'), 'utf8')).icons || []) need(icon.src.split(/[?#]/, 1)[0], 'manifest');
+for (const icon of JSON.parse(readFileSync(join(ROOT, 'manifest.webmanifest'), 'utf8')).icons || []) {
+  if (!icon.src.startsWith('data:')) {
+    need(icon.src.split(/[?#]/, 1)[0], 'manifest');
+    continue;
+  }
+  assert.equal(icon.purpose, 'maskable', 'manifest: alleen het Android-icoon wordt ingebed');
+  assert.equal(icon.type, 'image/png', 'manifest: ingebed icoon moet een PNG zijn');
+  assert.equal(icon.sizes, '512x512', 'manifest: ingebed icoon moet 512×512 zijn');
+  const source = 'icons/aviandra-launcher-maskable.png';
+  need(source, 'manifest');
+  const expected = 'data:image/png;base64,' + readFileSync(join(ROOT, source)).toString('base64');
+  assert.ok(icon.src === expected, 'manifest: ingebed icoon wijkt af van het bronbestand');
+}
 // 4. JS-imports (statisch en dynamisch) in src en api
 for (const file of [...walk('src'), ...walk('api')].filter(f => /\.m?js$/.test(f))) {
   const s = readFileSync(join(ROOT, file), 'utf8');
