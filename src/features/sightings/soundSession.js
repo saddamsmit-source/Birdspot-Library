@@ -9,6 +9,7 @@ import { normalizeEvidence, validPin } from './evidence.js';
 import { openPinPicker } from './pinPicker.js';
 import { loadSoundDraft, saveSoundDraft, deleteSoundDraft } from './soundDraft.js';
 import { createSoundMonitor, drawSoundTimeline, elapsedLabel } from './soundTimeline.js';
+import { createSpectrogram } from './soundSpectrogram.js';
 import { startSoundRecognition } from './soundRecognition.js';
 import { canShareFile, clipToWav, MERLIN_WAV_NAME } from './soundShare.js';
 import { requestPosition } from '../../services/location.js';
@@ -27,21 +28,38 @@ const STOP_TIMEOUT_MS = 5000;
 export function mountSoundSession(root, onSaved) {
   root.innerHTML = `
     <div class="sound-capture">
-      <p id="soundCaptureState" role="status">Je kiest zelf of je de opname bewaart.</p>
+      <div class="sound-capture__header">
+        <h3>Spectrogram</h3><span>0–12 kHz</span>
+      </div>
+      <div class="sound-frequency">
+        <div class="sound-frequency__axis" aria-hidden="true"><span>12</span><span>9</span><span>6</span><span>3</span><span>0</span></div>
+        <div class="sound-frequency__plot">
+          <canvas id="soundSpectrogram" width="200" height="160" role="img" aria-label="Spectrogram. Horizontaal tijd, verticaal frequentie van nul tot twaalf kilohertz."></canvas>
+          <div class="sound-frequency__cursor" id="soundSpectralCursor" aria-hidden="true" hidden></div>
+        </div>
+        <div class="sound-frequency__time" aria-hidden="true"><span id="soundSpectralFrom">0:00</span><span id="soundSpectralTo">0:08</span></div>
+      </div>
       <div id="soundTimeline" hidden>
         <canvas id="soundWaveform" width="640" height="84" role="img" aria-label="Geluidsniveau vanaf het begin van de opname"></canvas>
         <div class="sound-ruler" aria-hidden="true"><span>00:00</span><span id="soundRulerEnd">00:00</span></div>
       </div>
+      <p id="soundCaptureState" role="status">Richt je microfoon op de vogel. Je kiest zelf of je de opname bewaart.</p>
       <p id="soundRecognitionState" role="status"></p>
       <p id="soundLatestMatch" role="status"></p>
+      <div id="soundSpectralNavigation" class="sound-spectral-nav" aria-label="Fragment kiezen" role="group" hidden>
+        <button type="button" id="soundSpectralPrevious">Vorige 8 sec</button>
+        <button type="button" id="soundSpectralNext">Volgende 8 sec</button>
+      </div>
       <audio id="soundPlayback" aria-label="Opname terugluisteren" controls hidden></audio>
-      <button type="button" id="soundDiscard" hidden>Verwijder sessie</button>
-      <button type="button" id="soundSaveDraft" hidden>Bewaar concept voor later of Merlin</button>
+      <div class="sound-clip-actions">
+        <button type="button" id="soundSaveDraft" hidden>Bewaar concept voor later of Merlin</button>
+        <button type="button" id="soundDiscard" hidden>Verwijder sessie</button>
+      </div>
       <p id="soundDraftState" role="status"></p>
     </div>
     <section class="sound-species" aria-labelledby="soundSpeciesTitle">
       <h3 id="soundSpeciesTitle">Welke vogels hoor je?</h3>
-      <p>Vink aan welke vogels je zelf herkent. Je kunt ook een soort toevoegen.</p>
+      <p>Controleer de voorstellen of voeg zelf een soort toe.</p>
       <label>Zoek een vogelsoort <input type="search" id="soundSpeciesSearch" autocomplete="off"></label>
       <ul id="soundMatches" aria-label="Gevonden soorten" hidden></ul>
       <ul id="soundSelection" aria-label="Soorten in de sessie" hidden></ul>
@@ -122,6 +140,10 @@ export function mountSoundSession(root, onSaved) {
   const find = id => root.querySelector('#' + id);
   const record = find('soundRecord'), elapsed = find('soundElapsed');
   const captureStatus = find('soundCaptureState'), playback = find('soundPlayback');
+  const spectrogram = createSpectrogram(find('soundSpectrogram'), playback, {
+    from: find('soundSpectralFrom'), to: find('soundSpectralTo'), cursor: find('soundSpectralCursor'),
+    navigation: find('soundSpectralNavigation'), previous: find('soundSpectralPrevious'), next: find('soundSpectralNext'),
+  });
   const search = find('soundSpeciesSearch'), matches = find('soundMatches'), selection = find('soundSelection');
   const date = find('soundDate'), time = find('soundTime'), pinStatus = find('soundPosition');
   const placeOptions = find('soundPlaceOptions'), locationName = find('soundPlace');
@@ -257,6 +279,7 @@ export function mountSoundSession(root, onSaved) {
   }
 
   function updateSelection() {
+    root.dataset.soundMode = clip ? 'review' : recorder?.state === 'recording' ? 'recording' : 'ready';
     const selected = [...candidates.values()].filter(entry => entry.checked).length;
     find('soundSelectionCount').textContent = selected
       ? `${selected} ${selected === 1 ? 'soort geselecteerd' : 'soorten geselecteerd'}`
@@ -349,6 +372,7 @@ export function mountSoundSession(root, onSaved) {
       if (audioBytesProblem(bytes, 'audio/wav', { totalLength: bytes.length })) throw new Error('ongeldige WAV');
       wavFile = new File([bytes], MERLIN_WAV_NAME, { type: 'audio/wav' });
       wavState = 'ready';
+      try { spectrogram.review(bytes); } catch (_) { /* Audio remains available when the chart cannot render. */ }
     }).catch(() => {
       if (!closed && request === wavRequest) wavState = 'failed';
     }).finally(() => { if (!closed && request === wavRequest) updateSelection(); });
@@ -511,6 +535,7 @@ export function mountSoundSession(root, onSaved) {
       clearPlayback();
       setMoment();
       levels.length = 0;
+      spectrogram.reset();
       timeline.hidden = false;
       discarder.hidden = true;
       started = performance.now();
@@ -522,6 +547,7 @@ export function mountSoundSession(root, onSaved) {
       try {
         stopMonitor = createSoundMonitor(input, {
           onLevel: level => { levels.push(level); paintTimeline(); },
+          onSpectrum: (bins, rate) => spectrogram.live(bins, rate, (performance.now() - started) / 1000),
           onFrame: frame => recognition?.push(frame),
           onPcmReady: available => {
             if (available) recognition = startSoundRecognition(text => { recognitionStatus.textContent = text; }, receiveSuggestions);
@@ -806,6 +832,7 @@ export function mountSoundSession(root, onSaved) {
       dateEdited = timeEdited = false;
       setMoment();
       clearPlayback();
+      spectrogram.reset();
       selection.replaceChildren();
       matches.replaceChildren();
       search.value = '';
@@ -975,6 +1002,7 @@ export function mountSoundSession(root, onSaved) {
     clearInterval(timer);
     stopTracks();
     clearPlayback();
+    spectrogram.reset();
   };
   dispose.requestExit = requestExit;
   return dispose;

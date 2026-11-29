@@ -87,10 +87,12 @@ def check(page, width):
     expect(sheet.locator('#soundElapsed')).to_have_text('00:01')
     expect(sheet.locator('#soundWaveform')).to_be_visible()
     expect(sheet.locator('#soundWaveform')).to_have_attribute('data-has-sound', 'true')
+    expect(sheet.locator('#soundSpectrogram')).to_have_attribute('data-source', 'live')
     expect(sheet.locator('#soundRecognitionState')).to_contain_text('niet beschikbaar')
     sheet.get_by_role('button', name='Stop opname').click()
     clip = sheet.locator('#soundPlayback')
     expect(clip).to_be_visible()
+    expect(sheet.locator('#soundSpectrogram')).to_have_attribute('data-source', 'review')
     clip.evaluate('audio => audio.play()')
     expect(clip).to_have_js_property('paused', False)
     page.wait_for_function("window.testStream.getAudioTracks().every(track => track.readyState === 'ended')")
@@ -114,6 +116,7 @@ def check(page, width):
     expect(sheet.locator('#soundDraftState')).to_have_text('Bewaarde sessie geopend.')
     expect(sheet.locator('#soundPlayback')).to_be_visible()
     expect(sheet.locator('#soundWaveform')).to_have_attribute('data-has-sound', 'true')
+    expect(sheet.locator('#soundSpectrogram')).to_have_attribute('data-source', 'review')
     for name in use:
         expect(sheet.get_by_role('checkbox', name=name, exact=True)).to_be_checked()
     for name in BIRDS[len(use):]:

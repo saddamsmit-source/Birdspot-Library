@@ -1,3 +1,5 @@
+import { SPECTRUM_SIZE } from './soundSpectrogram.js';
+
 export const LEVELS_PER_SECOND = 8;
 const QUIET_LEVEL = 0.005;
 const CHANNEL_RATE = 32000;
@@ -40,7 +42,7 @@ export function drawSoundTimeline(canvas, levels, seconds, hits = []) {
   canvas.dataset.seconds = String(seconds);
 }
 
-export function createSoundMonitor(stream, { onLevel, onFrame, onPcmReady }) {
+export function createSoundMonitor(stream, { onLevel, onFrame, onPcmReady, onSpectrum }) {
   const AudioEngine = window.AudioContext || window.webkitAudioContext;
   if (!AudioEngine) { onPcmReady(false); return () => {}; }
   let context;
@@ -48,6 +50,11 @@ export function createSoundMonitor(stream, { onLevel, onFrame, onPcmReady }) {
   catch (_) { context = new AudioEngine(); }
   const source = context.createMediaStreamSource(stream);
   const analyser = context.createAnalyser();
+  analyser.fftSize = SPECTRUM_SIZE;
+  analyser.smoothingTimeConstant = 0;
+  analyser.minDecibels = -96;
+  analyser.maxDecibels = -28;
+  const spectrum = new Uint8Array(analyser.frequencyBinCount);
   const frame = new Float32Array(analyser.fftSize);
   source.connect(analyser);
   let stopped = false;
@@ -57,6 +64,11 @@ export function createSoundMonitor(stream, { onLevel, onFrame, onPcmReady }) {
     analyser.getFloatTimeDomainData(frame);
     onLevel(frameLevel(frame));
   }, 1000 / LEVELS_PER_SECOND);
+  const graphics = setInterval(() => {
+    if (context.state !== 'running' || !onSpectrum) return;
+    analyser.getByteFrequencyData(spectrum);
+    onSpectrum(spectrum, context.sampleRate);
+  }, 40);
 
   context.resume().catch(() => {});
   if (context.audioWorklet && context.sampleRate === CHANNEL_RATE) {
@@ -81,6 +93,7 @@ export function createSoundMonitor(stream, { onLevel, onFrame, onPcmReady }) {
   return () => {
     stopped = true;
     clearInterval(meter);
+    clearInterval(graphics);
     processor?.port.close();
     context.close().catch(() => {});
   };

@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.73 · Geluid herkennen (29 november 2026)
+
+Het nieuwe opnamescherm toont een live spectrogram van 0–12 kHz. Na het stoppen volgt het beeld het afspelen in fragmenten van acht seconden. BirdNET blijft soortvoorstellen geven en bewaren vereist een expliciete keuze.
+
 ## Aviandra 1.27.72 · Compactere bovenrand op Home (29 november 2026)
 
 De kop op Home begint dichter onder de statusbalk op telefoons. De profielknop houdt zijn tikvlak van 44 × 44 px.

@@ -17,6 +17,7 @@ export function openQuickAdd({onChoose,onSoundSaved}={}) {
  let closed=false,disposeSound;
  const title=()=>overlay.querySelector('#quickAddTitle');
  const options=overlay.querySelector('#quickAddOptions');
+ const sheet=options.closest('.quick-add-sheet');
  const close=(restoreFocus=true,confirmed=false)=>{
   if(closed)return;
   if(!confirmed&&disposeSound?.requestExit?.(()=>close(restoreFocus,true)))return;
@@ -25,6 +26,7 @@ export function openQuickAdd({onChoose,onSoundSaved}={}) {
  };
  const go=initial=>{close(true);onChoose?.(initial);};
  const soundPage=()=>{
+  sheet.classList.add('sound-workspace');
   title().textContent='Geluid herkennen';
   disposeSound=mountSoundSession(options,sightings=>{close();onSoundSaved?.(sightings);});
   options.insertAdjacentHTML('beforeend','<button type="button" class="quick-add-back" data-quick-action="back">Terug naar keuzes</button>');
@@ -50,7 +52,7 @@ export function openQuickAdd({onChoose,onSoundSaved}={}) {
    case 'seen':go({observationMethod:'seen',identificationSource:'self'});break;
    case 'sound':soundPage();break;
    case 'back':{
-    const back=()=>{disposeSound?.();disposeSound=undefined;title().textContent='Wat wil je vastleggen?';options.innerHTML=start();title().focus({preventScroll:true});};
+    const back=()=>{disposeSound?.();disposeSound=undefined;sheet.classList.remove('sound-workspace');delete options.dataset.soundMode;title().textContent='Wat wil je vastleggen?';options.innerHTML=start();title().focus({preventScroll:true});};
     if(!disposeSound?.requestExit?.(back))back();
     break;
    }
