@@ -125,13 +125,17 @@ def main():
                 }, manifest_state
                 print("PILOT-01 PASS — an outdated cached manifest is refreshed online")
 
+                # The service worker bypasses /api/ so the probe verifies real connectivity.
+                network_reachable = """() => fetch('/api/pilot-network-check', {cache: 'no-store'})
+                    .then(() => true, () => false)"""
+                assert page.evaluate(network_reachable)
                 # PILOT-02: close app, reopen *offline*, then use actual add form.
                 page.close()
                 page = context.new_page()
                 context.set_offline(True)
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 boot(page, url)
-                page.wait_for_function("!navigator.onLine", timeout=5000)
+                assert not page.evaluate(network_reachable)
                 decoded_icons = page.evaluate("""async () => {
                     const manifestUrl = document.querySelector('link[rel="manifest"]').href;
                     const response = await fetch(manifestUrl);
