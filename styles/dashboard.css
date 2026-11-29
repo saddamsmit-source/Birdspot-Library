@@ -460,6 +460,7 @@
   overflow: visible;
 }
 
+.chart-viewport { overflow-x: auto; scrollbar-color: var(--line) transparent; }
 .chart-plot { position: relative; }
 .chart-month-actions {
   position: absolute;

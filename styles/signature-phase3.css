@@ -392,6 +392,17 @@
   .phase3-journal-filters {grid-template-columns:1fr 1fr;}
   .phase3-habitat-donut {width:142px;height:142px;flex-basis:142px;}
 }
+@media (max-width: 375px) and (max-height: 620px) {
+  .phase3-journal-screen:not(.phase3-journal-results-first) .phase3-journal-hero {
+    padding-block: 12px 10px;
+  }
+  .phase3-journal-screen:not(.phase3-journal-results-first) .phase3-journal-content {
+    padding-top: 8px;
+  }
+  .phase3-journal-intro {
+    display: none;
+  }
+}
 @media(prefers-reduced-motion: reduce) {
   .phase3-journal-feature-mark {animation:none!important;}
   .phase3-journal-entry,.phase3-hero-link,.phase3-segments button{transition:none!important;}

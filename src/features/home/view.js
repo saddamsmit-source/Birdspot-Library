@@ -41,9 +41,9 @@ let weatherCache = null;                   // { key, at, data } — alleen in ge
  *   1. Alle openstaande blob-URL's worden vrijgegeven.
  *   2. Async-callbacks die nog lopen een stale-flag checken en stil stoppen.
  */
-export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, monthsOpen, hotspotYear } = {}) {
+export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, monthsOpen, hotspotYear, chartScroll } = {}) {
   // Gedeelde destroyed-vlag: alle async functies checken deze vóór DOM-mutaties.
-  const ctx = { destroyed: false, monthsOpen, hotspotYear, rememberTarget };
+  const ctx = { destroyed: false, monthsOpen, hotspotYear, chartScroll, rememberTarget };
 
   el.innerHTML = buildSkeleton();
   const more = el.querySelector('#homeMoreFeatures');
@@ -65,6 +65,7 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
     }
     if (button.dataset.homeMonth) {
       const [year, month] = button.dataset.homeMonth.split('-').map(Number);
+      rememberTarget?.({ chartScroll: el.querySelector('.chart-viewport').scrollLeft });
       onSearchSelect?.({ route: 'journal', year, month, resultsFirst: true });
       return;
     }
@@ -761,7 +762,7 @@ async function loadMonthlyChart(el, ctx) {
     const methods = MONTHLY_METHODS.filter(([method]) => method !== 'unrecorded' || hasUnrecorded);
 
     // SVG-afmetingen — PAD_T = 14 geeft ruimte voor count-labels boven hoogste balk
-    const W = 320, H = 130, PAD_L = 26, PAD_B = 20, PAD_T = 14, PAD_R = 8;
+    const W = 584, H = 155, PAD_L = 26, PAD_B = 20, PAD_T = 14, PAD_R = 8;
     const chartW = W - PAD_L - PAD_R;
     const chartH = H - PAD_B - PAD_T;
     const barW   = Math.floor(chartW / months.length);
@@ -842,10 +843,12 @@ async function loadMonthlyChart(el, ctx) {
 
     if (ctx.destroyed) return;
     if (loader) loader.outerHTML = `<div class="chart-wrap">
-      <div class="chart-plot">${svg}${monthButtons}</div>${legend}
+      <div class="chart-viewport"><div class="chart-plot" style="min-width:${W}px">${svg}${monthButtons}</div></div>${legend}
       <p class="chart-month-hint">Tik op een balk om die maand in je Dagboek te openen.</p>
       ${counts}
     </div>`;
+    const viewport = section.querySelector('.chart-viewport');
+    if (viewport) viewport.scrollLeft = ctx.chartScroll ?? viewport.scrollWidth;
     const details = section.querySelector('.chart-counts');
     if (details) {
       details.open = Boolean(ctx.monthsOpen);

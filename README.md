@@ -5,6 +5,14 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.68 · favoriete plekken en mobiele vrijgavecontrole (29 november 2026)
+
+Home toont maximaal drie favoriete plekken per kalenderjaar. Markeer een pin met de ster op Kaart. Alle gemarkeerde plekken staan onder Favoriete plekken. Favorieten horen bij de lokale plekken en gaan mee met de ZIP-back-up. Het hotspotblok laat de achtergrond doorschijnen.
+
+De maandelijks aanklikbare grafiek is op smalle schermen horizontaal te vegen. Elke maandknop heeft minimaal 44 px breedte. Het Dagboek houdt de vier mijlpalen boven de navigatie op compacte schermen. De jaarcontrole in Profiel toetst elk gekozen jaar afzonderlijk.
+
+[Concept-PR #407](https://github.com/saddamsmit-source/Birdspot-Library/pull/407) bevat de actuele kandidaat-SHA, testuitslagen, het besloten installatieadres en terugvalpunt.
+
 ## Aviandra 1.27.60 · beter zichtbare introknop (29 november 2026)
 
 Open Aviandra heeft een goudkleurig vlak, een groter tikgebied en ruimte boven de onderste schermrand. Het Android-icoon zit rechtstreeks in het bestaande manifest, zodat de besloten preview geen afzonderlijk icoonverzoek van Chrome nodig heeft. Het bronbeeld blijft icons/aviandra-launcher-maskable.png. Android installeert wijzigingen aan het startschermicoon via Chrome. [Concept-PR #400](https://github.com/saddamsmit-source/Birdspot-Library/pull/400).
