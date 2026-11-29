@@ -131,6 +131,12 @@ def main():
         assert p.locator('#sightMethodGroup input[value="heard"]').count()==1
         assert p.locator('#addSheetSubmit').is_visible()
         capture(p,f'mobile_sighting_form_{width}.png')
+      expected_method_colors = ['rgb(47, 125, 225)', 'rgb(242, 194, 48)', 'rgb(240, 122, 38)']
+      for theme in ('light', 'dark'):
+        p.evaluate("(theme) => document.documentElement.dataset.theme = theme", theme)
+        icons = p.locator('#sightMethodGroup .sighting-method-choice__icon')
+        assert icons.evaluate_all('(icons) => icons.map(icon => getComputedStyle(icon).backgroundColor)') == expected_method_colors, theme
+      p.evaluate("() => delete document.documentElement.dataset.theme")
       p.locator('#addSheetCancel').click()
       p.locator('#addSightingSheet').wait_for(state='detached',timeout=5000)
 
@@ -168,7 +174,9 @@ def main():
       chart = p.locator('#monthlySection')
       chart.locator('.chart-wrap').wait_for()
       assert chart.locator('svg .chart-bar').count() == 1
-      assert chart.locator('svg .chart-bar.chart-method--heard').count() == 1
+      heard_bar = chart.locator('svg .chart-bar.chart-method--heard')
+      assert heard_bar.count() == 1
+      assert heard_bar.evaluate('(bar) => getComputedStyle(bar).fill') == expected_method_colors[1]
       assert chart.get_by_text('Niet vastgelegd').count() == 0
       check_home_spacing()
       recent.click()

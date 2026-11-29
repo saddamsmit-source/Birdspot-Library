@@ -27,6 +27,11 @@ import { holdTabPresence, withDataLock } from './data/dataLock.js';
 import { recoverOperations, hasPendingMarker } from './data/opJournal.js';
 import { initPlaces }        from './data/places.js';
 import { startLocation }     from './services/location.js';
+import { OBSERVATION_METHOD_COLORS } from './features/sightings/evidence.js';
+
+for (const [method, color] of Object.entries(OBSERVATION_METHOD_COLORS)) {
+  document.documentElement.style.setProperty('--method-' + method, color);
+}
 
 // Herstel 2B (import met oude tabbladstand): elk open Aviandra-tabblad meldt zich aan.
 holdTabPresence();

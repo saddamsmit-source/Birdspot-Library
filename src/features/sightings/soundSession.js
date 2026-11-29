@@ -45,7 +45,7 @@ export function mountSoundSession(root, onSaved) {
       </div>
       <p id="soundCaptureState" role="status">Richt je microfoon op de vogel. Je kiest zelf of je de opname bewaart.</p>
       <p id="soundRecognitionState" role="status"></p>
-      <p id="soundLatestMatch" role="status"></p>
+      <p id="soundLatestMatch" data-observation-method="heard" role="status"></p>
       <div id="soundSpectralNavigation" class="sound-spectral-nav" aria-label="Fragment kiezen" role="group" hidden>
         <button type="button" id="soundSpectralPrevious">Vorige 8 sec</button>
         <button type="button" id="soundSpectralNext">Volgende 8 sec</button>
@@ -230,7 +230,7 @@ export function mountSoundSession(root, onSaved) {
     selection.insertAdjacentHTML('beforeend', `<li><label class="sound-pick"><input type="checkbox" value="${id}" ${checked ? 'checked' : ''}>
       <span>${name}${suggestion}</span></label>
       <div class="sound-extra">
-        <label><input type="checkbox" data-sound-seen="${id}" aria-label="${name}: ook gezien" ${seen ? 'checked' : ''}> Ook gezien</label>
+        <label data-observation-method="both"><input type="checkbox" data-sound-seen="${id}" aria-label="${name}: ook gezien" ${seen ? 'checked' : ''}> Ook gezien</label>
         ${birdnetCheck}
       </div></li>`);
     selection.hidden = false;

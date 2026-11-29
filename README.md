@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.77 · Waarnemingskleuren en invoer (29 november 2026)
+
+Gezien is blauw, Gehoord geel en Gezien en gehoord oranje. De kaart gebruikt dezelfde kleuren als het formulier, de lijst, de soortkaart, het Dagboek en de grafieken. In het formulier krijgen datum, locatie en bijlagen een eigen groep op een warm, neutraal vlak. Opslaan blijft onderaan bereikbaar.
+
 ## Aviandra 1.27.76 · Gebieden combineren (29 november 2026)
 
 In Soorten kun je meerdere gebieden tegelijk aanvinken. Een vogel verschijnt als hij in minstens één gekozen gebied past en aan de andere filters voldoet. Wadden gebruikt de bestaande wadlabels. Kust & zee bevat die soorten ook, naast andere kust- en zeevogels.

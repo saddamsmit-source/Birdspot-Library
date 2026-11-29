@@ -110,7 +110,27 @@
   z-index:4;
 }
 
-/* Field observation sheet — full viewport, scrollable body, stable actions */
+/* Waarnemingsformulier: warm papier, rustige groepen en vaste acties. */
+#addSightingSheet {
+  --sighting-entry-paper: #f4eee3;
+  --sighting-entry-panel: #fffbf3;
+  --sighting-entry-line: #a0917d;
+  --sighting-entry-highlight: #e9d9bc;
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) #addSightingSheet {
+    --sighting-entry-paper: #24231f;
+    --sighting-entry-panel: #312c26;
+    --sighting-entry-line: #847561;
+    --sighting-entry-highlight: #463b2d;
+  }
+}
+:root[data-theme="dark"] #addSightingSheet {
+  --sighting-entry-paper: #24231f;
+  --sighting-entry-panel: #312c26;
+  --sighting-entry-line: #847561;
+  --sighting-entry-highlight: #463b2d;
+}
 #addSightingSheet.sheet-overlay {
   align-items:flex-end;
   overflow:hidden;
@@ -124,23 +144,23 @@
   max-height:96dvh;min-height:0;
   padding:0;overflow:hidden;margin:0 auto;
   border-radius:23px 23px 0 0;
-  background:var(--surface);
+  background:var(--sighting-entry-paper);
 }
 #addSightingSheet .sheet__handle {
   flex:0 0 4px;width:39px;height:4px;
   margin:10px auto 6px;border-radius:999px;
-  background:var(--line);
+  background:var(--gold-ink);
 }
 #addSightingSheet .sheet__header {
   display:flex;justify-content:space-between;align-items:center;
   flex:0 0 auto;min-height:46px;
   padding:9px max(15px,env(safe-area-inset-right)) 10px max(15px,env(safe-area-inset-left));
-  gap:10px;background:var(--surface);
-  border-bottom:1px solid var(--line);
+  gap:10px;background:var(--sighting-entry-paper);
+  border-bottom:1px solid var(--sighting-entry-line);
 }
 #addSightingSheet .sheet__title {
   flex:1;min-width:0;color:var(--ink);
-  font-family:var(--font-display,Georgia);font-size:20px;line-height:1.2;
+  font-family:var(--font-display,Georgia);font-size:clamp(1.2rem,5.6vw,1.65rem);line-height:1.13;
 }
 #addSightingSheet #addSheetCancel {
   flex:0 0 auto;min-height:38px;
@@ -167,16 +187,44 @@
   padding:11px max(15px,env(safe-area-inset-right))
     max(12px,env(safe-area-inset-bottom))
     max(15px,env(safe-area-inset-left));
-  background:var(--surface);border-top:1px solid var(--line);
-  box-shadow:0 -7px 22px rgba(10,35,27,.07);
+  background:var(--sighting-entry-paper);border-top:1px solid var(--sighting-entry-line);
+  box-shadow:0 -7px 22px rgba(34,24,10,.08);
 }
 #addSightingSheet #addSheetSubmit {
   display:block;box-sizing:border-box;width:100%;
   min-height:47px;border-radius:12px;
   font-weight:800;font-size:14px;
-  background:linear-gradient(115deg,#174838,#2d7054);color:#f6f0e1;
 }
-#addSightingSheet .form-field {min-width:0;margin-top:17px;}
+#addSightingSheet .form-field {min-width:0;margin-top:12px;}
+#addSightingSheet .sighting-form-section,
+#addSightingSheet .sighting-evidence-field,
+#addSightingSheet .sighting-more {
+  margin:12px 0 0;
+  padding:12px;
+  border:1px solid var(--sighting-entry-line);
+  border-radius:15px;
+  background:var(--sighting-entry-panel);
+}
+#addSightingSheet .sighting-form-section .form-label {
+  display:flex;align-items:center;gap:7px;
+  color:var(--ink);
+}
+#addSightingSheet .sighting-form-section .form-label .ui-icon {
+  width:18px;height:18px;color:var(--gold-ink);flex:none;
+}
+#addSightingSheet .sighting-time-row {margin-block-start:7px;align-items:center;}
+#addSightingSheet #sightTime {flex:0 1 9em;}
+#addSightingSheet .sighting-attachments {display:grid;gap:11px;}
+#addSightingSheet .sighting-attachments > div + div {
+  border-top:1px solid var(--sighting-entry-line);
+  padding-top:11px;
+}
+#addSightingSheet .sighting-attachments .form-hint:empty {display:none;}
+#addSightingSheet .sighting-more summary {min-height:44px;padding-block:9px;}
+#addSightingSheet .species-picker-btn__icon {
+  background:var(--sighting-entry-highlight);
+  color:var(--gold-ink);
+}
 #addSightingSheet .form-row {display:flex;flex-wrap:wrap;min-width:0;gap:8px;}
 #addSightingSheet .form-row .form-input,
 #addSightingSheet .form-input,
@@ -217,9 +265,16 @@
   font-size:clamp(10px,2.8vw,12px);
   overflow-wrap:anywhere;
 }
-#addSightingSheet #sightDate {flex:1 1 175px;}
+#addSightingSheet #sightDate {flex:1 1 9em;}
 #addSightingSheet .sighting-pin-actions {align-items:center;}
 #addSightingSheet .media-attach-row {max-width:100%;}
+#addSightingSheet .sighting-attachments .media-add-btn {
+  width:100%;
+  min-height:44px;
+  border:1px solid var(--sighting-entry-line);
+  background:var(--sighting-entry-paper);
+  color:var(--ink);
+}
 #addSightingSheet .chip-row {max-width:100%;overflow-x:auto;scrollbar-width:thin;}
 #addSightingSheet .chip {min-height:44px;}
 @media(max-width:360px){

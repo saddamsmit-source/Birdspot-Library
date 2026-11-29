@@ -59,9 +59,11 @@
   --ink:          #172820;
   --ink-2:        #425D4D;
   --muted:        #425D4D;
-  --method-seen: #246849;
-  --method-heard: #225A93;
-  --method-both: #895516;
+  /* De app vult de drie vaste markeerkleuren vanuit evidence.js in. */
+  --method-seen-ink: #184984;
+  --method-heard-ink: #635000;
+  --method-both-ink: #793606;
+  --on-method-color: #141B23;
   --method-unrecorded: #556760;
 
   /* ── Status ───────────────────────────────────────── */
@@ -143,9 +145,9 @@
     --ink:       #FAF4E7;
     --ink-2:     #D1E0D4;
     --muted:     #C4D6C8;
-    --method-seen: #65DCAF;
-    --method-heard: #9BCBFF;
-    --method-both: #F5CC80;
+    --method-seen-ink: #9CC9FF;
+    --method-heard-ink: var(--method-heard);
+    --method-both-ink: #FFB888;
     --method-unrecorded: #C5CDC5;
     --accent-soft: #1A3560;
     --info-soft: #263F31;
@@ -171,9 +173,9 @@
   --ink:       #FAF4E7;
   --ink-2:     #D1E0D4;
   --muted:     #C4D6C8;
-  --method-seen: #65DCAF;
-  --method-heard: #9BCBFF;
-  --method-both: #F5CC80;
+  --method-seen-ink: #9CC9FF;
+  --method-heard-ink: var(--method-heard);
+  --method-both-ink: #FFB888;
   --method-unrecorded: #C5CDC5;
   --accent-soft: #1A3560;
   --info-soft: #263F31;
@@ -188,4 +190,22 @@
   --field-cta: var(--field-selected);
   --field-cta-text: var(--brand);
   color-scheme: dark;
+}
+
+/* Exacte signaalkleur voor vlakken en diagrammen, leesbare tint voor tekst. */
+[data-observation-method="seen"], .chart-method--seen, .phase3-method--seen {
+  --observation-color: var(--method-seen);
+  --observation-ink: var(--method-seen-ink);
+}
+[data-observation-method="heard"], .chart-method--heard, .phase3-method--heard {
+  --observation-color: var(--method-heard);
+  --observation-ink: var(--method-heard-ink);
+}
+[data-observation-method="both"], .chart-method--both, .phase3-method--both {
+  --observation-color: var(--method-both);
+  --observation-ink: var(--method-both-ink);
+}
+[data-observation-method="unrecorded"], .phase3-method--unrecorded {
+  --observation-color: var(--method-unrecorded);
+  --observation-ink: var(--ink-2);
 }

@@ -712,13 +712,13 @@
   --sd-stat-surface: var(--warn-soft);
   --sd-stat-ink: var(--warn-ink);
 }
-.sd-tiles--observations .sd-tile:has(> :is([data-icon="pin"], [data-icon="heard"])) {
+.sd-tiles--observations .sd-tile:has(> [data-icon="pin"]) {
   --sd-stat-surface: var(--accent-soft);
-  --sd-stat-ink: var(--method-heard);
+  --sd-stat-ink: var(--ink);
 }
-.sd-tiles--observations .sd-tile:has(> [data-icon="eye"]) {
-  --sd-stat-surface: var(--info-soft);
-  --sd-stat-ink: var(--info-ink);
+.sd-tiles--observations .sd-tile[data-observation-method] {
+  --sd-stat-surface: color-mix(in srgb, var(--observation-color) 13%, var(--surface));
+  --sd-stat-ink: var(--on-method-color);
 }
 .sd-tiles--observations .sd-icon {
   box-sizing: content-box;
@@ -727,6 +727,7 @@
   background: var(--surface);
   color: var(--sd-stat-ink, var(--ink-2));
 }
+.sd-tiles--observations [data-observation-method] .sd-icon { background: var(--observation-color); }
 .sd-tiles--observations .sd-tile__label { color: var(--ink-2); }
 .sd-tiles--observations .sd-tile__value { line-height: 1.25; }
 .sd-tiles--observations .sd-tile:has(> :is([data-icon="count"], [data-icon="pin"], [data-icon="eye"], [data-icon="heard"])) .sd-tile__value {
@@ -933,13 +934,13 @@
   border-radius: var(--r-sm); background: var(--surface-2);
 }
 .sd-places span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.sd-places .sd-icon { color: var(--method-heard); }
+.sd-places .sd-icon { color: var(--icon-ink); }
 .sd-places b {
   flex: none;
   padding: 2px var(--space-8);
   border-radius: var(--r-pill);
   background: var(--accent-soft);
-  color: var(--method-heard);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 .sd-action {

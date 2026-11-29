@@ -491,9 +491,7 @@
   fill: currentColor;
 }
 
-.chart-method--seen { color: #51d7a2; }
-.chart-method--heard { color: #8cc6ff; }
-.chart-method--both { color: #f3c777; }
+.chart-method--seen, .chart-method--heard, .chart-method--both { color: var(--observation-color); }
 .chart-method--unrecorded { color: #b7bfb7; }
 
 .chart-bar--zero {
