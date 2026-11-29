@@ -7,7 +7,7 @@ N2  met 'Zelf gecontroleerd' → birdnet/checked, Zeker; detail 'Zelf gecontrole
     wetenschappelijke verificatie'; telt mee
 N3  meerdere kandidaten: per soort eigen status; zelf toegevoegde soort = eigen herkenning
 N4  geen suggestie (alleen zelf gekozen) → eigen herkenning, Zeker, geen soundSuggestion
-N5  Merlin: suggestie en zelfcontrole; Merlin heeft voorrang op BirdNET bij dezelfde soort; BirdNET-controle verborgen
+N5  Een ouder concept behoudt de eerder vastgelegde bron en eventuele eigen controle
 N6  opslaan/heropenen/bewerken: formulier toont bron en controle; controle aan → zeker; naar eigen herkenning →
     birdnetVerification weg, soundSuggestion blijft; suggestie + Zeker wordt geweigerd
 N7  oude records (bron self + soundSuggestion): niet omgezet, detail 'Controle onbekend' met uitleg; telt sinds UX-03B niet mee
@@ -28,7 +28,7 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import test_r3_audio as r3  # noqa: E402
 import test_r3_zip_herstel as rz  # noqa: E402
-from test_r4_merlin import (context, SEED_DRAFT, open_sound, open_merlin, tick, add_species, pin, rows,  # noqa: E402
+from test_r4_merlin import (context, SEED_DRAFT, open_sound, tick, add_species, pin, rows,  # noqa: E402
                             detail_text)
 
 RESULTS = []
@@ -132,22 +132,21 @@ def run(browser, url, tmp):
           f"{len(after)} records")
     ctx2.close()
 
-    # ── N5: Merlin, voorrang en verborgen BirdNET-controle ──
+    # ── N5: oudere concepten behouden hun eerdere bron ──
     ctx, p, errors = context(browser, url)
-    seed(p, [(MEREL, 0.81, 3)])
-    open_merlin(p)
-    pick(p, 'Merel', 3)
-    tick(p, 'Ik heb Merlin gebruikt voor deze vogels')
-    bn_visible_before = p.get_by_role('checkbox', name='Merel: BirdNET-suggestie zelf gecontroleerd', exact=True).is_visible()
-    tick(p, 'Merel: Merlin gaf deze soort')
-    bn_hidden = not p.get_by_role('checkbox', name='Merel: BirdNET-suggestie zelf gecontroleerd', exact=True).is_visible()
-    add_species(p, 'Roodborst')
-    tick(p, 'Roodborst: Merlin gaf deze soort')
-    tick(p, 'Roodborst: Merlin-suggestie zelf gecontroleerd')
+    p.evaluate(SEED_DRAFT, {
+        'wav': list(r3.make_wav(seconds=2, freq=2000)),
+        'candidates': [[MEREL, {'checked': True, 'merlin': True, 'verified': False,
+                                'match': {'score': 0.81, 'second': 3}}],
+                       [ROODBORST, {'checked': True, 'merlin': True, 'verified': True}]],
+        'merlin': {'used': True},
+    })
+    open_sound(p)
+    comparison_removed = p.locator('#soundMerlin, #soundMerlinShare').count() == 0
     pin(p)
     r = {x['speciesName']: x for x in rows(p)}
-    check('N5', 'Merlin-suggestie en -zelfcontrole; Merlin heeft voorrang op BirdNET; BirdNET-controle dan verborgen',
-          bn_visible_before and bn_hidden
+    check('N5', 'eerder vastgelegde Merlin-bron en directe BirdNET-gegevens blijven behouden',
+          comparison_removed
           and keyset(r['Merel']) == {'identificationSource': 'merlin', 'birdnetVerification': None, 'merlinVerification': 'suggested',
                                      'certainty': 'possible', 'observationMethod': 'heard'}
           and r['Merel'].get('soundSuggestion', {}).get('model') == 'BirdNET+ V3.0'

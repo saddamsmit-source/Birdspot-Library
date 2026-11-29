@@ -10,8 +10,8 @@ import { openPinPicker } from './pinPicker.js';
 import { loadSoundDraft, saveSoundDraft, deleteSoundDraft } from './soundDraft.js';
 import { createSoundMonitor, drawSoundTimeline, elapsedLabel } from './soundTimeline.js';
 import { createSpectrogram } from './soundSpectrogram.js';
-import { startSoundRecognition } from './soundRecognition.js';
-import { canShareFile, clipToWav, MERLIN_WAV_NAME } from './soundShare.js';
+import { createSoundResampler, startSoundRecognition } from './soundRecognition.js';
+import { clipToWav, SOUND_WAV_NAME, SOUND_WAV_RATE } from './soundShare.js';
 import { requestPosition } from '../../services/location.js';
 
 const speciesById = new Map(SPECIES.map(species => [species.id, species]));
@@ -52,44 +52,18 @@ export function mountSoundSession(root, onSaved) {
       </div>
       <audio id="soundPlayback" aria-label="Opname terugluisteren" controls hidden></audio>
       <div class="sound-clip-actions">
-        <button type="button" id="soundSaveDraft" hidden>Bewaar concept voor later of Merlin</button>
+        <button type="button" id="soundSaveDraft" hidden>Bewaar concept</button>
         <button type="button" id="soundDiscard" hidden>Verwijder sessie</button>
       </div>
       <p id="soundDraftState" role="status"></p>
     </div>
     <section class="sound-species" aria-labelledby="soundSpeciesTitle">
       <h3 id="soundSpeciesTitle">Welke vogels hoor je?</h3>
-      <p>Controleer de voorstellen of voeg zelf een soort toe.</p>
+      <p>Soortvoorstellen verschijnen tijdens de opname. Vink aan wat je wilt bewaren.</p>
       <label>Zoek een vogelsoort <input type="search" id="soundSpeciesSearch" autocomplete="off"></label>
       <ul id="soundMatches" aria-label="Gevonden soorten" hidden></ul>
       <ul id="soundSelection" aria-label="Soorten in de sessie" hidden></ul>
       <p id="soundSelectionCount" role="status">Geen soorten geselecteerd</p>
-    </section>
-    <section class="sound-merlin" aria-labelledby="soundMerlinTitle">
-      <details id="soundMerlin">
-        <summary><span id="soundMerlinTitle">Controleer met Merlin</span> <small>optioneel</small></summary>
-        <p>BirdNET hierboven doet alleen suggesties. Merlin Bird ID is een aparte, gratis app van Cornell Lab.
-          Aviandra krijgt geen uitslag van Merlin terug: jij kiest en bevestigt de soort zelf.</p>
-        <button type="button" id="soundMerlinShare" hidden>Deel met Merlin (bewaar tijdelijk concept)</button>
-        <p id="soundMerlinShareNote" role="status"></p>
-        <details class="sound-merlin__manual">
-          <summary>Merlin zelf openen</summary>
-          <ol>
-            <li>Kies eerst 'Bewaar concept voor later of Merlin' om je sessie op dit toestel te bewaren.</li>
-            <li>Open Merlin Bird ID → Sound ID. Neem daar op, of importeer de gedeelde opname.</li>
-            <li>Kom terug naar Aviandra. Is dit scherm dicht? Kies + → Geluid herkennen: de sessie opent weer.</li>
-            <li>Vink hieronder aan wat Merlin gaf en kies zelf de soort.</li>
-          </ol>
-          <p>Geen Merlin, geen netwerk of afgebroken? Ga gewoon verder in Aviandra. Merlin is gratis te installeren via de app-winkel.</p>
-        </details>
-        <label class="sound-merlin__used"><input type="checkbox" id="soundMerlinUsed"> Ik heb Merlin gebruikt voor deze vogels</label>
-        <div id="soundMerlinResult" hidden>
-          <p>Vink bij elke gekozen soort aan of Merlin die ook gaf. Een andere soort van Merlin? Zoek en voeg die hierboven toe.</p>
-          <p id="soundMerlinCompare" role="status"></p>
-          <p class="sound-merlin__hint">Vink ‘Zelf gecontroleerd’ alleen aan bij soorten waarvan je het geluid of voorbeelden hebt vergeleken. Andere Merlin-suggesties krijgen zekerheid Mogelijk.</p>
-        </div>
-        <p id="soundMerlinState" role="status"></p>
-      </details>
     </section>
     <form id="soundReview">
       <fieldset>
@@ -98,10 +72,10 @@ export function mountSoundSession(root, onSaved) {
         <p id="soundPosition" role="status" tabindex="-1">Plek bepalen…</p>
         <ul id="soundPlaceOptions" aria-label="Beschikbare kaartpinnen" hidden></ul>
         <button type="button" id="soundPlaceFix" class="sound-action-location" hidden>Kies een plek op de kaart</button>
-        <label id="soundAttachField" class="sound-merlin__used" hidden><input type="checkbox" id="soundAttach"> Bewaar de opname bij mijn waarneming</label>
-        <label id="soundAttachSpeciesField" class="sound-merlin__used" hidden><input type="checkbox" id="soundAttachSpecies"> Bewaar de opname bij mijn soortgeluiden</label>
-        <label id="soundVerifyField" class="sound-merlin__used" hidden><input type="checkbox" id="soundVerify"> Ik heb zelf gecontroleerd dat het geluid bij deze soort hoort</label>
-        <p id="soundAttachNote" class="sound-merlin__hint" hidden></p>
+        <label id="soundAttachField" class="sound-attachment" hidden><input type="checkbox" id="soundAttach"> Bewaar de opname bij mijn waarneming</label>
+        <label id="soundAttachSpeciesField" class="sound-attachment" hidden><input type="checkbox" id="soundAttachSpecies"> Bewaar de opname bij mijn soortgeluiden</label>
+        <label id="soundVerifyField" class="sound-attachment" hidden><input type="checkbox" id="soundVerify"> Ik heb zelf gecontroleerd dat het geluid bij deze soort hoort</label>
+        <p id="soundAttachNote" class="sound-attachment-hint" hidden></p>
         <details class="sound-details">
           <summary>Details aanpassen</summary>
           <div class="sound-date">
@@ -163,12 +137,9 @@ export function mountSoundSession(root, onSaved) {
   let persistWork = Promise.resolve();
   let draftRevision = 0;
   let dateEdited = false, timeEdited = false;
-  // Ronde 4: Merlin-dubbelcheck (alles lokaal; Aviandra ontvangt niets van Merlin).
-  const merlinShare = find('soundMerlinShare'), merlinNote = find('soundMerlinShareNote');
-  const merlinUsedBox = find('soundMerlinUsed');
-  const merlinStatus = find('soundMerlinState'), attachBox = find('soundAttach');
-  const speciesBox = find('soundAttachSpecies'), verifyBox = find('soundVerify'), saveDraftButton = find('soundSaveDraft');
-  let merlinUsed = false, merlinShared = false, attachClip = false, attachSpecies = false;
+  const attachBox = find('soundAttach'), speciesBox = find('soundAttachSpecies');
+  const verifyBox = find('soundVerify'), saveDraftButton = find('soundSaveDraft');
+  let legacyMerlinUsed = false, attachClip = false, attachSpecies = false;
   let wavFile = null, wavState = 'none', wavRequest = 0;
 
   function setMoment(now = new Date()) {
@@ -221,8 +192,6 @@ export function mountSoundSession(root, onSaved) {
   function stopMonitoring() {
     stopMonitor?.();
     stopMonitor = undefined;
-    recognition?.stop();
-    recognition = undefined;
     wakeLock?.release().catch(() => {});
     wakeLock = undefined;
   }
@@ -263,19 +232,33 @@ export function mountSoundSession(root, onSaved) {
       <div class="sound-extra">
         <label><input type="checkbox" data-sound-seen="${id}" aria-label="${name}: ook gezien" ${seen ? 'checked' : ''}> Ook gezien</label>
         ${birdnetCheck}
-        <label class="sound-extra__merlin"><input type="checkbox" data-sound-merlin="${id}" aria-label="${name}: Merlin gaf deze soort" ${merlin ? 'checked' : ''}> Merlin gaf deze soort</label>
-        <label class="sound-extra__merlin sound-extra__merlin-verified"><input type="checkbox" data-sound-merlin-verified="${id}" aria-label="${name}: Merlin-suggestie zelf gecontroleerd" ${entry.verified ? 'checked' : ''}> Zelf gecontroleerd</label>
       </div></li>`);
     selection.hidden = false;
     return true;
   }
 
   function receiveSuggestions(results, second) {
-    if (closed || finishing || recorder?.state !== 'recording') return;
+    if (closed || sessionCommitted || (!clip && recorder?.state !== 'recording')) return;
     const found = results.filter(({ id, score }) => addCandidate(id, { score, second }));
     if (!found.length) return;
     latestMatch.textContent = 'Mogelijk gehoord: ' + found.map(({ id }) => speciesById.get(id).nameNL).join(', ');
+    root.dataset.soundDetections = String([...candidates.values()].filter(entry => entry.match).length);
     updateSelection();
+    if (clip) persistDraft();
+  }
+
+  function prepareRecognition() {
+    if (recognition && !recognition.closed) return;
+    try {
+      recognition = startSoundRecognition(text => { recognitionStatus.textContent = text; }, receiveSuggestions);
+    } catch (_) {
+      recognitionStatus.textContent = 'Automatische herkenning is nu niet beschikbaar. De opname blijft mogelijk.';
+    }
+  }
+
+  function stopRecognition() {
+    recognition?.stop();
+    recognition = undefined;
   }
 
   function updateSelection() {
@@ -284,7 +267,7 @@ export function mountSoundSession(root, onSaved) {
     find('soundSelectionCount').textContent = selected
       ? `${selected} ${selected === 1 ? 'soort geselecteerd' : 'soorten geselecteerd'}`
       : 'Geen soorten geselecteerd';
-    updateMerlin();
+    updateAttachments();
     const speciesOnly = attachSpecies && !attachClip && selected === 1;
     const requiresPosition = !speciesOnly;
     const wantsAudio = attachClip || attachSpecies;
@@ -316,37 +299,8 @@ export function mountSoundSession(root, onSaved) {
       : selected > 1 ? `Pin ${selected} waarnemingen` : 'Pin je waarneming';
   }
 
-  const names = ids => ids.map(id => speciesById.get(id).nameNL).join(', ');
-  function updateMerlin() {
-    const shareable = Boolean(wavFile) && canShareFile(wavFile);
-    merlinShare.hidden = !shareable;
-    merlinNote.textContent = !clip ? 'Neem eerst op om de opname te kunnen delen, of open Merlin zelf.'
-      : wavState === 'pending' ? 'Opname wordt klaargezet voor delen…'
-      : wavState === 'failed' ? 'Deze opname kan niet als WAV worden klaargezet. Open Merlin zelf.'
-      : shareable ? 'Je deelt alleen het geluid (WAV), zonder plek of andere gegevens.'
-      : 'Delen vanuit deze browser is niet beschikbaar. Open Merlin zelf.';
-    find('soundMerlinResult').hidden = !merlinUsed;
-    selection.classList.toggle('sound-merlin-off', !merlinUsed);
-    const chosen = [...candidates].filter(([, entry]) => entry.checked).map(([id]) => id);
-    const fromMerlin = chosen.filter(id => candidates.get(id).merlin);
-    const fromBirdnet = [...candidates].filter(([, entry]) => entry.match).map(([id]) => id);
-    let compare = '';
-    if (merlinUsed && !fromMerlin.length) {
-      compare = 'Nog geen soort van Merlin aangevinkt. Gaf Merlin geen resultaat? Kies dan zelf: de soort wordt opgeslagen als eigen herkenning.';
-    } else if (merlinUsed) {
-      const same = fromMerlin.filter(id => candidates.get(id).match);
-      const onlyMerlin = fromMerlin.filter(id => !candidates.get(id).match);
-      const onlyBirdnet = fromBirdnet.filter(id => !fromMerlin.includes(id));
-      const parts = [];
-      if (same.length) parts.push(`Overeenstemming: BirdNET en Merlin noemen ${names(same)}.`);
-      if (!fromBirdnet.length) parts.push(`BirdNET had geen suggestie. Merlin: ${names(fromMerlin)}.`);
-      else if (onlyMerlin.length || onlyBirdnet.length) {
-        parts.push(`Verschil — ${[onlyMerlin.length && `alleen Merlin: ${names(onlyMerlin)}`,
-          onlyBirdnet.length && `alleen BirdNET: ${names(onlyBirdnet)}`].filter(Boolean).join('; ')}. Jij kiest welke soorten je pint.`);
-      }
-      compare = parts.join(' ');
-    }
-    find('soundMerlinCompare').textContent = compare;
+  function updateAttachments() {
+    const chosen = [...candidates.values()].filter(entry => entry.checked);
     const attachField = find('soundAttachField'), attachNote = find('soundAttachNote');
     const speciesField = find('soundAttachSpeciesField'), verifyField = find('soundVerifyField');
     attachField.hidden = speciesField.hidden = !clip;
@@ -361,18 +315,22 @@ export function mountSoundSession(root, onSaved) {
     attachNote.textContent = 'Selecteer één soort om deze opname gericht op te slaan. Meerdere waarnemingen zonder geluidsbijlage blijven mogelijk.';
   }
 
-  function prepareWav() {
+  function prepareWav(analyze = false) {
     const request = ++wavRequest, source = clip;
     wavFile = null;
     wavState = source ? 'pending' : 'none';
-    updateMerlin();
+    updateAttachments();
     if (!source) return;
     clipToWav(source).then(bytes => {
       if (closed || request !== wavRequest) return;
       if (audioBytesProblem(bytes, 'audio/wav', { totalLength: bytes.length })) throw new Error('ongeldige WAV');
-      wavFile = new File([bytes], MERLIN_WAV_NAME, { type: 'audio/wav' });
+      wavFile = new File([bytes], SOUND_WAV_NAME, { type: 'audio/wav' });
       wavState = 'ready';
       try { spectrogram.review(bytes); } catch (_) { /* Audio remains available when the chart cannot render. */ }
+      if (analyze) recognition?.finish(() => {
+        const pcm = new Int16Array(bytes.buffer, bytes.byteOffset + 44, (bytes.byteLength - 44) / 2);
+        return createSoundResampler(SOUND_WAV_RATE)(Float32Array.from(pcm, sample => sample / 32768));
+      });
     }).catch(() => {
       if (!closed && request === wavRequest) wavState = 'failed';
     }).finally(() => { if (!closed && request === wavRequest) updateSelection(); });
@@ -387,7 +345,8 @@ export function mountSoundSession(root, onSaved) {
       id: sessionId, clip, seconds, levels: [...levels], candidates: [...candidates].map(([id, entry]) => [id, { ...entry }]),
       coordinates, positionOrigin, placeChoice,
       date: date.value, time: time.value, name: locationName.value, notes: find('soundNotes').value,
-      merlin: { used: merlinUsed, shared: merlinShared, attach: attachClip, species: attachSpecies, confirmed: verifyBox.checked },
+      attachments: { attach: attachClip, species: attachSpecies, confirmed: verifyBox.checked },
+      ...(legacyMerlinUsed ? { merlin: { used: true } } : {}),
     }).then(() => {
       draftStored = true;
       if (revision === draftRevision) draftStatus.textContent = 'Concept bewust bewaard op dit toestel.';
@@ -508,9 +467,8 @@ export function mountSoundSession(root, onSaved) {
         record.disabled = Boolean(clip);
         record.textContent = clip ? 'Opname gestopt' : 'Start opname';
         discarder.hidden = !clip && !candidates.size;
-        recognitionStatus.textContent = '';
         updateSelection();
-        prepareWav();
+        prepareWav(true);
         saveDraftButton.hidden = false;
         // De uitgeschakelde opnameknop verliest focus; houd die in het menu zodat Escape/Terug blijven werken.
         if (!closed && [record, document.body].includes(document.activeElement)) focusAfterPrompt();
@@ -531,6 +489,8 @@ export function mountSoundSession(root, onSaved) {
         if (exitContinuation) awaitFinishForExit();
       });
       active.addEventListener('stop', () => finalize());
+      prepareRecognition();
+      recognition?.begin();
       active.start();
       clearPlayback();
       setMoment();
@@ -550,13 +510,11 @@ export function mountSoundSession(root, onSaved) {
           onSpectrum: (bins, rate) => spectrogram.live(bins, rate, (performance.now() - started) / 1000),
           onFrame: frame => recognition?.push(frame),
           onPcmReady: available => {
-            if (available) recognition = startSoundRecognition(text => { recognitionStatus.textContent = text; }, receiveSuggestions);
-            else recognitionStatus.textContent = 'Automatische herkenning is nu niet beschikbaar. De opname loopt door.';
+            if (!available) recognitionStatus.textContent = 'Live-analyse is niet beschikbaar. De opname wordt na stoppen geanalyseerd als het model geladen is.';
           },
         });
       } catch (_) {
-        recognition?.stop();
-        recognitionStatus.textContent = 'De geluidsmeter of live herkenning is niet beschikbaar.';
+        recognitionStatus.textContent = 'Live-analyse is niet beschikbaar. De opname kan daarna worden geanalyseerd.';
       }
       navigator.wakeLock?.request('screen').then(lock => {
         if (closed || active.state !== 'recording') lock.release().catch(() => {});
@@ -576,9 +534,6 @@ export function mountSoundSession(root, onSaved) {
 
   function handleVisibility() {
     if (document.hidden) { stopRecording(); return; }
-    if (merlinShared && !merlinUsed) {
-      merlinStatus.textContent = 'Terug uit Merlin? Vink aan dat je Merlin hebt gebruikt en markeer de soort(en) die Merlin gaf.';
-    }
   }
   document.addEventListener('visibilitychange', handleVisibility);
   window.addEventListener('pagehide', stopRecording);
@@ -609,23 +564,8 @@ export function mountSoundSession(root, onSaved) {
   selection.addEventListener('change', event => {
     const target = event.target;
     if (target.dataset.soundSeen) candidates.get(target.dataset.soundSeen).seen = target.checked;
-    else if (target.dataset.soundMerlinVerified) candidates.get(target.dataset.soundMerlinVerified).verified = target.checked;
     else if (target.dataset.soundBirdnetVerified) candidates.get(target.dataset.soundBirdnetVerified).birdnetChecked = target.checked;
-    else if (target.dataset.soundMerlin) {
-      const entry = candidates.get(target.dataset.soundMerlin);
-      entry.merlin = target.checked;
-      if (!entry.merlin) {
-        entry.verified = false;
-        target.closest('li').querySelector('[data-sound-merlin-verified]').checked = false;
-      }
-    }
     else candidates.get(target.value).checked = target.checked;
-    updateSelection();
-    persistDraft();
-  });
-  merlinUsedBox.addEventListener('change', () => {
-    merlinUsed = merlinUsedBox.checked;
-    if (merlinUsed) merlinStatus.textContent = '';
     updateSelection();
     persistDraft();
   });
@@ -645,35 +585,6 @@ export function mountSoundSession(root, onSaved) {
     const ok = await persistDraft();
     saveDraftButton.disabled = false;
     if (ok) saveDraftButton.hidden = true;
-  });
-  merlinShare.addEventListener('click', async () => {
-    if (!wavFile || merlinShare.disabled) return;
-    const file = wavFile;
-    merlinShare.disabled = true;
-    try {
-      // Eerst het concept (opname, datum, tijd, plek) lokaal vastleggen; pas daarna de appwisseling.
-      merlinStatus.textContent = 'Sessie wordt bewaard…';
-      draftConsent = true; // expliciete actie: delen via Merlin vereist terugvindbaar concept
-      const saving = persistDraft(), revision = draftRevision;
-      const saved = await saving;
-      if (closed || root.inert || wavFile !== file) return;
-      if (!saved || revision !== draftRevision) {
-        merlinStatus.textContent = 'De sessie kon niet worden bewaard. Delen is gestopt; houd dit scherm open of open Merlin zelf.';
-        return;
-      }
-      merlinStatus.textContent = 'Kies Merlin in het deelmenu.';
-      await navigator.share({ files: [file] });
-      if (closed || root.inert || wavFile !== file) return;
-      merlinShared = true;
-      merlinStatus.textContent = 'Opname gedeeld. Kom na Merlin terug naar Aviandra en vink hieronder aan wat Merlin gaf.';
-      persistDraft();
-    } catch (error) {
-      merlinStatus.textContent = error?.name === 'AbortError'
-        ? 'Delen geannuleerd. Je sessie staat nog klaar.'
-        : 'Delen lukte niet. Open Merlin zelf of ga verder in Aviandra; je sessie staat nog klaar.';
-    } finally {
-      merlinShare.disabled = false;
-    }
   });
   search.addEventListener('keydown', event => {
     const first = matches.querySelector('button');
@@ -740,8 +651,8 @@ export function mountSoundSession(root, onSaved) {
       }
       sightings = ids.map(id => {
         const entry = candidates.get(id);
-        // Ronde 4: Merlin alleen als bron wanneer de gebruiker Merlin gebruikte én deze soort aanvinkte.
-        const viaMerlin = merlinUsed && entry.merlin;
+        // Bron van eerder bewaarde concepten blijft behouden.
+        const viaMerlin = legacyMerlinUsed && entry.merlin;
         // UX-01B: een gekozen BirdNET-suggestie (zonder Merlin) is bron 'birdnet', standaard 'mogelijk';
         // alleen een expliciete eigen controle maakt haar 'zeker'. Zelf toegevoegde soorten blijven eigen herkenning.
         const viaBirdnet = !viaMerlin && Boolean(entry.match);
@@ -761,7 +672,7 @@ export function mountSoundSession(root, onSaved) {
       const attachment = (attachClip || personalSpecies) && sightings.length === 1 ? wavFile : null;
       const mediaRecord = attachment && {
         id: `au_${crypto.randomUUID()}`, kind: SIGHTING_AUDIO_KIND, blob: attachment, type: 'audio/wav',
-        filename: MERLIN_WAV_NAME, size: attachment.size,
+        filename: SOUND_WAV_NAME, size: attachment.size,
         sightingId: speciesOnly ? null : sightings[0].id,
         speciesId: personalSpecies ? ids[0] : null,
         personalSpecies, addedAt: now,
@@ -824,10 +735,12 @@ export function mountSoundSession(root, onSaved) {
       clip = coordinates = null;
       seconds = levels.length = 0;
       candidates.clear();
-      merlinUsed = merlinShared = attachClip = attachSpecies = false;
-      merlinUsedBox.checked = attachBox.checked = speciesBox.checked = verifyBox.checked = false;
+      legacyMerlinUsed = attachClip = attachSpecies = false;
+      attachBox.checked = speciesBox.checked = verifyBox.checked = false;
       saveDraftButton.hidden = true;
-      merlinStatus.textContent = '';
+      delete root.dataset.soundDetections;
+      stopRecognition();
+      prepareRecognition();
       prepareWav();
       dateEdited = timeEdited = false;
       setMoment();
@@ -860,7 +773,7 @@ export function mountSoundSession(root, onSaved) {
     return loadSoundDraft();
   }).then(draft => {
     if (closed) return;
-    if (!draft) { locate(); return; }
+    if (!draft) { prepareRecognition(); locate(); return; }
     sessionId = draft.id;
     draftStored = draftConsent = true; // oude automatisch bewaarde concepten blijven veilig terugvindbaar
     saveDraftButton.hidden = true;
@@ -871,13 +784,11 @@ export function mountSoundSession(root, onSaved) {
     seconds = draft.seconds;
     levels.push(...draft.levels);
     for (const [id, entry] of draft.candidates) addCandidate(id, entry.match, entry.checked, entry);
-    ({ used: merlinUsed = false, shared: merlinShared = false, attach: attachClip = false,
-      species: attachSpecies = false } = draft.merlin || {});
-    merlinUsedBox.checked = merlinUsed;
-    attachBox.checked = attachClip;
-    speciesBox.checked = attachSpecies;
-    verifyBox.checked = Boolean(draft.merlin?.confirmed);
-    if (merlinUsed || merlinShared) find('soundMerlin').open = true;
+    legacyMerlinUsed = Boolean(draft.merlin?.used);
+    const attachments = draft.attachments ?? draft.merlin ?? {};
+    attachBox.checked = attachClip = Boolean(attachments.attach);
+    speciesBox.checked = attachSpecies = Boolean(attachments.species);
+    verifyBox.checked = Boolean(attachments.confirmed);
     placeChoice = draft.placeChoice;
     if (draft.coordinates) setPosition(draft.coordinates.lat, draft.coordinates.lon, draft.coordinates.accuracyExactM ?? draft.coordinates.pinAccuracyM, draft.positionOrigin ?? 'Bewaarde plek', false);
     else pinStatus.textContent = 'Deze sessie heeft nog geen plek. Kies er een via Details aanpassen.';
@@ -999,6 +910,7 @@ export function mountSoundSession(root, onSaved) {
     closePicker?.();
     stopRecording();
     stopMonitoring();
+    stopRecognition();
     clearInterval(timer);
     stopTracks();
     clearPlayback();

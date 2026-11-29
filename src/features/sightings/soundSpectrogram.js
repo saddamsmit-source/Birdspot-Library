@@ -1,4 +1,4 @@
-import { MERLIN_WAV_RATE } from './soundShare.js';
+import { SOUND_WAV_RATE } from './soundShare.js';
 
 export const SPECTRUM_SIZE = 2048;
 const FREQUENCY_LIMIT = 12000;
@@ -24,7 +24,7 @@ export function spectrumReader() {
   for (let i = 1; i < reversed.length; i++) {
     reversed[i] = (reversed[i >> 1] >> 1) | ((i & 1) * SPECTRUM_SIZE / 2);
   }
-  return (pcm, seconds, rate = MERLIN_WAV_RATE) => {
+  return (pcm, seconds, rate = SOUND_WAV_RATE) => {
     const start = Math.round(seconds * rate) - SPECTRUM_SIZE / 2;
     const samples = pcm.byteLength / 2;
     imaginary.fill(0);
@@ -110,7 +110,7 @@ export function createSpectrogram(canvas, player, controls) {
     const end = Math.min(start + TIME_WINDOW, duration);
     for (let x = 0; x < COLUMNS; x++) {
       const second = start + x * (end - start) / COLUMNS;
-      drawColumn(x, read(pcm, second), MERLIN_WAV_RATE);
+      drawColumn(x, read(pcm, second), SOUND_WAV_RATE);
     }
     updateControls(start, end);
     controls.cursor.style.setProperty('--sound-cursor', `${100 * Math.max(0, Math.min(1, (player.currentTime - start) / (end - start)))}%`);
@@ -170,7 +170,7 @@ export function createSpectrogram(canvas, player, controls) {
     },
     review(bytes) {
       pcm = new DataView(bytes.buffer, bytes.byteOffset + 44, bytes.byteLength - 44);
-      duration = pcm.byteLength / 2 / MERLIN_WAV_RATE;
+      duration = pcm.byteLength / 2 / SOUND_WAV_RATE;
       start = 0;
       canvas.dataset.source = 'review';
       controls.navigation.hidden = duration <= TIME_WINDOW;

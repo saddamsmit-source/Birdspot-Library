@@ -126,7 +126,7 @@
 }
 
 .sound-spectral-nav button { flex: 1; }
-.sound-workspace :is(.sound-species, .sound-merlin, #soundReview fieldset) {
+.sound-workspace :is(.sound-species, #soundReview fieldset) {
   border: 0;
   border-block-start: 1px solid var(--sound-line);
   border-radius: 0;

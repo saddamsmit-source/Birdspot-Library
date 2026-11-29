@@ -15,8 +15,7 @@ def open_sound(page):
     page.locator('[data-quick-action="sound"]').click()
     sheet = page.get_by_role('dialog', name='Geluid herkennen')
     expect(sheet).to_be_visible()
-    # Ronde 4: de optionele Merlin-dubbelcheck staat ingeklapt in het geluidsblad (R07); geen links naar buiten.
-    assert not sheet.locator('#soundMerlin').evaluate('details => details.open')
+    expect(sheet.locator('#soundMerlin, #soundMerlinShare')).to_have_count(0)
     assert sheet.locator('a[href]').count() == 0
     return sheet
 

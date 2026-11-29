@@ -1,7 +1,7 @@
 /** Birdspot 1.27.21: exact place identity and live-audio window progression. */
 import assert from 'node:assert/strict';
 import { groupHotspots } from '../src/features/home/hotspots.js';
-import { startSoundRecognition } from '../src/features/sightings/soundRecognition.js';
+import { createSoundResampler, startSoundRecognition } from '../src/features/sightings/soundRecognition.js';
 
 // Nearby observations from distinct pins MUST NOT be rounded into the same hotspot.
 const data = [
@@ -61,3 +61,23 @@ assert.ok(messages.some(msg=>msg.includes('Live herkenning actief')));
 scanner.stop();assert.equal(worker.stopped,true);
 scanner.push(frame(5));assert.equal(worker.posts.length,2);
 console.log('SOUND-01..06 PASS: start/loading, automatic proposals, fresh 3-s windows, busy drop, stop; no automatic pin');
+
+const lateHits = [];
+const late = startSoundRecognition(() => {}, (results, second) => lateHits.push({ results, second }));
+const loadingWorker = FakeWorker.current;
+late.begin();
+late.finish(() => new Float32Array(48000).fill(0.4));
+assert.equal(loadingWorker.posts.length, 0);
+loadingWorker.emit('message', { type: 'ready' });
+assert.equal(loadingWorker.posts.length, 1);
+assert.equal(loadingWorker.posts[0].second, 0);
+loadingWorker.emit('message', { type: 'results', results: [{ id: 'sp045', score: 0.83 }], second: 0 });
+assert.equal(lateHits.length, 1);
+late.stop();
+
+const resample = createSoundResampler(48000);
+const first = resample(new Float32Array(4801).fill(0.5));
+const rest = resample(new Float32Array(43199).fill(0.5));
+assert.equal(first.length + rest.length, 32000);
+assert.ok(first.every(value => value === 0.5) && rest.every(value => value === 0.5));
+console.log('SOUND-07..08 PASS: stops before model is ready, continuous 48 → 32 kHz conversion');
