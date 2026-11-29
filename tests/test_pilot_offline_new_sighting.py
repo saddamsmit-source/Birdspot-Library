@@ -35,9 +35,6 @@ class Server(http.server.ThreadingHTTPServer):
 
 def boot(page, url):
     page.goto(url, wait_until="domcontentloaded", timeout=30000)
-    skip = page.locator("#birdspotSplashSkip")
-    if skip.count() and skip.is_visible():
-        skip.click()
     page.locator("#birdspotSplash").wait_for(state="detached", timeout=30000)
     page.locator("#fab").wait_for(state="visible", timeout=15000)
 
@@ -97,9 +94,6 @@ def main():
                 }""")
                 if not page.evaluate("!!navigator.serviceWorker.controller"):
                     page.reload(wait_until="domcontentloaded")
-                    skip = page.locator("#birdspotSplashSkip")
-                    if skip.count() and skip.is_visible():
-                        skip.click()
                     page.locator("#birdspotSplash").wait_for(state="detached", timeout=30000)
                 page.wait_for_function(
                     "() => !!navigator.serviceWorker.controller", timeout=90000
@@ -121,21 +115,27 @@ def main():
                     }));
                     const live = await (await fetch(url)).json();
                     const saved = await (await cache.match(url)).json();
+                    const icon = live.icons.find(entry => entry.sizes === '192x192');
+                    const bitmap = await createImageBitmap(await (await fetch(new URL(icon.src, url))).blob());
                     return {name: live.name, url: live.start_url,
-                        icon: live.icons[0].src, cached: live.icons[0].src === saved.icons[0].src};
+                        icon: [bitmap.width, bitmap.height], cached: JSON.stringify(live) === JSON.stringify(saved)};
                 }""", cache_state["active"])
                 assert manifest_state == {
-                    "name": "Aviandra", "url": "./", "icon": "./icons/aviandra-launcher-192.png", "cached": True,
+                    "name": "Aviandra", "url": "./", "icon": [192, 192], "cached": True,
                 }, manifest_state
                 print("PILOT-01 PASS — an outdated cached manifest is refreshed online")
 
+                # The service worker bypasses /api/ so the probe verifies real connectivity.
+                network_reachable = """() => fetch('/api/pilot-network-check', {cache: 'no-store'})
+                    .then(() => true, () => false)"""
+                assert page.evaluate(network_reachable)
                 # PILOT-02: close app, reopen *offline*, then use actual add form.
                 page.close()
-                context.set_offline(True)
                 page = context.new_page()
+                context.set_offline(True)
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 boot(page, url)
-                assert page.evaluate("!navigator.onLine")
+                assert not page.evaluate(network_reachable)
                 decoded_icons = page.evaluate("""async () => {
                     const manifestUrl = document.querySelector('link[rel="manifest"]').href;
                     const response = await fetch(manifestUrl);

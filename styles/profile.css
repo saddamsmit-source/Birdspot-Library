@@ -363,6 +363,15 @@
 
 /* ── K7: lijsten, export en instellingen ─────────────────── */
 .profile-stats--lists { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+.profile-lists-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-8); }
+.profile-lists-head .profile-section__title { margin:0; }
+.profile-lists-head label { display:flex; align-items:center; gap:var(--space-8); color:var(--ink-2); font-size:var(--fs-meta); }
+.profile-lists-head select {
+  min-height:44px; padding:0 var(--space-8); border:1px solid var(--field-border);
+  border-radius:var(--r-sm); color:var(--ink); background:var(--surface); font:inherit; font-weight:700;
+}
+.profile-year-stats { grid-template-columns:repeat(auto-fit,minmax(84px,1fr)); }
+.profile-year-stats .profile-stat { padding:var(--space-10); text-align:start; }
 .profile-subtitle { margin: var(--space-16) 0 var(--space-8); font-size: var(--fs-label); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .profile-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; border-radius: var(--r-card); overflow: hidden; background: var(--line); }
 .profile-group-label {

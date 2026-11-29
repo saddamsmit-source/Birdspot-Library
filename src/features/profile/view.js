@@ -23,7 +23,8 @@ import { SPECIES } from '../../data/species.js';
 import { loadPlaces } from '../../data/places.js';
 import { loadSettings, saveSetting, BACKUP_REMINDER_OPTIONS, PLACE_RADIUS_OPTIONS } from '../../data/settings.js';
 import { LAYERS, savedLayer, saveLayer } from '../map/centerPin.js';
-import { profileLists, groupSpeciesByFamily } from './stats.js';
+import { profileLists, groupSpeciesByFamily, newSpeciesInYear, topPlaces } from './stats.js';
+import { availableYears, calculateInsights, validDay } from '../insights/analytics.js';
 import { downloadCsv } from './exportCsv.js';
 import { hasWebLocks } from '../../data/dataLock.js';
 
@@ -34,13 +35,16 @@ const dayLabel = d => {
   return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
 };
 
-export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpeciesOpen } = {}) {
+export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpeciesOpen, profileYear } = {}) {
   const sightings   = (await getSightings()).filter(Boolean);
   const backupStatus = getBackupStatus();
   const safetyCopy  = hasSafetyCopy();
   const places      = loadPlaces();
   const settings    = loadSettings();
   const lists       = profileLists(sightings, { places, speciesById: SPECIES_BY_ID });
+  const years       = availableYears(sightings).map(String);
+  const year        = years.includes(profileYear) ? profileYear
+    : years.includes(lists.year) ? lists.year : (years[0] ?? lists.year);
 
   el.innerHTML = `
     <div class="profile-screen">
@@ -65,7 +69,7 @@ export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpe
 
       ${renderOverview(sightings)}
 
-      ${renderLists(lists)}
+      ${renderLists(lists, years, year, renderListYear(lists, sightings, places, year))}
 
       <!-- Back-up sectie -->
       <section class="profile-section" aria-labelledby="backupHeading">
@@ -256,8 +260,11 @@ function attachEvents(el, sightings, places, lists, { onSearchSelect, rememberTa
     showToast(`Bekende vogelspot: binnen ${btn.dataset.placeRadius} m`, 'success');
   }));
 
-  el.querySelector('[data-insights]')?.addEventListener('click', () =>
-    onSearchSelect?.({ route: 'insights' }));
+  el.querySelector('#profileYear')?.addEventListener('change', ({ currentTarget }) => {
+    const profileYear = currentTarget.value;
+    rememberTarget?.({ profileYear });
+    el.querySelector('#profileYearDetails').innerHTML = renderListYear(lists, sightings, places, profileYear);
+  });
 
   el.querySelectorAll('[data-profile-jump]').forEach(btn => btn.addEventListener('click', () => {
     const target = el.querySelector('#' + btn.dataset.profileJump);
@@ -277,10 +284,17 @@ function attachEvents(el, sightings, places, lists, { onSearchSelect, rememberTa
     const pl = e.target.closest('[data-open-place]');
     const year = e.target.closest('[data-open-year]');
     const allSpecies = e.target.closest('[data-profile-all-species]');
+    const yearStat = e.target.closest('[data-profile-stat]');
+    const insights = e.target.closest('[data-insights]');
     if (sp) onSearchSelect?.({ route: 'species', speciesId: sp.dataset.openSpecies });
     else if (pl) onSearchSelect?.({ route: 'map', placeId: pl.dataset.openPlace });
     else if (year) onSearchSelect?.({ route: 'species', listYear: Number(year.dataset.openYear) });
     else if (allSpecies) onSearchSelect?.({ route: 'species', listAll: true });
+    else if (yearStat) onSearchSelect?.({
+      route: 'journal', year: Number(yearStat.dataset.year),
+      filter: yearStat.dataset.profileStat || undefined, resultsFirst: true,
+    });
+    else if (insights) onSearchSelect?.({ route: 'insights', year: Number(insights.dataset.insights) });
   });
 
   // K7: volledige soortenlijst pas opbouwen bij openen (L-053)
@@ -500,32 +514,49 @@ function speciesRowsGrouped(list, speciesById) {
   ).join('');
 }
 
-function renderLists(l) {
-  if (!l.list.length) {
-    return l.skipped
-      ? `<section class="profile-section" aria-labelledby="listsHeading">
-          <h2 class="profile-section__title" id="listsHeading">Mijn lijsten</h2>
-          <p class="profile-empty">${l.skipped} onzekere ${l.skipped === 1 ? 'waarneming telt' : 'waarnemingen tellen'} nog niet mee: ${SKIP_REASON}.</p>
-        </section>` : '';
-  }
-  const tile = (n, label) => `<div class="profile-stat"><strong>${n}</strong><span>${label}</span></div>`;
-  const newRows = l.newThisYear.slice(0, 5);
-  return `<section class="profile-section" aria-labelledby="listsHeading">
-    <h2 class="profile-section__title" id="listsHeading">Mijn lijsten</h2>
+function renderListYear(l, sightings, places, year) {
+  const { speciesCount, total, locationsCount, fieldwork } = calculateInsights(sightings, Number(year));
+  const newSpecies = newSpeciesInYear(l.list, year);
+  const newRows = newSpecies.slice(0, 5);
+  const top = topPlaces(sightings.filter(s => validDay(s.date)?.slice(0, 4) === year), places);
+  const tile = (n, label) => `<strong>${n}</strong><span>${label}</span>`;
+  return `
     <div class="profile-stats profile-stats--lists">
-      <button type="button" class="profile-stat profile-stat--link" data-profile-all-species><strong>${l.list.length}</strong><span>${l.list.length === 1 ? 'soort op je lijst' : 'soorten op je lijst'}</span></button>
-      ${l.yearSpecies ? `<button type="button" class="profile-stat profile-stat--link" data-open-year="${l.year}"><strong>${l.yearSpecies}</strong><span>jaarlijst ${l.year}</span></button>` : ''}
-      ${l.newThisYear.length ? tile(l.newThisYear.length, `nieuw in ${l.year}`) : ''}
+      <button type="button" class="profile-stat profile-stat--link" data-profile-all-species>${tile(l.list.length, l.list.length === 1 ? 'soort op je lijst' : 'soorten op je lijst')}</button>
+      <button type="button" class="profile-stat profile-stat--link" data-open-year="${year}">${tile(speciesCount, `jaarlijst ${year}`)}</button>
+      <div class="profile-stat">${tile(newSpecies.length, `nieuw in ${year}`)}</div>
     </div>
-    ${newRows.length ? `<h3 class="profile-subtitle">Nieuwe soorten in ${l.year}</h3>
+    <h3 class="profile-subtitle" id="profileYearStatsHeading">Statistieken ${year}</h3>
+    <div class="profile-stats profile-year-stats" role="group" aria-labelledby="profileYearStatsHeading">
+      ${[
+        ['', total, 'Waarnemingen'],
+        ['location', locationsCount, 'Locaties'],
+        ['media', fieldwork.mediaCount, 'Met beeld of geluid'],
+      ].map(([filter, count, label]) => `<button type="button" class="profile-stat profile-stat--link"
+        data-profile-stat="${filter}" data-year="${year}">${tile(count, label)}</button>`).join('')}
+    </div>
+    ${newRows.length ? `<h3 class="profile-subtitle">Nieuwe soorten in ${year}</h3>
       <ul class="profile-list">${speciesRows(newRows)}</ul>` : ''}
-    ${l.top.length ? `<h3 class="profile-subtitle">Topplekken</h3>
-      <ol class="profile-list profile-list--places">${l.top.map(t => {
+    ${top.length ? `<h3 class="profile-subtitle">Topplekken in ${year}</h3>
+      <ol class="profile-list profile-list--places">${top.map(t => {
         const meta = `${t.sightings} ${t.sightings === 1 ? 'waarneming' : 'waarnemingen'} · ${t.species} ${t.species === 1 ? 'soort' : 'soorten'} geregistreerd`;
         return t.placeId
           ? `<li><button type="button" class="profile-row" data-open-place="${esc(t.placeId)}"><span class="profile-row__name">${esc(t.name)}</span><span class="profile-row__meta">${meta}</span></button></li>`
           : `<li><div class="profile-row"><span class="profile-row__name">${esc(t.name)}</span><span class="profile-row__meta">${meta}</span></div></li>`;
       }).join('')}</ol>` : ''}
+    <button type="button" class="profile-link" data-insights="${year}">Meer per jaar in Mijn Inzichten ↗</button>`;
+}
+
+function renderLists(l, years, year, yearDetails) {
+  if (!l.list.length && !years.length && !l.skipped) return '';
+  return `<section class="profile-section" aria-labelledby="listsHeading">
+    <div class="profile-lists-head">
+      <h2 class="profile-section__title" id="listsHeading">Mijn lijsten</h2>
+      ${years.length > 1 ? `<label>Jaar<select id="profileYear" aria-label="Jaar voor Mijn lijsten" aria-controls="profileYearDetails">
+        ${years.map(value => `<option value="${value}"${value === year ? ' selected' : ''}>${value}</option>`).join('')}
+      </select></label>` : ''}
+    </div>
+    <div id="profileYearDetails" aria-live="polite">${yearDetails}</div>
     ${l.years.length > 1 ? `<h3 class="profile-subtitle">Jaarlijsten</h3>
       <table class="profile-years"><thead><tr><th scope="col">Jaar</th><th scope="col">Soorten</th></tr></thead>
         <tbody>${l.years.map(y => `<tr><td><button class="profile-year-link" type="button" data-open-year="${y.year}" aria-label="Open jaarlijst ${y.year}">${y.year} <span aria-hidden="true">›</span></button></td><td>${y.species}</td></tr>`).join('')}</tbody></table>` : ''}
@@ -534,7 +565,6 @@ function renderLists(l) {
       <ul class="profile-list"></ul>
     </details>
     ${l.skipped ? `<p class="profile-note" id="profileSkippedNote">${l.skipped} onzekere ${l.skipped === 1 ? 'waarneming telt' : 'waarnemingen tellen'} niet mee: ${SKIP_REASON}. De waarnemingen zelf blijven bewaard.</p>` : ''}
-    <button type="button" class="profile-link" data-insights>Meer per jaar in Mijn Inzichten ↗</button>
   </section>`;
 }
 

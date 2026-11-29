@@ -44,7 +44,7 @@ export function renderJournal(el, {
   el.classList.toggle('phase3-journal-results-first', resultsFirst);
   const overview='<div class="phase3-journal-intro">' +
     '<h2>Mijn verhaal in de natuur</h2>' +
-    '<p>Je eigen waarnemingen, notities en foto’s — als een digitaal veldboek.</p></div>' +
+    '<p>Je waarnemingen, notities en foto’s op één plek.</p></div>' +
     '<div class="signature-milestones phase3-journal-milestones" id="journalMilestones" aria-label="Mijn mijlpalen"></div>' +
     '<section class="phase3-journal-methods" id="journalMethods" aria-labelledby="journalMethodsTitle" hidden>'+
       '<h3 id="journalMethodsTitle">Waarnemingswijze</h3><ul class="phase3-method-list"></ul></section>'+
@@ -70,7 +70,7 @@ export function renderJournal(el, {
     (resultsFirst ? '' : '<span class="signature-kicker">AVIANDRA / THE FIELD JOURNAL</span>') +
     '<h1>Mijn Birding Journal</h1>' +
     (resultsFirst ? '' :
-      '<p>Alle ontmoetingen met vogels vertellen samen jouw eigen verhaal. Van het eerste moment tot de meest recente ontdekking.</p>' +
+      '<p>Elke vogelwaarneming vertelt een stukje van jouw verhaal.</p>' +
       '<div class="signature-orbit" aria-hidden="true"></div>') +
     '<button type="button" class="phase3-hero-link" id="journalToInsights">Ontdek mijn Inzichten ↗</button></header>' +
     '<div class="signature-content phase3-journal-content">' +

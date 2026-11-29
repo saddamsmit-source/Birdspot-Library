@@ -353,6 +353,36 @@
   .phase3-kpi-grid {grid-template-columns:repeat(4,minmax(0,1fr));}
   .phase3-achievement-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
 }
+@media(max-width:699px) {
+  :is(.phase3-journal-hero,.phase3-insights-hero) {
+    min-height:0;
+    padding:18px 18px 16px;
+  }
+  :is(.phase3-journal-hero,.phase3-insights-hero) h1 {
+    font-size:clamp(1.75rem,7.6vw,2.375rem);
+    margin:8px 0 6px;
+  }
+  :is(.phase3-journal-hero,.phase3-insights-hero) p {font-size:.8125rem;line-height:1.45;}
+  :is(.phase3-journal-hero,.phase3-insights-hero) .phase3-hero-link {
+    margin-top:8px;
+    padding:8px 13px;
+  }
+  :is(.phase3-journal-content,.phase3-insights-content) {padding-top:14px;}
+  .phase3-journal-intro {margin-bottom:10px;}
+  .phase3-journal-intro h2 {margin-top:0;}
+  .phase3-journal-milestone {padding-block:10px;}
+  .phase3-insights-controls {align-items:center;margin-bottom:12px;}
+  .phase3-insights-controls h2 {font-size:clamp(1.25rem,6vw,1.625rem);margin:0;}
+  .phase3-insights-controls label {display:flex;align-items:center;gap:6px;}
+  .phase3-insights-controls select {min-width:76px;}
+  .phase3-kpi {
+    display:grid;grid-template-columns:auto 1fr;align-content:center;align-items:center;
+    gap:4px 8px;padding:11px 12px;
+  }
+  .phase3-kpi strong {font-size:29px;line-height:1;margin:0 16px 0 0;}
+  .phase3-kpi small {grid-column:1/-1;}
+  .phase3-kpi-link::after {inset-block-start:6px;}
+}
 @media(max-width:470px) {
   .phase3-month-panel .phase3-panel-head {flex-direction:column;}
   .phase3-segments {width:100%;}

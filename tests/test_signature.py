@@ -68,6 +68,23 @@ def main():
               localStorage.getItem('birdspot-sightings')).sightings[0].id
             """) == "signature-qa-1"
 
+            for selector in (".phase3-journal-milestone", ".phase3-kpi"):
+                page.locator(selector).last.wait_for()
+                for width, height in ((320, 568), (390, 650), (430, 844)):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.locator("#main-view").evaluate("(main) => main.scrollTop = 0")
+                    fits = page.locator(selector).evaluate_all("""cards => {
+                      const limit = document.querySelector('.fab-nav').getBoundingClientRect().top;
+                      return cards.length === 4 && cards.every(card => {
+                        const box = card.getBoundingClientRect();
+                        return box.top >= 0 && box.bottom <= limit;
+                      });
+                    }""")
+                    assert fits, f"{selector} cards clipped at {width}×{height}"
+                if selector == ".phase3-journal-milestone":
+                    page.locator("#journalToInsights").click()
+            page.set_viewport_size({"width": 390, "height": 844})
+
             # IndexedDB media test: one real Blob linked to canonical sighting.
             page.evaluate("""async () => {
               const db = await new Promise((resolve,reject) => {
