@@ -208,8 +208,7 @@ def main():
 
             tab("waar")
             p.locator('#sdShowOnMap').click()
-            p.locator('#mapSpeciesSearch').wait_for(timeout=10000)
-            assert p.locator('#mapSpeciesSearch').input_value() == "Rietgors"
+            expect(p.locator('#mapSpeciesSearch')).to_have_value("Rietgors", timeout=10000)
             print("H2-05 OK — plekken en 'Toon op de kaart'")
 
             # Kokmeeuw: broed- en winterkleed. Een leeg vrouwtjesveld bewijst geen gelijkheid.
