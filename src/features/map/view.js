@@ -19,7 +19,7 @@ import { methodLabel, verificationStatus, validPin } from '../sightings/evidence
 import { placeStatus, MAP_STATUS, MAP_ORDER, statusForSighting, filteredSightings, statusCounts, statusCountLabel, clusterGradient } from './visualization.js';
 import { escHtml } from '../../utils/html.js';
 import { openPhotoViewer } from '../../utils/photoViewer.js';
-import { ensurePlaces, loadPlaces, placeStats, renamePlace } from '../../data/places.js';
+import { ensurePlaces, loadPlaces, placeStats, renamePlace, setPlaceFavorite } from '../../data/places.js';
 import { changePhotos, savePhoto, getMediaByPlace } from '../../data/db.js';
 import { openMediaPreview } from '../../utils/validateMedia.js';
 import { addEnvPhotos, getEnvPhotos, updateEnvCaption, deleteEnvPhoto, ensureEnvThumb, ENV_CAPTION_MAX } from '../../data/placeEnv.js';
@@ -113,6 +113,10 @@ export function renderMap(el, target = {}) {
       </section>
 
       <div class="map-side-controls">
+        <button type="button" class="map-icon-btn" id="mapFavoritesBtn" aria-label="Favoriete plekken"
+          aria-haspopup="dialog" aria-controls="mapFavoritesDialog" title="Favoriete plekken" disabled>
+          ${appIcon('star')}
+        </button>
         <button type="button" class="map-icon-btn map-layer-btn" id="mapLayerBtn" aria-label="Wissel kaart en luchtfoto" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
           <span id="mapLayerLabel">Luchtfoto</span>
@@ -123,6 +127,14 @@ export function renderMap(el, target = {}) {
       </div>
 
       <button class="map-add-pin-btn" id="mapAddPinBtn" type="button" aria-pressed="false">+ Pin waarneming</button>
+
+      <dialog class="map-favorites" id="mapFavoritesDialog" aria-labelledby="mapFavoritesTitle">
+        <header class="map-favorites__header">
+          <h2 id="mapFavoritesTitle">Favoriete plekken</h2>
+          <form method="dialog"><button type="submit" class="place-action" autofocus>Sluiten</button></form>
+        </header>
+        <div id="mapFavoritesBody"></div>
+      </dialog>
 
       <!-- K2: vaste pin in het midden; schuif en zoom de kaart eronder -->
       ${centerPinMarkup()}
@@ -233,6 +245,7 @@ export function renderMap(el, target = {}) {
 
   return () => {
     destroyed = true;
+    el.querySelector('#mapFavoritesDialog')?.close();
     if (el.querySelector('#mapDetailSheet.open')) el.querySelector('#mapSheetClose').click();
     if (_mapInstance) {
       _mapInstance.remove();
@@ -309,7 +322,7 @@ export function getMapView(screen) {
   };
 }
 
-function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section, placeMediaId, mapView, year, speciesSearch: targetSearch, linkedDetail, onSearchSelect, rememberTarget }) {
+function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section, placeMediaId, mapView, year, speciesSearch: targetSearch, linkedDetail, showFavorites, onSearchSelect, rememberTarget }) {
   const mapEl = screenEl.querySelector('#leafletMap');
   if (!mapEl) return;
 
@@ -438,7 +451,8 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
     return [...groups.values()];
   }
   const selectedSighting = geoSightings.find(s => s.id === sightingId);
-  const wanted = placeId || (selectedSighting && (selectedSighting.placeId || 's:' + selectedSighting.id));
+  const wanted = placeId || (selectedSighting && (placeById.has(selectedSighting.placeId)
+    ? selectedSighting.placeId : 's:' + selectedSighting.id));
   const selectedPlace = wanted && (groupByPlace(geoSightings).find(group => group.place.id === wanted) ||
     (placeById.has(wanted) ? { place: placeById.get(wanted), records: [] } : null));
   if (section === 'mapFilterBtn') setFilterOpen(true);
@@ -457,6 +471,32 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
     map?.setView([Number(place.lat),Number(place.lon)],Math.max(map.getZoom(),16));
     openPlaceSheet(screenEl,place,records,map,mediaId,options);
   };
+  const favoritesButton = screenEl.querySelector('#mapFavoritesBtn');
+  const favoritesDialog = screenEl.querySelector('#mapFavoritesDialog');
+  const favoritesBody = screenEl.querySelector('#mapFavoritesBody');
+  const openFavorites = () => {
+    const favorites = loadPlaces().filter(place => place.favorite === true)
+      .sort((a, b) => a.name.localeCompare(b.name, 'nl'));
+    favoritesBody.innerHTML = favorites.length
+      ? '<ul class="map-favorites__list">' + favorites.map(place =>
+          '<li><button type="button" data-favorite-place="' + escHtml(place.id) + '">' +
+          appIcon('star') + '<span>' + escHtml(place.name) + '</span><span aria-hidden="true">›</span></button></li>'
+        ).join('') + '</ul>'
+      : '<p class="place-empty">Open een pin en tik op de ster om die plek hier te bewaren.</p>';
+    favoritesDialog.showModal();
+  };
+  favoritesButton.disabled = false;
+  favoritesButton.addEventListener('click', openFavorites);
+  favoritesBody.addEventListener('click', event => {
+    const button = event.target.closest('[data-favorite-place]');
+    if (!button) return;
+    const favoritePlace = loadPlaces().find(place => place.id === button.dataset.favoritePlace);
+    if (!favoritePlace) { favoritesDialog.close(); return; }
+    favoritesDialog.close();
+    focusPlace(favoritePlace, [], undefined, {
+      ...sheetActions, trigger: favoritesButton, linkedDetail: Boolean(showFavorites),
+    });
+  });
   showSearchResults=(matches)=>{
     if(!filterState.speciesSearch){resultsEl.hidden=true;resultsEl.innerHTML='';return;}
     const groups = groupByPlace(matches);
@@ -512,6 +552,7 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
     });
     applyFilters();
     if (selectedPlace) openPlaceSheet(screenEl, selectedPlace.place, selectedPlace.records, null, placeMediaId, linkedSheetActions);
+    if (showFavorites) openFavorites();
     return;
   }
 
@@ -602,6 +643,7 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
       if(g){resultsEl.hidden=true;focusPlace(g.place,g.records);}
     }
   }catch(_){}
+  if (showFavorites) openFavorites();
 
   // K2: pin plaatsen met een vaste pin in het midden. Een gewone tik maakt nooit een waarneming.
   const addPinBtn = screenEl.querySelector('#mapAddPinBtn');
@@ -682,6 +724,8 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
       (st?'<div class="place-stats">'+tile(st.species.length,st.species.length===1?'soort geregistreerd':'soorten geregistreerd')+
         tile(st.visits,st.visits===1?'bezoek':'bezoeken')+tile(st.sightings,st.sightings===1?'waarneming':'waarnemingen')+'</div>':'')+
       (place.loose?'':'<div class="place-actions">'+
+        '<button type="button" class="place-action place-favorite" id="placeFavorite" aria-pressed="false">'+
+        appIcon('star')+'Favoriete plek</button>'+
         '<button type="button" class="place-action place-action--primary" id="placeAddSighting">+ Waarneming hier</button>'+
         '<button type="button" class="place-action" id="placeMediaAdd">+ Foto, video of geluid</button>'+
         '<input type="file" id="placeMediaInput" accept="'+MEDIA_ACCEPT+'" multiple hidden>'+
@@ -728,6 +772,23 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
       leaveFor({ route: 'sightings', sightingId: btn.dataset.sighting });
     }));
     if(place.loose)return;
+    const favoriteButton = body.querySelector('#placeFavorite');
+    const syncFavorite = value => favoriteButton.setAttribute('aria-pressed', String(value));
+    syncFavorite(loadPlaces().find(item => item.id === place.id)?.favorite === true);
+    favoriteButton.addEventListener('click', async () => {
+      favoriteButton.disabled = true;
+      try {
+        const favorite = favoriteButton.getAttribute('aria-pressed') !== 'true';
+        const saved = await setPlaceFavorite(place.id, favorite);
+        if (!saved) throw new Error('Plek niet beschikbaar');
+        syncFavorite(saved.favorite === true);
+        showToast(favorite ? 'Plek toegevoegd aan favorieten.' : 'Plek verwijderd uit favorieten.');
+      } catch (_) {
+        showToast('Favoriete plek kon niet worden bijgewerkt.', 'error');
+      } finally {
+        favoriteButton.disabled = false;
+      }
+    });
     body.querySelector('#placeAddSighting').addEventListener('click',()=>{
       closeSheet();
       openAddSheet({initial:{lat:place.lat,lon:place.lon,placeId:place.id,locationName:place.name},onSaved:reload});

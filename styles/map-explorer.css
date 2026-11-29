@@ -84,6 +84,32 @@
   position: static; width: 44px; height: 44px; border-radius: 12px;
   background: var(--map-glass); color: var(--map-ink); border: 1px solid var(--map-line);
 }
+.map-screen #mapFavoritesBtn { color: var(--map-gold); }
+.place-favorite {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
+}
+.place-favorite[aria-pressed="true"] { background: var(--warn-soft); color: var(--warn-ink); }
+.place-favorite[aria-pressed="true"] svg { fill: currentColor; }
+.map-favorites {
+  width: min(450px, calc(100vw - 24px)); max-height: 75dvh;
+  padding: var(--space-16);
+  border: 1px solid var(--line); border-radius: var(--r-card);
+  background: var(--surface); color: var(--ink);
+}
+.map-favorites::backdrop { background: rgba(0, 13, 10, .65); }
+.map-favorites__header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
+.map-favorites__header h2 { margin: 0; font-size: 1.2rem; }
+.map-favorites__list { list-style: none; padding: 0; display: grid; gap: var(--space-8); }
+.map-favorites__list button {
+  display: flex; align-items: center; gap: var(--space-8); min-height: 48px; width: 100%;
+  padding: var(--space-8); text-align: left; overflow-wrap: anywhere;
+  background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-sm);
+}
+.map-favorites__list button > span:first-of-type { flex: 1; }
+.map-favorites__list svg { flex: none; color: var(--gold-ink); fill: currentColor; }
+.map-favorites :is(button, .place-action):focus-visible,
+.place-favorite:focus-visible,
+.hotspot-year select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Eén primaire actie */
 .map-screen .map-add-pin-btn {

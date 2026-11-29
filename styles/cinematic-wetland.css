@@ -118,6 +118,23 @@
 .ambient-wetland #sunSection .sun-card {background:rgba(11,35,29,.83)!important;}
 .ambient-wetland #weatherSection .weather-card {background:rgba(10,37,32,.87)!important;}
 .ambient-wetland #hotspotsSection {padding-bottom:0!important;}
+.ambient-wetland #hotspotsSection .hotspot-wrap {
+  background:rgba(8,26,21,.22)!important;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  border-color:rgba(231,211,165,.37);
+}
+.ambient-wetland #hotspotsSection :is(.hotspot-place,.hotspot-open,.hotspot-meta,.hotspot-more),
+.ambient-wetland #hotspotsSection .hotspot-year select {
+  background:rgba(8,26,21,.68);
+  color:#fff6e6;
+}
+.ambient-wetland #hotspotsSection .hotspot-place__details strong {color:#fff6e6;}
+.ambient-wetland #hotspotsSection .hotspot-place__details small {color:#f0e6d2;}
+.ambient-wetland #hotspotsSection .hotspot-year select option {
+  background:#17382c;
+  color:#fff6e6;
+}
 .ambient-wetland__motion-toggle {
   position:absolute;right:18px;bottom:8px;z-index:5;
   display:grid;place-items:center;

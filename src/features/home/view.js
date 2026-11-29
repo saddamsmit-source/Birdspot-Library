@@ -25,7 +25,7 @@ import { resolveLocation, setManualLocation } from '../../services/location.js';
 import { openPinPicker } from '../sightings/pinPicker.js';
 import { loadPlaces } from '../../data/places.js';
 import { OBSERVATION_BREAKDOWN, observationMethodKey, speciesTally } from '../sightings/evidence.js';
-import { validDay } from '../insights/analytics.js';
+import { availableYears, validDay } from '../insights/analytics.js';
 
 // ── Constanten ─────────────────────────────────────────────
 const MONTHLY_METHODS = Object.entries(OBSERVATION_BREAKDOWN);
@@ -41,9 +41,9 @@ let weatherCache = null;                   // { key, at, data } — alleen in ge
  *   1. Alle openstaande blob-URL's worden vrijgegeven.
  *   2. Async-callbacks die nog lopen een stale-flag checken en stil stoppen.
  */
-export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, monthsOpen } = {}) {
+export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, monthsOpen, hotspotYear } = {}) {
   // Gedeelde destroyed-vlag: alle async functies checken deze vóór DOM-mutaties.
-  const ctx = { destroyed: false, monthsOpen, rememberTarget };
+  const ctx = { destroyed: false, monthsOpen, hotspotYear, rememberTarget };
 
   el.innerHTML = buildSkeleton();
   const more = el.querySelector('#homeMoreFeatures');
@@ -82,6 +82,7 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
       route: button.dataset.signatureRoute,
       listAll: button.id === 'stat-species' ? true : undefined,
       resultsFirst: button.id === 'stat-total' ? true : undefined,
+      showFavorites: button.hasAttribute('data-map-favorites') || undefined,
     });
   };
   el.addEventListener('click', onSignatureClick);
@@ -126,11 +127,7 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
     disposeSearch();
     disposeFeatured();
     disposeHabitat();
-    ctx.hotspotObserver?.disconnect();
-    clearTimeout(ctx.hotspotTimer);
-    clearTimeout(ctx.hotspotResize);
-    ctx.hotspotMap?.remove();
-    ctx.hotspotMap = null;
+    clearHotspotsMap(ctx);
     // Geef alle openstaande blob-URL's vrij (recent-thumbnails)
     _revokeRecentThumbUrls();
   }
@@ -862,8 +859,89 @@ async function loadMonthlyChart(el, ctx) {
 }
 
 // ══════════════════════════════════════════════════════════
-// HOTSPOTS MINIMAP  (native SVG, alleen werkelijke GPS-data)
+// HOTSPOTS MINIMAP
 // ══════════════════════════════════════════════════════════
+function clearHotspotsMap(ctx) {
+  ctx.hotspotObserver?.disconnect();
+  clearTimeout(ctx.hotspotTimer);
+  clearTimeout(ctx.hotspotResize);
+  ctx.hotspotMap?.remove();
+  ctx.hotspotMap = null;
+}
+
+function showHotspotPreview(section, ctx, points, onSearchSelect) {
+  // The section is below Home's first screen; only fetch tiles once it is on screen.
+  const preview = section.querySelector('#homeHotspotMap');
+  const status = section.querySelector('#hotspotMapStatus');
+  const showMap = async () => {
+    ctx.hotspotObserver?.disconnect();
+    if (ctx.destroyed || !preview?.isConnected) return;
+    if (navigator.onLine === false) {
+      status.textContent = 'Offline: je opgeslagen locaties staan hieronder. Kaarttegels vereisen internet.';
+      return;
+    }
+    try {
+      await Promise.race([
+        ensureLeaflet(),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('CDN timeout')), 6500)),
+      ]);
+      if (ctx.destroyed || !preview.isConnected) return;
+      const L = window.L;
+      const map = L.map(preview, {
+        zoomControl: false, attributionControl: true,
+        dragging: false, scrollWheelZoom: false, doubleClickZoom: false,
+        boxZoom: false, touchZoom: false, keyboard: false, tap: false,
+      });
+      ctx.hotspotMap = map;
+      const tiles = L.tileLayer(LAYERS.kaart.url, { ...LAYERS.kaart.options, maxZoom: 18 }).addTo(map);
+      const hideNotice = () => {
+        clearTimeout(ctx.hotspotTimer);
+        if (!ctx.destroyed) status.hidden = true;
+      };
+      tiles.on('load', hideNotice);
+      tiles.on('tileerror', () => {
+        if (!ctx.destroyed && !status.hidden) {
+          status.textContent = 'Kaarttegels niet bereikbaar; je locaties staan hieronder.';
+        }
+      });
+      ctx.hotspotTimer = setTimeout(() => {
+        if (!ctx.destroyed && !status.hidden) {
+          status.textContent = 'Kaarttegels niet bereikbaar; je locaties staan hieronder.';
+        }
+      }, 7000);
+      for (const point of points) {
+        const marker = L.circleMarker([point.lat, point.lon], {
+          radius: Math.min(16, 7 + Math.sqrt(point.count) * 2),
+          color: '#ffffff', weight: 2, fillColor: point.favorite ? '#b17923' : '#078866', fillOpacity: 1,
+        }).addTo(map);
+        marker.bindTooltip(escHtml(point.name + ' · ' + point.count + ' waarneming' +
+          (point.count === 1 ? '' : 'en')), { direction: 'top' });
+        marker.on('click', () => {
+          if (!ctx.destroyed && point.sightingId) {
+            onSearchSelect?.({ route: 'map', sightingId: point.sightingId });
+          }
+        });
+      }
+      if (points.length === 1) map.setView([points[0].lat, points[0].lon], 15);
+      else map.fitBounds(points.map(point => [point.lat, point.lon]), { padding: [26, 26], maxZoom: 15 });
+      ctx.hotspotResize = setTimeout(() => {
+        if (!ctx.destroyed && preview.isConnected) map.invalidateSize();
+      }, 100);
+    } catch (_) {
+      if (ctx.destroyed || !preview.isConnected) return;
+      ctx.hotspotMap?.remove();
+      ctx.hotspotMap = null;
+      status.textContent = 'De kaart kan nu niet laden; je opgeslagen locaties staan hieronder.';
+    }
+  };
+  if ('IntersectionObserver' in window) {
+    ctx.hotspotObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) showMap();
+    }, { rootMargin: '250px' });
+    ctx.hotspotObserver.observe(preview);
+  } else showMap();
+}
+
 async function loadHotspotsMap(el, ctx, onSearchSelect) {
   const section = el.querySelector('#hotspotsSection');
   if (!section) return;
@@ -872,122 +950,69 @@ async function loadHotspotsMap(el, ctx, onSearchSelect) {
   try {
     const sightings = (await getSightings()).filter(Boolean);
     if (ctx.destroyed || !section.isConnected) return;
-    // A named placeId is the true pin identity. Nearby, distinct pins are never merged.
-    const points = groupHotspots(sightings);
-    setStatVal(el, 'stat-hotspot', points.length);
-    if (!points.length) {
-      loader?.remove();
-      section.insertAdjacentHTML('beforeend', `<div class="hotspot-empty">
-        <p>Nog geen waarnemingen met GPS. Je kunt een plek toevoegen via Waarnemen.</p>
-        <button type="button" class="hotspot-open" data-signature-route="map">Open mijn kaart</button>
-      </div>`);
-      return;
-    }
-
-    const locations = points.length, observations = points.reduce((count, point) => count + point.count, 0);
-    const displayed = points.slice(0, 3);
-    const listing = displayed.map(p => {
-      const species = p.speciesNames.slice(0, 2).join(' · ') || 'Vogelwaarneming';
-      return `<button type="button" class="hotspot-place" data-home-hotspot-sighting="${escHtml(p.sightingId || '')}"
-        aria-label="Open ${escHtml(p.name)} op de kaart, ${p.count} waarnemingen">
-        <span class="hotspot-place__pin" aria-hidden="true">⌖</span>
-        <span class="hotspot-place__details"><strong>${escHtml(p.name)}</strong>
-          <small>${escHtml(species)}</small></span>
-        <span class="hotspot-place__count">${p.count}</span>
-      </button>`;
-    }).join('');
-
+    const places = loadPlaces();
+    const hasFavorites = places.some(place => place.favorite === true);
+    const currentYear = new Date().getFullYear();
+    const years = [...new Set([currentYear, ...availableYears(sightings)])].sort((a, b) => b - a);
+    const yearSelect = section.querySelector('.section-head');
+    yearSelect.insertAdjacentHTML('beforeend', `
+      <label class="hotspot-year"><span class="sr-only">Jaar voor hotspots</span>
+        <select id="hotspotYear">${years.map(year => `<option value="${year}">${year}</option>`).join('')}</select>
+      </label>`);
+    const select = yearSelect.querySelector('#hotspotYear');
+    select.value = years.includes(ctx.hotspotYear) ? ctx.hotspotYear : currentYear;
     loader?.remove();
-    section.insertAdjacentHTML('beforeend', `
-      <div class="hotspot-wrap" data-hotspot-count="${locations}">
-        <div id="homeHotspotMap" class="hotspot-map hotspot-map--live"
-          role="region" aria-label="Overzichtskaart met ${locations} privé-waarnemingslocaties">
+    section.insertAdjacentHTML('beforeend', '<div class="hotspot-wrap"></div>');
+    const wrap = section.querySelector('.hotspot-wrap');
+
+    const paint = () => {
+      clearHotspotsMap(ctx);
+      const year = select.value;
+      const points = groupHotspots(sightings.filter(sighting => validDay(sighting.date)?.startsWith(year)), places);
+      const eligible = hasFavorites ? points.filter(point => point.favorite) : points;
+      const displayed = eligible.slice(0, 3);
+      const locations = eligible.length;
+      const observations = eligible.reduce((total, point) => total + point.count, 0);
+      setStatVal(el, 'stat-hotspot', locations);
+      wrap.dataset.hotspotCount = locations;
+      const listing = displayed.map(point => {
+        const species = point.speciesNames.slice(0, 2).join(' · ') || 'Vogelwaarneming';
+        return `<button type="button" class="hotspot-place" data-home-hotspot-sighting="${escHtml(point.sightingId || '')}"
+          aria-label="Open ${escHtml(point.name)} op de kaart, ${point.visits} ${point.visits === 1 ? 'bezoekdag' : 'bezoekdagen'}">
+          <span class="hotspot-place__pin" aria-hidden="true">${appIcon(point.favorite ? 'star' : 'pin')}</span>
+          <span class="hotspot-place__details"><strong>${escHtml(point.name)}</strong><small>${escHtml(species)}</small></span>
+          <span class="hotspot-place__count" aria-hidden="true">${point.visits}<small>${point.visits === 1 ? 'dag' : 'dagen'}</small></span>
+        </button>`;
+      }).join('');
+      const label = hasFavorites ? 'Favorieten met een bezoek' : 'Meest bezochte plekken';
+      wrap.innerHTML = `
+        ${displayed.length ? `<div id="homeHotspotMap" class="hotspot-map hotspot-map--live" role="region"
+          aria-label="Overzichtskaart met ${displayed.length} plekken">
           <p class="hotspot-map-status" id="hotspotMapStatus" role="status">Kaart laden…</p>
         </div>
-        <div class="hotspot-meta">${locations} locatie${locations === 1 ? '' : 's'} ·
-          ${observations} waarneming${observations === 1 ? '' : 'en'} met GPS</div>
-        <div class="hotspot-location-list" aria-label="Mijn opgeslagen hotspots">${listing}</div>
-        ${points.length > displayed.length ? `<p class="hotspot-more">En nog ${points.length - displayed.length} locaties op de kaart.</p>` : ''}
+        <div class="hotspot-meta" aria-live="polite">
+          <strong>${label}</strong>
+          <span>${locations} locatie${locations === 1 ? '' : 's'} · ${observations} waarneming${observations === 1 ? '' : 'en'} met GPS</span>
+        </div>
+        <div class="hotspot-location-list" aria-label="${label}, op volgorde van bezoekdagen">${listing}</div>`
+          : `<p class="hotspot-meta" aria-live="polite">${hasFavorites
+            ? 'Geen bezoeken aan je favoriete plekken in dit jaar.'
+            : 'Geen waarnemingen met GPS in dit jaar.'}</p>`}
+        ${!hasFavorites && displayed.length ? '<p class="hotspot-more">Tik op de ster bij een kaartpin om een plek te bewaren.</p>' : ''}
+        <button type="button" class="hotspot-open" data-signature-route="map" data-map-favorites>Alle favoriete plekken</button>
         <button type="button" class="hotspot-open" data-signature-route="map">Bekijk volledige kaart</button>
-      </div>
-    `);
-
-    // The section is below Home's first screen; only fetch tiles once it is on screen.
-    const preview = section.querySelector('#homeHotspotMap');
-    const status = section.querySelector('#hotspotMapStatus');
-    const showMap = async () => {
-      ctx.hotspotObserver?.disconnect();
-      if (ctx.destroyed || !preview?.isConnected) return;
-      if (navigator.onLine === false) {
-        status.textContent = 'Offline: je opgeslagen locaties staan hieronder. Kaarttegels vereisen internet.';
-        return;
-      }
-      try {
-        await Promise.race([
-          ensureLeaflet(),
-          new Promise((_, reject) => setTimeout(() => reject(new Error('CDN timeout')), 6500)),
-        ]);
-        if (ctx.destroyed || !preview.isConnected) return;
-        const L = window.L;
-        const map = L.map(preview, {
-          zoomControl: false, attributionControl: true,
-          dragging: false, scrollWheelZoom: false, doubleClickZoom: false,
-          boxZoom: false, touchZoom: false, keyboard: false, tap: false,
-        });
-        ctx.hotspotMap = map;
-        const tiles = L.tileLayer(LAYERS.kaart.url, { ...LAYERS.kaart.options, maxZoom: 18 }).addTo(map);
-        const hideNotice = () => {
-          clearTimeout(ctx.hotspotTimer);
-          if (!ctx.destroyed) status.hidden = true;
-        };
-        tiles.on('load', hideNotice);
-        tiles.on('tileerror', () => {
-          if (!ctx.destroyed && !status.hidden) {
-            status.textContent = 'Kaarttegels niet bereikbaar; je locaties staan hieronder.';
-          }
-        });
-        ctx.hotspotTimer = setTimeout(() => {
-          if (!ctx.destroyed && !status.hidden) {
-            status.textContent = 'Kaarttegels niet bereikbaar; je locaties staan hieronder.';
-          }
-        }, 7000);
-        for (const point of points) {
-          const marker = L.circleMarker([point.lat, point.lon], {
-            radius: Math.min(16, 7 + Math.sqrt(point.count) * 2),
-            color: '#ffffff', weight: 2, fillColor: '#078866', fillOpacity: 1,
-          }).addTo(map);
-          marker.bindTooltip(escHtml(point.name + ' · ' + point.count + ' waarneming' +
-            (point.count === 1 ? '' : 'en')), { direction: 'top' });
-          marker.on('click', () => {
-            if (!ctx.destroyed && point.sightingId) {
-              onSearchSelect?.({ route: 'map', sightingId: point.sightingId });
-            }
-          });
-        }
-        if (points.length === 1) map.setView([points[0].lat, points[0].lon], 15);
-        else map.fitBounds(points.map(point => [point.lat, point.lon]), { padding: [26, 26], maxZoom: 15 });
-        ctx.hotspotResize = setTimeout(() => {
-          if (!ctx.destroyed && preview.isConnected) map.invalidateSize();
-        }, 100);
-      } catch (_) {
-        if (ctx.destroyed) return;
-        ctx.hotspotMap?.remove();
-        ctx.hotspotMap = null;
-        status.textContent = 'De kaart kan nu niet laden; je opgeslagen locaties staan hieronder.';
-      }
+      `;
+      if (displayed.length) showHotspotPreview(section, ctx, displayed, onSearchSelect);
     };
-    if ('IntersectionObserver' in window) {
-      ctx.hotspotObserver = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) showMap();
-      }, { rootMargin: '250px' });
-      ctx.hotspotObserver.observe(preview);
-    } else showMap();
+    select.addEventListener('change', () => {
+      ctx.rememberTarget?.({ hotspotYear: Number(select.value) });
+      paint();
+    });
+    paint();
   } catch (_) {
     if (ctx.destroyed) return;
     setStatVal(el, 'stat-hotspot', '—');
-    if (loader) loader.outerHTML = `<div class="dash-section__error">
-      Je hotspots konden niet worden geladen. Je waarnemingen blijven opgeslagen.
-    </div>`;
+    if (loader?.isConnected) loader.outerHTML = '<div class="dash-section__error">Je hotspots konden niet worden geladen.</div>';
   }
 }
 
