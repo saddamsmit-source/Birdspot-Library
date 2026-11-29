@@ -1,9 +1,8 @@
 import { SPECTRUM_SIZE } from './soundSpectrogram.js';
+import { createSoundResampler, SOUND_RATE } from './soundRecognition.js';
 
 export const LEVELS_PER_SECOND = 8;
 const QUIET_LEVEL = 0.005;
-const CHANNEL_RATE = 32000;
-const FRAME_SAMPLES = CHANNEL_RATE / LEVELS_PER_SECOND;
 
 export function elapsedLabel(seconds) {
   const minutes = Math.floor(seconds / 60);
@@ -46,7 +45,7 @@ export function createSoundMonitor(stream, { onLevel, onFrame, onPcmReady, onSpe
   const AudioEngine = window.AudioContext || window.webkitAudioContext;
   if (!AudioEngine) { onPcmReady(false); return () => {}; }
   let context;
-  try { context = new AudioEngine({ sampleRate: CHANNEL_RATE }); }
+  try { context = new AudioEngine({ sampleRate: SOUND_RATE }); }
   catch (_) { context = new AudioEngine(); }
   const source = context.createMediaStreamSource(stream);
   const analyser = context.createAnalyser();
@@ -71,17 +70,19 @@ export function createSoundMonitor(stream, { onLevel, onFrame, onPcmReady, onSpe
   }, 40);
 
   context.resume().catch(() => {});
-  if (context.audioWorklet && context.sampleRate === CHANNEL_RATE) {
+  if (context.audioWorklet) {
+    const resample = createSoundResampler(context.sampleRate);
     context.audioWorklet.addModule(new URL('./soundPcmWorklet.js', import.meta.url))
       .then(() => {
         if (stopped) return;
-        const node = new AudioWorkletNode(context, 'birdspot-pcm', { processorOptions: { size: FRAME_SAMPLES } });
+        const size = Math.round(context.sampleRate / LEVELS_PER_SECOND);
+        const node = new AudioWorkletNode(context, 'birdspot-pcm', { processorOptions: { size } });
         const silent = context.createGain();
         silent.gain.value = 0;
         node.port.onmessage = ({ data }) => {
           if (stopped) return;
           onLevel(frameLevel(data));
-          onFrame(data);
+          onFrame(resample(data));
         };
         source.connect(node);
         node.connect(silent).connect(context.destination);

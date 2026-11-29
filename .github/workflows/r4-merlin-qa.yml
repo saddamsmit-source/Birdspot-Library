@@ -1,4 +1,4 @@
-name: Birdspot ronde 4 — Merlin-dubbelcheck in Geluid herkennen
+name: Birdspot ronde 4 — directe geluidsherkenning
 on:
   push:
     branches: ['feat/birdspot-r4-*', 'fix/birdspot-r4-*']
@@ -18,7 +18,7 @@ jobs:
       - run: |
           python -m pip install -r tests/requirements.txt
           python -m playwright install --with-deps chromium
-      - name: Ronde 4 — Merlin-dubbelcheck M1–M12 (gesimuleerde handoff via Web Share-vervanging)
+      - name: Live herkenning, late modelstart en herstel van oudere geluidsconcepten
         run: |
           set -o pipefail
           git log -1 --format='Uitgecheckt: %H' | tee r4-merlin.log

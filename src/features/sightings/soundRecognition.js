@@ -1,16 +1,66 @@
-const WINDOW = 32000 * 3;
+export const SOUND_RATE = 32000;
+const WINDOW = SOUND_RATE * 3;
+
+export function createSoundResampler(sourceRate) {
+  if (sourceRate === SOUND_RATE) return samples => samples;
+  const ratio = sourceRate / SOUND_RATE;
+  let remaining = ratio, sum = 0;
+  return samples => {
+    const output = new Float32Array(Math.ceil(samples.length / ratio) + 1);
+    let written = 0;
+    for (const sample of samples) {
+      let available = 1;
+      while (available > 1e-9) {
+        const weight = Math.min(remaining, available);
+        sum += sample * weight;
+        available -= weight;
+        remaining -= weight;
+        if (remaining > 1e-9) continue;
+        output[written++] = sum / ratio;
+        remaining = ratio;
+        sum = 0;
+      }
+    }
+    return output.subarray(0, written);
+  };
+}
 
 export function startSoundRecognition(onStatus, onResults) {
   const worker = new Worker(new URL('./soundRecognitionWorker.js', import.meta.url), { type: 'module' });
   let buffer = new Float32Array(WINDOW);
   let offset = 0;
   let sampled = 0;
-  let busy = false;
+  let inFlight;
   let ready = false;
   let closed = false;
+  let generation = 0;
+  let review;
+  const analyzed = new Set();
+
+  function send(samples, second) {
+    inFlight = { second, generation };
+    worker.postMessage({ samples, second }, [samples.buffer]);
+  }
+
+  function reviewNext() {
+    if (!ready || inFlight || !review || closed) return;
+    while (review.offset < review.samples.length) {
+      const offset = review.offset;
+      review.offset += WINDOW;
+      const second = offset / SOUND_RATE;
+      if (analyzed.has(second)) continue;
+      const samples = new Float32Array(WINDOW);
+      samples.set(review.samples.subarray(offset, offset + WINDOW));
+      send(samples, second);
+      return;
+    }
+    review = undefined;
+    onStatus('Analyse afgerond. Kies de soorten die je wilt bewaren.');
+  }
 
   function stop() {
     closed = true;
+    review = undefined;
     worker.terminate();
   }
 
@@ -25,39 +75,53 @@ export function startSoundRecognition(onStatus, onResults) {
     if (data.type === 'unavailable') { unavailable(); return; }
     if (data.type === 'ready') {
       ready = true;
-      onStatus('Live herkenning actief. Bevestig zelf welke vogels je hoort.');
+      onStatus(review ? 'Opname wordt geanalyseerd…' : 'Live herkenning actief zodra je opneemt.');
+      reviewNext();
       return;
     }
     if (data.type === 'results') {
-      busy = false;
-      onResults(data.results, data.second);
+      const completed = inFlight;
+      inFlight = undefined;
+      if (completed?.generation === generation) {
+        analyzed.add(completed.second);
+        onResults(data.results, completed.second);
+      }
+      reviewNext();
     }
   });
 
   onStatus('Herkenning laden… De eerste keer wordt circa 82 MB gedownload.');
   return {
+    get closed() { return closed; },
+    begin() {
+      generation++;
+      review = undefined;
+      analyzed.clear();
+      buffer = new Float32Array(WINDOW);
+      offset = sampled = 0;
+    },
     push(frame) {
       if (closed || !frame?.length) return;
       let read = 0;
-      // Always advance the timeline, including while the ~82 MB model is still loading
-      // or inference is busy. Old full windows must NEVER be replayed as fresh audio.
       while (read < frame.length) {
         const amount = Math.min(WINDOW - offset, frame.length - read);
         buffer.set(frame.subarray(read, read + amount), offset);
         offset += amount;
         read += amount;
         if (offset !== WINDOW) continue;
-        if (ready && !busy) {
-          busy = true;
-          const second = Math.max(0, Math.floor((sampled + read) / 32000) - 3);
-          worker.postMessage({ samples: buffer, second }, [buffer.buffer]);
-        }
-        // Drop the just-finished window when not ready/busy; keep collecting
-        // the next real-time slice instead of resending stale, misleading audio.
+        if (ready && !inFlight) send(buffer, Math.max(0, Math.floor((sampled + read) / SOUND_RATE) - 3));
         buffer = new Float32Array(WINDOW);
         offset = 0;
       }
       sampled += frame.length;
+    },
+    finish(loadSamples) {
+      if (closed) return;
+      const samples = loadSamples();
+      if (!samples.length) return;
+      review = { samples, offset: 0 };
+      if (ready) onStatus('Opname wordt geanalyseerd…');
+      reviewNext();
     },
     stop,
   };
