@@ -219,6 +219,8 @@ def main():
 
       assert p.locator('#statsRow .stat-tile__icon svg').evaluate_all(
           "icons => icons.map(icon => icon.dataset.icon)") == ['checklist', 'notebook', 'compass']
+      assert p.locator('#statsRow .stat-tile__icon').evaluate_all(
+          "icons => new Set(icons.map(icon => getComputedStyle(icon).backgroundColor)).size") == 3
       p.locator('#stat-species').tap()
       assert p.locator('#speciesYearScope strong').inner_text() == 'Mijn soortenlijst'
       p.locator('#appBack').click()

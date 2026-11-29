@@ -125,14 +125,14 @@
 #screen-home .field-featured-notes summary { font-size: .75rem; padding-inline: 8px; }
 
 #screen-home #statsRow {
+  --stat-tone: #f1d69e;
+  --stat-icon-ink: #533815;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(7px, 2.4vw, 12px);
   padding: var(--home-gutter);
   background: transparent;
 }
 #screen-home #statsRow .stat-tile {
-  --stat-tone: #f1d69e;
-  --stat-icon-ink: #533815;
   min-height: clamp(77px, 22vw, 101px);
   gap: 4px;
   padding: 9px 3px;
