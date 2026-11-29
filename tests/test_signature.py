@@ -4,7 +4,7 @@ import http.server
 import socketserver
 import threading
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOTS = ROOT / "tests" / "screenshots"
@@ -18,6 +18,37 @@ class QuietServer(http.server.SimpleHTTPRequestHandler):
 
 class TCPServer(socketserver.TCPServer):
     allow_reuse_address = True
+
+def assert_compact_cards(page, selector, width, height):
+    try:
+        page.wait_for_function("""selector => {
+          const cards = [...document.querySelectorAll(selector)];
+          const limit = document.querySelector('.fab-nav').getBoundingClientRect().top;
+          return cards.length === 4 && cards.every(card => {
+            const box = card.getBoundingClientRect();
+            return box.top >= 0 && box.bottom <= limit;
+          });
+        }""", arg=selector, timeout=5000)
+    except PlaywrightTimeoutError as error:
+        details = page.evaluate("""selector => {
+          const snapshot = element => {
+            const box = element.getBoundingClientRect();
+            const style = getComputedStyle(element);
+            return {top: box.top, bottom: box.bottom, width: box.width, height: box.height,
+              display: style.display, minHeight: style.minHeight, paddingTop: style.paddingTop,
+              paddingBottom: style.paddingBottom, scrollTop: element.scrollTop};
+          };
+          const sections = Object.fromEntries([
+            '#appBackBar', '#main-view', '#app-nav', '.fab-nav', '.signature-page-hero',
+            '.signature-page-hero h1', '.signature-page-hero > p', '.signature-content',
+            '.phase3-journal-intro', '.phase3-insights-controls'
+          ].map(key => [key, document.querySelector(key) ? snapshot(document.querySelector(key)) : null]));
+          return {viewport: [innerWidth, innerHeight, visualViewport.width, visualViewport.height],
+            devicePixelRatio, screen: document.querySelector('#main-view .screen')?.id,
+            compact: matchMedia('(max-width: 375px) and (max-height: 620px)').matches,
+            cards: [...document.querySelectorAll(selector)].map(snapshot), sections};
+        }""", selector)
+        raise AssertionError(f"{selector} cards clipped at {width}×{height}: {details}") from error
 
 def main():
     with TCPServer(("127.0.0.1", 0), QuietServer) as server:
@@ -74,14 +105,7 @@ def main():
                 for width, height in ((320, 568), (390, 650), (430, 844)):
                     page.set_viewport_size({"width": width, "height": height})
                     page.locator("#main-view").evaluate("(main) => main.scrollTop = 0")
-                    page.wait_for_function("""selector => {
-                      const cards = [...document.querySelectorAll(selector)];
-                      const limit = document.querySelector('.fab-nav').getBoundingClientRect().top;
-                      return cards.length === 4 && cards.every(card => {
-                        const box = card.getBoundingClientRect();
-                        return box.top >= 0 && box.bottom <= limit;
-                      });
-                    }""", arg=selector, timeout=5000)
+                    assert_compact_cards(page, selector, width, height)
                 if selector == ".phase3-journal-milestone":
                     page.locator("#journalToInsights").click()
             page.set_viewport_size({"width": 390, "height": 844})
