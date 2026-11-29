@@ -4,6 +4,7 @@ No personal photos, locations or credentials are accessed.
 """
 from __future__ import annotations
 import http.server,socketserver,threading
+from datetime import datetime
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -24,7 +25,7 @@ def main():
     with sync_playwright() as pw:
       browser=pw.chromium.launch(headless=True)
       context=browser.new_context(viewport={"width":390,"height":844},
-                                  reduced_motion="reduce",service_workers="block")
+                                  reduced_motion="reduce",service_workers="block",has_touch=True)
       p=context.new_page()
       errors=[]
       p.on("pageerror",lambda e:errors.append(str(e)))
@@ -47,11 +48,13 @@ def main():
           const header = document.querySelector('#screen-home .app-header').getBoundingClientRect();
           const notes = document.querySelector('.field-featured-notes summary').getBoundingClientRect();
           const gap = box('slideshow').top - header.bottom;
+          const more = box('homeMoreFeatures');
+          const weather = document.querySelector('.home-weather').getBoundingClientRect();
           return gap >= 10 && gap <= 24 &&
                  box('slideshow').bottom <= box('statsRow').top + 1 &&
-                 box('statsRow').bottom <= document.querySelector('.home-weather').getBoundingClientRect().top + 1 &&
-                 notes.bottom <= box('slideshow').bottom &&
-                 box('homeMoreFeatures').top - box('recentList').bottom >= 15;
+                 box('statsRow').bottom <= more.top + 1 &&
+                 Math.abs(weather.top - more.bottom - 12) <= 1 &&
+                 notes.bottom <= box('slideshow').bottom;
         }""")
 
       p.locator('#recentList .empty-state').wait_for()
@@ -214,6 +217,57 @@ def main():
       chart.locator('summary').click()
       chart.screenshot(path=str(SHOTS/'mobile_monthly_observation_methods_390.png'), animations='disabled')
 
+      assert p.locator('#statsRow .stat-tile__icon svg').evaluate_all(
+          "icons => icons.map(icon => icon.dataset.icon)") == ['checklist', 'notebook', 'compass']
+      assert p.locator('#statsRow .stat-tile__icon').evaluate_all(
+          "icons => new Set(icons.map(icon => getComputedStyle(icon).backgroundColor)).size") == 3
+      p.locator('#stat-species').tap()
+      assert p.locator('#speciesYearScope strong').inner_text() == 'Mijn soortenlijst'
+      p.locator('#appBack').click()
+      p.locator('#stat-total').tap()
+      p.locator('.phase3-journal-results-first #journalTimeline').wait_for()
+      p.locator('#appBack').click()
+      p.locator('#stat-hotspot').tap()
+      assert p.locator('#hotspotsSection').evaluate('section => section === document.activeElement')
+
+      p.clock.set_fixed_time(datetime(2026, 1, 20, 12))
+      p.evaluate("""async () => {
+        const { addSightings } = await import('/src/data/sightings.js');
+        const base = {speciesId: 'sp002', speciesName: 'Houtduif', observationMethod: 'seen', count: 1};
+        await addSightings([
+          {...base, id:'december-bar', date:'2025-12-15', locationName:'Zonder pin'},
+          {...base, id:'januari-bar', date:'2026-01-15', locationName:'Kijkpunt', lat:52.1, lon:5.1},
+        ]);
+      }""")
+      p.locator('.nav-item[data-route="species"]').click()
+      p.locator('.nav-item[data-route="home"]').click()
+      chart.locator('.chart-month-actions button').first.wait_for()
+      assert p.locator('#stat-hotspot .stat-tile__value').inner_text() == '1'
+      assert chart.locator('.chart-month-actions button').count() == 2
+      for key, month, method in (('2025-12', 'december', 'tap'), ('2026-01', 'januari', 'keyboard')):
+        button = chart.locator(f'.chart-month-actions [data-home-month="{key}"]')
+        button.scroll_into_view_if_needed()
+        assert chart.locator('svg g[clip-path]').nth(0 if month == 'december' else 1).locator('rect').evaluate(
+            """(bar, key) => {
+              const rect = bar.getBoundingClientRect();
+              return document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)
+                ?.dataset.homeMonth === key;
+            }""", key)
+        if method == 'tap':
+          button.tap()
+        else:
+          button.press('Enter')
+        p.locator(f'#journalTimeline [data-journal-id="{month}-bar"]').wait_for()
+        assert p.locator('#journalResultsCount').inner_text() == '1 resultaat'
+        assert p.locator('#journalSelectionLabel').inner_text() == f'{key[:4]} · {month}'
+        p.locator('#appBack').click()
+        p.wait_for_function("""key => {
+          const button = document.querySelector(`.chart-month-actions [data-home-month="${key}"]`);
+          if (!button) return false;
+          const rect = button.getBoundingClientRect();
+          return rect.top >= 0 && rect.bottom <= document.querySelector('#app-nav').getBoundingClientRect().top;
+        }""", arg=key)
+
       p.locator('.nav-item[data-route="species"]').click()
 
       # Final page should not be wider than mobile viewport.
@@ -222,7 +276,7 @@ def main():
         assert p.locator('.signature-species-hero').is_visible()
         assert p.evaluate("() => document.documentElement.scrollWidth<=window.innerWidth+2"),width
       assert not errors,errors
-      print("PASS: daily photo, mobile form, ambient pause and stacked monthly methods")
+      print("PASS: daily photo, personal shortcuts, stacked months, cross-year tap/keyboard and return")
       context.close();browser.close()
     srv.shutdown()
 if __name__=='__main__':main()

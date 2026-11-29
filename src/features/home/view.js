@@ -25,6 +25,7 @@ import { resolveLocation, setManualLocation } from '../../services/location.js';
 import { openPinPicker } from '../sightings/pinPicker.js';
 import { loadPlaces } from '../../data/places.js';
 import { OBSERVATION_BREAKDOWN, observationMethodKey, speciesTally } from '../sightings/evidence.js';
+import { validDay } from '../insights/analytics.js';
 
 // ── Constanten ─────────────────────────────────────────────
 const MONTHLY_METHODS = Object.entries(OBSERVATION_BREAKDOWN);
@@ -35,7 +36,7 @@ let weatherCache = null;                   // { key, at, data } — alleen in ge
 
 // ── Hoofd-render ───────────────────────────────────────────
 /**
- * renderHome retourneert een cleanup-functie.
+ * renderHome retourneert een ready-belofte voor scrollherstel en een cleanup-functie.
  * app.js roept cleanup() aan vóór elke routewissel zodat:
  *   1. Alle openstaande blob-URL's worden vrijgegeven.
  *   2. Async-callbacks die nog lopen een stale-flag checken en stil stoppen.
@@ -50,15 +51,21 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
   more.addEventListener('toggle', () => rememberTarget?.({ moreOpen: more.open }));
   // New signature shortcuts use existing router; no parallel navigation state.
   const onSignatureClick = e => {
-    const button = e.target.closest('[data-signature-route], [data-home-sighting], [data-home-hotspot-sighting], [data-featured-species], [data-home-month]');
+    const button = e.target.closest('[data-signature-route], [data-home-sighting], [data-home-hotspot-sighting], [data-featured-species], [data-home-month], [data-home-section]');
     if (!button) return;
+    if (button.dataset.homeSection) {
+      const section = el.querySelector('#' + button.dataset.homeSection);
+      section.scrollIntoView({ block: 'start' });
+      section.focus({ preventScroll: true });
+      return;
+    }
     if (button.hasAttribute('data-featured-species')) {
       onSearchSelect?.({ route: 'species', speciesId: button.dataset.featuredSpecies || undefined });
       return;
     }
     if (button.dataset.homeMonth) {
       const [year, month] = button.dataset.homeMonth.split('-').map(Number);
-      onSearchSelect?.({ route: 'journal', year, month });
+      onSearchSelect?.({ route: 'journal', year, month, resultsFirst: true });
       return;
     }
     const hotspotId = button.dataset.homeHotspotSighting;
@@ -71,16 +78,15 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
       onSearchSelect?.({ route: 'sightings', sightingId });
       return;
     }
-    onSearchSelect?.({ route: button.dataset.signatureRoute });
+    onSearchSelect?.({
+      route: button.dataset.signatureRoute,
+      listAll: button.id === 'stat-species' ? true : undefined,
+      resultsFirst: button.id === 'stat-total' ? true : undefined,
+    });
   };
   el.addEventListener('click', onSignatureClick);
   // UX-03A: 'Waarnemen' opent dezelfde keuze als de centrale + (één route, geen tweede formulier).
   el.querySelector('#homeCoreObserve')?.addEventListener('click', () => document.getElementById('fab')?.click());
-  el.querySelector('.home-weather__jump').addEventListener('click', () => {
-    const details = el.querySelector('#weatherSection');
-    details.scrollIntoView({ block: 'start' });
-    details.focus({ preventScroll: true });
-  });
   const disposeSearch = bindAppSearch(el, onSearchSelect);
   const disposeFeatured = initFeaturedBird(el, ctx);
   const disposeHabitat = initAmbientBackdrop(el,ctx);
@@ -106,11 +112,13 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
     });
   };
   el.addEventListener('click', onLocationAction);
-  loadRecentSightings(el, ctx);
-  loadMonthlyChart(el, ctx);
-  loadHotspotsMap(el, ctx, onSearchSelect);
+  const ready = Promise.all([
+    loadRecentSightings(el, ctx),
+    loadMonthlyChart(el, ctx),
+    loadHotspotsMap(el, ctx, onSearchSelect),
+  ]);
 
-  return function cleanup() {
+  function cleanup() {
     ctx.destroyed = true;
     el.removeEventListener('click', onSignatureClick);
     el.removeEventListener('click', onLocationAction);
@@ -125,7 +133,8 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
     ctx.hotspotMap = null;
     // Geef alle openstaande blob-URL's vrij (recent-thumbnails)
     _revokeRecentThumbUrls();
-  };
+  }
+  return { ready, cleanup };
 }
 
 // ── Skeleton ───────────────────────────────────────────────
@@ -202,14 +211,32 @@ function buildSkeleton() {
     </section>
 
     <div class="stats-row" id="statsRow">
-      ${statTile('stat-species', 'Soorten', 'Jouw lijst', 'species')}
-      ${statTile('stat-total', 'Waarnemingen', 'Jouw dagboek', 'sightings')}
-      ${statTile('stat-hotspot', 'Hotspots', 'Jouw plekken', 'map')}
+      ${statTile('stat-species', 'Soorten', 'Jouw lijst', 'checklist', 'data-signature-route="species"')}
+      ${statTile('stat-total', 'Waarnemingen', 'Jouw dagboek', 'notebook', 'data-signature-route="journal"')}
+      ${statTile('stat-hotspot', 'Hotspots', 'Jouw plekken', 'compass', 'data-home-section="hotspotsSection" aria-controls="hotspotsSection"')}
     </div>
+
+    <!-- Personal shortcuts between the totals and the weather. -->
+    <details class="signature-home-intro signature-quick-access" id="homeMoreFeatures">
+      <summary class="signature-quick-access__summary" aria-labelledby="homeMoreFeaturesTitle" aria-describedby="homeMoreFeaturesHint">
+        <span class="signature-quick-access__icon" aria-hidden="true">${appIcon('binoculars')}</span>
+        <span class="signature-quick-access__label">
+          <span id="homeMoreFeaturesTitle">Meer ontdekken</span>
+          <span id="homeMoreFeaturesHint">Dagboek · Inzichten · Filmstudio · Kaart</span>
+        </span>
+        <span class="signature-quick-access__chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="signature-home-links signature-quick-access__links">
+        <button data-signature-route="journal" class="signature-home-link" type="button">${appIcon('book')} Birding Journal <span aria-hidden="true">↗</span></button>
+        <button data-signature-route="insights" class="signature-home-link" type="button">${appIcon('freq')} Mijn Inzichten <span aria-hidden="true">↗</span></button>
+        <button data-signature-route="film" class="signature-home-link signature-home-link--film" type="button">${appIcon('film')} Wildlife Film Studio <span aria-hidden="true">↗</span></button>
+        <button data-signature-route="map" class="signature-home-link" type="button">${appIcon('map')} Explorer Map <span aria-hidden="true">↗</span></button>
+      </div>
+    </details>
 
     <section class="home-weather" aria-labelledby="homeWeatherTitle">
       <h2 id="homeWeatherTitle">
-        <button class="home-weather__jump" type="button" aria-controls="weatherSection">
+        <button class="home-weather__jump" type="button" data-home-section="weatherSection" aria-controls="weatherSection">
           <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path d="M6 18h12a4 4 0 0 0 .7-7.9 6 6 0 0 0-11.4.6A3.7 3.7 0 0 0 6 18Z"/>
           </svg>
@@ -257,24 +284,6 @@ function buildSkeleton() {
       ${appIcon('media')} <span>Media</span> <span class="stat-tile__value">—</span><span aria-hidden="true">›</span>
     </button>
 
-    <!-- Accessible secondary features: stays collapsed beneath recent sightings. -->
-    <details class="signature-home-intro signature-quick-access" id="homeMoreFeatures">
-      <summary class="signature-quick-access__summary" aria-labelledby="homeMoreFeaturesTitle" aria-describedby="homeMoreFeaturesHint">
-        <span class="signature-quick-access__icon" aria-hidden="true">${appIcon('binoculars')}</span>
-        <span class="signature-quick-access__label">
-          <span id="homeMoreFeaturesTitle">Meer ontdekken</span>
-          <span id="homeMoreFeaturesHint">Dagboek · Inzichten · Filmstudio · Kaart</span>
-        </span>
-        <span class="signature-quick-access__chevron" aria-hidden="true"></span>
-      </summary>
-      <div class="signature-home-links signature-quick-access__links">
-        <button data-signature-route="journal" class="signature-home-link" type="button">${appIcon('book')} Birding Journal <span aria-hidden="true">↗</span></button>
-        <button data-signature-route="insights" class="signature-home-link" type="button">${appIcon('freq')} Mijn Inzichten <span aria-hidden="true">↗</span></button>
-        <button data-signature-route="film" class="signature-home-link signature-home-link--film" type="button">${appIcon('film')} Wildlife Film Studio <span aria-hidden="true">↗</span></button>
-        <button data-signature-route="map" class="signature-home-link" type="button">${appIcon('map')} Explorer Map <span aria-hidden="true">↗</span></button>
-      </div>
-    </details>
-
     <!-- 9:16 cinematic marsh, full lower dashboard background -->
     <section class="ambient-wetland" id="ambientWetland" aria-label="Rustige bewegende natuurachtergrond">
       ${buildAmbientBackdrop()}
@@ -290,9 +299,9 @@ function buildSkeleton() {
     </section>
 
     <!-- Hotspots minimap -->
-    <section class="dash-section" id="hotspotsSection" style="padding-bottom:var(--space-16)">
+    <section class="dash-section" id="hotspotsSection" tabindex="-1" aria-labelledby="homeHotspotsTitle" style="padding-bottom:var(--space-16)">
       <div class="section-head">
-        <span class="section-head__title">Mijn hotspots</span>
+        <span class="section-head__title" id="homeHotspotsTitle">Mijn hotspots</span>
       </div>
       <div class="dash-section__loading">
         <span class="spinner" aria-hidden="true"></span>
@@ -327,15 +336,13 @@ async function loadStats(el, ctx) {
     // UX-03R: 'Soorten' = soorten op je lijst (centrale telregel), gelijk aan Profiel › Mijn lijsten
     const speciesSet = speciesTally(sightings).counting;
     const photoCount = sightings.reduce((n, s) => n + (s.photoIds?.length || 0), 0);
-    const locSet     = new Set(sightings.map(s => s.locationName).filter(Boolean));
 
     setStatVal(el, 'stat-species', speciesSet.size);
     setStatVal(el, 'stat-total',   sightings.length);
     setStatVal(el, 'stat-photos',  photoCount);
-    setStatVal(el, 'stat-hotspot', locSet.size);
   } catch (_) {
     if (ctx.destroyed) return;
-    ['stat-species','stat-total','stat-photos','stat-hotspot']
+    ['stat-species','stat-total','stat-photos']
       .forEach(id => setStatVal(el, id, '—'));
   }
 }
@@ -733,8 +740,7 @@ async function loadMonthlyChart(el, ctx) {
     }
 
     for (const s of sightings) {
-      if (!s.date) continue;
-      const key = s.date.slice(0, 7); // "YYYY-MM"
+      const key = validDay(s.date)?.slice(0, 7); // "YYYY-MM", gelijk aan het Dagboek
       const bucket = monthsByKey.get(key);
       if (!bucket) continue;
       const method = observationMethodKey(s);
@@ -814,6 +820,12 @@ async function loadMonthlyChart(el, ctx) {
         ${barsSvg}
       </svg>
     `;
+    const left = PAD_L / W * 100;
+    const right = (W - PAD_L - barW * months.length) / W * 100;
+    const monthButtons = `<div class="chart-month-actions" role="group" aria-label="Open een maand in het Dagboek"
+      style="inset-inline:${left}% ${right}%">${months.map(month => month.count
+      ? `<button type="button" data-home-month="${month.key}" aria-label="Open ${month.name} in Dagboek, ${month.count} ${month.count === 1 ? 'waarneming' : 'waarnemingen'}"></button>`
+      : '<span aria-hidden="true"></span>').join('')}</div>`;
 
     const legend = `<ul class="chart-key" aria-label="Waarnemingswijzen">${methods.map(([method, label]) =>
       `<li><span class="chart-key__swatch chart-method--${method}" aria-hidden="true"></span>${label}</li>`
@@ -832,7 +844,11 @@ async function loadMonthlyChart(el, ctx) {
     </details>`;
 
     if (ctx.destroyed) return;
-    if (loader) loader.outerHTML = `<div class="chart-wrap">${svg}${legend}${counts}</div>`;
+    if (loader) loader.outerHTML = `<div class="chart-wrap">
+      <div class="chart-plot">${svg}${monthButtons}</div>${legend}
+      <p class="chart-month-hint">Tik op een balk om die maand in je Dagboek te openen.</p>
+      ${counts}
+    </div>`;
     const details = section.querySelector('.chart-counts');
     if (details) {
       details.open = Boolean(ctx.monthsOpen);
@@ -858,6 +874,7 @@ async function loadHotspotsMap(el, ctx, onSearchSelect) {
     if (ctx.destroyed || !section.isConnected) return;
     // A named placeId is the true pin identity. Nearby, distinct pins are never merged.
     const points = groupHotspots(sightings);
+    setStatVal(el, 'stat-hotspot', points.length);
     if (!points.length) {
       loader?.remove();
       section.insertAdjacentHTML('beforeend', `<div class="hotspot-empty">
@@ -967,6 +984,7 @@ async function loadHotspotsMap(el, ctx, onSearchSelect) {
     } else showMap();
   } catch (_) {
     if (ctx.destroyed) return;
+    setStatVal(el, 'stat-hotspot', '—');
     if (loader) loader.outerHTML = `<div class="dash-section__error">
       Je hotspots konden niet worden geladen. Je waarnemingen blijven opgeslagen.
     </div>`;
@@ -1022,13 +1040,15 @@ function txGet(store, key) {
 }
 
 // ── SVG icon helpers ───────────────────────────────────────
-function statTile(id, label, description, route) {
+function statTile(id, label, description, icon, action) {
   return `
-    <button class="stat-tile" id="${id}" type="button" data-signature-route="${route}"
-      aria-label="Open ${label}">
-      <div class="stat-tile__value">—</div>
-      <div class="stat-tile__label">${label}</div>
-      <div class="stat-tile__description">${description}</div>
+    <button class="stat-tile" id="${id}" type="button" ${action}>
+      <span class="stat-tile__top">
+        <span class="stat-tile__icon">${appIcon(icon)}</span>
+        <span class="stat-tile__value">—</span>
+      </span>
+      <span class="stat-tile__label">${label}</span>
+      <span class="stat-tile__description">${description}</span>
     </button>
   `;
 }

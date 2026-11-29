@@ -125,6 +125,8 @@
 #screen-home .field-featured-notes summary { font-size: .75rem; padding-inline: 8px; }
 
 #screen-home #statsRow {
+  --stat-tone: #f1d69e;
+  --stat-icon-ink: #533815;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(7px, 2.4vw, 12px);
   padding: var(--home-gutter);
@@ -135,12 +137,32 @@
   gap: 4px;
   padding: 9px 3px;
   border: 1px solid var(--line);
+  border-top: 2px solid color-mix(in srgb, var(--stat-tone) 72%, var(--line));
   border-radius: 16px;
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 94%, var(--stat-tone));
   box-shadow: var(--shadow-card);
   color: var(--ink);
 }
+#screen-home #stat-total { --stat-tone: #bdebd6; --stat-icon-ink: #174a35; }
+#screen-home #stat-hotspot { --stat-tone: #bfdfed; --stat-icon-ink: #1b455c; }
 #screen-home #statsRow .stat-tile:hover { transform: none; }
+#screen-home #statsRow .stat-tile__top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+}
+#screen-home #statsRow .stat-tile__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 27px;
+  height: 27px;
+  border-radius: 8px;
+  color: var(--stat-icon-ink);
+  background: var(--stat-tone);
+}
+#screen-home #statsRow .stat-tile__icon svg { width: 17px; height: 17px; filter: none; }
 #screen-home #statsRow .stat-tile__value { color: var(--ink); font-size: 1.25rem; }
 #screen-home #statsRow .stat-tile__label {
   color: var(--ink);
@@ -155,6 +177,8 @@
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
+
+#screen-home #homeMoreFeatures { margin-inline: var(--home-gutter); }
 
 .home-weather {
   margin: 0 var(--home-gutter) 16px;
