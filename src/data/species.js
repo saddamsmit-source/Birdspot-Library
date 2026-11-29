@@ -3343,6 +3343,7 @@ export const REGIONS = {
   duinen:         { label:'Duinen',           tags:['duinen'] },
   struweel:       { label:'Struweel',         tags:['struweel'] },
   kust:           { label:'Kust & zee',       tags:['kust','zee','wad'] },
+  wadden:         { label:'Wadden',          tags:['wad'] },
   water:          { label:'Water & moeras',   tags:['water','moeras','rietland','rivierengebied'] },
 };
 
@@ -3407,17 +3408,18 @@ export const CATEGORY_BADGES = {
  * Zoek soorten op naam/familie/Latijn én optioneel op regio-tags.
  * @param {string} query       - vrije zoekopdracht
  * @param {string|null} category - categoriefilter
- * @param {string|null} region   - regio-sleutel (key van REGIONS)
+ * @param {string|string[]|null} region - één of meer regio-sleutels (OF)
  */
 export function searchSpecies(query, category = null, region = null) {
   const q = query.toLowerCase().trim();
 
   // Bepaal welke regio-tags actief zijn
-  const activeTags = region ? REGIONS[region]?.tags ?? [] : null;
+  const selected = Array.isArray(region) ? region : region ? [region] : [];
+  const activeTags = new Set(selected.flatMap(key => REGIONS[key]?.tags ?? []));
 
   return SPECIES.filter(s => {
     const matchCat    = matchesSpeciesStatus(s, category);
-    const matchRegion = !activeTags || s.regions?.some(r => activeTags.includes(r));
+    const matchRegion = !selected.length || s.regions?.some(tag => activeTags.has(tag));
     if (!matchCat || !matchRegion) return false;
     if (!q) return true;
     return s.nameNL.toLowerCase().includes(q)

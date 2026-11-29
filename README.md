@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.76 · Gebieden combineren (29 november 2026)
+
+In Soorten kun je meerdere gebieden tegelijk aanvinken. Een vogel verschijnt als hij in minstens één gekozen gebied past en aan de andere filters voldoet. Wadden gebruikt de bestaande wadlabels. Kust & zee bevat die soorten ook, naast andere kust- en zeevogels.
+
 ## Aviandra 1.27.75 · Directe vogelherkenning (29 november 2026)
 
 Geluid herkennen bereidt BirdNET+ voor zodra je het opnamescherm opent. Mogelijk gehoorde soorten verschijnen tijdens het opnemen. Fragmenten die nog niet aan bod kwamen, worden na stoppen op hetzelfde toestel geanalyseerd. Vergelijken en delen met Merlin zijn uit Geluid herkennen verwijderd. De eerste voorbereiding heeft verbinding nodig. Waarnemingen en eigen opnames blijven ook zonder het model bruikbaar.

@@ -174,6 +174,7 @@ def main():
             p.locator('#speciesFilters [data-cat="trekvogel"]').click()
             p.locator("#gebiedFiltersToggle").click()
             p.locator('#gebiedFilters [data-region="bos"]').click()
+            p.locator('#gebiedFilters [data-region="wadden"]').click()
             season_toggle.click()
             p.locator('[data-season="lente"]').click()
             p.locator('[data-season="zomer"]').click()
@@ -181,8 +182,9 @@ def main():
             assert p.locator("#seizoenFilters").is_hidden()
             assert "Lente–zomer" in season_toggle.inner_text()
             assert "Doortrekkers" in p.locator("#speciesFiltersToggle").inner_text()
-            assert "Bos" in p.locator("#gebiedFiltersToggle").inner_text()
-            exp = expected([4, 5]) & {s["id"] for s in species if "trekvogel" in (s["category"], s["statusExtra"]) and "bos" in s["regions"]}
+            assert "2 gebieden" in p.locator("#gebiedFiltersToggle").inner_text()
+            exp = expected([4, 5]) & {s["id"] for s in species if "trekvogel" in (s["category"], s["statusExtra"])
+                                     and {"bos", "wad"}.intersection(s["regions"])}
             rows = set(p.eval_on_selector_all("#speciesList .species-row", "els => els.map(e => e.dataset.id)"))
             assert rows and rows == exp, f"Gecombineerde filters: {rows} vs {exp}"
             assert not errors, f"I6-05 paginafouten: {errors}"
