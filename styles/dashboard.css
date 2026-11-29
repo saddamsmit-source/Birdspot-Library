@@ -691,7 +691,12 @@
   isolation: isolate;
   touch-action: pan-y;
 }
-.hotspot-map--live .leaflet-control-container { position: relative; z-index: 500; }
+.hotspot-map--live .leaflet-control-container {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  pointer-events: none;
+}
 .hotspot-map-trigger {
   position: absolute;
   inset: 0;
