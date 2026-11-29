@@ -5,6 +5,14 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.70 · Handmatige kaartpin (29 november 2026)
+
+- Handmatige coördinaten blijven staan tijdens het laden en vergroten of verkleinen van de kaart. Een nieuwe beweging op de kaart kan de pin opnieuw verplaatsen.
+
+## Aviandra 1.27.69 · Inzichten op compacte telefoons (29 november 2026)
+
+Op een kort, smal scherm begint Inzichten dichter bij de bovenkant. Titel, link naar het Dagboek en jaarkeuze blijven zichtbaar. De vier kengetallen krijgen ruimte boven de navigatie. [Concept-PR #408](https://github.com/saddamsmit-source/Birdspot-Library/pull/408) bevat de meting van GitHub en de vrijgavecontroles.
+
 ## Aviandra 1.27.68 · favoriete plekken en mobiele vrijgavecontrole (29 november 2026)
 
 Home toont maximaal drie favoriete plekken per kalenderjaar. Markeer een pin met de ster op Kaart. Alle gemarkeerde plekken staan onder Favoriete plekken. Favorieten horen bij de lokale plekken en gaan mee met de ZIP-back-up. Het hotspotblok laat de achtergrond doorschijnen.
