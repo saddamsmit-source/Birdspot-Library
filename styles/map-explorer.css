@@ -62,9 +62,9 @@
 }
 .map-screen .map-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .map-legend__dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #fff; }
-.map-legend__dot--seen { background: #2f7de1; }
-.map-legend__dot--heard { background: #f2c230; }
-.map-legend__dot--both { background: #f07a26; }
+.map-legend__dot--seen { background: var(--method-seen); }
+.map-legend__dot--heard { background: var(--method-heard); }
+.map-legend__dot--both { background: var(--method-both); }
 
 /* Filterpaneel klapt uit onder de balk; de teller staat dan in het paneel */
 .map-screen:has(#mapFilterPanel:not([hidden])) .map-meta { display: none; }

@@ -502,8 +502,13 @@
   color: var(--ink);
   font-size: .875rem;
 }
+#addSightingSheet :is(.form-input, .form-textarea, .species-picker-btn, .form-btn-secondary, #addSheetCancel) {
+  background: var(--sighting-entry-panel);
+  border-color: var(--sighting-entry-line);
+}
+#addSightingSheet #sightPinBtn { background: var(--sighting-entry-highlight); }
 #addSightingSheet .sheet__header { flex-wrap: wrap; }
-#addSightingSheet .sheet__title { flex: 1 1 max-content; overflow-wrap: anywhere; }
+#addSightingSheet .sheet__title { flex: 1 1 0; overflow-wrap: anywhere; }
 #addSightingSheet #addSheetCancel { margin-inline-start: auto; }
 #addSightingSheet .sighting-method-options {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.25em), 1fr));
@@ -520,20 +525,23 @@
   color: var(--field-cta-text);
   border: 1px solid var(--field-cta);
 }
+#addSightingSheet #addSheetSubmit:not(:disabled) {
+  background: #e3bd7b;
+  border-color: #e3bd7b;
+  color: #292014;
+}
 #addSightingSheet #addSheetSubmit:disabled {
   opacity: 1;
   background: var(--surface-2);
   color: var(--ink-2);
   border-color: var(--field-border);
 }
-#addSightingSheet :is(.sighting-method-choice, .sighting-source-choice).is-selected {
+#addSightingSheet .sighting-source-choice.is-selected {
   background: var(--field-selected);
   color: var(--brand);
   border-color: var(--brand);
 }
-#addSightingSheet .sighting-method-choice strong { font-size: .875rem; }
-#addSightingSheet :is(.sighting-method-choice, .sighting-source-choice).is-selected > span { color: var(--brand); }
-#addSightingSheet :is(.sighting-method-choice, .sighting-source-choice).is-selected strong::before { content: '✓ '; }
+#addSightingSheet .sighting-method-choice strong { font-size: clamp(.75rem, 3.3vw, .875rem); }
 #addSightingSheet :is(.sighting-method-choice, .sighting-source-choice):focus-within {
   outline: 2px solid var(--focus-light);
   box-shadow: 0 0 0 5px var(--focus-ink);

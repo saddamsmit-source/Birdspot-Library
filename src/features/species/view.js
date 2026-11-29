@@ -21,7 +21,7 @@ import { mountPersonalGuide, personalGuideSlot } from './personalGuide.js';
 import { closePhotoInfo, photoInfoMarkup } from '../../utils/photoInfo.js';
 import { openPhotoViewer } from '../../utils/photoViewer.js';
 
-import { BREEDING_BEHAVIORS, methodLabel, sourceLabel, speciesTally } from '../sightings/evidence.js';
+import { BREEDING_BEHAVIORS, methodLabel, observationMethodKey, sourceLabel, speciesTally } from '../sightings/evidence.js';
 import { validDay } from '../insights/analytics.js';
 function guideSightings() { return getSightingsSnapshot().filter(s=>s && typeof s === 'object' && typeof s.speciesId === 'string'); }
 // UX-03R: 'Waargenomen' en de teller volgen de centrale telregel; een soort met alleen suggesties zonder
@@ -980,7 +980,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       else {
         rows.innerHTML=matches.map(item=>
           '<button type="button" class="signature-species-sighting" data-sighting-id="'+escHtml(item.id)+'">' +
-          '<span><strong>'+escHtml(fmtDate(item.date))+'</strong><small>'+escHtml(loadPlaces().find(p=>p.id===item.placeId)?.name || item.locationName || (Number.isFinite(item.lat)&&Number.isFinite(item.lon)?item.lat.toFixed(5)+', '+item.lon.toFixed(5):'Locatie niet vastgelegd'))+'</small><small>'+escHtml(methodLabel(item))+' · '+escHtml(sourceLabel(item))+'</small>' +
+          '<span><strong>'+escHtml(fmtDate(item.date))+'</strong><small>'+escHtml(loadPlaces().find(p=>p.id===item.placeId)?.name || item.locationName || (Number.isFinite(item.lat)&&Number.isFinite(item.lon)?item.lat.toFixed(5)+', '+item.lon.toFixed(5):'Locatie niet vastgelegd'))+'</small><small><span class="sighting-method-text" data-observation-method="'+observationMethodKey(item)+'">'+escHtml(methodLabel(item))+'</span> · '+escHtml(sourceLabel(item))+'</small>' +
           (BREEDING_BEHAVIORS.includes(item.behavior) ? '<small class="sd-breeding-observation">'+escHtml(item.behavior)+'</small>' : '') +
           '</span><span aria-hidden="true">↗</span></button>').join('');
         // UX-02C: alle eigen waarnemingen van deze soort in Mijn waarnemingen (zoeken, filteren, beheren).

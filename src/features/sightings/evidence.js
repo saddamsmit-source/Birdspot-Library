@@ -6,6 +6,12 @@
 export const OBSERVATION_METHODS=Object.freeze({
   seen:'Gezien',heard:'Gehoord',both:'Gezien en gehoord',
 });
+// Vaste kaartkleuren voor iedere weergave van de waarnemingswijze.
+export const OBSERVATION_METHOD_COLORS = Object.freeze({
+  seen: '#2F7DE1',
+  heard: '#F2C230',
+  both: '#F07A26',
+});
 export const OBSERVATION_BREAKDOWN = Object.freeze({
   seen: 'Alleen gezien',
   heard: 'Alleen gehoord',

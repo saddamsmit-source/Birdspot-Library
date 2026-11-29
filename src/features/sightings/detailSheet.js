@@ -10,7 +10,7 @@
 
 import { deleteSighting, updateSighting }   from '../../data/sightings.js';
 import { getPhotosBySighting, getPhoto, deletePhoto, isSightingAudio } from '../../data/db.js';
-import { methodLabel, verificationStatus, normalizeEvidence, observedBySound, countsForList, validPin } from './evidence.js';
+import { methodLabel, observationMethodKey, verificationStatus, normalizeEvidence, observedBySound, countsForList, validPin } from './evidence.js';
 import { escHtml }                          from '../../utils/html.js';
 import { openPhotoViewer } from '../../utils/photoViewer.js';
 import { showToast }                        from '../../app.js';
@@ -19,7 +19,7 @@ import { releaseSightingAudio }             from '../../data/sightingAudio.js';
 import { loadPlaces, renamePlace }         from '../../data/places.js';
 import { placeOf }                          from './sightingQuery.js';
 import { SPECIES } from '../../data/species.js';
-import { appIcon }                          from '../../utils/icons.js';
+import { appIcon, observationIcon }                          from '../../utils/icons.js';
 
 const CERTAINTY_NL = {
   certain:  'Zeker',
@@ -223,7 +223,7 @@ function _renderDetailBody(s, photos, audio, urls) {
       <!-- Waarnemingswijze en identificatiebron -->
       <div class="detail-field">
         <div class="detail-field__label">Waargenomen via</div>
-        <div class="detail-field__value"><span class="sighting-evidence-detail">${escHtml(methodLabel(s))}</span></div>
+        <div class="detail-field__value"><span class="sighting-evidence-detail" data-observation-method="${observationMethodKey(s)}">${observationIcon(observationMethodKey(s))} ${escHtml(methodLabel(s))}</span></div>
       </div>
       ${(() => {
         // UX-03B: één statusbron; dezelfde tekst als lijst, kaart, soortkaart en filter.

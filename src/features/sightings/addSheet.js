@@ -426,7 +426,7 @@ function _renderFormBody() {
   return `${reuse}
     <!-- Soort -->
     <div class="form-field">
-      <label class="form-label">Soort <span class="form-required">*</span></label>
+      <label class="form-label" for="speciesPickerBtn">Soort <span class="form-required">*</span></label>
       <button class="species-picker-btn" id="speciesPickerBtn" type="button">
         <div class="species-picker-btn__icon" aria-hidden="true">${_svgBird()}</div>
         <div class="species-picker-btn__text">
@@ -444,23 +444,23 @@ function _renderFormBody() {
       <div class="form-label">Hoe waargenomen?</div>
       <div class="sighting-method-options" id="sightMethodGroup" role="group" aria-label="Gezien of gehoord">
         ${Object.entries(OBSERVATION_METHODS).map(([value,label]) =>
-          `<label class="sighting-method-choice${_state.observationMethod === value ? ' is-selected' : ''}">
+          `<label class="sighting-method-choice${_state.observationMethod === value ? ' is-selected' : ''}" data-observation-method="${value}">
             <input type="radio" name="observationMethod" value="${value}" ${_state.observationMethod === value ? 'checked' : ''}>
-            ${observationIcon(value)}<strong>${label}</strong>
+            <span class="sighting-method-choice__icon">${observationIcon(value)}</span><strong>${label}</strong>
           </label>`).join('')}
       </div>
       ${!_state.observationMethod ? '<p class="form-hint">Bij deze oudere waarneming is de manier van waarnemen niet vastgelegd. Selecteer die als je hem weet.</p>' : ''}
     </section>
 
     <!-- Datum + Tijd -->
-    <div class="form-field">
-      <label class="form-label" for="sightDate">Datum &amp; tijd <span class="form-required">*</span></label>
+    <div class="form-field sighting-form-section">
+      <label class="form-label" for="sightDate">${appIcon('calendar')} Datum &amp; tijd <span class="form-required">*</span></label>
       <div class="form-row">
         <input type="date" id="sightDate" class="form-input"
           value="${escHtml(_state.date)}" max="${isoToday()}" required>
         <button class="form-btn-secondary" id="sightDateToday" type="button">Vandaag</button>
       </div>
-      <div class="form-row form-row--narrow" style="margin-top:var(--space-2)">
+      <div class="form-row sighting-time-row">
         <input type="time" id="sightTime" class="form-input form-input--time" aria-label="Tijd (optioneel)"
           value="${escHtml(_state.time || '')}" placeholder="--:--">
         <span class="form-hint-inline">optioneel</span>
@@ -468,15 +468,15 @@ function _renderFormBody() {
     </div>
 
     <!-- Locatie -->
-    <div class="form-field">
-      <label class="form-label" for="sightLocation">Locatie</label>
+    <div class="form-field sighting-form-section">
+      <label class="form-label" for="sightLocation">${appIcon('pin')} Locatie</label>
       <div class="form-row">
         <input type="text" id="sightLocation" class="form-input"
           placeholder="bijv. Nationaal Park De Hoge Veluwe"
           value="${escHtml(_state.locationName)}">
       </div>
       <div class="form-row sighting-pin-actions">
-        <button class="form-btn-secondary sighting-pin-btn" id="sightPinBtn" type="button">⌖ Kies pin op kaart</button>
+        <button class="form-btn-secondary sighting-pin-btn" id="sightPinBtn" type="button">${appIcon('pin')} Kies pin op kaart</button>
         <button class="form-btn-secondary" id="sightClearPin" type="button" ${validPin(_state.lat,_state.lon) ? '' : 'hidden'}>Verwijder pin</button>
       </div>
       <div class="form-hint" id="coordsHint">
@@ -485,21 +485,21 @@ function _renderFormBody() {
     </div>
 
     <!-- Media -->
-    <div class="form-field sighting-media-field">
-      <label class="form-label">Foto's &amp; video's</label>
-      <div class="media-attach-row" id="mediaAttachRow">
-        ${_renderMediaItems()}
+    <div class="sighting-form-section sighting-attachments">
+      <div class="sighting-media-field" role="group" aria-labelledby="sightingMediaLabel">
+        <div class="form-label" id="sightingMediaLabel">${appIcon('camera')} Foto's &amp; video's</div>
+        <div class="media-attach-row" id="mediaAttachRow">
+          ${_renderMediaItems()}
+        </div>
+        <p class="form-hint" id="sightingMediaStatus" role="status"></p>
       </div>
-      <p class="form-hint" id="sightingMediaStatus" role="status"></p>
-    </div>
-
-    <!-- Ronde 3: eigen geluidsopnamen (privé op dit toestel) -->
-    <div class="form-field sighting-audio-field">
-      <label class="form-label">Geluidsopnamen</label>
-      <div class="sighting-audio-list" id="audioAttachList">
-        ${_renderAudioItems()}
+      <div class="sighting-audio-field" role="group" aria-labelledby="sightingAudioLabel">
+        <div class="form-label" id="sightingAudioLabel">${appIcon('soundwave')} Geluidsopnamen</div>
+        <div class="sighting-audio-list" id="audioAttachList">
+          ${_renderAudioItems()}
+        </div>
+        <p class="form-hint" id="sightingAudioStatus" role="status"></p>
       </div>
-      <p class="form-hint" id="sightingAudioStatus" role="status"></p>
     </div>
     <details class="sighting-more" id="sightingMore">
       <summary>Meer details</summary>

@@ -15,7 +15,7 @@ import { loadPlaces }       from '../../data/places.js';
 import { getPhoto }         from '../../data/db.js';
 import { getPhotoUrl, revokePhotoUrl } from '../../utils/photoUrl.js';
 import { openDetailSheet }  from './detailSheet.js';
-import { methodLabel, verificationStatus } from './evidence.js';
+import { methodLabel, observationMethodKey, verificationStatus } from './evidence.js';
 import { escHtml }          from '../../utils/html.js';
 import { SIGHTING_PERIODS, SEASONS, SEASON_ORDER } from '../../data/seasons.js';
 import {
@@ -101,7 +101,7 @@ export async function renderSightings(el, { sightingId, speciesId, linkedDetail,
             <legend>${escHtml(group.label)}</legend>
             <div class="sightings-filter-options">
               ${group.options.map(([value, label]) => `
-                <button type="button" class="sightings-filter-option" data-group="${group.key}" data-value="${value}"
+                <button type="button" class="sightings-filter-option" data-group="${group.key}" data-value="${value}"${group.key === 'method' ? ` data-observation-method="${value}"` : ''}
                   aria-pressed="false">${escHtml(label)}</button>`).join('')}
             </div>
           </fieldset>`).join('')}
@@ -222,11 +222,11 @@ function renderToolsState(ctx, shown, sightings, placesById) {
   }
   for (const group of FILTER_GROUPS) {
     for (const value of view.filters[group.key]) {
-      chips.push([`${group.key}:${value}`, group.options.find(([v]) => v === value)?.[1] || value]);
+      chips.push([`${group.key}:${value}`, group.options.find(([v]) => v === value)?.[1] || value, group.key === 'method' ? value : '']);
     }
   }
-  el.querySelector('#sightingsChips').innerHTML = chips.map(([key, label]) =>
-    `<button type="button" class="sightings-chip" data-chip="${escHtml(key)}" aria-label="${escHtml(label)} verwijderen">
+  el.querySelector('#sightingsChips').innerHTML = chips.map(([key, label, method]) =>
+    `<button type="button" class="sightings-chip" data-chip="${escHtml(key)}"${method ? ` data-observation-method="${method}"` : ''} aria-label="${escHtml(label)} verwijderen">
       <span>${escHtml(label)}</span><span aria-hidden="true">×</span></button>`).join('')
     + (chips.length > 1 && (shown || !total) ? '<button type="button" class="sightings-chip sightings-chip--clear" id="sightingsClearAll">Wis filters</button>' : '');
   el.querySelector('#sightingsResult').textContent = !total ? ''
@@ -350,7 +350,7 @@ function buildCard(s, placesById) {
         ${where.kind !== 'none' ? `<span class="sight-card__place sight-card__place--${where.kind}">${appIcon('pin')}<span class="sight-card__place-name">${where.kind === 'gps' ? 'Alleen GPS' : escHtml(where.name)}</span></span>` : ''}
       </div>
       <div class="sight-card__tags">
-        ${method ? `<span class="sighting-observed-pill ${s.observationMethod === 'heard' ? 'is-heard' : ''}">${observationIcon(s.observationMethod)} ${escHtml(method)}</span>` : ''}
+        ${method ? `<span class="sighting-observed-pill" data-observation-method="${observationMethodKey(s)}">${observationIcon(s.observationMethod)} ${escHtml(method)}</span>` : ''}
         ${showStatus ? `<span class="sighting-status-pill sighting-merlin-pill${status.key.startsWith('birdnet') || status.key === 'check-unknown' ? ' sighting-birdnet-pill' : ''}${unchecked ? ' is-unchecked' : ''}" data-status="${status.key}">${appIcon('shield')} ${escHtml(status.label)}</span>` : ''}
         ${certainty && !unchecked ? `<span class="sight-certainty sight-certainty--${escHtml(s.certainty)}">${escHtml(certainty)}</span>` : ''}
         ${photos ? `<span class="sight-media" aria-label="${photos} ${photos === 1 ? 'foto of video' : 'foto’s of video’s'}">${appIcon('camera')} ${photos}</span>` : ''}

@@ -48,8 +48,8 @@ export function tabBar(active = 'herkenning') {
       aria-selected="${key === active}" aria-controls="sdPanel-${key}">${icon(ic)}<span>${label}</span></button>`).join('') + '</div>';
 }
 
-function tile(ic, label, value, extra = '') {
-  return `<div class="sd-tile">${icon(ic)}<span class="sd-tile__label">${esc(label)}</span><strong class="sd-tile__value">${value}</strong>${extra}</div>`;
+function tile(ic, label, value, extra = '', method = '') {
+  return `<div class="sd-tile"${method ? ` data-observation-method="${method}"` : ''}>${icon(ic)}<span class="sd-tile__label">${esc(label)}</span><strong class="sd-tile__value">${value}</strong>${extra}</div>`;
 }
 
 const PLUMAGE = [
@@ -718,8 +718,8 @@ export function minePanel(stats, fmtDate) {
   return '<div class="sd-tiles sd-tiles--2 sd-tiles--observations">' +
     tile('count', 'Waarnemingen', String(stats.count)) +
     tile('pin', 'Plekken', String(stats.places.length)) +
-    tile('eye', 'Gezien', String(stats.seen || 0)) +
-    tile('heard', 'Gehoord', String(stats.heard || 0)) +
+    tile('eye', 'Gezien', String(stats.seen || 0), '', 'seen') +
+    tile('heard', 'Gehoord', String(stats.heard || 0), '', 'heard') +
     (stats.unknown ? tile('info', 'Wijze onbekend', String(stats.unknown)) : '') +
     (stats.first ? tile('first', 'Eerste', esc(fmtDate(stats.first))) : '') +
     (stats.last ? tile('last', 'Laatste', esc(fmtDate(stats.last))) : '') + '</div>';
