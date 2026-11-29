@@ -33,7 +33,8 @@ PLACES = [
 ]
 ROWS = [
     # Merel: vorig jaar eerst gezien → op de lijst, niet nieuw dit jaar
-    {"id": "k1", "speciesId": "sp045", "speciesName": "Merel", "date": f"{Y - 1}-06-01", "placeId": "pl_tuin", "lat": 52.1, "lon": 5.1, "observationMethod": "seen"},
+    {"id": "k1", "speciesId": "sp045", "speciesName": "Merel", "date": f"{Y - 1}-06-01", "placeId": "pl_tuin", "lat": 52.1, "lon": 5.1,
+     "locationName": "Achtertuin", "observationMethod": "seen", "audioIds": ["qa-audio"]},
     {"id": "k2", "speciesId": "sp045", "speciesName": "Merel", "date": f"{Y}-02-03", "placeId": "pl_tuin", "lat": 52.1, "lon": 5.1, "observationMethod": "seen"},
     # Roerdomp en Rietgors: nieuw dit jaar
     {"id": "k3", "speciesId": "sp243", "speciesName": "Roerdomp", "date": f"{Y}-04-02", "placeId": "pl_hut", "lat": 53.371, "lon": 6.201,
@@ -139,6 +140,24 @@ def main():
             assert "2 onzekere waarnemingen tellen niet mee" in p.locator(".profile-note").inner_text()
             p.screenshot(path=str(SHOTS / "profile_k7_lists_390.png"), full_page=True)
             print("K7-02 OK — lijsten in het profiel")
+
+            year_select = p.locator("#profileYear")
+            assert year_select.input_value() == str(Y)
+            year_select.select_option(str(Y - 1))
+            tile_counts = p.locator(".profile-stats--lists strong").all_text_contents()
+            assert tile_counts == ["3", "1", "1"], tile_counts
+            year_counts = p.locator(".profile-year-stats strong").all_text_contents()
+            assert year_counts == ["1", "1", "1"], year_counts
+            assert p.locator(".profile-list--places .profile-row__name").all_text_contents() == ["Achtertuin"]
+            p.locator('[data-profile-stat="media"]').click()
+            p.locator("#journalTimeline [data-journal-id='k1']").wait_for(timeout=6000)
+            assert p.locator("#journalYear").input_value() == str(Y - 1)
+            assert "Met beeld of geluid" in p.locator("#journalSelectionLabel").inner_text()
+            p.locator("#appBack").click()
+            year_select.wait_for()
+            assert year_select.input_value() == str(Y - 1)
+            year_select.select_option(str(Y))
+            print("K7-10 OK — jaar wisselt telling, jaarlijst en plekken; dagboek opent gefilterd en Terug herstelt het jaar")
 
             all_list = p.locator("#profileAllSpecies .profile-list")
             assert all_list.locator("li").count() == 0
