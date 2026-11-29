@@ -231,12 +231,24 @@ def main():
             mapbox = sec.locator('#homeHotspotMap')
             mapbox.scroll_into_view_if_needed()
             expect(mapbox).to_be_in_viewport()
-            page.wait_for_function("document.querySelectorAll('#homeHotspotMap .leaflet-tile-loaded').length > 0 || /hieronder/.test(document.querySelector('#hotspotMapStatus')?.textContent || '')", timeout=25000)
+            pin_selector = '.leaflet-marker-icon, .leaflet-overlay-pane svg path'
+            page.wait_for_function("""pins => {
+                const map = document.querySelector('#homeHotspotMap');
+                return (map?.querySelector('.leaflet-tile-loaded') && map.querySelector(pins)) ||
+                    /hieronder/.test(document.querySelector('#hotspotMapStatus')?.textContent || '');
+            }""", arg=pin_selector, timeout=25000)
             tiles = mapbox.locator('.leaflet-tile-loaded').count()
-            pins = mapbox.locator('.leaflet-marker-icon, path.leaflet-interactive').count()
+            pins = mapbox.locator(pin_selector).count()
             mapbox.screenshot(path=str(OUT / 'F07_hotspotkaart.png'))
             assert tiles > 0 and pins > 0, f'kaart niet geladen of geen pin (tegels {tiles}, pins {pins}, status {sec.locator("#hotspotMapStatus").inner_text()!r})'
             places = sec.locator('.hotspot-place').count()
+            open_map = mapbox.get_by_role('button', name='Open volledige kaart', exact=True)
+            if server or open_map.count():
+                open_map.click()
+                expect(page.locator('#screen-map')).to_be_visible(timeout=15000)
+                expect(page.locator('#mapDetailSheet')).to_have_attribute('inert', '')
+                page.go_back()
+                expect(sec.locator('.hotspot-place')).to_have_count(places)
             sec.locator('.hotspot-place').first.click()
             expect(page.locator('#screen-map')).to_be_visible(timeout=15000)
             page.go_back()
