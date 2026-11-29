@@ -35,7 +35,16 @@ SMALL = """root => [...(document.querySelector(root) || document.body).querySele
   .map(e => { const r = e.getBoundingClientRect(); return `${e.tagName.toLowerCase()}#${e.id}.${[...e.classList].join('.')} "${(e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 18)}" ${Math.round(r.width)}x${Math.round(r.height)}`; })"""
 
 SWEEP = """root => { const out = [];
-  const parse = c => { const m = (c.match(/[\\d.]+/g) || [0, 0, 0, 0]).map(Number); return { rgb: m.slice(0, 3), a: m.length > 3 ? m[3] : 1 }; };
+  const parse = c => {
+    // Chromium serializes color-mix(in srgb, …) with channels in the 0–1 range.
+    if (c.startsWith('color(srgb ')) {
+      const [channels, alpha = '1'] = c.slice('color(srgb '.length, -1).split('/');
+      const rgb = channels.trim().split(/\\s+/).map(channel => Math.min(1, Math.max(0, Number(channel))) * 255);
+      return { rgb, a: Number(alpha) };
+    }
+    const m = (c.match(/[\\d.]+/g) || [0, 0, 0, 0]).map(Number);
+    return { rgb: m.slice(0, 3), a: m.length > 3 ? m[3] : 1 };
+  };
   const lin = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; };
   const L = rgb => .2126 * lin(rgb[0]) + .7152 * lin(rgb[1]) + .0722 * lin(rgb[2]);
   const bgOf = el => { for (let n = el; n; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.backgroundImage !== 'none') return null; const p = parse(cs.backgroundColor); if (p.a > .85) return p.rgb; } return [255, 255, 255]; };
