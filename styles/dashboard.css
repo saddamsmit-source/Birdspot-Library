@@ -610,6 +610,14 @@
 .hotspot-wrap {
   padding: 0 var(--space-16) var(--space-8);
 }
+#hotspotsSection .section-head { justify-content: space-between; gap: var(--space-8); }
+.hotspot-year select {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface); color: var(--ink);
+}
 
 .hotspot-map {
   display: block;
@@ -703,7 +711,10 @@
   margin: 0;
 }
 .hotspot-map-status[hidden] { display: none; }
-.hotspot-meta { padding-block: 12px 10px; }
+.hotspot-meta {
+  display: grid; gap: 2px; margin: var(--space-8) 0 0;
+  padding: var(--space-8); border-radius: var(--r-sm);
+}
 .hotspot-location-list { display: grid; gap: 8px; margin-top: 8px; }
 .hotspot-place {
   display: flex;
@@ -732,6 +743,8 @@
   font-size: 25px;
   line-height: 1;
 }
+.hotspot-place__pin:has([data-icon="star"]) { background: var(--warn-soft); color: var(--warn-ink); }
+.hotspot-place__pin [data-icon="star"] { fill: currentColor; }
 .hotspot-place__details { display: grid; gap: 3px; min-width: 0; flex: 1; }
 .hotspot-place__details strong {
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -744,16 +757,21 @@
 .hotspot-place__count {
   display: grid;
   place-items: center;
-  flex: 0 0 30px;
+  flex: 0 0 42px;
+  align-content: center;
   min-height: 30px;
+  padding-block: 3px;
   border-radius: 10px;
   background: var(--brand-light);
   color: #073a2d;
   font-size: 13px;
   font-weight: 800;
 }
+.hotspot-place__count small { font-size: 10px; font-weight: 650; line-height: 1; }
 .hotspot-more {
   margin: 10px 0 0;
+  border-radius: var(--r-sm);
+  padding: var(--space-4) var(--space-8);
   text-align: center;
   color: var(--muted);
   font-size: var(--fs-meta);

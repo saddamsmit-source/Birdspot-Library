@@ -10,6 +10,8 @@ function closeTopLayer(leavingEntry) {
   if (photoEditor) { photoEditor.querySelector('.sd-guide-close').click(); return true; }
   const search = document.querySelector('#appSearchDialog[open]');
   if (search) { search.querySelector('.app-search-close').click(); return true; }
+  const favorites = document.querySelector('#mapFavoritesDialog[open]');
+  if (favorites) { favorites.close(); return true; }
   // Reverse DOM order breaks equal-z-index ties in the same way as painting.
   // Een waarneming kan al in de DOM staan voordat de openingsanimatie begint.
   const selectors = '.sheet-overlay.open,.sheet-overlay[data-route-detail],#detailSightingSheet:not([data-closing]),.signature-lightbox,.lightbox,.confirm-overlay,.manual-pin-dialog,#mapDetailSheet.open,#mapPinPanel';

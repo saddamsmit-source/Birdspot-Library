@@ -466,6 +466,22 @@ export async function renamePlace(id, name) {
   });
 }
 
+/** Bewaar de favoriet op de vaste plek, ook als deze geen waarnemingen meer heeft. */
+export async function setPlaceFavorite(id, favorite) {
+  const { withDataWrite } = await import('./opJournal.js');
+  return withDataWrite(async () => {
+    await ensurePlaceMigrations();
+    return withPlacesTx(({ places, tombstones, meta }) => {
+      if (!migrationsDone(meta)) throw new PlaceMigrationPendingError();
+      const place = !tombstones.has(id) && places.find(item => item.id === id);
+      if (!place) return { result: null };
+      if ((place.favorite === true) === favorite) return { result: place };
+      const next = { ...place, favorite, updatedAt: new Date().toISOString() };
+      return { put: [next], result: next };
+    }, ['meta'], { readMeta: PLACE_MIGRATIONS });
+  });
+}
+
 /**
  * Plek voor een nieuwe waarneming: de gekozen bestaande plek als die nog bestaat (en geen grafsteen
  * heeft), anders een nieuwe plek. Alles binnen één transactie op de actuele plekken.
