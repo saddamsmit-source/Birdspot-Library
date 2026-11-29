@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.78 · Putter in de vogelgids (29 november 2026)
+
+Een volwassen rustfoto toont het rode gezicht en de brede gele vleugelband meteen. Het eerdere portret blijft bij Mannetje. In vlucht toont het beeld van Bengt Nyman. De opname met sterke kleurzweem staat bij Overige herkenningsfoto’s. [R09b op GitHub](https://github.com/saddamsmit-source/Birdspot-Library/pull/416).
+
 ## Aviandra 1.27.77 · Waarnemingskleuren en invoer (29 november 2026)
 
 Gezien is blauw, Gehoord geel en Gezien en gehoord oranje. De kaart gebruikt dezelfde kleuren als het formulier, de lijst, de soortkaart, het Dagboek en de grafieken. In het formulier krijgen datum, locatie en bijlagen een eigen groep op een warm, neutraal vlak. Opslaan blijft onderaan bereikbaar.

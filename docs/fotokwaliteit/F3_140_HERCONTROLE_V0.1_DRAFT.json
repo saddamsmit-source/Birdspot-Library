@@ -8519,9 +8519,9 @@
             "Vergelijking met Sijs in vrije vlucht mist een passend Sijs-beeld."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
+            "status": "DECIDED",
+            "decision": "B — eerst de Putter-fotokeuze uitvoeren en de drie opnamen laten beoordelen op soort, geluidstype en kwaliteit. Eigenaar bevestigde optie B op 29 november 2026.",
+            "date": "2026-11-29",
             "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/416",
             "remainingOpen": [
               "ANWB-soortpassage niet ingezien.",
@@ -8550,7 +8550,7 @@
       "currentAssets": {
         "imageSlots": [
           {
-            "role": "Hoofdfoto (Mannetje)",
+            "role": "Verenkleed (Mannetje)",
             "path": "/assets/species/plumage/sp037-adult_m.webp",
             "oldRights": "VERIFIED"
           },
@@ -8570,13 +8570,13 @@
             "oldRights": "VERIFIED"
           },
           {
-            "role": "In vlucht (voorwaardelijk)",
+            "role": "Overige herkenningsfoto’s (Vleugels gespreid)",
             "path": "/assets/species/plumage/sp037-flight-free.webp",
             "oldRights": "NEW (Commons, Holger Uwe Schmitt, CC BY-SA 4.0; SHA-1 origineel 1c5eb195)",
             "addedIn": "F3-R10b-media"
           },
           {
-            "role": "Overige herkenningsfoto's",
+            "role": "Hoofdfoto (Volwassen)",
             "path": "/assets/species/sp037.webp",
             "oldRights": "VERIFIED"
           }
@@ -8651,7 +8651,7 @@
           "photos": [
             {
               "path": "/assets/species/plumage/sp037-adult_m.webp",
-              "role": "Hoofdfoto (Mannetje)",
+              "role": "Verenkleed (Mannetje)",
               "source": "https://commons.wikimedia.org/wiki/File:European_goldfinch_(Carduelis_carduelis)_male.jpg",
               "author": "Charles J. Sharp",
               "license": "CC BY-SA 3.0",
@@ -8665,7 +8665,8 @@
               "quality": "PARTIALLY TESTED - lokale foto visueel beoordeeld",
               "roleCheck": "PARTIALLY TESTED - zichtbare kenmerken getoetst, onafhankelijke beoordeling open",
               "rightsREV2": "PARTIALLY TESTED - actuele individuele Commons-licentie komt overeen, credits aanwezig in de gidsregistratie",
-              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md"
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md",
+              "previousRole": "Hoofdfoto (Mannetje)"
             },
             {
               "path": "/assets/species/plumage/sp037-adult_f.webp",
@@ -8723,7 +8724,7 @@
             },
             {
               "path": "/assets/species/plumage/sp037-flight-free.webp",
-              "role": "In vlucht (voorwaardelijk)",
+              "role": "Overige herkenningsfoto’s (Vleugels gespreid)",
               "source": "https://commons.wikimedia.org/wiki/File:Ist_es_der_Niedernhaller_Distelfink_der_mir_da_vor_die_Kamera_geflogen_ist_%3F%3F%3F_01.jpg",
               "author": "Holger Uwe Schmitt",
               "license": "CC BY-SA 4.0",
@@ -8735,13 +8736,14 @@
               "sourceRgbDifference": 0.41,
               "identity": "PARTIALLY TESTED - origineel en gidsbeeld technisch gematcht, soortrol visueel beoordeeld",
               "quality": "PARTIALLY TESTED - lokale foto visueel beoordeeld",
-              "roleCheck": "PARTIALLY TESTED - zichtbare kenmerken getoetst, onafhankelijke beoordeling open",
+              "roleCheck": "PARTIALLY TESTED - buiten vlucht en fotoparen als overige herkenningsfoto; vliegfase onzeker",
               "rightsREV2": "PARTIALLY TESTED - actuele individuele Commons-licentie komt overeen, credits aanwezig in de gidsregistratie",
-              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md"
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md",
+              "previousRole": "In vlucht (voorwaardelijk)"
             },
             {
               "path": "/assets/species/sp037.webp",
-              "role": "Overige herkenningsfoto's",
+              "role": "Hoofdfoto (Volwassen)",
               "source": "https://commons.wikimedia.org/wiki/File:Carduelis_carduelis_close_up.jpg",
               "author": "Francis C. Franklin",
               "license": "CC BY-SA 3.0",
@@ -8755,7 +8757,8 @@
               "quality": "PARTIALLY TESTED - lokale foto visueel beoordeeld",
               "roleCheck": "PARTIALLY TESTED - zichtbare kenmerken getoetst, onafhankelijke beoordeling open",
               "rightsREV2": "PARTIALLY TESTED - actuele individuele Commons-licentie komt overeen, credits aanwezig in de gidsregistratie",
-              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md"
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md",
+              "previousRole": "Overige herkenningsfoto's"
             }
           ],
           "sources": {
@@ -8789,7 +8792,8 @@
           "text": {
             "snelHerkennen": "PARTIALLY TESTED - bestaand veldonderscheid vergeleken met directe bron en gidsbeeld",
             "herkenning": "PARTIALLY TESTED - kader voor leeftijd en verwarring beoordeeld",
-            "voorstel": "Beoordeel de bestaande duidelijke rustfoto als eerste beeld. Laat de roep beluisteren en geef de vluchtbeelden alleen de aantoonbare rol."
+            "voorstel": "Beoordeel de bestaande duidelijke rustfoto als eerste beeld. Laat de roep beluisteren en geef de vluchtbeelden alleen de aantoonbare rol.",
+            "uitvoeringR09b": "De rustige volwassen Putter is hoofdfoto. De mannetjesfoto blijft in Verenkleed. De neutrale opname van Bengt Nyman blijft in de vluchtsectie. De warme opname van Holger Uwe Schmitt staat bij Overige herkenningsfoto’s en valt buiten fotoparen."
           },
           "lookalikes": [
             {
@@ -8836,20 +8840,18 @@
           },
           "materialGaps": [
             "ANWB-soortpassage niet ingezien.",
-            "Twee vluchtbeelden tonen Putter. De kwaliteit en bruikbaarheid van de vrije-vluchtrollen zijn nog niet afgetekend. Eén beeld is al voorwaardelijk.",
-            "De tweede rustfoto is een bestaand hoofdfoto-alternatief. Besluit over volgorde en vliegfotorollen open.",
-            "Menselijke luisterproef op de Putter-roep, inclusief eventuele vervorming bij hoge pieken, staat open."
+            "Menselijke luisterproef op de Putter-roep, inclusief eventuele vervorming bij hoge pieken, staat open.",
+            "Onafhankelijke beoordeling van de Putter-soortkaart en de keuze van de twee beeldrollen blijft open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
+            "status": "DECIDED",
+            "decision": "B — eerst de Putter-fotokeuze uitvoeren en de drie opnamen laten beoordelen op soort, geluidstype en kwaliteit. Eigenaar bevestigde optie B op 29 november 2026.",
+            "date": "2026-11-29",
             "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/416",
             "remainingOpen": [
               "ANWB-soortpassage niet ingezien.",
-              "Twee vluchtbeelden tonen Putter. De kwaliteit en bruikbaarheid van de vrije-vluchtrollen zijn nog niet afgetekend. Eén beeld is al voorwaardelijk.",
-              "De tweede rustfoto is een bestaand hoofdfoto-alternatief. Besluit over volgorde en vliegfotorollen open.",
-              "Menselijke luisterproef op de Putter-roep, inclusief eventuele vervorming bij hoge pieken, staat open."
+              "Menselijke luisterproef op de Putter-roep, inclusief eventuele vervorming bij hoge pieken, staat open.",
+              "Onafhankelijke beoordeling van de Putter-soortkaart en de keuze van de twee beeldrollen blijft open."
             ]
           },
           "fullPass": false,
@@ -9118,9 +9120,9 @@
             "Voor de zangopname uit Brjansk staat de menselijke luistercontrole open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
+            "status": "DECIDED",
+            "decision": "B — eerst de Putter-fotokeuze uitvoeren en de drie opnamen laten beoordelen op soort, geluidstype en kwaliteit. Eigenaar bevestigde optie B op 29 november 2026.",
+            "date": "2026-11-29",
             "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/416",
             "remainingOpen": [
               "ANWB-soortpassage niet ingezien.",
@@ -20505,7 +20507,7 @@
           "sp037",
           "sp038"
         ],
-        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "status": "PARTIALLY TESTED / OWNER DECISION B / HUMAN AUDIO REVIEW OPEN",
         "date": "2026-11-29",
         "baseSHA": "a7eb1496fb2066d70721d7a96c0a93ac6557c1fe",
         "ownerStart": "29-11-2026: eigenaar vroeg na Samsung-terugkoppeling verder te gaan met de volgende rondes",
@@ -20516,8 +20518,8 @@
     "counts": {
       "total": 140,
       "reexamined": 27,
-      "ownerGateOpen": 3,
-      "ownerDecisions": 24,
+      "ownerGateOpen": 0,
+      "ownerDecisions": 27,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
     },
@@ -20594,6 +20596,12 @@
         "batch": "F3-REV2-R08",
         "decision": "B voor Kuifmees, Staartmees, Vink: eigenaar vroeg ‘Ga verder en zet live’ direct na advies B. Releaseautorisatie ontvangen, pre-releasegates niet opgeheven.",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/386"
+      },
+      {
+        "date": "2026-11-29",
+        "batch": "F3-REV2-R09",
+        "decision": "B — eerst de Putter-fotokeuze uitvoeren en de drie opnamen laten beoordelen op soort, geluidstype en kwaliteit. Eigenaar bevestigde optie B op 29 november 2026.",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/416"
       }
     ]
   }

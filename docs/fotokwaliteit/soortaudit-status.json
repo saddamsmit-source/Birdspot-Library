@@ -3284,7 +3284,7 @@
    "assets": [
     {
      "image": "/assets/species/plumage/sp037-adult_m.webp",
-     "role": "Hoofdfoto (Mannetje)",
+     "role": "Verenkleed (Mannetje)",
      "content": "Putter met rood masker, brede gele vleugelband en zwart-witte kop.",
      "sexAge": "Fotograaf benoemt mannetje. Rood reikt achter het oog.",
      "quality": "Goed beeld van kop en gevouwen vleugel.",
@@ -3296,7 +3296,12 @@
        "De fotograaf benoemt een mannetje. Het rode masker reikt achter het oog."
       ]
      },
-     "flight": null
+     "flight": null,
+     "previousR09b": {
+      "role": "Hoofdfoto (Mannetje)",
+      "verdict": "goedgekeurd",
+      "flight": null
+     }
     },
     {
      "image": "/assets/species/plumage/sp037-adult_f.webp",
@@ -3362,11 +3367,11 @@
     },
     {
      "image": "/assets/species/plumage/sp037-flight-free.webp",
-     "role": "In vlucht",
-     "content": "Putter vrij in de lucht van opzij met half geheven vleugels, rood gezicht, zwart-witte kop en brede gele vleugelband; poten hangen omlaag.",
+     "role": "Overige herkenningsfoto’s (Vleugels gespreid)",
+     "content": "Putter met gespreide vleugels in zijaanzicht, met brede vleugelband en sterk bewerkte kleuren.",
      "sexAge": "Geslacht niet vastgesteld; rood masker overlapt tussen de geslachten.",
-     "quality": "Scherp genoeg voor vleugelband en kop, maar sterke HDR-bewerking met oranje kleurzweem. Voorlopig; vervanging met natuurlijke kleuren gewenst.",
-     "verdict": "voorwaardelijk",
+     "quality": "De gespreide vleugel toont de ligging van de vleugelband. De kleuren zijn sterk bewerkt.",
+     "verdict": "uit-rol",
      "addedIn": "F3-R10b-media",
      "rights": {
       "status": "VERIFIED",
@@ -3379,23 +3384,68 @@
       "nameNL": "Putter",
       "registry": "GUIDE_POSES[1]",
       "sexLabel": null,
-      "class": "vlucht",
+      "class": "houding-onzeker",
       "quality": "matig",
-      "decision": "voorwaardelijk",
-      "target": null,
-      "newLabel": null,
-      "newNote": "Voorlopige foto: sterk bewerkte kleuren.",
-      "reason": "Hercontrole origineel 16-11-2026: Putter vrij in de lucht tegen egale lucht, geen tak of ondergrond in beeld; vleugels half geheven, poten hangen omlaag. Soort zeker (rood masker, zwart-witte kop, gele vleugelband). Sterke HDR-bewerking geeft een oranje kleurzweem over de witte en bruine delen; niet definitief. Vervanging gewenst: scherpe Putter in vrije vlucht met natuurlijke kleuren.",
-      "airborne": true,
+      "decision": "uit-rol",
+      "target": "overig",
+      "newLabel": "Vleugels gespreid",
+      "newNote": "De gespreide vleugel toont de ligging van de vleugelband. De kleuren zijn sterk bewerkt.",
+      "reason": "De zichtbare poten steken onder het lichaam uit. De vliegfase is onzeker. De sterke kleurzweem beperkt vergelijking van het verenkleed.",
+      "airborne": false,
       "rights": "VERIFIED",
       "rightsNote": "Commons-metadata 16-11-2026 via intake-workflow: auteur Holger Uwe Schmitt, CC BY-SA 4.0, bron-SHA-1 1c5eb195f1df8481b38c986f20fe55b87a01f887 gepind",
       "replacement": "gewenst",
-      "reviewed": "2026-11-16"
+      "reviewed": "2026-11-16",
+      "reviewedOn": "2026-11-29",
+      "history": [
+       {
+        "n": 153,
+        "id": "sp037",
+        "nameNL": "Putter",
+        "registry": "GUIDE_POSES[1]",
+        "sexLabel": null,
+        "class": "vlucht",
+        "quality": "matig",
+        "decision": "voorwaardelijk",
+        "target": null,
+        "newLabel": null,
+        "newNote": "Voorlopige foto: sterk bewerkte kleuren.",
+        "reason": "Hercontrole origineel 16-11-2026: Putter vrij in de lucht tegen egale lucht, geen tak of ondergrond in beeld; vleugels half geheven, poten hangen omlaag. Soort zeker (rood masker, zwart-witte kop, gele vleugelband). Sterke HDR-bewerking geeft een oranje kleurzweem over de witte en bruine delen; niet definitief. Vervanging gewenst: scherpe Putter in vrije vlucht met natuurlijke kleuren.",
+        "airborne": true,
+        "rights": "VERIFIED",
+        "rightsNote": "Commons-metadata 16-11-2026 via intake-workflow: auteur Holger Uwe Schmitt, CC BY-SA 4.0, bron-SHA-1 1c5eb195f1df8481b38c986f20fe55b87a01f887 gepind",
+        "replacement": "gewenst",
+        "reviewed": "2026-11-16"
+       }
+      ]
+     },
+     "previousR09b": {
+      "role": "In vlucht",
+      "verdict": "voorwaardelijk",
+      "flight": {
+       "n": 153,
+       "id": "sp037",
+       "nameNL": "Putter",
+       "registry": "GUIDE_POSES[1]",
+       "sexLabel": null,
+       "class": "vlucht",
+       "quality": "matig",
+       "decision": "voorwaardelijk",
+       "target": null,
+       "newLabel": null,
+       "newNote": "Voorlopige foto: sterk bewerkte kleuren.",
+       "reason": "Hercontrole origineel 16-11-2026: Putter vrij in de lucht tegen egale lucht, geen tak of ondergrond in beeld; vleugels half geheven, poten hangen omlaag. Soort zeker (rood masker, zwart-witte kop, gele vleugelband). Sterke HDR-bewerking geeft een oranje kleurzweem over de witte en bruine delen; niet definitief. Vervanging gewenst: scherpe Putter in vrije vlucht met natuurlijke kleuren.",
+       "airborne": true,
+       "rights": "VERIFIED",
+       "rightsNote": "Commons-metadata 16-11-2026 via intake-workflow: auteur Holger Uwe Schmitt, CC BY-SA 4.0, bron-SHA-1 1c5eb195f1df8481b38c986f20fe55b87a01f887 gepind",
+       "replacement": "gewenst",
+       "reviewed": "2026-11-16"
+      }
      }
     },
     {
      "image": "/assets/species/sp037.webp",
-     "role": "Overige herkenningsfoto's",
+     "role": "Hoofdfoto (Volwassen)",
      "content": "Volwassen Putter op een tak met brede gele vleugelband en rood gezicht.",
      "sexAge": "Volwassen kleed. Geslacht onbekend.",
      "quality": "Aanvullend zijportret met lichte snavel.",
@@ -3405,7 +3455,12 @@
       "note": "bronaudit 09-11: zelfde opname (ORB+RANSAC tegen bronbeeld), CC BY-SA 3.0 · Francis C. Franklin",
       "annotations": []
      },
-     "flight": null
+     "flight": null,
+     "previousR09b": {
+      "role": "Overige herkenningsfoto's",
+      "verdict": "goedgekeurd",
+      "flight": null
+     }
     }
    ],
    "corrections": [

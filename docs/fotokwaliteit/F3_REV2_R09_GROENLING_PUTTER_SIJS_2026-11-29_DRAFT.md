@@ -53,4 +53,18 @@ C. Parkeer de gemelde gaten per soort en begin daarna met Kneu, Goudvink en Appe
 
 Advies B.
 
-**Eindmarkering · F3-REV2-R09 · PARTIALLY TESTED · eigenaarbesluit open.**
+## R09b · Optie B gekozen op 29 november 2026
+
+De eigenaar koos optie B. De heldere volwassen rustfoto van Francis C. Franklin staat bovenaan. Het eerdere portret van Charles J. Sharp blijft bij Mannetje. Het vrije-vluchtbeeld van Bengt Nyman toont vleugels en staart zonder sterke kleurzweem en blijft in de vluchtsectie. De warme opname van Holger Uwe Schmitt krijgt de neutrale houding Vleugels gespreid onder Overige herkenningsfoto’s. De bestaande kleedvergelijkingen en broncredits zijn behouden. De landingsfoto bij Sijs houdt haar bestaande positie.
+
+| Soort | Geluidstype bij de bron | Origineel | Lengte |
+|---|---|---|---|
+| Groenling | Zang | [Direct afspelen](https://upload.wikimedia.org/wikipedia/commons/f/f4/Carduelis_chloris.ogg) | 10.6 s |
+| Putter | Roep | [Direct afspelen](https://upload.wikimedia.org/wikipedia/commons/c/c6/Goldfinch_%28Carduelis_carduelis%29_call_-_Oslo%2C_Norway_2021-03-25.mp3) | 20.4 s |
+| Sijs | Zang | [Direct afspelen](https://upload.wikimedia.org/wikipedia/commons/3/36/Carduelis_spinus.ogg) | 10.0 s |
+
+Luister per opname of de soort en het geluidstype kloppen en of de vogel verstaanbaar is tussen achtergrondgeluiden. Geef bij Putter aan of vervorming hoorbaar is. De bestaande intake vraagt een menselijke beoordelaar. Tot die beoordeling blijven de drie bestanden uitsluitend kandidaten.
+
+Stand R09b. 27/140 herbeoordeeld, 27 eigenaarbesluiten vastgelegd, 0 volledig afgetekend. Luistercontrole en onafhankelijke soortreview blijven open. Deze gidsaanpassing staat in reviewversie 1.27.78.
+
+**Eindmarkering · F3-REV2-R09b · PARTIALLY TESTED · optie B vastgelegd.**

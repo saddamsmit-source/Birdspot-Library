@@ -6283,7 +6283,6 @@ export const GUIDE_HEROES = Object.freeze({
   "sp251": "/assets/species/plumage/sp251-portrait.webp",
   "sp029": "/assets/species/plumage/sp029-adult_m.webp",
   "sp099": "/assets/species/plumage/sp099-adult_m.webp",
-  "sp037": "/assets/species/plumage/sp037-adult_m.webp",
   "sp101": "/assets/species/plumage/sp101-hero-male.webp",
   "sp112": "/assets/species/plumage/sp112-hero-male.webp",
   "sp061": "/assets/species/plumage/sp061-hero-male.webp",
@@ -7527,10 +7526,10 @@ export const GUIDE_POSES = Object.freeze({
     {
       "nl": "Putter",
       "latin": "Carduelis carduelis",
-      "label": "In vlucht",
-      "flight": true,
-      "alt": "Putter in vrije vlucht van opzij tegen een lichte lucht: rood gezicht, zwart-witte kop, brede gele vleugelband; poten hangen omlaag.",
-      "note": "Voorlopige foto: sterk bewerkte kleuren. Vrije vlucht van opzij: let op de brede gele band op de zwarte vleugel en het rode gezicht.",
+      "label": "Vleugels gespreid",
+      "flight": false,
+      "alt": "Putter met gespreide vleugels in zijaanzicht, met brede vleugelband en sterk bewerkte kleuren.",
+      "note": "De gespreide vleugel toont de ligging van de vleugelband. De kleuren zijn sterk bewerkt.",
       "visualCheck": "Putter los in de lucht tegen egale lucht met half geheven vleugels; poten hangen omlaag, geen ondergrond in beeld. Rood gezicht, zwart-witte kop en gele vleugelband zichtbaar; sterke HDR-kleurzweem.",
       "verification": "Commons-titel en -beschrijving noemen een Putter (Distelfink); zichtbare kenmerken passen. Geen geslachtslabel: rood masker overlapt tussen geslachten.",
       "verificationSource": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/putter",
@@ -7547,7 +7546,7 @@ export const GUIDE_POSES = Object.freeze({
       "width": 1400,
       "height": 1077,
       "modifications": "Verkleind tot max. 1400 px en omgezet naar WebP zonder uitsnede of EXIF/GPS/XMP",
-      "flightReview": "voorwaardelijk 2026-11-16: Hercontrole origineel 16-11-2026: Putter vrij in de lucht tegen egale lucht, geen tak of ondergrond in beeld; vleugels half geheven, poten hangen omlaag. Soort zeker (rood masker, zwart-witte kop, gele vleugelband). Sterke HDR-bewerking geeft een oranje kleurzweem over de witte en bruine delen; niet definitief. Vervanging gewenst: scherpe Putter in vrije vlucht met natuurlijke kleuren."
+      "flightReview": "uit-rol 2026-11-29: De zichtbare poten steken onder het lichaam uit. De vliegfase is onzeker. De sterke kleurzweem beperkt vergelijking van het verenkleed."
     }
   ],
   "sp038": [
