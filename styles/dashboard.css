@@ -460,6 +460,32 @@
   overflow: visible;
 }
 
+.chart-plot { position: relative; }
+.chart-month-actions {
+  position: absolute;
+  inset-block: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  pointer-events: none;
+}
+.chart-month-actions button {
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  border-radius: 5px;
+}
+.chart-month-actions button:hover,
+.chart-month-actions button:focus-visible {
+  background: rgb(242 209 140 / .12);
+  outline: 2px solid #f2d18c;
+  outline-offset: -2px;
+}
+.chart-month-hint {
+  margin: 8px 0 0;
+  font-size: .75rem;
+  color: #f5eee2;
+}
+
 .chart-bar {
   fill: currentColor;
 }
