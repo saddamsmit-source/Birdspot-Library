@@ -474,8 +474,10 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
   const favoritesButton = screenEl.querySelector('#mapFavoritesBtn');
   const favoritesDialog = screenEl.querySelector('#mapFavoritesDialog');
   const favoritesBody = screenEl.querySelector('#mapFavoritesBody');
+  const favoriteName = place => String(place.name ?? '').trim() || 'Locatie zonder naam';
   const openFavorites = () => {
     const favorites = loadPlaces().filter(place => place.favorite === true)
+      .map(place => ({ id: place.id, name: favoriteName(place) }))
       .sort((a, b) => a.name.localeCompare(b.name, 'nl'));
     favoritesBody.innerHTML = favorites.length
       ? '<ul class="map-favorites__list">' + favorites.map(place =>
@@ -493,7 +495,7 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
     const favoritePlace = loadPlaces().find(place => place.id === button.dataset.favoritePlace);
     if (!favoritePlace) { favoritesDialog.close(); return; }
     favoritesDialog.close();
-    focusPlace(favoritePlace, [], undefined, {
+    focusPlace({ ...favoritePlace, name: favoriteName(favoritePlace) }, [], undefined, {
       ...sheetActions, trigger: favoritesButton, linkedDetail: Boolean(showFavorites),
     });
   });

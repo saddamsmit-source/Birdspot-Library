@@ -134,6 +134,14 @@ def check_favorite_places(browser, url):
     page.locator('#mapFavoritesBtn').click()
     expect(favorites.locator('[data-favorite-place]')).to_have_count(4)
     page.locator('#mapFavoritesDialog button[type="submit"]').click()
+    page.evaluate("""async () => {
+        const { withPlacesTx } = await import('/src/data/places.js');
+        await withPlacesTx(() => ({ put: [{id:'qa-unnamed', lat:53, lon:6, favorite:true}] }));
+    }""")
+    page.locator('#mapFavoritesBtn').click()
+    favorites.get_by_role('button', name='Locatie zonder naam').click()
+    expect(page.locator('#mapSheetName')).to_have_text('Locatie zonder naam')
+    page.locator('#mapSheetClose').click()
     page.locator('.nav-item[data-route="home"]').click()
     section.locator('#hotspotYear').select_option(str(YEAR - 1))
     expect(cards).to_have_count(0)
