@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.72';
+const APP_VERSION = '1.27.73';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 
@@ -47,6 +47,7 @@ const PRECACHE_PATHS = [
   'styles/dashboard.css',
   'styles/species.css',
   'styles/sightings.css',
+  'styles/sound-workspace.css',
   'styles/map.css',
   'styles/profile.css',
   'styles/signature.css',
@@ -97,6 +98,7 @@ const PRECACHE_PATHS = [
   'src/features/sightings/soundDraft.js',
   'src/features/sightings/soundShare.js',
   'src/features/sightings/soundTimeline.js',
+  'src/features/sightings/soundSpectrogram.js',
   'src/features/sightings/soundPcmWorklet.js',
   'src/features/sightings/soundRecognition.js',
   'src/features/sightings/soundRecognitionWorker.js',
