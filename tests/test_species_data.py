@@ -189,15 +189,38 @@ def main():
             print("F2-29 OK — Dwerggans en Groene Reiger vindbaar op Nederlandse en wetenschappelijke naam")
 
             # Habitat tags describe the site itself, so a polder alone does not imply water.
-            for area, include, exclude in (("heide", "sp253", "sp034"), ("duinen", "sp110", "sp050"), ("water", "sp097", "sp005")):
-                p.locator("#gebiedFiltersToggle").click()
+            area_toggle = p.locator("#gebiedFiltersToggle")
+            for area, include, exclude in (("heide", "sp253", "sp034"), ("duinen", "sp110", "sp050"),
+                                           ("water", "sp097", "sp005"), ("wadden", "sp098", "sp171"),
+                                           ("kust", "sp171", "sp065")):
+                area_toggle.click()
                 p.locator(f'#gebiedFilters [data-region="{area}"]').click()
+                p.keyboard.press("Escape")
                 if p.locator("#speciesShowAll").count():
                     p.locator("#speciesShowAll").click()
                 assert p.locator(f'.species-row[data-id="{include}"]').count() == 1
                 assert p.locator(f'.species-row[data-id="{exclude}"]').count() == 0
-            p.locator("#gebiedFiltersToggle").click()
-            p.locator('#gebiedFilters [data-region="water"]').click()
+                area_toggle.click()
+                p.locator('#speciesClearRegions').click()
+                p.keyboard.press("Escape")
+
+            area_toggle.click()
+            p.locator('#gebiedFilters [data-region="wadden"]').click()
+            p.locator('#gebiedFilters [data-region="bos"]').click()
+            assert p.locator('#gebiedFilters [aria-pressed="true"]').count() == 2
+            assert '2 gebieden' in area_toggle.inner_text()
+            p.keyboard.press("Escape")
+            if p.locator('#speciesShowAll').count():
+                p.locator('#speciesShowAll').click()
+            for species_id in ('sp098', 'sp065'):
+                assert p.locator(f'.species-row[data-id="{species_id}"]').count() == 1
+            assert p.locator('.species-row[data-id="sp171"]').count() == 0
+            area_toggle.click()
+            p.locator('#gebiedFilters [data-region="bos"]').click()
+            assert 'Wadden' in area_toggle.inner_text()
+            p.locator('#speciesClearRegions').click()
+            assert 'Alle gebieden' in area_toggle.inner_text()
+            p.keyboard.press("Escape")
 
             # I5-04: lange lijst bouwt eerst een deel op, de rest na "Toon alle"
             big = max(counts, key=counts.get)

@@ -39,7 +39,7 @@ let _seasons = [];
 let _hideYearRound = false;  // optie bij seizoensfilter: (bijna) jaarrondvogels verbergen            // max. twee aangrenzende seizoenen (zie data/seasons.js)
 const FILTER_CATEGORIES = [[ALL, 'Alle'], ...activeCategories().map(key => [key, CATEGORY_LABELS[key]])];
 let _searchQuery     = '';
-let _currentRegion   = null;
+let _currentRegions  = [];
 let _detailSpeciesId = null;
 let _onlyFavorites = false;
 let _speciesCtx = null;
@@ -47,7 +47,7 @@ let _speciesCtx = null;
 function resetGuideFilters() {
   _searchQuery = '';
   _currentCategory = ALL;
-  _currentRegion = null;
+  _currentRegions = [];
   _seasons = [];
   _hideYearRound = false;
   _onlyFavorites = false;
@@ -56,7 +56,7 @@ function resetGuideFilters() {
 }
 
 function restoreGuideDefaults(el, ctx) {
-  const changed = _searchQuery || _currentCategory !== ALL || _currentRegion || _seasons.length ||
+  const changed = _searchQuery || _currentCategory !== ALL || _currentRegions.length || _seasons.length ||
     _hideYearRound || _onlyFavorites || _listLimit !== LIST_PAGE;
   if (!changed) return false;
   resetGuideFilters();
@@ -71,6 +71,7 @@ function restoreGuideDefaults(el, ctx) {
     chip.setAttribute('aria-pressed', String(selected));
   });
   el.querySelector('#seasonHideYearRound').hidden = true;
+  el.querySelector('#speciesClearRegions').hidden = true;
   const favorites = el.querySelector('#speciesOnlyFavorites');
   if (favorites) {
     favorites.classList.remove('is-selected');
@@ -83,7 +84,10 @@ function restoreGuideDefaults(el, ctx) {
 
 function filterLabel(id) {
   if (id === 'speciesFilters') return CATEGORY_LABELS[_currentCategory] || 'Alle vogels';
-  if (id === 'gebiedFilters') return REGIONS[_currentRegion]?.label || 'Alle gebieden';
+  if (id === 'gebiedFilters') {
+    if (_currentRegions.length > 1) return `${_currentRegions.length} gebieden`;
+    return REGIONS[_currentRegions[0]]?.label || 'Alle gebieden';
+  }
   return seasonPeriod(_seasons)?.label || 'Alle seizoenen';
 }
 
@@ -234,11 +238,13 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
             data-cat="${key}" aria-pressed="${_currentCategory === key}">
             ${lbl}
           </button>`).join(''))}
-        ${filterMenu('gebiedFilters', 'Gebied', Object.entries(REGIONS).map(([key, r]) => `
-          <button type="button" class="filter-chip filter-chip--gebied${_currentRegion === key ? ' active' : ''}"
-            data-region="${key}" aria-pressed="${_currentRegion === key}">
-            ${r.label}
-          </button>`).join(''), 'species-filters--gebied')}
+        ${filterMenu('gebiedFilters', 'Gebied', `
+          ${Object.entries(REGIONS).map(([key, r]) => {
+            const selected = _currentRegions.includes(key);
+            return `<button type="button" class="filter-chip filter-chip--gebied${selected ? ' active' : ''}"
+              data-region="${key}" aria-pressed="${selected}">${r.label}</button>`;
+          }).join('')}
+          <button type="button" class="filter-chip" id="speciesClearRegions" ${_currentRegions.length ? '' : 'hidden'}>Wis gebieden</button>`, 'species-filters--gebied')}
         ${filterMenu('seizoenFilters', 'Seizoen', `
           ${SEASON_ORDER.map(key => `
             <button type="button" class="filter-chip filter-chip--seizoen${_seasons.includes(key) ? ' active' : ''}"
@@ -339,7 +345,7 @@ function renderList(el, seenIds, ctx = _speciesCtx) {
   seenIds = seenIds || getObservedIds();
   const favorites = getCollectionIds("species");
   const period = seasonPeriod(_seasons);
-  const results = searchSpecies(_searchQuery, _currentCategory === ALL ? null : _currentCategory, _currentRegion)
+  const results = searchSpecies(_searchQuery, _currentCategory === ALL ? null : _currentCategory, _currentRegions)
     .filter(species => !ctx?.yearList || ctx.yearList.has(species.id))
     .filter(species => !_onlyFavorites || favorites.has(species.id))
     .filter(species => presentIn(species, period))
@@ -347,7 +353,7 @@ function renderList(el, seenIds, ctx = _speciesCtx) {
   const generation = ctx ? ++ctx.listGeneration : 0;
   const list    = el.querySelector('#speciesList');
   if (!list) return;
-  const key = [_currentCategory, _searchQuery, _currentRegion, _onlyFavorites, _seasons.join('+'), _hideYearRound].join('|');
+  const key = [_currentCategory, _searchQuery, _currentRegions.join('+'), _onlyFavorites, _seasons.join('+'), _hideYearRound].join('|');
   if (key !== _listKey) { _listKey = key; _listLimit = LIST_PAGE; }
 
   // Update sub-header teller
@@ -368,12 +374,12 @@ function renderList(el, seenIds, ctx = _speciesCtx) {
   if (results.length === 0) {
     const emptyMsg = ctx?.yearList && !_searchQuery
       ? `Geen soorten gevonden in ${ctx.yearLabel.toLocaleLowerCase('nl')} voor deze filters.`
-      : _onlyFavorites && !_searchQuery && !_currentRegion
+      : _onlyFavorites && !_searchQuery && !_currentRegions.length
       ? 'Nog geen favorieten in deze categorie. Gebruik de ster naast een vogelsoort.'
       : period && !_searchQuery
       ? `Geen soorten in deze categorie in de periode <strong>${escHtml(period.label.toLowerCase())}</strong>. Dwaalgasten zonder vaste periode tellen niet mee.`
-      : _currentRegion
-      ? `Geen soorten gevonden in <strong>${escHtml(REGIONS[_currentRegion]?.label)}</strong>${_searchQuery ? ` voor "${escHtml(_searchQuery)}"` : ''}`
+      : _currentRegions.length
+      ? `Geen soorten gevonden in <strong>${escHtml(_currentRegions.map(key => REGIONS[key].label).join(' of '))}</strong>${_searchQuery ? ` voor "${escHtml(_searchQuery)}"` : ''}`
       : `Geen soorten gevonden voor "<strong>${escHtml(_searchQuery)}</strong>"`;
     list.innerHTML = `
       <div class="empty-state" style="padding-top:48px">
@@ -509,17 +515,23 @@ function bindEvents(el, ctx = _speciesCtx) {
     renderList(el);
   });
 
-  // Gebied-chips (toggle: klik opnieuw = deselect)
+  // Gebieden tellen samen mee; het paneel blijft open om keuzes te combineren.
   el.querySelector('#gebiedFilters')?.addEventListener('click', e => {
-    const btn = e.target.closest('.filter-chip--gebied');
+    const btn = e.target.closest('[data-region], #speciesClearRegions');
     if (!btn) return;
     const key = btn.dataset.region;
-    _currentRegion = (_currentRegion === key) ? null : key;
-    el.querySelectorAll('.filter-chip--gebied').forEach(b => {
-      b.classList.toggle('active', b.dataset.region === _currentRegion);
-      b.setAttribute('aria-pressed', b.dataset.region === _currentRegion);
+    if (!key) _currentRegions = [];
+    else if (_currentRegions.includes(key)) _currentRegions = _currentRegions.filter(region => region !== key);
+    else _currentRegions = [..._currentRegions, key];
+    const panel = e.currentTarget;
+    panel.querySelectorAll('[data-region]').forEach(chip => {
+      const selected = _currentRegions.includes(chip.dataset.region);
+      chip.classList.toggle('active', selected);
+      chip.setAttribute('aria-pressed', String(selected));
     });
-    updateFilterMenu(e.currentTarget, true);
+    panel.querySelector('#speciesClearRegions').hidden = !_currentRegions.length;
+    updateFilterMenu(panel);
+    if (!key) panel.closest('details').querySelector('summary').focus({preventScroll:true});
     renderList(el);
   });
 
