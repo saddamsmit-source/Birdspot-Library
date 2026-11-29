@@ -117,7 +117,7 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
   const ready = Promise.all([
     loadRecentSightings(el, ctx),
     loadMonthlyChart(el, ctx),
-    loadHotspotsMap(el, ctx, onSearchSelect),
+    loadHotspotsMap(el, ctx),
   ]);
 
   function cleanup() {
@@ -872,7 +872,7 @@ function clearHotspotsMap(ctx) {
   ctx.hotspotMap = null;
 }
 
-function showHotspotPreview(section, ctx, points, onSearchSelect) {
+function showHotspotPreview(section, ctx, points) {
   // The section is below Home's first screen; only fetch tiles once it is on screen.
   const preview = section.querySelector('#homeHotspotMap');
   const status = section.querySelector('#hotspotMapStatus');
@@ -893,7 +893,7 @@ function showHotspotPreview(section, ctx, points, onSearchSelect) {
       const map = L.map(preview, {
         zoomControl: false, attributionControl: true,
         dragging: false, scrollWheelZoom: false, doubleClickZoom: false,
-        boxZoom: false, touchZoom: false, keyboard: false, tap: false,
+        boxZoom: false, touchZoom: false, keyboard: false, tapHold: false,
       });
       ctx.hotspotMap = map;
       const tiles = L.tileLayer(LAYERS.kaart.url, { ...LAYERS.kaart.options, maxZoom: 18 }).addTo(map);
@@ -914,17 +914,11 @@ function showHotspotPreview(section, ctx, points, onSearchSelect) {
         }
       }, 7000);
       for (const point of points) {
-        const marker = L.circleMarker([point.lat, point.lon], {
+        L.circleMarker([point.lat, point.lon], {
           radius: Math.min(16, 7 + Math.sqrt(point.count) * 2),
           color: '#ffffff', weight: 2, fillColor: point.favorite ? '#b17923' : '#078866', fillOpacity: 1,
+          interactive: false,
         }).addTo(map);
-        marker.bindTooltip(escHtml(point.name + ' · ' + point.count + ' waarneming' +
-          (point.count === 1 ? '' : 'en')), { direction: 'top' });
-        marker.on('click', () => {
-          if (!ctx.destroyed && point.sightingId) {
-            onSearchSelect?.({ route: 'map', sightingId: point.sightingId });
-          }
-        });
       }
       if (points.length === 1) map.setView([points[0].lat, points[0].lon], 15);
       else map.fitBounds(points.map(point => [point.lat, point.lon]), { padding: [26, 26], maxZoom: 15 });
@@ -946,7 +940,7 @@ function showHotspotPreview(section, ctx, points, onSearchSelect) {
   } else showMap();
 }
 
-async function loadHotspotsMap(el, ctx, onSearchSelect) {
+async function loadHotspotsMap(el, ctx) {
   const section = el.querySelector('#hotspotsSection');
   if (!section) return;
   const loader = section.querySelector('.dash-section__loading');
@@ -992,6 +986,7 @@ async function loadHotspotsMap(el, ctx, onSearchSelect) {
       wrap.innerHTML = `
         ${displayed.length ? `<div id="homeHotspotMap" class="hotspot-map hotspot-map--live" role="region"
           aria-label="Overzichtskaart met ${displayed.length} plekken">
+          <button type="button" class="hotspot-map-trigger" data-signature-route="map" aria-label="Open volledige kaart"></button>
           <p class="hotspot-map-status" id="hotspotMapStatus" role="status">Kaart laden…</p>
         </div>
         <div class="hotspot-meta" aria-live="polite">
@@ -1006,7 +1001,7 @@ async function loadHotspotsMap(el, ctx, onSearchSelect) {
         <button type="button" class="hotspot-open" data-signature-route="map" data-map-favorites>Alle favoriete plekken</button>
         <button type="button" class="hotspot-open" data-signature-route="map">Bekijk volledige kaart</button>
       `;
-      if (displayed.length) showHotspotPreview(section, ctx, displayed, onSearchSelect);
+      if (displayed.length) showHotspotPreview(section, ctx, displayed);
     };
     select.addEventListener('change', () => {
       ctx.rememberTarget?.({ hotspotYear: Number(select.value) });

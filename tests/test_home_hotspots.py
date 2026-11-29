@@ -48,7 +48,11 @@ def check_favorite_places(browser, url):
     ctx.route('**/*', lambda route: route.continue_() if route.request.url.startswith(url) else route.abort())
     ctx.add_init_script(LEAFLET_STUB + """
         (() => {
-          const originalLayer = L.tileLayer, originalCircle = L.circleMarker;
+          const originalMap = L.map, originalLayer = L.tileLayer, originalCircle = L.circleMarker;
+          L.map = (el, options) => {
+            if (el.id === 'homeHotspotMap') window.homeHotspotOptions = options;
+            return originalMap(el, options);
+          };
           L.tileLayer = url => Object.assign(originalLayer(url), {
             on(event, handler) { if (event === 'load') queueMicrotask(handler); return this; }
           });
@@ -83,7 +87,11 @@ def check_favorite_places(browser, url):
         return style.backdropFilter === 'none' && style.backgroundColor === 'rgba(8, 26, 21, 0.22)';
     }""")
 
-    page.locator('.nav-item[data-route="map"]').click()
+    assert page.evaluate("""() => ['dragging', 'scrollWheelZoom', 'doubleClickZoom',
+        'boxZoom', 'touchZoom', 'keyboard'].every(key => window.homeHotspotOptions[key] === false)""")
+    section.get_by_role('button', name='Open volledige kaart', exact=True).tap()
+    expect(page.locator('#screen-map')).to_be_visible()
+    expect(page.locator('#mapDetailSheet')).to_have_attribute('inert', '')
     favorites = page.get_by_role('dialog', name='Favoriete plekken')
     page.locator('#mapFavoritesBtn').click()
     expect(favorites).to_contain_text('Open een pin')
@@ -181,6 +189,8 @@ def main():
                 expect(page.locator('#screen-map')).to_be_visible()
                 page.locator('.nav-item[data-route="home"]').click()
                 expect(page.locator('#hotspotsSection .hotspot-place')).to_have_count(1)
+                preview.get_by_role('button', name='Open volledige kaart', exact=True).press('Enter')
+                expect(page.locator('#screen-map')).to_be_visible()
                 assert not errors,errors
                 ctx.close()
 

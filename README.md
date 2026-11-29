@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.71 · Minikaart op Home (29 november 2026)
+
+Tik op de minikaart bij Mijn hotspots om de volledige kaart te openen. Het voorbeeld op Home is vast. Plekrijen openen nog steeds de gekozen plek.
+
 ## Aviandra 1.27.70 · Handmatige kaartpin (29 november 2026)
 
 - Handmatige coördinaten blijven staan tijdens het laden en vergroten of verkleinen van de kaart. Een nieuwe beweging op de kaart kan de pin opnieuw verplaatsen.

@@ -691,7 +691,27 @@
   isolation: isolate;
   touch-action: pan-y;
 }
-.hotspot-map--live .leaflet-control-container { position: relative; z-index: 500; }
+.hotspot-map--live .leaflet-control-container {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  pointer-events: none;
+}
+.hotspot-map-trigger {
+  position: absolute;
+  inset: 0;
+  z-index: 450;
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.hotspot-map-trigger:focus-visible {
+  outline: 3px solid var(--brand-light);
+  outline-offset: -4px;
+}
 .hotspot-map--live .leaflet-control-attribution {
   font-size: 10px;
   background: rgba(255, 255, 255, .92);
@@ -700,7 +720,7 @@
 .hotspot-map-status {
   position: absolute;
   inset: 0;
-  z-index: 600;
+  z-index: 440;
   display: grid;
   place-content: center;
   padding: 22px;
