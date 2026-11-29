@@ -5117,11 +5117,11 @@
     "sp037 GUIDE_POSES[1]"
    ],
    "sha1": "52998516016abc36c0909f5cabe4e807ecbf7c10",
-   "class": "vlucht",
-   "airborne": true,
+   "class": "houding-onzeker",
+   "airborne": false,
    "source": "vluchtcontrole",
-   "decision": "voorwaardelijk",
-   "note": "Vrij in de lucht, poten omlaag; sterke HDR-kleurzweem. Voorlopig."
+   "decision": "uit-rol",
+   "note": "De zichtbare poten steken onder het lichaam uit. De vliegfase is onzeker. De sterke kleurzweem beperkt vergelijking van het verenkleed."
   },
   "/assets/species/plumage/sp044-flight-free.webp": {
    "refs": [
