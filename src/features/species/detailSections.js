@@ -306,20 +306,23 @@ function comparisonCard(id, group) {
   const {pairings} = group;
   const own = speciesById.get(id).nameNL;
   const partnerSpecies = speciesById.get(group.partnerId);
+  const mark = (bird, text) => `<span class="sd-cmp-mark">${text ? `<span class="sr-only">${esc(bird)}: </span>${esc(text)}` : ''}</span>`;
   const tabs = pairings.length > 1;
   const panels = pairings.map((pairing, i) => {
     const {entry, focal, partner, ownPhoto, partnerPhoto, inFlight} = pairing;
     const title = cmpPlumageTitle(entry, focal, ownPhoto, inFlight);
     const partnerTitle = cmpPlumageTitle(entry, partner, partnerPhoto, inFlight);
     const rows = cmpRows(pairing).map(row =>
-      `<div class="sd-cmp-row">${row.label ? `<b>${esc(row.label)}</b>` : ''}<span>${esc(row.own)}</span><span>${esc(row.other)}</span></div>`
+      `<div class="sd-cmp-row">${row.label ? `<b>${esc(row.label)}</b>` : ''}${mark(own, row.own)}${mark(partnerSpecies.nameNL, row.other)}</div>`
     ).join('');
     return `<div class="sd-cmp-panel" data-cmp-panel${inFlight ? ' data-cmp-flight' : ''}${i === 0 ? '' : ' hidden'}>
-      <div class="sd-cmp-head">
-        <div class="sd-cmp-who"><strong>${esc(own)}</strong><small>${esc(title)}</small>${fieldPhoto(ownPhoto)}</div>
-        <div class="sd-cmp-who"><strong>${esc(partnerSpecies.nameNL)}</strong><small>${esc(partnerTitle)}</small>${fieldPhoto(partnerPhoto)}</div>
+      <div class="sd-cmp-columns">
+        <div class="sd-cmp-head">
+          <div class="sd-cmp-who"><strong>${esc(own)}</strong><small>${esc(title)}</small>${fieldPhoto(ownPhoto)}</div>
+          <div class="sd-cmp-who"><strong>${esc(partnerSpecies.nameNL)}</strong><small>${esc(partnerTitle)}</small>${fieldPhoto(partnerPhoto)}</div>
+        </div>
+        ${rows ? `<div class="sd-cmp-rows">${rows}</div>` : ''}
       </div>
-      ${rows ? `<div class="sd-cmp-rows">${rows}</div>` : ''}
       ${entry.tip ? `<p class="sd-cmp-tip">Tip: ${esc(entry.tip)}</p>` : ''}
       <div class="sd-cmp-foot">
         <button type="button" class="sd-compare-open" data-compare-species="${esc(partner.id)}">Open ${esc(partnerSpecies.nameNL)}<span aria-hidden="true"> →</span></button>
@@ -712,11 +715,11 @@ export function sightingStats(sightings, placeList = []) {
 /** Tab 4 — Mijn waarnemingen: tegels; de lijst zelf wordt in #speciesDetailSightings gezet. */
 export function minePanel(stats, fmtDate) {
   if (!stats.count) return '';
-  return '<div class="sd-tiles sd-tiles--2">' +
+  return '<div class="sd-tiles sd-tiles--2 sd-tiles--observations">' +
     tile('count', 'Waarnemingen', String(stats.count)) +
     tile('pin', 'Plekken', String(stats.places.length)) +
     tile('eye', 'Gezien', String(stats.seen || 0)) +
-    tile('note', 'Gehoord', String(stats.heard || 0)) +
+    tile('heard', 'Gehoord', String(stats.heard || 0)) +
     (stats.unknown ? tile('info', 'Wijze onbekend', String(stats.unknown)) : '') +
     (stats.first ? tile('first', 'Eerste', esc(fmtDate(stats.first))) : '') +
     (stats.last ? tile('last', 'Laatste', esc(fmtDate(stats.last))) : '') + '</div>';
