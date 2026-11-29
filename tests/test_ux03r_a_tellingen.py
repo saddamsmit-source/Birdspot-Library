@@ -20,7 +20,7 @@ A5  Soortgids: teller 6 waargenomen; Merel/Fuut 'Waargenomen'; Boomkruiper/Roodb
 A6  Dagboek: 'Soorten op je lijst' 6 naast 12 waarnemingen (ruw)
 A7  Kaart, plekkaartje Amstelpark (ruwe plekgegevens): '3 soorten geregistreerd', 3 waarnemingen; IJsvogel staat
     in de waarnemingen met 'Controle onbekend'; geen ongelabeld soortaantal
-A8  Profiel › Topplekken (ruw, K7-contract): Amstelpark 3 waarnemingen · 3 soorten geregistreerd
+A8  Profiel › Topplekken per gekozen jaar (ruw): Amstelpark 2 waarnemingen/soorten in 2026, 1 in 2025
 A9  geen datawijziging (alle velden gelijk; enige uitzondering de bestaande 2B-plekkoppeling bij een kaartbezoek),
     geen paginafouten; 320 px zonder overloop
 """
@@ -98,6 +98,9 @@ def main():
         check('A3', "Profiel: 6 soorten op je lijst · overzicht '10 soorten geregistreerd' · jaarlijst 2026 = 4",
               '6 soorten op je lijst' in lists and '4 jaarlijst 2026' in lists and '10 soorten geregistreerd' in prof['overview']
               and not any(re.fullmatch(r'\d+ soorten?', o) for o in prof['overview']), prof)
+        page.select_option('#profileYear', '2025')
+        page.get_by_role('heading', name='Topplekken in 2025').wait_for()
+        places_2025 = [row.replace('\n', ' ') for row in page.locator('.profile-list--places .profile-row').all_inner_texts()]
 
         nav(page, 'insights', 1800)
         ins = page.evaluate("""() => ({ kpi: [...document.querySelectorAll('.phase3-kpi')].map(e => e.innerText.replace(/\\s+/g, ' ')),
@@ -142,8 +145,10 @@ def main():
               pst[0] == '3 soorten geregistreerd' and page.locator('#mapSheetBody .place-h', has_text='Geregistreerde soorten hier').count() == 1 and '3 waarnemingen' in pst and 'IJsvogel' in prow and 'Controle onbekend' in prow, (pst, prow))
 
         top = next((p for p in prof['places'] if 'Amstelpark' in p), '')
-        check('A8', 'Topplekken: Amstelpark 3 waarnemingen · 3 soorten geregistreerd', '3 waarnemingen · 3 soorten geregistreerd' in top
-              and all('geregistreerd' in p for p in prof['places']), prof['places'])
+        top_2025 = next((p for p in places_2025 if 'Amstelpark' in p), '')
+        check('A8', 'Topplekken per jaar: Amstelpark 2 waarnemingen en soorten in 2026, 1 in 2025',
+              '2 waarnemingen · 2 soorten geregistreerd' in top and '1 waarneming · 1 soort geregistreerd' in top_2025
+              and all('geregistreerd' in p for p in [*prof['places'], *places_2025]), (prof['places'], places_2025))
 
         page.set_viewport_size({'width': 320, 'height': 700})
         over = {}

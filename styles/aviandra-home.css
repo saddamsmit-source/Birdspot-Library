@@ -139,7 +139,7 @@
   border: 1px solid var(--line);
   border-top: 2px solid color-mix(in srgb, var(--stat-tone) 72%, var(--line));
   border-radius: 16px;
-  background: color-mix(in srgb, var(--surface) 94%, var(--stat-tone));
+  background: var(--surface);
   box-shadow: var(--shadow-card);
   color: var(--ink);
 }

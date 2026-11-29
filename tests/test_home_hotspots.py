@@ -26,8 +26,6 @@ ROWS = [
 ONE = [ROWS[0]]
 
 def ready(page):
-    skip = page.locator('#birdspotSplashSkip')
-    if skip.count() and skip.is_visible(): skip.click()
     page.locator('#birdspotSplash').wait_for(state="detached",timeout=25000)
 
 def seed(page, data):

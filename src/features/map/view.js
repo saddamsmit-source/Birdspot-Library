@@ -64,6 +64,10 @@ export function renderMap(el, target = {}) {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
           <span class="map-icon-btn__label" aria-hidden="true">Lijst</span>
         </button>
+        <button type="button" class="map-icon-btn" id="mapFavoritesBtn" aria-label="Favoriete plekken"
+          aria-haspopup="dialog" aria-controls="mapFavoritesDialog" title="Favoriete plekken" disabled>
+          ${appIcon('star')}
+        </button>
       </header>
       <div class="map-meta">
           <span class="map-toolbar__count" id="mapCount">laden…</span>
@@ -113,10 +117,6 @@ export function renderMap(el, target = {}) {
       </section>
 
       <div class="map-side-controls">
-        <button type="button" class="map-icon-btn" id="mapFavoritesBtn" aria-label="Favoriete plekken"
-          aria-haspopup="dialog" aria-controls="mapFavoritesDialog" title="Favoriete plekken" disabled>
-          ${appIcon('star')}
-        </button>
         <button type="button" class="map-icon-btn map-layer-btn" id="mapLayerBtn" aria-label="Wissel kaart en luchtfoto" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
           <span id="mapLayerLabel">Luchtfoto</span>
