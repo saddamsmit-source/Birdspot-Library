@@ -49,10 +49,9 @@ export function openPinPicker({lat=null,lon=null,onConfirm=()=>{},onClose=()=>{}
   // Kaart beweegt → pinpunt (kaartmidden) wordt de gekozen plek
   let suppress=false;
   function fromCenter(){
-    if(!map||suppress)return;
+    if(!map||suppress||typed)return;
     const c=map.getCenter();
     accuracyM=pinAccuracyM(c.lat,map.getZoom());
-    typed=false;
     place(c.lat,c.lng,true);
     status.textContent=accuracyM<=MAX_PIN_ACCURACY_M
       ? 'Pin op '+accuracyLabel(accuracyM)+'. Schuif tot hij precies goed staat.'
@@ -67,7 +66,11 @@ export function openPinPicker({lat=null,lon=null,onConfirm=()=>{},onClose=()=>{}
     typed=true;accuracyM=null;
     place(a,b);
     // Ingetypte coördinaten zijn leidend: kaart volgt zonder animatie en zonder de pin te overschrijven
-    if(valid(a,b)&&map){suppress=true;map.setView([a,b],Math.max(map.getZoom(),16),{animate:false});setTimeout(()=>{suppress=false;},0);}
+    if(valid(a,b)&&map){
+      suppress=true;
+      try{map.setView([a,b],Math.max(map.getZoom(),16),{reset:true});}
+      finally{suppress=false;}
+    }
     status.textContent=valid(a,b)?'Pin gereed':'Vul geldige coördinaten in, of schuif de kaart onder de pin.';
   };
   inputLat.addEventListener('input',onInputs);inputLon.addEventListener('input',onInputs);
@@ -84,7 +87,7 @@ export function openPinPicker({lat=null,lon=null,onConfirm=()=>{},onClose=()=>{}
   host.querySelector('.manual-pin-backdrop').addEventListener('click',close);
   host.querySelector('#pinCancel').addEventListener('click',close);
   host.querySelector('#pinClear').addEventListener('click',()=>{
-    inputLat.value='';inputLon.value='';place(NaN,NaN);
+    inputLat.value='';inputLon.value='';onInputs();
     status.textContent='Pin verwijderd. Kies opnieuw op de kaart of vul coördinaten in.';
   });
   confirm.addEventListener('click',()=>{
@@ -99,8 +102,9 @@ export function openPinPicker({lat=null,lon=null,onConfirm=()=>{},onClose=()=>{}
         new Promise((_,reject)=>setTimeout(()=>reject(Error('Kaarttimeout')),6500)),
       ]);
       if(destroyed)return;
-      const center=initialValid?[chosenLat,chosenLon]:[51.85,5.25];
-      map=window.L.map(host.querySelector('#pinLocationMap'),{center,zoom:initialValid?17:8,maxZoom:21,zoomControl:false});
+      const hasCenter=valid(chosenLat,chosenLon);
+      const center=hasCenter?[chosenLat,chosenLon]:[51.85,5.25];
+      map=window.L.map(host.querySelector('#pinLocationMap'),{center,zoom:hasCenter?17:8,maxZoom:21,zoomControl:false});
       const layerBtn=host.querySelector('#pinLayerBtn');
       const toggle=attachBaseLayers(map,window.L,current=>{
         layerBtn.setAttribute('aria-pressed',String(current==='luchtfoto'));
@@ -108,12 +112,13 @@ export function openPinPicker({lat=null,lon=null,onConfirm=()=>{},onClose=()=>{}
       });
       layerBtn.addEventListener('click',()=>toggle());
       host.querySelector('#pinCenterPin').hidden=false;
+      // Leaflet stuurt bij een formaatwijziging wel 'move', maar geen 'movestart'.
+      // Alleen een nieuwe kaartbeweging mag handmatige of gewiste invoer vervangen.
+      map.on('movestart',()=>{if(!suppress)typed=false;});
       map.on('move',fromCenter);map.on('zoomend',fromCenter);
-      if(typed&&valid(chosenLat,chosenLon)){
-        // Coördinaten al ingetypt terwijl de kaart laadde: die blijven leidend
-        suppress=true;map.setView([chosenLat,chosenLon],17,{animate:false});setTimeout(()=>{suppress=false;},0);
+      if(typed){
         place(chosenLat,chosenLon);
-      }else if(!initialValid){accuracyM=pinAccuracyM(center[0],8);place(NaN,NaN);status.textContent='Zoom in en schuif de kaart tot de pin op de plek van de vogel staat.';}
+      }else if(!hasCenter){accuracyM=pinAccuracyM(center[0],8);place(NaN,NaN);status.textContent='Zoom in en schuif de kaart tot de pin op de plek van de vogel staat.';}
       else fromCenter();
       setTimeout(()=>{if(!destroyed)map?.invalidateSize();},100);
     }catch(_){
