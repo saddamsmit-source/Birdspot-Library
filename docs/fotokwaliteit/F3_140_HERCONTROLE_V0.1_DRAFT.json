@@ -8349,7 +8349,189 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (4 current local images and critical lookalikes inspected; no media FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R09 node/browser tests scheduled independently."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R09 node/browser tests scheduled independently.",
+        "secondReview": {
+          "round": "F3-REV2-R09",
+          "date": "2026-11-29",
+          "base": "a7eb1496fb2066d70721d7a96c0a93ac6557c1fe",
+          "reviewer": "ChatGPT Work / Codex GPT-6",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md",
+          "photos": [
+            {
+              "path": "/assets/species/sp036.webp",
+              "role": "Hoofdfoto (Mannetje)",
+              "source": "https://commons.wikimedia.org/wiki/File:Chloris_chloris_(profile).jpg",
+              "author": "Martin Kunz",
+              "license": "CC BY 4.0",
+              "visual": "Geelgroen mannetje op een tak. Forse snavel, gele vleugelrand en staart zichtbaar.",
+              "blobSha": "faf75b46be6270f9a8e9467aa159515878995b1f",
+              "sourceSha1": "2b350740b88234181a3c6fc04f2cbff8b30ad139",
+              "sourceOriginal": "https://upload.wikimedia.org/wikipedia/commons/2/29/Chloris_chloris_%28profile%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "sourceOriginalDownloaded": true,
+              "sourceRgbDifference": 0.57,
+              "identity": "PARTIALLY TESTED - origineel en gidsbeeld technisch gematcht, soortrol visueel beoordeeld",
+              "quality": "PARTIALLY TESTED - lokale foto visueel beoordeeld",
+              "roleCheck": "PARTIALLY TESTED - zichtbare kenmerken getoetst, onafhankelijke beoordeling open",
+              "rightsREV2": "PARTIALLY TESTED - actuele individuele Commons-licentie komt overeen, credits aanwezig in de gidsregistratie",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md"
+            },
+            {
+              "path": "/assets/species/plumage/sp036-adult_f.webp",
+              "role": "Verenkleed (Vrouwtje)",
+              "source": "https://commons.wikimedia.org/wiki/File:Chloris_chloris_female.jpg",
+              "author": "Francis C. Franklin",
+              "license": "CC BY-SA 3.0",
+              "visual": "Grijsgroene vogel in zijaanzicht. Zware snavel en gedempte gele vleugelrand zichtbaar. De fotograaf noemt een vrouwtje.",
+              "blobSha": "0ed843f85caf323154551237fcccfcc28beb29d6",
+              "sourceSha1": "d21a95ae36b9ce75383a5a1d847eafec971703ff",
+              "sourceOriginal": "https://upload.wikimedia.org/wikipedia/commons/4/48/Chloris_chloris_female.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "sourceOriginalDownloaded": true,
+              "sourceRgbDifference": 0.43,
+              "identity": "PARTIALLY TESTED - origineel en gidsbeeld technisch gematcht, soortrol visueel beoordeeld",
+              "quality": "PARTIALLY TESTED - lokale foto visueel beoordeeld",
+              "roleCheck": "PARTIALLY TESTED - zichtbare kenmerken getoetst, onafhankelijke beoordeling open",
+              "rightsREV2": "PARTIALLY TESTED - actuele individuele Commons-licentie komt overeen, credits aanwezig in de gidsregistratie",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md"
+            },
+            {
+              "path": "/assets/species/plumage/sp036-juv.webp",
+              "role": "Verenkleed (Juveniel)",
+              "source": "https://commons.wikimedia.org/wiki/File:Verdilh%C3%A3o%2C_juvenil%2C_European_Greenfinch%2C_juvenile_(50375120742).jpg",
+              "author": "Luiz Lapa from Oeiras, Portugal",
+              "license": "CC BY 2.0",
+              "visual": "Sterk gestreepte borst, stevige snavel en geel aan de vleugel. De fotograaf noemt een juveniel.",
+              "blobSha": "b392888a923020d1fbe375b90717d2622fb3a344",
+              "sourceSha1": "6ca85c14356f062746f33947f41d552b16fe89d9",
+              "sourceOriginal": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Verdilh%C3%A3o%2C_juvenil%2C_European_Greenfinch%2C_juvenile_%2850375120742%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "sourceOriginalDownloaded": true,
+              "sourceRgbDifference": 0.44,
+              "identity": "PARTIALLY TESTED - origineel en gidsbeeld technisch gematcht, soortrol visueel beoordeeld",
+              "quality": "PARTIALLY TESTED - lokale foto visueel beoordeeld",
+              "roleCheck": "PARTIALLY TESTED - zichtbare kenmerken getoetst, onafhankelijke beoordeling open",
+              "rightsREV2": "PARTIALLY TESTED - actuele individuele Commons-licentie komt overeen, credits aanwezig in de gidsregistratie",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md"
+            },
+            {
+              "path": "/assets/species/plumage/sp036-flight.webp",
+              "role": "In vlucht",
+              "source": "https://commons.wikimedia.org/wiki/File:NZ7_6126_(51832454526).jpg",
+              "author": "Bengt Nyman",
+              "license": "CC BY-SA 2.0",
+              "visual": "Vogel vrij van de ondergrond met gespreide vleugels. Onderzijde en vleugeltekening zichtbaar. Vliegfase en geslacht zijn niet onafhankelijk afgetekend.",
+              "blobSha": "b48cf3cff5d231c1e09d8b6f93395f4ef36d5b0c",
+              "sourceSha1": "80bbf06f97f27c9b6abd671dde8332f02acd5545",
+              "sourceOriginal": "https://upload.wikimedia.org/wikipedia/commons/e/ed/NZ7_6126_%2851832454526%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "sourceOriginalDownloaded": true,
+              "sourceRgbDifference": 0.4,
+              "identity": "PARTIALLY TESTED - origineel en gidsbeeld technisch gematcht, soortrol visueel beoordeeld",
+              "quality": "PARTIALLY TESTED - lokale foto visueel beoordeeld",
+              "roleCheck": "PARTIALLY TESTED - zichtbare kenmerken getoetst, onafhankelijke beoordeling open",
+              "rightsREV2": "PARTIALLY TESTED - actuele individuele Commons-licentie komt overeen, credits aanwezig in de gidsregistratie",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md"
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "PARTIALLY TESTED",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/groenling",
+              "readDate": "2026-11-29",
+              "findings": "Forse kop en dikke kegelsnavel. Geel langs handpennen en buitenstaart. Een jonge Groenling is sterker gestreept dan het vrouwtje. De nasale uithaal is een zangkenmerk.",
+              "scope": "Individuele herkennings- en geluidspassage, relevante Nederlandse context"
+            },
+            "anwb": "NOT TESTED - soortpassage ontbreekt in het rechtmatig geopende inkijkfragment (18 pagina’s), ISBN 9789043930253. https://www.kosmosuitgevers.nl/wp-content/uploads/2026/10/9789043930253_fragm.pdf",
+            "sovon": {
+              "status": "PARTIALLY TESTED",
+              "url": "https://stats.sovon.nl/stats/soort/16490",
+              "readDate": "2026-11-29",
+              "findings": "Nederlandse vogels overwinteren grotendeels hier. Noord-Europese Groenlingen vullen de populatie in het winterhalfjaar aan."
+            },
+            "supplementary": [
+              {
+                "url": "https://www.bto.org/learn/about-birds/birdfacts/greenfinch",
+                "role": "Aanvullende soortbeschrijving in Britse context"
+              },
+              {
+                "url": "https://ebird.org/species/eurgre1",
+                "status": "BLOCKED",
+                "role": "Individuele eBird-bron niet leesbaar via de bronroute"
+              }
+            ],
+            "independence": "NOT VERIFIED - onafhankelijke inhoudelijke aftekening open"
+          },
+          "text": {
+            "snelHerkennen": "PARTIALLY TESTED - bestaand veldonderscheid vergeleken met directe bron en gidsbeeld",
+            "herkenning": "PARTIALLY TESTED - kader voor leeftijd en verwarring beoordeeld",
+            "voorstel": "Behoud de rust- en kleedfoto’s. Laat de zang beluisteren voordat deze eventueel in de gids komt."
+          },
+          "lookalikes": [
+            {
+              "pair": "Groenling ↔ Sijs · mannetjes en vrouwtjes",
+              "bothDirections": "PARTIALLY TESTED - browserproef met beschikbare rustparen",
+              "photoEquivalence": "PARTIALLY TESTED - lokaal beeld en rol bekeken",
+              "diagnosticText": "PARTIALLY TESTED - Gebruik bij mannetjes snavel en kop, bij vrouwtjes snavel en flank. Streping komt ook voor bij jonge Groenling. De browserproef opende het mannetjespaar."
+            },
+            {
+              "pair": "Groenling ↔ Vink · vrouwtjes",
+              "bothDirections": "VERIFIED - browserproef met beschikbare rustparen",
+              "photoEquivalence": "PARTIALLY TESTED - lokaal beeld en rol bekeken",
+              "diagnosticText": "PARTIALLY TESTED - Twee lichte vleugelstrepen bij Vink, een gele vleugelrand bij Groenling. Controleer tegelijk de snavelbouw."
+            }
+          ],
+          "audio": {
+            "status": "OPEN - geen lokale gidsregistratie, kandidaat wacht op menselijke luistercontrole",
+            "files": [],
+            "candidates": [
+              {
+                "roleOnSource": "Zang",
+                "author": "Vladimir Yu. Arkhipov (Arkhivov)",
+                "license": "CC BY-SA 3.0",
+                "source": "https://commons.wikimedia.org/wiki/File:Carduelis_chloris.ogg",
+                "recordedRegion": "Tula, Rusland",
+                "original": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Carduelis_chloris.ogg",
+                "bytes": 276040,
+                "sha1": "be6c0f7b1dc5a11b713a38ed50927b7d3b089397",
+                "sha256": "22daeea9da4aafda7e3c82b14ea5ee9bca9cc3bac8b7177d688cc04ac412b783",
+                "durationSeconds": 10.603677,
+                "technical": "VERIFIED - bronhash gelijk, decodeerbaar en signaal aanwezig",
+                "biological": "NOT TESTED - menselijke luistercontrole open",
+                "listenedBy": null
+              }
+            ]
+          },
+          "browser": {
+            "status": "PARTIALLY TESTED - Chromium rustvergelijking, zoom, terug en offline heropening",
+            "onlineWidths": [
+              320,
+              360,
+              390
+            ],
+            "offlineWidths": [
+              390
+            ],
+            "photoCount": 4,
+            "audioCount": 0,
+            "device": "NOT TESTED"
+          },
+          "materialGaps": [
+            "ANWB-soortpassage niet ingezien.",
+            "Zangopname uit Tula: menselijke luisterproef op geluidstype en geschiktheid voor de Nederlandse gids open.",
+            "Vergelijking met Sijs in vrije vlucht mist een passend Sijs-beeld."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/416",
+            "remainingOpen": [
+              "ANWB-soortpassage niet ingezien.",
+              "Zangopname uit Tula: menselijke luisterproef op geluidstype en geschiktheid voor de Nederlandse gids open.",
+              "Vergelijking met Sijs in vrije vlucht mist een passend Sijs-beeld."
+            ]
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -8458,7 +8640,221 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (5 current local images and critical lookalikes inspected; no media FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R10 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R10 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R09",
+          "date": "2026-11-29",
+          "base": "a7eb1496fb2066d70721d7a96c0a93ac6557c1fe",
+          "reviewer": "ChatGPT Work / Codex GPT-6",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md",
+          "photos": [
+            {
+              "path": "/assets/species/plumage/sp037-adult_m.webp",
+              "role": "Hoofdfoto (Mannetje)",
+              "source": "https://commons.wikimedia.org/wiki/File:European_goldfinch_(Carduelis_carduelis)_male.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 3.0",
+              "visual": "Volwassen mannetjesfoto volgens maker. Rood masker en gele vleugel zichtbaar. Het achterwaartse aanzicht maakt de volledige koptekening minder direct leesbaar.",
+              "blobSha": "fcf02de6350da104c0ce379497b644f9a94c3195",
+              "sourceSha1": "c8d525bedaa2efa88b186c024e3a6ad7042b45e3",
+              "sourceOriginal": "https://upload.wikimedia.org/wikipedia/commons/c/c3/European_goldfinch_%28Carduelis_carduelis%29_male.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "sourceOriginalDownloaded": true,
+              "sourceRgbDifference": 0.43,
+              "identity": "PARTIALLY TESTED - origineel en gidsbeeld technisch gematcht, soortrol visueel beoordeeld",
+              "quality": "PARTIALLY TESTED - lokale foto visueel beoordeeld",
+              "roleCheck": "PARTIALLY TESTED - zichtbare kenmerken getoetst, onafhankelijke beoordeling open",
+              "rightsREV2": "PARTIALLY TESTED - actuele individuele Commons-licentie komt overeen, credits aanwezig in de gidsregistratie",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md"
+            },
+            {
+              "path": "/assets/species/plumage/sp037-adult_f.webp",
+              "role": "Verenkleed (Vrouwtje)",
+              "source": "https://commons.wikimedia.org/wiki/File:Cardelius_Cardelius_femmina.JPG",
+              "author": "Francesco Canu",
+              "license": "CC BY-SA 3.0",
+              "visual": "Volwassen rustbeeld op een draad. De bron noemt een vrouwtje. De grootte van het rode masker geeft op zichzelf geen onafhankelijke seksebepaling.",
+              "blobSha": "f31ba469972f96b13c1cc9adffe93b25bad292ac",
+              "sourceSha1": "1ca6d97f920feea7287e3de9ed9ec29067480672",
+              "sourceOriginal": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Cardelius_Cardelius_femmina.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "sourceOriginalDownloaded": true,
+              "sourceRgbDifference": 0.44,
+              "identity": "PARTIALLY TESTED - origineel en gidsbeeld technisch gematcht, soortrol visueel beoordeeld",
+              "quality": "PARTIALLY TESTED - lokale foto visueel beoordeeld",
+              "roleCheck": "PARTIALLY TESTED - zichtbare kenmerken getoetst, onafhankelijke beoordeling open",
+              "rightsREV2": "PARTIALLY TESTED - actuele individuele Commons-licentie komt overeen, credits aanwezig in de gidsregistratie",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md"
+            },
+            {
+              "path": "/assets/species/plumage/sp037-juv.webp",
+              "role": "Verenkleed (Juveniel)",
+              "source": "https://commons.wikimedia.org/wiki/File:Goldfinch_-_Carduelis_carduelis_-_Juvenile.jpg",
+              "author": "caroline legg",
+              "license": "CC BY 2.0",
+              "visual": "Grijsbruine kop zonder rood masker en brede gele vleugelband. De bron benoemt een juveniel.",
+              "blobSha": "258bee9890d34f9dc9b13fcdafe6b16999ab7904",
+              "sourceSha1": "8d245728bdee30c983d144a2da51e18e1ddbffea",
+              "sourceOriginal": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Goldfinch_-_Carduelis_carduelis_-_Juvenile.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "sourceOriginalDownloaded": true,
+              "sourceRgbDifference": 0.46,
+              "identity": "PARTIALLY TESTED - origineel en gidsbeeld technisch gematcht, soortrol visueel beoordeeld",
+              "quality": "PARTIALLY TESTED - lokale foto visueel beoordeeld",
+              "roleCheck": "PARTIALLY TESTED - zichtbare kenmerken getoetst, onafhankelijke beoordeling open",
+              "rightsREV2": "PARTIALLY TESTED - actuele individuele Commons-licentie komt overeen, credits aanwezig in de gidsregistratie",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md"
+            },
+            {
+              "path": "/assets/species/plumage/sp037-flight.webp",
+              "role": "In vlucht",
+              "source": "https://commons.wikimedia.org/wiki/File:NZ7_6264_(51833186500).jpg",
+              "author": "Bengt Nyman",
+              "license": "CC BY-SA 2.0",
+              "visual": "Vogel los van de ondergrond. De stand van de poten maakt de vrije-vluchtrol onvoldoende zeker.",
+              "blobSha": "9861b3c1356234bdbd4df07d33c0205188b60c6a",
+              "sourceSha1": "97b1c12e5885f9512a0ad671542ddff7466c25fc",
+              "sourceOriginal": "https://upload.wikimedia.org/wikipedia/commons/f/f9/NZ7_6264_%2851833186500%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "sourceOriginalDownloaded": true,
+              "sourceRgbDifference": 0.41,
+              "identity": "PARTIALLY TESTED - origineel en gidsbeeld technisch gematcht, soortrol visueel beoordeeld",
+              "quality": "PARTIALLY TESTED - lokale foto visueel beoordeeld",
+              "roleCheck": "PARTIALLY TESTED - zichtbare kenmerken getoetst, onafhankelijke beoordeling open",
+              "rightsREV2": "PARTIALLY TESTED - actuele individuele Commons-licentie komt overeen, credits aanwezig in de gidsregistratie",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md"
+            },
+            {
+              "path": "/assets/species/plumage/sp037-flight-free.webp",
+              "role": "In vlucht (voorwaardelijk)",
+              "source": "https://commons.wikimedia.org/wiki/File:Ist_es_der_Niedernhaller_Distelfink_der_mir_da_vor_die_Kamera_geflogen_ist_%3F%3F%3F_01.jpg",
+              "author": "Holger Uwe Schmitt",
+              "license": "CC BY-SA 4.0",
+              "visual": "Rode kop en gele vleugelband zichtbaar. De sterke warme kleurzweem en de houding van de poten beperken vergelijkbaarheid. Dit beeld is al voorwaardelijk gelabeld.",
+              "blobSha": "0faf19ac1c10330c01eac8c650075c2b19cb97cc",
+              "sourceSha1": "1c5eb195f1df8481b38c986f20fe55b87a01f887",
+              "sourceOriginal": "https://upload.wikimedia.org/wikipedia/commons/7/71/Ist_es_der_Niedernhaller_Distelfink_der_mir_da_vor_die_Kamera_geflogen_ist_%3F%3F%3F_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "sourceOriginalDownloaded": true,
+              "sourceRgbDifference": 0.41,
+              "identity": "PARTIALLY TESTED - origineel en gidsbeeld technisch gematcht, soortrol visueel beoordeeld",
+              "quality": "PARTIALLY TESTED - lokale foto visueel beoordeeld",
+              "roleCheck": "PARTIALLY TESTED - zichtbare kenmerken getoetst, onafhankelijke beoordeling open",
+              "rightsREV2": "PARTIALLY TESTED - actuele individuele Commons-licentie komt overeen, credits aanwezig in de gidsregistratie",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md"
+            },
+            {
+              "path": "/assets/species/sp037.webp",
+              "role": "Overige herkenningsfoto's",
+              "source": "https://commons.wikimedia.org/wiki/File:Carduelis_carduelis_close_up.jpg",
+              "author": "Francis C. Franklin",
+              "license": "CC BY-SA 3.0",
+              "visual": "Volwassen vogel op een tak. Rood gezicht, snavel en gele vleugelband duidelijk in zijaanzicht. Beschikbaar als bestaand rustalternatief.",
+              "blobSha": "e7d828aa68d4ad9b6c85a68b2e35eea116af915d",
+              "sourceSha1": "d32432402ea368f2575c9e58d8efdc47d6430984",
+              "sourceOriginal": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Carduelis_carduelis_close_up.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "sourceOriginalDownloaded": true,
+              "sourceRgbDifference": 0.56,
+              "identity": "PARTIALLY TESTED - origineel en gidsbeeld technisch gematcht, soortrol visueel beoordeeld",
+              "quality": "PARTIALLY TESTED - lokale foto visueel beoordeeld",
+              "roleCheck": "PARTIALLY TESTED - zichtbare kenmerken getoetst, onafhankelijke beoordeling open",
+              "rightsREV2": "PARTIALLY TESTED - actuele individuele Commons-licentie komt overeen, credits aanwezig in de gidsregistratie",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md"
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "PARTIALLY TESTED",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/putter",
+              "readDate": "2026-11-29",
+              "findings": "Volwassen Putter met rood gezicht en zwart-witte kop. De brede gele vleugelband is ook bruikbaar bij jonge vogels zonder rood masker. Maskergrootte op zichzelf is onvoldoende voor betrouwbare seksebepaling. De roep is hoog en tinkelend.",
+              "scope": "Individuele herkennings- en geluidspassage, relevante Nederlandse context"
+            },
+            "anwb": "NOT TESTED - soortpassage ontbreekt in het rechtmatig geopende inkijkfragment (18 pagina’s), ISBN 9789043930253. https://www.kosmosuitgevers.nl/wp-content/uploads/2026/10/9789043930253_fragm.pdf",
+            "sovon": {
+              "status": "PARTIALLY TESTED",
+              "url": "https://stats.sovon.nl/stats/soort/16530",
+              "readDate": "2026-11-29",
+              "findings": "Nederlandse vogels overwinteren deels in eigen land en trekken deels naar het zuidwesten. Winteraanvulling komt onder meer uit naburige landen."
+            },
+            "supplementary": [
+              {
+                "url": "https://www.bto.org/learn/about-birds/birdfacts/goldfinch",
+                "role": "Aanvullende soortbeschrijving in Britse context"
+              },
+              {
+                "url": "https://ebird.org/species/eurgol1",
+                "status": "BLOCKED",
+                "role": "Individuele eBird-bron niet leesbaar via de bronroute"
+              }
+            ],
+            "independence": "NOT VERIFIED - onafhankelijke inhoudelijke aftekening open"
+          },
+          "text": {
+            "snelHerkennen": "PARTIALLY TESTED - bestaand veldonderscheid vergeleken met directe bron en gidsbeeld",
+            "herkenning": "PARTIALLY TESTED - kader voor leeftijd en verwarring beoordeeld",
+            "voorstel": "Beoordeel de bestaande duidelijke rustfoto als eerste beeld. Laat de roep beluisteren en geef de vluchtbeelden alleen de aantoonbare rol."
+          },
+          "lookalikes": [
+            {
+              "pair": "Putter ↔ Sijs · rustparen",
+              "bothDirections": "PARTIALLY TESTED - browserproef met beschikbare rustparen",
+              "photoEquivalence": "PARTIALLY TESTED - lokaal beeld en rol bekeken",
+              "diagnosticText": "PARTIALLY TESTED - Bij juvenielen zijn brede band en snavel nuttig. De rode gezichtstekening helpt bij volwassen Putter. Node controleerde de rollen en Chromium opende in beide richtingen het eerst beschikbare rustpaar."
+            }
+          ],
+          "audio": {
+            "status": "OPEN - geen lokale gidsregistratie, kandidaat wacht op menselijke luistercontrole",
+            "files": [],
+            "candidates": [
+              {
+                "roleOnSource": "Roep",
+                "author": "Ryan Hodnett",
+                "license": "CC BY-SA 4.0",
+                "source": "https://commons.wikimedia.org/wiki/File:Goldfinch_(Carduelis_carduelis)_call_-_Oslo,_Norway_2021-03-25.mp3",
+                "recordedRegion": "Oslo, Noorwegen",
+                "original": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Goldfinch_%28Carduelis_carduelis%29_call_-_Oslo%2C_Norway_2021-03-25.mp3",
+                "bytes": 815040,
+                "sha1": "84a1dbcb4e11faedfef25354784143c5a1ead0d4",
+                "sha256": "e78ff4053ca1b4a47acdff5bb0349fcd4376c383684e010ecd13a846631bcdbe",
+                "durationSeconds": 20.352,
+                "technical": "VERIFIED - bronhash gelijk, decodeerbaar en signaal aanwezig",
+                "biological": "NOT TESTED - menselijke luistercontrole open",
+                "listenedBy": null
+              }
+            ]
+          },
+          "browser": {
+            "status": "PARTIALLY TESTED - Chromium rustvergelijking, zoom, terug en offline heropening",
+            "onlineWidths": [
+              320,
+              360,
+              390
+            ],
+            "offlineWidths": [
+              390
+            ],
+            "photoCount": 6,
+            "audioCount": 0,
+            "device": "NOT TESTED"
+          },
+          "materialGaps": [
+            "ANWB-soortpassage niet ingezien.",
+            "Twee vluchtbeelden tonen Putter. De kwaliteit en bruikbaarheid van de vrije-vluchtrollen zijn nog niet afgetekend. Eén beeld is al voorwaardelijk.",
+            "De tweede rustfoto is een bestaand hoofdfoto-alternatief. Besluit over volgorde en vliegfotorollen open.",
+            "Menselijke luisterproef op de Putter-roep, inclusief eventuele vervorming bij hoge pieken, staat open."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/416",
+            "remainingOpen": [
+              "ANWB-soortpassage niet ingezien.",
+              "Twee vluchtbeelden tonen Putter. De kwaliteit en bruikbaarheid van de vrije-vluchtrollen zijn nog niet afgetekend. Eén beeld is al voorwaardelijk.",
+              "De tweede rustfoto is een bestaand hoofdfoto-alternatief. Besluit over volgorde en vliegfotorollen open.",
+              "Menselijke luisterproef op de Putter-roep, inclusief eventuele vervorming bij hoge pieken, staat open."
+            ]
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -8554,7 +8950,188 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (4 current local images and critical lookalikes inspected; no media FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R10 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R10 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R09",
+          "date": "2026-11-29",
+          "base": "a7eb1496fb2066d70721d7a96c0a93ac6557c1fe",
+          "reviewer": "ChatGPT Work / Codex GPT-6",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md",
+          "photos": [
+            {
+              "path": "/assets/species/sp038.webp",
+              "role": "Hoofdfoto (Mannetje)",
+              "source": "https://commons.wikimedia.org/wiki/File:Eurasian_siskin_(Spinus_spinus)_male_Biebrzanski.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "visual": "Scherp rustportret met fijne snavel, zwarte kruin en duidelijke gele tekening.",
+              "blobSha": "0d6ca6f246dfc931945c2964792653f6daf1eb09",
+              "sourceSha1": "a60aec81e1f583d25cdd74644042410121db3bd3",
+              "sourceOriginal": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Eurasian_siskin_%28Spinus_spinus%29_male_Biebrzanski.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "sourceOriginalDownloaded": false,
+              "identity": "PARTIALLY TESTED - lokaal geopend, herdownload origineel HTTP 429",
+              "quality": "PARTIALLY TESTED - lokale foto visueel beoordeeld",
+              "roleCheck": "PARTIALLY TESTED - zichtbare kenmerken getoetst, onafhankelijke beoordeling open",
+              "rightsREV2": "PARTIALLY TESTED - actuele individuele Commons-licentie komt overeen, credits aanwezig in de gidsregistratie",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md"
+            },
+            {
+              "path": "/assets/species/plumage/sp038-adult_f.webp",
+              "role": "Verenkleed (Vrouwtje)",
+              "source": "https://commons.wikimedia.org/wiki/File:Eurasian_siskin_%28Spinus_spinus%29_female_Biebrzanski.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "visual": "Vrouwtje volgens de maker. Fijne snavel en donkere flankstreping zichtbaar.",
+              "blobSha": "3ea0ed1faf1726ed3fb5b877d2822c3b1e6926a1",
+              "sourceSha1": "a1bbdf04b0bfdd424c6e12dac8919bc445b981a9",
+              "sourceOriginal": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Eurasian_siskin_%28Spinus_spinus%29_female_Biebrzanski.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "sourceOriginalDownloaded": true,
+              "sourceRgbDifference": 0.41,
+              "identity": "PARTIALLY TESTED - origineel en gidsbeeld technisch gematcht, soortrol visueel beoordeeld",
+              "quality": "PARTIALLY TESTED - lokale foto visueel beoordeeld",
+              "roleCheck": "PARTIALLY TESTED - zichtbare kenmerken getoetst, onafhankelijke beoordeling open",
+              "rightsREV2": "PARTIALLY TESTED - actuele individuele Commons-licentie komt overeen, credits aanwezig in de gidsregistratie",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md"
+            },
+            {
+              "path": "/assets/species/plumage/sp038-juv.webp",
+              "role": "Verenkleed (Juveniel)",
+              "source": "https://commons.wikimedia.org/wiki/File:Lugre%2C_%28Pintassilgo-verde%29%2C_juvenil%2C_Eurasian_Siskin%2C_juvenile_%2852676736906%29.jpg",
+              "author": "Luiz Lapa",
+              "license": "CC BY 2.0",
+              "visual": "Jonge Sijs volgens de maker. Sterk gestreept, met fijne snavel en gele vleugeltekening.",
+              "blobSha": "0f3c991ac3f76f0f32f30351b86a147294c695e3",
+              "sourceSha1": "b97f5ddd276b349337f95ec16f7245d1214dfa27",
+              "sourceOriginal": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Lugre%2C_%28Pintassilgo-verde%29%2C_juvenil%2C_Eurasian_Siskin%2C_juvenile_%2852676736906%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "sourceOriginalDownloaded": false,
+              "identity": "PARTIALLY TESTED - lokaal geopend, herdownload origineel HTTP 429",
+              "quality": "PARTIALLY TESTED - lokale foto visueel beoordeeld",
+              "roleCheck": "PARTIALLY TESTED - zichtbare kenmerken getoetst, onafhankelijke beoordeling open",
+              "rightsREV2": "PARTIALLY TESTED - actuele individuele Commons-licentie komt overeen, credits aanwezig in de gidsregistratie",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md"
+            },
+            {
+              "path": "/assets/species/plumage/sp038-flight.webp",
+              "role": "Verenkleed (Mannetje; neerstrijkend, uit vluchtrol F3-R10b)",
+              "source": "https://commons.wikimedia.org/wiki/File:Runway_Three_-_Flickr_-_john.purvis.jpg",
+              "author": "john.purvis",
+              "license": "CC BY 2.0",
+              "visual": "Vogel met poten en gespreide tenen naar voren. De bron beschrijft neerstrijken. De huidige gids toont een landingslabel.",
+              "blobSha": "c86bfc7849e4447cb5aac5da613c51685f52f41e",
+              "sourceSha1": "782e2043ebb15711540ea2587b0738ea99d5fbe3",
+              "sourceOriginal": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Runway_Three_-_Flickr_-_john.purvis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "sourceOriginalDownloaded": false,
+              "identity": "PARTIALLY TESTED - lokaal geopend, herdownload origineel HTTP 429",
+              "quality": "PARTIALLY TESTED - lokale foto visueel beoordeeld",
+              "roleCheck": "PARTIALLY TESTED - zichtbare kenmerken getoetst, onafhankelijke beoordeling open",
+              "rightsREV2": "PARTIALLY TESTED - actuele individuele Commons-licentie komt overeen, credits aanwezig in de gidsregistratie",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md"
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "PARTIALLY TESTED",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/sijs",
+              "readDate": "2026-11-29",
+              "findings": "Fijne snavel, gele vleugeltekening en gele staartzijden. Mannetje vaak met zwarte kruin en kin, vrouwtje grijsgroen en gestreept. Hoge roep en snelle zang met mogelijke imitaties.",
+              "scope": "Individuele herkennings- en geluidspassage, relevante Nederlandse context"
+            },
+            "anwb": "NOT TESTED - soortpassage ontbreekt in het rechtmatig geopende inkijkfragment (18 pagina’s), ISBN 9789043930253. https://www.kosmosuitgevers.nl/wp-content/uploads/2026/10/9789043930253_fragm.pdf",
+            "sovon": {
+              "status": "PARTIALLY TESTED",
+              "url": "https://stats.sovon.nl/stats/soort/16540",
+              "readDate": "2026-11-29",
+              "findings": "Trekkers en overwinteraars zijn vooral Noord- en Oost-Europees. De aantallen verschillen per winter. Ook Nederlandse broedgevallen blijven mogelijk."
+            },
+            "supplementary": [
+              {
+                "url": "https://www.bto.org/learn/about-birds/birdfacts/siskin",
+                "role": "Aanvullende soortbeschrijving in Britse context"
+              },
+              {
+                "url": "https://ebird.org/species/eursis1",
+                "status": "BLOCKED",
+                "role": "Individuele eBird-bron niet leesbaar via de bronroute"
+              }
+            ],
+            "independence": "NOT VERIFIED - onafhankelijke inhoudelijke aftekening open"
+          },
+          "text": {
+            "snelHerkennen": "PARTIALLY TESTED - bestaand veldonderscheid vergeleken met directe bron en gidsbeeld",
+            "herkenning": "PARTIALLY TESTED - kader voor leeftijd en verwarring beoordeeld",
+            "voorstel": "Behoud het landingslabel en de rustvergelijkingen. Controleer de zang en vul een vluchtvergelijking pas met een passend beeld."
+          },
+          "lookalikes": [
+            {
+              "pair": "Sijs ↔ Groenling · mannetjes en vrouwtjes",
+              "bothDirections": "PARTIALLY TESTED - browserproef met beschikbare rustparen",
+              "photoEquivalence": "PARTIALLY TESTED - lokaal beeld en rol bekeken",
+              "diagnosticText": "PARTIALLY TESTED - Sijs heeft een fijnere snavel en vaak gestreepte flanken. Geel alleen is onvoldoende. In Chromium is het mannetjespaar in beide richtingen geopend."
+            },
+            {
+              "pair": "Sijs ↔ Putter · rustparen",
+              "bothDirections": "PARTIALLY TESTED - browserproef met beschikbare rustparen",
+              "photoEquivalence": "PARTIALLY TESTED - lokaal beeld en rol bekeken",
+              "diagnosticText": "PARTIALLY TESTED - De jonge Putter mist rood. Vergelijk de snavel en de brede gele vleugelband met de fijnere snavel en streping van Sijs. Bestaande Node- en browserproeven voor het paar geslaagd."
+            }
+          ],
+          "audio": {
+            "status": "OPEN - geen lokale gidsregistratie, kandidaat wacht op menselijke luistercontrole",
+            "files": [],
+            "candidates": [
+              {
+                "roleOnSource": "Zang",
+                "author": "Vladimir Yu. Arkhipov (Arkhivov)",
+                "license": "CC BY-SA 3.0",
+                "source": "https://commons.wikimedia.org/wiki/File:Carduelis_spinus.ogg",
+                "recordedRegion": "Brjansk, Rusland",
+                "original": "https://upload.wikimedia.org/wikipedia/commons/3/36/Carduelis_spinus.ogg",
+                "bytes": 266921,
+                "sha1": "9bb8761532bd75bf0e4a680ea206ec87f37388cd",
+                "sha256": "0043a88fb307faf9e9b953bf56bcda0d45fc56cb399d9e3fdce17a52135e2907",
+                "durationSeconds": 10,
+                "technical": "VERIFIED - bronhash gelijk, decodeerbaar en signaal aanwezig",
+                "biological": "NOT TESTED - menselijke luistercontrole open",
+                "listenedBy": null
+              }
+            ]
+          },
+          "browser": {
+            "status": "PARTIALLY TESTED - Chromium rustvergelijking, zoom, terug en offline heropening",
+            "onlineWidths": [
+              320,
+              360,
+              390
+            ],
+            "offlineWidths": [
+              390
+            ],
+            "photoCount": 4,
+            "audioCount": 0,
+            "device": "NOT TESTED"
+          },
+          "materialGaps": [
+            "ANWB-soortpassage niet ingezien.",
+            "De herdownload van het origineel van hoofdfoto, juveniel en landingsfoto gaf HTTP 429. De lokale foto’s en Commons-metadata zijn beschikbaar.",
+            "Een passend vrije-vluchtbeeld ontbreekt. De landingsfoto blijft in Verenkleed en de twee onvolledige vluchtparen blijven buiten de weergave.",
+            "Voor de zangopname uit Brjansk staat de menselijke luistercontrole open."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/416",
+            "remainingOpen": [
+              "ANWB-soortpassage niet ingezien.",
+              "De herdownload van het origineel van hoofdfoto, juveniel en landingsfoto gaf HTTP 429. De lokale foto’s en Commons-metadata zijn beschikbaar.",
+              "Een passend vrije-vluchtbeeld ontbreekt. De landingsfoto blijft in Verenkleed en de twee onvolledige vluchtparen blijven buiten de weergave.",
+              "Voor de zangopname uit Brjansk staat de menselijke luistercontrole open."
+            ]
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -19920,12 +20497,26 @@
         "ownerStart": "28-11-2026: eigenaar vroeg verder na voorstel C voor R07",
         "dossier": "docs/fotokwaliteit/F3_REV2_R08_KUIFMEES_STAARTMEES_VINK_2026-11-28_DRAFT.md",
         "pr": 386
+      },
+      {
+        "round": "F3-REV2-R09",
+        "species": [
+          "sp036",
+          "sp037",
+          "sp038"
+        ],
+        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "date": "2026-11-29",
+        "baseSHA": "a7eb1496fb2066d70721d7a96c0a93ac6557c1fe",
+        "ownerStart": "29-11-2026: eigenaar vroeg na Samsung-terugkoppeling verder te gaan met de volgende rondes",
+        "dossier": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md",
+        "pr": 416
       }
     ],
     "counts": {
       "total": 140,
-      "reexamined": 24,
-      "ownerGateOpen": 0,
+      "reexamined": 27,
+      "ownerGateOpen": 3,
       "ownerDecisions": 24,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
