@@ -399,6 +399,9 @@
   .phase3-journal-screen:not(.phase3-journal-results-first) .phase3-journal-content {
     padding-top: 8px;
   }
+  .phase3-journal-intro {
+    display: none;
+  }
 }
 @media(prefers-reduced-motion: reduce) {
   .phase3-journal-feature-mark {animation:none!important;}
