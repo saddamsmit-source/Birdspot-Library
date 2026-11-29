@@ -47,19 +47,20 @@ const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
 const pre = sw.match(/const PRECACHE_PATHS = \[([\s\S]*?)\];/)[1];
 for (const [, p] of pre.matchAll(/'([^']*)'/g)) need(p || 'index.html', 'sw.js');
 for (const [, p] of sw.matchAll(/atScope\('([^']+\.[a-z0-9]+)'\)/g)) need(p, 'sw.js'); // prefixen als 'photos/' en 'api/' zijn routes, geen bestanden
-// 3. Manifesticonen
-for (const icon of JSON.parse(readFileSync(join(ROOT, 'manifest.webmanifest'), 'utf8')).icons || []) {
-  if (!icon.src.startsWith('data:')) {
-    need(icon.src.split(/[?#]/, 1)[0], 'manifest');
-    continue;
-  }
-  assert.equal(icon.purpose, 'maskable', 'manifest: alleen het Android-icoon wordt ingebed');
-  assert.equal(icon.type, 'image/png', 'manifest: ingebed icoon moet een PNG zijn');
-  assert.equal(icon.sizes, '512x512', 'manifest: ingebed icoon moet 512×512 zijn');
-  const source = 'icons/aviandra-launcher-maskable.png';
+// 3. Manifesticonen: Chrome moet elke variant zonder apart netwerkverzoek kunnen lezen.
+const manifestIcons = JSON.parse(readFileSync(join(ROOT, 'manifest.webmanifest'), 'utf8')).icons;
+const manifestIconSources = [
+  { sizes: '192x192', purpose: 'any', source: 'icons/aviandra-launcher-192.png' },
+  { sizes: '512x512', purpose: 'any', source: 'icons/aviandra-launcher-512.png' },
+  { sizes: '512x512', purpose: 'maskable', source: 'icons/aviandra-launcher-maskable.png' },
+];
+assert.equal(manifestIcons.length, manifestIconSources.length, 'manifest: verwacht drie installatie-iconen');
+for (const { sizes, purpose, source } of manifestIconSources) {
+  const icon = manifestIcons.find(entry => entry.sizes === sizes && entry.purpose === purpose);
+  assert.equal(icon?.type, 'image/png', `manifest: verwacht een PNG voor ${sizes} (${purpose})`);
   need(source, 'manifest');
   const expected = 'data:image/png;base64,' + readFileSync(join(ROOT, source)).toString('base64');
-  assert.ok(icon.src === expected, 'manifest: ingebed icoon wijkt af van het bronbestand');
+  assert.ok(icon.src === expected, `manifest: icoon moet overeenkomen met ingebed bronbestand ${source}`);
 }
 // 4. JS-imports (statisch en dynamisch) in src en api
 for (const file of [...walk('src'), ...walk('api')].filter(f => /\.m?js$/.test(f))) {
