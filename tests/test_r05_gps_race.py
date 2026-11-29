@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_pilot_offline_new_sighting import Quiet, Server  # noqa: E402
 from test_sighting_merlin_pins import choose_pin  # noqa: E402
 from test_feature_reconciliation import boot, rows  # noqa: E402
+from test_explorer_species_cluster import LEAFLET_STUB  # noqa: E402
 
 AUTO = (52.1001, 5.1002)
 PIN = (51.5, 4.5)
@@ -147,6 +148,31 @@ def main():
             return f"pin {r['lat']}/{r['lon']} blijft (picker open tijdens toestemming)"
         scenario('G3b picker + late toestemming + late GPS', 'granted', 1000, 2500, g3b)
 
+        def g3c(page):
+            page.evaluate("""() => {
+              navigator.geolocation.getCurrentPosition = ok => ok({coords:{latitude:52.2010792, longitude:5.3, accuracy:9}});
+            }""")
+            open_sheet(page)
+            pick_species(page)
+            expect(page.locator('#coordsHint')).to_contain_text('52.20108')
+            pending = []
+            page.route('**/leaflet.min.js', lambda route: pending.append(route))
+            with page.expect_request('**/leaflet.min.js'):
+                page.locator('#sightPinBtn').click()
+            latitude = page.locator('#pinLat')
+            latitude.select_text()
+            expect(latitude).to_have_value('52.2010792')
+            assert len(pending) == 1, 'de kaartbibliotheek is niet vertraagd'
+            pending[0].fulfill(content_type='application/javascript', body=LEAFLET_STUB)
+            expect(page.locator('#pinCenterPin')).to_be_visible()
+            page.keyboard.insert_text('51')
+            page.locator('#pinLon').fill('4')
+            page.locator('#pinConfirm').click()
+            r = save(page)
+            assert (r['lat'], r['lon']) == (51, 4), r
+            return 'de geselecteerde breedtegraad bleef tijdens kaartinitialisatie vervangbaar; 51/4 bewaard'
+        scenario('G3c kaart laadt tijdens selecteren van breedtegraad', 'granted', 0, 0, g3c)
+
         def g4(page):
             open_sheet(page)
             page.wait_for_function('window.__gpsCalls > 0', timeout=5000)
@@ -240,7 +266,7 @@ def main():
 
         browser.close()
     server.shutdown()
-    print('R05 GPS-RACE PASS: G1–G8 incl. G3b')
+    print('R05 GPS-RACE PASS: G1–G8 incl. G3b en G3c')
 
 
 if __name__ == '__main__':

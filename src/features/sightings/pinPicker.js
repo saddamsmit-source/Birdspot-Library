@@ -38,6 +38,7 @@ export function openPinPicker({lat=null,lon=null,onConfirm=()=>{},onClose=()=>{}
         '<button id="pinConfirm" type="button" disabled>'+escAttr(confirmLabel)+'</button></footer></div>';
   document.body.appendChild(host);
   const inputLat=host.querySelector('#pinLat'),inputLon=host.querySelector('#pinLon');
+  const editingCoordinates=()=>document.activeElement===inputLat||document.activeElement===inputLon;
   const confirm=host.querySelector('#pinConfirm'),status=host.querySelector('#pinMapStatus');
   function place(a,b,fromMap=false){
     const ok=valid(a,b);
@@ -51,11 +52,15 @@ export function openPinPicker({lat=null,lon=null,onConfirm=()=>{},onClose=()=>{}
   function fromCenter(){
     if(!map||suppress||typed)return;
     const c=map.getCenter();
-    accuracyM=pinAccuracyM(c.lat,map.getZoom());
-    place(c.lat,c.lng,true);
-    status.textContent=accuracyM<=MAX_PIN_ACCURACY_M
-      ? 'Pin op '+accuracyLabel(accuracyM)+'. Schuif tot hij precies goed staat.'
-      : 'Zoom verder in om nauwkeurig te pinnen ('+accuracyLabel(accuracyM)+').';
+    const accuracy=pinAccuracyM(c.lat,map.getZoom());
+    // Ook vóór het eerste input-event kan Leaflet een tekstselectie wissen door het veld te herschrijven.
+    if(!editingCoordinates()){
+      accuracyM=accuracy;
+      place(c.lat,c.lng,true);
+    }
+    status.textContent=accuracy<=MAX_PIN_ACCURACY_M
+      ? 'Pin op '+accuracyLabel(accuracy)+'. Schuif tot hij precies goed staat.'
+      : 'Zoom verder in om nauwkeurig te pinnen ('+accuracyLabel(accuracy)+').';
   }
   const initialValid=valid(chosenLat,chosenLon);
   if(initialValid){inputLat.value=String(chosenLat);inputLon.value=String(chosenLon);}
@@ -114,7 +119,11 @@ export function openPinPicker({lat=null,lon=null,onConfirm=()=>{},onClose=()=>{}
       host.querySelector('#pinCenterPin').hidden=false;
       // Leaflet stuurt bij een formaatwijziging wel 'move', maar geen 'movestart'.
       // Alleen een nieuwe kaartbeweging mag handmatige of gewiste invoer vervangen.
-      map.on('movestart',()=>{if(!suppress)typed=false;});
+      map.on('movestart',()=>{
+        if(suppress)return;
+        typed=false;
+        if(editingCoordinates())document.activeElement.blur();
+      });
       map.on('move',fromCenter);map.on('zoomend',fromCenter);
       if(typed){
         place(chosenLat,chosenLon);

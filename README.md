@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.74 · Handmatige kaartinvoer (29 november 2026)
+
+Als de kaartenbibliotheek laadt terwijl een coördinaat geselecteerd is, blijft die selectie staan. De ingevoerde breedte- en lengtegraad komen samen in de waarneming terecht.
+
 ## Aviandra 1.27.73 · Geluid herkennen (29 november 2026)
 
 Het nieuwe opnamescherm toont een live spectrogram van 0–12 kHz. Na het stoppen volgt het beeld het afspelen in fragmenten van acht seconden. BirdNET blijft soortvoorstellen geven en bewaren vereist een expliciete keuze.
