@@ -874,8 +874,8 @@ function showHotspotPreview(section, ctx, points, onSearchSelect) {
   const preview = section.querySelector('#homeHotspotMap');
   const status = section.querySelector('#hotspotMapStatus');
   const showMap = async () => {
-    ctx.hotspotObserver?.disconnect();
     if (ctx.destroyed || !preview?.isConnected) return;
+    ctx.hotspotObserver?.disconnect();
     if (navigator.onLine === false) {
       status.textContent = 'Offline: je opgeslagen locaties staan hieronder. Kaarttegels vereisen internet.';
       return;
@@ -895,8 +895,9 @@ function showHotspotPreview(section, ctx, points, onSearchSelect) {
       ctx.hotspotMap = map;
       const tiles = L.tileLayer(LAYERS.kaart.url, { ...LAYERS.kaart.options, maxZoom: 18 }).addTo(map);
       const hideNotice = () => {
+        if (ctx.destroyed || !preview.isConnected) return;
         clearTimeout(ctx.hotspotTimer);
-        if (!ctx.destroyed) status.hidden = true;
+        status.hidden = true;
       };
       tiles.on('load', hideNotice);
       tiles.on('tileerror', () => {
