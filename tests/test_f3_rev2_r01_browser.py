@@ -187,6 +187,19 @@ def check_r04b(page):
                 return images.every(image => image.naturalWidth > 0);
             }""")
             assert visible.evaluate("el => el.scrollWidth <= el.clientWidth + 2")
+            assert visible.evaluate("""panel => {
+                const headings = [...panel.querySelectorAll('.sd-cmp-who')];
+                return headings.length === 2 && [...panel.querySelectorAll('.sd-cmp-row')].every(row => {
+                    const marks = [...row.querySelectorAll('.sd-cmp-mark')];
+                    return marks.length === 2 && marks.every((mark, i) => {
+                        const expected = headings[i].getBoundingClientRect();
+                        const actual = mark.getBoundingClientRect();
+                        const birdName = headings[i].querySelector('strong').textContent;
+                        return Math.abs(expected.left - actual.left) < 1 && Math.abs(expected.right - actual.right) < 1
+                            && mark.querySelector('.sr-only')?.textContent.trim() === birdName + ':';
+                    });
+                });
+            }""")
             return visible
 
         if {own, other} == {"sp017", "sp020"}:
@@ -195,8 +208,8 @@ def check_r04b(page):
             expect(visible.locator(".sd-cmp-who small")).to_have_text(expected_roles)
         else:
             visible = rows(["Verenkleed", "Koptekening", "Roep"])
-            text_columns = visible.locator(".sd-cmp-row").first.locator("span")
-            expected_colors = ["Vrijwel geheel zwart", "Olijfgroene bovenzijde en lichtere onderzijde"]
+            text_columns = visible.locator(".sd-cmp-row").first.locator(".sd-cmp-mark")
+            expected_colors = ["Zwarte Specht: Vrijwel geheel zwart", "Groene Specht: Olijfgroene bovenzijde en lichtere onderzijde"]
             expect(text_columns).to_have_text(expected_colors if own == "sp018" else expected_colors[::-1])
             flight = card.locator(".sd-cmp-tab").nth(1)
             flight.focus()
