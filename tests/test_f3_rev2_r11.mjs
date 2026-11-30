@@ -12,7 +12,7 @@ const byId = new Map(SPECIES.map(s => [s.id, s]));
 const R11 = ['sp042', 'sp043', 'sp044'];
 const sr = f3.secondReview;
 
-// 1. Volgorde en batch: direct na R10, drie soorten, besluit open, teller consistent.
+// 1. Volgorde en batch: direct na R10, drie soorten, besluit B vastgelegd (R11b), teller consistent.
 const batch = sr.batches.find(b => b.round === 'F3-REV2-R11');
 assert.deepEqual(batch.species, R11);
 assert.equal(sr.batches.find(b => b.round === 'F3-REV2-R10').ownerDecision.status, 'DECIDED');
@@ -20,12 +20,23 @@ const records = R11.map(id => f3.records.find(r => r.id === id).F3.secondReview)
 for (const r of records) {
   assert.equal(r.round, 'F3-REV2-R11');
   assert.equal(r.fullPass, false, 'geen FULL PASS zonder volledig bewijs');
-  assert.equal(r.ownerDecision.status, 'OPEN');
+  assert.equal(r.ownerDecision.status, 'DECIDED');
+  assert.match(r.ownerDecision.decision, /^B\b/);
+  assert.ok(r.ownerDecision.remainingOpen.length >= 2, 'geparkeerde punten blijven zichtbaar');
+  assert.match(r.status, /^PARTIALLY TESTED/, 'R11 blijft PARTIALLY TESTED');
   assert.ok(existsSync(new URL('../' + r.dossier, import.meta.url)), 'dossier ontbreekt');
   assert.ok(r.materialGaps.length >= 1);
   assert.match(r.sources.anwb.status, /^NOT TESTED/);
   for (const ph of r.photos) assert.ok(existsSync(new URL('..' + ph.path, import.meta.url)), ph.path);
 }
+// R11b: overgenomen QA heeft een bron; Roodmus-rechten VERIFIED alleen met origineel-SHA-1.
+const rood = records[0].photos[0];
+assert.equal(rood.sourceSha1, 'dca500456e4c38a218e7527842cfde596ad83d19');
+assert.equal(rood.qaSource.by, 'ChatGPT');
+assert.match(rood.rightsREV2, /^VERIFIED \(ChatGPT-QA/);
+const thumb = batch.datasetWideChecks.find(c => c.id === 'THUMB-HERO-39');
+assert.match(thumb.status, /^OPEN/, 'THUMB-HERO blijft afzonderlijk open punt');
+assert.equal(thumb.species.length, 39);
 const reexamined = sr.batches.reduce((n, b) => n + b.species.length, 0);
 assert.equal(sr.counts.reexamined, reexamined);
 const reviewed = sr.batches.flatMap(b => b.species).map(id => f3.records.find(r => r.id === id).F3.secondReview);

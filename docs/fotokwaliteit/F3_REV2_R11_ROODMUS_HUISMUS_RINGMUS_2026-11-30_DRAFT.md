@@ -67,4 +67,21 @@ Vervolg R11:
 
 Stand na deze herbeoordeling: **33/140** in de tweede ronde, **30** vastgelegde besluiten, **3** open, **0** volledige F3-aftekeningen.
 
-**Eindmarkering · F3-REV2-R11 · PARTIALLY TESTED · eigenaarbesluit open.**
+<a id="r11b"></a>
+## R11b · Optie B gekozen op 30 november 2026
+
+De eigenaar koos B (bericht 11:03, PR #418). R11 blijft **PARTIALLY TESTED**; R12 (Merel, Zanglijster, Kramsvogel) is vrijgegeven.
+
+**Overgenomen QA-bevindingen van ChatGPT (30-11-2026, gemeld via de eigenaar):**
+- **Roodmus-hoofdfoto.** Het [Commons-origineel](https://commons.wikimedia.org/wiki/File:Carpodacus_erythrinus_303190528.jpg) is opgehaald en komt visueel overeen met de appfoto. Maker Поляков Александр, CC BY 4.0. SHA-1 van het origineel `dca500456e4c38a218e7527842cfde596ad83d19` is gelijk aan de bronmetadata. Rechten daarmee VERIFIED op basis van ChatGPT-QA. Claude kon dit niet zelf herhalen (geen netwerk naar Commons, hostgoedkeuring niet beantwoord): Claude-hercontrole NOT TESTED.
+- **THUMB-HERO-39.** Bij 32 soorten toont de soortenlijst een andere gidsfoto dan de soortkaart; 7 soorten (sp116, sp141, sp164, sp165, sp166, sp167, sp288) hebben een foto op de soortkaart maar geen gidsminiatuur. In Chromium op 390 px bevestigd met Huismus en Oeverzwaluw. Claude telt in de code hetzelfde: 32 + 7 = 39. Blijft een afzonderlijk open punt in het register.
+
+**Geparkeerd voor latere eigen controle:**
+- Roodmus: vrouwtjes- of juvenielfoto ontbreekt.
+- Huismus: menselijke luistercontrole van de gidsopname.
+- ANWB- en Sovon-controles voor alle drie.
+- Onafhankelijke soortreview voor alle drie.
+
+Teller na R11b: **33/140** in de tweede ronde, **33** vastgelegde besluiten, **0** open, **0** volledige F3-aftekeningen.
+
+**Eindmarkering · F3-REV2-R11b · PARTIALLY TESTED · besluit B vastgelegd · R12 vrijgegeven.**

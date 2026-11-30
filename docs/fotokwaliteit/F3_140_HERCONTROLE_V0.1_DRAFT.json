@@ -9946,9 +9946,16 @@
               "identity": "VERIFIED (visueel: volwassen mannetje, rood op kop en borst, forse korte grijze snavel, bruine bovendelen)",
               "quality": "VERIFIED (scherp, soort- en sekseherkenning direct mogelijk)",
               "roleCheck": "VERIFIED (Hoofdfoto mannetje)",
-              "rightsREV2": "BLOCKED (bronorigineel nooit vergeleken: F3-R11 en deze sessie geen hercontrole van het bronorigineel: WebFetch zonder hostgoedkeuring en geen shell-netwerk naar Commons/iNaturalist; credits staan in register)",
-              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R11_ROODMUS_HUISMUS_RINGMUS_2026-11-30_DRAFT.md",
-              "findings": "Duidelijk volwassen mannetje op tak."
+              "rightsREV2": "VERIFIED (ChatGPT-QA 30-11-2026 (eigenaarbericht 11:03, PR #418): Commons-origineel opgehaald, visueel gelijk aan appfoto, maker Поляков Александр, CC BY 4.0, SHA-1 gelijk aan bronmetadata; Claude-hercontrole NOT TESTED: geen netwerk/hostgoedkeuring)",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R11_ROODMUS_HUISMUS_RINGMUS_2026-11-30_DRAFT.md#r11b",
+              "findings": "Duidelijk volwassen mannetje op tak.",
+              "sourceSha1": "dca500456e4c38a218e7527842cfde596ad83d19",
+              "qaSource": {
+                "by": "ChatGPT",
+                "date": "2026-11-30",
+                "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/418",
+                "commons": "https://commons.wikimedia.org/wiki/File:Carpodacus_erythrinus_303190528.jpg"
+              }
             }
           ],
           "sources": {
@@ -9993,16 +10000,19 @@
           "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r11_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
           "materialGaps": [
             "Geen vrouwtjes- of juvenielfoto; juist bruine Roodmussen zijn moeilijk (Let op-tekst aanwezig). Zoeken naar een gelicenseerde kandidaat BLOCKED deze sessie (geen netwerk/hostgoedkeuring).",
-            "Bronorigineel van de hoofdfoto nooit vergeleken (BLOCKED).",
             "Vogelbescherming-soortpagina en Sovon niet opnieuw gelezen; ANWB NOT TESTED.",
             "Geen gidsopname; onafhankelijke review open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B — eigenaar parkeert de resterende R11-punten voor latere eigen controle, neemt de ChatGPT-QA-bevindingen over (Roodmus-origineel, THUMB-HERO) en geeft akkoord om R12 (Merel, Zanglijster, Kramsvogel) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/418",
+            "remainingOpen": [
+              "Vrouwtjes- of juvenielfoto ontbreekt (geparkeerd).",
+              "ANWB- en Sovon-controle open (geparkeerd).",
+              "Onafhankelijke soortreview open (geparkeerd)."
+            ]
           },
           "fullPass": false,
           "closed": false
@@ -10254,11 +10264,16 @@
             "ANWB NOT TESTED; Sovon niet gelezen; onafhankelijke review open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B — eigenaar parkeert de resterende R11-punten voor latere eigen controle, neemt de ChatGPT-QA-bevindingen over (Roodmus-origineel, THUMB-HERO) en geeft akkoord om R12 (Merel, Zanglijster, Kramsvogel) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/418",
+            "remainingOpen": [
+              "Menselijke luistercontrole van de gidsopname open (geparkeerd; app toont \"Niet gecontroleerd\").",
+              "Lijstminiatuur wijkt af van detailhoofdfoto: datasetbreed open punt THUMB-HERO.",
+              "ANWB- en Sovon-controle open (geparkeerd).",
+              "Onafhankelijke soortreview open (geparkeerd)."
+            ]
           },
           "fullPass": false,
           "closed": false,
@@ -10475,11 +10490,14 @@
             "Geen gidsopname; ANWB NOT TESTED; Sovon niet gelezen; onafhankelijke review open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B — eigenaar parkeert de resterende R11-punten voor latere eigen controle, neemt de ChatGPT-QA-bevindingen over (Roodmus-origineel, THUMB-HERO) en geeft akkoord om R12 (Merel, Zanglijster, Kramsvogel) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/418",
+            "remainingOpen": [
+              "ANWB- en Sovon-controle open (geparkeerd).",
+              "Onafhankelijke soortreview open (geparkeerd)."
+            ]
           },
           "fullPass": false,
           "closed": false
@@ -21343,7 +21361,7 @@
           "sp043",
           "sp044"
         ],
-        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "status": "PARTIALLY TESTED / OPEN CHECKS PARKED BY OWNER / R12 AUTHORISED",
         "date": "2026-11-30",
         "baseSHA": "21efb370471f6a00e911ed4b5c3e3ec0820c596e",
         "ownerStart": "30-11-2026 09:42: eigenaar koos B voor R10 en gaf akkoord om R11 te starten",
@@ -21352,8 +21370,8 @@
         "datasetWideChecks": [
           {
             "id": "THUMB-HERO-39",
-            "status": "OPEN (code VERIFIED; browser NOT TESTED)",
-            "finding": "Soortenlijst en Recent bekeken tonen GUIDE_PHOTOS.image; detailscherm toont GUIDE_HEROES. Bij 39 van 41 hero-overrides verschilt de miniatuur van de hoofdfoto.",
+            "status": "OPEN (code VERIFIED; browser VERIFIED door ChatGPT-QA 30-11-2026 (eigenaarbericht 11:03, PR #418): Chromium 390 px met Huismus en Oeverzwaluw)",
+            "finding": "Soortenlijst en Recent bekeken tonen GUIDE_PHOTOS.image; detailscherm toont GUIDE_HEROES. 39 van 41 hero-overrides wijken af: 32 soorten tonen een andere gidsfoto in de lijst dan op de soortkaart, 7 soorten hebben een foto op de soortkaart maar geen gidsminiatuur.",
             "species": [
               "sp009",
               "sp016",
@@ -21394,16 +21412,34 @@
               "sp126",
               "sp051",
               "sp082"
-            ]
+            ],
+            "qaSource": {
+              "by": "ChatGPT",
+              "date": "2026-11-30",
+              "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/418"
+            },
+            "parkedBy": "eigenaar 30-11-2026: afzonderlijk open punt, geen R11-blokkade"
           }
-        ]
+        ],
+        "ownerDecision": {
+          "status": "DECIDED",
+          "date": "2026-11-30",
+          "decision": "B — eigenaar parkeert de resterende R11-punten voor latere eigen controle, neemt de ChatGPT-QA-bevindingen over (Roodmus-origineel, THUMB-HERO) en geeft akkoord om R12 (Merel, Zanglijster, Kramsvogel) te starten.",
+          "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/418",
+          "remainingOpen": [
+            "Roodmus: vrouwtjes- of juvenielfoto ontbreekt.",
+            "Huismus: menselijke luistercontrole gidsopname.",
+            "ANWB- en Sovon-controles voor alle drie.",
+            "Onafhankelijke soortreview voor alle drie."
+          ]
+        }
       }
     ],
     "counts": {
       "total": 140,
       "reexamined": 33,
-      "ownerGateOpen": 3,
-      "ownerDecisions": 30,
+      "ownerGateOpen": 0,
+      "ownerDecisions": 33,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
     },
@@ -21498,6 +21534,12 @@
         "batch": "F3-REV2-R10",
         "decision": "B — eigenaar registreert de resterende R10-punten voor latere eigen controle, laat het huidige materiaal en de bestaande beperkingen staan en geeft akkoord om R11 (Roodmus, Huismus, Ringmus) te starten.",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/417"
+      },
+      {
+        "date": "2026-11-30",
+        "batch": "F3-REV2-R11",
+        "decision": "B — eigenaar parkeert de resterende R11-punten voor latere eigen controle, neemt de ChatGPT-QA-bevindingen over (Roodmus-origineel, THUMB-HERO) en geeft akkoord om R12 (Merel, Zanglijster, Kramsvogel) te starten.",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/418"
       }
     ]
   }
