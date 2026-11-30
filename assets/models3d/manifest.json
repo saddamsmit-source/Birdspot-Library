@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "generated": "tools/models3d/build_models.py",
+ "rights": "Intern gemaakt (procedureel, tools/models3d/build_models.py) in opdracht van de eigenaar; geen externe 3D-assets. Referentiefoto's alleen visueel gebruikt, geen pixels overgenomen.",
+ "viewer": {
+  "file": "/vendor/three/aviandra-three.min.js",
+  "license": "MIT (three.js authors)",
+  "licenseFile": "/vendor/three/LICENSE"
+ },
+ "models": [
+  {
+   "id": "sp075-adult",
+   "mode": "single",
+   "species": "sp075",
+   "guideStatus": "TEST_ONLY",
+   "pose": "zittend",
+   "age": "volwassen",
+   "geometryHash": "6fe7120e0d6b1fb6f4adb0dbe95d22dad9605d37b61033ec8e9a0d57f9260018",
+   "variants": [
+    {
+     "key": "male",
+     "label": "Volwassen man",
+     "file": "/assets/models3d/sp075-adult-male.glb",
+     "bytes": 499516,
+     "sha256": "5c88f9486e43b1437c449a8914d5b9c14f67f1b326ca0ef80e62510ee761102e"
+    },
+    {
+     "key": "female",
+     "label": "Volwassen vrouw",
+     "file": "/assets/models3d/sp075-adult-female.glb",
+     "bytes": 499520,
+     "sha256": "b75fb818649f0c83827606feaa0ff93b29d13b08cc6c22fb776362888cc61a1b"
+    }
+   ],
+   "anchors": {
+    "snavelbasis": {
+     "position": [
+      0.07502,
+      0.02674,
+      0.0036
+     ],
+     "normal": [
+      0.0,
+      -0.32,
+      0.95
+     ],
+     "mirror": true
+    }
+   },
+   "chips": [
+    {
+     "key": "snavelbasis",
+     "label": "Snavelbasis",
+     "anchor": "snavelbasis",
+     "view": {
+      "azimuth": 8,
+      "elevation": -14,
+      "distanceFactor": 0.55
+     },
+     "text": {
+      "male": "Man: snavel geheel donker, ook de ondersnavel.",
+      "female": "Vrouw: oranjerode basis van de ondersnavel; de punt blijft donker."
+     },
+     "caution": "Jonge IJsvogels hebben ook een donkere ondersnavel. De omvang van het oranjerood verschilt per vogel."
+    }
+   ],
+   "openPoints": [
+    "Structuurkleur benaderd met één materiaal; geen hoekafhankelijke kleurverschuiving.",
+    "Omvang oranjerood op de ondersnavel (ca. basale 60%) gebaseerd op één duidelijke referentie; onafhankelijke toets open.",
+    "Veertekening (kruinvlekjes, dekveervlekjes) schematisch."
+   ]
+  }
+ ]
+}

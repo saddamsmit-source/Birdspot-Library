@@ -11,6 +11,7 @@
 !styles
 !src
 !assets
+!vendor
 !api
 !package.json
 !package-lock.json

@@ -1,0 +1,30 @@
+{
+ "doel": "ijsvogel",
+ "meetlaag": "lokale Chromium, SwiftShader (CPU), CDP-throttling; proxy, geen Samsung-meting",
+ "bestanden": {
+  "/assets/models3d/sp075-adult-male.glb": {
+   "bytes": 499516,
+   "gzipBytes": 177992
+  },
+  "/assets/models3d/sp075-adult-female.glb": {
+   "bytes": 499520,
+   "gzipBytes": 178757
+  },
+  "/vendor/three/aviandra-three.min.js": {
+   "bytes": 580303,
+   "gzipBytes": 147030
+  }
+ },
+ "laden": {
+  "normaal": {
+   "state": "ready",
+   "openToReady_s": 0.22,
+   "msPerFrame_proxy": 0.6
+  },
+  "gesmoord_cpu4x_1_6Mbps_150ms": {
+   "state": "ready",
+   "openToReady_s": 7.52,
+   "msPerFrame_proxy": 4.1
+  }
+ }
+}

@@ -1,0 +1,265 @@
+"""3D-bouwproef (TEST_ONLY): browserbewijs voor "Bekijk in 3D" (IJsvogel) en, als het paar in het manifest staat,
+"Vergelijk in 3D" (Buizerd ↔ Ruigpootbuizerd). Lokale Chromium met software-WebGL (SwiftShader).
+
+Controleert per breedte 320/360/390:
+  - gewone gids (geen testmodus): geen 3D-knop; three.js en modellen worden niet opgevraagd;
+  - testmodus (?3dtest=1): knop direct na Verenkleed; viewer laadt pas na de tik; één canvas;
+  - man ↔ vrouw houdt hoek en zoom; chip Snavelbasis wijst het kenmerk aan of biedt het juiste aanzicht;
+  - Escape sluit en zet de focus terug; geen horizontale overloop;
+  - terugval zonder WebGL en bij laadfout (foto's + kenmerken);
+  - paar: synchrone camera, onder/boven/voor, staart gespreid/gesloten, variantlabels met leeftijd en kleed.
+Daarna met service worker: zonder "Bewaar offline" offline terugval; met "Bewaar offline" offline laden uit
+aviandra-models-v1; gidsmedia- en app-caches bevatten nooit modellen of three.js.
+
+Geen ornithologische, Samsung- of previewclaim.
+"""
+import json
+import threading
+import time
+
+from playwright.sync_api import sync_playwright
+
+from test_pilot_offline_new_sighting import Quiet, Server, boot
+from test_plumage_compare_layout import open_species
+
+ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+M = "document.querySelector('.m3d-overlay')"
+
+
+def wait_state(p, states=('ready', 'fallback'), timeout=25):
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        st = p.evaluate(f"{M}?.dataset.m3dState || null")
+        if st in states:
+            return st, time.time() - t0
+        time.sleep(0.1)
+    raise AssertionError(f'3D-status bleef {st}')
+
+
+def cam(p):
+    return p.evaluate(f"{M}.m3d.camera()")
+
+
+def close_overlay(p, btn):
+    p.keyboard.press('Escape')
+    p.wait_for_function("!document.querySelector('.m3d-overlay')", timeout=5000)
+    assert p.evaluate("document.activeElement?.matches('[data-model3d]')"), 'focus terug op de 3D-knop'
+
+
+def no_overflow(p, where):
+    assert not p.evaluate('document.documentElement.scrollWidth > innerWidth + 2'), f'{where}: pagina-overloop'
+    assert p.evaluate("(() => { const s = document.querySelector('.m3d-sheet'); return !s || s.scrollWidth <= s.clientWidth + 2; })()"), f'{where}: overloop in viewer'
+
+
+def check_single(p, width, requests):
+    open_species(p, 'IJsvogel', 'sp075')
+    btn = p.locator('[data-model3d="single"]')
+    assert btn.count() == 1, f'{width}px: één 3D-knop'
+    order = p.evaluate("""() => {
+      const panel = document.querySelector('#sdPanel-herkenning');
+      const heads = [...panel.querySelectorAll('h3.sd-h, .sd-3d')].map(e => e.classList.contains('sd-3d') ? '3D' : e.textContent.trim());
+      return heads; }""")
+    i3d = order.index('3D')
+    assert i3d > 0 and order[i3d - 1] == 'Verenkleed', f'{width}px: knop niet direct na Verenkleed: {order}'
+    assert not any('aviandra-three' in r or '/models3d/' in r for r in requests), 'viewer of model geladen vóór de tik'
+    btn.scroll_into_view_if_needed()
+    btn.click()
+    st, dt = wait_state(p)
+    assert st == 'ready', f'{width}px: viewer niet klaar ({st})'
+    assert p.locator('.m3d-overlay canvas').count() == 1
+    assert p.locator('[data-m3d-badge]').inner_text().startswith('Testmodel')
+    no_overflow(p, f'{width}px viewer')
+    # Hoek en zoom blijven bij wisselen man ↔ vrouw.
+    p.evaluate(f"{M}.m3d.setView({{azimuth:-35, elevation:12, distanceFactor:0.8}})")
+    before = cam(p)
+    p.locator('[data-variant="female"]').click()
+    p.wait_for_function(f"{M}.dataset.m3dVariant === 'female'")
+    after = cam(p)
+    assert all(abs(before[k] - after[k]) < 1e-6 for k in before), f'camera veranderde bij wisselen: {before} → {after}'
+    # Chip: aanwijzer zichtbaar vanaf de zijkant; van boven/voren niet → knop "Toon het juiste aanzicht".
+    p.locator('[data-chip="snavelbasis"]').click()
+    assert 'oranjerode basis' in p.locator('[data-chip-panel]').inner_text()
+    p.evaluate(f"{M}.m3d.setView({{azimuth:0, elevation:85, distanceFactor:1}}); {M}.m3d.render()")
+    time.sleep(0.2)
+    assert not p.evaluate(f"{M}.m3d.pointers()[0].visible"), 'aanwijzer zichtbaar terwijl het kenmerk wegdraait'
+    goto = p.locator('[data-chip-view]')
+    p.wait_for_function("!document.querySelector('[data-chip-view]').hidden", timeout=3000)
+    goto.click()
+    time.sleep(0.2)
+    assert p.evaluate(f"{M}.m3d.pointers()[0].visible"), 'na "Toon het juiste aanzicht" is het kenmerk niet aangewezen'
+    p.locator('[data-variant="male"]').click()
+    p.wait_for_function(f"{M}.dataset.m3dVariant === 'male'")
+    assert 'geheel donker' in p.locator('[data-chip-panel]').inner_text()
+    # Toetsenbord: canvas focusbaar, pijl draait.
+    p.locator('.m3d-canvas').focus()
+    a0 = cam(p)['azimuth']
+    p.keyboard.press('ArrowRight')
+    assert abs(cam(p)['azimuth'] - a0) > 5, 'pijltoets draait niet'
+    close_overlay(p, btn)
+    return dt
+
+
+def check_fallback(p, width, reason):
+    open_species(p, 'IJsvogel', 'sp075')
+    p.locator('[data-model3d="single"]').click()
+    st, _ = wait_state(p)
+    assert st == 'fallback', f'{width}px {reason}: geen terugval ({st})'
+    fb = p.locator('[data-m3d-fallback]')
+    assert fb.locator('img').count() >= 1, f'{reason}: geen gidsfoto in terugval'
+    assert 'ondersnavel' in fb.inner_text().lower(), f'{reason}: kenmerktekst ontbreekt'
+    no_overflow(p, f'{width}px terugval {reason}')
+    p.keyboard.press('Escape')
+    p.wait_for_function("!document.querySelector('.m3d-overlay')", timeout=5000)
+
+
+def check_pair(p, width):
+    open_species(p, 'Buizerd', 'sp005')
+    btn = p.locator('[data-model3d="pair"][data-partner="sp253"]')
+    assert btn.count() == 1, f'{width}px: knop Vergelijk in 3D in Lijkt op'
+    assert btn.evaluate("b => !!b.closest('.sd-similar')"), 'paarknop staat in Lijkt op'
+    btn.scroll_into_view_if_needed()
+    btn.click()
+    st, dt = wait_state(p)
+    assert st == 'ready', f'{width}px paar: {st}'
+    assert p.locator('.m3d-overlay canvas').count() == 1, 'één renderer voor twee vogels'
+    labels = p.locator('.m3d-vplabel').all_inner_texts()
+    assert labels == ['Buizerd · volwassen, middelkleed', 'Ruigpootbuizerd · volwassen vrouwtje'], labels
+    p.locator('[data-view="under"]').click()
+    c = cam(p)
+    assert c['elevation'] < -85, f'onderaanzicht: {c}'
+    p.locator('[data-view="top"]').click()
+    assert cam(p)['elevation'] > 85
+    p.locator('[data-view="front"]').click()
+    p.locator('[data-variant="light"]').click()
+    p.wait_for_function(f"{M}.dataset.m3dVariant === 'light'")
+    labels = p.locator('.m3d-vplabel').all_inner_texts()
+    assert labels == ['Buizerd · licht kleed, juveniel', 'Ruigpootbuizerd · juveniel'], labels
+    p.locator('[data-tail="closed"]').click()
+    assert p.evaluate(f"{M}.m3d.tail()") == 'closed'
+    p.locator('[data-chip="staart"]').click()
+    text = p.locator('[data-chip-panel]').inner_text()
+    assert 'Beoordeel samen' in text and 'Onzeker is terecht' in text, text
+    p.locator('[data-view="under"]').click()
+    time.sleep(0.2)
+    no_overflow(p, f'{width}px paar')
+    close_overlay(p, btn)
+    return dt
+
+
+def main():
+    errors = []
+    results = {}
+    with Server(('127.0.0.1', 0), Quiet) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        base = f'http://127.0.0.1:{server.server_address[1]}/'
+        manifest = json.load(open('assets/models3d/manifest.json', encoding='utf-8'))
+        has_pair = any(m['mode'] == 'pair' for m in manifest['models'])
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(args=ARGS)
+            try:
+                for width in (320, 360, 390):
+                    ctx = browser.new_context(viewport={'width': width, 'height': 844}, reduced_motion='reduce', service_workers='block')
+                    p = ctx.new_page()
+                    requests = []
+                    p.on('request', lambda r: requests.append(r.url))
+                    p.on('pageerror', lambda err: errors.append(f'{width}px {err}'))
+                    boot(p, base + '?3dtest=0')
+                    open_species(p, 'IJsvogel', 'sp075')
+                    assert p.locator('[data-model3d]').count() == 0, f'{width}px: 3D-knop zichtbaar zonder testmodus'
+                    p.locator('.signature-species-detail-close').click()
+                    if has_pair:
+                        open_species(p, 'Buizerd', 'sp005')
+                        assert p.locator('[data-model3d]').count() == 0, f'{width}px: paarknop zichtbaar zonder testmodus'
+                        p.locator('.signature-species-detail-close').click()
+                    assert not any('aviandra-three' in r or '/models3d/' in r for r in requests), 'gewone gids vroeg 3D-bestanden op'
+                    boot(p, base + '?3dtest=1')
+                    requests.clear()
+                    results[f'{width}px_ijsvogel_load_s'] = round(check_single(p, width, requests), 2)
+                    p.locator('.signature-species-detail-close').click()
+                    if has_pair:
+                        results[f'{width}px_paar_load_s'] = round(check_pair(p, width), 2)
+                        p.locator('.signature-species-detail-close').click()
+                    assert not errors, errors
+                    print(f'MODELS3D-BROWSER {width}px PASS: verborgen zonder testmodus, IJsvogel man/vrouw met vaste camera, chip/aanzicht, toetsenbord'
+                          + (', paar onder/boven/voor, staart, varianten' if has_pair else ''), flush=True)
+                    ctx.close()
+                # Terugval: geen WebGL.
+                ctx = browser.new_context(viewport={'width': 360, 'height': 844}, reduced_motion='reduce', service_workers='block')
+                ctx.add_init_script("""(() => { const g = HTMLCanvasElement.prototype.getContext;
+                  HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; })()""")
+                p = ctx.new_page()
+                p.on('pageerror', lambda err: errors.append(f'nowebgl {err}'))
+                boot(p, base + '?3dtest=1')
+                check_fallback(p, 360, 'geen WebGL')
+                ctx.close()
+                # Terugval: laadfout van het model.
+                ctx = browser.new_context(viewport={'width': 360, 'height': 844}, reduced_motion='reduce', service_workers='block')
+                ctx.route('**/assets/models3d/*.glb', lambda route: route.fulfill(status=500, body='x'))
+                p = ctx.new_page()
+                boot(p, base + '?3dtest=1')
+                check_fallback(p, 360, 'laadfout')
+                ctx.close()
+                # Offline: zonder opt-in terugval; met "Bewaar offline" werkt het offline uit aviandra-models-v1.
+                ctx = browser.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
+                p = ctx.new_page()
+                p.on('pageerror', lambda err: errors.append(f'offline {err}'))
+                boot(p, base + '?3dtest=1')
+                p.evaluate("navigator.serviceWorker.ready.then(() => true)")
+                p.reload(wait_until='domcontentloaded')
+                p.locator('#fab').wait_for(state='visible', timeout=30000)
+                assert p.evaluate('!!navigator.serviceWorker.controller')
+                open_species(p, 'IJsvogel', 'sp075')
+                p.locator('[data-model3d="single"]').click()
+                assert wait_state(p)[0] == 'ready'
+                p.keyboard.press('Escape')
+                caches = p.evaluate("""async () => { const out = {}; for (const n of await caches.keys()) out[n] = (await (await caches.open(n)).keys()).map(r => new URL(r.url).pathname); return out; }""")
+                assert 'aviandra-models-v1' not in caches, 'opt-in cache bestaat zonder "Bewaar offline"'
+                leaked = [u for n, urls in caches.items() for u in urls if '/models3d/' in u or 'vendor/three' in u]
+                assert not leaked, f'3D-bestanden automatisch gecachet: {leaked}'
+                p.locator('.signature-species-detail-close').click()
+                ctx.set_offline(True)
+                open_species(p, 'IJsvogel', 'sp075')
+                p.locator('[data-model3d="single"]').click()
+                assert wait_state(p)[0] == 'fallback', 'offline zonder opt-in: terugval verwacht'
+                assert 'zonder netwerk' in p.locator('[data-m3d-fallback]').inner_text()
+                p.keyboard.press('Escape')
+                p.locator('.signature-species-detail-close').click()
+                ctx.set_offline(False)
+                open_species(p, 'IJsvogel', 'sp075')
+                p.locator('[data-model3d="single"]').click()
+                assert wait_state(p)[0] == 'ready'
+                save = p.locator('[data-m3d-offline]')
+                assert save.inner_text() == 'Bewaar offline'
+                save.click()
+                p.wait_for_function("document.querySelector('[data-m3d-offline]')?.dataset.state === 'saved'", timeout=20000)
+                assert save.inner_text() == 'Wis offline 3D'
+                p.keyboard.press('Escape')
+                p.locator('.signature-species-detail-close').click()
+                ctx.set_offline(True)
+                p.reload(wait_until='domcontentloaded')
+                p.locator('#fab').wait_for(state='visible', timeout=30000)
+                open_species(p, 'IJsvogel', 'sp075')
+                p.locator('[data-model3d="single"]').click()
+                assert wait_state(p)[0] == 'ready', 'offline na "Bewaar offline": viewer laadt niet'
+                p.locator('[data-variant="female"]').click()
+                p.wait_for_function(f"{M}.dataset.m3dVariant === 'female'")
+                caches = p.evaluate("""async () => { const out = {}; for (const n of await caches.keys()) out[n] = (await (await caches.open(n)).keys()).map(r => new URL(r.url).pathname); return out; }""")
+                leaked = [u for n, urls in caches.items() if n != 'aviandra-models-v1' for u in urls if '/models3d/' in u or 'vendor/three' in u]
+                assert not leaked, f'3D-bestanden in gids- of app-cache: {leaked}'
+                assert any(u.endswith('sp075-adult-female.glb') for u in caches['aviandra-models-v1'])
+                # Wissen verwijdert de modellen weer.
+                p.locator('[data-m3d-offline]').click()
+                p.wait_for_function("document.querySelector('[data-m3d-offline]')?.dataset.state === 'none'", timeout=10000)
+                left = p.evaluate("caches.keys()")
+                assert 'aviandra-models-v1' not in left, f'opt-in cache niet gewist: {left}'
+                assert not errors, errors
+                print('MODELS3D-BROWSER OFFLINE PASS: geen automatische cache, offline terugval zonder opt-in, offline laden na "Bewaar offline", wissen werkt', flush=True)
+                ctx.close()
+                print('MODELS3D-BROWSER PASS ' + json.dumps(results), flush=True)
+            finally:
+                browser.close()
+        server.shutdown()
+
+
+if __name__ == '__main__':
+    main()

@@ -17,6 +17,7 @@ import { photoInfoMarkup } from '../../utils/photoInfo.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { appIcon } from '../../utils/icons.js';
 import { personalGuideSlot } from './personalGuide.js';
+import { model3dFor, pair3dFor } from './models3dIndex.js';
 import { knowledgeFor, quickPanel, recognitionDetails, criticalDetails, lifeDetails, whereDetails, similarExtra, voiceDetails } from './knowledgeSections.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -386,6 +387,13 @@ export function voicePanel(s, voice, sourced = '') {
 }
 
 
+function model3dButton({kind, species, partner = '', label, status}) {
+  const test = status === 'TEST_ONLY' ? '<span class="sd-3d-test">Testmodel</span>' : '';
+  return `<div class="sd-3d"><button type="button" class="sd-3d-open" data-model3d="${kind}" data-species="${esc(species)}"${partner ? ` data-partner="${esc(partner)}"` : ''}>` +
+    `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Zm0 2.3L18.6 8 12 11.7 5.4 8 12 4.3ZM5 9.7l6 3.4v6.6l-6-3.4V9.7Zm8 10v-6.6l6-3.4v6.6l-6 3.4Z" fill="currentColor"/></svg>` +
+    `<span>${esc(label)}</span>${test}</button></div>`;
+}
+
 /** Tab 1 — Herkenning: maten, kenmerken, verenkleed (incl. broed-, winter- en eclipskleed), zang en roep. */
 export function recognitionPanel(s, life = null, personal = false) {
   const out = [];
@@ -458,6 +466,10 @@ export function recognitionPanel(s, life = null, personal = false) {
   } else if (personal) {
     out.push(`<details class="sd-plumage-other"><summary>Verenkleed</summary><div class="sd-guide-empty"><strong>Volwassen</strong>${personalGuideSlot('adult', 'Volwassen')}<strong>Juveniel</strong>${personalGuideSlot('juv', 'Juveniel')}</div></details>`);
   }
+  // 3D-bouwproef (30-11-2026): "Bekijk in 3D" direct na Verenkleed. Alleen zichtbaar voor goedgekeurde modellen,
+  // of voor TEST_ONLY-modellen in de expliciete lokale testmodus (?3dtest=1). Laadt niets tot de tik.
+  const model3d = model3dFor(s.id);
+  if (model3d) out.push(model3dButton({kind: 'single', species: s.id, label: 'Bekijk in 3D', status: model3d.status}));
 
   const neutral = neutralPhotos(s.id, takePhoto);
   const neutralFlight = neutral.filter(photo => photo.flight);
@@ -473,7 +485,11 @@ export function recognitionPanel(s, life = null, personal = false) {
   out.push(posesPanel(neutralRest));
   // FQA-03 (10-11-2026): één sectie "Lijkt op" met één kaart per gelijkende soort. Kleed- en vluchtvergelijking
   // van dezelfde soort staan als tabbladen in die ene kaart. De vergelijking mag gidsfoto's hergebruiken.
-  const cardsHtml = comparisonsSection(s.id, comparisonGroups);
+  const pairs3d = [...new Set(comparisonGroups.map(group => group.partnerId))]
+    .map(partnerId => ({partnerId, entry: pair3dFor(s.id, partnerId)})).filter(x => x.entry);
+  const cardsHtml = comparisonsSection(s.id, comparisonGroups) + pairs3d.map(({partnerId, entry}) =>
+    model3dButton({kind: 'pair', species: s.id, partner: partnerId, status: entry.status,
+      label: `Vergelijk in 3D met ${speciesById.get(partnerId)?.nameNL || partnerId}`})).join('');
   const covered = new Set(comparisonGroups.map(group => group.partnerId));
   // R21: an explicitly source-reviewed text pair also works from a partner without
   // guide photos. It does not create a knowledge profile or an incomplete photo card.

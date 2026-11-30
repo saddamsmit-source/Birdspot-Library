@@ -1,0 +1,103 @@
+// 3D-bouwproef (TEST_ONLY): statische controles op manifest, GLB-bestanden, rechten, zichtbaarheid en service worker.
+// Bewijslaag: code. Geen ornithologische of toestelclaim.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync, existsSync, statSync } from 'node:fs';
+
+const root = new URL('../', import.meta.url);
+const read = p => readFileSync(new URL(p.replace(/^\//, ''), root));
+const manifest = JSON.parse(read('assets/models3d/manifest.json'));
+
+function parseGlb(buf) {
+  assert.equal(buf.readUInt32LE(0), 0x46546C67, 'GLB-magic');
+  assert.equal(buf.readUInt32LE(4), 2, 'glTF 2.0');
+  const jsonLen = buf.readUInt32LE(12);
+  const json = JSON.parse(buf.subarray(20, 20 + jsonLen).toString('utf8'));
+  const bin = buf.subarray(20 + jsonLen + 8);
+  const accessor = i => {
+    const a = json.accessors[i]; const v = json.bufferViews[a.bufferView];
+    const size = { SCALAR: 1, VEC3: 3 }[a.type];
+    return new Float32Array(bin.buffer.slice(bin.byteOffset + v.byteOffset, bin.byteOffset + v.byteOffset + a.count * size * 4));
+  };
+  return { json, accessor };
+}
+
+// 1. Manifest: elk model TEST_ONLY, rechten intern, viewerlicentie aanwezig.
+assert.ok(manifest.models.length >= 1);
+for (const m of manifest.models) assert.equal(m.guideStatus, 'TEST_ONLY', `${m.id} moet TEST_ONLY blijven tot eigenaarbesluit`);
+assert.match(manifest.rights, /Intern gemaakt/);
+assert.ok(existsSync(new URL('vendor/three/LICENSE', root)), 'three.js-licentie meegeleverd');
+assert.match(read('vendor/three/LICENSE').toString(), /MIT License/);
+assert.match(read('vendor/three/aviandra-three.min.js').toString().slice(-400), /SPDX-License-Identifier: MIT/);
+
+// 2. Elk bestand: bestaat, bytes en sha256 kloppen, geldige GLB, alleen eigen data (geen externe URI's of afbeeldingen).
+const variantsOf = m => (m.mode === 'pair' ? [...m.a.variants, ...m.b.variants] : m.variants);
+for (const m of manifest.models) {
+  for (const v of variantsOf(m)) {
+    const buf = read(v.file);
+    assert.equal(buf.length, v.bytes, `${v.file} bytes`);
+    assert.equal(createHash('sha256').update(buf).digest('hex'), v.sha256, `${v.file} sha256`);
+    const { json } = parseGlb(buf);
+    assert.ok(!json.images && !json.textures, `${v.file}: geen ingebedde afbeeldingen`);
+    assert.ok(json.buffers.every(b => !b.uri), `${v.file}: geen externe buffers`);
+    assert.ok(buf.length < 1_500_000, `${v.file}: model < 1,5 MB`);
+  }
+}
+
+// 3. IJsvogel: man en vrouw delen exact dezelfde geometrie; alleen de ondersnavelkleur verschilt.
+const ij = manifest.models.find(m => m.id === 'sp075-adult');
+assert.ok(ij, 'IJsvogelmodel aanwezig');
+const male = parseGlb(read(ij.variants.find(v => v.key === 'male').file));
+const female = parseGlb(read(ij.variants.find(v => v.key === 'female').file));
+const positions = g => g.json.meshes.flatMap(mesh => mesh.primitives.map(p => Buffer.from(g.accessor(p.attributes.POSITION).buffer).toString('hex'))).join('|');
+assert.equal(positions(male), positions(female), 'man en vrouw: identieke geometrie');
+const colorsOf = (g, name) => g.json.meshes.find(m => m.name === name).primitives.map(p => g.accessor(p.attributes.COLOR_0));
+for (const node of ['lichaam', 'vleugels', 'bovensnavel', 'ogen', 'poten', 'tak']) {
+  assert.deepEqual(colorsOf(male, node).map(c => [...c]), colorsOf(female, node).map(c => [...c]), `${node}: kleur gelijk tussen man en vrouw`);
+}
+const reddish = cols => cols.reduce((n, c) => { for (let i = 0; i < c.length; i += 3) if (c[i] > 0.25 && c[i] > c[i + 1] * 2.5 && c[i] > c[i + 2] * 2.5) n++; return n; }, 0);
+assert.equal(reddish(colorsOf(male, 'ondersnavel')), 0, 'man: ondersnavel geheel donker');
+const lower = female.json.meshes.find(m => m.name === 'ondersnavel').primitives[0];
+const pos = female.accessor(lower.attributes.POSITION), col = female.accessor(lower.attributes.COLOR_0);
+let minX = Infinity, maxX = -Infinity;
+for (let i = 0; i < pos.length; i += 3) { minX = Math.min(minX, pos[i]); maxX = Math.max(maxX, pos[i]); }
+let redBase = 0, redTip = 0, nBase = 0, nTip = 0;
+for (let i = 0; i < pos.length; i += 3) {
+  const f = (pos[i] - minX) / (maxX - minX); const red = col[i] > 0.25 && col[i] > col[i + 1] * 2.5;
+  if (f < 0.4) { nBase++; if (red) redBase++; } if (f > 0.8) { nTip++; if (red) redTip++; }
+}
+assert.ok(redBase / nBase > 0.9, `vrouw: basis ondersnavel oranjerood (${redBase}/${nBase})`);
+assert.equal(redTip, 0, 'vrouw: punt ondersnavel donker');
+assert.ok(male.json.meshes.find(m => m.name === 'ondersnavel'), 'ondersnavel is een eigen deel (aanwijsbaar)');
+assert.ok(ij.anchors.snavelbasis && ij.chips.some(c => c.key === 'snavelbasis' && c.anchor === 'snavelbasis'), 'chip Snavelbasis met anker');
+assert.ok(ij.openPoints.length >= 2, 'bekende afwijkingen vastgelegd');
+
+// 4. Zichtbaarheid: index volgt manifest; zonder testmodus geen enkel TEST_ONLY-model in de gewone gids.
+const { MODEL3D_INDEX, model3dFor, pair3dFor } = await import(new URL('src/features/species/models3dIndex.js', root));
+assert.equal(MODEL3D_INDEX.single.sp075?.status, 'TEST_ONLY');
+assert.equal(model3dFor('sp075'), null, 'gewone gids: geen TEST_ONLY-model zonder testmodus');
+for (const key of Object.keys(MODEL3D_INDEX.pairs)) assert.equal(pair3dFor(...key.split('|')), null, 'gewone gids: geen TEST_ONLY-paar');
+globalThis.localStorage = { _v: { 'aviandra-3d-test': '1' }, getItem(k) { return this._v[k] ?? null; }, setItem(k, v) { this._v[k] = v; }, removeItem(k) { delete this._v[k]; } };
+assert.ok(model3dFor('sp075'), 'testmodus: IJsvogel zichtbaar');
+delete globalThis.localStorage;
+
+// 5. Service worker: modellen netwerk-eerst, offline alleen uit de opt-in cache; nooit automatisch schrijven of precachen.
+const sw = read('sw.js').toString();
+const precache = sw.slice(sw.indexOf('const PRECACHE_PATHS'), sw.indexOf('];', sw.indexOf('const PRECACHE_PATHS')));
+assert.ok(precache.includes("'src/features/species/model3d.js'") && precache.includes("'src/features/species/models3dIndex.js'"), 'viewercode in precache (klein; modellen niet)');
+assert.ok(!/vendor\/three|models3d\/.+\.glb|manifest\.json/.test(precache), 'three.js en modellen niet in de precache');
+const route = sw.slice(sw.indexOf('async function model3dResponse'), sw.indexOf('// ── Fetch:'));
+assert.ok(route.includes("caches.has(MODELS_CACHE)") && !/\.put\(|caches\.open\(/.test(route), 'modelroute leest alleen de opt-in cache');
+const fetchStart = sw.indexOf("self.addEventListener('fetch'");
+assert.ok(sw.indexOf('isModel3dAsset(url)', fetchStart) < sw.indexOf("assets/species/audio/", fetchStart), 'modelroute vóór de media-routes');
+assert.ok(sw.indexOf('isModel3dAsset(url)', fetchStart) < sw.indexOf('PRECACHE_URLS.includes', fetchStart));
+assert.match(sw, /const MODELS_CACHE = 'aviandra-models-v1'/);
+const viewer = read('src/features/species/model3d.js').toString();
+assert.match(viewer, /export const MODELS_CACHE = 'aviandra-models-v1'/);
+assert.equal((viewer.match(/new THREE\.WebGLRenderer/g) || []).length, 1, 'één renderer, ook voor het paar');
+assert.ok(/import\(THREE_URL\)/.test(viewer) && !/^import .*aviandra-three/m.test(viewer), 'three.js pas dynamisch geladen');
+const detail = read('src/features/species/detailSections.js').toString();
+assert.ok(!/model3d\.js'/.test(detail) && !/aviandra-three/.test(detail), 'soortkaart laadt viewer niet mee');
+assert.ok(statSync(new URL('src/features/species/models3dIndex.js', root)).size < 3000, 'index klein');
+
+console.log(`MODELS3D-MANIFEST PASS: ${manifest.models.length} model(len), ${manifest.models.flatMap(variantsOf).length} GLB's, TEST_ONLY, man/vrouw één geometrie, opt-in cache`);
