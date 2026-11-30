@@ -11,17 +11,6 @@
         "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
         "source": "https://commons.wikimedia.org/wiki/File:Phylloscopus_rochilus.ogg",
         "modifications": "Omgezet naar MP3 (mono)"
-      },
-      {
-        "file": "OsloPhylloscopus.ogg",
-        "audio": "/assets/species/audio/sp057-call.mp3",
-        "label": "Roep",
-        "note": "Korte contactroep.",
-        "author": "L. Shyamal",
-        "license": "CC BY 3.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-        "source": "https://commons.wikimedia.org/wiki/File:OsloPhylloscopus.ogg",
-        "modifications": "Omgezet naar MP3 (mono)"
       }
     ],
     "sp056": [
@@ -7980,30 +7969,6 @@
         "image": "/assets/species/plumage/sp053-hero-male.webp"
       }
     ],
-    "sp056": [
-      {
-        "label": "Fladderend tussen rietstengels",
-        "flight": false,
-        "note": "Geen bruikbare vluchtfoto: vogel tussen planten, afzetten niet uit te sluiten. Vluchtpositie ontbreekt.",
-        "file": "Flight design.jpg",
-        "nl": "Tjiftjaf",
-        "latin": "Phylloscopus collybita",
-        "author": "Falco2022",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "source": "https://commons.wikimedia.org/wiki/File:Flight_design.jpg",
-        "showSourceLink": true,
-        "alt": "Tjiftjaf in vlucht tussen rietstengels, met twee uitgespreide vleugels.",
-        "modifications": "Uitgesneden rond de vogel en omgezet naar WebP",
-        "reviewed": "2026-11-07",
-        "verificationSource": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/tjiftjaf",
-        "visualCheck": "Tjiftjaf in vlucht tussen rietstengels, met twee uitgespreide vleugels.",
-        "width": 1400,
-        "height": 1149,
-        "image": "/assets/species/plumage/sp056-flight.webp",
-        "flightReview": "uit-rol 2026-11-10: Mijlpaal 1 (aangescherpt): fladderend tussen rietstengels valt onder de eigen klasse \"opvliegen / tussen planten\"; contact met de stengels niet uit te sluiten. Uit \"In vlucht\"; vluchtpositie geregistreerd als ontbrekend."
-      }
-    ],
     "sp058": [
       {
         "label": "Fladderend bij blad",
@@ -10549,6 +10514,49 @@
     "sp082": "/assets/species/plumage/sp082-portrait.webp"
   },
   "retired": {
+    "sp056": [
+      {
+        "label": "Fladderend tussen rietstengels",
+        "flight": false,
+        "note": "Geen bruikbare vluchtfoto: vogel tussen planten, afzetten niet uit te sluiten. Vluchtpositie ontbreekt.",
+        "file": "Flight design.jpg",
+        "nl": "Tjiftjaf",
+        "latin": "Phylloscopus collybita",
+        "author": "Falco2022",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Flight_design.jpg",
+        "showSourceLink": true,
+        "alt": "Tjiftjaf in vlucht tussen rietstengels, met twee uitgespreide vleugels.",
+        "modifications": "Uitgesneden rond de vogel en omgezet naar WebP",
+        "reviewed": "2026-11-07",
+        "verificationSource": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/tjiftjaf",
+        "visualCheck": "Tjiftjaf in vlucht tussen rietstengels, met twee uitgespreide vleugels.",
+        "width": 1400,
+        "height": 1149,
+        "image": "/assets/species/plumage/sp056-flight.webp",
+        "flightReview": "uit-rol 2026-11-10: Mijlpaal 1 (aangescherpt): fladderend tussen rietstengels valt onder de eigen klasse \"opvliegen / tussen planten\"; contact met de stengels niet uit te sluiten. Uit \"In vlucht\"; vluchtpositie geregistreerd als ontbrekend.",
+        "retiredOn": "2026-11-30",
+        "retiredReason": "Uit Overige gehaald: de uploader noemt geen soort (alleen Commons-categorie) en de blauwe kleurzweem uit het origineel maakt de foto weinig bruikbaar voor herkenning (F3-REV2-R16b, eigenaarbesluit).",
+        "retiredFrom": "poses.sp056.0"
+      }
+    ],
+    "sp057": [
+      {
+        "file": "OsloPhylloscopus.ogg",
+        "audio": "/assets/species/audio/sp057-call.mp3",
+        "label": "Roep",
+        "note": "Korte contactroep.",
+        "author": "L. Shyamal",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:OsloPhylloscopus.ogg",
+        "modifications": "Omgezet naar MP3 (mono)",
+        "retiredOn": "2026-11-30",
+        "retiredReason": "Verborgen tot onafhankelijke luistercontrole: Commons noemt het bestand nu een Fitis-roep, de uploadhistorie oorspronkelijk ongedetermineerd (F3-REV2-R16b, eigenaarbesluit).",
+        "retiredFrom": "audio.sp057.1"
+      }
+    ],
     "sp118": [
       {
         "label": "In vlucht",

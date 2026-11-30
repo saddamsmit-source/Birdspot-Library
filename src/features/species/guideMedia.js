@@ -11,17 +11,6 @@ export const GUIDE_AUDIO = Object.freeze({
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Phylloscopus_rochilus.ogg",
       "modifications": "Omgezet naar MP3 (mono)"
-    },
-    {
-      "file": "OsloPhylloscopus.ogg",
-      "audio": "/assets/species/audio/sp057-call.mp3",
-      "label": "Roep",
-      "note": "Korte contactroep.",
-      "author": "L. Shyamal",
-      "license": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:OsloPhylloscopus.ogg",
-      "modifications": "Omgezet naar MP3 (mono)"
     }
   ],
   "sp056": [
@@ -8031,30 +8020,6 @@ export const GUIDE_POSES = Object.freeze({
       "width": 1471,
       "height": 1600,
       "image": "/assets/species/plumage/sp053-hero-male.webp"
-    }
-  ],
-  "sp056": [
-    {
-      "label": "Fladderend tussen rietstengels",
-      "flight": false,
-      "note": "Geen bruikbare vluchtfoto: vogel tussen planten, afzetten niet uit te sluiten. Vluchtpositie ontbreekt.",
-      "file": "Flight design.jpg",
-      "nl": "Tjiftjaf",
-      "latin": "Phylloscopus collybita",
-      "author": "Falco2022",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source": "https://commons.wikimedia.org/wiki/File:Flight_design.jpg",
-      "showSourceLink": true,
-      "alt": "Tjiftjaf in vlucht tussen rietstengels, met twee uitgespreide vleugels.",
-      "modifications": "Uitgesneden rond de vogel en omgezet naar WebP",
-      "reviewed": "2026-11-07",
-      "verificationSource": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/tjiftjaf",
-      "visualCheck": "Tjiftjaf in vlucht tussen rietstengels, met twee uitgespreide vleugels.",
-      "width": 1400,
-      "height": 1149,
-      "image": "/assets/species/plumage/sp056-flight.webp",
-      "flightReview": "uit-rol 2026-11-10: Mijlpaal 1 (aangescherpt): fladderend tussen rietstengels valt onder de eigen klasse \"opvliegen / tussen planten\"; contact met de stengels niet uit te sluiten. Uit \"In vlucht\"; vluchtpositie geregistreerd als ontbrekend."
     }
   ],
   "sp058": [

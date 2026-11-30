@@ -19,7 +19,7 @@
     "photoSpecies": 140,
     "withRegisteredAudio": 65,
     "withoutRegisteredAudio": 75,
-    "registeredClips": 129,
+    "registeredClips": 128,
     "f2PhotoVisited": 84,
     "f2WithAudio": 46,
     "f2WithoutAudio": 38,
@@ -1573,7 +1573,7 @@
       "id": "sp057",
       "nameNL": "Fitis",
       "f2PhotoVisited": true,
-      "mediaCount": 2,
+      "mediaCount": 1,
       "pilot": true,
       "status": "REGISTERED_UNVERIFIED",
       "clips": [
@@ -1581,15 +1581,6 @@
           "file": "/assets/species/audio/sp057-song.mp3",
           "label": "Zang",
           "reference": "https://commons.wikimedia.org/wiki/File:Phylloscopus_rochilus.ogg",
-          "externalRights": "NOT TESTED",
-          "sourceSpecies": "NOT TESTED",
-          "roleAudition": "NOT TESTED",
-          "independentReview": "NOT TESTED"
-        },
-        {
-          "file": "/assets/species/audio/sp057-call.mp3",
-          "label": "Roep",
-          "reference": "https://commons.wikimedia.org/wiki/File:OsloPhylloscopus.ogg",
           "externalRights": "NOT TESTED",
           "sourceSpecies": "NOT TESTED",
           "roleAudition": "NOT TESTED",
@@ -1612,7 +1603,22 @@
         "macaulayReuse": "NOT AUTHORIZED",
         "next": "Review eBird occurrence/season and media samples alongside Vogelbescherming/ANWB and Sovon; cite and record taxon code/date; do not copy protected raw data/audio."
       },
-      "crossSourceConsistency": "NOT TESTED"
+      "crossSourceConsistency": "NOT TESTED",
+      "retiredClips": [
+        {
+          "file": "/assets/species/audio/sp057-call.mp3",
+          "label": "Roep",
+          "reference": "https://commons.wikimedia.org/wiki/File:OsloPhylloscopus.ogg",
+          "externalRights": "NOT TESTED",
+          "sourceSpecies": "NOT TESTED",
+          "roleAudition": "NOT TESTED",
+          "independentReview": "NOT TESTED",
+          "hiddenOn": "2026-11-30",
+          "hiddenReason": "F3-REV2-R16b (30-11-2026, eigenaarbesluit): verborgen tot onafhankelijke luistercontrole; Commons noemt het bestand nu een Fitis-roep, uploadhistorie oorspronkelijk ongedetermineerd.",
+          "location": "field-guide-media.json retired.sp057"
+        }
+      ],
+      "pilotException": "F3-REV2-R16b (30-11-2026, eigenaarbesluit): roep tijdelijk verborgen; pilotcriterium zang+roep geldt weer zodra een geverifieerde roep terugkomt."
     },
     {
       "id": "sp058",

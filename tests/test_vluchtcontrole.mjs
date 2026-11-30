@@ -106,7 +106,12 @@ console.log('VC-04 OK — uit-rol op juiste plek met nieuw label; archief niet g
 
 // VC-05 offline: sw.js cachet plumage+poses uit field-guide-media.json, niet "retired"
 const cached = new Set([...Object.values(media.plumage).flatMap(c => Object.values(c)), ...Object.values(media.poses).flat()].map(p => p.image));
-for (const list of Object.values(media.retired)) for (const p of list) assert.ok(!cached.has(p.image), `VC-05 ${p.image} nog in precache`);
+const cachedAudio = new Set(Object.values(media.audio).flat().map(c => c.audio));
+for (const list of Object.values(media.retired)) for (const p of list) {
+  if (p.image) assert.ok(!cached.has(p.image), `VC-05 ${p.image} nog in precache`);
+  if (p.audio) assert.ok(!cachedAudio.has(p.audio), `VC-05 verborgen geluid ${p.audio} nog in precache`);
+  assert.ok(p.image || p.audio, 'VC-05 retired-item zonder bestand');
+}
 for (const a of live) if (a.from !== 'GUIDE_PHOTOS') assert.ok(cached.has(a.image), `VC-05 ${a.image} niet in precache`);
 assert.ok(readFileSync(new URL('../sw.js', import.meta.url), 'utf8').includes('Object.values(data.poses || {}).flat()'), 'VC-05 sw.js-precachebron gewijzigd');
 console.log('VC-05 OK — archief buiten precache, alle getoonde vluchtfoto\'s erin');

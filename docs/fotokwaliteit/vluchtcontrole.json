@@ -91,11 +91,11 @@
    "sexLabel": null,
    "class": "opvliegen",
    "quality": "goed",
-   "decision": "uit-rol",
-   "target": "overig",
-   "newLabel": "Fladderend tussen rietstengels",
-   "newNote": "Geen bruikbare vluchtfoto: vogel tussen planten, afzetten niet uit te sluiten. Vluchtpositie ontbreekt.",
-   "reason": "Mijlpaal 1 (aangescherpt): fladderend tussen rietstengels valt onder de eigen klasse \"opvliegen / tussen planten\"; contact met de stengels niet uit te sluiten. Uit \"In vlucht\"; vluchtpositie geregistreerd als ontbrekend.",
+   "decision": "archief",
+   "target": null,
+   "newLabel": null,
+   "newNote": null,
+   "reason": "F3-REV2-R16b (30-11-2026, eigenaarbesluit): uit Overige gehaald; uploader noemt geen soort (alleen Commons-categorie) en de blauwe kleurzweem uit het origineel maakt de foto weinig bruikbaar.",
    "airborne": null,
    "rights": "VERIFIED",
    "rightsNote": "zelfde opname in bronaudit 09-11 (ORB+RANSAC tegen bronbeeld), CC BY-SA 4.0",
@@ -107,6 +107,14 @@
      "reason": "Fladderend tussen rietstengels; geen contact zichtbaar maar afzetten niet uit te sluiten. REVIEW REQUIRED.",
      "date": "2026-11-10",
      "round": "vluchtcontrole ronde 1"
+    },
+    {
+     "class": "opvliegen",
+     "quality": "goed",
+     "decision": "uit-rol",
+     "reason": "Mijlpaal 1 (aangescherpt): fladderend tussen rietstengels valt onder de eigen klasse \"opvliegen / tussen planten\"; contact met de stengels niet uit te sluiten. Uit \"In vlucht\"; vluchtpositie geregistreerd als ontbrekend.",
+     "date": "2026-11-10",
+     "round": "uit-rol (vorige beslissing)"
     }
    ]
   },

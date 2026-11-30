@@ -4,8 +4,9 @@
  *   SA-01  Elke soort in een auditbatch: de set getoonde eigen foto's == de set visueel beoordeelde foto's,
  *          met rol, beeldinhoud, geslacht/leeftijd, kwaliteit en een geldige uitslag per foto.
  *   SA-02  Negatief: een nieuwe, niet beoordeelde foto op een gecontroleerde kaart faalt.
- *   SA-03  Negatief: een opvliegende vogel (Holenduif) of fladderende Tjiftjaf die terug in "In vlucht" komt, faalt —
- *          ook als de vluchtbeoordeling zou zijn vergeten (beoordeling per foto zegt uit-rol).
+ *   SA-03  Negatief: een opvliegende vogel (Holenduif), een gearchiveerde fladderende Tjiftjaf (R16b) of een
+ *          uit-rol gehaalde landende Merel die terug in "In vlucht" komt, faalt — ook als de vluchtbeoordeling
+ *          zou zijn vergeten (beoordeling per foto zegt uit-rol of de foto is niet meer beoordeeld).
  *   SA-04  Negatief: een foto die als "In vlucht" getoond wordt zonder goedgekeurde vluchtbeoordeling faalt.
  *   SA-05  Statussen worden niet verzonnen: zonder browseruitslag is browser NOT TESTED; onafhankelijke review
  *          staat altijd op NOT TESTED tot die is vastgelegd; geen enkele soort is in totaal VERIFIED zolang de
@@ -51,17 +52,20 @@ console.log(`SA-01 OK — ${audited.length} soorten: getoonde foto's = beoordeel
 }
 
 // SA-03
-for (const [sid, img] of [['sp003', '/assets/species/plumage/sp003-flight.webp'], ['sp056', '/assets/species/plumage/sp056-flight.webp']]) {
+// sp003 en sp056 (sinds F3-REV2-R16b gearchiveerd): niet meer beoordeeld op de kaart → weigeren als 'niet visueel beoordeeld'.
+// sp045 (Merel, landend, uit-rol onder Verenkleed): terug in "In vlucht" → weigeren als 'uit-rol ... nog in "In vlucht"'.
+for (const [sid, img, mode] of [['sp003', '/assets/species/plumage/sp003-flight.webp', 'push'], ['sp056', '/assets/species/plumage/sp056-flight.webp', 'push'], ['sp045', '/assets/species/plumage/sp045-flight.webp', 'move']]) {
   const row = clone(rowOf(sid));
   const fakeFlight = { image: img, section: 'In vlucht', slot: 'neutral' };
-  if (sid === 'sp003') row.rendered.push(fakeFlight);
+  if (mode === 'push') row.rendered.push(fakeFlight);
   else row.rendered = row.rendered.map(r => (r.image === img ? { ...r, ...fakeFlight } : r));
+  assert.ok(row.rendered.some(r => r.image === img), `SA-03 ${sid} fixture ontbreekt`);
   const forgotten = { ...flight, [img]: { ...flight[img], decision: 'goedgekeurd', class: 'vlucht' } };
   const e = checkSpecies(row, batches[sid], forgotten);
-  const expected = sid === 'sp003' ? 'getoond maar niet visueel beoordeeld' : 'uit-rol beoordeeld maar nog in "In vlucht"';
+  const expected = mode === 'push' ? 'getoond maar niet visueel beoordeeld' : 'uit-rol beoordeeld maar nog in "In vlucht"';
   assert.ok(e.some(x => x.includes(expected)), `SA-03 ${sid} terug in vlucht niet geweigerd`);
 }
-console.log('SA-03 OK — opvliegende Holenduif en fladderende Tjiftjaf terug in "In vlucht" worden geweigerd');
+console.log('SA-03 OK — opvliegende Holenduif, gearchiveerde Tjiftjaf en uit-rol landende Merel terug in "In vlucht" worden geweigerd');
 
 // SA-04
 {
