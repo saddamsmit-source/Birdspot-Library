@@ -520,20 +520,29 @@ def main():
             p.keyboard.press("Escape")
             expect(p.locator('.signature-lightbox')).to_have_count(0)
             expect(photo).to_be_focused()
+            # F3-REV2-R16b: de Fitis-roep is verborgen tot de luistercontrole; alleen de zang blijft.
             audio = p.get_by_label("Zang van Fitis")
+            assert p.get_by_label("Roep van Fitis").count() == 0
             audio.evaluate("el => el.play()")
             p.wait_for_function("document.querySelector('.sd-audio audio').currentTime > 0.15")
-            p.get_by_label("Roep van Fitis").evaluate("el => el.play()")
-            assert audio.evaluate("el => el.paused")
             tab("status")
-            assert p.get_by_label("Roep van Fitis").evaluate("el => el.paused")
+            assert audio.evaluate("el => el.paused")
             tab("herkenning")
             card.get_by_role("button", name="Open Tjiftjaf").click()
             assert p.get_by_role("dialog", name="Tjiftjaf", exact=True).count() == 1
             reverse_whos = cmp_card("Fitis").locator('.sd-cmp-panel:visible .sd-cmp-who')
             assert reverse_whos.locator('strong').all_text_contents() == ["Tjiftjaf", "Fitis"]
+            # Exclusief afspelen blijft getest op Tjiftjaf (zang en roep).
+            song = p.get_by_label("Zang van Tjiftjaf")
+            song.evaluate("el => el.play()")
+            p.wait_for_function("[...document.querySelectorAll('.sd-audio audio')].some(a => a.currentTime > 0.15)")
+            p.get_by_label("Roep van Tjiftjaf").evaluate("el => el.play()")
+            assert song.evaluate("el => el.paused")
+            tab("status")
+            assert p.get_by_label("Roep van Tjiftjaf").evaluate("el => el.paused")
+            tab("herkenning")
             close_detail()
-            print("H4-01 OK — Fitis/Tjiftjaf: vergelijkingskaart, foto vergroten, navigatie en afspelen van zang en roep")
+            print("H4-01 OK — Fitis/Tjiftjaf: vergelijkingskaart, foto vergroten, navigatie; Fitis alleen zang; exclusief afspelen zang en roep (Tjiftjaf)")
 
             open_species("Grote Bonte Specht", "sp016")
             # De nieuwere vluchtvergelijking staat vóór de vergelijkingen per kleed.
