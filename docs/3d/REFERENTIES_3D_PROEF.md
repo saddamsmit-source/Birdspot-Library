@@ -45,7 +45,7 @@ Werkwijze: vormen en kleuren zijn met de hand gekozen na visuele vergelijking me
 
 ### 2.4 Eén basismodel
 
-Man en vrouw delen exact dezelfde geometrie (`geometryHash` in het manifest; `tests/test_models3d_manifest.mjs` vergelijkt alle posities byte voor byte). Alleen de vertexkleur van het deel `ondersnavel` verschilt. De test controleert ook: bij de man geen oranjerood, bij de vrouw oranjerood op meer dan 90% van de basale 40% en niets op de punt (laatste 20%).
+Man en vrouw delen exact dezelfde geometrie (`geometryHash` 6fe7120e…0018 in het manifest; `tests/test_models3d_manifest.mjs` vergelijkt alle posities byte voor byte). Alleen de vertexkleur van het deel `ondersnavel` verschilt. De test controleert ook: bij de man geen oranjerood, bij de vrouw oranjerood op meer dan 90% van de basale 40% en niets op de punt (laatste 20%).
 
 ### 2.5 Bekende afwijkingen (in de viewer onder "Bekende afwijkingen")
 
@@ -62,7 +62,79 @@ Man en vrouw delen exact dezelfde geometrie (`geometryHash` in het manifest; `te
 - Man ↔ vrouw vervangt alleen het model: hoek, zoom en draaipunt blijven gelijk (getest tot 1e-6).
 - Chip **Snavelbasis**: een ring wijst het kenmerk aan zonder kleur of omvang te veranderen. Draait het kenmerk weg (van boven, van voren), dan verdwijnt de ring en verschijnt "Toon het juiste aanzicht" (zijaanzicht, iets van onderen). Het kenmerk is symmetrisch; de ring kiest de kant die naar de camera wijst. De zichtbaarheid wordt bepaald via de oppervlakterichting, niet via afscherming door andere delen.
 
-## 3. Rechten- en kwaliteitsblokkade (vastgelegd, geen actie zonder akkoord)
+## 3. Checkpoint 2 · Buizerd (sp005) ↔ Ruigpootbuizerd (sp253), glijvlucht
+
+### 3.1 Gecontroleerde bronnen
+
+- Vogelbescherming Nederland, Buizerd (gelezen 30-11-2026): kleed van donkerbruin tot bijna wit; lichte vogels worden vaak voor Ruigpootbuizerd aangezien. Brede vleugels, korte ronde staart met smalle bandjes, brede kop, snelle ondiepe stijve slagen, zweeft in een ondiepe V. 40–52 cm, spanwijdte 109–136 cm.
+- Vogelbescherming Nederland, Ruigpootbuizerd (gelezen 30-11-2026): lange vleugels, soepele trage slag, grote zwarte polsvlekken, meestal een zwarte buikvlek, staart met witte basis en één of meer zwarte banden, bevederde poten. 45–63 cm, spanwijdte 120–153 cm. Beide soorten bidden; Ruigpoot vaker.
+- Kennisprofielen sp005/sp253 in de app: geen enkel kenmerk is alleen betrouwbaar; gebruik een combinatie (staartbasis en bandering, polsvlekken, buik).
+
+### 3.2 Referentiefoto's
+
+| Bestand | Maker, licentie | Toont | Gebruikt voor |
+|---|---|---|---|
+| `assets/species/plumage/sp005-adult_m.webp` | Roy Lowry, CC BY 4.0 | Buizerd van onderen, middelkleed | Donkere dekveren, lichte borstband, gebandeerde slagpennen, donkere achterrand, gebandeerde staart |
+| `assets/species/plumage/sp005-female-flight.webp` | Simone Bocca, CC BY-SA 4.0 | Buizerd van onderen | Vleugelvorm (alleen visueel, gelinkt) |
+| `assets/species/plumage/sp005-juv.webp` | rober025, CC BY 4.0 | **Lichte juveniele Buizerd** | Witte onderzijde, donkere polsvlek, fijn gebandeerde lichte staart zonder brede eindband, diffuse achterrand: de valkuil |
+| `assets/species/sp253.webp` | dfaulder, CC BY 2.0 | Ruigpootbuizerd, volwassen vrouwtje (Canada) | Lichte kop, donker buikschild, grote zwarte polsvlekken, witte staartbasis met brede donkere subterminale band, scherpe donkere achterrand |
+| `assets/species/plumage/sp253-juv.webp` | Radek Ošlejšek, CC BY 4.0 | Ruigpootbuizerd, juveniel (Tsjechië) | Lichte kop, donkere buik, polsvlekken, diffuus donker staarteind |
+| `assets/species/plumage/sp253-male-flight.webp` | psweet, CC BY-SA 4.0 | Ruigpootbuizerd, mannetje | Vleugelvorm (alleen visueel, gelinkt) |
+
+Eén geometrie per soort voor beide kleden: Buizerd `geometryHash` 60d5b4a7…dfa67, Ruigpoot 141b2a29…04fe7. Twee staartnodes per model (`tail_fanned`, `tail_closed`).
+
+In checkpoint 2 zijn de vertexkleuren van alle modellen opgeslagen als genormaliseerde uint8 (4 in plaats van 12 bytes per vertex). Geometrie van de IJsvogel ongewijzigd; bestanden 425 kB in plaats van 500 kB.
+
+### 3.3 Getoonde leeftijd en kleed (label in de viewer)
+
+| Paar | Links (Buizerd) | Rechts (Ruigpootbuizerd) |
+|---|---|---|
+| Volwassen | Buizerd · volwassen, middelkleed | Ruigpootbuizerd · volwassen vrouwtje |
+| Licht | Buizerd · licht kleed, juveniel | Ruigpootbuizerd · juveniel |
+
+Ware onderlinge maat: Buizerd 50 cm / spanwijdte 120 cm, Ruigpoot 55 cm / 136 cm (binnen de bereiken van Vogelbescherming). Eén camera voor beide; geen schaalcorrectie per vogel.
+
+### 3.4 Per aanzicht
+
+| Aanzicht (render) | Vorm | Verenkleed | Klopt met referentie | Afwijking (open) |
+|---|---|---|---|---|
+| Onder, staart gespreid (`paar-*-onder-staart-gespreid.png`) | Brede arm, pols, vijf vingers; Ruigpoot langere en iets smallere vleugel en langere staart | Buizerd: donkere dekveren, lichte borstband, smalle staartbandjes. Ruigpoot: witte staartbasis, brede eindband, buikschild, grote polsvlekken | Kenmerkcombinatie per kleed; lichte Buizerd heeft polsvlek maar geen buikschild en geen witte basis met brede band | Vleugelplan te recht en te smal; achterrand mist de bolle armpennen; vingers als stroken; bandering op slagpennen te grof en te regelmatig |
+| Onder, staart gesloten (`paar-*-onder-staart-gesloten.png`) | Gesloten, iets langere staart | Zelfde patroon, smaller | Eindband blijft zichtbaar; witte basis bij Ruigpoot smaller | Overgang staart–romp schematisch |
+| Boven (`paar-*-boven-staart-gespreid.png`) | Zelfde vleugel | Buizerd egaal bruin; Ruigpoot lichte kop, lichte handpenbasis, witte staartbasis van boven | Witte staartbasis zichtbaar van boven | Bovenvleugeltekening sterk vereenvoudigd |
+| Voor (`paar-*-voor-staart-gespreid.png`) | Buizerd ondiepe V met opgeheven arm; Ruigpoot vlakkere hand | – | V-houding in glijvlucht | Eén vaste houding; geen actieve vlucht of bidden |
+
+### 3.5 Kenmerkchips (samen beoordelen, wanneer onzeker)
+
+- **Staartbasis en eindband**: Ruigpoot witte basis met donkere eindband(en); Buizerd meestal fijne bandering. Samen met polsvlekken en buik. Onzeker bij gesloten staart, tegenlicht of een lichte Buizerd met lichte staartbasis.
+- **Polsvlekken**: ook lichte Buizerds hebben donkere polsvlekken. Nooit alleen beslissend. Onzeker als alleen de polsvlek zichtbaar is.
+- **Buik**: Ruigpoot vaak donker buikschild (vooral vrouwtjes en jongen); Buizerd vaak lichte borstband. Lichte Ruigpoot-mannetjes hebben een minder uitgesproken buikschild; Buizerds variëren sterk.
+
+### 3.6 Onbevestigd beslissend kenmerk (open)
+
+- Ruigpoot volwassen vrouwtje is gemodelleerd naar een Noord-Amerikaanse referentie. Het kleedpatroon komt overeen met de Europese beschrijving, maar een Europese referentie van dezelfde leeftijd en sekse is niet in de gids gecontroleerd.
+- Volwassen lichte Buizerd ontbreekt; de lichte variant is juveniel.
+- Bevederde poten (Ruigpoot) zijn niet gemodelleerd.
+
+## 4. Meetinstrument (alleen testmodus)
+
+`assets/models3d/meetinstrument.html` (na `?3dtest=1` in de app). Twaalf opgaven uit de bestaande gids, kunstmatig verslechterd en zo gelabeld: vijf IJsvogel (man/vrouw/onzeker), zeven Buizerd/Ruigpoot. Drie opgaven hebben "Onzeker" als juist antwoord (tegenlicht); bij één (Riedel, vrouw) telt "Onzeker" ook als juist omdat het kenmerk zwak zichtbaar is. Willekeurige volgorde; arm A (gids) en B (gids + 3D) wisselen af. Vastgelegd per opgave: antwoord, juist, valse zekerheid (zeker antwoord dat fout is), zekerheid 1–5, gebruikt kenmerk, beslistijd, 3D gebruikt. Export als JSON met samenvatting per arm.
+
+Resultaat: **NOT TESTED**. Het instrument is technisch getest (CI-test doorloopt alle opgaven); een echte meting vraagt een tester. Eén tester geeft een eerste indicatie, geen bewijs.
+
+## 5. Metingen (proxy)
+
+Zie `docs/3d/metingen-ijsvogel.json` en `docs/3d/metingen-paar.json`. Lokale Chromium, SwiftShader (CPU-rendering), lokale server zonder gzip.
+
+| | IJsvogel | Paar |
+|---|---|---|
+| Model per variant | 425 kB (gzip ca. 170 kB) | 899 kB (gzip ca. 394 kB) |
+| three.js-bundel | 580 kB (gzip 147 kB), eenmalig | idem |
+| Openen → klaar, normaal | 0,2 s | 0,2 s |
+| Openen → klaar, CPU 4× trager + 1,6 Mbps / 150 ms, zonder gzip | 7,1 s | 13,5 s |
+
+Samsung: **NOT TESTED**. Met gzip van de host wordt de overdracht ruim de helft kleiner; niet gemeten.
+
+## 6. Rechten- en kwaliteitsblokkade (vastgelegd, geen actie zonder akkoord)
 
 Een procedureel model haalt de gevraagde natuurgetrouwheid alleen schematisch. Voor gidsniveau is nodig:
 

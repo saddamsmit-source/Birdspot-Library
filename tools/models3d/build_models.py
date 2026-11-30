@@ -146,9 +146,11 @@ class GLB:
         self.views.append({'buffer': 0, 'byteOffset': off, 'byteLength': len(data), 'target': target})
         return len(self.views) - 1
 
-    def _acc(self, arr, ctype, typ, target, minmax=False):
+    def _acc(self, arr, ctype, typ, target, minmax=False, normalized=False):
         v = self._view(arr.tobytes(), target)
         a = {'bufferView': v, 'componentType': ctype, 'count': int(arr.shape[0]), 'type': typ}
+        if normalized:
+            a['normalized'] = True
         if minmax:
             a['min'] = arr.min(axis=0).tolist()
             a['max'] = arr.max(axis=0).tolist()
@@ -172,7 +174,8 @@ class GLB:
             P.append({'attributes': {
                 'POSITION': self._acc(pos.astype(np.float32), 5126, 'VEC3', 34962, True),
                 'NORMAL': self._acc(nrm.astype(np.float32), 5126, 'VEC3', 34962),
-                'COLOR_0': self._acc(np.clip(col, 0, 1).astype(np.float32), 5126, 'VEC3', 34962)},
+                # Vertexkleur als genormaliseerde uint8 RGBA (4 bytes per vertex in plaats van 12).
+                'COLOR_0': self._acc(np.concatenate([np.round(np.clip(col, 0, 1) * 255), np.full((len(col), 1), 255)], 1).astype(np.uint8), 5121, 'VEC4', 34962, normalized=True)},
                 'indices': self._acc(idx.astype(np.uint32), 5125, 'SCALAR', 34963),
                 'material': self.material(*MATERIALS[mat])})
         self.meshes.append({'name': name, 'primitives': P})
@@ -440,7 +443,7 @@ def wing_mesh(sp, side):
     Retourneert top_pos, top_idx, bot_pos, bot_idx, uv (u=spanwijdte 0..1, v=voorrand 0 → achterrand 1)."""
     S = SPEC[sp]
     z0, z1 = 4.5, S['half']
-    ns, nv = 72, 56
+    ns, nv = 64, 44
     s = np.linspace(0, 1, ns)
     v = np.linspace(0, 1, nv)
     Sg, Vg = np.meshgrid(s, v, indexing='ij')
@@ -482,7 +485,7 @@ def wing_mesh(sp, side):
 
 def tail_mesh(sp, fanned):
     S = SPEC[sp]
-    nr, na = 64, 30
+    nr, na = 44, 24
     r = np.linspace(0, 1, nr)
     a = np.linspace(-1, 1, na)
     R, A = np.meshgrid(r, a, indexing='ij')

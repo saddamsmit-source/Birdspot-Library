@@ -1,0 +1,38 @@
+{
+ "doel": "paar",
+ "meetlaag": "lokale Chromium, SwiftShader (CPU), CDP-throttling; proxy, geen Samsung-meting",
+ "bestanden": {
+  "/assets/models3d/sp005-flight-adult.glb": {
+   "bytes": 899408,
+   "gzipBytes": 392888
+  },
+  "/assets/models3d/sp005-flight-light-juv.glb": {
+   "bytes": 899412,
+   "gzipBytes": 394143
+  },
+  "/assets/models3d/sp253-flight-adult-f.glb": {
+   "bytes": 899408,
+   "gzipBytes": 395696
+  },
+  "/assets/models3d/sp253-flight-juv.glb": {
+   "bytes": 899404,
+   "gzipBytes": 396247
+  },
+  "/vendor/three/aviandra-three.min.js": {
+   "bytes": 580303,
+   "gzipBytes": 147030
+  }
+ },
+ "laden": {
+  "normaal": {
+   "state": "ready",
+   "openToReady_s": 0.2,
+   "msPerFrame_proxy": 0.4
+  },
+  "gesmoord_cpu4x_1_6Mbps_150ms": {
+   "state": "ready",
+   "openToReady_s": 13.54,
+   "msPerFrame_proxy": 2.6
+  }
+ }
+}

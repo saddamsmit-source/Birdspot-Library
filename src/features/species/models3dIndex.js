@@ -7,7 +7,12 @@ export const MODEL3D_INDEX = {
    "status": "TEST_ONLY"
   }
  },
- "pairs": {}
+ "pairs": {
+  "sp005|sp253": {
+   "id": "pair-sp005-sp253-flight",
+   "status": "TEST_ONLY"
+  }
+ }
 };
 
 const TEST_KEY = 'aviandra-3d-test';

@@ -21,15 +21,15 @@
      "key": "male",
      "label": "Volwassen man",
      "file": "/assets/models3d/sp075-adult-male.glb",
-     "bytes": 499516,
-     "sha256": "5c88f9486e43b1437c449a8914d5b9c14f67f1b326ca0ef80e62510ee761102e"
+     "bytes": 425108,
+     "sha256": "96b57cd691e93483bb201129063d70a0bc58265abfe37e53fd28afeed1e41758"
     },
     {
      "key": "female",
      "label": "Volwassen vrouw",
      "file": "/assets/models3d/sp075-adult-female.glb",
-     "bytes": 499520,
-     "sha256": "b75fb818649f0c83827606feaa0ff93b29d13b08cc6c22fb776362888cc61a1b"
+     "bytes": 425112,
+     "sha256": "0cc936a962c866adf07f5ec92156b4f3ad358a68729e9026b8667977a6909a50"
     }
    ],
    "anchors": {
@@ -68,6 +68,203 @@
     "Structuurkleur benaderd met één materiaal; geen hoekafhankelijke kleurverschuiving.",
     "Omvang oranjerood op de ondersnavel (ca. basale 60%) gebaseerd op één duidelijke referentie; onafhankelijke toets open.",
     "Veertekening (kruinvlekjes, dekveervlekjes) schematisch."
+   ]
+  },
+  {
+   "id": "pair-sp005-sp253-flight",
+   "mode": "pair",
+   "guideStatus": "TEST_ONLY",
+   "pose": "glijvlucht",
+   "a": {
+    "species": "sp005",
+    "name": "Buizerd",
+    "geometryHash": "60d5b4a758ab349fe39d690da43ced994fcf894508abf9a668cb65b9e43dfa67",
+    "anchors": {
+     "staart": {
+      "position": [
+       -0.246,
+       0.0,
+       0.0
+      ],
+      "normal": [
+       0,
+       -1,
+       0
+      ],
+      "mirror": false,
+      "twoSided": true
+     },
+     "polsvlek": {
+      "position": [
+       0.03241,
+       0.03883,
+       0.32805
+      ],
+      "normal": [
+       0,
+       -1,
+       0
+      ],
+      "mirror": true
+     },
+     "buik": {
+      "position": [
+       -0.009,
+       -0.05,
+       0.0
+      ],
+      "normal": [
+       0,
+       -1,
+       0
+      ]
+     }
+    },
+    "variants": [
+     {
+      "key": "adult",
+      "label": "Buizerd · volwassen, middelkleed",
+      "age": "volwassen",
+      "file": "/assets/models3d/sp005-flight-adult.glb",
+      "bytes": 899408,
+      "sha256": "0dc5a1b6f3285bf1435227adbe9b774c3b7bd0268bcdc6243dda79fb1c7cd57d"
+     },
+     {
+      "key": "light-juv",
+      "label": "Buizerd · licht kleed, juveniel",
+      "age": "juveniel",
+      "file": "/assets/models3d/sp005-flight-light-juv.glb",
+      "bytes": 899412,
+      "sha256": "9f5fa7f3d3b3d0693384444266655b58406c672219700f4cd7709d5355aafedf"
+     }
+    ]
+   },
+   "b": {
+    "species": "sp253",
+    "name": "Ruigpootbuizerd",
+    "geometryHash": "141b2a29c13ea4d8ae938afb4038f3ee5b0e7408225a37cf8d570093c0c04fe7",
+    "anchors": {
+     "staart": {
+      "position": [
+       -0.2724,
+       0.0,
+       0.0
+      ],
+      "normal": [
+       0,
+       -1,
+       0
+      ],
+      "mirror": false,
+      "twoSided": true
+     },
+     "polsvlek": {
+      "position": [
+       0.03636,
+       0.03773,
+       0.35615
+      ],
+      "normal": [
+       0,
+       -1,
+       0
+      ],
+      "mirror": true
+     },
+     "buik": {
+      "position": [
+       -0.0096,
+       -0.05,
+       0.0
+      ],
+      "normal": [
+       0,
+       -1,
+       0
+      ]
+     }
+    },
+    "variants": [
+     {
+      "key": "adult-f",
+      "label": "Ruigpootbuizerd · volwassen vrouwtje",
+      "age": "volwassen",
+      "file": "/assets/models3d/sp253-flight-adult-f.glb",
+      "bytes": 899408,
+      "sha256": "573cc3e6c9d4e8ca1c317a46ef924ebed6489c59ddad00282643e2311a321a54"
+     },
+     {
+      "key": "juv",
+      "label": "Ruigpootbuizerd · juveniel",
+      "age": "juveniel",
+      "file": "/assets/models3d/sp253-flight-juv.glb",
+      "bytes": 899404,
+      "sha256": "1fea7893a37242e24f5e03390133e7a535e098fc04ea226106248dd930f999fc"
+     }
+    ]
+   },
+   "pairs": [
+    {
+     "key": "adult",
+     "label": "Volwassen",
+     "a": "adult",
+     "b": "adult-f"
+    },
+    {
+     "key": "light",
+     "label": "Lichte Buizerd ↔ juveniel",
+     "a": "light-juv",
+     "b": "juv"
+    }
+   ],
+   "chips": [
+    {
+     "key": "staart",
+     "label": "Staartbasis en eindband",
+     "anchor": "staart",
+     "view": {
+      "azimuth": 0,
+      "elevation": -89,
+      "distanceFactor": 0.9
+     },
+     "text": "Ruigpootbuizerd: witte staartbasis met donkere eindband(en). Buizerd: meestal fijne bandering over een groot deel van de staart.",
+     "together": "Beoordeel samen met polsvlekken en buik.",
+     "uncertain": "Onzeker bij gesloten staart, tegenlicht of een lichte Buizerd met lichte staartbasis."
+    },
+    {
+     "key": "polsvlek",
+     "label": "Polsvlekken",
+     "anchor": "polsvlek",
+     "view": {
+      "azimuth": 0,
+      "elevation": -89,
+      "distanceFactor": 0.9
+     },
+     "text": "Ruigpootbuizerd: grote zwarte polsvlekken. Ook lichte Buizerds kunnen donkere polsvlekken hebben.",
+     "together": "Nooit alleen beslissend; combineer met staart en buik.",
+     "uncertain": "Onzeker als alleen de polsvlek zichtbaar is."
+    },
+    {
+     "key": "buik",
+     "label": "Buik",
+     "anchor": "buik",
+     "view": {
+      "azimuth": 0,
+      "elevation": -60,
+      "distanceFactor": 0.8
+     },
+     "text": "Ruigpootbuizerd: vaak een donker buikschild, vooral bij vrouwtjes en jongen. Buizerd: vaak een lichte borstband.",
+     "together": "Combineer met staartcontrast.",
+     "uncertain": "Lichte mannetjes Ruigpoot hebben een minder uitgesproken buikschild; Buizerds variëren sterk."
+    }
+   ],
+   "openPoints": [
+    "Vleugelvorm en vingers schematisch; slagpennen niet als losse veren.",
+    "Ruigpoot-referentie volwassen vrouwtje is Noord-Amerikaans (Canada); vergelijkbaar kleed, onafhankelijke toets open.",
+    "Lichte Buizerd gebaseerd op één juveniele referentie; volwassen lichte Buizerd ontbreekt.",
+    "Kleurwaarden visueel gekozen; geen colorimetrische meting.",
+    "Poten (Ruigpoot bevederd) niet gemodelleerd; in glijvlucht meestal niet te zien.",
+    "Vleugelstand is één glijvluchthouding; actieve vlucht en bidden ontbreken."
    ]
   }
  ]

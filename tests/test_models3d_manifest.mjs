@@ -16,8 +16,14 @@ function parseGlb(buf) {
   const bin = buf.subarray(20 + jsonLen + 8);
   const accessor = i => {
     const a = json.accessors[i]; const v = json.bufferViews[a.bufferView];
-    const size = { SCALAR: 1, VEC3: 3 }[a.type];
-    return new Float32Array(bin.buffer.slice(bin.byteOffset + v.byteOffset, bin.byteOffset + v.byteOffset + a.count * size * 4));
+    const size = { SCALAR: 1, VEC3: 3, VEC4: 4 }[a.type];
+    const slice = bytes => bin.buffer.slice(bin.byteOffset + v.byteOffset, bin.byteOffset + v.byteOffset + bytes);
+    if (a.componentType === 5121) { // genormaliseerde uint8 RGBA → RGB 0..1
+      const u = new Uint8Array(slice(a.count * size)); const out = new Float32Array(a.count * 3);
+      for (let k = 0; k < a.count; k++) for (let c = 0; c < 3; c++) out[k * 3 + c] = u[k * size + c] / 255;
+      return out;
+    }
+    return new Float32Array(slice(a.count * size * 4));
   };
   return { json, accessor };
 }
@@ -40,7 +46,7 @@ for (const m of manifest.models) {
     const { json } = parseGlb(buf);
     assert.ok(!json.images && !json.textures, `${v.file}: geen ingebedde afbeeldingen`);
     assert.ok(json.buffers.every(b => !b.uri), `${v.file}: geen externe buffers`);
-    assert.ok(buf.length < 1_500_000, `${v.file}: model < 1,5 MB`);
+    assert.ok(buf.length < 1_000_000, `${v.file}: model < 1 MB`);
   }
 }
 

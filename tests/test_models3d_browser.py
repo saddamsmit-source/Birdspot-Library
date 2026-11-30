@@ -146,6 +146,47 @@ def check_pair(p, width):
     return dt
 
 
+def check_instrument(browser, base):
+    """Meetinstrument: technisch doorlopen met vaste antwoorden. Geen meetresultaat; dat levert alleen een echte tester."""
+    ctx = browser.new_context(viewport={'width': 360, 'height': 800}, reduced_motion='reduce', service_workers='block', accept_downloads=True)
+    p = ctx.new_page()
+    errs = []
+    p.on('pageerror', lambda e: errs.append(str(e)))
+    p.goto(base + 'assets/models3d/meetinstrument.html', wait_until='load')
+    assert 'testmodus' in p.locator('#app').inner_text(), 'meetinstrument zonder testmodus zichtbaar'
+    p.evaluate("localStorage.setItem('aviandra-3d-test', '1')")
+    p.reload(wait_until='load')
+    p.locator('#tester').fill('ci')
+    p.locator('#go').click()
+    n = 0
+    opened = False
+    while p.locator('.card[data-item]').count():
+        card = p.locator('.card[data-item]')
+        if card.get_attribute('data-arm') == 'B' and not opened:
+            card.locator('#open3d').click()
+            st, _ = wait_state(p)
+            assert st == 'ready', f'3D in meetinstrument: {st}'
+            p.keyboard.press('Escape')
+            p.wait_for_function("!document.querySelector('.m3d-overlay')", timeout=5000)
+            opened = True
+        assert card.locator('img').evaluate('async i => { try { await i.decode(); } catch (e) {} return i.naturalWidth > 0; }'), 'opgavefoto laadt niet: ' + card.locator('img').get_attribute('src')
+        card.locator('[data-a="Onzeker"]').click()
+        card.locator('[data-c="3"]').click()
+        card.locator('#next').click()
+        n += 1
+        assert n < 40
+    with p.expect_download() as dl:
+        p.locator('#exp').click()
+    data = json.load(open(dl.value.path(), encoding='utf-8'))
+    assert len(data['results']) == n and {r['arm'] for r in data['results']} == {'A', 'B'}
+    assert sum(r['used3D'] for r in data['results']) == 1
+    assert all(not r['falseCertainty'] for r in data['results']), 'onzeker is nooit valse zekerheid'
+    assert sum(row['n'] for row in data['summary']) == n
+    assert not errs, errs
+    ctx.close()
+    return {'opgaven': n}
+
+
 def main():
     errors = []
     results = {}
@@ -255,6 +296,9 @@ def main():
                 assert not errors, errors
                 print('MODELS3D-BROWSER OFFLINE PASS: geen automatische cache, offline terugval zonder opt-in, offline laden na "Bewaar offline", wissen werkt', flush=True)
                 ctx.close()
+                if has_pair:
+                    results['meetinstrument'] = check_instrument(browser, base)
+                    print('MODELS3D-BROWSER MEETINSTRUMENT PASS: alleen in testmodus, alle opgaven, 3D in arm B, export met samenvatting', flush=True)
                 print('MODELS3D-BROWSER PASS ' + json.dumps(results), flush=True)
             finally:
                 browser.close()

@@ -3,12 +3,12 @@
  "meetlaag": "lokale Chromium, SwiftShader (CPU), CDP-throttling; proxy, geen Samsung-meting",
  "bestanden": {
   "/assets/models3d/sp075-adult-male.glb": {
-   "bytes": 499516,
-   "gzipBytes": 177992
+   "bytes": 425108,
+   "gzipBytes": 169568
   },
   "/assets/models3d/sp075-adult-female.glb": {
-   "bytes": 499520,
-   "gzipBytes": 178757
+   "bytes": 425112,
+   "gzipBytes": 169632
   },
   "/vendor/three/aviandra-three.min.js": {
    "bytes": 580303,
@@ -18,13 +18,13 @@
  "laden": {
   "normaal": {
    "state": "ready",
-   "openToReady_s": 0.22,
-   "msPerFrame_proxy": 0.6
+   "openToReady_s": 0.17,
+   "msPerFrame_proxy": 0.7
   },
   "gesmoord_cpu4x_1_6Mbps_150ms": {
    "state": "ready",
-   "openToReady_s": 7.52,
-   "msPerFrame_proxy": 4.1
+   "openToReady_s": 7.07,
+   "msPerFrame_proxy": 2.5
   }
  }
 }
