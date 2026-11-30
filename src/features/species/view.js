@@ -711,6 +711,31 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       sheet.querySelector('#sdPanel-' + b.dataset.sdTab).hidden = !on;
     });
   });
+  // 3D-bouwproef: viewer en three.js pas laden na de tik; terugval gebruikt de gidsfoto's op de kaart en de kenniskenmerken.
+  let model3dSession = null;
+  sheet.querySelector('#sdPanel-herkenning')?.addEventListener('click', async e => {
+    const btn = e.target.closest('[data-model3d]');
+    if (!btn) return;
+    const pair = btn.dataset.model3d === 'pair';
+    const ids = pair ? [btn.dataset.species, btn.dataset.partner] : [btn.dataset.species];
+    const scope = pair ? btn.closest('.sd-similar') : sheet.querySelector('#sdPanel-herkenning');
+    const photos = [...(scope?.querySelectorAll(pair ? '.sd-compare img, .sd-similar img' : '.sd-plumage-list img') || [])]
+      .filter(img => img.getAttribute('src') || img.dataset.src).slice(0, 4)
+      .map(img => ({ src: img.getAttribute('src') || img.dataset.src, alt: img.alt, label: img.closest('figure')?.querySelector('figcaption, .sd-plumage-title, strong')?.textContent?.trim() || img.alt }));
+    const { knowledgeFor } = await import('./knowledgeSections.js');
+    const texts = ids.flatMap(id => {
+      const k = knowledgeFor(id);
+      const name = (SPECIES.find(b => b.id === id) || {}).nameNL || id;
+      return k ? [...(k.keyMarks || []).map(m => `${name}: ${m.text}`), ...(k.caution ? [`${name} · let op: ${k.caution.text}`] : [])] : [];
+    });
+    const { open3D } = await import('./model3d.js');
+    model3dSession?.close();
+    model3dSession = await open3D({
+      kind: pair ? 'pair' : 'single', speciesId: ids[0], pair: pair ? ids : null,
+      title: btn.textContent.replace('Testmodel', '').trim() + ' · ' + ids.map(id => (SPECIES.find(b => b.id === id) || {}).nameNL || id).join(' en '),
+      fallback: { photos, texts }, returnFocus: btn,
+    });
+  });
   import('../../data/speciesLife.js').then(({ LIFE }) => {
     const life = LIFE[speciesId];
     if (!life || closed) return;
@@ -729,6 +754,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     closed = true;
     if (animate) ctx?.rememberTarget?.({ speciesId: null, detailTab: null, linkedDetail: false });
     unmountPersonalGuide();
+    model3dSession?.close();
     sheet.querySelectorAll('.sd-audio audio').forEach(audio => audio.pause());
     closeViewer?.(false);
     document.removeEventListener('keydown',keyHandler);

@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.83';
+const APP_VERSION = '1.27.84';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 
@@ -85,6 +85,8 @@ const PRECACHE_PATHS = [
   'src/features/species/guidePhotos.js',
   'src/features/species/guideComparisons.js',
   'src/features/species/guideMedia.js',
+  'src/features/species/models3dIndex.js',
+  'src/features/species/model3d.js',
   'src/features/species/personalGuide.js',
   'src/features/species/detailSections.js',
   'src/features/species/knowledgeSections.js',
@@ -304,6 +306,20 @@ self.addEventListener('message', event => {
   }
 });
 
+const MODELS_CACHE = 'aviandra-models-v1';
+const isModel3dAsset = url => url.pathname.startsWith(atScope('vendor/three/')) || url.pathname.startsWith(atScope('assets/models3d/'));
+async function model3dResponse(request) {
+  try {
+    // no-cache: altijd hervalideren (304 is goedkoop), zodat offline gedrag alleen van de opt-in cache afhangt
+    // en niet toevallig van de HTTP-cache van de browser.
+    return await fetch(request, { cache: 'no-cache' });
+  } catch (_) {
+    // caches.has/match met cacheName: geen lege cache aanmaken als de gebruiker niets bewaarde.
+    const hit = (await caches.has(MODELS_CACHE)) ? await caches.match(request, { cacheName: MODELS_CACHE, ignoreSearch: true }) : undefined;
+    return hit || new Response('3D-model niet offline bewaard', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
+  }
+}
+
 // ── Fetch: network-first voor app-shell, media-first voor media ────────────
 self.addEventListener('fetch', event => {
   const { request } = event;
@@ -319,6 +335,13 @@ self.addEventListener('fetch', event => {
   // Gearchiveerde gidsmedia vóór alle cache-routes (audio, afbeelding, netwerk-eerst) afhandelen.
   if (isRetiredGuideMedia(url)) {
     event.respondWith(networkOnlyRetired(request));
+    return;
+  }
+
+  // 1.27.84 · 3D-bouwproef: three.js en modellen altijd netwerk-eerst. Offline alleen uit de opt-in cache
+  // aviandra-models-v1 (gevuld door "Bewaar offline" in de viewer). Deze route schrijft nooit zelf naar een cache.
+  if (isModel3dAsset(url)) {
+    event.respondWith(model3dResponse(request));
     return;
   }
 

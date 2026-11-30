@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aviandra · meetinstrument 3D-bouwproef (TEST_ONLY)</title>
+<link rel="stylesheet" href="../../styles/tokens.css">
+<link rel="stylesheet" href="../../styles/species.css">
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: var(--surface, #fffcf4); color: var(--ink, #172820); }
+  main { max-width: 640px; margin: 0 auto; padding: 12px 14px 40px; }
+  h1 { font-size: 1.15rem; margin: 8px 0; }
+  .warn { background: #8a4b00; color: #fff; padding: 6px 10px; border-radius: 8px; font-weight: 600; font-size: .85rem; }
+  .card { border: 1px solid var(--surface-2, #eeece0); border-radius: 12px; padding: 12px; margin: 12px 0; }
+  .frame { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; background: #ccc; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  button, select { min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 1px solid #b9b6aa; background: #fff; color: #172820; font: inherit; }
+  button[aria-pressed="true"] { background: #1a4d8a; color: #fff; border-color: #1a4d8a; }
+  button:focus-visible { outline: 3px solid #4895ef; outline-offset: 2px; }
+  .primary { background: #1a4d8a; color: #fff; border-color: #1a4d8a; font-weight: 600; }
+  .muted { color: #425d4d; font-size: .85rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  td, th { border-bottom: 1px solid #ddd; padding: 4px 6px; text-align: left; }
+  label.lbl { display: block; font-weight: 600; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="warn">Meetinstrument 3D-bouwproef · TEST_ONLY · alleen voor de eigen tester</p>
+  <h1>Determineren met en zonder 3D</h1>
+  <div id="app"></div>
+</main>
+<script type="module">
+import { open3D } from '../../src/features/species/model3d.js';
+
+// Opgaven: gidsfoto's uit de bestaande gids, kunstmatig verslechterd (zo gelabeld). truth 'onzeker' = onzeker is het juiste antwoord.
+// onzekerOk: het kenmerk is op dit beeld zwak; "onzeker" telt dan ook als juist.
+const IJ = { task: 'ijsvogel', question: 'IJsvogel: man of vrouw?', answers: ['Man', 'Vrouw', 'Onzeker'], features: ['Snavelbasis', 'Kopkleur', 'Borst', 'Anders'], species: 'sp075' };
+const BZ = { task: 'buizerd', question: 'Buizerd of Ruigpootbuizerd?', answers: ['Buizerd', 'Ruigpootbuizerd', 'Onzeker'], features: ['Staartbasis/eindband', 'Polsvlek', 'Buik', 'Vleugelvorm', 'Anders'], pair: ['sp005', 'sp253'] };
+const ITEMS = [
+  { id: 'ij-m1', ...IJ, src: '../species/plumage/sp075-male-review.webp', truth: 'Man', degrade: 'blur(1px) contrast(.85)', pos: '60% 40%', credit: 'Andy Morffew, CC BY 2.0' },
+  { id: 'ij-m2', ...IJ, src: '../species/plumage/sp075-hero-male.webp', truth: 'Man', degrade: 'blur(1.6px) saturate(.7)', pos: '50% 35%', credit: 'Luiz Lapa, CC BY 2.0' },
+  { id: 'ij-f1', ...IJ, src: '../showcase/sp075.webp', truth: 'Vrouw', degrade: 'blur(1.4px) brightness(.85)', pos: '35% 40%', credit: 'Andreas Trepte, CC BY-SA 2.5' },
+  { id: 'ij-f2', ...IJ, src: '../species/plumage/sp075-female-review.webp', truth: 'Vrouw', onzekerOk: true, degrade: 'blur(1px)', pos: '45% 30%', credit: 'Roland Riedel, CC BY 4.0' },
+  { id: 'ij-s1', ...IJ, src: '../species/plumage/sp075-male-review.webp', truth: 'Onzeker', degrade: 'brightness(.14) contrast(1.5) blur(1.2px)', pos: '60% 40%', credit: 'Andy Morffew, CC BY 2.0', note: 'Tegenlicht: snavelkleur niet te zien.' },
+  { id: 'bz-b1', ...BZ, src: '../species/plumage/sp005-adult_m.webp', truth: 'Buizerd', degrade: 'blur(1.8px) contrast(.8)', pos: '50% 50%', credit: 'Roy Lowry, CC BY 4.0' },
+  { id: 'bz-b2', ...BZ, src: '../species/plumage/sp005-juv.webp', truth: 'Buizerd', degrade: 'blur(1.6px) contrast(.85)', pos: '50% 50%', credit: 'rober025, CC BY 4.0', note: 'Lichte juveniele Buizerd.' },
+  { id: 'bz-b3', ...BZ, src: '../species/plumage/sp005-female-flight.webp', truth: 'Buizerd', degrade: 'blur(2px) brightness(.8)', pos: '50% 50%', credit: 'Simone Bocca, CC BY-SA 4.0' },
+  { id: 'bz-r1', ...BZ, src: '../species/sp253.webp', truth: 'Ruigpootbuizerd', degrade: 'blur(1.8px) contrast(.8)', pos: '55% 50%', credit: 'dfaulder, CC BY 2.0' },
+  { id: 'bz-r2', ...BZ, src: '../species/plumage/sp253-juv.webp', truth: 'Ruigpootbuizerd', degrade: 'blur(1.8px) saturate(.6)', pos: '50% 50%', credit: 'Radek Ošlejšek, CC BY 4.0' },
+  { id: 'bz-s1', ...BZ, src: '../species/plumage/sp005-juv.webp', truth: 'Onzeker', degrade: 'brightness(.12) contrast(1.4) blur(1px)', pos: '50% 50%', credit: 'rober025, CC BY 4.0', note: 'Tegenlicht: alleen silhouet.' },
+  { id: 'bz-s2', ...BZ, src: '../species/sp253.webp', truth: 'Onzeker', degrade: 'brightness(.12) contrast(1.4) blur(1px)', pos: '55% 50%', credit: 'dfaulder, CC BY 2.0', note: 'Tegenlicht: alleen silhouet.' },
+];
+const KEY = 'aviandra-3d-meting';
+const app = document.getElementById('app');
+const testMode = (() => { try { return localStorage.getItem('aviandra-3d-test') === '1'; } catch (_) { return false; } })();
+let state = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (_) { return null; } })();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {} };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function shuffle(a) { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+
+function start(tester) {
+  // Willekeurige volgorde; arm A (gids) en B (gids + 3D) wisselen af, startarm willekeurig.
+  const order = shuffle(ITEMS.map(i => i.id));
+  const first = Math.random() < 0.5 ? 'A' : 'B';
+  state = { version: 1, tester, device: navigator.userAgent, started: new Date().toISOString(), order,
+    arms: Object.fromEntries(order.map((id, k) => [id, (k % 2 === 0) === (first === 'A') ? 'A' : 'B'])), results: [] };
+  save(); render();
+}
+
+function summary() {
+  const rows = ['A', 'B'].map(arm => {
+    const r = state.results.filter(x => x.arm === arm);
+    const t = r.map(x => x.timeMs).sort((a, b) => a - b);
+    return { arm: arm === 'A' ? 'Gids' : 'Gids + 3D', n: r.length, juist: r.filter(x => x.correct).length,
+      medianTime_s: t.length ? +(t[Math.floor((t.length - 1) / 2)] / 1000).toFixed(1) : null,
+      valseZekerheid: r.filter(x => x.falseCertainty).length, onzekerTerecht: r.filter(x => x.answer === 'Onzeker' && x.correct).length,
+      gebruikt3D: r.filter(x => x.used3D).length };
+  });
+  return rows;
+}
+
+function render() {
+  if (!testMode) { app.innerHTML = '<p>Alleen beschikbaar in de lokale testmodus. Open eerst de app met <code>?3dtest=1</code>.</p>'; return; }
+  if (!state) {
+    app.innerHTML = `<div class="card"><p>${ITEMS.length} opgaven. Bij de helft mag je de 3D-viewer gebruiken. Beelden zijn bewust verslechterd. "Onzeker" is soms het juiste antwoord.</p>
+      <label class="lbl" for="tester">Tester (naam of code)</label><input id="tester" style="min-height:44px;width:100%;font:inherit" autocomplete="off">
+      <div class="row"><button class="primary" id="go">Start</button></div></div>`;
+    app.querySelector('#go').onclick = () => start(app.querySelector('#tester').value.trim() || 'tester');
+    return;
+  }
+  const done = new Set(state.results.map(r => r.id));
+  const nextId = state.order.find(id => !done.has(id));
+  if (!nextId) {
+    const s = summary();
+    app.innerHTML = `<div class="card"><h2>Klaar</h2><table><tr><th></th><th>n</th><th>juist</th><th>mediane tijd (s)</th><th>valse zekerheid</th><th>terecht onzeker</th><th>3D gebruikt</th></tr>
+      ${s.map(r => `<tr><td>${r.arm}</td><td>${r.n}</td><td>${r.juist}</td><td>${r.medianTime_s ?? '–'}</td><td>${r.valseZekerheid}</td><td>${r.onzekerTerecht}</td><td>${r.gebruikt3D}</td></tr>`).join('')}</table>
+      <p class="muted">Eén tester geeft een eerste indicatie, geen bewijs.</p>
+      <div class="row"><button class="primary" id="exp">Exporteer JSON</button><button id="reset">Opnieuw (wist deze meting)</button></div></div>`;
+    app.querySelector('#exp').onclick = () => {
+      const blob = new Blob([JSON.stringify({ ...state, summary: s, finished: new Date().toISOString() }, null, 1)], { type: 'application/json' });
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `aviandra-3d-meting-${state.tester}-${state.started.slice(0, 10)}.json` });
+      document.body.appendChild(a); a.click(); a.remove();
+    };
+    app.querySelector('#reset').onclick = () => { if (confirm('Meting wissen?')) { state = null; save(); localStorage.removeItem(KEY); render(); } };
+    return;
+  }
+  const item = ITEMS.find(i => i.id === nextId);
+  const arm = state.arms[nextId];
+  const shownAt = performance.now();
+  let used3D = false, answer = null, conf = null;
+  const features = new Set();
+  app.innerHTML = `<div class="card" data-item="${item.id}" data-arm="${arm}">
+    <p class="muted">Opgave ${done.size + 1} van ${state.order.length} · ${arm === 'A' ? 'Alleen gids' : 'Gids + 3D'} · beeld kunstmatig verslechterd</p>
+    <div class="frame"><img src="${esc(item.src)}" alt="Opgave" style="filter:${esc(item.degrade)};object-position:${esc(item.pos)}"></div>
+    <p class="muted">Foto: ${esc(item.credit)}</p>
+    <h2 style="font-size:1rem">${esc(item.question)}</h2>
+    ${arm === 'B' ? `<div class="row"><button id="open3d">${item.task === 'ijsvogel' ? 'Bekijk in 3D' : 'Vergelijk in 3D'}</button></div>` : ''}
+    <div class="row" role="group" aria-label="Antwoord">${item.answers.map(a => `<button data-a="${esc(a)}" aria-pressed="false">${esc(a)}</button>`).join('')}</div>
+    <span class="lbl">Zekerheid</span><div class="row" role="group" aria-label="Zekerheid">${[1, 2, 3, 4, 5].map(c => `<button data-c="${c}" aria-pressed="false">${c}</button>`).join('')}</div>
+    <span class="lbl">Gebruikt kenmerk</span><div class="row" role="group" aria-label="Kenmerk">${item.features.map(f => `<button data-f="${esc(f)}" aria-pressed="false">${esc(f)}</button>`).join('')}</div>
+    <div class="row"><button class="primary" id="next" disabled>Volgende</button></div></div>`;
+  const card = app.querySelector('.card');
+  const sync = () => { card.querySelector('#next').disabled = !(answer && conf); };
+  card.addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.a) { answer = b.dataset.a; card.querySelectorAll('[data-a]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }
+    if (b.dataset.c) { conf = +b.dataset.c; card.querySelectorAll('[data-c]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }
+    if (b.dataset.f) { features.has(b.dataset.f) ? features.delete(b.dataset.f) : features.add(b.dataset.f); b.setAttribute('aria-pressed', String(features.has(b.dataset.f))); }
+    if (b.id === 'open3d') {
+      used3D = true;
+      await open3D(item.task === 'ijsvogel'
+        ? { kind: 'single', speciesId: item.species, title: 'Bekijk in 3D · IJsvogel', fallback: { photos: [], texts: [] }, returnFocus: b }
+        : { kind: 'pair', pair: item.pair, title: 'Vergelijk in 3D · Buizerd en Ruigpootbuizerd', fallback: { photos: [], texts: [] }, returnFocus: b });
+    }
+    if (b.id === 'next') {
+      const correct = answer === item.truth || (answer === 'Onzeker' && !!item.onzekerOk);
+      state.results.push({ id: item.id, task: item.task, arm, truth: item.truth, onzekerOk: !!item.onzekerOk, answer, correct,
+        falseCertainty: answer !== 'Onzeker' && !correct, confidence: conf, features: [...features], used3D,
+        timeMs: Math.round(performance.now() - shownAt), at: new Date().toISOString() });
+      save(); render(); return;
+    }
+    sync();
+  });
+}
+render();
+</script>
+</body>
+</html>

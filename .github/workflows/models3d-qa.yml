@@ -1,0 +1,26 @@
+name: Aviandra 3D-bouwproef (TEST_ONLY) · manifest, viewer, terugval, opt-in offline
+on:
+  pull_request:
+    paths: ['.github/workflows/models3d-qa.yml', 'assets/models3d/**', 'vendor/three/**', 'tools/models3d/**', 'src/features/species/**', 'styles/species.css', 'sw.js', 'tests/test_models3d_manifest.mjs', 'tests/test_models3d_browser.py']
+permissions:
+  contents: read
+jobs:
+  models3d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install
+        run: |
+          python -m pip install -r tests/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Manifest, rechten, zichtbaarheid, service worker
+        run: node tests/test_models3d_manifest.mjs
+      - name: Browser 320/360/390, terugval, offline opt-in
+        run: |
+          set -o pipefail
+          python tests/test_models3d_browser.py 2>&1 | tee models3d.log
