@@ -20507,12 +20507,23 @@
           "sp037",
           "sp038"
         ],
-        "status": "PARTIALLY TESTED / OWNER DECISION B / HUMAN AUDIO REVIEW OPEN",
+        "status": "PARTIALLY TESTED / OPEN CHECKS PARKED BY OWNER / R10 AUTHORISED",
         "date": "2026-11-29",
         "baseSHA": "a7eb1496fb2066d70721d7a96c0a93ac6557c1fe",
         "ownerStart": "29-11-2026: eigenaar vroeg na Samsung-terugkoppeling verder te gaan met de volgende rondes",
         "dossier": "docs/fotokwaliteit/F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md",
-        "pr": 416
+        "pr": 416,
+        "ownerDecision": {
+          "status": "DECIDED",
+          "date": "2026-11-30",
+          "decision": "B — eigenaar parkeert de resterende controles van R09b, houdt de drie audio-kandidaten buiten de gids en geeft akkoord om R10 te starten. Eigenaar loopt de open punten later zelf na.",
+          "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/416",
+          "remainingOpen": [
+            "Deskundige luistercontrole van drie kandidaatopnamen.",
+            "ANWB-soortpassages en onafhankelijke soortreview.",
+            "Drie Sijs-originelen met HTTP 429 en een geschikt vrije-vluchtbeeld."
+          ]
+        }
       }
     ],
     "counts": {
@@ -20601,6 +20612,12 @@
         "date": "2026-11-29",
         "batch": "F3-REV2-R09",
         "decision": "B — eerst de Putter-fotokeuze uitvoeren en de drie opnamen laten beoordelen op soort, geluidstype en kwaliteit. Eigenaar bevestigde optie B op 29 november 2026.",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/416"
+      },
+      {
+        "date": "2026-11-30",
+        "batch": "F3-REV2-R09",
+        "decision": "B — eigenaar parkeert de resterende controles van R09b, houdt de drie audio-kandidaten buiten de gids en geeft akkoord om R10 te starten. Eigenaar loopt de open punten later zelf na.",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/416"
       }
     ]
