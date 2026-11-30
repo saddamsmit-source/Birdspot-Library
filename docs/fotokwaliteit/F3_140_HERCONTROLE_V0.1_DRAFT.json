@@ -10612,7 +10612,190 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (all shown photos checked against source images; audio triangulated where references allowed; no FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R12 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R12 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R12",
+          "date": "2026-11-30",
+          "base": "f2cee91b38a46319ee775ec2afc616ae103abd45",
+          "pr": 419,
+          "reviewer": "Claude (Opus 5.5, Claude Code cloud) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R12_MEREL_ZANGLIJSTER_KRAMSVOGEL_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/plumage/sp045-hero-male.webp",
+              "blobSha": "9aaf7c72c76cd136dadb23576be0b69acd6d1bbf",
+              "source": "https://commons.wikimedia.org/wiki/File%3AMelro-preto%2C_macho%2C_Common_Blackbird%2C_male_%2852790386033%29.jpg",
+              "author": "Luiz Lapa from Oeiras, Portugal",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (visueel: volwassen mannetje, geheel zwart, oranjegele snavel en oogring)",
+              "quality": "VERIFIED (scherp, volledige vogel in zijaanzicht)",
+              "roleCheck": "VERIFIED (Hoofdfoto mannetje; detailscherm via GUIDE_HEROES)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r12 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "461e691ba602573b15abc848e07a3280e67984fd",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r12/origcheck.json",
+              "findings": "Uitstekende hoofdfoto."
+            },
+            {
+              "role": "Verenkleed (Mannetje)",
+              "path": "/assets/species/sp045.webp",
+              "blobSha": "2e9565705682dd9481cf6b9ec27bd8c8ab4f9534",
+              "source": "https://commons.wikimedia.org/wiki/File:Common_Blackbird.jpg",
+              "author": "Andreas Trepte",
+              "license": "CC BY-SA 2.5",
+              "identity": "VERIFIED (visueel: mannetje, zwart, oranjegele snavel en oogring)",
+              "quality": "VERIFIED (scherp)",
+              "roleCheck": "VERIFIED (Verenkleed mannetje; ook lijstminiatuur, zie THUMB-HERO-39)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r12 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "388fedc45e8c93e0a0c7220eb22f73b11b86e26b",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r12/origcheck.json",
+              "findings": "Foeragerend mannetje met worm; ook gebruikt in het paneel Spreeuw en Merel."
+            },
+            {
+              "role": "Verenkleed (Mannetje, landend)",
+              "path": "/assets/species/plumage/sp045-flight.webp",
+              "blobSha": "d85917878cb6e988530fbdb05d8615ce61c5e113",
+              "source": "https://commons.wikimedia.org/wiki/File:NZ7_6931_(51844641169).jpg",
+              "author": "Bengt Nyman from Vaxholm, Sweden",
+              "license": "CC BY-SA 2.0",
+              "identity": "VERIFIED (visueel: mannetje, zwart met gele snavel)",
+              "quality": "VERIFIED (scherp, vleugels geheven)",
+              "roleCheck": "VERIFIED (landend, terecht niet als vrije vlucht gelabeld)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r12 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd, auteursnotatie daarna gelijkgetrokken met Commons; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "62626d7b92c1692a27d9d353fdca452a14420976",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r12/origcheck.json",
+              "findings": "Landend mannetje."
+            },
+            {
+              "role": "Verenkleed (Vrouwtje)",
+              "path": "/assets/species/plumage/sp045-adult_f.webp",
+              "blobSha": "7f8a80f8e830a6af65b043a349980b24e710bad5",
+              "source": "https://commons.wikimedia.org/wiki/File:A_female_blackbird.jpg",
+              "author": "Rupdeb",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: vrouwtje, donkerbruin met lichtere gevlekte borst)",
+              "quality": "PARTIALLY TESTED (scherp; klein fotografenmerk rechtsonder)",
+              "roleCheck": "VERIFIED (Vrouwtje)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r12 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "824c3eba1ba8ffde14473efe9004d8a5a0985570",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r12/origcheck.json",
+              "findings": "Vrouwtje op tak; gebruikt in het volwassen paneel Merel en Zanglijster."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp045-juv.webp",
+              "blobSha": "67597f65577b692eb9bd1cc0934d5dcb5fa3bb61",
+              "source": "https://commons.wikimedia.org/wiki/File:Blackbird_(36889364072).jpg",
+              "author": "hedera.baltica from Wrocław, Poland",
+              "license": "CC BY-SA 2.0",
+              "identity": "VERIFIED (visueel: jonge Merel met warmbruine, gevlekte borst)",
+              "quality": "VERIFIED (scherp)",
+              "roleCheck": "VERIFIED (Juveniel)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r12 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "89b6b4ae8d901d106515362fb919418b48784839",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r12/origcheck.json",
+              "findings": "Juveniel op tak."
+            },
+            {
+              "role": "In vlucht (Mannetje, voorlopig)",
+              "path": "/assets/species/plumage/sp045-free-flight.webp",
+              "blobSha": "67523a04721ff14b35ce102f1f607569614d48dc",
+              "source": "https://commons.wikimedia.org/wiki/File:Blackbirds.JPG",
+              "author": "Alf Beard",
+              "license": "CC0 1.0",
+              "identity": "VERIFIED (visueel: zwart mannetje met geeloranje snavel)",
+              "quality": "PARTIALLY TESTED (vleugels deels onscherp, staart deels afgedekt; uitsnede van groter beeld)",
+              "roleCheck": "PARTIALLY TESTED (In vlucht, voorlopig - label in app benoemt dit)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r12 16-11-2026: zelfde opname r=0.977, Commons-SHA-1 vastgelegd, uitsnede r=0,977; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "b7b574a7457ebf00d7164ce951f042c63ddc39a5",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r12/origcheck.json",
+              "findings": "Voorlopige vrije-vluchtfoto; licentiespelling CC0 vs CC0 1.0 is gelijkwaardig."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "PARTIALLY TESTED (Vogelbescherming-materiaal als zoekfragment gelezen: stadsvogelfactsheet Merel en tuinvogeltekst; soortpagina zelf niet geopend)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/merel",
+              "readDate": "2026-11-30",
+              "findings": "Mannetje zwart met gele oogring en snavel; vrouwtje donkerbruin met lichtere, gestreepte borst; meeste Nederlandse Merels standvogel - komt overeen met app."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (zoekfragment Sovon-rapport 2021/56 Voorstudie Jaar van de Merel: doortrekkers en overwinteraars vooral uit Fenno-Scandinavië)",
+              "url": "https://pub.sovon.nl/static/publicaties/rap_2021-56_jaar-vd-merel-2021.pdf"
+            },
+            "other": [
+              "https://natuurtijdschriften.nl/pub/1000860/HVJ2018066004001.pdf"
+            ],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (veldkenmerken mannetje, vrouwtje en juveniel getoetst aan VB-factsheet, Het Vogeljaar 2018 en Sovon-leeftijdkaart; geen tegenstrijdigheid)",
+            "statusAndHabitat": "PARTIALLY TESTED (status uit vogellijst-nederland.json; standvogel met wintergasten uit Fenno-Scandinavië past bij Sovon-fragment; valt onder de datasetbrede statuscontrole van 48 soorten)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Merel ↔ Zanglijster (LK-017)",
+              "bothDirections": "VERIFIED (2 panelen, juveniel en volwassen, beide richtingen 320/360/390 px en offline 390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (juveniel naast juveniel; volwassen paneel zet vrouwtjes-Merel naast Zanglijster - passend, maar paneellabel noemt alleen \"volwassen\")",
+              "diagnosticText": "PARTIALLY TESTED (staartlengte, borsttekening en onderzijde getoetst aan fragmenten; onafhankelijke review open)"
+            },
+            {
+              "pair": "Merel ↔ Spreeuw (LK-018)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px)",
+              "photoEquivalence": "VERIFIED (mannetje naast mannetje)",
+              "diagnosticText": "PARTIALLY TESTED (staartlengte, snavelvorm en oogring passend; onafhankelijke review open)"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (twee gidsopnamen, in de app zichtbaar als \"Niet gecontroleerd\"; menselijke luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp045-song.mp3",
+                "blobSha": "8c5c2a2798dfa0cbca1d4b5e7ad438d4374a70d8",
+                "source": "https://commons.wikimedia.org/wiki/File:Turdus_merula_-_Common_Blackbird_XC26605.mp3",
+                "author": "Sander Pieterse",
+                "license": "CC BY-SA 4.0",
+                "status": "NOT TESTED (Zang; alleen bronlabel; niet beluisterd)"
+              },
+              {
+                "path": "/assets/species/audio/sp045-call.mp3",
+                "blobSha": "71cecde577bbd0d8b311ffd2daf677ddbfeb941c",
+                "source": "https://commons.wikimedia.org/wiki/File:Blackbird_(Turdus_merula)_alarm_calls_-_Oslo,_Norway_2020-11-13.mp3",
+                "author": "Ryan Hodnett",
+                "license": "CC BY-SA 4.0",
+                "status": "NOT TESTED (Alarmroep; alleen bronlabel; niet beluisterd)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r12_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
+          "materialGaps": [
+            "Twee gidsopnamen niet beluisterd (status zichtbaar in app).",
+            "Vrije-vluchtfoto blijft voorlopig (onscherp); landende vlucht is scherp maar geen vrije vlucht.",
+            "Lijstminiatuur (Trepte) wijkt af van detailhoofdfoto (Lapa): valt onder THUMB-HERO-39.",
+            "Status valt onder datasetbrede controle van 48 soorten met \"Standvogel, ook wintergast\".",
+            "ANWB NOT TESTED; VB-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open."
+          ],
+          "ownerDecision": {
+            "status": "DECIDED",
+            "decision": "B — eigenaar keurt de Kramsvogel-staarttekst goed (uitgevoerd in R12b, 1.27.79), registreert de overige R12-punten voor latere controle en geeft akkoord om R13 (Koperwiek, Grote Lijster, Roodborst) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/419",
+            "remainingOpen": [
+              "Menselijke luistercontrole van zang en alarmroep.",
+              "Vrije-vluchtfoto blijft voorlopig.",
+              "Lijstminiatuur: THUMB-HERO-39.",
+              "Status in de datasetbrede statuscontrole (48 soorten).",
+              "ANWB, Vogelbescherming-soortpagina, Sovon en onafhankelijke soortreview open."
+            ]
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -10699,7 +10882,136 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (all shown photos checked against source images; no audio; no FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R13 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R13 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R12",
+          "date": "2026-11-30",
+          "base": "f2cee91b38a46319ee775ec2afc616ae103abd45",
+          "pr": 419,
+          "reviewer": "Claude (Opus 5.5, Claude Code cloud) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R12_MEREL_ZANGLIJSTER_KRAMSVOGEL_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp046.webp",
+              "blobSha": "c059f1b7d45dd5adac94504ae31f44eaf96460a1",
+              "source": "https://commons.wikimedia.org/wiki/File:Song_Thrush_Turdus_philomelos.jpg",
+              "author": "Andreas Trepte",
+              "license": "CC BY-SA 2.5",
+              "identity": "VERIFIED (visueel: bruine bovendelen, pijlpuntige borstvlekken, geen opvallende wenkbrauwstreep)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslachten gelijk)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r13 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "106cb1d99dce73eb277fe57e74cc4e8f4d84c5ea",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r13/origcheck.json",
+              "findings": "Uitstekende hoofdfoto."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp046-juv.webp",
+              "blobSha": "3a287dc32770a0f7c42d27007fa4fd4ff5a73283",
+              "source": "https://commons.wikimedia.org/wiki/File:Juvenile_Song_Thrush_%28Turdus_philomelos%29%2C_Puszcza_Knyszy%C5%84ska%2C_Polska_%284664107073%29.jpg",
+              "author": "Frank Vassen from Brussels, Belgium",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (visueel: jonge Zanglijster met lichte vlekjes op mantel en dekveren)",
+              "quality": "PARTIALLY TESTED (vogel klein in beeld)",
+              "roleCheck": "VERIFIED (Juveniel; bronlabel juvenile)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r13 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd, auteursnotatie daarna gelijkgetrokken met Commons; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "e14eaede94d9ec3421121d2244e7e20165d2f00e",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r13/origcheck.json",
+              "findings": "Juveniel tussen takken."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp046-flight.webp",
+              "blobSha": "1fb2c1b5667c075adb81369dc8099c691c0da4f0",
+              "source": "https://commons.wikimedia.org/wiki/File:Song_Thrush_(Turdus_philomelos)_in_flight.jpg",
+              "author": "Mark Kilner",
+              "license": "CC BY-SA 2.0",
+              "identity": "VERIFIED (visueel: warm oranjebruine ondervleugel, gevlekte borst)",
+              "quality": "PARTIALLY TESTED (licht onscherp, wel diagnostisch)",
+              "roleCheck": "VERIFIED (In vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r13 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "53e6b2ba38a1b2eef958e9fb54c9c73a3c2d697c",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r13/origcheck.json",
+              "findings": "Vrije vlucht tegen blauwe lucht; ondervleugelkleur onderscheidt van Kramsvogel en Grote Lijster."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "PARTIALLY TESTED (Vogelbescherming-uitspraken alleen via VroegeVogels-fragmenten; soortpagina zelf niet geopend)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/zanglijster",
+              "readDate": "2026-11-30",
+              "findings": "Lijkt op kleine vrouwtjes-Merel maar onderzijde gevlekt; veel Nederlandse broedvogels trekken naar Frankrijk/Engeland, noordelijke vogels trekken door of blijven - past bij \"Standvogel, ook doortrekker\" en \"deel overwintert\"."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (zoekfragment Sovon Nieuws 2015: deel van de populatie overwintert, aandeel mogelijk groter dan berekend)",
+              "url": "https://natuurtijdschriften.nl/pub/1022863/SVNN2015028001004.pdf"
+            },
+            "other": [
+              "https://natuurtijdschriften.nl/pub/1000860/HVJ2018066004001.pdf"
+            ],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (pijlpuntige vlekken, egaal bruine bovendelen en driemaal herhaalde strofen getoetst aan fragmenten; geen tegenstrijdigheid)",
+            "statusAndHabitat": "PARTIALLY TESTED (\"Standvogel, ook doortrekker\" past bij Het Vogeljaar 2018 en VroegeVogels-fragment; veel broedvogels trekken weg, dus \"standvogel\" is een vereenvoudiging - valt onder de datasetbrede statuscontrole)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Zanglijster ↔ Kramsvogel (LK-022)",
+              "bothDirections": "VERIFIED (3 panelen: volwassen, juveniel, vlucht; beide richtingen 320/360/390 px en offline 390 px)",
+              "photoEquivalence": "VERIFIED (rol naast rol)",
+              "diagnosticText": "PARTIALLY TESTED (ondervleugelkleur en kop/mantel getoetst; Kramsvogel-staarttekst gecorrigeerd in R12b)"
+            },
+            {
+              "pair": "Zanglijster ↔ Grote Lijster (LK-019)",
+              "bothDirections": "VERIFIED (2 panelen, beide richtingen 320/360/390 px)",
+              "photoEquivalence": "VERIFIED (juveniel naast juveniel, volwassen naast volwassen)",
+              "diagnosticText": "PARTIALLY TESTED (pijlpuntige vs. ronde vlekken en grijzere bovendelen getoetst aan fragment; onafhankelijke review open)"
+            },
+            {
+              "pair": "Zanglijster ↔ Koperwiek (LK-020)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px)",
+              "photoEquivalence": "VERIFIED (volwassen naast volwassen)",
+              "diagnosticText": "PARTIALLY TESTED (wenkbrauwstreep en roestrode flanken getoetst aan VroegeVogels-fragment)"
+            },
+            {
+              "pair": "Zanglijster ↔ Merel (LK-017)",
+              "bothDirections": "VERIFIED (zie Merel)",
+              "photoEquivalence": "PARTIALLY TESTED (zie Merel)",
+              "diagnosticText": "PARTIALLY TESTED (zie Merel)"
+            }
+          ],
+          "audio": {
+            "status": "OPEN (geen lokale gidsopname; kandidatenzoektocht BLOCKED zonder netwerk naar Commons/xeno-canto)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r12_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
+          "materialGaps": [
+            "Geen gidsopname, terwijl zang het hoofdkenmerk is in naam en tekst; kandidatenzoektocht vraagt netwerk.",
+            "Statuslabel \"Standvogel, ook doortrekker\" is een vereenvoudiging (veel broedvogels trekken weg): meenemen in datasetbrede statuscontrole.",
+            "ANWB NOT TESTED; VB-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open."
+          ],
+          "ownerDecision": {
+            "status": "DECIDED",
+            "decision": "B — eigenaar keurt de Kramsvogel-staarttekst goed (uitgevoerd in R12b, 1.27.79), registreert de overige R12-punten voor latere controle en geeft akkoord om R13 (Koperwiek, Grote Lijster, Roodborst) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/419",
+            "remainingOpen": [
+              "Geen gidsopname; kandidaten zoeken en menselijke luistercontrole.",
+              "Statuslabel \"Standvogel, ook doortrekker\" herzien in de datasetbrede statuscontrole.",
+              "ANWB, Vogelbescherming-soortpagina, Sovon en onafhankelijke soortreview open."
+            ]
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -10786,7 +11098,138 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (all shown photos checked against source images; no audio; no FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R13 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R13 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R12",
+          "date": "2026-11-30",
+          "base": "f2cee91b38a46319ee775ec2afc616ae103abd45",
+          "pr": 419,
+          "reviewer": "Claude (Opus 5.5, Claude Code cloud) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R12_MEREL_ZANGLIJSTER_KRAMSVOGEL_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp047.webp",
+              "blobSha": "8c4682cfceeee396526292ca4562fc79fb3c66b8",
+              "source": "https://commons.wikimedia.org/wiki/File:Bj%C3%B6rktrast_(Turdus_pilaris)-4.jpg",
+              "author": "Frankie Fouganthin",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: grijze kop, kastanjebruine mantel, oranjegele gevlekte borst)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r13 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "c616f7d91106a4d970b894e935f8114dd0d8e090",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r13/origcheck.json",
+              "findings": "Uitstekende hoofdfoto."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp047-juv.webp",
+              "blobSha": "818ee5529d70518029b4b7f41e3eaad0a77fe37d",
+              "source": "https://commons.wikimedia.org/wiki/File:Fieldfare_%2841635078500%29.jpg",
+              "author": "hedera.baltica from Wrocław, Poland",
+              "license": "CC BY-SA 2.0",
+              "identity": "PARTIALLY TESTED (fotograaf benoemt juveniele Kramsvogel; doffere bruine kop, zwaar gevlekte borst en donkere staart passen; grijze stuit niet zichtbaar)",
+              "quality": "VERIFIED (scherp)",
+              "roleCheck": "PARTIALLY TESTED (Juveniel; leeftijd en soort steunen mede op bronlabel)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r13 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd, auteursnotatie daarna gelijkgetrokken met Commons; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "6348e839706a95a51a6d60220ba9ef361ca3f4d8",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r13/origcheck.json",
+              "findings": "Juveniel op dode tak."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp047-flight.webp",
+              "blobSha": "7ddbce9b5dc43baf36a86d064388c795a0fef11b",
+              "source": "https://commons.wikimedia.org/wiki/File:Turdus_pilaris,_winter,_flying.jpg",
+              "author": "Hangsna",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: witte ondervleugel, grijze kop, gevlekte borst, zwartachtige staart)",
+              "quality": "PARTIALLY TESTED (tussen takken, wel diagnostisch)",
+              "roleCheck": "VERIFIED (In vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r13 16-11-2026: zelfde opname r=0.492, Commons-SHA-1 vastgelegd, diepe uitsnede: zij-aan-zij visueel dezelfde opname (Claude, 30-11-2026); deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "cc8349509b51441e20029b11c0606d10a89f2a90",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r13/origcheck.json",
+              "findings": "Vrije vlucht; automatische vergelijking r=0,49 door diepe uitsnede, maar het bewijsbeeld sp047-flight_vs_source.jpg toont zichtbaar dezelfde opname (takken vallen samen)."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "PARTIALLY TESTED (Vogelbescherming-uitspraak via VroegeVogels-fragment: grijze kop en romp, kastanjebruine rug; soortpagina zelf niet geopend)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kramsvogel",
+              "readDate": "2026-11-30",
+              "findings": "Grijze kop en stuit, kastanjebruine mantel, oranjegele gevlekte borst - komt overeen met app."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (zoekfragment stats.sovon.nl: broedpopulatie vrijwel verdwenen, zomerwaarnemingen schaars; Sovon Nieuws 2017: enkele territoria Limburg en Achterhoek)",
+              "url": "https://stats.sovon.nl/stats/soort/11980"
+            },
+            "other": [
+              "https://natuurtijdschriften.nl/pub/582023/DKH1978012006012.pdf",
+              "https://natuurtijdschriften.nl/pub/1010976/KOR2020001010001.pdf"
+            ],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)",
+            "redList": {
+              "status": "VERIFIED (Kramsvogel onder \"Gevoelig\" in de bijlage)",
+              "url": "https://zoek.officielebekendmakingen.nl/stcrt-2017-68427.pdf",
+              "readDate": "2026-11-30",
+              "note": "Eigenaar meldde de bevestiging; Claude las de PDF-versie (HTML-versie gaf een sitefout)."
+            }
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (kop, mantel, borst en witte ondervleugel kloppen met fragmenten; staarttekst in R12b gecorrigeerd naar \"lange, zwartachtige staart\" en \"grijze stuit tegen een zwartachtige staart\", bron De Korhaan 1978)",
+            "statusAndHabitat": "PARTIALLY TESTED (Wintergast okt-apr en incidentele broedvogel passen bij Sovon-fragmenten); Rode Lijst \"Gevoelig\" VERIFIED in Staatscourant 2017 nr. 68427 (bijlage Rode Lijst Vogels, gelezen 30-11-2026)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Kramsvogel ↔ Zanglijster (LK-022)",
+              "bothDirections": "VERIFIED (zie Zanglijster)",
+              "photoEquivalence": "VERIFIED (rol naast rol)",
+              "diagnosticText": "PARTIALLY TESTED (staarttekst gecorrigeerd in R12b)"
+            },
+            {
+              "pair": "Kramsvogel ↔ Koperwiek (LK-021)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px)",
+              "photoEquivalence": "VERIFIED (volwassen naast volwassen)",
+              "diagnosticText": "PARTIALLY TESTED (grijze kop/stuit vs. wenkbrauwstreep en roestrode flanken; onafhankelijke review open)"
+            }
+          ],
+          "audio": {
+            "status": "OPEN (geen lokale gidsopname; kandidatenzoektocht BLOCKED zonder netwerk naar Commons/xeno-canto)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r12_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
+          "materialGaps": [
+            "Juveniel steunt mede op bronlabel; grijze stuit niet zichtbaar.",
+            "Geen gidsopname; kandidatenzoektocht vraagt netwerk.",
+            "ANWB NOT TESTED; VB-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open."
+          ],
+          "ownerDecision": {
+            "status": "DECIDED",
+            "decision": "B — eigenaar keurt de Kramsvogel-staarttekst goed (uitgevoerd in R12b, 1.27.79), registreert de overige R12-punten voor latere controle en geeft akkoord om R13 (Koperwiek, Grote Lijster, Roodborst) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/419",
+            "remainingOpen": [
+              "Juveniel-verificatie: soort en leeftijd steunen mede op bronlabel; grijze stuit niet zichtbaar.",
+              "Geen gidsopname; kandidaten zoeken en menselijke luistercontrole.",
+              "ANWB, Vogelbescherming-soortpagina, Sovon en onafhankelijke soortreview open."
+            ]
+          },
+          "fullPass": false,
+          "closed": false,
+          "corrections": [
+            {
+              "date": "2026-11-30",
+              "round": "F3-REV2-R12b",
+              "note": "Staarttekst gecorrigeerd in guideComparisons.js (vluchtpaneel) en tools/kennisbaseline/knowledge.json → src/data/speciesKnowledge.js (gegenereerd); bron DKH_KRAM_1978 toegevoegd; APP_VERSION 1.27.79."
+            }
+          ]
+        }
       }
     },
     {
@@ -21433,13 +21876,39 @@
             "Onafhankelijke soortreview voor alle drie."
           ]
         }
+      },
+      {
+        "round": "F3-REV2-R12",
+        "species": [
+          "sp045",
+          "sp046",
+          "sp047"
+        ],
+        "status": "PARTIALLY TESTED / OPEN CHECKS REGISTERED BY OWNER / R13 AUTHORISED",
+        "date": "2026-11-30",
+        "baseSHA": "f2cee91b38a46319ee775ec2afc616ae103abd45",
+        "ownerStart": "30-11-2026 11:03: eigenaar koos B voor R11 en gaf akkoord om R12 te starten",
+        "dossier": "docs/fotokwaliteit/F3_REV2_R12_MEREL_ZANGLIJSTER_KRAMSVOGEL_2026-11-30_DRAFT.md",
+        "pr": 419,
+        "ownerDecision": {
+          "status": "DECIDED",
+          "date": "2026-11-30",
+          "decision": "B — eigenaar keurt de Kramsvogel-staarttekst goed (uitgevoerd in R12b, 1.27.79), registreert de overige R12-punten voor latere controle en geeft akkoord om R13 (Koperwiek, Grote Lijster, Roodborst) te starten.",
+          "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/419",
+          "remainingOpen": [
+            "Luistercontroles: Merel (zang, alarmroep); Zanglijster en Kramsvogel hebben nog geen gidsopname.",
+            "Zanglijster-statuslabel herzien binnen de datasetbrede statuscontrole.",
+            "Kramsvogel-juvenielverificatie.",
+            "ANWB, Vogelbescherming-soortpagina, Sovon en onafhankelijke soortreview voor alle drie."
+          ]
+        }
       }
     ],
     "counts": {
       "total": 140,
-      "reexamined": 33,
+      "reexamined": 36,
       "ownerGateOpen": 0,
-      "ownerDecisions": 33,
+      "ownerDecisions": 36,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
     },
@@ -21540,6 +22009,12 @@
         "batch": "F3-REV2-R11",
         "decision": "B — eigenaar parkeert de resterende R11-punten voor latere eigen controle, neemt de ChatGPT-QA-bevindingen over (Roodmus-origineel, THUMB-HERO) en geeft akkoord om R12 (Merel, Zanglijster, Kramsvogel) te starten.",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/418"
+      },
+      {
+        "date": "2026-11-30",
+        "batch": "F3-REV2-R12",
+        "decision": "B — eigenaar keurt de Kramsvogel-staarttekst goed (uitgevoerd in R12b, 1.27.79), registreert de overige R12-punten voor latere controle en geeft akkoord om R13 (Koperwiek, Grote Lijster, Roodborst) te starten.",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/419"
       }
     ]
   }

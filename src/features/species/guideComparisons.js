@@ -1934,7 +1934,7 @@ export const GUIDE_COMPARISONS = [
     flight: true,
     birds: [
       {id: 'sp046', source: 'zanglijster', marks: 'Warm geelbruine ondervleugeldekveren en donkere vlekken op borst en flanken.'},
-      {id: 'sp047', source: 'kramsvogel', marks: 'Lichte ondervleugeldekveren, gevlekte borst en een lange staart met een donker uiteinde.'},
+      {id: 'sp047', source: 'kramsvogel', marks: 'Lichte ondervleugeldekveren, gevlekte borst en een lange, zwartachtige staart.'},
     ],
     tip: 'Vergelijk de kleur van de ondervleugels en kijk ook naar de staart. Tegenlicht kan lichte veren donkerder laten lijken.',
   },
