@@ -27,9 +27,9 @@ Alle getoonde lokale beelden zijn op volle resolutie visueel bekeken.
 |---|---|---|
 | `showcase/sp042.webp` · Поляков Александр · CC BY 4.0 | Hoofdfoto mannetje | Scherp volwassen mannetje. **Bronorigineel nooit vergeleken: BLOCKED.** |
 | `sp042-flight.webp` | archief | Bewogen opvliegmoment; blijft terecht gearchiveerd en onzichtbaar. |
-| `sp043.webp` · Ermell · CC BY-SA 4.0 | **Hoofdfoto = vrouwtje** | Frontaal, sterke geelgroene kleurzweem; rugstreping en wenkbrauwstreep nauwelijks zichtbaar. Ook gebruikt in vrouwtjesvergelijkingen. |
+| `sp043.webp` · Ermell · CC BY-SA 4.0 | Vrouwtje en lijstminiatuur | Frontaal, sterke geelgroene kleurzweem; rugstreping en wenkbrauwstreep nauwelijks zichtbaar. Ook gebruikt in vrouwtjesvergelijkingen. |
 | `sp043-adult_m.webp` · Alexis Lours · CC BY 4.0 | Mannetje | Goed. |
-| `sp043-hero-male.webp` · Charles J. Sharp · CC BY-SA 4.0 | Overige, mannetje | Scherp broedmannetje met natuurlijke kleuren; geschikte hoofdfoto. |
+| `sp043-hero-male.webp` · Charles J. Sharp · CC BY-SA 4.0 | Hoofdfoto detailscherm, mannetje | Scherp broedmannetje met natuurlijke kleuren. |
 | `sp043-juv-review.webp` · Charles J. Sharp | Juveniel | Lichte wenkbrauw en gele snavelbasis; bron noemt juveniel. |
 | `sp043-flight.webp` · Mildeep | In vlucht | Mannetje in vrije vlucht. |
 | `sp044.webp` · Jakub Hałun · CC BY 4.0 | Hoofdfoto volwassen | Uitstekend. |
@@ -52,14 +52,18 @@ Herkomst en licenties van Huismus en Ringmus zijn VERIFIED in de origcheck F3-R1
 - **Structuur:** `tests/test_f3_rev2_r11.mjs`.
 - **Samsung:** NOT TESTED.
 
-## 4 · Eigenaarbesluit
+## 4 · Correctie en datasetbrede controle
 
-1. **Huismus-hoofdfoto.** Zet het bestaande broedmannetje van Charles J. Sharp als hoofdfoto. De vrouwtjesfoto blijft onder Vrouwtje. Dit is een wissel binnen de bestaande gids, zonder nieuwe media.
-2. **Vervolg R11.**
-   - **A:** eerst verdiepen. Zoek een gelicenseerde vrouwtjes- of juvenielfoto voor de Roodmus, vergelijk het hoofdfoto-origineel, lees Vogelbescherming en Sovon. Dit vraagt hostgoedkeuring voor die sites.
-   - **B:** registreer de open punten en ga door naar R12: Merel, Zanglijster en Kramsvogel, volgens de registervolgorde.
+- **Correctie.** Een eerdere versie van dit dossier stelde dat de Huismus-hoofdfoto een vrouwtje is. Dat klopt niet. Het detailscherm toont al het broedmannetje van Charles J. Sharp (`GUIDE_HEROES.sp043`). De vrouwtjesfoto van Ermell verschijnt alleen onder Vrouwtje en als miniatuur in de soortenlijst en Recent bekeken.
+- **THUMB-HERO-39 (geregistreerd, OPEN).** `loadSpeciesThumb` gebruikt `GUIDE_PHOTOS`, het detailscherm `GUIDE_HEROES`. Bij 39 van de 41 soorten met een gekozen hoofdfoto toont de lijst daardoor een andere foto dan het detailscherm. Code VERIFIED, browser NOT TESTED. Dit is een productkeuze voor later, geen R11-blokkade.
 
-**Advies.** Ja op punt 1 en B op punt 2. De Roodmus-gaten vragen netwerktoegang die nu ontbreekt, en een tekstwaarschuwing staat al op de kaart.
+## 5 · Eigenaarbesluit
+
+Vervolg R11:
+- **A:** eerst verdiepen. Zoek een gelicenseerde vrouwtjes- of juvenielfoto voor de Roodmus, vergelijk het hoofdfoto-origineel, lees Vogelbescherming en Sovon. Dit vraagt hostgoedkeuring voor die sites.
+- **B:** registreer de open punten en ga door naar R12: Merel, Zanglijster en Kramsvogel, volgens de registervolgorde.
+
+**Advies: B.** De Roodmus-gaten vragen netwerktoegang die nu ontbreekt, en een tekstwaarschuwing staat al op de kaart.
 
 Stand na deze herbeoordeling: **33/140** in de tweede ronde, **30** vastgelegde besluiten, **3** open, **0** volledige F3-aftekeningen.
 

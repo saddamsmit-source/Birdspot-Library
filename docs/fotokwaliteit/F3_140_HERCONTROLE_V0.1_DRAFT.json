@@ -9963,7 +9963,9 @@
             },
             "sovon": {
               "status": "NOT TESTED deze sessie (niet bereikbaar zonder hostgoedkeuring)"
-            }
+            },
+            "other": [],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
           },
           "text": {
             "recognition": "PARTIALLY TESTED (app-tekst getoetst aan gelezen fragmenten en geregistreerde bronnen; geen tegenstrijdigheid gevonden)",
@@ -9973,12 +9975,14 @@
             {
               "pair": "Roodmus ↔ Kneu (LK-012)",
               "bothDirections": "VERIFIED (mannetjespaar in beide richtingen op 320/360/390 px en offline 390 px)",
-              "photoEquivalence": "PARTIALLY TESTED (mannetje naast mannetje; Roodmus-origineel niet vergeleken)"
+              "photoEquivalence": "PARTIALLY TESTED (mannetje naast mannetje; Roodmus-origineel niet vergeleken)",
+              "diagnosticText": "PARTIALLY TESTED (rode kop/borst zonder rode voorhoofdsvlek en dikke snavel gecontroleerd tegen gelezen bronfragmenten; ANWB en onafhankelijke soortreview open)"
             },
             {
               "pair": "Roodmus ↔ Grauwe Gors (LK-015)",
-              "bothDirections": "NOT APPLICABLE (geen fotopaar; paneel verborgen, tekst in Let op aanwezig)",
-              "photoEquivalence": "OPEN (geen Roodmus-vrouwtje/juveniel en geen Grauwe Gors-gidsfoto)"
+              "bothDirections": "N/A (geen fotopaar; paneel verborgen, tekst in Let op aanwezig)",
+              "photoEquivalence": "OPEN (geen Roodmus-vrouwtje/juveniel en geen Grauwe Gors-gidsfoto)",
+              "diagnosticText": "PARTIALLY TESTED (waarschuwingstekst in Let op aanwezig en inhoudelijk passend; foto-onderbouwing ontbreekt)"
             }
           ],
           "audio": {
@@ -10117,18 +10121,18 @@
           "dossier": "docs/fotokwaliteit/F3_REV2_R11_ROODMUS_HUISMUS_RINGMUS_2026-11-30_DRAFT.md",
           "photos": [
             {
-              "role": "Hoofdfoto (Vrouwtje)",
-              "path": "/assets/species/sp043.webp",
-              "blobSha": "350453154667ab20988c26f7f491042f0e6bed99",
-              "source": "https://commons.wikimedia.org/wiki/File:Sperling_Weibchen-20201025-RM-163340.jpg",
-              "author": "Ermell",
+              "role": "Hoofdfoto (Mannetje)",
+              "path": "/assets/species/plumage/sp043-hero-male.webp",
+              "blobSha": "06dfdc64ee2787bce80c9e4dea251c00310e9d0b",
+              "source": "https://commons.wikimedia.org/wiki/File%3AHouse_sparrow_%28Passer_domesticus%29_breeding_male_Heligan.jpg",
+              "author": "Charles J. Sharp",
               "license": "CC BY-SA 4.0",
-              "identity": "VERIFIED (visueel passend bij vrouwtje Huismus: effen grijsbruine kop, kegelsnavel, bruine vleugel met lichte vleugelstreep)",
-              "quality": "PARTIALLY TESTED (frontaal; sterke geelgroene kleurzweem; rugstreping en lichte wenkbrauwstreep nauwelijks zichtbaar)",
-              "roleCheck": "PARTIALLY TESTED (vrouwtje als hoofdfoto; afspraak: bij voorkeur bevestigd mannetje)",
+              "identity": "VERIFIED (visueel: broedmannetje, grijze kruin, kastanjebruine kopzijde, grote zwarte bef)",
+              "quality": "VERIFIED (scherp, natuurlijke kleuren)",
+              "roleCheck": "VERIFIED (Mannetje; hoofdfoto detailscherm via GUIDE_HEROES)",
               "rightsREV2": "PARTIALLY TESTED (F3-R12 origcheck 16-11-2026 VERIFIED; deze sessie geen hercontrole van het bronorigineel: WebFetch zonder hostgoedkeuring en geen shell-netwerk naar Commons/iNaturalist)",
               "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R11_ROODMUS_HUISMUS_RINGMUS_2026-11-30_DRAFT.md",
-              "findings": "Frontaal vrouwtje met kleurzweem; ook gebruikt in vrouwtjesvergelijkingen met Ringmus, Vink en Heggenmus."
+              "findings": "Scherp broedmannetje met natuurlijke kleuren; dit is de hoofdfoto in het detailscherm."
             },
             {
               "role": "Verenkleed (Mannetje)",
@@ -10145,18 +10149,18 @@
               "findings": "Mannetje in zijaanzicht tegen blauwe lucht."
             },
             {
-              "role": "Overige herkenningsfoto (Mannetje)",
-              "path": "/assets/species/plumage/sp043-hero-male.webp",
-              "blobSha": "06dfdc64ee2787bce80c9e4dea251c00310e9d0b",
-              "source": "https://commons.wikimedia.org/wiki/File%3AHouse_sparrow_%28Passer_domesticus%29_breeding_male_Heligan.jpg",
-              "author": "Charles J. Sharp",
+              "role": "Verenkleed (Vrouwtje) en lijstminiatuur",
+              "path": "/assets/species/sp043.webp",
+              "blobSha": "350453154667ab20988c26f7f491042f0e6bed99",
+              "source": "https://commons.wikimedia.org/wiki/File:Sperling_Weibchen-20201025-RM-163340.jpg",
+              "author": "Ermell",
               "license": "CC BY-SA 4.0",
-              "identity": "VERIFIED (visueel: broedmannetje, grijze kruin, kastanjebruine kopzijde, grote zwarte bef)",
-              "quality": "VERIFIED (scherp, natuurlijke kleuren)",
-              "roleCheck": "VERIFIED (Mannetje)",
+              "identity": "VERIFIED (visueel passend bij vrouwtje Huismus: effen grijsbruine kop, kegelsnavel, bruine vleugel met lichte vleugelstreep)",
+              "quality": "PARTIALLY TESTED (frontaal; sterke geelgroene kleurzweem; rugstreping en lichte wenkbrauwstreep nauwelijks zichtbaar)",
+              "roleCheck": "VERIFIED (Vrouwtje)",
               "rightsREV2": "PARTIALLY TESTED (F3-R12 origcheck 16-11-2026 VERIFIED; deze sessie geen hercontrole van het bronorigineel: WebFetch zonder hostgoedkeuring en geen shell-netwerk naar Commons/iNaturalist)",
               "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R11_ROODMUS_HUISMUS_RINGMUS_2026-11-30_DRAFT.md",
-              "findings": "Sterke kandidaat-hoofdfoto (bevestigd mannetje)."
+              "findings": "Frontaal vrouwtje met kleurzweem; gebruikt onder Vrouwtje, in vrouwtjesvergelijkingen en als miniatuur in soortenlijst en Recent bekeken (loadSpeciesThumb gebruikt GUIDE_PHOTOS)."
             },
             {
               "role": "Juveniel",
@@ -10199,7 +10203,9 @@
             },
             "sovon": {
               "status": "NOT TESTED deze sessie (niet bereikbaar zonder hostgoedkeuring)"
-            }
+            },
+            "other": [],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
           },
           "text": {
             "recognition": "PARTIALLY TESTED (app-tekst getoetst aan gelezen fragmenten en geregistreerde bronnen; geen tegenstrijdigheid gevonden)",
@@ -10209,17 +10215,20 @@
             {
               "pair": "Huismus ↔ Ringmus (LK-016)",
               "bothDirections": "VERIFIED (4 panelen: mannetje/kruin, vrouwtje/rust, juveniel/juveniel, vlucht/vlucht; beide richtingen 320/360/390 px en offline 390 px)",
-              "photoEquivalence": "PARTIALLY TESTED (vrouwtjespaneel gebruikt de frontale vrouwtjesfoto met kleurzweem)"
+              "photoEquivalence": "PARTIALLY TESTED (vrouwtjespaneel gebruikt de frontale vrouwtjesfoto met kleurzweem)",
+              "diagnosticText": "PARTIALLY TESTED (grijze vs. bruine kruin, bef, wangvlek en nekring gecontroleerd tegen gelezen bronfragmenten; ANWB en onafhankelijke soortreview open)"
             },
             {
               "pair": "Huismus ↔ Vink (LK-002)",
               "bothDirections": "PARTIALLY TESTED (vanuit Huismus geopend en gedecodeerd)",
-              "photoEquivalence": "PARTIALLY TESTED (vrouwtje naast vrouwtje)"
+              "photoEquivalence": "PARTIALLY TESTED (vrouwtje naast vrouwtje)",
+              "diagnosticText": "PARTIALLY TESTED (vleugelstrepen en snavelvorm gecontroleerd tegen appbronnen; onafhankelijke soortreview open)"
             },
             {
               "pair": "Huismus ↔ Heggenmus (LK-026)",
               "bothDirections": "PARTIALLY TESTED (vanuit Huismus geopend en gedecodeerd)",
-              "photoEquivalence": "PARTIALLY TESTED"
+              "photoEquivalence": "PARTIALLY TESTED",
+              "diagnosticText": "PARTIALLY TESTED (dunne snavel en grijze kop Heggenmus gecontroleerd tegen appbronnen; onafhankelijke soortreview open)"
             }
           ],
           "audio": {
@@ -10230,14 +10239,16 @@
                 "blobSha": "e4bb913684cf276278b614cba02e89f30a2cc85f",
                 "source": "https://commons.wikimedia.org/wiki/File:Joseph_Sardin_-_Passer_domesticus_tschilp_call.oga",
                 "license": "CC0",
-                "state": "NOT TESTED (kandidaat; bronlabel tschilp call; niet beluisterd)"
+                "author": "Joseph Sardin",
+                "sourceSha1": "46ee39de7b769fb79f6b09532dfba088e6a299eb",
+                "status": "NOT TESTED (kandidaat; bronlabel tschilp call; niet beluisterd)"
               }
             ],
             "candidates": []
           },
           "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r11_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
           "materialGaps": [
-            "Hoofdfoto is een frontaal vrouwtje met kleurzweem; een bevestigd mannetje (Charles J. Sharp) staat al in de gids. Wissel is een eigenaarbesluit.",
+            "Vrouwtjesfoto heeft kleurzweem en is ook de lijstminiatuur; lijstminiatuur wijkt af van de detailhoofdfoto. Dat geldt voor 39 soorten met GUIDE_HEROES en is als datasetbrede controle geregistreerd, geen Huismus-besluit.",
             "Gidsopname niet beluisterd (status zichtbaar in app).",
             "Bronsleutels VB_HMUS en VB_HUISMUS (en VB_RINGM/VB_RINGMUS) verwijzen naar dezelfde pagina: onderhoudspunt, niet als twee uitgevers tellen.",
             "ANWB NOT TESTED; Sovon niet gelezen; onafhankelijke review open."
@@ -10250,7 +10261,13 @@
             "remainingOpen": []
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "corrections": [
+            {
+              "date": "2026-11-30",
+              "note": "Eerdere bevinding \"hoofdfoto = vrouwtje\" was onjuist: detailhoofdfoto is al het Sharp-mannetje (GUIDE_HEROES.sp043). Rollen gelijkgezet met currentAssets.imageSlots."
+            }
+          ]
         }
       }
     },
@@ -10385,20 +10402,6 @@
               "findings": "Op hekwerk tussen bladeren."
             },
             {
-              "role": "In vlucht",
-              "path": "/assets/species/plumage/sp044-flight-free.webp",
-              "blobSha": "261d433c4d448ca7d36cd5f08469036f27fce1fc",
-              "source": "https://commons.wikimedia.org/wiki/File:Eurasian-Tree-Sparrow.jpg",
-              "author": "Mildeep",
-              "license": "CC BY-SA 4.0",
-              "identity": "VERIFIED (visueel: bruine kruin en vleugeltekening; achteraanzicht)",
-              "quality": "VERIFIED",
-              "roleCheck": "VERIFIED (vrije vlucht, F3-R12)",
-              "rightsREV2": "PARTIALLY TESTED (F3-R12 origcheck 16-11-2026 VERIFIED; deze sessie geen hercontrole van het bronorigineel: WebFetch zonder hostgoedkeuring en geen shell-netwerk naar Commons/iNaturalist)",
-              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R11_ROODMUS_HUISMUS_RINGMUS_2026-11-30_DRAFT.md",
-              "findings": "Achteraanzicht in vrije vlucht; wangvlek minder zichtbaar."
-            },
-            {
               "role": "Overige (luchtgevecht, flight: false)",
               "path": "/assets/species/plumage/sp044-flight.webp",
               "blobSha": "f4e42c922416c9f4120ee15143b5a6a92a746dc9",
@@ -10411,6 +10414,20 @@
               "rightsREV2": "PARTIALLY TESTED (F3-R12 origcheck 16-11-2026 VERIFIED; deze sessie geen hercontrole van het bronorigineel: WebFetch zonder hostgoedkeuring en geen shell-netwerk naar Commons/iNaturalist)",
               "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R11_ROODMUS_HUISMUS_RINGMUS_2026-11-30_DRAFT.md",
               "findings": "Blijft buiten vluchtvergelijkingen."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp044-flight-free.webp",
+              "blobSha": "261d433c4d448ca7d36cd5f08469036f27fce1fc",
+              "source": "https://commons.wikimedia.org/wiki/File:Eurasian-Tree-Sparrow.jpg",
+              "author": "Mildeep",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: bruine kruin en vleugeltekening; achteraanzicht)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (vrije vlucht, F3-R12)",
+              "rightsREV2": "PARTIALLY TESTED (F3-R12 origcheck 16-11-2026 VERIFIED; deze sessie geen hercontrole van het bronorigineel: WebFetch zonder hostgoedkeuring en geen shell-netwerk naar Commons/iNaturalist)",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R11_ROODMUS_HUISMUS_RINGMUS_2026-11-30_DRAFT.md",
+              "findings": "Achteraanzicht in vrije vlucht; wangvlek minder zichtbaar."
             }
           ],
           "sources": {
@@ -10425,7 +10442,9 @@
             },
             "sovon": {
               "status": "NOT TESTED deze sessie (niet bereikbaar zonder hostgoedkeuring)"
-            }
+            },
+            "other": [],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
           },
           "text": {
             "recognition": "PARTIALLY TESTED (app-tekst getoetst aan gelezen fragmenten en geregistreerde bronnen; geen tegenstrijdigheid gevonden)",
@@ -10435,12 +10454,14 @@
             {
               "pair": "Ringmus ↔ Huismus (LK-016)",
               "bothDirections": "VERIFIED (zie Huismus)",
-              "photoEquivalence": "PARTIALLY TESTED"
+              "photoEquivalence": "PARTIALLY TESTED",
+              "diagnosticText": "PARTIALLY TESTED (zie Huismus ↔ Ringmus)"
             },
             {
               "pair": "Ringmus ↔ Heggenmus (LK-027)",
               "bothDirections": "PARTIALLY TESTED (vanuit Ringmus geopend en gedecodeerd)",
-              "photoEquivalence": "PARTIALLY TESTED"
+              "photoEquivalence": "PARTIALLY TESTED",
+              "diagnosticText": "PARTIALLY TESTED (wangvlek en nekring vs. grijze kop Heggenmus gecontroleerd tegen appbronnen; onafhankelijke soortreview open)"
             }
           ],
           "audio": {
@@ -21327,7 +21348,55 @@
         "baseSHA": "21efb370471f6a00e911ed4b5c3e3ec0820c596e",
         "ownerStart": "30-11-2026 09:42: eigenaar koos B voor R10 en gaf akkoord om R11 te starten",
         "dossier": "docs/fotokwaliteit/F3_REV2_R11_ROODMUS_HUISMUS_RINGMUS_2026-11-30_DRAFT.md",
-        "pr": 418
+        "pr": 418,
+        "datasetWideChecks": [
+          {
+            "id": "THUMB-HERO-39",
+            "status": "OPEN (code VERIFIED; browser NOT TESTED)",
+            "finding": "Soortenlijst en Recent bekeken tonen GUIDE_PHOTOS.image; detailscherm toont GUIDE_HEROES. Bij 39 van 41 hero-overrides verschilt de miniatuur van de hoofdfoto.",
+            "species": [
+              "sp009",
+              "sp016",
+              "sp043",
+              "sp091",
+              "sp116",
+              "sp141",
+              "sp164",
+              "sp165",
+              "sp166",
+              "sp167",
+              "sp253",
+              "sp288",
+              "sp075",
+              "sp006",
+              "sp007",
+              "sp008",
+              "sp019",
+              "sp035",
+              "sp045",
+              "sp053",
+              "sp092",
+              "sp129",
+              "sp173",
+              "sp188",
+              "sp249",
+              "sp250",
+              "sp251",
+              "sp029",
+              "sp099",
+              "sp101",
+              "sp112",
+              "sp061",
+              "sp064",
+              "sp106",
+              "sp114",
+              "sp115",
+              "sp126",
+              "sp051",
+              "sp082"
+            ]
+          }
+        ]
       }
     ],
     "counts": {
