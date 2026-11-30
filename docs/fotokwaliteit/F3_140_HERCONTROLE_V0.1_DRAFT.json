@@ -11316,7 +11316,126 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (all shown photos checked against source images; no audio; no FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R13 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R13 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R13",
+          "date": "2026-11-30",
+          "base": "4fa261727cc59f0d77657e5cfceb31b50ade3d4e",
+          "pr": 420,
+          "reviewer": "Claude (Opus 5.5, Claude Code cloud) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R13_KOPERWIEK_GROTELIJSTER_ROODBORST_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp048.webp",
+              "blobSha": "9f8d18c8ac89f17d0a8588c64c8fec237754d89f",
+              "source": "https://commons.wikimedia.org/wiki/File:Redwing_Turdus_iliacus.jpg",
+              "author": "Andreas Trepte",
+              "license": "CC BY-SA 2.5",
+              "identity": "VERIFIED (visueel: roomwitte wenkbrauwstreep, lichte mondstreep, donkere borststreping, roestrode flank)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslachten gelijk)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r13 16-11-2026: zelfde opname r=0.999, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "89f88a79f566437dbf7df4ab3aaa5334f873d489",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r13/origcheck.json",
+              "findings": "Uitstekende hoofdfoto."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp048-juv.webp",
+              "blobSha": "76ad0e05c400f6ee7b02bbc79c55d34535be6c08",
+              "source": "https://www.inaturalist.org/photos/703836505",
+              "author": "Pyry Liedes",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: lichte wenkbrauwstreep, sterk gevlekte borst, lichte punten aan dekveren)",
+              "quality": "VERIFIED (scherp)",
+              "roleCheck": "VERIFIED (Juveniel; iNaturalist-annotatie Juvenile)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r13 16-11-2026: zelfde opname r=1.0, iNaturalist-bron, geen Commons-SHA-1; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r13/origcheck.json",
+              "findings": "Juveniel in gras."
+            },
+            {
+              "role": "Overige herkenningsfoto's (Opvliegend tussen planten)",
+              "path": "/assets/species/plumage/sp048-flight.webp",
+              "blobSha": "14fe5bb2d61c744d26c044ffbe5c4e3763cffada",
+              "source": "https://commons.wikimedia.org/wiki/File:Redwing_in_flight.jpg",
+              "author": "Lucas Golden",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: wenkbrauwstreep en roestrode flank zichtbaar)",
+              "quality": "PARTIALLY TESTED (vleugels onscherp; diepe uitsnede)",
+              "roleCheck": "VERIFIED (Overige: opvliegend tussen planten, terecht niet als vrije vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r13 16-11-2026: zelfde opname r=0.716, Commons-SHA-1 vastgelegd, diepe uitsnede: zij-aan-zij visueel dezelfde opname (Claude, 30-11-2026); deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "ee8654a36d16815c4abe28f3d7f84a29b6a6cd4f",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r13/origcheck.json",
+              "findings": "Opvliegend; automatische vergelijking r=0,72 door uitsnede, bewijsbeeld sp048-flight_vs_source.jpg toont zichtbaar dezelfde opname."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "PARTIALLY TESTED (Vogelbescherming-uitspraken via zoekfragmenten: broedt in Scandinavische naaldbossen, trekt vanaf september door, miljoenen doortrekkers, klein deel overwintert; soortpagina zelf niet geopend)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/koperwiek",
+              "readDate": "2026-11-30",
+              "findings": "Wintergast en doortrekker september-mei; geen Nederlandse broedvogel (dataset noemt één zingend territorium 2023 zonder nestbewijs) - komt overeen met app."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (stats.sovon.nl soortpagina alleen als zoekfragment; vogellijst-opmerking verwijst naar Sovon-melding 2023)",
+              "url": "https://stats.sovon.nl/stats/soort/12010"
+            },
+            "redList": {
+              "status": "VERIFIED (niet op de Rode Lijst broedvogels; app toont geen Rode Lijst-status)",
+              "url": "https://zoek.officielebekendmakingen.nl/stcrt-2017-68427.pdf",
+              "readDate": "2026-11-30"
+            },
+            "other": [],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (wenkbrauw- en mondstreep, borststreping en roestrode flanken/ondervleugel getoetst aan fragmenten; geen tegenstrijdigheid)",
+            "statusAndHabitat": "PARTIALLY TESTED (Wintergast, ook doortrekker september-mei en geen broedvogel passen bij fragmenten en vogellijst-opmerking)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Koperwiek ↔ Kramsvogel (LK-021)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px en offline 390 px)",
+              "photoEquivalence": "VERIFIED (volwassen naast volwassen)",
+              "diagnosticText": "PARTIALLY TESTED (wenkbrauwstreep en roestrode flanken vs. grijze kop en stuit; Kramsvogel-staarttekst in R12b gecorrigeerd)"
+            },
+            {
+              "pair": "Koperwiek ↔ Zanglijster (LK-020)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px)",
+              "photoEquivalence": "VERIFIED (volwassen naast volwassen)",
+              "diagnosticText": "PARTIALLY TESTED (wenkbrauwstreep en flanken getoetst aan VroegeVogels-fragment)"
+            }
+          ],
+          "audio": {
+            "status": "OPEN (geen lokale gidsopname; kandidatenzoektocht BLOCKED zonder netwerk naar Commons/xeno-canto)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r13_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
+          "materialGaps": [
+            "Geen vrije-vluchtfoto (opvliegfoto staat terecht onder Overige); eerdere Commons-zoektocht 16-11 leverde geen kandidaat.",
+            "Geen gidsopname; kandidaten zoeken en menselijke luistercontrole open.",
+            "ANWB NOT TESTED; VB-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open."
+          ],
+          "ownerDecision": {
+            "status": "DECIDED",
+            "decision": "B — eigenaar registreert de resterende R13-punten voor latere controle, neemt het bronbewijs voor de Grote Lijster over (staartpunten, lengte) en geeft akkoord om R14 (Zwarte Roodstaart, Roodborsttapuit, Heggenmus) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/420",
+            "remainingOpen": [
+              "Geen vrije-vluchtfoto.",
+              "Geen gidsopname; kandidaten en menselijke luistercontrole.",
+              "ANWB, Vogelbescherming-soortpagina, Sovon en onafhankelijke soortreview open."
+            ]
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -11401,7 +11520,129 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (all shown photos checked against source images; no flight photo; no audio; no FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R14 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R14 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R13",
+          "date": "2026-11-30",
+          "base": "4fa261727cc59f0d77657e5cfceb31b50ade3d4e",
+          "pr": 420,
+          "reviewer": "Claude (Opus 5.5, Claude Code cloud) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R13_KOPERWIEK_GROTELIJSTER_ROODBORST_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto (Volwassen)",
+              "path": "/assets/species/sp049.webp",
+              "blobSha": "34bb0a34308f8356bd71632f013d1b6095354afe",
+              "source": "https://commons.wikimedia.org/wiki/File:Turdus_viscivorus_-England-8.jpg",
+              "author": "jo-h from UK",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (visueel: grote bleke lijster, ronde donkere vlekken, grijsbruine bovendelen)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslachten gelijk)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r14 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "905e06563dc9f0877c66dd2b01e53ea4b645e0c3",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r14/origcheck.json",
+              "findings": "Goede hoofdfoto tussen lijsterbes."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp049-juv.webp",
+              "blobSha": "b2124e3f05025f471f9d6862c2b4facaa3a548da",
+              "source": "https://commons.wikimedia.org/wiki/File:Fledgling_mistle_thrush.jpg",
+              "author": "Jim Champion from Southampton, UK",
+              "license": "CC BY-SA 2.0",
+              "identity": "VERIFIED (visueel: uitgevlogen jong met lichte vlekken op rug en lichte lengtestreepjes op dekveren)",
+              "quality": "VERIFIED (scherp)",
+              "roleCheck": "VERIFIED (Juveniel)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r14 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd, auteursnotatie daarna gelijkgetrokken met Commons; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "ecc1a05e4051724720de5c6a86a25588b79cf27b",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r14/origcheck.json",
+              "findings": "Uitgevlogen jong in gras."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 30-11-2026 via WebFetch: lengte 27-28 cm, vrij lange staart met witte hoekjes, lichte ondervleugels, rondere vlekken dan Zanglijster, \"gedeeltelijk standvogel, maar trekt ook\"; spanwijdte en gewicht niet vermeld)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/grote-lijster",
+              "readDate": "2026-11-30",
+              "findings": "Kenmerken en lengte komen overeen met app; status is genuanceerder dan \"Standvogel · jaarrond\"."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (stats.sovon.nl zoekfragment: ontbreekt alleen in open boomloze gebieden in West- en Noord-Nederland, dichtst op hogere zandgronden)",
+              "url": "https://stats.sovon.nl/stats/soort/12020"
+            },
+            "redList": {
+              "status": "VERIFIED (Grote Lijster onder \"Kwetsbaar\" in de bijlage)",
+              "url": "https://zoek.officielebekendmakingen.nl/stcrt-2017-68427.pdf",
+              "readDate": "2026-11-30"
+            },
+            "other": [
+              "https://natuurtijdschriften.nl/pub/1017899/DUDI2016015004031.pdf",
+              "https://natuurtijdschriften.nl/pub/1010976/KOR2020001010001.pdf"
+            ],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)",
+            "naturalis": {
+              "status": "VERIFIED (soortpagina gelezen 30-11-2026: witte punten aan de buitenste staartveren, witte ondervleugeldekveren, lengte 27 cm; spanwijdte en gewicht niet vermeld)",
+              "url": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130876",
+              "readDate": "2026-11-30",
+              "qaSource": "eigenaar 30-11-2026 12:12 (bevestigd bronbewijs), door Claude nagelezen"
+            },
+            "blascoZumetaHeinze": {
+              "status": "VERIFIED (PDF gelezen 30-11-2026: lengte 26-27 cm; bruine staart met lichtere buitenste veren; spanwijdte en gewicht niet vermeld)",
+              "url": "https://www.blascozumeta.com/specie_files/12020_Turdus_viscivorus_E.pdf",
+              "readDate": "2026-11-30"
+            }
+          },
+          "text": {
+            "recognition": "VERIFIED voor ronde vlekken, lichte/witte ondervleugel en staart: \"witte hoekjes\" (species.js, Vogelbescherming) en \"lichte buitenste staartveren\" (soortkaart; Naturalis: witte punten aan de buitenste staartveren, Blasco-Zumeta & Heinze: lichtere buitenste veren) worden door de bronnen gedragen",
+            "statusAndHabitat": "PARTIALLY TESTED (Rode Lijst \"Kwetsbaar\" VERIFIED in Staatscourant 2017 nr. 68427; Vogelbescherming noemt de soort gedeeltelijk standvogel die ook trekt, app \"Standvogel · jaarrond\" is een vereenvoudiging)",
+            "biometrics": {
+              "length": "VERIFIED (ca. 27-28 cm volgt uit Vogelbescherming 27-28 cm en Blasco-Zumeta & Heinze 26-27 cm; afgeronde gemiddelde grenzen 26,5→27 en 27,5→28; staat al zo in knowledge.json met beide bronnen)",
+              "wingspan": "OPEN (42-48 cm in species.js; niet in een gelezen bron)",
+              "weight": "OPEN (100-150 g in species.js; niet in een gelezen bron)"
+            }
+          },
+          "lookalikes": [
+            {
+              "pair": "Grote Lijster ↔ Zanglijster (LK-019)",
+              "bothDirections": "VERIFIED (2 panelen, juveniel en volwassen, beide richtingen 320/360/390 px en offline 390 px)",
+              "photoEquivalence": "VERIFIED (juveniel naast juveniel, volwassen naast volwassen)",
+              "diagnosticText": "PARTIALLY TESTED (ronde vs. pijlpuntige vlekken, grootte en ondervleugelkleur getoetst aan fragmenten; onafhankelijke review open)"
+            }
+          ],
+          "audio": {
+            "status": "OPEN (geen lokale gidsopname; kandidatenzoektocht BLOCKED zonder netwerk naar Commons/xeno-canto)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r13_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
+          "materialGaps": [
+            "Geen vluchtfoto, terwijl witte ondervleugel en lichte buitenste staartveren juist in vlucht opvallen; eerdere Commons-zoektocht 16-11 leverde geen kandidaat.",
+            "Geen gidsopname; kandidaten zoeken en menselijke luistercontrole open.",
+            "Spanwijdte en gewicht niet in een gelezen bron.",
+            "Statuslabel is een vereenvoudiging volgens Vogelbescherming.",
+            "ANWB NOT TESTED; Sovon alleen via fragment; onafhankelijke review open."
+          ],
+          "ownerDecision": {
+            "status": "DECIDED",
+            "decision": "B — eigenaar registreert de resterende R13-punten voor latere controle, neemt het bronbewijs voor de Grote Lijster over (staartpunten, lengte) en geeft akkoord om R14 (Zwarte Roodstaart, Roodborsttapuit, Heggenmus) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/420",
+            "remainingOpen": [
+              "Geen vluchtfoto.",
+              "Geen gidsopname; kandidaten en menselijke luistercontrole.",
+              "Spanwijdte en gewicht: geen van de drie gelezen bronnen noemt waarden.",
+              "Statuslabel \"Standvogel · jaarrond\" tegenover Vogelbescherming \"gedeeltelijk standvogel, maar trekt ook\": meenemen in de datasetbrede statuscontrole.",
+              "ANWB, Sovon en onafhankelijke soortreview open."
+            ]
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -11493,7 +11734,133 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (all shown photos checked against source images; no flight photo; no audio; no FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R14 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R14 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R13",
+          "date": "2026-11-30",
+          "base": "4fa261727cc59f0d77657e5cfceb31b50ade3d4e",
+          "pr": 420,
+          "reviewer": "Claude (Opus 5.5, Claude Code cloud) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R13_KOPERWIEK_GROTELIJSTER_ROODBORST_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp050.webp",
+              "blobSha": "389132501341e3d22434b5fbc857cda16a1128e6",
+              "source": "https://commons.wikimedia.org/wiki/File:European_robin_Cr%C3%A9teil_2.jpg",
+              "author": "Alexis Lours",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: oranjerood gezicht en borst, bruine rug, lichte buik)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslachten gelijk)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r14 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "42cec571c5e26fb3b6897175f666e2c5af571736",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r14/origcheck.json",
+              "findings": "Uitstekende hoofdfoto."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp050-juv-review.webp",
+              "blobSha": "81dc84a9aad710b1743a91de944c69a8ad20adfd",
+              "source": "https://commons.wikimedia.org/wiki/File:European_Robin_-_Erithacus_rubecula_-_Juvenile.jpg",
+              "author": "Caroline Legg",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (visueel: bruin gespikkeld, geen oranjerode borst)",
+              "quality": "VERIFIED (scherp)",
+              "roleCheck": "VERIFIED (Juveniel)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r14 16-11-2026: zelfde opname r=0.999, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "681e6dddf1c85981c57b445a6846d3e6a7291ea2",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r14/origcheck.json",
+              "findings": "Juveniel in gras."
+            },
+            {
+              "role": "Overige herkenningsfoto",
+              "path": "/assets/species/plumage/sp050-flight.webp",
+              "blobSha": "306c0fee27ec929d143282e72386a1076e880532",
+              "source": "https://commons.wikimedia.org/wiki/File:Robin_in_Flight_(8398860133).jpg",
+              "author": "Joe Dyer from Buckhurst Hill, England",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (visueel: oranje gezicht, gespreide vleugel)",
+              "quality": "PARTIALLY TESTED (van achteren, tussen besneeuwde takken)",
+              "roleCheck": "VERIFIED (Overige: opvliegend, terecht niet als vrije vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r14 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd, auteursnotatie daarna gelijkgetrokken met Commons; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "e5d9383b067a2d5d3df097f8b6d9cbd5f3b73737",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r14/origcheck.json",
+              "findings": "Opvliegend in besneeuwde struik."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "PARTIALLY TESTED (Vogelbescherming-uitspraken via VroegeVogels-fragmenten: jongen geelbruin gevlekt zonder rode borst; deel trekt weg; soortpagina zelf niet geopend)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/roodborst",
+              "readDate": "2026-11-30",
+              "findings": "Juveniel gevlekt zonder oranjerode borst; deel trekt in de winter weg, Scandinavische vogels komen in oktober - komt overeen met app."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (Sovon Nieuws 2-2023 zoekfragment: blijvende Roodborsten aangevuld met trekvogels uit Fenno-Scandinavië en Noordoost-Europa; stats.sovon.nl: staat van instandhouding gunstig)",
+              "url": "https://stats.sovon.nl/stats/soort/10990"
+            },
+            "redList": {
+              "status": "VERIFIED (niet op de Rode Lijst broedvogels; app toont geen Rode Lijst-status)",
+              "url": "https://zoek.officielebekendmakingen.nl/stcrt-2017-68427.pdf",
+              "readDate": "2026-11-30"
+            },
+            "other": [
+              "https://pub.sovon.nl/static/publicaties/Sovon_Nieuws_2-2023_LR5-pages-3.pdf"
+            ],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (oranjerood gezicht en borst, bruine rug, gevlekte juveniel zonder oranje getoetst aan fragmenten; geen tegenstrijdigheid)",
+            "statusAndHabitat": "PARTIALLY TESTED (Standvogel met wintergasten uit Fenno-Scandinavië past bij Sovon-fragment; valt onder de datasetbrede statuscontrole van 48 soorten)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Roodborst ↔ Roodborsttapuit (LK-023)",
+              "bothDirections": "VERIFIED (3 panelen: juveniel, vrouwtje/volwassen, mannetje/volwassen; beide richtingen 320/360/390 px en offline 390 px)",
+              "photoEquivalence": "VERIFIED (rol naast rol)",
+              "diagnosticText": "PARTIALLY TESTED (oranje over gezicht en borst vs. donkere kop en witte halsvlek; onafhankelijke review open)"
+            },
+            {
+              "pair": "Roodborst ↔ Heggenmus (geen LK-ID in het soortverwarringsregister)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px)",
+              "photoEquivalence": "VERIFIED (volwassen naast volwassen)",
+              "diagnosticText": "PARTIALLY TESTED (oranjerood vs. blauwgrijze kop en borst; paar ontbreekt in het soortverwarringsregister)"
+            }
+          ],
+          "audio": {
+            "status": "OPEN (geen lokale gidsopname; kandidatenzoektocht BLOCKED zonder netwerk naar Commons/xeno-canto)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r13_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
+          "materialGaps": [
+            "Geen vrije-vluchtfoto (opvliegfoto staat terecht onder Overige).",
+            "Geen gidsopname voor een zeer algemene zanger; kandidaten zoeken en menselijke luistercontrole open.",
+            "Vergelijking Roodborst ↔ Heggenmus staat in de app maar niet in het soortverwarringsregister.",
+            "Status valt onder de datasetbrede statuscontrole van 48 soorten.",
+            "ANWB NOT TESTED; VB-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open."
+          ],
+          "ownerDecision": {
+            "status": "DECIDED",
+            "decision": "B — eigenaar registreert de resterende R13-punten voor latere controle, neemt het bronbewijs voor de Grote Lijster over (staartpunten, lengte) en geeft akkoord om R14 (Zwarte Roodstaart, Roodborsttapuit, Heggenmus) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/420",
+            "remainingOpen": [
+              "Geen vrije-vluchtfoto.",
+              "Geen gidsopname; kandidaten en menselijke luistercontrole.",
+              "Roodborst ↔ Heggenmus heeft geen LK-ID in het soortverwarringsregister.",
+              "Status in de datasetbrede statuscontrole (48 soorten).",
+              "ANWB, Vogelbescherming-soortpagina, Sovon en onafhankelijke soortreview open."
+            ]
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -21902,13 +22269,40 @@
             "ANWB, Vogelbescherming-soortpagina, Sovon en onafhankelijke soortreview voor alle drie."
           ]
         }
+      },
+      {
+        "round": "F3-REV2-R13",
+        "species": [
+          "sp048",
+          "sp049",
+          "sp050"
+        ],
+        "status": "PARTIALLY TESTED / OPEN CHECKS REGISTERED BY OWNER / R14 AUTHORISED",
+        "date": "2026-11-30",
+        "baseSHA": "4fa261727cc59f0d77657e5cfceb31b50ade3d4e",
+        "ownerStart": "30-11-2026 11:25: eigenaar keurde de Kramsvogel-staarttekst goed, koos B voor R12 en gaf akkoord om R13 te starten",
+        "dossier": "docs/fotokwaliteit/F3_REV2_R13_KOPERWIEK_GROTELIJSTER_ROODBORST_2026-11-30_DRAFT.md",
+        "pr": 420,
+        "ownerDecision": {
+          "status": "DECIDED",
+          "date": "2026-11-30",
+          "decision": "B — eigenaar registreert de resterende R13-punten voor latere controle, neemt het bronbewijs voor de Grote Lijster over (staartpunten, lengte) en geeft akkoord om R14 (Zwarte Roodstaart, Roodborsttapuit, Heggenmus) te starten.",
+          "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/420",
+          "remainingOpen": [
+            "Vluchtfoto's: geen vrije vlucht bij Koperwiek en Roodborst, geen vluchtfoto bij Grote Lijster.",
+            "Gidsopnamen voor alle drie (kandidaten en menselijke luistercontrole).",
+            "Grote Lijster: spanwijdte en gewicht.",
+            "Roodborst ↔ Heggenmus: LK-ID ontbreekt in het soortverwarringsregister.",
+            "ANWB, Vogelbescherming-soortpagina (Koperwiek, Roodborst), Sovon en onafhankelijke soortreview."
+          ]
+        }
       }
     ],
     "counts": {
       "total": 140,
-      "reexamined": 36,
+      "reexamined": 39,
       "ownerGateOpen": 0,
-      "ownerDecisions": 36,
+      "ownerDecisions": 39,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
     },
@@ -22015,6 +22409,12 @@
         "batch": "F3-REV2-R12",
         "decision": "B — eigenaar keurt de Kramsvogel-staarttekst goed (uitgevoerd in R12b, 1.27.79), registreert de overige R12-punten voor latere controle en geeft akkoord om R13 (Koperwiek, Grote Lijster, Roodborst) te starten.",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/419"
+      },
+      {
+        "date": "2026-11-30",
+        "batch": "F3-REV2-R13",
+        "decision": "B — eigenaar registreert de resterende R13-punten voor latere controle, neemt het bronbewijs voor de Grote Lijster over (staartpunten, lengte) en geeft akkoord om R14 (Zwarte Roodstaart, Roodborsttapuit, Heggenmus) te starten.",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/420"
       }
     ]
   }
