@@ -55,4 +55,52 @@ B. Registreer de open punten voor latere beoordeling en start daarna de volgende
 
 Stand na deze herbeoordeling: **30/140** in de tweede ronde, **27** vastgelegde besluiten per soort, **3** open eigenaarbesluiten en **0** volledige F3-aftekeningen. Eerste F3-ronde en digest behouden. Samsung en releasecontrole zijn NOT TESTED voor dit dossier.
 
+## 5 · Aanvullende controles na overname (Claude, 30 november 2026)
+
+Uitgevoerd op `9bbeacaf7d1f9a87fb091a22ce28d558516f7d3e` door Claude (Opus 5.5, Claude Code cloud). Eigen controle, geen onafhankelijke review.
+
+**Kneu-status en filters.**
+
+- *Bronbewijs.* Vogelbescherming schrijft in de factsheet boerenlandvogels (Kneu) dat Nederlandse broedvogels in zuidwestelijk Europa overwinteren en vanaf ongeveer half maart terugkeren. [Factsheet](https://www.vogelbescherming.nl/docs/cc8997c1-2bf3-4af2-9c8b-ba46a461611a.pdf) (gelezen als zoekfragment).
+- *Sovon.* Sovon publiceert voor de Kneu ook een niet-broedvogeltrend uit decembertellingen. [Sovon](https://stats.sovon.nl/kneu) (gelezen als zoekfragment).
+- *Leesgrens.* De directe soortpagina van Vogelbescherming en de seizoensgrafiek van Sovon heeft Codex op 30-11 gelezen (§1). In deze sessie waren ze niet opnieuw te openen: WebFetch vraagt hostgoedkeuring en de shell heeft geen toegang tot deze domeinen. Status: PARTIALLY TESTED.
+- *Herkomst van het label.* `Standvogel, ook wintergast · jaarrond` komt uit `docs/data/vogellijst-nederland.json` (status `Standvogel`, extra `Wintergast`, maanden `jan-dec`) via `tools/species/apply_status.py`. Een correctie hoort in die bronlijst, niet handmatig in `species.js`.
+- *Effect op filters.*
+  - Seizoensfilters en "Zonder jaarrondvogels" gebruiken alleen `months`. Zolang de Kneu in alle maanden aanwezig blijft (`jan-dec`, in de app bij 137 soorten), verandert daar niets.
+  - Alleen de statusfilters in Soorten verschuiven, samen met de statustegel en de badge op Home. Die filters gebruiken `category` en `statusExtra` (nu 97× standvogel, 58× "ook wintergast").
+- *Zelfde label.* Het label `standvogel` + `wintergast` staat bij 48 soorten in de app. Daaronder zijn meer deeltrekkers met hetzelfde patroon: Veldleeuwerik, Graspieper, Spreeuw, Kievit, Rietgors, Merel, Roodborst, Vink en Putter. De lijst kent geen aparte categorie voor deeltrekkers. Voor een broedvogel die grotendeels wegtrekt, met wintergasten in de winter, is `Zomergast, ook wintergast · jaarrond` het bestaande precedent (Tjiftjaf).
+- *Voorstel.*
+  - Wijzig de Kneu niet afzonderlijk. Een losse wijziging maakt de Kneu inconsistent met de andere deeltrekkers.
+  - Registreer één datasetbrede statuscontrole van deze 48 soorten, plus vergelijkbare `Standvogel`-soorten: per soort Vogelbescherming en Sovon lezen, daarna één eigenaarbesluit over de indeling, inclusief een eventuele aparte categorie voor deeltrekkers.
+
+**Vluchtfoto's (lokale beelden visueel bekeken).**
+
+- *Kneu `sp039-flight.webp`* (1045 × 470).
+  - Wat het toont: twee vogels in echte vrije vlucht tegen een egale lucht. Lichte randen aan de handpennen en de ingesneden staart zijn zichtbaar. Rood en snavelvorm zijn niet te beoordelen; het beeld is iets zacht.
+  - Oordeel: bruikbaar als silhouet- en vleugelbeeld. Voorwaardelijk blijft terecht.
+- *Appelvink `sp041-flight.webp`* (330 × 275).
+  - Wat het toont: één vogel in echte vrije vlucht. De brede witte vleugelband, de oranjebruine kop met forse snavel en de korte staart met lichte eindband zijn zichtbaar.
+  - Oordeel: diagnostisch bruikbaar, alleen de resolutie is laag. Voorwaardelijk om de resolutie, niet om de inhoud.
+- *Alternatieven:* **BLOCKED.**
+  - De oorspronkelijke bestandspagina's en licenties (Commons, iNaturalist) kunnen deze sessie niet worden geopend: WebFetch vraagt hostgoedkeuring en de shell heeft geen netwerktoegang tot die domeinen.
+  - Zoekresultaten leverden geen beoordeelbare vluchtkandidaat met gelezen licentie op.
+  - Volgens §3.5 is een vluchtfoto bij kleine vogels niet verplicht. Een ontbrekende betere vluchtfoto blokkeert de soortkaart dus niet.
+
+**Audio.** De drie R10-kandidaten staan niet in `guideMedia.js` en niet onder `assets/species/audio`. Ze blijven kandidaat; de menselijke luistercontrole blijft OPEN.
+
+**Tests op `9bbeaca` (lokaal, Chromium).** Alle PASS:
+
+- `test_lookalike_r10.mjs`, `test_media_intake_r10.mjs`, `test_f3_140_unified_rebaseline.mjs`, `test_guide_poses.mjs`, `test_kennisbaseline.mjs`, `test_guide_photo_verification.mjs`;
+- `test_lookalike_r10_browser.py`, `test_m22_woodpecker_finches_f1.py`.
+
+CI op `9bbeaca`: 5/5 groen. Samsung en preview: NOT TESTED.
+
+**Nog open voor R10.**
+
+- Datasetbrede statuscontrole (Kneu en 47 soorten met hetzelfde label).
+- Betere vluchtbeelden voor Kneu en Appelvink (wens, niet verplicht).
+- ANWB NOT TESTED.
+- Onafhankelijke review OPEN.
+- Menselijke luistercontrole OPEN.
+
 **Eindmarkering · F3-REV2-R10 · PARTIALLY TESTED · eigenaarbesluit open.**
