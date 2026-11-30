@@ -39,11 +39,11 @@ for (const [i, r] of records.entries()) {
 }
 const reexamined = sr.batches.reduce((n, b) => n + b.species.length, 0);
 assert.equal(sr.counts.reexamined, reexamined);
-assert.equal(reexamined, 51);
+assert.ok(reexamined >= 51, 'R17 brengt de tweede ronde op ten minste 51');
 const reviewed = f3.records.map(r => r.F3.secondReview).filter(Boolean);
 assert.equal(sr.counts.ownerGateOpen, reviewed.filter(r => r.ownerDecision?.status !== 'DECIDED').length);
 assert.equal(sr.counts.ownerDecisions, reviewed.filter(r => r.ownerDecision?.status === 'DECIDED').length);
-assert.equal(sr.counts.ownerGateOpen, 3);
+assert.ok(R17.every(id => f3.records.find(r => r.id === id).F3.secondReview.ownerDecision.status === 'OPEN'), 'R17-besluit open');
 assert.equal(sr.counts.fullF3Pass, 0);
 
 // 2. Statusdata ongewijzigd en consistent met de vogellijst.
@@ -82,4 +82,4 @@ assert.equal(records[2].audio.files.length, 1);
 assert.equal(records[2].audio.files[0].blobSha, blob('/assets/species/audio/sp063-call.mp3'));
 assert.match(records[2].audio.files[0].status, /^NOT TESTED/);
 for (const r of records) assert.equal(r.audio.candidates.length, 0);
-console.log('F3-REV2-R17 structuur PASS: register en teller consistent (51/140, 3 open), status ongewijzigd, 4 fotoparen in beide richtingen, LK-039 zonder paneel, vluchtfoto-ondersoort als besluit, audio niet automatisch geverifieerd');
+console.log('F3-REV2-R17 structuur PASS: register en teller consistent (R17 open), status ongewijzigd, 4 fotoparen in beide richtingen, LK-039 zonder paneel, vluchtfoto-ondersoort als besluit, audio niet automatisch geverifieerd');

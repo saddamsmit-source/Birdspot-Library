@@ -1,0 +1,36 @@
+name: Aviandra F3-REV2-R18 QA (Vuurgoudhaan, Boomklever, Boomkruiper)
+on:
+  pull_request:
+    paths: ['.github/workflows/f3-rev2-r18-qa.yml', 'docs/fotokwaliteit/**', 'src/**', 'assets/species/**', 'assets/showcase/**', 'tests/test_f3_rev2_r18*', 'docs/data/**', 'tools/**', 'sw.js']
+permissions:
+  contents: read
+jobs:
+  r18:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          python -m pip install -r tests/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Register, vergelijkingen en audiostatus (structuur)
+        run: |
+          node tests/test_f3_rev2_r18.mjs
+          node tests/test_f3_rev2_r17.mjs
+          node tests/test_f3_rev2_r16.mjs
+          node tests/test_f3_rev2_r01.mjs
+          node tests/test_f3_rev2_r15.mjs
+          node tests/test_f3_rev2_r14.mjs
+          node tests/test_f3_rev2_r13.mjs
+          node tests/test_f3_rev2_r12.mjs
+          node tests/test_f3_rev2_r11.mjs
+          node tests/test_lookalike_r11.mjs
+          node tests/test_f3_140_unified_rebaseline.mjs
+      - name: Browser 320/360/390 px beide richtingen + offline 390 px
+        run: |
+          set -o pipefail
+          python tests/test_f3_rev2_r18_browser.py 2>&1 | tee r18_browser.log
