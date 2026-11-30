@@ -90,7 +90,7 @@ export function mountPersonalGuide(sheet, species) {
       <button type="button" class="sd-guide-reset" hidden>${appIcon('repeat')}Herstel standaardfoto</button>
     </div>
     <details class="sd-guide-feedback">
-      <summary>${appIcon('note')}<span>Foto voorstellen aan de beheerder</span></summary>
+      <summary>${appIcon('notebook')}<span>Foto voorstellen aan de beheerder</span></summary>
       <div class="sd-guide-feedback-fields">
         <label for="guidePhotoComment">Toelichting (optioneel)</label>
         <textarea id="guidePhotoComment" maxlength="500" rows="2"></textarea>

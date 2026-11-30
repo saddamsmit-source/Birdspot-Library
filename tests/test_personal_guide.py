@@ -59,7 +59,7 @@ def main():
         base = f"http://127.0.0.1:{server.server_address[1]}/"
         chromium = pw.chromium.launch()
         settings = dict(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True,
-                        reduced_motion="reduce", service_workers="block")
+                        color_scheme="dark", reduced_motion="reduce", service_workers="block")
         context = chromium.new_context(**settings)
         context.add_init_script(LEAFLET_STUB)
         page = context.new_page()
