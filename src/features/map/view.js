@@ -125,6 +125,7 @@ export function renderMap(el, target = {}) {
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
         </button>
       </div>
+      <p class="map-location-status" id="mapLocationStatus" role="status" hidden></p>
 
       <button class="map-add-pin-btn" id="mapAddPinBtn" type="button" aria-pressed="false">+ Pin waarneming</button>
 
@@ -175,6 +176,7 @@ export function renderMap(el, target = {}) {
   });
 
   const locateButton = el.querySelector('#mapLocateBtn');
+  const locationStatus = el.querySelector('#mapLocationStatus');
   let userMarker = null;
   const drawUserMarker = (map, position) => {
     userMarker?.remove();
@@ -186,7 +188,7 @@ export function renderMap(el, target = {}) {
     }).addTo(map);
   };
   locateButton.addEventListener('click', () => {
-    findUserPosition(locateButton, ({ latitude, longitude }) => {
+    findUserPosition(locateButton, locationStatus, ({ latitude, longitude }) => {
       const map = _mapInstance;
       if (!map) {
         showToast('Locatie gevonden. De kaartlaag is nu niet beschikbaar.', 'warn');
@@ -1046,8 +1048,9 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
 }
 
 // ── Locatie ────────────────────────────────────────────────────
-async function findUserPosition(btn, onLocated) {
+async function findUserPosition(btn, status, onLocated) {
   if (btn.getAttribute('aria-busy') === 'true') return;
+  status.hidden = true;
   btn.classList.add('map-locate-btn--loading');
   btn.setAttribute('aria-busy', 'true');
   const { coords, reason } = await requestPosition({ timeout: 15000, maximumAge: 0 }, { ask: true });
@@ -1056,11 +1059,13 @@ async function findUserPosition(btn, onLocated) {
   if (!btn.isConnected) return;
   if (coords) { onLocated(coords); return; }
   const messages = {
-    denied: 'Geen toegang tot je locatie. Zet Locatie aan op je telefoon en sta locatie toe in je browser.',
+    denied: 'Locatie is geblokkeerd. Zet Locatie aan op je telefoon en geef Aviandra of je browser locatietoegang. Controleer ook de toestemming voor deze website.',
+    blocked: 'Deze weergave kan je locatie niet gebruiken. Open Aviandra rechtstreeks in je browser.',
     unsupported: 'Deze browser geeft geen locatie door.',
     timeout: 'Locatie bepalen duurt te lang. Probeer het opnieuw.',
   };
-  showToast(messages[reason] || 'Je locatie is nu niet beschikbaar. Controleer of Locatie aanstaat en probeer het opnieuw.', 'warn');
+  status.textContent = messages[reason] || 'Geen gps-signaal. Controleer of Locatie aanstaat en probeer het opnieuw.';
+  status.hidden = false;
 }
 
 // ── Lege state (geen GPS) ──────────────────────────────────────

@@ -5,6 +5,18 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.86 · Foto-instellingen en gps
+
+Bij **Weer & gouden uur** en op elke soortkaart onder **Waar** kies je of de vogel stilzit of vliegt, hoe dichtbij hij is en welk licht je hebt. Aviandra geeft een startadvies voor sluitertijd, diafragma en ISO. Het lokale weer vult de lichtinschatting in. Je kunt het licht ook zelf kiezen, ook offline. Op de kaart probeert het doelkruis opnieuw gps op te vragen na een mislukte eerste meting. Bij een blokkade legt de kaart uit waar je de toestemming kunt herstellen.
+
+## Aviandra 1.27.85 · Kies je eerste foto per soort
+
+De eigen foto blijft naast de gidsfoto. Onder de hoofdfoto bepalen **Gidsfoto** en **Mijn foto** welk beeld in de soortenlijst en bij het openen van de soortkaart eerst verschijnt. De gidsfoto is de standaard. Je keuze blijft op je toestel en gaat mee in een ZIP-back-up. Het fotovenster staat midden in beeld en gebruikt neutrale tinten met een warm accent.
+
+## Aviandra 1.27.84 · Eigen gidsfoto kiezen
+
+Via **Foto toevoegen** open je de fotokiezer. Je ziet de gekozen foto direct en kunt die vervangen voordat je opslaat. Het venster toont **Gebruik in mijn gids** met de privacytekst **Alleen op dit toestel**. Een voorstel aan de beheerder blijft een afzonderlijke actie met toestemming.
+
 ## Aviandra 1.27.83 · Gearchiveerde gidsmedia nooit meer offline (30 november 2026)
 
 De gearchiveerde Tjiftjaf-fladderfoto en de verborgen Fitis-roep komen niet meer in de offline cache, ook niet als ze los online worden opgevraagd. Offline zijn ze niet beschikbaar. De Fitis-zang, de overige gidsmedia en je eigen waarnemingen, foto's en opnamen blijven gewoon offline werken. [GitHub](https://github.com/saddamsmit-source/Birdspot-Library/pull/427).
@@ -602,7 +614,7 @@ Geen bekende afwijkingen op dit moment.
 
 ## Eigen gidsfoto’s en fotovoorstellen
 
-Een vogelaar kan op de soortkaart via **Eigen foto** zelfgemaakte beelden toevoegen aan de hoofdfoto, een getoond kleed of een vluchtrol. De ingreep is per slot en zichtbaar op dit toestel. **Herstel standaardfoto** verwijdert de voorkeur. De bestaande voorraadfoto en verplichte credits blijven beschikbaar. De app bewaart de verkleinde JPEG zonder originele bestandsnaam of camerametadata in de bestaande IndexedDB-mediaopslag. ZIP-back-ups nemen de foto mee en kunnen die terugzetten naar een leeg profiel. Persoonlijke gidsfoto’s zijn geen waarnemingen, worden niet gedeeld met andere gebruikers en verschijnen niet als bronfoto in vergelijkingen.
+Een vogelaar kan op de soortkaart via **Eigen foto** een zelfgemaakt beeld naast de hoofdfoto toevoegen en kiezen welk beeld in Soorten eerst verschijnt. **Verwijder mijn foto** verwijdert dat eigen beeld. Bij kleed- en vluchtrollen werkt het eigen beeld per slot en brengt **Herstel standaardfoto** het gidsbeeld terug. De gidsfoto’s en verplichte credits blijven beschikbaar. De app bewaart de verkleinde JPEG zonder originele bestandsnaam of camerametadata in de bestaande IndexedDB-mediaopslag. Een ZIP-back-up herstelt de foto en fotovoorkeur naar een leeg profiel. Persoonlijke gidsfoto’s zijn geen waarnemingen, worden niet gedeeld met andere gebruikers en verschijnen niet als bronfoto in vergelijkingen.
 
 Via **Foto voorstellen aan de beheerder** kiest de maker bewust voor insturen. Het voorstel bevat de soort, het beelddoel, de opgeschoonde foto en een optionele toelichting. Er is geen automatische overdracht van accountgegevens, waarnemingen, GPS of contactinfo. Een voorstel wordt pas bevestigd na een succesvolle opslagreactie. Bij een onzekere ontvangst kan de gebruiker opnieuw proberen met dezelfde melding-ID of het fotovoorstel als bestand downloaden. Insturen geeft toestemming voor beoordeling. Publicatie blijft een afzonderlijke beslissing over determinatie en rechten.
 

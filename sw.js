@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.83';
+const APP_VERSION = '1.27.86';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 
@@ -68,12 +68,14 @@ const PRECACHE_PATHS = [
   'src/app.js',
   'src/services/navigation.js',
   'src/services/location.js',
+  'src/services/fieldWeather.js',
   'src/services/gestures.js',
   'src/services/startup-splash.js',
 
   // JS — features
   'src/features/home/view.js',
   'src/features/home/weatherFormat.js',
+  'src/features/photography/settings.js',
   'src/features/home/hotspots.js',
   'src/features/search/index.js',
   'src/features/home/featuredCarousel.js',

@@ -17,6 +17,7 @@ import { photoInfoMarkup } from '../../utils/photoInfo.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { appIcon } from '../../utils/icons.js';
 import { personalGuideSlot } from './personalGuide.js';
+import { photoSettingsMarkup } from '../photography/settings.js';
 import { knowledgeFor, quickPanel, recognitionDetails, criticalDetails, lifeDetails, whereDetails, similarExtra, voiceDetails } from './knowledgeSections.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -667,6 +668,7 @@ export function wherePanel(s) {
   if (s.photoTip) {
     out.push(`<h3 class="sd-h">Fotografietip</h3><div class="sd-callout sd-photo-tip">${icon('camera')}<p>${esc(s.photoTip)}</p></div>`);
   }
+  out.push(photoSettingsMarkup());
   out.push(whereDetails(s));
   out.push(`<div class="sd-places-panel" id="sdWherePlaces">${wherePlaces([])}</div>`);
   return out.join('');

@@ -303,6 +303,7 @@ export async function exportBackup() {
       speciesId: p.speciesId || null,
       sightingId: p.personalSpecies && !linkedAudio.has(p.id) ? null : p.sightingId || null,
       placeId: p.placeId || null,
+      ...(p.guideCoverFirst === true ? { guideCoverFirst: true } : {}),
       // Ronde 2B: omgevingsfoto's houden soort, plek, toelichting en datum (thumb wordt opnieuw gemaakt)
       ...(p.kind === PLACE_ENV_KIND ? { kind: PLACE_ENV_KIND, caption: String(p.caption || ''),
         addedAt: p.addedAt || null, updatedAt: p.updatedAt || null } : {}),
@@ -624,6 +625,9 @@ export function importBackup(file) {
         speciesId: owner?.speciesId ?? meta?.speciesId ?? null,
         sightingId: owner?.id ?? meta?.sightingId ?? null,
         placeId: meta?.placeId ?? null,
+        ...(meta?.guideCoverFirst === true && type === 'image/jpeg' && file.ext === 'jpg' &&
+          !owner && !meta.sightingId && !meta.placeId && id === `guide-${meta.speciesId}-hero`
+          ? { guideCoverFirst: true } : {}),
         addedAt: new Date().toISOString(),
       });
     }

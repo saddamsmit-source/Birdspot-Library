@@ -2,6 +2,7 @@
 The browser substitutes a test receiver. test_photo_feedback.mjs exercises the handler.
 """
 import json
+import re
 import threading
 from pathlib import Path
 
@@ -38,9 +39,25 @@ def choose(panel, slot):
 def own_photo(panel, slot):
     return panel.locator(f'[data-guide-slot="{slot}"] .sd-guide-own img')
 
+def assert_centered(editor):
+    offset = editor.evaluate("""el => {
+        const box = el.getBoundingClientRect();
+        return [Math.abs(box.left + box.width / 2 - innerWidth / 2),
+                Math.abs(box.top + box.height / 2 - innerHeight / 2)];
+    }""")
+    assert max(offset) <= 2, f"Fotovenster staat niet in het midden: {offset}"
 
-def put(editor, photo):
-    editor.locator('input[type="file"]').set_input_files(photo)
+
+def put(editor, photo, screenshot=None):
+    with editor.page.expect_file_chooser() as picker:
+        editor.get_by_role('button', name='Foto toevoegen').click()
+    picker.value.set_files(photo)
+    expect(editor.get_by_role('button', name='Andere foto kiezen')).to_be_visible()
+    expect(editor.get_by_text(photo['name'], exact=True)).to_be_visible()
+    expect(editor.locator('.sd-guide-preview img')).to_be_visible()
+    editor.locator('.sd-guide-preview img').evaluate("img => img.decode()")
+    if screenshot:
+        editor.screenshot(path=str(SHOTS / screenshot))
     editor.get_by_role('button', name='Gebruik in mijn gids').click()
     expect(editor).to_be_hidden()
 
@@ -51,7 +68,7 @@ def main():
         base = f"http://127.0.0.1:{server.server_address[1]}/"
         chromium = pw.chromium.launch()
         settings = dict(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True,
-                        reduced_motion="reduce", service_workers="block")
+                        color_scheme="dark", reduced_motion="reduce", service_workers="block")
         context = chromium.new_context(**settings)
         context.add_init_script(LEAFLET_STUB)
         page = context.new_page()
@@ -78,6 +95,10 @@ def main():
         stock = kuifeend.locator('[data-guide-slot="hero"] .sd-guide-stock')
         expect(stock).to_be_visible()
         editor = choose(kuifeend, 'hero')
+        assert_centered(editor)
+        expect(editor.get_by_role('button', name='Gebruik in mijn gids')).to_be_disabled()
+        expect(editor.locator('input[type="file"]')).to_be_hidden()
+        editor.screenshot(path=str(SHOTS / 'species_i_personal_photo_picker_390.png'))
         editor.locator('input[type="file"]').set_input_files({
             "name": "fout.jpg", "mimeType": "image/jpeg", "buffer": b"not an image",
         })
@@ -87,13 +108,36 @@ def main():
         expect(editor).to_be_hidden()
         expect(kuifeend).to_be_visible()
         editor = choose(kuifeend, 'hero')
+        expect(editor.get_by_role('button', name='Foto toevoegen')).to_be_visible()
+        expect(editor.locator('.sd-guide-preview img')).to_have_count(0)
+        expect(editor.get_by_role('button', name='Gebruik in mijn gids')).to_be_disabled()
         page.go_back()
         expect(editor).to_be_hidden()
         expect(kuifeend).to_be_visible()
         context.set_offline(True)
-        put(choose(kuifeend, 'hero'), PHOTO)
+        put(choose(kuifeend, 'hero'), PHOTO, 'species_i_personal_photo_picker_selected_390.png')
+        expect(stock).to_be_visible()
+        cover = kuifeend.get_by_role('group', name='Als eerste tonen')
+        guide_first = cover.get_by_role('button', name='Gidsfoto')
+        own_first = cover.get_by_role('button', name='Mijn foto')
+        expect(guide_first).to_have_attribute('aria-pressed', 'true')
+        expect(own_first.locator('img')).to_be_visible()
+        stock.locator('.sd-hero-photo').click()
+        viewer = page.locator('.sd-photo-viewer')
+        viewer.get_by_role('button', name='Volgende foto: Mijn foto').click()
+        expect(viewer.locator('.sd-photo-caption strong')).to_have_text('Mijn foto')
+        viewer.get_by_role('button', name='Sluit foto').click()
+        own_first.click()
+        expect(own_first).to_have_attribute('aria-pressed', 'true')
         expect(stock).to_be_hidden()
         own_photo(kuifeend, 'hero').evaluate("img => img.decode()")
+        thumb = page.locator('.species-row[data-id="sp092"] .species-row__thumb img')
+        expect(thumb).to_have_attribute('src', re.compile(r'^blob:'))
+        guide_first.click()
+        expect(stock).to_be_visible()
+        expect(thumb).to_have_attribute('src', re.compile(r'/assets/species/'))
+        own_first.click()
+        expect(own_first).to_have_attribute('aria-pressed', 'true')
         context.set_offline(False)
         assert not sent, "local save unexpectedly shared"
         kuifeend.get_by_role('button', name='Sluit soortdetail').click()
@@ -102,10 +146,8 @@ def main():
         kuifeend = open_card(page, "Kuifeend", "sp092")
         expect(own_photo(kuifeend, 'hero')).to_be_visible()
         put(choose(kuifeend, 'hero'), OTHER)
-        assert kuifeend.locator('[data-guide-slot="hero"] .sd-guide-own img').count() == 1
-        choose(kuifeend, 'hero').get_by_role('button', name='Herstel standaardfoto').click()
-        expect(stock).to_be_visible()
-        expect(own_photo(kuifeend, 'hero')).to_have_count(0)
+        expect(own_photo(kuifeend, 'hero')).to_be_visible()
+        expect(own_first).to_have_attribute('aria-pressed', 'true')
         kuifeend.get_by_role('button', name='Sluit soortdetail').click()
 
         heron = open_card(page, "Groene Reiger", "sp459")
@@ -113,6 +155,10 @@ def main():
         expect(own_photo(heron, 'flight-neutral')).to_be_visible()
         editor = choose(heron, 'flight-neutral')
         editor.locator('summary').click()
+        page.set_viewport_size({"width": 320, "height": 620})
+        assert_centered(editor)
+        editor.screenshot(path=str(SHOTS / 'species_i_personal_photo_picker_feedback_320.png'))
+        page.set_viewport_size({"width": 390, "height": 844})
         editor.get_by_role('button', name='Stuur foto ter beoordeling').click()
         expect(editor.get_by_role('status')).to_contain_text('Bevestig')
         assert not sent
@@ -149,6 +195,14 @@ def main():
         restored = open_card(second, "Groene Reiger", "sp459")
         expect(own_photo(restored, 'flight-neutral')).to_be_visible()
         own_photo(restored, 'flight-neutral').evaluate("img => img.decode()")
+        restored.get_by_role('button', name='Sluit soortdetail').click()
+        restored = open_card(second, "Kuifeend", "sp092")
+        expect(own_photo(restored, 'hero')).to_be_visible()
+        expect(restored.get_by_role('button', name='Mijn foto', exact=True)).to_have_attribute('aria-pressed', 'true')
+        choose(restored, 'hero').get_by_role('button', name='Verwijder mijn foto').click()
+        expect(restored.locator('[data-guide-slot="hero"] .sd-guide-stock')).to_be_visible()
+        expect(own_photo(restored, 'hero')).to_have_count(0)
+        expect(restored.get_by_role('group', name='Als eerste tonen')).to_be_hidden()
         restore_context.close()
 
         page.goto(base + 'feedback-inbox.html')
