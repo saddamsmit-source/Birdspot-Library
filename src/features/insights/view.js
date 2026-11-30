@@ -18,7 +18,7 @@ const fmtDay=day=>{
   return Number.isNaN(date.getTime())?'—':date.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
 };
 
-function chartSvg(stats, speciesMode, methods) {
+function chartSvg(stats, speciesMode, methods, segmentAction) {
   const values=stats.months.map(m=>speciesMode?m.uniqueSpecies:m.count);
   const max=Math.max(1,...values);
   const width=350,height=182,bottom=151,plot=131,bar=16;
@@ -36,8 +36,11 @@ function chartSvg(stats, speciesMode, methods) {
          <g clip-path="url(#insights-month-${i})">${methods.filter(([key])=>month.methods[key]).map(([key])=>{
            const part=month.methods[key]/max*plot;
            offset-=part;
+           // Elk kleurvlak opent Dagboek met maand, jaar en waarnemingswijze (aanwijzer); de tabel eronder
+           // biedt dezelfde keuze met toetsenbord en voldoende raakvlak, ook voor kleine vlakken.
            return `<rect x="${x}" y="${offset}" width="${bar}" height="${part}"
-                         class="phase3-chart-bar chart-method--${key}" data-method="${key}"/>`;
+                         class="phase3-chart-bar chart-method--${key} phase3-chart-segment" data-method="${key}"
+                         data-insights-action="${segmentAction(month,key)}"/>`;
          }).join('')}</g>`;
     return `<g class="phase3-bar-group" data-month="${month.month}">
       <title>${safe(summary)}</title>${stack}
@@ -52,6 +55,25 @@ function chartSvg(stats, speciesMode, methods) {
   return '<svg class="phase3-chart-svg" viewBox="0 0 '+width+' '+height+'" '+
     'role="img" aria-label="'+(speciesMode?'Soorten op je jaarlijst, cumulatief per maand':'Waarnemingen per maand')+' in '+stats.year+'">'+
     guides+segments+'</svg>';
+}
+
+// Toegankelijke keuze naast de grafiek: kleine kleurvlakken zijn lastig te raken, dus kies hier een maand
+// en daarna een waarnemingswijze (knoppen ≥ 44 px, toetsenbord). Zelfde bestemming als het kleurvlak.
+function segmentPicker(stats, methods, month) {
+  const active=stats.months.filter(m=>m.count);
+  if(!active.length) return '';
+  const chosen=active.find(m=>m.month===month)||stats.topMonth||active[0];
+  return `<div class="phase3-segment-picker">
+    <label for="insightsSegmentMonth">Open een maand en wijze</label>
+    <select id="insightsSegmentMonth">${active.map(m=>`<option value="${m.month}"${m.month===chosen.month?' selected':''}>${safe(m.name)} · ${countLabel(m.count)}</option>`).join('')}</select>
+    <ul class="phase3-method-list" id="insightsSegmentMethods" aria-live="polite">${segmentButtons(chosen, methods)}</ul>
+  </div>`;
+}
+function segmentButtons(month, methods) {
+  return methods.filter(([key])=>month.methods[key]).map(([key,label])=>`<li><button type="button"
+    class="phase3-method phase3-method--${key} phase3-method-link" data-insights-action="segment-${month.month}-${key}"
+    aria-label="${safe(month.name)} · ${safe(label)}: ${month.methods[key]}, open in Dagboek">
+    <span aria-hidden="true">${observationIcon(key)}</span><span>${safe(label)}</span><strong>${month.methods[key]}</strong></button></li>`).join('');
 }
 
 function chartDetails(stats, speciesMode, methods, isOpen, action) {
@@ -150,6 +172,7 @@ function milestones(stats, action) {
 
 export function renderInsights(el, { year: initialYear, chartMode, detailsOpen: initialDetailsOpen, onSearchSelect, rememberTarget } = {}) {
   let destroyed=false,items=[],year=initialYear??null,mode=chartMode==='species'?'species':'observations';
+  let pickerMonth=null,lastStats=null,lastMethods=[];
   let hasObservations=false;
   const destinations=new Map();
   el.classList.add('signature-screen','phase3-insights-screen');
@@ -172,11 +195,12 @@ export function renderInsights(el, { year: initialYear, chartMode, detailsOpen: 
     year=stats.year;
     hasObservations=Boolean(stats.total);
     destinations.clear();
-    const action=(key,label,{route='journal',...target},className)=>
+    const action=(key,label,{route='journal',...target},className,ariaLabel)=>
       (destinations.set(key,{route,...(route==='journal'?{year}:{}),...target}),
-       `<button type="button" class="${className}" data-insights-action="${key}">${label}</button>`);
+       `<button type="button" class="${className}" data-insights-action="${key}"${ariaLabel?` aria-label="${safe(ariaLabel)}"`:''}>${label}</button>`);
     const speciesMode=mode==='species';
     const methods=Object.entries(OBSERVATION_BREAKDOWN).filter(([key])=>key!=='unrecorded'||stats.fieldwork.methods.unrecorded);
+    lastStats=stats; lastMethods=methods;
     const detailsOpen=body.querySelector('.phase3-month-detail')?.open??initialDetailsOpen;
     if(!stats.total) {
       body.innerHTML='<section class="phase3-insights-empty"><span aria-hidden="true">✦</span>'+
@@ -205,8 +229,11 @@ export function renderInsights(el, { year: initialYear, chartMode, detailsOpen: 
           '<button type="button" data-chart-mode="observations" aria-pressed="'+(mode==='observations')+'">Waarnemingen</button>'+
           '<button type="button" data-chart-mode="species" aria-pressed="'+(mode==='species')+'">Soorten</button></div></div>'+
         '<p class="phase3-panel-sub">'+(speciesMode?'Cumulatief aantal soorten op je jaarlijst':'Waarnemingen per maand, uitgesplitst naar waarnemingswijze')+'</p>'+
-        '<div class="phase3-chart-wrap">'+chartSvg(stats,speciesMode,methods)+'</div>'+
-        (speciesMode?'':methodTotals(stats,methods,action))+
+        '<div class="phase3-chart-wrap">'+chartSvg(stats,speciesMode,methods,
+          (month,key)=>(destinations.set(`segment-${month.month}-${key}`,{route:'journal',year,month:month.month,method:key}),`segment-${month.month}-${key}`))+'</div>'+
+        (speciesMode?'':methodTotals(stats,methods,action)+
+          '<p class="phase3-panel-sub phase3-chart-hint">Tik op een kleurvlak om die maand en wijze in je dagboek te openen, of kies hieronder.</p>'+
+          segmentPicker(stats,methods,pickerMonth))+
         chartDetails(stats,speciesMode,methods,detailsOpen,action)+
       '</section>'+
       fieldworkMarkup(stats,action)+
@@ -227,7 +254,12 @@ export function renderInsights(el, { year: initialYear, chartMode, detailsOpen: 
   }
 
   const onChange=e=>{
-    if(e.target.id==='insightsYear') { year=Number(e.target.value); rememberTarget?.({year}); draw(); }
+    if(e.target.id==='insightsYear') { year=Number(e.target.value); pickerMonth=null; rememberTarget?.({year}); draw(); }
+    else if(e.target.id==='insightsSegmentMonth' && lastStats) {
+      pickerMonth=Number(e.target.value);
+      const month=lastStats.months.find(m=>m.month===pickerMonth);
+      if(month) body.querySelector('#insightsSegmentMethods').innerHTML=segmentButtons(month,lastMethods);
+    }
   };
   const onToggle=e=>{
     if(e.target.matches('.phase3-month-detail')) rememberTarget?.({detailsOpen:e.target.open});

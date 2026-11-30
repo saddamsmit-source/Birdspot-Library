@@ -5,7 +5,7 @@
  * Tabs: Herkenning · Leefwijze (seizoen, status, broeden, voedsel, gedrag, trek) · Waar · Mijn waarnemingen
  * Lege onderdelen worden niet getoond (Handbook D11); ontbrekende inhoud is zichtbaar ontbrekend.
  */
-import { observedVisually, observedBySound, validPin } from '../sightings/evidence.js';
+import { observedVisually, observedBySound, validPin, observationMethodKey, OBSERVATION_BREAKDOWN } from '../sightings/evidence.js';
 import { CATEGORY_BADGES, SPECIES } from '../../data/species.js';
 import { monthSet, MONTH_NAMES } from '../../data/seasons.js';
 import { DISTRIBUTION, GBIF_YEARS, MAP_CELL, MAP_COLUMNS, MAP_MIN_RECORDS, MAP_PATHS, MAP_VIEW_BOX } from '../../data/speciesDistribution.js';
@@ -706,21 +706,34 @@ export function sightingStats(sightings, placeList = []) {
     seen: sightings.filter(observedVisually).length,
     heard: sightings.filter(observedBySound).length,
     unknown: sightings.filter(x=>!observedVisually(x)&&!observedBySound(x)).length,
+    // Persoonlijke telling per waarnemingswijze (zelfde sleutels als Dagboek en Inzichten).
+    methods: sightings.reduce((m, x) => (m[observationMethodKey(x)]++, m), { seen: 0, heard: 0, both: 0, unrecorded: 0 }),
     first: dates[0] || null,
     last: dates[dates.length - 1] || null,
     places: [...byPlace.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)),
   };
 }
 
-/** Tab 4 — Mijn waarnemingen: tegels; de lijst zelf wordt in #speciesDetailSightings gezet. */
+/** Tab 4 — Mijn waarnemingen: tegels; de lijst zelf wordt in #speciesDetailSightings gezet.
+ *  Telling per waarnemingswijze: elke telling boven nul opent Dagboek met deze soort én die wijze. */
+const MINE_METHOD_ICONS = { seen: 'eye', heard: 'heard', both: 'both', unrecorded: 'info' };
+function methodTile(key, count) {
+  const label = OBSERVATION_BREAKDOWN[key];
+  const body = `${icon(MINE_METHOD_ICONS[key])}<span class="sd-tile__label">${esc(label)}</span><strong class="sd-tile__value">${count}</strong>`;
+  return count
+    ? `<button type="button" class="sd-tile sd-tile--method-link" data-observation-method="${key}" data-mine-method="${key}" aria-label="${esc(label)}: ${count}, open in Dagboek">${body}</button>`
+    : `<div class="sd-tile sd-tile--method-empty" data-observation-method="${key}">${body}</div>`;
+}
 export function minePanel(stats, fmtDate) {
   if (!stats.count) return '';
+  const methods = stats.methods || { seen: 0, heard: 0, both: 0, unrecorded: 0 };
   return '<div class="sd-tiles sd-tiles--2 sd-tiles--observations">' +
     tile('count', 'Waarnemingen', String(stats.count)) +
     tile('pin', 'Plekken', String(stats.places.length)) +
-    tile('eye', 'Gezien', String(stats.seen || 0), '', 'seen') +
-    tile('heard', 'Gehoord', String(stats.heard || 0), '', 'heard') +
-    (stats.unknown ? tile('info', 'Wijze onbekend', String(stats.unknown)) : '') +
     (stats.first ? tile('first', 'Eerste', esc(fmtDate(stats.first))) : '') +
-    (stats.last ? tile('last', 'Laatste', esc(fmtDate(stats.last))) : '') + '</div>';
+    (stats.last ? tile('last', 'Laatste', esc(fmtDate(stats.last))) : '') + '</div>' +
+    '<h4 class="sd-mine-methods-title" id="sdMineMethodsTitle">Per waarnemingswijze</h4>' +
+    '<div class="sd-tiles sd-tiles--3 sd-tiles--methods" role="group" aria-labelledby="sdMineMethodsTitle">' +
+    ['seen', 'heard', 'both'].map(key => methodTile(key, methods[key])).join('') +
+    (methods.unrecorded ? methodTile('unrecorded', methods.unrecorded) : '') + '</div>';
 }

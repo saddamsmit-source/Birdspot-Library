@@ -408,3 +408,42 @@
   .phase3-journal-feature-mark {animation:none!important;}
   .phase3-journal-entry,.phase3-hero-link,.phase3-segments button{transition:none!important;}
 }
+
+/* 1.27.82 · Dagboek: aantikbare waarnemingswijzen, overzichtstegels, eigen foto/geluid, grafiekvlakken */
+.phase3-journal-tile {
+  font:inherit;text-align:start;width:100%;cursor:pointer;position:relative;
+  min-height:44px;
+}
+.phase3-journal-tile::after {
+  content:"›";position:absolute;inset:6px 10px auto auto;color:var(--metric-accent);font-size:1.25rem;line-height:1;
+}
+.phase3-journal-tile[aria-pressed="true"] {box-shadow:inset 0 0 0 2px var(--metric-accent);}
+.phase3-journal-tile:focus-visible,.phase3-journal-method:focus-visible,.phase3-filter-chip:focus-visible,
+.phase3-insights-content .phase3-method-link:focus-visible {outline:2px solid var(--signature-teal);outline-offset:2px;}
+.phase3-journal-method {cursor:pointer;font:inherit;}
+.phase3-journal-method[aria-pressed="true"] {
+  border-color:var(--observation-color);
+  background:color-mix(in srgb,var(--observation-color) 20%,var(--surface));
+  box-shadow:inset 0 0 0 1px var(--observation-color);
+}
+.phase3-journal-selection-actions {display:flex;flex-wrap:wrap;gap:6px;margin-inline-start:auto;}
+.phase3-journal-selection .phase3-journal-selection-actions button {margin-inline-start:0;}
+.phase3-filter-chip:not([hidden]) {display:inline-flex;align-items:center;gap:5px;}
+.phase3-filter-chip .ui-icon {
+  width:15px;height:15px;padding:2px;border-radius:50%;box-sizing:content-box;
+  background:var(--observation-color);color:var(--on-method-color);
+}
+.phase3-entry-meta {display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.phase3-media-icons {display:inline-flex;gap:4px;align-items:center;}
+.phase3-media-icon {display:inline-grid;place-items:center;color:var(--ink-2);}
+.phase3-media-icon .ui-icon {width:16px;height:16px;}
+.phase3-chart-segment {cursor:pointer;}
+.phase3-chart-segment:hover {filter:brightness(1.08);}
+.phase3-chart-hint {margin:6px 0 10px;}
+.phase3-segment-picker {display:grid;gap:8px;margin:4px 0 14px;padding-top:12px;border-top:1px solid var(--line);}
+.phase3-segment-picker label {font-size:.8125rem;font-weight:700;color:var(--ink);}
+.phase3-segment-picker select {
+  min-height:44px;border:1px solid var(--field-border);border-radius:11px;background:var(--surface);
+  color:var(--ink);padding:0 11px;font-weight:700;max-width:100%;
+}
+.phase3-segment-picker select:focus-visible {outline:2px solid var(--signature-teal);outline-offset:2px;}

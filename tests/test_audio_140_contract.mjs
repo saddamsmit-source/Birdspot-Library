@@ -74,7 +74,12 @@ for (const id of pilot) {
   assert.ok(registry[id].some(x=>/zang/i.test(x.label)),id+' missing song example');
   // Uitzondering alleen met eigenaarbesluit: een roep die is verborgen tot luistercontrole staat in
   // retired (media-JSON) en retiredClips (register); zonder dat blijft zang+roep verplicht.
-  const hiddenCall=(e.retiredClips||[]).find(c=>/roep/i.test(c.label)&&c.hiddenReason&&(media.retired[id]||[]).some(r=>r.audio===c.file));
+  // Enige toegestane uitzondering: de Fitis-roep, verborgen op eigenaarbesluit R16b (30-11-2026) tot de luistercontrole.
+  const APPROVED_HIDDEN_CALL={id:'sp057',file:'/assets/species/audio/sp057-call.mp3'};
+  const hiddenCall=id===APPROVED_HIDDEN_CALL.id
+    ? (e.retiredClips||[]).find(c=>c.file===APPROVED_HIDDEN_CALL.file&&/roep/i.test(c.label)&&c.hiddenReason&&(media.retired[id]||[]).some(r=>r.audio===c.file))
+    : undefined;
+  if(id!==APPROVED_HIDDEN_CALL.id) assert.ok(!e.pilotException&&!(e.retiredClips||[]).length,id+': pilotuitzondering alleen voor de goedgekeurde Fitis-roep');
   assert.ok(e.pilot && (e.clips.length>=2 || (hiddenCall && e.pilotException)),id+' should have both song and call reference clips');
   assert.ok(registry[id].some(x=>/roep/i.test(x.label)) || hiddenCall,id+' missing call example');
 }

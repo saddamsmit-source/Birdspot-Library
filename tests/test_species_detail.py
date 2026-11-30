@@ -202,7 +202,10 @@ def main():
             tiles = p.eval_on_selector_all('#sdMineStats .sd-tile', 'els => els.map(e => e.innerText.replace(/\\s+/g," ").trim())')
             assert tiles[0].endswith("3") and tiles[1].endswith("2"), tiles
             assert any("20 okt 2025" in t for t in tiles) and any("2 mei 2026" in t for t in tiles), tiles
-            assert any("Wijze onbekend" in t and t.endswith("3") for t in tiles), tiles
+            # 1.27.82: telling per waarnemingswijze; 'Niet vastgelegd' (zelfde label als Dagboek) opent Dagboek.
+            assert any("Niet vastgelegd" in t and t.endswith("3") for t in tiles), tiles
+            assert p.locator('#sdMineStats [data-mine-method="unrecorded"]').count() == 1
+            assert p.locator('#sdMineStats button[data-mine-method="seen"]').count() == 0, 'telling 0 is geen link'
             print("H2-06 OK — eigen waarnemingen:", tiles)
             p.screenshot(path=str(SHOTS / "species_h2_waarnemingen_390.png"))
 

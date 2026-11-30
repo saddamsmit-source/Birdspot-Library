@@ -207,7 +207,9 @@ def main():
             assert page.locator('.signature-species-sighting').count()==4
             assert page.locator('.signature-species-photo-tile').count()==1
             stats=page.locator('#sdMineStats').inner_text()
-            assert 'Gezien' in stats and 'Gehoord' in stats and 'Wijze onbekend' in stats,stats
+            # 1.27.82: telling per waarnemingswijze (zelfde labels als Dagboek), elke telling > 0 opent Dagboek.
+            methods=page.locator('#sdMineStats .sd-tiles--methods > *').evaluate_all('els => els.map(e => [e.dataset.observationMethod, e.querySelector(".sd-tile__value").textContent, e.tagName])')
+            assert methods==[['seen','2','BUTTON'],['heard','1','BUTTON'],['both','0','DIV'],['unrecorded','1','BUTTON']],methods
             row=page.locator('[data-sighting-id="'+heard['id']+'"]')
             assert 'Brabant testpark' in row.inner_text() and 'Gehoord' in row.inner_text(),row.inner_text()
             assert page.locator('[data-sighting-id="'+seen['id']+'"] .sd-breeding-observation').inner_text().lower() == "nestmateriaal dragen"
