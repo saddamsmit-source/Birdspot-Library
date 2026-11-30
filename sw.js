@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.81';
+const APP_VERSION = '1.27.82';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 
@@ -154,6 +154,9 @@ const PRECACHE_PATHS = [
   'src/utils/validateMedia.js',
 ];
 const PRECACHE_URLS = PRECACHE_PATHS.map(atScope);
+// Gidsdata bewaart root-relatieve paden ("/assets/species/..."); de app vraagt ze op via assetUrl()
+// onder zijn eigen locatie. Precache onder dezelfde scope-sleutel, anders mist de cache onder een subpad.
+const scopedAsset = path => (typeof path === 'string' && path.startsWith('/') ? atScope(path.slice(1)) : path);
 
 // ── Install: precache atomair ──────────────────────────────────────────────
 self.addEventListener('install', event => {
@@ -187,7 +190,8 @@ async function precacheGuidePhotos() {
     const media = await caches.open(MEDIA_CACHE);
     const credits = await (await fetch(atScope('assets/species/credits.json'), {cache:'no-cache'})).json();
     await Promise.allSettled(Object.values(credits).map(async photo => {
-      if (!(await media.match(photo.image))) await media.add(photo.image);
+      const url = scopedAsset(photo.image);
+      if (!(await media.match(url))) await media.add(url);
     }));
   } catch (err) { console.warn('[SW] gidsfoto’s niet vooraf geladen', err?.message); }
 }
@@ -198,7 +202,7 @@ async function precacheFieldGuideMedia() {
     const data = await (await fetch(atScope('assets/species/field-guide-media.json'), {cache:'no-cache'})).json();
     const variants = [...Object.values(data.plumage).flatMap(cards => Object.values(cards)), ...Object.values(data.poses || {}).flat()];
     const urls = [...variants.map(photo => photo.image), ...Object.values(data.audio).flat().map(clip => clip.audio)];
-    await Promise.allSettled(urls.filter(Boolean).map(async url => {
+    await Promise.allSettled(urls.filter(Boolean).map(scopedAsset).map(async url => {
       if (!(await media.match(url))) await media.add(url);
     }));
   } catch (err) { console.warn('[SW] gidsmedia niet vooraf geladen', err?.message); }
@@ -218,6 +222,24 @@ async function precacheShowcase() {
   }
 }
 
+// ── Gearchiveerde gidsmedia (F3-REV2-R16b, 1.27.81) ─────────────────────────
+// MEDIA_CACHE overleeft releases. Media die uit de gids is gehaald blijft daardoor na een update
+// offline opvraagbaar. Verwijder gericht alleen deze items; overige gidsmedia, Fitis-zang en
+// persoonlijke opslag (IndexedDB, localStorage, eigen foto's) blijven onaangeroerd.
+const RETIRED_MEDIA_PATHS = [
+  'assets/species/plumage/sp056-flight.webp', // Tjiftjaf, Flight design.jpg: archief
+  'assets/species/audio/sp057-call.mp3',      // Fitis-roep: verborgen tot luistercontrole
+];
+
+async function purgeRetiredGuideMedia() {
+  try {
+    const media = await caches.open(MEDIA_CACHE);
+    // Zowel de scope-sleutel als de root-sleutel die oudere versies onder een subpad gebruikten.
+    const keys = RETIRED_MEDIA_PATHS.flatMap(path => [atScope(path), '/' + path]);
+    await Promise.all(keys.map(key => media.delete(key, { ignoreSearch: true })));
+  } catch (err) { console.warn('[SW] gearchiveerde gidsmedia niet opgeruimd', err?.message); }
+}
+
 // ── Activate: verwijder verouderde code-caches ─────────────────────────────
 self.addEventListener('activate', event => {
   event.waitUntil(
@@ -229,6 +251,7 @@ self.addEventListener('activate', event => {
           console.info(`[SW] verouderde cache verwijderd: ${key}`);
         }
       }
+      await purgeRetiredGuideMedia();
       // Neem meteen beheer over alle open tabs
       await self.clients.claim();
       // Een pagina van vóór 1.18.0 toont zijn updatemelding op dit bericht.

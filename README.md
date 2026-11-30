@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.82 · Offline cache volgt de gids (30 november 2026)
+
+Na een update verdwijnen de gearchiveerde Tjiftjaf-fladderfoto en de verborgen Fitis-roep nu ook uit de offline cache. De Fitis-zang, de overige gidsmedia en je eigen waarnemingen, foto's en opnamen blijven staan. Onder een subpad (zoals een GitHub Pages-projectpagina) worden gidsfoto's en gidsopnamen nu ook echt offline bewaard. [GitHub](https://github.com/saddamsmit-source/Birdspot-Library/pull/425).
+
 ## Aviandra 1.27.81 · Zwartkop jaarrond, Tjiftjaf- en Fitis-media (30 november 2026)
 
 De Zwartkop staat nu jaarrond in de gids als zomergast die ook overwintert; de soortkaart vermeldt dat overwintering schaars is en vooral bij voederplaatsen in tuinen te zien is. Bij de Tjiftjaf is de fladderfoto zonder soortvermelding en met kleurzweem uit Overige gehaald. De Fitis-roep is verborgen tot een onafhankelijke luistercontrole; de Fitis-zang blijft beschikbaar. [R16b op GitHub](https://github.com/saddamsmit-source/Birdspot-Library/pull/423).

@@ -1,0 +1,29 @@
+name: Aviandra 1.27.82 offline-herstel (gearchiveerde gidsmedia, subpad)
+on:
+  pull_request:
+    paths: ['.github/workflows/offline-retired-media-qa.yml', 'sw.js', 'assets/species/**', 'src/**', 'index.html', 'tests/test_offline_retired_media.py', 'tests/test_sw_retired_media.mjs', 'tests/test_audio_140_contract.mjs']
+permissions:
+  contents: read
+jobs:
+  offline-retired-media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install
+        run: |
+          python -m pip install -r tests/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Statisch (service worker en audiocontract)
+        run: |
+          node tests/test_sw_retired_media.mjs
+          node tests/test_audio_140_contract.mjs
+      - name: Browser · schone installatie + update vanaf 1.27.80, offline, root en subpad
+        run: |
+          set -o pipefail
+          python tests/test_offline_retired_media.py 2>&1 | tee offline_retired_media.log
