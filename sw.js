@@ -317,8 +317,8 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith(atScope('api/'))) return;
   // De besloten Artlist-proef is optioneel en wordt uitsluitend op aanvraag opgehaald.
-  if (url.pathname === atScope('assets/models3d/ijsvogel-artlist-test.glb') ||
-      url.pathname === atScope('vendor/three/aviandra-three.min.js')) return;
+  if (url.pathname.startsWith(atScope('assets/models3d/')) ||
+      url.pathname === atScope('src/vendor/three/aviandra-three.min.js')) return;
   // De optionele intro mag byte-ranges rechtstreeks bij de host ophalen.
   if (url.pathname === atScope('assets/aviandra-intro.mp4')) return;
 

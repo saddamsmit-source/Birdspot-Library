@@ -1,4 +1,4 @@
-const THREE_URL = new URL('../../../vendor/three/aviandra-three.min.js', import.meta.url).href;
+const THREE_URL = new URL('../../vendor/three/aviandra-three.min.js', import.meta.url).href;
 const MODEL_URL = new URL('../../../assets/models3d/ijsvogel-artlist-test.glb', import.meta.url).href;
 
 export function showArtlistKingfisher(speciesId, host = globalThis.location?.hostname ?? '') {

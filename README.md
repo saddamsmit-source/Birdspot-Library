@@ -7,7 +7,7 @@ baseline alsnog klopt met de werkelijke stand van de app.
 
 ## Aviandra 1.27.87 · Besloten 3D-proef IJsvogel
 
-Op de soortkaart van **IJsvogel** staat in het besloten testproject **Bekijk IJsvogel in 3D**. Het Artlist-proefbestand bevat twee varianten. Je kunt beide naast elkaar bekijken of wisselen tussen mannetje en vrouwtje. Het model is bedoeld voor visuele beoordeling en wordt pas op aanvraag geladen. Bij een laadfout kun je terug naar de gidsfoto’s.
+Op de soortkaart van **IJsvogel** staat in het besloten testproject **Bekijk IJsvogel in 3D**. Het Artlist-proefbestand bevat twee varianten. Je kunt beide naast elkaar bekijken of wisselen tussen mannetje en vrouwtje. Het model is bedoeld voor visuele beoordeling en wordt pas op aanvraag geladen. Het proefbestand wordt alleen in de afgeschermde Vercel-build geplaatst. Bij de build wordt de SHA-256 van het oorspronkelijke ZIP-bestand gecontroleerd. Bij een laadfout kun je terug naar de gidsfoto’s.
 
 ## Aviandra 1.27.86 · Foto-instellingen en gps
 
