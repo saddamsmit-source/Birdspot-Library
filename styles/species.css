@@ -1561,3 +1561,40 @@
 .sd-tile--method-link:focus-visible { outline: 2px solid var(--brand-mid); outline-offset: 2px; }
 .sd-tile--method-empty { cursor: default; }
 @media (max-width: 359px) { .sd-tiles--methods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Besloten IJsvogelproef */
+.artlist-kingfisher-entry { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0; }
+.artlist-kingfisher-entry > span { color: var(--gold-ink); font-size: .82rem; }
+.artlist-kingfisher {
+  box-sizing: border-box;
+  width: min(660px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: clamp(12px, 3vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  color: var(--ink);
+  background: var(--surface);
+  overflow: auto;
+}
+.artlist-kingfisher::backdrop { background: rgb(6 13 14 / .72); }
+.artlist-kingfisher-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.artlist-kingfisher-heading h3 { margin: 0; }
+.artlist-kingfisher-heading button { min-width: 44px; margin: 0; font-size: 1.25rem; }
+.artlist-kingfisher-stage {
+  display: grid;
+  position: relative;
+  place-items: center;
+  height: clamp(210px, 46dvh, 455px);
+  border-radius: var(--r-card);
+  background: #222b30;
+  color: #f7f3e7;
+}
+.artlist-kingfisher-stage p { margin: 12px; text-align: center; }
+.artlist-kingfisher-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+.artlist-kingfisher-options { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.artlist-kingfisher-options[hidden] { display: none; }
+.artlist-kingfisher :is(button, canvas):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.artlist-kingfisher-options button { min-height: 44px; margin: 0; }
+.artlist-kingfisher-options button[aria-pressed="true"] { border-color: var(--gold-ink); color: var(--gold-ink); }
+.artlist-kingfisher-note { margin: 9px 0 0; font-size: .84rem; line-height: 1.45; }

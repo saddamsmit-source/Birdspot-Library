@@ -18,6 +18,7 @@ import { getCollectionIds, toggleCollectionItem } from '../../storage/collection
 import { resolveLocation } from '../../services/location.js';
 import { loadFieldWeather } from '../../services/fieldWeather.js';
 import { mountPhotoSettings } from '../photography/settings.js';
+import { showArtlistKingfisher, artlistKingfisherButton, mountArtlistKingfisher } from './artlistKingfisher.js';
 
 import { GUIDE_PHOTOS } from './guidePhotos.js';
 import { getPreferredGuideCover, mountPersonalGuide, personalGuideSlot } from './personalGuide.js';
@@ -670,6 +671,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
             (s.nameEN ? '<span><span aria-hidden="true">· </span><span lang="en">' + escHtml(s.nameEN) + '</span></span>' : '') +
             '</p></div>' +
         '</div>' +
+        (showArtlistKingfisher(speciesId) ? artlistKingfisherButton : '') +
         '<div class="sd-guide-cover-choices" hidden>' +
           '<div class="sd-guide-cover-options" role="group" aria-label="Als eerste tonen">' +
             '<button type="button" data-cover-first="guide" aria-pressed="true">' +
@@ -711,6 +713,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     guideImage.src = guideImage.dataset.src;
   }
   document.body.appendChild(sheet);
+  const unmountArtlist = mountArtlistKingfisher(sheet);
   let coverRevision = 0;
   const unmountPersonalGuide = mountPersonalGuide(sheet, s, () => {
     const revision = ++coverRevision;
@@ -770,6 +773,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     if (closed) return;
     closed = true;
     if (animate) ctx?.rememberTarget?.({ speciesId: null, detailTab: null, linkedDetail: false });
+    unmountArtlist?.();
     unmountPersonalGuide();
     sheet.querySelectorAll('.sd-audio audio').forEach(audio => audio.pause());
     closeViewer?.(false);
@@ -799,6 +803,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
 
   function keyHandler(e) {
     if (e.key !== 'Escape' || e.defaultPrevented) return;
+    if (sheet.querySelector('.artlist-kingfisher[open]')) return;
     const editor = sheet.querySelector('.sd-guide-editor[open]');
     if (editor) {
       e.preventDefault();

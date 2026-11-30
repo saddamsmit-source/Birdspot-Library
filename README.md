@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.87 · Besloten 3D-proef IJsvogel
+
+Op de soortkaart van **IJsvogel** staat in het besloten testproject **Bekijk IJsvogel in 3D**. Het Artlist-proefbestand bevat twee varianten. Je kunt beide naast elkaar bekijken of wisselen tussen mannetje en vrouwtje. Het model is bedoeld voor visuele beoordeling en wordt pas op aanvraag geladen. Bij een laadfout kun je terug naar de gidsfoto’s.
+
 ## Aviandra 1.27.86 · Foto-instellingen en gps
 
 Bij **Weer & gouden uur** en op elke soortkaart onder **Waar** kies je of de vogel stilzit of vliegt, hoe dichtbij hij is en welk licht je hebt. Aviandra geeft een startadvies voor sluitertijd, diafragma en ISO. Het lokale weer vult de lichtinschatting in. Je kunt het licht ook zelf kiezen, ook offline. Op de kaart probeert het doelkruis opnieuw gps op te vragen na een mislukte eerste meting. Bij een blokkade legt de kaart uit waar je de toestemming kunt herstellen.

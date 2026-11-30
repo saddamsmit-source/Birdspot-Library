@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.86';
+const APP_VERSION = '1.27.87';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 
@@ -83,6 +83,7 @@ const PRECACHE_PATHS = [
   'src/features/home/specialBirds.js',
   'src/features/home/showcaseData.js',
   'src/features/species/view.js',
+  'src/features/species/artlistKingfisher.js',
   'src/features/species/guideHeroSets.js',
   'src/features/species/guidePhotos.js',
   'src/features/species/guideComparisons.js',
@@ -315,6 +316,9 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith(atScope('api/'))) return;
+  // De besloten Artlist-proef is optioneel en wordt uitsluitend op aanvraag opgehaald.
+  if (url.pathname === atScope('assets/models3d/ijsvogel-artlist-test.glb') ||
+      url.pathname === atScope('vendor/three/aviandra-three.min.js')) return;
   // De optionele intro mag byte-ranges rechtstreeks bij de host ophalen.
   if (url.pathname === atScope('assets/aviandra-intro.mp4')) return;
 
