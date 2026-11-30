@@ -16,7 +16,7 @@ Voor de vergelijking van Kneu met Frater en barmsijzen zijn de soortbronnen gele
 
 ## 2 · Beeldherkomst en rollen
 
-Alle twaalf lokale beelden zijn visueel vergeleken met hun originelen. Bij negen Commons-bestanden matchte de originele SHA-1 met de actuele bronmetadata. Van elke WebP en het bijbehorende Commons-origineel is RGB vergeleken na terugschalen naar 96 × 96. Het gemiddelde absolute verschil lag tussen 0,373 en 0,647 op een schaal van 0–255. Voor de drie iNaturalist-beelden zijn maker en CC BY 4.0 gecontroleerd op de individuele pagina en zijn de originele bestanden van de daar gebruikte beeldhost opgehaald. Het jonge Goudvink-origineel matcht de eerdere SHA-256. De twee vluchtuitsneden zijn visueel teruggevonden in hun originelen. Deze bronmatch en licentiecontrole staan los van de geschiktheid als determinatiefoto.
+Alle twaalf lokale beelden zijn visueel bekeken en met de bijbehorende originelen gematcht. Bij negen Commons-bestanden matchte de originele SHA-1 met de actuele bronmetadata. Van elke WebP en het bijbehorende Commons-origineel is RGB vergeleken na terugschalen naar 96 × 96. Het gemiddelde absolute verschil lag tussen 0,373 en 0,647 op een schaal van 0–255. Voor de drie iNaturalist-beelden zijn maker en CC BY 4.0 gecontroleerd op de individuele pagina en zijn de originele bestanden van de daar gebruikte beeldhost opgehaald. Het jonge Goudvink-origineel matcht de eerdere SHA-256. De twee vluchtuitsneden zijn visueel teruggevonden in hun originelen. Deze bronmatch en licentiecontrole staan los van de geschiktheid als determinatiefoto.
 
 | Bestand | Opnieuw opgehaalde bron | Original SHA-1 | Beeldrol en grens |
 |---|---|---|---|
