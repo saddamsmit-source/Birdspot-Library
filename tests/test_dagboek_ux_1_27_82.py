@@ -6,7 +6,7 @@
       Met beeld of geluid → gefilterd Dagboek (wisbaar); terugnavigatie.
   U3b Compacte camera-/microfooniconen naast de methodebadge bij gekoppelde eigen foto/geluid.
   U2  Inzichten: elk kleurvlak van de maandgrafiek opent Dagboek met maand, jaar en wijze; de
-      maandroute blijft; de tabel biedt dezelfde keuze met toetsenbord (ook voor kleine vlakken).
+      maandroute blijft; een maand-en-wijzekeuze (≥ 44 px) biedt dezelfde keuze met toetsenbord, ook voor kleine vlakken.
   U4  Soortkaart > Mijn waarnemingen: telling per wijze; elke telling > 0 opent Dagboek met soort én wijze.
   Leeg: geen waarnemingen → geen wijzepaneel, geen methodetegels, Inzichten-leegstaat.
   Offline: na service-workerinstallatie werkt het filteren zonder netwerk.
@@ -143,22 +143,26 @@ def insights_checks(p, url, width):
     expect(p.locator('[data-journal-method="both"]')).to_have_attribute('aria-pressed', 'true')
     p.go_back()
     p.locator('.phase3-chart-svg').wait_for(timeout=15000)
-    # tabel: toetsenbord en hele-maandroute
-    details = p.locator('.phase3-month-detail')
-    if not details.evaluate('d => d.open'):
-        details.locator('summary').click()
-    cell = p.locator('[data-insights-action="month-1-seen"]')
+    # keuzelijst naast de grafiek: maand kiezen, wijze met toetsenbord openen (≥ 44 px)
+    picker = p.locator('#insightsSegmentMonth')
+    expect(picker).to_be_visible()
+    assert picker.evaluate('s => [...s.options].map(o => o.value)') == ['1', '3'], 'alleen maanden met waarnemingen'
+    picker.select_option('1')
+    cell = p.locator('#insightsSegmentMethods [data-insights-action="segment-1-seen"]')
     expect(cell).to_be_visible()
-    box = cell.bounding_box(); assert box['height'] >= 43 and box['width'] >= 31, box
-    fit = p.evaluate("() => { const t = document.querySelector('.phase3-month-detail table'); return [t.scrollWidth, t.parentElement.clientWidth]; }")
-    assert fit[0] <= fit[1] + 1, f'{width}px tabel breder dan paneel {fit}'
+    box = cell.bounding_box(); assert box['height'] >= 44 and box['width'] >= 44, box
     expect(cell).to_have_attribute('aria-label', 'jan · Alleen gezien: 1, open in Dagboek')
-    expect(cell).to_have_text('1')
+    assert p.locator('#insightsSegmentMethods [data-insights-action]').count() == 2, 'alleen wijzen met waarnemingen'
+    small = [b for b in p.locator('.phase3-month-panel button, .phase3-month-panel select').evaluate_all(
+        "els => els.filter(e => e.offsetParent).map(e => { const r = e.getBoundingClientRect(); return [r.width, r.height, e.textContent.trim().slice(0, 20)]; })")
+        if b[0] < 44 or b[1] < 44]
+    assert not small, f'{width}px tikdoelen < 44 px: {small}'
     cell.focus(); p.keyboard.press('Enter')
     p.locator('#journalTimeline [data-journal-id]').first.wait_for(timeout=15000)
     assert entries(p) == ['ux-a'] and 'januari' in p.locator('#journalSelectionLabel').inner_text()
     p.go_back()
     p.locator('.phase3-chart-svg').wait_for(timeout=15000)
+    # hele-maandroute in de tabel blijft
     if not p.locator('.phase3-month-detail').evaluate('d => d.open'):
         p.locator('.phase3-month-detail summary').click()
     p.locator('[data-insights-action="month-3"]').click()
@@ -167,7 +171,7 @@ def insights_checks(p, url, width):
     p.go_back()
     p.locator('.phase3-chart-svg').wait_for(timeout=15000)
     no_overflow(p, f'{width}px inzichten')
-    print(f'U2 OK {width}px — kleurvlak maart/Gezien en gehoord → Dagboek (maand, jaar, wijze); tabelknop met Enter (≥44 px); maandroute behouden; terug', flush=True)
+    print(f'U2 OK {width}px — kleurvlak maart/Gezien en gehoord → Dagboek (maand, jaar, wijze); maand-en-wijzekeuze met Enter (≥ 44 px); maandroute behouden; terug', flush=True)
 
 
 def species_checks(p, width):
@@ -201,9 +205,12 @@ def contrast_checks(browser, url):
         ctx = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block', color_scheme=theme)
         p = ctx.new_page(); boot(p, url); p.evaluate(SEED)
         nav = lambda r, t: p.evaluate(f"import(new URL('src/app.js', document.baseURI).href).then(m => m.navigate('{r}', {{target:{t}}}))")
-        nav('insights', '{year:2026}'); p.locator('.phase3-chart-svg').wait_for(); p.locator('.phase3-month-detail summary').click()
-        pairs = [(f'[data-insights-action="{k}"]',) * 2 for k in ('month-1-seen', 'month-1-heard', 'month-3-both')]
-        values = [contrast(p, a, b) for a, b in pairs]
+        nav('insights', '{year:2026}'); p.locator('.phase3-chart-svg').wait_for()
+        values = []
+        for m, k in (('1', 'seen'), ('1', 'heard'), ('3', 'both')):
+            p.locator('#insightsSegmentMonth').select_option(m)
+            sel = f'#insightsSegmentMethods [data-insights-action="segment-{m}-{k}"]'
+            values.append(contrast(p, sel + ' span:nth-child(2)', sel))
         nav('journal', '{}'); p.locator('#journalTimeline [data-journal-id]').first.wait_for(); p.locator('[data-journal-method="seen"]').click()
         values += [contrast(p, '[data-journal-method="seen"] span:nth-child(2)', '[data-journal-method="seen"]'),
                    contrast(p, '#journalClearMethod span:nth-child(2)', '.phase3-journal-selection'),
@@ -211,7 +218,7 @@ def contrast_checks(browser, url):
         nav('species', "{speciesId:'sp001',linkedDetail:true,detailTab:'mijn'}"); p.locator('#sdMineStats .sd-tiles--methods').wait_for()
         values += [contrast(p, f'#sdMineStats [data-observation-method="{k}"] .sd-tile__label', f'#sdMineStats [data-observation-method="{k}"]') for k in ('seen', 'heard', 'both')]
         assert min(values) >= 4.5, (theme, [round(v, 2) for v in values])
-        print(f'CONTRAST OK {theme} — tabelknoppen, wijzeknop, filterchip, media-icoon, soortkaarttegels ≥ 4,5 (min {min(values):.2f})', flush=True)
+        print(f'CONTRAST OK {theme} — maand-en-wijzeknoppen, wijzeknop, filterchip, media-icoon, soortkaarttegels ≥ 4,5 (min {min(values):.2f})', flush=True)
         ctx.close()
 
 

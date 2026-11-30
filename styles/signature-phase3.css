@@ -419,7 +419,7 @@
 }
 .phase3-journal-tile[aria-pressed="true"] {box-shadow:inset 0 0 0 2px var(--metric-accent);}
 .phase3-journal-tile:focus-visible,.phase3-journal-method:focus-visible,.phase3-filter-chip:focus-visible,
-.phase3-month-method-link:focus-visible {outline:2px solid var(--signature-teal);outline-offset:2px;}
+.phase3-insights-content .phase3-method-link:focus-visible {outline:2px solid var(--signature-teal);outline-offset:2px;}
 .phase3-journal-method {cursor:pointer;font:inherit;}
 .phase3-journal-method[aria-pressed="true"] {
   border-color:var(--observation-color);
@@ -440,11 +440,10 @@
 .phase3-chart-segment {cursor:pointer;}
 .phase3-chart-segment:hover {filter:brightness(1.08);}
 .phase3-chart-hint {margin:6px 0 10px;}
-.phase3-month-method-link {
-  min-width:32px;min-height:44px;padding:0 3px;border-radius:8px;font-weight:750;
-  font-variant-numeric:tabular-nums;color:var(--observation-ink);
-  background:color-mix(in srgb,var(--observation-color) 16%,var(--surface));
-  border:1px solid color-mix(in srgb,var(--observation-color) 55%,var(--line));
+.phase3-segment-picker {display:grid;gap:8px;margin:4px 0 14px;}
+.phase3-segment-picker label {font-size:.8125rem;font-weight:700;color:var(--ink);}
+.phase3-segment-picker select {
+  min-height:44px;border:1px solid var(--field-border);border-radius:11px;background:var(--surface);
+  color:var(--ink);padding:0 11px;font-weight:700;max-width:100%;
 }
-.phase3-month-detail td:has(> .phase3-month-method-link) {padding-inline:1px;}
-.phase3-month-detail thead th:nth-child(2) {overflow-wrap:normal;}
+.phase3-segment-picker select:focus-visible {outline:2px solid var(--signature-teal);outline-offset:2px;}

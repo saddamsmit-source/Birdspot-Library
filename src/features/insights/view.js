@@ -57,6 +57,25 @@ function chartSvg(stats, speciesMode, methods, segmentAction) {
     guides+segments+'</svg>';
 }
 
+// Toegankelijke keuze naast de grafiek: kleine kleurvlakken zijn lastig te raken, dus kies hier een maand
+// en daarna een waarnemingswijze (knoppen ≥ 44 px, toetsenbord). Zelfde bestemming als het kleurvlak.
+function segmentPicker(stats, methods, month) {
+  const active=stats.months.filter(m=>m.count);
+  if(!active.length) return '';
+  const chosen=active.find(m=>m.month===month)||stats.topMonth||active[0];
+  return `<div class="phase3-segment-picker">
+    <label for="insightsSegmentMonth">Open een maand en wijze</label>
+    <select id="insightsSegmentMonth">${active.map(m=>`<option value="${m.month}"${m.month===chosen.month?' selected':''}>${safe(m.name)} · ${m.count}</option>`).join('')}</select>
+    <ul class="phase3-method-list" id="insightsSegmentMethods" aria-live="polite">${segmentButtons(chosen, methods)}</ul>
+  </div>`;
+}
+function segmentButtons(month, methods) {
+  return methods.filter(([key])=>month.methods[key]).map(([key,label])=>`<li><button type="button"
+    class="phase3-method phase3-method--${key} phase3-method-link" data-insights-action="segment-${month.month}-${key}"
+    aria-label="${safe(month.name)} · ${safe(label)}: ${month.methods[key]}, open in Dagboek">
+    <span aria-hidden="true">${observationIcon(key)}</span><span>${safe(label)}</span><strong>${month.methods[key]}</strong></button></li>`).join('');
+}
+
 function chartDetails(stats, speciesMode, methods, isOpen, action) {
   const keys=speciesMode ? [['uniqueSpecies', 'Soorten op jaarlijst']] : [['count', 'Totaal'], ...methods];
   return `<details class="phase3-month-detail"${isOpen ? ' open' : ''}>
@@ -67,13 +86,7 @@ function chartDetails(stats, speciesMode, methods, isOpen, action) {
         `month-${month.month}`,month.name,
         speciesMode ? {route:'species',listYear:stats.year,listMonth:month.month} : {month:month.month},
         'phase3-month-link')}</th>
-        ${keys.map(([key,label])=>{
-          const value=month[key] ?? month.methods[key];
-          if(speciesMode||key==='count'||!value) return `<td>${value}</td>`;
-          return `<td>${action(`month-${month.month}-${key}`,String(value),
-            {month:month.month,method:key},`phase3-month-method-link phase3-method--${key}`,
-            `${month.name} · ${label}: ${value}, open in Dagboek`)}</td>`;
-        }).join('')}</tr>`).join('')}</tbody>
+        ${keys.map(([key])=>`<td>${month[key] ?? month.methods[key]}</td>`).join('')}</tr>`).join('')}</tbody>
     </table>
   </details>`;
 }
@@ -159,6 +172,7 @@ function milestones(stats, action) {
 
 export function renderInsights(el, { year: initialYear, chartMode, detailsOpen: initialDetailsOpen, onSearchSelect, rememberTarget } = {}) {
   let destroyed=false,items=[],year=initialYear??null,mode=chartMode==='species'?'species':'observations';
+  let pickerMonth=null,lastStats=null,lastMethods=[];
   let hasObservations=false;
   const destinations=new Map();
   el.classList.add('signature-screen','phase3-insights-screen');
@@ -186,6 +200,7 @@ export function renderInsights(el, { year: initialYear, chartMode, detailsOpen: 
        `<button type="button" class="${className}" data-insights-action="${key}"${ariaLabel?` aria-label="${safe(ariaLabel)}"`:''}>${label}</button>`);
     const speciesMode=mode==='species';
     const methods=Object.entries(OBSERVATION_BREAKDOWN).filter(([key])=>key!=='unrecorded'||stats.fieldwork.methods.unrecorded);
+    lastStats=stats; lastMethods=methods;
     const detailsOpen=body.querySelector('.phase3-month-detail')?.open??initialDetailsOpen;
     if(!stats.total) {
       body.innerHTML='<section class="phase3-insights-empty"><span aria-hidden="true">✦</span>'+
@@ -216,7 +231,8 @@ export function renderInsights(el, { year: initialYear, chartMode, detailsOpen: 
         '<p class="phase3-panel-sub">'+(speciesMode?'Cumulatief aantal soorten op je jaarlijst':'Waarnemingen per maand, uitgesplitst naar waarnemingswijze')+'</p>'+
         '<div class="phase3-chart-wrap">'+chartSvg(stats,speciesMode,methods,
           (month,key)=>(destinations.set(`segment-${month.month}-${key}`,{route:'journal',year,month:month.month,method:key}),`segment-${month.month}-${key}`))+'</div>'+
-        (speciesMode?'':'<p class="phase3-panel-sub phase3-chart-hint">Tik op een kleurvlak om die waarnemingen in je dagboek te openen. Kleine aantallen kies je ook in de tabel hieronder.</p>')+
+        (speciesMode?'':'<p class="phase3-panel-sub phase3-chart-hint">Tik op een kleurvlak om die maand en wijze in je dagboek te openen, of kies hieronder.</p>'+
+          segmentPicker(stats,methods,pickerMonth))+
         (speciesMode?'':methodTotals(stats,methods,action))+
         chartDetails(stats,speciesMode,methods,detailsOpen,action)+
       '</section>'+
@@ -238,7 +254,12 @@ export function renderInsights(el, { year: initialYear, chartMode, detailsOpen: 
   }
 
   const onChange=e=>{
-    if(e.target.id==='insightsYear') { year=Number(e.target.value); rememberTarget?.({year}); draw(); }
+    if(e.target.id==='insightsYear') { year=Number(e.target.value); pickerMonth=null; rememberTarget?.({year}); draw(); }
+    else if(e.target.id==='insightsSegmentMonth' && lastStats) {
+      pickerMonth=Number(e.target.value);
+      const month=lastStats.months.find(m=>m.month===pickerMonth);
+      if(month) body.querySelector('#insightsSegmentMethods').innerHTML=segmentButtons(month,lastMethods);
+    }
   };
   const onToggle=e=>{
     if(e.target.matches('.phase3-month-detail')) rememberTarget?.({detailsOpen:e.target.open});
