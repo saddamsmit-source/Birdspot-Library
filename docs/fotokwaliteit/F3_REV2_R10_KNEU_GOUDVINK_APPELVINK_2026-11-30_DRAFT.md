@@ -1,6 +1,6 @@
 # Aviandra · F3-REV2-R10 Kneu, Goudvink en Appelvink
 
-**30 november 2026 · PARTIALLY TESTED · eigenaarbesluit voor de nieuwe bevindingen OPEN.** Basis `53191bc1ce72722d5ea91800aab6f110cd3a7925` (#416). Op 30 november koos Smittoe B voor R09b. De open controles van die eerdere batch wachten op zijn latere beoordeling. Kwaliteitsnorm v1.10 FINAL §§2.3 en 3.5. [Concept-PR #417](https://github.com/saddamsmit-source/Birdspot-Library/pull/417) · [R09b-dossier](F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md)
+**30 november 2026 · PARTIALLY TESTED · eigenaarbesluit B vastgelegd (R10b).** Basis `53191bc1ce72722d5ea91800aab6f110cd3a7925` (#416). Op 30 november koos Smittoe B voor R09b. De open controles van die eerdere batch wachten op zijn latere beoordeling. Kwaliteitsnorm v1.10 FINAL §§2.3 en 3.5. [Concept-PR #417](https://github.com/saddamsmit-source/Birdspot-Library/pull/417) · [R09b-dossier](F3_REV2_R09_GROENLING_PUTTER_SIJS_2026-11-29_DRAFT.md)
 
 ## 1 · Soortkaarten en veldkenmerken
 
@@ -103,4 +103,18 @@ CI op `9bbeaca`: 5/5 groen. Samsung en preview: NOT TESTED.
 - Onafhankelijke review OPEN.
 - Menselijke luistercontrole OPEN.
 
-**Eindmarkering · F3-REV2-R10 · PARTIALLY TESTED · eigenaarbesluit open.**
+## R10b · Optie B gekozen op 30 november 2026
+
+De eigenaar koos B (09:42, chat).
+
+- **Besluit.** De resterende R10-punten zijn per soort en op batchniveau in het F3-register gezet, voor zijn latere eigen controle. Het huidige materiaal en de bestaande beperkingen blijven staan. R11 (Roodmus, Huismus, Ringmus) mag starten.
+- **Geregistreerd als open:**
+  - datasetbrede statuscontrole van de 48 soorten met `Standvogel, ook wintergast · jaarrond`, inclusief Kneu;
+  - voorlopige vluchtfoto's van Kneu en Appelvink;
+  - ANWB NOT TESTED;
+  - menselijke luistercontrole van drie audio-kandidaten, die buiten de gids blijven;
+  - onafhankelijke soortreview.
+
+Stand R10b: **30/140** herbeoordeeld, **30** eigenaarbesluiten vastgelegd, **0** open, **0** volledige F3-aftekeningen.
+
+**Eindmarkering · F3-REV2-R10b · PARTIALLY TESTED · optie B vastgelegd.**
