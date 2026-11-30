@@ -6,6 +6,7 @@ from zipfile import ZipFile
 import json
 import os
 import subprocess
+import shutil
 import sys
 
 ticket = os.environ.pop('AVIANDRA_ARTLIST_3D_INPUT_20261201', '')
@@ -56,3 +57,14 @@ for file in ['sw.js', 'src/features/species/view.js', 'src/features/species/artl
     subprocess.run(['node', '--check', file], check=True)
 print('IJsvogel Artlist: origineel ZIP geverifieerd; twee selecteerbare GLB-varianten; JavaScript-syntax akkoord.', flush=True)
 
+
+# Vercel serves only these runtime files from its static output directory.
+public = Path('public')
+public.mkdir(exist_ok=True)
+for file in ['index.html', 'feedback-inbox.html', 'manifest.webmanifest', 'sw.js']:
+    shutil.copy2(file, public / file)
+for directory in ['icons', 'styles', 'src', 'assets']:
+    shutil.copytree(directory, public / directory, ignore=shutil.ignore_patterns('*.py', '__pycache__'), dirs_exist_ok=True)
+if sha256((public / target / 'ijsvogel-artlist-test.glb').read_bytes()).hexdigest() != check['sha256']:
+    raise SystemExit('Het gecontroleerde 3D-model ontbreekt in de preview-uitvoer.')
+print('Aviandra: app-shell, 3D-viewer en gecontroleerd GLB in de besloten static-uitvoer.', flush=True)
