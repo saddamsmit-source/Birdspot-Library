@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.84 · Eigen gidsfoto kiezen
+
+Via **Foto toevoegen** open je de fotokiezer. Je ziet de gekozen foto direct en kunt die vervangen voordat je opslaat. Het venster toont **Gebruik in mijn gids** met de privacytekst **Alleen op dit toestel**. Een voorstel aan de beheerder blijft een afzonderlijke actie met toestemming.
+
 ## Aviandra 1.27.83 · Gearchiveerde gidsmedia nooit meer offline (30 november 2026)
 
 De gearchiveerde Tjiftjaf-fladderfoto en de verborgen Fitis-roep komen niet meer in de offline cache, ook niet als ze los online worden opgevraagd. Offline zijn ze niet beschikbaar. De Fitis-zang, de overige gidsmedia en je eigen waarnemingen, foto's en opnamen blijven gewoon offline werken. [GitHub](https://github.com/saddamsmit-source/Birdspot-Library/pull/427).

@@ -39,8 +39,16 @@ def own_photo(panel, slot):
     return panel.locator(f'[data-guide-slot="{slot}"] .sd-guide-own img')
 
 
-def put(editor, photo):
-    editor.locator('input[type="file"]').set_input_files(photo)
+def put(editor, photo, screenshot=None):
+    with editor.page.expect_file_chooser() as picker:
+        editor.get_by_role('button', name='Foto toevoegen').click()
+    picker.value.set_files(photo)
+    expect(editor.get_by_role('button', name='Andere foto kiezen')).to_be_visible()
+    expect(editor.get_by_text(photo['name'], exact=True)).to_be_visible()
+    expect(editor.locator('.sd-guide-preview img')).to_be_visible()
+    editor.locator('.sd-guide-preview img').evaluate("img => img.decode()")
+    if screenshot:
+        editor.screenshot(path=str(SHOTS / screenshot))
     editor.get_by_role('button', name='Gebruik in mijn gids').click()
     expect(editor).to_be_hidden()
 
@@ -78,6 +86,9 @@ def main():
         stock = kuifeend.locator('[data-guide-slot="hero"] .sd-guide-stock')
         expect(stock).to_be_visible()
         editor = choose(kuifeend, 'hero')
+        expect(editor.get_by_role('button', name='Gebruik in mijn gids')).to_be_disabled()
+        expect(editor.locator('input[type="file"]')).to_be_hidden()
+        editor.screenshot(path=str(SHOTS / 'species_i_personal_photo_picker_390.png'))
         editor.locator('input[type="file"]').set_input_files({
             "name": "fout.jpg", "mimeType": "image/jpeg", "buffer": b"not an image",
         })
@@ -87,11 +98,14 @@ def main():
         expect(editor).to_be_hidden()
         expect(kuifeend).to_be_visible()
         editor = choose(kuifeend, 'hero')
+        expect(editor.get_by_role('button', name='Foto toevoegen')).to_be_visible()
+        expect(editor.locator('.sd-guide-preview img')).to_have_count(0)
+        expect(editor.get_by_role('button', name='Gebruik in mijn gids')).to_be_disabled()
         page.go_back()
         expect(editor).to_be_hidden()
         expect(kuifeend).to_be_visible()
         context.set_offline(True)
-        put(choose(kuifeend, 'hero'), PHOTO)
+        put(choose(kuifeend, 'hero'), PHOTO, 'species_i_personal_photo_picker_selected_390.png')
         expect(stock).to_be_hidden()
         own_photo(kuifeend, 'hero').evaluate("img => img.decode()")
         context.set_offline(False)

@@ -1,10 +1,16 @@
 import { deletePhoto, getPhotosBySpecies, savePhoto } from '../../data/db.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { escHtml } from '../../utils/html.js';
+import { appIcon } from '../../utils/icons.js';
 
 const MAX_UPLOAD = 15 * 1024 * 1024;
 const MAX_JPEG = 1500000;
 const MAX_SIDE = 1600;
+
+function acceptsPhoto(file) {
+  return file.size > 0 && file.size <= MAX_UPLOAD &&
+    /^image\/(?:jpeg|png|webp|gif|avif|heic|heif)$/.test(file.type);
+}
 
 export function personalGuideSlot(slot, label, stock = '') {
   return `<div class="sd-guide-personal" data-guide-slot="${escHtml(slot)}" data-slot-label="${escHtml(label)}">
@@ -19,7 +25,7 @@ function recordId(speciesId, slot) {
 }
 
 async function cleanPhoto(file) {
-  if (!file.size || file.size > MAX_UPLOAD || !/^image\/(?:jpeg|png|webp|gif|avif|heic|heif)$/.test(file.type)) {
+  if (!acceptsPhoto(file)) {
     throw new Error('Kies een foto van maximaal 15 MB, bijvoorbeeld JPG, PNG of WebP.');
   }
   let image;
@@ -66,23 +72,41 @@ export function mountPersonalGuide(sheet, species) {
   dialog.setAttribute('aria-labelledby', 'guidePhotoTitle');
   dialog.innerHTML = `<form>
     <div class="sd-guide-editor-head"><h2 id="guidePhotoTitle"></h2><button type="button" class="sd-guide-close" aria-label="Sluit fotovenster">×</button></div>
-    <label for="guidePhotoFile">Kies een foto die je zelf hebt gemaakt</label>
-    <input id="guidePhotoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif">
-    <p class="sd-guide-hint">‘Gebruik in mijn gids’ slaat de foto op dit toestel op. Insturen doe je apart.</p>
-    <button type="submit" class="sd-guide-save">Gebruik in mijn gids</button>
-    <button type="button" class="sd-guide-reset" hidden>Herstel standaardfoto</button>
+    <button type="button" class="sd-guide-picker" aria-labelledby="guidePhotoPickLabel" aria-describedby="guidePhotoPickHint" autofocus>
+      <span class="sd-guide-preview" hidden></span>
+      <span class="sd-guide-picker-row">
+        <span class="sd-guide-picker-icon">${appIcon('media')}</span>
+        <span class="sd-guide-picker-copy">
+          <strong id="guidePhotoPickLabel">Foto toevoegen</strong>
+          <span id="guidePhotoPickHint">Kies een foto die je zelf hebt gemaakt</span>
+        </span>
+        <span class="sd-guide-picker-cue" aria-hidden="true">+</span>
+      </span>
+    </button>
+    <input id="guidePhotoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif" hidden>
+    <div class="sd-guide-local">
+      <button type="submit" class="sd-guide-save" aria-describedby="guidePhotoLocalHint" disabled>${appIcon('book')}Gebruik in mijn gids</button>
+      <p class="sd-guide-hint" id="guidePhotoLocalHint">Alleen op dit toestel</p>
+      <button type="button" class="sd-guide-reset" hidden>${appIcon('repeat')}Herstel standaardfoto</button>
+    </div>
     <details class="sd-guide-feedback">
-      <summary>Foto voorstellen aan de beheerder</summary>
-      <label for="guidePhotoComment">Toelichting (optioneel)</label>
-      <textarea id="guidePhotoComment" maxlength="500" rows="2"></textarea>
-      <label class="sd-guide-consent"><input type="checkbox"> Ik heb deze foto gemaakt en geef toestemming om die voor de gids te beoordelen.</label>
-      <button type="button" class="sd-guide-submit">Stuur foto ter beoordeling</button>
-      <button type="button" class="sd-guide-download" hidden>Download fotovoorstel</button>
+      <summary>${appIcon('note')}<span>Foto voorstellen aan de beheerder</span></summary>
+      <div class="sd-guide-feedback-fields">
+        <label for="guidePhotoComment">Toelichting (optioneel)</label>
+        <textarea id="guidePhotoComment" maxlength="500" rows="2"></textarea>
+        <label class="sd-guide-consent"><input type="checkbox"> Ik heb deze foto gemaakt en geef toestemming om die voor de gids te beoordelen.</label>
+        <button type="button" class="sd-guide-submit">Stuur foto ter beoordeling</button>
+        <button type="button" class="sd-guide-download" hidden>Download fotovoorstel</button>
+      </div>
     </details>
     <p class="sd-guide-status" role="status"></p>
   </form>`;
   sheet.append(dialog);
   const fileInput = dialog.querySelector('input[type="file"]');
+  const picker = dialog.querySelector('.sd-guide-picker');
+  const pickerLabel = dialog.querySelector('#guidePhotoPickLabel');
+  const pickerHint = dialog.querySelector('#guidePhotoPickHint');
+  const preview = dialog.querySelector('.sd-guide-preview');
   const save = dialog.querySelector('.sd-guide-save');
   const reset = dialog.querySelector('.sd-guide-reset');
   const send = dialog.querySelector('.sd-guide-submit');
@@ -91,7 +115,7 @@ export function mountPersonalGuide(sheet, species) {
   const consent = dialog.querySelector('input[type="checkbox"]');
   const feedback = dialog.querySelector('.sd-guide-feedback');
   const comment = dialog.querySelector('textarea');
-  let slot, busy = false, closed = false, draft;
+  let slot, busy = false, closed = false, draft, previewUrl;
 
   function redraw(key) {
     const el = scopes.get(key);
@@ -135,8 +159,37 @@ export function mountPersonalGuide(sheet, species) {
 
   function toggleBusy(value) {
     busy = value;
-    for (const button of [save, reset, send, download]) button.disabled = value;
+    for (const button of [picker, reset, send, download]) button.disabled = value;
     fileInput.disabled = value;
+    save.disabled = value || !fileInput.files.length;
+  }
+
+  function clearPreview() {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = undefined;
+    preview.replaceChildren();
+    preview.hidden = true;
+  }
+
+  function renderSelection() {
+    clearPreview();
+    const file = fileInput.files[0];
+    pickerLabel.textContent = file ? 'Andere foto kiezen' : 'Foto toevoegen';
+    pickerHint.textContent = file ? file.name : 'Kies een foto die je zelf hebt gemaakt';
+    save.disabled = busy || !file;
+    if (!file || !acceptsPhoto(file)) return;
+
+    previewUrl = URL.createObjectURL(file);
+    const image = document.createElement('img');
+    image.alt = '';
+    image.addEventListener('load', () => {
+      if (image.parentNode === preview) preview.hidden = false;
+    }, {once: true});
+    image.addEventListener('error', () => {
+      if (image.parentNode === preview) clearPreview();
+    }, {once: true});
+    preview.append(image);
+    image.src = previewUrl;
   }
 
   function closeEditor() {
@@ -152,7 +205,17 @@ export function mountPersonalGuide(sheet, species) {
   dialog.addEventListener('cancel', event => {
     if (busy) event.preventDefault();
   });
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    fileInput.value = '';
+    clearPreview();
+  });
   dialog.querySelector('.sd-guide-close').addEventListener('click', closeEditor);
+  picker.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => {
+    status.textContent = '';
+    renderSelection();
+  });
   dialog.addEventListener('input', () => {
     draft = undefined;
     download.hidden = true;
@@ -162,6 +225,7 @@ export function mountPersonalGuide(sheet, species) {
     if (!el || dialog.open) return;
     slot = el.dataset.guideSlot;
     dialog.querySelector('form').reset();
+    renderSelection();
     dialog.querySelector('h2').textContent = el.dataset.slotLabel;
     status.textContent = '';
     download.hidden = true;
@@ -254,6 +318,7 @@ export function mountPersonalGuide(sheet, species) {
   return () => {
     closed = true;
     dialog.close();
+    clearPreview();
     for (const url of urls.values()) URL.revokeObjectURL(url);
   };
 }
