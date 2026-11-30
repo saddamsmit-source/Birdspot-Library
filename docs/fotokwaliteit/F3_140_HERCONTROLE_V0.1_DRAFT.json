@@ -13199,6 +13199,9 @@
               "round": "F3-REV2-R16b",
               "note": "OsloPhylloscopus.ogg (sp057-call.mp3) van audio.sp057 naar retired.sp057; audioregister mediaCount 1 met retiredClips en pilotException; zang blijft; APP_VERSION 1.27.81."
             }
+          ],
+          "openEvidence": [
+            "Luistercontrole Fitis-roep (OsloPhylloscopus.ogg) vóór terugkeer; geregistreerd 30-11-2026 16:44."
           ]
         }
       }
@@ -14013,7 +14016,10 @@
             "remainingOpen": []
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "openEvidence": [
+            "Bronoriginelen (Commons/iNaturalist) niet opnieuw gelezen deze sessie."
+          ]
         }
       }
     },
@@ -14185,7 +14191,11 @@
             "remainingOpen": []
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "openEvidence": [
+            "Grasmus-pootkleur (\"oranje poten\") in de Braamsluiper-kenmerktekst: bron ontbreekt.",
+            "Bronoriginelen (Commons) niet opnieuw gelezen deze sessie."
+          ]
         }
       }
     },
@@ -14428,7 +14438,13 @@
             "remainingOpen": []
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "openEvidence": [
+            "LK-039 juvenielen zonder geverifieerd fotopaar.",
+            "Luistercontrole Goudhaantje-roep (XC501794).",
+            "Bronoriginelen (Commons) niet opnieuw gelezen deze sessie.",
+            "Eigenaarbesluit vluchtfoto japonensis blijft open."
+          ]
         }
       }
     },
@@ -14514,7 +14530,133 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (all shown photos checked against source images; no FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R18 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R18 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R18",
+          "date": "2026-11-30",
+          "base": "782e5a53eedc4195eac9ec1de5b31d0f30d0888d",
+          "pr": 426,
+          "reviewer": "Claude (Opus 5.5, Claude Code cloud) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R18_VUURGOUDHAAN_BOOMKLEVER_BOOMKRUIPER_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto (Mannetje)",
+              "path": "/assets/species/plumage/sp064-hero-male.webp",
+              "blobSha": "bbdcce0fa62f5a0031706db19618a36e7eeeda19",
+              "source": "https://commons.wikimedia.org/wiki/File:Firecrest_2024_01_28_01.jpg",
+              "author": "Alexis Lours",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: brede witte wenkbrauw, zwarte oogstreep, oranje-gele kruin, bronskleurige halszijde)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Hoofdfoto mannetje: fotograaf benoemt zingend mannetje; oranje kruinveld zichtbaar)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r18 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "22e047d8ce3ea4a1ab80d69d9a760ca81a8404e1",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r18/origcheck.json",
+              "findings": "Uitstekende hoofdfoto; gebruikt in het paneel met Goudhaantje (LK-038)."
+            },
+            {
+              "role": "Overige herkenningsfoto",
+              "path": "/assets/species/sp064.webp",
+              "blobSha": "232308e0847f5d53348524996245544e1b8a7fda",
+              "source": "https://commons.wikimedia.org/wiki/File:Common_firecrest_Franconville_03.jpg",
+              "author": "Alexis Lours",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: witte wenkbrauw, zwarte oogstreep, goudkleurige kruinstreep, groene rug)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Overige: soortportret zonder geslachtslabel)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r18 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "860554058c771325b0656af91e13ab58a5534731",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r18/origcheck.json",
+              "findings": "Goed."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "PARTIALLY TESTED (soortpagina is gidsbron van de eerste ronde; deze sessie niet opnieuw geopend. VroegeVogels: fellere kleuren en zwarte oogstreep)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/vuurgoudhaan",
+              "readDate": "2026-11-30",
+              "findings": "Gezichtskenmerk klopt met de kaart."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (CBS/NEM: Vuurgoudhaan behoort tot de sterkst toegenomen broedvogels; VroegeVogels over het Sovon-jaarrapport t/m 2025: stijgende lijn, broedt in loof- en gemengd bos; Sovon-Nieuws 2001: in Nederland veel meer als trekvogel bekend dan Goudhaan)",
+              "url": "https://www.cbs.nl/nl-nl/nieuws/2024/19/toename-broedvogels-moeras-en-zoetwater-afname-boerenlandvogels"
+            },
+            "redList": {
+              "status": "VERIFIED (niet op de Rode Lijst vogels 2017; app toont geen Rode Lijst-status)",
+              "url": "https://zoek.officielebekendmakingen.nl/stcrt-2017-68427.pdf",
+              "readDate": "2026-11-30"
+            },
+            "other": [
+              "https://www.bnnvara.nl/vroegevogels/artikelen/rapport-broedvogels-van-nederland-toont-nieuwe-trends",
+              "https://natuurtijdschriften.nl/pub/1022457/SVNN2001014003008.pdf",
+              "https://natuurtijdschriften.nl/pub/1030957/BLKL2025051003002.pdf"
+            ],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (witte wenkbrauw, zwarte oogstreep, oranje middenkruin bij mannetje; geen tegenstrijdigheid)",
+            "statusAndHabitat": "NOT VERIFIED (\"Standvogel, ook doortrekker · jaarrond\": Sovon-Nieuws 2001 noemt de soort in Nederland veel meer trekvogel dan de Goudhaan; winterwaarnemingen bestaan (Blauwe Klauwier 2025). Of \"standvogel\" het juiste hoofdlabel is, vraagt de volledige Vogelbescherming- en Sovon-soortpagina; habitat loof- en gemengd bos klopt)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Vuurgoudhaan ↔ Goudhaantje volwassen (LK-038)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px en offline 390 px)",
+              "photoEquivalence": "VERIFIED (rust naast rust)",
+              "diagnosticText": "PARTIALLY TESTED (wenkbrauw en oogstreep; VroegeVogels: fellere kleuren en zwarte oogstreep)"
+            },
+            {
+              "pair": "Vuurgoudhaan ↔ Goudhaantje juveniel (LK-039)",
+              "bothDirections": "N/A (geen fotopaneel: Vuurgoudhaan-juveniel gearchiveerd in F3-R18 QA; browsertest bevestigt precies 1 paneel)",
+              "photoEquivalence": "NOT TESTED (geen geverifieerd fotopaar)",
+              "diagnosticText": "PARTIALLY TESTED (vergelijkingstekst bestaat in de data maar wordt zonder fotopaar niet getoond)"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (zang en roep, in de app zichtbaar als \"Niet gecontroleerd\"; menselijke luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp064-song.mp3",
+                "blobSha": "1f9ade2726b3d7281beff216b36f998cb7dba1cf",
+                "source": "https://commons.wikimedia.org/wiki/File:Regulus_ignicapilla_-_Common_Firecrest_XC545837.mp3",
+                "author": "Benoît Van Hecke",
+                "license": "CC BY-SA 4.0",
+                "sourceSha1": "045925ad1248faf7dd9b75d8b7364faf4f0f82c0",
+                "status": "NOT TESTED (Regulus ignicapilla - Common Firecrest XC545837.mp3; origcheck origcheck-r18: rechten gelijk aan Commons, soort en geluidstype alleen bronlabel; zang, Vienne (FR); niet beluisterd)"
+              },
+              {
+                "path": "/assets/species/audio/sp064-call.mp3",
+                "blobSha": "bdf1eb88ab2f966777140704af3ec27843d95012",
+                "source": "https://commons.wikimedia.org/wiki/File:Regulus_ignicapilla_-_Common_Firecrest_XC531032.mp3",
+                "author": "Benoît Van Hecke",
+                "license": "CC BY-SA 4.0",
+                "sourceSha1": "25e89e05f86dcf2c5543734efd6a6b17b332cdf0",
+                "status": "NOT TESTED (Regulus ignicapilla - Common Firecrest XC531032.mp3; origcheck origcheck-r18: rechten gelijk aan Commons, soort en geluidstype alleen bronlabel; roep, Vienne (FR); niet beluisterd)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r18_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
+          "materialGaps": [
+            "Statuslabel \"Standvogel, ook doortrekker\": Sovon-Nieuws 2001 noemt de soort in Nederland vooral trekvogel (bewijs nodig: volledige Vogelbescherming- en Sovon-soortpagina; eigenaarbesluit pas met dat bewijs).",
+            "LK-039 juvenielen: geen geverifieerde Vuurgoudhaan-juveniel (bewijs nodig: foto met leeftijdsannotatie en licentie).",
+            "Geen vrouwtjes- of vluchtfoto.",
+            "Zang en roep uit Frankrijk niet beluisterd (luistercontrole open).",
+            "ANWB NOT TESTED; onafhankelijke review open."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -14610,6 +14752,139 @@
           "plumageAndTrueFlight": {
             "reason": "Geen juveniele foto gezocht: juveniel is nooit een vulpositie (eigenaarbesluit 16/17-11); positie open, niet VERIFIED."
           }
+        },
+        "secondReview": {
+          "round": "F3-REV2-R18",
+          "date": "2026-11-30",
+          "base": "782e5a53eedc4195eac9ec1de5b31d0f30d0888d",
+          "pr": 426,
+          "reviewer": "Claude (Opus 5.5, Claude Code cloud) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R18_VUURGOUDHAAN_BOOMKLEVER_BOOMKRUIPER_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp065.webp",
+              "blobSha": "916eda7cb338b6a5313cfbe7b0b6cc8f441ca8de",
+              "source": "https://commons.wikimedia.org/wiki/File:Kleiber_(Sitta_europaea_caesia)_Val_Roseg.jpg",
+              "author": "Chme82",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: blauwgrijze rug, zwarte oogstreep, rechte snavel, warm oranjebruine onderzijde; ondersoort caesia - de Nederlandse vorm)",
+              "quality": "VERIFIED (scherp, volledige vogel op rots)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslacht open)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r19 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "86b6db9c2e39276c9df2263cdbb0dbf71888b951",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r19/origcheck.json",
+              "findings": "Goede hoofdfoto."
+            },
+            {
+              "role": "Overige herkenningsfoto's",
+              "path": "/assets/species/plumage/sp065-head-down.webp",
+              "blobSha": "4733c218535b0623eacdb1df0289262419973ba9",
+              "source": "https://commons.wikimedia.org/wiki/File:Eurasian_nuthatch_(50430565526).jpg",
+              "author": "hedera.baltica",
+              "license": "CC BY-SA 2.0",
+              "identity": "VERIFIED (visueel: Boomklever kop omlaag op de stam, zwarte oogstreep, rechte snavel)",
+              "quality": "VERIFIED (scherp)",
+              "roleCheck": "VERIFIED (Overige: kop omlaag op de stam, kenmerkend gedrag)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r19 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd, auteursnaam ingekort t.o.v. Commons (hedera.baltica from Wrocław, Poland); licentie gelijk; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "2cc74109221aa19bbcd857399af557c924d0bff9",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r19/origcheck.json",
+              "findings": "Gebruikt in het paneel met Boomkruiper (LK-041)."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp065-flight.webp",
+              "blobSha": "8d0c4998e8c35aaaefc69a85222fe7d81efc6fdf",
+              "source": "https://commons.wikimedia.org/wiki/File:Kleiber_Flug.jpg",
+              "author": "C. Robiller / naturlichter.de",
+              "license": "CC BY-SA 3.0",
+              "identity": "VERIFIED (visueel: Boomklever in vrije vlucht, oogstreep, warme flank, staartpatroon)",
+              "quality": "PARTIALLY TESTED (scherp maar 640 x 640 px; detail beperkt bij vergroten)",
+              "roleCheck": "VERIFIED (In vlucht: echte vrije vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r19 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd, auteursnaam ingekort t.o.v. Commons (C. Robiller / naturlichter.de ( Hyla meridionalis )); licentie gelijk; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "b27ff649d9282ed3092d32152d3dda66f59c938c",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r19/origcheck.json",
+              "findings": "Bruikbaar; grotere vluchtfoto gewenst."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "PARTIALLY TESTED (soortpagina is gidsbron van de eerste ronde; deze sessie niet opnieuw geopend)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/boomklever",
+              "readDate": "2026-11-30",
+              "findings": "Niet opnieuw getoetst."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (stats.sovon.nl 14790: landelijke broedpopulatie sinds 1985 minstens verdubbeld, verbreidt zich naar laag Nederland; uitgevlogen jongen zwerven enkele tientallen kilometers; CBS: matige toename sinds 1990 en laatste 12 jaar)",
+              "url": "https://stats.sovon.nl/stats/soort/14790"
+            },
+            "redList": {
+              "status": "VERIFIED (niet op de Rode Lijst vogels 2017; app toont geen Rode Lijst-status)",
+              "url": "https://zoek.officielebekendmakingen.nl/stcrt-2017-68427.pdf",
+              "readDate": "2026-11-30"
+            },
+            "other": [
+              "https://www.cbs.nl/nl-nl/cijfers/detail/84563NED"
+            ],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (blauwgrijze rug, zwarte oogstreep, rechte snavel, kop omlaag langs de stam; geen tegenstrijdigheid)",
+            "statusAndHabitat": "PARTIALLY TESTED (\"Standvogel · jaarrond\" past bij Sovon: jongen zwerven enkele tientallen kilometers; oudere loofbossen en parken klopt)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Boomklever ↔ Boomkruiper (LK-041)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px en offline 390 px)",
+              "photoEquivalence": "VERIFIED (beide op de stam)",
+              "diagnosticText": "PARTIALLY TESTED (rechte snavel en kop omlaag vs. kromme snavel en steunstaart; geen tegenstrijdigheid)"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (zang en roep, in de app zichtbaar als \"Niet gecontroleerd\"; roep heeft volgens de bron Goudhaantje op de achtergrond; menselijke luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp065-song.mp3",
+                "blobSha": "6d6590fccbe0fb1c75f05834d217cea1d9ab8ee3",
+                "source": "https://commons.wikimedia.org/wiki/File:Sitta_europaea_-_Eurasian_Nuthatch_XC433160.mp3",
+                "author": "Joost van Bruggen",
+                "license": "CC BY-SA 4.0",
+                "sourceSha1": "c5c9b259b4770b83e180426aad0c2c5238d375f2",
+                "status": "NOT TESTED (Sitta europaea - Eurasian Nuthatch XC433160.mp3; origcheck origcheck-r19: rechten gelijk aan Commons, soort en geluidstype alleen bronlabel; zang, Borculo (NL); niet beluisterd)"
+              },
+              {
+                "path": "/assets/species/audio/sp065-call.mp3",
+                "blobSha": "8d7015eadb19faf45234a1c90ab245d53218128f",
+                "source": "https://commons.wikimedia.org/wiki/File:XC164989-Eurasian_Nuthatch_call_Oostermaet_NL_2014.ogg",
+                "author": "Sander Pieterse",
+                "license": "CC BY-SA 3.0",
+                "sourceSha1": "510a958a29e536702ecbdca6f0e8affc3fd73572",
+                "status": "NOT TESTED (XC164989-Eurasian Nuthatch call Oostermaet NL 2014.ogg; origcheck origcheck-r19: rechten gelijk aan Commons, soort en geluidstype alleen bronlabel; roep, Lettele (NL), Goudhaantje op de achtergrond; niet beluisterd)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r18_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
+          "materialGaps": [
+            "Vluchtfoto 640 x 640 px: echte vrije vlucht maar lage resolutie (bewijs nodig: grotere gelicenseerde vluchtfoto).",
+            "Auteursnamen van de kop-omlaag- en vluchtfoto zijn ingekort t.o.v. Commons (licentie gelijk; bewijs nodig: eigenaarkeuze of de volledige naamsvermelding wordt overgenomen).",
+            "Geen juveniel- of vrouwtjesfoto (geslacht op losse foto lastig, zoals de kaart vermeldt).",
+            "Roep heeft Goudhaantje op de achtergrond; beide opnamen niet beluisterd.",
+            "ANWB NOT TESTED; onafhankelijke review open."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
         }
       }
     },
@@ -14701,6 +14976,136 @@
           "plumageAndTrueFlight": {
             "reason": "Geslachten gelijk; juveniel niet vrijgegeven wegens onbewezen soort en vrije vlucht niet gezocht (eigenaarbesluit 16/17-11); posities open, niet VERIFIED."
           }
+        },
+        "secondReview": {
+          "round": "F3-REV2-R18",
+          "date": "2026-11-30",
+          "base": "782e5a53eedc4195eac9ec1de5b31d0f30d0888d",
+          "pr": 426,
+          "reviewer": "Claude (Opus 5.5, Claude Code cloud) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R18_VUURGOUDHAAN_BOOMKLEVER_BOOMKRUIPER_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp066.webp",
+              "blobSha": "ab1f4cd30e157f350bad18426c877cde1062c966",
+              "source": "https://commons.wikimedia.org/wiki/File:Gartenbauml%C3%A4uferchen.jpg",
+              "author": "Jan Matthies",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: Boomkruiper met warmbruine achterflank, korte zwakke wenkbrauw, kromme snavel, steunstaart)",
+              "quality": "PARTIALLY TESTED (scherp, maar sterk nabewerkt: warme tint en verscherping)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslachten gelijk)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r19 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "8cb7326f3fb4a57348c088316c6c4b437a088bbd",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r19/origcheck.json",
+              "findings": "Kleurbewerking beperkt de flankvergelijking met Taigaboomkruiper."
+            },
+            {
+              "role": "Overige herkenningsfoto's",
+              "path": "/assets/species/plumage/sp066-wing.webp",
+              "blobSha": "4c26b9f6341675337c4ab3a1c154509eae0e9931",
+              "source": "https://commons.wikimedia.org/wiki/File:Short-toed_treecreeper_(Certhia_brachydactyla_brachydactyla).jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: Boomkruiper op de stam, lange kromme snavel, vleugelband zichtbaar; fotograaf noemt C. b. brachydactyla)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Overige: vleugelband op de stam)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r19 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "125e67a30196128fb0645141357141c133950d21",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r19/origcheck.json",
+              "findings": "Gebruikt in het paneel met Taigaboomkruiper (LK-040)."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "PARTIALLY TESTED (soortpagina is gidsbron van de eerste ronde; deze sessie niet opnieuw geopend)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/boomkruiper",
+              "readDate": "2026-11-30",
+              "findings": "Niet opnieuw getoetst."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (CBS: matige toename sinds 1990 en laatste 12 jaar; stats.sovon.nl 14862: Taigaboomkruipers blijven jaarrond min of meer in hun broedgebied, Noord-Europese vorm zeldzame gast; Het Vogeljaar/Fitis 2005: vleugelstreep regelmatig stapsgewijs bij Boomkruiper, onregelmatig bij Taiga - met overlap)",
+              "url": "https://stats.sovon.nl/stats/soort/14862"
+            },
+            "redList": {
+              "status": "VERIFIED (niet op de Rode Lijst vogels 2017; app toont geen Rode Lijst-status)",
+              "url": "https://zoek.officielebekendmakingen.nl/stcrt-2017-68427.pdf",
+              "readDate": "2026-11-30"
+            },
+            "other": [
+              "https://www.cbs.nl/nl-nl/cijfers/detail/84563NED",
+              "https://natuurtijdschriften.nl/pub/518482/FIT2005041004009.pdf"
+            ],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (bruin gevlekte rug, kromme snavel, stijve staart, klimt omhoog; Taiga-onderscheid vraagt meerdere kenmerken en geluid - consistent met Fitis 2005 (overlap in vleugelstreep))",
+            "statusAndHabitat": "PARTIALLY TESTED (\"Standvogel · jaarrond\" klopt; bos, parken en tuinen met oudere bomen)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Boomklever ↔ Boomkruiper (LK-041)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px en offline 390 px)",
+              "photoEquivalence": "VERIFIED (beide op de stam)",
+              "diagnosticText": "PARTIALLY TESTED (rechte snavel en kop omlaag vs. kromme snavel en steunstaart; geen tegenstrijdigheid)"
+            },
+            {
+              "pair": "Boomkruiper ↔ Taigaboomkruiper (LK-040)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px)",
+              "photoEquivalence": "VERIFIED (vleugel naast vleugel op de stam)",
+              "diagnosticText": "PARTIALLY TESTED (flank, wenkbrauw, vleugelband; Fitis 2005 bevestigt dat het vleugelpatroon helpt maar overlapt)"
+            },
+            {
+              "pair": "Boomkruiper ↔ Winterkoning (LK-029)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (Boomkruiper op stam vs. Winterkoning in rust; houding verschilt)",
+              "diagnosticText": "PARTIALLY TESTED (staart en snavel; geen tegenstrijdigheid)"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (zang en roep, in de app zichtbaar als \"Niet gecontroleerd\"; geluid is bij Boomkruiper/Taigaboomkruiper een hoofdkenmerk; menselijke luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp066-song.mp3",
+                "blobSha": "1dfc518447cf746e8dbdfea4ef551781414f3b70",
+                "source": "https://commons.wikimedia.org/wiki/File:Certhia_brachydactyla_-_Short-toed_Treecreeper_XC543231.mp3",
+                "author": "Benoît Van Hecke",
+                "license": "CC BY-SA 4.0",
+                "sourceSha1": "7bfd5f78c135858c2a1ba2cfc6ecf28bc1d40502",
+                "status": "NOT TESTED (Certhia brachydactyla - Short-toed Treecreeper XC543231.mp3; origcheck origcheck-r19: rechten gelijk aan Commons, soort en geluidstype alleen bronlabel; zang, Vienne (FR); niet beluisterd)"
+              },
+              {
+                "path": "/assets/species/audio/sp066-call.mp3",
+                "blobSha": "4e9b6db8159c546efc4c076b056e20a569f30d90",
+                "source": "https://commons.wikimedia.org/wiki/File:Certhia_brachydactyla_-_Short-toed_Treecreeper_XC474508.mp3",
+                "author": "Marie-Lan Taÿ Pamart",
+                "license": "CC BY-SA 4.0",
+                "sourceSha1": "7dae77cd95ca25a06bf57ff356fa3fe2470bf9c5",
+                "status": "NOT TESTED (Certhia brachydactyla - Short-toed Treecreeper XC474508.mp3; origcheck origcheck-r19: rechten gelijk aan Commons, soort en geluidstype alleen bronlabel; roep, Parijs (FR); niet beluisterd)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r18_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
+          "materialGaps": [
+            "Hoofdfoto sterk nabewerkt (warme tint, verscherping); kenmerken zichtbaar maar kleur beperkt bruikbaar voor de flankvergelijking met Taigaboomkruiper (bewijs nodig: kleurgetrouwere foto).",
+            "Geen juveniel- of vluchtfoto (juveniel in F3-R19 niet vrijgegeven).",
+            "Zang en roep uit Frankrijk niet beluisterd; geluid is hoofdkenmerk tegenover Taigaboomkruiper.",
+            "ANWB NOT TESTED; onafhankelijke review open."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
         }
       }
     },
@@ -23900,12 +24305,26 @@
         "ownerStart": "30-11-2026 15:23: eigenaar koos B voor R16 en gaf opdracht direct door te gaan met R17",
         "dossier": "docs/fotokwaliteit/F3_REV2_R17_GRASMUS_BRAAMSLUIPER_GOUDHAANTJE_2026-11-30_DRAFT.md",
         "pr": 424
+      },
+      {
+        "round": "F3-REV2-R18",
+        "species": [
+          "sp064",
+          "sp065",
+          "sp066"
+        ],
+        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "date": "2026-11-30",
+        "baseSHA": "782e5a53eedc4195eac9ec1de5b31d0f30d0888d",
+        "ownerStart": "30-11-2026 16:44: eigenaar gaf opdracht R18 te hervatten na offline-herstel en Dagboek-UX (checkpoints #425)",
+        "dossier": "docs/fotokwaliteit/F3_REV2_R18_VUURGOUDHAAN_BOOMKLEVER_BOOMKRUIPER_2026-11-30_DRAFT.md",
+        "pr": 426
       }
     ],
     "counts": {
       "total": 140,
-      "reexamined": 51,
-      "ownerGateOpen": 3,
+      "reexamined": 54,
+      "ownerGateOpen": 6,
       "ownerDecisions": 48,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
