@@ -440,7 +440,7 @@
 .phase3-chart-segment {cursor:pointer;}
 .phase3-chart-segment:hover {filter:brightness(1.08);}
 .phase3-chart-hint {margin:6px 0 10px;}
-.phase3-segment-picker {display:grid;gap:8px;margin:4px 0 14px;}
+.phase3-segment-picker {display:grid;gap:8px;margin:4px 0 14px;padding-top:12px;border-top:1px solid var(--line);}
 .phase3-segment-picker label {font-size:.8125rem;font-weight:700;color:var(--ink);}
 .phase3-segment-picker select {
   min-height:44px;border:1px solid var(--field-border);border-radius:11px;background:var(--surface);

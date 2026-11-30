@@ -65,7 +65,7 @@ function segmentPicker(stats, methods, month) {
   const chosen=active.find(m=>m.month===month)||stats.topMonth||active[0];
   return `<div class="phase3-segment-picker">
     <label for="insightsSegmentMonth">Open een maand en wijze</label>
-    <select id="insightsSegmentMonth">${active.map(m=>`<option value="${m.month}"${m.month===chosen.month?' selected':''}>${safe(m.name)} · ${m.count}</option>`).join('')}</select>
+    <select id="insightsSegmentMonth">${active.map(m=>`<option value="${m.month}"${m.month===chosen.month?' selected':''}>${safe(m.name)} · ${countLabel(m.count)}</option>`).join('')}</select>
     <ul class="phase3-method-list" id="insightsSegmentMethods" aria-live="polite">${segmentButtons(chosen, methods)}</ul>
   </div>`;
 }
@@ -231,9 +231,9 @@ export function renderInsights(el, { year: initialYear, chartMode, detailsOpen: 
         '<p class="phase3-panel-sub">'+(speciesMode?'Cumulatief aantal soorten op je jaarlijst':'Waarnemingen per maand, uitgesplitst naar waarnemingswijze')+'</p>'+
         '<div class="phase3-chart-wrap">'+chartSvg(stats,speciesMode,methods,
           (month,key)=>(destinations.set(`segment-${month.month}-${key}`,{route:'journal',year,month:month.month,method:key}),`segment-${month.month}-${key}`))+'</div>'+
-        (speciesMode?'':'<p class="phase3-panel-sub phase3-chart-hint">Tik op een kleurvlak om die maand en wijze in je dagboek te openen, of kies hieronder.</p>'+
+        (speciesMode?'':methodTotals(stats,methods,action)+
+          '<p class="phase3-panel-sub phase3-chart-hint">Tik op een kleurvlak om die maand en wijze in je dagboek te openen, of kies hieronder.</p>'+
           segmentPicker(stats,methods,pickerMonth))+
-        (speciesMode?'':methodTotals(stats,methods,action))+
         chartDetails(stats,speciesMode,methods,detailsOpen,action)+
       '</section>'+
       fieldworkMarkup(stats,action)+
