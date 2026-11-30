@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.83 · Gearchiveerde gidsmedia nooit meer offline (30 november 2026)
+
+De gearchiveerde Tjiftjaf-fladderfoto en de verborgen Fitis-roep komen niet meer in de offline cache, ook niet als ze los online worden opgevraagd. Offline zijn ze niet beschikbaar. De Fitis-zang, de overige gidsmedia en je eigen waarnemingen, foto's en opnamen blijven gewoon offline werken. [GitHub](https://github.com/saddamsmit-source/Birdspot-Library/pull/427).
+
 ## Aviandra 1.27.82 · Offline cache volgt de gids (30 november 2026)
 
 Na een update verdwijnen de gearchiveerde Tjiftjaf-fladderfoto en de verborgen Fitis-roep nu ook uit de offline cache. De Fitis-zang, de overige gidsmedia en je eigen waarnemingen, foto's en opnamen blijven staan. Onder een subpad (zoals een GitHub Pages-projectpagina) worden gidsfoto's en gidsopnamen nu ook echt offline bewaard. [GitHub](https://github.com/saddamsmit-source/Birdspot-Library/pull/425).

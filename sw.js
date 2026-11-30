@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.82';
+const APP_VERSION = '1.27.83';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 
@@ -231,13 +231,33 @@ const RETIRED_MEDIA_PATHS = [
   'assets/species/audio/sp057-call.mp3',      // Fitis-roep: verborgen tot luistercontrole
 ];
 
+// Scope- én root-paden; een vergelijking op pathname negeert queryparameters vanzelf.
+const RETIRED_MEDIA_PATHNAMES = new Set(RETIRED_MEDIA_PATHS.flatMap(path => [atScope(path), '/' + path]));
+const isRetiredGuideMedia = url => RETIRED_MEDIA_PATHNAMES.has(url.pathname);
+
 async function purgeRetiredGuideMedia() {
   try {
-    const media = await caches.open(MEDIA_CACHE);
-    // Zowel de scope-sleutel als de root-sleutel die oudere versies onder een subpad gebruikten.
-    const keys = RETIRED_MEDIA_PATHS.flatMap(path => [atScope(path), '/' + path]);
-    await Promise.all(keys.map(key => media.delete(key, { ignoreSearch: true })));
+    // Alleen deze sleutels, ook met queryparameters (ignoreSearch), uit elke Aviandra-cache:
+    // birdspot-media en de app-cache (waar de netwerk-eerst-route ze eerder kon wegschrijven).
+    const names = (await caches.keys()).filter(name => name === MEDIA_CACHE || name.startsWith('birdspot-app-'));
+    for (const name of names) {
+      const cache = await caches.open(name);
+      await Promise.all([...RETIRED_MEDIA_PATHNAMES].map(key => cache.delete(key, { ignoreSearch: true })));
+    }
   } catch (err) { console.warn('[SW] gearchiveerde gidsmedia niet opgeruimd', err?.message); }
+}
+
+// 1.27.83: gearchiveerde gidsmedia nooit via een cache. Alleen het netwerk; offline 503. Zo kan een
+// directe online aanvraag (ook met query, Range of als <img>/<audio>) het bestand niet terug in de cache zetten.
+async function networkOnlyRetired(request) {
+  try {
+    return await fetch(request, { cache: 'no-store' });
+  } catch (_) {
+    return new Response('Gearchiveerde gidsmedia: niet offline beschikbaar', {
+      status: 503,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
+    });
+  }
 }
 
 // ── Activate: verwijder verouderde code-caches ─────────────────────────────
@@ -295,6 +315,12 @@ self.addEventListener('fetch', event => {
   if (url.pathname.startsWith(atScope('api/'))) return;
   // De optionele intro mag byte-ranges rechtstreeks bij de host ophalen.
   if (url.pathname === atScope('assets/aviandra-intro.mp4')) return;
+
+  // Gearchiveerde gidsmedia vóór alle cache-routes (audio, afbeelding, netwerk-eerst) afhandelen.
+  if (isRetiredGuideMedia(url)) {
+    event.respondWith(networkOnlyRetired(request));
+    return;
+  }
 
   if (url.pathname.startsWith(atScope('assets/species/audio/'))) {
     event.respondWith(guideAudioResponse(request));

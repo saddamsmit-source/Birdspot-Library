@@ -1,4 +1,4 @@
-"""Aviandra 1.27.82: gearchiveerde gidsmedia verdwijnt ook uit een bestaande offline cache.
+"""Aviandra 1.27.82/1.27.83: gearchiveerde gidsmedia staat nooit (meer) in een offline cache.
 
 Regressie: MEDIA_CACHE ('birdspot-media') overleeft releases. Na een update vanaf 1.27.80 bleven
 sp056-flight.webp (Tjiftjaf, gearchiveerd in R16b) en sp057-call.mp3 (Fitis-roep, verborgen tot
@@ -12,10 +12,19 @@ Scenario's, elk op de domeinroot én onder het subpad /aviandra/:
       eigen item in birdspot-media) aangemaakt. Update via de echte knop "Nu bijwerken".
       Daarna: beide items weg, alle andere media-sleutels behouden, Fitis-zang aanwezig,
       persoonlijke opslag ongewijzigd, offline heropening en afspelen werken.
+  S3  (1.27.83, QA-bevinding 30-11) Directe online aanvraag terwijl de server HTTP 200 levert: fetch met
+      en zonder queryparameter, Range-aanvraag, <img> en <audio>. Daarna staat geen van beide bestanden
+      in Cache Storage (geen enkele cache, ook niet met query) en na offline heropening zijn beide
+      onbeschikbaar (geen 200, <img> laadt niet, <audio> geeft een fout).
+
+Omgevingsvariabelen voor de tegenproef: AVIANDRA_TEST_ROOT (andere boom, bv. een archief van een oude SHA)
+en AVIANDRA_SCENARIOS (bv. "S3") en AVIANDRA_PREFIXES ("root" of "subpad").
 
 Lokale Chromium; geen Samsung- of previewclaim. Vereist de Git-historie met 84cd569 (CI: fetch-depth 0).
 """
 import http.server
+import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -25,7 +34,9 @@ from urllib.parse import unquote, urlsplit
 
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get('AVIANDRA_TEST_ROOT') or Path(__file__).resolve().parents[1])
+SCENARIOS = set((os.environ.get('AVIANDRA_SCENARIOS') or 'S1,S2,S3').split(','))
+APP_VERSION = re.search(r"APP_VERSION = '([0-9.]+)'", (ROOT / 'sw.js').read_text(encoding='utf-8')).group(1)
 OLD_COMMIT = '84cd569ed9a7118102d6d6ff23968445773a6d14'  # laatste 1.27.80-stand vóór R16b
 RETIRED = ['assets/species/plumage/sp056-flight.webp', 'assets/species/audio/sp057-call.mp3']
 SONG = 'assets/species/audio/sp057-song.mp3'
@@ -56,7 +67,7 @@ class Server(http.server.ThreadingHTTPServer):
 
 def old_tree():
     target = Path(tempfile.mkdtemp(prefix='aviandra-1.27.80-'))
-    archive = subprocess.run(['git', '-C', str(ROOT), 'archive', OLD_COMMIT], check=True, capture_output=True).stdout
+    archive = subprocess.run(['git', '-C', str(Path(__file__).resolve().parents[1]), 'archive', OLD_COMMIT], check=True, capture_output=True).stdout
     subprocess.run(['tar', '-x', '-C', str(target)], input=archive, check=True)
     assert "APP_VERSION = '1.27.80'" in (target / 'sw.js').read_text(encoding='utf-8'), 'oude stand is geen 1.27.80'
     return target
@@ -163,8 +174,73 @@ PERSONAL_CHECK = """async () => {
 }"""
 
 
+DIRECT_ONLINE = """async paths => {
+  const out = [];
+  for (const p of paths) {
+    for (const u of [p, p + '?qa=1', p + '?v=' + Date.now()]) {
+      const r = await fetch(u, { cache: 'no-cache' });
+      out.push([u, r.status, (await r.arrayBuffer()).byteLength]);
+    }
+    const ranged = await fetch(p + '?range=1', { headers: { Range: 'bytes=0-99' } });
+    out.push([p + ' Range', ranged.status, (await ranged.arrayBuffer()).byteLength]);
+  }
+  const img = await new Promise(res => { const i = new Image(); i.onload = () => res(i.naturalWidth); i.onerror = () => res(-1); i.src = paths[0] + '?img=1'; });
+  out.push(['img', img > 0 ? 200 : 0, img]);
+  const audio = await new Promise(res => { const a = new Audio(); a.preload = 'auto';
+    a.onloadedmetadata = () => res(a.duration); a.onerror = () => res(-1); a.src = paths[1] + '?audio=1'; a.load(); });
+  out.push(['audio', audio > 0 ? 200 : 0, audio]);
+  return out;
+}"""
+
+OFFLINE_PROBE = """async paths => {
+  const out = [];
+  for (const p of paths) for (const u of [p, p + '?qa=1']) {
+    const r = await fetch(u).then(r => r.status, () => -1);
+    out.push([u, r]);
+  }
+  const img = await new Promise(res => { const i = new Image(); i.onload = () => res(i.naturalWidth); i.onerror = () => res(-1); i.src = paths[0] + '?img=2'; });
+  const audio = await new Promise(res => { const a = new Audio(); const t = setTimeout(() => res('timeout'), 8000);
+    a.onloadedmetadata = () => { clearTimeout(t); res(a.duration); }; a.onerror = () => { clearTimeout(t); res(-1); }; a.src = paths[1] + '?audio=2'; a.load(); });
+  out.push(['img', img], ['audio', audio]);
+  return out;
+}"""
+
+
+def direct_online_scenario(browser, base_url, base_path, label):
+    errors = []
+    STATE['root'] = ROOT
+    ctx = browser.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
+    p = ctx.new_page()
+    p.on('pageerror', lambda e: errors.append(f'S3 {label} {e}'))
+    boot(p, base_url)
+    controlled(p)
+    wait_song_cached(p, base_path)
+    paths = [base_path + x for x in RETIRED]
+    online = p.evaluate(DIRECT_ONLINE, paths)
+    bad = [r for r in online if r[1] not in (200, 206)]
+    assert not bad, f'S3 {label}: server levert online geen 200/206: {bad}'
+    p.wait_for_timeout(1500)  # eventuele cache.put() op de achtergrond afwachten
+    hits = retired_in_any_cache(p, base_path)
+    assert not hits, f'S3 {label}: na directe online aanvraag in Cache Storage: {hits}'
+    ctx.set_offline(True)
+    p.reload(wait_until='domcontentloaded')
+    p.locator('#fab').wait_for(state='visible', timeout=30000)
+    offline = p.evaluate(OFFLINE_PROBE, paths)
+    served = [r for r in offline if (r[0] in ('img', 'audio') and isinstance(r[1], (int, float)) and r[1] > 0) or (r[0] not in ('img', 'audio') and r[1] == 200)]
+    assert not served, f'S3 {label}: offline toch beschikbaar: {served}'
+    dur = fitis_song_offline(p, f'S3 {label} offline')
+    assert not errors, errors
+    print(f'S3 OK {label} — {len(online)} directe online aanvragen (fetch, query, Range, img, audio) met 200/206; '
+          f'daarna 0 treffers in Cache Storage; offline: {offline}; Fitis-zang {dur:.1f} s', flush=True)
+    ctx.close()
+
+
 def run(browser, base_url, base_path, old_root, label):
     errors = []
+    if 'S3' in SCENARIOS:
+        direct_online_scenario(browser, base_url, base_path, label)
+    if 'S1' not in SCENARIOS:
+        return
     # S1 · schone installatie
     STATE['root'] = ROOT
     ctx = browser.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
@@ -172,7 +248,7 @@ def run(browser, base_url, base_path, old_root, label):
     p.on('pageerror', lambda e: errors.append(f'S1 {label} {e}'))
     boot(p, base_url)
     controlled(p)
-    assert sw_version(p) == '1.27.82', 'S1 verkeerde versie'
+    assert sw_version(p) == APP_VERSION, 'S1 verkeerde versie'
     wait_song_cached(p, base_path)
     hits = retired_in_any_cache(p, base_path)
     assert not hits, f'S1 {label}: gearchiveerde media in cache {hits}'
@@ -183,7 +259,7 @@ def run(browser, base_url, base_path, old_root, label):
     status = call_offline_status(p, base_path)
     assert status != 200, f'S1 {label}: roep offline opvraagbaar ({status})'
     assert not errors, errors
-    print(f'S1 OK {label} — schone installatie 1.27.82: gearchiveerde media nooit gecachet; offline Fitis-zang {dur:.1f} s, roep offline {status}', flush=True)
+    print(f'S1 OK {label} — schone installatie {APP_VERSION}: gearchiveerde media nooit gecachet; offline Fitis-zang {dur:.1f} s, roep offline {status}', flush=True)
     ctx.close()
 
     # S2 · update vanaf 1.27.80 met vooraf gevulde cache
@@ -217,9 +293,9 @@ def run(browser, base_url, base_path, old_root, label):
             version = sw_version(p) if p.evaluate('!!navigator.serviceWorker.controller') else None
         except Exception:  # pagina herlaadt na controllerchange
             version = None
-        if version == '1.27.82':
+        if version == APP_VERSION:
             break
-    assert version == '1.27.82', f'S2 {label}: update niet actief ({version}); melding: ' + p.locator('#appUpdateMessage').inner_text()
+    assert version == APP_VERSION, f'S2 {label}: update niet actief ({version}); melding: ' + p.locator('#appUpdateMessage').inner_text()
     p.wait_for_load_state('domcontentloaded')
     p.locator('#fab').wait_for(state='visible', timeout=30000)
     after = media_keys(p)
@@ -239,7 +315,7 @@ def run(browser, base_url, base_path, old_root, label):
     assert status != 200, f'S2 {label}: roep na update offline opvraagbaar ({status})'
     assert p.evaluate(PERSONAL_CHECK) == personal, f'S2 {label}: persoonlijke opslag offline'
     assert not errors, errors
-    print(f'S2 OK {label} — update 1.27.80 → 1.27.82 via "Nu bijwerken": 2 items verwijderd, {len(kept)} andere media-sleutels behouden, '
+    print(f'S2 OK {label} — update 1.27.80 → {APP_VERSION} via "Nu bijwerken": 2 items verwijderd, {len(kept)} andere media-sleutels behouden, '
           f'eigen foto (IndexedDB), localStorage en eigen cache-item intact; offline Fitis-zang {dur:.1f} s, roep offline {status}', flush=True)
     ctx.close()
 
@@ -253,7 +329,9 @@ def main():
             with sync_playwright() as pw:
                 browser = pw.chromium.launch()
                 try:
-                    for prefix, label in (('/', 'root'), (PREFIX, 'subpad /aviandra/')):
+                    variants = (('/', 'root'), (PREFIX, 'subpad /aviandra/'))
+                    only = os.environ.get('AVIANDRA_PREFIXES')
+                    for prefix, label in [v for v in variants if not only or v[1].split()[0] in only.split(',')]:
                         STATE['prefix'] = prefix
                         run(browser, f'http://127.0.0.1:{port}{prefix}', prefix, old_root, label)
                 finally:
