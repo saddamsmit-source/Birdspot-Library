@@ -13882,7 +13882,139 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (all shown photos checked against source images; no audio; no FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R17 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R17 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R17",
+          "date": "2026-11-30",
+          "base": "df2f69851c13e6b131d3f171418e9d1bbe95c569",
+          "pr": 424,
+          "reviewer": "Claude (Opus 5.5, Claude Code cloud) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R17_GRASMUS_BRAAMSLUIPER_GOUDHAANTJE_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto (Mannetje)",
+              "path": "/assets/species/plumage/sp061-hero-male.webp",
+              "blobSha": "591648911fdc11db5ae4fcafb6242f811ef0667e",
+              "source": "https://www.inaturalist.org/photos/128098779",
+              "author": "Donald Davesne",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: grijze kop, witte keel, warme roestbruine vleugelranden, licht oog, volledige staart)",
+              "quality": "VERIFIED (scherp, volledige vogel in zijaanzicht)",
+              "roleCheck": "VERIFIED (Hoofdfoto mannetje: iNaturalist-annotatie Male; grijze kop past bij voorjaarsman)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r17 17-11-2026: zelfde opname r=1.0, iNaturalist-bron, geen Commons-SHA-1; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r17/origcheck.json",
+              "findings": "Goede hoofdfoto; ook gebruikt in het paneel met Braamsluiper (LK-036)."
+            },
+            {
+              "role": "Verenkleed (Vrouwtje)",
+              "path": "/assets/species/plumage/sp061-adult_f.webp",
+              "blobSha": "16024ed95d347914ebcb73d3f5325e4e140b6aa3",
+              "source": "https://www.inaturalist.org/photos/295574541",
+              "author": "Roy Lowry",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: zandbruine kop, lichte keel, lange staart, warme vleugelranden)",
+              "quality": "PARTIALLY TESTED (vogel vrij klein en iets zacht; plantenstengel voor het lichaam)",
+              "roleCheck": "PARTIALLY TESTED (Vrouwtje volgt fotograaf en iNaturalist-annotatie; de kaart zegt zelf dat de kleden overlappen)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r17 17-11-2026: zelfde opname r=1.0, iNaturalist-bron, geen Commons-SHA-1; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r17/origcheck.json",
+              "findings": "Bruikbaar als vrouwtje met voorbehoud; scherpere foto zou helpen."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp061-juv.webp",
+              "blobSha": "430a4096029e985310b5ce56880863a9fe4604c5",
+              "source": "https://www.inaturalist.org/photos/517714670",
+              "author": "John Ashburner",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: bruine kop, donkere iris, verse roestbruine vleugelranden, witte keel)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "PARTIALLY TESTED (Juveniel volgt iNaturalist-annotatie Juvenile; donkere iris en verse veren passen, bruine kop alleen is geen zekere leeftijd - zoals de kaart vermeldt)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r17 17-11-2026: zelfde opname r=1.0, iNaturalist-bron, geen Commons-SHA-1; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r17/origcheck.json",
+              "findings": "Goede juvenielfoto."
+            },
+            {
+              "role": "Overige herkenningsfoto",
+              "path": "/assets/species/sp061.webp",
+              "blobSha": "8d70210777094c531fedaf37690164ad720564eb",
+              "source": "https://commons.wikimedia.org/wiki/File:Common_whitethroat_2025_05_25.jpg",
+              "author": "Alexis Lours",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: witte keel, bruinige kop, roestbruine vleugel, prooi in de snavel)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Overige: soortportret zonder leeftijds- of geslachtslabel)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r17 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "c8b45ae12fa2cbd288d421e8479d7dcfc7a40118",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r17/origcheck.json",
+              "findings": "Gebruikt in het paneel met Tuinfluiter (LK-035)."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "PARTIALLY TESTED (soortpagina is gidsbron van de eerste ronde; deze sessie niet opnieuw geopend)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/grasmus",
+              "readDate": "2026-11-30",
+              "findings": "Niet opnieuw getoetst."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (stats.sovon.nl 12750: nestelt in doornstruiken en ruigte, talrijkst in struweelrijke duinen en kleinschalig boerenland; Vogelatlas: 120.000-200.000 paren 2013-2015)",
+              "url": "https://stats.sovon.nl/stats/soort/12750"
+            },
+            "redList": {
+              "status": "VERIFIED (niet op de Rode Lijst vogels 2017; app toont geen Rode Lijst-status)",
+              "url": "https://zoek.officielebekendmakingen.nl/stcrt-2017-68427.pdf",
+              "readDate": "2026-11-30"
+            },
+            "other": [
+              "https://natuurtijdschriften.nl/pub/1030069/Fit2024060002007.pdf",
+              "https://blascozumeta.wimbitek.com/specie_files/12750_ENG_Curruca_communis_aranzadi.pdf"
+            ],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (witte keel, roestbruine vleugelranden, krassende zang, kort zangvluchtje; geen tegenstrijdigheid)",
+            "statusAndHabitat": "PARTIALLY TESTED (\"Zomergast · april-september\": mediane aankomst rond 9 april (Fenologie 2024, Han Buckx); struweel en ruigte past bij Sovon)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Grasmus ↔ Tuinfluiter (LK-035)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px en offline 390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (rust naast rust; Tuinfluiter klein in beeld)",
+              "diagnosticText": "PARTIALLY TESTED (witte keel en roestbruine vleugelranden vs. egaal bruingrijs; zang krassend vs. doorlopend)"
+            },
+            {
+              "pair": "Grasmus ↔ Braamsluiper (LK-036)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px en offline 390 px)",
+              "photoEquivalence": "VERIFIED (rust naast rust; mannetje naast sekseneutrale foto, tip vermeldt dit)",
+              "diagnosticText": "PARTIALLY TESTED (vleugelranden, oorstreek; zang krassend vs. ratel - ratel bevestigd door VroegeVogels)"
+            }
+          ],
+          "audio": {
+            "status": "OPEN (geen gidsopname; krassende zang en zangvlucht zijn hoofdkenmerken; kandidatenzoektocht BLOCKED zonder netwerk naar Commons/xeno-canto)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r17_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
+          "materialGaps": [
+            "Geen gidsopname terwijl krassende zang en zangvlucht hoofdkenmerken zijn (bewijs nodig: kandidaat met licentie en luistercontrole).",
+            "Geen vrije-vluchtfoto (bewijs nodig: gelicenseerde vluchtfoto met soortvermelding).",
+            "Vrouwtjesfoto vrij klein en zacht; geslacht volgt bronannotatie (bewijs nodig: scherpere gelicenseerde foto).",
+            "ANWB NOT TESTED; Vogelbescherming-soortpagina niet opnieuw gelezen; onafhankelijke review open."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -13963,6 +14095,97 @@
           "plumageAndTrueFlight": {
             "reason": "Kleine zangvogel, geslachten gelijk: alleen neutrale volwassen foto; vrije vlucht en juveniel niet gezocht (eigenaarbesluit 16/17-11); posities open, niet VERIFIED."
           }
+        },
+        "secondReview": {
+          "round": "F3-REV2-R17",
+          "date": "2026-11-30",
+          "base": "df2f69851c13e6b131d3f171418e9d1bbe95c569",
+          "pr": 424,
+          "reviewer": "Claude (Opus 5.5, Claude Code cloud) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R17_GRASMUS_BRAAMSLUIPER_GOUDHAANTJE_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto (Volwassen)",
+              "path": "/assets/species/sp062.webp",
+              "blobSha": "6c3657811303492cf1a35df8c33a8f6b09015771",
+              "source": "https://commons.wikimedia.org/wiki/File:Lesser_Whitethroat_by_Sighmanb.jpg",
+              "author": "Sighmanb",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (visueel: grijze kop, donkerder oorstreek, heel witte keel, grijsbruine rug, donkergrijze poten)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslachten gelijk)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r18 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "a04928d7a1a5fe9141b36729be214baced9a32d5",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r18/origcheck.json",
+              "findings": "Enige foto van de soort; gebruikt in beide vergelijkingspanelen."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "PARTIALLY TESTED (VroegeVogels vogelzangcursus #13: ratel van ongeveer twee seconden met acht tot tien schetterende tonen, dan een lange pauze; daarnaast een zachte fluisterzang; leeft verborgen in struikgewas. Soortpagina niet geopend)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/braamsluiper",
+              "readDate": "2026-11-30",
+              "findings": "Ratel en verborgen leefwijze kloppen met de kaart."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (stats.sovon.nl 12740: broedvogeltrend sinds 1990 stabiel, laatste 12 jaar matige toename)",
+              "url": "https://stats.sovon.nl/stats/soort/12740"
+            },
+            "redList": {
+              "status": "VERIFIED (niet op de Rode Lijst vogels 2017; app toont geen Rode Lijst-status)",
+              "url": "https://zoek.officielebekendmakingen.nl/stcrt-2017-68427.pdf",
+              "readDate": "2026-11-30"
+            },
+            "other": [
+              "https://www.bnnvara.nl/vroegevogels/artikelen/de-geheimzinnige-ratelaar-de-braamsluiper-vogelzangcursus-13",
+              "https://natuurtijdschriften.nl/pub/1025555/GIER2023061001009.pdf"
+            ],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (grijze kop, donkerder oorstreek, witte keel, ratel - bevestigd door VroegeVogels. Kritisch kenmerk \"Grasmus: roestoranje vleugel en oranje poten\" is voor de pootkleur niet in een bron getoetst)",
+            "statusAndHabitat": "PARTIALLY TESTED (\"Zomergast · april-september\": aankomst rond 20 april (De Gierzwaluw-aankomstkalender 2023); trek zuidoostwaarts naar Noordoost-Afrika - consistent)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Grasmus ↔ Braamsluiper (LK-036)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px en offline 390 px)",
+              "photoEquivalence": "VERIFIED (rust naast rust; mannetje naast sekseneutrale foto, tip vermeldt dit)",
+              "diagnosticText": "PARTIALLY TESTED (vleugelranden, oorstreek; zang krassend vs. ratel - ratel bevestigd door VroegeVogels)"
+            },
+            {
+              "pair": "Braamsluiper ↔ Tuinfluiter (LK-037)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (Tuinfluiter klein in beeld)",
+              "diagnosticText": "PARTIALLY TESTED (donkere oorzone vs. egaal; ratel vs. doorlopende strofe)"
+            }
+          ],
+          "audio": {
+            "status": "OPEN (geen gidsopname terwijl de ratel het hoofdkenmerk is; kandidatenzoektocht BLOCKED zonder netwerk naar Commons/xeno-canto)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r17_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
+          "materialGaps": [
+            "Enige foto; geen juveniel- of vluchtfoto (bewijs nodig: gelicenseerde foto met leeftijdsannotatie).",
+            "Geen gidsopname terwijl de ratel het hoofdkenmerk is (bewijs nodig: kandidaat met licentie en luistercontrole).",
+            "Biometrie (12-14 cm, 17-21 cm, 10-16 g) zonder vastgelegde gidsbron (bewijs nodig: twee uitgevers).",
+            "Kenmerktekst \"Grasmus: roestoranje vleugel en oranje poten\" niet in een bron getoetst voor de pootkleur (bewijs nodig: Vogelbescherming of veldgids).",
+            "ANWB NOT TESTED; Vogelbescherming-soortpagina niet gelezen; onafhankelijke review open."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
         }
       }
     },
@@ -14061,7 +14284,152 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (all shown photos checked against source images; no FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R18 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R18 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R17",
+          "date": "2026-11-30",
+          "base": "df2f69851c13e6b131d3f171418e9d1bbe95c569",
+          "pr": 424,
+          "reviewer": "Claude (Opus 5.5, Claude Code cloud) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R17_GRASMUS_BRAAMSLUIPER_GOUDHAANTJE_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp063.webp",
+              "blobSha": "e066420ab306bc4f8cd1e5c66192f30929691a07",
+              "source": "https://commons.wikimedia.org/wiki/File:Goldcrest_2025_11_21_05.jpg",
+              "author": "Alexis Lours",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: gele kruinstreep met zwarte randen, egaal licht gezicht met donker oog, twee lichte vleugelstrepen)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslacht open zoals de kaart vermeldt)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r18 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "e18e008fb8e988fe0a16876297348c434e49828c",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r18/origcheck.json",
+              "findings": "Goede hoofdfoto; gebruikt in het paneel met Vuurgoudhaan (LK-038)."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp063-juv.webp",
+              "blobSha": "ee27786d91087eefefac1665521505484656e6ba",
+              "source": "https://commons.wikimedia.org/wiki/File:Juvenile_goldcrest.jpg",
+              "author": "Silmethule",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: geen gekleurde kruinstreep, egaal licht gezicht zonder wenkbrauw, lichte vleugelstrepen, bedelend)",
+              "quality": "VERIFIED (scherp, volledige vogel op naaldtak)",
+              "roleCheck": "VERIFIED (Juveniel: fotograaf beschrijft juveniel; kenmerken passen)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r18 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "11cbc3fb8e63bf716b3a6350857e1232c9457c74",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r18/origcheck.json",
+              "findings": "Goede juvenielfoto; geen Vuurgoudhaan-tegenhanger voor LK-039."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp063-flight.webp",
+              "blobSha": "0c3fa38cd8be7cceb2438aaa50b6247d75faf72a",
+              "source": "https://commons.wikimedia.org/wiki/File:Regulus_regulus_japonensis_in_flight.JPG",
+              "author": "Alpsdake",
+              "license": "CC BY-SA 3.0",
+              "identity": "PARTIALLY TESTED (Regulus regulus volgens bron, ondersoort japonensis; egaal gezicht met oogring, kruin niet zichtbaar)",
+              "quality": "PARTIALLY TESTED (vleugels bewegingsonscherp; lichaam redelijk scherp)",
+              "roleCheck": "PARTIALLY TESTED (In vlucht: vrije vlucht tussen takken, rol klopt; maar Oost-Aziatische ondersoort - bijschrift meldt dit)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r18 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "b09efc0a9e482b19713d22afa8dcfd0a0dbf7769",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r18/origcheck.json",
+              "findings": "Eigenaarbesluit: behouden met bijschrift of archiveren tot een vluchtfoto van de Europese ondersoort beschikbaar is."
+            },
+            {
+              "role": "Overige herkenningsfoto (Volwassen)",
+              "path": "/assets/species/plumage/sp063-adult-f.webp",
+              "blobSha": "90a3701b1dbe65c494fbfa6d89c112ca517d734c",
+              "source": "https://commons.wikimedia.org/wiki/File:Goldcrest_1.jpg",
+              "author": "Francis C. Franklin",
+              "license": "CC BY-SA 3.0",
+              "identity": "VERIFIED (visueel: gele kruinstreep met zwarte zijranden, egaal gezicht, vleugelstrepen)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Overige: neutraal Volwassen sinds F3-R18 QA; geslachtsclaim fotograaf niet overgenomen)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r18 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "d7a1c510a632b34fd134d0bcf36a84c1a57e7db0",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r18/origcheck.json",
+              "findings": "Correct neutraal gelabeld."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "PARTIALLY TESTED (soortpagina is gidsbron van de eerste ronde; deze sessie niet opnieuw geopend. VroegeVogels fenolijn 15-11-2026: bij Goudhaan ontbreekt de zwarte oogstreep)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/goudhaan",
+              "readDate": "2026-11-30",
+              "findings": "Gezichtskenmerk klopt met de kaart."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (stats.sovon.nl/goudhaan: staat van instandhouding als broedvogel gunstig, als niet-broedvogel zeer ongunstig; VroegeVogels over het Sovon-jaarrapport t/m 2025: afname bijna twee keer sneller dan in veel andere Europese landen)",
+              "url": "https://stats.sovon.nl/goudhaan"
+            },
+            "redList": {
+              "status": "VERIFIED (niet op de Rode Lijst vogels 2017; app toont geen Rode Lijst-status)",
+              "url": "https://zoek.officielebekendmakingen.nl/stcrt-2017-68427.pdf",
+              "readDate": "2026-11-30"
+            },
+            "other": [
+              "https://natuurtijdschriften.nl/pub/663417/GRGO2017044001006.pdf",
+              "https://pub.sovon.nl/static/publicaties/97-107_goudhanen_web.pdf"
+            ],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (egaal gezicht met donker oog zonder brede wenkbrauw, gele kruinstreep met zwarte randen, zeer hoge roep; geen tegenstrijdigheid)",
+            "statusAndHabitat": "PARTIALLY TESTED (\"Standvogel, ook wintergast · jaarrond\": De Grauwe Gors 2017 - Nederlandse vogels standvogel, in herfst en winter doortrekkers en overwinteraars uit Fenno-Scandinavië, Oost-Europa en Rusland. Sovon-afname niet op de kaart: context, geen fout)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Goudhaantje ↔ Vuurgoudhaan volwassen (LK-038)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px en offline 390 px)",
+              "photoEquivalence": "VERIFIED (rust naast rust)",
+              "diagnosticText": "PARTIALLY TESTED (wenkbrauw en oogstreep; VroegeVogels: bij Goudhaan ontbreekt de zwarte oogstreep)"
+            },
+            {
+              "pair": "Goudhaantje ↔ Vuurgoudhaan juveniel (LK-039)",
+              "bothDirections": "N/A (geen fotopaneel: Vuurgoudhaan-juveniel gearchiveerd in F3-R18 QA; browsertest bevestigt precies 1 paneel met Vuurgoudhaan)",
+              "photoEquivalence": "NOT TESTED (geen geverifieerd fotopaar)",
+              "diagnosticText": "PARTIALLY TESTED (vergelijkingstekst bestaat in de data maar wordt zonder fotopaar niet getoond)"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (één roepopname, in de app zichtbaar als \"Niet gecontroleerd\"; geen zang; menselijke luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp063-call.mp3",
+                "blobSha": "ce1bcd0e96ccd9a96e1b425a2bf804419663463a",
+                "source": "https://commons.wikimedia.org/wiki/File:Regulus_regulus_-_Goldcrest_XC501794.mp3",
+                "author": "Hannu Varkki",
+                "license": "CC BY-SA 4.0",
+                "sourceSha1": "300bcea2d95cd320fd65452aecc0e54e3a623509",
+                "status": "NOT TESTED (Regulus regulus - Goldcrest XC501794.mp3, Helsinki; origcheck r18: rechten gelijk aan Commons, soort en geluidstype alleen bronlabel; niet beluisterd)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r17_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
+          "materialGaps": [
+            "Vluchtfoto toont de Oost-Aziatische ondersoort japonensis (bijschrift meldt dit). Eigenaarbesluit: behouden of archiveren tot er een vluchtfoto van de Europese ondersoort is.",
+            "Alleen een roepopname, geen zang; roep niet onafhankelijk beluisterd (bewijs nodig: luistercontrole en zangkandidaat met licentie).",
+            "LK-039 juvenielen: geen geverifieerd fotopaar, vergelijkingstekst niet zichtbaar (bewijs nodig: Vuurgoudhaan-juveniel met leeftijdsannotatie).",
+            "ANWB NOT TESTED; Vogelbescherming-soortpagina niet opnieuw gelezen; onafhankelijke review open."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -23518,12 +23886,26 @@
             "ANWB, Vogelbescherming-soortpagina's, Sovon en onafhankelijke review."
           ]
         }
+      },
+      {
+        "round": "F3-REV2-R17",
+        "species": [
+          "sp061",
+          "sp062",
+          "sp063"
+        ],
+        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "date": "2026-11-30",
+        "baseSHA": "df2f69851c13e6b131d3f171418e9d1bbe95c569",
+        "ownerStart": "30-11-2026 15:23: eigenaar koos B voor R16 en gaf opdracht direct door te gaan met R17",
+        "dossier": "docs/fotokwaliteit/F3_REV2_R17_GRASMUS_BRAAMSLUIPER_GOUDHAANTJE_2026-11-30_DRAFT.md",
+        "pr": 424
       }
     ],
     "counts": {
       "total": 140,
-      "reexamined": 48,
-      "ownerGateOpen": 0,
+      "reexamined": 51,
+      "ownerGateOpen": 3,
       "ownerDecisions": 48,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
