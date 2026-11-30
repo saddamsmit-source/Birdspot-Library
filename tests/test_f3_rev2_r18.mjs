@@ -50,8 +50,11 @@ assert.equal(sr.counts.fullF3Pass, 0);
 // 2. Statusdata ongewijzigd; Vuurgoudhaan-statuslabel als open bewijs, niet stil aangepast.
 for (const id of R18) { assert.equal(byId.get(id).redList, null); assert.equal(byId.get(id).months, 'jan-dec'); }
 assert.equal(byId.get('sp064').status, 'Standvogel, ook doortrekker · jaarrond');
-assert.match(records[0].text.statusAndHabitat, /^NOT VERIFIED/);
-assert.ok(records[0].materialGaps.some(g => /trekvogel/.test(g) && /bewijs nodig/.test(g)));
+// 30-11 19:43: bronbewijs voor "Broedvogel, doortrekker en wintergast" geregistreerd; labelwijziging open, app ongewijzigd.
+assert.match(records[0].text.statusAndHabitat, /^PARTIALLY TESTED .*Broedvogel, doortrekker en wintergast.*eigenaarbesluit/);
+assert.ok(records[0].pendingProposals.some(x => /Broedvogel, doortrekker en wintergast/.test(x.proposal) && /^OPEN/.test(x.status)));
+assert.ok(records[1].pendingProposals.some(x => /hedera\.baltica from Wrocław, Poland/.test(x.proposal) && /C\. Robiller \/ naturlichter\.de/.test(x.proposal) && /^OPEN/.test(x.status)));
+assert.ok(sr.batches.find(b => b.round === 'F3-REV2-R18').adviceLog.some(x => /^B na geslaagde cachehertest/.test(x.advice) && /pas na eigenaarakkoord/.test(x.advice)));
 
 // 3. Vergelijkingen: vier fotoparen in beide richtingen; LK-039 zonder fotopaneel.
 const similar = id => recognitionPanel(byId.get(id)).match(/<section class="sd-similar"[\s\S]*?<\/section>/)?.[0] || '';
@@ -82,7 +85,8 @@ for (const [i, id] of R18.entries()) {
 
 // 6. Open bewijs uit R17 en R16b geregistreerd (eigenaar 30-11 16:44).
 const oe = id => f3.records.find(r => r.id === id).F3.secondReview.openEvidence || [];
-assert.ok(oe('sp062').some(x => /pootkleur/.test(x)));
+const sp062 = f3.records.find(r => r.id === 'sp062').F3.secondReview;
+assert.ok(!oe('sp062').some(x => /pootkleur/.test(x)) && sp062.resolvedEvidence.some(x => /pootkleur/.test(x.item) && /Vogelbescherming/.test(x.evidence)), 'Grasmus-pootkleur: bronbewijs geregistreerd');
 assert.ok(oe('sp063').some(x => /LK-039/.test(x)) && oe('sp063').some(x => /Luistercontrole Goudhaantje-roep/.test(x)) && oe('sp063').some(x => /vluchtfoto japonensis blijft open/.test(x)));
 assert.ok(oe('sp057').some(x => /Luistercontrole Fitis-roep/.test(x)));
 for (const id of ['sp061', 'sp062', 'sp063']) assert.ok(oe(id).some(x => /Bronoriginelen/.test(x)));

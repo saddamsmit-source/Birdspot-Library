@@ -76,3 +76,20 @@ Het besluit over de Goudhaantje-vluchtfoto (*japonensis*) blijft open.
 Stand na deze herbeoordeling: **54/140** in de tweede ronde, **48** vastgelegde besluiten, **6** open (R17 en R18), **0** volledige F3-aftekeningen.
 
 **Eindmarkering · F3-REV2-R18 · PARTIALLY TESTED · eigenaarbesluit open.**
+
+## R18-aanvulling · bronbewijs en advies (30 november 2026, 19:43)
+
+Vastgelegd in #427. App-inhoud niet gewijzigd; alle besluiten blijven open.
+
+- **Grasmus-pootkleur.** Vogelbescherming bevestigt de oranje poten. De Braamsluiper-kenmerktekst klopt dus; dit bewijs is overgeheveld van open naar opgelost.
+- **Vuurgoudhaan-label.** Vogelbescherming en Sovon ondersteunen "Broedvogel, doortrekker en wintergast". Het bronbewijs is vastgelegd, maar de labelwijziging zelf staat open voor eigenaarbesluit.
+- **Boomklever-credits.** Advies: na akkoord de geverifieerde credits "hedera.baltica from Wrocław, Poland" en "C. Robiller / naturlichter.de" overnemen.
+- **Vervolg.** Advies B na de geslaagde cachehertest. R19 (Taigaboomkruiper, Witte Kwikstaart, Gele Kwikstaart) start pas na akkoord.
+- **Blijft open:**
+  - Goudhaantje-vluchtfoto (*japonensis*).
+  - LK-039.
+  - Bronoriginelen.
+  - Menselijke luistercontroles.
+- R18 blijft **PARTIALLY TESTED**. Geen FULL PASS.
+
+**Herkomst.** Het bronbewijs is doorgegeven door de eigenaar en de onafhankelijke QA. Mijn eigen lezing van de Vogelbescherming-pagina's is **BLOCKED**: de hostgoedkeuring voor WebFetch bleef onbeantwoord, en ik heb het daarna niet opnieuw geprobeerd.

@@ -15,15 +15,25 @@ assert.ok(live.includes('/assets/species/audio/sp057-song.mp3'), 'Fitis-zang bli
 // Opschoning in activate, vóór clients.claim; alleen MEDIA_CACHE, alleen delete per sleutel (geen caches.delete van de mediacache).
 const activate = sw.slice(sw.indexOf("self.addEventListener('activate'"), sw.indexOf('async function reportVersion'));
 assert.ok(activate.indexOf('await purgeRetiredGuideMedia();') > 0 && activate.indexOf('await purgeRetiredGuideMedia();') < activate.indexOf('clients.claim()'));
-const purge = sw.slice(sw.indexOf('async function purgeRetiredGuideMedia'), sw.indexOf("// ── Activate"));
-assert.match(purge, /caches\.open\(MEDIA_CACHE\)/);
-assert.match(purge, /media\.delete\(key/);
+const purge = sw.slice(sw.indexOf('async function purgeRetiredGuideMedia'), sw.indexOf('async function networkOnlyRetired'));
+assert.match(purge, /name === MEDIA_CACHE \|\| name\.startsWith\('birdspot-app-'\)/);
+assert.match(purge, /cache\.delete\(key, \{ ignoreSearch: true \}\)/);
 assert.doesNotMatch(purge, /caches\.delete|indexedDB|localStorage/);
 assert.doesNotMatch(activate, /caches\.delete\(MEDIA_CACHE\)/);
+// 1.27.83: gearchiveerde paden nooit via een cache (QA 30-11: directe online aanvraag zette ze terug).
+assert.match(sw, /const isRetiredGuideMedia = url => RETIRED_MEDIA_PATHNAMES\.has\(url\.pathname\);/, 'vergelijking op pathname: query genegeerd');
+const networkOnly = sw.slice(sw.indexOf('async function networkOnlyRetired'), sw.indexOf("// ── Activate"));
+assert.doesNotMatch(networkOnly, /caches\.|cache\.put|\.add\(/, 'netwerk-only route schrijft nooit naar een cache');
+const fetchHandler = sw.slice(sw.indexOf("self.addEventListener('fetch'"));
+const at = key => fetchHandler.indexOf(key);
+assert.ok(at('isRetiredGuideMedia(url)') > 0, 'fetch-handler sluit gearchiveerde media uit');
+for (const route of ["atScope('assets/species/audio/')", 'serveAppShell(', 'cacheFirstMedia(request)', 'networkFirstWithTimeout(request']) {
+  assert.ok(at('isRetiredGuideMedia(url)') < at(route), 'uitsluiting vóór ' + route);
+}
 // Subpad: gidsfoto's en gidsmedia onder de scope-sleutel.
 assert.match(sw, /const scopedAsset = path =>/);
 assert.match(sw, /const url = scopedAsset\(photo\.image\);/);
 assert.match(sw, /urls\.filter\(Boolean\)\.map\(scopedAsset\)/);
 assert.match(sw, /APP_VERSION = '1\.27\.(\d+)'/);
-assert.ok(Number(sw.match(/APP_VERSION = '1\.27\.(\d+)'/)[1]) >= 82);
-console.log('SW-RETIRED-MEDIA PASS: precies 2 R16b-items gericht uit birdspot-media in activate; geen andere opslag geraakt; gidsmedia onder scope-sleutel');
+assert.ok(Number(sw.match(/APP_VERSION = '1\.27\.(\d+)'/)[1]) >= 83);
+console.log('SW-RETIRED-MEDIA PASS: precies 2 R16b-items gericht uit de Aviandra-caches in activate en vóór elke cache-route netwerk-only (query genegeerd); geen andere opslag geraakt; gidsmedia onder scope-sleutel');
