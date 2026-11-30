@@ -14153,7 +14153,7 @@
             "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
           },
           "text": {
-            "recognition": "PARTIALLY TESTED (grijze kop, donkerder oorstreek, witte keel, ratel - bevestigd door VroegeVogels. Kritisch kenmerk \"Grasmus: roestoranje vleugel en oranje poten\" is voor de pootkleur niet in een bron getoetst)",
+            "recognition": "PARTIALLY TESTED (grijze kop, donkerder oorstreek, witte keel, ratel - bevestigd door VroegeVogels. Oranje poten Grasmus bevestigd door Vogelbescherming volgens eigenaar/QA 30-11 19:43; Claude-lezing BLOCKED)",
             "statusAndHabitat": "PARTIALLY TESTED (\"Zomergast · april-september\": aankomst rond 20 april (De Gierzwaluw-aankomstkalender 2023); trek zuidoostwaarts naar Noordoost-Afrika - consistent)"
           },
           "lookalikes": [
@@ -14180,7 +14180,6 @@
             "Enige foto; geen juveniel- of vluchtfoto (bewijs nodig: gelicenseerde foto met leeftijdsannotatie).",
             "Geen gidsopname terwijl de ratel het hoofdkenmerk is (bewijs nodig: kandidaat met licentie en luistercontrole).",
             "Biometrie (12-14 cm, 17-21 cm, 10-16 g) zonder vastgelegde gidsbron (bewijs nodig: twee uitgevers).",
-            "Kenmerktekst \"Grasmus: roestoranje vleugel en oranje poten\" niet in een bron getoetst voor de pootkleur (bewijs nodig: Vogelbescherming of veldgids).",
             "ANWB NOT TESTED; Vogelbescherming-soortpagina niet gelezen; onafhankelijke review open."
           ],
           "ownerDecision": {
@@ -14193,8 +14192,17 @@
           "fullPass": false,
           "closed": false,
           "openEvidence": [
-            "Grasmus-pootkleur (\"oranje poten\") in de Braamsluiper-kenmerktekst: bron ontbreekt.",
             "Bronoriginelen (Commons) niet opnieuw gelezen deze sessie."
+          ],
+          "resolvedEvidence": [
+            {
+              "date": "2026-11-30",
+              "item": "Grasmus-pootkleur (\"oranje poten\") in de Braamsluiper-kenmerktekst",
+              "evidence": "Vogelbescherming bevestigt de oranje poten van de Grasmus (doorgegeven door eigenaar/onafhankelijke QA, bericht 30-11-2026 19:43).",
+              "claudeRead": "Claude-lezing BLOCKED (WebFetch vogelbescherming.nl: hostgoedkeuring onbeantwoord 30-11 19:5x; niet opnieuw geprobeerd)",
+              "appChange": "geen (tekst klopt; niets te wijzigen)",
+              "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/427"
+            }
           ]
         }
       }
@@ -14576,14 +14584,16 @@
               "status": "PARTIALLY TESTED (soortpagina is gidsbron van de eerste ronde; deze sessie niet opnieuw geopend. VroegeVogels: fellere kleuren en zwarte oogstreep)",
               "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/vuurgoudhaan",
               "readDate": "2026-11-30",
-              "findings": "Gezichtskenmerk klopt met de kaart."
+              "findings": "Gezichtskenmerk klopt met de kaart.",
+              "ownerRelayed": "Ondersteunt het voorgestelde label \"Broedvogel, doortrekker en wintergast\" (doorgegeven door eigenaar/onafhankelijke QA, bericht 30-11-2026 19:43). Claude-lezing BLOCKED (WebFetch vogelbescherming.nl: hostgoedkeuring onbeantwoord 30-11 19:5x; niet opnieuw geprobeerd)"
             },
             "anwb": {
               "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage)"
             },
             "sovon": {
               "status": "PARTIALLY TESTED (CBS/NEM: Vuurgoudhaan behoort tot de sterkst toegenomen broedvogels; VroegeVogels over het Sovon-jaarrapport t/m 2025: stijgende lijn, broedt in loof- en gemengd bos; Sovon-Nieuws 2001: in Nederland veel meer als trekvogel bekend dan Goudhaan)",
-              "url": "https://www.cbs.nl/nl-nl/nieuws/2024/19/toename-broedvogels-moeras-en-zoetwater-afname-boerenlandvogels"
+              "url": "https://www.cbs.nl/nl-nl/nieuws/2024/19/toename-broedvogels-moeras-en-zoetwater-afname-boerenlandvogels",
+              "ownerRelayed": "Ondersteunt het voorgestelde label \"Broedvogel, doortrekker en wintergast\" (doorgegeven door eigenaar/onafhankelijke QA, bericht 30-11-2026 19:43)."
             },
             "redList": {
               "status": "VERIFIED (niet op de Rode Lijst vogels 2017; app toont geen Rode Lijst-status)",
@@ -14599,7 +14609,7 @@
           },
           "text": {
             "recognition": "PARTIALLY TESTED (witte wenkbrauw, zwarte oogstreep, oranje middenkruin bij mannetje; geen tegenstrijdigheid)",
-            "statusAndHabitat": "NOT VERIFIED (\"Standvogel, ook doortrekker · jaarrond\": Sovon-Nieuws 2001 noemt de soort in Nederland veel meer trekvogel dan de Goudhaan; winterwaarnemingen bestaan (Blauwe Klauwier 2025). Of \"standvogel\" het juiste hoofdlabel is, vraagt de volledige Vogelbescherming- en Sovon-soortpagina; habitat loof- en gemengd bos klopt)"
+            "statusAndHabitat": "PARTIALLY TESTED (app: \"Standvogel, ook doortrekker · jaarrond\". Vogelbescherming en Sovon ondersteunen volgens eigenaar/QA 30-11 19:43 het label \"Broedvogel, doortrekker en wintergast\"; Sovon-Nieuws 2001: in Nederland vooral trekvogel. Labelwijziging open voor eigenaarbesluit; app niet gewijzigd)"
           },
           "lookalikes": [
             {
@@ -14641,7 +14651,7 @@
           },
           "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r18_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
           "materialGaps": [
-            "Statuslabel \"Standvogel, ook doortrekker\": Sovon-Nieuws 2001 noemt de soort in Nederland vooral trekvogel (bewijs nodig: volledige Vogelbescherming- en Sovon-soortpagina; eigenaarbesluit pas met dat bewijs).",
+            "Statuslabel: bronbewijs voor \"Broedvogel, doortrekker en wintergast\" geregistreerd (Vogelbescherming en Sovon volgens eigenaar/QA 30-11 19:43; Claude-lezing BLOCKED). Eigenaarbesluit over de labelwijziging open.",
             "LK-039 juvenielen: geen geverifieerde Vuurgoudhaan-juveniel (bewijs nodig: foto met leeftijdsannotatie en licentie).",
             "Geen vrouwtjes- of vluchtfoto.",
             "Zang en roep uit Frankrijk niet beluisterd (luistercontrole open).",
@@ -14655,7 +14665,15 @@
             "remainingOpen": []
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "pendingProposals": [
+            {
+              "date": "2026-11-30",
+              "proposal": "Statuslabel Vuurgoudhaan wijzigen naar \"Broedvogel, doortrekker en wintergast\" (via vogellijst → apply_status)",
+              "status": "OPEN (eigenaarbesluit)",
+              "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/427"
+            }
+          ]
         }
       }
     },
@@ -14884,7 +14902,15 @@
             "remainingOpen": []
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "pendingProposals": [
+            {
+              "date": "2026-11-30",
+              "proposal": "Na akkoord de geverifieerde credits overnemen: \"hedera.baltica from Wrocław, Poland\" (sp065-head-down) en \"C. Robiller / naturlichter.de\" (sp065-flight)",
+              "status": "OPEN (eigenaarakkoord; advies ja)",
+              "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/427"
+            }
+          ]
         }
       }
     },
@@ -24318,7 +24344,15 @@
         "baseSHA": "782e5a53eedc4195eac9ec1de5b31d0f30d0888d",
         "ownerStart": "30-11-2026 16:44: eigenaar gaf opdracht R18 te hervatten na offline-herstel en Dagboek-UX (checkpoints #425)",
         "dossier": "docs/fotokwaliteit/F3_REV2_R18_VUURGOUDHAAN_BOOMKLEVER_BOOMKRUIPER_2026-11-30_DRAFT.md",
-        "pr": 426
+        "pr": 426,
+        "adviceLog": [
+          {
+            "date": "2026-11-30",
+            "advice": "B na geslaagde cachehertest (#427): open punten registreren en door naar R19 (Taigaboomkruiper sp067, Witte Kwikstaart sp068, Gele Kwikstaart sp069). R19 start pas na eigenaarakkoord.",
+            "status": "OPEN (eigenaarbesluit)",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/427"
+          }
+        ]
       }
     ],
     "counts": {
