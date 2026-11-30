@@ -12,7 +12,7 @@ const byId = new Map(SPECIES.map(s => [s.id, s]));
 const R15 = ['sp055', 'sp056', 'sp057'];
 const sr = f3.secondReview;
 
-// 1. Batch direct na R14 (besluit B uitgevoerd in R14b), drie soorten, besluit open, teller consistent.
+// 1. Batch direct na R14, drie soorten, besluit A met terugval B vastgelegd (R15-A), teller consistent.
 const batch = sr.batches.find(b => b.round === 'F3-REV2-R15');
 assert.deepEqual(batch.species, R15);
 assert.equal(sr.batches.find(b => b.round === 'F3-REV2-R14').ownerDecision.status, 'DECIDED');
@@ -21,8 +21,9 @@ for (const r of records) {
   assert.equal(r.round, 'F3-REV2-R15');
   assert.equal(r.status, 'PARTIALLY TESTED');
   assert.equal(r.fullPass, false, 'geen FULL PASS zonder volledig bewijs');
-  assert.equal(r.ownerDecision.status, 'OPEN');
-  assert.equal(r.ownerDecision.decision, null);
+  assert.equal(r.ownerDecision.status, 'DECIDED');
+  assert.match(r.ownerDecision.decision, /^A met B als terugval/);
+  assert.ok(r.r15a && r.ownerDecision.remainingOpen.length >= 3);
   assert.ok(existsSync(new URL('../' + r.dossier, import.meta.url)), 'dossier ontbreekt');
   assert.ok(r.materialGaps.length >= 3);
   assert.match(r.sources.anwb.status, /^NOT TESTED/);
@@ -65,7 +66,8 @@ assert.equal(total, 5);
 // 4. Geen vluchtrol zonder echte vrije vlucht; aandachtspunten vastgelegd.
 for (const r of records) for (const ph of r.photos) assert.doesNotMatch(ph.role, /^In vlucht/, ph.path);
 const tjfFlight = records[1].photos.find(p => p.path.endsWith('sp056-flight.webp'));
-assert.match(tjfFlight.quality, /^PARTIALLY TESTED .*kleurzweem/);
+assert.match(tjfFlight.quality, /^NOT VERIFIED .*Commons-origineel/, 'kleurzweem zit in het origineel en is beoordeeld');
+assert.match(tjfFlight.identity, /uploader noemt geen soort|noemt geen soort/);
 assert.match(tjfFlight.identity, /^PARTIALLY TESTED/);
 
 // 5. Audio: Winterkoning geen opname; Tjiftjaf en Fitis twee opnamen, eerlijk als niet gecontroleerd getoond.
@@ -77,5 +79,17 @@ for (const [i, id] of [[1, 'sp056'], [2, 'sp057']]) {
   for (const f of records[i].audio.files) assert.match(f.status, /^NOT TESTED/, 'automatische of bronlabelcontrole is nooit VERIFIED');
   assert.match(voicePanel(byId.get(id)), /nog niet onafhankelijk bevestigd/);
 }
-assert.ok(records[2].materialGaps.some(g => /OsloPhylloscopus/.test(g)), 'roep met alleen geslachtsnaam als open punt');
+const roep = records[2].audio.files.find(f => f.path.endsWith('sp057-call.mp3'));
+assert.match(roep.sourceLabelHistory.current, /Fitis/);
+assert.match(roep.sourceLabelHistory.original, /ongedetermineerd/);
+assert.match(roep.status, /^NOT TESTED/, 'luistercontrole blijft open');
+assert.ok(records[2].materialGaps.some(g => /luistercontrole/.test(g) && /OsloPhylloscopus/.test(g)));
+// R15-A Winterkoning: kandidaat met maker, bron, licentie en luisterstatus; niet in de app.
+const wk = records[0].audio.candidates[0];
+assert.equal(wk.author, 'Alexis Lours');
+assert.equal(wk.license, 'CC BY 4.0');
+assert.match(wk.source, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:Eurasian_wren_2023_12_25_02\.webm$/);
+assert.match(wk.listening, /^NOT TESTED/);
+assert.match(wk.status, /niet in de app/);
+assert.ok(!GUIDE_AUDIO.sp055, 'kandidaat niet in de gids zonder luistercontrole');
 console.log('F3-REV2-R15 structuur PASS: register en teller consistent, status gelijk aan fragmenten, 5 fotoparen in beide richtingen, aandachtspunten (kleurzweem, roep op geslachtsnaam) vastgelegd, audiostatus eerlijk');

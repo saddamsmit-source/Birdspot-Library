@@ -65,4 +65,33 @@ R15 vraagt geen tekst- of datacorrectie. Besluit:
 
 Stand na deze herbeoordeling: **45/140** in de tweede ronde, **42** vastgelegde besluiten, **3** open, **0** volledige F3-aftekeningen.
 
-**Eindmarkering · F3-REV2-R15 · PARTIALLY TESTED · eigenaarbesluit open.**
+<a id="r15a"></a>
+## R15-A · Verdieping op 30 november 2026 (terugval B geactiveerd)
+
+De eigenaar koos A met B als terugval (bericht 14:03, PR #422). Toegang deze sessie: `commons.wikimedia.org` gaf een sitefout. Een Commons-spiegel was alleen bereikbaar voor pagina's die in de zoekresultaten stonden; de spiegelpagina van de Fitis-roep vroeg hostgoedkeuring, die niet beantwoord werd.
+
+**1. Fitis-roep `OsloPhylloscopus.ogg` (L. Shyamal, CC BY 3.0).**
+- Vastgelegd zoals de eigenaar meldde, met bronlink: Commons noemt het bestand nu een Fitis-roep; de uploadhistorie vermeldt de vogel oorspronkelijk als ongedetermineerd.
+- Claude kon de pagina niet zelf lezen: BLOCKED.
+- Gevolg: het soortlabel berust op een latere toevoeging. Status blijft NOT TESTED; de app toont "Niet gecontroleerd".
+- Nodig: een onafhankelijke luistercontrole door iemand die Fitis- en Tjiftjafroep onderscheidt.
+
+**2. Tjiftjaf-foto `Flight design.jpg` (Falco2022, CC BY-SA 4.0).**
+- **Oorspronkelijke soortvermelding:** de beschrijving van de uploader noemt geen soort ("The shot for me represents the agility in floating in the air … It can be defined as a perfect design."). De soort berust alleen op de Commons-categorie "Phylloscopus collybita", naast "Phylloscopidae in Italy". De opnamedatum 2 maart 2008 in Italië past bij een Tjiftjaf, maar is geen bewijs. Bron: Commons-API-snapshot van 16-11-2026 in `docs/media-intake/2026-11-16/r16-discover/candidates.json`. Wie de categorie toevoegde en wanneer: uploadhistorie BLOCKED.
+- **Kleurzweem:** vergeleken met de Commons-preview zit de blauwe zweem op vleugels en stuit al in het origineel; onze omzetting heeft hem niet veroorzaakt. De vleugels lijken blauwgrijs in plaats van olijfbruin. Pootkleur, vleugelpunt en zang, de kenmerken die van de Fitis scheiden, zijn niet zichtbaar.
+- **Oordeel:** de foto is voor herkenning weinig bruikbaar en kan over de kleur misleiden. Kwaliteit: NOT VERIFIED.
+- **Voorstel:** uit de gids (naar retired) tot er een kleurgetrouwe foto met soortvermelding is.
+
+**3. Winterkoning, zangopname.** Kandidaat gevonden en via de Commons-spiegel gelezen:
+- *Eurasian wren 2023 12 25 02.webm*, Alexis Lours, CC BY 4.0. De beschrijving zegt "An Eurasian wren (Troglodytes troglodytes) singing in Franconville, France." Het is featured media op Commons: 1 min 12 s, WebM-video met geluid, 1080p-versie 54 MB. Dezelfde maker als de hoofdfoto van de Winterkoning.
+- Rechten: VERIFIED (gelezen). SHA-1 van het origineel: NOT TESTED.
+- Import BLOCKED: om de audio te extraheren is netwerktoegang tot upload.wikimedia.org nodig. Volgens de afspraak komt de opname pas na menselijke luistercontrole in de gids. Luisterstatus: NOT TESTED. Status: kandidaat, niet in de app.
+- Xeno-canto heeft vooral Winterkoning-opnamen onder NC-licentie. Die heb ik niet gekozen, omdat de gids tot nu toe alleen CC BY, CC BY-SA, CC0 of publiek domein gebruikt.
+
+**Besluitpunten voor later (geen blokkade voor R16):**
+- Tjiftjaf-foto: verwijderen (advies) of houden.
+- Fitis-roep: houden met "Niet gecontroleerd" tot de luistercontrole, of tijdelijk verbergen.
+
+Teller na R15-A: **45/140** in de tweede ronde, **45** vastgelegde besluiten, **0** open, **0** volledige F3-aftekeningen.
+
+**Eindmarkering · F3-REV2-R15-A · PARTIALLY TESTED · verdieping deels uitgevoerd, geblokkeerde punten geregistreerd · R16 gestart (terugval B).**

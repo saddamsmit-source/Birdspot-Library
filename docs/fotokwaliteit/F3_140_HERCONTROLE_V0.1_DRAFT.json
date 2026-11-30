@@ -12702,27 +12702,55 @@
             }
           ],
           "audio": {
-            "status": "OPEN (geen lokale gidsopname bij een soort met opvallend luide zang; kandidatenzoektocht BLOCKED zonder netwerk naar Commons/xeno-canto)",
+            "status": "OPEN (geen gidsopname; één kandidaat geregistreerd: Alexis Lours, CC BY 4.0, zingend; import en luistercontrole open)",
             "files": [],
-            "candidates": []
+            "candidates": [
+              {
+                "source": "https://commons.wikimedia.org/wiki/File:Eurasian_wren_2023_12_25_02.webm",
+                "mirrorRead": "https://c.enwp.org/wiki/File:Eurasian_wren_2023_12_25_02.webm",
+                "author": "Alexis Lours",
+                "license": "CC BY 4.0",
+                "role": "Zang (bronbeschrijving: \"An Eurasian wren (Troglodytes troglodytes) singing in Franconville, France.\")",
+                "format": "WebM-video met Opus-geluid, 1 min 12 s; 1080p-versie 54,15 MB, 4K-versie 321,57 MB; Commons featured media",
+                "readDate": "2026-11-30",
+                "rights": "VERIFIED (licentie en maker gelezen via Commons-spiegel; zelfde maker als de hoofdfoto sp055)",
+                "sourceSha1": "NOT TESTED (Commons-API niet bereikbaar)",
+                "import": "BLOCKED (geen shell-netwerk naar upload.wikimedia.org om de audio te extraheren; bovendien geldt de afspraak dat kandidaten pas na menselijke luistercontrole in de gids komen)",
+                "listening": "NOT TESTED (niet beluisterd)",
+                "status": "KANDIDAAT - niet in de app"
+              },
+              {
+                "note": "xeno-canto-zangopnamen van Winterkoning in de zoekresultaten hebben overwegend NC-licenties (CC BY-NC-SA/ND); niet gekozen omdat de gids tot nu toe alleen CC BY, CC BY-SA, CC0 of publiek domein gebruikt."
+              }
+            ]
           },
           "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r15_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
           "materialGaps": [
-            "Geen gidsopname, terwijl de luide zang een hoofdkenmerk is (bewijs nodig: kandidaat met licentie en menselijke luistercontrole).",
             "Juveniel steunt op bestandsnaam; kleed geeft weinig leeftijdszekerheid (bewijs nodig: bron met leeftijdsannotatie of zichtbare jeugdkenmerken).",
             "Geen vrije-vluchtfoto.",
             "Status vermeldt geen doortrek van Noord-Europese vogels (Sovon); kleine aanvulling, meenemen in datasetbrede statuscontrole.",
-            "ANWB NOT TESTED; Vogelbescherming niet gelezen; onafhankelijke review open."
+            "ANWB NOT TESTED; Vogelbescherming niet gelezen; onafhankelijke review open.",
+            "Gidsopname: kandidaat Alexis Lours (CC BY 4.0, Commons featured, zingend) geregistreerd. Nodig: audio-extractie uit de WebM (netwerktoegang), SHA-1 van het origineel en menselijke luistercontrole."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "A met B als terugval — eigenaar laat drie R15-punten verdiepen (Fitis-roep, Tjiftjaf-foto, Winterkoning-zangopname); wat door brontoegang of ontbrekend bewijs geblokkeerd blijft, wordt per punt geregistreerd en R16 (Fluiter, Zwartkop, Tuinfluiter) start direct (B).",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/422",
+            "remainingOpen": [
+              "Juveniel steunt op bestandsnaam; kleed geeft weinig leeftijdszekerheid (bewijs nodig: bron met leeftijdsannotatie of zichtbare jeugdkenmerken).",
+              "Geen vrije-vluchtfoto.",
+              "Status vermeldt geen doortrek van Noord-Europese vogels (Sovon); kleine aanvulling, meenemen in datasetbrede statuscontrole.",
+              "ANWB NOT TESTED; Vogelbescherming niet gelezen; onafhankelijke review open.",
+              "Gidsopname: kandidaat Alexis Lours (CC BY 4.0, Commons featured, zingend) geregistreerd. Nodig: audio-extractie uit de WebM (netwerktoegang), SHA-1 van het origineel en menselijke luistercontrole."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "r15a": {
+            "date": "2026-11-30",
+            "note": "R15-A uitgevoerd 30-11-2026; resterende punten geblokkeerd door brontoegang → terugval B geactiveerd"
+          }
         }
       }
     },
@@ -12841,13 +12869,13 @@
               "source": "https://commons.wikimedia.org/wiki/File:Flight_design.jpg",
               "author": "Falco2022",
               "license": "CC BY-SA 4.0",
-              "identity": "PARTIALLY TESTED (fladderende Phylloscopus tussen riet; bestandsnaam \"Flight design.jpg\" noemt geen soort, determinatie steunt op Commons-categorie en eerste ronde)",
-              "quality": "PARTIALLY TESTED (sterke blauwe kleurzweem op de vleugels, onnatuurlijk; beweging scherp)",
+              "identity": "PARTIALLY TESTED (oorspronkelijke soortvermelding: de beschrijving van de uploader noemt geen soort (\"The shot for me represents the agility in floating in the air ... perfect design\"); soort berust op de Commons-categorie \"Phylloscopus collybita\" naast \"Phylloscopidae in Italy\" (Commons-API-snapshot 16-11-2026 in r16-discover/candidates.json); opnamedatum 2 maart 2008 in Italië past bij Tjiftjaf, maar is geen bewijs; wie en wanneer de categorie toevoegde is niet nagegaan - uploadhistorie BLOCKED)",
+              "quality": "NOT VERIFIED (blauwe zweem op vleugels en stuit zit al in het Commons-origineel, niet door onze omzetting; vleugels lijken blauwgrijs in plaats van olijfbruin; onderscheidende kenmerken tegenover Fitis - pootkleur, vleugelpunt, zang - zijn niet zichtbaar; voor herkenning beperkt en mogelijk misleidend)",
               "roleCheck": "VERIFIED (Overige: fladderend, terecht niet als vrije vlucht)",
               "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r16 16-11-2026: zelfde opname r=0.952, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
               "sourceSha1": "f8c63362544c79ad2128e46f0971364712955109",
               "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r16/origcheck.json",
-              "findings": "Onder Overige; kleurzweem en soortonderbouwing zijn aandachtspunten."
+              "findings": "R15-A: minder bruikbaar voor herkenning. Voorstel: uit de gids (naar retired) tot een vervangende, kleurgetrouwe foto met soortvermelding beschikbaar is."
             }
           ],
           "sources": {
@@ -12919,20 +12947,29 @@
           },
           "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r15_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
           "materialGaps": [
-            "Overige-foto \"Fladderend tussen rietstengels\": sterke blauwe kleurzweem en bestandsnaam zonder soort (bewijs nodig: Commons-categorie/omschrijving nagelezen of een vervangende foto).",
             "Twee gidsopnamen niet beluisterd.",
             "Geen vrije-vluchtfoto; geen juvenielfoto.",
-            "ANWB NOT TESTED; Vogelbescherming-soortpagina niet gelezen; onafhankelijke review open."
+            "ANWB NOT TESTED; Vogelbescherming-soortpagina niet gelezen; onafhankelijke review open.",
+            "Overige-foto \"Fladderend tussen rietstengels\": soort alleen via Commons-categorie, uploader noemt geen soort; kleurzweem zit in het origineel en maakt de foto weinig bruikbaar. Nodig: eigenaarbesluit (verwijderen of houden) en eventueel een vervangende foto."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "A met B als terugval — eigenaar laat drie R15-punten verdiepen (Fitis-roep, Tjiftjaf-foto, Winterkoning-zangopname); wat door brontoegang of ontbrekend bewijs geblokkeerd blijft, wordt per punt geregistreerd en R16 (Fluiter, Zwartkop, Tuinfluiter) start direct (B).",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/422",
+            "remainingOpen": [
+              "Twee gidsopnamen niet beluisterd.",
+              "Geen vrije-vluchtfoto; geen juvenielfoto.",
+              "ANWB NOT TESTED; Vogelbescherming-soortpagina niet gelezen; onafhankelijke review open.",
+              "Overige-foto \"Fladderend tussen rietstengels\": soort alleen via Commons-categorie, uploader noemt geen soort; kleurzweem zit in het origineel en maakt de foto weinig bruikbaar. Nodig: eigenaarbesluit (verwijderen of houden) en eventueel een vervangende foto."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "r15a": {
+            "date": "2026-11-30",
+            "note": "R15-A uitgevoerd 30-11-2026; resterende punten geblokkeerd door brontoegang → terugval B geactiveerd"
+          }
         }
       }
     },
@@ -13092,7 +13129,13 @@
                 "author": "L. Shyamal",
                 "license": "CC BY 3.0",
                 "sourceSha1": "226593abc7b4bbd6e75ee470ea0096f29dc24457",
-                "status": "NOT TESTED (OsloPhylloscopus.ogg; origcheck r16: rechten gelijk aan Commons, soort en geluidstype alleen bronlabel; niet beluisterd)"
+                "status": "NOT TESTED (bronlabel nu Fitis-roep, oorspronkelijk ongedetermineerd: soortlabel berust op latere toevoeging; onafhankelijke luistercontrole open; app toont \"Niet gecontroleerd\")",
+                "sourceLabelHistory": {
+                  "current": "Fitis-roep (eigenaarbericht 30-11-2026 14:03: Commons-beschrijving noemt het bestand nu een Fitis-roep)",
+                  "original": "ongedetermineerd (eigenaarbericht 30-11-2026 14:03: uploadhistorie vermeldt de vogel oorspronkelijk als ongedetermineerd)",
+                  "claudeRead": "BLOCKED (commons.wikimedia.org gaf een sitefout; spiegelpagina vroeg hostgoedkeuring die niet beantwoord werd) - beide vermeldingen overgenomen uit eigenaarbericht met bronlink",
+                  "source": "https://commons.wikimedia.org/wiki/File:OsloPhylloscopus.ogg"
+                }
               },
               {
                 "path": "/assets/species/audio/sp057-song.mp3",
@@ -13108,20 +13151,29 @@
           },
           "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r15_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
           "materialGaps": [
-            "Roep-opname \"OsloPhylloscopus.ogg\": bestandsnaam noemt alleen het geslacht (bewijs nodig: Commons-omschrijving met soort, of menselijke luistercontrole door iemand die Fitis- en Tjiftjafroep onderscheidt).",
             "Twee gidsopnamen niet beluisterd.",
             "Slechts één foto: geen juveniel (eerste ronde: kandidaat steunde te veel op label en pootkleur) en geen vrije-vluchtfoto.",
-            "ANWB NOT TESTED; Vogelbescherming-soortpagina niet gelezen; onafhankelijke review open."
+            "ANWB NOT TESTED; Vogelbescherming-soortpagina niet gelezen; onafhankelijke review open.",
+            "Roep \"OsloPhylloscopus.ogg\": huidig Commons-label Fitis-roep, oorspronkelijk ongedetermineerd. Nodig: onafhankelijke luistercontrole door iemand die Fitis- en Tjiftjafroep onderscheidt; Claude-lezing van Commons BLOCKED."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "A met B als terugval — eigenaar laat drie R15-punten verdiepen (Fitis-roep, Tjiftjaf-foto, Winterkoning-zangopname); wat door brontoegang of ontbrekend bewijs geblokkeerd blijft, wordt per punt geregistreerd en R16 (Fluiter, Zwartkop, Tuinfluiter) start direct (B).",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/422",
+            "remainingOpen": [
+              "Twee gidsopnamen niet beluisterd.",
+              "Slechts één foto: geen juveniel (eerste ronde: kandidaat steunde te veel op label en pootkleur) en geen vrije-vluchtfoto.",
+              "ANWB NOT TESTED; Vogelbescherming-soortpagina niet gelezen; onafhankelijke review open.",
+              "Roep \"OsloPhylloscopus.ogg\": huidig Commons-label Fitis-roep, oorspronkelijk ongedetermineerd. Nodig: onafhankelijke luistercontrole door iemand die Fitis- en Tjiftjafroep onderscheidt; Claude-lezing van Commons BLOCKED."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "r15a": {
+            "date": "2026-11-30",
+            "note": "R15-A uitgevoerd 30-11-2026; resterende punten geblokkeerd door brontoegang → terugval B geactiveerd"
+          }
         }
       }
     },
@@ -23062,19 +23114,31 @@
           "sp056",
           "sp057"
         ],
-        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "status": "PARTIALLY TESTED / R15-A PARTLY DONE, BLOCKED POINTS REGISTERED / R16 STARTED (FALLBACK B)",
         "date": "2026-11-30",
         "baseSHA": "683c8cc7323d99aec6de0e59ab5957c4bae89c15",
         "ownerStart": "30-11-2026 12:40: eigenaar keurde R14-punten 1-3 goed, koos B en gaf akkoord om R15 te starten",
         "dossier": "docs/fotokwaliteit/F3_REV2_R15_WINTERKONING_TJIFTJAF_FITIS_2026-11-30_DRAFT.md",
-        "pr": 422
+        "pr": 422,
+        "ownerDecision": {
+          "status": "DECIDED",
+          "date": "2026-11-30",
+          "decision": "A met B als terugval — eigenaar laat drie R15-punten verdiepen (Fitis-roep, Tjiftjaf-foto, Winterkoning-zangopname); wat door brontoegang of ontbrekend bewijs geblokkeerd blijft, wordt per punt geregistreerd en R16 (Fluiter, Zwartkop, Tuinfluiter) start direct (B).",
+          "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/422",
+          "remainingOpen": [
+            "Fitis-roep: onafhankelijke luistercontrole; Claude-lezing Commons BLOCKED.",
+            "Tjiftjaf Overige-foto: eigenaarbesluit verwijderen/houden; uploadhistorie van de soortcategorie BLOCKED.",
+            "Winterkoning: kandidaat-zangopname (Alexis Lours, CC BY 4.0) extraheren, SHA-1 en luistercontrole.",
+            "Overige R15-punten: juvenielen, vrije vlucht, luistercontroles Tjiftjaf/Fitis, ANWB/VB/Sovon/onafhankelijke review."
+          ]
+        }
       }
     ],
     "counts": {
       "total": 140,
       "reexamined": 45,
-      "ownerGateOpen": 3,
-      "ownerDecisions": 42,
+      "ownerGateOpen": 0,
+      "ownerDecisions": 45,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
     },
@@ -23193,6 +23257,12 @@
         "batch": "F3-REV2-R14",
         "decision": "B — eigenaar keurt punten 1-3 goed (uitgevoerd in R14b, 1.27.80: Zwarte Roodstaart jan-dec \"Zomergast, ook wintergast · jaarrond\" met overwinteringszin; Roodborsttapuit \"Zomergast, ook wintergast · jaarrond\"; sp051-juv naar Overige als \"Zwarte Roodstaart met voer\"), registreert de overige R14-punten en geeft akkoord om R15 (Winterkoning, Tjiftjaf, Fitis) te starten.",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/421"
+      },
+      {
+        "date": "2026-11-30",
+        "batch": "F3-REV2-R15",
+        "decision": "A met B als terugval — eigenaar laat drie R15-punten verdiepen (Fitis-roep, Tjiftjaf-foto, Winterkoning-zangopname); wat door brontoegang of ontbrekend bewijs geblokkeerd blijft, wordt per punt geregistreerd en R16 (Fluiter, Zwartkop, Tuinfluiter) start direct (B).",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/422"
       }
     ]
   }
