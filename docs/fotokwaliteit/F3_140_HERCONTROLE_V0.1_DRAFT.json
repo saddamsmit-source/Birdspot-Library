@@ -11888,9 +11888,10 @@
             "oldRights": "VERIFIED"
           },
           {
-            "role": "Verenkleed (Juveniel)",
+            "role": "Overige herkenningsfoto's (Zwarte Roodstaart met voer)",
             "path": "/assets/species/plumage/sp051-juv.webp",
-            "oldRights": "VERIFIED"
+            "oldRights": "VERIFIED",
+            "changedIn": "F3-REV2-R14b"
           }
         ],
         "existingAudioCount": 0,
@@ -11992,7 +11993,7 @@
               "findings": "Vrouwtje op rots; gebruikt in het vrouwtjespaneel met Gekraagde Roodstaart."
             },
             {
-              "role": "Verenkleed (Juveniel)",
+              "role": "Overige herkenningsfoto's (Zwarte Roodstaart met voer)",
               "path": "/assets/species/plumage/sp051-juv.webp",
               "blobSha": "06d099e6bd6ddebe0329ad0aba2d8cb163618e8f",
               "source": "https://commons.wikimedia.org/wiki/File:Phoenicurus_ochruros_juvenile_Chastel_20190512_t130014.jpg",
@@ -12000,11 +12001,11 @@
               "license": "CC BY 4.0",
               "identity": "VERIFIED (visueel: Zwarte Roodstaart, grijsbruin met roestrode staart)",
               "quality": "VERIFIED (scherp)",
-              "roleCheck": "NOT VERIFIED (rol Juveniel twijfelachtig: glad grijsbruin kleed zonder jeugdschubben of -vlekken, vogel draagt rupsen in de snavel zoals een voerende ouder, opname 12 mei; eerder vrouwtje of eerstejaars vogel - bronlabel zegt juvenile)",
+              "roleCheck": "VERIFIED (R14b: zonder leeftijds- of geslachtslabel onder Overige; niet meer onder Juveniel - browser 320/360/390 px)",
               "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r14 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
               "sourceSha1": "d1aa4bd6cd7ddc1d6c8078c2c945012f3109ad48",
               "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r14/origcheck.json",
-              "findings": "Rolcorrectie voorgesteld; foto staat niet in een vergelijkingspaneel."
+              "findings": "Verplaatst op eigenaarbesluit; juveniel blijft een open materiaalgat."
             }
           ],
           "sources": {
@@ -12034,7 +12035,7 @@
           },
           "text": {
             "recognition": "PARTIALLY TESTED (roestrode staart, donker mannetje met lichte vleugelvlek, koel grijsbruin vrouwtje getoetst aan fragmenten en eerste ronde; geen tegenstrijdigheid)",
-            "statusAndHabitat": "NOT VERIFIED (label \"Zomergast, ook wintergast\" klopt met Vogelbescherming en Amsterdamse winterwaarnemingen, maar months mrt-nov sluit december-februari uit: seizoensfilter toont de soort niet in de winter; precedent Tjiftjaf: \"Zomergast, ook wintergast · jaarrond\" met jan-dec)"
+            "statusAndHabitat": "PARTIALLY TESTED (R14b: months jan-dec, label \"Zomergast, ook wintergast · jaarrond\", soortkaart: \"Overwintering in Nederland is schaars en komt vooral in zachte winters voor.\" - gedragen door Vogelbescherming-factsheet, De Gierzwaluw 2001 en VroegeVogels 2010 als zoekfragmenten; seizoensfilter en Zonder jaarrondvogels browser-getest)"
           },
           "lookalikes": [
             {
@@ -12051,21 +12052,32 @@
           },
           "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r14_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
           "materialGaps": [
-            "Seizoensdata: label \"ook wintergast\" met months mrt-nov is intern tegenstrijdig; voorstel months jan-dec en label \"Zomergast, ook wintergast · jaarrond\" (Tjiftjaf-precedent). Raakt seizoensfilter: eigenaarbesluit.",
-            "Rol \"Juveniel\" van sp051-juv twijfelachtig (glad volwassen-ogend kleed, voer in snavel, 12 mei); voorstel: naar Overige herkenningsfoto's als \"Vrouwtje of eerstejaars met voer\", juveniel als open materiaalgat.",
             "Geen vrije-vluchtfoto (eerste ronde: enige kandidaat 291 px en onscherp).",
             "Geen gidsopname; kandidaten en menselijke luistercontrole open.",
-            "ANWB NOT TESTED; VB-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open."
+            "ANWB NOT TESTED; VB-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open.",
+            "Passende juvenielfoto ontbreekt."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B — eigenaar keurt punten 1-3 goed (uitgevoerd in R14b, 1.27.80: Zwarte Roodstaart jan-dec \"Zomergast, ook wintergast · jaarrond\" met overwinteringszin; Roodborsttapuit \"Zomergast, ook wintergast · jaarrond\"; sp051-juv naar Overige als \"Zwarte Roodstaart met voer\"), registreert de overige R14-punten en geeft akkoord om R15 (Winterkoning, Tjiftjaf, Fitis) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/421",
+            "remainingOpen": [
+              "Passende juvenielfoto met zichtbaar jeugdkleed ontbreekt (bewijs nodig: gelicenseerde foto met jeugdschubben/-vlekken en bronlabel juveniel).",
+              "Geen vrije-vluchtfoto (bewijs nodig: scherpe, herleidbare vrije-vluchtfoto met licentie).",
+              "Geen gidsopname (bewijs nodig: kandidaat met licentie en menselijke luistercontrole).",
+              "ANWB NOT TESTED; Vogelbescherming-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "corrections": [
+            {
+              "date": "2026-11-30",
+              "round": "F3-REV2-R14b",
+              "note": "vogellijst maanden jan-dec → species.js via apply_status.py; kennisprofiel-status met overwinteringszin (bronnen VB_ZRST_FACTSHEET, GIER_ZRST_2001) → speciesKnowledge.js; leefwijze-trek → speciesLife.js; sp051-juv van plumage.juv naar poses (label \"Zwarte Roodstaart met voer\") → guideMedia.js; APP_VERSION 1.27.80."
+            }
+          ]
         }
       }
     },
@@ -12262,7 +12274,7 @@
           },
           "text": {
             "recognition": "PARTIALLY TESTED (zwarte kop, witte zijhals en oranje borst; vrouwtje en gespikkelde juveniel getoetst; geen tegenstrijdigheid)",
-            "statusAndHabitat": "NOT VERIFIED (app \"Standvogel, ook zomergast · jaarrond\"; Sovon-bouwsteen 2024 en Sovon Nieuws 2020: trekvogel, meerderheid overwintert in Zuid-Europa/Noord-Afrika; VroegeVogels 2021: 1-3% blijft overwinteren. Passender: \"Zomergast, ook wintergast · jaarrond\")"
+            "statusAndHabitat": "PARTIALLY TESTED (R14b: \"Zomergast, ook wintergast · jaarrond\", category zomergast, statusExtra wintergast; gedragen door Sovon-bouwsteen 2024, Sovon Nieuws 2020 en VroegeVogels 2021 als zoekfragmenten; statusfilter, lijstbadges, statustegel en Home-statusregel getest; kennisprofiel-bronverschil opgelost)"
           },
           "lookalikes": [
             {
@@ -12285,21 +12297,32 @@
           },
           "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r14_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
           "materialGaps": [
-            "Status: app \"Standvogel, ook zomergast\" tegenover bronnen \"trekvogel, klein deel overwintert\"; voorstel \"Zomergast, ook wintergast · jaarrond\". Raakt statusfilter, -tegel en Home-badge (seizoensfilter blijft jan-dec): eigenaarbesluit of meenemen in datasetbrede statuscontrole.",
             "Geen vrije-vluchtfoto (eerste ronde: enige kandidaat op prikkeldraad).",
             "Geen gidsopname; kandidaten en menselijke luistercontrole open.",
             "Paapje-vergelijking alleen als tekst; fotopaar pas mogelijk als Paapje een gidsfoto heeft.",
             "ANWB NOT TESTED; VB-soortpagina alleen via fragmenten; onafhankelijke review open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B — eigenaar keurt punten 1-3 goed (uitgevoerd in R14b, 1.27.80: Zwarte Roodstaart jan-dec \"Zomergast, ook wintergast · jaarrond\" met overwinteringszin; Roodborsttapuit \"Zomergast, ook wintergast · jaarrond\"; sp051-juv naar Overige als \"Zwarte Roodstaart met voer\"), registreert de overige R14-punten en geeft akkoord om R15 (Winterkoning, Tjiftjaf, Fitis) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/421",
+            "remainingOpen": [
+              "Geen vrije-vluchtfoto (bewijs nodig: vrije-vluchtfoto zonder prikkeldraad/zit).",
+              "Geen gidsopname (bewijs nodig: kandidaat met licentie en menselijke luistercontrole).",
+              "Paapje-fotopaar pas mogelijk met een Paapje-gidsfoto.",
+              "ANWB NOT TESTED; Vogelbescherming-soortpagina alleen via fragmenten; onafhankelijke review open."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "corrections": [
+            {
+              "date": "2026-11-30",
+              "round": "F3-REV2-R14b",
+              "note": "vogellijst status Zomergast + extra Wintergast → species.js; kennisprofiel-discrepancy status verwijderd (opgelost); leefwijze-trek aangepast; APP_VERSION 1.27.80."
+            }
+          ]
         }
       }
     },
@@ -12496,11 +12519,16 @@
             "ANWB NOT TESTED; VB-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B — eigenaar keurt punten 1-3 goed (uitgevoerd in R14b, 1.27.80: Zwarte Roodstaart jan-dec \"Zomergast, ook wintergast · jaarrond\" met overwinteringszin; Roodborsttapuit \"Zomergast, ook wintergast · jaarrond\"; sp051-juv naar Overige als \"Zwarte Roodstaart met voer\"), registreert de overige R14-punten en geeft akkoord om R15 (Winterkoning, Tjiftjaf, Fitis) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/421",
+            "remainingOpen": [
+              "Geen vrije-vluchtfoto (bewijs nodig: vrije-vluchtfoto met licentie).",
+              "Geen gidsopname (bewijs nodig: kandidaat met licentie en menselijke luistercontrole).",
+              "Statusbron niet gelezen (bewijs nodig: Vogelbescherming- of Sovon-statuspassage).",
+              "ANWB NOT TESTED; onafhankelijke review open."
+            ]
           },
           "fullPass": false,
           "closed": false
@@ -22669,19 +22697,33 @@
           "sp053",
           "sp054"
         ],
-        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "status": "PARTIALLY TESTED / OWNER CHANGES APPLIED (R14b, 1.27.80) / R15 AUTHORISED",
         "date": "2026-11-30",
         "baseSHA": "2c394f0e5e92874e97cb47581fcbdd12e659ba44",
         "ownerStart": "30-11-2026 12:12: eigenaar koos B voor R13 en gaf akkoord om R14 te starten",
         "dossier": "docs/fotokwaliteit/F3_REV2_R14_ZWARTEROODSTAART_ROODBORSTTAPUIT_HEGGENMUS_2026-11-30_DRAFT.md",
-        "pr": 421
+        "pr": 421,
+        "ownerDecision": {
+          "status": "DECIDED",
+          "date": "2026-11-30",
+          "decision": "B — eigenaar keurt punten 1-3 goed (uitgevoerd in R14b, 1.27.80: Zwarte Roodstaart jan-dec \"Zomergast, ook wintergast · jaarrond\" met overwinteringszin; Roodborsttapuit \"Zomergast, ook wintergast · jaarrond\"; sp051-juv naar Overige als \"Zwarte Roodstaart met voer\"), registreert de overige R14-punten en geeft akkoord om R15 (Winterkoning, Tjiftjaf, Fitis) te starten.",
+          "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/421",
+          "remainingOpen": [
+            "Zwarte Roodstaart: passende juvenielfoto.",
+            "Vrije-vluchtfoto's voor alle drie.",
+            "Gidsopnamen voor alle drie (kandidaten en menselijke luistercontrole).",
+            "Heggenmus: statusbron.",
+            "Roodborsttapuit ↔ Paapje: fotopaar zodra Paapje een gidsfoto heeft.",
+            "ANWB, Vogelbescherming-soortpagina's, Sovon en onafhankelijke soortreview."
+          ]
+        }
       }
     ],
     "counts": {
       "total": 140,
       "reexamined": 42,
-      "ownerGateOpen": 3,
-      "ownerDecisions": 39,
+      "ownerGateOpen": 0,
+      "ownerDecisions": 42,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
     },
@@ -22794,6 +22836,12 @@
         "batch": "F3-REV2-R13",
         "decision": "B — eigenaar registreert de resterende R13-punten voor latere controle, neemt het bronbewijs voor de Grote Lijster over (staartpunten, lengte) en geeft akkoord om R14 (Zwarte Roodstaart, Roodborsttapuit, Heggenmus) te starten.",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/420"
+      },
+      {
+        "date": "2026-11-30",
+        "batch": "F3-REV2-R14",
+        "decision": "B — eigenaar keurt punten 1-3 goed (uitgevoerd in R14b, 1.27.80: Zwarte Roodstaart jan-dec \"Zomergast, ook wintergast · jaarrond\" met overwinteringszin; Roodborsttapuit \"Zomergast, ook wintergast · jaarrond\"; sp051-juv naar Overige als \"Zwarte Roodstaart met voer\"), registreert de overige R14-punten en geeft akkoord om R15 (Winterkoning, Tjiftjaf, Fitis) te starten.",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/421"
       }
     ]
   }

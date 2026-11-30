@@ -5,6 +5,11 @@ import { readFileSync, existsSync } from 'node:fs';
 import { SPECIES } from '../src/data/species.js';
 import { GUIDE_AUDIO } from '../src/features/species/guideMedia.js';
 import { recognitionPanel } from '../src/features/species/detailSections.js';
+import { GUIDE_PLUMAGE, GUIDE_POSES } from '../src/features/species/guideMedia.js';
+import { KNOWLEDGE } from '../src/data/speciesKnowledge.js';
+import { LIFE } from '../src/data/speciesLife.js';
+import { birdInfo } from '../src/features/home/featuredCarousel.js';
+import { isYearRound } from '../src/data/seasons.js';
 
 const read = p => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
 const f3 = read('../docs/fotokwaliteit/F3_140_HERCONTROLE_V0.1_DRAFT.json');
@@ -12,7 +17,7 @@ const byId = new Map(SPECIES.map(s => [s.id, s]));
 const R14 = ['sp051', 'sp053', 'sp054'];
 const sr = f3.secondReview;
 
-// 1. Batch direct na R13 (besluit B vastgelegd in R13b), drie soorten, besluit open, teller consistent.
+// 1. Batch direct na R13, drie soorten, besluit B vastgelegd en uitgevoerd in R14b, teller consistent.
 const batch = sr.batches.find(b => b.round === 'F3-REV2-R14');
 assert.deepEqual(batch.species, R14);
 assert.equal(sr.batches.find(b => b.round === 'F3-REV2-R13').ownerDecision.status, 'DECIDED');
@@ -21,8 +26,9 @@ for (const r of records) {
   assert.equal(r.round, 'F3-REV2-R14');
   assert.equal(r.status, 'PARTIALLY TESTED');
   assert.equal(r.fullPass, false, 'geen FULL PASS zonder volledig bewijs');
-  assert.equal(r.ownerDecision.status, 'OPEN');
-  assert.equal(r.ownerDecision.decision, null);
+  assert.equal(r.ownerDecision.status, 'DECIDED');
+  assert.match(r.ownerDecision.decision, /^B\b/);
+  assert.ok(r.ownerDecision.remainingOpen.every(x => /bewijs nodig|NOT TESTED|open|Paapje|ontbreekt/i.test(x)), 'elk open punt noemt het ontbrekende bewijs');
   assert.ok(existsSync(new URL('../' + r.dossier, import.meta.url)), 'dossier ontbreekt');
   assert.ok(r.materialGaps.length >= 3);
   assert.match(r.sources.anwb.status, /^NOT TESTED/);
@@ -40,18 +46,32 @@ assert.equal(sr.counts.ownerGateOpen, reviewed.filter(r => r.ownerDecision?.stat
 assert.equal(sr.counts.ownerDecisions, reviewed.filter(r => r.ownerDecision?.status === 'DECIDED').length);
 assert.equal(sr.counts.fullF3Pass, 0);
 
-// 2. Rode Lijst en de drie voorgestelde datacorrecties: app nog ongewijzigd tot eigenaarakkoord.
+// 2. R14b (1.27.80): de drie eigenaarbesluiten zijn uitgevoerd in brondata en afgeleide weergaven.
 for (const id of R14) assert.equal(byId.get(id).redList, null);
 const zr = byId.get('sp051'), rbt = byId.get('sp053');
-assert.equal(zr.months, 'mrt-nov', 'seizoensdata pas wijzigen na eigenaarakkoord');
-assert.equal(zr.statusExtra, 'wintergast');
-assert.match(records[0].text.statusAndHabitat, /^NOT VERIFIED/, 'tegenstrijdige seizoensdata als NOT VERIFIED geregistreerd');
-assert.equal(rbt.category, 'standvogel', 'status pas wijzigen na eigenaarakkoord');
-assert.match(records[1].text.statusAndHabitat, /^NOT VERIFIED/);
+assert.equal(zr.months, 'jan-dec');
+assert.equal(zr.status, 'Zomergast, ook wintergast · jaarrond');
+assert.ok(isYearRound(zr), 'Zwarte Roodstaart valt nu onder Zonder jaarrondvogels');
+assert.match(KNOWLEDGE.sp051.status[0].text, /Overwintering in Nederland is schaars en komt vooral in zachte winters voor\./);
+assert.match(LIFE.sp051.migration, /schaars, vooral in zachte winters/);
+assert.equal(rbt.category, 'zomergast');
+assert.equal(rbt.statusExtra, 'wintergast');
+assert.equal(rbt.months, 'jan-dec');
+assert.equal(rbt.status, 'Zomergast, ook wintergast · jaarrond');
+assert.equal(birdInfo({ id: 'sp053' }).presence, 'In Nederland: Zomergast, ook wintergast · het hele jaar', 'Home-statusregel');
+assert.equal(birdInfo({ id: 'sp051' }).presence, 'In Nederland: Zomergast, ook wintergast · het hele jaar', 'Home-statusregel');
+assert.ok(!KNOWLEDGE.sp053.discrepancies.some(x => x.field === 'status'), 'opgelost bronverschil niet meer op de kaart');
+assert.doesNotMatch(LIFE.sp053.migration, /^Standvogel/);
+assert.ok(!GUIDE_PLUMAGE.sp051.juv, 'sp051-juv niet meer onder Juveniel');
+const pose = (GUIDE_POSES.sp051 || []).find(p => p.image.endsWith('sp051-juv.webp'));
+assert.ok(pose && pose.label === 'Zwarte Roodstaart met voer' && !pose.age && !pose.sex && pose.flight === false, 'Overige zonder leeftijds- of geslachtslabel');
+const ver = readFileSync(new URL('../sw.js', import.meta.url), 'utf8').match(/const APP_VERSION = '1\.27\.(\d+)';/);
+assert.ok(ver && Number(ver[1]) >= 80, 'R14b vanaf 1.27.80');
 const juv = records[0].photos.find(p => p.path.endsWith('sp051-juv.webp'));
-assert.match(juv.roleCheck, /^NOT VERIFIED/, 'twijfel over rol juveniel vastgelegd');
+assert.match(juv.role, /^Overige/);
+assert.ok(records[0].ownerDecision.remainingOpen.some(x => /juvenielfoto/.test(x)), 'juvenielfoto blijft open');
 const similar = id => recognitionPanel(byId.get(id)).match(/<section class="sd-similar"[\s\S]*?<\/section>/)?.[0] || '';
-assert.ok(!similar('sp051').includes('sp051-juv.webp'), 'twijfelachtige juveniel niet in een vergelijkingspaneel');
+assert.ok(!similar('sp051').includes('sp051-juv.webp'), 'foto met voer niet in een vergelijkingspaneel');
 
 // 3. Vergelijkingen: negen fotoparen, elk met twee foto's, zichtbaar vanuit beide soorten; Paapje alleen tekst.
 const photoPanels = (id, partner) => similar(id).replace(/<div class="kb-similar"[\s\S]*$/, '')
@@ -77,4 +97,4 @@ for (const [i, id] of R14.entries()) {
   assert.match(records[i].audio.status, /^OPEN/);
   assert.equal(records[i].audio.candidates.length, 0);
 }
-console.log('F3-REV2-R14 structuur PASS: register en teller consistent, drie datavoorstellen geregistreerd en app ongewijzigd, 9 fotoparen in beide richtingen, Paapje alleen tekst, geen onterechte vluchtrol of audio');
+console.log('F3-REV2-R14 structuur PASS: register en teller consistent, R14b uitgevoerd (status, maanden, overwinteringszin, Home-status, foto met voer onder Overige), 9 fotoparen in beide richtingen, Paapje alleen tekst, geen onterechte vluchtrol of audio');

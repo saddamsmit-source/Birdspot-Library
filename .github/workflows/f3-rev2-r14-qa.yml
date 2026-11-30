@@ -1,7 +1,7 @@
 name: Aviandra F3-REV2-R14 QA (Zwarte Roodstaart, Roodborsttapuit, Heggenmus)
 on:
   pull_request:
-    paths: ['.github/workflows/f3-rev2-r14-qa.yml', 'docs/fotokwaliteit/**', 'src/**', 'assets/species/**', 'assets/showcase/**', 'tests/test_f3_rev2_r14*']
+    paths: ['.github/workflows/f3-rev2-r14-qa.yml', 'docs/fotokwaliteit/**', 'src/**', 'assets/species/**', 'assets/showcase/**', 'tests/test_f3_rev2_r14*', 'docs/data/**', 'tools/**', 'sw.js']
 permissions:
   contents: read
 jobs:
@@ -29,3 +29,4 @@ jobs:
         run: |
           set -o pipefail
           python tests/test_f3_rev2_r14_browser.py 2>&1 | tee r14_browser.log
+          python tests/test_f3_rev2_r14b_browser.py 2>&1 | tee r14b_browser.log

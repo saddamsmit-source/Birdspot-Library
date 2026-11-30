@@ -4877,13 +4877,13 @@
   },
   "/assets/species/plumage/sp051-juv.webp": {
    "refs": [
-    "sp051 GUIDE_PLUMAGE.juv"
+    "sp051 GUIDE_POSES[0]"
    ],
    "sha1": "0184c0c6b638be643bf08b6c434368c0b9a3c457",
    "class": "stilstaand",
    "airborne": false,
    "source": "Visuele controle K07 fase 1 (2026-11-12)",
-   "note": "Jonge Zwarte Roodstaart op een stenen rand met een grijsbruine borst en roestrode staart."
+   "note": "Zwarte Roodstaart met voer in de snavel op een stenen rand (F3-REV2-R14b: zonder leeftijds- of geslachtslabel, onder Overige herkenningsfoto’s)."
   },
   "/assets/species/plumage/sp177-adult_f.webp": {
    "refs": [

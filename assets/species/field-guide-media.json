@@ -5991,29 +5991,6 @@
         "sex": "male",
         "age": "adult"
       },
-      "juv": {
-        "file": "Phoenicurus ochruros juvenile Chastel 20190512 t130014.jpg",
-        "nl": "Zwarte Roodstaart",
-        "latin": "Phoenicurus ochruros",
-        "author": "Marie-Lan Taÿ Pamart",
-        "license": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "source": "https://commons.wikimedia.org/wiki/File:Phoenicurus_ochruros_juvenile_Chastel_20190512_t130014.jpg",
-        "showSourceLink": true,
-        "alt": "Jonge Zwarte Roodstaart op een stenen rand met een grijsbruine borst en roestrode staart.",
-        "note": "Jonge Zwarte Roodstaart op een stenen rand met een grijsbruine borst en roestrode staart.",
-        "modifications": "Zo nodig verkleind tot maximaal 1400 px. Omgezet naar WebP zonder uitsnede, EXIF, GPS of XMP.",
-        "reviewed": "2026-11-12",
-        "verificationSource": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/zwarte-roodstaart",
-        "visualCheck": "Jonge Zwarte Roodstaart op een stenen rand met een grijsbruine borst en roestrode staart.",
-        "verification": "De fotograaf benoemt een juveniele Zwarte Roodstaart. Het grijsbruine kleed, de roestrode staart en de lichte snavelhoek passen daarbij.",
-        "width": 1400,
-        "height": 933,
-        "image": "/assets/species/plumage/sp051-juv.webp",
-        "sha1": "0184c0c6b638be643bf08b6c434368c0b9a3c457",
-        "sourceAudit": "2026-11-12",
-        "age": "juvenile"
-      },
       "adult_f": {
         "reuseGuidePhoto": true
       }
@@ -6252,6 +6229,32 @@
     }
   },
   "poses": {
+    "sp051": [
+      {
+        "label": "Zwarte Roodstaart met voer",
+        "flight": false,
+        "note": "Zwarte Roodstaart met voer; leeftijd en geslacht niet vastgesteld.",
+        "file": "Phoenicurus ochruros juvenile Chastel 20190512 t130014.jpg",
+        "nl": "Zwarte Roodstaart",
+        "latin": "Phoenicurus ochruros",
+        "author": "Marie-Lan Taÿ Pamart",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Phoenicurus_ochruros_juvenile_Chastel_20190512_t130014.jpg",
+        "showSourceLink": true,
+        "alt": "Zwarte Roodstaart met rupsen in de snavel op een stenen rand, grijsbruin met roestrode staart.",
+        "modifications": "Zo nodig verkleind tot maximaal 1400 px. Omgezet naar WebP zonder uitsnede, EXIF, GPS of XMP.",
+        "reviewed": "2026-11-12",
+        "verificationSource": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/zwarte-roodstaart",
+        "visualCheck": "Grijsbruine Zwarte Roodstaart met roestrode staart en rupsen in de snavel. Glad kleed zonder jeugdschubben; voer in de snavel past bij een voerende ouder. Daarom zonder leeftijds- of geslachtslabel.",
+        "verification": "Bronlabel noemt een juveniel; F3-REV2-R14b (30-11-2026, eigenaarbesluit) verplaatst het beeld naar Overige herkenningsfoto’s zonder leeftijds- of geslachtslabel.",
+        "width": 1400,
+        "height": 933,
+        "image": "/assets/species/plumage/sp051-juv.webp",
+        "sha1": "0184c0c6b638be643bf08b6c434368c0b9a3c457",
+        "sourceAudit": "2026-11-12"
+      }
+    ],
     "sp008": [
       {
         "label": "Zittend",

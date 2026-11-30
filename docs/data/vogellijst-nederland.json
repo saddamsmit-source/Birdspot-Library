@@ -7242,11 +7242,11 @@
    "familie_lat": "Muscicapidae",
    "status": "Zomergast",
    "extra": "Wintergast",
-   "maanden": "mrt-nov",
+   "maanden": "jan-dec",
    "frequentie": "Vrij algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "F3-REV2-R14b (30-11-2026, eigenaarbesluit): maanden jan-dec bij \"ook wintergast\" (Tjiftjaf-precedent). Overwintering is schaars en vooral in zachte winters (Vogelbescherming-stadsvogelfactsheet; De Gierzwaluw 2001; VroegeVogels 2010)."
   },
   {
    "nl": "Rode Rotslijster",
@@ -7296,13 +7296,13 @@
    "sci": "Saxicola rubicola",
    "familie": "Vliegenvangers en tapuiten",
    "familie_lat": "Muscicapidae",
-   "status": "Standvogel",
-   "extra": "Zomergast",
+   "status": "Zomergast",
+   "extra": "Wintergast",
    "maanden": "jan-dec",
    "frequentie": "Vrij algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "F3-REV2-R14b (30-11-2026, eigenaarbesluit): trekvogel waarvan een klein deel (1-3%) overwintert (Sovon Nieuws 2020; Sovon-bouwsteen A276 2024; VroegeVogels 2021). Eerder Standvogel, ook zomergast."
   },
   {
    "nl": "Aziatische Roodborsttapuit",

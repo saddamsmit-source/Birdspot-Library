@@ -42,7 +42,9 @@ for (const id of ['sp053', 'sp054', 'sp055']) {
 assert.equal(byId.get('sp054').family, 'Heggenmussen');
 
 // 4. Source conflicts are recorded, not silently resolved.
-assert.ok(KNOWLEDGE.sp053.discrepancies.some(d => d.field === 'status'));
+// F3-REV2-R14b (30-11-2026): het statusverschil is bij eigenaarbesluit opgelost (zomergast, ook wintergast);
+// zonder dat besluit moet het bronverschil zichtbaar blijven.
+assert.ok(KNOWLEDGE.sp053.discrepancies.some(d => d.field === 'status') || (byId.get('sp053').category === 'zomergast' && byId.get('sp053').statusExtra === 'wintergast'), 'Roodborsttapuit-status: bronverschil vastgelegd of opgelost');
 assert.ok(KNOWLEDGE.sp054.discrepancies.some(d => d.field === 'trend'));
 assert.ok(KNOWLEDGE.sp055.discrepancies.some(d => d.field === 'trend'));
 

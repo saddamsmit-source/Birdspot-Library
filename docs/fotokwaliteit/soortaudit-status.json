@@ -4980,9 +4980,9 @@
     },
     {
      "image": "/assets/species/plumage/sp051-juv.webp",
-     "role": "Verenkleed (Juveniel)",
-     "content": "Jonge vogel op een stenen rand, met roestrode staart.",
-     "sexAge": "Bron noemt juveniel. Geslacht onbekend.",
+     "role": "Overige herkenningsfoto's (Zwarte Roodstaart met voer)",
+     "content": "Zwarte Roodstaart met rupsen in de snavel op een stenen rand, met roestrode staart.",
+     "sexAge": "Leeftijd en geslacht niet vastgesteld: bronlabel juveniel, maar glad kleed en voer in de snavel passen bij een voerende ouder (F3-REV2-R14b, 30-11-2026).",
      "quality": "De volledige vogel is scherp tegen een rustige achtergrond.",
      "verdict": "goedgekeurd",
      "rights": {
@@ -4999,7 +4999,8 @@
     "Mannetjesfoto bovenaan gezet en bestaand vrouwtje in Verenkleed behouden. Juveniel, kennisprofiel en herkenningsverschillen met Gekraagde Roodstaart toegevoegd."
    ],
    "missing": [
-    "Scherpe, herleidbare foto in vrije vlucht, bij voorkeur van een mannetje."
+    "Scherpe, herleidbare foto in vrije vlucht, bij voorkeur van een mannetje.",
+    "Passende juvenielfoto met zichtbaar jeugdkleed (F3-REV2-R14b)."
    ],
    "wishes": [],
    "uncertain": [],

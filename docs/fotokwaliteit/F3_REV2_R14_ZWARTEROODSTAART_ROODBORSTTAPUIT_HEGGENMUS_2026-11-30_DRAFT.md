@@ -60,4 +60,36 @@ Negen fotoparen, alle in beide richtingen geopend (18 paneelweergaven):
 
 Stand na deze herbeoordeling: **42/140** in de tweede ronde, **39** vastgelegde besluiten, **3** open, **0** volledige F3-aftekeningen.
 
-**Eindmarkering · F3-REV2-R14 · PARTIALLY TESTED · eigenaarbesluit open.**
+<a id="r14b"></a>
+## R14b · Uitgevoerd als Aviandra 1.27.80 (30 november 2026)
+
+De eigenaar keurde punten 1–3 goed en koos B (bericht 12:40, PR #421). R14 blijft **PARTIALLY TESTED**; R15 (Winterkoning, Tjiftjaf, Fitis) is vrijgegeven.
+
+**Wijzigingen (via brondata en generatoren, niets handmatig in gegenereerde bestanden):**
+1. **Zwarte Roodstaart.** `docs/data/vogellijst-nederland.json`: maanden jan-dec → `apply_status.py` → status "Zomergast, ook wintergast · jaarrond". Kennisprofiel (`knowledge.json` → `speciesKnowledge.js`): "Overwintering in Nederland is schaars en komt vooral in zachte winters voor.", met twee nieuwe bronnen (Vogelbescherming-factsheet, De Gierzwaluw 2001). Leefwijze (`species_life.json` → `speciesLife.js`): trektekst gelijkgetrokken.
+2. **Roodborsttapuit.** Vogellijst: status Zomergast, extra Wintergast, maanden jan-dec → "Zomergast, ook wintergast · jaarrond". Het kennisprofiel-bronverschil over de status is opgelost en verwijderd; de leefwijze-trektekst noemt niet langer "Standvogel".
+3. **sp051-juv.** `field-guide-media.json` → `build.py`: van Verenkleed (Juveniel) naar Overige herkenningsfoto's, bijschrift "Zwarte Roodstaart met voer", zonder leeftijds- of geslachtslabel. Juveniel toont nu alleen tekst; een passende juvenielfoto staat open. Beeldinventaris en soortaudit (M8, status) gericht bijgewerkt.
+4. `sw.js` 1.27.79 → 1.27.80; README-regel.
+
+**Tests:**
+- `tests/test_f3_rev2_r14b_browser.py` PASS:
+  - Winterselectie toont de Zwarte Roodstaart.
+  - Met "Zonder jaarrondvogels" verdwijnen Zwarte Roodstaart en Roodborsttapuit; dat is het directe gevolg van jan–dec.
+  - Roodborsttapuit staat niet meer onder Standvogel, wel onder Zomergast (badge "Zomergast") en onder Wintergast (badge "Ook wintergast"). De Zwarte Roodstaart heeft onder Wintergast de badge "Ook wintergast".
+  - Statustegel "Zomergast · ook wintergast" en "Jaarrond in Nederland" voor beide, op 320/360/390 px.
+  - De overwinteringszin is zichtbaar.
+  - De foto met voer staat onder Overige en niet onder Juveniel.
+- Structuurtest controleert ook de Home-statusregel ("In Nederland: Zomergast, ook wintergast · het hele jaar").
+- Bestaande browsertests seizoensfilter, soortaudit, lookalike R14/R15/R43 PASS.
+- `test_lookalike_r15.mjs` aangepast: het bronverschil mag verdwijnen zodra het bij eigenaarbesluit is opgelost.
+
+**Geregistreerd voor later (met ontbrekend bewijs):**
+- Zwarte Roodstaart: passende juvenielfoto.
+- Vrije-vluchtfoto's en gidsopnamen voor alle drie.
+- Heggenmus: statusbron.
+- Roodborsttapuit ↔ Paapje: fotopaar zodra Paapje een gidsfoto heeft.
+- ANWB, Vogelbescherming-soortpagina's, Sovon en onafhankelijke review.
+
+Teller na R14b: **42/140** in de tweede ronde, **42** vastgelegde besluiten, **0** open, **0** volledige F3-aftekeningen.
+
+**Eindmarkering · F3-REV2-R14b · PARTIALLY TESTED · besluit B uitgevoerd in 1.27.80 · R15 vrijgegeven.**

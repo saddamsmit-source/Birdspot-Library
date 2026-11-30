@@ -66,7 +66,8 @@ assert.match(kb.this, /grijze stuit tegen een zwartachtige staart/);
 assert.ok(kb.sources.includes('DKH_KRAM_1978'), 'bron voor staarttekst');
 const html = recognitionPanel(byId.get('sp047')) + recognitionPanel(byId.get('sp046'));
 assert.doesNotMatch(html, /donker uiteinde/, 'oude staarttekst nergens meer zichtbaar');
-assert.match(readFileSync(new URL('../sw.js', import.meta.url), 'utf8'), /const APP_VERSION = '1\.27\.79';/);
+const ver = readFileSync(new URL('../sw.js', import.meta.url), 'utf8').match(/const APP_VERSION = '1\.27\.(\d+)';/);
+assert.ok(ver && Number(ver[1]) >= 79, 'staarttekst vanaf 1.27.79');
 assert.match(records[2].sources.redList.status, /^VERIFIED/);
 
 // 4. Audio: Merel twee niet-geverifieerde gidsopnamen; Zanglijster en Kramsvogel geen opname en geen kandidaat.
