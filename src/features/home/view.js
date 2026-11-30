@@ -22,6 +22,8 @@ import { bindAppSearch, searchMarkup } from '../search/index.js';
 import { buildAmbientBackdrop,initAmbientBackdrop } from './ambientBackdrop.js';
 import { windMarkup, weatherPlace, weatherPlaceMarkup, noLocationText } from './weatherFormat.js';
 import { resolveLocation, setManualLocation } from '../../services/location.js';
+import { loadFieldWeather } from '../../services/fieldWeather.js';
+import { mountPhotoSettings, photoSettingsMarkup } from '../photography/settings.js';
 import { openPinPicker } from '../sightings/pinPicker.js';
 import { loadPlaces } from '../../data/places.js';
 import { OBSERVATION_BREAKDOWN, observationMethodKey, speciesTally } from '../sightings/evidence.js';
@@ -30,9 +32,7 @@ import { availableYears, validDay } from '../insights/analytics.js';
 // ── Constanten ─────────────────────────────────────────────
 const MONTHLY_METHODS = Object.entries(OBSERVATION_BREAKDOWN);
 // GPS-01: geen standaardstad meer (was Amsterdam). Weer en zon gebruiken één gedeelde locatiebepaling.
-const WEATHER_TTL_MS = 15 * 60 * 1000;     // zelfde ± 1 km-cel binnen 15 min: geen nieuw weerverzoek
 const RELOCATE_AFTER_MS = 10 * 60 * 1000;  // na hervatten van de app: locatie en weer opnieuw controleren
-let weatherCache = null;                   // { key, at, data } — alleen in geheugen
 
 // ── Hoofd-render ───────────────────────────────────────────
 /**
@@ -46,6 +46,7 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
   const ctx = { destroyed: false, monthsOpen, hotspotYear, chartScroll, rememberTarget };
 
   el.innerHTML = buildSkeleton();
+  ctx.updatePhotoWeather = mountPhotoSettings(el.querySelector('[data-photo-settings]'));
   const more = el.querySelector('#homeMoreFeatures');
   more.open = Boolean(moreOpen);
   more.addEventListener('toggle', () => rememberTarget?.({ moreOpen: more.open }));
@@ -250,6 +251,7 @@ function buildSkeleton() {
           <span class="spinner" aria-hidden="true"></span> Weer laden…
         </div>
       </section>
+      ${photoSettingsMarkup()}
       <section class="dash-section" id="sunSection">
         <div class="section-head">
           <span class="section-head__title">Gouden uur</span>
@@ -475,33 +477,23 @@ async function loadWeather(el, ctx, located) {
   if (!section) return;
 
   const loader = section.querySelector('.dash-section__loading');
+  const isCurrent = () => !ctx.destroyed && loader?.isConnected;
 
   let location;
   try {
     location = await located;
-    if (ctx.destroyed) return;
+    if (!isCurrent()) return;
     if (location.state === 'none') {
+      ctx.updatePhotoWeather(null);
       // GPS-01: geen weer voor een verzonnen plek; eerlijke reden en een handmatige keuze.
       if (loader) loader.outerHTML = `<div class="weather-card weather-card--nolocation" role="status">
         <p class="weather-nolocation" data-location-reason="${escHtml(location.reason || 'unavailable')}">${escHtml(noLocationText(location.reason))}</p>
         ${LOCATION_ACTIONS}</div>`;
       return;
     }
-    const { lat, lon } = location;
-    // ± 1 km-cel: binnen 15 min hetzelfde weer hergebruiken (minder verzoeken, minder batterij).
-    const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
-    let data = weatherCache?.key === key && Date.now() - weatherCache.at < WEATHER_TTL_MS ? weatherCache.data : null;
-    if (!data) {
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}` +
-        `&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,relative_humidity_2m,is_day` +
-        `&wind_speed_unit=ms&timezone=auto`;
-      const res  = await fetch(url);
-      if (!res.ok) throw new Error('Weerdata niet beschikbaar');
-      data = await res.json();
-      weatherCache = { key, at: Date.now(), data };
-    }
-    if (ctx.destroyed) return;
-    const c    = data.current || {};
+    const c = await loadFieldWeather(location);
+    if (!isCurrent()) return;
+    ctx.updatePhotoWeather(c, location.state);
     const code = c.weather_code;
     // WEE-01: plaats zonder coördinaten (eigen plek binnen 3 km, anders "je huidige omgeving").
     let places = [];
@@ -537,7 +529,8 @@ async function loadWeather(el, ctx, located) {
       `;
     }
   } catch (_) {
-    if (ctx.destroyed) return;
+    if (!isCurrent()) return;
+    ctx.updatePhotoWeather(null);
     if (loader) loader.outerHTML = `<div class="dash-section__error" role="status">Weer niet beschikbaar</div>
       ${location?.state === 'gps' ? '' : LOCATION_ACTIONS}`;
   }
@@ -556,7 +549,6 @@ function weatherBirdTips(code, wind, isDay) {
   ];
   if (code === 2 || code === 3) return [
     'Bewolking dempt licht · Auto ISO',
-    'Probeer 1/800 s op een zitplek of 1/2000 s in vlucht.',
     wind >= 6 ? windTip : 'Open het diafragma voor meer licht.',
   ];
   if (code === 45 || code === 48) return [
@@ -566,7 +558,6 @@ function weatherBirdTips(code, wind, isDay) {
   ];
   if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return [
     'Regen of buien · fotografeer beschut',
-    'Probeer 1/1000 s met Auto ISO bij een actieve vogel.',
     'Gebruik een zonnekap en bescherm camera en lens tegen regen.',
   ];
   if ([71, 73, 75, 77, 85, 86].includes(code)) return [

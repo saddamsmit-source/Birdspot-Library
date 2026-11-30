@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.86 · Foto-instellingen en gps
+
+Bij **Weer & gouden uur** en op elke soortkaart onder **Waar** kies je of de vogel stilzit of vliegt, hoe dichtbij hij is en welk licht je hebt. Aviandra geeft een startadvies voor sluitertijd, diafragma en ISO. Het lokale weer vult de lichtinschatting in. Je kunt het licht ook zelf kiezen, ook offline. Op de kaart probeert het doelkruis opnieuw gps op te vragen na een mislukte eerste meting. Bij een blokkade legt de kaart uit waar je de toestemming kunt herstellen.
+
 ## Aviandra 1.27.85 · Kies je eerste foto per soort
 
 De eigen foto blijft naast de gidsfoto. Onder de hoofdfoto bepalen **Gidsfoto** en **Mijn foto** welk beeld in de soortenlijst en bij het openen van de soortkaart eerst verschijnt. De gidsfoto is de standaard. Je keuze blijft op je toestel en gaat mee in een ZIP-back-up. Het fotovenster staat midden in beeld en gebruikt neutrale tinten met een warm accent.

@@ -81,6 +81,10 @@ function positionFailure(reason) {
 }
 
 async function locate(options, prompt) {
+  const permissionsPolicy = document.permissionsPolicy ?? document.featurePolicy;
+  if (globalThis.isSecureContext === false || permissionsPolicy?.allowsFeature?.('geolocation') === false) {
+    return { reason: 'blocked' };
+  }
   if (!navigator.geolocation?.getCurrentPosition) return { reason: 'unsupported' };
   const permission = await locationPermission();
   if (permission === 'denied') return positionFailure('denied');
@@ -132,7 +136,7 @@ export function startLocation() {
 export async function requestPosition(options, { ask = false } = {}) {
   if (startupPosition) {
     const startup = await startupPosition;
-    if (!options.enableHighAccuracy || !startup.coords) return startup;
+    if (startup.coords ? !options.enableHighAccuracy : !ask) return startup;
   }
   return locate(options, ask ? 'explicit' : 'never');
 }

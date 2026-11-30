@@ -321,3 +321,19 @@
   .map-screen .map-icon-btn__label { display: none; }
   .map-screen .map-icon-btn--labeled { padding: 0 12px; }
 }
+
+.map-screen .map-location-status {
+  position: absolute;
+  z-index: 456;
+  inset-inline: max(10px, env(safe-area-inset-left, 0px)) 66px;
+  bottom: 84px;
+  max-width: 23rem;
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--map-line);
+  border-radius: 12px;
+  background: var(--map-glass);
+  color: var(--map-ink);
+  font-size: .85rem;
+  line-height: 1.4;
+}

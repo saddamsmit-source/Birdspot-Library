@@ -15,6 +15,9 @@ import { getPhotoUrl, revokePhotoUrl }  from '../../utils/photoUrl.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { appIcon } from '../../utils/icons.js';
 import { getCollectionIds, toggleCollectionItem } from '../../storage/collections.js';
+import { resolveLocation } from '../../services/location.js';
+import { loadFieldWeather } from '../../services/fieldWeather.js';
+import { mountPhotoSettings } from '../photography/settings.js';
 
 import { GUIDE_PHOTOS } from './guidePhotos.js';
 import { getPreferredGuideCover, mountPersonalGuide, personalGuideSlot } from './personalGuide.js';
@@ -727,6 +730,8 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     }
   });
   const panel = sheet.querySelector('.sheet');
+  const photoPanel = sheet.querySelector('[data-photo-settings]');
+  let photoSettingsMounted = false;
   sheet.classList.add('open'); // Immediately interactive, also before the first animation frame.
   sheet.querySelector('.sd-tabs')?.addEventListener('click', e => {
     const tab = e.target.closest('[data-sd-tab]');
@@ -738,6 +743,15 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       b.setAttribute('aria-selected', String(on));
       sheet.querySelector('#sdPanel-' + b.dataset.sdTab).hidden = !on;
     });
+    if (tab.dataset.sdTab === 'waar' && !photoSettingsMounted) {
+      photoSettingsMounted = true;
+      const updateWeather = mountPhotoSettings(photoPanel, { family: s.family });
+      resolveLocation().then(async location => {
+        if (closed || location.state === 'none') return;
+        const current = await loadFieldWeather(location);
+        if (!closed) updateWeather(current, location.state);
+      }).catch(() => { /* Keep locally calculated settings available offline. */ });
+    }
   });
   import('../../data/speciesLife.js').then(({ LIFE }) => {
     const life = LIFE[speciesId];

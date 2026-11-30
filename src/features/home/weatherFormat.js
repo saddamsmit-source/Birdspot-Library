@@ -65,6 +65,7 @@ export function weatherPlace({state, source, lat, lon, at = null, places = [], t
 export function noLocationText(reason) {
   if (reason === 'denied') return 'Aviandra heeft geen toegang tot je locatie. Sta locatie toe in je browser of kies zelf een plek.';
   if (reason === 'permission') return 'Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek.';
+  if (reason === 'blocked') return 'Open Aviandra rechtstreeks in je browser voor gps, of kies zelf een plek.';
   if (reason === 'unsupported') return 'Deze browser geeft geen locatie door. Kies zelf een plek.';
   return 'Je locatie is nu niet te bepalen (geen GPS-signaal). Gebruik het locatie-icoon op Kaart of kies zelf een plek.';
 }

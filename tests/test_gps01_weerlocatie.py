@@ -38,7 +38,7 @@ import time
 from playwright.sync_api import expect, sync_playwright
 
 from test_cinematic_wetland import Server, Quiet
-from test_feature_reconciliation import boot
+from test_feature_reconciliation import boot, open_species
 from test_explorer_species_cluster import LEAFLET_STUB
 
 RESULTS = []
@@ -316,6 +316,73 @@ def check_map_location(browser, url):
         context.close()
 
 
+def check_gps_retry_after_startup(browser, url):
+    with browser.new_context(geolocation=GPS, permissions=['geolocation'], service_workers='block',
+                             reduced_motion='reduce') as context:
+        context.add_init_script(LEAFLET_STUB)
+        context.add_init_script("""(() => {
+          let real = navigator.geolocation.getCurrentPosition.bind(navigator.geolocation);
+          window.gpsCalls = 0;
+          navigator.geolocation.getCurrentPosition = (ok, fail, options) => {
+            if (window.gpsCalls++ === 0) window.failStartupGps = () => fail({code: 3});
+            else real(ok, fail, options);
+          };
+        })();""")
+        context.route(WEATHER, lambda route: route.fulfill(status=200, json=PAYLOAD))
+        page = context.new_page()
+        boot(page, url)
+        page.wait_for_function("() => typeof window.failStartupGps === 'function'")
+        page.locator('.nav-item[data-route="map"]').click()
+        page.locator('#mapLocateBtn').click()
+        expect(page.locator('#mapLocateBtn')).to_have_attribute('aria-busy', 'true')
+        page.evaluate('window.failStartupGps()')
+        expect(page.locator('.toast.show:not(.app-update)')).to_contain_text('Locatie gevonden op de kaart.')
+        expect(page.locator('#mapLocationStatus')).to_be_hidden()
+        check('G21', 'tik tijdens mislukte startmeting vraagt opnieuw GPS en toont de positie',
+              page.evaluate('window.gpsCalls') == 2)
+
+
+def check_photo_settings(browser, url):
+    with browser.new_context(viewport={'width': 320, 'height': 740}, geolocation=GPS,
+                             permissions=['geolocation'], service_workers='block',
+                             reduced_motion='reduce') as context:
+        requests = []
+        def weather(route):
+            requests.append(latlon(route.request.url))
+            route.fulfill(status=200, json={'current': {**PAYLOAD['current'], 'weather_code': 0, 'cloud_cover': 10}})
+        context.route(WEATHER, weather)
+        page = context.new_page()
+        boot(page, url)
+        panel = page.get_by_role('region', name='Foto-instellingen')
+        expect(panel.locator('[data-photo-source]')).to_contain_text('Helder licht · geschat uit lokaal weer')
+        expect(panel.locator('[data-photo-shutter]')).to_have_text('1/800 s')
+        open_species(page, 'IJsvogel', 'sp075')
+        page.locator('#sdTab-waar').click()
+        panel = page.locator('#sdPanel-waar [data-photo-settings]')
+        expect(panel.locator('[data-photo-shutter]')).to_have_text('1/1000 s')
+        panel.get_by_label('Afstand').select_option('near')
+        expect(panel.locator('[data-photo-aperture]')).to_have_text('f/7.1–f/8')
+        panel.get_by_label('Vogel').select_option('flight')
+        expect(panel.locator('[data-photo-shutter]')).to_have_text('1/3200 s')
+        panel.get_by_label('Licht').select_option('low')
+        expect(panel.locator('[data-photo-shutter]')).to_have_text('1/1600 s')
+        expect(panel.locator('[data-photo-aperture]')).to_have_text('Grootste lensopening')
+        expect(panel.locator('[data-photo-iso]')).to_have_text('Auto ISO')
+        check('F1', 'Home en IJsvogel delen afgerond weer; beweging, afstand en licht wijzigen het advies',
+              requests == [(51.92, 4.47)], requests)
+
+    context, page = home(browser, url, geo=None, width=320)
+    with context:
+        panel = page.locator('[data-photo-settings]')
+        expect(panel.locator('[data-photo-source]')).to_contain_text('Startadvies bij bewolking')
+        panel.get_by_label('Licht').select_option('low')
+        expect(panel.locator('[data-photo-shutter]')).to_have_text('1/400 s')
+        check('F2', 'foto-instellingen zonder GPS of weerservice; tikvlakken van 44 px',
+              not page.weather_requests and all(
+                  box['height'] >= 44 and box['x'] + box['width'] <= 320
+                  for box in (select.bounding_box() for select in panel.locator('select').all())))
+
+
 def run():
     modules, missing = shell_coverage()
     check('G14', 'offline: alle vanuit src/app.js geïmporteerde modules staan in de app-shell van sw.js', modules > 40 and not missing,
@@ -418,9 +485,10 @@ def run():
             p.locator('.nav-item[data-route="map"]').click()
             p.locator('#mapLocateBtn').wait_for(state='visible', timeout=15000)
             p.locator('#mapLocateBtn').click()
-            toast = p.locator('.toast.show:not(.app-update)')
-            expect(toast).to_contain_text('Geen toegang tot je locatie', timeout=8000)
-            check('G13', "kaart 'mijn locatie' zonder toestemming: waarschuwing i.p.v. stil falen", toast.get_attribute('data-tone') == 'warn', toast.inner_text())
+            status = p.locator('#mapLocationStatus')
+            expect(status).to_be_visible(timeout=8000)
+            check('G13', "kaart 'mijn locatie' zonder toestemming: zichtbare stappen om toegang te herstellen",
+                  'Locatie is geblokkeerd' in status.inner_text(), status.inner_text())
             check('G6', 'geweigerd/ingetrokken: laatst bekende positie vergeten en niet gebruikt', i['reason'] == 'denied' and i['last'] is None and not p.weather_requests,
                   i['last'])
             ctx.close()
@@ -453,6 +521,8 @@ def run():
             check_manual_location_recovery(b, url)
             check_map_location(b, url)
             check_startup_permission(b, url)
+            check_gps_retry_after_startup(b, url)
+            check_photo_settings(b, url)
             b.close()
     failed = [c for c, ok in RESULTS if not ok]
     print(f"GPS-01: {len(RESULTS) - len(failed)}/{len(RESULTS)} PASS{' — FAIL ' + str(failed) if failed else ''}")
