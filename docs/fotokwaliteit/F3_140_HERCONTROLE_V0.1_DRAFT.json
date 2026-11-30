@@ -11423,11 +11423,15 @@
             "ANWB NOT TESTED; VB-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B — eigenaar registreert de resterende R13-punten voor latere controle, neemt het bronbewijs voor de Grote Lijster over (staartpunten, lengte) en geeft akkoord om R14 (Zwarte Roodstaart, Roodborsttapuit, Heggenmus) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/420",
+            "remainingOpen": [
+              "Geen vrije-vluchtfoto.",
+              "Geen gidsopname; kandidaten en menselijke luistercontrole.",
+              "ANWB, Vogelbescherming-soortpagina, Sovon en onafhankelijke soortreview open."
+            ]
           },
           "fullPass": false,
           "closed": false
@@ -11559,10 +11563,10 @@
           ],
           "sources": {
             "vogelbescherming": {
-              "status": "PARTIALLY TESTED (Vogelbescherming-uitspraken via VroegeVogels-fragmenten: ronde vlekken, lichte ondervleugels, standvogel; soortpagina zelf niet geopend)",
+              "status": "VERIFIED (soortpagina gelezen 30-11-2026 via WebFetch: lengte 27-28 cm, vrij lange staart met witte hoekjes, lichte ondervleugels, rondere vlekken dan Zanglijster, \"gedeeltelijk standvogel, maar trekt ook\"; spanwijdte en gewicht niet vermeld)",
               "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/grote-lijster",
               "readDate": "2026-11-30",
-              "findings": "Groter dan Zanglijster, ronde vlekken, lichte ondervleugels en lichtere koptekening; standvogel - komt overeen met app."
+              "findings": "Kenmerken en lengte komen overeen met app; status is genuanceerder dan \"Standvogel · jaarrond\"."
             },
             "anwb": {
               "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage)"
@@ -11580,11 +11584,27 @@
               "https://natuurtijdschriften.nl/pub/1017899/DUDI2016015004031.pdf",
               "https://natuurtijdschriften.nl/pub/1010976/KOR2020001010001.pdf"
             ],
-            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)",
+            "naturalis": {
+              "status": "VERIFIED (soortpagina gelezen 30-11-2026: witte punten aan de buitenste staartveren, witte ondervleugeldekveren, lengte 27 cm; spanwijdte en gewicht niet vermeld)",
+              "url": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130876",
+              "readDate": "2026-11-30",
+              "qaSource": "eigenaar 30-11-2026 12:12 (bevestigd bronbewijs), door Claude nagelezen"
+            },
+            "blascoZumetaHeinze": {
+              "status": "VERIFIED (PDF gelezen 30-11-2026: lengte 26-27 cm; bruine staart met lichtere buitenste veren; spanwijdte en gewicht niet vermeld)",
+              "url": "https://www.blascozumeta.com/specie_files/12020_Turdus_viscivorus_E.pdf",
+              "readDate": "2026-11-30"
+            }
           },
           "text": {
-            "recognition": "PARTIALLY TESTED (ronde vlekken, lichte ondervleugel en lange staart getoetst; soortkaart zegt \"lichte buitenste staartveren\", species.js-veldkenmerk \"witte hoekjes aan de staartpunt\" - verenigbaar, witte staarthoeken niet in een gelezen fragment teruggevonden)",
-            "statusAndHabitat": "PARTIALLY TESTED (Standvogel past bij VroegeVogels-fragment; Rode Lijst \"Kwetsbaar\" VERIFIED in Staatscourant 2017 nr. 68427; De Korhaan 2020 meldt dat de soort in het winterseizoen regionaal nauwelijks wordt gezien)"
+            "recognition": "VERIFIED voor ronde vlekken, lichte/witte ondervleugel en staart: \"witte hoekjes\" (species.js, Vogelbescherming) en \"lichte buitenste staartveren\" (soortkaart; Naturalis: witte punten aan de buitenste staartveren, Blasco-Zumeta & Heinze: lichtere buitenste veren) worden door de bronnen gedragen",
+            "statusAndHabitat": "PARTIALLY TESTED (Rode Lijst \"Kwetsbaar\" VERIFIED in Staatscourant 2017 nr. 68427; Vogelbescherming noemt de soort gedeeltelijk standvogel die ook trekt, app \"Standvogel · jaarrond\" is een vereenvoudiging)",
+            "biometrics": {
+              "length": "VERIFIED (ca. 27-28 cm volgt uit Vogelbescherming 27-28 cm en Blasco-Zumeta & Heinze 26-27 cm; afgeronde gemiddelde grenzen 26,5→27 en 27,5→28; staat al zo in knowledge.json met beide bronnen)",
+              "wingspan": "OPEN (42-48 cm in species.js; niet in een gelezen bron)",
+              "weight": "OPEN (100-150 g in species.js; niet in een gelezen bron)"
+            }
           },
           "lookalikes": [
             {
@@ -11603,16 +11623,22 @@
           "materialGaps": [
             "Geen vluchtfoto, terwijl witte ondervleugel en lichte buitenste staartveren juist in vlucht opvallen; eerdere Commons-zoektocht 16-11 leverde geen kandidaat.",
             "Geen gidsopname; kandidaten zoeken en menselijke luistercontrole open.",
-            "Staarttekst: soortkaart \"lichte buitenste staartveren\" en veldkenmerk \"witte hoekjes aan de staartpunt\" niet in een gelezen fragment teruggevonden.",
-            "Biometrie met twee uitgevers nog open (F3-R14b).",
-            "ANWB NOT TESTED; VB-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open."
+            "Spanwijdte en gewicht niet in een gelezen bron.",
+            "Statuslabel is een vereenvoudiging volgens Vogelbescherming.",
+            "ANWB NOT TESTED; Sovon alleen via fragment; onafhankelijke review open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B — eigenaar registreert de resterende R13-punten voor latere controle, neemt het bronbewijs voor de Grote Lijster over (staartpunten, lengte) en geeft akkoord om R14 (Zwarte Roodstaart, Roodborsttapuit, Heggenmus) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/420",
+            "remainingOpen": [
+              "Geen vluchtfoto.",
+              "Geen gidsopname; kandidaten en menselijke luistercontrole.",
+              "Spanwijdte en gewicht: geen van de drie gelezen bronnen noemt waarden.",
+              "Statuslabel \"Standvogel · jaarrond\" tegenover Vogelbescherming \"gedeeltelijk standvogel, maar trekt ook\": meenemen in de datasetbrede statuscontrole.",
+              "ANWB, Sovon en onafhankelijke soortreview open."
+            ]
           },
           "fullPass": false,
           "closed": false
@@ -11820,11 +11846,17 @@
             "ANWB NOT TESTED; VB-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B — eigenaar registreert de resterende R13-punten voor latere controle, neemt het bronbewijs voor de Grote Lijster over (staartpunten, lengte) en geeft akkoord om R14 (Zwarte Roodstaart, Roodborsttapuit, Heggenmus) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/420",
+            "remainingOpen": [
+              "Geen vrije-vluchtfoto.",
+              "Geen gidsopname; kandidaten en menselijke luistercontrole.",
+              "Roodborst ↔ Heggenmus heeft geen LK-ID in het soortverwarringsregister.",
+              "Status in de datasetbrede statuscontrole (48 soorten).",
+              "ANWB, Vogelbescherming-soortpagina, Sovon en onafhankelijke soortreview open."
+            ]
           },
           "fullPass": false,
           "closed": false
@@ -22245,19 +22277,32 @@
           "sp049",
           "sp050"
         ],
-        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "status": "PARTIALLY TESTED / OPEN CHECKS REGISTERED BY OWNER / R14 AUTHORISED",
         "date": "2026-11-30",
         "baseSHA": "4fa261727cc59f0d77657e5cfceb31b50ade3d4e",
         "ownerStart": "30-11-2026 11:25: eigenaar keurde de Kramsvogel-staarttekst goed, koos B voor R12 en gaf akkoord om R13 te starten",
         "dossier": "docs/fotokwaliteit/F3_REV2_R13_KOPERWIEK_GROTELIJSTER_ROODBORST_2026-11-30_DRAFT.md",
-        "pr": 420
+        "pr": 420,
+        "ownerDecision": {
+          "status": "DECIDED",
+          "date": "2026-11-30",
+          "decision": "B — eigenaar registreert de resterende R13-punten voor latere controle, neemt het bronbewijs voor de Grote Lijster over (staartpunten, lengte) en geeft akkoord om R14 (Zwarte Roodstaart, Roodborsttapuit, Heggenmus) te starten.",
+          "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/420",
+          "remainingOpen": [
+            "Vluchtfoto's: geen vrije vlucht bij Koperwiek en Roodborst, geen vluchtfoto bij Grote Lijster.",
+            "Gidsopnamen voor alle drie (kandidaten en menselijke luistercontrole).",
+            "Grote Lijster: spanwijdte en gewicht.",
+            "Roodborst ↔ Heggenmus: LK-ID ontbreekt in het soortverwarringsregister.",
+            "ANWB, Vogelbescherming-soortpagina (Koperwiek, Roodborst), Sovon en onafhankelijke soortreview."
+          ]
+        }
       }
     ],
     "counts": {
       "total": 140,
       "reexamined": 39,
-      "ownerGateOpen": 3,
-      "ownerDecisions": 36,
+      "ownerGateOpen": 0,
+      "ownerDecisions": 39,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
     },
@@ -22364,6 +22409,12 @@
         "batch": "F3-REV2-R12",
         "decision": "B — eigenaar keurt de Kramsvogel-staarttekst goed (uitgevoerd in R12b, 1.27.79), registreert de overige R12-punten voor latere controle en geeft akkoord om R13 (Koperwiek, Grote Lijster, Roodborst) te starten.",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/419"
+      },
+      {
+        "date": "2026-11-30",
+        "batch": "F3-REV2-R13",
+        "decision": "B — eigenaar registreert de resterende R13-punten voor latere controle, neemt het bronbewijs voor de Grote Lijster over (staartpunten, lengte) en geeft akkoord om R14 (Zwarte Roodstaart, Roodborsttapuit, Heggenmus) te starten.",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/420"
       }
     ]
   }

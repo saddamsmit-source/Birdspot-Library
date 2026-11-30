@@ -12,7 +12,7 @@ const byId = new Map(SPECIES.map(s => [s.id, s]));
 const R13 = ['sp048', 'sp049', 'sp050'];
 const sr = f3.secondReview;
 
-// 1. Batch direct na R12 (besluit B vastgelegd in R12b), drie soorten, besluit open, teller consistent.
+// 1. Batch direct na R12 (besluit B), drie soorten, besluit B vastgelegd in R13b, teller consistent.
 const batch = sr.batches.find(b => b.round === 'F3-REV2-R13');
 assert.deepEqual(batch.species, R13);
 assert.equal(sr.batches.find(b => b.round === 'F3-REV2-R12').ownerDecision.status, 'DECIDED');
@@ -21,8 +21,9 @@ for (const r of records) {
   assert.equal(r.round, 'F3-REV2-R13');
   assert.equal(r.status, 'PARTIALLY TESTED');
   assert.equal(r.fullPass, false, 'geen FULL PASS zonder volledig bewijs');
-  assert.equal(r.ownerDecision.status, 'OPEN');
-  assert.equal(r.ownerDecision.decision, null);
+  assert.equal(r.ownerDecision.status, 'DECIDED');
+  assert.match(r.ownerDecision.decision, /^B\b/);
+  assert.ok(r.ownerDecision.remainingOpen.length >= 3, 'geregistreerde punten blijven zichtbaar');
   assert.ok(existsSync(new URL('../' + r.dossier, import.meta.url)), 'dossier ontbreekt');
   assert.ok(r.materialGaps.length >= 3);
   assert.match(r.sources.anwb.status, /^NOT TESTED/);
@@ -43,6 +44,16 @@ assert.equal(sr.counts.fullF3Pass, 0);
 assert.equal(byId.get('sp049').redList, 'Kwetsbaar');
 assert.equal(byId.get('sp048').redList, null);
 assert.equal(byId.get('sp050').redList, null);
+
+// 2b. R13b: Grote Lijster-bronbewijs; lengte uit twee uitgevers, spanwijdte en gewicht blijven open.
+const gl = records[1];
+assert.match(gl.sources.naturalis.status, /^VERIFIED/);
+assert.match(gl.sources.vogelbescherming.status, /^VERIFIED/);
+assert.match(gl.text.biometrics.length, /^VERIFIED/);
+assert.match(gl.text.biometrics.wingspan, /^OPEN/);
+assert.match(gl.text.biometrics.weight, /^OPEN/);
+assert.equal(byId.get('sp049').size.length, 'ca. 27–28 cm');
+assert.ok(records[2].ownerDecision.remainingOpen.some(x => /LK-ID/.test(x)), 'LK-ID Roodborst ↔ Heggenmus blijft open');
 
 // 3. Vergelijkingen: acht fotoparen, elk met twee foto's, zichtbaar vanuit beide soorten.
 const photoPanels = (id, partner) => (recognitionPanel(byId.get(id)).match(/<section class="sd-similar"[\s\S]*?<\/section>/)?.[0] || '')

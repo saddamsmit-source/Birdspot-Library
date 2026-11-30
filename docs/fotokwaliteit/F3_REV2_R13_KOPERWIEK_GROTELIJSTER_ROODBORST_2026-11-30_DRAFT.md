@@ -56,4 +56,29 @@ Er is in R13 geen tekstcorrectie nodig. Het enige besluit is het vervolg:
 
 Stand na deze herbeoordeling: **39/140** in de tweede ronde, **36** vastgelegde besluiten, **3** open, **0** volledige F3-aftekeningen.
 
-**Eindmarkering · F3-REV2-R13 · PARTIALLY TESTED · eigenaarbesluit open.**
+<a id="r13b"></a>
+## R13b · Optie B gekozen op 30 november 2026
+
+De eigenaar koos B (bericht 12:12, PR #420). R13 blijft **PARTIALLY TESTED**; R14 (Zwarte Roodstaart, Roodborsttapuit, Heggenmus) is vrijgegeven.
+
+**Bronbewijs Grote Lijster.** De eigenaar leverde het bevestigde bronbewijs aan. Claude heeft alle drie de bronnen op 30-11-2026 zelf nagelezen:
+- [Naturalis, Birds of Europe](https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130876): witte punten aan de buitenste staartveren, witte ondervleugeldekveren, 27 cm.
+- [Vogelbescherming](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/grote-lijster): 27–28 cm, vrij lange staart met witte hoekjes, lichte ondervleugels, rondere vlekken dan Zanglijster.
+- [Blasco-Zumeta & Heinze](https://www.blascozumeta.com/specie_files/12020_Turdus_viscivorus_E.pdf): 26–27 cm, lichtere buitenste staartveren.
+
+Gevolg:
+- De staartteksten van de app ("witte hoekjes" en "lichte buitenste staartveren") zijn VERIFIED.
+- Lengte ca. 27–28 cm is VERIFIED: de afgeronde gemiddelde grenzen van 27–28 en 26–27 cm, en zo al vastgelegd in `knowledge.json`.
+- Spanwijdte (42–48 cm) en gewicht (100–150 g) blijven OPEN: geen van de drie bronnen noemt ze.
+- Nieuw punt voor de datasetbrede statuscontrole: Vogelbescherming noemt de soort "gedeeltelijk standvogel, maar trekt ook"; de app zegt "Standvogel · jaarrond".
+
+**Geregistreerd voor later:**
+- Vluchtfoto's: geen vrije vlucht bij Koperwiek en Roodborst, geen vluchtfoto bij Grote Lijster.
+- Gidsopnamen voor alle drie.
+- Spanwijdte en gewicht van de Grote Lijster.
+- Het ontbrekende LK-ID voor Roodborst ↔ Heggenmus.
+- De resterende bron- en soortcontroles.
+
+Teller na R13b: **39/140** in de tweede ronde, **39** vastgelegde besluiten, **0** open, **0** volledige F3-aftekeningen.
+
+**Eindmarkering · F3-REV2-R13b · PARTIALLY TESTED · besluit B vastgelegd · R14 vrijgegeven.**
