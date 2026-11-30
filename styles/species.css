@@ -1387,3 +1387,21 @@
 .sd-similar .sd-compare-open { border-color: var(--brand-mid); background: var(--surface); font-weight: 700; }
 .sd-cmp-card { border-top: 3px solid var(--accent); background: var(--surface-2); }
 .sd-cmp-tip { border-inline-start: 4px solid var(--warn-ink); background: var(--warn-soft); color: var(--ink); }
+
+/* 1.27.82 · Mijn waarnemingen: telling per waarnemingswijze, opent Dagboek met soort en wijze */
+.sd-mine-methods-title { margin: var(--space-12) 0 var(--space-8); font-size: var(--fs-meta); font-weight: 700; color: var(--ink-2); }
+.sd-tiles--methods .sd-tile {
+  gap: var(--space-4); overflow-wrap: anywhere;
+  background: color-mix(in srgb, var(--observation-color, var(--surface-2)) 13%, var(--surface));
+}
+.sd-tiles--methods .sd-icon {
+  box-sizing: content-box; padding: 5px; border-radius: var(--r-pill);
+  background: var(--observation-color, var(--surface)); color: var(--on-method-color, var(--ink-2));
+}
+.sd-tiles--methods .sd-tile__label { color: var(--ink-2); }
+.sd-tiles--methods .sd-tile__value { font-size: 1.375rem; line-height: 1.25; }
+.sd-tile--method-link { font: inherit; text-align: start; cursor: pointer; min-height: 44px; position: relative; }
+.sd-tile--method-link::after { content: "›"; position: absolute; inset: 8px 10px auto auto; color: var(--observation-ink, var(--ink-2)); }
+.sd-tile--method-link:focus-visible { outline: 2px solid var(--brand-mid); outline-offset: 2px; }
+.sd-tile--method-empty { cursor: default; }
+@media (max-width: 359px) { .sd-tiles--methods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

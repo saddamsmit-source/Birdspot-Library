@@ -1,0 +1,26 @@
+name: Aviandra 1.27.82 Dagboek-UX (wijzefilter, tegels, grafiekvlakken, soortkaart)
+on:
+  pull_request:
+    paths: ['.github/workflows/dagboek-ux-qa.yml', 'src/**', 'styles/**', 'index.html', 'sw.js', 'tests/test_dagboek_ux_1_27_82.py', 'tests/test_signature_phase3.py', 'tests/test_species_detail.py']
+permissions:
+  contents: read
+jobs:
+  dagboek-ux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install
+        run: |
+          python -m pip install -r tests/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Dagboek-UX 320/360/390, leeg, offline, toetsenbord, contrast
+        run: |
+          set -o pipefail
+          python tests/test_dagboek_ux_1_27_82.py 2>&1 | tee dagboek_ux.log
+      - name: Regressie Inzichten/Dagboek en soortkaart
+        run: |
+          python tests/test_signature_phase3.py
+          python tests/test_ux03r_a_tellingen.py

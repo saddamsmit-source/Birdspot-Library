@@ -9,7 +9,7 @@ import { getPhoto } from '../../data/db.js';
 import { openDetailSheet } from '../sightings/detailSheet.js';
 import { getPhotoUrl,revokePhotoUrl } from '../../utils/photoUrl.js';
 import { escHtml } from '../../utils/html.js';
-import { validDay, availableYears, summarizeFieldwork, FIELD_FILTERS, habitatLabel } from '../insights/analytics.js';
+import { validDay, availableYears, summarizeFieldwork, FIELD_FILTERS, habitatLabel, hasLinkedFile } from '../insights/analytics.js';
 import { OBSERVATION_BREAKDOWN, observationMethodKey, speciesTally } from '../sightings/evidence.js';
 
 const safe=x=>escHtml(String(x??''));
@@ -47,7 +47,9 @@ export function renderJournal(el, {
     '<p>Je waarnemingen, notities en foto’s op één plek.</p></div>' +
     '<div class="signature-milestones phase3-journal-milestones" id="journalMilestones" aria-label="Mijn mijlpalen"></div>' +
     '<section class="phase3-journal-methods" id="journalMethods" aria-labelledby="journalMethodsTitle" hidden>'+
-      '<h3 id="journalMethodsTitle">Waarnemingswijze</h3><ul class="phase3-method-list"></ul></section>'+
+      '<h3 id="journalMethodsTitle">Waarnemingswijze</h3>'+
+      '<p class="phase3-panel-sub" id="journalMethodsHint">Tik op een wijze om alleen die waarnemingen te tonen.</p>'+
+      '<ul class="phase3-method-list" aria-describedby="journalMethodsHint"></ul></section>'+
     '<div class="phase3-journal-feature" id="journalFeature" hidden></div>';
   const results='<section class="phase3-journal-search-panel" aria-labelledby="journalResultsTitle">' +
     '<div class="signature-section-head"><h2 id="journalResultsTitle" tabindex="-1">Mijn waarnemingen</h2>'+
@@ -55,7 +57,9 @@ export function renderJournal(el, {
     '<div class="phase3-journal-selection" id="journalSelection" hidden>'+
       '<div><span id="journalSelectionKind" class="phase3-journal-selection-kind"></span>'+
         '<p id="journalSelectionLabel"></p></div>'+
-      '<button type="button" id="journalClearSelection">Wis extra filters</button></div>'+
+      '<div class="phase3-journal-selection-actions">'+
+        '<button type="button" id="journalClearMethod" class="phase3-filter-chip" hidden></button>'+
+        '<button type="button" id="journalClearSelection">Wis extra filters</button></div></div>'+
     '<div class="phase3-journal-filters">' +
       '<label>Zoeken<input id="journalSearch" type="search" placeholder="Vogel, locatie of notitie…" autocomplete="off"></label>' +
       '<label>Jaar<select id="journalYear" aria-label="Filter dagboek op jaar"><option value="all">Alle jaren</option></select></label>' +
@@ -105,12 +109,21 @@ export function renderJournal(el, {
     urls.clear();
   }
 
-  function getFiltered() {
+  // Compacte iconen voor gekoppelde eigen foto's en geluidsopnamen (bestaande velden photoIds en audioIds).
+  function mediaIcons(s) {
+    const icons=[];
+    if(hasLinkedFile(s.photoIds)) icons.push('<span class="phase3-media-icon" data-own-media="photo">'+appIcon('camera')+'<span class="sr-only">Met eigen foto</span></span>');
+    if(hasLinkedFile(s.audioIds)) icons.push('<span class="phase3-media-icon" data-own-media="audio">'+appIcon('mic')+'<span class="sr-only">Met eigen geluidsopname</span></span>');
+    return icons.length?'<span class="phase3-media-icons">'+icons.join('')+'</span>':'';
+  }
+
+  function getFiltered({ignoreMethod=false}={}) {
+    const method=ignoreMethod?null:selectedMethod;
     let result=items.filter(s=>{
       const day=validDay(s.date);
       return (year==='all'||day?.slice(0,4)===year)&&
         (!selectedMonth||Number(day?.slice(5,7))===selectedMonth)&&(!selectedDay||day===selectedDay)&&
-        (!selectedMethod||observationMethodKey(s)===selectedMethod)&&(!selectedHabitat||habitatLabel(s)===selectedHabitat)&&
+        (!method||observationMethodKey(s)===method)&&(!selectedHabitat||habitatLabel(s)===selectedHabitat)&&
         (!selectedSpecies||s.speciesId===selectedSpecies)&&(!selectedFilter||FIELD_FILTERS[selectedFilter].matches(s));
     });
     const query=search.trim().toLocaleLowerCase('nl');
@@ -129,21 +142,28 @@ export function renderJournal(el, {
     const species=speciesTally(filtered).counting;
     const places=new Set(filtered.map(s=>
       typeof s.locationName==='string'?s.locationName.trim().toLocaleLowerCase('nl'):'').filter(Boolean));
-    const { methods, mediaCount }=summarizeFieldwork(filtered);
+    const { mediaCount }=summarizeFieldwork(filtered);
+    // Elke tegel opent een bestaande route: soortenlijst, resultaten, Kaart of het gefilterde Dagboek.
     milestones.innerHTML=[
-      [species.size,'Soorten op je lijst','bird'],
-      [filtered.length,'Waarnemingen','observations'],
-      [places.size,'Locaties','pin'],
-      [mediaCount,'Met beeld of geluid','media'],
-    ].map(([number,label,icon])=>
-      '<div class="signature-milestone phase3-journal-milestone phase3-metric--'+icon+'"><span aria-hidden="true">'+appIcon(icon)+'</span>'+
-        '<strong>'+number+'</strong><small>'+label+'</small></div>').join('');
-    methodPanel.hidden=!filtered.length;
+      [species.size,'Soorten op je lijst','bird','species'],
+      [filtered.length,'Waarnemingen','observations','results'],
+      [places.size,'Locaties','pin','map'],
+      [mediaCount,'Met beeld of geluid','media','media'],
+    ].map(([number,label,icon,tile])=>
+      '<button type="button" class="signature-milestone phase3-journal-milestone phase3-journal-tile phase3-metric--'+icon+'" '+
+        'data-journal-tile="'+tile+'"'+(tile==='media'?' aria-pressed="'+(selectedFilter==='media')+'"':'')+'>'+
+        '<span aria-hidden="true">'+appIcon(icon)+'</span>'+
+        '<strong>'+number+'</strong><small>'+label+'</small></button>').join('');
+    // Tellingen per wijze over de selectie zonder het wijzefilter, zodat je kunt wisselen.
+    const base=getFiltered({ignoreMethod:true});
+    const { methods }=summarizeFieldwork(base);
+    methodPanel.hidden=!base.length;
     methodPanel.querySelector('ul').innerHTML=Object.entries(OBSERVATION_BREAKDOWN)
       .filter(([key])=>key!=='unrecorded'||methods.unrecorded)
-      .map(([key,label])=>`<li class="phase3-method phase3-method--${key}">
+      .map(([key,label])=>`<li><button type="button" class="phase3-method phase3-method--${key} phase3-method-link phase3-journal-method"
+        data-journal-method="${key}" aria-pressed="${selectedMethod===key}">
         <span aria-hidden="true">${observationIcon(key)}</span><span>${label}</span>
-        <strong>${methods[key]}</strong></li>`).join('');
+        <strong>${methods[key]}</strong></button></li>`).join('');
   }
 
   function updateFeature(filtered) {
@@ -208,7 +228,14 @@ export function renderJournal(el, {
     selection.querySelector('#journalSelectionKind').textContent=labels.length?'Actieve filters':'Geselecteerd jaar';
     selection.querySelector('#journalSelectionLabel').textContent=
       [...(year==='all'?[]:[year]),...labels].join(' · ');
-    selection.querySelector('button').hidden=!labels.length;
+    selection.querySelector('#journalClearSelection').hidden=!labels.length;
+    const methodChip=selection.querySelector('#journalClearMethod');
+    methodChip.hidden=!selectedMethod;
+    if(selectedMethod){
+      methodChip.innerHTML=`<span class="phase3-method--${selectedMethod}" aria-hidden="true">${observationIcon(selectedMethod)}</span>`+
+        `<span>${OBSERVATION_BREAKDOWN[selectedMethod]}</span><span aria-hidden="true">×</span>`;
+      methodChip.setAttribute('aria-label',`Filter ${OBSERVATION_BREAKDOWN[selectedMethod]} wissen`);
+    }
     count.textContent=filtered.length+(filtered.length===1?' resultaat':' resultaten');
     updateMilestones(filtered);
     updateFeature(filtered);
@@ -240,8 +267,8 @@ export function renderJournal(el, {
             '<span class="signature-journal-copy"><strong>'+safe(s.speciesName||'Onbekende soort')+'</strong>'+
               '<small>'+safe(s.locationName||'Locatie niet vastgelegd')+
                 (Number(s.count)>1?' · '+Number(s.count)+' vogels':'')+'</small>'+
-              `<span class="phase3-method-badge phase3-method--${method}">
-                ${observationIcon(method)}${OBSERVATION_BREAKDOWN[method]}</span>`+
+              `<span class="phase3-entry-meta"><span class="phase3-method-badge phase3-method--${method}">
+                ${observationIcon(method)}${OBSERVATION_BREAKDOWN[method]}</span>${mediaIcons(s)}</span>`+
               (s.notes?'<em>'+safe(String(s.notes).slice(0,140))+'</em>':'')+
             '</span><span class="signature-journal-arrow" aria-hidden="true">↗</span>'+
           '</button>';
@@ -268,6 +295,33 @@ export function renderJournal(el, {
       el.querySelector('#journalSearch').value='';
       rememberSelection();visible=BATCH;draw();
       el.querySelector('#journalResultsTitle').focus({preventScroll:true});
+      return;
+    }
+    const methodButton=e.target.closest('[data-journal-method]');
+    if(methodButton){
+      const key=methodButton.dataset.journalMethod;
+      selectedMethod=selectedMethod===key?null:key;
+      rememberSelection();visible=BATCH;draw();
+      el.querySelector(`[data-journal-method="${key}"]`)?.focus({preventScroll:true});
+      return;
+    }
+    if(e.target.closest('#journalClearMethod')){
+      selectedMethod=null;
+      rememberSelection();visible=BATCH;draw();
+      el.querySelector('#journalResultsTitle').focus({preventScroll:true});
+      return;
+    }
+    const tile=e.target.closest('[data-journal-tile]')?.dataset.journalTile;
+    if(tile){
+      const scopeYear=year==='all'?null:Number(year);
+      if(tile==='species') onSearchSelect?.(scopeYear?{route:'species',listYear:scopeYear}:{route:'species',listAll:true});
+      else if(tile==='map') onSearchSelect?.({route:'map',...(scopeYear?{calendarYear:scopeYear}:{})});
+      else {
+        if(tile==='media'){selectedFilter=selectedFilter==='media'?null:'media';rememberSelection();visible=BATCH;draw();}
+        const title=el.querySelector('#journalResultsTitle');
+        title.scrollIntoView({block:'start'});
+        title.focus({preventScroll:true});
+      }
       return;
     }
     if(e.target.closest('#journalMore')){visible+=BATCH;draw();return;}

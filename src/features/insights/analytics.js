@@ -52,7 +52,7 @@ function displaySpecies(row) {
 }
 
 const methodCounts = () => ({ seen: 0, heard: 0, both: 0, unrecorded: 0 });
-const hasLinkedFile = ids => Array.isArray(ids) && ids.some(id => typeof id === 'string' && id.trim());
+export const hasLinkedFile = ids => Array.isArray(ids) && ids.some(id => typeof id === 'string' && id.trim());
 const namedLocation = row => typeof row.locationName === 'string' ? row.locationName.trim() : '';
 export const FIELD_FILTERS = Object.freeze({
   location: { label: 'Met locatie', matches: row => Boolean(namedLocation(row)) },

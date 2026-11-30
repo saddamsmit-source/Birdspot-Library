@@ -18,7 +18,7 @@ const fmtDay=day=>{
   return Number.isNaN(date.getTime())?'—':date.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
 };
 
-function chartSvg(stats, speciesMode, methods) {
+function chartSvg(stats, speciesMode, methods, segmentAction) {
   const values=stats.months.map(m=>speciesMode?m.uniqueSpecies:m.count);
   const max=Math.max(1,...values);
   const width=350,height=182,bottom=151,plot=131,bar=16;
@@ -36,8 +36,11 @@ function chartSvg(stats, speciesMode, methods) {
          <g clip-path="url(#insights-month-${i})">${methods.filter(([key])=>month.methods[key]).map(([key])=>{
            const part=month.methods[key]/max*plot;
            offset-=part;
+           // Elk kleurvlak opent Dagboek met maand, jaar en waarnemingswijze (aanwijzer); de tabel eronder
+           // biedt dezelfde keuze met toetsenbord en voldoende raakvlak, ook voor kleine vlakken.
            return `<rect x="${x}" y="${offset}" width="${bar}" height="${part}"
-                         class="phase3-chart-bar chart-method--${key}" data-method="${key}"/>`;
+                         class="phase3-chart-bar chart-method--${key} phase3-chart-segment" data-method="${key}"
+                         data-insights-action="${segmentAction(month,key)}"/>`;
          }).join('')}</g>`;
     return `<g class="phase3-bar-group" data-month="${month.month}">
       <title>${safe(summary)}</title>${stack}
@@ -64,7 +67,13 @@ function chartDetails(stats, speciesMode, methods, isOpen, action) {
         `month-${month.month}`,month.name,
         speciesMode ? {route:'species',listYear:stats.year,listMonth:month.month} : {month:month.month},
         'phase3-month-link')}</th>
-        ${keys.map(([key])=>`<td>${month[key] ?? month.methods[key]}</td>`).join('')}</tr>`).join('')}</tbody>
+        ${keys.map(([key,label])=>{
+          const value=month[key] ?? month.methods[key];
+          if(speciesMode||key==='count'||!value) return `<td>${value}</td>`;
+          return `<td>${action(`month-${month.month}-${key}`,String(value),
+            {month:month.month,method:key},`phase3-month-method-link phase3-method--${key}`,
+            `${month.name} · ${label}: ${value}, open in Dagboek`)}</td>`;
+        }).join('')}</tr>`).join('')}</tbody>
     </table>
   </details>`;
 }
@@ -172,9 +181,9 @@ export function renderInsights(el, { year: initialYear, chartMode, detailsOpen: 
     year=stats.year;
     hasObservations=Boolean(stats.total);
     destinations.clear();
-    const action=(key,label,{route='journal',...target},className)=>
+    const action=(key,label,{route='journal',...target},className,ariaLabel)=>
       (destinations.set(key,{route,...(route==='journal'?{year}:{}),...target}),
-       `<button type="button" class="${className}" data-insights-action="${key}">${label}</button>`);
+       `<button type="button" class="${className}" data-insights-action="${key}"${ariaLabel?` aria-label="${safe(ariaLabel)}"`:''}>${label}</button>`);
     const speciesMode=mode==='species';
     const methods=Object.entries(OBSERVATION_BREAKDOWN).filter(([key])=>key!=='unrecorded'||stats.fieldwork.methods.unrecorded);
     const detailsOpen=body.querySelector('.phase3-month-detail')?.open??initialDetailsOpen;
@@ -205,7 +214,9 @@ export function renderInsights(el, { year: initialYear, chartMode, detailsOpen: 
           '<button type="button" data-chart-mode="observations" aria-pressed="'+(mode==='observations')+'">Waarnemingen</button>'+
           '<button type="button" data-chart-mode="species" aria-pressed="'+(mode==='species')+'">Soorten</button></div></div>'+
         '<p class="phase3-panel-sub">'+(speciesMode?'Cumulatief aantal soorten op je jaarlijst':'Waarnemingen per maand, uitgesplitst naar waarnemingswijze')+'</p>'+
-        '<div class="phase3-chart-wrap">'+chartSvg(stats,speciesMode,methods)+'</div>'+
+        '<div class="phase3-chart-wrap">'+chartSvg(stats,speciesMode,methods,
+          (month,key)=>(destinations.set(`segment-${month.month}-${key}`,{route:'journal',year,month:month.month,method:key}),`segment-${month.month}-${key}`))+'</div>'+
+        (speciesMode?'':'<p class="phase3-panel-sub phase3-chart-hint">Tik op een kleurvlak om die waarnemingen in je dagboek te openen. Kleine aantallen kies je ook in de tabel hieronder.</p>')+
         (speciesMode?'':methodTotals(stats,methods,action))+
         chartDetails(stats,speciesMode,methods,detailsOpen,action)+
       '</section>'+

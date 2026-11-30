@@ -966,7 +966,11 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
         }
       }
       const stats=sightingStats(matches, loadPlaces());
-      sheet.querySelector('#sdMineStats').innerHTML=minePanel(stats,fmtDate);
+      const mineStats=sheet.querySelector('#sdMineStats');
+      mineStats.innerHTML=minePanel(stats,fmtDate);
+      mineStats.querySelectorAll('[data-mine-method]').forEach(btn=>btn.addEventListener('click',()=>{
+        leaveFor({ route: 'journal', speciesId: s.id, method: btn.dataset.mineMethod, resultsFirst: true });
+      }));
       const where=sheet.querySelector('#sdWherePlaces');
       where.innerHTML=wherePlaces(stats.places);
       where.querySelectorAll('[data-place-id]').forEach(btn=>btn.addEventListener('click',()=>{
