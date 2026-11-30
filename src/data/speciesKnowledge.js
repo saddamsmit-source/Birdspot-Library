@@ -4998,6 +4998,17 @@ const DATA = {
    "confirms": "Lengte, herkenning, leeftijd en geslacht; pp. 1–2 (Grauwe Gans volledige ene pagina)",
    "checked": "2026-11-20",
    "certainty": "hoog"
+  },
+  "DKH_KRAM_1978": {
+   "register": "nieuwe soortreferentie",
+   "label": "De Korhaan 12(6), 1978 — Kramsvogel",
+   "url": "https://natuurtijdschriften.nl/pub/582023/DKH1978012006012.pdf",
+   "edition": "Zoekfragment gelezen 30-11-2026 (F3-REV2-R12)",
+   "scope": "Nederland",
+   "confirms": "witte ondervleugel en lange donkere staart",
+   "checked": "2026-11-30",
+   "certainty": "midden",
+   "publisher": "Vogelwerkgroep De Korhaan"
   }
  },
  "profiles": {
@@ -13487,7 +13498,7 @@ const DATA = {
     {
      "feature": "Kop, stuit en ondervleugel",
      "where": "Zijaanzicht en in vlucht, met zicht op stuit of ondervleugel",
-     "this": "Grijze kop en stuit bij volwassen vogels, donker uiteinde van de staart en witte ondervleugeldekveren.",
+     "this": "Grijze kop bij volwassen vogels, grijze stuit tegen een zwartachtige staart en witte ondervleugeldekveren.",
      "other": "Koperwiek heeft een opvallende lichte wenkbrauwstreep en roestrode flanken en ondervleugeldekveren. Zanglijster is egaler bruin en heeft geelbruine ondervleugeldekveren.",
      "vs": [
       "sp048",
@@ -13501,7 +13512,8 @@ const DATA = {
       "VB_KRAM",
       "VB_KOPER",
       "BZH_ZANGL",
-      "NAT_KRAM"
+      "NAT_KRAM",
+      "DKH_KRAM_1978"
      ]
     }
    ],

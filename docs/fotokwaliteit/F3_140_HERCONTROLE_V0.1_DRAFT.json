@@ -10781,11 +10781,17 @@
             "ANWB NOT TESTED; VB-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B — eigenaar keurt de Kramsvogel-staarttekst goed (uitgevoerd in R12b, 1.27.79), registreert de overige R12-punten voor latere controle en geeft akkoord om R13 (Koperwiek, Grote Lijster, Roodborst) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/419",
+            "remainingOpen": [
+              "Menselijke luistercontrole van zang en alarmroep.",
+              "Vrije-vluchtfoto blijft voorlopig.",
+              "Lijstminiatuur: THUMB-HERO-39.",
+              "Status in de datasetbrede statuscontrole (48 soorten).",
+              "ANWB, Vogelbescherming-soortpagina, Sovon en onafhankelijke soortreview open."
+            ]
           },
           "fullPass": false,
           "closed": false
@@ -10960,7 +10966,7 @@
               "pair": "Zanglijster ↔ Kramsvogel (LK-022)",
               "bothDirections": "VERIFIED (3 panelen: volwassen, juveniel, vlucht; beide richtingen 320/360/390 px en offline 390 px)",
               "photoEquivalence": "VERIFIED (rol naast rol)",
-              "diagnosticText": "PARTIALLY TESTED (ondervleugelkleur en kop/mantel getoetst; Kramsvogel-staarttekst zie voorstel)"
+              "diagnosticText": "PARTIALLY TESTED (ondervleugelkleur en kop/mantel getoetst; Kramsvogel-staarttekst gecorrigeerd in R12b)"
             },
             {
               "pair": "Zanglijster ↔ Grote Lijster (LK-019)",
@@ -10993,11 +10999,15 @@
             "ANWB NOT TESTED; VB-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B — eigenaar keurt de Kramsvogel-staarttekst goed (uitgevoerd in R12b, 1.27.79), registreert de overige R12-punten voor latere controle en geeft akkoord om R13 (Koperwiek, Grote Lijster, Roodborst) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/419",
+            "remainingOpen": [
+              "Geen gidsopname; kandidaten zoeken en menselijke luistercontrole.",
+              "Statuslabel \"Standvogel, ook doortrekker\" herzien in de datasetbrede statuscontrole.",
+              "ANWB, Vogelbescherming-soortpagina, Sovon en onafhankelijke soortreview open."
+            ]
           },
           "fullPass": false,
           "closed": false
@@ -11160,21 +11170,26 @@
             },
             "other": [
               "https://natuurtijdschriften.nl/pub/582023/DKH1978012006012.pdf",
-              "https://natuurtijdschriften.nl/pub/1010976/KOR2020001010001.pdf",
-              "https://zoek.officielebekendmakingen.nl/stcrt-2017-68427.pdf"
+              "https://natuurtijdschriften.nl/pub/1010976/KOR2020001010001.pdf"
             ],
-            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)",
+            "redList": {
+              "status": "VERIFIED (Kramsvogel onder \"Gevoelig\" in de bijlage)",
+              "url": "https://zoek.officielebekendmakingen.nl/stcrt-2017-68427.pdf",
+              "readDate": "2026-11-30",
+              "note": "Eigenaar meldde de bevestiging; Claude las de PDF-versie (HTML-versie gaf een sitefout)."
+            }
           },
           "text": {
-            "recognition": "PARTIALLY TESTED (kop, mantel, borst en witte ondervleugel kloppen; staarttekst \"donker uiteinde\" wijkt af van bron \"lange donkere staart\" - voorstel tekstcorrectie)",
-            "statusAndHabitat": "PARTIALLY TESTED (Wintergast okt-apr en incidentele broedvogel passen bij Sovon; Rode Lijst \"Gevoelig\" alleen via De Korhaan 2020-fragment, Staatscourant 2017-categorie niet zelf gelezen)"
+            "recognition": "PARTIALLY TESTED (kop, mantel, borst en witte ondervleugel kloppen met fragmenten; staarttekst in R12b gecorrigeerd naar \"lange, zwartachtige staart\" en \"grijze stuit tegen een zwartachtige staart\", bron De Korhaan 1978)",
+            "statusAndHabitat": "PARTIALLY TESTED (Wintergast okt-apr en incidentele broedvogel passen bij Sovon-fragmenten); Rode Lijst \"Gevoelig\" VERIFIED in Staatscourant 2017 nr. 68427 (bijlage Rode Lijst Vogels, gelezen 30-11-2026)"
           },
           "lookalikes": [
             {
               "pair": "Kramsvogel ↔ Zanglijster (LK-022)",
               "bothDirections": "VERIFIED (zie Zanglijster)",
               "photoEquivalence": "VERIFIED (rol naast rol)",
-              "diagnosticText": "PARTIALLY TESTED (zie Zanglijster)"
+              "diagnosticText": "PARTIALLY TESTED (staarttekst gecorrigeerd in R12b)"
             },
             {
               "pair": "Kramsvogel ↔ Koperwiek (LK-021)",
@@ -11190,21 +11205,30 @@
           },
           "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r12_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
           "materialGaps": [
-            "Tekstvoorstel: Kramsvogel-staart is geheel donker (bron \"lange donkere staart\"), app zegt op twee plekken \"donker uiteinde\" (guideComparisons en speciesKnowledge). Wijziging vraagt eigenaarakkoord.",
             "Juveniel steunt mede op bronlabel; grijze stuit niet zichtbaar.",
             "Geen gidsopname; kandidatenzoektocht vraagt netwerk.",
-            "Rode Lijst-categorie niet in primaire bron gelezen.",
             "ANWB NOT TESTED; VB-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B — eigenaar keurt de Kramsvogel-staarttekst goed (uitgevoerd in R12b, 1.27.79), registreert de overige R12-punten voor latere controle en geeft akkoord om R13 (Koperwiek, Grote Lijster, Roodborst) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/419",
+            "remainingOpen": [
+              "Juveniel-verificatie: soort en leeftijd steunen mede op bronlabel; grijze stuit niet zichtbaar.",
+              "Geen gidsopname; kandidaten zoeken en menselijke luistercontrole.",
+              "ANWB, Vogelbescherming-soortpagina, Sovon en onafhankelijke soortreview open."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "corrections": [
+            {
+              "date": "2026-11-30",
+              "round": "F3-REV2-R12b",
+              "note": "Staarttekst gecorrigeerd in guideComparisons.js (vluchtpaneel) en tools/kennisbaseline/knowledge.json → src/data/speciesKnowledge.js (gegenereerd); bron DKH_KRAM_1978 toegevoegd; APP_VERSION 1.27.79."
+            }
+          ]
         }
       }
     },
@@ -21860,19 +21884,31 @@
           "sp046",
           "sp047"
         ],
-        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "status": "PARTIALLY TESTED / OPEN CHECKS REGISTERED BY OWNER / R13 AUTHORISED",
         "date": "2026-11-30",
         "baseSHA": "f2cee91b38a46319ee775ec2afc616ae103abd45",
         "ownerStart": "30-11-2026 11:03: eigenaar koos B voor R11 en gaf akkoord om R12 te starten",
         "dossier": "docs/fotokwaliteit/F3_REV2_R12_MEREL_ZANGLIJSTER_KRAMSVOGEL_2026-11-30_DRAFT.md",
-        "pr": 419
+        "pr": 419,
+        "ownerDecision": {
+          "status": "DECIDED",
+          "date": "2026-11-30",
+          "decision": "B — eigenaar keurt de Kramsvogel-staarttekst goed (uitgevoerd in R12b, 1.27.79), registreert de overige R12-punten voor latere controle en geeft akkoord om R13 (Koperwiek, Grote Lijster, Roodborst) te starten.",
+          "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/419",
+          "remainingOpen": [
+            "Luistercontroles: Merel (zang, alarmroep); Zanglijster en Kramsvogel hebben nog geen gidsopname.",
+            "Zanglijster-statuslabel herzien binnen de datasetbrede statuscontrole.",
+            "Kramsvogel-juvenielverificatie.",
+            "ANWB, Vogelbescherming-soortpagina, Sovon en onafhankelijke soortreview voor alle drie."
+          ]
+        }
       }
     ],
     "counts": {
       "total": 140,
       "reexamined": 36,
-      "ownerGateOpen": 3,
-      "ownerDecisions": 33,
+      "ownerGateOpen": 0,
+      "ownerDecisions": 36,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
     },
@@ -21973,6 +22009,12 @@
         "batch": "F3-REV2-R11",
         "decision": "B — eigenaar parkeert de resterende R11-punten voor latere eigen controle, neemt de ChatGPT-QA-bevindingen over (Roodmus-origineel, THUMB-HERO) en geeft akkoord om R12 (Merel, Zanglijster, Kramsvogel) te starten.",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/418"
+      },
+      {
+        "date": "2026-11-30",
+        "batch": "F3-REV2-R12",
+        "decision": "B — eigenaar keurt de Kramsvogel-staarttekst goed (uitgevoerd in R12b, 1.27.79), registreert de overige R12-punten voor latere controle en geeft akkoord om R13 (Koperwiek, Grote Lijster, Roodborst) te starten.",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/419"
       }
     ]
   }

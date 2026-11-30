@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.79 · Kramsvogel-staart in de vogelgids (30 november 2026)
+
+De Kramsvogel heeft een lange, zwartachtige staart; de grijze stuit steekt daar duidelijk tegen af. Het vluchtpaneel Zanglijster en Kramsvogel en de soorttekst zeiden eerder "donker uiteinde". [R12b op GitHub](https://github.com/saddamsmit-source/Birdspot-Library/pull/419).
+
 ## Aviandra 1.27.78 · Putter in de vogelgids (29 november 2026)
 
 Een volwassen rustfoto toont het rode gezicht en de brede gele vleugelband meteen. Het eerdere portret blijft bij Mannetje. In vlucht toont het beeld van Bengt Nyman. De opname met sterke kleurzweem staat bij Overige herkenningsfoto’s. [R09b op GitHub](https://github.com/saddamsmit-source/Birdspot-Library/pull/416).

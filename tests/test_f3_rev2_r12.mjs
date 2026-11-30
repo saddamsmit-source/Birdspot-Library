@@ -6,6 +6,7 @@ import { SPECIES } from '../src/data/species.js';
 import { GUIDE_AUDIO } from '../src/features/species/guideMedia.js';
 import { GUIDE_COMPARISONS } from '../src/features/species/guideComparisons.js';
 import { recognitionPanel } from '../src/features/species/detailSections.js';
+import { KNOWLEDGE } from '../src/data/speciesKnowledge.js';
 
 const read = p => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
 const f3 = read('../docs/fotokwaliteit/F3_140_HERCONTROLE_V0.1_DRAFT.json');
@@ -13,7 +14,7 @@ const byId = new Map(SPECIES.map(s => [s.id, s]));
 const R12 = ['sp045', 'sp046', 'sp047'];
 const sr = f3.secondReview;
 
-// 1. Batch direct na R11 (besluit B vastgelegd), drie soorten, besluit open, teller consistent.
+// 1. Batch direct na R11 (besluit B), drie soorten, besluit B vastgelegd in R12b, teller consistent.
 const batch = sr.batches.find(b => b.round === 'F3-REV2-R12');
 assert.deepEqual(batch.species, R12);
 assert.equal(sr.batches.find(b => b.round === 'F3-REV2-R11').ownerDecision.status, 'DECIDED');
@@ -22,8 +23,9 @@ for (const r of records) {
   assert.equal(r.round, 'F3-REV2-R12');
   assert.equal(r.status, 'PARTIALLY TESTED');
   assert.equal(r.fullPass, false, 'geen FULL PASS zonder volledig bewijs');
-  assert.equal(r.ownerDecision.status, 'OPEN');
-  assert.equal(r.ownerDecision.decision, null);
+  assert.equal(r.ownerDecision.status, 'DECIDED');
+  assert.match(r.ownerDecision.decision, /^B\b/);
+  assert.ok(r.ownerDecision.remainingOpen.length >= 2, 'geregistreerde punten blijven zichtbaar');
   assert.ok(existsSync(new URL('../' + r.dossier, import.meta.url)), 'dossier ontbreekt');
   assert.ok(r.materialGaps.length >= 2);
   assert.match(r.sources.anwb.status, /^NOT TESTED/);
@@ -56,10 +58,16 @@ for (const [a, b, n] of PAIRS) {
 }
 assert.equal(total, 10);
 
-// 3. Staarttekst Kramsvogel: voorstel geregistreerd, app nog ongewijzigd tot eigenaarakkoord.
+// 3. R12b: staarttekst Kramsvogel gecorrigeerd in beide weergaven (vluchtpaneel en gegenereerde soorttekst).
 const kram = GUIDE_COMPARISONS.find(c => c.label === 'Zanglijster en Kramsvogel · in vlucht').birds.find(b => b.id === 'sp047');
-assert.match(kram.marks, /donker uiteinde/, 'tekstwijziging pas na eigenaarakkoord (R12b)');
-assert.ok(records[2].materialGaps.some(g => /staart/i.test(g)), 'staartvoorstel staat in het register');
+assert.match(kram.marks, /lange, zwartachtige staart/);
+const kb = KNOWLEDGE.sp047.critical.find(c => /stuit/.test(c.this));
+assert.match(kb.this, /grijze stuit tegen een zwartachtige staart/);
+assert.ok(kb.sources.includes('DKH_KRAM_1978'), 'bron voor staarttekst');
+const html = recognitionPanel(byId.get('sp047')) + recognitionPanel(byId.get('sp046'));
+assert.doesNotMatch(html, /donker uiteinde/, 'oude staarttekst nergens meer zichtbaar');
+assert.match(readFileSync(new URL('../sw.js', import.meta.url), 'utf8'), /const APP_VERSION = '1\.27\.79';/);
+assert.match(records[2].sources.redList.status, /^VERIFIED/);
 
 // 4. Audio: Merel twee niet-geverifieerde gidsopnamen; Zanglijster en Kramsvogel geen opname en geen kandidaat.
 assert.equal(GUIDE_AUDIO.sp045.length, 2);
@@ -70,4 +78,4 @@ for (const i of [1, 2]) {
   assert.match(records[i].audio.status, /^OPEN/);
   assert.equal(records[i].audio.candidates.length, 0, 'geen kandidaten zonder bronbewijs');
 }
-console.log('F3-REV2-R12 structuur PASS: register en teller consistent, 10 fotoparen in beide richtingen, staartvoorstel open, audiostatus eerlijk');
+console.log('F3-REV2-R12 structuur PASS: register en teller consistent, 10 fotoparen in beide richtingen, staarttekst gecorrigeerd (R12b), audiostatus eerlijk');

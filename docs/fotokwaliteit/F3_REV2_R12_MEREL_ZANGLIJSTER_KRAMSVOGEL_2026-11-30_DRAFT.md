@@ -61,4 +61,25 @@ Tien fotoparen, alle in beide richtingen geopend (20 paneelweergaven):
 
 Stand na deze herbeoordeling: **36/140** in de tweede ronde, **33** vastgelegde besluiten, **3** open, **0** volledige F3-aftekeningen.
 
-**Eindmarkering · F3-REV2-R12 · PARTIALLY TESTED · eigenaarbesluit open.**
+<a id="r12b"></a>
+## R12b · Staarttekst uitgevoerd en optie B gekozen op 30 november 2026
+
+De eigenaar keurde de staarttekst goed en koos B (bericht 11:25, PR #419). R12 blijft **PARTIALLY TESTED**; R13 (Koperwiek, Grote Lijster, Roodborst) is vrijgegeven.
+
+**Uitgevoerd (Aviandra 1.27.79):**
+- Vluchtpaneel Zanglijster en Kramsvogel (`src/features/species/guideComparisons.js`): "lange, zwartachtige staart".
+- Soorttekst Kramsvogel, kritiek kenmerk kop/stuit/ondervleugel: brondata `tools/kennisbaseline/knowledge.json` aangepast naar "grijze stuit tegen een zwartachtige staart"; bron `DKH_KRAM_1978` (De Korhaan 1978) toegevoegd; `src/data/speciesKnowledge.js` opnieuw gegenereerd met `build_knowledge.py` en `--check` PASS.
+- `sw.js` APP_VERSION 1.27.78 → 1.27.79; README-regel toegevoegd.
+- Getest: structuurtest controleert beide teksten, bron en versie; browsertest toont beide teksten zichtbaar op 320/360/390 px en offline op 390 px, en de oude tekst nergens meer.
+
+**Rode Lijst.** Kramsvogel staat onder "Gevoelig" in de bijlage van [Staatscourant 2017, nr. 68427](https://zoek.officielebekendmakingen.nl/stcrt-2017-68427.pdf). Status VERIFIED (PDF-versie gelezen; de HTML-versie gaf een sitefout).
+
+**Geregistreerd voor later:**
+- Luistercontroles: Merel (zang en alarmroep); Zanglijster en Kramsvogel hebben nog geen gidsopname.
+- Zanglijster-statuslabel binnen de datasetbrede statuscontrole.
+- Kramsvogel-juvenielverificatie.
+- ANWB, Vogelbescherming-soortpagina, Sovon en onafhankelijke soortreview voor alle drie.
+
+Teller na R12b: **36/140** in de tweede ronde, **36** vastgelegde besluiten, **0** open, **0** volledige F3-aftekeningen.
+
+**Eindmarkering · F3-REV2-R12b · PARTIALLY TESTED · besluit B vastgelegd · tekstcorrectie uitgevoerd · R13 vrijgegeven.**

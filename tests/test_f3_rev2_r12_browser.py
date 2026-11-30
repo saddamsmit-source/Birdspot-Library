@@ -93,6 +93,24 @@ def card_text(p, name, sid, needles, absent_panels=(), audio_status=None):
     p.locator('.signature-species-detail-overlay').wait_for(state='detached', timeout=12000)
 
 
+def tail_text(p):
+    """R12b: gecorrigeerde Kramsvogel-staarttekst zichtbaar in vluchtpaneel en soorttekst; oude tekst weg."""
+    open_species(p, 'Kramsvogel', 'sp047')
+    panel = p.locator('#sdPanel-herkenning')
+    assert 'donker uiteinde' not in (panel.text_content() or ''), 'oude staarttekst nog aanwezig'
+    flight = panels(p, 'sp046').filter(has_text='lange, zwartachtige staart')
+    assert flight.count() == 1, 'vluchtpaneel met nieuwe staarttekst ontbreekt'
+    show(p, flight.first)
+    expect(flight.first.get_by_text('lange, zwartachtige staart', exact=False)).to_be_visible()
+    kb = panel.get_by_text('grijze stuit tegen een zwartachtige staart', exact=False).first
+    for d in kb.locator('xpath=ancestor::details[not(@open)]').all():
+        d.locator('xpath=./summary').click()
+    kb.scroll_into_view_if_needed()
+    expect(kb).to_be_visible()
+    p.locator('.signature-species-detail-close').click()
+    p.locator('.signature-species-detail-overlay').wait_for(state='detached', timeout=12000)
+
+
 def main():
     errors = []
     with Server(('127.0.0.1', 0), Quiet) as server:
@@ -111,8 +129,9 @@ def main():
                     card_text(p, 'Merel', 'sp045', ['oogring'], audio_status='nog niet onafhankelijk bevestigd')
                     card_text(p, 'Zanglijster', 'sp046', ['pijlpuntige'])
                     card_text(p, 'Kramsvogel', 'sp047', ['ondervleugel'])
+                    tail_text(p)
                     assert not errors, errors
-                    print(f'R12-BROWSER {width}px PASS: 20 paneelweergaven (10 paren, beide richtingen) gedecodeerd naast elkaar, zoom/terug, tekst, audiostatus', flush=True)
+                    print(f'R12-BROWSER {width}px PASS: 20 paneelweergaven (10 paren, beide richtingen) gedecodeerd naast elkaar, zoom/terug, tekst, audiostatus, Kramsvogel-staarttekst in beide weergaven', flush=True)
                     ctx.close()
                 # Offline heropening op 390 px: eerst online openen (service worker + mediacache), dan offline herladen.
                 ctx = browser.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
@@ -130,6 +149,8 @@ def main():
                 p.locator('#fab').wait_for(state='visible', timeout=30000)
                 for name, sid, partner, n in CASES[:3]:
                     check_case(p, 390, name, sid, partner, n, zoom=False)
+                tail_text(p)
+                assert p.evaluate("navigator.serviceWorker.controller && fetch('/sw.js').then(r => r.text()).then(t => /APP_VERSION = '1\\.27\\.79'/.test(t))"), 'offline niet op 1.27.79'
                 assert not errors, errors
                 print('R12-BROWSER 390px OFFLINE PASS: Merel, Zanglijster en Kramsvogel heropend zonder netwerk, panelen gedecodeerd', flush=True)
                 ctx.close()
