@@ -150,7 +150,8 @@ def main():
                 for name, sid, partner, n in CASES[:3]:
                     check_case(p, 390, name, sid, partner, n, zoom=False)
                 tail_text(p)
-                assert p.evaluate("navigator.serviceWorker.controller && fetch('/sw.js').then(r => r.text()).then(t => /APP_VERSION = '1\\.27\\.79'/.test(t))"), 'offline niet op 1.27.79'
+                offline_version = p.evaluate("navigator.serviceWorker.controller && fetch('/sw.js').then(r => r.text()).then(t => (t.match(/APP_VERSION = '1\\.27\\.(\\d+)'/) || [])[1])")
+                assert offline_version and int(offline_version) >= 79, f'offline versie {offline_version}: staarttekst vereist minstens 1.27.79'
                 assert not errors, errors
                 print('R12-BROWSER 390px OFFLINE PASS: Merel, Zanglijster en Kramsvogel heropend zonder netwerk, panelen gedecodeerd', flush=True)
                 ctx.close()
