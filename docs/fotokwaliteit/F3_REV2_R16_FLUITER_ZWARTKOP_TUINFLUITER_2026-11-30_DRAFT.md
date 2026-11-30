@@ -50,3 +50,55 @@ Zes fotoparen, alle in beide richtingen geopend (12 paneelweergaven): Fluiter �
 Stand na deze herbeoordeling: **48/140** in de tweede ronde, **45** vastgelegde besluiten, **3** open, **0** volledige F3-aftekeningen.
 
 **Eindmarkering · F3-REV2-R16 · PARTIALLY TESTED · eigenaarbesluit open.**
+
+## R16b · Uitgevoerd als Aviandra 1.27.81 (30 november 2026)
+
+De eigenaar koos B (bericht 15:23, PR #423). R16 blijft **PARTIALLY TESTED**. R17 (Grasmus, Braamsluiper, Goudhaantje) is vrijgegeven.
+
+**Wijzigingen.** Alles loopt via brondata en generatoren; gegenereerde bestanden zijn niet met de hand gewijzigd.
+
+1. **Zwartkop.**
+   - `docs/data/vogellijst-nederland.json`: maanden jan-dec. `apply_status.py` maakt daar "Zomergast, ook wintergast · jaarrond" van.
+   - Kennisprofiel (`knowledge.json` → `speciesKnowledge.js`): "Overwintering in Nederland is schaars en vooral te zien bij voederplaatsen in tuinen."
+   - Leefwijze (`species_life.json` → `speciesLife.js`): de trektekst noemt de schaarse overwintering.
+2. **Tjiftjaf, Flight design.jpg (sp056-flight).**
+   - Verplaatst van `poses.sp056` naar `retired.sp056` in `field-guide-media.json`. De foto staat daarmee niet meer op de kaart en niet in de offline cache; bestand en herkomst blijven bewaard.
+   - Vluchtcontrole: archief.
+   - Beeldinventaris, soortaudit M1 en soortaudit-status bijgewerkt (`retiredIn`).
+   - In het F3-register staat de foto onder `retiredSlots`/`retiredMedia`. De SHA-controle uit de eerste ronde blijft daardoor gelden.
+3. **Fitis-roep (OsloPhylloscopus.ogg, sp057-call.mp3).**
+   - Verplaatst van `audio.sp057` naar `retired.sp057`. Alleen de zang blijft zichtbaar, met de status "Niet gecontroleerd".
+   - Audioregister: mediaCount 1, met `retiredClips` en `pilotException`. Het audiocontract accepteert een verborgen roep alleen met reden en een retired-vermelding.
+   - Terugkeer van de roep vraagt een onafhankelijke luistercontrole en de Commons-bronlezing.
+4. `sw.js` 1.27.80 → 1.27.81; README-regel.
+
+**Tests:**
+- `tests/test_f3_rev2_r16b_browser.py` PASS, lokale Chromium:
+  - Zwartkop:
+    - Zichtbaar in de winterselectie.
+    - Verborgen bij "Zonder jaarrondvogels".
+    - Onder Wintergast de badge "Ook wintergast"; niet onder Standvogel.
+    - Op 320/360/390 px de statustegel "Zomergast · ook wintergast", "Jaarrond in Nederland" en de overwinteringszin.
+  - Tjiftjaf: geen sp056-flight en geen Overige-sectie (320/360/390 px).
+  - Fitis:
+    - Online precies één speler (de zang), geen roep; de zang laadt (duur > 0).
+    - Offline op 390 px, met service worker en mediacache: de zang komt uit de cache (63.992 bytes, 5,3 s).
+    - De verborgen roep staat niet in de cache.
+- Bestaande browsertests PASS: R14b, R15, R16, seizoensfilter, soortaudit (101 soorten), audiostatus, lookalike R15/R16.
+- Alle 63 Node-tests uit de workflows PASS.
+- `build_knowledge.py --check`: 108 profielen gelijk aan de bron.
+- `test_f3_rev2_r15.mjs`, `test_f3_rev2_r16.mjs`, `test_f3_140_unified_rebaseline.mjs`, `test_audio_140_contract.mjs`, `test_vluchtcontrole.mjs` en `test_soortaudit.mjs` zijn aangepast aan het archiveren, zonder versoepeling. Een gearchiveerd item moet een reden en een retired-vermelding hebben, en mag niet in de app of de cache staan.
+- Geen bewijs op Samsung of in de preview.
+
+**Geregistreerd voor later (met ontbrekend bewijs):**
+- Gidsopnamen voor Fluiter, Zwartkop en Tuinfluiter.
+- Vertrekmaand van de Fluiter.
+- Grotere foto van de Tuinfluiter.
+- Juveniel- en vluchtfoto's.
+- Luistercontrole van de Fitis-roep.
+- Vervangende foto voor de Tjiftjaf.
+- ANWB, Vogelbescherming-soortpagina's, Sovon en onafhankelijke review.
+
+Teller na R16b: **48/140** in de tweede ronde, **48** vastgelegde besluiten, **0** open, **0** volledige F3-aftekeningen.
+
+**Eindmarkering · F3-REV2-R16b · PARTIALLY TESTED · besluit B uitgevoerd in 1.27.81 · R17 vrijgegeven.**

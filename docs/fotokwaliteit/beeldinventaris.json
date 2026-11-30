@@ -1032,14 +1032,14 @@
   },
   "/assets/species/plumage/sp056-flight.webp": {
    "refs": [
-    "sp056 GUIDE_POSES[0]"
+    "retired.sp056[0]"
    ],
    "sha1": "e92cb7cae37895084bffa36a420533f46f801983",
    "class": "opvliegen",
    "airborne": false,
    "source": "vluchtcontrole",
-   "decision": "uit-rol",
-   "note": "Mijlpaal 1 (aangescherpt): fladderend tussen rietstengels valt onder de eigen klasse \"opvliegen / tussen planten\"; contact met de stengels niet uit te sluiten. "
+   "decision": "archief",
+   "note": "F3-REV2-R16b (30-11-2026, eigenaarbesluit): uit Overige gehaald (geen soortvermelding door uploader, kleurzweem in origineel). Bestand en herkomst bewaard."
   },
   "/assets/species/plumage/sp058-flight.webp": {
    "refs": [

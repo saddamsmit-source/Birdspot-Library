@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.81 · Zwartkop jaarrond, Tjiftjaf- en Fitis-media (30 november 2026)
+
+De Zwartkop staat nu jaarrond in de gids als zomergast die ook overwintert; de soortkaart vermeldt dat overwintering schaars is en vooral bij voederplaatsen in tuinen te zien is. Bij de Tjiftjaf is de fladderfoto zonder soortvermelding en met kleurzweem uit Overige gehaald. De Fitis-roep is verborgen tot een onafhankelijke luistercontrole; de Fitis-zang blijft beschikbaar. [R16b op GitHub](https://github.com/saddamsmit-source/Birdspot-Library/pull/423).
+
 ## Aviandra 1.27.80 · Zwarte Roodstaart en Roodborsttapuit (30 november 2026)
 
 De Zwarte Roodstaart staat nu jaarrond in de gids als zomergast die ook overwintert; de soortkaart vermeldt dat overwintering in Nederland schaars is en vooral in zachte winters voorkomt. De Roodborsttapuit is een zomergast die ook overwintert, niet langer een standvogel. De foto van een Zwarte Roodstaart met voer staat bij Overige herkenningsfoto's zonder leeftijdslabel. [R14b op GitHub](https://github.com/saddamsmit-source/Birdspot-Library/pull/421).

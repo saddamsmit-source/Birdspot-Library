@@ -853,7 +853,7 @@ export const LIFE = Object.freeze({
   },
   "diet": "Insecten in de zomer; bessen en fruit in de nazomer",
   "behaviour": "Algemeen in tuinen en bossen; steeds vaker in de winter in tuinen",
-  "migration": "Zomergast (mrt–okt); een deel overwintert, ook vogels uit Midden-Europa",
+  "migration": "Zomergast (mrt–okt); overwintering in Nederland is schaars, onder meer van vogels uit Midden-Europa",
   "voice": "Rustig gekwetter, eindigend in heldere fluittonen"
  },
  "sp060": {

@@ -7,7 +7,8 @@ import { voicePanel } from '../src/features/species/detailSections.js';
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const ledger = read('../docs/audio/AUDIO_140_AUDIT_REGISTER_V0.1_DRAFT.json');
-const registry = read('../assets/species/field-guide-media.json').audio;
+const media = read('../assets/species/field-guide-media.json');
+const registry = media.audio;
 const audit = read('../docs/fotokwaliteit/soortaudit-status.json');
 const f2text = readFileSync(new URL('../docs/fotokwaliteit/F2_VOORTGANG_TOT_140.md', import.meta.url), 'utf8');
 const f2Ids = new Set([...f2text.matchAll(/^\|\s*(sp\d{3})\s+[^\n|]+\|/gm)].map(x => x[1]));
@@ -70,9 +71,12 @@ const pilot=['sp045','sp056','sp057'];
 assert.deepEqual([...ledger.selectedPilotIds].sort(),pilot);
 for (const id of pilot) {
   const e=ledger.species.find(x=>x.id===id);
-  assert.ok(e.pilot && e.clips.length>=2,id+' should have both song and call reference clips');
   assert.ok(registry[id].some(x=>/zang/i.test(x.label)),id+' missing song example');
-  assert.ok(registry[id].some(x=>/roep/i.test(x.label)),id+' missing call example');
+  // Uitzondering alleen met eigenaarbesluit: een roep die is verborgen tot luistercontrole staat in
+  // retired (media-JSON) en retiredClips (register); zonder dat blijft zang+roep verplicht.
+  const hiddenCall=(e.retiredClips||[]).find(c=>/roep/i.test(c.label)&&c.hiddenReason&&(media.retired[id]||[]).some(r=>r.audio===c.file));
+  assert.ok(e.pilot && (e.clips.length>=2 || (hiddenCall && e.pilotException)),id+' should have both song and call reference clips');
+  assert.ok(registry[id].some(x=>/roep/i.test(x.label)) || hiddenCall,id+' missing call example');
 }
 console.log('BIRDSPOT AUDIO-140 REGISTER PASS: '+withAudio+'/140 have '+clips+' locally present registered clips; '+
  (140-withAudio)+' species have no registered example; '+f2With+' of '+f2Ids.size+

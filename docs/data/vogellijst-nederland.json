@@ -6388,11 +6388,11 @@
    "familie_lat": "Sylviidae",
    "status": "Zomergast",
    "extra": "Wintergast",
-   "maanden": "mrt-okt",
+   "maanden": "jan-dec",
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "F3-REV2-R16b (30-11-2026, eigenaarbesluit): maanden jan-dec bij \"ook wintergast\" (Zwarte Roodstaart-precedent R14b). Overwintering is schaars, vooral bij voederplaatsen in tuinen in het westen (stats.sovon.nl soort 12770)."
   },
   {
    "nl": "Tuinfluiter",

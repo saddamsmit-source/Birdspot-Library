@@ -305,9 +305,11 @@ for(const item of sixteenth){
  assert.ok(review.checks.ebirdDistributionAndBias.startsWith('BLOCKED'));
  assert.ok(review.checks.biometryAndKnowledge.startsWith('PARTIALLY TESTED'),'one publisher: biometry open');
  assert.match(review.checks.vogelbeschermingAndANWB,/ANWB-vogelgids NOT TESTED/);
- assert.equal(review.photoBlobSHAs.length,currentAssets.imageSlots.length);
- for(let i=0;i<currentAssets.imageSlots.length;i++){
-  const bytes=readFileSync(new URL('..'+currentAssets.imageSlots[i].path,import.meta.url));
+ // F3-REV2-R16b: een gearchiveerde foto (retiredSlots) blijft onderdeel van de eerste-ronde-SHA-controle.
+ const slotsR16=[...currentAssets.imageSlots,...(currentAssets.retiredSlots||[])];
+ assert.equal(review.photoBlobSHAs.length,slotsR16.length);
+ for(let i=0;i<slotsR16.length;i++){
+  const bytes=readFileSync(new URL('..'+slotsR16[i].path,import.meta.url));
   assert.equal(review.photoBlobSHAs[i],createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),item.id+' image changed since F3-R16 review');
  }
 }

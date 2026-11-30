@@ -368,18 +368,12 @@
           "sexAge": "niet vast te stellen",
           "quality": "goed",
           "verdict": "goedgekeurd"
-        },
-        "/assets/species/plumage/sp056-flight.webp": {
-          "role": "Overige herkenningsfoto's (was: In vlucht)",
-          "content": "Fladderend tussen rietstengels met gespreide vleugels; contact met stengels niet uit te sluiten.",
-          "sexAge": "niet vastgesteld",
-          "quality": "goed",
-          "verdict": "uit-rol"
         }
       },
       "corrections": [
         "Uit 'In vlucht' gehaald: valt onder de klasse opvliegen/tussen planten (mijlpaal 1).",
-        "FQA-04: zang alleen doorslaggevend bij een typisch, volledig lied; gemengde zang als open punt."
+        "FQA-04: zang alleen doorslaggevend bij een typisch, volledig lied; gemengde zang als open punt.",
+        "F3-REV2-R16b (30-11-2026, eigenaarbesluit): sp056-flight (Overige, fladderend tussen rietstengels) gearchiveerd: uploader noemt geen soort, kleurzweem in origineel."
       ],
       "missing": [
         "In vlucht",

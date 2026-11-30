@@ -31,3 +31,7 @@ jobs:
         run: |
           set -o pipefail
           python tests/test_f3_rev2_r16_browser.py 2>&1 | tee r16_browser.log
+      - name: R16b browser 320/360/390 px + Fitis-zang offline 390 px
+        run: |
+          set -o pipefail
+          python tests/test_f3_rev2_r16b_browser.py 2>&1 | tee r16b_browser.log

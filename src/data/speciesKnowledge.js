@@ -16828,7 +16828,7 @@ const DATA = {
    ],
    "status": [
     {
-     "text": "Talrijke Nederlandse broedvogel. Doortrekkers en overwinteraars komen ook voor.",
+     "text": "Talrijke Nederlandse broedvogel en doortrekker. Overwintering in Nederland is schaars en vooral te zien bij voederplaatsen in tuinen.",
      "sources": [
       "VB_ZWARTKOP",
       "SOV_ZWARTKOP"

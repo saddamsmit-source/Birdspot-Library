@@ -65,7 +65,9 @@ assert.equal(total, 5);
 
 // 4. Geen vluchtrol zonder echte vrije vlucht; aandachtspunten vastgelegd.
 for (const r of records) for (const ph of r.photos) assert.doesNotMatch(ph.role, /^In vlucht/, ph.path);
-const tjfFlight = records[1].photos.find(p => p.path.endsWith('sp056-flight.webp'));
+// R16b: Flight design.jpg gearchiveerd; beoordeling blijft in retiredMedia bewaard.
+assert.ok(!records[1].photos.some(p => p.path.endsWith('sp056-flight.webp')), 'gearchiveerde foto niet meer als getoonde foto');
+const tjfFlight = records[1].retiredMedia.find(p => p.path.endsWith('sp056-flight.webp'));
 assert.match(tjfFlight.quality, /^NOT VERIFIED .*Commons-origineel/, 'kleurzweem zit in het origineel en is beoordeeld');
 assert.match(tjfFlight.identity, /uploader noemt geen soort|noemt geen soort/);
 assert.match(tjfFlight.identity, /^PARTIALLY TESTED/);
@@ -73,17 +75,21 @@ assert.match(tjfFlight.identity, /^PARTIALLY TESTED/);
 // 5. Audio: Winterkoning geen opname; Tjiftjaf en Fitis twee opnamen, eerlijk als niet gecontroleerd getoond.
 assert.ok(!GUIDE_AUDIO.sp055);
 assert.match(records[0].audio.status, /^OPEN/);
-for (const [i, id] of [[1, 'sp056'], [2, 'sp057']]) {
-  assert.equal(GUIDE_AUDIO[id].length, 2);
-  assert.equal(records[i].audio.files.length, 2);
+// R16b: Fitis-roep verborgen tot luistercontrole; zang blijft. Tjiftjaf ongewijzigd 2 opnamen.
+assert.equal(GUIDE_AUDIO.sp057.length, 1);
+assert.match(GUIDE_AUDIO.sp057[0].label, /Zang/);
+assert.ok(records[2].audio.hiddenFiles.some(f => f.path.endsWith('sp057-call.mp3')));
+for (const [i, id, n] of [[1, 'sp056', 2], [2, 'sp057', 1]]) {
+  assert.equal(GUIDE_AUDIO[id].length, n);
+  assert.equal(records[i].audio.files.length, n);
   for (const f of records[i].audio.files) assert.match(f.status, /^NOT TESTED/, 'automatische of bronlabelcontrole is nooit VERIFIED');
   assert.match(voicePanel(byId.get(id)), /nog niet onafhankelijk bevestigd/);
 }
-const roep = records[2].audio.files.find(f => f.path.endsWith('sp057-call.mp3'));
+const roep = records[2].audio.hiddenFiles.find(f => f.path.endsWith('sp057-call.mp3'));
 assert.match(roep.sourceLabelHistory.current, /Fitis/);
 assert.match(roep.sourceLabelHistory.original, /ongedetermineerd/);
 assert.match(roep.status, /^NOT TESTED/, 'luistercontrole blijft open');
-assert.ok(records[2].materialGaps.some(g => /luistercontrole/.test(g) && /OsloPhylloscopus/.test(g)));
+assert.ok(records[2].materialGaps.some(g => /luistercontrole/.test(g) && /Roep verborgen/.test(g)));
 // R15-A Winterkoning: kandidaat met maker, bron, licentie en luisterstatus; niet in de app.
 const wk = records[0].audio.candidates[0];
 assert.equal(wk.author, 'Alexis Lours');
