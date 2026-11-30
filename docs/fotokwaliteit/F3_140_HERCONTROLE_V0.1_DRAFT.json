@@ -9235,7 +9235,158 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (4 current local images incl. 2 new kleden and critical lookalikes inspected; no media FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R10 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R10 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R10",
+          "date": "2026-11-30",
+          "base": "53191bc1ce72722d5ea91800aab6f110cd3a7925",
+          "reviewer": "ChatGPT Work / Codex GPT-6",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R10_KNEU_GOUDVINK_APPELVINK_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto (Mannetje)",
+              "path": "/assets/species/sp039.webp",
+              "blobSha": "cc9a908a09909adc0eafb5de4b535d7689e91cab",
+              "source": "https://commons.wikimedia.org/wiki/File:Carduelis_cannabina_-England_-male-8.jpg",
+              "author": "Joe Pell",
+              "license": "CC BY 2.0",
+              "sourceSha1": "edc48a85828e5b19c5d31e7a68e21f8d9a19ef59",
+              "identity": "VERIFIED (bronbeeld en zichtbare soortkenmerken sluiten aan)",
+              "quality": "VERIFIED (bruikbaar voor de geregistreerde beeldrol)",
+              "roleCheck": "VERIFIED (geregistreerde kleed- of vluchtrol gecontroleerd)",
+              "rightsREV2": "VERIFIED (maker en specifieke licentie op individuele bronpagina gecontroleerd)",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R10_KNEU_GOUDVINK_APPELVINK_2026-11-30_DRAFT.md",
+              "findings": "Rood op borst, warme rug en grijze snavel zichtbaar."
+            },
+            {
+              "role": "Verenkleed (Vrouwtje)",
+              "path": "/assets/species/plumage/sp039-adult_f.webp",
+              "blobSha": "fe08368cf5efff7ef39b66356fe8b37b6f1ea7a2",
+              "source": "https://commons.wikimedia.org/wiki/File:Linnet_%28Linaria_cannabina%29_female.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "sourceSha1": "2622240c3938ae3534a05f178bbfd5b6919030f2",
+              "identity": "VERIFIED (bronbeeld en zichtbare soortkenmerken sluiten aan)",
+              "quality": "VERIFIED (bruikbaar voor de geregistreerde beeldrol)",
+              "roleCheck": "VERIFIED (geregistreerde kleed- of vluchtrol gecontroleerd)",
+              "rightsREV2": "VERIFIED (maker en specifieke licentie op individuele bronpagina gecontroleerd)",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R10_KNEU_GOUDVINK_APPELVINK_2026-11-30_DRAFT.md",
+              "findings": "Zwakke streping en grijze snavel in rust."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp039-juv.webp",
+              "blobSha": "33893a2b3cf26c2534db83315b22c3adb58c5e62",
+              "source": "https://commons.wikimedia.org/wiki/File:Linnet_Linaria_cannabina%2C_juvenile%2C_Prees_Heath%2C_Shropshire_1.jpg",
+              "author": "gailhampshire from Cradley, Malvern, U.K",
+              "license": "CC BY 2.0",
+              "sourceSha1": "2bd252402b2675fe932786877e6e4d14198cd6b5",
+              "identity": "VERIFIED (bronbeeld en zichtbare soortkenmerken sluiten aan)",
+              "quality": "VERIFIED (bruikbaar voor de geregistreerde beeldrol)",
+              "roleCheck": "VERIFIED (geregistreerde kleed- of vluchtrol gecontroleerd)",
+              "rightsREV2": "VERIFIED (maker en specifieke licentie op individuele bronpagina gecontroleerd)",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R10_KNEU_GOUDVINK_APPELVINK_2026-11-30_DRAFT.md",
+              "findings": "Warme, lichte streping. Jeugdrol komt uit bronbeschrijving."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp039-flight.webp",
+              "blobSha": "bda07b3523d57dd7caa9995cfe7075f7918f31ae",
+              "source": "https://www.inaturalist.org/photos/617561306",
+              "author": "Codrin Bucur",
+              "license": "CC BY 4.0",
+              "sourceSha1": "91821badbc397221e9b13889238391803c3a8fff",
+              "identity": "PARTIALLY TESTED (bronbeeld en lokale uitsnede gematcht; soortkenmerken beperkt zichtbaar op afstand)",
+              "quality": "PARTIALLY TESTED (voorlopig vluchtbeeld; detail beperkt)",
+              "roleCheck": "PARTIALLY TESTED (in vlucht; voorlopig label blijft van kracht)",
+              "rightsREV2": "VERIFIED (maker en specifieke licentie op individuele bronpagina gecontroleerd)",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R10_KNEU_GOUDVINK_APPELVINK_2026-11-30_DRAFT.md",
+              "findings": "Twee kleine vogels in de lucht; licht aan handpennen beperkt bruikbaar."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpassage en genoemde herkenningskenmerken ingezien)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kneu",
+              "readDate": "2026-11-30",
+              "findings": "Grijze kegelsnavel, mannetje rood op voorhoofd en borst in broedkleed, vrouwtje en juveniel zonder rood en licht gestreept."
+            },
+            "anwb": "NOT TESTED (betreffende soortpassage ontbreekt in gecontroleerd inkijkfragment; ISBN 9789043930253)",
+            "other": [
+              "https://stats.sovon.nl/stats/soort/16600",
+              "https://www.bto.org/learn/about-birds/birdfacts/linnet"
+            ],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (kernkenmerken en soorttekst getoetst; ANWB en onafhankelijke review open)",
+            "statusAndHabitat": "PARTIALLY TESTED (Sovon en Vogelbescherming geraadpleegd; canonieke status verschilt van trekbeschrijving)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Kneu ↔ Roodmus (LK-012)",
+              "bothDirections": "VERIFIED (eerste rustpaar in beide richtingen geopend op 320, 360 en 390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (1 passend rustpaar of passende rustparen in code; eerste paar in beide richtingen gedecodeerd; partneroriginelen vallen buiten deze batch)",
+              "diagnosticText": "PARTIALLY TESTED (kritieke veldkenmerken gecontroleerd tegen de soortbronnen; ANWB en onafhankelijke soortreview open)"
+            },
+            {
+              "pair": "Kneu ↔ Frater",
+              "bothDirections": "PARTIALLY TESTED (vanuit Kneu als tekstlink gezien)",
+              "photoEquivalence": "OPEN (geen compleet fotopaar; beeldpaneel verborgen)",
+              "diagnosticText": "PARTIALLY TESTED (gecontroleerd tegen beide soortpagina’s van Vogelbescherming)"
+            },
+            {
+              "pair": "Kneu ↔ Grote Barmsijs",
+              "bothDirections": "PARTIALLY TESTED (vanuit Kneu als tekstlink gezien)",
+              "photoEquivalence": "OPEN (geen compleet fotopaar; beeldpaneel verborgen)",
+              "diagnosticText": "PARTIALLY TESTED (gecontroleerd tegen beide soortpagina’s van Vogelbescherming)"
+            },
+            {
+              "pair": "Kneu ↔ Kleine Barmsijs",
+              "bothDirections": "PARTIALLY TESTED (vanuit Kneu als tekstlink gezien)",
+              "photoEquivalence": "OPEN (geen compleet fotopaar; beeldpaneel verborgen)",
+              "diagnosticText": "PARTIALLY TESTED (gecontroleerd tegen beide soortpagina’s van Vogelbescherming)"
+            }
+          ],
+          "audio": {
+            "status": "OPEN (geen lokaal gidsbestand; menselijke luistercontrole open)",
+            "files": [],
+            "candidates": [
+              {
+                "source": "https://commons.wikimedia.org/wiki/File:Carduelis_cannabina_singing.flac",
+                "download": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Carduelis_cannabina_singing.flac",
+                "author": "Nefronus",
+                "license": "CC BY-SA 4.0",
+                "role": "Zang (bronlabel)",
+                "durationSeconds": 8.531451,
+                "sourceSha1": "d18834c4c563aae949c71daa6036a4e9932d86a7",
+                "sha256": "5deb1240a5b350c0f514e2e643f75d834452d3ae7845bcb7ff9f0343adc0a303",
+                "technicalStatus": "PARTIALLY TESTED (bronhash, decode en signaal bevestigd)",
+                "humanReview": "OPEN",
+                "note": "Nagenoeg digitale maximale piek; deskundige luistercontrole op vervorming open."
+              }
+            ]
+          },
+          "browser": "VERIFIED (lokaal Chromium 149: 320/360/390 px online in beide richtingen, 390 px na offline heropening vanuit deze soort; Samsung NOT TESTED)",
+          "materialGaps": [
+            "Groepsvlucht blijft voorlopig: onvoldoende detail voor een definitieve vluchtfoto.",
+            "Canonieke status Standvogel, ook wintergast geeft trek van Nederlandse broedvogels niet goed weer. Status en effect op seizoenfilters gericht toetsen.",
+            "Frater en de twee barmsijzen hebben geen volledig fotopaar bij deze vergelijking.",
+            "ANWB-soortpassage ontbreekt in het toegankelijke inkijkfragment.",
+            "Geen lokale gidsopname. Menselijke beoordeling van de kandidaat op soort, geluidstype en kwaliteit staat open.",
+            "Onafhankelijke soortreview op dezelfde SHA staat open."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -9328,7 +9479,137 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (4 current local images and critical lookalike inspected; no media FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R11 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R11 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R10",
+          "date": "2026-11-30",
+          "base": "53191bc1ce72722d5ea91800aab6f110cd3a7925",
+          "reviewer": "ChatGPT Work / Codex GPT-6",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R10_KNEU_GOUDVINK_APPELVINK_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto (Mannetje)",
+              "path": "/assets/species/sp040.webp",
+              "blobSha": "2b8b97780edbe4378a79a04c0cb57c1535531bd8",
+              "source": "https://commons.wikimedia.org/wiki/File:Bullfinch_male.jpg",
+              "author": "Francis Franklin",
+              "license": "CC BY-SA 3.0",
+              "sourceSha1": "a93979059b39caf171d72e9810ac59c9ee610baa",
+              "identity": "VERIFIED (bronbeeld en zichtbare soortkenmerken sluiten aan)",
+              "quality": "VERIFIED (bruikbaar voor de geregistreerde beeldrol)",
+              "roleCheck": "VERIFIED (geregistreerde kleed- of vluchtrol gecontroleerd)",
+              "rightsREV2": "VERIFIED (maker en specifieke licentie op individuele bronpagina gecontroleerd)",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R10_KNEU_GOUDVINK_APPELVINK_2026-11-30_DRAFT.md",
+              "findings": "Zwarte kap, felroze onderdelen en korte snavel."
+            },
+            {
+              "role": "Verenkleed (Vrouwtje)",
+              "path": "/assets/species/plumage/sp040-adult_f.webp",
+              "blobSha": "8d1564353a3c94a75ec125fc5f17774b4ad9c71e",
+              "source": "https://commons.wikimedia.org/wiki/File:Pyrrhula_pyrrhula_female_1.jpg",
+              "author": "Francis C. Franklin",
+              "license": "CC BY-SA 3.0",
+              "sourceSha1": "92c81a5fa09a58e2fcb021ba4276a116a12227da",
+              "identity": "VERIFIED (bronbeeld en zichtbare soortkenmerken sluiten aan)",
+              "quality": "VERIFIED (bruikbaar voor de geregistreerde beeldrol)",
+              "roleCheck": "VERIFIED (geregistreerde kleed- of vluchtrol gecontroleerd)",
+              "rightsREV2": "VERIFIED (maker en specifieke licentie op individuele bronpagina gecontroleerd)",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R10_KNEU_GOUDVINK_APPELVINK_2026-11-30_DRAFT.md",
+              "findings": "Volwassen vrouwtje met zwarte kap en beigegrijze onderzijde."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp040-juv.webp",
+              "blobSha": "cf49a8c4e9359b4e1e4337ad735def295dcfc6d4",
+              "source": "https://www.inaturalist.org/photos/706514268",
+              "author": "Andrei Orekhov",
+              "license": "CC BY 4.0",
+              "sourceSha1": "ff23c658450eaeab88843dfcd2a38f5b34b446d7",
+              "identity": "VERIFIED (bronbeeld en zichtbare soortkenmerken sluiten aan)",
+              "quality": "VERIFIED (bruikbaar voor de geregistreerde beeldrol)",
+              "roleCheck": "VERIFIED (geregistreerde kleed- of vluchtrol gecontroleerd)",
+              "rightsREV2": "VERIFIED (maker en specifieke licentie op individuele bronpagina gecontroleerd)",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R10_KNEU_GOUDVINK_APPELVINK_2026-11-30_DRAFT.md",
+              "findings": "Bruinige kop zonder zwarte kap en korte snavel. Jeugdbronannotatie in de eerdere audit."
+            },
+            {
+              "role": "In vlucht (Mannetje)",
+              "path": "/assets/species/plumage/sp040-flight.webp",
+              "blobSha": "ecf3e333df318a1170f10cf71a36e7559fbefe5c",
+              "source": "https://commons.wikimedia.org/wiki/File:26_Gramm_Fluggewicht_erreicht_ein_Dompfaff._01.jpg",
+              "author": "Holger Uwe Schmitt",
+              "license": "CC BY-SA 4.0",
+              "sourceSha1": "48193ad0e2ba0ce347051af9f9e005507a800d7b",
+              "identity": "VERIFIED (bronbeeld en zichtbare soortkenmerken sluiten aan)",
+              "quality": "VERIFIED (bruikbaar voor de geregistreerde beeldrol)",
+              "roleCheck": "VERIFIED (geregistreerde kleed- of vluchtrol gecontroleerd)",
+              "rightsREV2": "VERIFIED (maker en specifieke licentie op individuele bronpagina gecontroleerd)",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R10_KNEU_GOUDVINK_APPELVINK_2026-11-30_DRAFT.md",
+              "findings": "Herkenbare vliegpositie, witte stuit en donkere staart."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpassage en genoemde herkenningskenmerken ingezien)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/goudvink",
+              "readDate": "2026-11-30",
+              "findings": "Zwarte kap bij volwassenen, korte dikke snavel, witte stuit, juveniel met bruine kop. Mannetjesonderzijde rozerood."
+            },
+            "anwb": "NOT TESTED (betreffende soortpassage ontbreekt in gecontroleerd inkijkfragment; ISBN 9789043930253)",
+            "other": [
+              "https://stats.sovon.nl/stats/soort/17100",
+              "https://www.bto.org/learn/about-birds/birdfacts/bullfinch"
+            ],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (kernkenmerken en soorttekst getoetst; ANWB en onafhankelijke review open)",
+            "statusAndHabitat": "PARTIALLY TESTED (Nederlandse soortbronnen geraadpleegd; geen onafhankelijke aftekening)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Goudvink ↔ Vink (LK-013)",
+              "bothDirections": "VERIFIED (eerste rustpaar in beide richtingen geopend op 320, 360 en 390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (2 passend rustpaar of passende rustparen in code; eerste paar in beide richtingen gedecodeerd; partneroriginelen vallen buiten deze batch)",
+              "diagnosticText": "PARTIALLY TESTED (kritieke veldkenmerken gecontroleerd tegen de soortbronnen; ANWB en onafhankelijke soortreview open)"
+            }
+          ],
+          "audio": {
+            "status": "OPEN (geen lokaal gidsbestand; menselijke luistercontrole open)",
+            "files": [],
+            "candidates": [
+              {
+                "source": "https://commons.wikimedia.org/wiki/File:Bullfinch_(Pyrrhula_pyrrhula)_(W1CDR0001509_BD14).ogg",
+                "download": "https://upload.wikimedia.org/wikipedia/commons/8/80/Bullfinch_%28Pyrrhula_pyrrhula%29_%28W1CDR0001509_BD14%29.ogg",
+                "author": "Aubrey John Williams (opname), The British Library Board (rechthebbende)",
+                "license": "CC BY-SA 4.0",
+                "role": "Zang en roep (bronlabel)",
+                "durationSeconds": 47.139025,
+                "sourceSha1": "2ba0f8b79b8076fd79d8ba35b50b02521149651a",
+                "sha256": "467640cbadea2acc513f763b78dd4bf5fe566d64c44ced8f15fc5f288ed93d53",
+                "technicalStatus": "PARTIALLY TESTED (bronhash, decode en signaal bevestigd)",
+                "humanReview": "OPEN",
+                "note": "Zang en roep per fragment onderscheiden bij menselijke luistercontrole."
+              }
+            ]
+          },
+          "browser": "VERIFIED (lokaal Chromium 149: 320/360/390 px online in beide richtingen, 390 px na offline heropening vanuit deze soort; Samsung NOT TESTED)",
+          "materialGaps": [
+            "ANWB-soortpassage ontbreekt in het toegankelijke inkijkfragment.",
+            "Geen lokale gidsopname. Menselijke beoordeling van de kandidaat op soort, geluidstype en kwaliteit staat open.",
+            "Onafhankelijke soortreview op dezelfde SHA staat open."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -9421,7 +9702,138 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (4 current local images and critical lookalike inspected; no media FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R11 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R11 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R10",
+          "date": "2026-11-30",
+          "base": "53191bc1ce72722d5ea91800aab6f110cd3a7925",
+          "reviewer": "ChatGPT Work / Codex GPT-6",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R10_KNEU_GOUDVINK_APPELVINK_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto (Mannetje)",
+              "path": "/assets/species/sp041.webp",
+              "blobSha": "959badacc9a670f951fa82417966bf91d4e6cd6c",
+              "source": "https://commons.wikimedia.org/wiki/File:Hawfinch_(Coccothraustes_coccothraustes)_male_Drenthe_2.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "sourceSha1": "c137822cf5b571303c95c00d3aa15e712cb8441c",
+              "identity": "VERIFIED (bronbeeld en zichtbare soortkenmerken sluiten aan)",
+              "quality": "VERIFIED (bruikbaar voor de geregistreerde beeldrol)",
+              "roleCheck": "VERIFIED (geregistreerde kleed- of vluchtrol gecontroleerd)",
+              "rightsREV2": "VERIFIED (maker en specifieke licentie op individuele bronpagina gecontroleerd)",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R10_KNEU_GOUDVINK_APPELVINK_2026-11-30_DRAFT.md",
+              "findings": "Grote kop, driehoekige snavel en korte staart."
+            },
+            {
+              "role": "Verenkleed (Vrouwtje)",
+              "path": "/assets/species/plumage/sp041-adult_f.webp",
+              "blobSha": "88b532c0e0c00ebdee9c39e344c2d48716f23d99",
+              "source": "https://commons.wikimedia.org/wiki/File:Hawfinch_%28Female%29_%2848163370781%29.jpg",
+              "author": "Andy Morffew",
+              "license": "CC BY 2.0",
+              "sourceSha1": "ccf4f155280c7ed22f055518df6894016596771d",
+              "identity": "VERIFIED (bronbeeld en zichtbare soortkenmerken sluiten aan)",
+              "quality": "VERIFIED (bruikbaar voor de geregistreerde beeldrol)",
+              "roleCheck": "VERIFIED (geregistreerde kleed- of vluchtrol gecontroleerd)",
+              "rightsREV2": "VERIFIED (maker en specifieke licentie op individuele bronpagina gecontroleerd)",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R10_KNEU_GOUDVINK_APPELVINK_2026-11-30_DRAFT.md",
+              "findings": "Vrouwtje in rust met lichtere slagpennen."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp041-juv.webp",
+              "blobSha": "0dc15e2f94e9bdde98ee99122519a38cea852ce2",
+              "source": "https://commons.wikimedia.org/wiki/File:Hawfinch_%28Coccothraustes_coccothraustes%29_juvenile_2.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "sourceSha1": "d91b16a58dcd59503c540e9ac674563afaa6de46",
+              "identity": "VERIFIED (bronbeeld en zichtbare soortkenmerken sluiten aan)",
+              "quality": "VERIFIED (bruikbaar voor de geregistreerde beeldrol)",
+              "roleCheck": "VERIFIED (geregistreerde kleed- of vluchtrol gecontroleerd)",
+              "rightsREV2": "VERIFIED (maker en specifieke licentie op individuele bronpagina gecontroleerd)",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R10_KNEU_GOUDVINK_APPELVINK_2026-11-30_DRAFT.md",
+              "findings": "Gevlekte onderdelen, forse driehoekige snavel."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp041-flight.webp",
+              "blobSha": "726fa0fe467a53a039e00b7297719642b3e6ff7d",
+              "source": "https://www.inaturalist.org/photos/576075793",
+              "author": "Codrin Bucur",
+              "license": "CC BY 4.0",
+              "sourceSha1": "ca61c848c4ec96a087e119d5006587ba43dbb1f8",
+              "identity": "PARTIALLY TESTED (bronbeeld en lokale uitsnede gematcht; soortkenmerken beperkt zichtbaar op afstand)",
+              "quality": "PARTIALLY TESTED (voorlopig vluchtbeeld; detail beperkt)",
+              "roleCheck": "PARTIALLY TESTED (in vlucht; voorlopig label blijft van kracht)",
+              "rightsREV2": "VERIFIED (maker en specifieke licentie op individuele bronpagina gecontroleerd)",
+              "rightsEvidence": "docs/fotokwaliteit/F3_REV2_R10_KNEU_GOUDVINK_APPELVINK_2026-11-30_DRAFT.md",
+              "findings": "Vluchtuitsnede 330 × 275 px. Bouw en lichte vleugeltekening zichtbaar, beperkte details."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpassage en genoemde herkenningskenmerken ingezien)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/appelvink",
+              "readDate": "2026-11-30",
+              "findings": "Zware driehoekige snavel, grote kop, lichte vleugelband, korte staart; snavelkleur verandert met seizoen."
+            },
+            "anwb": "NOT TESTED (betreffende soortpassage ontbreekt in gecontroleerd inkijkfragment; ISBN 9789043930253)",
+            "other": [
+              "https://stats.sovon.nl/stats/soort/17170",
+              "https://www.bto.org/learn/about-birds/birdfacts/hawfinch"
+            ],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (kernkenmerken en soorttekst getoetst; ANWB en onafhankelijke review open)",
+            "statusAndHabitat": "PARTIALLY TESTED (Nederlandse soortbronnen geraadpleegd; geen onafhankelijke aftekening)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Appelvink ↔ Vink (LK-014)",
+              "bothDirections": "VERIFIED (eerste rustpaar in beide richtingen geopend op 320, 360 en 390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (3 passend rustpaar of passende rustparen in code; eerste paar in beide richtingen gedecodeerd; partneroriginelen vallen buiten deze batch)",
+              "diagnosticText": "PARTIALLY TESTED (kritieke veldkenmerken gecontroleerd tegen de soortbronnen; ANWB en onafhankelijke soortreview open)"
+            }
+          ],
+          "audio": {
+            "status": "OPEN (geen lokaal gidsbestand; menselijke luistercontrole open)",
+            "files": [],
+            "candidates": [
+              {
+                "source": "https://commons.wikimedia.org/wiki/File:Coccothraustes_coccothraustes_hawfinch_song_and_call.ogg",
+                "download": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Coccothraustes_coccothraustes_hawfinch_song_and_call.ogg",
+                "author": "Alexander Kürthy (SanoAK)",
+                "license": "CC BY-SA 4.0",
+                "role": "Zang en roep (bronlabel)",
+                "durationSeconds": 19.226122,
+                "sourceSha1": "a421b14f9ad721ecace3d2b0ed9327d4741ea186",
+                "sha256": "42dff07f06ad08e095abc8fe59ef50b4b75c8107bd2cb19c7d1b8bd64c310f4f",
+                "technicalStatus": "PARTIALLY TESTED (bronhash, decode en signaal bevestigd)",
+                "humanReview": "OPEN",
+                "note": "Bron vermeldt Merel en Zwarte Mees op de achtergrond."
+              }
+            ]
+          },
+          "browser": "VERIFIED (lokaal Chromium 149: 320/360/390 px online in beide richtingen, 390 px na offline heropening vanuit deze soort; Samsung NOT TESTED)",
+          "materialGaps": [
+            "Het huidige vluchtbeeld toont houding en vleugelband, maar blijft met 330 × 275 px en beperkt detail voorlopig.",
+            "ANWB-soortpassage ontbreekt in het toegankelijke inkijkfragment.",
+            "Geen lokale gidsopname. Menselijke beoordeling van de kandidaat op soort, geluidstype en kwaliteit staat open.",
+            "Onafhankelijke soortreview op dezelfde SHA staat open."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -20524,12 +20936,26 @@
             "Drie Sijs-originelen met HTTP 429 en een geschikt vrije-vluchtbeeld."
           ]
         }
+      },
+      {
+        "round": "F3-REV2-R10",
+        "species": [
+          "sp039",
+          "sp040",
+          "sp041"
+        ],
+        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "date": "2026-11-30",
+        "baseSHA": "53191bc1ce72722d5ea91800aab6f110cd3a7925",
+        "ownerStart": "30-11-2026: eigenaar koos B voor het vervolg op R09b",
+        "dossier": "docs/fotokwaliteit/F3_REV2_R10_KNEU_GOUDVINK_APPELVINK_2026-11-30_DRAFT.md",
+        "pr": 417
       }
     ],
     "counts": {
       "total": 140,
-      "reexamined": 27,
-      "ownerGateOpen": 0,
+      "reexamined": 30,
+      "ownerGateOpen": 3,
       "ownerDecisions": 27,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
