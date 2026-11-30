@@ -11888,9 +11888,10 @@
             "oldRights": "VERIFIED"
           },
           {
-            "role": "Verenkleed (Juveniel)",
+            "role": "Overige herkenningsfoto's (Zwarte Roodstaart met voer)",
             "path": "/assets/species/plumage/sp051-juv.webp",
-            "oldRights": "VERIFIED"
+            "oldRights": "VERIFIED",
+            "changedIn": "F3-REV2-R14b"
           }
         ],
         "existingAudioCount": 0,
@@ -11951,7 +11952,133 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (all shown photos checked against source images; no flight photo; no audio; no FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R14 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R14 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R14",
+          "date": "2026-11-30",
+          "base": "2c394f0e5e92874e97cb47581fcbdd12e659ba44",
+          "pr": 421,
+          "reviewer": "Claude (Opus 5.5, Claude Code cloud) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R14_ZWARTEROODSTAART_ROODBORSTTAPUIT_HEGGENMUS_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto (Mannetje)",
+              "path": "/assets/species/plumage/sp051-hero-male.webp",
+              "blobSha": "e0e6e2adfe389a9f24722d88c79219c02c636906",
+              "source": "https://commons.wikimedia.org/wiki/File:Rabiruivo-preto%2C_macho%2C_Black_Redstart%2C_male_%2851131070116%29.jpg",
+              "author": "Luiz Lapa from Oeiras, Portugal",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (visueel: volwassen mannetje, zwarte kop en borst, witte vleugelvlek, roestrode staart)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Hoofdfoto mannetje; detailscherm via GUIDE_HEROES)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r14 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd, auteursnotatie daarna gelijkgetrokken met Commons; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "348009e2d51030a7c8313cde045ff39a78fb6ee9",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r14/origcheck.json",
+              "findings": "Uitstekende hoofdfoto."
+            },
+            {
+              "role": "Verenkleed (Vrouwtje)",
+              "path": "/assets/species/sp051.webp",
+              "blobSha": "c2103ba41620ceb0d4098de230714d3f660a097e",
+              "source": "https://commons.wikimedia.org/wiki/File:Rougequeue_noir_Douga006.jpg",
+              "author": "El Golli Mohamed",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: koel grijsbruin, roestrode staart)",
+              "quality": "VERIFIED (scherp)",
+              "roleCheck": "VERIFIED (Vrouwtje; ook lijstminiatuur, zie THUMB-HERO-39)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r14 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "8dddc5ea76182be8fdcc7c0ce1bd738d53cbf47a",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r14/origcheck.json",
+              "findings": "Vrouwtje op rots; gebruikt in het vrouwtjespaneel met Gekraagde Roodstaart."
+            },
+            {
+              "role": "Overige herkenningsfoto's (Zwarte Roodstaart met voer)",
+              "path": "/assets/species/plumage/sp051-juv.webp",
+              "blobSha": "06d099e6bd6ddebe0329ad0aba2d8cb163618e8f",
+              "source": "https://commons.wikimedia.org/wiki/File:Phoenicurus_ochruros_juvenile_Chastel_20190512_t130014.jpg",
+              "author": "Marie-Lan Taÿ Pamart",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: Zwarte Roodstaart, grijsbruin met roestrode staart)",
+              "quality": "VERIFIED (scherp)",
+              "roleCheck": "VERIFIED (R14b: zonder leeftijds- of geslachtslabel onder Overige; niet meer onder Juveniel - browser 320/360/390 px)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r14 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "d1aa4bd6cd7ddc1d6c8078c2c945012f3109ad48",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r14/origcheck.json",
+              "findings": "Verplaatst op eigenaarbesluit; juveniel blijft een open materiaalgat."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "PARTIALLY TESTED (Vogelbescherming-stadsvogelfactsheet als zoekfragment: overwintert in Zuidwest-Europa en Noord-Afrika, in toenemende mate ook in Nederland; soortpagina zelf niet geopend)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/zwarte-roodstaart",
+              "readDate": "2026-11-30",
+              "findings": "\"Ook wintergast\" wordt gedragen; de maanden maart-november sluiten de winter uit."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (eerste ronde: 14.000-22.000 broedparen; deze sessie niet opnieuw gelezen)",
+              "url": "https://stats.sovon.nl/stats/soort/11210"
+            },
+            "redList": {
+              "status": "VERIFIED (niet op de Rode Lijst broedvogels; app toont geen Rode Lijst-status)",
+              "url": "https://zoek.officielebekendmakingen.nl/stcrt-2017-68427.pdf",
+              "readDate": "2026-11-30"
+            },
+            "other": [
+              "https://natuurtijdschriften.nl/pub/683680/GIER2001039001006.pdf",
+              "https://natuurtijdschriften.nl/pub/1019456/FIT2021057001020.pdf"
+            ],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (roestrode staart, donker mannetje met lichte vleugelvlek, koel grijsbruin vrouwtje getoetst aan fragmenten en eerste ronde; geen tegenstrijdigheid)",
+            "statusAndHabitat": "PARTIALLY TESTED (R14b: months jan-dec, label \"Zomergast, ook wintergast · jaarrond\", soortkaart: \"Overwintering in Nederland is schaars en komt vooral in zachte winters voor.\" - gedragen door Vogelbescherming-factsheet, De Gierzwaluw 2001 en VroegeVogels 2010 als zoekfragmenten; seizoensfilter en Zonder jaarrondvogels browser-getest)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Zwarte Roodstaart ↔ Gekraagde Roodstaart (LK-024)",
+              "bothDirections": "VERIFIED (2 panelen: mannetjes en vrouwtjes, beide richtingen 320/360/390 px en offline 390 px)",
+              "photoEquivalence": "VERIFIED (mannetje naast mannetje, vrouwtje naast vrouwtje)",
+              "diagnosticText": "PARTIALLY TESTED (donkere borst en vleugelvlek vs. oranje borst en witte voorhoofdsvlek; vrouwtjes koel vs. warm; onafhankelijke review open)"
+            }
+          ],
+          "audio": {
+            "status": "OPEN (geen lokale gidsopname; kandidatenzoektocht BLOCKED zonder netwerk naar Commons/xeno-canto)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r14_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
+          "materialGaps": [
+            "Geen vrije-vluchtfoto (eerste ronde: enige kandidaat 291 px en onscherp).",
+            "Geen gidsopname; kandidaten en menselijke luistercontrole open.",
+            "ANWB NOT TESTED; VB-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open.",
+            "Passende juvenielfoto ontbreekt."
+          ],
+          "ownerDecision": {
+            "status": "DECIDED",
+            "decision": "B — eigenaar keurt punten 1-3 goed (uitgevoerd in R14b, 1.27.80: Zwarte Roodstaart jan-dec \"Zomergast, ook wintergast · jaarrond\" met overwinteringszin; Roodborsttapuit \"Zomergast, ook wintergast · jaarrond\"; sp051-juv naar Overige als \"Zwarte Roodstaart met voer\"), registreert de overige R14-punten en geeft akkoord om R15 (Winterkoning, Tjiftjaf, Fitis) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/421",
+            "remainingOpen": [
+              "Passende juvenielfoto met zichtbaar jeugdkleed ontbreekt (bewijs nodig: gelicenseerde foto met jeugdschubben/-vlekken en bronlabel juveniel).",
+              "Geen vrije-vluchtfoto (bewijs nodig: scherpe, herleidbare vrije-vluchtfoto met licentie).",
+              "Geen gidsopname (bewijs nodig: kandidaat met licentie en menselijke luistercontrole).",
+              "ANWB NOT TESTED; Vogelbescherming-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open."
+            ]
+          },
+          "fullPass": false,
+          "closed": false,
+          "corrections": [
+            {
+              "date": "2026-11-30",
+              "round": "F3-REV2-R14b",
+              "note": "vogellijst maanden jan-dec → species.js via apply_status.py; kennisprofiel-status met overwinteringszin (bronnen VB_ZRST_FACTSHEET, GIER_ZRST_2001) → speciesKnowledge.js; leefwijze-trek → speciesLife.js; sp051-juv van plumage.juv naar poses (label \"Zwarte Roodstaart met voer\") → guideMedia.js; APP_VERSION 1.27.80."
+            }
+          ]
+        }
       }
     },
     {
@@ -12049,7 +12176,154 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (all shown photos checked against source images; no flight photo; no audio; no FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R15 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R15 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R14",
+          "date": "2026-11-30",
+          "base": "2c394f0e5e92874e97cb47581fcbdd12e659ba44",
+          "pr": 421,
+          "reviewer": "Claude (Opus 5.5, Claude Code cloud) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R14_ZWARTEROODSTAART_ROODBORSTTAPUIT_HEGGENMUS_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto (Mannetje)",
+              "path": "/assets/species/plumage/sp053-hero-male.webp",
+              "blobSha": "0e06bab10f3fea8fb75cc08a324bc32caf36afdf",
+              "source": "https://commons.wikimedia.org/wiki/File%3AStonechat_%28Saxicola_rubicola%29_male%2C_Beaulieu%2C_Hampshire.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: mannetje, zwarte kop, witte halsvlek, oranje borst)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Hoofdfoto mannetje; detailscherm via GUIDE_HEROES)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r15 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "d955fc880b13363095232f793bb374583761b0f5",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r15/origcheck.json",
+              "findings": "Uitstekende hoofdfoto."
+            },
+            {
+              "role": "Verenkleed (Mannetje)",
+              "path": "/assets/species/sp053.webp",
+              "blobSha": "c4fd6768b4f71ae5e6bcdeaeb67b097b7d6a23ed",
+              "source": "https://commons.wikimedia.org/wiki/File:Saxicola_rubicola.006_-_A_Coru%C3%B1a.jpg",
+              "author": "Fernando Losada Rodríguez",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: tweede mannetje, zwarte kop, witte zijhals, oranje borst)",
+              "quality": "VERIFIED (scherp)",
+              "roleCheck": "VERIFIED (Mannetje; ook lijstminiatuur, zie THUMB-HERO-39)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r15 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "a52c0f4bf5b53724caf7266a4b686518fa480da0",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r15/origcheck.json",
+              "findings": "Mannetje op lage uitkijkpost; gebruikt in het volwassen paneel met Roodborst."
+            },
+            {
+              "role": "Verenkleed (Vrouwtje)",
+              "path": "/assets/species/plumage/sp053-female-review.webp",
+              "blobSha": "f0dda40f131c844612cf958de4cd6ab8eaa356ab",
+              "source": "https://commons.wikimedia.org/wiki/File:Stonechat_-_Saxicola_rubicola%2C_Female.jpg",
+              "author": "Caroline Legg",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (visueel: vrouwtje, bruine kop, lichtoranje borst, nestmateriaal)",
+              "quality": "VERIFIED (scherp)",
+              "roleCheck": "VERIFIED (Vrouwtje)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r15 16-11-2026: zelfde opname r=0.999, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "0506e859455bfaab0566a4fe7099b6e38690b66b",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r15/origcheck.json",
+              "findings": "Vrouwtje met nestmateriaal; gebruikt in het paneel vrouwtje Roodborsttapuit tegenover Roodborst."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp053-juv-review.webp",
+              "blobSha": "f68b2ab8e007a8b8db22b9369b09e089d34e2f48",
+              "source": "https://commons.wikimedia.org/wiki/File:Saxicola_rubicola_juvenile.jpg",
+              "author": "Vcebollada",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: lichtbruin gespikkeld jong)",
+              "quality": "VERIFIED (scherp)",
+              "roleCheck": "VERIFIED (Juveniel)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r15 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "03651672bf8a4e0611d06baf11a044fc8fc109c0",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r15/origcheck.json",
+              "findings": "Juveniel op gaspeldoorn."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "PARTIALLY TESTED (Vogelbescherming-uitspraken via VroegeVogels-fragmenten: alleen de Roodborsttapuit heeft een wit nekje; soortpagina zelf niet geopend; eerste ronde noteerde VB \"wegtrekkend\")",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/roodborsttapuit",
+              "readDate": "2026-11-30",
+              "findings": "Kenmerken kloppen; status in de app (\"Standvogel\") wijkt af van de bronnen."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (Sovon Nieuws 2020 en Sovon-bouwsteen A276 (2024) als zoekfragment: trekvogel die overwintert in Zuid(west)-Europa en Noord-Afrika, terug eind februari-begin maart)",
+              "url": "https://stats.sovon.nl/static/publicaties/A276_Roodborsttapuit_broedvogel_versie_okt_2024.pdf"
+            },
+            "redList": {
+              "status": "VERIFIED (niet op de Rode Lijst broedvogels; app toont geen Rode Lijst-status)",
+              "url": "https://zoek.officielebekendmakingen.nl/stcrt-2017-68427.pdf",
+              "readDate": "2026-11-30"
+            },
+            "other": [
+              "https://natuurtijdschriften.nl/pub/1023054/SVNN2020033002009.pdf",
+              "https://www.natura2000.nl/sites/default/files/profielen/Vogels_oud/Profiel_vogel_A276.pdf"
+            ],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (zwarte kop, witte zijhals en oranje borst; vrouwtje en gespikkelde juveniel getoetst; geen tegenstrijdigheid)",
+            "statusAndHabitat": "PARTIALLY TESTED (R14b: \"Zomergast, ook wintergast · jaarrond\", category zomergast, statusExtra wintergast; gedragen door Sovon-bouwsteen 2024, Sovon Nieuws 2020 en VroegeVogels 2021 als zoekfragmenten; statusfilter, lijstbadges, statustegel en Home-statusregel getest; kennisprofiel-bronverschil opgelost)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Roodborsttapuit ↔ Roodborst (LK-023)",
+              "bothDirections": "VERIFIED (3 panelen, beide richtingen; zie R13)",
+              "photoEquivalence": "VERIFIED (rol naast rol)",
+              "diagnosticText": "PARTIALLY TESTED (wit nekje alleen bij Roodborsttapuit, VroegeVogels)"
+            },
+            {
+              "pair": "Roodborsttapuit ↔ Paapje (LK-025)",
+              "bothDirections": "N/A (geen fotopaar; alleen tekstverwijzing in de kaart, fotopaneel terecht verborgen)",
+              "photoEquivalence": "OPEN (Paapje valt buiten deze batch)",
+              "diagnosticText": "PARTIALLY TESTED (Natura 2000-profiel: Roodborsttapuit mist wenkbrauwstreep en zwarte keel van Paapje - wenkbrauw-kenmerk in app getoetst)"
+            }
+          ],
+          "audio": {
+            "status": "OPEN (geen lokale gidsopname; kandidatenzoektocht BLOCKED zonder netwerk naar Commons/xeno-canto)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r14_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
+          "materialGaps": [
+            "Geen vrije-vluchtfoto (eerste ronde: enige kandidaat op prikkeldraad).",
+            "Geen gidsopname; kandidaten en menselijke luistercontrole open.",
+            "Paapje-vergelijking alleen als tekst; fotopaar pas mogelijk als Paapje een gidsfoto heeft.",
+            "ANWB NOT TESTED; VB-soortpagina alleen via fragmenten; onafhankelijke review open."
+          ],
+          "ownerDecision": {
+            "status": "DECIDED",
+            "decision": "B — eigenaar keurt punten 1-3 goed (uitgevoerd in R14b, 1.27.80: Zwarte Roodstaart jan-dec \"Zomergast, ook wintergast · jaarrond\" met overwinteringszin; Roodborsttapuit \"Zomergast, ook wintergast · jaarrond\"; sp051-juv naar Overige als \"Zwarte Roodstaart met voer\"), registreert de overige R14-punten en geeft akkoord om R15 (Winterkoning, Tjiftjaf, Fitis) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/421",
+            "remainingOpen": [
+              "Geen vrije-vluchtfoto (bewijs nodig: vrije-vluchtfoto zonder prikkeldraad/zit).",
+              "Geen gidsopname (bewijs nodig: kandidaat met licentie en menselijke luistercontrole).",
+              "Paapje-fotopaar pas mogelijk met een Paapje-gidsfoto.",
+              "ANWB NOT TESTED; Vogelbescherming-soortpagina alleen via fragmenten; onafhankelijke review open."
+            ]
+          },
+          "fullPass": false,
+          "closed": false,
+          "corrections": [
+            {
+              "date": "2026-11-30",
+              "round": "F3-REV2-R14b",
+              "note": "vogellijst status Zomergast + extra Wintergast → species.js; kennisprofiel-discrepancy status verwijderd (opgelost); leefwijze-trek aangepast; APP_VERSION 1.27.80."
+            }
+          ]
+        }
       }
     },
     {
@@ -12139,7 +12413,126 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (all shown photos checked against source images; no flight photo; no audio; no FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R15 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R15 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R14",
+          "date": "2026-11-30",
+          "base": "2c394f0e5e92874e97cb47581fcbdd12e659ba44",
+          "pr": 421,
+          "reviewer": "Claude (Opus 5.5, Claude Code cloud) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R14_ZWARTEROODSTAART_ROODBORSTTAPUIT_HEGGENMUS_2026-11-30_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp054.webp",
+              "blobSha": "e049ac4fadb7058c0675a96e8240dc05c9542ba8",
+              "source": "https://commons.wikimedia.org/wiki/File:The_dunnock_(Prunella_modularis).jpg",
+              "author": "Hobbyfotowiki",
+              "license": "CC0",
+              "identity": "VERIFIED (visueel: fijne spitse snavel, grijze kop en borst, bruin gestreepte rug)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslachten gelijk)",
+              "rightsREV2": "PARTIALLY TESTED (origcheck origcheck-r15 16-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: geen shell-netwerk naar Commons/iNaturalist en hostgoedkeuring niet beantwoord)",
+              "sourceSha1": "0228e774c78e1e78e40b64fd65188e9f5973259d",
+              "rightsEvidence": "docs/media-intake/2026-11-16/origcheck-r15/origcheck.json",
+              "findings": "Goede hoofdfoto; gebruikt in vier vergelijkingspanelen."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp054-juv.webp",
+              "blobSha": "e86aca22581fd19edf2c800cb2ee8dc489ffc1de",
+              "source": "https://commons.wikimedia.org/wiki/File:Dunnock_-_Prunella_modularis_(Juvenile)_(52080230098).jpg",
+              "author": "caroline legg",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (visueel: dicht gestreepte kop en borst, weinig grijs, gele mondhoek, fijne snavel)",
+              "quality": "VERIFIED (scherp)",
+              "roleCheck": "VERIFIED (Juveniel)",
+              "rightsREV2": "PARTIALLY TESTED (intake R15-media 16-11-2026: Commons-SHA-1 origineel en sha256 bestand vastgelegd, sha256 lokaal gelijk; deze sessie geen hercontrole van het bronorigineel)",
+              "sourceSha1": "b04f9c421f7ca93c86c585f36a565a914571d73d",
+              "rightsEvidence": "tools/media/intake_selection_2026-11-16_r15_result.json",
+              "findings": "Juveniel op schors."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "PARTIALLY TESTED (zoekfragment dat Vogelbescherming citeert: blauwgrijze kop en borst en spitse snavel; soortpagina zelf niet geopend)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/heggenmus",
+              "readDate": "2026-11-30",
+              "findings": "Kenmerken komen overeen met app."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (eerste ronde: significante afname sinds 1990; deze sessie niet opnieuw gelezen)",
+              "url": "https://stats.sovon.nl/stats/soort/10840"
+            },
+            "redList": {
+              "status": "VERIFIED (niet op de Rode Lijst broedvogels; app toont geen Rode Lijst-status)",
+              "url": "https://zoek.officielebekendmakingen.nl/stcrt-2017-68427.pdf",
+              "readDate": "2026-11-30"
+            },
+            "other": [],
+            "independence": "NOT VERIFIED (onafhankelijke soortreview op deze SHA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (fijne spitse snavel, grijze kop en borst, gestreepte rug; juveniel minder grijs en gestreept; geen tegenstrijdigheid)",
+            "statusAndHabitat": "PARTIALLY TESTED (Standvogel, ook doortrekker; deze sessie geen statusbron gelezen)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Heggenmus ↔ Huismus (LK-026)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px)",
+              "photoEquivalence": "VERIFIED (volwassen Heggenmus naast vrouwtje Huismus)",
+              "diagnosticText": "PARTIALLY TESTED (fijne vs. dikke snavel, VroegeVogels-forumfragment en eerste ronde)"
+            },
+            {
+              "pair": "Heggenmus ↔ Ringmus (LK-027)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px)",
+              "photoEquivalence": "VERIFIED (volwassen naast volwassen)",
+              "diagnosticText": "PARTIALLY TESTED (zie R11)"
+            },
+            {
+              "pair": "Heggenmus ↔ Winterkoning (LK-028)",
+              "bothDirections": "VERIFIED (1 paneel, beide richtingen 320/360/390 px)",
+              "photoEquivalence": "VERIFIED (rust naast rust)",
+              "diagnosticText": "PARTIALLY TESTED (compact en opgeheven staart vs. slanker met grijze kop; onafhankelijke review open)"
+            },
+            {
+              "pair": "Heggenmus ↔ Roodborst (geen LK-ID)",
+              "bothDirections": "VERIFIED (zie R13)",
+              "photoEquivalence": "VERIFIED",
+              "diagnosticText": "PARTIALLY TESTED (LK-ID ontbreekt, geregistreerd in R13b)"
+            }
+          ],
+          "audio": {
+            "status": "OPEN (geen lokale gidsopname; kandidatenzoektocht BLOCKED zonder netwerk naar Commons/xeno-canto)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokaal Chromium: tests/test_f3_rev2_r14_browser.py, 320/360/390 px online beide richtingen, 390 px offline heropening; Samsung NOT TESTED)",
+          "materialGaps": [
+            "Geen vrije-vluchtfoto.",
+            "Geen gidsopname; kandidaten en menselijke luistercontrole open.",
+            "Statusbron deze sessie niet gelezen.",
+            "ANWB NOT TESTED; VB-soortpagina en Sovon alleen via fragmenten; onafhankelijke review open."
+          ],
+          "ownerDecision": {
+            "status": "DECIDED",
+            "decision": "B — eigenaar keurt punten 1-3 goed (uitgevoerd in R14b, 1.27.80: Zwarte Roodstaart jan-dec \"Zomergast, ook wintergast · jaarrond\" met overwinteringszin; Roodborsttapuit \"Zomergast, ook wintergast · jaarrond\"; sp051-juv naar Overige als \"Zwarte Roodstaart met voer\"), registreert de overige R14-punten en geeft akkoord om R15 (Winterkoning, Tjiftjaf, Fitis) te starten.",
+            "date": "2026-11-30",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/421",
+            "remainingOpen": [
+              "Geen vrije-vluchtfoto (bewijs nodig: vrije-vluchtfoto met licentie).",
+              "Geen gidsopname (bewijs nodig: kandidaat met licentie en menselijke luistercontrole).",
+              "Statusbron niet gelezen (bewijs nodig: Vogelbescherming- of Sovon-statuspassage).",
+              "ANWB NOT TESTED; onafhankelijke review open."
+            ]
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -22296,13 +22689,41 @@
             "ANWB, Vogelbescherming-soortpagina (Koperwiek, Roodborst), Sovon en onafhankelijke soortreview."
           ]
         }
+      },
+      {
+        "round": "F3-REV2-R14",
+        "species": [
+          "sp051",
+          "sp053",
+          "sp054"
+        ],
+        "status": "PARTIALLY TESTED / OWNER CHANGES APPLIED (R14b, 1.27.80) / R15 AUTHORISED",
+        "date": "2026-11-30",
+        "baseSHA": "2c394f0e5e92874e97cb47581fcbdd12e659ba44",
+        "ownerStart": "30-11-2026 12:12: eigenaar koos B voor R13 en gaf akkoord om R14 te starten",
+        "dossier": "docs/fotokwaliteit/F3_REV2_R14_ZWARTEROODSTAART_ROODBORSTTAPUIT_HEGGENMUS_2026-11-30_DRAFT.md",
+        "pr": 421,
+        "ownerDecision": {
+          "status": "DECIDED",
+          "date": "2026-11-30",
+          "decision": "B — eigenaar keurt punten 1-3 goed (uitgevoerd in R14b, 1.27.80: Zwarte Roodstaart jan-dec \"Zomergast, ook wintergast · jaarrond\" met overwinteringszin; Roodborsttapuit \"Zomergast, ook wintergast · jaarrond\"; sp051-juv naar Overige als \"Zwarte Roodstaart met voer\"), registreert de overige R14-punten en geeft akkoord om R15 (Winterkoning, Tjiftjaf, Fitis) te starten.",
+          "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/421",
+          "remainingOpen": [
+            "Zwarte Roodstaart: passende juvenielfoto.",
+            "Vrije-vluchtfoto's voor alle drie.",
+            "Gidsopnamen voor alle drie (kandidaten en menselijke luistercontrole).",
+            "Heggenmus: statusbron.",
+            "Roodborsttapuit ↔ Paapje: fotopaar zodra Paapje een gidsfoto heeft.",
+            "ANWB, Vogelbescherming-soortpagina's, Sovon en onafhankelijke soortreview."
+          ]
+        }
       }
     ],
     "counts": {
       "total": 140,
-      "reexamined": 39,
+      "reexamined": 42,
       "ownerGateOpen": 0,
-      "ownerDecisions": 39,
+      "ownerDecisions": 42,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
     },
@@ -22415,6 +22836,12 @@
         "batch": "F3-REV2-R13",
         "decision": "B — eigenaar registreert de resterende R13-punten voor latere controle, neemt het bronbewijs voor de Grote Lijster over (staartpunten, lengte) en geeft akkoord om R14 (Zwarte Roodstaart, Roodborsttapuit, Heggenmus) te starten.",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/420"
+      },
+      {
+        "date": "2026-11-30",
+        "batch": "F3-REV2-R14",
+        "decision": "B — eigenaar keurt punten 1-3 goed (uitgevoerd in R14b, 1.27.80: Zwarte Roodstaart jan-dec \"Zomergast, ook wintergast · jaarrond\" met overwinteringszin; Roodborsttapuit \"Zomergast, ook wintergast · jaarrond\"; sp051-juv naar Overige als \"Zwarte Roodstaart met voer\"), registreert de overige R14-punten en geeft akkoord om R15 (Winterkoning, Tjiftjaf, Fitis) te starten.",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/421"
       }
     ]
   }

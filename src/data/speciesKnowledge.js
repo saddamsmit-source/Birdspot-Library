@@ -5009,6 +5009,28 @@ const DATA = {
    "checked": "2026-11-30",
    "certainty": "midden",
    "publisher": "Vogelwerkgroep De Korhaan"
+  },
+  "VB_ZRST_FACTSHEET": {
+   "register": "nieuwe soortreferentie",
+   "label": "Vogelbescherming — stadsvogelfactsheet Zwarte Roodstaart",
+   "url": "https://www.vogelbescherming.nl/docs/7b38d8bf-1126-461d-ae8e-f1ea5b7649bb.pdf",
+   "edition": "Zoekfragment gelezen 30-11-2026 (F3-REV2-R14)",
+   "scope": "Nederland",
+   "confirms": "overwintert in Zuidwest-Europa en Noord-Afrika, in toenemende mate ook in Nederland",
+   "checked": "2026-11-30",
+   "certainty": "midden",
+   "publisher": "Vogelbescherming Nederland"
+  },
+  "GIER_ZRST_2001": {
+   "register": "nieuwe soortreferentie",
+   "label": "De Gierzwaluw 39(1), 2001 — Winterwaarnemingen van de Zwarte Roodstaart",
+   "url": "https://natuurtijdschriften.nl/pub/683680/GIER2001039001006.pdf",
+   "edition": "Zoekfragment gelezen 30-11-2026 (F3-REV2-R14)",
+   "scope": "Amsterdam",
+   "confirms": "42 wintergevallen 1926-2000: winteroverwintering schaars",
+   "checked": "2026-11-30",
+   "certainty": "midden",
+   "publisher": "Vogelwerkgroep Amsterdam"
   }
  },
  "profiles": {
@@ -20953,10 +20975,12 @@ const DATA = {
    ],
    "status": [
     {
-     "text": "Nederlandse broedvogel en doortrekker. In zachte winters blijven enkele vogels aanwezig.",
+     "text": "Nederlandse broedvogel en doortrekker. Overwintering in Nederland is schaars en komt vooral in zachte winters voor.",
      "sources": [
       "VB_ZWARTE_ROODSTAART",
-      "SOV_ZWARTE_ROODSTAART"
+      "SOV_ZWARTE_ROODSTAART",
+      "VB_ZRST_FACTSHEET",
+      "GIER_ZRST_2001"
      ],
      "kind": "voorkomen"
     }
@@ -21166,17 +21190,7 @@ const DATA = {
      "kind": "trek"
     }
    ],
-   "discrepancies": [
-    {
-     "field": "status",
-     "app": "Standvogel, ook zomergast (uit de canonieke vogellijst)",
-     "source": "Vogelbescherming noemt de soort wegtrekkend; Sovon geeft 18.000–22.000 broedparen (2018–2020) tegenover hooguit 200–1000 overwinteraars. Het merendeel trekt dus weg. De categorie blijft tot een besluit over de canonieke lijst ongewijzigd.",
-     "sources": [
-      "VB_ROODBORSTTAPUIT",
-      "SOV_ROODBORSTTAPUIT"
-     ]
-    }
-   ],
+   "discrepancies": [],
    "open": []
   },
   "sp177": {
