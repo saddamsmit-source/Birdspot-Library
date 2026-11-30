@@ -224,7 +224,8 @@ def main():
             p.wait_for_timeout(500)  # na het asynchroon laden van speciesLife
             expect(p.locator("#sdVoice [data-kb-voice]")).to_have_count(1)
             assert p.locator("#sdVoice h3.sd-h").count() == 1, "KBB-06 dubbele kop Zang en roep"
-            assert clips == 2, f"KBB-06 Fitis: verwacht 2 bestaande geluidsfragmenten, kreeg {audio.count()}"
+            # F3-REV2-R16b: Fitis-roep verborgen tot de luistercontrole; de zang blijft.
+            assert clips == 1, f"KBB-06 Fitis: verwacht 1 bestaand geluidsfragment, kreeg {audio.count()}"
             for i in range(audio.count()):
                 src = audio.nth(i).get_attribute("src")
                 rel = re.sub(r"^https?://[^/]+/", "", src).split("?")[0].lstrip("./")
