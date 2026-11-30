@@ -1,4 +1,5 @@
-import { deletePhoto, getPhotosBySpecies, savePhoto } from '../../data/db.js';
+import { deletePhoto, getPhoto, getPhotosBySpecies, savePhoto } from '../../data/db.js';
+import { withDataLock } from '../../data/dataLock.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
@@ -20,8 +21,19 @@ export function personalGuideSlot(slot, label, stock = '') {
   </div>`;
 }
 
-function recordId(speciesId, slot) {
+export function personalGuidePhotoId(speciesId, slot) {
   return `guide-${speciesId}-${slot}`;
+}
+
+function isSlotPhoto(record, speciesId, slot) {
+  return record?.id === personalGuidePhotoId(speciesId, slot) &&
+    record.speciesId === speciesId && record.blob instanceof Blob &&
+    record.blob.type === 'image/jpeg' && !record.sightingId;
+}
+
+export async function getPreferredGuideCover(speciesId) {
+  const record = await getPhoto(personalGuidePhotoId(speciesId, 'hero')).catch(() => null);
+  return isSlotPhoto(record, speciesId, 'hero') && record.guideCoverFirst === true ? record : null;
 }
 
 async function cleanPhoto(file) {
@@ -63,7 +75,7 @@ function readAsDataURL(blob) {
   });
 }
 
-export function mountPersonalGuide(sheet, species) {
+export function mountPersonalGuide(sheet, species, onCoverChange) {
   const scopes = new Map([...sheet.querySelectorAll('[data-guide-slot]')].map(el => [el.dataset.guideSlot, el]));
   const photos = new Map();
   const urls = new Map();
@@ -87,7 +99,7 @@ export function mountPersonalGuide(sheet, species) {
     <div class="sd-guide-local">
       <button type="submit" class="sd-guide-save" aria-describedby="guidePhotoLocalHint" disabled>${appIcon('book')}Gebruik in mijn gids</button>
       <p class="sd-guide-hint" id="guidePhotoLocalHint">Alleen op dit toestel</p>
-      <button type="button" class="sd-guide-reset" hidden>${appIcon('repeat')}Herstel standaardfoto</button>
+      <button type="button" class="sd-guide-reset" hidden>${appIcon('repeat')}<span>Herstel standaardfoto</span></button>
     </div>
     <details class="sd-guide-feedback">
       <summary>${appIcon('notebook')}<span>Foto voorstellen aan de beheerder</span></summary>
@@ -115,6 +127,10 @@ export function mountPersonalGuide(sheet, species) {
   const consent = dialog.querySelector('input[type="checkbox"]');
   const feedback = dialog.querySelector('.sd-guide-feedback');
   const comment = dialog.querySelector('textarea');
+  const coverChoices = sheet.querySelector('.sd-guide-cover-choices');
+  const coverButtons = [...coverChoices.querySelectorAll('[data-cover-first]')];
+  const coverThumb = coverChoices.querySelector('[data-own-cover-thumb]');
+  const coverStatus = coverChoices.querySelector('[role="status"]');
   let slot, busy = false, closed = false, draft, previewUrl;
 
   function redraw(key) {
@@ -126,8 +142,29 @@ export function mountPersonalGuide(sheet, species) {
     if (oldUrl) URL.revokeObjectURL(oldUrl);
     urls.delete(key);
     own.replaceChildren();
-    stock.hidden = Boolean(record);
-    own.hidden = !record;
+    const hero = key === 'hero';
+    const showOwn = Boolean(record && (!hero || record.guideCoverFirst === true));
+    stock.hidden = showOwn;
+    own.hidden = !showOwn;
+    if (hero) {
+      coverChoices.hidden = !record;
+      coverThumb.removeAttribute('src');
+      el.closest('.signature-species-detail-hero').classList.toggle('has-personal-cover', showOwn);
+      for (const button of coverButtons) {
+        button.setAttribute('aria-pressed', String(showOwn === (button.dataset.coverFirst === 'own')));
+      }
+      const count = stock.querySelectorAll('[data-guide-image]').length + Number(Boolean(record));
+      const badge = el.querySelector('.sd-hero-count');
+      if (count > 1) {
+        const indicator = badge || document.createElement('small');
+        indicator.className = 'sd-hero-count';
+        indicator.setAttribute('aria-hidden', 'true');
+        indicator.textContent = `1/${count}`;
+        el.append(indicator);
+      } else {
+        badge?.remove();
+      }
+    }
     const label = el.dataset.slotLabel;
     el.querySelector('.sd-guide-action').innerHTML = (record ? 'Eigen foto wijzigen' : '+ Eigen foto') +
       `<span class="sr-only"> · ${escHtml(label)}</span>`;
@@ -136,6 +173,11 @@ export function mountPersonalGuide(sheet, species) {
     urls.set(key, url);
     const button = document.createElement('button');
     button.className = 'sd-field-photo';
+    if (hero) {
+      button.classList.add('sd-hero-photo');
+      button.dataset.photoLabel = 'Mijn foto';
+      coverThumb.src = url;
+    }
     button.type = 'button';
     button.dataset.guideImage = url;
     const img = document.createElement('img');
@@ -150,12 +192,37 @@ export function mountPersonalGuide(sheet, species) {
   const loaded = getPhotosBySpecies(species.id).then(records => {
     if (closed) return;
     for (const [key] of scopes) {
-      const record = records.find(r => r.id === recordId(species.id, key) && r.blob instanceof Blob && r.blob.type === 'image/jpeg' && !r.sightingId);
+      const record = records.find(r => isSlotPhoto(r, species.id, key));
       if (!record) continue;
       photos.set(key, record);
       redraw(key);
     }
   }).catch(() => {});
+
+  coverChoices.addEventListener('click', async event => {
+    const button = event.target.closest('[data-cover-first]');
+    if (!button || button.disabled || button.getAttribute('aria-pressed') === 'true') return;
+    for (const choice of coverButtons) choice.disabled = true;
+    coverStatus.textContent = '';
+    try {
+      const saved = await withDataLock(async () => {
+        const current = await getPhoto(personalGuidePhotoId(species.id, 'hero'));
+        if (!isSlotPhoto(current, species.id, 'hero')) throw new Error('Je eigen foto is intussen gewijzigd.');
+        const updated = {...current, guideCoverFirst: button.dataset.coverFirst === 'own'};
+        await savePhoto(updated);
+        return updated;
+      });
+      if (closed) return;
+      photos.set('hero', saved);
+      redraw('hero');
+      coverStatus.textContent = saved.guideCoverFirst ? 'Mijn foto staat vooraan in Soorten.' : 'De gidsfoto staat vooraan in Soorten.';
+      onCoverChange?.();
+    } catch {
+      if (!closed) coverStatus.textContent = 'De fotovoorkeur kon niet worden opgeslagen. Probeer opnieuw.';
+    } finally {
+      for (const choice of coverButtons) choice.disabled = false;
+    }
+  });
 
   function toggleBusy(value) {
     busy = value;
@@ -231,6 +298,7 @@ export function mountPersonalGuide(sheet, species) {
     download.hidden = true;
     draft = undefined;
     feedback.open = false;
+    reset.querySelector('span').textContent = slot === 'hero' ? 'Verwijder mijn foto' : 'Herstel standaardfoto';
     reset.hidden = !photos.has(slot);
     dialog.showModal();
     loaded.then(() => { if (dialog.open) reset.hidden = !photos.has(slot); });
@@ -258,22 +326,27 @@ export function mountPersonalGuide(sheet, species) {
       const blob = await cleanPhoto(file);
       if (closed) return;
       const record = {
-        id: recordId(species.id, slot), speciesId: species.id, blob, type: blob.type,
+        id: personalGuidePhotoId(species.id, slot), speciesId: species.id, blob, type: blob.type,
         filename: `${species.id}-${slot}.jpg`, addedAt: new Date().toISOString(),
       };
-      await savePhoto(record);
+      await withDataLock(async () => {
+        if (slot === 'hero') record.guideCoverFirst = (await getPhoto(record.id))?.guideCoverFirst === true;
+        await savePhoto(record);
+      });
       if (closed) return;
       photos.set(slot, record);
       redraw(slot);
+      if (slot === 'hero') onCoverChange?.();
       dialog.close();
     });
   });
 
   reset.addEventListener('click', () => operate(async () => {
-    await deletePhoto(recordId(species.id, slot));
+    await withDataLock(() => deletePhoto(personalGuidePhotoId(species.id, slot)));
     if (closed) return;
     photos.delete(slot);
     redraw(slot);
+    if (slot === 'hero') onCoverChange?.();
     dialog.close();
   }));
 

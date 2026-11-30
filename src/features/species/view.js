@@ -17,7 +17,7 @@ import { appIcon } from '../../utils/icons.js';
 import { getCollectionIds, toggleCollectionItem } from '../../storage/collections.js';
 
 import { GUIDE_PHOTOS } from './guidePhotos.js';
-import { mountPersonalGuide, personalGuideSlot } from './personalGuide.js';
+import { getPreferredGuideCover, mountPersonalGuide, personalGuideSlot } from './personalGuide.js';
 import { closePhotoInfo, photoInfoMarkup } from '../../utils/photoInfo.js';
 import { openPhotoViewer } from '../../utils/photoViewer.js';
 
@@ -135,6 +135,8 @@ function txGet(store, key) {
 // Geeft een objectURL string terug (of null). De AANROEPER is verantwoordelijk
 // voor het intrekken van de URL via revokePhotoUrl() na gebruik.
 async function loadSpeciesThumb(speciesId) {
+  const preferred = await getPreferredGuideCover(speciesId);
+  if (preferred) return getPhotoUrl(preferred);
   if (GUIDE_PHOTOS[speciesId]) return GUIDE_PHOTOS[speciesId].image;
   try {
     // The species IDB index covers recent records.
@@ -162,10 +164,9 @@ function mountSpeciesThumb(container, url, ctx) {
   const img = document.createElement('img');
   img.alt = '';
   img.loading = 'lazy';
-  if (url.startsWith('/assets/')) {
-    container.classList.add('species-guide-thumb');
-    img.classList.add('species-guide-photo');
-  }
+  const guide = url.startsWith('/assets/');
+  container.classList.toggle('species-guide-thumb', guide);
+  img.classList.toggle('species-guide-photo', guide);
   ctx?.urls?.add(url);
   const release = () => { revokePhotoUrl(url); ctx?.urls?.delete(url); };
   img.addEventListener('load',release,{once:true});
@@ -666,6 +667,16 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
             (s.nameEN ? '<span><span aria-hidden="true">· </span><span lang="en">' + escHtml(s.nameEN) + '</span></span>' : '') +
             '</p></div>' +
         '</div>' +
+        '<div class="sd-guide-cover-choices" hidden>' +
+          '<div class="sd-guide-cover-options" role="group" aria-label="Als eerste tonen">' +
+            '<button type="button" data-cover-first="guide" aria-pressed="true">' +
+              (guidePhoto ? '<img alt="" src="' + escHtml(assetUrl(guidePhoto.image)) + '">' : appIcon('bird')) +
+              '<span>' + (guidePhoto ? 'Gidsfoto' : 'Standaard') + '</span></button>' +
+            '<button type="button" data-cover-first="own" aria-pressed="false">' +
+              '<img alt="" data-own-cover-thumb><span>Mijn foto</span></button>' +
+          '</div><p class="sd-guide-cover-hint">Kies welke foto je als eerste ziet in Soorten.</p>' +
+          '<p class="sd-guide-status" role="status"></p>' +
+        '</div>' +
         '<section class="detail-section sd-photos" aria-labelledby="speciesPhotosTitle">' +
           '<div class="sd-photos-head"><h3 class="detail-section__label" id="speciesPhotosTitle">Eigen vogelfoto’s</h3>' +
           '<button type="button" class="signature-species-media-link" id="speciesDetailMedia" aria-label="Open Media Studio">Media Studio <span aria-hidden="true">↗</span></button></div>' +
@@ -697,7 +708,24 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     guideImage.src = guideImage.dataset.src;
   }
   document.body.appendChild(sheet);
-  const unmountPersonalGuide = mountPersonalGuide(sheet, s);
+  let coverRevision = 0;
+  const unmountPersonalGuide = mountPersonalGuide(sheet, s, () => {
+    const revision = ++coverRevision;
+    const generation = ctx?.listGeneration;
+    const thumbs = screenEl.querySelectorAll(`.species-row[data-id="${s.id}"] .species-row__thumb, #rthumb-${s.id}`);
+    for (const thumb of thumbs) {
+      loadSpeciesThumb(s.id).then(url => {
+        if (revision !== coverRevision || generation !== ctx?.listGeneration || ctx?.destroyed) {
+          revokePhotoUrl(url);
+        } else if (url) {
+          mountSpeciesThumb(thumb, url, ctx);
+        } else if (thumb.isConnected) {
+          thumb.classList.remove('species-guide-thumb');
+          thumb.innerHTML = '<span class="bird-placeholder">' + appIcon('bird') + '</span>';
+        }
+      });
+    }
+  });
   const panel = sheet.querySelector('.sheet');
   sheet.classList.add('open'); // Immediately interactive, also before the first animation frame.
   sheet.querySelector('.sd-tabs')?.addEventListener('click', e => {
@@ -867,20 +895,23 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   /** FOT-01/FOT-02: de zichtbare gidsfoto's uit dezelfde groep (kleedfoto's, vlucht, overige,
    * één vergelijkingspaar, of de hoofdfotoreeks) worden één doorbladerbare reeks. */
   function guideGallery(trigger) {
-    const hero = trigger.matches('.sd-hero-photo') && trigger.closest('.signature-species-detail-image');
+    const hero = trigger.closest('.signature-species-detail-image');
     const scope = hero || trigger.closest('.sd-cmp-panel, .sd-plumage-list, .sd-compare-grid');
     if (!scope) return {items: null, index: 0};
     const visible = [...scope.querySelectorAll('[data-guide-image]')]
       .filter(el => !el.hasAttribute('data-hero-extra') && el.getClientRects().length);
+    const otherCover = hero && [...scope.querySelectorAll('.sd-guide-stock button[data-guide-image], .sd-guide-own button[data-guide-image]')]
+      .find(el => !visible.includes(el));
     const extras = hero ? [...scope.querySelectorAll('[data-hero-extra]')] : [];
-    const items = [...visible, ...extras].map(el => ({
+    const ordered = [...visible, ...(otherCover ? [otherCover] : []), ...extras];
+    const items = ordered.map(el => ({
       url: el.dataset.guideImage,
       alt: el.querySelector('img')?.alt || el.dataset.alt || s.nameNL,
       label: guideTriggerLabel(el),
       photoInfo: el.hasAttribute('data-hero-extra') ? el.querySelector('.photo-info') : el.parentElement.querySelector('.photo-info'),
-      trigger: el.hasAttribute('data-hero-extra') ? trigger : el,
+      trigger: visible.includes(el) ? el : trigger,
     }));
-    return {items: items.length > 1 ? items : null, index: Math.max(0, visible.indexOf(trigger))};
+    return {items: items.length > 1 ? items : null, index: Math.max(0, ordered.indexOf(trigger))};
   }
 
   (async()=>{
