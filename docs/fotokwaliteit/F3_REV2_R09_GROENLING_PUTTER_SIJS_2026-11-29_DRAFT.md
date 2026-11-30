@@ -1,8 +1,8 @@
 # Aviandra · F3-REV2-R09 Groenling, Putter en Sijs
 
-**29 november 2026 · PARTIALLY TESTED · drie eigenaarbesluiten open.** Basis [#415](https://github.com/saddamsmit-source/Birdspot-Library/pull/415) a7eb1496fb2066d70721d7a96c0a93ac6557c1fe. Kwaliteitsnorm v1.10 FINAL §§2.3 en 3.5.
+**29–30 november 2026 · PARTIALLY TESTED · fotokeuze uitgevoerd en resterende controles met eigenaarbesluit geparkeerd.** Basis [#415](https://github.com/saddamsmit-source/Birdspot-Library/pull/415) a7eb1496fb2066d70721d7a96c0a93ac6557c1fe. Kwaliteitsnorm v1.10 FINAL §§2.3 en 3.5.
 
-De eerste beoordeling staat op 140/140. In de tweede ronde zijn 27/140 soorten herbeoordeeld en zijn 24 eigenaarbesluiten vastgelegd. Volledige F3-goedkeuring staat op 0. Het [F3-register](F3_140_HERCONTROLE_V0.1_DRAFT.json) bevat de individuele beelden, bronlinks en bestandsidentiteiten.
+De eerste beoordeling staat op 140/140. Na R09b staan 27/140 soorten als herbeoordeeld geregistreerd met 27 eigenaarbesluiten. Voor de fotokeuze van 29 november waren 24 besluiten vastgelegd. Volledige F3-goedkeuring staat op 0. Het [F3-register](F3_140_HERCONTROLE_V0.1_DRAFT.json) bevat de individuele beelden, bronlinks en bestandsidentiteiten.
 
 ## 1 · Bronnen en beelden
 
@@ -67,4 +67,8 @@ Luister per opname of de soort en het geluidstype kloppen en of de vogel verstaa
 
 Stand R09b. 27/140 herbeoordeeld, 27 eigenaarbesluiten vastgelegd, 0 volledig afgetekend. Luistercontrole en onafhankelijke soortreview blijven open. Deze gidsaanpassing staat in reviewversie 1.27.78.
 
-**Eindmarkering · F3-REV2-R09b · PARTIALLY TESTED · optie B vastgelegd.**
+## Vervolg · eigenaarbesluit van 30 november 2026
+
+Smittoe koos B voor het vervolg. R10 met Kneu, Goudvink en Appelvink mag starten. De eigenaar loopt de open punten later zelf na. De drie referentieopnamen blijven kandidaten buiten de gids, met de deskundige luistercontrole op OPEN. Ook open: de ANWB-soortpassages, onafhankelijke soortreview, drie door HTTP 429 niet opnieuw opgehaalde Sijs-originelen en een passend Sijs-beeld in vrije vlucht. De eerdere beeldkeuze van 29 november blijft in de historie staan. De software-release van 1.27.78 blijft HOLD.
+
+**Eindmarkering · F3-REV2-R09b · PARTIALLY TESTED · optie B uitgevoerd en open controles geparkeerd.**
