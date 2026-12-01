@@ -465,11 +465,11 @@ def main():
                ('Buizerd_sp005_licht_volwassen', light, (0, 0.5, t_b[2]), None),
                ('Ruigpootbuizerd_sp253_volwassen_vrouwtje', meshes['sp253'], t_r, None)], external=DOC / 'bewerkbaar')
     variants = {
-        'a': [{'key': 'artlist-adult', 'label': 'Buizerd · volwassen, middelkleed (Artlist)', 'age': 'volwassen', 'source': 'artlist',
+        'a': [{'key': 'artlist-adult', 'label': 'Buizerd · volwassen, middelkleed (Artlist)', 'age': 'volwassen', 'source': 'artlist', 'aiGenerated': True,
                'tailStates': False, **out['sp005-artlist-adult'], 'anchors': anchors(meshes['sp005'])},
-              {'key': 'artlist-light-adult', 'label': 'Buizerd · licht kleed, volwassen (Artlist, textuurvariant)', 'age': 'volwassen', 'source': 'artlist',
+              {'key': 'artlist-light-adult', 'label': 'Buizerd · licht kleed, volwassen (Artlist, textuurvariant)', 'age': 'volwassen', 'source': 'artlist', 'aiGenerated': True,
                'tailStates': False, **out['sp005-artlist-light-adult'], 'anchors': anchors(light)}],
-        'b': [{'key': 'artlist-adult-f', 'label': 'Ruigpootbuizerd · volwassen vrouwtje (Artlist)', 'age': 'volwassen', 'source': 'artlist',
+        'b': [{'key': 'artlist-adult-f', 'label': 'Ruigpootbuizerd · volwassen vrouwtje (Artlist)', 'age': 'volwassen', 'source': 'artlist', 'aiGenerated': True,
                'tailStates': False, **out['sp253-artlist-adult-f'], 'anchors': anchors(meshes['sp253']),
                # Kenmerken die Artlist ondanks de prompt niet natuurgetrouw maakte: geen aanwijzer, wel een melding.
                'unreliable': {'polsvlek': 'Artlist maakte geen duidelijke zwarte polsvlek; dit model is hier niet betrouwbaar.',

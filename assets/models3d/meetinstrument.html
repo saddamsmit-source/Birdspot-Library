@@ -45,13 +45,12 @@ const ITEMS = [
   { id: 'ij-f1', ...IJ, src: '../showcase/sp075.webp', truth: 'Vrouw', degrade: 'blur(1.4px) brightness(.85)', pos: '35% 40%', credit: 'Andreas Trepte, CC BY-SA 2.5' },
   { id: 'ij-f2', ...IJ, src: '../species/plumage/sp075-female-review.webp', truth: 'Vrouw', onzekerOk: true, degrade: 'blur(1px)', pos: '45% 30%', credit: 'Roland Riedel, CC BY 4.0' },
   { id: 'ij-s1', ...IJ, src: '../species/plumage/sp075-male-review.webp', truth: 'Onzeker', degrade: 'brightness(.14) contrast(1.5) blur(1.2px)', pos: '60% 40%', credit: 'Andy Morffew, CC BY 2.0', note: 'Tegenlicht: snavelkleur niet te zien.' },
-  { id: 'bz-b1', ...BZ, src: '../species/plumage/sp005-adult_m.webp', truth: 'Buizerd', degrade: 'blur(1.8px) contrast(.8)', pos: '50% 50%', credit: 'Roy Lowry, CC BY 4.0' },
-  { id: 'bz-b2', ...BZ, src: '../species/plumage/sp005-juv.webp', truth: 'Buizerd', degrade: 'blur(1.6px) contrast(.85)', pos: '50% 50%', credit: 'rober025, CC BY 4.0', note: 'Lichte juveniele Buizerd.' },
-  { id: 'bz-b3', ...BZ, src: '../species/plumage/sp005-female-flight.webp', truth: 'Buizerd', degrade: 'blur(2px) brightness(.8)', pos: '50% 50%', credit: 'Simone Bocca, CC BY-SA 4.0' },
-  { id: 'bz-r1', ...BZ, src: '../species/sp253.webp', truth: 'Ruigpootbuizerd', degrade: 'blur(1.8px) contrast(.8)', pos: '55% 50%', credit: 'dfaulder, CC BY 2.0' },
-  { id: 'bz-r2', ...BZ, src: '../species/plumage/sp253-juv.webp', truth: 'Ruigpootbuizerd', degrade: 'blur(1.8px) saturate(.6)', pos: '50% 50%', credit: 'Radek Ošlejšek, CC BY 4.0' },
-  { id: 'bz-s1', ...BZ, src: '../species/plumage/sp005-juv.webp', truth: 'Onzeker', degrade: 'brightness(.12) contrast(1.4) blur(1px)', pos: '50% 50%', credit: 'rober025, CC BY 4.0', note: 'Tegenlicht: alleen silhouet.' },
-  { id: 'bz-s2', ...BZ, src: '../species/sp253.webp', truth: 'Onzeker', degrade: 'brightness(.12) contrast(1.4) blur(1px)', pos: '55% 50%', credit: 'dfaulder, CC BY 2.0', note: 'Tegenlicht: alleen silhouet.' },
+  // Roofvogels: alleen volwassen beelden (zelfde leeftijd als de modellen) en tegenlicht-silhouetten.
+  { id: 'bz-b1', ...BZ, kleed: 'Buizerd volwassen', src: '../species/plumage/sp005-adult_m.webp', truth: 'Buizerd', degrade: 'blur(1.8px) contrast(.8)', pos: '50% 50%', credit: 'Roy Lowry, CC BY 4.0' },
+  { id: 'bz-b3', ...BZ, kleed: 'Buizerd volwassen', src: '../species/plumage/sp005-female-flight.webp', truth: 'Buizerd', degrade: 'blur(2px) brightness(.8)', pos: '50% 50%', credit: 'Simone Bocca, CC BY-SA 4.0' },
+  { id: 'bz-r1', ...BZ, kleed: 'Ruigpootbuizerd volwassen vrouwtje', src: '../species/sp253.webp', truth: 'Ruigpootbuizerd', degrade: 'blur(1.8px) contrast(.8)', pos: '55% 50%', credit: 'dfaulder, CC BY 2.0 (Noord-Amerika)' },
+  { id: 'bz-s1', ...BZ, kleed: 'silhouet', src: '../species/plumage/sp005-adult_m.webp', truth: 'Onzeker', degrade: 'brightness(.12) contrast(1.4) blur(1px)', pos: '50% 50%', credit: 'Roy Lowry, CC BY 4.0', note: 'Tegenlicht: alleen silhouet.' },
+  { id: 'bz-s2', ...BZ, kleed: 'silhouet', src: '../species/sp253.webp', truth: 'Onzeker', degrade: 'brightness(.12) contrast(1.4) blur(1px)', pos: '55% 50%', credit: 'dfaulder, CC BY 2.0', note: 'Tegenlicht: alleen silhouet.' },
 ];
 const KEY = 'aviandra-3d-meting';
 const app = document.getElementById('app');
@@ -72,7 +71,7 @@ function start(tester) {
     let k = Math.floor(Math.random() * cycle.length);
     for (const id of order) if (ITEMS.find(i => i.id === id).task === task) arms[id] = cycle[k++ % cycle.length];
   }
-  state = { version: 2, tester, device: navigator.userAgent, started: new Date().toISOString(), order, arms, results: [] };
+  state = { version: 3, tester, device: navigator.userAgent, started: new Date().toISOString(), order, arms, results: [] };
   save(); render();
 }
 
@@ -80,7 +79,8 @@ function summary() {
   const rows = ['A', 'B', 'C'].map(arm => {
     const r = state.results.filter(x => x.arm === arm);
     const t = r.map(x => x.timeMs).sort((a, b) => a - b);
-    return { arm: { A: 'Gids', B: 'Gids + 3D (bestaand)', C: 'Gids + 3D (Artlist)' }[arm], n: r.length, juist: r.filter(x => x.correct).length,
+    return { arm: { A: 'Gids', B: 'Gids + 3D oud (ronde 1)', C: 'Gids + 3D nieuw (ronde 2)' }[arm], n: r.length, juist: r.filter(x => x.correct).length,
+      foutHogeZekerheid: r.filter(x => !x.correct && x.answer !== 'Onzeker' && x.confidence >= 4).length,
       medianTime_s: t.length ? +(t[Math.floor((t.length - 1) / 2)] / 1000).toFixed(1) : null,
       valseZekerheid: r.filter(x => x.falseCertainty).length, onzekerTerecht: r.filter(x => x.answer === 'Onzeker' && x.correct).length,
       gebruikt3D: r.filter(x => x.used3D).length };
@@ -101,8 +101,9 @@ function render() {
   const nextId = state.order.find(id => !done.has(id));
   if (!nextId) {
     const s = summary();
-    app.innerHTML = `<div class="card"><h2>Klaar</h2><table><tr><th></th><th>n</th><th>juist</th><th>mediane tijd (s)</th><th>valse zekerheid</th><th>terecht onzeker</th><th>3D gebruikt</th></tr>
-      ${s.map(r => `<tr><td>${r.arm}</td><td>${r.n}</td><td>${r.juist}</td><td>${r.medianTime_s ?? '–'}</td><td>${r.valseZekerheid}</td><td>${r.onzekerTerecht}</td><td>${r.gebruikt3D}</td></tr>`).join('')}</table>
+    app.innerHTML = `<div class="card"><h2>Klaar</h2><table><tr><th></th><th>n</th><th>herkenning (juist)</th><th>mediane beslistijd (s)</th><th>fout met hoge zekerheid (4–5)</th><th>terecht onzeker</th><th>3D gebruikt</th></tr>
+      ${s.map(r => `<tr><td>${r.arm}</td><td>${r.n}</td><td>${r.juist}</td><td>${r.medianTime_s ?? '–'}</td><td>${r.foutHogeZekerheid}</td><td>${r.onzekerTerecht}</td><td>${r.gebruikt3D}</td></tr>`).join('')}</table>
+      <p class="muted">Roofvogelopgaven: alleen volwassen kleden, gelijk aan de modellen. Een foto van een lichte volwassen Buizerd en een Europese Ruigpoot-vrouw met passende rechten ontbreekt nog.</p>
       <p class="muted">Eén tester geeft een eerste indicatie, geen bewijs.</p>
       <div class="row"><button class="primary" id="exp">Exporteer JSON</button><button id="reset">Opnieuw (wist deze meting)</button></div></div>`;
     app.querySelector('#exp').onclick = () => {
@@ -119,7 +120,7 @@ function render() {
   let used3D = false, answer = null, conf = null;
   const features = new Set();
   app.innerHTML = `<div class="card" data-item="${item.id}" data-arm="${arm}">
-    <p class="muted">Opgave ${done.size + 1} van ${state.order.length} · ${{ A: 'Alleen gids', B: 'Gids + 3D', C: 'Gids + 3D (Artlist)' }[arm]} · beeld kunstmatig verslechterd</p>
+    <p class="muted">Opgave ${done.size + 1} van ${state.order.length} · ${{ A: 'Alleen gids', B: 'Gids + 3D (oud)', C: 'Gids + 3D (nieuw)' }[arm]} · beeld kunstmatig verslechterd</p>
     <div class="frame"><img src="${esc(item.src)}" alt="Opgave" style="filter:${esc(item.degrade)};object-position:${esc(item.pos)}"></div>
     <p class="muted">Foto: ${esc(item.credit)}</p>
     <h2 style="font-size:1rem">${esc(item.question)}</h2>
@@ -140,11 +141,11 @@ function render() {
       await open3D(item.task === 'ijsvogel'
         ? { kind: 'single', speciesId: item.species, title: 'Bekijk in 3D · IJsvogel', fallback: { photos: [], texts: [] }, returnFocus: b }
         : { kind: 'pair', pair: item.pair, title: 'Vergelijk in 3D · Buizerd en Ruigpootbuizerd', fallback: { photos: [], texts: [] }, returnFocus: b,
-            initialVariant: arm === 'C' ? 'artlist' : 'adult' });
+            initialVariant: arm === 'C' ? 'artlist2' : 'artlist' });
     }
     if (b.id === 'next') {
       const correct = answer === item.truth || (answer === 'Onzeker' && !!item.onzekerOk);
-      state.results.push({ id: item.id, task: item.task, arm, truth: item.truth, onzekerOk: !!item.onzekerOk, answer, correct,
+      state.results.push({ id: item.id, task: item.task, kleed: item.kleed || null, arm, truth: item.truth, onzekerOk: !!item.onzekerOk, answer, correct,
         falseCertainty: answer !== 'Onzeker' && !correct, confidence: conf, features: [...features], used3D,
         timeMs: Math.round(performance.now() - shownAt), at: new Date().toISOString() });
       save(); render(); return;

@@ -1,0 +1,32 @@
+{
+ "doel": "ronde2",
+ "meetlaag": "lokale Chromium, SwiftShader (CPU), CDP-throttling; proxy, geen Samsung-meting",
+ "bestanden": {
+  "/assets/models3d/sp005-artlist2-adult.glb": {
+   "bytes": 1352604,
+   "gzipBytes": 750273
+  },
+  "/assets/models3d/sp005-artlist2-light-adult.glb": {
+   "bytes": 1397132,
+   "gzipBytes": 794853
+  },
+  "/assets/models3d/sp253-artlist2-adult-f.glb": {
+   "bytes": 1487480,
+   "gzipBytes": 841882
+  },
+  "/vendor/three/aviandra-three.min.js": {
+   "bytes": 580303,
+   "gzipBytes": 147030
+  }
+ },
+ "laden": {
+  "normaal": {
+   "wisselNaarRonde2_s": 0.15,
+   "msPerFrame_proxy": 0.4
+  },
+  "gesmoord_cpu4x_1_6Mbps_150ms": {
+   "wisselNaarRonde2_s": 14.57,
+   "msPerFrame_proxy": 2.2
+  }
+ }
+}

@@ -46,11 +46,20 @@ for (const m of manifest.models) {
     const { json } = parseGlb(buf);
     assert.ok(json.buffers.every(b => !b.uri) && (json.images || []).every(i => !i.uri), `${v.file}: alles ingebed, geen externe URI's`);
     if (v.source === 'artlist') {
-      // Artlist (Hyper3D Rodin): één getextureerd mesh per bestand, texturen ingebed als JPEG.
-      assert.equal(json.meshes.length, 1, `${v.file}: één vogel`);
+      // Artlist (Hyper3D Rodin): getextureerd mesh, texturen ingebed als JPEG; altijd als AI-model gemarkeerd.
+      assert.equal(v.aiGenerated, true, `${v.file}: AI-gegenereerd vermeld (Artlist-licentie)`);
       assert.ok(json.images.length === 3 && json.images.every(i => i.mimeType === 'image/jpeg'), `${v.file}: kleur-, ruwheid- en normaaltextuur`);
-      assert.equal(v.tailStates, false, `${v.file}: één staartstand`);
-      assert.ok(buf.length < 1_100_000, `${v.file}: model < 1,1 MB`);
+      if (v.round === 2) {
+        assert.deepEqual(json.nodes.map(n => n.name).slice(1), ['tail_fanned', 'tail_closed'], `${v.file}: twee staartstanden`);
+        assert.equal(v.tailStates, true);
+        assert.ok(buf.length < 1_600_000, `${v.file}: model < 1,6 MB`);
+        for (const key of ['staart', 'polsvlek', 'buik']) assert.ok(v.anchors[key].verified === true && v.anchors[key].position.length === 3, `${v.key}: ${key} gecontroleerd anker`);
+        assert.ok(!v.unreliable, `${v.key}: geen onbetrouwbare kenmerken meer`);
+      } else {
+        assert.equal(json.meshes.length, 1, `${v.file}: één vogel`);
+        assert.equal(v.tailStates, false, `${v.file}: één staartstand`);
+        assert.ok(buf.length < 1_100_000, `${v.file}: model < 1,1 MB`);
+      }
     } else {
       assert.ok(!json.images && !json.textures, `${v.file}: procedureel, geen afbeeldingen`);
       assert.ok(buf.length < 1_000_000, `${v.file}: model < 1 MB`);
@@ -110,6 +119,15 @@ if (artA.length) {
   assert.ok(rpb.unreliable?.polsvlek && rpb.unreliable?.buik, 'Artlist-Ruigpoot: polsvlek en buik gemarkeerd als niet betrouwbaar');
   assert.ok(pairModel.pairs.some(p => p.key === 'artlist') && pairModel.pairs.some(p => p.key === 'artlist-light'));
   for (const v of [...artA, ...artB]) assert.ok(v.anchors?.staart && v.anchors?.polsvlek && v.anchors?.buik, `${v.key}: eigen ankers`);
+  // Oud blijft byte-identiek aan ronde 1 (ece720c), zodat de vergelijking oud ↔ nieuw eerlijk is.
+  const round1 = Object.fromEntries([...artA, ...artB].filter(v => !v.round).map(v => [v.key, v.sha256.slice(0, 16)]));
+  assert.deepEqual(round1, { 'artlist-adult': '2856270de310c581', 'artlist-light-adult': '966a55cf9e490fa1', 'artlist-adult-f': '49b304b3eb77b296' }, 'ronde-1-modellen ongewijzigd');
+  // Ronde 2: één scène met twee aparte, selecteerbare vogels (met eigen staart).
+  const scene2 = parseGlb(read('docs/3d/artlist/scene-buizerd-ruigpoot-ronde2.glb'));
+  assert.deepEqual(scene2.json.nodes.map(n => n.name), ['Buizerd_sp005_volwassen_ronde2', 'Ruigpootbuizerd_sp253_volwassen_vrouwtje_ronde2']);
+  assert.notEqual(scene2.json.nodes[0].mesh, scene2.json.nodes[1].mesh);
+  assert.ok(pairModel.pairs.some(p => p.key === 'artlist2' && p.a === 'artlist2-adult' && p.b === 'artlist2-adult-f'));
+  assert.ok(pairModel.pairs.some(p => p.key === 'artlist2-light' && p.a === 'artlist2-light-adult'));
 }
 
 // 4. Zichtbaarheid: index volgt manifest; zonder testmodus geen enkel TEST_ONLY-model in de gewone gids.

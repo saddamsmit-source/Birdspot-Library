@@ -142,6 +142,7 @@
       "label": "Buizerd · volwassen, middelkleed (Artlist)",
       "age": "volwassen",
       "source": "artlist",
+      "aiGenerated": true,
       "tailStates": false,
       "file": "/assets/models3d/sp005-artlist-adult.glb",
       "bytes": 956928,
@@ -191,6 +192,7 @@
       "label": "Buizerd · licht kleed, volwassen (Artlist, textuurvariant)",
       "age": "volwassen",
       "source": "artlist",
+      "aiGenerated": true,
       "tailStates": false,
       "file": "/assets/models3d/sp005-artlist-light-adult.glb",
       "bytes": 1010700,
@@ -232,6 +234,114 @@
          0
         ],
         "mirror": true
+       }
+      }
+     },
+     {
+      "key": "artlist2-adult",
+      "label": "Buizerd · volwassen, middelkleed (Artlist, ronde 2)",
+      "age": "volwassen",
+      "source": "artlist",
+      "aiGenerated": true,
+      "round": 2,
+      "tailStates": true,
+      "file": "/assets/models3d/sp005-artlist2-adult.glb",
+      "bytes": 1352604,
+      "sha256": "1597813f63ee682fa98e8506d164d488fa051694d5d2309efc1e8150a6d34218",
+      "anchors": {
+       "staart": {
+        "position": [
+         -0.20404,
+         -0.04568,
+         0.0
+        ],
+        "normal": [
+         0,
+         -1,
+         0
+        ],
+        "verified": true
+       },
+       "polsvlek": {
+        "position": [
+         0.03878,
+         0.07224,
+         0.3349
+        ],
+        "normal": [
+         0,
+         -1,
+         0
+        ],
+        "mirror": true,
+        "verified": true
+       },
+       "buik": {
+        "position": [
+         0.09579,
+         -0.03399,
+         -0.01088
+        ],
+        "normal": [
+         0,
+         -1,
+         0
+        ],
+        "verified": true
+       }
+      }
+     },
+     {
+      "key": "artlist2-light-adult",
+      "label": "Buizerd · licht kleed, volwassen (Artlist, ronde 2)",
+      "age": "volwassen",
+      "source": "artlist",
+      "aiGenerated": true,
+      "round": 2,
+      "tailStates": true,
+      "file": "/assets/models3d/sp005-artlist2-light-adult.glb",
+      "bytes": 1397132,
+      "sha256": "11cfd11b003c76a7a2b0e8388fe2ce5cef40e5389b5392390900552f3e440a92",
+      "anchors": {
+       "staart": {
+        "position": [
+         -0.20404,
+         -0.04568,
+         0.0
+        ],
+        "normal": [
+         0,
+         -1,
+         0
+        ],
+        "verified": true
+       },
+       "polsvlek": {
+        "position": [
+         0.03943,
+         0.07207,
+         0.3349
+        ],
+        "normal": [
+         0,
+         -1,
+         0
+        ],
+        "mirror": true,
+        "verified": true
+       },
+       "buik": {
+        "position": [
+         0.06621,
+         -0.01672,
+         -0.00432
+        ],
+        "normal": [
+         0,
+         -1,
+         0
+        ],
+        "verified": true
        }
       }
      }
@@ -304,6 +414,7 @@
       "label": "Ruigpootbuizerd · volwassen vrouwtje (Artlist)",
       "age": "volwassen",
       "source": "artlist",
+      "aiGenerated": true,
       "tailStates": false,
       "file": "/assets/models3d/sp253-artlist-adult-f.glb",
       "bytes": 1045904,
@@ -351,6 +462,60 @@
        "polsvlek": "Artlist maakte geen duidelijke zwarte polsvlek; dit model is hier niet betrouwbaar.",
        "buik": "Artlist maakte geen donker buikschild; dit model is hier niet betrouwbaar."
       }
+     },
+     {
+      "key": "artlist2-adult-f",
+      "label": "Ruigpootbuizerd · volwassen vrouwtje (Artlist, ronde 2)",
+      "age": "volwassen",
+      "source": "artlist",
+      "aiGenerated": true,
+      "round": 2,
+      "tailStates": true,
+      "file": "/assets/models3d/sp253-artlist2-adult-f.glb",
+      "bytes": 1487480,
+      "sha256": "5ce765a50e1ba5c90b2cd78e25de09ed2cb6b94f4c87520096c3ee41cd741d17",
+      "anchors": {
+       "staart": {
+        "position": [
+         -0.32557,
+         0.00183,
+         0.0
+        ],
+        "normal": [
+         0,
+         -1,
+         0
+        ],
+        "verified": true
+       },
+       "polsvlek": {
+        "position": [
+         0.09014,
+         0.01537,
+         0.37197
+        ],
+        "normal": [
+         0,
+         -1,
+         0
+        ],
+        "mirror": true,
+        "verified": true
+       },
+       "buik": {
+        "position": [
+         0.04548,
+         -0.04277,
+         -0.00132
+        ],
+        "normal": [
+         0,
+         -1,
+         0
+        ],
+        "verified": true
+       }
+      }
      }
     ]
    },
@@ -378,6 +543,18 @@
      "label": "Artlist · lichte Buizerd",
      "a": "artlist-light-adult",
      "b": "artlist-adult-f"
+    },
+    {
+     "key": "artlist2",
+     "label": "Artlist ronde 2 · volwassen",
+     "a": "artlist2-adult",
+     "b": "artlist2-adult-f"
+    },
+    {
+     "key": "artlist2-light",
+     "label": "Artlist ronde 2 · lichte Buizerd",
+     "a": "artlist2-light-adult",
+     "b": "artlist2-adult-f"
     }
    ],
    "chips": [
@@ -430,7 +607,9 @@
     "Vleugelstand is één glijvluchthouding; actieve vlucht en bidden ontbreken.",
     "Artlist-modellen: houding omgezet van landingshouding naar glijvlucht door vervorming (romp, kop, vleugels, poten); zie docs/3d/artlist/BEWERKINGEN.md.",
     "Artlist-Ruigpoot: zwarte polsvlek, donker buikschild en witte slagpennen ontbreken of zijn zwak; staartbasis en eindband kloppen.",
-    "Artlist-modellen hebben één staartstand (gespreid)."
+    "Artlist-modellen hebben één staartstand (gespreid).",
+    "Ronde 2: kenmerken geverfd naar bronbeschrijvingen (Vogelbescherming, Naturalis, Birds in Flight); referentiebeelden van Birds in Flight niet zelf bekeken (geen beeldtoegang); eigenaar toetst visueel.",
+    "Ronde 2: stuurpennen zijn eigen geometrie; armpennen en dekveren niet afzonderlijk gemodelleerd (overlap alleen in de textuur)."
    ]
   }
  ]

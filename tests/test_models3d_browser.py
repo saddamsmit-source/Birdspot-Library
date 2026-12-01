@@ -160,7 +160,7 @@ def check_artlist_pair(p, width):
     after = cam(p)
     assert all(abs(before[k] - after[k]) < 1e-6 for k in before), 'camera veranderde bij wisselen naar Artlist'
     labels = p.locator('.m3d-vplabel').all_inner_texts()
-    assert labels == ['Buizerd · volwassen, middelkleed (Artlist)', 'Ruigpootbuizerd · volwassen vrouwtje (Artlist)'], labels
+    assert labels == ['Buizerd · volwassen, middelkleed (Artlist) · AI-model', 'Ruigpootbuizerd · volwassen vrouwtje (Artlist) · AI-model'], labels
     assert p.locator('[data-tail-group]').is_hidden(), 'staartknoppen zichtbaar bij Artlist (één staartstand)'
     p.locator('[data-view="under"]').click()
     p.locator('[data-chip="polsvlek"]').click()
@@ -186,8 +186,31 @@ def check_artlist_pair(p, width):
     assert c2['distance'] < c1['distance'] * 0.98, f'wiel zoomt niet ({c1} → {c2})'
     p.locator('[data-variant="artlist-light"]').click()
     p.wait_for_function(f"{M}.dataset.m3dVariant === 'artlist-light'", timeout=30000)
-    assert p.locator('.m3d-vplabel').first.inner_text() == 'Buizerd · licht kleed, volwassen (Artlist, textuurvariant)'
+    assert p.locator('.m3d-vplabel').first.inner_text() == 'Buizerd · licht kleed, volwassen (Artlist, textuurvariant) · AI-model'
     no_overflow(p, f'{width}px Artlist-paar')
+    # Ronde 2: twee staartstanden, kenmerken in het model, aanwijzer bij beide vogels (zichtbaar én gecontroleerd).
+    p.locator('[data-variant="artlist2"]').click()
+    p.wait_for_function(f"{M}.dataset.m3dVariant === 'artlist2'", timeout=30000)
+    labels = p.locator('.m3d-vplabel').all_inner_texts()
+    assert labels == ['Buizerd · volwassen, middelkleed (Artlist, ronde 2) · AI-model', 'Ruigpootbuizerd · volwassen vrouwtje (Artlist, ronde 2) · AI-model'], labels
+    assert p.locator('[data-tail-group]').is_visible(), 'ronde 2: staartknoppen zichtbaar'
+    p.locator('[data-tail="closed"]').click(); assert p.evaluate(f"{M}.m3d.tail()") == 'closed'
+    p.locator('[data-tail="fanned"]').click()
+    p.locator('[data-view="under"]').click()
+    for chip in ('polsvlek', 'buik', 'staart'):
+        p.locator(f'[data-chip="{chip}"]').click()
+        p.evaluate(f"{M}.m3d.render()")
+        ptr = {x['key']: x['visible'] for x in p.evaluate(f"{M}.m3d.pointers()")}
+        assert ptr['a'] and ptr['b'], f'ronde 2 {chip}: aanwijzer bij beide vogels van onderen ({ptr})'
+        assert p.locator('[data-unreliable]').count() == 0, f'ronde 2 {chip}: geen melding "niet betrouwbaar"'
+        p.locator('[data-view="top"]').click(); p.evaluate(f"{M}.m3d.render()")
+        ptr = {x['key']: x['visible'] for x in p.evaluate(f"{M}.m3d.pointers()")}
+        assert not ptr['a'] and not ptr['b'], f'ronde 2 {chip}: geen aanwijzer als het kenmerk van boven niet zichtbaar is ({ptr})'
+        p.locator('[data-view="under"]').click()
+        p.locator(f'[data-chip="{chip}"]').click()
+    p.locator('[data-variant="artlist2-light"]').click()
+    p.wait_for_function(f"{M}.dataset.m3dVariant === 'artlist2-light'", timeout=30000)
+    no_overflow(p, f'{width}px Artlist ronde 2')
     p.locator('[data-variant="adult"]').click()
     p.wait_for_function(f"{M}.dataset.m3dVariant === 'adult'")
     assert p.locator('[data-tail-group]').is_visible(), 'staartknoppen terug bij het procedurele paar'
@@ -214,7 +237,7 @@ def check_instrument(browser, base):
             card.locator('#open3d').click()
             st, _ = wait_state(p)
             assert st == 'ready', f'3D in meetinstrument: {st}'
-            want = 'artlist' if arm == 'C' else 'adult'
+            want = 'artlist2' if arm == 'C' else 'artlist'
             assert p.evaluate(f"{M}.dataset.m3dVariant") == want, f'arm {arm} opent {want}'
             p.keyboard.press('Escape')
             p.wait_for_function("!document.querySelector('.m3d-overlay')", timeout=5000)
@@ -272,7 +295,7 @@ def main():
                         results[f'{width}px_paar_load_s'] = round(check_pair(p, width), 2)
                         p.locator('.signature-species-detail-close').click()
                     assert not errors, errors
-                    print(f'MODELS3D-BROWSER {width}px PASS: verborgen zonder testmodus, IJsvogel man/vrouw met vaste camera, chip/aanzicht, toetsenbord, Artlist-paar wisselen/slepen/zoomen'
+                    print(f'MODELS3D-BROWSER {width}px PASS: verborgen zonder testmodus, IJsvogel man/vrouw met vaste camera, chip/aanzicht, toetsenbord, Artlist-paar wisselen/slepen/zoomen, ronde 2 staart en aanwijzers'
                           + (', paar onder/boven/voor, staart, varianten' if has_pair else ''), flush=True)
                     ctx.close()
                 # Terugval: geen WebGL.
@@ -366,7 +389,7 @@ def main():
                 ctx.close()
                 if has_pair:
                     results['meetinstrument'] = check_instrument(browser, base)
-                    print('MODELS3D-BROWSER MEETINSTRUMENT PASS: alleen in testmodus, alle opgaven, arm B bestaand en arm C Artlist, export met samenvatting', flush=True)
+                    print('MODELS3D-BROWSER MEETINSTRUMENT PASS: alleen in testmodus, alle opgaven, arm B oud (ronde 1) en arm C nieuw (ronde 2), export met samenvatting', flush=True)
                 print('MODELS3D-BROWSER PASS ' + json.dumps(results), flush=True)
             finally:
                 browser.close()

@@ -1,0 +1,345 @@
+{
+ "a": [
+  {
+   "key": "artlist2-adult",
+   "label": "Buizerd · volwassen, middelkleed (Artlist, ronde 2)",
+   "age": "volwassen",
+   "source": "artlist",
+   "aiGenerated": true,
+   "round": 2,
+   "tailStates": true,
+   "file": "/assets/models3d/sp005-artlist2-adult.glb",
+   "bytes": 1352604,
+   "sha256": "1597813f63ee682fa98e8506d164d488fa051694d5d2309efc1e8150a6d34218",
+   "anchors": {
+    "staart": {
+     "position": [
+      -0.20404,
+      -0.04568,
+      0.0
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ],
+     "verified": true
+    },
+    "polsvlek": {
+     "position": [
+      0.03878,
+      0.07224,
+      0.3349
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ],
+     "mirror": true,
+     "verified": true
+    },
+    "buik": {
+     "position": [
+      0.09579,
+      -0.03399,
+      -0.01088
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ],
+     "verified": true
+    }
+   }
+  },
+  {
+   "key": "artlist2-light-adult",
+   "label": "Buizerd · licht kleed, volwassen (Artlist, ronde 2)",
+   "age": "volwassen",
+   "source": "artlist",
+   "aiGenerated": true,
+   "round": 2,
+   "tailStates": true,
+   "file": "/assets/models3d/sp005-artlist2-light-adult.glb",
+   "bytes": 1397132,
+   "sha256": "11cfd11b003c76a7a2b0e8388fe2ce5cef40e5389b5392390900552f3e440a92",
+   "anchors": {
+    "staart": {
+     "position": [
+      -0.20404,
+      -0.04568,
+      0.0
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ],
+     "verified": true
+    },
+    "polsvlek": {
+     "position": [
+      0.03943,
+      0.07207,
+      0.3349
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ],
+     "mirror": true,
+     "verified": true
+    },
+    "buik": {
+     "position": [
+      0.06621,
+      -0.01672,
+      -0.00432
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ],
+     "verified": true
+    }
+   }
+  }
+ ],
+ "b": [
+  {
+   "key": "artlist2-adult-f",
+   "label": "Ruigpootbuizerd · volwassen vrouwtje (Artlist, ronde 2)",
+   "age": "volwassen",
+   "source": "artlist",
+   "aiGenerated": true,
+   "round": 2,
+   "tailStates": true,
+   "file": "/assets/models3d/sp253-artlist2-adult-f.glb",
+   "bytes": 1487480,
+   "sha256": "5ce765a50e1ba5c90b2cd78e25de09ed2cb6b94f4c87520096c3ee41cd741d17",
+   "anchors": {
+    "staart": {
+     "position": [
+      -0.32557,
+      0.00183,
+      0.0
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ],
+     "verified": true
+    },
+    "polsvlek": {
+     "position": [
+      0.09014,
+      0.01537,
+      0.37197
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ],
+     "mirror": true,
+     "verified": true
+    },
+    "buik": {
+     "position": [
+      0.04548,
+      -0.04277,
+      -0.00132
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ],
+     "verified": true
+    }
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "key": "artlist2",
+   "label": "Artlist ronde 2 · volwassen",
+   "a": "artlist2-adult",
+   "b": "artlist2-adult-f"
+  },
+  {
+   "key": "artlist2-light",
+   "label": "Artlist ronde 2 · lichte Buizerd",
+   "a": "artlist2-light-adult",
+   "b": "artlist2-adult-f"
+  }
+ ],
+ "log": {
+  "sp005-adult": {
+   "ronde1": {
+    "bron": "sp005-buizerd-artlist-original.glb",
+    "bron_sha256": "7f07f479759036aac3694a4d15c51670642de53e029abdb7cd847915d58dfafe",
+    "bron_vertices": 13946,
+    "bron_driehoeken": 19082,
+    "B1_assen": "x←y, y←−z, z←−x",
+    "B2_staart_schouder_voor_graden": -29.3,
+    "B2_gedraaid_graden": 35.3,
+    "B2b_kop_voor_graden": -38.8,
+    "B2b_kop_gedraaid_graden": 18.8,
+    "B3b_pijlstand_rechts": {
+     "voor_graden": 41.8,
+     "na_graden": -11.9
+    },
+    "B3b_pijlstand_links": {
+     "voor_graden": 41.3,
+     "na_graden": -13.8
+    },
+    "B3_vleugel_rechts": {
+     "voor_graden": 20.2,
+     "na_graden": 8.1
+    },
+    "B3_vleugel_links": {
+     "voor_graden": 21.0,
+     "na_graden": 8.2
+    },
+    "B4_poten_ingetrokken_vertices": 1606,
+    "B4_max_diepte_relatief": 0.076,
+    "B5_schaalfactor": 0.5119,
+    "B5_spanwijdte_m": 1.2,
+    "B6_textuur_px": {
+     "kleur": 1024,
+     "ruwheid_metaal": 512,
+     "normaal": 512
+    }
+   },
+   "R1_fragmenten": 1,
+   "R1_driehoeken_verwijderd": 4,
+   "R2_artlist_staart_driehoeken_verwijderd": 1734,
+   "R2_staartlengte_m": 0.19,
+   "R4_kenmerken_geverfd": [
+    "ondervleugel",
+    "bandering",
+    "pennengrenzen",
+    "achterrand",
+    "vingertoppen",
+    "polsvlek",
+    "romp onderzijde",
+    "borstband"
+   ]
+  },
+  "sp005-light-adult": {
+   "ronde1": {
+    "bron": "sp005-buizerd-artlist-original.glb",
+    "bron_sha256": "7f07f479759036aac3694a4d15c51670642de53e029abdb7cd847915d58dfafe",
+    "bron_vertices": 13946,
+    "bron_driehoeken": 19082,
+    "B1_assen": "x←y, y←−z, z←−x",
+    "B2_staart_schouder_voor_graden": -29.3,
+    "B2_gedraaid_graden": 35.3,
+    "B2b_kop_voor_graden": -38.8,
+    "B2b_kop_gedraaid_graden": 18.8,
+    "B3b_pijlstand_rechts": {
+     "voor_graden": 41.8,
+     "na_graden": -11.9
+    },
+    "B3b_pijlstand_links": {
+     "voor_graden": 41.3,
+     "na_graden": -13.8
+    },
+    "B3_vleugel_rechts": {
+     "voor_graden": 20.2,
+     "na_graden": 8.1
+    },
+    "B3_vleugel_links": {
+     "voor_graden": 21.0,
+     "na_graden": 8.2
+    },
+    "B4_poten_ingetrokken_vertices": 1606,
+    "B4_max_diepte_relatief": 0.076,
+    "B5_schaalfactor": 0.5119,
+    "B5_spanwijdte_m": 1.2,
+    "B6_textuur_px": {
+     "kleur": 1024,
+     "ruwheid_metaal": 512,
+     "normaal": 512
+    }
+   },
+   "R1_fragmenten": 1,
+   "R1_driehoeken_verwijderd": 4,
+   "R2_artlist_staart_driehoeken_verwijderd": 1734,
+   "R2_staartlengte_m": 0.19,
+   "R4_kenmerken_geverfd": [
+    "ondervleugel",
+    "bandering",
+    "pennengrenzen",
+    "achterrand",
+    "vingertoppen",
+    "polsvlek",
+    "romp onderzijde",
+    "gebandeerde flanken"
+   ]
+  },
+  "sp253-adult-f": {
+   "ronde1": {
+    "bron": "sp253-ruigpootbuizerd-artlist-original.glb",
+    "bron_sha256": "f18d9dcdf44fa8ebfff5d12d545f2244a896c187ca699404cc134bd7ecaed1bf",
+    "bron_vertices": 16099,
+    "bron_driehoeken": 18758,
+    "B1_assen": "x←y, y←−z, z←−x",
+    "B2_staart_schouder_voor_graden": -15.3,
+    "B2_gedraaid_graden": 21.3,
+    "B2b_kop_voor_graden": -60.7,
+    "B2b_kop_gedraaid_graden": 40.7,
+    "B3b_pijlstand_rechts": {
+     "voor_graden": 39.3,
+     "na_graden": -11.8
+    },
+    "B3b_pijlstand_links": {
+     "voor_graden": 40.7,
+     "na_graden": -13.8
+    },
+    "B3_vleugel_rechts": {
+     "voor_graden": 13.7,
+     "na_graden": 4.2
+    },
+    "B3_vleugel_links": {
+     "voor_graden": 14.1,
+     "na_graden": 4.1
+    },
+    "B4_poten_ingetrokken_vertices": 1530,
+    "B4_max_diepte_relatief": 0.071,
+    "B5_schaalfactor": 0.5063,
+    "B5_spanwijdte_m": 1.36,
+    "B6_textuur_px": {
+     "kleur": 1024,
+     "ruwheid_metaal": 512,
+     "normaal": 512
+    }
+   },
+   "R1_fragmenten": 2,
+   "R1_driehoeken_verwijderd": 216,
+   "R2_artlist_staart_driehoeken_verwijderd": 660,
+   "R2_staartlengte_m": 0.23,
+   "R4_kenmerken_geverfd": [
+    "ondervleugel",
+    "bandering",
+    "pennengrenzen",
+    "achterrand",
+    "vingertoppen",
+    "polsvlek",
+    "romp onderzijde",
+    "buikschild",
+    "witte stuit"
+   ]
+  }
+ },
+ "openPoints": [
+  "Ronde 2: kenmerken geverfd naar bronbeschrijvingen (Vogelbescherming, Naturalis, Birds in Flight); referentiebeelden van Birds in Flight niet zelf bekeken (geen beeldtoegang); eigenaar toetst visueel.",
+  "Ronde 2: stuurpennen zijn eigen geometrie; armpennen en dekveren niet afzonderlijk gemodelleerd (overlap alleen in de textuur)."
+ ]
+}

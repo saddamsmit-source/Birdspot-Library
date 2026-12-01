@@ -5,6 +5,15 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.93 · 3D-bouwproef: roofvogelpaar ronde 2, alleen in testmodus (1 december 2026)
+
+Het Artlist-roofvogelpaar heeft een tweede afwerking op de lat van de IJsvogelproef. De gebruikte modellen zijn dezelfde betaalde generaties; er zijn geen nieuwe credits gebruikt. Nieuw:
+- de Buizerd heeft een kortere, fijn gebandeerde staart van twaalf overlappende pennen;
+- de Ruigpootbuizerd-vrouw heeft een witte staartbasis met brede zwarte eindband, grote zwarte polsvlekken, een donker buikschild en een lichte ondervleugel;
+- de lichte volwassen Buizerd is opnieuw opgebouwd.
+
+Kenmerken staan in het model zelf. Een aanwijzer verschijnt alleen als het kenmerk vanuit de gekozen hoek zichtbaar en gecontroleerd is. Oud en nieuw zijn in de viewer te kiezen. Alles blijft TEST_ONLY en is als AI-model gemarkeerd. Het versienummer slaat 1.27.86–1.27.92 over, omdat die al in een parallelle IJsvogelproef in gebruik zijn.
+
 ## Aviandra 1.27.85 · 3D-bouwproef: Artlist-roofvogelpaar, alleen in testmodus (1 december 2026)
 
 Het roofvogelpaar heeft nu ook een Artlist-uitvoering (Hyper3D Rodin v2.5 Fast): Buizerd en Ruigpootbuizerd, volwassen, plus een lichte volwassen Buizerd als textuurvariant. Alles blijft TEST_ONLY en is alleen zichtbaar met `?3dtest=1`. Kenmerken die het Artlist-model niet natuurgetrouw toont, krijgen geen aanwijzer maar een melding. Bij een laadfout tijdens het wisselen verschijnen de gidsfoto's.

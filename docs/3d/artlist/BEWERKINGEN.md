@@ -78,7 +78,7 @@ Europese referenties: de herkomst van de gidsfoto's (iNaturalist) is in deze ron
 
 ## 4. Rechten
 
-- Artlist-gebruiksvoorwaarden voor AI-generaties (eigendom, commercieel gebruik, verspreiding als losse GLB in een app): **UNKNOWN**. Niet gecontroleerd; de webcontrole vroeg goedkeuring. Tot de eigenaar dit heeft bevestigd blijven de modellen TEST_ONLY en niet in de gewone gids.
+- Artlist-gebruiksvoorwaarden: in ronde 2 nagekeken; zie `REFERENTIES_RONDE2.md` §3. Status PARTIALLY VERIFIED: toegestaan mits het model als AI-output wordt vermeld. De modellen blijven TEST_ONLY.
 - De bewerkingen (B1–B7) en de scripts zijn intern.
 
 ## 5. Metingen (proxy; geen Samsung)
@@ -93,3 +93,37 @@ Lokale Chromium met SwiftShader, server zonder gzip, zie `metingen-artlist.json`
 | CPU 4× trager, 1,6 Mbps / 150 ms | | 10,3 s |
 
 De Artlist-modellen comprimeren slecht met gzip, omdat de texturen al JPEG zijn.
+
+
+## 6. Ronde 2 (1 december 2026): afwerking op de IJsvogel-lat
+
+Script: `tools/models3d/artlist_refine.py`, op dezelfde betaalde generaties, met de houding van ronde 1. Geen nieuwe credits. Kleden en bronnen: `REFERENTIES_RONDE2.md`.
+
+| Kleed | R1 losse delen weg | R2 Artlist-staartdriehoeken weg | R2 nieuwe staart | R4 kenmerken in het model |
+|---|---|---|---|---|
+| sp005-adult | 1 fragment(en), 4 driehoeken | 1734 | 19 cm | ondervleugel, bandering, pennengrenzen, achterrand, vingertoppen, polsvlek, romp onderzijde, borstband |
+| sp005-light-adult | 1 fragment(en), 4 driehoeken | 1734 | 19 cm | ondervleugel, bandering, pennengrenzen, achterrand, vingertoppen, polsvlek, romp onderzijde, gebandeerde flanken |
+| sp253-adult-f | 2 fragment(en), 216 driehoeken | 660 | 23 cm | ondervleugel, bandering, pennengrenzen, achterrand, vingertoppen, polsvlek, romp onderzijde, buikschild, witte stuit |
+
+**Wat er handmatig is aangepast**
+
+| Stap | Wat |
+|---|---|
+| R1 | Losse fragmenten die niet aan de vogel vastzitten verwijderd (bij de Ruigpoot aan de vleugelpunten). |
+| R2 | Artlist-staart vervangen door 12 overlappende stuurpennen (centraal paar bovenop). Gespreid (56°) en gesloten (12°), met eigen kleur voor boven- en onderzijde. Buizerd 19 cm met 10 smalle bandjes en een iets bredere eindband. Ruigpoot 23 cm met witte basis (62%), brede zwarte band en lichte punt. |
+| R3 | Losse armpentoppen langs de achterrand geprobeerd, maar teruggedraaid: ze oogden blokkig in close-up. Overlap staat nu alleen in de textuur (pennengrenzen). |
+| R4 | De Artlist-textuur is in 3D gebakken (per texel positie en normaal) en per kleed overgeschilderd met behoud van de veerstructuur. Ondervleugeldekveren, slagpennen met bandering, pennengrenzen, achterrand vanaf de echte rand (Buizerd 3,2 cm, Ruigpoot-vrouw 2,0 cm), vingertoppen, polsvlek (Buizerd komma, Ruigpoot blok), romp onderzijde (borstband of buikschild), witte stuit (Ruigpoot) en lichte handpenbasis van boven (Ruigpoot). |
+| R5 | Lichte volwassen Buizerd naar dezelfde methode opgebouwd volgens de bijschriften van Birds in Flight (BIF1360–1363). |
+
+Bestanden (ronde 2): Buizerd 1,352,604 bytes, lichte Buizerd 1,397,132 bytes, Ruigpoot 1,487,480 bytes. Scène: `scene-buizerd-ruigpoot-ronde2.glb` (twee aparte nodes).
+
+**Oud ↔ nieuw:** `renders/ronde2/vergelijk-{volwassen,licht}-{hele-vogel-onder,hele-vogel-boven,hele-vogel-zij,closeup-staart,closeup-pols,closeup-buik}.png`. Viewer op 390 px, zelfde schaal, camera, belichting en houding. Oud = ronde 1 (`ece720c`, bytes ongewijzigd, getest).
+
+**Resterende afwijkingen ronde 2**
+1. Ruigpoot: kop en borst hangen nog lager dan in een echte glijvlucht (vervorming ronde 1). In het zijaanzicht zichtbaar.
+2. Ingetrokken poten zijn van onderen nog als lichte vormen bij de onderstaartdekveren te zien. Bij de staartaanzet blijft een kleine overgangsrand.
+3. Bandering en pennengrenzen zijn regelmatige patronen. Losse dekveren en armpennen zijn niet als geometrie gemodelleerd (de IJsvogel in #431 heeft dat wel).
+4. Buizerd: de borstband en de buikbandering zijn schematisch. Bij het middelkleed blijft de lichte band breed.
+5. Lichte volwassen Buizerd: gebouwd naar bijschriften. Een eigen referentiefoto met passende rechten ontbreekt, dus dit is niet tegen een beeld getoetst.
+6. Het Putze-beeld en de BIF-beelden zijn door Claude niet zelf bekeken. Visuele toets door eigenaar of ChatGPT nodig.
+7. Grootte 1,35–1,49 MB per model. Wisselen naar ronde 2 met CPU 4× trager en 1,6 Mbps (zonder gzip): ca. 14,6 s.

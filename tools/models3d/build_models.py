@@ -733,14 +733,14 @@ def main():
                             'Vleugelstand is één glijvluchthouding; actieve vlucht en bidden ontbreken.']}] if not only_ij else []),
         ]}
     # Artlist-varianten (tools/models3d/artlist_compose.py) toevoegen aan het roofvogelpaar, als ze bestaan.
-    art = OUT / 'artlist-variants.json'
     pair = next((m for m in manifest['models'] if m['mode'] == 'pair'), None)
-    if pair and art.exists():
-        extra = json.loads(art.read_text(encoding='utf-8'))
-        pair['a']['variants'] += extra['a']
-        pair['b']['variants'] += extra['b']
-        pair['pairs'] += extra['pairs']
-        pair['openPoints'] += extra.get('openPoints', [])
+    for art in (OUT / 'artlist-variants.json', OUT / 'artlist2-variants.json'):   # ronde 1 en ronde 2
+        if pair and art.exists():
+            extra = json.loads(art.read_text(encoding='utf-8'))
+            pair['a']['variants'] += extra['a']
+            pair['b']['variants'] += extra['b']
+            pair['pairs'] += extra['pairs']
+            pair['openPoints'] += extra.get('openPoints', [])
     (OUT / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     # Kleine, precachebare index voor de soortkaart (geen modeldata): welke soort/paar heeft een model en met welke status.
     index = {'single': {m['species']: {'id': m['id'], 'status': m['guideStatus']} for m in manifest['models'] if m['mode'] == 'single'},

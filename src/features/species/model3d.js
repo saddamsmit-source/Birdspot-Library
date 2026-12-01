@@ -216,8 +216,10 @@ async function createViewer({ THREE, model, body, overlay, initialVariant = null
         setVariant('a', model.a.variants.find(v => v.key === p.a)),
         setVariant('b', model.b.variants.find(v => v.key === p.b)),
       ]);
-      body.querySelector('[data-vp="a"]').textContent = slots.a.variant.label;
-      body.querySelector('[data-vp="b"]').textContent = slots.b.variant.label;
+      // AI-gegenereerde modellen altijd als zodanig benoemen (Artlist-licentie: AI-output duidelijk vermelden).
+      const vpLabel = v => v.label + (v.aiGenerated ? ' · AI-model' : '');
+      body.querySelector('[data-vp="a"]').textContent = vpLabel(slots.a.variant);
+      body.querySelector('[data-vp="b"]').textContent = vpLabel(slots.b.variant);
     } else {
       await setVariant('a', model.variants.find(v => v.key === variantKey));
     }
@@ -249,9 +251,10 @@ async function createViewer({ THREE, model, body, overlay, initialVariant = null
     controls.maxDistance = radius * 6;
   }
 
-  function setView({ azimuth, elevation, distanceFactor }, focus = null) {
-    // Kenmerkaanzicht: draai rond een punt tussen modelcentrum en kenmerk, zodat het kenmerk in beeld blijft.
-    target.copy(focus ? centre.clone().lerp(focus, 0.7) : centre);
+  function setView({ azimuth, elevation, distanceFactor, exact = false }, focus = null) {
+    // Kenmerkaanzicht: draai rond een punt tussen modelcentrum en kenmerk, zodat het kenmerk in beeld blijft
+    // (exact: precies op het kenmerk, voor close-ups).
+    target.copy(focus ? centre.clone().lerp(focus, exact ? 1 : 0.7) : centre);
     controls.target.copy(target);
     // Past op de smalste kant van de (eerste) viewport, ook in staande telefoonweergave.
     const vp0 = viewports()[0];
@@ -298,7 +301,8 @@ async function createViewer({ THREE, model, body, overlay, initialVariant = null
   function anchorFor(slotKey, chip) {
     const { spec, variant } = slots[slotKey];
     if (!chip || variant?.unreliable?.[chip.anchor]) return null; // kenmerk niet natuurgetrouw in dit model: niet aanwijzen
-    return (variant?.anchors || spec.anchors)?.[chip.anchor];
+    const anchor = (variant?.anchors || spec.anchors)?.[chip.anchor];
+    return anchor && anchor.verified !== false && anchor.position ? anchor : null; // alleen gecontroleerde kenmerken
   }
   function anchorVisible(anchor) {
     const p = new THREE.Vector3(...anchor.position);
