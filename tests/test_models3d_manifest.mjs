@@ -78,6 +78,16 @@ assert.ok(male.json.meshes.find(m => m.name === 'ondersnavel'), 'ondersnavel is 
 assert.ok(ij.anchors.snavelbasis && ij.chips.some(c => c.key === 'snavelbasis' && c.anchor === 'snavelbasis'), 'chip Snavelbasis met anker');
 assert.ok(ij.openPoints.length >= 2, 'bekende afwijkingen vastgelegd');
 
+// Seizoensvarianten tonen echte soortverschillen en zijn nooit geslachtsvarianten.
+const egrets = manifest.models.find(m => m.id === 'pair-sp245-sp082-winter');
+assert.deepEqual(egrets.pairs.map(v => v.key), ['winter', 'breeding']);
+assert.match(egrets.chips.find(c => c.key === 'geslacht').text, /hetzelfde verenkleed/);
+for (const [slot, uniqueGroup] of [['a', 'okerkleurige kruinveren'], ['b', 'twee witte sierveren in de nek']]) {
+  const [outside, breeding] = egrets[slot].variants.map(v => parseGlb(read(v.file)).json);
+  assert.ok(!outside.nodes[0].extras.fieldMarks[uniqueGroup], uniqueGroup);
+  assert.ok(breeding.nodes[0].extras.fieldMarks[uniqueGroup] > 0, uniqueGroup);
+}
+
 // 4. Zichtbaarheid: index volgt manifest; zonder testmodus geen enkel TEST_ONLY-model in de gewone gids.
 const { MODEL3D_INDEX, model3dFor, pair3dFor } = await import(new URL('src/features/species/models3dIndex.js', root));
 assert.equal(MODEL3D_INDEX.single.sp075?.status, 'TEST_ONLY');

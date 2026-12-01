@@ -146,6 +146,56 @@ def check_pair(p, width):
     return dt
 
 
+def check_egrets(p, width):
+    name, species, partner = ('Koereiger', 'sp245', 'sp082') if width != 390 else ('Kleine Zilverreiger', 'sp082', 'sp245')
+    open_species(p, name, species)
+    btn = p.locator(f'[data-model3d="pair"][data-partner="{partner}"]')
+    btn.click()
+    status, elapsed = wait_state(p)
+    assert status == 'ready', f'{width}px reigers: {status}'
+    assert p.locator('.m3d-vplabel').all_inner_texts() == ['Koereiger', 'Kleine Zilverreiger']
+    assert 'hetzelfde verenkleed' in p.locator('.m3d-note').first.inner_text()
+    assert p.locator('[data-tail]').count() == 0
+    assert p.locator('[data-variant]').count() == 2
+    assert p.locator('[data-variant="winter"]').get_attribute('aria-pressed') == 'true'
+    p.locator('[data-view="side"]').click()
+    start = cam(p)
+    assert abs(start['azimuth']) < 1
+    for chip in ('snavel', 'tenen', 'hals', 'romp', 'oog', 'vleugel', 'staart', 'poot', 'kruin', 'sierveren'):
+        button = p.locator(f'[data-chip="{chip}"]')
+        button.click()
+        assert button.get_attribute('aria-pressed') == 'true'
+        assert p.locator('[data-chip-panel]').inner_text()
+        assert cam(p)['distance'] < start['distance']
+    p.locator('.m3d-canvas').focus()
+    p.keyboard.press('ArrowRight')
+    current = cam(p)
+    if width == 390:
+        p.route('**/assets/models3d/*-egret-breeding-detail.glb',
+                lambda route: route.fulfill(status=503, body='laden mislukt'), times=1)
+        p.locator('[data-variant="breeding"]').click()
+        p.locator('[data-m3d-variant-error]').wait_for(state='visible')
+        assert p.locator('[data-variant="winter"]').get_attribute('aria-pressed') == 'true'
+        assert p.locator('[data-m3d-state="ready"][data-m3d-variant="winter"]').is_visible()
+    p.locator('[data-variant="breeding"]').click()
+    p.wait_for_function(f"{M}.dataset.m3dVariant === 'breeding'")
+    assert 'warm' in p.locator('[data-chip-panel]').inner_text()
+    assert all(abs(cam(p)[key] - value) < 1e-6 for key, value in current.items())
+    p.locator('[data-chip="kruin"]').click()
+    assert 'twee lange' in p.locator('[data-chip-panel]').inner_text()
+    p.locator('[data-chip="geslacht"]').click()
+    assert 'hetzelfde verenkleed' in p.locator('[data-chip-panel]').inner_text()
+    p.locator('[data-variant="winter"]').click()
+    p.wait_for_function(f"{M}.dataset.m3dVariant === 'winter'")
+    p.locator('[data-chip="tenen"]').click()
+    assert cam(p)['elevation'] > 24
+    p.locator('[data-m3d-reset]').click()
+    assert abs(cam(p)['azimuth'] - 30) < 1
+    no_overflow(p, f'{width}px reigers')
+    close_overlay(p, btn)
+    return elapsed
+
+
 def check_instrument(browser, base):
     """Meetinstrument: technisch doorlopen met vaste antwoorden. Geen meetresultaat; dat levert alleen een echte tester."""
     ctx = browser.new_context(viewport={'width': 360, 'height': 800}, reduced_motion='reduce', service_workers='block', accept_downloads=True)
@@ -194,7 +244,8 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         base = f'http://127.0.0.1:{server.server_address[1]}/'
         manifest = json.load(open('assets/models3d/manifest.json', encoding='utf-8'))
-        has_pair = any(m['mode'] == 'pair' for m in manifest['models'])
+        has_pair = any(m['id'] == 'pair-sp005-sp253-flight' for m in manifest['models'])
+        has_egrets = any(m['id'] == 'pair-sp245-sp082-winter' for m in manifest['models'])
         with sync_playwright() as pw:
             browser = pw.chromium.launch(args=ARGS)
             try:
@@ -212,6 +263,10 @@ def main():
                         open_species(p, 'Buizerd', 'sp005')
                         assert p.locator('[data-model3d]').count() == 0, f'{width}px: paarknop zichtbaar zonder testmodus'
                         p.locator('.signature-species-detail-close').click()
+                    if has_egrets:
+                        open_species(p, 'Koereiger', 'sp245')
+                        assert p.locator('[data-model3d]').count() == 0, 'reigerpaar zichtbaar zonder testmodus'
+                        p.locator('.signature-species-detail-close').click()
                     assert not any('aviandra-three' in r or '/models3d/' in r for r in requests), 'gewone gids vroeg 3D-bestanden op'
                     boot(p, base + '?3dtest=1')
                     requests.clear()
@@ -219,6 +274,9 @@ def main():
                     p.locator('.signature-species-detail-close').click()
                     if has_pair:
                         results[f'{width}px_paar_load_s'] = round(check_pair(p, width), 2)
+                        p.locator('.signature-species-detail-close').click()
+                    if has_egrets:
+                        results[f'{width}px_reigers_load_s'] = round(check_egrets(p, width), 2)
                         p.locator('.signature-species-detail-close').click()
                     assert not errors, errors
                     print(f'MODELS3D-BROWSER {width}px PASS: verborgen zonder testmodus, IJsvogel man/vrouw met vaste camera, chip/aanzicht, toetsenbord'
