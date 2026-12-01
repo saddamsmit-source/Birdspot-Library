@@ -344,7 +344,8 @@
 .map-sheet-handle::before { background: var(--muted); }
 
 /* Eén actieve toestand met vorm of tekst naast het kleurverschil. */
-:is(#screen-species, #screen-media) :is(.filter-chip, .signature-filter, #speciesOnlyFavorites),
+:is(#screen-species, #screen-media) :is(.filter-chip, .signature-filter),
+#screen-species #speciesOnlyFavorites,
 #screen-media .signature-media-actions button {
   min-height: var(--hit-field);
   border: 1px solid var(--field-border);
@@ -352,7 +353,8 @@
   color: var(--ink);
   font-size: .875rem;
 }
-:is(#screen-species, #screen-media) :is(.filter-chip, .signature-filter, #speciesOnlyFavorites)[aria-pressed="true"],
+:is(#screen-species, #screen-media) :is(.filter-chip, .signature-filter)[aria-pressed="true"],
+#screen-species #speciesOnlyFavorites[aria-pressed="true"],
 #screen-media .signature-media-actions button[aria-pressed="true"],
 .signature-species-detail-sheet .sd-tab[aria-selected="true"] {
   border-color: var(--brand);
@@ -360,7 +362,7 @@
   color: var(--brand);
   font-weight: 750;
 }
-#screen-species .filter-chip[aria-pressed="true"]::before { content: '✓ '; }
+#screen-species .filter-chip[aria-pressed="true"]:not([data-region], [data-season])::before { content: '✓ '; }
 #screen-species .species-filter__toggle,
 #screen-species .species-search,
 #screen-media .signature-media-tools :is(input, select),

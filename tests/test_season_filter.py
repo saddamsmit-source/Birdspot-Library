@@ -119,6 +119,13 @@ def main():
             season_toggle = p.locator("#seizoenFiltersToggle")
             season_toggle.click()
             assert p.locator("#seasonHideYearRound").is_hidden(), "I6-06 optie zichtbaar zonder seizoen"
+            seasons = p.locator('#seizoenFilters [data-season]')
+            assert seasons.locator('svg').count() == 4
+            for scheme in ('light', 'dark'):
+                p.emulate_media(color_scheme=scheme)
+                colours = seasons.evaluate_all("chips => chips.map(chip => getComputedStyle(chip).color)")
+                assert len(set(colours)) == 4, (scheme, colours)
+            print("I6-07 OK — vier herkenbare kleuraccenten in licht en donker")
             season_toggle.click()
             assert f"/{len(species)} soorten waargenomen" in p.locator("#speciesSub").inner_text()
 
