@@ -268,7 +268,8 @@ def main():
             browser = pw.chromium.launch(headless=True, args=[
                 '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream',
             ])
-            for width in (320, 390):
+            for width, existing_pins in ((320, False), (390, False), (390, True)):
+                # De oude-pinnentest begint in een nieuw profiel met zijn eigen lokale opslag en IndexedDB.
                 ctx = browser.new_context(viewport={'width': width, 'height': 844},
                                           timezone_id='Europe/Amsterdam', reduced_motion='reduce',
                                           geolocation={'latitude': 51.9244, 'longitude': 4.4777, 'accuracy': 8},
@@ -287,13 +288,10 @@ def main():
                 page.on('pageerror', lambda error: errors.append(str(error)))
                 page.clock.set_fixed_time(DATE)
                 page.goto(url, wait_until='domcontentloaded')
-                check(page, width)
-                if width == 390:
-                    # Leeg profiel: sinds de 2B-afronding staan plekken in IndexedDB, dus die ook wissen.
-                    page.evaluate("""() => { localStorage.clear(); return new Promise((ok, no) => {
-                      const r = indexedDB.deleteDatabase('birdspot-library'); r.onsuccess = () => ok(); r.onerror = () => no(r.error); }); }""")
-                    page.reload(wait_until='domcontentloaded')
+                if existing_pins:
                     check_existing_pins(page)
+                else:
+                    check(page, width)
                 assert not errors, errors
                 ctx.close()
             browser.close()
