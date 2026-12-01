@@ -13,6 +13,8 @@ export const MODELS_CACHE = 'aviandra-models-v1';
 let engineAttempt = 0;
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const vpLabel = variant => variant.label + (variant.aiGenerated ? ' · AI-model' : '');
+const hasTailStates = root => { let f = false, c = false; root?.traverse(o => { if (o.name === 'tail_fanned') f = true; if (o.name === 'tail_closed') c = true; }); return f && c; };
 const asset = path => new URL(String(path).replace(/^\//, ''), base).href;
 
 export function webglAvailable() {
@@ -180,10 +182,11 @@ async function createViewer({ THREE, model, body, overlay }) {
           <button type="button" data-view="quarter">Driekwart</button>
           <button type="button" data-view="front">Vooraanzicht</button></div>`
         : pairMode ? `<div class="m3d-seg" role="group" aria-label="Aanzicht">
-          <button type="button" data-view="under">Onderaanzicht</button>
-          <button type="button" data-view="top">Bovenaanzicht</button>
-          <button type="button" data-view="front">Vooraanzicht</button></div>
-        <div class="m3d-seg" role="group" aria-label="Staart">
+          <button type="button" data-view="under">Onder</button>
+          <button type="button" data-view="top">Boven</button>
+          <button type="button" data-view="side">Zij</button>
+          <button type="button" data-view="quarter">Driekwart</button></div>
+        <div class="m3d-seg" role="group" aria-label="Staart" data-tail-group>
           <button type="button" data-tail="fanned" aria-pressed="true">Staart gespreid</button>
           <button type="button" data-tail="closed" aria-pressed="false">Staart gesloten</button></div>` : ''}
       <div class="m3d-chips" role="group" aria-label="Kenmerken">
@@ -268,8 +271,11 @@ async function createViewer({ THREE, model, body, overlay }) {
       if (standingPair) await Promise.all([loadGlb(left.file), loadGlb(right.file)]);
       await Promise.all([setVariant('a', left), setVariant('b', right)]);
       pairKey = selectedPair;
-      body.querySelector('[data-vp="a"]').textContent = slots.a.variant.label;
-      body.querySelector('[data-vp="b"]').textContent = slots.b.variant.label;
+      body.querySelector('[data-vp="a"]').textContent = vpLabel(slots.a.variant);
+      body.querySelector('[data-vp="b"]').textContent = vpLabel(slots.b.variant);
+      // Staartknoppen alleen als beide modellen een gespreide én gesloten staart hebben.
+      const tailGroup = body.querySelector('[data-tail-group]');
+      if (tailGroup) tailGroup.hidden = !Object.values(slots).every(sl => hasTailStates(sl.root));
     } else {
       await setVariant('a', model.variants.find(v => v.key === variantKey));
     }
@@ -315,6 +321,14 @@ async function createViewer({ THREE, model, body, overlay }) {
     controls.update();
     render();
   }
+  // Vliegend paar: vaste aanzichten van onder, boven, opzij (vleugelpunt) en driekwart van onderen.
+  const flightViews = {
+    under: { azimuth: 0, elevation: -89, distanceFactor: 1.0 },
+    top: { azimuth: 0, elevation: 89, distanceFactor: 1.0 },
+    side: { azimuth: 0, elevation: 0, distanceFactor: 1.0 },
+    quarter: { azimuth: 35, elevation: -30, distanceFactor: 1.0 },
+    front: { azimuth: 90, elevation: 4, distanceFactor: 1.0 },
+  };
   const defaultView = standingPair ? standingViews.quarter : pairMode ? { azimuth: 25, elevation: -55, distanceFactor: 1.0 } : { azimuth: 18, elevation: 6, distanceFactor: 1.0 };
 
   function viewports() {
@@ -343,8 +357,8 @@ async function createViewer({ THREE, model, body, overlay }) {
       const offset = featureOffsets?.[vp.key];
       if (offset) camera.position.add(offset);
       renderer.render(slots[vp.key].scene, camera);
+      placePointer(vp); // met dezelfde (eventueel verschoven) camera als de weergave
       if (offset) camera.position.sub(offset);
-      placePointer(vp);
     }
     overlay.dataset.m3dFrames = String(Number(overlay.dataset.m3dFrames || 0) + 1);
   }
@@ -359,30 +373,51 @@ async function createViewer({ THREE, model, body, overlay }) {
     const toCam = camera.position.clone().sub(p).normalize();
     return n.dot(toCam) > 0.2;
   }
+  // Aanwijzer alleen als het kenmerk niet achter het eigen model ligt: straal camera → kenmerk mag niets eerder raken.
+  const raycaster = THREE.Raycaster ? new THREE.Raycaster() : null;
+  const shown = o => { for (let x = o; x; x = x.parent) if (x.visible === false) return false; return true; };
+  function occluded(slotKey, anchor) {
+    const root = slots[slotKey]?.root;
+    if (!root || !raycaster) return false;
+    const p = new THREE.Vector3(...anchor.position);
+    const dir = p.clone().sub(camera.position);
+    const dist = dir.length();
+    raycaster.set(camera.position, dir.normalize());
+    raycaster.far = dist + radius;
+    const hit = raycaster.intersectObject(root, true).find(h => shown(h.object));
+    return !!hit && hit.distance < dist - 0.025 * radius;
+  }
   function placePointer(vp) {
     const el = body.querySelector(`[data-pointer="${vp.key}"]`);
     const chip = activeChip && model.chips.find(c => c.key === activeChip);
     let anchor = anchorFor(vp.key, chip);
     if (!el) return;
-    if (!anchor) { el.hidden = true; el.dataset.visible = 'false'; return; }
-    // Symmetrisch kenmerk: gebruik de kant die naar de camera wijst.
-    if (anchor.mirror && !anchorVisible(anchor)) {
-      const [x, y, z] = anchor.position, [nx, ny, nz] = anchor.normal;
-      anchor = { position: [x, y, -z], normal: [nx, ny, -nz] };
+    if (!anchor) { el.hidden = true; el.dataset.visible = 'false'; el.dataset.occluded = 'false'; return; }
+    // Symmetrisch kenmerk: gebruik de kant die naar de camera wijst en niet bedekt is.
+    const mirrored = a => ({ position: [a.position[0], a.position[1], -a.position[2]], normal: [a.normal[0], a.normal[1], -a.normal[2]] });
+    const candidates = anchor.mirror ? [anchor, mirrored(anchor)] : [anchor];
+    let best = null;
+    for (const c of candidates) {
+      const facing = anchorVisible(c);
+      const hidden = facing && occluded(vp.key, c);
+      if (facing && !hidden) { best = { a: c, occluded: false }; break; }
+      if (!best || (facing && !best.facing)) best = { a: c, occluded: hidden, facing };
     }
+    anchor = best.a;
     const p = new THREE.Vector3(...anchor.position).project(camera);
     const sx = vp.x + (p.x + 1) / 2 * vp.w, sy = vp.y + (1 - p.y) / 2 * vp.h;
     const inside = p.z < 1 && sx >= vp.x && sx <= vp.x + vp.w && sy >= vp.y && sy <= vp.y + vp.h;
-    const visible = inside && anchorVisible(anchor);
+    const visible = inside && anchorVisible(anchor) && !best.occluded;
     el.hidden = !visible;
     el.style.transform = `translate(${sx}px, ${sy}px)`;
     el.dataset.visible = String(visible);
+    el.dataset.occluded = String(!!best.occluded);
   }
 
   function chipText(chip) {
     if (!chip) return '';
     if (typeof chip.text === 'string') return chip.text;
-    return chip.text[standingPair ? pairKey : pairMode ? 'male' : variantKey] || '';
+    return chip.text[pairMode ? (chip.text[pairKey] !== undefined ? pairKey : 'male') : variantKey] || '';
   }
   function updateChipPanel() {
     const panel = body.querySelector('[data-chip-panel]');
@@ -417,7 +452,7 @@ async function createViewer({ THREE, model, body, overlay }) {
     if (!chip?.view) return;
     const first = !pairMode && anchorFor('a', chip);
     setView(chip.view, first ? new THREE.Vector3(...first.position) : null);
-    if (standingPair) centrePairFeature(chip);
+    if (pairMode) centrePairFeature(chip); // close-up: kenmerk in het midden van beide beelden
   }
 
   function key(e) {
@@ -464,13 +499,13 @@ async function createViewer({ THREE, model, body, overlay }) {
     const c = e.target.closest('[data-chip]');
     if (c) {
       activeChip = activeChip === c.dataset.chip ? null : c.dataset.chip;
-      if (standingPair && activeChip) showFeature(model.chips.find(chip => chip.key === activeChip));
+      if (pairMode && activeChip) showFeature(model.chips.find(chip => chip.key === activeChip));
       updateChipPanel();
       return;
     }
     if (e.target.closest('[data-chip-view]')) { showFeature(model.chips.find(x => x.key === activeChip)); updateChipPanel(); return; }
     const view = e.target.closest('[data-view]')?.dataset.view;
-    if (view) { setView(standingPair ? standingViews[view] : view === 'under' ? { azimuth: 0, elevation: -89, distanceFactor: 1.0 } : view === 'top' ? { azimuth: 0, elevation: 89, distanceFactor: 1.0 } : { azimuth: 90, elevation: 4, distanceFactor: 1.0 }); updateChipPanel(); return; }
+    if (view) { setView(standingPair ? standingViews[view] : flightViews[view]); updateChipPanel(); return; }
     const t = e.target.closest('[data-tail]')?.dataset.tail;
     if (t) {
       tail = t;
@@ -524,7 +559,8 @@ async function createViewer({ THREE, model, body, overlay }) {
   overlay.m3d = {
     camera: () => { const o = camera.position.clone().sub(target); const r = o.length(); return { azimuth: THREE.MathUtils.radToDeg(Math.atan2(o.x, o.z)), elevation: THREE.MathUtils.radToDeg(Math.asin(o.y / r)), distance: r }; },
     setView, render: draw,
-    pointers: () => [...body.querySelectorAll('.m3d-pointer')].map(p => ({ key: p.dataset.pointer, visible: p.dataset.visible === 'true' })),
+    pointers: () => [...body.querySelectorAll('.m3d-pointer')].map(p => ({ key: p.dataset.pointer, visible: p.dataset.visible === 'true', occluded: p.dataset.occluded === 'true' })),
+    occludedAt: (slotKey, position) => occluded(slotKey, { position }),
     tail: () => tail,
   };
 

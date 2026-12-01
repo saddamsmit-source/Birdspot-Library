@@ -1200,6 +1200,394 @@
           }
         }
       ]
+    },
+    {
+      "id": "roofvogels",
+      "title": "Buizerd & Ruigpootbuizerd · glijvlucht",
+      "mode": "pair",
+      "pose": "vlucht",
+      "guideStatus": "TEST_ONLY",
+      "note": "AI-model (Artlist), lokaal bewerkt. Getoond: volwassen Buizerd (gewoon of licht kleed) naast een volwassen vrouwtje Ruigpootbuizerd. Testversie: nog niet beoordeeld voor de veldgids.",
+      "openPoints": [
+        "AI-model: gegenereerd met Artlist en lokaal bijgewerkt (staart, veren, textuur).",
+        "Het Ruigpootbuizerd-model is een volwassen vrouwtje; mannetjes hebben meestal een lichtere buik en meer staartbanden.",
+        "Toets tegen veldfoto's staat open."
+      ],
+      "fallback": [
+        "Ruigpootbuizerd (volwassen vrouwtje): witte staartbasis met één brede donkere eindband, donker buikschild, grote zwarte polsvlekken.",
+        "Buizerd: fijn gebandeerde staart met donkere eindband, lichte borstband, donkere vleugelachterrand; lichte vogels hebben een bijna witte borst."
+      ],
+      "pairs": [
+        {
+          "key": "gewoon",
+          "label": "Buizerd gewoon",
+          "a": "gewoon",
+          "b": "vrouw"
+        },
+        {
+          "key": "licht",
+          "label": "Buizerd licht",
+          "a": "licht",
+          "b": "vrouw"
+        }
+      ],
+      "chips": [
+        {
+          "key": "polsvlek",
+          "anchor": "polsvlek",
+          "label": "Polsvlek",
+          "view": {
+            "azimuth": 12,
+            "elevation": -62,
+            "distanceFactor": 0.42
+          },
+          "text": {
+            "gewoon": "Buizerd: donkere komma bij de pols. Ruigpootbuizerd: grote, onregelmatige zwarte vlek die de dekveren volgt.",
+            "licht": "Ook een lichte Buizerd kan een donkere polsvlek hebben, meestal kleiner. Ruigpootbuizerd: groot en zwart."
+          },
+          "together": "Nooit alleen beslissend; combineer met staart en buik.",
+          "uncertain": "Onzeker als alleen de polsvlek zichtbaar is."
+        },
+        {
+          "key": "buik",
+          "anchor": "buik",
+          "label": "Buik",
+          "view": {
+            "azimuth": 0,
+            "elevation": -70,
+            "distanceFactor": 0.45
+          },
+          "text": {
+            "gewoon": "Ruigpootbuizerd-vrouwtje: donker buikschild. Buizerd: donkere borst met lichte U-band.",
+            "licht": "Lichte Buizerd: bijna witte borst en buik. Ruigpootbuizerd-vrouwtje: donker buikschild onder een lichte borst."
+          },
+          "together": "Combineer met staartcontrast.",
+          "uncertain": "Buizerds variëren sterk; mannetjes Ruigpoot hebben een minder uitgesproken buikschild."
+        },
+        {
+          "key": "staartbasis",
+          "anchor": "staartbasis",
+          "label": "Staartbasis",
+          "view": {
+            "azimuth": -25,
+            "elevation": -58,
+            "distanceFactor": 0.4
+          },
+          "text": "Ruigpootbuizerd: helderwitte staartbasis, de dekveren gaan over in witte stuurpennen. Buizerd: grijsbruin, fijn gebandeerd.",
+          "together": "Beoordeel samen met de eindband.",
+          "uncertain": "Lichte Buizerds kunnen een lichte staartbasis hebben."
+        },
+        {
+          "key": "eindband",
+          "anchor": "eindband",
+          "label": "Eindband",
+          "view": {
+            "azimuth": -30,
+            "elevation": -55,
+            "distanceFactor": 0.38
+          },
+          "text": "Ruigpootbuizerd-vrouwtje: één brede donkere eindband. Buizerd: smalle bandjes met een iets bredere donkere band voor de punt.",
+          "uncertain": "Onzeker bij gesloten staart of tegenlicht."
+        },
+        {
+          "key": "achterrand",
+          "anchor": "achterrand",
+          "label": "Vleugelachterrand",
+          "view": {
+            "azimuth": -10,
+            "elevation": -65,
+            "distanceFactor": 0.45
+          },
+          "text": {
+            "gewoon": "Beide: donkere achterrand van de vleugel; bij de Buizerd scherp, bij de Ruigpootbuizerd breder en vager.",
+            "licht": "Lichte Buizerd: sterk contrast tussen de lichte borst en de brede donkere vleugelachterrand."
+          }
+        },
+        {
+          "key": "handpennen",
+          "anchor": "handpennen",
+          "label": "Handpennen",
+          "view": {
+            "azimuth": 15,
+            "elevation": -55,
+            "distanceFactor": 0.42
+          },
+          "text": "Gespreide handpennen (\"vingers\") met donkere toppen. De Ruigpootbuizerd heeft langere, smallere vleugels."
+        }
+      ],
+      "a": {
+        "species": "sp005",
+        "name": "Buizerd",
+        "variants": [
+          {
+            "key": "gewoon",
+            "label": "Buizerd · volwassen",
+            "kleed": "gewoon",
+            "file": "assets/models3d/sp005-buizerd-gewoon.glb",
+            "aiGenerated": true,
+            "source": "Artlist Hyper3D Rodin v2.5 Fast + lokale bewerking (ronde 2b)",
+            "bytes": 1394244,
+            "sha256": "6578c5e86f83003702db74d3df509bbbb85b20a0b26134e7c88b2c3de23004e2",
+            "anchors": {
+              "eindband": {
+                "position": [
+                  -0.22257,
+                  -0.01917,
+                  0.0
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              "staartbasis": {
+                "position": [
+                  -0.1496,
+                  -0.02017,
+                  0.0038
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              "buik": {
+                "position": [
+                  0.09493,
+                  -0.06125,
+                  -0.00241
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              "polsvlek": {
+                "position": [
+                  0.03968,
+                  0.07239,
+                  0.33492
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ],
+                "mirror": true
+              },
+              "achterrand": {
+                "position": [
+                  -0.10132,
+                  0.11391,
+                  0.32125
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ],
+                "mirror": true
+              },
+              "handpennen": {
+                "position": [
+                  0.02454,
+                  0.10781,
+                  0.53105
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ],
+                "mirror": true
+              }
+            }
+          },
+          {
+            "key": "licht",
+            "label": "Buizerd · volwassen, licht kleed",
+            "kleed": "licht",
+            "file": "assets/models3d/sp005-buizerd-licht.glb",
+            "aiGenerated": true,
+            "source": "Artlist Hyper3D Rodin v2.5 Fast + lokale bewerking (ronde 2b)",
+            "bytes": 1438800,
+            "sha256": "8bdf3690b1903ce896174a8fd4df4d0cb91871edfbf81f19ce91f267e072e7fe",
+            "anchors": {
+              "eindband": {
+                "position": [
+                  -0.22257,
+                  -0.01917,
+                  0.0
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              "staartbasis": {
+                "position": [
+                  -0.1496,
+                  -0.02017,
+                  0.0038
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              "buik": {
+                "position": [
+                  0.0639,
+                  -0.05602,
+                  -0.00214
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              "polsvlek": {
+                "position": [
+                  0.03984,
+                  0.07213,
+                  0.33399
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ],
+                "mirror": true
+              },
+              "achterrand": {
+                "position": [
+                  -0.10132,
+                  0.11391,
+                  0.32125
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ],
+                "mirror": true
+              },
+              "handpennen": {
+                "position": [
+                  0.02454,
+                  0.10781,
+                  0.53105
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ],
+                "mirror": true
+              }
+            }
+          }
+        ]
+      },
+      "b": {
+        "species": "sp253",
+        "name": "Ruigpootbuizerd",
+        "variants": [
+          {
+            "key": "vrouw",
+            "label": "Ruigpootbuizerd · volwassen vrouwtje",
+            "kleed": "volwassen vrouwtje",
+            "file": "assets/models3d/sp253-ruigpoot-vrouw.glb",
+            "aiGenerated": true,
+            "source": "Artlist Hyper3D Rodin v2.5 Fast + lokale bewerking (ronde 2b)",
+            "bytes": 1529544,
+            "sha256": "8f4914a5e98eb62c5b10e741f4eb756bbb00e005b301ff34248656e32e86dff8",
+            "anchors": {
+              "eindband": {
+                "position": [
+                  -0.25594,
+                  -0.0077,
+                  0.00118
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              "staartbasis": {
+                "position": [
+                  -0.16,
+                  -0.00387,
+                  0.00481
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              "buik": {
+                "position": [
+                  0.02229,
+                  -0.05232,
+                  -0.00116
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ]
+              },
+              "polsvlek": {
+                "position": [
+                  0.09062,
+                  0.02004,
+                  0.37433
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ],
+                "mirror": true
+              },
+              "achterrand": {
+                "position": [
+                  -0.05317,
+                  0.08747,
+                  0.37042
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ],
+                "mirror": true
+              },
+              "handpennen": {
+                "position": [
+                  0.03335,
+                  0.04969,
+                  0.60141
+                ],
+                "normal": [
+                  0,
+                  -1,
+                  0
+                ],
+                "mirror": true
+              }
+            }
+          }
+        ]
+      }
     }
   ]
 }
