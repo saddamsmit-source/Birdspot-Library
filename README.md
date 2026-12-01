@@ -5,6 +5,12 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.100 · Elke reiger op zijn eigen soortkaart
+
+Open **3D bekijken** op de kaart van de **Koereiger** of **Kleine Zilverreiger** en wissel tussen **Mannetje** en **Vrouwtje**. Eén vogel vult het 3D-venster. Je kunt beide voorbeeldvogels in broedkleed en buiten broedkleed bekijken. De geslachtskeuze en kijkhoek blijven behouden bij een kleedwissel. Per soort zijn herkenningsdetails, een terugvalbeeld en optionele offline opslag beschikbaar.
+
+De twee geslachtsweergaven per soort gebruiken de bestaande, getextureerde GLB's met verschillende voorbeeldmaten. Het oker van de Koereiger en de witte sierveren van de Kleine Zilverreiger horen bij het broedkleed van beide geslachten. De voorbeeldmaten zijn geen identificatiegrens: voor de Koereiger is vrijwel gelijke schaal gebruikt, voor de Kleine Zilverreiger de verhouding van de gemiddelde lengtes in één gemeten populatie. [Koereiger · Blasco-Zumeta en Heinze](https://www.blascozumeta.com/specie_files/01110_ENG_Bubulcus_ibis_aranzadi.pdf) · [Kleine Zilverreiger · Blasco-Zumeta en Heinze](https://www.blascozumeta.com/specie_files/01190_Egretta_garzetta_E.pdf) · [Nota 2000, tabel 1](https://doi.org/10.3838/jjo.49.51)
+
 ## Aviandra 1.27.96 · Vogels bekijken in 3D
 
 Op de soortkaarten van IJsvogel, Koereiger en Kleine Zilverreiger staat boven de hoofdfoto **3D bekijken**. De modellen openen naast elkaar en delen bij draaien en zoomen dezelfde kijkhoek. Gebruik **Zijaanzicht**, **Driekwart**, **Vooraanzicht** of de knoppen voor herkenningskenmerken. Bij de IJsvogel toont **Ondersnavel** het mannetje en vrouwtje naast elkaar. Bij de reigers kun je tussen Tripo High, Rodin Fast en het model **Buiten broedkleed** wisselen. Okerkleur bij de Koereiger hoort bij het broedkleed en is geen betrouwbaar geslachtskenmerk.
