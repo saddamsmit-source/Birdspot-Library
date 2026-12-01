@@ -5,6 +5,30 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.92 · Kop, hals en snavel van de IJsvogel
+
+De 3D-proef heeft een natuurlijkere overgang van kruin naar nek. De oranje oorstreek, witte halsvlek en witte keel zijn afzonderlijk zichtbaar. De snavelnaad en de donker uitlopende ondersnavel van het vrouwtje zijn uitgewerkt. Met **Bekijk snavels** zie je beide snavels schuiner van opzij. De proef blijft bedoeld voor visuele beoordeling.
+
+## Aviandra 1.27.91 · Kortere, gelaagde staart van de IJsvogel
+
+De 3D-proef heeft een korte ruststaart met overlappende pennen en stuitdekveren. Een diepere blauwe staart sluit aan op de turquoise rug. Ook de structuur op borst en gevouwen vleugels is verfijnd. Beide volwassen varianten delen dezelfde vorm en hebben elk hun eigen snavelkleur. De proef blijft bedoeld voor visuele beoordeling.
+
+## Aviandra 1.27.90 · Kop en gevouwen vleugel in 3D
+
+De besloten IJsvogelproef toont de ooglens en het ooglid in 3D, onregelmatigere kruinveren en overlappende slagpennen en dekveren. Hetzelfde vleugelontwerp sluit aan op beide flanken van het mannetje en het vrouwtje. De vorm van de kop en het verschil aan de ondersnavel blijven gelijk aan de vorige proef. Het model is bedoeld voor visuele beoordeling.
+
+## Aviandra 1.27.89 · Meer detail in de besloten IJsvogelproef
+
+De twee draaibare Artlist-varianten krijgen een fijnere gestippelde kruin, meer tekening op borst en vleugels, een langere slanke snavel en een kortere staart. De kijker kadert de vogels groter in en houdt het onderscheid aan de ondersnavel zichtbaar. De intro is de visuele referentie. Dit model blijft een proef voor beoordeling.
+
+## Aviandra 1.27.88 · Direct naar de besloten 3D-proef
+
+De link met `?proef=ijsvogel-3d` opent in de besloten preview direct de IJsvogelkaart. **Bekijk IJsvogel in 3D** staat boven de hoofdfoto. Via Soorten kun je de kaart ook op de gebruikelijke manier openen.
+
+## Aviandra 1.27.87 · Besloten 3D-proef IJsvogel
+
+Op de soortkaart van **IJsvogel** staat in het besloten testproject **Bekijk IJsvogel in 3D**. Het Artlist-proefbestand bevat twee varianten. Je kunt beide naast elkaar bekijken of wisselen tussen mannetje en vrouwtje. Het model is bedoeld voor visuele beoordeling en wordt pas op aanvraag geladen. Het proefbestand wordt alleen in de afgeschermde Vercel-build geplaatst. Bij de build wordt de SHA-256 van het oorspronkelijke ZIP-bestand gecontroleerd. Bij een laadfout kun je terug naar de gidsfoto’s.
+
 ## Aviandra 1.27.86 · Foto-instellingen en gps
 
 Bij **Weer & gouden uur** en op elke soortkaart onder **Waar** kies je of de vogel stilzit of vliegt, hoe dichtbij hij is en welk licht je hebt. Aviandra geeft een startadvies voor sluitertijd, diafragma en ISO. Het lokale weer vult de lichtinschatting in. Je kunt het licht ook zelf kiezen, ook offline. Op de kaart probeert het doelkruis opnieuw gps op te vragen na een mislukte eerste meting. Bij een blokkade legt de kaart uit waar je de toestemming kunt herstellen.

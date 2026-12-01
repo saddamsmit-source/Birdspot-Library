@@ -2,5 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": false
-  }
+  },
+  "buildCommand": "python3 src/features/species/prepare_artlist_preview.py",
+  "outputDirectory": "public"
 }
