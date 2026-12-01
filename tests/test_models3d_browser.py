@@ -154,18 +154,39 @@ def check_egrets(p, width):
     status, elapsed = wait_state(p)
     assert status == 'ready', f'{width}px reigers: {status}'
     assert p.locator('.m3d-vplabel').all_inner_texts() == ['Koereiger', 'Kleine Zilverreiger']
-    assert p.locator('.m3d-note').first.inner_text().startswith('Volwassen vogels buiten broedkleed')
+    assert 'hetzelfde verenkleed' in p.locator('.m3d-note').first.inner_text()
     assert p.locator('[data-tail]').count() == 0
-    assert p.locator('[data-variant]').count() == 1 and not p.locator('[data-variant]').is_visible()
+    assert p.locator('[data-variant]').count() == 2
+    assert p.locator('[data-variant="winter"]').get_attribute('aria-pressed') == 'true'
     p.locator('[data-view="side"]').click()
     start = cam(p)
     assert abs(start['azimuth']) < 1
-    for chip in ('snavel', 'tenen', 'hals', 'romp', 'oog', 'vleugel', 'staart', 'poot'):
+    for chip in ('snavel', 'tenen', 'hals', 'romp', 'oog', 'vleugel', 'staart', 'poot', 'kruin', 'sierveren'):
         button = p.locator(f'[data-chip="{chip}"]')
         button.click()
         assert button.get_attribute('aria-pressed') == 'true'
         assert p.locator('[data-chip-panel]').inner_text()
         assert cam(p)['distance'] < start['distance']
+    p.locator('.m3d-canvas').focus()
+    p.keyboard.press('ArrowRight')
+    current = cam(p)
+    if width == 390:
+        p.route('**/assets/models3d/*-egret-breeding-detail.glb',
+                lambda route: route.fulfill(status=503, body='laden mislukt'), times=1)
+        p.locator('[data-variant="breeding"]').click()
+        p.locator('[data-m3d-variant-error]').wait_for(state='visible')
+        assert p.locator('[data-variant="winter"]').get_attribute('aria-pressed') == 'true'
+        assert p.locator('[data-m3d-state="ready"][data-m3d-variant="winter"]').is_visible()
+    p.locator('[data-variant="breeding"]').click()
+    p.wait_for_function(f"{M}.dataset.m3dVariant === 'breeding'")
+    assert 'warm' in p.locator('[data-chip-panel]').inner_text()
+    assert all(abs(cam(p)[key] - value) < 1e-6 for key, value in current.items())
+    p.locator('[data-chip="kruin"]').click()
+    assert 'twee lange' in p.locator('[data-chip-panel]').inner_text()
+    p.locator('[data-chip="geslacht"]').click()
+    assert 'hetzelfde verenkleed' in p.locator('[data-chip-panel]').inner_text()
+    p.locator('[data-variant="winter"]').click()
+    p.wait_for_function(f"{M}.dataset.m3dVariant === 'winter'")
     p.locator('[data-chip="tenen"]').click()
     assert cam(p)['elevation'] > 24
     p.locator('[data-m3d-reset]').click()

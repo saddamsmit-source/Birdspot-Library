@@ -272,7 +272,7 @@
    "mode": "pair",
    "guideStatus": "TEST_ONLY",
    "pose": "staand",
-   "note": "Volwassen vogels buiten broedkleed. Mannetjes en vrouwtjes hebben per soort hetzelfde verenkleed en zijn hieraan niet betrouwbaar te onderscheiden.",
+   "note": "Volwassen vogels in twee kleden. Mannetjes en vrouwtjes dragen per soort hetzelfde verenkleed.",
    "a": {
     "species": "sp245",
     "name": "Koereiger",
@@ -379,6 +379,32 @@
        1,
        0
       ]
+     },
+     "kruin": {
+      "position": [
+       0.131,
+       0.394,
+       0.015
+      ],
+      "normal": [
+       0,
+       1,
+       1
+      ],
+      "mirror": true
+     },
+     "sierveren": {
+      "position": [
+       0.121,
+       0.268,
+       0.034
+      ],
+      "normal": [
+       0,
+       1,
+       1
+      ],
+      "mirror": true
      }
     },
     "variants": [
@@ -386,9 +412,17 @@
       "key": "winter",
       "label": "Koereiger",
       "age": "volwassen",
-      "file": "/assets/models3d/sp245-egret-winter.glb",
-      "bytes": 897876,
-      "sha256": "88587e08f0c37a3e118e9f6b9bc9a3902c4966d639c95a1fcdfa766dc8bcdc60"
+      "file": "/assets/models3d/sp245-egret-winter-detail.glb",
+      "bytes": 773940,
+      "sha256": "146a4199d1ce00b37a0489a2e1462b8087389a171634c5af9a862c8edc903443"
+     },
+     {
+      "key": "breeding",
+      "label": "Koereiger",
+      "age": "volwassen",
+      "file": "/assets/models3d/sp245-egret-breeding-detail.glb",
+      "bytes": 880836,
+      "sha256": "3e3f8a60a15dc1b59b6ec72e99975a3ad5e26691d2b645ae5c687bd205678a55"
      }
     ]
    },
@@ -498,6 +532,32 @@
        1,
        0
       ]
+     },
+     "kruin": {
+      "position": [
+       0.092,
+       0.514,
+       0.006
+      ],
+      "normal": [
+       0,
+       1,
+       1
+      ],
+      "mirror": true
+     },
+     "sierveren": {
+      "position": [
+       -0.068,
+       0.392,
+       0.034
+      ],
+      "normal": [
+       0,
+       1,
+       1
+      ],
+      "mirror": true
      }
     },
     "variants": [
@@ -505,18 +565,32 @@
       "key": "winter",
       "label": "Kleine Zilverreiger",
       "age": "volwassen",
-      "file": "/assets/models3d/sp082-egret-winter.glb",
-      "bytes": 870736,
-      "sha256": "84f46bc552658ad13fd0646fc2867ca42566bafd6fc312e45496fb1adb6060eb"
+      "file": "/assets/models3d/sp082-egret-winter-detail.glb",
+      "bytes": 746852,
+      "sha256": "22b4991790720edf234ac8e5dfab12cf94388af084e63eda5e52a3c4689b5287"
+     },
+     {
+      "key": "breeding",
+      "label": "Kleine Zilverreiger",
+      "age": "volwassen",
+      "file": "/assets/models3d/sp082-egret-breeding-detail.glb",
+      "bytes": 841888,
+      "sha256": "932da74bd5348567ba96a32ed28e6a5b0aee839508af3ac184a1c9104449dd5f"
      }
     ]
    },
    "pairs": [
     {
      "key": "winter",
-     "label": "Volwassen buiten broedkleed",
+     "label": "Buiten broedkleed",
      "a": "winter",
      "b": "winter"
+    },
+    {
+     "key": "breeding",
+     "label": "Broedkleed",
+     "a": "breeding",
+     "b": "breeding"
     }
    ],
    "chips": [
@@ -541,7 +615,10 @@
       "elevation": 32,
       "distanceFactor": 0.36
      },
-     "text": "Kleine Zilverreiger heeft duidelijk lichtere, gele tot geelgroene tenen aan donkere poten. De voeten van deze Koereiger lopen in donkere tinten door.",
+     "text": {
+      "winter": "Kleine Zilverreiger heeft gele tot geelgroene tenen aan donkere poten. Bij de Koereiger zijn tenen en poten buiten broedkleed doorgaans beide donker.",
+      "breeding": "Bij de Kleine Zilverreiger contrasteren gele tenen sterk met de donkere poten. De Koereiger kan in broedkleed lichtere poten hebben, met minder contrast tussen poten en tenen."
+     },
      "together": "Draai naar boven om drie voorwaartse tenen, de achterteen en de nagels te zien.",
      "caution": "Modder, schaduw en seizoenskleur kunnen het contrast verbergen."
     },
@@ -613,11 +690,44 @@
       "distanceFactor": 0.47
      },
      "text": "Vergelijk het zichtbare spronggewricht, de geschubde loopbenen en de verhouding tussen poot en romp. Bij Kleine Zilverreiger valt de overgang van donkere poot naar lichte tenen op."
+    },
+    {
+     "key": "kruin",
+     "anchor": "kruin",
+     "label": "Kruin en nek",
+     "view": {
+      "azimuth": -24,
+      "elevation": 14,
+      "distanceFactor": 0.37
+     },
+     "text": {
+      "winter": "De kruin is bij beide vogels overwegend wit. De Koereiger heeft een rondere kop; de Kleine Zilverreiger mist buiten broedkleed meestal de twee lange nekveren.",
+      "breeding": "Koereiger krijgt een okerkleurige kruin. De Kleine Zilverreiger blijft wit en draagt twee lange, smalle sierveren vanuit de nek."
+     }
+    },
+    {
+     "key": "sierveren",
+     "anchor": "sierveren",
+     "label": "Borst- en rugsierveren",
+     "view": {
+      "azimuth": -16,
+      "elevation": 20,
+      "distanceFactor": 0.52
+     },
+     "text": {
+      "winter": "De Koereiger kan een lichte buffzweem op mantel of bovenborst behouden. De Kleine Zilverreiger heeft een wit kleed met minder opvallende sierveren.",
+      "breeding": "Bij de Koereiger zitten warme okertinten op kruin, bovenborst en mantel. Bij de Kleine Zilverreiger zijn ook de fijne borst- en rugsierveren wit."
+     }
+    },
+    {
+     "key": "geslacht",
+     "label": "Man of vrouw?",
+     "text": "Beide geslachten dragen per soort hetzelfde verenkleed. Okerkleur, witte sierveren en teenkleur laten soort en kleed zien. Voor sommige Koereigers kan een gemeten vleugellengte helpen bij geslachtsbepaling in de hand."
     }
    ],
    "openPoints": [
-    "Eén staande houding per soort. Broedkleed, juvenielen en vlucht vallen buiten deze proef.",
-    "De vormen en kleurdetails zijn naar referentiefoto's gemodelleerd. Een onafhankelijke ornithologische toets staat open."
+    "De modellen tonen een staand volwassen voorbeeld per kleed. Baltsverkleuring, juveniele vogels en vlucht vallen buiten de proef.",
+    "De plaatsing van sierveren en kleurvlakken is aan echte referenties getoetst. Een onafhankelijke ornithologische toets staat open."
    ]
   }
  ]

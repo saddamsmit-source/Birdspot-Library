@@ -145,9 +145,19 @@ def tube(profiles, sides=24, subdivisions=4, bump=None):
 
 
 class CompactGLB(GLB):
+    extensions = ('KHR_mesh_quantization',)
+
     def _acc(self, arr, ctype, typ, target, minmax=False, normalized=False):
         if target == 34963 and arr.max() < 65536:
             arr, ctype = arr.astype('<u2'), 5123
+        if target == 34962 and typ == 'VEC3' and ctype == 5126 and not minmax:
+            packed = np.zeros((len(arr), 4), dtype=np.int8)
+            packed[:, :3] = np.rint(np.clip(arr, -1, 1) * 127).astype(np.int8)
+            view = self._view(packed.tobytes(), target)
+            self.views[view]['byteStride'] = 4
+            self.accessors.append({'bufferView': view, 'componentType': 5120, 'count': len(arr),
+                                   'type': 'VEC3', 'normalized': True})
+            return len(self.accessors) - 1
         return super()._acc(arr, ctype, typ, target, minmax, normalized)
 
 
@@ -192,13 +202,13 @@ def join_silhouette(c):
     bpy.context.collection.objects.link(obj)
     bpy.context.view_layer.objects.active = obj
     obj.select_set(True)
-    mesh.remesh_voxel_size = .0026
+    mesh.remesh_voxel_size = .0021
     bpy.ops.object.voxel_remesh()
     mod = obj.modifiers.new('Zachte hals- en schouderovergang', 'SMOOTH')
     mod.factor, mod.iterations = .75, 4
     bpy.ops.object.modifier_apply(modifier=mod.name)
     mod = obj.modifiers.new('Mobiele geometrie', 'DECIMATE')
-    mod.ratio = .255
+    mod.ratio = .205
     bpy.ops.object.modifier_apply(modifier=mod.name)
     mesh = obj.data
     mesh.calc_loop_triangles()
@@ -210,18 +220,50 @@ def join_silhouette(c):
     return p.astype(float).reshape(-1, 3), f.reshape(-1, 3)
 
 
-def plumage(bird, c):
+def plume_tint(c, part):
+    if c['name'] != 'Koereiger':
+        return np.asarray(c['white']) - [.035, .031, .025]
+    return np.asarray({
+        'crown': (.81, .62, .43),
+        'breast': (.86, .70, .52),
+        'back': (.83, .67, .48),
+    }[part])
+
+
+def contour_marks(p, n, c):
+    """Directional short feather edges and barb relief in object space."""
+    x, y, z = p.T
+    stretch = c['eye'][1]
+    head = smooth((y / stretch - .83) / .16)
+    front = smooth((n[:, 0] - .15) / .55)
+    u = (x * (1-front) + abs(z) * front) * (92 + 65*head) + .13*np.sin(y*240 + z*321)
+    v = (y + x*(.24 - .25*front)) * (112 + 73*head) + .075*np.sin(u*2.7 + z*225)
+    row = np.floor(v)
+    tip = np.abs((u + .50 * (row % 2)) % 1 - .5) * 2
+    edge = (v-row) - (.76 - .28 * tip**2)
+    seam = np.exp(-(edge/.115)**2)
+    vanes = np.sin(u * 18 + .67*np.sin(v*3.5))
+    grain = np.sin(x * 3510 + z*3150) * np.sin(y*2680 + x*645)
+    relief = ((.00027 - .00012*head)*(.42-seam) + .000043*vanes + .000034*grain)
+    shade = .008 * vanes + .007 * grain - .046*seam
+    return relief, shade
+
+
+def breeding_wash(p, c):
+    x, y, z = p.T
+    ex, ey, _, _ = c['eye']
+    crown = np.exp(-((x-ex+.018)/.047)**2) * smooth((y-ey+.002)/.018)
+    breast = np.exp(-((y-.279)/.047)**2) * smooth((x-.093)/.052)
+    back = np.exp(-((x+.073)/.085)**2 - (z/.049)**2) * smooth((y-.265)/.052)
+    return crown, breast, back
+
+
+def plumage(bird, c, breeding):
     p, f = join_silhouette(c)
     n = normals(p, f.reshape(-1))
+    relief, shade = contour_marks(p, n, c)
     x, y, z = p.T
-    # Short, overlapping filaments vary with direction on the head, throat and breast.
-    angle = np.arctan2(z, x - np.interp(y, np.asarray(c['neck'])[:, 1], np.asarray(c['neck'])[:, 0]))
-    grain = np.sin(y*2000 + np.sin(angle*15 + y*260)*2.1)*np.sin(x*1720 + z*1830)
-    strands = np.sin(y*920 + np.sin(angle*35 + y*218)*2.2)*.55 + grain*.4
-    p += n * (strands * .00016)[:, None]
-    wash = .012 * np.sin(y*59+z*85)*np.sin(x*75-z*63) + .008*strands
     shadow = np.maximum(0, -n[:, 1]) * .044
-    color = np.asarray(c['white']) + (wash-shadow)[:, None]
     lx, ly, length, height = c['lore']
     face_y = ly - .42 * (x-lx)
     u = (x-lx) / length
@@ -229,8 +271,76 @@ def plumage(bird, c):
     lore = smooth((1.10 - np.sqrt(u*u + v*v))/.37) * smooth((abs(z)-.005)/.006)
     line = np.exp(-((y-face_y+.004)/.0016)**2) * lore
     tint = np.asarray(c['lore_color']) - (.05*line)[:, None]
+    color = np.broadcast_to(np.asarray(c['white']), p.shape).copy()
+    if c['name'] == 'Koereiger':
+        for name, mask in zip(('crown','breast','back'), breeding_wash(p, c)):
+            strength = 1.0 if breeding else 0.13 if name != 'crown' else 0.
+            mix = (mask * strength)[:, None]
+            color += (plume_tint(c, name) - color) * mix
+    color += (shade - shadow)[:, None]
     color = color * (1-lore[:,None]) + tint * lore[:,None]
+    p += n * (relief * (1-lore))[:, None]
     bird.add('romp, hals en kop incl. gezichtshuid', 'egret-feather', p, f, color)
+
+    if breeding:
+        breeding_plumes(bird, c)
+
+
+def plume(bird, group, points, width, tint, seed):
+    """Tapered ornamental feather with a solid rachis and separated outer barbs."""
+    v = curve(points, 6)
+    along = np.linspace(0, 1, len(v))[:, None]
+    across = np.linspace(-1, 1, 7)[None, :]
+    directions = unit(np.gradient(v, axis=0))
+    spread = unit(np.cross(directions, np.array([0.3, .4, 1.])))
+    top = unit(np.cross(spread, directions))
+    edge = np.sin(across*17 + along*seed)**3 * .15
+    shape = np.maximum(.016, np.sin(np.pi*along)**.80 * (1-.56*along))
+    extrusion = spread[:, None, :] * (width * shape * (1+edge) * across)[...,None]
+    ridge = top[:, None, :] * ((.0011 * shape) * (1-across**2))[...,None]
+    p = v[:,None] + extrusion + ridge
+    barb_tone = (.021*np.sin(along*201 - abs(across)*4 + seed) - .021*abs(across)**2)[...,None]
+    color = np.asarray(tint) + barb_tone
+    f = triangles(len(v), across.shape[1])
+    bird.add(group, 'egret-feather', p, f, color)
+
+
+def breeding_plumes(bird, c):
+    little = c['name'] == 'Kleine Zilverreiger'
+    for side in (-1, 1):
+        for i in range(5):
+            s = (i+.65) * side
+            if little:
+                y = .376 - .005*i
+                points = [(.064, y, .004*s), (.100,.341-.004*i,.008*s),
+                          (.100,.297-.004*i,.010*s), (.085,.264-.004*i,.008*s)]
+            else:
+                y = .304 - .005*i
+                points = [(.112, y, .004*s), (.147,.278-.004*i,.007*s),
+                          (.143,.242-.004*i,.009*s), (.122,.220-.004*i,.009*s)]
+            plume(bird, 'verlengde borstveren', points, .0046, plume_tint(c, 'breast'), 22+i)
+        for i in range(6):
+            s = (i+.7)*side
+            if little:
+                points = [(-.022,.407-.005*i,.008*s), (-.093,.393-.006*i,.009*s),
+                          (-.171,.346-.005*i,.008*s), (-.228,.294-.003*i,.006*s)]
+            else:
+                points = [(-.034,.311-.003*i,.007*s), (-.092,.303-.003*i,.010*s),
+                          (-.153,.266-.003*i,.009*s), (-.204,.234-.003*i,.007*s)]
+            plume(bird, 'verlengde mantelveren', points, .006, plume_tint(c, 'back'), 38+i)
+    if little:
+        plume(bird, 'twee witte sierveren in de nek',
+              [(.094,.512,.006),(.061,.517,.011),(.005,.493,.012),(-.045,.464,.018)],
+              .0041, [.93,.927,.93], 66)
+        plume(bird, 'twee witte sierveren in de nek',
+              [(.101,.515,-.004),(.063,.510,-.010),(.009,.484,-.016),(-.063,.448,-.025)],
+              .0045, [.947,.944,.935], 51)
+    else:
+        for i in range(5):
+            z = (i-2) * .007
+            plume(bird, 'okerkleurige kruinveren',
+                  [(.143,.385,z),(.120,.395,z),(.100,.386,z*.90),(.081,.369,z*.78)],
+                  .0041, plume_tint(c, 'crown'), 53+i)
 
 
 def feather(start, end, width, surface, base_color, strength=1., seed=0, dorsal=False, side=1):
@@ -376,10 +486,10 @@ def legs(bird,c):
         w=c['leg_width']
         dark=np.asarray(c['leg_color'])
         yellow=np.asarray(c['foot_color'])
-        hip_prof=[[*knee,w*2.35,w*2.08],[*(knee*.68+hock*.32),w*1.85,w*1.78],
+        hip_prof=[[*knee,w*1.98,w*1.82],[*(knee*.68+hock*.32),w*1.85,w*1.78],
                   [*(knee*.48+hock*.52),w*1.10,w*1.02],[*hock,w*.9,w]]
         p,f=tube(hip_prof,14,4)
-        transition=smooth((p[:,1]-hock[1])/.060)[:,None]
+        transition=smooth((p[:,1]-hock[1]-.027)/.059)[:,None]
         color=transition*np.asarray(c['white'])+(1-transition)*dark
         bird.add('bevederde bovenzijde en spronggewricht','egret-skin',p,f,color)
         ankle=[foot[0]+.004,.012,foot[2]]
@@ -410,19 +520,27 @@ def legs(bird,c):
 def main(out):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     out.mkdir(parents=True,exist_ok=True)
-    for id,c in SPECIES.items():
-        bird=Bird()
-        plumage(bird,c)
-        tail(bird,c)
-        wings(bird,c)
-        legs(bird,c)
-        bill(bird,c)
-        eye_and_face(bird,c)
-        g=bird.mesh(c['name'])
-        p=out/f'{id}-egret-winter.glb'
-        data=g.write(p, {'species':id,'stage':'volwassen buiten broedkleed','status':'TEST_ONLY','geometry':'origineel'})
-        print(p.name,len(data),sum(bird.tallies.values()),flush=True)
-        print(json.dumps(bird.tallies,ensure_ascii=False),flush=True)
+    for species, base in SPECIES.items():
+        for season in ('winter', 'breeding'):
+            breeding = season == 'breeding'
+            c = dict(base)
+            if species == 'sp245' and breeding:
+                c.update(leg_color=(.54,.48,.35), foot_color=(.62,.54,.36))
+            elif species == 'sp082' and breeding:
+                c.update(foot_color=(.86,.72,.26), lore_color=(.51,.53,.49))
+            bird = Bird()
+            plumage(bird, c, breeding)
+            tail(bird, c)
+            wings(bird, c)
+            legs(bird, c)
+            bill(bird, c)
+            eye_and_face(bird, c)
+            g = bird.mesh(c['name'])
+            p = out / f'{species}-egret-{season}-detail.glb'
+            stage = 'volwassen in broedkleed' if breeding else 'volwassen buiten broedkleed'
+            data = g.write(p, {'species': species, 'stage': stage, 'status': 'TEST_ONLY', 'geometry': 'origineel'})
+            print(p.name, len(data), sum(bird.tallies.values()), flush=True)
+            print(json.dumps(bird.tallies, ensure_ascii=False), flush=True)
 
 
 if __name__=='__main__':

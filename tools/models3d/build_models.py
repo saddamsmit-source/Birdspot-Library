@@ -190,6 +190,9 @@ class GLB:
                 'nodes': self.nodes, 'meshes': self.meshes, 'materials': self.materials,
                 'accessors': self.accessors, 'bufferViews': self.views,
                 'buffers': [{'byteLength': len(self.bin)}]}
+        extensions = list(getattr(self, 'extensions', ()))
+        if extensions:
+            gltf.update(extensionsUsed=extensions, extensionsRequired=extensions)
         js = json.dumps(gltf, separators=(',', ':')).encode()
         js += b' ' * ((4 - len(js) % 4) % 4)
         binb = bytes(self.bin) + b'\0' * ((4 - len(self.bin) % 4) % 4)
@@ -669,13 +672,15 @@ def add_egret_pair(manifest):
     model = json.loads(source.read_text(encoding='utf-8'))
     for slot in ('a', 'b'):
         spec = model[slot]
-        filename = f'{spec["species"]}-egret-winter.glb'
-        data = (OUT / filename).read_bytes()
-        spec['variants'] = [{
-            'key': 'winter', 'label': spec['name'], 'age': 'volwassen',
-            'file': f'/assets/models3d/{filename}', 'bytes': len(data),
-            'sha256': hashlib.sha256(data).hexdigest(),
-        }]
+        spec['variants'] = []
+        for season in ('winter', 'breeding'):
+            filename = f'{spec["species"]}-egret-{season}-detail.glb'
+            data = (OUT / filename).read_bytes()
+            spec['variants'].append({
+                'key': season, 'label': spec['name'], 'age': 'volwassen',
+                'file': f'/assets/models3d/{filename}', 'bytes': len(data),
+                'sha256': hashlib.sha256(data).hexdigest(),
+            })
     manifest['models'].append(model)
 
 

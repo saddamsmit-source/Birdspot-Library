@@ -1,6 +1,6 @@
 # Koereiger en Kleine Zilverreiger in 3D
 
-Beide staan als volwassene buiten broedkleed, in dezelfde schaal en met een gedeelde camera. De modellen zijn TEST_ONLY. Ze komen van twee eigen mazen, met kleur op de hoekpunten en afzonderlijke materialen voor veren, snavel, ogen, poten en nagels. De visueel geraadpleegde foto's zijn geen texturen of ingesloten assets.
+Beide staan als volwassene, buiten broedkleed en in broedkleed, in dezelfde schaal en met een gedeelde kijkhoek. Een close-up centreert het overeenkomstige kenmerk bij elke vogel afzonderlijk. De vier appmodellen zijn TEST_ONLY. Ze zijn in Blender opgebouwd met afzonderlijke materialen voor veren, snavel, ogen, poten en nagels. De visueel geraadpleegde foto's zijn geen texturen of ingesloten assets.
 
 | Wat | Gebruikte referentie | Bijdrage |
 | --- | --- | --- |
@@ -8,7 +8,14 @@ Beide staan als volwassene buiten broedkleed, in dezelfde schaal en met een gede
 | Kleine Zilverreiger, profiel en voeten | [Vogelbescherming](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kleine-zilverreiger) en [Florin Feneru, iNaturalist](https://www.inaturalist.org/photos/172413835), CC BY 4.0 | Relatief lange, smalle hals, donkere snavel, donkere loopbenen en contrasterende tenen |
 | Kleed en geslacht | [Blasco-Zumeta & Heinze, Koereiger](https://www.blascozumeta.com/specie_files/01110_ENG_Bubulcus_ibis_aranzadi.pdf) en [Blasco-Zumeta & Heinze, Kleine Zilverreiger](https://blascozumeta.wimbitek.com/specie_files/01190_ENG_Egretta_garzetta_aranzadi.pdf) | Gelijk verenkleed bij man en vrouw. Sommige maatverschillen zijn alleen met biometrie bruikbaar. Geen geslachtsvariant op basis van uiterlijk |
 
-De vier tenen en kromming van de nagels, veerlagen, neusopening, iris en gezichtshuid zijn gericht gemodelleerde close-updetails. Kleur van gezichtshuid, iris en poten varieert. Buiten broedkleed kan de Koereiger een lichte zweem behouden. Het model toont een overwegend wit exemplaar. Het paar toont één houding per soort. Broedkleed, juveniel en vlucht vallen buiten de proef. Onafhankelijke ornithologische beoordeling en beoordeling op een fysiek toestel staan open.
+## Details
+
+- Koereiger in broedkleed heeft oker op kruin, borst en mantel en lichtere poten. Buiten broedkleed blijven de poten doorgaans donkerder. Op mantel en bovenborst kan een lichte buffzweem aanwezig blijven.
+- Kleine Zilverreiger heeft een smalle donkere snavel, donkere loopbenen en gele tot geelgroene tenen. In broedkleed blijven de sierveren wit en zijn twee lange nekveren ontwikkeld. De sierveren op borst en mantel zijn ook apart gemodelleerd.
+- De keuze voor broedkleed is een seizoensvariant. De knop **Man of vrouw?** legt gelijk verenkleed en de beperkte rol van een gemeten vleugellengte bij de Koereiger uit.
+- De mazen onderscheiden de vier tenen, gebogen nagels, veerlagen, neusopening, iris en gezichtshuid. De gelaagde textuur is met oorspronkelijke geometrie en hoekpuntkleur opgebouwd. Kleur van gezichtshuid, iris en poten varieert. De 3D-proef bevat één staande houding per kleed. Jeugdkleed, baltsverkleuringen en vlucht vallen buiten de proef. Onafhankelijke ornithologische beoordeling en de test op een fysiek toestel staan open.
+
+Voor de visuele beoordeling is ook een besloten beeldproef gemaakt met zelfgegenereerde Artlist-referenties en twee getextureerde broedkleedmodellen. Die hebben een eigen herkomstlabel in de losse viewer. De determinatie blijft gebaseerd op de ornithologische bronnen hierboven. De Artlist-uitvoer is buiten de openbare branch gehouden. [Artlist Terms of Use, Ownership and Assignment of Output](https://artlist.io/help-center/privacy-terms/terms-of-use/#14-ai-services).
 
 ## Reproduceerbaar bouwen
 
