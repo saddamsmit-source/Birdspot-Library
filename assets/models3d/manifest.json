@@ -1,7 +1,7 @@
 {
  "version": 1,
  "generated": "tools/models3d/build_models.py",
- "rights": "Intern gemaakt (procedureel, tools/models3d/build_models.py) in opdracht van de eigenaar; geen externe 3D-assets. Referentiefoto's alleen visueel gebruikt, geen pixels overgenomen.",
+ "rights": "Intern gemaakt (tools/models3d/build_models.py en build_egrets.py) in opdracht van de eigenaar; geen externe 3D-assets. Referentiefoto's alleen visueel gebruikt, geen pixels overgenomen.",
  "viewer": {
   "file": "/vendor/three/aviandra-three.min.js",
   "license": "MIT (three.js authors)",
@@ -265,6 +265,359 @@
     "Kleurwaarden visueel gekozen; geen colorimetrische meting.",
     "Poten (Ruigpoot bevederd) niet gemodelleerd; in glijvlucht meestal niet te zien.",
     "Vleugelstand is één glijvluchthouding; actieve vlucht en bidden ontbreken."
+   ]
+  },
+  {
+   "id": "pair-sp245-sp082-winter",
+   "mode": "pair",
+   "guideStatus": "TEST_ONLY",
+   "pose": "staand",
+   "note": "Volwassen vogels buiten broedkleed. Mannetjes en vrouwtjes hebben per soort hetzelfde verenkleed en zijn hieraan niet betrouwbaar te onderscheiden.",
+   "a": {
+    "species": "sp245",
+    "name": "Koereiger",
+    "anchors": {
+     "snavel": {
+      "position": [
+       0.212,
+       0.333,
+       0.007
+      ],
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "mirror": true
+     },
+     "oog": {
+      "position": [
+       0.157,
+       0.361,
+       0.025
+      ],
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "mirror": true
+     },
+     "hals": {
+      "position": [
+       0.111,
+       0.303,
+       0.024
+      ],
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "mirror": true
+     },
+     "romp": {
+      "position": [
+       0.029,
+       0.223,
+       0.067
+      ],
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "mirror": true
+     },
+     "vleugel": {
+      "position": [
+       -0.059,
+       0.27,
+       0.074
+      ],
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "mirror": true
+     },
+     "staart": {
+      "position": [
+       -0.204,
+       0.213,
+       0.01
+      ],
+      "normal": [
+       0,
+       1,
+       1
+      ],
+      "mirror": true
+     },
+     "poot": {
+      "position": [
+       -0.012,
+       0.068,
+       0.041
+      ],
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "mirror": true
+     },
+     "tenen": {
+      "position": [
+       0.048,
+       0.008,
+       0.042
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ]
+     }
+    },
+    "variants": [
+     {
+      "key": "winter",
+      "label": "Koereiger",
+      "age": "volwassen",
+      "file": "/assets/models3d/sp245-egret-winter.glb",
+      "bytes": 897876,
+      "sha256": "88587e08f0c37a3e118e9f6b9bc9a3902c4966d639c95a1fcdfa766dc8bcdc60"
+     }
+    ]
+   },
+   "b": {
+    "species": "sp082",
+    "name": "Kleine Zilverreiger",
+    "anchors": {
+     "snavel": {
+      "position": [
+       0.211,
+       0.478,
+       0.005
+      ],
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "mirror": true
+     },
+     "oog": {
+      "position": [
+       0.145,
+       0.502,
+       0.02
+      ],
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "mirror": true
+     },
+     "hals": {
+      "position": [
+       0.092,
+       0.43,
+       0.019
+      ],
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "mirror": true
+     },
+     "romp": {
+      "position": [
+       0.01,
+       0.309,
+       0.057
+      ],
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "mirror": true
+     },
+     "vleugel": {
+      "position": [
+       -0.061,
+       0.36,
+       0.063
+      ],
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "mirror": true
+     },
+     "staart": {
+      "position": [
+       -0.203,
+       0.273,
+       0.01
+      ],
+      "normal": [
+       0,
+       1,
+       1
+      ],
+      "mirror": true
+     },
+     "poot": {
+      "position": [
+       -0.01,
+       0.085,
+       0.035
+      ],
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "mirror": true
+     },
+     "tenen": {
+      "position": [
+       0.054,
+       0.008,
+       0.041
+      ],
+      "normal": [
+       0,
+       1,
+       0
+      ]
+     }
+    },
+    "variants": [
+     {
+      "key": "winter",
+      "label": "Kleine Zilverreiger",
+      "age": "volwassen",
+      "file": "/assets/models3d/sp082-egret-winter.glb",
+      "bytes": 870736,
+      "sha256": "84f46bc552658ad13fd0646fc2867ca42566bafd6fc312e45496fb1adb6060eb"
+     }
+    ]
+   },
+   "pairs": [
+    {
+     "key": "winter",
+     "label": "Volwassen buiten broedkleed",
+     "a": "winter",
+     "b": "winter"
+    }
+   ],
+   "chips": [
+    {
+     "key": "snavel",
+     "anchor": "snavel",
+     "label": "Snavel",
+     "view": {
+      "azimuth": 10,
+      "elevation": 5,
+      "distanceFactor": 0.55
+     },
+     "text": "Koereiger heeft een kortere, stevigere gele tot oranjegele snavel. Kleine Zilverreiger heeft een langere, smalle, donkere dolksnavel.",
+     "together": "Zoom in op de snavelbasis, de lijn tussen boven- en ondersnavel en de punt."
+    },
+    {
+     "key": "tenen",
+     "anchor": "tenen",
+     "label": "Tenen en klauwen",
+     "view": {
+      "azimuth": 29,
+      "elevation": 32,
+      "distanceFactor": 0.36
+     },
+     "text": "Kleine Zilverreiger heeft duidelijk lichtere, gele tot geelgroene tenen aan donkere poten. De voeten van deze Koereiger lopen in donkere tinten door.",
+     "together": "Draai naar boven om drie voorwaartse tenen, de achterteen en de nagels te zien.",
+     "caution": "Modder, schaduw en seizoenskleur kunnen het contrast verbergen."
+    },
+    {
+     "key": "hals",
+     "anchor": "hals",
+     "label": "Hals en houding",
+     "view": {
+      "azimuth": 0,
+      "elevation": 8,
+      "distanceFactor": 0.72
+     },
+     "text": "Vergelijk de korte, stevige hals van de Koereiger met de slankere S-vorm bij de Kleine Zilverreiger. Kijk hoe de hals uit de borst komt.",
+     "caution": "Halslengte lijkt anders als een vogel zijn hals intrekt."
+    },
+    {
+     "key": "romp",
+     "anchor": "romp",
+     "label": "Lichaamsbouw",
+     "view": {
+      "azimuth": 24,
+      "elevation": 13,
+      "distanceFactor": 0.76
+     },
+     "text": "De Koereiger heeft een gedrongen indruk met een volle borst en relatief korte poten. Kleine Zilverreiger oogt ranker en staat hoger op de poten."
+    },
+    {
+     "key": "oog",
+     "anchor": "oog",
+     "label": "Oog en snavelbasis",
+     "view": {
+      "azimuth": 8,
+      "elevation": 7,
+      "distanceFactor": 0.48
+     },
+     "text": "Bekijk de iris, oogrand en de naakte huid tussen oog en snavel. De lichte, doffe gezichtstinten kunnen per vogel en seizoen variëren.",
+     "caution": "Gebruik de kleur van de huid of iris alleen als aanvullend detail."
+    },
+    {
+     "key": "vleugel",
+     "anchor": "vleugel",
+     "label": "Veerlagen",
+     "view": {
+      "azimuth": -17,
+      "elevation": 23,
+      "distanceFactor": 0.59
+     },
+     "text": "Volg de korte schouder- en dekveren over de langere slagpennen van de gevouwen vleugel. De overlap geeft vorm aan de rug en flank.",
+     "caution": "De getoonde veerlagen zijn modeldetails, geen op zichzelf staand soortkenmerk."
+    },
+    {
+     "key": "staart",
+     "anchor": "staart",
+     "label": "Staartveren",
+     "view": {
+      "azimuth": -35,
+      "elevation": 29,
+      "distanceFactor": 0.46
+     },
+     "text": "Bekijk de korte, overlappende stuurpennen en waar de gevouwen slagpennen ervoor langs lopen. Het onderscheid is het duidelijkst schuin van achteren."
+    },
+    {
+     "key": "poot",
+     "anchor": "poot",
+     "label": "Poten en schubben",
+     "view": {
+      "azimuth": 15,
+      "elevation": 6,
+      "distanceFactor": 0.47
+     },
+     "text": "Vergelijk het zichtbare spronggewricht, de geschubde loopbenen en de verhouding tussen poot en romp. Bij Kleine Zilverreiger valt de overgang van donkere poot naar lichte tenen op."
+    }
+   ],
+   "openPoints": [
+    "Eén staande houding per soort. Broedkleed, juvenielen en vlucht vallen buiten deze proef.",
+    "De vormen en kleurdetails zijn naar referentiefoto's gemodelleerd. Een onafhankelijke ornithologische toets staat open."
    ]
   }
  ]

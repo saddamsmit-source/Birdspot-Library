@@ -128,16 +128,26 @@ export async function open3D({ kind, speciesId, pair, title, fallback, returnFoc
 // ── Viewer ────────────────────────────────────────────────────────────────────────────────
 async function createViewer({ THREE, model, body, overlay }) {
   const pairMode = model.mode === 'pair';
+  const standingPair = pairMode && model.pose === 'staand';
+  const standingViews = {
+    side: { azimuth: 0, elevation: 5, distanceFactor: .93 },
+    quarter: { azimuth: 30, elevation: 9, distanceFactor: .93 },
+    front: { azimuth: 90, elevation: 4, distanceFactor: .93 },
+  };
   body.innerHTML = `
-    <div class="m3d-stage" data-m3d-stage>
+    <div class="m3d-stage${standingPair ? ' m3d-stage-standing' : ''}" data-m3d-stage>
       <canvas class="m3d-canvas" tabindex="0" aria-label="3D-model. Sleep of gebruik de pijltjestoetsen om te draaien, plus en min om te zoomen."></canvas>
       ${pairMode ? '<div class="m3d-vplabel" data-vp="a"></div><div class="m3d-vplabel" data-vp="b"></div>' : ''}
-      <div class="m3d-pointer" data-pointer="a" hidden></div>
-      ${pairMode ? '<div class="m3d-pointer" data-pointer="b" hidden></div>' : ''}
+      ${standingPair ? '' : '<div class="m3d-pointer" data-pointer="a" hidden></div>'}
+      ${pairMode && !standingPair ? '<div class="m3d-pointer" data-pointer="b" hidden></div>' : ''}
     </div>
     <div class="m3d-controls">
-      <div class="m3d-seg" role="group" aria-label="${pairMode ? 'Kleed' : 'Geslacht'}" data-m3d-variants></div>
-      ${pairMode ? `<div class="m3d-seg" role="group" aria-label="Aanzicht">
+      <div class="m3d-seg" role="group" aria-label="${pairMode ? 'Kleed' : 'Geslacht'}" data-m3d-variants ${standingPair && model.pairs.length === 1 ? 'hidden' : ''}></div>
+      ${standingPair ? `<div class="m3d-seg" role="group" aria-label="Aanzicht">
+          <button type="button" data-view="side">Zijaanzicht</button>
+          <button type="button" data-view="quarter">Driekwart</button>
+          <button type="button" data-view="front">Vooraanzicht</button></div>`
+        : pairMode ? `<div class="m3d-seg" role="group" aria-label="Aanzicht">
           <button type="button" data-view="under">Onderaanzicht</button>
           <button type="button" data-view="top">Bovenaanzicht</button>
           <button type="button" data-view="front">Vooraanzicht</button></div>
@@ -152,7 +162,8 @@ async function createViewer({ THREE, model, body, overlay }) {
         <button type="button" data-m3d-reset>Hoek herstellen</button>
         <button type="button" data-m3d-offline></button>
       </div>
-      <p class="m3d-note">${esc(model.guideStatus === 'TEST_ONLY' ? 'Testmodel voor de bouwproef: intern gemaakt, schematisch, nog niet onafhankelijk getoetst. Gebruik het niet als enig bewijs.' : '')}</p>
+      ${model.note ? `<p class="m3d-note">${esc(model.note)}</p>` : ''}
+      <p class="m3d-note">${esc(standingPair ? '3D-proefmodel · anatomische beoordeling open.' : model.guideStatus === 'TEST_ONLY' ? 'Testmodel voor de bouwproef: intern gemaakt, schematisch, nog niet onafhankelijk getoetst. Gebruik het niet als enig bewijs.' : '')}</p>
       <details class="m3d-open"><summary>Bekende afwijkingen</summary><ul>${(model.openPoints || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul></details>
     </div>`;
   const canvas = body.querySelector('canvas');
@@ -169,7 +180,16 @@ async function createViewer({ THREE, model, body, overlay }) {
 
   const makeScene = () => {
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#dfe6e8');
+    scene.background = new THREE.Color(standingPair ? '#29383e' : '#dfe6e8');
+    if (standingPair) {
+      scene.add(new THREE.HemisphereLight(0xfff6e8, 0xa4a79a, .95));
+      const key = new THREE.DirectionalLight(0xffffff, 2.0);
+      key.position.set(1, 2, 3);
+      const fill = new THREE.DirectionalLight(0xffffff, .75);
+      fill.position.set(-1.6, 1.3, -2.5);
+      scene.add(key, fill);
+      return scene;
+    }
     scene.add(new THREE.HemisphereLight(0xffffff, 0x8c8478, 1.6));
     const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(0.6, 1, 0.8); scene.add(key);
     const fill = new THREE.DirectionalLight(0xffffff, 0.9); fill.position.set(-0.5, -1, -0.4); scene.add(fill);
@@ -254,7 +274,7 @@ async function createViewer({ THREE, model, body, overlay }) {
     controls.update();
     render();
   }
-  const defaultView = pairMode ? { azimuth: 25, elevation: -55, distanceFactor: 1.0 } : { azimuth: 18, elevation: 6, distanceFactor: 1.0 };
+  const defaultView = standingPair ? standingViews.quarter : pairMode ? { azimuth: 25, elevation: -55, distanceFactor: 1.0 } : { azimuth: 18, elevation: 6, distanceFactor: 1.0 };
 
   function viewports() {
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -299,7 +319,7 @@ async function createViewer({ THREE, model, body, overlay }) {
     const chip = activeChip && model.chips.find(c => c.key === activeChip);
     let anchor = anchorFor(vp.key, chip);
     if (!el) return;
-    if (!anchor) { el.hidden = true; return; }
+    if (!anchor) { el.hidden = true; el.dataset.visible = 'false'; return; }
     // Symmetrisch kenmerk: gebruik de kant die naar de camera wijst.
     if (anchor.mirror && !anchorVisible(anchor)) {
       const [x, y, z] = anchor.position, [nx, ny, nz] = anchor.normal;
@@ -333,8 +353,20 @@ async function createViewer({ THREE, model, body, overlay }) {
     requestAnimationFrame(() => {
       draw();
       const anyVisible = [...body.querySelectorAll('.m3d-pointer')].some(p => p.dataset.visible === 'true');
-      panel.querySelector('[data-chip-view]').hidden = anyVisible;
+      const button = panel.querySelector('[data-chip-view]');
+      if (button) button.hidden = anyVisible || standingPair;
     });
+  }
+
+  function showFeature(chip) {
+    if (!chip?.view) return;
+    const first = slots.a.spec.anchors?.[chip.anchor];
+    let focus = !pairMode && first ? new THREE.Vector3(...first.position) : null;
+    if (standingPair && first) {
+      const second = slots.b.spec.anchors[chip.anchor];
+      focus = new THREE.Vector3(...first.position).lerp(new THREE.Vector3(...second.position), .5);
+    }
+    setView(chip.view, focus);
   }
 
   function key(e) {
@@ -360,10 +392,15 @@ async function createViewer({ THREE, model, body, overlay }) {
     const v = e.target.closest('[data-variant]');
     if (v) { if (pairMode) pairKey = v.dataset.variant; else variantKey = v.dataset.variant; await applyVariants(); body.querySelector(`[data-variant="${v.dataset.variant}"]`)?.focus({ preventScroll: true }); return; }
     const c = e.target.closest('[data-chip]');
-    if (c) { activeChip = activeChip === c.dataset.chip ? null : c.dataset.chip; updateChipPanel(); return; }
-    if (e.target.closest('[data-chip-view]')) { const chip = model.chips.find(x => x.key === activeChip); if (chip?.view) { const a = !pairMode && slots.a.spec.anchors?.[chip.anchor]; setView(chip.view, a ? new THREE.Vector3(...a.position) : null); } updateChipPanel(); return; }
+    if (c) {
+      activeChip = activeChip === c.dataset.chip ? null : c.dataset.chip;
+      if (standingPair && activeChip) showFeature(model.chips.find(chip => chip.key === activeChip));
+      updateChipPanel();
+      return;
+    }
+    if (e.target.closest('[data-chip-view]')) { showFeature(model.chips.find(x => x.key === activeChip)); updateChipPanel(); return; }
     const view = e.target.closest('[data-view]')?.dataset.view;
-    if (view) { setView(view === 'under' ? { azimuth: 0, elevation: -89, distanceFactor: 1.0 } : view === 'top' ? { azimuth: 0, elevation: 89, distanceFactor: 1.0 } : { azimuth: 90, elevation: 4, distanceFactor: 1.0 }); updateChipPanel(); return; }
+    if (view) { setView(standingPair ? standingViews[view] : view === 'under' ? { azimuth: 0, elevation: -89, distanceFactor: 1.0 } : view === 'top' ? { azimuth: 0, elevation: 89, distanceFactor: 1.0 } : { azimuth: 90, elevation: 4, distanceFactor: 1.0 }); updateChipPanel(); return; }
     const t = e.target.closest('[data-tail]')?.dataset.tail;
     if (t) {
       tail = t;
@@ -390,7 +427,7 @@ async function createViewer({ THREE, model, body, overlay }) {
     btn.textContent = state === 'saved' ? 'Wis offline 3D' : 'Bewaar offline';
   }
 
-  controls.addEventListener('change', () => { render(); if (activeChip) requestAnimationFrame(() => { const anyVisible = [...body.querySelectorAll('.m3d-pointer')].some(p => p.dataset.visible === 'true'); const b = body.querySelector('[data-chip-view]'); if (b) b.hidden = anyVisible; }); });
+  controls.addEventListener('change', () => { render(); if (activeChip) requestAnimationFrame(() => { const anyVisible = [...body.querySelectorAll('.m3d-pointer')].some(p => p.dataset.visible === 'true'); const b = body.querySelector('[data-chip-view]'); if (b) b.hidden = anyVisible || standingPair; }); });
   const ro = new ResizeObserver(() => render());
   ro.observe(stage);
 

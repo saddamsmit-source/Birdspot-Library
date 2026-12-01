@@ -664,11 +664,26 @@ def write(name, g, extras):
     return {'file': f'/assets/models3d/{name}', 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
 
 
+def add_egret_pair(manifest):
+    source = Path(__file__).with_name('egret_pair.json')
+    model = json.loads(source.read_text(encoding='utf-8'))
+    for slot in ('a', 'b'):
+        spec = model[slot]
+        filename = f'{spec["species"]}-egret-winter.glb'
+        data = (OUT / filename).read_bytes()
+        spec['variants'] = [{
+            'key': 'winter', 'label': spec['name'], 'age': 'volwassen',
+            'file': f'/assets/models3d/{filename}', 'bytes': len(data),
+            'sha256': hashlib.sha256(data).hexdigest(),
+        }]
+    manifest['models'].append(model)
+
+
 def main():
     import sys
     only_ij = '--only-sp075' in sys.argv
     OUT.mkdir(parents=True, exist_ok=True)
-    rights = ('Intern gemaakt (procedureel, tools/models3d/build_models.py) in opdracht van de eigenaar; geen externe '
+    rights = ('Intern gemaakt (tools/models3d/build_models.py en build_egrets.py) in opdracht van de eigenaar; geen externe '
               '3D-assets. Referentiefoto\'s alleen visueel gebruikt, geen pixels overgenomen.')
     files = {}
     ij = {}
@@ -732,6 +747,8 @@ def main():
                             'Poten (Ruigpoot bevederd) niet gemodelleerd; in glijvlucht meestal niet te zien.',
                             'Vleugelstand is één glijvluchthouding; actieve vlucht en bidden ontbreken.']}] if not only_ij else []),
         ]}
+    if not only_ij:
+        add_egret_pair(manifest)
     (OUT / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     # Kleine, precachebare index voor de soortkaart (geen modeldata): welke soort/paar heeft een model en met welke status.
     index = {'single': {m['species']: {'id': m['id'], 'status': m['guideStatus']} for m in manifest['models'] if m['mode'] == 'single'},

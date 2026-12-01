@@ -1424,6 +1424,11 @@
 .m3d-stage { position: relative; width: 100%; height: min(58dvh, 520px); min-height: 260px; border-radius: 12px; overflow: hidden; background: #dfe6e8; touch-action: none; }
 .m3d-canvas { width: 100%; height: 100%; display: block; }
 .m3d-vplabel { position: absolute; left: 8px; padding: 3px 8px; border-radius: 8px; background: rgba(255,255,255,.88); color: #172820; font-size: .78rem; font-weight: 600; pointer-events: none; max-width: calc(50% - 16px); }
+
+.m3d-stage-standing { background: #29383e; }
+.m3d-stage-standing .m3d-vplabel { background: #1d292f; color: #f3f5ef; max-width: calc(100% - 16px); }
+@media (max-width: 559px) { .m3d-stage-standing { height: min(81dvh, 550px); min-height: 390px; } }
+.m3d-seg[hidden] { display: none; }
 .m3d-vplabel[data-vp="a"] { top: 8px; }
 .m3d-vplabel[data-vp="b"] { top: calc(50% + 8px); }
 @media (min-width: 560px) { .m3d-vplabel[data-vp="b"] { top: 8px; left: calc(50% + 8px); } }

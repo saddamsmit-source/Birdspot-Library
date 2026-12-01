@@ -11,6 +11,10 @@ export const MODEL3D_INDEX = {
   "sp005|sp253": {
    "id": "pair-sp005-sp253-flight",
    "status": "TEST_ONLY"
+  },
+  "sp245|sp082": {
+   "id": "pair-sp245-sp082-winter",
+   "status": "TEST_ONLY"
   }
  }
 };
