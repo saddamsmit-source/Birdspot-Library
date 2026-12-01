@@ -21,56 +21,61 @@ function readAccessor(index, Type) {
 
 const vertices = readAccessor(base.attributes.POSITION, Float32Array);
 const coordinates = readAccessor(base.attributes.TEXCOORD_0, Float32Array);
-const faces = readAccessor(base.indices, Uint32Array);
+const faces = readAccessor(base.indices, Uint16Array);
 const textureView = document.images[document.textures[document.materials[base.material].pbrMetallicRoughness.baseColorTexture.index].source].bufferView;
 const { data: texture, info: atlas } = await sharp(sections[textureView]).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-const bins = new Map();
-const cell = 0.06;
-const address = (y, z) => `${y},${z}`;
 const clamp = (x, min = 0, max = 1) => Math.min(max, Math.max(min, x));
 const mix = (a, b, t) => a + (b - a) * t;
 const fade = (lo, hi, x) => { const t = clamp((x - lo) / (hi - lo)); return t * t * (3 - 2 * t); };
 
-for (let index = 0; index < faces.length; index += 3) {
-  const ids = faces.subarray(index, index + 3);
-  const a = ids[0] * 3, b = ids[1] * 3, c = ids[2] * 3;
-  const y = vertices[a + 1], z = vertices[a + 2];
-  const dy1 = vertices[b + 1] - y, dz1 = vertices[b + 2] - z;
-  const dy2 = vertices[c + 1] - y, dz2 = vertices[c + 2] - z;
-  const det = dy1 * dz2 - dy2 * dz1;
-  if (Math.abs(det) < 1e-8) continue;
-  const triangle = { ids, a, b, c, y, z, dy1, dz1, dy2, dz2, inv: 1 / det };
-  for (let row = Math.floor((y + Math.min(0, dy1, dy2)) / cell);
-    row <= Math.floor((y + Math.max(0, dy1, dy2)) / cell); row++) {
-    for (let col = Math.floor((z + Math.min(0, dz1, dz2)) / cell);
-      col <= Math.floor((z + Math.max(0, dz1, dz2)) / cell); col++) {
-      const key = address(row, col);
-      if (!bins.has(key)) bins.set(key, []);
-      bins.get(key).push(triangle);
+// Side samples use (y, z); dorsal samples use (x, z). Both use the same body mesh and UVs.
+function projectSurface(across, depth) {
+  const bins = new Map();
+  const cell = 0.06;
+  const address = (u, v) => `${u},${v}`;
+  for (let index = 0; index < faces.length; index += 3) {
+    const ids = faces.subarray(index, index + 3);
+    const a = ids[0] * 3, b = ids[1] * 3, c = ids[2] * 3;
+    const u = vertices[a + across], z = vertices[a + 2];
+    const du1 = vertices[b + across] - u, dz1 = vertices[b + 2] - z;
+    const du2 = vertices[c + across] - u, dz2 = vertices[c + 2] - z;
+    const det = du1 * dz2 - du2 * dz1;
+    if (Math.abs(det) < 1e-8) continue;
+    const triangle = { ids, a, b, c, u, z, du1, dz1, du2, dz2, inv: 1 / det };
+    for (let row = Math.floor((u + Math.min(0, du1, du2)) / cell);
+      row <= Math.floor((u + Math.max(0, du1, du2)) / cell); row++) {
+      for (let col = Math.floor((z + Math.min(0, dz1, dz2)) / cell);
+        col <= Math.floor((z + Math.max(0, dz1, dz2)) / cell); col++) {
+        const key = address(row, col);
+        if (!bins.has(key)) bins.set(key, []);
+        bins.get(key).push(triangle);
+      }
     }
   }
-}
 
-function surface(y, z, side) {
-  const group = bins.get(address(Math.floor(y / cell), Math.floor(z / cell)));
-  let nearest;
-  for (const tri of group ?? []) {
-    const dy = y - tri.y, dz = z - tri.z;
-    const wb = (dy * tri.dz2 - dz * tri.dy2) * tri.inv;
-    const wc = (dz * tri.dy1 - dy * tri.dz1) * tri.inv;
-    const wa = 1 - wb - wc;
-    if (Math.min(wa, wb, wc) < -0.003) continue;
-    const x = wa * vertices[tri.a] + wb * vertices[tri.b] + wc * vertices[tri.c];
-    if (nearest && nearest.x * side > x * side) continue;
-    const [a, b, c] = tri.ids;
-    const u = wa * coordinates[a * 2] + wb * coordinates[b * 2] + wc * coordinates[c * 2];
-    const v = wa * coordinates[a * 2 + 1] + wb * coordinates[b * 2 + 1] + wc * coordinates[c * 2 + 1];
-    const index = (Math.floor(clamp(u, 0, 0.99999) * atlas.width) +
-      Math.floor(clamp(v, 0, 0.99999) * atlas.height) * atlas.width) * atlas.channels;
-    nearest = { x, rgb: [texture[index], texture[index + 1], texture[index + 2]] };
-  }
-  return nearest;
+  return (u, z, side = 1) => {
+    const group = bins.get(address(Math.floor(u / cell), Math.floor(z / cell)));
+    let nearest;
+    for (const tri of group ?? []) {
+      const du = u - tri.u, dz = z - tri.z;
+      const wb = (du * tri.dz2 - dz * tri.du2) * tri.inv;
+      const wc = (dz * tri.du1 - du * tri.dz1) * tri.inv;
+      const wa = 1 - wb - wc;
+      if (Math.min(wa, wb, wc) < -0.003) continue;
+      const height = wa * vertices[tri.a + depth] + wb * vertices[tri.b + depth] + wc * vertices[tri.c + depth];
+      if (nearest && nearest.height * side > height * side) continue;
+      const [a, b, c] = tri.ids;
+      const texU = wa * coordinates[a * 2] + wb * coordinates[b * 2] + wc * coordinates[c * 2];
+      const texV = wa * coordinates[a * 2 + 1] + wb * coordinates[b * 2 + 1] + wc * coordinates[c * 2 + 1];
+      const index = (Math.floor(clamp(texU, 0, 0.99999) * atlas.width) +
+        Math.floor(clamp(texV, 0, 0.99999) * atlas.height) * atlas.width) * atlas.channels;
+      nearest = { height, rgb: [texture[index], texture[index + 1], texture[index + 2]] };
+    }
+    return nearest;
+  };
 }
+const surface = projectSurface(1, 0);
+const dorsalSurface = projectSurface(0, 1);
 
 const newMesh = () => ({ positions: [], colors: [], faces: [] });
 const linear = value => {
@@ -100,7 +105,7 @@ for (const side of [-1, 1]) {
   const eyeY = 0.581, eyeZ = 0.522;
   const eyeCenter = surface(eyeY, eyeZ, side);
   if (!eyeCenter) throw new Error('Oogpositie valt buiten de kop.');
-  const point = vertex(eyes, eyeCenter.x + side * 0.013, eyeY, eyeZ, [9, 10, 12]);
+  const point = vertex(eyes, eyeCenter.height + side * 0.013, eyeY, eyeZ, [9, 10, 12]);
   const rings = [];
   for (const radius of [0.39, 0.66, 0.84, 1]) {
     const ring = [];
@@ -113,7 +118,7 @@ for (const side of [-1, 1]) {
       const rise = 0.003 + 0.010 * Math.sqrt(1 - radius * radius);
       const iris = fade(0.40, 0.75, radius) * (1 - 0.45 * fade(0.9, 1.0, radius));
       const radial = (Math.sin(angle * 17) + Math.cos(angle * 11)) * iris * 2.6;
-      ring.push(vertex(eyes, eye.x + side * rise, y, z, [11 + iris * 23 + radial, 13 + iris * 13 + radial, 17 + iris * 9 + radial]));
+      ring.push(vertex(eyes, eye.height + side * rise, y, z, [11 + iris * 23 + radial, 13 + iris * 13 + radial, 17 + iris * 9 + radial]));
     }
     for (let i = 0; i < segments; i++) {
       const next = (i + 1) % segments;
@@ -134,7 +139,7 @@ for (const side of [-1, 1]) {
       if (!skin) throw new Error('Ooglid valt buiten de kop.');
       const strength = radius === 1.035 ? 0.48 : 0.24;
       const color = skin.rgb.map((v, k) => mix(v, [46, 34, 28][k], strength));
-      row.push(vertex(lids, skin.x + side * (radius === 1.035 ? 0.006 : 0.0025), y, z, color));
+      row.push(vertex(lids, skin.height + side * (radius === 1.035 ? 0.006 : 0.0025), y, z, color));
     }
     for (let i = 0; i < segments && rim.length; i++) {
       const previous = rim.at(-1);
@@ -187,7 +192,7 @@ function wingFeather(side, shape, layer, shade) {
       const arc = width * cross * taper;
       const y = yc + axisY * arc, z = zc + axisZ * arc;
       const skin = surface(y, z, side);
-      if (!skin || skin.rgb[2] < skin.rgb[0] + 13 || skin.x * side < 0.005) { row.push(-1); continue; }
+      if (!skin || skin.rgb[2] < skin.rgb[0] + 13 || skin.height * side < 0.005) { row.push(-1); continue; }
       const lift = 0.001 + fade(0, 0.32, t) * (0.0038 + layer * 0.0036);
       const camber = (0.0022 + width * 0.11) * (1 - cross * cross) * fade(0, 0.39, t);
       const ridge = (1 - fade(0, 0.46, Math.abs(cross))) * 11;
@@ -196,7 +201,7 @@ function wingFeather(side, shape, layer, shade) {
       const hue = 0.8 * (shade - 2.4) + ridge + barbs + tip + t * 11;
       const palette = layer === 0 ? [17, 60, 86] : layer === 1 ? [18, 75, 101] : [21, 86, 105];
       const color = palette.map((base, k) => mix(base, skin.rgb[k], 0.26) + hue * [0.35, 0.86, 1][k]);
-      row.push(vertex(feathers, skin.x + side * (lift + camber), y, z, color));
+      row.push(vertex(feathers, skin.height + side * (lift + camber), y, z, color));
     }
     const previous = indices.at(-1);
     for (let c = 0; c < columns && previous; c++) {
@@ -209,6 +214,73 @@ function wingFeather(side, shape, layer, shade) {
 for (const side of [-1, 1]) {
   for (const [layer, row] of [flight, coverts, shoulders].entries()) {
     row.forEach((shape, shade) => wingFeather(side, shape, layer, shade));
+  }
+}
+
+const tail = newMesh();
+function featherGrid(mesh, rows, columns, top, pointAt) {
+  let previous;
+  for (let r = 0; r <= rows; r++) {
+    const row = [];
+    for (let c = 0; c <= columns; c++) {
+      const point = pointAt(r / rows, 2 * c / columns - 1);
+      row.push(point ? vertex(mesh, ...point) : -1);
+    }
+    for (let c = 0; previous && c < columns; c++) {
+      const a = previous[c], b = previous[c + 1], d = row[c], e = row[c + 1];
+      if (Math.min(a, e, d) >= 0) mesh.faces.push(a, top ? e : d, top ? d : e);
+      if (Math.min(a, b, e) >= 0) mesh.faces.push(a, top ? b : e, top ? e : b);
+    }
+    previous = row;
+  }
+}
+
+// Twelve overlapping rectrices in a closed resting tail, with slight variation in tip length.
+for (const side of [-1, 1]) {
+  for (const [index, end] of [-0.686, -0.688, -0.689, -0.689, -0.691, -0.678].entries()) {
+    const tip = side * (0.009 + index * 0.013 + 0.0014 * Math.sin(index * 2.7 + side));
+    for (const above of [true, false]) {
+      featherGrid(tail, 13, 6, above, (t, a) => {
+        const capsule = Math.sqrt(Math.max(0.026, 1 - ((Math.max(0, t - 0.74)) / 0.266) ** 2));
+        const halfWidth = mix(0.007, 0.019 + index * 0.0007, fade(0, 0.51, t)) * capsule;
+        const x = mix(tip * 0.42, tip, t) + a * halfWidth * (1 + side * a * 0.08);
+        const z = mix(-0.467 - index * 0.002, end, t) + Math.abs(a) ** 2 * 0.009 * fade(0.65, 1, t);
+        const shaft = (1 - fade(0, 0.33, Math.abs(a))) * (1 - 0.6 * fade(0.60, 1, t));
+        const y = 0.306 + z * 1.18 + (5 - index) * 0.0032 - a * side * 0.0027 +
+          (1 - a * a) * 0.0035 + (above ? 1 : -1) * (0.0007 + shaft * 0.0016);
+        const striae = Math.sin(t * 128 + a * a * 7 + index * 2.7) * 3.8;
+        const shade = fade(0.12, 0.62, t) * (8 + 4 * Math.sin(index * 1.64 + side));
+        const edge = fade(0.73, 1, Math.abs(a)) * 8;
+        const glow = shade + striae - edge + shaft * 5;
+        const colors = above ? [19, 61, 93] : [25, 39, 49];
+        return [x, y, z, colors.map((ch, k) => ch + glow * [0.45, 1.06, 1.36][k])];
+      });
+    }
+  }
+}
+
+// Upper tail coverts grow from the rump, overlapping both one another and the quills.
+for (const [layer, row] of [
+  [-0.392, -0.033, 0.028, 5, 0.093],
+  [-0.449, -0.068, 0.035, 5, 0.094],
+  [-0.511, -0.047, 0.031, 4, 0.112],
+].entries()) {
+  const [root, left, spacing, count, length] = row;
+  for (let i = 0; i < count; i++) {
+    const center = left + i * spacing;
+    featherGrid(tail, 8, 6, true, (t, a) => {
+      const width = 0.019 + layer * 0.0015;
+      const x = center * mix(1, 0.76, t) + a * width * Math.sqrt(Math.max(0.055, 1 - ((Math.max(0, t - 0.67)) / 0.34) ** 2));
+      const z = root - length * t + 0.017 * Math.abs(i / (count - 1) - 0.5) + a * a * 0.005 * t;
+      const skin = dorsalSurface(x, z);
+      const plane = 0.323 + z * 1.18;
+      const lift = fade(0.16, 0.93, t) * (0.0045 + 0.004 * (1 - a * a));
+      const y = Math.max(skin?.height ?? plane, plane) + lift - 0.002 * (1 - t);
+      const tint = fade(0.02, 0.88, t) * (11 + (i * 3 + layer) % 8) * (1 - 0.37 * fade(0.82, 1, Math.abs(a)));
+      const ripple = 3.2 * Math.sin(72 * t - a * a * 8 + i);
+      const base = [16, 93 + 6 * (2 - layer), 121 + 7 * (2 - layer)];
+      return [x, y, z, base.map((value, k) => mix(value + (tint + ripple) * [0.34, 1.10, 1.17][k], skin?.rgb[k] ?? value, 0.26))];
+    });
   }
 }
 
@@ -268,8 +340,15 @@ addPart(feathers, {
     KHR_materials_iridescence: { iridescenceFactor: 0.08, iridescenceIor: 1.31, iridescenceThicknessMinimum: 166, iridescenceThicknessMaximum: 185 },
   },
 });
+addPart(tail, {
+  name: 'Staart · staartpennen en dekveren',
+  pbrMetallicRoughness: { metallicFactor: 0.035, roughnessFactor: 0.64 },
+  extensions: {
+    KHR_materials_sheen: { sheenColorFactor: [0.012, 0.10, 0.16], sheenRoughnessFactor: 0.55 },
+  },
+});
 document.extensionsUsed = [...new Set([...(document.extensionsUsed ?? []), 'KHR_materials_sheen', 'KHR_materials_iridescence'])];
-document.asset.extras.aviandra = 'TEST_ONLY · Artlist-basismodel, driedimensionale ogen en gevouwen veren.';
+document.asset.extras.aviandra = 'TEST_ONLY · gedeeld model met gevouwen vleugels, korte staartpennen en stuitdekveren.';
 
 const pad = (bytes, fill) => Buffer.concat([bytes, Buffer.alloc((4 - bytes.length % 4) % 4, fill)]);
 let offset = 0;

@@ -36,12 +36,20 @@ function grain(x, y, seed = 0) {
   return ((n ^ (n >>> 13)) >>> 0) / 4294967296;
 }
 
-function silhouette(y, z) {
+function silhouette(x, y, z) {
   const bill = featherEdge(0.62, 0.94, z);
   const tail = featherEdge(0.56, 0.94, -z);
   const head = featherEdge(0.25, 0.56, y);
-  return [0.6 + (y - 0.6) * (1 - 0.22 * bill) - 0.085 * head + 0.17 * tail,
-    z + 0.155 * bill + 0.16 * tail];
+  const shapedY = 0.6 + (y - 0.6) * (1 - 0.22 * bill) - 0.085 * head + 0.17 * tail;
+  const shapedZ = z + 0.155 * bill + 0.16 * tail;
+  const rear = Math.max(0, -shapedZ - 0.52);
+  const blend = Math.min(rear, 0.064);
+  const nextZ = shapedZ + 0.67 * (rear - blend + blend * blend / 0.128);
+  // Taper the original shell inside the new feather roots. Keep the folded wings and rump joined.
+  const taper = featherEdge(0.525, 0.696, -shapedZ);
+  const tailAxis = 0.30 + shapedZ * 1.18;
+  const nextY = shapedY + (nextZ - shapedZ) * 1.18 + (tailAxis - shapedY) * 0.87 * taper;
+  return [x * (1 - 0.62 * taper), nextY, nextZ];
 }
 
 const positions = new Float32Array(vertices.length);
@@ -50,22 +58,20 @@ const min = [Infinity, Infinity, Infinity];
 const max = [-Infinity, -Infinity, -Infinity];
 for (let i = 0; i < vertices.length; i += 3) {
   const [x, y, z] = vertices.subarray(i, i + 3);
-  const [nextY, nextZ] = silhouette(y, z);
-  positions.set([x, nextY, nextZ], i);
+  const [nextX, nextY, nextZ] = silhouette(x, y, z);
+  positions.set([nextX, nextY, nextZ], i);
   for (let axis = 0; axis < 3; axis++) {
     min[axis] = Math.min(min[axis], positions[i + axis]);
     max[axis] = Math.max(max[axis], positions[i + axis]);
   }
   // Apply the inverse transpose of the local silhouette deformation to normals.
   const h = 0.0001;
-  const [yUp, zUp] = silhouette(y + h, z);
-  const [yForward, zForward] = silhouette(y, z + h);
-  const a = (yUp - nextY) / h, b = (yForward - nextY) / h;
-  const c = (zUp - nextZ) / h, d = (zForward - nextZ) / h;
-  const det = a * d - b * c;
-  const nx = oldNormals[i];
-  const ny = (d * oldNormals[i + 1] - c * oldNormals[i + 2]) / det;
-  const nz = (a * oldNormals[i + 2] - b * oldNormals[i + 1]) / det;
+  const [xAcross] = silhouette(x + h, y, z);
+  const [, yUp] = silhouette(x, y + h, z);
+  const [xForward, yForward, zForward] = silhouette(x, y, z + h);
+  const nx = oldNormals[i] / ((xAcross - nextX) / h);
+  const ny = oldNormals[i + 1] / ((yUp - nextY) / h);
+  const nz = (oldNormals[i + 2] - nx * (xForward - nextX) / h - ny * (yForward - nextY) / h) / ((zForward - nextZ) / h);
   const length = Math.hypot(nx, ny, nz) || 1;
   normals.set([nx / length, ny / length, nz / length], i);
 }
@@ -111,12 +117,12 @@ function paint(index, x, y, z, px, py) {
     const cross = (tip.x + tip.y * (tip.variation - 0.5) * 0.39) / width;
     const end = (tip.y + 0.085 * cross * cross) / length;
     const spot = (1 - featherEdge(0.24, 1, cross * cross + end * end)) * mix(0.55, 1, tip.variation);
-    const weight = blue * head * 0.82;
-    const edge = Math.sin((x * 316 + z * 104) + (y - 0.8) * 78) * 0.08;
+    const weight = blue * head * 0.79;
+    const edge = Math.sin((x * 316 + z * 104) + (y - 0.8) * 78) * 0.10;
     const shimmer = spot + noise * 0.08 + edge * (0.4 + spot * 0.6);
-    shiftR += (13 + shimmer * 78 - r) * weight;
-    shiftG += (64 + shimmer * 99 - g) * weight;
-    shiftB += (87 + shimmer * 114 - b) * weight;
+    shiftR += (11 + shimmer * 60 - r) * weight;
+    shiftG += (59 + shimmer * 106 - g) * weight;
+    shiftB += (79 + shimmer * 109 - b) * weight;
     depth += (spot * 0.31 + noise * 0.08) * weight;
   }
 
@@ -133,32 +139,53 @@ function paint(index, x, y, z, px, py) {
   }
 
   if (blue > 0.005 && wing > 0.005) {
-    const feather = cellPattern((z - y * 0.55) * 23 + Math.sin(y * 16) * 0.38,
-      (-y - z * 0.30) * 16 + Math.sin(z * 12) * 0.28, 13);
-    const vane = feather.y + 0.50 - 1.16 * feather.x * feather.x;
-    const ridge = featherEdge(0.27, 0.87, vane) * (1 - featherEdge(0.86, 0.98, vane));
-    const edge = 1 - featherEdge(0.01, 0.20, Math.abs(vane - 0.92));
-    const fine = Math.sin((feather.x + feather.y * 0.32) * 61) * 0.5;
-    const weight = blue * wing * 0.79;
-    const streak = ridge * 0.19 + edge * 0.23 + fine * 0.10 + feather.variation * 0.20;
-    shiftR += (11 + streak * 69 - r) * weight;
-    shiftG += (46 + streak * 136 - g) * weight;
-    shiftB += (76 + streak * 146 - b) * weight;
-    depth += (ridge * 0.29 + edge * 0.16 + fine * 0.07) * weight;
+    const feather = cellPattern((z - y * 0.51) * 29 + Math.sin(y * 26 + z * 8) * 0.66,
+      (-y - z * 0.30) * 20 + Math.sin(z * 19 - y * 23) * 0.34, 13);
+    const vane = feather.y + 0.48 - (0.83 + feather.variation * 0.62) * feather.x * feather.x;
+    const ridge = featherEdge(0.26, 0.7, vane) * (1 - featherEdge(0.74, 0.95, vane));
+    const tip = (1 - featherEdge(0.025, 0.18, Math.abs(vane - 0.82))) * (0.36 + feather.variation * 0.64);
+    const barb = Math.sin((vane * 51 + Math.abs(feather.x) * 16)) * 0.42;
+    const weight = blue * wing * 0.82;
+    const streak = ridge * 0.19 + tip * 0.32 + barb * 0.10 + feather.variation * 0.15;
+    const shoulder = featherEdge(-0.32, 0.12, y);
+    shiftR += (12 + streak * 49 - r) * weight;
+    shiftG += (54 + streak * (107 + 31 * shoulder) - g) * weight;
+    shiftB += (79 + streak * 129 - b) * weight;
+    depth += (ridge * 0.27 + tip * 0.15 + barb * 0.055) * weight;
+  }
+
+  // Model the cyan feather tips across the mantle and rump, with darker blue below each overlap.
+  const dorsal = (1 - featherEdge(0.064, 0.189, Math.abs(x))) * featherEdge(-0.155, 0.13, -z) *
+    featherEdge(-0.02, 0.13, y - (0.18 + 1.17 * z)) * (1 - featherEdge(0.59, 0.70, -z));
+  if (dorsal > 0.005) {
+    const plume = cellPattern(x * 67 + Math.cos(z * 28) * 0.39,
+      -z * 37 - y * 19 + Math.cos(x * 82 + z * 17) * 0.38 + Math.sin(z * 53) * 0.32, 123);
+    const vane = plume.y + plume.x * plume.x * (0.51 + plume.variation * 0.27) + (plume.variation - 0.5) * 0.39;
+    const edge = (1 - featherEdge(0.09, 0.45, Math.abs(plume.x))) *
+      (1 - featherEdge(0.026, 0.20, Math.abs(vane - 0.24)));
+    const fine = Math.sin((plume.x * 2 + vane) * 33) * 2.6;
+    const variation = edge * (14 + plume.variation * 26) + fine + noise * 4;
+    const weight = dorsal * 0.88;
+    shiftR += (18 + variation * 0.48 - r) * weight;
+    shiftG += (119 + variation - g) * weight;
+    shiftB += (143 + variation * 1.14 - b) * weight;
+    depth += (edge * 0.20 + fine * 0.012) * weight;
   }
 
   if (orange > 0.005) {
-    const feather = cellPattern((x + z * 0.06) * 41 + Math.sin(y * 28) * 0.53,
-      (-y + 0.28 * z) * 27 + Math.sin(x * 25 + z * 2) * 0.43, 45);
-    const barb = Math.sin((feather.x + Math.abs(feather.y) * 0.37) * 72);
-    const tuft = (1 - featherEdge(0.1, 0.8, (feather.x * 2) ** 2 + feather.y ** 2)) *
-      featherEdge(-0.32, 0.50, feather.y);
-    const luma = (tuft - 0.24) * 15 + barb * 4.9 + (feather.variation - 0.5) * 18 + noise * 4;
-    const weight = orange * 0.70;
-    shiftR += (197 + belly * 32 + luma - r) * weight;
-    shiftG += (109 + belly * 60 + luma - g) * weight;
-    shiftB += (54 + belly * 77 + luma * 0.86 - b) * weight;
-    depth += (tuft * 0.13 + barb * 0.05) * weight;
+    const feather = cellPattern((x + z * 0.06) * 43 + Math.sin(y * 28) * 0.58,
+      (-y + 0.29 * z) * 34 + Math.sin(x * 29 + z * 9) * 0.49, 45);
+    const vane = feather.y - feather.x * feather.x * (0.61 + feather.variation * 0.34);
+    const barb = Math.sin(vane * 77 + Math.abs(feather.x) * 23);
+    const tuft = (1 - featherEdge(0.08, 0.84, (feather.x * 2) ** 2 + feather.y ** 2)) *
+      featherEdge(-0.20, 0.39, vane);
+    const softEdge = 1 - featherEdge(0.02, 0.13, Math.abs(vane - 0.41));
+    const luma = (tuft - 0.24) * 21 - softEdge * 8 + barb * 4.9 + (feather.variation - 0.5) * 21 + noise * 3;
+    const weight = orange * 0.73;
+    shiftR += (193 + belly * 36 + luma - r) * weight;
+    shiftG += (98 + belly * 64 + luma * 0.89 - g) * weight;
+    shiftB += (44 + belly * 73 + luma * 0.64 - b) * weight;
+    depth += (tuft * 0.19 - softEdge * 0.052 + barb * 0.052) * weight;
   }
 
   // Keep the eye on the original dark area at each side of the head, just behind the bill.
@@ -247,18 +274,21 @@ for (let ring = 1; ring <= 7; ring++) {
 }
 
 const jpeg = (rgb, quality) => sharp(rgb, { raw: { width: SIZE, height: SIZE, channels: 3 } })
-  .jpeg({ quality, chromaSubsampling: '4:4:4' }).toBuffer();
+  .jpeg({ quality, chromaSubsampling: '4:4:4', mozjpeg: true }).toBuffer();
 const [paintedMale, paintedFemale, featherNormal] = await Promise.all([
-  jpeg(male, 90), jpeg(female, 90), jpeg(normal, 90),
+  jpeg(male, 90), jpeg(female, 90), jpeg(normal, 89),
 ]);
 sections[positionView] = Buffer.from(positions.buffer);
 sections[normalView] = Buffer.from(normals.buffer);
+if (positions.length / 3 >= 65536) throw new Error('Ongeldige vertexlimiet voor compacte indexbuffer.');
+sections[indexView] = Buffer.from(Uint16Array.from(faces).buffer);
+document.accessors[geometry.indices].componentType = 5123;
 sections[document.images[0].bufferView] = paintedMale;
 sections[document.images[3].bufferView] = paintedFemale;
 sections[document.images[2].bufferView] = featherNormal;
 for (const material of document.materials) {
-  material.pbrMetallicRoughness.roughnessFactor = 0.84;
-  material.pbrMetallicRoughness.metallicFactor = 0.28;
+  material.pbrMetallicRoughness.roughnessFactor = 0.88;
+  material.pbrMetallicRoughness.metallicFactor = 0.16;
 }
 document.asset.extras.aviandra = 'TEST_ONLY · Artlist-basismodel met fijnere veren, aangepaste snavelvorm en kortere staart.';
 const padded = (bytes, pad) => Buffer.concat([bytes, Buffer.alloc((4 - bytes.length % 4) % 4, pad)]);

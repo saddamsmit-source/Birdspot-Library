@@ -104,12 +104,15 @@ refined = json.loads(detail[20:20 + json_length])
 if refined['nodes'] != document['nodes'] or len(detail) >= 3000000:
     raise SystemExit('De twee modelvarianten of het mobiele laadbudget komen niet overeen met de proef.')
 male, female = [refined['meshes'][node['mesh']]['primitives'] for node in birds]
-if len(male) != 4 or len(female) != 4 or male[1:] != female[1:] or male[0]['material'] == female[0]['material']:
-    raise SystemExit('Ogen, oogleden en vleugel moeten gedeeld zijn met behoud van de eigen snavelkleur.')
+if len(male) != 5 or len(female) != 5 or male[1:] != female[1:] or male[0]['material'] == female[0]['material']:
+    raise SystemExit('De varianten moeten de 3D-details delen en hun eigen snavelkleur behouden.')
+tail = male[-1]
+if refined['materials'][tail['material']]['name'] != 'Staart · staartpennen en dekveren':
+    raise SystemExit('Het afzonderlijke staartmodel ontbreekt.')
 triangles = sum(refined['accessors'][part['indices']]['count'] // 3 for part in male)
 check = {'status': 'TEST_ONLY', 'sha256': sha256(detail).hexdigest(),
          'source_sha256': model_hash, 'bytes': len(detail), 'varianten': [node['name'] for node in birds],
-         'detail': 'kop-vleugel', 'triangles_per_bird': triangles}
+         'detail': 'staart-stuit-veren', 'triangles_per_bird': triangles}
 (target / 'ijsvogel-artlist-check.json').write_text(json.dumps(check, ensure_ascii=False), encoding='utf-8')
 for file in ['sw.js', 'src/app.js', 'src/features/species/view.js', 'src/features/species/artlistKingfisher.js', 'src/services/navigation.js']:
     subprocess.run(['node', '--check', file], check=True)

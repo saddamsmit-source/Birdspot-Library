@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.91 · Kortere, gelaagde staart van de IJsvogel
+
+De 3D-proef heeft een korte ruststaart met overlappende pennen en stuitdekveren. Een diepere blauwe staart sluit aan op de turquoise rug. Ook de structuur op borst en gevouwen vleugels is verfijnd. Beide volwassen varianten delen dezelfde vorm en hebben elk hun eigen snavelkleur. De proef blijft bedoeld voor visuele beoordeling.
+
 ## Aviandra 1.27.90 · Kop en gevouwen vleugel in 3D
 
 De besloten IJsvogelproef toont de ooglens en het ooglid in 3D, onregelmatigere kruinveren en overlappende slagpennen en dekveren. Hetzelfde vleugelontwerp sluit aan op beide flanken van het mannetje en het vrouwtje. De vorm van de kop en het verschil aan de ondersnavel blijven gelijk aan de vorige proef. Het model is bedoeld voor visuele beoordeling.
