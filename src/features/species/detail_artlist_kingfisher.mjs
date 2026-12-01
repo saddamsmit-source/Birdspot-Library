@@ -103,16 +103,33 @@ function paint(index, x, y, z, px, py) {
   let depth = 0;
 
   if (blue > 0.005 && head > 0.005) {
-    // The tips across the crown glint in offset rows, following the cap over the head.
-    const tip = cellPattern(x * 39 + Math.sin(z * 32) * 0.27, (z - 0.2) * 35 + (0.78 - y) * 13, 84);
-    const spot = (1 - featherEdge(0.36, 1, (tip.x / 0.29) ** 2 + (tip.y / 0.34) ** 2)) *
-      mix(0.69, 1, tip.variation);
+    // Break up the rows with unequal feather tips that follow the crown.
+    const tip = cellPattern(x * (42 + (0.74 - y) * 14) + Math.sin(z * 32) * 0.47,
+      (z - 0.2) * 38 + (0.78 - y) * 15 + Math.cos(x * 31 + z * 9) * 0.37, 84);
+    const width = mix(0.17, 0.31, tip.variation);
+    const length = mix(0.22, 0.39, tip.variation);
+    const cross = (tip.x + tip.y * (tip.variation - 0.5) * 0.39) / width;
+    const end = (tip.y + 0.085 * cross * cross) / length;
+    const spot = (1 - featherEdge(0.24, 1, cross * cross + end * end)) * mix(0.55, 1, tip.variation);
     const weight = blue * head * 0.82;
-    const shimmer = spot + noise * 0.14;
+    const edge = Math.sin((x * 316 + z * 104) + (y - 0.8) * 78) * 0.08;
+    const shimmer = spot + noise * 0.08 + edge * (0.4 + spot * 0.6);
     shiftR += (13 + shimmer * 78 - r) * weight;
     shiftG += (64 + shimmer * 99 - g) * weight;
     shiftB += (87 + shimmer * 114 - b) * weight;
     depth += (spot * 0.31 + noise * 0.08) * weight;
+  }
+
+  if (y > 0.39 && y < 0.68 && z > 0.13 && z < 0.60 && r > 94) {
+    const cheek = featherEdge(0.39, 0.49, y) * (1 - featherEdge(0.57, 0.68, y)) *
+      featherEdge(0.13, 0.23, z) * (1 - featherEdge(0.54, 0.60, z)) * (1 - blue);
+    const plume = cellPattern((z - y * 0.46) * 92, (y + z * 0.24) * 73 + Math.cos(x * 42) * 0.22, 35);
+    const vane = Math.sin((plume.y + Math.abs(plume.x) * 0.40) * 28) * 0.55 + plume.variation - 0.5;
+    const trace = vane * cheek;
+    shiftR += trace * 9;
+    shiftG += trace * 8;
+    shiftB += trace * 7;
+    depth += trace * 0.11;
   }
 
   if (blue > 0.005 && wing > 0.005) {

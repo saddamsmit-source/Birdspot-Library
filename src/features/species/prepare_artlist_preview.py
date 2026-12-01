@@ -89,10 +89,13 @@ target = Path('assets/models3d')
 target.mkdir(parents=True, exist_ok=True)
 model = target / 'ijsvogel-artlist-test.glb'
 baker = Path(__file__).with_name('detail_artlist_kingfisher.mjs')
+sculptor = Path(__file__).with_name('sculpt_artlist_kingfisher.mjs')
 with TemporaryDirectory(prefix='aviandra-bake-') as name:
     original = Path(name) / 'ijsvogel-origineel.glb'
+    painted = Path(name) / 'ijsvogel-veren.glb'
     original.write_bytes(data)
-    subprocess.run(['node', str(baker), str(original), str(model)], check=True)
+    subprocess.run(['node', str(baker), str(original), str(painted)], check=True)
+    subprocess.run(['node', str(sculptor), str(painted), str(model)], check=True)
 detail = model.read_bytes()
 magic, version, declared_size, json_length, chunk_type = unpack_from('<4sIIII', detail)
 if magic != b'glTF' or version != 2 or chunk_type != 0x4e4f534a or declared_size != len(detail):
@@ -100,12 +103,17 @@ if magic != b'glTF' or version != 2 or chunk_type != 0x4e4f534a or declared_size
 refined = json.loads(detail[20:20 + json_length])
 if refined['nodes'] != document['nodes'] or len(detail) >= 3000000:
     raise SystemExit('De twee modelvarianten of het mobiele laadbudget komen niet overeen met de proef.')
+male, female = [refined['meshes'][node['mesh']]['primitives'] for node in birds]
+if len(male) != 4 or len(female) != 4 or male[1:] != female[1:] or male[0]['material'] == female[0]['material']:
+    raise SystemExit('Ogen, oogleden en vleugel moeten gedeeld zijn met behoud van de eigen snavelkleur.')
+triangles = sum(refined['accessors'][part['indices']]['count'] // 3 for part in male)
 check = {'status': 'TEST_ONLY', 'sha256': sha256(detail).hexdigest(),
-         'source_sha256': model_hash, 'bytes': len(detail), 'varianten': [node['name'] for node in birds]}
+         'source_sha256': model_hash, 'bytes': len(detail), 'varianten': [node['name'] for node in birds],
+         'detail': 'kop-vleugel', 'triangles_per_bird': triangles}
 (target / 'ijsvogel-artlist-check.json').write_text(json.dumps(check, ensure_ascii=False), encoding='utf-8')
 for file in ['sw.js', 'src/app.js', 'src/features/species/view.js', 'src/features/species/artlistKingfisher.js', 'src/services/navigation.js']:
     subprocess.run(['node', '--check', file], check=True)
-print('IJsvogel Artlist: origineel geverifieerd, detailtexturen en twee varianten gebakken.', flush=True)
+print('IJsvogel Artlist: origineel, twee snavelvarianten en gedeelde 3D-details gecontroleerd.', flush=True)
 
 
 # Vercel serves only these runtime files from its static output directory.
@@ -114,7 +122,8 @@ public.mkdir(exist_ok=True)
 for file in ['index.html', 'feedback-inbox.html', 'manifest.webmanifest', 'sw.js']:
     shutil.copy2(file, public / file)
 for directory in ['icons', 'styles', 'src', 'assets']:
-    shutil.copytree(directory, public / directory, ignore=shutil.ignore_patterns('*.py', '__pycache__', baker.name), dirs_exist_ok=True)
+    shutil.copytree(directory, public / directory,
+                    ignore=shutil.ignore_patterns('*.py', '__pycache__', baker.name, sculptor.name), dirs_exist_ok=True)
 if sha256((public / target / 'ijsvogel-artlist-test.glb').read_bytes()).hexdigest() != check['sha256']:
     raise SystemExit('Het gecontroleerde 3D-model ontbreekt in de preview-uitvoer.')
 print('Aviandra: app-shell, 3D-viewer en gecontroleerd GLB in de besloten static-uitvoer.', flush=True)

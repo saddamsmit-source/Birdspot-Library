@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.90 · Kop en gevouwen vleugel in 3D
+
+De besloten IJsvogelproef toont de ooglens en het ooglid in 3D, onregelmatigere kruinveren en overlappende slagpennen en dekveren. Hetzelfde vleugelontwerp sluit aan op beide flanken van het mannetje en het vrouwtje. De vorm van de kop en het verschil aan de ondersnavel blijven gelijk aan de vorige proef. Het model is bedoeld voor visuele beoordeling.
+
 ## Aviandra 1.27.89 · Meer detail in de besloten IJsvogelproef
 
 De twee draaibare Artlist-varianten krijgen een fijnere gestippelde kruin, meer tekening op borst en vleugels, een langere slanke snavel en een kortere staart. De kijker kadert de vogels groter in en houdt het onderscheid aan de ondersnavel zichtbaar. De intro is de visuele referentie. Dit model blijft een proef voor beoordeling.
