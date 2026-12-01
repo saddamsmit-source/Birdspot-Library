@@ -1563,7 +1563,14 @@
 @media (max-width: 359px) { .sd-tiles--methods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Besloten IJsvogelproef */
-.artlist-kingfisher-entry { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0; }
+.artlist-kingfisher-entry { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 14px 12px; }
+.artlist-kingfisher-entry > button {
+  min-height: 44px;
+  margin: 0;
+  padding-inline: 14px;
+  border-color: var(--gold-ink);
+  color: var(--gold-ink);
+}
 .artlist-kingfisher-entry > span { color: var(--gold-ink); font-size: .82rem; }
 .artlist-kingfisher {
   box-sizing: border-box;

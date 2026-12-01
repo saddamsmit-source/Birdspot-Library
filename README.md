@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.88 · Direct naar de besloten 3D-proef
+
+De link met `?proef=ijsvogel-3d` opent in de besloten preview direct de IJsvogelkaart. **Bekijk IJsvogel in 3D** staat boven de hoofdfoto. Via Soorten kun je de kaart ook op de gebruikelijke manier openen.
+
 ## Aviandra 1.27.87 · Besloten 3D-proef IJsvogel
 
 Op de soortkaart van **IJsvogel** staat in het besloten testproject **Bekijk IJsvogel in 3D**. Het Artlist-proefbestand bevat twee varianten. Je kunt beide naast elkaar bekijken of wisselen tussen mannetje en vrouwtje. Het model is bedoeld voor visuele beoordeling en wordt pas op aanvraag geladen. Het proefbestand wordt alleen in de afgeschermde Vercel-build geplaatst. Bij de build wordt de SHA-256 van het oorspronkelijke ZIP-bestand gecontroleerd. Bij een laadfout kun je terug naar de gidsfoto’s.

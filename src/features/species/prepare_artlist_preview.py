@@ -1,7 +1,10 @@
 from pathlib import Path
+from http.cookiejar import CookieJar
 from tempfile import TemporaryDirectory
 from hashlib import sha256
 from struct import unpack_from
+from urllib.parse import urlsplit
+from urllib.request import HTTPCookieProcessor, HTTPRedirectHandler, build_opener
 from zipfile import ZipFile
 import json
 import os
@@ -17,26 +20,61 @@ if os.environ.get('VERCEL_ENV', 'preview') != 'preview':
 if os.environ.get('VERCEL_GIT_COMMIT_REF', 'codex/aviandra-ijsvogel-artlist-20261201') != 'codex/aviandra-ijsvogel-artlist-20261201':
     raise SystemExit('De Artlist-proef bouwt uitsluitend in de testbranch.')
 archive_hash = 'a9a5a7973b55a95afd75565c0caf29c3afba6a6f0ec9eb7db86b0523572639f5'
+model_hash = '61400e99e3836cbc9ca4906d831ec789d9bc65bd6c38c195a5929c54e97b7d4b'
+model_size = 2542440
+model_path = '/assets/models3d/ijsvogel-artlist-test.glb'
+source_host = 'birdspot-f2-24-private-preview-16qod537e-smittoe.vercel.app'
 package = json.loads(ticket)
-with TemporaryDirectory(prefix='aviandra-artlist-') as name:
-    temporary = Path(name)
-    helper = temporary / 'library_file_transfer.py'
-    archive = temporary / 'ijsvogel.zip'
-    helper.write_text(package['helper'], encoding='utf-8')
-    (temporary / 'library_hosted_apps.py').write_text(package['companion'], encoding='utf-8')
-    result = subprocess.run(
-        [sys.executable, str(helper), 'materialize', str(archive), '--expected-sha256', archive_hash],
-        input=json.dumps(package['transfer']), text=True, capture_output=True, timeout=40,
-    )
-    if result.returncode or not archive.is_file():
-        raise SystemExit('De gecontroleerde overdracht van het Artlist-bestand is mislukt.')
-    if archive.stat().st_size != 2308312 or sha256(archive.read_bytes()).hexdigest() != archive_hash:
-        raise SystemExit('De ontvangen ZIP komt niet met de originele proef overeen.')
-    with ZipFile(archive) as source:
-        member = source.getinfo('Aviandra_IJsvogel_Man_en_Vrouw_3D_TEST.glb')
-        if not 1024 < member.file_size < 4000000:
-            raise SystemExit('Onverwachte omvang van het 3D-model.')
-        data = source.read(member)
+
+
+def is_source_url(url):
+    parts = urlsplit(url)
+    return parts.scheme == 'https' and parts.netloc == source_host and parts.path == model_path
+
+
+class PreviewRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not is_source_url(newurl):
+            raise OSError('De omleiding verlaat het besloten proefbestand.')
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def read_preview_model(url):
+    if not is_source_url(url):
+        raise SystemExit('Het bronbestand hoort niet bij de eerdere besloten preview.')
+    opener = build_opener(PreviewRedirect(), HTTPCookieProcessor(CookieJar()))
+    try:
+        with opener.open(url, timeout=25) as response:
+            return response.read(model_size + 1)
+    except (OSError, ValueError):
+        raise SystemExit('Het 3D-bestand uit de eerdere preview kon niet worden opgehaald.') from None
+
+
+def read_archive_model():
+    with TemporaryDirectory(prefix='aviandra-artlist-') as name:
+        temporary = Path(name)
+        helper = temporary / 'library_file_transfer.py'
+        archive = temporary / 'ijsvogel.zip'
+        helper.write_text(package['helper'], encoding='utf-8')
+        (temporary / 'library_hosted_apps.py').write_text(package['companion'], encoding='utf-8')
+        result = subprocess.run(
+            [sys.executable, str(helper), 'materialize', str(archive), '--expected-sha256', archive_hash],
+            input=json.dumps(package['transfer']), text=True, capture_output=True, timeout=40,
+        )
+        if result.returncode or not archive.is_file():
+            raise SystemExit('De gecontroleerde overdracht van het Artlist-bestand is mislukt.')
+        if archive.stat().st_size != 2308312 or sha256(archive.read_bytes()).hexdigest() != archive_hash:
+            raise SystemExit('De ontvangen ZIP komt niet met de originele proef overeen.')
+        with ZipFile(archive) as source:
+            member = source.getinfo('Aviandra_IJsvogel_Man_en_Vrouw_3D_TEST.glb')
+            if member.file_size != model_size:
+                raise SystemExit('Onverwachte omvang van het 3D-model.')
+            return source.read(member)
+
+
+data = read_preview_model(package['preview_url']) if 'preview_url' in package else read_archive_model()
+if len(data) != model_size or sha256(data).hexdigest() != model_hash:
+    raise SystemExit('Het 3D-bestand komt niet overeen met het originele Artlist-proefbestand.')
 
 magic, version, declared_size, json_length, chunk_type = unpack_from('<4sIIII', data)
 if magic != b'glTF' or version != 2 or declared_size != len(data) or chunk_type != 0x4e4f534a:
@@ -53,9 +91,9 @@ target.mkdir(parents=True, exist_ok=True)
 check = {'status': 'TEST_ONLY', 'sha256': sha256(data).hexdigest(),
          'bytes': len(data), 'varianten': [node['name'] for node in birds]}
 (target / 'ijsvogel-artlist-check.json').write_text(json.dumps(check, ensure_ascii=False), encoding='utf-8')
-for file in ['sw.js', 'src/features/species/view.js', 'src/features/species/artlistKingfisher.js', 'src/services/navigation.js']:
+for file in ['sw.js', 'src/app.js', 'src/features/species/view.js', 'src/features/species/artlistKingfisher.js', 'src/services/navigation.js']:
     subprocess.run(['node', '--check', file], check=True)
-print('IJsvogel Artlist: origineel ZIP geverifieerd; twee selecteerbare GLB-varianten; JavaScript-syntax akkoord.', flush=True)
+print('IJsvogel Artlist: origineel GLB geverifieerd; twee selecteerbare varianten; JavaScript-syntax akkoord.', flush=True)
 
 
 # Vercel serves only these runtime files from its static output directory.

@@ -662,6 +662,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
         '<button type="button" class="signature-species-detail-close" aria-label="Sluit soortdetail">×</button>' +
       '</div>' +
       '<div class="sheet__content">' +
+        (showArtlistKingfisher(speciesId) ? artlistKingfisherButton : '') +
         '<div class="signature-species-detail-hero' + (guidePhoto ? ' has-guide-photo' : '') + '">' +
           '<div id="detailThumb-' + escHtml(s.id) + '" class="signature-species-detail-image">' +
             personalGuideSlot('hero', 'Hoofdfoto', stockHero) + '</div>' +
@@ -671,7 +672,6 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
             (s.nameEN ? '<span><span aria-hidden="true">· </span><span lang="en">' + escHtml(s.nameEN) + '</span></span>' : '') +
             '</p></div>' +
         '</div>' +
-        (showArtlistKingfisher(speciesId) ? artlistKingfisherButton : '') +
         '<div class="sd-guide-cover-choices" hidden>' +
           '<div class="sd-guide-cover-options" role="group" aria-label="Als eerste tonen">' +
             '<button type="button" data-cover-first="guide" aria-pressed="true">' +
