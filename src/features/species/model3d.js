@@ -10,6 +10,7 @@ const base = new URL('../../../', import.meta.url);
 const THREE_URL = new URL('src/vendor/three/aviandra-three.min.js', base).href;
 const MANIFEST_URL = new URL('assets/models3d/manifest.json', base).href;
 export const MODELS_CACHE = 'aviandra-models-v1';
+let engineAttempt = 0;
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const asset = path => new URL(String(path).replace(/^\//, ''), base).href;
@@ -25,6 +26,17 @@ async function loadManifest() {
   const response = await fetch(MANIFEST_URL);
   if (!response.ok) throw new Error('manifest ' + response.status);
   return response.json();
+}
+
+async function loadEngine() {
+  // Browsers onthouden een mislukte module-import op hetzelfde URL tot de pagina herlaadt.
+  const url = engineAttempt ? `${THREE_URL}?retry=${engineAttempt}` : THREE_URL;
+  try {
+    return await import(url);
+  } catch (error) {
+    engineAttempt += 1;
+    throw error;
+  }
 }
 
 function modelUrls(model) {
@@ -45,11 +57,7 @@ async function offlineState(model) {
 
 async function saveOffline(model) {
   const cache = await caches.open(MODELS_CACHE);
-  for (const url of modelUrls(model)) {
-    const response = await fetch(url, { cache: 'no-cache' });
-    if (!response.ok) throw new Error(url + ' ' + response.status);
-    await cache.put(url, response);
-  }
+  await cache.addAll(modelUrls(model).map(url => new Request(url, { cache: 'no-cache' })));
 }
 
 async function removeOffline(model) {
@@ -113,7 +121,9 @@ export function open3D({ id, title, returnFocus }) {
   async function load() {
     let model;
     try {
-      const [manifest, engine] = await Promise.all([loadManifest(), import(THREE_URL)]);
+      const manifest = await loadManifest();
+      if (closed) return;
+      const engine = await loadEngine();
       if (closed) return;
       model = manifest.models.find(item => item.id === id);
       if (!model) throw new Error('Model ontbreekt');

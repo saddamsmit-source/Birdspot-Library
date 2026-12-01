@@ -320,10 +320,10 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith(atScope('api/'))) return;
   // 3D laadt op aanvraag. Alleen expliciet bewaarde modellen zijn offline beschikbaar.
-  if (url.pathname.startsWith(atScope('assets/models3d/')) ||
-      url.pathname === atScope('src/vendor/three/aviandra-three.min.js')) {
+  const is3DEngine = url.pathname === atScope('src/vendor/three/aviandra-three.min.js');
+  if (url.pathname.startsWith(atScope('assets/models3d/')) || is3DEngine) {
     event.respondWith(fetch(request).catch(async () =>
-      await caches.match(request, { cacheName: MODELS_CACHE }) || Response.error()
+      await caches.match(request, { cacheName: MODELS_CACHE, ignoreSearch: is3DEngine }) || Response.error()
     ));
     return;
   }
