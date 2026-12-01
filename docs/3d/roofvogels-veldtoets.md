@@ -1,0 +1,19 @@
+# Aviandra 3D-veldproef voor Buizerd en Ruigpootbuizerd
+
+De proef toont beide soorten op hun eigen soortkaart met `?3dtest=1`. De modellen zijn volwassen voorbeeldvogels. Beide soorten hebben een geslachtskeuze. Bij de Buizerd is het kleed daarvan onafhankelijk. De proef blijft afgeschermd voor kwaliteitsbeoordeling.
+
+## Buizerd
+
+Het kleed is één doorlopend bereik van zeer licht tot zeer donker. Licht, midden en donker zijn drie voorbeelden uit dat bereik. Ze zijn geen aparte soorten of vaste categorieën in het veld. De lichte voorbeeldvogel houdt de donkere handpentoppen, de donkere vleugelachterrand en de gebandeerde bruine staart. De maten van mannetjes en vrouwtjes overlappen. In de gemeten West-Europese reeks waren de gemiddelde vleugellengtes 386 en 402 mm. De twee 3D-voorbeelden gebruiken deze relatieve maat. [Kappers et al. 2017](https://doi.org/10.5253/arde.v105i2.a1) · [Naturalis, tabel I](https://repository.naturalis.nl/pub/505084/BEAU1984034004001.pdf#page=4)
+
+De foto’s BIF1354 en BIF1360 zijn bekeken op de verhouding van de romp tot de vleugel, variatie op borst en ondervleugeldekveren, donkere vleugelachterrand en bandering. Juvenielen hebben vaak een lichtere iris, een gelijkmatiger smal gebandeerde staart en meer lengtestrepen op de onderzijde. Leeftijd blijft een apart kenmerk. [Birds in Flight, Mathias Putze](https://birds-in-flight.net/?p=6337) · [Blasco-Zumeta en Heinze, leeftijd](https://blascozumeta.wimbitek.com/specie_files/02870_ENG_Buteo_buteo_aranzadi.pdf)
+
+## Ruigpootbuizerd
+
+De foto’s BIF1342 en BIF1343 zijn van hetzelfde volwassen vrouwtje op 5 maart 2012. De foto’s tonen een lichtere kop en borst, een donker buikschild, opvallende polsvlekken en een brede donkere band bij het uiteinde van de lichte staart. Het mannelijke voorbeeld volgt het beschreven patroon met sterker donkere borst en ondervleugeldekveren en meerdere smalle banden vóór de brede band. De staartbasis kan crèmekleurig zijn. Jonge vogels kunnen qua patroon op het vrouwtje lijken. Gebruik de combinatie van leeftijd, staart, buik, polsvlek en bouw. [Birds in Flight, BIF1342/1343 bij AD F](https://birds-in-flight.net/?p=6341) · [Weiß en Moning 2005, plaat 2 en afbeeldingen 27–29](https://www.zobodat.at/pdf/Avifaunistik-Bayern_2_0086-0110.pdf#page=5)
+
+## Model en beoordeling
+
+De eerste proef hergebruikt de twee door de eigenaar gemaakte Artlist Tripo H3.1 High-uitvoeren. Het oppervlak is uitgelijnd, de hals en poten zijn in de vliegstand aangepast en delen van de kleurtextuur zijn opnieuw opgebouwd met behoud van het bestaande veerreliëf. Foto’s zijn uitsluitend beoordelingsreferentie. Elke modelvariant kan in de app van onder, boven, opzij en driekwart worden beoordeeld.
+
+De proef toont de herkenningskenmerken duidelijker. Controleer bij vergroting hoe geloofwaardig de kop, poten, verenovergang op de rug en de staart blijven. Een geslaagde technische test volstaat niet voor fotokwaliteit.

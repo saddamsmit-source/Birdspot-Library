@@ -106,22 +106,24 @@ export function sculptEgret(source, species, sex, kleed, albedo) {
     geometry.computeBoundingSphere();
     mesh.geometry = geometry;
     mesh.userData.ownsEgretGeometry = true;
-    if (albedo) {
-      const material = mesh.material.clone();
-      material.map = material.map.clone();
-      material.map.source = new material.map.source.constructor(albedo);
-      material.map.needsUpdate = true;
-      mesh.material = material;
-      mesh.userData.ownsEgretMaterial = true;
-    }
+    if (albedo) replaceAlbedo(mesh, albedo);
   });
   return model;
 }
 
-export function disposeEgretSculpt(root) {
+export function replaceAlbedo(mesh, image) {
+  const material = mesh.material.clone();
+  material.map = material.map.clone();
+  material.map.source = new material.map.source.constructor(image);
+  material.map.needsUpdate = true;
+  mesh.material = material;
+  mesh.userData.ownsAlbedo = true;
+}
+
+export function disposePreparedModel(root) {
   root.traverse(mesh => {
     if (mesh.userData.ownsEgretGeometry) mesh.geometry.dispose();
-    if (mesh.userData.ownsEgretMaterial) {
+    if (mesh.userData.ownsAlbedo) {
       mesh.material.map.dispose();
       mesh.material.dispose();
     }
