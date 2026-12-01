@@ -1,0 +1,552 @@
+// Aviandra 3D-viewer voor vergelijkingen op de soortkaart.
+// - three.js (zelf gehost) en GLB-modellen laden pas na openen; één WebGL-renderer, ook voor het paar.
+// - Wisselen tussen varianten vervangt alleen het model: camera, hoek en zoom blijven gelijk.
+// - Kenmerkchips: een aanwijzer maakt het kenmerk vindbaar zonder kleur of omvang te veranderen;
+//   is het kenmerk niet goed zichtbaar, dan biedt de chip direct het juiste aanzicht.
+// - Terugval: foto's en herkenningstekst bij geen netwerk, laadfout of geen WebGL.
+// - Offline alleen na "Bewaar offline" in een eigen cache (los van de gidsmedia).
+
+const base = new URL('../../../', import.meta.url);
+const THREE_URL = new URL('src/vendor/three/aviandra-three.min.js', base).href;
+const MANIFEST_URL = new URL('assets/models3d/manifest.json', base).href;
+export const MODELS_CACHE = 'aviandra-models-v1';
+let engineAttempt = 0;
+
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const asset = path => new URL(String(path).replace(/^\//, ''), base).href;
+
+export function webglAvailable() {
+  try {
+    const canvas = document.createElement('canvas');
+    return !!(canvas.getContext('webgl2') || canvas.getContext('webgl'));
+  } catch (_) { return false; }
+}
+
+async function loadManifest() {
+  const response = await fetch(MANIFEST_URL);
+  if (!response.ok) throw new Error('manifest ' + response.status);
+  return response.json();
+}
+
+async function loadEngine() {
+  // Browsers onthouden een mislukte module-import op hetzelfde URL tot de pagina herlaadt.
+  const url = engineAttempt ? `${THREE_URL}?retry=${engineAttempt}` : THREE_URL;
+  try {
+    return await import(url);
+  } catch (error) {
+    engineAttempt += 1;
+    throw error;
+  }
+}
+
+function modelUrls(model) {
+  const files = model.mode === 'pair'
+    ? [...model.a.variants, ...model.b.variants].map(v => v.file)
+    : model.variants.map(v => v.file);
+  return [THREE_URL, MANIFEST_URL, ...files.map(asset)];
+}
+
+async function offlineState(model) {
+  try {
+    if (!('caches' in window)) return 'unsupported';
+    if (!(await caches.has(MODELS_CACHE))) return 'none'; // niet openen: dat zou een lege cache aanmaken
+    const hits = await Promise.all(modelUrls(model).map(u => caches.match(u, { cacheName: MODELS_CACHE })));
+    return hits.every(Boolean) ? 'saved' : 'none';
+  } catch (_) { return 'unsupported'; }
+}
+
+async function saveOffline(model) {
+  const cache = await caches.open(MODELS_CACHE);
+  await cache.addAll(modelUrls(model).map(url => new Request(url, { cache: 'no-cache' })));
+}
+
+async function removeOffline(model) {
+  const cache = await caches.open(MODELS_CACHE);
+  await Promise.all(modelUrls(model).filter(u => u !== THREE_URL && u !== MANIFEST_URL).map(u => cache.delete(u)));
+  const left = (await cache.keys()).filter(r => /\/assets\/models3d\/.+\.glb$/.test(new URL(r.url).pathname));
+  if (!left.length) await caches.delete(MODELS_CACHE);
+}
+
+// ── Overlay ───────────────────────────────────────────────────────────────────────────────
+function overlayShell(title) {
+  const el = document.createElement('dialog');
+  el.className = 'm3d-overlay';
+  el.setAttribute('aria-label', title);
+  el.innerHTML = `
+    <div class="m3d-sheet">
+      <header class="m3d-head">
+        <h2 class="m3d-title">${esc(title)}</h2>
+        <button type="button" class="m3d-close" data-m3d-close aria-label="Sluit 3D">×</button>
+      </header>
+      <div class="m3d-body"></div>
+    </div>`;
+  return el;
+}
+
+function fallbackHtml(fallback, reason) {
+  const photos = (fallback?.photos || []).map(p => `<figure class="m3d-fb-photo"><img src="${esc(asset(p.src))}" alt="${esc(p.alt || p.label)}" loading="lazy" decoding="async"><figcaption>${esc(p.label)}${p.credit ? `<small>${esc(p.credit)}</small>` : ''}</figcaption></figure>`).join('');
+  const texts = (fallback?.texts || []).map(t => `<li>${esc(t)}</li>`).join('');
+  return `<div class="m3d-fallback" data-m3d-fallback>
+    <p class="m3d-fb-reason" role="status">${esc(reason)}</p>
+    <div class="m3d-fb-photos">${photos}</div>
+    ${texts ? `<ul class="m3d-fb-texts">${texts}</ul>` : ''}
+  </div>`;
+}
+
+export function open3D({ id, title, returnFocus }) {
+  const overlay = overlayShell(title);
+  const body = overlay.querySelector('.m3d-body');
+  let closed = false;
+  let viewer;
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    viewer?.dispose();
+    overlay.close();
+    overlay.remove();
+    if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+  };
+
+  overlay.addEventListener('cancel', event => { event.preventDefault(); close(); });
+  overlay.addEventListener('keydown', event => viewer?.key(event));
+  overlay.addEventListener('click', event => {
+    if (event.target === overlay || event.target.closest('[data-m3d-close]')) close();
+  });
+  document.body.appendChild(overlay);
+  overlay.showModal();
+  overlay.querySelector('[data-m3d-close]').focus({ preventScroll: true });
+  body.innerHTML = '<p class="m3d-loading" role="status">3D-model laden…</p>';
+  overlay.dataset.m3dState = 'loading';
+
+  async function load() {
+    let model;
+    try {
+      const manifest = await loadManifest();
+      if (closed) return;
+      const engine = await loadEngine();
+      if (closed) return;
+      model = manifest.models.find(item => item.id === id);
+      if (!model) throw new Error('Model ontbreekt');
+      const hardware = webglAvailable();
+      const THREE = hardware
+        ? engine
+        : { ...engine, WebGLRenderer: (await import('./model3dSoftware.js')).SoftwareRenderer };
+      if (closed) return;
+      viewer = await createViewer({ THREE, model, body, overlay });
+      if (closed) { viewer.dispose(); return; }
+      overlay.dataset.renderMode = hardware ? 'webgl' : 'canvas';
+      overlay.dataset.m3dState = 'ready';
+      if (!hardware) {
+        body.querySelector('.m3d-controls').insertAdjacentHTML('beforeend',
+          '<p class="m3d-note">Dit toestel gebruikt software voor 3D. Met WebGL zie je fijner veerreliëf.</p>');
+      }
+    } catch (error) {
+      if (closed) return;
+      console.warn('3D-weergave niet beschikbaar:', error);
+      const photos = [{ src: `assets/models3d/${id}.jpg`, label: title, alt: `Aanzicht van het 3D-model · ${title}` }];
+      body.innerHTML = fallbackHtml({ photos, texts: model?.fallback }, navigator.onLine === false
+        ? 'Dit 3D-model is offline niet beschikbaar.'
+        : 'Dit 3D-model kon niet worden geopend. Sluit het venster om het opnieuw te proberen.');
+      overlay.dataset.m3dState = 'fallback';
+    }
+  }
+
+  void load();
+  return close;
+}
+
+// ── Viewer ────────────────────────────────────────────────────────────────────────────────
+async function createViewer({ THREE, model, body, overlay }) {
+  const pairMode = model.mode === 'pair';
+  const standingPair = pairMode && model.pose === 'staand';
+  const standingViews = {
+    side: { azimuth: 0, elevation: 5, distanceFactor: .93 },
+    quarter: { azimuth: 30, elevation: 9, distanceFactor: .93 },
+    front: { azimuth: 90, elevation: 4, distanceFactor: .93 },
+  };
+  const variants = `<div class="m3d-seg" role="group" aria-label="${pairMode ? 'Kleed' : 'Geslacht'}" data-m3d-variants ${standingPair && model.pairs.length === 1 ? 'hidden' : ''}></div>`;
+  body.innerHTML = `
+    ${standingPair ? `<div class="m3d-plumage-picker">${variants}<p data-m3d-variant-error role="status" hidden></p></div>` : ''}
+    <div class="m3d-stage${standingPair ? ' m3d-stage-standing' : ''}" data-m3d-stage>
+      <canvas class="m3d-canvas" tabindex="0" aria-label="3D-model. Sleep of gebruik de pijltjestoetsen om te draaien, plus en min om te zoomen."></canvas>
+      ${pairMode ? '<div class="m3d-vplabel" data-vp="a"></div><div class="m3d-vplabel" data-vp="b"></div>' : ''}
+      ${standingPair ? '' : '<div class="m3d-pointer" data-pointer="a" hidden></div>'}
+      ${pairMode && !standingPair ? '<div class="m3d-pointer" data-pointer="b" hidden></div>' : ''}
+    </div>
+    <div class="m3d-controls">
+      ${!standingPair ? variants : ''}
+      ${standingPair ? `<div class="m3d-seg" role="group" aria-label="Aanzicht">
+          <button type="button" data-view="side">Zijaanzicht</button>
+          <button type="button" data-view="quarter">Driekwart</button>
+          <button type="button" data-view="front">Vooraanzicht</button></div>`
+        : pairMode ? `<div class="m3d-seg" role="group" aria-label="Aanzicht">
+          <button type="button" data-view="under">Onderaanzicht</button>
+          <button type="button" data-view="top">Bovenaanzicht</button>
+          <button type="button" data-view="front">Vooraanzicht</button></div>
+        <div class="m3d-seg" role="group" aria-label="Staart">
+          <button type="button" data-tail="fanned" aria-pressed="true">Staart gespreid</button>
+          <button type="button" data-tail="closed" aria-pressed="false">Staart gesloten</button></div>` : ''}
+      <div class="m3d-chips" role="group" aria-label="Kenmerken">
+        ${model.chips.map(c => `<button type="button" class="m3d-chip" data-chip="${esc(c.key)}" aria-pressed="false">${esc(c.label)}</button>`).join('')}
+      </div>
+      <div class="m3d-chip-panel" data-chip-panel aria-live="polite" hidden></div>
+      <div class="m3d-actions">
+        <button type="button" data-m3d-reset>Hoek herstellen</button>
+        <button type="button" data-m3d-offline hidden></button>
+      </div>
+      <p class="m3d-note" role="status" data-m3d-offline-error hidden></p>
+      ${model.note ? `<p class="m3d-note">${esc(model.note)}</p>` : ''}
+      ${model.openPoints?.length ? `<details class="m3d-open"><summary>Over deze 3D-modellen</summary><ul>${model.openPoints.map(p => `<li>${esc(p)}</li>`).join('')}</ul></details>` : ''}
+    </div>`;
+  const canvas = body.querySelector('canvas');
+  const stage = body.querySelector('[data-m3d-stage]');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true, powerPreference: 'low-power' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setScissorTest(pairMode);
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.005, 50);
+  const controls = new THREE.OrbitControls(camera, canvas);
+  controls.enableDamping = false;
+  controls.enablePan = false;
+  const loader = new THREE.GLTFLoader();
+
+  const makeScene = () => {
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(standingPair ? '#29383e' : '#dfe6e8');
+    if (standingPair) {
+      scene.add(new THREE.HemisphereLight(0xfff6e8, 0xa4a79a, .95));
+      const key = new THREE.DirectionalLight(0xffffff, 2.0);
+      key.position.set(1, 2, 3);
+      const fill = new THREE.DirectionalLight(0xffffff, .75);
+      fill.position.set(-1.6, 1.3, -2.5);
+      scene.add(key, fill);
+      return scene;
+    }
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8c8478, 1.6));
+    const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(0.6, 1, 0.8); scene.add(key);
+    const fill = new THREE.DirectionalLight(0xffffff, 0.9); fill.position.set(-0.5, -1, -0.4); scene.add(fill);
+    return scene;
+  };
+  const slots = pairMode ? { a: { scene: makeScene(), spec: model.a }, b: { scene: makeScene(), spec: model.b } }
+    : { a: { scene: makeScene(), spec: model } };
+  const glbCache = new Map();
+  const loadGlb = file => {
+    if (!glbCache.has(file)) {
+      glbCache.set(file, loader.loadAsync(asset(file)).then(g => g.scene).catch(error => {
+        glbCache.delete(file);
+        throw error;
+      }));
+    }
+    return glbCache.get(file);
+  };
+
+  let pairKey = pairMode ? model.pairs[0].key : null;
+  let variantKey = pairMode ? null : model.variants[0].key;
+  let tail = 'fanned';
+  let activeChip = null;
+  let radius = 0.1;
+  let switching = false;
+  let featureOffsets = null;
+  const target = new THREE.Vector3();
+  const centre = new THREE.Vector3();
+
+  async function setVariant(slotKey, variant) {
+    const slot = slots[slotKey];
+    const root = await loadGlb(variant.file);
+    if (slot.root) slot.scene.remove(slot.root);
+    slot.root = root;
+    slot.variant = variant;
+    slot.scene.add(root);
+    root.traverse(o => { if (o.name === 'tail_fanned') o.visible = tail === 'fanned'; if (o.name === 'tail_closed') o.visible = tail === 'closed'; });
+  }
+
+  async function applyVariants(selectedPair = pairKey) {
+    if (pairMode) {
+      const p = model.pairs.find(x => x.key === selectedPair);
+      const left = model.a.variants.find(v => v.key === p.a);
+      const right = model.b.variants.find(v => v.key === p.b);
+      if (standingPair) await Promise.all([loadGlb(left.file), loadGlb(right.file)]);
+      await Promise.all([setVariant('a', left), setVariant('b', right)]);
+      pairKey = selectedPair;
+      body.querySelector('[data-vp="a"]').textContent = slots.a.variant.label;
+      body.querySelector('[data-vp="b"]').textContent = slots.b.variant.label;
+    } else {
+      await setVariant('a', model.variants.find(v => v.key === variantKey));
+    }
+    overlay.dataset.m3dVariant = pairMode ? pairKey : variantKey;
+    renderVariantButtons();
+    updateChipPanel();
+    render();
+  }
+
+  function renderVariantButtons() {
+    const host = body.querySelector('[data-m3d-variants]');
+    const items = pairMode ? model.pairs.map(p => [p.key, p.label]) : model.variants.map(v => [v.key, v.label.replace('Volwassen ', '').replace(/^./, c => c.toUpperCase())]);
+    const current = pairMode ? pairKey : variantKey;
+    host.innerHTML = items.map(([k, l]) => `<button type="button" data-variant="${esc(k)}" aria-pressed="${k === current}">${esc(l)}</button>`).join('');
+  }
+
+  function frame() {
+    const box = new THREE.Box3();
+    for (const s of Object.values(slots)) if (s.root) box.expandByObject(s.root);
+    const sphere = box.getBoundingSphere(new THREE.Sphere());
+    radius = sphere.radius;
+    centre.copy(pairMode ? new THREE.Vector3(0, sphere.center.y, 0) : sphere.center);
+    target.copy(centre);
+    controls.target.copy(target);
+    controls.minDistance = radius * 0.35;
+    controls.maxDistance = radius * 6;
+  }
+
+  function setView({ azimuth, elevation, distanceFactor }, focus = null) {
+    featureOffsets = null;
+    // Kenmerkaanzicht: draai rond een punt tussen modelcentrum en kenmerk, zodat het kenmerk in beeld blijft.
+    target.copy(focus ? centre.clone().lerp(focus, 0.7) : centre);
+    controls.target.copy(target);
+    // Past op de smalste kant van de (eerste) viewport, ook in staande telefoonweergave.
+    const vp0 = viewports()[0];
+    const aspect = vp0 && vp0.h ? vp0.w / vp0.h : 1;
+    const vfov = THREE.MathUtils.degToRad(camera.fov);
+    const hfov = 2 * Math.atan(Math.tan(vfov / 2) * aspect);
+    const d = (radius / Math.sin(Math.min(vfov, hfov) / 2)) * (distanceFactor ?? 1);
+    const az = THREE.MathUtils.degToRad(azimuth), el = THREE.MathUtils.degToRad(Math.max(-89.5, Math.min(89.5, elevation)));
+    camera.position.set(target.x + d * Math.cos(el) * Math.sin(az), target.y + d * Math.sin(el), target.z + d * Math.cos(el) * Math.cos(az));
+    camera.up.set(0, 1, 0);
+    controls.update();
+    render();
+  }
+  const defaultView = standingPair ? standingViews.quarter : pairMode ? { azimuth: 25, elevation: -55, distanceFactor: 1.0 } : { azimuth: 18, elevation: 6, distanceFactor: 1.0 };
+
+  function viewports() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!pairMode) return [{ key: 'a', x: 0, y: 0, w, h }];
+    return w >= 560
+      ? [{ key: 'a', x: 0, y: 0, w: w / 2, h }, { key: 'b', x: w / 2, y: 0, w: w / 2, h }]
+      : [{ key: 'a', x: 0, y: 0, w, h: h / 2 }, { key: 'b', x: 0, y: h / 2, w, h: h / 2 }];
+  }
+
+  let raf = 0;
+  function render() {
+    if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; draw(); });
+  }
+  function draw() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) renderer.setSize(w, h, false);
+    if (standingPair) stage.classList.toggle('m3d-stage-stacked', w < 560);
+    for (const vp of viewports()) {
+      camera.aspect = vp.w / vp.h;
+      camera.updateProjectionMatrix();
+      if (pairMode) { renderer.setViewport(vp.x, h - vp.y - vp.h, vp.w, vp.h); renderer.setScissor(vp.x, h - vp.y - vp.h, vp.w, vp.h); }
+      else renderer.setViewport(0, 0, w, h);
+      const offset = featureOffsets?.[vp.key];
+      if (offset) camera.position.add(offset);
+      renderer.render(slots[vp.key].scene, camera);
+      if (offset) camera.position.sub(offset);
+      placePointer(vp);
+    }
+    overlay.dataset.m3dFrames = String(Number(overlay.dataset.m3dFrames || 0) + 1);
+  }
+
+  function anchorFor(slotKey, chip) {
+    const spec = slots[slotKey].spec;
+    return chip && (slots[slotKey].variant?.anchors?.[chip.anchor] || spec.anchors?.[chip.anchor]);
+  }
+  function anchorVisible(anchor) {
+    const p = new THREE.Vector3(...anchor.position);
+    const n = new THREE.Vector3(...anchor.normal).normalize();
+    const toCam = camera.position.clone().sub(p).normalize();
+    return n.dot(toCam) > 0.2;
+  }
+  function placePointer(vp) {
+    const el = body.querySelector(`[data-pointer="${vp.key}"]`);
+    const chip = activeChip && model.chips.find(c => c.key === activeChip);
+    let anchor = anchorFor(vp.key, chip);
+    if (!el) return;
+    if (!anchor) { el.hidden = true; el.dataset.visible = 'false'; return; }
+    // Symmetrisch kenmerk: gebruik de kant die naar de camera wijst.
+    if (anchor.mirror && !anchorVisible(anchor)) {
+      const [x, y, z] = anchor.position, [nx, ny, nz] = anchor.normal;
+      anchor = { position: [x, y, -z], normal: [nx, ny, -nz] };
+    }
+    const p = new THREE.Vector3(...anchor.position).project(camera);
+    const sx = vp.x + (p.x + 1) / 2 * vp.w, sy = vp.y + (1 - p.y) / 2 * vp.h;
+    const inside = p.z < 1 && sx >= vp.x && sx <= vp.x + vp.w && sy >= vp.y && sy <= vp.y + vp.h;
+    const visible = inside && anchorVisible(anchor);
+    el.hidden = !visible;
+    el.style.transform = `translate(${sx}px, ${sy}px)`;
+    el.dataset.visible = String(visible);
+  }
+
+  function chipText(chip) {
+    if (!chip) return '';
+    if (typeof chip.text === 'string') return chip.text;
+    return chip.text[standingPair ? pairKey : pairMode ? 'male' : variantKey] || '';
+  }
+  function updateChipPanel() {
+    const panel = body.querySelector('[data-chip-panel]');
+    const chip = activeChip && model.chips.find(c => c.key === activeChip);
+    body.querySelectorAll('[data-chip]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.chip === activeChip)));
+    if (!chip) { panel.hidden = true; panel.innerHTML = ''; return; }
+    panel.hidden = false;
+    panel.innerHTML = `<p><strong>${esc(chip.label)}</strong> · ${esc(chipText(chip))}</p>
+      ${chip.together ? `<p class="m3d-together">${esc(chip.together)}</p>` : ''}
+      ${chip.uncertain ? `<p class="m3d-uncertain"><strong>Onzeker is terecht:</strong> ${esc(chip.uncertain)}</p>` : ''}
+      ${chip.caution ? `<p class="m3d-uncertain"><strong>Let op:</strong> ${esc(chip.caution)}</p>` : ''}
+      <button type="button" class="m3d-goto" data-chip-view hidden>Toon het juiste aanzicht</button>`;
+    requestAnimationFrame(() => {
+      draw();
+      const anyVisible = [...body.querySelectorAll('.m3d-pointer')].some(p => p.dataset.visible === 'true');
+      const button = panel.querySelector('[data-chip-view]');
+      if (button) button.hidden = anyVisible || standingPair;
+    });
+  }
+
+  function centrePairFeature(chip) {
+    const first = anchorFor('a', chip);
+    const second = anchorFor('b', chip);
+    if (!first || !second) return;
+    featureOffsets = {
+      a: new THREE.Vector3(...first.position).sub(target),
+      b: new THREE.Vector3(...second.position).sub(target),
+    };
+  }
+
+  function showFeature(chip) {
+    if (!chip?.view) return;
+    const first = !pairMode && anchorFor('a', chip);
+    setView(chip.view, first ? new THREE.Vector3(...first.position) : null);
+    if (standingPair) centrePairFeature(chip);
+  }
+
+  function key(e) {
+    if (!overlay.contains(document.activeElement) || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '-', '='].includes(e.key)) return;
+    if (document.activeElement !== canvas) return;
+    e.preventDefault();
+    const offset = camera.position.clone().sub(target);
+    const sph = new THREE.Sphere(); void sph;
+    const r = offset.length();
+    let az = Math.atan2(offset.x, offset.z), el = Math.asin(offset.y / r);
+    const step = THREE.MathUtils.degToRad(15);
+    if (e.key === 'ArrowLeft') az -= step;
+    if (e.key === 'ArrowRight') az += step;
+    if (e.key === 'ArrowUp') el = Math.min(el + step, 1.56);
+    if (e.key === 'ArrowDown') el = Math.max(el - step, -1.56);
+    const nr = e.key === '+' || e.key === '=' ? Math.max(r * 0.85, controls.minDistance) : e.key === '-' ? Math.min(r * 1.18, controls.maxDistance) : r;
+    camera.position.set(target.x + nr * Math.cos(el) * Math.sin(az), target.y + nr * Math.sin(el), target.z + nr * Math.cos(el) * Math.cos(az));
+    controls.update();
+    render();
+  }
+
+  body.addEventListener('click', async e => {
+    const v = e.target.closest('[data-variant]');
+    if (v && standingPair) {
+      if (switching || pairKey === v.dataset.variant) return;
+      const error = body.querySelector('[data-m3d-variant-error]');
+      switching = true;
+      error.hidden = true;
+      body.querySelectorAll('[data-variant]').forEach(button => { button.disabled = true; });
+      try {
+        await applyVariants(v.dataset.variant);
+        if (featureOffsets && activeChip) centrePairFeature(model.chips.find(chip => chip.key === activeChip));
+      } catch {
+        renderVariantButtons();
+        error.textContent = 'Dit kleed kon niet laden. Probeer het opnieuw.';
+        error.hidden = false;
+      } finally {
+        switching = false;
+        body.querySelector(`[data-variant="${pairKey}"]`)?.focus({ preventScroll: true });
+      }
+      return;
+    }
+    if (v) { if (pairMode) pairKey = v.dataset.variant; else variantKey = v.dataset.variant; await applyVariants(); body.querySelector(`[data-variant="${v.dataset.variant}"]`)?.focus({ preventScroll: true }); return; }
+    const c = e.target.closest('[data-chip]');
+    if (c) {
+      activeChip = activeChip === c.dataset.chip ? null : c.dataset.chip;
+      if (standingPair && activeChip) showFeature(model.chips.find(chip => chip.key === activeChip));
+      updateChipPanel();
+      return;
+    }
+    if (e.target.closest('[data-chip-view]')) { showFeature(model.chips.find(x => x.key === activeChip)); updateChipPanel(); return; }
+    const view = e.target.closest('[data-view]')?.dataset.view;
+    if (view) { setView(standingPair ? standingViews[view] : view === 'under' ? { azimuth: 0, elevation: -89, distanceFactor: 1.0 } : view === 'top' ? { azimuth: 0, elevation: 89, distanceFactor: 1.0 } : { azimuth: 90, elevation: 4, distanceFactor: 1.0 }); updateChipPanel(); return; }
+    const t = e.target.closest('[data-tail]')?.dataset.tail;
+    if (t) {
+      tail = t;
+      body.querySelectorAll('[data-tail]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tail === tail)));
+      for (const s of Object.values(slots)) s.root?.traverse(o => { if (o.name === 'tail_fanned') o.visible = tail === 'fanned'; if (o.name === 'tail_closed') o.visible = tail === 'closed'; });
+      updateChipPanel(); render(); return;
+    }
+    if (e.target.closest('[data-m3d-reset]')) { setView(defaultView); updateChipPanel(); return; }
+    const off = e.target.closest('[data-m3d-offline]');
+    if (off) {
+      const error = body.querySelector('[data-m3d-offline-error]');
+      off.disabled = true;
+      error.hidden = true;
+      const remove = off.dataset.state === 'saved';
+      try {
+        if (remove) await removeOffline(model);
+        else await saveOffline(model);
+      } catch {
+        error.textContent = remove ? 'Offline modellen wissen is mislukt.' : 'Offline bewaren is mislukt. Probeer het opnieuw.';
+        error.hidden = false;
+      } finally {
+        await refreshOffline();
+        off.disabled = false;
+      }
+    }
+  });
+
+  async function refreshOffline() {
+    const btn = body.querySelector('[data-m3d-offline]');
+    const state = await offlineState(model);
+    btn.dataset.state = state;
+    btn.hidden = state === 'unsupported';
+    btn.textContent = state === 'saved' ? 'Wis offline 3D' : 'Bewaar offline';
+  }
+
+  controls.addEventListener('change', () => { render(); if (activeChip) requestAnimationFrame(() => { const anyVisible = [...body.querySelectorAll('.m3d-pointer')].some(p => p.dataset.visible === 'true'); const b = body.querySelector('[data-chip-view]'); if (b) b.hidden = anyVisible || standingPair; }); });
+  const ro = new ResizeObserver(() => render());
+  ro.observe(stage);
+
+  try {
+    await applyVariants();
+    frame();
+    setView(defaultView);
+    await refreshOffline();
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+
+  // Testhaken (alleen lezen): camera-stand en aanwijzerstatus voor geautomatiseerde controles.
+  overlay.m3d = {
+    camera: () => { const o = camera.position.clone().sub(target); const r = o.length(); return { azimuth: THREE.MathUtils.radToDeg(Math.atan2(o.x, o.z)), elevation: THREE.MathUtils.radToDeg(Math.asin(o.y / r)), distance: r }; },
+    setView, render: draw,
+    pointers: () => [...body.querySelectorAll('.m3d-pointer')].map(p => ({ key: p.dataset.pointer, visible: p.dataset.visible === 'true' })),
+    tail: () => tail,
+  };
+
+  function dispose() {
+    cancelAnimationFrame(raf);
+    ro.disconnect();
+    controls.dispose();
+    for (const asset of glbCache.values()) {
+      asset.then(root => root.traverse(object => {
+        object.geometry?.dispose?.();
+        for (const material of [].concat(object.material || [])) {
+          material.map?.dispose();
+          material.normalMap?.dispose();
+          material.roughnessMap?.dispose();
+          material.metalnessMap?.dispose();
+          material.dispose?.();
+        }
+      }), () => {});
+    }
+    renderer.dispose();
+    renderer.forceContextLoss?.();
+  }
+
+  return { key, dispose };
+}
