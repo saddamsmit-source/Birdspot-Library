@@ -5,6 +5,12 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.96 · Vogels bekijken in 3D
+
+Op de soortkaarten van IJsvogel, Koereiger en Kleine Zilverreiger staat boven de hoofdfoto **3D bekijken**. De modellen openen naast elkaar en delen bij draaien en zoomen dezelfde kijkhoek. Gebruik **Zijaanzicht**, **Driekwart**, **Vooraanzicht** of de knoppen voor herkenningskenmerken. Bij de IJsvogel toont **Ondersnavel** het mannetje en vrouwtje naast elkaar. Bij de reigers kun je tussen Tripo High, Rodin Fast en het model **Buiten broedkleed** wisselen. Okerkleur bij de Koereiger hoort bij het broedkleed en is geen betrouwbaar geslachtskenmerk.
+
+De modellen laden op aanvraag. Met **Bewaar offline** kun je deze vergelijking op het toestel beschikbaar maken. De viewer heeft een softwaremodus voor toestellen zonder WebGL. De release gebruikt de door de eigenaar goedgekeurde AI-uitvoer uit Artlist en lokale modelvarianten voor het kleed buiten de broedtijd.
+
 ## Aviandra 1.27.92 · Kop, hals en snavel van de IJsvogel
 
 De 3D-proef heeft een natuurlijkere overgang van kruin naar nek. De oranje oorstreek, witte halsvlek en witte keel zijn afzonderlijk zichtbaar. De snavelnaad en de donker uitlopende ondersnavel van het vrouwtje zijn uitgewerkt. Met **Bekijk snavels** zie je beide snavels schuiner van opzij. De proef blijft bedoeld voor visuele beoordeling.

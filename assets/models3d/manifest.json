@@ -1,0 +1,1205 @@
+{
+  "models": [
+    {
+      "id": "reigers",
+      "mode": "pair",
+      "guideStatus": "RELEASED",
+      "pose": "staand",
+      "note": "Bij de Koereiger kunnen beide geslachten okerkleurige sierveren dragen in broedkleed. Buiten broedkleed zijn ze meestal witter. Tripo en Rodin tonen broedkleed. De wintervergelijking gebruikt het bestaande Aviandra-model.",
+      "a": {
+        "species": "sp245",
+        "name": "Koereiger",
+        "anchors": {
+          "snavel": {
+            "position": [
+              0.212,
+              0.333,
+              0.007
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "mirror": true
+          },
+          "oog": {
+            "position": [
+              0.157,
+              0.361,
+              0.025
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "mirror": true
+          },
+          "hals": {
+            "position": [
+              0.111,
+              0.303,
+              0.024
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "mirror": true
+          },
+          "romp": {
+            "position": [
+              0.029,
+              0.223,
+              0.067
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "mirror": true
+          },
+          "vleugel": {
+            "position": [
+              -0.059,
+              0.27,
+              0.074
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "mirror": true
+          },
+          "staart": {
+            "position": [
+              -0.204,
+              0.213,
+              0.01
+            ],
+            "normal": [
+              0,
+              1,
+              1
+            ],
+            "mirror": true
+          },
+          "poot": {
+            "position": [
+              -0.012,
+              0.068,
+              0.041
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "mirror": true
+          },
+          "tenen": {
+            "position": [
+              0.048,
+              0.008,
+              0.042
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ]
+          },
+          "kruin": {
+            "position": [
+              0.131,
+              0.394,
+              0.015
+            ],
+            "normal": [
+              0,
+              1,
+              1
+            ],
+            "mirror": true
+          },
+          "sierveren": {
+            "position": [
+              0.121,
+              0.268,
+              0.034
+            ],
+            "normal": [
+              0,
+              1,
+              1
+            ],
+            "mirror": true
+          }
+        },
+        "variants": [
+          {
+            "key": "tripo",
+            "label": "Koereiger",
+            "file": "assets/models3d/sp245-tripo-hoofdkleed.glb",
+            "anchors": {
+              "snavel": {
+                "position": [
+                  0.124,
+                  0.358,
+                  0
+                ]
+              },
+              "oog": {
+                "position": [
+                  0.078,
+                  0.364,
+                  0
+                ]
+              },
+              "kruin": {
+                "position": [
+                  0.049,
+                  0.382,
+                  0
+                ]
+              },
+              "hals": {
+                "position": [
+                  0.065,
+                  0.31,
+                  0
+                ]
+              },
+              "romp": {
+                "position": [
+                  -0.01,
+                  0.22,
+                  0
+                ]
+              },
+              "vleugel": {
+                "position": [
+                  -0.035,
+                  0.224,
+                  0
+                ]
+              },
+              "staart": {
+                "position": [
+                  -0.145,
+                  0.08,
+                  0
+                ]
+              },
+              "sierveren": {
+                "position": [
+                  0.066,
+                  0.267,
+                  0
+                ]
+              },
+              "poot": {
+                "position": [
+                  0.016,
+                  0.071,
+                  0
+                ]
+              },
+              "tenen": {
+                "position": [
+                  0.008,
+                  0.014,
+                  0.006
+                ]
+              }
+            }
+          },
+          {
+            "key": "rodin",
+            "label": "Koereiger",
+            "file": "assets/models3d/sp245-rodin-broedkleed.glb",
+            "anchors": {
+              "snavel": {
+                "position": [
+                  0.143,
+                  0.353,
+                  0
+                ]
+              },
+              "oog": {
+                "position": [
+                  0.107,
+                  0.369,
+                  0
+                ]
+              },
+              "hals": {
+                "position": [
+                  0.089,
+                  0.321,
+                  0
+                ]
+              },
+              "kruin": {
+                "position": [
+                  0.073,
+                  0.383,
+                  0
+                ]
+              },
+              "romp": {
+                "position": [
+                  -0.02,
+                  0.222,
+                  0
+                ]
+              },
+              "vleugel": {
+                "position": [
+                  -0.046,
+                  0.23,
+                  0
+                ]
+              },
+              "staart": {
+                "position": [
+                  -0.16,
+                  0.092,
+                  0
+                ]
+              },
+              "sierveren": {
+                "position": [
+                  0.07,
+                  0.263,
+                  0
+                ]
+              },
+              "poot": {
+                "position": [
+                  -0.025,
+                  0.078,
+                  0
+                ]
+              },
+              "tenen": {
+                "position": [
+                  -0.014,
+                  0.011,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "key": "winter",
+            "label": "Koereiger",
+            "file": "assets/models3d/sp245-egret-winter-detail.glb",
+            "anchors": {
+              "snavel": {
+                "position": [
+                  0.212,
+                  0.333,
+                  0.007
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "mirror": true
+              },
+              "oog": {
+                "position": [
+                  0.157,
+                  0.361,
+                  0.025
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "mirror": true
+              },
+              "hals": {
+                "position": [
+                  0.111,
+                  0.303,
+                  0.024
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "mirror": true
+              },
+              "romp": {
+                "position": [
+                  0.029,
+                  0.223,
+                  0.067
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "mirror": true
+              },
+              "vleugel": {
+                "position": [
+                  -0.059,
+                  0.27,
+                  0.074
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "mirror": true
+              },
+              "staart": {
+                "position": [
+                  -0.204,
+                  0.213,
+                  0.01
+                ],
+                "normal": [
+                  0,
+                  1,
+                  1
+                ],
+                "mirror": true
+              },
+              "poot": {
+                "position": [
+                  -0.012,
+                  0.068,
+                  0.041
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "mirror": true
+              },
+              "tenen": {
+                "position": [
+                  0.048,
+                  0.008,
+                  0.042
+                ],
+                "normal": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "kruin": {
+                "position": [
+                  0.131,
+                  0.394,
+                  0.015
+                ],
+                "normal": [
+                  0,
+                  1,
+                  1
+                ],
+                "mirror": true
+              },
+              "sierveren": {
+                "position": [
+                  0.121,
+                  0.268,
+                  0.034
+                ],
+                "normal": [
+                  0,
+                  1,
+                  1
+                ],
+                "mirror": true
+              }
+            }
+          }
+        ]
+      },
+      "b": {
+        "species": "sp082",
+        "name": "Kleine Zilverreiger",
+        "anchors": {
+          "snavel": {
+            "position": [
+              0.211,
+              0.478,
+              0.005
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "mirror": true
+          },
+          "oog": {
+            "position": [
+              0.145,
+              0.502,
+              0.02
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "mirror": true
+          },
+          "hals": {
+            "position": [
+              0.092,
+              0.43,
+              0.019
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "mirror": true
+          },
+          "romp": {
+            "position": [
+              0.01,
+              0.309,
+              0.057
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "mirror": true
+          },
+          "vleugel": {
+            "position": [
+              -0.061,
+              0.36,
+              0.063
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "mirror": true
+          },
+          "staart": {
+            "position": [
+              -0.203,
+              0.273,
+              0.01
+            ],
+            "normal": [
+              0,
+              1,
+              1
+            ],
+            "mirror": true
+          },
+          "poot": {
+            "position": [
+              -0.01,
+              0.085,
+              0.035
+            ],
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "mirror": true
+          },
+          "tenen": {
+            "position": [
+              0.054,
+              0.008,
+              0.041
+            ],
+            "normal": [
+              0,
+              1,
+              0
+            ]
+          },
+          "kruin": {
+            "position": [
+              0.092,
+              0.514,
+              0.006
+            ],
+            "normal": [
+              0,
+              1,
+              1
+            ],
+            "mirror": true
+          },
+          "sierveren": {
+            "position": [
+              -0.068,
+              0.392,
+              0.034
+            ],
+            "normal": [
+              0,
+              1,
+              1
+            ],
+            "mirror": true
+          }
+        },
+        "variants": [
+          {
+            "key": "tripo",
+            "label": "Kleine Zilverreiger",
+            "file": "assets/models3d/sp082-tripo-hoofdkleed.glb",
+            "anchors": {
+              "snavel": {
+                "position": [
+                  0.185,
+                  0.481,
+                  0
+                ]
+              },
+              "oog": {
+                "position": [
+                  0.123,
+                  0.505,
+                  0
+                ]
+              },
+              "kruin": {
+                "position": [
+                  0.074,
+                  0.503,
+                  0
+                ]
+              },
+              "hals": {
+                "position": [
+                  0.105,
+                  0.409,
+                  0
+                ]
+              },
+              "romp": {
+                "position": [
+                  -0.011,
+                  0.301,
+                  0
+                ]
+              },
+              "vleugel": {
+                "position": [
+                  -0.029,
+                  0.323,
+                  0
+                ]
+              },
+              "staart": {
+                "position": [
+                  -0.183,
+                  0.154,
+                  0
+                ]
+              },
+              "sierveren": {
+                "position": [
+                  0.095,
+                  0.348,
+                  0
+                ]
+              },
+              "poot": {
+                "position": [
+                  0.012,
+                  0.107,
+                  0
+                ]
+              },
+              "tenen": {
+                "position": [
+                  -0.032,
+                  0.016,
+                  0.005
+                ]
+              }
+            }
+          },
+          {
+            "key": "rodin",
+            "label": "Kleine Zilverreiger",
+            "file": "assets/models3d/sp082-rodin-broedkleed.glb",
+            "anchors": {
+              "snavel": {
+                "position": [
+                  0.214,
+                  0.487,
+                  0
+                ]
+              },
+              "oog": {
+                "position": [
+                  0.143,
+                  0.504,
+                  0
+                ]
+              },
+              "hals": {
+                "position": [
+                  0.133,
+                  0.399,
+                  0
+                ]
+              },
+              "kruin": {
+                "position": [
+                  0.085,
+                  0.507,
+                  0
+                ]
+              },
+              "romp": {
+                "position": [
+                  -0.018,
+                  0.318,
+                  0
+                ]
+              },
+              "vleugel": {
+                "position": [
+                  -0.027,
+                  0.333,
+                  0
+                ]
+              },
+              "staart": {
+                "position": [
+                  -0.22,
+                  0.167,
+                  0
+                ]
+              },
+              "sierveren": {
+                "position": [
+                  0.082,
+                  0.357,
+                  0
+                ]
+              },
+              "poot": {
+                "position": [
+                  -0.035,
+                  0.119,
+                  0
+                ]
+              },
+              "tenen": {
+                "position": [
+                  -0.033,
+                  0.015,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "key": "winter",
+            "label": "Kleine Zilverreiger",
+            "file": "assets/models3d/sp082-egret-winter-detail.glb",
+            "anchors": {
+              "snavel": {
+                "position": [
+                  0.211,
+                  0.478,
+                  0.005
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "mirror": true
+              },
+              "oog": {
+                "position": [
+                  0.145,
+                  0.502,
+                  0.02
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "mirror": true
+              },
+              "hals": {
+                "position": [
+                  0.092,
+                  0.43,
+                  0.019
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "mirror": true
+              },
+              "romp": {
+                "position": [
+                  0.01,
+                  0.309,
+                  0.057
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "mirror": true
+              },
+              "vleugel": {
+                "position": [
+                  -0.061,
+                  0.36,
+                  0.063
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "mirror": true
+              },
+              "staart": {
+                "position": [
+                  -0.203,
+                  0.273,
+                  0.01
+                ],
+                "normal": [
+                  0,
+                  1,
+                  1
+                ],
+                "mirror": true
+              },
+              "poot": {
+                "position": [
+                  -0.01,
+                  0.085,
+                  0.035
+                ],
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "mirror": true
+              },
+              "tenen": {
+                "position": [
+                  0.054,
+                  0.008,
+                  0.041
+                ],
+                "normal": [
+                  0,
+                  1,
+                  0
+                ]
+              },
+              "kruin": {
+                "position": [
+                  0.092,
+                  0.514,
+                  0.006
+                ],
+                "normal": [
+                  0,
+                  1,
+                  1
+                ],
+                "mirror": true
+              },
+              "sierveren": {
+                "position": [
+                  -0.068,
+                  0.392,
+                  0.034
+                ],
+                "normal": [
+                  0,
+                  1,
+                  1
+                ],
+                "mirror": true
+              }
+            }
+          }
+        ]
+      },
+      "pairs": [
+        {
+          "key": "tripo",
+          "label": "Tripo High",
+          "a": "tripo",
+          "b": "tripo"
+        },
+        {
+          "key": "rodin",
+          "label": "Rodin Fast",
+          "a": "rodin",
+          "b": "rodin"
+        },
+        {
+          "key": "winter",
+          "label": "Buiten broedkleed",
+          "a": "winter",
+          "b": "winter"
+        }
+      ],
+      "chips": [
+        {
+          "key": "snavel",
+          "anchor": "snavel",
+          "label": "Snavel",
+          "view": {
+            "azimuth": 10,
+            "elevation": 5,
+            "distanceFactor": 0.55
+          },
+          "text": "Koereiger heeft een kortere, stevigere gele tot oranjegele snavel. Kleine Zilverreiger heeft een langere, smalle, donkere dolksnavel.",
+          "together": "Zoom in op de snavelbasis, de lijn tussen boven- en ondersnavel en de punt."
+        },
+        {
+          "key": "tenen",
+          "anchor": "tenen",
+          "label": "Tenen en klauwen",
+          "view": {
+            "azimuth": 29,
+            "elevation": 32,
+            "distanceFactor": 0.46
+          },
+          "text": {
+            "tripo": "Bij de Kleine Zilverreiger contrasteren gele tenen sterk met de donkere poten. De Koereiger kan in broedkleed lichtere poten hebben, met minder contrast tussen poten en tenen.",
+            "rodin": "Bij de Kleine Zilverreiger contrasteren gele tenen sterk met de donkere poten. De Koereiger kan in broedkleed lichtere poten hebben, met minder contrast tussen poten en tenen.",
+            "winter": "Kleine Zilverreiger heeft gele tot geelgroene tenen aan donkere poten. Bij de Koereiger zijn tenen en poten buiten broedkleed doorgaans beide donker."
+          },
+          "together": "Draai naar boven om drie voorwaartse tenen, de achterteen en de nagels te zien.",
+          "caution": "Modder, schaduw en seizoenskleur kunnen het contrast verbergen."
+        },
+        {
+          "key": "hals",
+          "anchor": "hals",
+          "label": "Hals en houding",
+          "view": {
+            "azimuth": 0,
+            "elevation": 8,
+            "distanceFactor": 0.72
+          },
+          "text": "Vergelijk de korte, stevige hals van de Koereiger met de slankere S-vorm bij de Kleine Zilverreiger. Kijk hoe de hals uit de borst komt.",
+          "caution": "Halslengte lijkt anders als een vogel zijn hals intrekt."
+        },
+        {
+          "key": "romp",
+          "anchor": "romp",
+          "label": "Lichaamsbouw",
+          "view": {
+            "azimuth": 24,
+            "elevation": 13,
+            "distanceFactor": 0.76
+          },
+          "text": "De Koereiger heeft een gedrongen indruk met een volle borst en relatief korte poten. Kleine Zilverreiger oogt ranker en staat hoger op de poten."
+        },
+        {
+          "key": "oog",
+          "anchor": "oog",
+          "label": "Oog en snavelbasis",
+          "view": {
+            "azimuth": 8,
+            "elevation": 7,
+            "distanceFactor": 0.48
+          },
+          "text": "Bekijk de iris, oogrand en de naakte huid tussen oog en snavel. De lichte, doffe gezichtstinten kunnen per vogel en seizoen variëren.",
+          "caution": "Gebruik de kleur van de huid of iris alleen als aanvullend detail."
+        },
+        {
+          "key": "vleugel",
+          "anchor": "vleugel",
+          "label": "Veerlagen",
+          "view": {
+            "azimuth": -17,
+            "elevation": 23,
+            "distanceFactor": 0.59
+          },
+          "text": "Volg de korte schouder- en dekveren over de langere slagpennen van de gevouwen vleugel. De overlap geeft vorm aan de rug en flank.",
+          "caution": "De getoonde veerlagen zijn modeldetails, geen op zichzelf staand soortkenmerk."
+        },
+        {
+          "key": "staart",
+          "anchor": "staart",
+          "label": "Staartveren",
+          "view": {
+            "azimuth": -35,
+            "elevation": 29,
+            "distanceFactor": 0.46
+          },
+          "text": "Bekijk de korte, overlappende stuurpennen en waar de gevouwen slagpennen ervoor langs lopen. Het onderscheid is het duidelijkst schuin van achteren."
+        },
+        {
+          "key": "poot",
+          "anchor": "poot",
+          "label": "Poten en schubben",
+          "view": {
+            "azimuth": 15,
+            "elevation": 6,
+            "distanceFactor": 0.47
+          },
+          "text": "Vergelijk het zichtbare spronggewricht, de geschubde loopbenen en de verhouding tussen poot en romp. Bij Kleine Zilverreiger valt de overgang van donkere poot naar lichte tenen op."
+        },
+        {
+          "key": "kruin",
+          "anchor": "kruin",
+          "label": "Kruin en nek",
+          "view": {
+            "azimuth": -24,
+            "elevation": 14,
+            "distanceFactor": 0.37
+          },
+          "text": {
+            "tripo": "Koereiger krijgt een okerkleurige kruin. De Kleine Zilverreiger blijft wit en draagt twee lange, smalle sierveren vanuit de nek.",
+            "rodin": "Koereiger krijgt een okerkleurige kruin. De Kleine Zilverreiger blijft wit en draagt twee lange, smalle sierveren vanuit de nek.",
+            "winter": "De kruin is bij beide vogels overwegend wit. De Koereiger heeft een rondere kop; de Kleine Zilverreiger mist buiten broedkleed meestal de twee lange nekveren."
+          }
+        },
+        {
+          "key": "sierveren",
+          "anchor": "sierveren",
+          "label": "Borst- en rugsierveren",
+          "view": {
+            "azimuth": -16,
+            "elevation": 20,
+            "distanceFactor": 0.52
+          },
+          "text": {
+            "tripo": "Bij de Koereiger zitten warme okertinten op kruin, bovenborst en mantel. Bij de Kleine Zilverreiger zijn ook de fijne borst- en rugsierveren wit.",
+            "rodin": "Bij de Koereiger zitten warme okertinten op kruin, bovenborst en mantel. Bij de Kleine Zilverreiger zijn ook de fijne borst- en rugsierveren wit.",
+            "winter": "De Koereiger kan een lichte buffzweem op mantel of bovenborst behouden. De Kleine Zilverreiger heeft een wit kleed met minder opvallende sierveren."
+          }
+        },
+        {
+          "key": "geslacht",
+          "label": "Man of vrouw?",
+          "text": "Zowel mannetjes als vrouwtjes kunnen in broedkleed okerkleurige veren op kruin, borst en rug hebben. De vogels zijn buiten broedkleed meestal witter. Aan de hoeveelheid oranje kun je het geslacht in het veld niet betrouwbaar bepalen."
+        }
+      ],
+      "openPoints": [
+        "Artlist-modellen op basis van zelfgegenereerde referenties. Schaal, pose, teenstand en veerranden zijn benaderingen.",
+        "Onafhankelijke ornithologische beoordeling en een test op een fysiek toestel staan open."
+      ],
+      "title": "Koereiger & Kleine Zilverreiger",
+      "fallback": [
+        "De Koereiger heeft een korte gele snavel en okerkleurige sierveren in broedkleed.",
+        "De Kleine Zilverreiger heeft een lange donkere snavel, gele voeten en witte sierveren."
+      ]
+    },
+    {
+      "id": "ijsvogel",
+      "title": "IJsvogel · mannetje en vrouwtje",
+      "mode": "pair",
+      "pose": "staand",
+      "guideStatus": "RELEASED",
+      "note": "Volwassen IJsvogels op hetzelfde Tripo High-basismodel. Bij het vrouwtje is de basis van de ondersnavel oranjerood. De punt en bovensnavel blijven donker.",
+      "openPoints": [
+        "Artlist AI-model met lokale aanpassing van de ondersnavel.",
+        "Afzonderlijke ornithologische beoordeling staat open."
+      ],
+      "fallback": [
+        "Volwassen mannetje heeft een donkere snavel. De basis van de ondersnavel is bij het volwassen vrouwtje oranjerood."
+      ],
+      "pairs": [
+        {
+          "key": "vergelijk",
+          "label": "Mannetje en vrouwtje",
+          "a": "man",
+          "b": "vrouw"
+        }
+      ],
+      "a": {
+        "species": "sp075",
+        "name": "Mannetje",
+        "variants": [
+          {
+            "key": "man",
+            "label": "Mannetje",
+            "file": "assets/models3d/sp075-tripo-man.glb",
+            "anchors": {
+              "ondersnavel": {
+                "position": [
+                  0.05,
+                  0.12,
+                  0
+                ]
+              },
+              "oog": {
+                "position": [
+                  0.019,
+                  0.126,
+                  0
+                ]
+              },
+              "veren": {
+                "position": [
+                  -0.018,
+                  0.068,
+                  0
+                ]
+              },
+              "staart": {
+                "position": [
+                  -0.068,
+                  0.022,
+                  0
+                ]
+              },
+              "tenen": {
+                "position": [
+                  -0.006,
+                  0.01,
+                  0
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "b": {
+        "species": "sp075",
+        "name": "Vrouwtje",
+        "variants": [
+          {
+            "key": "vrouw",
+            "label": "Vrouwtje",
+            "file": "assets/models3d/sp075-tripo-vrouw.glb",
+            "anchors": {
+              "ondersnavel": {
+                "position": [
+                  0.05,
+                  0.12,
+                  0
+                ]
+              },
+              "oog": {
+                "position": [
+                  0.019,
+                  0.126,
+                  0
+                ]
+              },
+              "veren": {
+                "position": [
+                  -0.018,
+                  0.068,
+                  0
+                ]
+              },
+              "staart": {
+                "position": [
+                  -0.068,
+                  0.022,
+                  0
+                ]
+              },
+              "tenen": {
+                "position": [
+                  -0.006,
+                  0.01,
+                  0
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "chips": [
+        {
+          "key": "ondersnavel",
+          "anchor": "ondersnavel",
+          "label": "Ondersnavel",
+          "text": "Bij dit volwassen vrouwtje zie je oranjerood vanaf de basis van de ondersnavel. Bij het mannetje is de snavel donker.",
+          "view": {
+            "azimuth": 2,
+            "elevation": -6,
+            "distanceFactor": 0.43
+          }
+        },
+        {
+          "key": "oog",
+          "anchor": "oog",
+          "label": "Kop en wang",
+          "text": "Let op de turquoise kruin, de oranje oorstreek en de witte zijhals.",
+          "view": {
+            "azimuth": 6,
+            "elevation": 11,
+            "distanceFactor": 0.6
+          }
+        },
+        {
+          "key": "veren",
+          "anchor": "veren",
+          "label": "Vleugelveren",
+          "text": "De turkooizen vlekjes liggen op de gevouwen vleugeldekveren.",
+          "view": {
+            "azimuth": -15,
+            "elevation": 15,
+            "distanceFactor": 0.65
+          }
+        },
+        {
+          "key": "staart",
+          "anchor": "staart",
+          "label": "Korte staart",
+          "text": "De korte staart steekt bij deze houding maar weinig uit achter de gevouwen vleugels.",
+          "view": {
+            "azimuth": -22,
+            "elevation": -3,
+            "distanceFactor": 0.58
+          }
+        },
+        {
+          "key": "tenen",
+          "anchor": "tenen",
+          "label": "Poten en tenen",
+          "text": "De oranjerode volwassen poten hebben donkere klauwen.",
+          "view": {
+            "azimuth": 21,
+            "elevation": 25,
+            "distanceFactor": 0.62
+          }
+        }
+      ]
+    }
+  ]
+}

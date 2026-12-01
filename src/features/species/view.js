@@ -18,7 +18,7 @@ import { getCollectionIds, toggleCollectionItem } from '../../storage/collection
 import { resolveLocation } from '../../services/location.js';
 import { loadFieldWeather } from '../../services/fieldWeather.js';
 import { mountPhotoSettings } from '../photography/settings.js';
-import { showArtlistKingfisher, artlistKingfisherButton, mountArtlistKingfisher } from './artlistKingfisher.js';
+import { hasSpeciesModel, speciesModelButton, mountSpeciesModel } from './model3dEntry.js';
 
 import { GUIDE_PHOTOS } from './guidePhotos.js';
 import { getPreferredGuideCover, mountPersonalGuide, personalGuideSlot } from './personalGuide.js';
@@ -662,7 +662,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
         '<button type="button" class="signature-species-detail-close" aria-label="Sluit soortdetail">×</button>' +
       '</div>' +
       '<div class="sheet__content">' +
-        (showArtlistKingfisher(speciesId) ? artlistKingfisherButton : '') +
+        (hasSpeciesModel(speciesId) ? speciesModelButton : '') +
         '<div class="signature-species-detail-hero' + (guidePhoto ? ' has-guide-photo' : '') + '">' +
           '<div id="detailThumb-' + escHtml(s.id) + '" class="signature-species-detail-image">' +
             personalGuideSlot('hero', 'Hoofdfoto', stockHero) + '</div>' +
@@ -713,7 +713,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     guideImage.src = guideImage.dataset.src;
   }
   document.body.appendChild(sheet);
-  const unmountArtlist = mountArtlistKingfisher(sheet);
+  const unmountModel = mountSpeciesModel(sheet, speciesId, () => closeViewer?.(false));
   let coverRevision = 0;
   const unmountPersonalGuide = mountPersonalGuide(sheet, s, () => {
     const revision = ++coverRevision;
@@ -773,7 +773,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     if (closed) return;
     closed = true;
     if (animate) ctx?.rememberTarget?.({ speciesId: null, detailTab: null, linkedDetail: false });
-    unmountArtlist?.();
+    unmountModel?.();
     unmountPersonalGuide();
     sheet.querySelectorAll('.sd-audio audio').forEach(audio => audio.pause());
     closeViewer?.(false);
@@ -803,7 +803,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
 
   function keyHandler(e) {
     if (e.key !== 'Escape' || e.defaultPrevented) return;
-    if (sheet.querySelector('.artlist-kingfisher[open]')) return;
+    if (document.querySelector('.m3d-overlay[open]')) return;
     const editor = sheet.querySelector('.sd-guide-editor[open]');
     if (editor) {
       e.preventDefault();

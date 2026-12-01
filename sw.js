@@ -12,9 +12,10 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.92';
+const APP_VERSION = '1.27.96';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
+const MODELS_CACHE = 'aviandra-models-v1';
 
 // ── Scope-relatief in plaats van vast aan domeinroot ───────────────────────
 // Deze SW moet zonder wijziging werken op elk pad waarop hij draait: lokaal
@@ -83,7 +84,9 @@ const PRECACHE_PATHS = [
   'src/features/home/specialBirds.js',
   'src/features/home/showcaseData.js',
   'src/features/species/view.js',
-  'src/features/species/artlistKingfisher.js',
+  'src/features/species/model3dEntry.js',
+  'src/features/species/model3d.js',
+  'src/features/species/model3dSoftware.js',
   'src/features/species/guideHeroSets.js',
   'src/features/species/guidePhotos.js',
   'src/features/species/guideComparisons.js',
@@ -316,9 +319,14 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith(atScope('api/'))) return;
-  // De besloten Artlist-proef is optioneel en wordt uitsluitend op aanvraag opgehaald.
+  // 3D laadt op aanvraag. Alleen expliciet bewaarde modellen zijn offline beschikbaar.
   if (url.pathname.startsWith(atScope('assets/models3d/')) ||
-      url.pathname === atScope('src/vendor/three/aviandra-three.min.js')) return;
+      url.pathname === atScope('src/vendor/three/aviandra-three.min.js')) {
+    event.respondWith(fetch(request).catch(async () =>
+      await caches.match(request, { cacheName: MODELS_CACHE }) || Response.error()
+    ));
+    return;
+  }
   // De optionele intro mag byte-ranges rechtstreeks bij de host ophalen.
   if (url.pathname === atScope('assets/aviandra-intro.mp4')) return;
 
