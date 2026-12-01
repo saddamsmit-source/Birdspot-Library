@@ -67,7 +67,7 @@ function restoreGuideDefaults(el, ctx) {
   el.querySelector('#speciesSearch').value = '';
   el.querySelectorAll('.species-filter').forEach(menu => {
     menu.open = false;
-    menu.querySelector('summary strong').textContent = filterLabel(menu.querySelector('.species-filters').id);
+    refreshFilterSummary(menu);
   });
   el.querySelectorAll('.species-filter .filter-chip').forEach(chip => {
     const selected = chip.dataset.cat === ALL;
@@ -95,11 +95,25 @@ function filterLabel(id) {
   return seasonPeriod(_seasons)?.label || 'Alle seizoenen';
 }
 
+function filterIsActive(id) {
+  if (id === 'speciesFilters') return _currentCategory !== ALL;
+  if (id === 'gebiedFilters') return _currentRegions.length > 0;
+  return _seasons.length > 0;
+}
+
+function refreshFilterSummary(menu) {
+  const id = menu.querySelector('.species-filters').id;
+  menu.querySelector('summary strong').textContent = filterLabel(id);
+  menu.classList.toggle('has-selection', filterIsActive(id));
+}
+
+const filterIcons = { speciesFilters: 'bird', gebiedFilters: 'pin', seizoenFilters: 'calendar' };
+
 function filterMenu(id, label, options, variant = '') {
   return `
-    <details class="species-filter">
+    <details class="species-filter${filterIsActive(id) ? ' has-selection' : ''}">
       <summary id="${id}Toggle" class="species-filter__toggle">
-        <span>${label}</span>
+        <span class="species-filter__label">${appIcon(filterIcons[id])}${label}</span>
         <strong>${escHtml(filterLabel(id))}</strong>
       </summary>
       <div class="species-filters ${variant}" id="${id}" role="group" aria-label="${label}">
@@ -219,20 +233,22 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
     ctx.yearLabel='Mijn soortenlijst';
   }
   const recentIds = ctx.yearList ? [] : getRecentSpeciesIds();
+  const favoriteCount = getCollectionIds('species').size;
 
   el.innerHTML = `
     <header class="species-header signature-species-hero" aria-label="Soortenbibliotheek">
-      <h1 tabindex="-1">Soortengids</h1>
-      <p id="speciesSub">${counterText(seenIds)}</p>
+      <img class="species-hero-photo" src="${assetUrl('assets/showcase/sp268.webp')}" alt="" decoding="async">
+      <div class="species-hero-content">
+        <h1 tabindex="-1">Soortengids</h1>
+        <p id="speciesSub">${counterText(seenIds)}</p>
+      </div>
     </header>
 
     <div class="species-toolbar">
       ${ctx.yearList ? `<div class="phase3-route-scope" id="speciesYearScope" aria-label="Soortenlijstfilter">
         <strong>${ctx.yearLabel}</strong><button type="button" id="speciesClearYear">Alle soorten</button></div>` : ''}
       <div class="species-search-wrap">
-        <svg class="species-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
+        ${appIcon('search', 'species-search-icon')}
         <input id="speciesSearch" class="species-search" type="search"
           placeholder="Zoek soort, familie, gebied…" aria-label="Zoek soort, familie of gebied" autocomplete="off"
           value="${escHtml(_searchQuery)}">
@@ -266,14 +282,15 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
     </div>
 
     <section class="species-saved" aria-label="Bewaarde vogels">
-      <div class="signature-species-favorites-filter">
-        <button id="speciesOnlyFavorites" type="button" aria-pressed="${_onlyFavorites}" class="${_onlyFavorites ? "is-selected" : ""}">★ Alleen mijn favorieten</button>
+      <button id="speciesOnlyFavorites" class="species-saved-favorites${_onlyFavorites ? ' is-selected' : ''}" type="button" aria-pressed="${_onlyFavorites}">
+        ${appIcon('star')} <span>Alleen mijn favorieten</span>
+        <span class="species-saved-count" id="speciesFavoriteCount">${favoriteCount}</span>
+      </button>
+      <div class="species-saved-actions">
+        <button id="speciesOpenSightings" type="button">${appIcon('observations')}<span>Mijn waarnemingen</span></button>
+        <button id="speciesOpenMedia" type="button">${appIcon('media')}<span>Mijn fotocollectie</span></button>
       </div>
-      <div class="signature-species-hero-actions">
-        <button id="speciesOpenSightings" type="button">${appIcon('observations')} Mijn waarnemingen</button>
-        <button id="speciesOpenMedia" type="button">Mijn fotocollectie <span aria-hidden="true">↗</span></button>
-        <span id="speciesFavoriteCount">★ ${getCollectionIds("species").size} favorieten</span>
-      </div>
+      <p class="species-save-status" id="speciesFavoriteStatus" role="status" hidden></p>
     </section>
 
     ${recentIds.length > 0 ? `
@@ -482,7 +499,7 @@ function bindEvents(el, ctx = _speciesCtx) {
   function updateFilterMenu(panel, close = false) {
     const menu = panel.closest('.species-filter');
     const summary = menu.querySelector('summary');
-    summary.querySelector('strong').textContent = filterLabel(panel.id);
+    refreshFilterSummary(menu);
     if (close) {
       menu.open = false;
       summary.focus({preventScroll:true});
@@ -580,15 +597,20 @@ function bindEvents(el, ctx = _speciesCtx) {
         toggleCollectionItem('species', id);
         const totalFavorites = getCollectionIds('species').size;
         const label = el.querySelector('#speciesFavoriteCount');
-        if (label) label.textContent = '★ ' + totalFavorites + ' favorieten';
+        if (label) label.textContent = totalFavorites;
+        const status = el.querySelector('#speciesFavoriteStatus');
+        if (status) status.hidden = true;
         renderList(el,undefined,ctx);
         if (restoreFocus) {
           const next = el.querySelector('[data-species-fav="' + CSS.escape(id) + '"]');
           (next || el.querySelector('#speciesOnlyFavorites'))?.focus({ preventScroll: true });
         }
       } catch (_) {
-        const label = el.querySelector('#speciesFavoriteCount');
-        if (label) label.textContent = 'Favoriet opslaan mislukt';
+        const status = el.querySelector('#speciesFavoriteStatus');
+        if (status) {
+          status.hidden = false;
+          status.textContent = 'Favoriet opslaan mislukt.';
+        }
       }
       return;
     }

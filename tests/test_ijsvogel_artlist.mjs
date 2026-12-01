@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { hasSpeciesModel } from '../src/features/species/model3dEntry.js';
+import { egretModel } from '../src/features/species/model3dEgret.js';
+import { egretPoint } from '../src/features/species/model3dEgretShape.js';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const { models } = JSON.parse(read('assets/models3d/manifest.json'));
@@ -9,8 +12,13 @@ const { models } = JSON.parse(read('assets/models3d/manifest.json'));
 test('only the three approved species offer the 3D entry without a preview flag', () => {
   for (const id of ['sp075', 'sp082', 'sp245']) assert.equal(hasSpeciesModel(id), true);
   assert.equal(hasSpeciesModel('sp253'), false);
+  assert.equal(hasSpeciesModel('sp005'), false);
   assert.equal(hasSpeciesModel('constructor'), false);
   for (const model of models) {
+    if (model.id === 'roofvogels') {
+      assert.equal(model.guideStatus, 'TEST_ONLY');
+      continue;
+    }
     assert.equal(model.guideStatus, 'RELEASED');
     for (const bird of [model.a, model.b]) {
       assert.equal(hasSpeciesModel(bird.species), true);
@@ -22,6 +30,38 @@ test('only the three approved species offer the 3D entry without a preview flag'
       }
     }
   }
+});
+
+test('kingfisher snapshots match the accepted assets', () => {
+  const hashes = {
+    'sp075-tripo-man.glb': '78d983df116e7df068ab5f28427b5d7170f034b2798ba14f9f4f43261a6b1ec3',
+    'sp075-tripo-vrouw.glb': 'ece975a26c2ffcccb8ed1a2fa08bae58666ddbcecddf8a5dc7a5d34139134d81',
+    'ijsvogel.jpg': 'eb91a59ede8fbe19293ce19ee79d9b231cc4579b1675cd88875cbcaaaca293bb',
+  };
+  for (const [file, hash] of Object.entries(hashes)) {
+    assert.equal(createHash('sha256').update(read('assets/models3d/' + file)).digest('hex'), hash);
+  }
+});
+
+test('egrets vary anatomical proportions and retain their textured source in both seasons', () => {
+  const sexes = (species, ...point) => ['male', 'female'].map(sex => egretPoint(species, sex, 'tripo', ...point));
+  for (const [name, species, knee, flank] of [
+    ['kleine-zilverreiger', 'sp082', .147, .30],
+    ['koereiger', 'sp245', .092, .23],
+  ]) {
+    const model = egretModel(models, name);
+    assert.deepEqual(model.variants.map(variant => variant.label), ['Broedkleed', 'Buiten broedkleed']);
+    assert.ok(model.variants.every(variant => variant.file.endsWith(`${species}-tripo-hoofdkleed.glb`)));
+    const [, loweredKnee] = sexes(species, .021, knee, -.035);
+    const [, narrowerFlank] = sexes(species, .01, flank, .071);
+    const [foot, femaleFoot] = sexes(species, .056, .008, -.048);
+    assert.ok(loweredKnee[1] < knee && narrowerFlank[2] < .071);
+    assert.ok(foot.every((coordinate, i) => Math.abs(coordinate - femaleFoot[i]) < 1e-8), 'The toes keep their original scale');
+  }
+  const root = sexes('sp082', .127, .487, .005);
+  const tips = sexes('sp082', .222, .464, .002);
+  const billLength = tips.map((tip, index) => Math.hypot(...tip.map((value, i) => value - root[index][i])));
+  assert.ok(billLength[1] < billLength[0] * .95);
 });
 
 test('both kingfishers use the same geometry and distinct colour textures', () => {

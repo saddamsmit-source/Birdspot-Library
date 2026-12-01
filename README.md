@@ -5,6 +5,16 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.101 · Reigers in twee kleden en vernieuwde soortengids
+
+De **Koereiger** en **Kleine Zilverreiger** houden elk een draaibare 3D-soortkaart met **Broedkleed** en **Buiten broedkleed**. Beide kleden gebruiken de gedetailleerde Tripo-basis met eigen pasvorm en materiaal. Het alternatief uit de eerdere vergelijking is uit de kaart gehaald. Mannetje en vrouwtje hebben elk hun eigen geometrie in de viewer. Bij de Kleine Zilverreiger zijn de snavelverhoudingen en loopbeenlengte gebaseerd op metingen uit één populatie. Bij de Koereiger worden twee voorbeeldindividuen binnen het overlappende maatbereik getoond. De houding is een eigenschap van de voorbeeldvogels. Beide geslachten dragen dezelfde seizoenskleuren. [Koereiger · Blasco-Zumeta en Heinze](https://blascozumeta.com/specie_files/01110_ENG_Bubulcus_ibis_aranzadi.pdf) · [Kleine Zilverreiger · Blasco-Zumeta en Heinze](https://www.blascozumeta.com/specie_files/01190_Egretta_garzetta_E.pdf) · [Nota 2000, tabel 1](https://doi.org/10.3838/jjo.49.51)
+
+De winter-Koereiger is witter, heeft een gele snavel en donkere poten. De winter-Kleine Zilverreiger heeft kortere sierveren, een donkere snavel en gele tenen. Kleden en geslachten delen de gedetailleerde basisbestanden voor beperkte laadtijd. **Bewaar offline** slaat de benodigde bestanden per soort op. Het extra Koereiger-bestand wordt gemaakt met `tools/models3d/egret_winter_albedo.py`. [Koereiger · Vogelbescherming](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/Koereiger) · [Kleine Zilverreiger · Vogelbescherming](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kleine-zilverreiger)
+
+De **Soortengids** toont zoeken, drie filters en persoonlijke snelkoppelingen in een compacter ontwerp. De foto in de kop toont een Baardman. [Hobbyfotowiki, CC0](https://commons.wikimedia.org/wiki/File:Bearded_reedling_(Panurus_biarmicus).jpg)
+
+De roofvogelproef van PR #434 is te openen met `?3dtest=1` op beide soortkaarten. De fotovergelijking bevestigt het witte staartbegin, de brede donkere eindband en het donkere buikschild bij de Ruigpootbuizerd. Het gewone en lichte kleed van de Buizerd tonen een gebandeerde staart en een donkere vleugelachterrand. De proefmodellen vereenvoudigen de veerranden, bandering en vluchtvorm. Status **TEST_ONLY**. [Buizerd · BIF1354/1360](https://birds-in-flight.net/?p=6337) · [Ruigpootbuizerd · BIF1342/1343, 5 maart 2012](https://birds-in-flight.net/?p=6341)
+
 ## Aviandra 1.27.100 · Elke reiger op zijn eigen soortkaart
 
 Open **3D bekijken** op de kaart van de **Koereiger** of **Kleine Zilverreiger** en wissel tussen **Mannetje** en **Vrouwtje**. Eén vogel vult het 3D-venster. Je kunt beide voorbeeldvogels in broedkleed en buiten broedkleed bekijken. De geslachtskeuze en kijkhoek blijven behouden bij een kleedwissel. Per soort zijn herkenningsdetails, een terugvalbeeld en optionele offline opslag beschikbaar.

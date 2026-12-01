@@ -1,11 +1,10 @@
-const byKleed = (broedkleed, winter) => ({ tripo: broedkleed, rodin: broedkleed, winter });
+const byKleed = (broedkleed, winter) => ({ tripo: broedkleed, winter });
 
 const egrets = {
   koereiger: {
     species: 'sp245',
-    // Illustratieve voorbeeldmaten, binnen het overlappende bereik van volwassen vogels.
-    femaleScale: 252 / 260,
-    note: 'Okerkleur hoort bij het broedkleed en komt voor bij mannetjes en vrouwtjes. De 3D-modellen tonen twee voorbeeldmaten.',
+    winterAlbedo: 'assets/models3d/sp245-tripo-winter-albedo.webp',
+    note: 'Het vrouwtje in deze vergelijking is compacter gebouwd. De maten van mannetjes en vrouwtjes overlappen. Beide kunnen in broedkleed okerkleurige sierveren hebben.',
     fallback: 'De Koereiger heeft een stevige, gele snavel en een korte hals. In broedkleed kleuren kruin, borst en mantel okergeel.',
     features: {
       snavel: 'De snavel is relatief kort en breed aan de basis, meestal geel tot oranjegeel.',
@@ -19,9 +18,7 @@ const egrets = {
   },
   'kleine-zilverreiger': {
     species: 'sp082',
-    // Verhouding van de gemiddelde lengtes in Nota (2000), tabel 1, als modelvoorbeeld.
-    femaleScale: 578.8 / 618.6,
-    note: 'Mannetjes en vrouwtjes dragen hetzelfde witte kleed. De 3D-modellen tonen twee voorbeeldmaten. De maten van echte vogels overlappen.',
+    note: 'Dit vrouwtje heeft een iets kortere en fijnere snavel en kortere loopbenen. Beide geslachten zijn wit. De maten van vogels in het veld overlappen.',
     fallback: 'De Kleine Zilverreiger heeft een lange, donkere snavel en gele tenen aan donkere poten. De sierveren van het broedkleed zijn wit.',
     features: {
       snavel: 'De lange donkergrauwe tot zwarte snavel is smal en loopt uit in een fijne punt.',
@@ -35,30 +32,29 @@ const egrets = {
   },
 };
 
-const variantLabels = { tripo: 'Broedkleed', rodin: 'Broedkleed alternatief', winter: 'Buiten broedkleed' };
-
 // Ook oudere offline-installaties bewaren deze modelgegevens onder 'reigers'.
 // Per soort gebruiken we alleen de eigen GLB's en de eigen herkenningstekst.
 export function egretModel(models, id) {
   if (!Object.hasOwn(egrets, id)) return;
-  const { species, femaleScale, note, fallback, features } = egrets[id];
+  const { species, winterAlbedo, note, fallback, features } = egrets[id];
   const pair = models.find(model => model.id === 'reigers');
   const bird = [pair?.a, pair?.b].find(bird => bird?.species === species);
-  if (!bird) return;
+  const source = bird?.variants.find(variant => variant.key === 'tripo');
+  if (!source) return;
   return {
     ...bird,
     id,
     mode: 'single',
     pose: pair.pose,
     sexes: [
-      { key: 'male', label: 'Mannetje', scale: 1 },
-      { key: 'female', label: 'Vrouwtje', scale: femaleScale },
+      { key: 'male', label: 'Mannetje' },
+      { key: 'female', label: 'Vrouwtje' },
     ],
-    variants: bird.variants.map(variant => ({
-      ...variant,
-      label: variantLabels[variant.key] || variant.label,
-      aiGenerated: variant.key === 'tripo' || variant.key === 'rodin',
-    })),
+    variants: [
+      { ...source, label: 'Broedkleed', aiGenerated: true },
+      { ...source, key: 'winter', label: 'Buiten broedkleed', albedo: winterAlbedo, aiGenerated: true },
+    ],
+    legacyFiles: bird.variants.filter(variant => variant.key !== 'tripo').map(variant => variant.file),
     chips: pair.chips.filter(chip => chip.anchor).map(chip => ({
       ...chip,
       text: features[chip.key] ?? chip.text,
