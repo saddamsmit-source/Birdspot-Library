@@ -40,8 +40,10 @@ function silhouette(x, y, z) {
   const bill = featherEdge(0.62, 0.94, z);
   const tail = featherEdge(0.56, 0.94, -z);
   const head = featherEdge(0.25, 0.56, y);
-  const shapedY = 0.6 + (y - 0.6) * (1 - 0.22 * bill) - 0.085 * head + 0.17 * tail;
-  const shapedZ = z + 0.155 * bill + 0.16 * tail;
+  const crown = featherEdge(0.68, 0.81, y) * (1 - featherEdge(0.34, 0.56, z));
+  const nape = Math.exp(-(((y - 0.52) / 0.107) ** 2 + ((z - 0.172) / 0.112) ** 2));
+  const shapedY = 0.6 + (y - 0.6) * (1 - 0.22 * bill) - 0.085 * head + 0.17 * tail - 0.027 * crown;
+  const shapedZ = z + 0.155 * bill + 0.16 * tail - 0.042 * nape;
   const rear = Math.max(0, -shapedZ - 0.52);
   const blend = Math.min(rear, 0.064);
   const nextZ = shapedZ + 0.67 * (rear - blend + blend * blend / 0.128);
@@ -67,11 +69,16 @@ for (let i = 0; i < vertices.length; i += 3) {
   // Apply the inverse transpose of the local silhouette deformation to normals.
   const h = 0.0001;
   const [xAcross] = silhouette(x + h, y, z);
-  const [, yUp] = silhouette(x, y + h, z);
+  const [xUp, yUp, zUp] = silhouette(x, y + h, z);
   const [xForward, yForward, zForward] = silhouette(x, y, z + h);
   const nx = oldNormals[i] / ((xAcross - nextX) / h);
-  const ny = oldNormals[i + 1] / ((yUp - nextY) / h);
-  const nz = (oldNormals[i + 2] - nx * (xForward - nextX) / h - ny * (yForward - nextY) / h) / ((zForward - nextZ) / h);
+  const a = (yUp - nextY) / h, b = (yForward - nextY) / h;
+  const c = (zUp - nextZ) / h, d = (zForward - nextZ) / h;
+  const vertical = oldNormals[i + 1] - nx * (xUp - nextX) / h;
+  const forward = oldNormals[i + 2] - nx * (xForward - nextX) / h;
+  const determinant = a * d - b * c;
+  const ny = (vertical * d - forward * c) / determinant;
+  const nz = (forward * a - vertical * b) / determinant;
   const length = Math.hypot(nx, ny, nz) || 1;
   normals.set([nx / length, ny / length, nz / length], i);
 }
@@ -95,6 +102,77 @@ function cellPattern(u, v, seed) {
   return { x, y, variation };
 }
 
+function maskedTone(shifts, original, color, weight) {
+  for (let channel = 0; channel < 3; channel++) {
+    shifts[channel] = mix(shifts[channel], color[channel] - original[channel], weight);
+  }
+}
+
+function paintFace(x, y, z, noise, original, shifts) {
+  const side = featherEdge(0.046, 0.103, Math.abs(x));
+  const plume = cellPattern((z - y * 0.38) * 114, (y + z * 0.15) * 96 + Math.cos(x * 49) * 0.31, 35);
+  const barbs = Math.sin((plume.y + Math.abs(plume.x) * 0.43) * 32);
+  const stem = 1 - featherEdge(0.08, 0.38, Math.abs(plume.x));
+  const grain = 3.8 * barbs + 12 * (plume.variation - 0.5) + 4 * noise + stem * 3;
+  const line = y - (0.582 + 0.24 * (z - 0.39)) + grain * 0.00065;
+
+  const nape = side * featherEdge(0.415, 0.492, y) * (1 - featherEdge(0.61, 0.72, y)) *
+    (1 - featherEdge(0.277, 0.415, z));
+  maskedTone(shifts, original, [19 + grain * 0.4, 69 + grain, 92 + grain], nape * 0.71);
+
+  // Keep the orange ear coverts and the white lateral patch in the same feather tract.
+  const earTaper = 0.62 + 0.38 * Math.sin(Math.PI * clamp((z - 0.29) / 0.25));
+  const earLine = (line + 0.003 + Math.sin(z * 54) * 0.004) / earTaper;
+  const ear = side * featherEdge(0.287, 0.32, z) * (1 - featherEdge(0.491, 0.537, z)) *
+    featherEdge(-0.054, -0.036, earLine) * (1 - featherEdge(0.022, 0.044, earLine));
+  const rust = 14 * featherEdge(-0.021, 0.032, earLine);
+  maskedTone(shifts, original, [182 + grain - rust, 91 + grain * 0.92 - rust, 43 + grain * 0.52 - rust * 0.5], ear * 0.94);
+
+  const whiteSpan = clamp((z - 0.154) / 0.197);
+  const whiteTaper = 0.46 + 0.54 * Math.sin(Math.PI * whiteSpan);
+  const patchLine = (line + 0.01 * (whiteSpan - 0.45)) / whiteTaper;
+  const whiteNape = featherEdge(0.061, 0.115, Math.abs(x)) * featherEdge(0.151, 0.186, z) *
+    (1 - featherEdge(0.30, 0.341, z)) * featherEdge(-0.039, -0.013, patchLine) *
+    (1 - featherEdge(0.025, 0.053, patchLine));
+  maskedTone(shifts, original, [215 + grain, 207 + grain, 184 + grain * 0.85], whiteNape * 0.95);
+
+  const stripe = side * featherEdge(0.259, 0.33, z) * (1 - featherEdge(0.505, 0.579, z)) *
+    featherEdge(-0.095, -0.072, line) * (1 - featherEdge(-0.052, -0.032, line));
+  maskedTone(shifts, original, [24 + grain * 0.28, 99 + grain, 126 + grain * 1.08], stripe * 0.92);
+
+  // The throat wraps under the bill; the lateral neck patch remains separate on each flank.
+  const throat = featherEdge(0.442, 0.486, z) * (1 - featherEdge(0.593, 0.634, z)) *
+    featherEdge(0.457, 0.496, y + x * x * 1.38 + z * 0.04) *
+    (1 - featherEdge(0.557, 0.586, y + Math.abs(x) * 0.19));
+  maskedTone(shifts, original, [224 + grain, 215 + grain, 190 + grain * 0.85], throat * 0.88);
+
+  const lore = side * Math.exp(-(((z - 0.558) / 0.041) ** 2 + ((y - 0.677) / 0.030) ** 2));
+  maskedTone(shifts, original, [45 + grain, 52 + grain, 55 + grain], lore * 0.74);
+  return (ear + whiteNape + stripe + throat) * (barbs * 0.025 + stem * 0.034);
+}
+
+function paintBill(index, y, z, x, noise) {
+  const at = index * 3;
+  const section = clamp((z - 0.613) / 0.342);
+  const divide = y - (0.61 - 0.010 * section + 0.008 * Math.sin(Math.PI * section));
+  const seam = (1 - featherEdge(0.0015, 0.0065, Math.abs(divide))) *
+    featherEdge(0.603, 0.63, z) * (1 - featherEdge(0.912, 0.958, z));
+  const lip = (1 - featherEdge(0.002, 0.007, Math.abs(divide - 0.008))) * (1 - 0.54 * section);
+  const lower = (1 - featherEdge(-0.006, -0.001, divide)) * (1 - featherEdge(0.775, 0.862, z));
+  const grain = noise * 5 + Math.sin(z * 138 + y * 47 + x * 170) * 1.9;
+  const start = featherEdge(0.603, 0.646, z);
+  const warm = [139, 55, 33];
+  const dark = [24, 24, 26];
+  for (const [map, tint] of [[male, 0], [female, lower]]) {
+    for (let channel = 0; channel < 3; channel++) {
+      const base = mix(dark[channel], warm[channel], tint);
+      const tone = mix(map[at + channel], base, start * 0.85) + grain + lip * 9 - seam * 13;
+      map[at + channel] = Math.round(clamp(tone, 0, 255));
+    }
+  }
+  return lip * 0.09 - seam * 0.17;
+}
+
 function paint(index, x, y, z, px, py) {
   const at = index * 3;
   const r = male[at], g = male[at + 1], b = male[at + 2];
@@ -112,30 +190,18 @@ function paint(index, x, y, z, px, py) {
     // Break up the rows with unequal feather tips that follow the crown.
     const tip = cellPattern(x * (42 + (0.74 - y) * 14) + Math.sin(z * 32) * 0.47,
       (z - 0.2) * 38 + (0.78 - y) * 15 + Math.cos(x * 31 + z * 9) * 0.37, 84);
-    const width = mix(0.17, 0.31, tip.variation);
-    const length = mix(0.22, 0.39, tip.variation);
+    const width = mix(0.13, 0.30, tip.variation);
+    const length = mix(0.19, 0.38, tip.variation);
     const cross = (tip.x + tip.y * (tip.variation - 0.5) * 0.39) / width;
     const end = (tip.y + 0.085 * cross * cross) / length;
-    const spot = (1 - featherEdge(0.24, 1, cross * cross + end * end)) * mix(0.55, 1, tip.variation);
+    const spot = (1 - featherEdge(0.24, 1, cross * cross + end * end)) * mix(0.45, 1, tip.variation);
     const weight = blue * head * 0.79;
     const edge = Math.sin((x * 316 + z * 104) + (y - 0.8) * 78) * 0.10;
     const shimmer = spot + noise * 0.08 + edge * (0.4 + spot * 0.6);
     shiftR += (11 + shimmer * 60 - r) * weight;
-    shiftG += (59 + shimmer * 106 - g) * weight;
-    shiftB += (79 + shimmer * 109 - b) * weight;
+    shiftG += (62 + shimmer * 106 - g) * weight;
+    shiftB += (77 + shimmer * 98 - b) * weight;
     depth += (spot * 0.31 + noise * 0.08) * weight;
-  }
-
-  if (y > 0.39 && y < 0.68 && z > 0.13 && z < 0.60 && r > 94) {
-    const cheek = featherEdge(0.39, 0.49, y) * (1 - featherEdge(0.57, 0.68, y)) *
-      featherEdge(0.13, 0.23, z) * (1 - featherEdge(0.54, 0.60, z)) * (1 - blue);
-    const plume = cellPattern((z - y * 0.46) * 92, (y + z * 0.24) * 73 + Math.cos(x * 42) * 0.22, 35);
-    const vane = Math.sin((plume.y + Math.abs(plume.x) * 0.40) * 28) * 0.55 + plume.variation - 0.5;
-    const trace = vane * cheek;
-    shiftR += trace * 9;
-    shiftG += trace * 8;
-    shiftB += trace * 7;
-    depth += trace * 0.11;
   }
 
   if (blue > 0.005 && wing > 0.005) {
@@ -188,6 +254,12 @@ function paint(index, x, y, z, px, py) {
     depth += (tuft * 0.19 - softEdge * 0.052 + barb * 0.052) * weight;
   }
 
+  if (y > 0.41 && y < 0.72 && z > 0.13 && z < 0.637) {
+    const shifts = [shiftR, shiftG, shiftB];
+    depth += paintFace(x, y, z, noise, [r, g, b], shifts);
+    [shiftR, shiftG, shiftB] = shifts;
+  }
+
   // Keep the eye on the original dark area at each side of the head, just behind the bill.
   if (y > 0.52 && z < 0.61) {
     const eyeSpan = ((y - 0.646) / 0.032) ** 2 + ((z - 0.518) / 0.037) ** 2;
@@ -212,6 +284,7 @@ function paint(index, x, y, z, px, py) {
     map[at + 1] = Math.round(clamp(map[at + 1] + shiftG, 0, 255));
     map[at + 2] = Math.round(clamp(map[at + 2] + shiftB, 0, 255));
   }
+  if (y > 0.557 && z > 0.603) depth += paintBill(index, y, z, x, noise);
   relief[index] = depth;
   painted[index] = 1;
 }

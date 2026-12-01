@@ -226,9 +226,9 @@ function openViewer(sheet, opener, onDismiss) {
           }
           render();
         } else if (event.target.closest('[data-artlist-bill]')) {
-          controls.target.set(0, 0.53, 0.80);
-          const direction = new three.Vector3(1, -0.13, 2.5).normalize();
-          camera.position.copy(controls.target).addScaledVector(direction, Math.max(1.65, 1.25 / camera.aspect));
+          controls.target.set(0, 0.54, 0.76);
+          const direction = new three.Vector3(2.45, -0.12, 1.85).normalize();
+          camera.position.copy(controls.target).addScaledVector(direction, Math.max(1.58, 1.35 / camera.aspect));
           controls.update();
           render();
         }

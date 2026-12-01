@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.92 · Kop, hals en snavel van de IJsvogel
+
+De 3D-proef heeft een natuurlijkere overgang van kruin naar nek. De oranje oorstreek, witte halsvlek en witte keel zijn afzonderlijk zichtbaar. De snavelnaad en de donker uitlopende ondersnavel van het vrouwtje zijn uitgewerkt. Met **Bekijk snavels** zie je beide snavels schuiner van opzij. De proef blijft bedoeld voor visuele beoordeling.
+
 ## Aviandra 1.27.91 · Kortere, gelaagde staart van de IJsvogel
 
 De 3D-proef heeft een korte ruststaart met overlappende pennen en stuitdekveren. Een diepere blauwe staart sluit aan op de turquoise rug. Ook de structuur op borst en gevouwen vleugels is verfijnd. Beide volwassen varianten delen dezelfde vorm en hebben elk hun eigen snavelkleur. De proef blijft bedoeld voor visuele beoordeling.

@@ -348,7 +348,7 @@ addPart(tail, {
   },
 });
 document.extensionsUsed = [...new Set([...(document.extensionsUsed ?? []), 'KHR_materials_sheen', 'KHR_materials_iridescence'])];
-document.asset.extras.aviandra = 'TEST_ONLY · gedeeld model met gevouwen vleugels, korte staartpennen en stuitdekveren.';
+document.asset.extras.aviandra = 'TEST_ONLY · IJsvogel met oorvlek, witte halsvlek, snavelnaad en korte staartpennen.';
 
 const pad = (bytes, fill) => Buffer.concat([bytes, Buffer.alloc((4 - bytes.length % 4) % 4, fill)]);
 let offset = 0;
