@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.98 · Testversie: Buizerd en Ruigpootbuizerd in 3D (TEST_ONLY)
+
+Alleen zichtbaar in de testmodus: open de app één keer met `?3dtest=1`; met `?3dtest=0` schakel je die weer uit. Op de soortkaarten van Buizerd en Ruigpootbuizerd staat dan **3D bekijken** boven de hoofdfoto. Je ziet een volwassen Buizerd (gewoon of licht kleed) naast een volwassen vrouwtje Ruigpootbuizerd, met één gedeelde camera voor draaien en zoomen. Er zijn vaste aanzichten van onder, boven, opzij en driekwart, en close-ups van polsvlek, buik, staartbasis, eindband, vleugelachterrand en handpennen. Ligt een kenmerk achter de vogel zelf, dan verdwijnt de aanwijzer. De modellen zijn AI-modellen (Artlist), lokaal bewerkt, en zijn nog niet beoordeeld voor de veldgids. IJsvogel, Koereiger en Kleine Zilverreiger zijn byte-identiek gebleven.
+
 ## Aviandra 1.27.96 · Vogels bekijken in 3D
 
 Op de soortkaarten van IJsvogel, Koereiger en Kleine Zilverreiger staat boven de hoofdfoto **3D bekijken**. De modellen openen naast elkaar en delen bij draaien en zoomen dezelfde kijkhoek. Gebruik **Zijaanzicht**, **Driekwart**, **Vooraanzicht** of de knoppen voor herkenningskenmerken. Bij de IJsvogel toont **Ondersnavel** het mannetje en vrouwtje naast elkaar. Bij de reigers kun je tussen Tripo High, Rodin Fast en het model **Buiten broedkleed** wisselen. Okerkleur bij de Koereiger hoort bij het broedkleed en is geen betrouwbaar geslachtskenmerk.

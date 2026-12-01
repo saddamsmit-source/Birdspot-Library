@@ -1,0 +1,47 @@
+name: Aviandra 3D roofvogels QA (TEST_ONLY)
+
+on:
+  pull_request:
+    paths:
+      - 'assets/models3d/**'
+      - 'src/features/species/model3d*.js'
+      - 'src/vendor/three/**'
+      - 'tools/models3d/roofvogels_*.py'
+      - 'tests/test_roofvogels_app.py'
+      - 'tests/test_ijsvogel_artlist.mjs'
+      - '.github/workflows/roofvogels-3d-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  roofvogels-3d:
+    name: Soortkaart 320/360/390, aanzichten, close-ups, occlusie, offline en terugval
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Manifest, TEST_ONLY en byte-identieke goedgekeurde modellen
+        run: node tests/test_ijsvogel_artlist.mjs
+      - name: Install existing Chromium test dependencies
+        run: |
+          python -m pip install -r tests/requirements.txt numpy
+          python -m playwright install --with-deps chromium
+      - name: Kenmerkankers reproduceerbaar
+        run: python tools/models3d/roofvogels_anchors.py assets/models3d/sp005-buizerd-gewoon.glb assets/models3d/sp253-ruigpoot-vrouw.glb > /dev/null
+      - name: Soortkaartroute en 3D-viewer
+        shell: bash
+        run: |
+          set -o pipefail
+          python tests/test_roofvogels_app.py 2>&1 | tee roofvogels-3d.log
+      - name: Logs bewaren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roofvogels-3d-qa
+          path: roofvogels-3d.log
+          if-no-files-found: ignore
