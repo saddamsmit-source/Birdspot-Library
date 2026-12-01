@@ -7,6 +7,7 @@ on:
       - 'src/features/species/model3d*.js'
       - 'src/vendor/three/**'
       - 'tools/models3d/roofvogels_*.py'
+      - 'tests/test_egret_models.py'
       - 'tests/test_roofvogels_app.py'
       - 'tests/test_ijsvogel_artlist.mjs'
       - '.github/workflows/roofvogels-3d-qa.yml'
@@ -38,6 +39,8 @@ jobs:
         run: |
           set -o pipefail
           python tests/test_roofvogels_app.py 2>&1 | tee roofvogels-3d.log
+      - name: Reigers per soort en geslacht
+        run: python tests/test_egret_models.py
       - name: Logs bewaren
         if: always()
         uses: actions/upload-artifact@v4

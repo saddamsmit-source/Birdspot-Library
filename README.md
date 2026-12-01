@@ -5,6 +5,12 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.99 · Elke reiger op zijn eigen soortkaart
+
+Open **3D bekijken** op de kaart van de **Koereiger** of **Kleine Zilverreiger** en wissel tussen **Mannetje** en **Vrouwtje**. Eén vogel vult het 3D-venster. Je kunt beide voorbeeldvogels in broedkleed en buiten broedkleed bekijken. De geslachtskeuze en kijkhoek blijven behouden bij een kleedwissel. Per soort zijn herkenningsdetails, een terugvalbeeld en optionele offline opslag beschikbaar.
+
+De twee geslachtsweergaven per soort gebruiken de bestaande, getextureerde GLB's met verschillende voorbeeldmaten. Het oker van de Koereiger en de witte sierveren van de Kleine Zilverreiger horen bij het broedkleed van beide geslachten. De voorbeeldmaten zijn geen identificatiegrens: voor de Koereiger is vrijwel gelijke schaal gebruikt, voor de Kleine Zilverreiger de verhouding van de gemiddelde lengtes in één gemeten populatie. [Koereiger · Blasco-Zumeta en Heinze](https://www.blascozumeta.com/specie_files/01110_ENG_Bubulcus_ibis_aranzadi.pdf) · [Kleine Zilverreiger · Blasco-Zumeta en Heinze](https://www.blascozumeta.com/specie_files/01190_Egretta_garzetta_E.pdf) · [Nota 2000, tabel 1](https://doi.org/10.3838/jjo.49.51)
+
 ## Aviandra 1.27.98 · Testversie: Buizerd en Ruigpootbuizerd in 3D (TEST_ONLY)
 
 Alleen zichtbaar in de testmodus: open de app één keer met `?3dtest=1`; met `?3dtest=0` schakel je die weer uit. Op de soortkaarten van Buizerd en Ruigpootbuizerd staat dan **3D bekijken** boven de hoofdfoto. Je ziet een volwassen Buizerd (gewoon of licht kleed) naast een volwassen vrouwtje Ruigpootbuizerd, met één gedeelde camera voor draaien en zoomen. Er zijn vaste aanzichten van onder, boven, opzij en driekwart, en close-ups van polsvlek, buik, staartbasis, eindband, vleugelachterrand en handpennen. Ligt een kenmerk achter de vogel zelf, dan verdwijnt de aanwijzer. De modellen zijn AI-modellen (Artlist), lokaal bewerkt, en zijn nog niet beoordeeld voor de veldgids. IJsvogel, Koereiger en Kleine Zilverreiger zijn byte-identiek gebleven.

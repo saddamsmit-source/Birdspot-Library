@@ -6,6 +6,8 @@
 // - Terugval: foto's en herkenningstekst bij geen netwerk, laadfout of geen WebGL.
 // - Offline alleen na "Bewaar offline" in een eigen cache (los van de gidsmedia).
 
+import { egretModel } from './model3dEgret.js';
+
 const base = new URL('../../../', import.meta.url);
 const THREE_URL = new URL('src/vendor/three/aviandra-three.min.js', base).href;
 const MANIFEST_URL = new URL('assets/models3d/manifest.json', base).href;
@@ -41,10 +43,11 @@ async function loadEngine() {
   }
 }
 
-function modelUrls(model) {
+function modelUrls(model, includeFallback = false) {
   const files = model.mode === 'pair'
     ? [...model.a.variants, ...model.b.variants].map(v => v.file)
     : model.variants.map(v => v.file);
+  if (includeFallback && model.fallbackImage) files.push(model.fallbackImage);
   return [THREE_URL, MANIFEST_URL, ...files.map(asset)];
 }
 
@@ -59,12 +62,12 @@ async function offlineState(model) {
 
 async function saveOffline(model) {
   const cache = await caches.open(MODELS_CACHE);
-  await cache.addAll(modelUrls(model).map(url => new Request(url, { cache: 'no-cache' })));
+  await cache.addAll(modelUrls(model, true).map(url => new Request(url, { cache: 'no-cache' })));
 }
 
 async function removeOffline(model) {
   const cache = await caches.open(MODELS_CACHE);
-  await Promise.all(modelUrls(model).filter(u => u !== THREE_URL && u !== MANIFEST_URL).map(u => cache.delete(u)));
+  await Promise.all(modelUrls(model, true).filter(u => u !== THREE_URL && u !== MANIFEST_URL).map(u => cache.delete(u)));
   const left = (await cache.keys()).filter(r => /\/assets\/models3d\/.+\.glb$/.test(new URL(r.url).pathname));
   if (!left.length) await caches.delete(MODELS_CACHE);
 }
@@ -125,10 +128,10 @@ export function open3D({ id, title, returnFocus }) {
     try {
       const manifest = await loadManifest();
       if (closed) return;
+      model = manifest.models.find(item => item.id === id) || egretModel(manifest.models, id);
+      if (!model) throw new Error('Model ontbreekt');
       const engine = await loadEngine();
       if (closed) return;
-      model = manifest.models.find(item => item.id === id);
-      if (!model) throw new Error('Model ontbreekt');
       const hardware = webglAvailable();
       const THREE = hardware
         ? engine
@@ -161,23 +164,32 @@ export function open3D({ id, title, returnFocus }) {
 async function createViewer({ THREE, model, body, overlay }) {
   const pairMode = model.mode === 'pair';
   const standingPair = pairMode && model.pose === 'staand';
+  let sex = model.sexes?.[0];
+  const standing = standingPair || Boolean(sex);
   const standingViews = {
     side: { azimuth: 0, elevation: 5, distanceFactor: .93 },
     quarter: { azimuth: 30, elevation: 9, distanceFactor: .93 },
     front: { azimuth: 90, elevation: 4, distanceFactor: .93 },
   };
-  const variants = `<div class="m3d-seg" role="group" aria-label="${pairMode ? 'Kleed' : 'Geslacht'}" data-m3d-variants ${standingPair && model.pairs.length === 1 ? 'hidden' : ''}></div>`;
+  const variants = `<div class="m3d-seg" role="group" aria-label="${pairMode || sex ? 'Kleed' : 'Geslacht'}" data-m3d-variants ${standingPair && model.pairs.length === 1 ? 'hidden' : ''}></div>`;
+  const variantError = '<p class="m3d-note" data-m3d-variant-error role="status" hidden></p>';
+  const sexPicker = sex ? `<div class="m3d-plumage-picker m3d-seg" role="group" aria-label="Geslacht">
+    ${model.sexes.map(choice => `<button type="button" data-m3d-sex="${esc(choice.key)}" aria-pressed="${choice === sex}">${esc(choice.label)}</button>`).join('')}
+  </div>` : '';
   body.innerHTML = `
-    ${standingPair ? `<div class="m3d-plumage-picker">${variants}<p data-m3d-variant-error role="status" hidden></p></div>` : ''}
-    <div class="m3d-stage${standingPair ? ' m3d-stage-standing' : ''}" data-m3d-stage>
+    ${sexPicker}
+    ${standingPair ? `<div class="m3d-plumage-picker">${variants}${variantError}</div>` : ''}
+    <div class="m3d-stage${standing ? ' m3d-stage-standing' : ''}" data-m3d-stage>
       <canvas class="m3d-canvas" tabindex="0" aria-label="3D-model. Sleep of gebruik de pijltjestoetsen om te draaien, plus en min om te zoomen."></canvas>
-      ${pairMode ? '<div class="m3d-vplabel" data-vp="a"></div><div class="m3d-vplabel" data-vp="b"></div>' : ''}
+      ${pairMode || sex ? '<div class="m3d-vplabel" data-vp="a"></div>' : ''}
+      ${pairMode ? '<div class="m3d-vplabel" data-vp="b"></div>' : ''}
       ${standingPair ? '' : '<div class="m3d-pointer" data-pointer="a" hidden></div>'}
       ${pairMode && !standingPair ? '<div class="m3d-pointer" data-pointer="b" hidden></div>' : ''}
     </div>
     <div class="m3d-controls">
       ${!standingPair ? variants : ''}
-      ${standingPair ? `<div class="m3d-seg" role="group" aria-label="Aanzicht">
+      ${sex ? variantError : ''}
+      ${standing ? `<div class="m3d-seg" role="group" aria-label="Aanzicht">
           <button type="button" data-view="side">Zijaanzicht</button>
           <button type="button" data-view="quarter">Driekwart</button>
           <button type="button" data-view="front">Vooraanzicht</button></div>`
@@ -215,8 +227,8 @@ async function createViewer({ THREE, model, body, overlay }) {
 
   const makeScene = () => {
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(standingPair ? '#29383e' : '#dfe6e8');
-    if (standingPair) {
+    scene.background = new THREE.Color(standing ? '#29383e' : '#dfe6e8');
+    if (standing) {
       scene.add(new THREE.HemisphereLight(0xfff6e8, 0xa4a79a, .95));
       const key = new THREE.DirectionalLight(0xffffff, 2.0);
       key.position.set(1, 2, 3);
@@ -232,6 +244,8 @@ async function createViewer({ THREE, model, body, overlay }) {
   };
   const slots = pairMode ? { a: { scene: makeScene(), spec: model.a }, b: { scene: makeScene(), spec: model.b } }
     : { a: { scene: makeScene(), spec: model } };
+  const individual = sex ? new THREE.Group() : null;
+  if (individual) slots.a.scene.add(individual);
   const glbCache = new Map();
   const loadGlb = file => {
     if (!glbCache.has(file)) {
@@ -256,28 +270,44 @@ async function createViewer({ THREE, model, body, overlay }) {
   async function setVariant(slotKey, variant) {
     const slot = slots[slotKey];
     const root = await loadGlb(variant.file);
-    if (slot.root) slot.scene.remove(slot.root);
+    const parent = individual || slot.scene;
+    if (slot.root) parent.remove(slot.root);
     slot.root = root;
     slot.variant = variant;
-    slot.scene.add(root);
+    parent.add(root);
     root.traverse(o => { if (o.name === 'tail_fanned') o.visible = tail === 'fanned'; if (o.name === 'tail_closed') o.visible = tail === 'closed'; });
   }
 
-  async function applyVariants(selectedPair = pairKey) {
+  function showIndividual() {
+    individual.scale.setScalar(sex.scale);
+    overlay.dataset.m3dSpecies = model.species;
+    overlay.dataset.m3dSex = sex.key;
+    body.querySelector('[data-vp="a"]').textContent = vpLabel({
+      label: sex.label,
+      aiGenerated: slots.a.variant.aiGenerated,
+    });
+    for (const button of body.querySelectorAll('[data-m3d-sex]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.m3dSex === sex.key));
+    }
+  }
+
+  async function applyVariants(selected = pairKey ?? variantKey) {
     if (pairMode) {
-      const p = model.pairs.find(x => x.key === selectedPair);
+      const p = model.pairs.find(x => x.key === selected);
       const left = model.a.variants.find(v => v.key === p.a);
       const right = model.b.variants.find(v => v.key === p.b);
       if (standingPair) await Promise.all([loadGlb(left.file), loadGlb(right.file)]);
       await Promise.all([setVariant('a', left), setVariant('b', right)]);
-      pairKey = selectedPair;
+      pairKey = selected;
       body.querySelector('[data-vp="a"]').textContent = vpLabel(slots.a.variant);
       body.querySelector('[data-vp="b"]').textContent = vpLabel(slots.b.variant);
       // Staartknoppen alleen als beide modellen een gespreide én gesloten staart hebben.
       const tailGroup = body.querySelector('[data-tail-group]');
       if (tailGroup) tailGroup.hidden = !Object.values(slots).every(sl => hasTailStates(sl.root));
     } else {
-      await setVariant('a', model.variants.find(v => v.key === variantKey));
+      await setVariant('a', model.variants.find(v => v.key === selected));
+      variantKey = selected;
+      if (sex) showIndividual();
     }
     overlay.dataset.m3dVariant = pairMode ? pairKey : variantKey;
     renderVariantButtons();
@@ -329,7 +359,7 @@ async function createViewer({ THREE, model, body, overlay }) {
     quarter: { azimuth: 35, elevation: -30, distanceFactor: 1.0 },
     front: { azimuth: 90, elevation: 4, distanceFactor: 1.0 },
   };
-  const defaultView = standingPair ? standingViews.quarter : pairMode ? { azimuth: 25, elevation: -55, distanceFactor: 1.0 } : { azimuth: 18, elevation: 6, distanceFactor: 1.0 };
+  const defaultView = standing ? standingViews.quarter : pairMode ? { azimuth: 25, elevation: -55, distanceFactor: 1.0 } : { azimuth: 18, elevation: 6, distanceFactor: 1.0 };
 
   function viewports() {
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -364,8 +394,15 @@ async function createViewer({ THREE, model, body, overlay }) {
   }
 
   function anchorFor(slotKey, chip) {
+    if (!chip?.anchor) return;
     const spec = slots[slotKey].spec;
-    return chip && (slots[slotKey].variant?.anchors?.[chip.anchor] || spec.anchors?.[chip.anchor]);
+    const baseAnchor = spec.anchors?.[chip.anchor];
+    const variantAnchor = slots[slotKey].variant?.anchors?.[chip.anchor];
+    if (!sex) return variantAnchor || baseAnchor;
+    const anchor = { ...baseAnchor, ...variantAnchor };
+    if (anchor.position && anchor.normal) {
+      return { ...anchor, position: anchor.position.map(coordinate => coordinate * sex.scale) };
+    }
   }
   function anchorVisible(anchor) {
     const p = new THREE.Vector3(...anchor.position);
@@ -475,9 +512,20 @@ async function createViewer({ THREE, model, body, overlay }) {
   }
 
   body.addEventListener('click', async e => {
+    const sexKey = e.target.closest('button[data-m3d-sex]')?.dataset.m3dSex;
+    if (sexKey) {
+      const choice = model.sexes.find(option => option.key === sexKey);
+      if (choice && choice !== sex) {
+        sex = choice;
+        showIndividual();
+        updateChipPanel();
+        render();
+      }
+      return;
+    }
     const v = e.target.closest('[data-variant]');
-    if (v && standingPair) {
-      if (switching || pairKey === v.dataset.variant) return;
+    if (v && standing) {
+      if (switching || (pairKey ?? variantKey) === v.dataset.variant) return;
       const error = body.querySelector('[data-m3d-variant-error]');
       switching = true;
       error.hidden = true;
@@ -491,21 +539,21 @@ async function createViewer({ THREE, model, body, overlay }) {
         error.hidden = false;
       } finally {
         switching = false;
-        body.querySelector(`[data-variant="${pairKey}"]`)?.focus({ preventScroll: true });
+        body.querySelector(`[data-variant="${pairKey ?? variantKey}"]`)?.focus({ preventScroll: true });
       }
       return;
     }
-    if (v) { if (pairMode) pairKey = v.dataset.variant; else variantKey = v.dataset.variant; await applyVariants(); body.querySelector(`[data-variant="${v.dataset.variant}"]`)?.focus({ preventScroll: true }); return; }
+    if (v) { await applyVariants(v.dataset.variant); body.querySelector(`[data-variant="${v.dataset.variant}"]`)?.focus({ preventScroll: true }); return; }
     const c = e.target.closest('[data-chip]');
     if (c) {
       activeChip = activeChip === c.dataset.chip ? null : c.dataset.chip;
-      if (pairMode && activeChip) showFeature(model.chips.find(chip => chip.key === activeChip));
+      if ((pairMode || sex) && activeChip) showFeature(model.chips.find(chip => chip.key === activeChip));
       updateChipPanel();
       return;
     }
     if (e.target.closest('[data-chip-view]')) { showFeature(model.chips.find(x => x.key === activeChip)); updateChipPanel(); return; }
     const view = e.target.closest('[data-view]')?.dataset.view;
-    if (view) { setView(standingPair ? standingViews[view] : flightViews[view]); updateChipPanel(); return; }
+    if (view) { setView(standing ? standingViews[view] : flightViews[view]); updateChipPanel(); return; }
     const t = e.target.closest('[data-tail]')?.dataset.tail;
     if (t) {
       tail = t;

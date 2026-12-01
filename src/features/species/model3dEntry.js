@@ -1,7 +1,7 @@
 const models = {
   sp075: { id: 'ijsvogel', title: 'IJsvogel · mannetje en vrouwtje' },
-  sp082: { id: 'reigers', title: 'Koereiger & Kleine Zilverreiger' },
-  sp245: { id: 'reigers', title: 'Koereiger & Kleine Zilverreiger' },
+  sp082: { id: 'kleine-zilverreiger', title: 'Kleine Zilverreiger · 3D' },
+  sp245: { id: 'koereiger', title: 'Koereiger · 3D' },
   // TEST_ONLY: alleen zichtbaar in de testmodus (?3dtest=1) tot de eigenaar akkoord geeft voor livegang.
   sp005: { id: 'roofvogels', title: 'Buizerd & Ruigpootbuizerd', testOnly: true },
   sp253: { id: 'roofvogels', title: 'Buizerd & Ruigpootbuizerd', testOnly: true },
