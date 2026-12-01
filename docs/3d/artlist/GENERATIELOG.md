@@ -8,5 +8,5 @@
 - **Prijs en akkoord:** de offerte was 300 credits per generatie (Medium en High gelijk). De eigenaar gaf op 01-12-2026 akkoord op 600 credits voor twee losse generaties, één per soort; de scène met beide vogels stel ik zelf samen.
 - **Saldo:** 76.920 credits voor de generaties, 76.320 erna.
 - **Prompts:** `prompt-sp005-buizerd.txt` en `prompt-sp253-ruigpootbuizerd.txt`, elk "one single bird only".
-- **Download BLOCKED:** de cloudwerkruimte kan de opslag van Artlist niet bereiken (proxy HTTP 403). De bureaubladkoppeling was niet verbonden. De GLB's zijn hier daarom nog niet ingelezen, gecontroleerd of bewerkt.
+- **Download:** de cloudwerkruimte kreeg geen verbinding met de Artlist-opslag (proxy HTTP 403, ook nadat de instelling om 09:26 was aangepast). De eigenaar heeft beide GLB's om 09:29 zelf gedownload en in de chat gezet. Ze staan ongewijzigd in `original/`; sha256 en inhoud staan in `BEWERKINGEN.md`.
 - **Lichte volwassen Buizerd:** komt er als handmatige textuurvariant op de Buizerd-mesh. Daarvoor is geen generatie nodig (0 credits).

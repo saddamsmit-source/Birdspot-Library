@@ -142,8 +142,55 @@ def check_pair(p, width):
     p.locator('[data-view="under"]').click()
     time.sleep(0.2)
     no_overflow(p, f'{width}px paar')
+    p.locator('[data-chip="staart"]').click()  # chip uit
+    check_artlist_pair(p, width)
     close_overlay(p, btn)
     return dt
+
+
+def check_artlist_pair(p, width):
+    """Artlist-paar: wisselen met behoud van camera, één staartstand, eigen ankers, geen aanwijzer voor kenmerken die
+    Artlist niet natuurgetrouw maakte, draaien met slepen en zoomen met het wiel."""
+    if not p.locator('[data-variant="artlist"]').count():
+        return
+    p.evaluate(f"{M}.m3d.setView({{azimuth:20, elevation:-70, distanceFactor:0.9}})")
+    before = cam(p)
+    p.locator('[data-variant="artlist"]').click()
+    p.wait_for_function(f"{M}.dataset.m3dVariant === 'artlist'", timeout=30000)
+    after = cam(p)
+    assert all(abs(before[k] - after[k]) < 1e-6 for k in before), 'camera veranderde bij wisselen naar Artlist'
+    labels = p.locator('.m3d-vplabel').all_inner_texts()
+    assert labels == ['Buizerd · volwassen, middelkleed (Artlist)', 'Ruigpootbuizerd · volwassen vrouwtje (Artlist)'], labels
+    assert p.locator('[data-tail-group]').is_hidden(), 'staartknoppen zichtbaar bij Artlist (één staartstand)'
+    p.locator('[data-view="under"]').click()
+    p.locator('[data-chip="polsvlek"]').click()
+    time.sleep(0.2)
+    p.evaluate(f"{M}.m3d.render()")
+    ptr = {x['key']: x['visible'] for x in p.evaluate(f"{M}.m3d.pointers()")}
+    assert ptr['a'] and not ptr['b'], f'polsvlek: Buizerd aangewezen, Artlist-Ruigpoot niet ({ptr})'
+    assert p.locator('[data-unreliable]').count() == 1, 'melding dat het Artlist-model hier niet betrouwbaar is'
+    p.locator('[data-chip="polsvlek"]').click()
+    # draaien (slepen) en zoomen (wiel) op het canvas
+    p.evaluate(f"{M}.m3d.setView({{azimuth:10, elevation:-60, distanceFactor:1}})")
+    p.locator('.m3d-canvas').scroll_into_view_if_needed()
+    box = p.locator('.m3d-canvas').bounding_box()
+    c0 = cam(p)
+    p.mouse.move(box['x'] + box['width'] / 2, box['y'] + box['height'] / 2)
+    p.mouse.down(); p.mouse.move(box['x'] + box['width'] / 2 + 80, box['y'] + box['height'] / 2 + 10, steps=6); p.mouse.up()
+    c1 = cam(p)
+    assert abs(c1['azimuth'] - c0['azimuth']) > 5, f'slepen draait niet ({c0} → {c1})'
+    p.mouse.move(box['x'] + box['width'] / 2, box['y'] + box['height'] / 2)
+    p.mouse.wheel(0, -400)
+    time.sleep(0.2)
+    c2 = cam(p)
+    assert c2['distance'] < c1['distance'] * 0.98, f'wiel zoomt niet ({c1} → {c2})'
+    p.locator('[data-variant="artlist-light"]').click()
+    p.wait_for_function(f"{M}.dataset.m3dVariant === 'artlist-light'", timeout=30000)
+    assert p.locator('.m3d-vplabel').first.inner_text() == 'Buizerd · licht kleed, volwassen (Artlist, textuurvariant)'
+    no_overflow(p, f'{width}px Artlist-paar')
+    p.locator('[data-variant="adult"]').click()
+    p.wait_for_function(f"{M}.dataset.m3dVariant === 'adult'")
+    assert p.locator('[data-tail-group]').is_visible(), 'staartknoppen terug bij het procedurele paar'
 
 
 def check_instrument(browser, base):
@@ -159,16 +206,19 @@ def check_instrument(browser, base):
     p.locator('#tester').fill('ci')
     p.locator('#go').click()
     n = 0
-    opened = False
+    opened_arms = set()
     while p.locator('.card[data-item]').count():
         card = p.locator('.card[data-item]')
-        if card.get_attribute('data-arm') == 'B' and not opened:
+        arm = card.get_attribute('data-arm')
+        if arm in ('B', 'C') and arm not in opened_arms and card.get_attribute('data-item').startswith('bz-'):
             card.locator('#open3d').click()
             st, _ = wait_state(p)
             assert st == 'ready', f'3D in meetinstrument: {st}'
+            want = 'artlist' if arm == 'C' else 'adult'
+            assert p.evaluate(f"{M}.dataset.m3dVariant") == want, f'arm {arm} opent {want}'
             p.keyboard.press('Escape')
             p.wait_for_function("!document.querySelector('.m3d-overlay')", timeout=5000)
-            opened = True
+            opened_arms.add(arm)
         assert card.locator('img').evaluate('async i => { try { await i.decode(); } catch (e) {} return i.naturalWidth > 0; }'), 'opgavefoto laadt niet: ' + card.locator('img').get_attribute('src')
         card.locator('[data-a="Onzeker"]').click()
         card.locator('[data-c="3"]').click()
@@ -178,8 +228,9 @@ def check_instrument(browser, base):
     with p.expect_download() as dl:
         p.locator('#exp').click()
     data = json.load(open(dl.value.path(), encoding='utf-8'))
-    assert len(data['results']) == n and {r['arm'] for r in data['results']} == {'A', 'B'}
-    assert sum(r['used3D'] for r in data['results']) == 1
+    assert len(data['results']) == n and {r['arm'] for r in data['results']} == {'A', 'B', 'C'}
+    assert {r['arm'] for r in data['results'] if r['task'] == 'ijsvogel'} <= {'A', 'B'}
+    assert sum(r['used3D'] for r in data['results']) == 2
     assert all(not r['falseCertainty'] for r in data['results']), 'onzeker is nooit valse zekerheid'
     assert sum(row['n'] for row in data['summary']) == n
     assert not errs, errs
@@ -221,7 +272,7 @@ def main():
                         results[f'{width}px_paar_load_s'] = round(check_pair(p, width), 2)
                         p.locator('.signature-species-detail-close').click()
                     assert not errors, errors
-                    print(f'MODELS3D-BROWSER {width}px PASS: verborgen zonder testmodus, IJsvogel man/vrouw met vaste camera, chip/aanzicht, toetsenbord'
+                    print(f'MODELS3D-BROWSER {width}px PASS: verborgen zonder testmodus, IJsvogel man/vrouw met vaste camera, chip/aanzicht, toetsenbord, Artlist-paar wisselen/slepen/zoomen'
                           + (', paar onder/boven/voor, staart, varianten' if has_pair else ''), flush=True)
                     ctx.close()
                 # Terugval: geen WebGL.
@@ -240,6 +291,23 @@ def main():
                 boot(p, base + '?3dtest=1')
                 check_fallback(p, 360, 'laadfout')
                 ctx.close()
+                if has_pair:
+                    # Terugval bij laadfout van het Artlist-model tijdens wisselen.
+                    ctx = browser.new_context(viewport={'width': 360, 'height': 780}, reduced_motion='reduce', service_workers='block', has_touch=True, is_mobile=True)
+                    ctx.route('**/assets/models3d/*artlist*.glb', lambda route: route.fulfill(status=500, body='x'))
+                    p = ctx.new_page()
+                    boot(p, base + '?3dtest=1')
+                    open_species(p, 'Buizerd', 'sp005')
+                    p.locator('[data-model3d="pair"]').click()
+                    assert wait_state(p)[0] == 'ready'
+                    p.locator('[data-variant="artlist"]').click()
+                    st, _ = wait_state(p, ('fallback',))
+                    fb = p.locator('[data-m3d-fallback]')
+                    assert fb.locator('img').count() >= 1 and 'kon niet laden' in fb.inner_text(), 'terugval op gidsfoto\'s bij Artlist-laadfout'
+                    no_overflow(p, '360px Artlist-terugval')
+                    p.keyboard.press('Escape')
+                    ctx.close()
+                    print('MODELS3D-BROWSER ARTLIST-TERUGVAL PASS: laadfout bij wisselen → gidsfoto\'s en kenmerken', flush=True)
                 # Offline: zonder opt-in terugval; met "Bewaar offline" werkt het offline uit aviandra-models-v1.
                 ctx = browser.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
                 p = ctx.new_page()
@@ -298,7 +366,7 @@ def main():
                 ctx.close()
                 if has_pair:
                     results['meetinstrument'] = check_instrument(browser, base)
-                    print('MODELS3D-BROWSER MEETINSTRUMENT PASS: alleen in testmodus, alle opgaven, 3D in arm B, export met samenvatting', flush=True)
+                    print('MODELS3D-BROWSER MEETINSTRUMENT PASS: alleen in testmodus, alle opgaven, arm B bestaand en arm C Artlist, export met samenvatting', flush=True)
                 print('MODELS3D-BROWSER PASS ' + json.dumps(results), flush=True)
             finally:
                 browser.close()

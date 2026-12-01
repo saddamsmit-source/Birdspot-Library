@@ -88,7 +88,7 @@ function fallbackHtml(fallback, reason) {
   </div>`;
 }
 
-export async function open3D({ kind, speciesId, pair, title, fallback, returnFocus }) {
+export async function open3D({ kind, speciesId, pair, title, fallback, returnFocus, initialVariant = null }) {
   const overlay = overlayShell(title, true);
   document.body.appendChild(overlay);
   const body = overlay.querySelector('.m3d-body');
@@ -112,7 +112,13 @@ export async function open3D({ kind, speciesId, pair, title, fallback, returnFoc
     [manifest, THREE] = await Promise.all([loadManifest(), import(THREE_URL)]);
     model = manifest.models.find(m => (kind === 'pair' ? m.mode === 'pair' && [m.a.species, m.b.species].sort().join('|') === [...pair].sort().join('|') : m.mode === 'single' && m.species === speciesId));
     if (!model) throw new Error('geen model');
-    viewer = await createViewer({ THREE, model, body, overlay });
+    viewer = await createViewer({ THREE, model, body, overlay, initialVariant, onFail: () => {
+      // Laadfout bij wisselen van model: zelfde terugval als bij openen (gidsfoto's en kenmerken).
+      viewer?.dispose(); viewer = null;
+      showFallback(navigator.onLine === false
+        ? '3D niet beschikbaar zonder netwerk. Bewaar het model offline als je het in het veld wilt gebruiken.'
+        : 'Dit 3D-model kon niet laden. Gebruik de foto\'s en kenmerken hieronder.');
+    } });
     overlay.dataset.m3dState = 'ready';
   } catch (err) {
     console.warn('[3D] terugval', err?.message);
@@ -126,7 +132,7 @@ export async function open3D({ kind, speciesId, pair, title, fallback, returnFoc
 }
 
 // ── Viewer ────────────────────────────────────────────────────────────────────────────────
-async function createViewer({ THREE, model, body, overlay }) {
+async function createViewer({ THREE, model, body, overlay, initialVariant = null, onFail = () => {} }) {
   const pairMode = model.mode === 'pair';
   body.innerHTML = `
     <div class="m3d-stage" data-m3d-stage>
@@ -140,8 +146,9 @@ async function createViewer({ THREE, model, body, overlay }) {
       ${pairMode ? `<div class="m3d-seg" role="group" aria-label="Aanzicht">
           <button type="button" data-view="under">Onderaanzicht</button>
           <button type="button" data-view="top">Bovenaanzicht</button>
+          <button type="button" data-view="side">Zijaanzicht</button>
           <button type="button" data-view="front">Vooraanzicht</button></div>
-        <div class="m3d-seg" role="group" aria-label="Staart">
+        <div class="m3d-seg" role="group" aria-label="Staart" data-tail-group>
           <button type="button" data-tail="fanned" aria-pressed="true">Staart gespreid</button>
           <button type="button" data-tail="closed" aria-pressed="false">Staart gesloten</button></div>` : ''}
       <div class="m3d-chips" role="group" aria-label="Kenmerken">
@@ -183,8 +190,9 @@ async function createViewer({ THREE, model, body, overlay }) {
     return glbCache.get(file);
   };
 
-  let pairKey = pairMode ? model.pairs[0].key : null;
-  let variantKey = pairMode ? null : model.variants[0].key;
+  const pick = (list, key) => (list.some(x => x.key === initialVariant) ? initialVariant : list[0].key);
+  let pairKey = pairMode ? pick(model.pairs) : null;
+  let variantKey = pairMode ? null : pick(model.variants);
   let tail = 'fanned';
   let activeChip = null;
   let radius = 0.1;
@@ -214,6 +222,9 @@ async function createViewer({ THREE, model, body, overlay }) {
       await setVariant('a', model.variants.find(v => v.key === variantKey));
     }
     overlay.dataset.m3dVariant = pairMode ? pairKey : variantKey;
+    // Staartstanden alleen tonen als beide getoonde modellen ze hebben (Artlist-modellen: één stand).
+    const tailGroup = body.querySelector('[data-tail-group]');
+    if (tailGroup) tailGroup.hidden = !Object.values(slots).every(s => s.variant?.tailStates !== false);
     renderVariantButtons();
     updateChipPanel();
     render();
@@ -285,8 +296,9 @@ async function createViewer({ THREE, model, body, overlay }) {
   }
 
   function anchorFor(slotKey, chip) {
-    const spec = slots[slotKey].spec;
-    return chip && spec.anchors?.[chip.anchor];
+    const { spec, variant } = slots[slotKey];
+    if (!chip || variant?.unreliable?.[chip.anchor]) return null; // kenmerk niet natuurgetrouw in dit model: niet aanwijzen
+    return (variant?.anchors || spec.anchors)?.[chip.anchor];
   }
   function anchorVisible(anchor) {
     const p = new THREE.Vector3(...anchor.position);
@@ -299,7 +311,7 @@ async function createViewer({ THREE, model, body, overlay }) {
     const chip = activeChip && model.chips.find(c => c.key === activeChip);
     let anchor = anchorFor(vp.key, chip);
     if (!el) return;
-    if (!anchor) { el.hidden = true; return; }
+    if (!anchor) { el.hidden = true; el.dataset.visible = 'false'; return; }
     // Symmetrisch kenmerk: gebruik de kant die naar de camera wijst.
     if (anchor.mirror && !anchorVisible(anchor)) {
       const [x, y, z] = anchor.position, [nx, ny, nz] = anchor.normal;
@@ -329,6 +341,7 @@ async function createViewer({ THREE, model, body, overlay }) {
       ${chip.together ? `<p class="m3d-together">${esc(chip.together)}</p>` : ''}
       ${chip.uncertain ? `<p class="m3d-uncertain"><strong>Onzeker is terecht:</strong> ${esc(chip.uncertain)}</p>` : ''}
       ${chip.caution ? `<p class="m3d-uncertain"><strong>Let op:</strong> ${esc(chip.caution)}</p>` : ''}
+      ${Object.values(slots).map(s => s.variant?.unreliable?.[chip.anchor]).filter(Boolean).map(t => `<p class="m3d-uncertain" data-unreliable><strong>Model:</strong> ${esc(t)}</p>`).join('')}
       <button type="button" class="m3d-goto" data-chip-view hidden>Toon het juiste aanzicht</button>`;
     requestAnimationFrame(() => {
       draw();
@@ -358,12 +371,17 @@ async function createViewer({ THREE, model, body, overlay }) {
 
   body.addEventListener('click', async e => {
     const v = e.target.closest('[data-variant]');
-    if (v) { if (pairMode) pairKey = v.dataset.variant; else variantKey = v.dataset.variant; await applyVariants(); body.querySelector(`[data-variant="${v.dataset.variant}"]`)?.focus({ preventScroll: true }); return; }
+    if (v) {
+      if (pairMode) pairKey = v.dataset.variant; else variantKey = v.dataset.variant;
+      try { await applyVariants(); } catch (err) { console.warn('[3D] variant niet geladen', err?.message); onFail(); return; }
+      body.querySelector(`[data-variant="${v.dataset.variant}"]`)?.focus({ preventScroll: true });
+      return;
+    }
     const c = e.target.closest('[data-chip]');
     if (c) { activeChip = activeChip === c.dataset.chip ? null : c.dataset.chip; updateChipPanel(); return; }
     if (e.target.closest('[data-chip-view]')) { const chip = model.chips.find(x => x.key === activeChip); if (chip?.view) { const a = !pairMode && slots.a.spec.anchors?.[chip.anchor]; setView(chip.view, a ? new THREE.Vector3(...a.position) : null); } updateChipPanel(); return; }
     const view = e.target.closest('[data-view]')?.dataset.view;
-    if (view) { setView(view === 'under' ? { azimuth: 0, elevation: -89, distanceFactor: 1.0 } : view === 'top' ? { azimuth: 0, elevation: 89, distanceFactor: 1.0 } : { azimuth: 90, elevation: 4, distanceFactor: 1.0 }); updateChipPanel(); return; }
+    if (view) { setView(view === 'under' ? { azimuth: 0, elevation: -89, distanceFactor: 1.0 } : view === 'top' ? { azimuth: 0, elevation: 89, distanceFactor: 1.0 } : view === 'side' ? { azimuth: 0, elevation: 0, distanceFactor: 1.0 } : { azimuth: 90, elevation: 4, distanceFactor: 1.0 }); updateChipPanel(); return; }
     const t = e.target.closest('[data-tail]')?.dataset.tail;
     if (t) {
       tail = t;

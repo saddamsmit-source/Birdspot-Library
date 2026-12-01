@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.85 · 3D-bouwproef: Artlist-roofvogelpaar, alleen in testmodus (1 december 2026)
+
+Het roofvogelpaar heeft nu ook een Artlist-uitvoering (Hyper3D Rodin v2.5 Fast): Buizerd en Ruigpootbuizerd, volwassen, plus een lichte volwassen Buizerd als textuurvariant. Alles blijft TEST_ONLY en is alleen zichtbaar met `?3dtest=1`. Kenmerken die het Artlist-model niet natuurgetrouw toont, krijgen geen aanwijzer maar een melding. Bij een laadfout tijdens het wisselen verschijnen de gidsfoto's.
+
 ## Aviandra 1.27.84 · 3D-bouwproef, alleen in testmodus (30 november 2026)
 
 Bouwproef voor 3D-determinatie: IJsvogel (man en vrouw) en Buizerd naast Ruigpootbuizerd in vlucht. De modellen zijn intern gemaakt en hebben de status TEST_ONLY. In de gewone gids verandert niets; de knoppen verschijnen alleen in de lokale testmodus (`?3dtest=1`, uitzetten met `?3dtest=0`). De viewer en three.js laden pas na een tik. Offline alleen na "Bewaar offline", in een eigen cache los van de gidsmedia.

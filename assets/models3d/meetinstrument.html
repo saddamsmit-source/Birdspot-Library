@@ -63,19 +63,24 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 function shuffle(a) { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
 
 function start(tester) {
-  // Willekeurige volgorde; arm A (gids) en B (gids + 3D) wisselen af, startarm willekeurig.
+  // Willekeurige volgorde. IJsvogel: arm A (gids) en B (gids + 3D) wisselen af. Roofvogels: A, B (bestaand 3D-model)
+  // en C (Artlist-model) wisselen af, met willekeurige start per taak.
   const order = shuffle(ITEMS.map(i => i.id));
-  const first = Math.random() < 0.5 ? 'A' : 'B';
-  state = { version: 1, tester, device: navigator.userAgent, started: new Date().toISOString(), order,
-    arms: Object.fromEntries(order.map((id, k) => [id, (k % 2 === 0) === (first === 'A') ? 'A' : 'B'])), results: [] };
+  const arms = {};
+  for (const task of ['ijsvogel', 'buizerd']) {
+    const cycle = task === 'ijsvogel' ? ['A', 'B'] : ['A', 'B', 'C'];
+    let k = Math.floor(Math.random() * cycle.length);
+    for (const id of order) if (ITEMS.find(i => i.id === id).task === task) arms[id] = cycle[k++ % cycle.length];
+  }
+  state = { version: 2, tester, device: navigator.userAgent, started: new Date().toISOString(), order, arms, results: [] };
   save(); render();
 }
 
 function summary() {
-  const rows = ['A', 'B'].map(arm => {
+  const rows = ['A', 'B', 'C'].map(arm => {
     const r = state.results.filter(x => x.arm === arm);
     const t = r.map(x => x.timeMs).sort((a, b) => a - b);
-    return { arm: arm === 'A' ? 'Gids' : 'Gids + 3D', n: r.length, juist: r.filter(x => x.correct).length,
+    return { arm: { A: 'Gids', B: 'Gids + 3D (bestaand)', C: 'Gids + 3D (Artlist)' }[arm], n: r.length, juist: r.filter(x => x.correct).length,
       medianTime_s: t.length ? +(t[Math.floor((t.length - 1) / 2)] / 1000).toFixed(1) : null,
       valseZekerheid: r.filter(x => x.falseCertainty).length, onzekerTerecht: r.filter(x => x.answer === 'Onzeker' && x.correct).length,
       gebruikt3D: r.filter(x => x.used3D).length };
@@ -86,7 +91,7 @@ function summary() {
 function render() {
   if (!testMode) { app.innerHTML = '<p>Alleen beschikbaar in de lokale testmodus. Open eerst de app met <code>?3dtest=1</code>.</p>'; return; }
   if (!state) {
-    app.innerHTML = `<div class="card"><p>${ITEMS.length} opgaven. Bij de helft mag je de 3D-viewer gebruiken. Beelden zijn bewust verslechterd. "Onzeker" is soms het juiste antwoord.</p>
+    app.innerHTML = `<div class="card"><p>${ITEMS.length} opgaven. Bij een deel mag je een 3D-viewer gebruiken. Beelden zijn bewust verslechterd. "Onzeker" is soms het juiste antwoord.</p>
       <label class="lbl" for="tester">Tester (naam of code)</label><input id="tester" style="min-height:44px;width:100%;font:inherit" autocomplete="off">
       <div class="row"><button class="primary" id="go">Start</button></div></div>`;
     app.querySelector('#go').onclick = () => start(app.querySelector('#tester').value.trim() || 'tester');
@@ -114,11 +119,11 @@ function render() {
   let used3D = false, answer = null, conf = null;
   const features = new Set();
   app.innerHTML = `<div class="card" data-item="${item.id}" data-arm="${arm}">
-    <p class="muted">Opgave ${done.size + 1} van ${state.order.length} · ${arm === 'A' ? 'Alleen gids' : 'Gids + 3D'} · beeld kunstmatig verslechterd</p>
+    <p class="muted">Opgave ${done.size + 1} van ${state.order.length} · ${{ A: 'Alleen gids', B: 'Gids + 3D', C: 'Gids + 3D (Artlist)' }[arm]} · beeld kunstmatig verslechterd</p>
     <div class="frame"><img src="${esc(item.src)}" alt="Opgave" style="filter:${esc(item.degrade)};object-position:${esc(item.pos)}"></div>
     <p class="muted">Foto: ${esc(item.credit)}</p>
     <h2 style="font-size:1rem">${esc(item.question)}</h2>
-    ${arm === 'B' ? `<div class="row"><button id="open3d">${item.task === 'ijsvogel' ? 'Bekijk in 3D' : 'Vergelijk in 3D'}</button></div>` : ''}
+    ${arm !== 'A' ? `<div class="row"><button id="open3d">${item.task === 'ijsvogel' ? 'Bekijk in 3D' : 'Vergelijk in 3D'}</button></div>` : ''}
     <div class="row" role="group" aria-label="Antwoord">${item.answers.map(a => `<button data-a="${esc(a)}" aria-pressed="false">${esc(a)}</button>`).join('')}</div>
     <span class="lbl">Zekerheid</span><div class="row" role="group" aria-label="Zekerheid">${[1, 2, 3, 4, 5].map(c => `<button data-c="${c}" aria-pressed="false">${c}</button>`).join('')}</div>
     <span class="lbl">Gebruikt kenmerk</span><div class="row" role="group" aria-label="Kenmerk">${item.features.map(f => `<button data-f="${esc(f)}" aria-pressed="false">${esc(f)}</button>`).join('')}</div>
@@ -134,7 +139,8 @@ function render() {
       used3D = true;
       await open3D(item.task === 'ijsvogel'
         ? { kind: 'single', speciesId: item.species, title: 'Bekijk in 3D · IJsvogel', fallback: { photos: [], texts: [] }, returnFocus: b }
-        : { kind: 'pair', pair: item.pair, title: 'Vergelijk in 3D · Buizerd en Ruigpootbuizerd', fallback: { photos: [], texts: [] }, returnFocus: b });
+        : { kind: 'pair', pair: item.pair, title: 'Vergelijk in 3D · Buizerd en Ruigpootbuizerd', fallback: { photos: [], texts: [] }, returnFocus: b,
+            initialVariant: arm === 'C' ? 'artlist' : 'adult' });
     }
     if (b.id === 'next') {
       const correct = answer === item.truth || (answer === 'Onzeker' && !!item.onzekerOk);

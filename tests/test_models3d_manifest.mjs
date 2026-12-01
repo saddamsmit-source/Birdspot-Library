@@ -44,9 +44,17 @@ for (const m of manifest.models) {
     assert.equal(buf.length, v.bytes, `${v.file} bytes`);
     assert.equal(createHash('sha256').update(buf).digest('hex'), v.sha256, `${v.file} sha256`);
     const { json } = parseGlb(buf);
-    assert.ok(!json.images && !json.textures, `${v.file}: geen ingebedde afbeeldingen`);
-    assert.ok(json.buffers.every(b => !b.uri), `${v.file}: geen externe buffers`);
-    assert.ok(buf.length < 1_000_000, `${v.file}: model < 1 MB`);
+    assert.ok(json.buffers.every(b => !b.uri) && (json.images || []).every(i => !i.uri), `${v.file}: alles ingebed, geen externe URI's`);
+    if (v.source === 'artlist') {
+      // Artlist (Hyper3D Rodin): één getextureerd mesh per bestand, texturen ingebed als JPEG.
+      assert.equal(json.meshes.length, 1, `${v.file}: één vogel`);
+      assert.ok(json.images.length === 3 && json.images.every(i => i.mimeType === 'image/jpeg'), `${v.file}: kleur-, ruwheid- en normaaltextuur`);
+      assert.equal(v.tailStates, false, `${v.file}: één staartstand`);
+      assert.ok(buf.length < 1_100_000, `${v.file}: model < 1,1 MB`);
+    } else {
+      assert.ok(!json.images && !json.textures, `${v.file}: procedureel, geen afbeeldingen`);
+      assert.ok(buf.length < 1_000_000, `${v.file}: model < 1 MB`);
+    }
   }
 }
 
@@ -77,6 +85,32 @@ assert.equal(redTip, 0, 'vrouw: punt ondersnavel donker');
 assert.ok(male.json.meshes.find(m => m.name === 'ondersnavel'), 'ondersnavel is een eigen deel (aanwijsbaar)');
 assert.ok(ij.anchors.snavelbasis && ij.chips.some(c => c.key === 'snavelbasis' && c.anchor === 'snavelbasis'), 'chip Snavelbasis met anker');
 assert.ok(ij.openPoints.length >= 2, 'bekende afwijkingen vastgelegd');
+
+// 3b. Artlist-roofvogelpaar: originelen ongewijzigd bewaard, één vogel per origineel, scène met twee aparte nodes,
+//     ware schaal, en kenmerken die Artlist niet natuurgetrouw maakte zijn gemarkeerd (geen aanwijzer).
+const pairModel = manifest.models.find(m => m.mode === 'pair');
+const artA = pairModel.a.variants.filter(v => v.source === 'artlist'), artB = pairModel.b.variants.filter(v => v.source === 'artlist');
+if (artA.length) {
+  const log = JSON.parse(read('assets/models3d/artlist-variants.json')).log;
+  for (const [sp, file] of [['sp005', 'sp005-buizerd'], ['sp253', 'sp253-ruigpootbuizerd']]) {
+    const orig = read(`docs/3d/artlist/original/${file}-artlist-original.glb`);
+    assert.equal(createHash('sha256').update(orig).digest('hex'), log[sp].bron_sha256, `${file}: origineel ongewijzigd`);
+    const { json } = parseGlb(orig);
+    assert.equal(json.meshes.length, 1, `${file}: Artlist leverde één mesh`);
+  }
+  const scene = parseGlb(read('docs/3d/artlist/scene-buizerd-ruigpoot.glb'));
+  assert.equal(scene.json.nodes.length, 2, 'scène: twee nodes');
+  assert.deepEqual(scene.json.nodes.map(n => n.name), ['Buizerd_sp005_volwassen', 'Ruigpootbuizerd_sp253_volwassen_vrouwtje']);
+  assert.notEqual(scene.json.nodes[0].mesh, scene.json.nodes[1].mesh, 'scène: elke vogel een eigen mesh (afzonderlijk selecteerbaar)');
+  const zr = n => { const a = scene.json.accessors[scene.json.meshes[n.mesh].primitives[0].attributes.POSITION]; return [a.min[2] + (n.translation?.[2] || 0), a.max[2] + (n.translation?.[2] || 0), a.max[2] - a.min[2]]; };
+  const [b0, b1, bs] = zr(scene.json.nodes[0]), [r0, r1, rs] = zr(scene.json.nodes[1]);
+  assert.ok(Math.abs(bs - 1.20) < 0.005 && Math.abs(rs - 1.36) < 0.005, `scène: spanwijdte ${bs.toFixed(3)} / ${rs.toFixed(3)} m`);
+  assert.ok(b0 > r1 || r0 > b1, 'scène: vogels overlappen niet');
+  const rpb = artB.find(v => v.key === 'artlist-adult-f');
+  assert.ok(rpb.unreliable?.polsvlek && rpb.unreliable?.buik, 'Artlist-Ruigpoot: polsvlek en buik gemarkeerd als niet betrouwbaar');
+  assert.ok(pairModel.pairs.some(p => p.key === 'artlist') && pairModel.pairs.some(p => p.key === 'artlist-light'));
+  for (const v of [...artA, ...artB]) assert.ok(v.anchors?.staart && v.anchors?.polsvlek && v.anchors?.buik, `${v.key}: eigen ankers`);
+}
 
 // 4. Zichtbaarheid: index volgt manifest; zonder testmodus geen enkel TEST_ONLY-model in de gewone gids.
 const { MODEL3D_INDEX, model3dFor, pair3dFor } = await import(new URL('src/features/species/models3dIndex.js', root));
