@@ -127,3 +127,36 @@ Bestanden (ronde 2): Buizerd 1,352,604 bytes, lichte Buizerd 1,397,132 bytes, Ru
 5. Lichte volwassen Buizerd: gebouwd naar bijschriften. Een eigen referentiefoto met passende rechten ontbreekt, dus dit is niet tegen een beeld getoetst.
 6. Het Putze-beeld en de BIF-beelden zijn door Claude niet zelf bekeken. Visuele toets door eigenaar of ChatGPT nodig.
 7. Grootte 1,35–1,49 MB per model. Wisselen naar ronde 2 met CPU 4× trager en 1,6 Mbps (zonder gzip): ca. 14,6 s.
+
+
+## 7. Ronde 2b (1 december 2026, 1.27.94): staartaanzet, polsvlekranden, kop en borst
+
+Zelfde betaalde generaties, geen nieuwe credits. Ronde 1 blijft byte-identiek (getest). Ondergrens: IJsvogel 1.27.92 (PR #431).
+
+| Stap | Wat |
+|---|---|
+| R0 | Ruigpoot-vrouw: rompdeel vóór de schouder gedraaid en ingekort. Schouder → snavel van −23,4° naar −11,0°; snavel–staart van 0,645 naar 0,594 m. Buizerd ongewijzigd (stond al goed). Een globale kanteling is geprobeerd en weggehaald: de as stond al op −1,8°. |
+| R2 | Staartaanzet: de nieuwe staart begint ín de romp, op het verticale midden van de achterkant (`R2b_romp_achterkant` in de log). Geen gat en geen te lage aanzet meer. |
+| R2b | 9 boven- en 9 onderstaartdekveren (±24°, 10 cm) over de overgang romp → staart, in de kleur van het kleed. Ze dekken ook de ingetrokken poten grotendeels af. |
+| R4 | Polsvlekrand: rafelige veerrand in plaats van een gladde rand (Buizerd komma, Ruigpoot blok). Ankers op het dichtstbijzijnde oppervlaktetexel van het kenmerk. |
+
+**Viewer:** de aanwijzer wordt verborgen als een straal van de camera naar het kenmerk eerst de eigen vogel raakt (three.js `Raycaster`, toegevoegd aan de zelfgehoste bundel, 581.548 bytes). Bij een gespiegeld kenmerk (polsvlek) telt de zichtbare kant.
+
+**Oud ↔ nieuw:** `renders/ronde2b/vergelijk-<model>-{onder,zij,schuin,staartaanzet-onder,staartaanzet-zij,polsvlek}.png`. Voor = 4f584c0 (ronde 2), na = deze ronde. Zelfde camera, vaste schaal (kader van het na-model) en dezelfde belichting (`tools/models3d/render_ronde2b.py`).
+
+Bestanden: Buizerd 1.394.244 bytes, lichte Buizerd 1.438.800 bytes, Ruigpoot 1.529.544 bytes (gzip ca. 0,86 MB).
+
+**Fototoets: BLOCKED.** Claude heeft geen referentiefoto zelf kunnen bekijken: de werkomgeving blokkeert Wikimedia, iNaturalist en birds-in-flight.net, en er is geen toestelkoppeling. Alle verfijningen zijn gedaan op bijschriften, veldkenmerken en eerdere eigenaarsfeedback. Nodig: de eigenaar uploadt BIF1342/BIF1343 (Putze, 5 maart 2012, Ruigpoot ad. vrouw) en BIF1360 (lichte ad. Buizerd). Alleen om te bekijken, niet om te committen of als textuur te gebruiken.
+
+**Resterende afwijkingen ronde 2b**
+1. Ruigpoot: de borst blijft iets gebogen; de kop staat nu wel hoger.
+2. Ruigpoot zijaanzicht: boven de staartbasis zit een vlakke lichte plaat uit de Artlist-romp.
+3. Buizerd van onderen: de onderstaartdekveren zijn als losse lichte punten zichtbaar langs de staartrand.
+4. Pootjes blijven van onderen deels zichtbaar.
+5. Punten 3–6 van ronde 2 blijven open.
+
+**Open rechtenvragen**
+1. De Artlist-licentie van het plan "AI Suite 80K" is niet apart gelezen. De Pro License (1 april 2026) en het helpartikel zijn wel gelezen. Status: PARTIALLY VERIFIED.
+2. Artlist-binaries staan al in de publieke branchgeschiedenis. Verwijderen kan alleen met een force-push, en daar is akkoord voor nodig. Keuze eigenaar: laten staan (output is van de gebruiker, met AI-vermelding) of de geschiedenis opschonen.
+3. Birds in Flight (BIF) valt onder CC BY-NC-ND. Alleen de bijschriften zijn gebruikt; de beelden zijn niet bekeken en niet in de repo opgenomen.
+4. De publicatie- en textuurrechten op de referentiefoto's van Vogelbescherming en Naturalis zijn niet bevestigd. Ze zijn niet gebruikt.

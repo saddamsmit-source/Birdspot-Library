@@ -208,12 +208,57 @@ def check_artlist_pair(p, width):
         assert not ptr['a'] and not ptr['b'], f'ronde 2 {chip}: geen aanwijzer als het kenmerk van boven niet zichtbaar is ({ptr})'
         p.locator('[data-view="under"]').click()
         p.locator(f'[data-chip="{chip}"]').click()
+    if width == 390:
+        occlusion_matrix(p, 'artlist2')
     p.locator('[data-variant="artlist2-light"]').click()
     p.wait_for_function(f"{M}.dataset.m3dVariant === 'artlist2-light'", timeout=30000)
+    if width == 390:
+        occlusion_matrix(p, 'artlist2-light')
     no_overflow(p, f'{width}px Artlist ronde 2')
     p.locator('[data-variant="adult"]').click()
     p.wait_for_function(f"{M}.dataset.m3dVariant === 'adult'")
     assert p.locator('[data-tail-group]').is_visible(), 'staartknoppen terug bij het procedurele paar'
+    if width == 390:
+        occlusion_matrix(p, 'adult', tail_behind_body=False)
+
+
+ROUND_PAIRS = {'B': ['artlist', 'artlist-light'], 'C': ['artlist2', 'artlist2-light']}
+OCC_VIEWS = {'onder': (0, -89), 'schuin': (35, -30), 'boven': (0, 89)}
+
+
+def occlusion_matrix(p, variant, tail_behind_body=True):
+    """Aanwijzer alleen als het kenmerk niet achter modelgeometrie ligt (raycast in de viewer). Per staartstand ×
+    aanzicht (onder, schuin onder-voor, boven) × kenmerk: zichtbaar ⇒ niet bedekt; van boven nooit; van onderen altijd
+    (bij beide vogels). Schuin van voren-onder ligt de staart van de Ruigpootbuizerd achter de romp: verborgen én bedekt."""
+    chips = p.evaluate(f"[...{M}.querySelectorAll('[data-chip]')].map(b => b.dataset.chip)")
+    seen = {}
+    for tail in ('fanned', 'closed'):
+        p.locator(f'[data-tail="{tail}"]').click()
+        assert p.evaluate(f"{M}.m3d.tail()") == tail
+        for view, (az, el) in OCC_VIEWS.items():
+            for chip in chips:
+                p.locator(f'[data-chip="{chip}"]').click()
+                p.evaluate(f"{M}.m3d.setView({{azimuth:{az}, elevation:{el}, distanceFactor:1, exact:true}}); {M}.m3d.render()")
+                for x in p.evaluate(f"{M}.m3d.pointers()"):
+                    seen[(tail, view, chip, x['key'])] = x
+                    where = f'{variant} {tail} {view} {chip} {x["key"]}'
+                    assert not (x['visible'] and x['occluded']), f'{where}: aanwijzer zichtbaar terwijl het kenmerk bedekt is'
+                    assert p.locator(f'[data-pointer="{x["key"]}"]').is_hidden() == (not x['visible']), f'{where}: DOM ≠ status'
+                    if view == 'boven':
+                        assert not x['visible'], f'{where}: aanwijzer van boven'
+                    if view == 'onder':
+                        assert x['visible'] and not x['occluded'], f'{where}: kenmerk van onderen niet aangewezen'
+                p.locator(f'[data-chip="{chip}"]').click()
+        if tail_behind_body:
+            assert seen[(tail, 'schuin', 'staart', 'b')]['occluded'] and not seen[(tail, 'schuin', 'staart', 'b')]['visible'], \
+                f'{variant} {tail}: staart Ruigpootbuizerd achter de romp (schuin) moet verborgen en bedekt zijn'
+        assert seen[(tail, 'schuin', 'buik', 'a')]['visible'] and seen[(tail, 'schuin', 'buik', 'b')]['visible'], \
+            f'{variant} {tail}: buik schuin van onderen zichtbaar bij beide vogels'
+    assert p.evaluate(f"{M}.m3d.occludedAt('a', [0, 0, 0]) && {M}.m3d.occludedAt('b', [0, 0, 0])"), 'punt in de romp telt als bedekt'
+    p.evaluate(f"{M}.m3d.setView({{azimuth:0, elevation:-89, distanceFactor:1, exact:true}}); {M}.m3d.render()")
+    assert not p.evaluate(f"{M}.m3d.occludedAt('a', [0, -0.5, 0])"), 'punt tussen camera en model telt niet als bedekt'
+    p.locator('[data-tail="fanned"]').click()
+    return seen
 
 
 def check_instrument(browser, base):
@@ -239,6 +284,10 @@ def check_instrument(browser, base):
             assert st == 'ready', f'3D in meetinstrument: {st}'
             want = 'artlist2' if arm == 'C' else 'artlist'
             assert p.evaluate(f"{M}.dataset.m3dVariant") == want, f'arm {arm} opent {want}'
+            offered = p.evaluate(f"[...{M}.querySelectorAll('[data-variant]')].map(b => b.dataset.variant)")
+            assert offered == ROUND_PAIRS[arm], f'arm {arm}: alleen {ROUND_PAIRS[arm]} aangeboden, niet {offered}'
+            p.locator(f'[data-variant="{ROUND_PAIRS[arm][1]}"]').click()
+            p.wait_for_function(f"{M}.dataset.m3dVariant === '{ROUND_PAIRS[arm][1]}'", timeout=30000)
             p.keyboard.press('Escape')
             p.wait_for_function("!document.querySelector('.m3d-overlay')", timeout=5000)
             opened_arms.add(arm)
@@ -255,10 +304,79 @@ def check_instrument(browser, base):
     assert {r['arm'] for r in data['results'] if r['task'] == 'ijsvogel'} <= {'A', 'B'}
     assert sum(r['used3D'] for r in data['results']) == 2
     assert all(not r['falseCertainty'] for r in data['results']), 'onzeker is nooit valse zekerheid'
+    assert data['version'] == 4
     assert sum(row['n'] for row in data['summary']) == n
+    # Roofvogels gescheiden van IJsvogel: eigen rijen per taak × arm, aantallen kloppen per taak.
+    rows = {(r['task'], r['armCode']): r for r in data['summary']}
+    assert set(rows) == {('ijsvogel', 'A'), ('ijsvogel', 'B'), ('buizerd', 'A'), ('buizerd', 'B'), ('buizerd', 'C')}, set(rows)
+    for task in ('ijsvogel', 'buizerd'):
+        assert sum(r['n'] for (t, _), r in rows.items() if t == task) == sum(1 for x in data['results'] if x['task'] == task), task
+    assert p.locator('table[data-summary="ijsvogel"] tr[data-arm]').count() == 2 and p.locator('table[data-summary="buizerd"] tr[data-arm]').count() == 3
+    # Bekeken model per opgave geregistreerd, en alleen uit de eigen ronde.
+    for r in data['results']:
+        assert r['viewedRecorded'] is True and isinstance(r['viewed'], list)
+        if r['used3D'] and r['task'] == 'buizerd':
+            pairs_seen = [v['pair'] for v in r['viewed']]
+            assert pairs_seen == ROUND_PAIRS[r['arm']], f"{r['id']} arm {r['arm']}: bekeken {pairs_seen}"
+            assert all(m['sha256'] and m['aiGenerated'] for v in r['viewed'] for m in v['models']), 'model-sha en AI-vermelding geregistreerd'
+        if not r['used3D']:
+            assert r['viewed'] == []
+    assert rows[('buizerd', 'B')]['bekekenModellen'] == ROUND_PAIRS['B'] and rows[('buizerd', 'C')]['bekekenModellen'] == ROUND_PAIRS['C']
+    # Nieuwe meting: de afgeronde gaat naar het archief, niets stil gewist.
+    p.once('dialog', lambda d: d.accept())
+    p.locator('#reset').click()
+    p.wait_for_selector('#go')
+    assert p.locator('[data-archive] [data-arch-exp]').count() == 1
+    arch = json.loads(p.evaluate("localStorage.getItem('aviandra-3d-meting-archief')"))
+    assert arch[0]['reason'] == 'afgerond' and json.loads(arch[0]['raw'])['tester'] == 'ci'
     assert not errs, errs
     ctx.close()
     return {'opgaven': n}
+
+
+def check_instrument_old_sessions(browser, base):
+    """Oude opgeslagen metingen: versie 3 wordt hervat; oudere of onleesbare metingen blijven staan, zijn exporteerbaar
+    en gaan alleen op verzoek naar het archief (nooit stil gewist)."""
+    url = base + 'assets/models3d/meetinstrument.html'
+    for raw, reason in (('{"version":2,"tester":"oud","results":[{"id":"bz-b1","arm":"B","answer":"Buizerd"}]}', 'versie 2'),
+                        ('{kapot', 'onleesbaar')):
+        ctx = browser.new_context(viewport={'width': 360, 'height': 800}, service_workers='block', accept_downloads=True)
+        p = ctx.new_page()
+        p.goto(url, wait_until='load')
+        p.evaluate("([k, v]) => { localStorage.setItem('aviandra-3d-test', '1'); localStorage.setItem('aviandra-3d-meting', v); }", ['x', raw])
+        p.reload(wait_until='load')
+        card = p.locator('[data-old-session]')
+        assert card.is_visible() and reason in card.inner_text(), f'oude meting ({reason}) niet gemeld'
+        assert p.evaluate("localStorage.getItem('aviandra-3d-meting')") == raw, 'oude meting stil gewijzigd'
+        with p.expect_download() as dl:
+            p.locator('#oldexp').click()
+        assert open(dl.value.path(), encoding='utf-8').read() == raw, 'export ≠ opgeslagen meting'
+        p.locator('#oldarch').click()
+        p.wait_for_selector('#go')
+        arch = json.loads(p.evaluate("localStorage.getItem('aviandra-3d-meting-archief')"))
+        assert arch[-1]['raw'] == raw and arch[-1]['reason'] == reason
+        assert p.evaluate("localStorage.getItem('aviandra-3d-meting')") is None
+        with p.expect_download() as dl:
+            p.locator('[data-arch-exp="0"]').click()
+        assert open(dl.value.path(), encoding='utf-8').read() == raw, 'archiefexport ≠ origineel'
+        ctx.close()
+    # Versie 3: zelfde armen → hervatten bij de volgende opgave, eerdere antwoorden behouden.
+    ctx = browser.new_context(viewport={'width': 360, 'height': 800}, service_workers='block')
+    p = ctx.new_page()
+    p.goto(url, wait_until='load')
+    v3 = {'version': 3, 'tester': 'v3', 'device': 'x', 'started': '2026-11-30T10:00:00Z', 'order': ['bz-b1', 'ij-m1'], 'arms': {'bz-b1': 'B', 'ij-m1': 'A'},
+          'results': [{'id': 'bz-b1', 'task': 'buizerd', 'arm': 'B', 'truth': 'Buizerd', 'answer': 'Buizerd', 'correct': True, 'confidence': 4, 'used3D': True, 'timeMs': 4000}]}
+    p.evaluate("v => { localStorage.setItem('aviandra-3d-test', '1'); localStorage.setItem('aviandra-3d-meting', v); }", json.dumps(v3))
+    p.reload(wait_until='load')
+    card = p.locator('.card[data-item]')
+    assert card.get_attribute('data-item') == 'ij-m1' and 'Opgave 2 van 2' in card.inner_text(), 'versie-3-meting niet hervat'
+    card.locator('[data-a="Man"]').click(); card.locator('[data-c="4"]').click(); card.locator('#next').click()
+    saved = json.loads(p.evaluate("localStorage.getItem('aviandra-3d-meting')"))
+    assert saved['version'] == 4 and saved['migratedFrom'] == 3 and len(saved['results']) == 2
+    assert saved['results'][0]['viewedRecorded'] is False and saved['results'][1]['viewedRecorded'] is True
+    assert 'Hervat uit instrumentversie 3' in p.locator('#app').inner_text()
+    ctx.close()
+    return {'oude_sessies': ['versie 2', 'onleesbaar', 'versie 3 hervat']}
 
 
 def main():
@@ -295,7 +413,7 @@ def main():
                         results[f'{width}px_paar_load_s'] = round(check_pair(p, width), 2)
                         p.locator('.signature-species-detail-close').click()
                     assert not errors, errors
-                    print(f'MODELS3D-BROWSER {width}px PASS: verborgen zonder testmodus, IJsvogel man/vrouw met vaste camera, chip/aanzicht, toetsenbord, Artlist-paar wisselen/slepen/zoomen, ronde 2 staart en aanwijzers'
+                    print(f'MODELS3D-BROWSER {width}px PASS: verborgen zonder testmodus, IJsvogel man/vrouw met vaste camera, chip/aanzicht, toetsenbord, Artlist-paar wisselen/slepen/zoomen, ronde 2 staart en aanwijzers, aanwijzer-occlusie onder/schuin/boven × beide staartstanden'
                           + (', paar onder/boven/voor, staart, varianten' if has_pair else ''), flush=True)
                     ctx.close()
                 # Terugval: geen WebGL.
@@ -389,7 +507,9 @@ def main():
                 ctx.close()
                 if has_pair:
                     results['meetinstrument'] = check_instrument(browser, base)
-                    print('MODELS3D-BROWSER MEETINSTRUMENT PASS: alleen in testmodus, alle opgaven, arm B oud (ronde 1) en arm C nieuw (ronde 2), export met samenvatting', flush=True)
+                    print('MODELS3D-BROWSER MEETINSTRUMENT PASS: alleen in testmodus, alle opgaven, arm B alleen ronde 1 en arm C alleen ronde 2, bekeken model per opgave, samenvatting per taak × arm, archief bij nieuwe meting', flush=True)
+                    results['meetinstrument_oud'] = check_instrument_old_sessions(browser, base)
+                    print('MODELS3D-BROWSER MEETINSTRUMENT-OUD PASS: versie 2 en onleesbaar gemeld, exporteerbaar en archiveerbaar (niets stil gewist); versie 3 hervat', flush=True)
                 print('MODELS3D-BROWSER PASS ' + json.dumps(results), flush=True)
             finally:
                 browser.close()

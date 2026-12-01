@@ -88,7 +88,7 @@ function fallbackHtml(fallback, reason) {
   </div>`;
 }
 
-export async function open3D({ kind, speciesId, pair, title, fallback, returnFocus, initialVariant = null }) {
+export async function open3D({ kind, speciesId, pair, title, fallback, returnFocus, initialVariant = null, allowedPairs = null, onViewed = null }) {
   const overlay = overlayShell(title, true);
   document.body.appendChild(overlay);
   const body = overlay.querySelector('.m3d-body');
@@ -112,7 +112,7 @@ export async function open3D({ kind, speciesId, pair, title, fallback, returnFoc
     [manifest, THREE] = await Promise.all([loadManifest(), import(THREE_URL)]);
     model = manifest.models.find(m => (kind === 'pair' ? m.mode === 'pair' && [m.a.species, m.b.species].sort().join('|') === [...pair].sort().join('|') : m.mode === 'single' && m.species === speciesId));
     if (!model) throw new Error('geen model');
-    viewer = await createViewer({ THREE, model, body, overlay, initialVariant, onFail: () => {
+    viewer = await createViewer({ THREE, model, body, overlay, initialVariant, allowedPairs, onViewed, onFail: () => {
       // Laadfout bij wisselen van model: zelfde terugval als bij openen (gidsfoto's en kenmerken).
       viewer?.dispose(); viewer = null;
       showFallback(navigator.onLine === false
@@ -132,7 +132,10 @@ export async function open3D({ kind, speciesId, pair, title, fallback, returnFoc
 }
 
 // ── Viewer ────────────────────────────────────────────────────────────────────────────────
-async function createViewer({ THREE, model, body, overlay, initialVariant = null, onFail = () => {} }) {
+async function createViewer({ THREE, model, body, overlay, initialVariant = null, allowedPairs = null, onViewed = null, onFail = () => {} }) {
+  // Meetinstrument: arm B alleen ronde 1, arm C alleen ronde 2 (andere paren niet aanbieden).
+  const pairs = model.mode === 'pair' ? (allowedPairs?.length ? model.pairs.filter(p => allowedPairs.includes(p.key)) : model.pairs) : [];
+  if (model.mode === 'pair' && !pairs.length) throw new Error('geen toegestaan paar');
   const pairMode = model.mode === 'pair';
   body.innerHTML = `
     <div class="m3d-stage" data-m3d-stage>
@@ -191,7 +194,7 @@ async function createViewer({ THREE, model, body, overlay, initialVariant = null
   };
 
   const pick = (list, key) => (list.some(x => x.key === initialVariant) ? initialVariant : list[0].key);
-  let pairKey = pairMode ? pick(model.pairs) : null;
+  let pairKey = pairMode ? pick(pairs) : null;
   let variantKey = pairMode ? null : pick(model.variants);
   let tail = 'fanned';
   let activeChip = null;
@@ -211,7 +214,7 @@ async function createViewer({ THREE, model, body, overlay, initialVariant = null
 
   async function applyVariants() {
     if (pairMode) {
-      const p = model.pairs.find(x => x.key === pairKey);
+      const p = pairs.find(x => x.key === pairKey);
       await Promise.all([
         setVariant('a', model.a.variants.find(v => v.key === p.a)),
         setVariant('b', model.b.variants.find(v => v.key === p.b)),
@@ -224,6 +227,11 @@ async function createViewer({ THREE, model, body, overlay, initialVariant = null
       await setVariant('a', model.variants.find(v => v.key === variantKey));
     }
     overlay.dataset.m3dVariant = pairMode ? pairKey : variantKey;
+    // Welk model is werkelijk bekeken (meetinstrument registreert dit per opgave).
+    try {
+      onViewed?.({ pair: pairMode ? pairKey : null, variant: pairMode ? null : variantKey,
+        models: Object.values(slots).map(s => ({ key: s.variant.key, label: s.variant.label, file: s.variant.file, sha256: s.variant.sha256 || null, aiGenerated: !!s.variant.aiGenerated })) });
+    } catch (_) {}
     // Staartstanden alleen tonen als beide getoonde modellen ze hebben (Artlist-modellen: één stand).
     const tailGroup = body.querySelector('[data-tail-group]');
     if (tailGroup) tailGroup.hidden = !Object.values(slots).every(s => s.variant?.tailStates !== false);
@@ -234,7 +242,7 @@ async function createViewer({ THREE, model, body, overlay, initialVariant = null
 
   function renderVariantButtons() {
     const host = body.querySelector('[data-m3d-variants]');
-    const items = pairMode ? model.pairs.map(p => [p.key, p.label]) : model.variants.map(v => [v.key, v.label.replace('Volwassen ', '').replace(/^./, c => c.toUpperCase())]);
+    const items = pairMode ? pairs.map(p => [p.key, p.label]) : model.variants.map(v => [v.key, v.label.replace('Volwassen ', '').replace(/^./, c => c.toUpperCase())]);
     const current = pairMode ? pairKey : variantKey;
     host.innerHTML = items.map(([k, l]) => `<button type="button" data-variant="${esc(k)}" aria-pressed="${k === current}">${esc(l)}</button>`).join('');
   }
@@ -310,24 +318,47 @@ async function createViewer({ THREE, model, body, overlay, initialVariant = null
     const toCam = camera.position.clone().sub(p).normalize();
     return n.dot(toCam) > 0.2;
   }
+  // Afscherming: straal van de camera naar het kenmerk. Raakt die eerder ander (zichtbaar) modeloppervlak dan het
+  // kenmerk zelf, dan ligt het kenmerk achter geometrie (vleugel, romp, staart) en blijft de aanwijzer verborgen.
+  const raycaster = new THREE.Raycaster();
+  const shown = o => { for (let x = o; x; x = x.parent) if (x.visible === false) return false; return true; };
+  function occluded(slotKey, anchor) {
+    const root = slots[slotKey]?.root;
+    if (!root) return false;
+    const p = new THREE.Vector3(...anchor.position);
+    const dir = p.clone().sub(camera.position);
+    const dist = dir.length();
+    raycaster.set(camera.position, dir.normalize());
+    raycaster.far = dist + radius;
+    const hit = raycaster.intersectObject(root, true).find(h => shown(h.object));
+    return !!hit && hit.distance < dist - 0.025 * radius;
+  }
+  function visibleAnchor(slotKey, anchor) {
+    const sides = [anchor];
+    if (anchor.mirror) {
+      const [x, y, z] = anchor.position, [nx, ny, nz] = anchor.normal;
+      sides.push({ position: [x, y, -z], normal: [nx, ny, -nz] });
+    }
+    // Symmetrisch kenmerk: de kant die naar de camera wijst én niet afgeschermd is.
+    for (const a of sides) if (anchorVisible(a) && !occluded(slotKey, a)) return { anchor: a, occluded: false };
+    const facing = sides.find(anchorVisible);
+    return { anchor: facing || sides[0], occluded: !!facing };
+  }
   function placePointer(vp) {
     const el = body.querySelector(`[data-pointer="${vp.key}"]`);
     const chip = activeChip && model.chips.find(c => c.key === activeChip);
-    let anchor = anchorFor(vp.key, chip);
+    const base = anchorFor(vp.key, chip);
     if (!el) return;
-    if (!anchor) { el.hidden = true; el.dataset.visible = 'false'; return; }
-    // Symmetrisch kenmerk: gebruik de kant die naar de camera wijst.
-    if (anchor.mirror && !anchorVisible(anchor)) {
-      const [x, y, z] = anchor.position, [nx, ny, nz] = anchor.normal;
-      anchor = { position: [x, y, -z], normal: [nx, ny, -nz] };
-    }
+    if (!base) { el.hidden = true; el.dataset.visible = 'false'; el.dataset.occluded = 'false'; return; }
+    const { anchor, occluded: hiddenBehind } = visibleAnchor(vp.key, base);
     const p = new THREE.Vector3(...anchor.position).project(camera);
     const sx = vp.x + (p.x + 1) / 2 * vp.w, sy = vp.y + (1 - p.y) / 2 * vp.h;
     const inside = p.z < 1 && sx >= vp.x && sx <= vp.x + vp.w && sy >= vp.y && sy <= vp.y + vp.h;
-    const visible = inside && anchorVisible(anchor);
+    const visible = inside && anchorVisible(anchor) && !hiddenBehind;
     el.hidden = !visible;
     el.style.transform = `translate(${sx}px, ${sy}px)`;
     el.dataset.visible = String(visible);
+    el.dataset.occluded = String(hiddenBehind);
   }
 
   function chipText(chip) {
@@ -425,7 +456,8 @@ async function createViewer({ THREE, model, body, overlay, initialVariant = null
   overlay.m3d = {
     camera: () => { const o = camera.position.clone().sub(target); const r = o.length(); return { azimuth: THREE.MathUtils.radToDeg(Math.atan2(o.x, o.z)), elevation: THREE.MathUtils.radToDeg(Math.asin(o.y / r)), distance: r }; },
     setView, render: draw,
-    pointers: () => [...body.querySelectorAll('.m3d-pointer')].map(p => ({ key: p.dataset.pointer, visible: p.dataset.visible === 'true' })),
+    occludedAt: (slotKey, position) => occluded(slotKey, { position }),
+    pointers: () => [...body.querySelectorAll('.m3d-pointer')].map(p => ({ key: p.dataset.pointer, visible: p.dataset.visible === 'true', occluded: p.dataset.occluded === 'true' })),
     tail: () => tail,
   };
 

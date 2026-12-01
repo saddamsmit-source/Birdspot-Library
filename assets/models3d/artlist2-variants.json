@@ -9,13 +9,13 @@
    "round": 2,
    "tailStates": true,
    "file": "/assets/models3d/sp005-artlist2-adult.glb",
-   "bytes": 1352604,
-   "sha256": "1597813f63ee682fa98e8506d164d488fa051694d5d2309efc1e8150a6d34218",
+   "bytes": 1394244,
+   "sha256": "6578c5e86f83003702db74d3df509bbbb85b20a0b26134e7c88b2c3de23004e2",
    "anchors": {
     "staart": {
      "position": [
-      -0.20404,
-      -0.04568,
+      -0.15138,
+      -0.01317,
       0.0
      ],
      "normal": [
@@ -27,9 +27,9 @@
     },
     "polsvlek": {
      "position": [
-      0.03878,
-      0.07224,
-      0.3349
+      0.03968,
+      0.07239,
+      0.33492
      ],
      "normal": [
       0,
@@ -41,9 +41,9 @@
     },
     "buik": {
      "position": [
-      0.09579,
-      -0.03399,
-      -0.01088
+      0.09493,
+      -0.06125,
+      -0.00241
      ],
      "normal": [
       0,
@@ -63,13 +63,13 @@
    "round": 2,
    "tailStates": true,
    "file": "/assets/models3d/sp005-artlist2-light-adult.glb",
-   "bytes": 1397132,
-   "sha256": "11cfd11b003c76a7a2b0e8388fe2ce5cef40e5389b5392390900552f3e440a92",
+   "bytes": 1438800,
+   "sha256": "8bdf3690b1903ce896174a8fd4df4d0cb91871edfbf81f19ce91f267e072e7fe",
    "anchors": {
     "staart": {
      "position": [
-      -0.20404,
-      -0.04568,
+      -0.15138,
+      -0.01317,
       0.0
      ],
      "normal": [
@@ -81,9 +81,9 @@
     },
     "polsvlek": {
      "position": [
-      0.03943,
-      0.07207,
-      0.3349
+      0.03984,
+      0.07213,
+      0.33399
      ],
      "normal": [
       0,
@@ -95,9 +95,9 @@
     },
     "buik": {
      "position": [
-      0.06621,
-      -0.01672,
-      -0.00432
+      0.0639,
+      -0.05602,
+      -0.00214
      ],
      "normal": [
       0,
@@ -119,13 +119,13 @@
    "round": 2,
    "tailStates": true,
    "file": "/assets/models3d/sp253-artlist2-adult-f.glb",
-   "bytes": 1487480,
-   "sha256": "5ce765a50e1ba5c90b2cd78e25de09ed2cb6b94f4c87520096c3ee41cd741d17",
+   "bytes": 1529544,
+   "sha256": "8f4914a5e98eb62c5b10e741f4eb756bbb00e005b301ff34248656e32e86dff8",
    "anchors": {
     "staart": {
      "position": [
-      -0.32557,
-      0.00183,
+      -0.16216,
+      0.01353,
       0.0
      ],
      "normal": [
@@ -137,9 +137,9 @@
     },
     "polsvlek": {
      "position": [
-      0.09014,
-      0.01537,
-      0.37197
+      0.09062,
+      0.02004,
+      0.37433
      ],
      "normal": [
       0,
@@ -151,9 +151,9 @@
     },
     "buik": {
      "position": [
-      0.04548,
-      -0.04277,
-      -0.00132
+      0.02229,
+      -0.05232,
+      -0.00116
      ],
      "normal": [
       0,
@@ -219,7 +219,15 @@
    },
    "R1_fragmenten": 1,
    "R1_driehoeken_verwijderd": 4,
+   "R0_kop_borst": "ongewijzigd",
    "R2_artlist_staart_driehoeken_verwijderd": 1734,
+   "R2b_romp_achterkant": {
+    "x_end": -0.083,
+    "y_lo": -0.029,
+    "y_hi": 0.039,
+    "y_mid": 0.005
+   },
+   "R2b_staartdekveren": "9 boven + 9 onder",
    "R2_staartlengte_m": 0.19,
    "R4_kenmerken_geverfd": [
     "ondervleugel",
@@ -271,7 +279,15 @@
    },
    "R1_fragmenten": 1,
    "R1_driehoeken_verwijderd": 4,
+   "R0_kop_borst": "ongewijzigd",
    "R2_artlist_staart_driehoeken_verwijderd": 1734,
+   "R2b_romp_achterkant": {
+    "x_end": -0.083,
+    "y_lo": -0.029,
+    "y_hi": 0.039,
+    "y_mid": 0.005
+   },
+   "R2b_staartdekveren": "9 boven + 9 onder",
    "R2_staartlengte_m": 0.19,
    "R4_kenmerken_geverfd": [
     "ondervleugel",
@@ -323,7 +339,21 @@
    },
    "R1_fragmenten": 2,
    "R1_driehoeken_verwijderd": 216,
-   "R2_artlist_staart_driehoeken_verwijderd": 660,
+   "R0_schouder_snavel_voor_graden": -23.4,
+   "R0_na_graden": -11.0,
+   "R0_staart_snavel_as_graden": -1.8,
+   "R0_snavel_staart_m": [
+    0.645,
+    0.594
+   ],
+   "R2_artlist_staart_driehoeken_verwijderd": 721,
+   "R2b_romp_achterkant": {
+    "x_end": -0.069,
+    "y_lo": -0.016,
+    "y_hi": 0.059,
+    "y_mid": 0.021
+   },
+   "R2b_staartdekveren": "9 boven + 9 onder",
    "R2_staartlengte_m": 0.23,
    "R4_kenmerken_geverfd": [
     "ondervleugel",

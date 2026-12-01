@@ -41,7 +41,8 @@ smooth = lambda e0, e1, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - e0) / (e
 # ── Kleden (bron per regel: docs/3d/artlist/REFERENTIES_RONDE2.md) ───────────────────────────────
 KLEED = {
     'sp005-adult': dict(
-        label='Buizerd · volwassen, middelkleed', species='sp005', tail_len=0.19, tail_w=0.034,
+        label='Buizerd · volwassen, middelkleed', species='sp005', tail_len=0.19, tail_w=0.034, lift=0.0, front_scale=1.0,
+        cov_under=C('#d6c8b3'), cov_top=C('#6b4f3b'),
         coverts=C('#6a4b36'), coverts_streak=None, carpal=C('#2c2119'), carpal_size=(0.085, 0.13), carpal_shape='komma',
         remiges=C('#d8d2c9'), bars=C('#958c82'), bar_n=9, bar_strength=0.55, trailing=C('#2f241d'), trailing_from=0.86, trailing_w=0.032,
         tips=C('#211a15'), head=C('#5e4331'), breast=C('#5b4130'), band=C('#e9ddc6'), belly=C('#674833'), belly_bars=C('#e2d3bc'),
@@ -49,7 +50,8 @@ KLEED = {
         tail_top=C('#7e6049'), tail_under=C('#cbc1b4'), tail_bar_top=C('#4f3c2f'), tail_bar_under=C('#8f8478'),
         tail_bars=10, tail_white=0.0, tail_band=(0.84, 0.92), rump_white=False),
     'sp005-light-adult': dict(
-        label='Buizerd · licht kleed, volwassen', species='sp005', tail_len=0.19, tail_w=0.034,
+        label='Buizerd · licht kleed, volwassen', species='sp005', tail_len=0.19, tail_w=0.034, lift=0.0, front_scale=1.0,
+        cov_under=C('#efe8dc'), cov_top=C('#8c725d'),
         coverts=C('#f0eadf'), coverts_streak=C('#9b7b62'), carpal=C('#33261c'), carpal_size=(0.07, 0.10), carpal_shape='komma',
         remiges=C('#ebe7e0'), bars=C('#a39b91'), bar_n=9, bar_strength=0.45, trailing=C('#3a2e26'), trailing_from=0.86, trailing_w=0.030,
         tips=C('#241c17'), head=C('#efe7d8'), breast=C('#f3ede2'), band=C('#f3ede2'), belly=C('#f1eadf'), belly_bars=C('#9c7d63'),
@@ -57,7 +59,8 @@ KLEED = {
         tail_top=C('#a58a72'), tail_under=C('#e2dcd2'), tail_bar_top=C('#7b6250'), tail_bar_under=C('#a99d90'),
         tail_bars=10, tail_white=0.0, tail_band=(0.84, 0.92), rump_white=False),
     'sp253-adult-f': dict(
-        label='Ruigpootbuizerd · volwassen vrouwtje', species='sp253', tail_len=0.23, tail_w=0.036,
+        label='Ruigpootbuizerd · volwassen vrouwtje', species='sp253', tail_len=0.23, tail_w=0.036, lift=-2.0, front_scale=0.72,
+        cov_under=C('#eee6d6'), cov_top=C('#efebe3'),
         coverts=C('#e9dfcc'), coverts_streak=C('#8d6f56'), carpal=C('#1f1712'), carpal_size=(0.075, 0.16), carpal_shape='vlek',
         remiges=C('#f4f1eb'), bars=C('#b9b2a9'), bar_n=4, bar_strength=0.30, trailing=C('#2a201a'), trailing_from=0.90, trailing_w=0.020,
         tips=C('#1c1511'), head=C('#efe6d4'), breast=C('#eadcc3'), band=C('#eadcc3'), belly=C('#3a2a1f'), belly_bars=None,
@@ -163,9 +166,9 @@ def r2_tail(m, k, fr, fanned):
     """12 stuurpennen, centraal paar bovenop, buitenste onderop. Gespreid: 56°; gesloten: 12°."""
     L = k['tail_len']
     spread = math.radians(56 if fanned else 12)
-    x0 = fr['x_tb'] + 0.035                                    # onder de stuit beginnen
-    sel = (np.abs(m.P[:, 2]) < 0.04) & (np.abs(m.P[:, 0] - x0) < 0.02)
-    y0 = float(np.median(m.P[sel, 1])) if sel.any() else 0.0
+    # staart begint ín de romp, op het verticale midden van de achterkant (ronde 2b: geen gat, geen te lage aanzet)
+    x0 = fr['rump']['x_end'] + 0.05
+    y0 = fr['rump']['y_mid']
     P_all, col_top, col_bot, I_top, I_bot, uv_all = [], [], [], [], [], []
     vcount = 0
     order = [5, 6, 4, 7, 3, 8, 2, 9, 1, 10, 0, 11]              # buitenste eerst (onderste laag)
@@ -195,6 +198,80 @@ def r2_tail(m, k, fr, fanned):
         else:
             cols.append(col_bot[bi]); bi += 1
     return P, np.concatenate(cols), np.array(I_top + I_bot, np.uint32)
+
+
+def r0_front(m, k):
+    """R0. Kop en borst (ronde 2b). Artlist-Ruigpoot: kop en borst hingen te laag en de hals was te lang (snavel-staart
+    0,65 m bij 55 cm lichaamslengte). Romp vóór de schouder draaien tot de lijn schouder → snavel op k['lift'] graden
+    en in lengte schalen met k['front_scale']. Alleen de rompstrook (|z| < 9 cm), geleidelijk vanaf de schouder."""
+    if not k['lift'] and k['front_scale'] == 1.0:
+        return {'R0_kop_borst': 'ongewijzigd'}
+    tail, bill, sh, span = AC.landmarks(m)
+    cur = math.degrees(math.atan2(bill[1] - sh[1], bill[0] - sh[0]))
+    d = k['lift'] - cur
+    L = bill[0] - sh[0]
+    P = m.P
+    wx = smooth(sh[0], sh[0] + 0.25 * L, P[:, 0])
+    wz = 1 - smooth(0.06, 0.09, np.abs(P[:, 2]))
+    w = wx * wz
+    for i in np.nonzero(w > 0)[0]:
+        R = AC.rot((0, 0, 1), d * w[i])
+        q = P[i] - np.array([sh[0], sh[1], 0])
+        q[0] *= 1 - (1 - k['front_scale']) * w[i]
+        P[i] = q @ R.T + np.array([sh[0], sh[1], 0])
+        m.N[i] = m.N[i] @ R.T
+    tail2, bill2, sh2, _ = AC.landmarks(m)
+    after = math.degrees(math.atan2(bill2[1] - sh2[1], bill2[0] - sh2[0]))
+    axis = math.degrees(math.atan2(bill2[1] - tail2[1], bill2[0] - tail2[0]))   # alleen gemeten; geen extra kanteling
+    return {'R0_schouder_snavel_voor_graden': round(cur, 1), 'R0_na_graden': round(after, 1),
+            'R0_staart_snavel_as_graden': round(axis, 1),
+            'R0_snavel_staart_m': [round(float(bill[0] - tail[0]), 3), round(float(bill2[0] - tail2[0]), 3)]}
+
+
+def rump(m):
+    """Achterkant van de romp na het weghalen van de Artlist-staart: achterste plak (|z| < 3 cm) met minstens de helft
+    van de maximale rompdikte; daar het verticale midden en de boven- en onderrand (zonder ingetrokken poten)."""
+    used = np.zeros(len(m.P), bool); used[np.unique(m.I)] = True        # alleen vertices die nog in driehoeken zitten
+    c = used & (np.abs(m.P[:, 2]) < 0.03)
+    x = m.P[c, 0]; y = m.P[c, 1]
+    edges = np.linspace(x.min(), x.max(), 60)
+    thick = []
+    for a0, a1 in zip(edges[:-1], edges[1:]):
+        s = (x >= a0) & (x < a1)
+        thick.append((np.percentile(y[s], 90) - np.percentile(y[s], 10)) if s.sum() > 15 else 0)
+    thick = np.array(thick)
+    k = int(np.argmax(thick > 0.35 * thick.max()))
+    s = (x >= edges[k]) & (x < edges[k + 2])
+    lo, hi = np.percentile(y[s], 10), np.percentile(y[s], 92)
+    return dict(x_end=float(edges[k]), y_lo=float(lo), y_hi=float(hi), y_mid=float((lo + hi) / 2))
+
+
+def r2b_coverts(m, k, fr):
+    """R2b. Staartaanzet: boven- en onderstaartdekveren (9 + 9, overlappend) over de overgang romp → staart, zodat de
+    staart aansluit en de ingetrokken poten van onderen grotendeels bedekt zijn."""
+    P_all, C_all, I_all = [], [], []
+    ru = fr['rump']
+    x0 = ru['x_end'] + 0.07
+    y_lo, y_hi, y_tail = ru['y_lo'], ru['y_hi'], ru['y_mid']
+    for top in (False, True):
+        y0 = y_hi - 0.004 if top else y_lo + 0.004
+        for n, t in enumerate(np.linspace(-1, 1, 9)):
+            ang = math.pi + t * math.radians(24)
+            d = np.array([math.cos(ang), math.sin(ang)])
+            base = np.array([x0, y0, t * 0.022])
+            Pg, (r, a) = feather_strip(base, d, 1, 0.10, 0.05, n_len=10, n_w=5, tip_round=0.5)
+            # naar het staartvlak toe buigen (boven omlaag, onder omhoog)
+            Pg[..., 1] += (y_tail - y0) * (r ** 0.8) * 0.85
+            Pg[..., 1] += (0.0006 * n) * (1 if top else -1)
+            nl, nw, _ = Pg.shape
+            off = sum(len(p) for p in P_all)
+            P_all.append(Pg.reshape(-1, 3))
+            col = np.tile(k['cov_top'] if top else k['cov_under'], (nl * nw, 1)).astype(np.float32)
+            edge = (np.abs(a.reshape(-1)) > 0.7) | (r.reshape(-1) > 0.9)
+            col[edge] = col[edge] * 0.88                       # veerranden iets donkerder (overlap zichtbaar)
+            C_all.append(col)
+            I_all += grid_tris(nl, nw, off, flip=not top)
+    return np.concatenate(P_all), np.concatenate(C_all), np.array(I_all, np.uint32)
 
 
 def remove_tail(m, fr):
@@ -343,10 +420,16 @@ def r4_texture(m, k, fr):
     # polsvlek: op de handdekveren net voorbij de pols
     ds, dv = k['carpal_size']
     du = (s - 0.50) / ds; dvv = (v - 0.20) / dv
+    # Rand van de polsvlek volgt de toppen van de handdekveren (geschulpt, rijen langs de spanwijdte) plus fijne
+    # veerstructuur, i.p.v. een gladde geometrische vorm (ronde 2b).
+    scallop = 0.18 * np.abs(np.sin(s * 70)) + 0.10 * np.sin(v * 55 + s * 20)
+    fine = 0.06 * (ndimage.gaussian_filter(L, 0.8) / np.maximum(ndimage.gaussian_filter(L, 6), 1e-3) - 1)
     if k['carpal_shape'] == 'vlek':        # Ruigpoot: grote, blokvormige vlek (superellips)
-        carpal = wing * under * smooth(1.0, 0.8, np.abs(du) ** 4 + np.abs(dvv) ** 4)
+        f = np.abs(du) ** 4 + np.abs(dvv) ** 4 + scallop + fine
+        carpal = wing * under * smooth(1.05, 0.75, f)
     else:                                   # Buizerd: komma/sikkel
-        carpal = wing * under * smooth(1.0, 0.7, du ** 2 + (dvv - 0.4 * du ** 2) ** 2)
+        f = du ** 2 + (dvv - 0.4 * du ** 2) ** 2 + scallop * 0.8 + fine
+        carpal = wing * under * smooth(1.0, 0.6, f)
     img = paint(img, carpal, k['carpal'], detail)
     # ── romp onderzijde ──
     bx = (x - fr['x_tb']) / (fr['x_head'] - fr['x_tb'])     # 0 staartbasis … 1 kop
@@ -380,10 +463,14 @@ def r4_texture(m, k, fr):
     m.images[0] = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
     # ankers: midden van de geverfde kenmerken, op het oppervlak, alleen onderzijde
     def anchor(mask):
-        w = mask * (under > 0.5)
+        # zwaartepunt van het kenmerk, daarna naar het dichtstbijzijnde texel óp het oppervlak (voor de afschermingstest)
+        w = mask * (under > 0.5) * filled
         if w.sum() == 0:
             return None
-        p = (pos * w[..., None]).sum((0, 1)) / w.sum()
+        c = (pos * w[..., None]).sum((0, 1)) / w.sum()
+        cand = w > 0.5 * w.max()
+        pts = pos[cand]
+        p = pts[np.argmin(np.linalg.norm(pts - c, axis=1))]
         return [round(float(a), 5) for a in p]
     carpal_r = carpal * (z > 0)
     belly_mask = bu * ((smooth(0.30, 0.36, bx) * (1 - smooth(0.58, 0.63, bx))) if k['belly_patch'] else
@@ -467,10 +554,15 @@ def build(key):
     m, log = AC.build(k['species'])
     log = {'ronde1': log}
     log.update(r1_fragments(m))
+    log.update(r0_front(m, k))
     fr = frame(m)
     log['R2_artlist_staart_driehoeken_verwijderd'] = remove_tail(m, fr)
+    fr['rump'] = rump(m)
+    log['R2b_romp_achterkant'] = {a: round(b, 3) for a, b in fr['rump'].items()}
     anchors = r4_texture(m, k, fr)
     parts_f = {'staart_gespreid': r2_tail(m, k, fr, True)}
+    parts_f['staartdekveren'] = r2b_coverts(m, k, fr)
+    log['R2b_staartdekveren'] = '9 boven + 9 onder'
     parts_c = {'staart_gesloten': r2_tail(m, k, fr, False)}
     tail_mid = parts_f['staart_gespreid'][0]
     tail_anchor = tail_mid[np.argsort(tail_mid[:, 0])[len(tail_mid) // 3]]
@@ -516,7 +608,7 @@ def main():
 
 def write_tail_bird(path, key, m, pf, pc):
     """Eén bestand: node met Artlist-mesh + armpentoppen, plus nodes tail_fanned / tail_closed (viewer wisselt)."""
-    nodes = [(key, m, {}, None, {'status': 'TEST_ONLY', 'ai': 'Artlist (AI-gegenereerd) + handmatige afwerking'})]
+    nodes = [(key, m, {'staartdekveren': pf['staartdekveren']}, None, {'status': 'TEST_ONLY', 'ai': 'Artlist (AI-gegenereerd) + handmatige afwerking'})]
     write_bird(path, nodes, {'species': key[:5], 'status': 'TEST_ONLY'})
     # staartnodes toevoegen door het bestand opnieuw op te bouwen met extra nodes zonder textuur
     return add_tail_nodes(path, pf['staart_gespreid'], pc['staart_gesloten'])

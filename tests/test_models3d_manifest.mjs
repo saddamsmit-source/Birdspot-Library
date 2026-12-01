@@ -55,6 +55,8 @@ for (const m of manifest.models) {
         assert.ok(buf.length < 1_600_000, `${v.file}: model < 1,6 MB`);
         for (const key of ['staart', 'polsvlek', 'buik']) assert.ok(v.anchors[key].verified === true && v.anchors[key].position.length === 3, `${v.key}: ${key} gecontroleerd anker`);
         assert.ok(!v.unreliable, `${v.key}: geen onbetrouwbare kenmerken meer`);
+        // Ronde 2b: staartdekveren als tweede primitief van de romp (dekken de overgang romp → staart).
+        assert.equal(json.meshes[0].primitives.length, 2, `${v.file}: romp + staartdekveren`);
       } else {
         assert.equal(json.meshes.length, 1, `${v.file}: één vogel`);
         assert.equal(v.tailStates, false, `${v.file}: één staartstand`);
@@ -128,6 +130,13 @@ if (artA.length) {
   assert.notEqual(scene2.json.nodes[0].mesh, scene2.json.nodes[1].mesh);
   assert.ok(pairModel.pairs.some(p => p.key === 'artlist2' && p.a === 'artlist2-adult' && p.b === 'artlist2-adult-f'));
   assert.ok(pairModel.pairs.some(p => p.key === 'artlist2-light' && p.a === 'artlist2-light-adult'));
+  // Ronde 2b (1.27.94): kop/borst, staartaanzet op het rompmidden, staartdekveren; bewerkingen gelogd per model.
+  const v2 = JSON.parse(read('assets/models3d/artlist2-variants.json'));
+  for (const [key, log] of Object.entries(v2.log)) {
+    assert.ok(log.R2b_staartdekveren && log.R2b_romp_achterkant, `${key}: ronde-2b-bewerkingen gelogd`);
+    const r = log.R2b_romp_achterkant;
+    assert.ok(r.y_lo < r.y_mid && r.y_mid < r.y_hi, `${key}: staartaanzet tussen boven- en onderkant romp`);
+  }
 }
 
 // 4. Zichtbaarheid: index volgt manifest; zonder testmodus geen enkel TEST_ONLY-model in de gewone gids.
