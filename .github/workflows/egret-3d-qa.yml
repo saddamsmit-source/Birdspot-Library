@@ -1,12 +1,15 @@
-name: Aviandra 3D reigers QA
+name: Aviandra 3D en soortengids QA
 
 on:
   pull_request:
     paths:
       - 'assets/models3d/**'
       - 'src/features/species/model3d*.js'
+      - 'src/features/species/view.js'
+      - 'styles/field-experience.css'
       - 'sw.js'
       - 'tests/test_egret_models.py'
+      - 'tests/test_roofvogels_app.py'
       - '.github/workflows/egret-3d-qa.yml'
 
 permissions:
@@ -31,6 +34,10 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Soortkaarten, geslachtskeuze en offline 3D
         run: python tests/test_egret_models.py
+      - name: Roofvogelproef, herkenningspunten en occlusie
+        run: python tests/test_roofvogels_app.py
+      - name: Seizoen, gebieden en zoekgedrag van de soortengids
+        run: python tests/test_season_filter.py
       - name: Upgrade vanaf de vorige release met bestaande gegevens
         env:
           BASE_REF: ${{ github.event.pull_request.base.sha }}

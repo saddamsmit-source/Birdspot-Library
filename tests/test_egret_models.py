@@ -52,11 +52,19 @@ def check_species(page, base, bird):
         assert dialog.evaluate('el => el.m3d.camera()') == camera
         assert len(requested) == 1, 'Sex choice should reuse the already loaded geometry'
 
+        expect(dialog.locator('[data-variant]')).to_have_count(2)
+        painted_female = canvas.evaluate('el => el.toDataURL()')
         dialog.get_by_role('button', name='Buiten broedkleed', exact=True).click()
         expect(dialog).to_have_attribute('data-m3d-variant', 'winter', timeout=30_000)
         expect(dialog).to_have_attribute('data-m3d-sex', 'female')
-        expect(dialog.locator('.m3d-vplabel')).to_have_text('Vrouwtje')
-        assert requested[-1] == f'{species}-egret-winter-detail.glb'
+        expect(dialog.locator('.m3d-vplabel')).to_have_text('Vrouwtje · AI-model')
+        dialog.evaluate('el => el.m3d.render()')
+        assert canvas.evaluate('el => el.toDataURL()') != painted_female
+        assert requested == [f'{species}-tripo-hoofdkleed.glb'], requested
+        dialog.get_by_role('button', name='Broedkleed', exact=True).click()
+        expect(dialog).to_have_attribute('data-m3d-variant', 'tripo')
+        dialog.evaluate('el => el.m3d.render()')
+        assert canvas.evaluate('el => el.toDataURL()') == painted_female, 'Winter albedo must not replace the original map'
         dialog.get_by_role('button', name='Snavel', exact=True).click()
         expect(dialog.locator('[data-chip-panel]')).to_be_visible()
         assert dialog.evaluate('el => el.m3d.camera().distance') < camera['distance']
@@ -84,6 +92,21 @@ def check_failed_load(browser, base):
             image.evaluate('image => image.decode()')
             assert hint in dialog.inner_text()
             page.unroute(mask)
+
+        mask = '**/sp245-tripo-winter-albedo.webp'
+        page.route(mask, lambda route: route.abort())
+        boot(page, base)
+        dialog = display_bird(page, 'Koereiger', 'sp245')
+        expect(dialog).to_have_attribute('data-m3d-state', 'ready')
+        dialog.get_by_role('button', name='Vrouwtje', exact=True).click()
+        expect(dialog).to_have_attribute('data-m3d-sex', 'female')
+        dialog.get_by_role('button', name='Buiten broedkleed', exact=True).click()
+        expect(dialog.locator('[data-m3d-variant-error]')).to_be_visible()
+        expect(dialog).to_have_attribute('data-m3d-variant', 'tripo')
+        expect(dialog).to_have_attribute('data-m3d-sex', 'female')
+        page.unroute(mask)
+        dialog.get_by_role('button', name='Buiten broedkleed', exact=True).click()
+        expect(dialog).to_have_attribute('data-m3d-variant', 'winter')
     finally:
         context.close()
 
@@ -100,9 +123,12 @@ def check_offline(browser, base):
             expect(dialog.get_by_role('button', name='Wis offline 3D', exact=True)).to_be_enabled(timeout=60_000)
             page.keyboard.press('Escape')
         page.wait_for_function("navigator.serviceWorker.controller !== null")
+        context.set_offline(True)
         boot(page, base)
         dialog = display_bird(page, 'Koereiger', 'sp245')
         expect(dialog).to_have_attribute('data-m3d-state', 'ready', timeout=60_000)
+        dialog.get_by_role('button', name='Buiten broedkleed', exact=True).click()
+        expect(dialog).to_have_attribute('data-m3d-variant', 'winter')
         dialog.get_by_role('button', name='Wis offline 3D', exact=True).click()
         expect(dialog.get_by_role('button', name='Bewaar offline', exact=True)).to_be_enabled()
         cached = page.evaluate("""
@@ -110,9 +136,8 @@ def check_offline(browser, base):
             .map(request => new URL(request.url).pathname)
             .filter(path => path.endsWith('.glb'))
         """)
-        assert len(cached) == 3 and all('/sp082-' in f for f in cached), cached
+        assert cached == ['/assets/models3d/sp082-tripo-hoofdkleed.glb'], cached
 
-        context.set_offline(True)
         boot(page, base)
         dialog = display_bird(page, 'Kleine Zilverreiger', 'sp082')
         expect(dialog).to_have_attribute('data-m3d-state', 'ready', timeout=60_000)
