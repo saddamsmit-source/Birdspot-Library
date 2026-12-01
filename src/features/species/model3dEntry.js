@@ -1,7 +1,7 @@
 const models = {
   sp075: { id: 'ijsvogel', title: 'IJsvogel · mannetje en vrouwtje' },
-  sp082: { id: 'reigers', title: 'Koereiger & Kleine Zilverreiger' },
-  sp245: { id: 'reigers', title: 'Koereiger & Kleine Zilverreiger' },
+  sp082: { id: 'kleine-zilverreiger', title: 'Kleine Zilverreiger · 3D' },
+  sp245: { id: 'koereiger', title: 'Koereiger · 3D' },
 };
 
 export function hasSpeciesModel(speciesId) {

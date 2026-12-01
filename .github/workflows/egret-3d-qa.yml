@@ -1,0 +1,37 @@
+name: Aviandra 3D reigers QA
+
+on:
+  pull_request:
+    paths:
+      - 'assets/models3d/**'
+      - 'src/features/species/model3d*.js'
+      - 'sw.js'
+      - 'tests/test_egret_models.py'
+      - '.github/workflows/egret-3d-qa.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  egrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Controleer vrijgegeven 3D-soorten en offline pakket
+        run: node --test tests/test_ijsvogel_artlist.mjs tests/test_vercelignore_runtime.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installeer de bestaande browsertestafhankelijkheden
+        run: |
+          python -m pip install -r tests/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Soortkaarten, geslachtskeuze en offline 3D
+        run: python tests/test_egret_models.py
+      - name: Upgrade vanaf de vorige release met bestaande gegevens
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha }}
+        run: python tests/test_release_upgrade.py --base "$BASE_REF"
