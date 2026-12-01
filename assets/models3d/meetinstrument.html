@@ -107,14 +107,26 @@ function start(tester) {
 const ARM_LABEL = { A: 'Gids', B: 'Gids + 3D oud (ronde 1)', C: 'Gids + 3D nieuw (ronde 2)' };
 const TASK_LABEL = { ijsvogel: 'IJsvogel', buizerd: 'Roofvogels' };
 // Samenvatting per taak × arm: roofvogelresultaten nooit vermengd met IJsvogel.
+// Mediaan in seconden; bij een even aantal het gemiddelde van de twee middelste (1 s en 9 s → 5 s).
+function median(ms) {
+  const t = ms.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!t.length) return null;
+  const m = t.length % 2 ? t[(t.length - 1) / 2] : (t[t.length / 2 - 1] + t[t.length / 2]) / 2;
+  return +(m / 1000).toFixed(1);
+}
+// Resultaten uit een oudere instrumentversie zonder registratie van het bekeken model: apart, buiten de vergelijking.
+function unregistered() {
+  const r = state.results.filter(x => x.viewedRecorded === false);
+  return r.length ? { n: r.length, juist: r.filter(x => x.correct).length, medianTime_s: median(r.map(x => x.timeMs)), ids: r.map(x => x.id) } : null;
+}
 function summary() {
   const rows = [];
   for (const task of ['ijsvogel', 'buizerd']) for (const arm of task === 'ijsvogel' ? ['A', 'B'] : ['A', 'B', 'C']) {
-    const r = state.results.filter(x => x.task === task && x.arm === arm);
-    const t = r.map(x => x.timeMs).sort((a, b) => a - b);
+    // Alleen resultaten mét modelregistratie tellen mee in de vergelijking ronde 1 ↔ ronde 2.
+    const r = state.results.filter(x => x.task === task && x.arm === arm && x.viewedRecorded !== false);
     rows.push({ task, taak: TASK_LABEL[task], armCode: arm, arm: task === 'ijsvogel' && arm === 'B' ? 'Gids + 3D' : ARM_LABEL[arm], n: r.length, juist: r.filter(x => x.correct).length,
       foutHogeZekerheid: r.filter(x => !x.correct && x.answer !== 'Onzeker' && x.confidence >= 4).length,
-      medianTime_s: t.length ? +(t[Math.floor((t.length - 1) / 2)] / 1000).toFixed(1) : null,
+      medianTime_s: median(r.map(x => x.timeMs)),
       valseZekerheid: r.filter(x => x.falseCertainty).length, onzekerTerecht: r.filter(x => x.answer === 'Onzeker' && x.correct).length,
       gebruikt3D: r.filter(x => x.used3D).length,
       bekekenModellen: [...new Set(r.flatMap(x => (x.viewed || []).map(v => v.pair || v.variant)))] });
@@ -160,12 +172,14 @@ function render() {
       ${['ijsvogel', 'buizerd'].map(task => `<h3 style="font-size:.95rem">${TASK_LABEL[task]}</h3>
       <table data-summary="${task}"><tr><th></th><th>n</th><th>herkenning (juist)</th><th>mediane beslistijd (s)</th><th>fout met hoge zekerheid (4–5)</th><th>terecht onzeker</th><th>3D gebruikt</th><th>bekeken modellen</th></tr>
       ${s.filter(r => r.task === task).map(r => `<tr data-arm="${r.armCode}"><td>${r.arm}</td><td>${r.n}</td><td>${r.juist}</td><td>${r.medianTime_s ?? '–'}</td><td>${r.foutHogeZekerheid}</td><td>${r.onzekerTerecht}</td><td>${r.gebruikt3D}</td><td>${esc(r.bekekenModellen.join(', ') || '–')}</td></tr>`).join('')}</table>`).join('')}
-      ${state.migratedFrom ? `<p class="muted">Hervat uit instrumentversie ${state.migratedFrom}: eerdere opgaven hebben geen registratie van het bekeken model.</p>` : ''}
+      ${(u => u ? `<h3 style="font-size:.95rem">Zonder modelregistratie (niet in de vergelijking)</h3>
+      <table data-summary="zonder-registratie"><tr><th>n</th><th>juist</th><th>mediane beslistijd (s)</th></tr><tr><td>${u.n}</td><td>${u.juist}</td><td>${u.medianTime_s ?? '–'}</td></tr></table>
+      <p class="muted">Hervat uit instrumentversie ${state.migratedFrom ?? 'onbekend'}: bij deze opgaven is niet vastgelegd welk model in beeld was.</p>` : '')(unregistered())}
       <p class="muted">Roofvogelopgaven: alleen volwassen kleden, gelijk aan de modellen. Een foto van een lichte volwassen Buizerd en een Europese Ruigpoot-vrouw met passende rechten ontbreekt nog.</p>
       <p class="muted">Eén tester geeft een eerste indicatie, geen bewijs.</p>
       <div class="row"><button class="primary" id="exp">Exporteer JSON</button><button id="reset">Nieuwe meting (deze gaat naar het archief)</button></div></div>`;
     app.querySelector('#exp').onclick = () => download(`aviandra-3d-meting-${state.tester}-${state.started.slice(0, 10)}.json`,
-      JSON.stringify({ ...state, summary: s, finished: new Date().toISOString() }, null, 1));
+      JSON.stringify({ ...state, summary: s, zonderModelregistratie: unregistered(), finished: new Date().toISOString() }, null, 1));
     app.querySelector('#reset').onclick = () => {
       if (!confirm('Nieuwe meting starten? Deze meting blijft bewaard in het archief op dit toestel.')) return;
       if (!toArchive(JSON.stringify({ ...state, summary: s }), 'afgerond')) { alert('Archiveren lukte niet (opslag vol of geblokkeerd). Exporteer eerst.'); return; }
@@ -176,7 +190,7 @@ function render() {
   const item = ITEMS.find(i => i.id === nextId);
   const arm = state.arms[nextId];
   const shownAt = performance.now();
-  let used3D = false, answer = null, conf = null;
+  let opened3D = false, answer = null, conf = null;
   const viewed = [];
   const features = new Set();
   app.innerHTML = `<div class="card" data-item="${item.id}" data-arm="${arm}">
@@ -197,7 +211,8 @@ function render() {
     if (b.dataset.c) { conf = +b.dataset.c; card.querySelectorAll('[data-c]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }
     if (b.dataset.f) { features.has(b.dataset.f) ? features.delete(b.dataset.f) : features.add(b.dataset.f); b.setAttribute('aria-pressed', String(features.has(b.dataset.f))); }
     if (b.id === 'open3d') {
-      used3D = true;
+      // 3D-gebruik telt pas als een model echt in beeld is geweest (onViewed na de eerste getekende frame).
+      opened3D = true;
       await open3D(item.task === 'ijsvogel'
         ? { kind: 'single', speciesId: item.species, title: 'Bekijk in 3D · IJsvogel', fallback: { photos: [], texts: [] }, returnFocus: b,
             onViewed: v => { const k = JSON.stringify(v); if (!viewed.some(x => JSON.stringify(x) === k)) viewed.push(v); } }
@@ -208,7 +223,7 @@ function render() {
     if (b.id === 'next') {
       const correct = answer === item.truth || (answer === 'Onzeker' && !!item.onzekerOk);
       state.results.push({ id: item.id, task: item.task, kleed: item.kleed || null, arm, truth: item.truth, onzekerOk: !!item.onzekerOk, answer, correct,
-        falseCertainty: answer !== 'Onzeker' && !correct, confidence: conf, features: [...features], used3D, viewed, viewedRecorded: true,
+        falseCertainty: answer !== 'Onzeker' && !correct, confidence: conf, features: [...features], used3D: viewed.length > 0, opened3D, viewed, viewedRecorded: true,
         timeMs: Math.round(performance.now() - shownAt), at: new Date().toISOString() });
       save(); render(); return;
     }

@@ -197,6 +197,7 @@ async function createViewer({ THREE, model, body, overlay, initialVariant = null
   let pairKey = pairMode ? pick(pairs) : null;
   let variantKey = pairMode ? null : pick(model.variants);
   let tail = 'fanned';
+  let pendingViewed = null;
   let activeChip = null;
   let radius = 0.1;
   const target = new THREE.Vector3();
@@ -227,11 +228,9 @@ async function createViewer({ THREE, model, body, overlay, initialVariant = null
       await setVariant('a', model.variants.find(v => v.key === variantKey));
     }
     overlay.dataset.m3dVariant = pairMode ? pairKey : variantKey;
-    // Welk model is werkelijk bekeken (meetinstrument registreert dit per opgave).
-    try {
-      onViewed?.({ pair: pairMode ? pairKey : null, variant: pairMode ? null : variantKey,
-        models: Object.values(slots).map(s => ({ key: s.variant.key, label: s.variant.label, file: s.variant.file, sha256: s.variant.sha256 || null, aiGenerated: !!s.variant.aiGenerated })) });
-    } catch (_) {}
+    // Welk model is werkelijk bekeken (meetinstrument): pas melden nadat het model echt is getekend (zie draw()).
+    pendingViewed = { pair: pairMode ? pairKey : null, variant: pairMode ? null : variantKey,
+      models: Object.values(slots).map(s => ({ key: s.variant.key, label: s.variant.label, file: s.variant.file, sha256: s.variant.sha256 || null, aiGenerated: !!s.variant.aiGenerated })) };
     // Staartstanden alleen tonen als beide getoonde modellen ze hebben (Artlist-modellen: één stand).
     const tailGroup = body.querySelector('[data-tail-group]');
     if (tailGroup) tailGroup.hidden = !Object.values(slots).every(s => s.variant?.tailStates !== false);
@@ -294,6 +293,7 @@ async function createViewer({ THREE, model, body, overlay, initialVariant = null
   function draw() {
     const w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
+    const viewedNow = pendingViewed; pendingViewed = null;
     if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) renderer.setSize(w, h, false);
     for (const vp of viewports()) {
       camera.aspect = vp.w / vp.h;
@@ -304,6 +304,8 @@ async function createViewer({ THREE, model, body, overlay, initialVariant = null
       placePointer(vp);
     }
     overlay.dataset.m3dFrames = String(Number(overlay.dataset.m3dFrames || 0) + 1);
+    // Het model stond nu op het scherm: pas nu telt het als bekeken.
+    if (viewedNow && overlay.isConnected && overlay.open !== false) { try { onViewed?.(viewedNow); } catch (_) {} }
   }
 
   function anchorFor(slotKey, chip) {

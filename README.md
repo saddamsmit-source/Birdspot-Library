@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.97 · Meetinstrument hersteld (1 december 2026)
+
+Alleen voor de testmeting. De mediane beslistijd neemt bij een even aantal opgaven het gemiddelde van de twee middelste: 1 s en 9 s geven nu 5 s. 3D telt als gebruikt pas wanneer een model echt op het scherm is getekend; alleen op de knop drukken of een laadfout telt niet mee. Opgaven uit een oudere meting zonder registratie van het bekeken model blijven bewaard. Ze staan in een eigen tabel en tellen niet mee in de vergelijking tussen ronde 1 en ronde 2. De IJsvogel en de modellen zijn niet gewijzigd.
+
 ## Aviandra 1.27.94 · 3D-bouwproef: roofvogels verfijnd, aanwijzers alleen bij zicht (1 december 2026)
 
 Vervolg op de roofvogelronde, alleen in testmodus. De staart sluit nu aan op het midden van de romp, met boven- en onderstaartdekveren over de overgang. De polsvlekken hebben een rafelige veerrand. Kop en borst van de Ruigpootbuizerd-vrouw liggen hoger in de glijvlucht. Een aanwijzer verschijnt alleen als het kenmerk niet achter de vogel zelf ligt; dat is getest van onderen, schuin en van boven, met gespreide en gesloten staart. In het meetinstrument toont groep B alleen ronde 1 en groep C alleen ronde 2. Per opgave wordt het bekeken model vastgelegd en de roofvogeluitslag staat los van de IJsvogel. Een oude meting wordt nooit stil gewist: hervatten, exporteren of archiveren. Alles blijft TEST_ONLY en als AI-model gemarkeerd. De IJsvogel is niet gewijzigd.

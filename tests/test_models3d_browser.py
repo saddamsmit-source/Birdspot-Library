@@ -375,6 +375,37 @@ def check_instrument_old_sessions(browser, base):
     assert saved['version'] == 4 and saved['migratedFrom'] == 3 and len(saved['results']) == 2
     assert saved['results'][0]['viewedRecorded'] is False and saved['results'][1]['viewedRecorded'] is True
     assert 'Hervat uit instrumentversie 3' in p.locator('#app').inner_text()
+    # Resultaat zonder modelregistratie apart, niet in de vergelijking ronde 1 ↔ ronde 2.
+    assert p.locator('table[data-summary="zonder-registratie"]').is_visible()
+    assert p.locator('table[data-summary="buizerd"] tr[data-arm="B"] td').nth(1).inner_text() == '0', 'v3-resultaat telt niet mee in arm B'
+    ctx.close()
+    # Mediaan: 1 s en 9 s → 5 s (gemiddelde van de twee middelste).
+    ctx = browser.new_context(viewport={'width': 360, 'height': 800}, service_workers='block')
+    p = ctx.new_page()
+    p.goto(url, wait_until='load')
+    v4 = {'version': 4, 'tester': 'mediaan', 'device': 'x', 'started': '2026-12-01T10:00:00Z', 'order': ['bz-b1', 'bz-b3'], 'arms': {'bz-b1': 'A', 'bz-b3': 'A'},
+          'results': [dict(id=i, task='buizerd', arm='A', truth='Buizerd', answer='Buizerd', correct=True, confidence=3, used3D=False, viewed=[], viewedRecorded=True, timeMs=t)
+                      for i, t in (('bz-b1', 1000), ('bz-b3', 9000))]}
+    p.evaluate("v => { localStorage.setItem('aviandra-3d-test', '1'); localStorage.setItem('aviandra-3d-meting', v); }", json.dumps(v4))
+    p.reload(wait_until='load')
+    cell = p.locator('table[data-summary="buizerd"] tr[data-arm="A"] td').nth(3)
+    assert cell.inner_text() == '5', f'mediaan van 1 en 9 s moet 5 zijn, niet {cell.inner_text()}'
+    ctx.close()
+    # 3D-gebruik pas na een model in beeld: laadfout → geopend, maar niet gebruikt en geen model geregistreerd.
+    ctx = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block')
+    p = ctx.new_page()
+    p.route('**/*.glb', lambda route: route.abort())
+    p.goto(url, wait_until='load')
+    v4 = {'version': 4, 'tester': 'laadfout', 'device': 'x', 'started': '2026-12-01T10:00:00Z', 'order': ['bz-b1'], 'arms': {'bz-b1': 'C'}, 'results': []}
+    p.evaluate("v => { localStorage.setItem('aviandra-3d-test', '1'); localStorage.setItem('aviandra-3d-meting', v); }", json.dumps(v4))
+    p.reload(wait_until='load')
+    card = p.locator('.card[data-item]')
+    card.locator('#open3d').click()
+    p.wait_for_function(f"{M} && ['fallback', 'error'].includes({M}.dataset.m3dState)", timeout=30000)
+    p.keyboard.press('Escape')
+    card.locator('[data-a="Buizerd"]').click(); card.locator('[data-c="3"]').click(); card.locator('#next').click()
+    saved = json.loads(p.evaluate("localStorage.getItem('aviandra-3d-meting')"))['results'][0]
+    assert saved['opened3D'] is True and saved['used3D'] is False and saved['viewed'] == [], saved
     ctx.close()
     return {'oude_sessies': ['versie 2', 'onleesbaar', 'versie 3 hervat']}
 
@@ -509,7 +540,7 @@ def main():
                     results['meetinstrument'] = check_instrument(browser, base)
                     print('MODELS3D-BROWSER MEETINSTRUMENT PASS: alleen in testmodus, alle opgaven, arm B alleen ronde 1 en arm C alleen ronde 2, bekeken model per opgave, samenvatting per taak × arm, archief bij nieuwe meting', flush=True)
                     results['meetinstrument_oud'] = check_instrument_old_sessions(browser, base)
-                    print('MODELS3D-BROWSER MEETINSTRUMENT-OUD PASS: versie 2 en onleesbaar gemeld, exporteerbaar en archiveerbaar (niets stil gewist); versie 3 hervat', flush=True)
+                    print('MODELS3D-BROWSER MEETINSTRUMENT-OUD PASS: versie 2 en onleesbaar gemeld, exporteerbaar en archiveerbaar (niets stil gewist); versie 3 hervat en apart van de vergelijking; mediaan 1+9 s = 5 s; 3D-gebruik pas na model in beeld', flush=True)
                 print('MODELS3D-BROWSER PASS ' + json.dumps(results), flush=True)
             finally:
                 browser.close()
