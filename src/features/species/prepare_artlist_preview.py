@@ -87,13 +87,25 @@ if len(birds) != 2 or 'mannetje' not in birds[0].get('name', '').lower() or 'vro
 
 target = Path('assets/models3d')
 target.mkdir(parents=True, exist_ok=True)
-(target / 'ijsvogel-artlist-test.glb').write_bytes(data)
-check = {'status': 'TEST_ONLY', 'sha256': sha256(data).hexdigest(),
-         'bytes': len(data), 'varianten': [node['name'] for node in birds]}
+model = target / 'ijsvogel-artlist-test.glb'
+baker = Path(__file__).with_name('detail_artlist_kingfisher.mjs')
+with TemporaryDirectory(prefix='aviandra-bake-') as name:
+    original = Path(name) / 'ijsvogel-origineel.glb'
+    original.write_bytes(data)
+    subprocess.run(['node', str(baker), str(original), str(model)], check=True)
+detail = model.read_bytes()
+magic, version, declared_size, json_length, chunk_type = unpack_from('<4sIIII', detail)
+if magic != b'glTF' or version != 2 or chunk_type != 0x4e4f534a or declared_size != len(detail):
+    raise SystemExit('Het verfijnde proefbestand is geen geldig GLB 2.0.')
+refined = json.loads(detail[20:20 + json_length])
+if refined['nodes'] != document['nodes'] or len(detail) >= 3000000:
+    raise SystemExit('De twee modelvarianten of het mobiele laadbudget komen niet overeen met de proef.')
+check = {'status': 'TEST_ONLY', 'sha256': sha256(detail).hexdigest(),
+         'source_sha256': model_hash, 'bytes': len(detail), 'varianten': [node['name'] for node in birds]}
 (target / 'ijsvogel-artlist-check.json').write_text(json.dumps(check, ensure_ascii=False), encoding='utf-8')
 for file in ['sw.js', 'src/app.js', 'src/features/species/view.js', 'src/features/species/artlistKingfisher.js', 'src/services/navigation.js']:
     subprocess.run(['node', '--check', file], check=True)
-print('IJsvogel Artlist: origineel GLB geverifieerd; twee selecteerbare varianten; JavaScript-syntax akkoord.', flush=True)
+print('IJsvogel Artlist: origineel geverifieerd, detailtexturen en twee varianten gebakken.', flush=True)
 
 
 # Vercel serves only these runtime files from its static output directory.
@@ -102,7 +114,7 @@ public.mkdir(exist_ok=True)
 for file in ['index.html', 'feedback-inbox.html', 'manifest.webmanifest', 'sw.js']:
     shutil.copy2(file, public / file)
 for directory in ['icons', 'styles', 'src', 'assets']:
-    shutil.copytree(directory, public / directory, ignore=shutil.ignore_patterns('*.py', '__pycache__'), dirs_exist_ok=True)
+    shutil.copytree(directory, public / directory, ignore=shutil.ignore_patterns('*.py', '__pycache__', baker.name), dirs_exist_ok=True)
 if sha256((public / target / 'ijsvogel-artlist-test.glb').read_bytes()).hexdigest() != check['sha256']:
     raise SystemExit('Het gecontroleerde 3D-model ontbreekt in de preview-uitvoer.')
 print('Aviandra: app-shell, 3D-viewer en gecontroleerd GLB in de besloten static-uitvoer.', flush=True)

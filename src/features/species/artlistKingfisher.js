@@ -161,7 +161,20 @@ function openViewer(sheet, opener, onDismiss) {
       world.add(light);
       const camera = new three.PerspectiveCamera(42, 1, 0.01, 100);
       const framing = new three.Box3().setFromObject(model).getBoundingSphere(new three.Sphere());
-      const normalView = new three.Vector3(1.2, 0.25, 3).normalize();
+      const normalView = new three.Vector3(1.56, 0.24, 3).normalize();
+      const screenRight = new three.Vector3(0, 1, 0).cross(normalView).normalize();
+      const screenUp = normalView.clone().cross(screenRight);
+      const projected = [];
+      const point = new three.Vector3();
+      model.updateWorldMatrix(true, true);
+      model.traverse(object => {
+        const vertices = object.geometry?.attributes.position;
+        if (!vertices) return;
+        for (let index = 0; index < vertices.count; index++) {
+          point.fromBufferAttribute(vertices, index).applyMatrix4(object.matrixWorld).sub(framing.center);
+          projected.push([Math.abs(point.dot(screenRight)), Math.abs(point.dot(screenUp)), point.dot(normalView)]);
+        }
+      });
       const originalX = [male.position.x, female.position.x];
       const render = () => renderer?.render(world, camera);
       controls = new three.OrbitControls(camera, canvas);
@@ -172,8 +185,13 @@ function openViewer(sheet, opener, onDismiss) {
 
       function fit() {
         const halfY = three.MathUtils.degToRad(camera.fov / 2);
-        const halfX = Math.atan(Math.tan(halfY) * camera.aspect);
-        return (framing.radius / Math.sin(Math.min(halfX, halfY))) * 1.06;
+        const vertical = Math.tan(halfY) * 0.83;
+        const horizontal = vertical * camera.aspect;
+        let distance = 0;
+        for (const [x, y, depth] of projected) {
+          distance = Math.max(distance, depth + Math.max(x / horizontal, y / vertical));
+        }
+        return distance;
       }
 
       function resizeStage() {
@@ -208,10 +226,11 @@ function openViewer(sheet, opener, onDismiss) {
           }
           render();
         } else if (event.target.closest('[data-artlist-bill]')) {
-          controls.target.set(0, 0.58, 0.66);
+          controls.target.set(0, 0.53, 0.80);
           const direction = new three.Vector3(1, -0.13, 2.5).normalize();
           camera.position.copy(controls.target).addScaledVector(direction, Math.max(1.65, 1.25 / camera.aspect));
           controls.update();
+          render();
         }
       });
       canvas.addEventListener('keydown', event => {
@@ -224,13 +243,17 @@ function openViewer(sheet, opener, onDismiss) {
         if (!Object.hasOwn(changes, event.key)) return;
         event.preventDefault();
         const [theta, phi, zoom] = changes[event.key];
-        const orbit = new three.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
-        orbit.theta += theta;
-        orbit.phi += phi;
-        orbit.radius = three.MathUtils.clamp(orbit.radius * zoom, controls.minDistance, controls.maxDistance);
-        orbit.makeSafe();
-        camera.position.setFromSpherical(orbit).add(controls.target);
+        const offset = camera.position.clone().sub(controls.target);
+        const radius = offset.length();
+        const azimuth = Math.atan2(offset.x, offset.z) + theta;
+        const polar = Math.acos(three.MathUtils.clamp(offset.y / radius, -1, 1)) + phi;
+        const angle = three.MathUtils.clamp(polar, 0.001, Math.PI - 0.001);
+        const distance = three.MathUtils.clamp(radius * zoom, controls.minDistance, controls.maxDistance);
+        const horizontal = distance * Math.sin(angle);
+        camera.position.set(horizontal * Math.sin(azimuth), distance * Math.cos(angle), horizontal * Math.cos(azimuth))
+          .add(controls.target);
         controls.update();
+        render();
       });
 
       status.hidden = true;
