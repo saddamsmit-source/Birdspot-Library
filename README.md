@@ -5,6 +5,12 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.102 · Soortengids, foto-advies en reigers in 3D
+
+De foto van de Baardman heeft een lichtere overgang. Seizoenen krijgen een eigen kleur en de gebiedsfilters gebruiken herkenbare lijniconen. Foto-instellingen op Home en op de soortkaart geven een merkneutraal startadvies op basis van beweging, afstand, de soort en het geschatte lokale licht. De keuze voor handmatig licht werkt ook zonder weerdata.
+
+Bij **Sierveren** kun je in het 3D-broedkleed van de Koereiger twee voorbeelden vergelijken. In onderzoek aan de Koereiger waren de pluimen van mannetjes gemiddeld langer en donkerder, met een ruime overlap. De voorbeelden van de Kleine Zilverreiger laten bij **Snavel** en **Poten en schubben** verschillen in lengte en breedte zien op basis van metingen in één populatie. Deze kenmerken zijn hulpmiddelen om de voorbeelden te vergelijken. [Krebs, Hunte en Green, 2004](https://www.jstor.org/stable/4536142) · [Nota, 2000, tabel 1](https://doi.org/10.3838/jjo.49.51)
+
 ## Aviandra 1.27.100 · Elke reiger op zijn eigen soortkaart
 
 Open **3D bekijken** op de kaart van de **Koereiger** of **Kleine Zilverreiger** en wissel tussen **Mannetje** en **Vrouwtje**. Eén vogel vult het 3D-venster. Je kunt beide voorbeeldvogels in broedkleed en buiten broedkleed bekijken. De geslachtskeuze en kijkhoek blijven behouden bij een kleedwissel. Per soort zijn herkenningsdetails, een terugvalbeeld en optionele offline opslag beschikbaar.

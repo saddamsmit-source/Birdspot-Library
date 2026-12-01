@@ -354,6 +354,7 @@ def check_photo_settings(browser, url):
         page = context.new_page()
         boot(page, url)
         panel = page.get_by_role('region', name='Foto-instellingen')
+        expect(panel.get_by_text('Startadvies voor deze situatie.', exact=False)).to_be_visible()
         expect(panel.locator('[data-photo-source]')).to_contain_text('Helder licht · geschat uit lokaal weer')
         expect(panel.locator('[data-photo-shutter]')).to_have_text('1/800 s')
         open_species(page, 'IJsvogel', 'sp075')
@@ -368,6 +369,7 @@ def check_photo_settings(browser, url):
         expect(panel.locator('[data-photo-shutter]')).to_have_text('1/1600 s')
         expect(panel.locator('[data-photo-aperture]')).to_have_text('Grootste lensopening')
         expect(panel.locator('[data-photo-iso]')).to_have_text('Auto ISO')
+        expect(panel.get_by_text('Pas het aan op je camera, lens en het licht ter plekke.', exact=False)).to_be_visible()
         check('F1', 'Home en IJsvogel delen afgerond weer; beweging, afstand en licht wijzigen het advies',
               requests == [(51.92, 4.47)], requests)
 

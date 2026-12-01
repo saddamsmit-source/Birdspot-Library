@@ -9,6 +9,8 @@ const P = {
   equal:   '<circle cx="12" cy="12" r="9"/><path d="M8 10h8M8 14h8"/>',
   sun:     '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   snow:    '<path d="M12 2v20M4 6l16 12M20 6 4 18"/><path d="m9 3 3 2 3-2M9 21l3-2 3 2"/>',
+  sprout:  '<path d="M12 21v-8m0 3c0-6-4-9-9-9 0 6 3.5 9 9 9Zm0-3c0-5 3.5-9 9-9 0 5-3.5 9-9 9Z"/>',
+  leaf:    '<path d="M4 20 17 7M7 17C3 9 11 4 21 3c-1 10-6 18-14 14Zm5-5v-5m0 5h5"/>',
   chick:   '<circle cx="12" cy="13" r="6"/><circle cx="10" cy="11.5" r=".8"/><path d="M14 13h3"/><path d="M9 4c1 1 2 1.5 3 1.5S14 5 15 4"/>',
   year:    '<path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/><path d="m17 3 4 0 0 4"/>',
   calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
