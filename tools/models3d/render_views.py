@@ -142,6 +142,127 @@ def main(target):
                 files = [v['file'] for m in manifest['models'] if m['mode'] == 'single' for v in m['variants']]
                 load = {'normaal': measure_load(browser, base, lambda q: open_species(q, 'IJsvogel', 'sp075'), '[data-model3d="single"]', False),
                         'gesmoord_cpu4x_1_6Mbps_150ms': measure_load(browser, base, lambda q: open_species(q, 'IJsvogel', 'sp075'), '[data-model3d="single"]', True)}
+            elif target == 'artlist':
+                # Bestaande (procedurele) en nieuwe (Artlist) uitvoering van hetzelfde paar: zelfde viewer, belichting,
+                # camera en uitsnede (één frame voor alle varianten).
+                aout = ROOT / 'docs' / '3d' / 'artlist' / 'renders'
+                aout.mkdir(parents=True, exist_ok=True)
+                open_species(p, 'Buizerd', 'sp005')
+                p.locator('[data-model3d="pair"]').first.click()
+                wait_ready(p)
+                views = (('onder', 'under'), ('boven', 'top'), ('zij', 'side'), ('voor', 'front'))
+                for pair in ('adult', 'artlist', 'light', 'artlist-light'):
+                    p.locator(f'[data-variant="{pair}"]').click()
+                    p.wait_for_function(f"{M}.dataset.m3dVariant === '{pair}'")
+                    if p.locator('[data-tail="fanned"]').is_visible():
+                        p.locator('[data-tail="fanned"]').click()
+                    for vname, btn in views:
+                        p.locator(f'[data-view="{btn}"]').click()
+                        p.evaluate(f"{M}.m3d.render()")
+                        time.sleep(0.3)
+                        p.locator('.m3d-stage').screenshot(path=str(aout / f'{pair}-{vname}.png'))
+                font = ImageFont.truetype(FONT, 16)
+                for left, right, name in (('adult', 'artlist', 'volwassen'), ('light', 'artlist-light', 'licht')):
+                    for vname, _ in views:
+                        a, b = Image.open(aout / f'{left}-{vname}.png'), Image.open(aout / f'{right}-{vname}.png')
+                        c = Image.new('RGB', (a.width, a.height + b.height + 60), (250, 248, 242))
+                        d = ImageDraw.Draw(c)
+                        d.text((10, 6), f'Bestaand (procedureel, #428) · {vname}', fill=(23, 40, 32), font=font)
+                        c.paste(a, (0, 30))
+                        d.text((10, a.height + 34), f'Nieuw (Artlist + handmatig) · {vname}', fill=(23, 40, 32), font=font)
+                        c.paste(b, (0, a.height + 60))
+                        c.save(aout / f'vergelijk-{name}-{vname}.png', optimize=True)
+                files = [v['file'] for m in manifest['models'] if m['mode'] == 'pair' for side in ('a', 'b') for v in m[side]['variants'] if v.get('source') == 'artlist']
+                def open_artlist(q):
+                    open_species(q, 'Buizerd', 'sp005')
+                load = {}
+                for label, thr in (('normaal', False), ('gesmoord_cpu4x_1_6Mbps_150ms', True)):
+                    ctx2 = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block')
+                    q = ctx2.new_page()
+                    boot(q, base + '?3dtest=1')
+                    open_species(q, 'Buizerd', 'sp005')
+                    q.locator('[data-model3d="pair"]').first.click()
+                    wait_ready(q)
+                    cdp = ctx2.new_cdp_session(q)
+                    cdp.send('Network.setCacheDisabled', {'cacheDisabled': True})
+                    if thr:
+                        cdp.send('Network.enable')
+                        cdp.send('Network.emulateNetworkConditions', {'offline': False, 'latency': 150, 'downloadThroughput': 1.6e6 / 8, 'uploadThroughput': 750e3 / 8})
+                        cdp.send('Emulation.setCPUThrottlingRate', {'rate': 4})
+                    t0 = time.time()
+                    q.locator('[data-variant="artlist"]').click()
+                    q.wait_for_function(f"{M}.dataset.m3dVariant === 'artlist'", timeout=180000)
+                    dt = time.time() - t0
+                    frames = q.evaluate(f"(() => {{ const t0 = performance.now(); for (let i = 0; i < 20; i++) {M}.m3d.render(); return (performance.now() - t0) / 20; }})()")
+                    load[label] = {'wisselNaarArtlist_s': round(dt, 2), 'msPerFrame_proxy': round(frames, 1)}
+                    ctx2.close()
+            elif target == 'ronde2':
+                # Oud (Artlist ronde 1, ece720c) ↔ nieuw (ronde 2): zelfde viewer, schaal, camera, belichting en houding.
+                # Hele vogel op 390 px breed; close-ups van staart, pols en buik met dezelfde camera voor oud en nieuw.
+                ctx.close()
+                ctx = browser.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, service_workers='block')
+                p = ctx.new_page()
+                boot(p, base + '?3dtest=1')
+                rout = ROOT / 'docs' / '3d' / 'artlist' / 'renders' / 'ronde2'
+                rout.mkdir(parents=True, exist_ok=True)
+                open_species(p, 'Buizerd', 'sp005')
+                p.locator('[data-model3d="pair"]').first.click()
+                wait_ready(p)
+                p.locator('[data-variant="artlist2"]').click()
+                p.wait_for_function(f"{M}.dataset.m3dVariant === 'artlist2'")
+                man = manifest['models'][1]
+                new_a = next(v for v in man['a']['variants'] if v['key'] == 'artlist2-adult')['anchors']
+                shots = {'hele-vogel-onder': ({'azimuth': 0, 'elevation': -89, 'distanceFactor': 1.0}, None),
+                         'hele-vogel-boven': ({'azimuth': 0, 'elevation': 89, 'distanceFactor': 1.0}, None),
+                         'hele-vogel-zij': ({'azimuth': 0, 'elevation': 0, 'distanceFactor': 1.0}, None),
+                         'closeup-staart': ({'azimuth': 0, 'elevation': -89, 'distanceFactor': 0.3, 'exact': True}, new_a['staart']['position']),
+                         'closeup-pols': ({'azimuth': 0, 'elevation': -89, 'distanceFactor': 0.3, 'exact': True}, new_a['polsvlek']['position']),
+                         'closeup-buik': ({'azimuth': 0, 'elevation': -89, 'distanceFactor': 0.3, 'exact': True}, new_a['buik']['position'])}
+                for pair in ('artlist', 'artlist2', 'artlist-light', 'artlist2-light'):
+                    p.locator(f'[data-variant="{pair}"]').click()
+                    p.wait_for_function(f"{M}.dataset.m3dVariant === '{pair}'")
+                    if p.locator('[data-tail="fanned"]').is_visible():
+                        p.locator('[data-tail="fanned"]').click()
+                    p.evaluate("document.querySelector('.m3d-sheet').scrollTop = 0")
+                    for name, (view, focus) in shots.items():
+                        # close-ups zonder viewportlabels (die bedekken het kenmerk); bijschrift staat op het vergelijkingsbeeld
+                        p.evaluate(f"document.querySelectorAll('.m3d-vplabel').forEach(e => e.style.visibility = '{'hidden' if focus else 'visible'}')")
+                        p.evaluate(f"{M}.m3d.setView({json.dumps(view)}, {json.dumps(dict(zip('xyz', focus)) if focus else None)})")
+                        p.evaluate(f"{M}.m3d.render()")
+                        time.sleep(0.35)
+                        p.locator('.m3d-stage').screenshot(path=str(rout / f'{pair}-{name}.png'))
+                font = ImageFont.truetype(FONT, 22)
+                for old, new, tag in (('artlist', 'artlist2', 'volwassen'), ('artlist-light', 'artlist2-light', 'licht')):
+                    for name in shots:
+                        a, b = Image.open(rout / f'{old}-{name}.png'), Image.open(rout / f'{new}-{name}.png')
+                        c = Image.new('RGB', (a.width * 2 + 30, a.height + 50), (250, 248, 242))
+                        d = ImageDraw.Draw(c)
+                        d.text((10, 10), f'Oud · ronde 1 (ece720c) · {name}', fill=(23, 40, 32), font=font)
+                        d.text((a.width + 30, 10), f'Nieuw · ronde 2 · {name}', fill=(23, 40, 32), font=font)
+                        c.paste(a, (0, 50)); c.paste(b, (a.width + 30, 50))
+                        c.save(rout / f'vergelijk-{tag}-{name}.png', optimize=True)
+                files = [v['file'] for side in ('a', 'b') for v in man[side]['variants'] if v.get('round') == 2]
+                load = {}
+                for label, thr in (('normaal', False), ('gesmoord_cpu4x_1_6Mbps_150ms', True)):
+                    ctx2 = browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block')
+                    q = ctx2.new_page()
+                    boot(q, base + '?3dtest=1')
+                    open_species(q, 'Buizerd', 'sp005')
+                    q.locator('[data-model3d="pair"]').first.click()
+                    wait_ready(q)
+                    cdp = ctx2.new_cdp_session(q)
+                    cdp.send('Network.setCacheDisabled', {'cacheDisabled': True})
+                    if thr:
+                        cdp.send('Network.enable')
+                        cdp.send('Network.emulateNetworkConditions', {'offline': False, 'latency': 150, 'downloadThroughput': 1.6e6 / 8, 'uploadThroughput': 750e3 / 8})
+                        cdp.send('Emulation.setCPUThrottlingRate', {'rate': 4})
+                    t0 = time.time()
+                    q.locator('[data-variant="artlist2"]').click()
+                    q.wait_for_function(f"{M}.dataset.m3dVariant === 'artlist2'", timeout=180000)
+                    dt = time.time() - t0
+                    frames = q.evaluate(f"(() => {{ const t0 = performance.now(); for (let i = 0; i < 20; i++) {M}.m3d.render(); return (performance.now() - t0) / 20; }})()")
+                    load[label] = {'wisselNaarRonde2_s': round(dt, 2), 'msPerFrame_proxy': round(frames, 1)}
+                    ctx2.close()
             else:
                 open_species(p, 'Buizerd', 'sp005')
                 p.locator('[data-model3d="pair"]').first.click()
@@ -174,7 +295,7 @@ def main(target):
         server.shutdown()
     result = {'doel': target, 'meetlaag': 'lokale Chromium, SwiftShader (CPU), CDP-throttling; proxy, geen Samsung-meting',
               'bestanden': sizes(files + ['/vendor/three/aviandra-three.min.js']), 'laden': load}
-    (ROOT / 'docs' / '3d' / f'metingen-{target}.json').write_text(json.dumps(result, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    (ROOT / 'docs' / '3d' / ('artlist/' if target in ('artlist', 'ronde2') else '') / f'metingen-{target}.json').write_text(json.dumps(result, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(json.dumps(result, ensure_ascii=False, indent=1))
 
 

@@ -5,6 +5,27 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.97 · Meetinstrument hersteld (1 december 2026)
+
+Alleen voor de testmeting. De mediane beslistijd neemt bij een even aantal opgaven het gemiddelde van de twee middelste: 1 s en 9 s geven nu 5 s. 3D telt als gebruikt pas wanneer een model echt op het scherm is getekend; alleen op de knop drukken of een laadfout telt niet mee. Opgaven uit een oudere meting zonder registratie van het bekeken model blijven bewaard. Ze staan in een eigen tabel en tellen niet mee in de vergelijking tussen ronde 1 en ronde 2. De IJsvogel en de modellen zijn niet gewijzigd.
+
+## Aviandra 1.27.94 · 3D-bouwproef: roofvogels verfijnd, aanwijzers alleen bij zicht (1 december 2026)
+
+Vervolg op de roofvogelronde, alleen in testmodus. De staart sluit nu aan op het midden van de romp, met boven- en onderstaartdekveren over de overgang. De polsvlekken hebben een rafelige veerrand. Kop en borst van de Ruigpootbuizerd-vrouw liggen hoger in de glijvlucht. Een aanwijzer verschijnt alleen als het kenmerk niet achter de vogel zelf ligt; dat is getest van onderen, schuin en van boven, met gespreide en gesloten staart. In het meetinstrument toont groep B alleen ronde 1 en groep C alleen ronde 2. Per opgave wordt het bekeken model vastgelegd en de roofvogeluitslag staat los van de IJsvogel. Een oude meting wordt nooit stil gewist: hervatten, exporteren of archiveren. Alles blijft TEST_ONLY en als AI-model gemarkeerd. De IJsvogel is niet gewijzigd.
+
+## Aviandra 1.27.93 · 3D-bouwproef: roofvogelpaar ronde 2, alleen in testmodus (1 december 2026)
+
+Het Artlist-roofvogelpaar heeft een tweede afwerking op de lat van de IJsvogelproef. De gebruikte modellen zijn dezelfde betaalde generaties; er zijn geen nieuwe credits gebruikt. Nieuw:
+- de Buizerd heeft een kortere, fijn gebandeerde staart van twaalf overlappende pennen;
+- de Ruigpootbuizerd-vrouw heeft een witte staartbasis met brede zwarte eindband, grote zwarte polsvlekken, een donker buikschild en een lichte ondervleugel;
+- de lichte volwassen Buizerd is opnieuw opgebouwd.
+
+Kenmerken staan in het model zelf. Een aanwijzer verschijnt alleen als het kenmerk vanuit de gekozen hoek zichtbaar en gecontroleerd is. Oud en nieuw zijn in de viewer te kiezen. Alles blijft TEST_ONLY en is als AI-model gemarkeerd. Het versienummer slaat 1.27.86–1.27.92 over, omdat die al in een parallelle IJsvogelproef in gebruik zijn.
+
+## Aviandra 1.27.85 · 3D-bouwproef: Artlist-roofvogelpaar, alleen in testmodus (1 december 2026)
+
+Het roofvogelpaar heeft nu ook een Artlist-uitvoering (Hyper3D Rodin v2.5 Fast): Buizerd en Ruigpootbuizerd, volwassen, plus een lichte volwassen Buizerd als textuurvariant. Alles blijft TEST_ONLY en is alleen zichtbaar met `?3dtest=1`. Kenmerken die het Artlist-model niet natuurgetrouw toont, krijgen geen aanwijzer maar een melding. Bij een laadfout tijdens het wisselen verschijnen de gidsfoto's.
+
 ## Aviandra 1.27.84 · 3D-bouwproef, alleen in testmodus (30 november 2026)
 
 Bouwproef voor 3D-determinatie: IJsvogel (man en vrouw) en Buizerd naast Ruigpootbuizerd in vlucht. De modellen zijn intern gemaakt en hebben de status TEST_ONLY. In de gewone gids verandert niets; de knoppen verschijnen alleen in de lokale testmodus (`?3dtest=1`, uitzetten met `?3dtest=0`). De viewer en three.js laden pas na een tik. Offline alleen na "Bewaar offline", in een eigen cache los van de gidsmedia.

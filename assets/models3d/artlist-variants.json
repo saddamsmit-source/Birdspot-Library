@@ -1,0 +1,256 @@
+{
+ "a": [
+  {
+   "key": "artlist-adult",
+   "label": "Buizerd · volwassen, middelkleed (Artlist)",
+   "age": "volwassen",
+   "source": "artlist",
+   "aiGenerated": true,
+   "tailStates": false,
+   "file": "/assets/models3d/sp005-artlist-adult.glb",
+   "bytes": 956928,
+   "sha256": "2856270de310c5816075c0c6b9fb956648dae183f881d954dd4ec661e13b0aa5",
+   "anchors": {
+    "staart": {
+     "position": [
+      -0.20739,
+      0.00298,
+      0.00197
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ]
+    },
+    "buik": {
+     "position": [
+      -0.04242,
+      -0.04118,
+      0.00816
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ]
+    },
+    "polsvlek": {
+     "position": [
+      0.06892,
+      0.04278,
+      0.28238
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ],
+     "mirror": true
+    }
+   }
+  },
+  {
+   "key": "artlist-light-adult",
+   "label": "Buizerd · licht kleed, volwassen (Artlist, textuurvariant)",
+   "age": "volwassen",
+   "source": "artlist",
+   "aiGenerated": true,
+   "tailStates": false,
+   "file": "/assets/models3d/sp005-artlist-light-adult.glb",
+   "bytes": 1010700,
+   "sha256": "966a55cf9e490fa105aed34b6d64984e814f2db1b7da62e55ab185bd77d9c712",
+   "anchors": {
+    "staart": {
+     "position": [
+      -0.20739,
+      0.00298,
+      0.00197
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ]
+    },
+    "buik": {
+     "position": [
+      -0.04242,
+      -0.04118,
+      0.00816
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ]
+    },
+    "polsvlek": {
+     "position": [
+      0.06892,
+      0.04278,
+      0.28238
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ],
+     "mirror": true
+    }
+   }
+  }
+ ],
+ "b": [
+  {
+   "key": "artlist-adult-f",
+   "label": "Ruigpootbuizerd · volwassen vrouwtje (Artlist)",
+   "age": "volwassen",
+   "source": "artlist",
+   "aiGenerated": true,
+   "tailStates": false,
+   "file": "/assets/models3d/sp253-artlist-adult-f.glb",
+   "bytes": 1045904,
+   "sha256": "49b304b3eb77b296a419d1f5fc9aa92f316b55c1fee8e6b26638a8d5331392a5",
+   "anchors": {
+    "staart": {
+     "position": [
+      -0.22597,
+      -0.01208,
+      0.00421
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ]
+    },
+    "buik": {
+     "position": [
+      -0.06424,
+      -0.03849,
+      0.00203
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ]
+    },
+    "polsvlek": {
+     "position": [
+      0.10962,
+      -0.02836,
+      0.32355
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ],
+     "mirror": true
+    }
+   },
+   "unreliable": {
+    "polsvlek": "Artlist maakte geen duidelijke zwarte polsvlek; dit model is hier niet betrouwbaar.",
+    "buik": "Artlist maakte geen donker buikschild; dit model is hier niet betrouwbaar."
+   }
+  }
+ ],
+ "pairs": [
+  {
+   "key": "artlist",
+   "label": "Artlist · volwassen",
+   "a": "artlist-adult",
+   "b": "artlist-adult-f"
+  },
+  {
+   "key": "artlist-light",
+   "label": "Artlist · lichte Buizerd",
+   "a": "artlist-light-adult",
+   "b": "artlist-adult-f"
+  }
+ ],
+ "log": {
+  "sp005": {
+   "bron": "sp005-buizerd-artlist-original.glb",
+   "bron_sha256": "7f07f479759036aac3694a4d15c51670642de53e029abdb7cd847915d58dfafe",
+   "bron_vertices": 13946,
+   "bron_driehoeken": 19082,
+   "B1_assen": "x←y, y←−z, z←−x",
+   "B2_staart_schouder_voor_graden": -29.3,
+   "B2_gedraaid_graden": 35.3,
+   "B2b_kop_voor_graden": -38.8,
+   "B2b_kop_gedraaid_graden": 18.8,
+   "B3b_pijlstand_rechts": {
+    "voor_graden": 41.8,
+    "na_graden": -11.9
+   },
+   "B3b_pijlstand_links": {
+    "voor_graden": 41.3,
+    "na_graden": -13.8
+   },
+   "B3_vleugel_rechts": {
+    "voor_graden": 20.2,
+    "na_graden": 8.1
+   },
+   "B3_vleugel_links": {
+    "voor_graden": 21.0,
+    "na_graden": 8.2
+   },
+   "B4_poten_ingetrokken_vertices": 1606,
+   "B4_max_diepte_relatief": 0.076,
+   "B5_schaalfactor": 0.5119,
+   "B5_spanwijdte_m": 1.2,
+   "B6_textuur_px": {
+    "kleur": 1024,
+    "ruwheid_metaal": 512,
+    "normaal": 512
+   }
+  },
+  "sp253": {
+   "bron": "sp253-ruigpootbuizerd-artlist-original.glb",
+   "bron_sha256": "f18d9dcdf44fa8ebfff5d12d545f2244a896c187ca699404cc134bd7ecaed1bf",
+   "bron_vertices": 16099,
+   "bron_driehoeken": 18758,
+   "B1_assen": "x←y, y←−z, z←−x",
+   "B2_staart_schouder_voor_graden": -15.3,
+   "B2_gedraaid_graden": 21.3,
+   "B2b_kop_voor_graden": -60.7,
+   "B2b_kop_gedraaid_graden": 40.7,
+   "B3b_pijlstand_rechts": {
+    "voor_graden": 39.3,
+    "na_graden": -11.8
+   },
+   "B3b_pijlstand_links": {
+    "voor_graden": 40.7,
+    "na_graden": -13.8
+   },
+   "B3_vleugel_rechts": {
+    "voor_graden": 13.7,
+    "na_graden": 4.2
+   },
+   "B3_vleugel_links": {
+    "voor_graden": 14.1,
+    "na_graden": 4.1
+   },
+   "B4_poten_ingetrokken_vertices": 1530,
+   "B4_max_diepte_relatief": 0.071,
+   "B5_schaalfactor": 0.5063,
+   "B5_spanwijdte_m": 1.36,
+   "B6_textuur_px": {
+    "kleur": 1024,
+    "ruwheid_metaal": 512,
+    "normaal": 512
+   }
+  },
+  "sp005-light": {
+   "B7_lichte_variant": "middentonen onderzijde → crème; donkerste tonen behouden; bovenzijde +18%"
+  }
+ },
+ "openPoints": [
+  "Artlist-modellen: houding omgezet van landingshouding naar glijvlucht door vervorming (romp, kop, vleugels, poten); zie docs/3d/artlist/BEWERKINGEN.md.",
+  "Artlist-Ruigpoot: zwarte polsvlek, donker buikschild en witte slagpennen ontbreken of zijn zwak; staartbasis en eindband kloppen.",
+  "Artlist-modellen hebben één staartstand (gespreid)."
+ ]
+}

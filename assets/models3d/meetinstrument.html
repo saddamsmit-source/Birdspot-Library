@@ -45,80 +45,160 @@ const ITEMS = [
   { id: 'ij-f1', ...IJ, src: '../showcase/sp075.webp', truth: 'Vrouw', degrade: 'blur(1.4px) brightness(.85)', pos: '35% 40%', credit: 'Andreas Trepte, CC BY-SA 2.5' },
   { id: 'ij-f2', ...IJ, src: '../species/plumage/sp075-female-review.webp', truth: 'Vrouw', onzekerOk: true, degrade: 'blur(1px)', pos: '45% 30%', credit: 'Roland Riedel, CC BY 4.0' },
   { id: 'ij-s1', ...IJ, src: '../species/plumage/sp075-male-review.webp', truth: 'Onzeker', degrade: 'brightness(.14) contrast(1.5) blur(1.2px)', pos: '60% 40%', credit: 'Andy Morffew, CC BY 2.0', note: 'Tegenlicht: snavelkleur niet te zien.' },
-  { id: 'bz-b1', ...BZ, src: '../species/plumage/sp005-adult_m.webp', truth: 'Buizerd', degrade: 'blur(1.8px) contrast(.8)', pos: '50% 50%', credit: 'Roy Lowry, CC BY 4.0' },
-  { id: 'bz-b2', ...BZ, src: '../species/plumage/sp005-juv.webp', truth: 'Buizerd', degrade: 'blur(1.6px) contrast(.85)', pos: '50% 50%', credit: 'rober025, CC BY 4.0', note: 'Lichte juveniele Buizerd.' },
-  { id: 'bz-b3', ...BZ, src: '../species/plumage/sp005-female-flight.webp', truth: 'Buizerd', degrade: 'blur(2px) brightness(.8)', pos: '50% 50%', credit: 'Simone Bocca, CC BY-SA 4.0' },
-  { id: 'bz-r1', ...BZ, src: '../species/sp253.webp', truth: 'Ruigpootbuizerd', degrade: 'blur(1.8px) contrast(.8)', pos: '55% 50%', credit: 'dfaulder, CC BY 2.0' },
-  { id: 'bz-r2', ...BZ, src: '../species/plumage/sp253-juv.webp', truth: 'Ruigpootbuizerd', degrade: 'blur(1.8px) saturate(.6)', pos: '50% 50%', credit: 'Radek Ošlejšek, CC BY 4.0' },
-  { id: 'bz-s1', ...BZ, src: '../species/plumage/sp005-juv.webp', truth: 'Onzeker', degrade: 'brightness(.12) contrast(1.4) blur(1px)', pos: '50% 50%', credit: 'rober025, CC BY 4.0', note: 'Tegenlicht: alleen silhouet.' },
-  { id: 'bz-s2', ...BZ, src: '../species/sp253.webp', truth: 'Onzeker', degrade: 'brightness(.12) contrast(1.4) blur(1px)', pos: '55% 50%', credit: 'dfaulder, CC BY 2.0', note: 'Tegenlicht: alleen silhouet.' },
+  // Roofvogels: alleen volwassen beelden (zelfde leeftijd als de modellen) en tegenlicht-silhouetten.
+  { id: 'bz-b1', ...BZ, kleed: 'Buizerd volwassen', src: '../species/plumage/sp005-adult_m.webp', truth: 'Buizerd', degrade: 'blur(1.8px) contrast(.8)', pos: '50% 50%', credit: 'Roy Lowry, CC BY 4.0' },
+  { id: 'bz-b3', ...BZ, kleed: 'Buizerd volwassen', src: '../species/plumage/sp005-female-flight.webp', truth: 'Buizerd', degrade: 'blur(2px) brightness(.8)', pos: '50% 50%', credit: 'Simone Bocca, CC BY-SA 4.0' },
+  { id: 'bz-r1', ...BZ, kleed: 'Ruigpootbuizerd volwassen vrouwtje', src: '../species/sp253.webp', truth: 'Ruigpootbuizerd', degrade: 'blur(1.8px) contrast(.8)', pos: '55% 50%', credit: 'dfaulder, CC BY 2.0 (Noord-Amerika)' },
+  { id: 'bz-s1', ...BZ, kleed: 'silhouet', src: '../species/plumage/sp005-adult_m.webp', truth: 'Onzeker', degrade: 'brightness(.12) contrast(1.4) blur(1px)', pos: '50% 50%', credit: 'Roy Lowry, CC BY 4.0', note: 'Tegenlicht: alleen silhouet.' },
+  { id: 'bz-s2', ...BZ, kleed: 'silhouet', src: '../species/sp253.webp', truth: 'Onzeker', degrade: 'brightness(.12) contrast(1.4) blur(1px)', pos: '55% 50%', credit: 'dfaulder, CC BY 2.0', note: 'Tegenlicht: alleen silhouet.' },
 ];
 const KEY = 'aviandra-3d-meting';
+const ARCHIVE = 'aviandra-3d-meting-archief';
+const VERSION = 4;
+// Arm B toont alleen de Artlist-paren van ronde 1, arm C alleen die van ronde 2 (geen andere paren in de viewer).
+const ROUND_PAIRS = { B: ['artlist', 'artlist-light'], C: ['artlist2', 'artlist2-light'] };
 const app = document.getElementById('app');
 const testMode = (() => { try { return localStorage.getItem('aviandra-3d-test') === '1'; } catch (_) { return false; } })();
-let state = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (_) { return null; } })();
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {} };
+const ls = { get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch (_) { return false; } } };
+// Opgeslagen sessie lezen zonder iets weg te gooien: versie 4 hervat; versie 3 (zelfde armen, nog zonder modelregistratie)
+// wordt omgezet en hervat; oudere of onleesbare sessies blijven staan tot de tester ze exporteert of archiveert.
+let old = null;
+let state = (() => {
+  const raw = ls.get(KEY);
+  if (!raw) return null;
+  let s; try { s = JSON.parse(raw); } catch (_) { old = { raw, reason: 'onleesbaar' }; return null; }
+  if (s?.version === VERSION) return s;
+  if (s?.version === 3 && Array.isArray(s.results) && Array.isArray(s.order)) {
+    return { ...s, version: VERSION, migratedFrom: 3, results: s.results.map(r => ({ ...r, viewed: r.viewed || [], viewedRecorded: false })) };
+  }
+  old = { raw, reason: `versie ${s?.version ?? 'onbekend'}` };
+  return null;
+})();
+const save = () => ls.set(KEY, JSON.stringify(state));
+const archive = () => { try { return JSON.parse(ls.get(ARCHIVE)) || []; } catch (_) { return []; } };
+function toArchive(raw, reason) {
+  const list = archive();
+  list.push({ archivedAt: new Date().toISOString(), reason, raw });
+  return ls.set(ARCHIVE, JSON.stringify(list));
+}
+function download(name, text) {
+  const blob = new Blob([text], { type: 'application/json' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
+  document.body.appendChild(a); a.click(); a.remove();
+}
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function shuffle(a) { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
 
 function start(tester) {
-  // Willekeurige volgorde; arm A (gids) en B (gids + 3D) wisselen af, startarm willekeurig.
+  // Willekeurige volgorde. IJsvogel: arm A (gids) en B (gids + 3D) wisselen af. Roofvogels: A, B (bestaand 3D-model)
+  // en C (Artlist-model) wisselen af, met willekeurige start per taak.
   const order = shuffle(ITEMS.map(i => i.id));
-  const first = Math.random() < 0.5 ? 'A' : 'B';
-  state = { version: 1, tester, device: navigator.userAgent, started: new Date().toISOString(), order,
-    arms: Object.fromEntries(order.map((id, k) => [id, (k % 2 === 0) === (first === 'A') ? 'A' : 'B'])), results: [] };
+  const arms = {};
+  for (const task of ['ijsvogel', 'buizerd']) {
+    const cycle = task === 'ijsvogel' ? ['A', 'B'] : ['A', 'B', 'C'];
+    let k = Math.floor(Math.random() * cycle.length);
+    for (const id of order) if (ITEMS.find(i => i.id === id).task === task) arms[id] = cycle[k++ % cycle.length];
+  }
+  state = { version: VERSION, tester, device: navigator.userAgent, started: new Date().toISOString(), order, arms, results: [] };
   save(); render();
 }
 
+const ARM_LABEL = { A: 'Gids', B: 'Gids + 3D oud (ronde 1)', C: 'Gids + 3D nieuw (ronde 2)' };
+const TASK_LABEL = { ijsvogel: 'IJsvogel', buizerd: 'Roofvogels' };
+// Samenvatting per taak × arm: roofvogelresultaten nooit vermengd met IJsvogel.
+// Mediaan in seconden; bij een even aantal het gemiddelde van de twee middelste (1 s en 9 s → 5 s).
+function median(ms) {
+  const t = ms.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!t.length) return null;
+  const m = t.length % 2 ? t[(t.length - 1) / 2] : (t[t.length / 2 - 1] + t[t.length / 2]) / 2;
+  return +(m / 1000).toFixed(1);
+}
+// Resultaten uit een oudere instrumentversie zonder registratie van het bekeken model: apart, buiten de vergelijking.
+function unregistered() {
+  const r = state.results.filter(x => x.viewedRecorded === false);
+  return r.length ? { n: r.length, juist: r.filter(x => x.correct).length, medianTime_s: median(r.map(x => x.timeMs)), ids: r.map(x => x.id) } : null;
+}
 function summary() {
-  const rows = ['A', 'B'].map(arm => {
-    const r = state.results.filter(x => x.arm === arm);
-    const t = r.map(x => x.timeMs).sort((a, b) => a - b);
-    return { arm: arm === 'A' ? 'Gids' : 'Gids + 3D', n: r.length, juist: r.filter(x => x.correct).length,
-      medianTime_s: t.length ? +(t[Math.floor((t.length - 1) / 2)] / 1000).toFixed(1) : null,
+  const rows = [];
+  for (const task of ['ijsvogel', 'buizerd']) for (const arm of task === 'ijsvogel' ? ['A', 'B'] : ['A', 'B', 'C']) {
+    // Alleen resultaten mét modelregistratie tellen mee in de vergelijking ronde 1 ↔ ronde 2.
+    const r = state.results.filter(x => x.task === task && x.arm === arm && x.viewedRecorded !== false);
+    rows.push({ task, taak: TASK_LABEL[task], armCode: arm, arm: task === 'ijsvogel' && arm === 'B' ? 'Gids + 3D' : ARM_LABEL[arm], n: r.length, juist: r.filter(x => x.correct).length,
+      foutHogeZekerheid: r.filter(x => !x.correct && x.answer !== 'Onzeker' && x.confidence >= 4).length,
+      medianTime_s: median(r.map(x => x.timeMs)),
       valseZekerheid: r.filter(x => x.falseCertainty).length, onzekerTerecht: r.filter(x => x.answer === 'Onzeker' && x.correct).length,
-      gebruikt3D: r.filter(x => x.used3D).length };
-  });
+      gebruikt3D: r.filter(x => x.used3D).length,
+      bekekenModellen: [...new Set(r.flatMap(x => (x.viewed || []).map(v => v.pair || v.variant)))] });
+  }
   return rows;
+}
+
+function renderOld() {
+  app.innerHTML = `<div class="card" data-old-session><h2 style="font-size:1rem">Oude meting gevonden (${esc(old.reason)})</h2>
+    <p>Deze meting komt uit een eerdere versie van het instrument en kan hier niet worden hervat. Er is niets gewist.</p>
+    <div class="row"><button class="primary" id="oldexp">Exporteer oude meting (JSON)</button><button id="oldarch">Archiveer en begin nieuw</button></div>
+    <p class="muted">Archiveren bewaart de meting ongewijzigd op dit toestel (${esc(ARCHIVE)}); exporteren kan daarna nog.</p></div>`;
+  app.querySelector('#oldexp').onclick = () => download(`aviandra-3d-meting-oud-${new Date().toISOString().slice(0, 10)}.json`, old.raw);
+  app.querySelector('#oldarch').onclick = () => {
+    if (!toArchive(old.raw, old.reason)) { alert('Archiveren lukte niet (opslag vol of geblokkeerd). Exporteer eerst.'); return; }
+    old = null; try { localStorage.removeItem(KEY); } catch (_) {} render();
+  };
+}
+
+function archiveList() {
+  const list = archive();
+  if (!list.length) return '';
+  return `<div class="card" data-archive><h2 style="font-size:1rem">Gearchiveerde metingen (${list.length})</h2>
+    ${list.map((x, i) => `<div class="row"><span class="muted">${esc(x.archivedAt.slice(0, 16).replace('T', ' '))} · ${esc(x.reason)}</span><button data-arch-exp="${i}">Exporteer</button></div>`).join('')}</div>`;
 }
 
 function render() {
   if (!testMode) { app.innerHTML = '<p>Alleen beschikbaar in de lokale testmodus. Open eerst de app met <code>?3dtest=1</code>.</p>'; return; }
+  if (old) { renderOld(); return; }
   if (!state) {
-    app.innerHTML = `<div class="card"><p>${ITEMS.length} opgaven. Bij de helft mag je de 3D-viewer gebruiken. Beelden zijn bewust verslechterd. "Onzeker" is soms het juiste antwoord.</p>
+    app.innerHTML = `<div class="card"><p>${ITEMS.length} opgaven. Bij een deel mag je een 3D-viewer gebruiken. Beelden zijn bewust verslechterd. "Onzeker" is soms het juiste antwoord.</p>
       <label class="lbl" for="tester">Tester (naam of code)</label><input id="tester" style="min-height:44px;width:100%;font:inherit" autocomplete="off">
-      <div class="row"><button class="primary" id="go">Start</button></div></div>`;
+      <div class="row"><button class="primary" id="go">Start</button></div></div>${archiveList()}`;
     app.querySelector('#go').onclick = () => start(app.querySelector('#tester').value.trim() || 'tester');
+    app.querySelectorAll('[data-arch-exp]').forEach(b => { b.onclick = () => { const x = archive()[+b.dataset.archExp]; download(`aviandra-3d-meting-archief-${x.archivedAt.slice(0, 10)}-${b.dataset.archExp}.json`, x.raw); }; });
     return;
   }
   const done = new Set(state.results.map(r => r.id));
   const nextId = state.order.find(id => !done.has(id));
   if (!nextId) {
     const s = summary();
-    app.innerHTML = `<div class="card"><h2>Klaar</h2><table><tr><th></th><th>n</th><th>juist</th><th>mediane tijd (s)</th><th>valse zekerheid</th><th>terecht onzeker</th><th>3D gebruikt</th></tr>
-      ${s.map(r => `<tr><td>${r.arm}</td><td>${r.n}</td><td>${r.juist}</td><td>${r.medianTime_s ?? '–'}</td><td>${r.valseZekerheid}</td><td>${r.onzekerTerecht}</td><td>${r.gebruikt3D}</td></tr>`).join('')}</table>
+    app.innerHTML = `<div class="card"><h2>Klaar</h2>
+      ${['ijsvogel', 'buizerd'].map(task => `<h3 style="font-size:.95rem">${TASK_LABEL[task]}</h3>
+      <table data-summary="${task}"><tr><th></th><th>n</th><th>herkenning (juist)</th><th>mediane beslistijd (s)</th><th>fout met hoge zekerheid (4–5)</th><th>terecht onzeker</th><th>3D gebruikt</th><th>bekeken modellen</th></tr>
+      ${s.filter(r => r.task === task).map(r => `<tr data-arm="${r.armCode}"><td>${r.arm}</td><td>${r.n}</td><td>${r.juist}</td><td>${r.medianTime_s ?? '–'}</td><td>${r.foutHogeZekerheid}</td><td>${r.onzekerTerecht}</td><td>${r.gebruikt3D}</td><td>${esc(r.bekekenModellen.join(', ') || '–')}</td></tr>`).join('')}</table>`).join('')}
+      ${(u => u ? `<h3 style="font-size:.95rem">Zonder modelregistratie (niet in de vergelijking)</h3>
+      <table data-summary="zonder-registratie"><tr><th>n</th><th>juist</th><th>mediane beslistijd (s)</th></tr><tr><td>${u.n}</td><td>${u.juist}</td><td>${u.medianTime_s ?? '–'}</td></tr></table>
+      <p class="muted">Hervat uit instrumentversie ${state.migratedFrom ?? 'onbekend'}: bij deze opgaven is niet vastgelegd welk model in beeld was.</p>` : '')(unregistered())}
+      <p class="muted">Roofvogelopgaven: alleen volwassen kleden, gelijk aan de modellen. Een foto van een lichte volwassen Buizerd en een Europese Ruigpoot-vrouw met passende rechten ontbreekt nog.</p>
       <p class="muted">Eén tester geeft een eerste indicatie, geen bewijs.</p>
-      <div class="row"><button class="primary" id="exp">Exporteer JSON</button><button id="reset">Opnieuw (wist deze meting)</button></div></div>`;
-    app.querySelector('#exp').onclick = () => {
-      const blob = new Blob([JSON.stringify({ ...state, summary: s, finished: new Date().toISOString() }, null, 1)], { type: 'application/json' });
-      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `aviandra-3d-meting-${state.tester}-${state.started.slice(0, 10)}.json` });
-      document.body.appendChild(a); a.click(); a.remove();
+      <div class="row"><button class="primary" id="exp">Exporteer JSON</button><button id="reset">Nieuwe meting (deze gaat naar het archief)</button></div></div>`;
+    app.querySelector('#exp').onclick = () => download(`aviandra-3d-meting-${state.tester}-${state.started.slice(0, 10)}.json`,
+      JSON.stringify({ ...state, summary: s, zonderModelregistratie: unregistered(), finished: new Date().toISOString() }, null, 1));
+    app.querySelector('#reset').onclick = () => {
+      if (!confirm('Nieuwe meting starten? Deze meting blijft bewaard in het archief op dit toestel.')) return;
+      if (!toArchive(JSON.stringify({ ...state, summary: s }), 'afgerond')) { alert('Archiveren lukte niet (opslag vol of geblokkeerd). Exporteer eerst.'); return; }
+      state = null; try { localStorage.removeItem(KEY); } catch (_) {} render();
     };
-    app.querySelector('#reset').onclick = () => { if (confirm('Meting wissen?')) { state = null; save(); localStorage.removeItem(KEY); render(); } };
     return;
   }
   const item = ITEMS.find(i => i.id === nextId);
   const arm = state.arms[nextId];
   const shownAt = performance.now();
-  let used3D = false, answer = null, conf = null;
+  let opened3D = false, answer = null, conf = null;
+  const viewed = [];
   const features = new Set();
   app.innerHTML = `<div class="card" data-item="${item.id}" data-arm="${arm}">
-    <p class="muted">Opgave ${done.size + 1} van ${state.order.length} · ${arm === 'A' ? 'Alleen gids' : 'Gids + 3D'} · beeld kunstmatig verslechterd</p>
+    <p class="muted">Opgave ${done.size + 1} van ${state.order.length} · ${{ A: 'Alleen gids', B: 'Gids + 3D (oud)', C: 'Gids + 3D (nieuw)' }[arm]} · beeld kunstmatig verslechterd</p>
     <div class="frame"><img src="${esc(item.src)}" alt="Opgave" style="filter:${esc(item.degrade)};object-position:${esc(item.pos)}"></div>
     <p class="muted">Foto: ${esc(item.credit)}</p>
     <h2 style="font-size:1rem">${esc(item.question)}</h2>
-    ${arm === 'B' ? `<div class="row"><button id="open3d">${item.task === 'ijsvogel' ? 'Bekijk in 3D' : 'Vergelijk in 3D'}</button></div>` : ''}
+    ${arm !== 'A' ? `<div class="row"><button id="open3d">${item.task === 'ijsvogel' ? 'Bekijk in 3D' : 'Vergelijk in 3D'}</button></div>` : ''}
     <div class="row" role="group" aria-label="Antwoord">${item.answers.map(a => `<button data-a="${esc(a)}" aria-pressed="false">${esc(a)}</button>`).join('')}</div>
     <span class="lbl">Zekerheid</span><div class="row" role="group" aria-label="Zekerheid">${[1, 2, 3, 4, 5].map(c => `<button data-c="${c}" aria-pressed="false">${c}</button>`).join('')}</div>
     <span class="lbl">Gebruikt kenmerk</span><div class="row" role="group" aria-label="Kenmerk">${item.features.map(f => `<button data-f="${esc(f)}" aria-pressed="false">${esc(f)}</button>`).join('')}</div>
@@ -131,15 +211,19 @@ function render() {
     if (b.dataset.c) { conf = +b.dataset.c; card.querySelectorAll('[data-c]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }
     if (b.dataset.f) { features.has(b.dataset.f) ? features.delete(b.dataset.f) : features.add(b.dataset.f); b.setAttribute('aria-pressed', String(features.has(b.dataset.f))); }
     if (b.id === 'open3d') {
-      used3D = true;
+      // 3D-gebruik telt pas als een model echt in beeld is geweest (onViewed na de eerste getekende frame).
+      opened3D = true;
       await open3D(item.task === 'ijsvogel'
-        ? { kind: 'single', speciesId: item.species, title: 'Bekijk in 3D · IJsvogel', fallback: { photos: [], texts: [] }, returnFocus: b }
-        : { kind: 'pair', pair: item.pair, title: 'Vergelijk in 3D · Buizerd en Ruigpootbuizerd', fallback: { photos: [], texts: [] }, returnFocus: b });
+        ? { kind: 'single', speciesId: item.species, title: 'Bekijk in 3D · IJsvogel', fallback: { photos: [], texts: [] }, returnFocus: b,
+            onViewed: v => { const k = JSON.stringify(v); if (!viewed.some(x => JSON.stringify(x) === k)) viewed.push(v); } }
+        : { kind: 'pair', pair: item.pair, title: 'Vergelijk in 3D · Buizerd en Ruigpootbuizerd', fallback: { photos: [], texts: [] }, returnFocus: b,
+            initialVariant: arm === 'C' ? 'artlist2' : 'artlist', allowedPairs: ROUND_PAIRS[arm],
+            onViewed: v => { const k = JSON.stringify(v); if (!viewed.some(x => JSON.stringify(x) === k)) viewed.push(v); } });
     }
     if (b.id === 'next') {
       const correct = answer === item.truth || (answer === 'Onzeker' && !!item.onzekerOk);
-      state.results.push({ id: item.id, task: item.task, arm, truth: item.truth, onzekerOk: !!item.onzekerOk, answer, correct,
-        falseCertainty: answer !== 'Onzeker' && !correct, confidence: conf, features: [...features], used3D,
+      state.results.push({ id: item.id, task: item.task, kleed: item.kleed || null, arm, truth: item.truth, onzekerOk: !!item.onzekerOk, answer, correct,
+        falseCertainty: answer !== 'Onzeker' && !correct, confidence: conf, features: [...features], used3D: viewed.length > 0, opened3D, viewed, viewedRecorded: true,
         timeMs: Math.round(performance.now() - shownAt), at: new Date().toISOString() });
       save(); render(); return;
     }

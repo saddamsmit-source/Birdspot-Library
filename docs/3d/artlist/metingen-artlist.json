@@ -1,0 +1,32 @@
+{
+ "doel": "artlist",
+ "meetlaag": "lokale Chromium, SwiftShader (CPU), CDP-throttling; proxy, geen Samsung-meting",
+ "bestanden": {
+  "/assets/models3d/sp005-artlist-adult.glb": {
+   "bytes": 956928,
+   "gzipBytes": 695274
+  },
+  "/assets/models3d/sp005-artlist-light-adult.glb": {
+   "bytes": 1010700,
+   "gzipBytes": 749304
+  },
+  "/assets/models3d/sp253-artlist-adult-f.glb": {
+   "bytes": 1045904,
+   "gzipBytes": 749088
+  },
+  "/vendor/three/aviandra-three.min.js": {
+   "bytes": 580303,
+   "gzipBytes": 147030
+  }
+ },
+ "laden": {
+  "normaal": {
+   "wisselNaarArtlist_s": 0.08,
+   "msPerFrame_proxy": 1.2
+  },
+  "gesmoord_cpu4x_1_6Mbps_150ms": {
+   "wisselNaarArtlist_s": 10.33,
+   "msPerFrame_proxy": 2.0
+  }
+ }
+}

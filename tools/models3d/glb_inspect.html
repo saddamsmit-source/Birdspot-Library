@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>GLB-inspectie (dev)</title>
+<style>html,body{margin:0;background:#dfe6e8}canvas{display:block}</style></head>
+<body><canvas id="c" width="800" height="600"></canvas>
+<script type="module">
+// Ontwikkelhulp: rendert één of meer GLB's met vaste belichting voor vergelijking. Niet in de app.
+import * as T from '../../vendor/three/aviandra-three.min.js';
+const q = new URLSearchParams(location.search);
+const canvas = document.getElementById('c');
+canvas.width = +(q.get('w') || 800); canvas.height = +(q.get('h') || 600);
+const r = new T.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+r.outputColorSpace = T.SRGBColorSpace;
+const scene = new T.Scene(); scene.background = new T.Color('#dfe6e8');
+scene.add(new T.HemisphereLight(0xffffff, 0x8c8478, 1.6));
+const k = new T.DirectionalLight(0xffffff, 1.7); k.position.set(0.6, 1, 0.8); scene.add(k);
+const f = new T.DirectionalLight(0xffffff, 0.9); f.position.set(-0.5, -1, -0.4); scene.add(f);
+const cam = new T.PerspectiveCamera(32, canvas.width / canvas.height, 0.001, 100);
+const loader = new T.GLTFLoader();
+const roots = [];
+window.load = async (files) => { for (const x of roots) scene.remove(x); roots.length = 0;
+  for (const file of files) { const g = await loader.loadAsync(file); scene.add(g.scene); roots.push(g.scene); }
+  const box = new T.Box3(); roots.forEach(x => box.expandByObject(x)); window.box = box; return { min: box.min.toArray(), max: box.max.toArray() }; };
+window.view = (az, el, df = 1, fitBox = null, up = null) => {
+  const box = fitBox ? new T.Box3(new T.Vector3(...fitBox[0]), new T.Vector3(...fitBox[1])) : window.box;
+  const s = box.getBoundingSphere(new T.Sphere()); const vf = T.MathUtils.degToRad(cam.fov); const hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
+  const d = s.radius / Math.sin(Math.min(vf, hf) / 2) * df; const a = T.MathUtils.degToRad(az), e = T.MathUtils.degToRad(el);
+  cam.position.set(s.center.x + d * Math.cos(e) * Math.sin(a), s.center.y + d * Math.sin(e), s.center.z + d * Math.cos(e) * Math.cos(a));
+  cam.up.set(0, 1, 0); if (Math.abs(el) > 85) cam.up.set(0, 0, -1); if (up) cam.up.set(...up); cam.lookAt(s.center); r.render(scene, cam); return true; };
+window.ready = true;
+</script></body></html>

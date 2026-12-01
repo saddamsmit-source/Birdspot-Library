@@ -1,0 +1,422 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "Aviandra artlist_compose.py (TEST_ONLY)"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0,
+    1,
+    2
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "Buizerd_sp005_volwassen",
+   "mesh": 0,
+   "translation": [
+    0.0,
+    0.0,
+    0.725
+   ]
+  },
+  {
+   "name": "Buizerd_sp005_licht_volwassen",
+   "mesh": 1,
+   "translation": [
+    0.0,
+    0.5,
+    0.725
+   ]
+  },
+  {
+   "name": "Ruigpootbuizerd_sp253_volwassen_vrouwtje",
+   "mesh": 2,
+   "translation": [
+    0.0,
+    0.0,
+    -0.8050000000000002
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "name": "Buizerd_sp005_volwassen",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "Buizerd_sp005_licht_volwassen",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    }
+   ]
+  },
+  {
+   "name": "Ruigpootbuizerd_sp253_volwassen_vrouwtje",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 9,
+      "TEXCOORD_0": 10
+     },
+     "indices": 11,
+     "material": 2
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "Buizerd_sp005_volwassen-veren",
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0,
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicRoughnessTexture": {
+     "index": 1
+    }
+   },
+   "normalTexture": {
+    "index": 2
+   },
+   "alphaMode": "OPAQUE",
+   "doubleSided": true
+  },
+  {
+   "name": "Buizerd_sp005_licht_volwassen-veren",
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0,
+    "baseColorTexture": {
+     "index": 3
+    },
+    "metallicRoughnessTexture": {
+     "index": 4
+    }
+   },
+   "normalTexture": {
+    "index": 5
+   },
+   "alphaMode": "OPAQUE",
+   "doubleSided": true
+  },
+  {
+   "name": "Ruigpootbuizerd_sp253_volwassen_vrouwtje-veren",
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0,
+    "baseColorTexture": {
+     "index": 6
+    },
+    "metallicRoughnessTexture": {
+     "index": 7
+    }
+   },
+   "normalTexture": {
+    "index": 8
+   },
+   "alphaMode": "OPAQUE",
+   "doubleSided": true
+  }
+ ],
+ "textures": [
+  {
+   "source": 0,
+   "sampler": 0
+  },
+  {
+   "source": 1,
+   "sampler": 0
+  },
+  {
+   "source": 2,
+   "sampler": 0
+  },
+  {
+   "source": 3,
+   "sampler": 0
+  },
+  {
+   "source": 4,
+   "sampler": 0
+  },
+  {
+   "source": 5,
+   "sampler": 0
+  },
+  {
+   "source": 6,
+   "sampler": 0
+  },
+  {
+   "source": 7,
+   "sampler": 0
+  },
+  {
+   "source": 8,
+   "sampler": 0
+  }
+ ],
+ "images": [
+  {
+   "uri": "Buizerd_sp005_volwassen-basecolor.jpg"
+  },
+  {
+   "uri": "Buizerd_sp005_volwassen-metalrough.jpg"
+  },
+  {
+   "uri": "Buizerd_sp005_volwassen-normal.jpg"
+  },
+  {
+   "uri": "Buizerd_sp005_licht_volwassen-basecolor.jpg"
+  },
+  {
+   "uri": "Buizerd_sp005_licht_volwassen-metalrough.jpg"
+  },
+  {
+   "uri": "Buizerd_sp005_licht_volwassen-normal.jpg"
+  },
+  {
+   "uri": "Ruigpootbuizerd_sp253_volwassen_vrouwtje-basecolor.jpg"
+  },
+  {
+   "uri": "Ruigpootbuizerd_sp253_volwassen_vrouwtje-metalrough.jpg"
+  },
+  {
+   "uri": "Ruigpootbuizerd_sp253_volwassen_vrouwtje-normal.jpg"
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987,
+   "wrapS": 33071,
+   "wrapT": 33071
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 13946,
+   "type": "VEC3",
+   "min": [
+    -0.2524400055408478,
+    -0.06165250390768051,
+    -0.6000000238418579
+   ],
+   "max": [
+    0.30359533429145813,
+    0.13315284252166748,
+    0.6000000238418579
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 13946,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 13946,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 57246,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 13946,
+   "type": "VEC3",
+   "min": [
+    -0.2524400055408478,
+    -0.06165250390768051,
+    -0.6000000238418579
+   ],
+   "max": [
+    0.30359533429145813,
+    0.13315284252166748,
+    0.6000000238418579
+   ]
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 13946,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 13946,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5125,
+   "count": 57246,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 16099,
+   "type": "VEC3",
+   "min": [
+    -0.27175360918045044,
+    -0.12734881043434143,
+    -0.6800000071525574
+   ],
+   "max": [
+    0.3735503852367401,
+    0.11107704788446426,
+    0.6800000071525574
+   ]
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5126,
+   "count": 16099,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5126,
+   "count": 16099,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5125,
+   "count": 56274,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 167352,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 167352,
+   "byteLength": 167352,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 334704,
+   "byteLength": 111568,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 446272,
+   "byteLength": 228984,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 675256,
+   "byteLength": 167352,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 842608,
+   "byteLength": 167352,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1009960,
+   "byteLength": 111568,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1121528,
+   "byteLength": 228984,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1350512,
+   "byteLength": 193188,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1543700,
+   "byteLength": 193188,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1736888,
+   "byteLength": 128792,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1865680,
+   "byteLength": 225096,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 2090776,
+   "uri": "scene-buizerd-ruigpoot.bin"
+  }
+ ]
+}

@@ -44,9 +44,28 @@ for (const m of manifest.models) {
     assert.equal(buf.length, v.bytes, `${v.file} bytes`);
     assert.equal(createHash('sha256').update(buf).digest('hex'), v.sha256, `${v.file} sha256`);
     const { json } = parseGlb(buf);
-    assert.ok(!json.images && !json.textures, `${v.file}: geen ingebedde afbeeldingen`);
-    assert.ok(json.buffers.every(b => !b.uri), `${v.file}: geen externe buffers`);
-    assert.ok(buf.length < 1_000_000, `${v.file}: model < 1 MB`);
+    assert.ok(json.buffers.every(b => !b.uri) && (json.images || []).every(i => !i.uri), `${v.file}: alles ingebed, geen externe URI's`);
+    if (v.source === 'artlist') {
+      // Artlist (Hyper3D Rodin): getextureerd mesh, texturen ingebed als JPEG; altijd als AI-model gemarkeerd.
+      assert.equal(v.aiGenerated, true, `${v.file}: AI-gegenereerd vermeld (Artlist-licentie)`);
+      assert.ok(json.images.length === 3 && json.images.every(i => i.mimeType === 'image/jpeg'), `${v.file}: kleur-, ruwheid- en normaaltextuur`);
+      if (v.round === 2) {
+        assert.deepEqual(json.nodes.map(n => n.name).slice(1), ['tail_fanned', 'tail_closed'], `${v.file}: twee staartstanden`);
+        assert.equal(v.tailStates, true);
+        assert.ok(buf.length < 1_600_000, `${v.file}: model < 1,6 MB`);
+        for (const key of ['staart', 'polsvlek', 'buik']) assert.ok(v.anchors[key].verified === true && v.anchors[key].position.length === 3, `${v.key}: ${key} gecontroleerd anker`);
+        assert.ok(!v.unreliable, `${v.key}: geen onbetrouwbare kenmerken meer`);
+        // Ronde 2b: staartdekveren als tweede primitief van de romp (dekken de overgang romp → staart).
+        assert.equal(json.meshes[0].primitives.length, 2, `${v.file}: romp + staartdekveren`);
+      } else {
+        assert.equal(json.meshes.length, 1, `${v.file}: één vogel`);
+        assert.equal(v.tailStates, false, `${v.file}: één staartstand`);
+        assert.ok(buf.length < 1_100_000, `${v.file}: model < 1,1 MB`);
+      }
+    } else {
+      assert.ok(!json.images && !json.textures, `${v.file}: procedureel, geen afbeeldingen`);
+      assert.ok(buf.length < 1_000_000, `${v.file}: model < 1 MB`);
+    }
   }
 }
 
@@ -77,6 +96,48 @@ assert.equal(redTip, 0, 'vrouw: punt ondersnavel donker');
 assert.ok(male.json.meshes.find(m => m.name === 'ondersnavel'), 'ondersnavel is een eigen deel (aanwijsbaar)');
 assert.ok(ij.anchors.snavelbasis && ij.chips.some(c => c.key === 'snavelbasis' && c.anchor === 'snavelbasis'), 'chip Snavelbasis met anker');
 assert.ok(ij.openPoints.length >= 2, 'bekende afwijkingen vastgelegd');
+
+// 3b. Artlist-roofvogelpaar: originelen ongewijzigd bewaard, één vogel per origineel, scène met twee aparte nodes,
+//     ware schaal, en kenmerken die Artlist niet natuurgetrouw maakte zijn gemarkeerd (geen aanwijzer).
+const pairModel = manifest.models.find(m => m.mode === 'pair');
+const artA = pairModel.a.variants.filter(v => v.source === 'artlist'), artB = pairModel.b.variants.filter(v => v.source === 'artlist');
+if (artA.length) {
+  const log = JSON.parse(read('assets/models3d/artlist-variants.json')).log;
+  for (const [sp, file] of [['sp005', 'sp005-buizerd'], ['sp253', 'sp253-ruigpootbuizerd']]) {
+    const orig = read(`docs/3d/artlist/original/${file}-artlist-original.glb`);
+    assert.equal(createHash('sha256').update(orig).digest('hex'), log[sp].bron_sha256, `${file}: origineel ongewijzigd`);
+    const { json } = parseGlb(orig);
+    assert.equal(json.meshes.length, 1, `${file}: Artlist leverde één mesh`);
+  }
+  const scene = parseGlb(read('docs/3d/artlist/scene-buizerd-ruigpoot.glb'));
+  assert.equal(scene.json.nodes.length, 2, 'scène: twee nodes');
+  assert.deepEqual(scene.json.nodes.map(n => n.name), ['Buizerd_sp005_volwassen', 'Ruigpootbuizerd_sp253_volwassen_vrouwtje']);
+  assert.notEqual(scene.json.nodes[0].mesh, scene.json.nodes[1].mesh, 'scène: elke vogel een eigen mesh (afzonderlijk selecteerbaar)');
+  const zr = n => { const a = scene.json.accessors[scene.json.meshes[n.mesh].primitives[0].attributes.POSITION]; return [a.min[2] + (n.translation?.[2] || 0), a.max[2] + (n.translation?.[2] || 0), a.max[2] - a.min[2]]; };
+  const [b0, b1, bs] = zr(scene.json.nodes[0]), [r0, r1, rs] = zr(scene.json.nodes[1]);
+  assert.ok(Math.abs(bs - 1.20) < 0.005 && Math.abs(rs - 1.36) < 0.005, `scène: spanwijdte ${bs.toFixed(3)} / ${rs.toFixed(3)} m`);
+  assert.ok(b0 > r1 || r0 > b1, 'scène: vogels overlappen niet');
+  const rpb = artB.find(v => v.key === 'artlist-adult-f');
+  assert.ok(rpb.unreliable?.polsvlek && rpb.unreliable?.buik, 'Artlist-Ruigpoot: polsvlek en buik gemarkeerd als niet betrouwbaar');
+  assert.ok(pairModel.pairs.some(p => p.key === 'artlist') && pairModel.pairs.some(p => p.key === 'artlist-light'));
+  for (const v of [...artA, ...artB]) assert.ok(v.anchors?.staart && v.anchors?.polsvlek && v.anchors?.buik, `${v.key}: eigen ankers`);
+  // Oud blijft byte-identiek aan ronde 1 (ece720c), zodat de vergelijking oud ↔ nieuw eerlijk is.
+  const round1 = Object.fromEntries([...artA, ...artB].filter(v => !v.round).map(v => [v.key, v.sha256.slice(0, 16)]));
+  assert.deepEqual(round1, { 'artlist-adult': '2856270de310c581', 'artlist-light-adult': '966a55cf9e490fa1', 'artlist-adult-f': '49b304b3eb77b296' }, 'ronde-1-modellen ongewijzigd');
+  // Ronde 2: één scène met twee aparte, selecteerbare vogels (met eigen staart).
+  const scene2 = parseGlb(read('docs/3d/artlist/scene-buizerd-ruigpoot-ronde2.glb'));
+  assert.deepEqual(scene2.json.nodes.map(n => n.name), ['Buizerd_sp005_volwassen_ronde2', 'Ruigpootbuizerd_sp253_volwassen_vrouwtje_ronde2']);
+  assert.notEqual(scene2.json.nodes[0].mesh, scene2.json.nodes[1].mesh);
+  assert.ok(pairModel.pairs.some(p => p.key === 'artlist2' && p.a === 'artlist2-adult' && p.b === 'artlist2-adult-f'));
+  assert.ok(pairModel.pairs.some(p => p.key === 'artlist2-light' && p.a === 'artlist2-light-adult'));
+  // Ronde 2b (1.27.94): kop/borst, staartaanzet op het rompmidden, staartdekveren; bewerkingen gelogd per model.
+  const v2 = JSON.parse(read('assets/models3d/artlist2-variants.json'));
+  for (const [key, log] of Object.entries(v2.log)) {
+    assert.ok(log.R2b_staartdekveren && log.R2b_romp_achterkant, `${key}: ronde-2b-bewerkingen gelogd`);
+    const r = log.R2b_romp_achterkant;
+    assert.ok(r.y_lo < r.y_mid && r.y_mid < r.y_hi, `${key}: staartaanzet tussen boven- en onderkant romp`);
+  }
+}
 
 // 4. Zichtbaarheid: index volgt manifest; zonder testmodus geen enkel TEST_ONLY-model in de gewone gids.
 const { MODEL3D_INDEX, model3dFor, pair3dFor } = await import(new URL('src/features/species/models3dIndex.js', root));
