@@ -278,6 +278,7 @@
 }
 #slideshow:not(.has-photo) .field-photo-label { display: none; }
 #screen-home #recentSection { margin-inline: 16px; margin-block-end: var(--space-16); }
+#screen-home #recentSection > .section-head { flex-wrap: wrap; column-gap: 8px; }
 #screen-home #recentList { border: 1px solid var(--line); }
 #screen-home .recent-item { text-align: start; }
 #screen-home .recent-item:focus-visible { outline-offset: -4px; }
@@ -737,7 +738,7 @@
 #screen-home [data-action-tone] svg,
 #screen-profile [data-action-tone] svg,
 #screen-map [data-action-tone] svg { color: var(--action-ink); }
-#allSightingsBtn svg, #profileOpenSightings svg { width: 17px; height: 17px; vertical-align: middle; }
+#profileOpenSightings svg { width: 17px; height: 17px; vertical-align: middle; }
 .profile-update { display: grid; justify-items: start; gap: 5px; margin-block: 12px; }
 .profile-update .btn { min-height: var(--hit-field); gap: 7px; }
 .profile-update p { margin: 0; }

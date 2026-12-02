@@ -63,6 +63,12 @@ def main():
             for route in ('home', 'species', 'map', 'profile', 'sightings'):
                 nav(page, route)
                 overflow[route] = page.evaluate("() => document.documentElement.scrollWidth > innerWidth || document.getElementById('main-view').scrollWidth > innerWidth + 1")
+                if overflow[route]:
+                    offenders = page.evaluate("""() => [...document.querySelectorAll('#main-view *')]
+                      .filter(node => node.getClientRects().length && node.getBoundingClientRect().right > innerWidth + 1)
+                      .map(node => [node.nodeName, node.id, node.getAttribute('class'), Math.round(node.getBoundingClientRect().right)])
+                      .slice(0, 20)""")
+                    print(f'N10 overloop bij {route}, {width}px — {offenders}')
             navs = page.evaluate("() => [...document.querySelectorAll('#app-nav .nav-item, #fab')].map(b => Math.round(Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height)))")
             layout[width] = (core, overflow, navs)
             if width == 390:

@@ -31,6 +31,6 @@ De vier varianten zijn onder gelijk licht van beide zijden, voor, achter, boven 
 | Aviandra_Groene_Specht_Mannetje.glb | 13.228.500 | `d4b39c74a44bf67454c93da6f31ca72262c456b0e962dd2a9ccf8c4fcbceed65` |
 | Aviandra_Groene_Specht_Vrouwtje.glb | 14.133.608 | `361a44e9cbefd9001a64563c0362058e77ceef6d46e4643abae282fafd66f751` |
 
-De app gebruikt per soort één mesh met 4K-texturen en een optioneel geladen 4K-kleurtextuur voor het vrouwtje. De besloten proef 1.27.125 gebruikte `?3dtest=1`. Vanaf 1.27.128 is **3D bekijken** ook rechtstreeks bereikbaar op de twee gewone soortkaarten. De GLB-hashes en de texturehashes staan in het modelmanifest. Voor de twee beelden en de twee High-generaties zijn 4.160 Artlist-credits gebruikt.
+De app gebruikt per soort één mesh met 4K-texturen en een optioneel geladen 4K-kleurtextuur voor het vrouwtje. De besloten proef 1.27.125 gebruikte `?3dtest=1`. Vanaf de gecombineerde release is **3D bekijken** ook rechtstreeks bereikbaar op de twee gewone soortkaarten. De GLB-hashes en de texturehashes staan in het modelmanifest. Voor de twee beelden en de twee High-generaties zijn 4.160 Artlist-credits gebruikt.
 
 **EINDMARKERING — AVIANDRA 3D-VELDTOETS SPECHTEN · MODEL- EN BEELDCONTROLE**

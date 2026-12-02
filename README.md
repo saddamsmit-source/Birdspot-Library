@@ -5,7 +5,7 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
-## Aviandra 1.27.128 · De app-update op één adres
+## Aviandra 1.27.129 · De app-update op één adres
 
 Open de gewone soortkaart en tik op **3D bekijken**. Er zijn dertien 3D-ingangen: IJsvogel, Buizerd, Ruigpootbuizerd, Koereiger, Kleine Zilverreiger, Koolmees, Pimpelmees, Matkop, Glanskop, Goudhaantje, Vuurgoudhaan, Grote Bonte Specht en Groene Specht. Koolmees gebruikt de geverifieerde hoofdfoto van Charles J. Sharp met bron en licentie. De afgeronde soortkaartcorrecties tot R23 zijn opgenomen.
 
