@@ -47,10 +47,13 @@ def check_hero(page):
         await img.decode();
         return [new URL(img.src).pathname, img.naturalWidth, img.naturalHeight];
     }""")
-    assert path.endswith('/assets/species/plumage/sp029-hero-portrait.webp')
-    assert (width, height) == (1542, 1600)
-    check_credit(hero, 'TRinaud', 'CC BY 4.0')
+    assert path.endswith('/assets/species/plumage/sp029-hero-sharp.webp')
+    assert (width, height) == (1440, 1800)
+    check_credit(hero, 'Charles J. Sharp', 'CC BY-SA 4.0')
     close_zoom(page, hero.get_by_role('button', name='Vergroot hoofdfoto'))
+    male = page.locator('[data-plumage="adult_m"]')
+    expect(male.locator('.sd-hero-ref')).to_have_text('Foto: de hoofdfoto bovenaan deze kaart.')
+    expect(male.locator('img')).to_have_count(0)
 
 
 def check_view(page, base, bird, files):

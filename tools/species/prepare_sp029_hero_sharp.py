@@ -11,9 +11,9 @@ De mannetjestegel verwijst daarna naar de hoofdfoto, zodat dezelfde opname maar 
 """
 import hashlib
 import json
-import re
 import sys
 from pathlib import Path
+from textwrap import indent
 
 from PIL import Image
 
@@ -50,19 +50,22 @@ def main(original):
         'sourceSha1': SHA1, 'sourceAudit': '2026-12-02', 'sex': 'male'}
 
     media_path = ROOT / 'assets/species/field-guide-media.json'
-    text = media_path.read_text(encoding='utf-8')
-    text = text.replace('"sp029": "/assets/species/plumage/sp029-hero-portrait.webp"', f'"sp029": "{OUT}"')
-    # Mannetjestegel: dezelfde opname als de hoofdfoto, dus verwijzen naar de hoofdfoto.
-    start = text.find('"image": "/assets/species/plumage/sp029-adult_m-buik.webp"')
-    if start > 0:
-        text = text.replace('"image": "/assets/species/plumage/sp029-adult_m-buik.webp"', f'"image": "{OUT}"', 1)
-        text = re.sub(r'("image": "' + re.escape(OUT) + r'",\n\s*"sha1": ")[0-9a-f]{40}"', r'\g<1>' + asset_sha1 + '"', text, count=1)
-    media_path.write_text(text, encoding='utf-8')
+    media_text = media_path.read_text(encoding='utf-8')
+    media = json.loads(media_text)
+    old_hero = f'"sp029": {json.dumps(media["heroes"]["sp029"])}'
+    male_key = '      "adult_m": '
+    old_male = male_key + indent(json.dumps(media['plumage']['sp029']['adult_m'], ensure_ascii=False, indent=2), '      ').lstrip()
+    new_male = male_key + indent(json.dumps(entry, ensure_ascii=False, indent=2), '      ').lstrip()
+    if media_text.count(old_hero) != 1 or media_text.count(old_male) != 1:
+        sys.exit('Koolmeesregistratie wijkt af van het verwachte bronformaat')
+    # Hetzelfde afbeeldingspad laat de soortkaart vanuit Mannetje naar de hoofdfoto verwijzen.
+    media_text = media_text.replace(old_hero, f'"sp029": {json.dumps(OUT)}', 1)
+    media_path.write_text(media_text.replace(old_male, new_male, 1), encoding='utf-8')
 
     credits_path = ROOT / 'assets/species/credits.json'
     credits = json.loads(credits_path.read_text())
     credits['sp029'] = {k: v for k, v in entry.items() if k not in ('sex', 'sourceAudit')} | {'batch': 'F3-REV2-R19'}
-    credits_path.write_text(json.dumps(credits, ensure_ascii=False, indent=2) + '\n')
+    credits_path.write_text(json.dumps(credits, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
     evidence = ROOT / 'docs/evidence/GUIDE_SOURCE_AUDIT_2026-12-02_KOOLMEES_SHARP.json'
     evidence.write_text(json.dumps([{
