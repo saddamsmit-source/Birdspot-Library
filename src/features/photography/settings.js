@@ -51,8 +51,8 @@ export function photoSettings({ speciesId, family, motion, light, distance, wind
   return { shutter: `1/${shutter} s`, aperture, iso: 'Auto ISO', tip };
 }
 
-export function photoSettingsMarkup() {
-  return `<section class="photo-settings" data-photo-settings aria-label="Foto-instellingen">
+export function photoSettingsMarkup(id) {
+  return `<section class="photo-settings"${id ? ` id="${id}" tabindex="-1"` : ''} data-photo-settings aria-label="Foto-instellingen">
     <h3 class="photo-settings__heading"><span aria-hidden="true">${appIcon('camera')}</span>Foto-instellingen</h3>
     <p class="photo-settings__advice">Startadvies voor deze situatie. Pas het aan op je camera, lens en het licht ter plekke.</p>
     <div class="photo-settings__controls">

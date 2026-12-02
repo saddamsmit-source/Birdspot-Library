@@ -660,7 +660,7 @@ function distributionMap(s) {
 
 /** Tab 3 — vaste gidsinhoud, onafhankelijk van het laden van eigen waarnemingen. */
 export function wherePanel(s) {
-  const out = [distributionMap(s)];
+  const out = [photoSettingsMarkup(), distributionMap(s)];
   const habitats = (s.regions || []).filter(r => HABITAT[r]);
   if (habitats.length) {
     out.push('<h3 class="sd-h">Leefgebied</h3><div class="sd-habitats">' + habitats.map(r =>
@@ -670,7 +670,6 @@ export function wherePanel(s) {
   if (s.photoTip) {
     out.push(`<h3 class="sd-h">Fotografietip</h3><div class="sd-callout sd-photo-tip">${icon('camera')}<p>${esc(s.photoTip)}</p></div>`);
   }
-  out.push(photoSettingsMarkup());
   out.push(whereDetails(s));
   out.push(`<div class="sd-places-panel" id="sdWherePlaces">${wherePlaces([])}</div>`);
   return out.join('');

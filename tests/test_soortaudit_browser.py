@@ -26,6 +26,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from guide_filter_controls import click_guide_filter
 
 ROOT = Path(__file__).resolve().parent.parent
 AUDIT_DIR = ROOT / "docs" / "fotokwaliteit" / "soortaudit"
@@ -108,7 +109,7 @@ def main():
                 name = nm[sid]
                 p.locator('.nav-item[data-route="species"]').click()
                 if p.locator('#speciesFiltersToggle').count():
-                    p.locator('#speciesFiltersToggle').click()
+                    click_guide_filter(p.locator('#speciesFiltersToggle'))
                 p.locator('#speciesFilters .filter-chip[data-cat="alle"]').click()
                 p.locator('#speciesSearch').fill(name)
                 p.locator(f'.species-row[data-id="{sid}"] .species-row__body').click()
@@ -248,7 +249,7 @@ def main():
                 page.locator("#birdspotSplash").wait_for(state="detached", timeout=15000)
                 page.locator('.nav-item[data-route="species"]').click()
                 if page.locator('#speciesFiltersToggle').count():
-                    page.locator('#speciesFiltersToggle').click()
+                    click_guide_filter(page.locator('#speciesFiltersToggle'))
                 page.locator('#speciesFilters .filter-chip[data-cat="alle"]').click()
                 page.locator('#speciesSearch').fill(name)
                 page.locator(f'.species-row[data-id="{sid}"] .species-row__body').click()

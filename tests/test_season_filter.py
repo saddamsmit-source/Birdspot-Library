@@ -15,6 +15,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from guide_filter_controls import click_guide_filter
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "tests" / "screenshots"
@@ -105,7 +106,7 @@ def main():
             search.fill("Koperwiek")
             winter_bird = p.locator('#speciesList .species-row[data-id="sp048"]')
             winter_bird.wait_for()
-            status_toggle.click()
+            click_guide_filter(status_toggle)
             p.locator('#speciesFilters .filter-chip[data-cat="standvogel"]').click()
             winter_bird.wait_for(state="detached")
             p.locator('.nav-item[data-route="home"]').click()
@@ -117,7 +118,7 @@ def main():
             search.clear()
             print("I6-04 OK — standaard alle vogels, ook wintergasten; handmatige status filtert en reset bij verlaten")
             season_toggle = p.locator("#seizoenFiltersToggle")
-            season_toggle.click()
+            click_guide_filter(season_toggle)
             assert p.locator("#seasonHideYearRound").is_hidden(), "I6-06 optie zichtbaar zonder seizoen"
             seasons = p.locator('#seizoenFilters [data-season]')
             assert seasons.locator('svg').count() == 4
@@ -144,14 +145,14 @@ def main():
                     assert min(season_contrast()) >= 4.5, (scheme, season_contrast())
                     chip.click()
             print("I6-07 OK — vier herkenbare kleuraccenten in licht en donker")
-            season_toggle.click()
+            click_guide_filter(season_toggle)
             assert f"/{len(species)} soorten waargenomen" in p.locator("#speciesSub").inner_text()
 
             def check(clicks, months, label):
-                season_toggle.click()
+                click_guide_filter(season_toggle)
                 for c in clicks:
                     p.locator(f'.filter-chip--seizoen[data-season="{c}"]').click()
-                season_toggle.click()
+                click_guide_filter(season_toggle)
                 exp = expected(months)
                 p.wait_for_function("(t) => document.querySelector('#seasonHint').textContent.startsWith(t)", arg=label, timeout=8000)
                 hint = p.locator("#seasonHint").inner_text()
@@ -166,9 +167,9 @@ def main():
             # I6-06: optie "Zonder jaarrondvogels" (>= 10 maanden aanwezig) aan en weer uit
             winter = expected(SEASON["winter"])
             yearround = {s["id"] for s in species if len(months_of(s["months"])) >= 10}
-            season_toggle.click()
+            click_guide_filter(season_toggle)
             p.locator("#seasonHideYearRound").click()
-            season_toggle.click()
+            click_guide_filter(season_toggle)
             p.wait_for_function("() => document.querySelector('#seasonHint').textContent.includes('zonder jaarrondvogels')", timeout=8000)
             if p.locator("#speciesShowAll").count():
                 p.locator("#speciesShowAll").click()
@@ -176,9 +177,9 @@ def main():
             assert rows == winter - yearround and rows, f"I6-06 {len(rows)} vs {len(winter - yearround)}"
             assert f"· {len(winter - yearround)} soorten" in p.locator("#seasonHint").inner_text()
             p.screenshot(path=str(SHOTS / "species_i6_no_yearround_390.png"))
-            season_toggle.click()
+            click_guide_filter(season_toggle)
             p.locator("#seasonHideYearRound").click()
-            season_toggle.click()
+            click_guide_filter(season_toggle)
             p.wait_for_function("(n) => document.querySelector('#seasonHint').textContent.includes('· ' + n + ' soorten')", arg=len(winter), timeout=8000)
             print(f"I6-06 OK — winter zonder jaarrondvogels: {len(winter - yearround)} van {len(winter)}, optie weer uit")
             check(["lente"], [1, 2], "Winter–lente:")
@@ -188,19 +189,19 @@ def main():
             check(["herfst"], [7, 8], "Zomer–herfst:")
             pressed = p.eval_on_selector_all('.filter-chip--seizoen[aria-pressed="true"]', "els => els.map(e => e.dataset.season)")
             assert pressed == ["zomer", "herfst"], pressed
-            season_toggle.click()
+            click_guide_filter(season_toggle)
             p.locator('.filter-chip--seizoen[data-season="zomer"]').click()
             p.locator('.filter-chip--seizoen[data-season="herfst"]').click()
             assert p.locator("#seasonHint").is_hidden()
 
             # Switching menus keeps the other selections and combines all three filters.
-            p.locator("#speciesFiltersToggle").click()
+            click_guide_filter(p.locator("#speciesFiltersToggle"))
             assert p.locator("#seizoenFilters").is_hidden()
             p.locator('#speciesFilters [data-cat="trekvogel"]').click()
-            p.locator("#gebiedFiltersToggle").click()
+            click_guide_filter(p.locator("#gebiedFiltersToggle"))
             p.locator('#gebiedFilters [data-region="bos"]').click()
             p.locator('#gebiedFilters [data-region="wadden"]').click()
-            season_toggle.click()
+            click_guide_filter(season_toggle)
             p.locator('[data-season="lente"]').click()
             p.locator('[data-season="zomer"]').click()
             p.keyboard.press("Escape")

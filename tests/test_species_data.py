@@ -23,6 +23,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from guide_filter_controls import click_guide_filter
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "tests" / "screenshots"
@@ -146,11 +147,11 @@ def main():
 
             p.locator('.nav-item[data-route="species"]').click()
             status_toggle = p.locator("#speciesFiltersToggle")
-            status_toggle.wait_for(timeout=10000)
+            status_toggle.wait_for(state="attached", timeout=10000)
             tabs = p.eval_on_selector_all("#speciesFilters .filter-chip[data-cat]", "els => els.map(e => e.dataset.cat)")
             assert tabs == ["alle"] + data["active"], f"I1-05 tabs {tabs} != alle + {data['active']}"
             for cat in data["active"]:
-                status_toggle.click()
+                click_guide_filter(status_toggle)
                 p.locator(f'#speciesFilters .filter-chip[data-cat="{cat}"]').click()
                 ids = [s["id"] for s in data["species"] if cat in (s["category"], s["statusExtra"])]
                 p.wait_for_function(
@@ -164,13 +165,13 @@ def main():
             print("I1-05 OK — tabs:", tabs)
 
             # A documented secondary status is discoverable and labelled as such.
-            status_toggle.click()
+            click_guide_filter(status_toggle)
             p.locator('#speciesFilters [data-cat="wintergast"]').click()
             p.locator("#speciesSearch").fill("Merel")
             assert p.locator('.species-row[data-id="sp045"] .species-row__rarity').inner_text() == "Ook wintergast"
             p.locator("#speciesSearch").fill("")
 
-            status_toggle.click()
+            click_guide_filter(status_toggle)
             p.locator('#speciesFilters [data-cat="alle"]').click()
             for name, scientific_name, species_id in (
                 ("Dwerggans", "Anser erythropus", "sp182"),
@@ -193,18 +194,18 @@ def main():
             for area, include, exclude in (("heide", "sp253", "sp034"), ("duinen", "sp110", "sp050"),
                                            ("water", "sp097", "sp005"), ("wadden", "sp098", "sp171"),
                                            ("kust", "sp171", "sp065")):
-                area_toggle.click()
+                click_guide_filter(area_toggle)
                 p.locator(f'#gebiedFilters [data-region="{area}"]').click()
                 p.keyboard.press("Escape")
                 if p.locator("#speciesShowAll").count():
                     p.locator("#speciesShowAll").click()
                 assert p.locator(f'.species-row[data-id="{include}"]').count() == 1
                 assert p.locator(f'.species-row[data-id="{exclude}"]').count() == 0
-                area_toggle.click()
+                click_guide_filter(area_toggle)
                 p.locator('#speciesClearRegions').click()
                 p.keyboard.press("Escape")
 
-            area_toggle.click()
+            click_guide_filter(area_toggle)
             p.locator('#gebiedFilters [data-region="wadden"]').click()
             p.locator('#gebiedFilters [data-region="bos"]').click()
             assert p.locator('#gebiedFilters [aria-pressed="true"]').count() == 2
@@ -215,7 +216,7 @@ def main():
             for species_id in ('sp098', 'sp065'):
                 assert p.locator(f'.species-row[data-id="{species_id}"]').count() == 1
             assert p.locator('.species-row[data-id="sp171"]').count() == 0
-            area_toggle.click()
+            click_guide_filter(area_toggle)
             p.locator('#gebiedFilters [data-region="bos"]').click()
             assert 'Wadden' in area_toggle.inner_text()
             p.locator('#speciesClearRegions').click()
@@ -224,7 +225,7 @@ def main():
 
             # I5-04: lange lijst bouwt eerst een deel op, de rest na "Toon alle"
             big = max(counts, key=counts.get)
-            status_toggle.click()
+            click_guide_filter(status_toggle)
             p.locator(f'#speciesFilters .filter-chip[data-cat="{big}"]').click()
             p.locator("#speciesShowAll").wait_for(timeout=8000)
             first = p.eval_on_selector_all("#speciesList .species-row", "els => els.length")

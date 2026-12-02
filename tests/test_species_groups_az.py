@@ -26,6 +26,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from guide_filter_controls import click_guide_filter
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "tests" / "screenshots"
@@ -55,7 +56,7 @@ def ensure_species_filter_open(page):
         return
     is_open = page.eval_on_selector("#speciesFiltersToggle", "el => el.closest('details').open")
     if not is_open:
-        toggle.click()
+        click_guide_filter(toggle)
 
 
 def groups_with_names(page, group_selector, name_selector):

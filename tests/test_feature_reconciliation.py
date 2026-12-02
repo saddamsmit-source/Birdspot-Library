@@ -17,6 +17,7 @@ import time
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from guide_filter_controls import click_guide_filter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server  # noqa: E402
@@ -74,7 +75,7 @@ def rows(page):
 def open_species(page, name, sid):
     page.locator('.nav-item[data-route="species"]').click()
     if page.locator('#speciesFiltersToggle').count():
-        page.locator('#speciesFiltersToggle').click()
+        click_guide_filter(page.locator('#speciesFiltersToggle'))
     page.locator('#speciesFilters .filter-chip[data-cat="alle"]').click()
     page.locator('#speciesSearch').fill(name)
     page.locator(f'.species-row[data-id="{sid}"] .species-row__body').click()

@@ -1,7 +1,7 @@
 name: Birdspot UX-03 interface QA
 on:
   pull_request:
-    paths: ['.github/workflows/ux03-interface-qa.yml', 'src/**', 'styles/**', 'sw.js', 'index.html', 'tests/test_ux03*', 'tests/ux02_fixtures.py']
+    paths: ['.github/workflows/ux03-interface-qa.yml', 'src/**', 'styles/**', 'sw.js', 'index.html', 'tests/test_ux03*', 'tests/ux02_fixtures.py', 'tests/test_guide_search_update.py', 'tests/guide_filter_controls.py']
 permissions:
   contents: read
 jobs:
@@ -33,6 +33,10 @@ jobs:
         run: |
           set -o pipefail
           python tests/test_ux03_kernroute.py 2>&1 | tee ux03k.log
+      - name: Mobiel gidszoeken en Nu bijwerken
+        run: |
+          set -o pipefail
+          python tests/test_guide_search_update.py 2>&1 | tee ux03-update.log
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: ux03-evidence, path: 'ux03*.log'}
