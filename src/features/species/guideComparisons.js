@@ -1058,7 +1058,7 @@ export const GUIDE_COMPARISONS = [
     label: 'Blauwe Reiger en Purperreiger · volwassen',
     birds: [
       {id: 'sp081', source: 'blauwe-reiger', photo: '/assets/species/plumage/sp081-portrait.webp', marks: 'Grijze mantel, lichte hals en een stevige dolksnavel.'},
-      {id: 'sp084', source: 'purperreiger', photo: '/assets/showcase/sp084.webp', marks: 'Slanker, met een bruinoranje hals en donkere halsstrepen.'},
+      {id: 'sp084', source: 'purperreiger', photo: '/assets/showcase/sp084-portrait-crop.webp', marks: 'Slanker, met een bruinoranje hals en donkere halsstrepen.'},
     ],
     rows: [
       {label: 'Halskleur', values: ['Licht, met donkere streping op de voorhals.', 'Bruinoranje met donkere lengtestrepen.']},
@@ -1120,6 +1120,19 @@ export const GUIDE_COMPARISONS = [
       {label: 'Poten', values: ['Steken op deze foto kort uit achter de staart.', 'Steken duidelijk achter het lichaam uit.']},
     ],
     tip: 'Vergelijk het silhouet en de uitstekende poten. De foto’s zijn niet op dezelfde schaal.',
+  },
+  {
+    label: 'Kwak en Roerdomp · herkenning',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp085', source: 'kwak', textOnly: true, marks: 'Jonge Kwak met gelige snavel en losse, lichte druppelvlekken op de bruine bovendelen.'},
+      {id: 'sp243', source: 'roerdomp', textOnly: true, marks: 'Geelbruine Roerdomp met donkere strepen en banden. Kan zich in het riet met omhooggestoken snavel en hals camoufleren.'},
+    ],
+    rows: [
+      {label: 'Kleed', values: ['Lichte druppelvlekken op bruine rug en vleugels', 'Donkere strepen en banden op geelbruine ondergrond']},
+      {label: 'Houding', values: ['Gedrongen met korte hals', 'In riet soms rechtop met uitgestrekte hals en snavel omhoog']},
+    ],
+    tip: 'Bekijk de rugtekening samen met de houding. De snavelkleur van een jonge Kwak geeft extra steun.',
   },
   {
     label: 'Kwak en Purperreiger · jonge vogels',
@@ -2519,6 +2532,19 @@ export const GUIDE_COMPARISONS = [
       {label: 'Vleugel', values: ['Jonge vogels hebben lichte randen aan bruine dekveren.', 'Geelbruine vleugels met donkere patronen.']},
     ],
     tip: 'Een bruine kleur of lange tenen alleen beslist dit niet. Bekijk bij goed zicht de bouw, halsdikte en het vleugelpatroon samen.',
+  },
+  {
+    label: 'Grauwe Gans en Kleine Rietgans · herkenning',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp086', source: 'grauwe-gans', textOnly: true, marks: 'Forse gans met een stevige oranje tot roze snavel. De lichtgrijze voorvleugel valt in vlucht op tegen donkere slagpennen.'},
+      {id: 'sp123', source: 'kleine-rietgans', textOnly: true, marks: 'Gedrongen gans met kortere hals, donkere kop, korte donkere snavel met roze band en roze poten. De bovendelen ogen vaak licht blauwgrijs.'},
+    ],
+    rows: [
+      {label: 'Snavel', values: ['Stevig, overwegend oranje of roze', 'Kort en donker met een roze band']},
+      {label: 'Bouw', values: ['Forser met langere hals', 'Gedrongen met kortere hals en donkerdere kop']},
+    ],
+    tip: 'Roze poten en lichte bovendelen kunnen bij beide voorkomen. Combineer de snaveltekening met halslengte en kopcontrast.',
   },
   {
     label: 'Grauwe Gans en Kolgans · herkenning',

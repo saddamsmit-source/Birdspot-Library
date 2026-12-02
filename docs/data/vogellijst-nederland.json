@@ -64,7 +64,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Kolgans",
@@ -4094,7 +4098,7 @@
    "familie_lat": "Ardeidae",
    "status": "Zomergast",
    "extra": "",
-   "maanden": "apr-sep",
+   "maanden": "mrt-sep",
    "frequentie": "Schaars",
    "broedvogel": "Ja",
    "rode_lijst": "",
@@ -4204,7 +4208,11 @@
    "frequentie": "Zeldzaam",
    "broedvogel": "Ja",
    "rode_lijst": "Ernstig bedreigd",
-   "opmerking": ""
+   "opmerking": "",
+   "status_tekst": "Zomergast, enkele tientallen overwinteren",
+   "extra_ook": [
+    "Wintergast"
+   ]
   },
   {
    "nl": "Geelkruinkwak",

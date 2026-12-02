@@ -4,7 +4,15 @@ Beoordeelde commit `e72bb0f` (1.27.122, na uitvoering van R22-B), branch `claude
 
 **PARTIALLY TESTED.** Teller na R23: **69/140** hercontroleerd, 63 besluiten, 6 open (R17 en R23), 0 volledige F3-PASS. Release HOLD.
 
-## 1. Bewijs per laag: zelf op deze SHA of uit het archief
+## Uitgevoerd eigenaarbesluit B · 1.27.123
+
+- Purperreiger toont maart–september. De hoofdfoto is een uitsnede van 1000 × 820 px uit dezelfde WebP. De volledige vogel is zichtbaar. Maker Bernard Gagnon en licentie CC BY-SA 4.0 staan met vermelding van de uitsnede bij de foto. [Bronfoto](https://commons.wikimedia.org/wiki/File:Purple_heron_in_Zimbabwe.jpg)
+- Bij Kwak vermeldt de statustegel dat enkele tientallen overwinteren en is de soort ook vindbaar onder Wintergast. Een gelige snavel staat bij het jeugdkleed. Kwak (jong) en Roerdomp vergelijken werkt in beide richtingen. [Kwak bij Vogelbescherming](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kwak)
+- Grauwe Gans staat ook onder Doortrekker. De tekstvergelijking met Kleine Rietgans gebruikt snavelvorm, snaveltekening, bouw en kopcontrast. [Kleine Rietgans bij Vogelbescherming](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kleine-rietgans)
+
+Stand na uitvoering: **69/140**, 66 besluiten, 3 open (R17), 0 volledige F3-PASS. Release HOLD. [Eigenaarsbesluit](https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7358462884)
+
+## 1. Bewijs bij de oorspronkelijke beoordeling
 
 | Laag | Status | Zelf gecontroleerd op deze SHA | Uit het archief |
 | --- | --- | --- | --- |
@@ -58,7 +66,7 @@ Beoordeelde commit `e72bb0f` (1.27.122, na uitvoering van R22-B), branch `claude
 - Lijkt op: [Vogelbescherming](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/grauwe-gans) noemt Taiga- en Toendrarietgans, Dwerggans, Kleine Rietgans en Kolgans. Alleen Kolgans staat erin.
 - Er is geen foto van een ouder jong, alleen een donsjong.
 
-## 3. Eigenaarbesluit R23 (OPEN)
+## 3. Oorspronkelijke keuzeopties voor R23
 
 | Optie | Inhoud |
 | --- | --- |

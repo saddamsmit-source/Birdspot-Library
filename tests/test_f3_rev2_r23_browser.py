@@ -3,6 +3,7 @@ Fotoparen, tekstvergelijkingen in beide richtingen en technische audio-afspeelba
 Chromium only; afspelen is geen onafhankelijke auditieve soortbepaling.
 """
 import threading
+from urllib.parse import urlparse
 from playwright.sync_api import expect, sync_playwright
 from test_pilot_offline_new_sighting import Quiet, Server, boot
 from test_plumage_compare_layout import open_species
@@ -33,6 +34,10 @@ def main():
                         ('Roerdomp', 'sp243', 'sp084', 'Purperreiger', ['purperreiger']),
                         ('Grauwe Gans', 'sp086', 'sp121', 'Kolgans', ['kolgans']),
                         ('Kolgans', 'sp121', 'sp086', 'Grauwe Gans', ['grauwe gans']),
+                        ('Kwak', 'sp085', 'sp243', 'Roerdomp', ['roerdomp']),
+                        ('Roerdomp', 'sp243', 'sp085', 'Kwak', ['kwak']),
+                        ('Grauwe Gans', 'sp086', 'sp123', 'Kleine Rietgans', ['kleine rietgans']),
+                        ('Kleine Rietgans', 'sp123', 'sp086', 'Grauwe Gans', ['grauwe gans']),
                     ]:
                         text_only(p, name, sid, needles, [other])
                         open_species(p, name, sid)
@@ -41,6 +46,11 @@ def main():
                         close(p)
                     for name, sid in [('Purperreiger', 'sp084'), ('Kwak', 'sp085'), ('Grauwe Gans', 'sp086')]:
                         open_species(p, name, sid); panel = p.locator('#sdPanel-herkenning')
+                        if sid == 'sp084':
+                            image = p.locator('#detailThumb-sp084 img').first
+                            expect(image).to_be_visible()
+                            assert urlparse(image.get_attribute('src')).path == '/assets/showcase/sp084-portrait-crop.webp'
+                            assert image.evaluate('async img => { await img.decode(); return img.naturalWidth; }') == 1000
                         expect(panel.locator('.sd-audio-status')).to_contain_text('nog niet onafhankelijk bevestigd')
                         playback = panel.evaluate('''async el=>{
                           const out=[];
@@ -62,7 +72,7 @@ def main():
                     assert not p.evaluate('document.documentElement.scrollWidth>innerWidth+2')
                     assert not errors, errors
                     ctx.close()
-                    print(f'R23-BROWSER {width}px PASS: Kwak/Purperreiger fotopaar, vier tekstrichtingen, zes technische afspeelbeurten.', flush=True)
+                    print(f'R23-BROWSER {width}px PASS: nieuwe hoofdfoto, Kwak/Purperreiger fotopaar, acht tekstrichtingen, zes technische afspeelbeurten.', flush=True)
             finally:
                 browser.close()
         server.shutdown()

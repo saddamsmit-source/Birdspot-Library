@@ -18138,7 +18138,7 @@
         "imageSlots": [
           {
             "role": "Hoofdfoto (Volwassen)",
-            "path": "/assets/showcase/sp084.webp",
+            "path": "/assets/showcase/sp084-portrait-crop.webp",
             "oldRights": "VERIFIED"
           },
           {
@@ -18266,18 +18266,29 @@
           "photos": [
             {
               "role": "Hoofdfoto (Volwassen)",
-              "path": "/assets/showcase/sp084.webp",
-              "blobSha": "490949fd8002f817c7abbb254d26900cc2efdb61",
+              "path": "/assets/showcase/sp084-portrait-crop.webp",
+              "blobSha": "cdd2784acbf7e99eaafbe345fecf531564df426d",
               "source": "https://commons.wikimedia.org/wiki/File:Purple_heron_in_Zimbabwe.jpg",
               "author": "Bernard Gagnon",
               "license": "CC BY-SA 4.0",
               "identity": "VERIFIED (visueel: slanke reiger, roodbruine hals met zwarte strepen, donkere rug)",
-              "quality": "PARTIALLY TESTED (scherp, maar de vogel beslaat een klein deel van het beeld tussen vegetatie; op 390 px weinig detail)",
+              "quality": "VERIFIED (hele vogel zichtbaar in een krapper kader; uitsnede gecontroleerd tegen de bestaande WebP)",
               "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslachten gelijk)",
-              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronderegistratie; archiefbewijs origcheck-r23: zelfde opname (r=1.0), auteur en licentie gelijk; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "rightsREV2": "PARTIALLY TESTED (Commons-maker en licentie gelezen; lokale uitsnede herleidbaar met geregistreerde bronblob en licentie)",
               "sourceSha1": "f3dfbfb45846ead5567f28bac37c1de4ef58167e",
               "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r23/origcheck.json",
-              "findings": "Zimbabwe/Zambezi; geen Europese of ondersoortclaim."
+              "findings": "Zimbabwe/Zambezi; geen Europese of ondersoortclaim.",
+              "derivedFrom": {
+                "path": "/assets/showcase/sp084.webp",
+                "blobSha": "490949fd8002f817c7abbb254d26900cc2efdb61",
+                "crop": {
+                  "left": 305,
+                  "top": 150,
+                  "width": 1000,
+                  "height": 820
+                }
+              },
+              "modifications": "Verkleind en omgezet naar WebP. Op 2 december 2026 uitgesneden rondom de vogel uit de bestaande gidsfoto (1000 × 820 px)."
             },
             {
               "role": "Verenkleed (Juveniel)",
@@ -18389,14 +18400,21 @@
             "Opnamen niet onafhankelijk beluisterd; ANWB niet ingezien."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7358462884",
+            "remainingOpen": [
+              "Europese volwassen rustfoto blijft een mogelijk vervolg.",
+              "Onafhankelijke luistercontrole en ANWB open."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "De volledige vogel staat groter op de hoofdfoto. CC BY-SA 4.0, maker en bron zijn behouden en de uitsnede is vermeld.",
+            "Maart–september in de seizoensbalk."
+          ]
         }
       }
     },
@@ -18667,14 +18685,21 @@
             "Opnamen niet onafhankelijk beluisterd; ANWB niet ingezien."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7358462884",
+            "remainingOpen": [
+              "Vergelijking met Ralreiger open.",
+              "Onafhankelijke luistercontrole en ANWB open."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "Statustekst toont dat enkele tientallen overwinteren. De soort staat onder Zomergast en Wintergast.",
+            "Gelige snavel opgenomen in juvenieltekst. Wederzijdse tekstvergelijking Kwak (jong) ↔ Roerdomp toegevoegd."
+          ]
         }
       }
     },
@@ -18939,14 +18964,21 @@
             "Opnamen niet onafhankelijk beluisterd; ANWB niet ingezien."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7358462884",
+            "remainingOpen": [
+              "Vergelijkingen met Taigarietgans, Toendrarietgans en Dwerggans open.",
+              "Afbeelding van ouder juveniel ontbreekt. Onafhankelijke luistercontrole en ANWB open."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "Doortrekker toegevoegd naast Standvogel en Wintergast.",
+            "Wederzijdse tekstvergelijking met Kleine Rietgans toegevoegd."
+          ]
         }
       }
     },
@@ -26484,19 +26516,25 @@
           "sp085",
           "sp086"
         ],
-        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "status": "OWNER DECISION B EXECUTED / OPEN POINTS REMAIN",
         "date": "2026-12-02",
         "baseSHA": "e72bb0f7f66c4f76675e6b9066059558e40eedb0",
         "ownerStart": "2-12-2026: eigenaar vraagt R23 na uitvoering van R22-besluit B, in registervolgorde",
         "dossier": "docs/fotokwaliteit/F3_REV2_R23_PURPERREIGER_KWAK_GRAUWE_GANS_2026-12-02_DRAFT.md",
-        "pr": 443
+        "pr": 443,
+        "ownerDecision": {
+          "status": "DECIDED",
+          "decision": "B",
+          "date": "2026-12-02",
+          "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7358462884"
+        }
       }
     ],
     "counts": {
       "total": 140,
       "reexamined": 69,
-      "ownerGateOpen": 6,
-      "ownerDecisions": 63,
+      "ownerGateOpen": 3,
+      "ownerDecisions": 66,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
     },
@@ -26657,6 +26695,12 @@
         "batch": "F3-REV2-R22",
         "decision": "B voor sp081, sp082, sp083",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7356557428"
+      },
+      {
+        "date": "2026-12-02",
+        "batch": "F3-REV2-R23",
+        "decision": "B voor Purperreiger, Kwak en Grauwe Gans",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7358462884"
       }
     ]
   }
