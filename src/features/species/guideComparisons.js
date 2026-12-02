@@ -1029,10 +1029,36 @@ export const GUIDE_COMPARISONS = [
     tip: 'Deze kleurenvergelijking betreft volwassen vogels. Gebruik bij jonge vogels ook snavelvorm en de flanktekening. Een passend fotopaar ontbreekt.',
   },
   {
+    label: 'Waterhoen en Porseleinhoen · volwassen',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp079', source: 'waterhoen', textOnly: true, marks: 'Donker verenkleed met een witte lengtestreep op de flank. De rode snavel heeft een gele punt en loopt over in een rode voorhoofdsbles.'},
+      {id: 'sp201', source: 'porseleinhoen', textOnly: true, marks: 'Kleine ral met een korte roodgele snavel. Witte stippen op kop en borst gaan op de flanken over in lichte dwarsstrepen.'},
+    ],
+    rows: [
+      {label: 'Kop en snavel', values: ['Rode voorhoofdsbles en rode snavel met gele punt', 'Korte roodgele snavel en witte stippen op de kop']},
+      {label: 'Flank', values: ['Witte lengtestreep', 'Lichte dwarsstrepen']},
+    ],
+    tip: 'Kijk eerst of de lichte flanktekening in de lengte of dwars loopt. Jonge Waterhoentjes hebben een bruiner kleed en missen de opvallend rode snavel.',
+  },
+  {
+    label: 'Grote Zilverreiger en Lepelaar · veldkenmerken',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp083', source: 'grote-zilverreiger', textOnly: true, marks: 'Grote witte reiger met een lange, spitse dolksnavel: geel buiten de broedtijd, in de broedtijd zwart. In vlucht is de hals doorgaans ingetrokken.'},
+      {id: 'sp172', source: 'lepelaar', textOnly: true, marks: 'Grote witte vogel met een lange snavel die aan de punt verbreedt tot een lepel. In vlucht blijft de hals gestrekt.'},
+    ],
+    rows: [
+      {label: 'Snavel', values: ['Spits en dolkvormig', 'Aan de punt lepelvormig verbreed']},
+      {label: 'Hals in vlucht', values: ['Doorgaans ingetrokken', 'Gestrekt']},
+    ],
+    tip: 'Op afstand: een witte vogel die met gestrekte hals vliegt is een Lepelaar. Zittend houdt een zilverreiger het lichaam rechter op.',
+  },
+  {
     label: 'Blauwe Reiger en Purperreiger · volwassen',
     birds: [
       {id: 'sp081', source: 'blauwe-reiger', photo: '/assets/species/plumage/sp081-portrait.webp', marks: 'Grijze mantel, lichte hals en een stevige dolksnavel.'},
-      {id: 'sp084', source: 'purperreiger', photo: '/assets/showcase/sp084.webp', marks: 'Slanker, met een bruinoranje hals en donkere halsstrepen.'},
+      {id: 'sp084', source: 'purperreiger', photo: '/assets/showcase/sp084-portrait-crop.webp', marks: 'Slanker, met een bruinoranje hals en donkere halsstrepen.'},
     ],
     rows: [
       {label: 'Halskleur', values: ['Licht, met donkere streping op de voorhals.', 'Bruinoranje met donkere lengtestrepen.']},
@@ -1094,6 +1120,19 @@ export const GUIDE_COMPARISONS = [
       {label: 'Poten', values: ['Steken op deze foto kort uit achter de staart.', 'Steken duidelijk achter het lichaam uit.']},
     ],
     tip: 'Vergelijk het silhouet en de uitstekende poten. De foto’s zijn niet op dezelfde schaal.',
+  },
+  {
+    label: 'Kwak en Roerdomp · herkenning',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp085', source: 'kwak', textOnly: true, marks: 'Jonge Kwak met gelige snavel en losse, lichte druppelvlekken op de bruine bovendelen.'},
+      {id: 'sp243', source: 'roerdomp', textOnly: true, marks: 'Geelbruine Roerdomp met donkere strepen en banden. Kan zich in het riet met omhooggestoken snavel en hals camoufleren.'},
+    ],
+    rows: [
+      {label: 'Kleed', values: ['Lichte druppelvlekken op bruine rug en vleugels', 'Donkere strepen en banden op geelbruine ondergrond']},
+      {label: 'Houding', values: ['Gedrongen met korte hals', 'In riet soms rechtop met uitgestrekte hals en snavel omhoog']},
+    ],
+    tip: 'Bekijk de rugtekening samen met de houding. De snavelkleur van een jonge Kwak geeft extra steun.',
   },
   {
     label: 'Kwak en Purperreiger · jonge vogels',
@@ -1414,6 +1453,34 @@ export const GUIDE_COMPARISONS = [
       {id: 'sp069', source: 'gele-kwikstaart', plumage: 'adult_m', marks: 'Doorgaans olijfgroene mantel en donkere poten. Vaak op akkers of in open grasland.'},
     ],
     tip: 'Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing.',
+  },
+  {
+    label: 'Gele Kwikstaart en Noordse Kwikstaart · mannetje in voorjaar',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp069', source: 'gele-kwikstaart', plumage: 'adult_m', marks: 'mannetje in voorjaar met blauwgrijze kop en witte wenkbrauwstreep.'},
+      {id: 'sp180', source: 'noordse-kwikstaart', textOnly: true, marks: 'mannetje in voorjaar met geheel donker blauwgrijze kop, nog donkerdere oorstreek en geen wenkbrauwstreep; trekt later door (eind april–eind mei). Vrouwtjes en najaarsvogels zijn vaak niet van Gele Kwikstaart te scheiden.'},
+    ],
+    rows: [
+      {label: 'Wenkbrauw', values: ['Duidelijke witte wenkbrauwstreep', 'Geen wenkbrauwstreep']},
+      {label: 'Kop', values: ['Blauwgrijs, lichter dan bij Noordse', 'Donker blauwgrijs met donkerdere oorstreek']},
+      {label: 'Voorjaarstrek', values: ['Vanaf eind maart', 'Later, meestal eind april tot eind mei']},
+    ],
+    tip: 'Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.',
+  },
+  {
+    label: 'Gele Kwikstaart en Engelse Kwikstaart · mannetje in voorjaar',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp069', source: 'gele-kwikstaart', plumage: 'adult_m', marks: 'mannetje in voorjaar met blauwgrijze kop en witte wenkbrauwstreep.'},
+      {id: 'sp289', source: 'engelse-kwikstaart', textOnly: true, marks: 'mannetje in voorjaar met groengele kop, gele wenkbrauw en geel gezicht; uiterst schaarse broedvogel. Vrouwtjes en jonge vogels zijn vaak niet van Gele Kwikstaart te scheiden.'},
+    ],
+    rows: [
+      {label: 'Kop', values: ['Blauwgrijs', 'Groengeel tot olijfgeel']},
+      {label: 'Wenkbrauw', values: ['Wit', 'Geel']},
+      {label: 'In Nederland', values: ['Talrijke broedvogel van open boerenland', 'Uiterst schaarse broedvogel, vooral in de Bollenstreek']},
+    ],
+    tip: 'Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.',
   },
   {
     label: 'Oeverzwaluw en Huiszwaluw · vrije vlucht',
@@ -1889,6 +1956,62 @@ export const GUIDE_COMPARISONS = [
       {label: 'Staart', values: ['Witte buitenste staartpennen bij goed zicht', 'Ook witte buitenste staartpennen; dus niet op dit kenmerk alleen determineren']},
     ],
     tip: 'Beide beelden tonen bewezen vrije vlucht. Bepaal de soort vooral via vluchtpatroon, geluid en meerdere kenmerken; niet via de schijnbare grootte van de foto’s.',
+  },
+  {
+    label: 'Veldleeuwerik en Kuifleeuwerik · veldkenmerken',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp070', source: 'veldleeuwerik', textOnly: true, marks: 'korte, stompe kuif, duidelijke borststrepen, witte vleugelachterrand en witte buitenste staartpennen.'},
+      {id: 'sp267', source: 'kuifleeuwerik', textOnly: true, marks: 'lange, spitse kuif, grijzer met minder duidelijke borststrepen, geen witte vleugelachterrand, geelbruine buitenste staartpennen en rossige ondervleugel. In Nederland als broedvogel uitgestorven; nu uiterst zeldzaam.'},
+    ],
+    rows: [
+      {label: 'Kuif', values: ['Kort en stomp, vaak plat', 'Lang en spits']},
+      {label: 'Vleugelachterrand', values: ['Wit', 'Geen witte rand']},
+      {label: 'Buitenste staartpennen', values: ['Wit', 'Geelbruin']},
+    ],
+    tip: 'Let in vlucht op de witte vleugelachterrand: die heeft alleen de Veldleeuwerik.',
+  },
+  {
+    label: 'Veldleeuwerik en Grote Pieper · veldkenmerken',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp070', source: 'veldleeuwerik', textOnly: true, marks: 'gedrongen leeuwerik met korte, stompe kuif, korte poten, witte vleugelachterrand; zingt hoog in de lucht.'},
+      {id: 'sp291', source: 'grote-pieper', textOnly: true, marks: 'grote pieper (17-18 cm) met lange poten, rechtopstaande houding, lange snavel, lichte teugel en warmbeige flanken; explosieve, musachtige roep in de vlucht. Uiterst schaarse doortrekker, vooral september-november langs de kust.'},
+    ],
+    rows: [
+      {label: 'Houding en poten', values: ['Gedrongen, korte poten', 'Rechtop, lange poten']},
+      {label: 'Kop', values: ['Stompe kuif, korte forse snavel', 'Geen kuif, lange snavel, lichte teugel']},
+      {label: 'Geluid', values: ['Langdurige zang in zangvlucht', 'Explosieve, musachtige roep die wegsterft']},
+    ],
+    tip: 'De Grote Pieper hoor je vaak eerder dan je hem ziet; buiten de najaarstrek is hij zeer onwaarschijnlijk.',
+  },
+  {
+    label: 'Graspieper en Waterpieper · veldkenmerken',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp072', source: 'graspieper', textOnly: true, marks: 'zwaar gestreepte flanken, weinig oogstreep maar een opvallende oogring, witte buitenste staartpennen; broedvogel en talrijke doortrekker.'},
+      {id: 'sp074', source: 'waterpieper', textOnly: true, marks: 'witte flanken en buik met duidelijke streping, duidelijke witte wenkbrauwstreep, grijsbruine bovendelen; in zomerkleed grijze kop en roze getinte borst. Wintergast van oktober tot half april in natte zoetwatergebieden.'},
+    ],
+    rows: [
+      {label: 'Wenkbrauw', values: ['Weinig oogstreep, wel oogring', 'Duidelijke witte wenkbrauwstreep']},
+      {label: 'Leefgebied', values: ['Open grasland, heide, duinen', 'Natte uiterwaarden en oevers, zoet water']},
+      {label: 'Seizoen', values: ['Jaarrond, pieken april en oktober', 'Oktober tot half april']},
+    ],
+    tip: 'Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.',
+  },
+  {
+    label: 'Graspieper en Oeverpieper · veldkenmerken',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp072', source: 'graspieper', textOnly: true, marks: 'lichtere, contrastrijke pieper met zwaar gestreepte flanken, opvallende oogring en witte buitenste staartpennen.'},
+      {id: 'sp294', source: 'oeverpieper', textOnly: true, marks: 'stevige, donkere pieper met weinig contrast, donkere poten, vrij lange donkere snavel, korte vage wenkbrauw en grijswitte buitenste staartpennen. Wintergast aan de kust (kwelders, pieren, basaltblokken), vooral Delta en Waddenzee.'},
+    ],
+    rows: [
+      {label: 'Contrast', values: ['Lichter, scherp gestreept', 'Donker, weinig contrast']},
+      {label: 'Buitenste staartpennen', values: ['Wit', 'Grijswit']},
+      {label: 'Leefgebied', values: ['Open grasland, heide, duinen', 'Kust: kwelders, pieren, dijken']},
+    ],
+    tip: 'Op basaltblokken of pieren langs de kust in de winter is een donkere pieper eerder Oeverpieper.',
   },
   {
     label: 'Graspieper en Boompieper · veldkenmerken',
@@ -2409,6 +2532,19 @@ export const GUIDE_COMPARISONS = [
       {label: 'Vleugel', values: ['Jonge vogels hebben lichte randen aan bruine dekveren.', 'Geelbruine vleugels met donkere patronen.']},
     ],
     tip: 'Een bruine kleur of lange tenen alleen beslist dit niet. Bekijk bij goed zicht de bouw, halsdikte en het vleugelpatroon samen.',
+  },
+  {
+    label: 'Grauwe Gans en Kleine Rietgans · herkenning',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp086', source: 'grauwe-gans', textOnly: true, marks: 'Forse gans met een stevige oranje tot roze snavel. De lichtgrijze voorvleugel valt in vlucht op tegen donkere slagpennen.'},
+      {id: 'sp123', source: 'kleine-rietgans', textOnly: true, marks: 'Gedrongen gans met kortere hals, donkere kop, korte donkere snavel met roze band en roze poten. De bovendelen ogen vaak licht blauwgrijs.'},
+    ],
+    rows: [
+      {label: 'Snavel', values: ['Stevig, overwegend oranje of roze', 'Kort en donker met een roze band']},
+      {label: 'Bouw', values: ['Forser met langere hals', 'Gedrongen met kortere hals en donkerdere kop']},
+    ],
+    tip: 'Roze poten en lichte bovendelen kunnen bij beide voorkomen. Combineer de snaveltekening met halslengte en kopcontrast.',
   },
   {
     label: 'Grauwe Gans en Kolgans · herkenning',

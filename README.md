@@ -5,6 +5,14 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.128 · De app-update op één adres
+
+Open de gewone soortkaart en tik op **3D bekijken**. Er zijn dertien 3D-ingangen: IJsvogel, Buizerd, Ruigpootbuizerd, Koereiger, Kleine Zilverreiger, Koolmees, Pimpelmees, Matkop, Glanskop, Goudhaantje, Vuurgoudhaan, Grote Bonte Specht en Groene Specht. Koolmees gebruikt de geverifieerde hoofdfoto van Charles J. Sharp met bron en licentie. De afgeronde soortkaartcorrecties tot R23 zijn opgenomen.
+
+Bovenaan **Profiel** staan **Nu bijwerken** en het versienummer. De knop installeert een beschikbare release van het appadres dat je hebt geopend of geïnstalleerd. De app behoudt lokaal opgeslagen waarnemingen, foto's en instellingen. **Foto-instellingen** staat in **Weer & gouden uur** op Home en bovenaan **Waar** op de soortkaart.
+
+De soortengids bewaart je zoekterm als je tussen gevonden soorten teruggaat. De zoektoets sluit de invoer. **Filters** blijft bij de zoekbalk tijdens het scrollen. Favorieten gebruiken een gouden ster, waarnemingen een blauw klembord en de fotocollectie een violet foto-icoon.
+
 ## Aviandra 1.27.121 · Matkop en Glanskop in 3D en fotoadvies voor vandaag
 
 Op de soortkaarten van Matkop en Glanskop opent **3D bekijken** het volwassen mannetje of vrouwtje. Bij wisselen blijft de kijkhoek gelijk. Onder **Vleugel** staan de gemiddelde ringmaten en de overlap. Met **Bewaar offline** is het modelpaar per soort zonder netwerk te openen.

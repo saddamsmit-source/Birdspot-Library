@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Versie | **1.10 FINAL · 22-11-2026** · eigenaarbesluit bronverificatie |
-| Status | **FINAL als documentuitgave** na Final QA en eigenaaropdracht van 22-11-2026. Gebaseerd op v1.7 FINAL, met volledige behoudshistorie. v1.8 (#282) en v1.9 (#315) waren afzonderlijke concepten, geen eerdere FINAL. GitHub-merge, hostactivering, inhoudelijke soort-PASS en apprelease zijn **NIET** door deze documentvrijgave uitgevoerd. |
+| Versie | **1.11 · 02-12-2026** · eigenaarbesluit 3D-generatiekwaliteit |
+| Status | Eigenaarbesluit over nieuwe 3D-generaties opgenomen in §3.6. Vorige documentuitgave en herstelpunt v1.10 FINAL van 22-11-2026, met Final QA en volledige historie. GitHub-merge, hostactivering, inhoudelijke soort-PASS en apprelease hebben eigen bewijs. |
 | Herkomst | Eigenaaropdracht "Nieuwe eigenaarbesluiten, livegang en batch M3" (10-11-2026) en het vastgelegde besluit op PR #127 ([comment 6779875047](https://github.com/saddamsmit-source/Birdspot-Library/pull/127#issuecomment-6779875047)) |
-| Geldt voor | Alle soortkaarten van Aviandra: soortdata (`src/data/species.js`), kennisprofielen (`tools/kennisbaseline/knowledge.json`), gidsfoto's en soortaudit |
+| Geldt voor | Alle soortkaarten van Aviandra: soortdata (`src/data/species.js`), kennisprofielen (`tools/kennisbaseline/knowledge.json`), gidsfoto's, soortaudit en nieuwe AI-vogelmodellen in 3D |
 | Gezag | Dit document is de enige Aviandra-normhouder voor inhoudelijke determinatie, media- en fotokwaliteit en bronverificatie; andere bronnen verwijzen hiernaar en creëren geen parallelle normen. |
 
 De regels gelden alleen voor Aviandra. Het algemene App Development Handbook verandert hierdoor niet.
@@ -266,6 +266,15 @@ Voortbouwend op niet-gemergd voorstel v1.8 (#282), onder de eigenaarspoort voor 
 - **Ontbrekende of zwakke foto:** verberg incomplete `Lijkt op`-fotopanelen, maar laat correcte, duidelijke tekst over de zichtbare verschillen beschikbaar. Leg per rol het ontbrekende bewijs vast en toon het aan de eigenaar.
 - **Voortgang:** een ontbrekende optionele vlucht- of juvenielenfoto hoeft niet het andere correcte werk af te keuren, maar de agent mag het gat **nooit automatisch als toestemming voor een volgende batch** behandelen. De eigenaar beslist via §2.3. De foto krijgt zonder bewijs nooit `VERIFIED`.
 
+### 3.6 Nieuwe 3D-generaties (eigenaarbesluit 02-12-2026)
+
+De goedgekeurde Matkop en Glanskop uit Aviandra 1.27.121 zijn de minimumreferentie voor natuurlijk veerreliëf, soortgetrouwe bouw en modeldetail. Maak onderbouwde verschillen tussen volwassen mannetjes en vrouwtjes in een vaste close-up direct zichtbaar. Gebruik gelijk licht en dezelfde kijkhoek bij het wisselen. [Goedgekeurde uitvoering](https://github.com/saddamsmit-source/Birdspot-Library/pull/451)
+
+1. **Verifieer de kenmerken vóór generatie.** Leg soort, leeftijd, geslacht of kleed en een natuurlijke houding vast. Gebruik daadwerkelijk gelezen soortbronnen volgens §2.1, met benoemde foto’s of ringplaten voor de relevante geslachts- en leeftijdskenmerken. Registreer per kenmerk de bron, zichtbare vorm, kleur en positie. Leg overlap en onzekerheid vast. Pas bij de geslachtsvariant alleen de brononderbouwde kenmerken aan.
+2. **Maak hyperrealistische generaties met native 4K-beeldmateriaal.** Gebruik een invoerbeeld en controleer de eindweergave op 3840 × 2160 px, 2160 × 3840 px of hoger in dezelfde beeldverhouding, of vierkant op minimaal 4096 × 4096 px. Controleer veerreliëf, snavel, oog, poten, grip en staart van dichtbij. Leg de oorspronkelijke pixelmaten van het invoerbeeld, de controlerenders en de in de GLB aanwezige kerntexturen apart vast. Opschalen voegt geen native detail toe. Controleer of een geoptimaliseerde appvariant de onderscheidende details behoudt.
+3. **Vergelijk onder gelijke omstandigheden.** Controleer alle geleverde varianten van voren, beide zijkanten, achteren, boven en onder, onder gelijk licht en vanaf dezelfde camera. Leg de uitsneden van onderscheidende kenmerken vast. Man en vrouw krijgen dezelfde kijkhoek bij het wisselen. Ontbreekt een betrouwbaar zichtbaar geslachtskenmerk, benoem dat in de viewer en houd de modellen biologisch geloofwaardig.
+4. **Teken het model en de appweergave af.** Leg bron, generatieherkomst, GLB-bestandsomvang, SHA-256 en de visuele uitkomst per variant vast. Toets markeringen, duidelijke labels, laadtijd op mobiel, terugvalbeeld, offline bewaren en heropenen. Verkeerde determinatiekenmerken, ontbrekend bewijs of onvoldoende zichtbaar detail blokkeren modelgoedkeuring totdat ze zijn hersteld. Review en livegang volgen het bestaande releaseproces.
+
 ---
 
 ## 4. Statussen en presentatie
@@ -282,6 +291,7 @@ Voortbouwend op niet-gemergd voorstel v1.8 (#282), onder de eigenaarspoort voor 
 | App-overzicht | `README.md` §Kwaliteitsnorm |
 | Kennisprofielen | `docs/kennisbaseline/README.md` §2 en §9; validator KV-11..14; tests KB-01..11 |
 | Foto's en soortaudit | `docs/fotokwaliteit/SOORTAUDIT_TRACKER.md` (kop), `tools/fotokwaliteit/soortaudit.mjs`, `vluchtcontrole.json` |
+| 3D-modelgeneraties | Herkomst en soortcontrole per model in `docs/3d/`, de soortkaarten en de betreffende review-PR |
 | Capabilities | `docs/kennisbaseline/README.md` §6 (delta CAP-BIRD-012/015) |
 
 ## 6. Historie
@@ -300,6 +310,8 @@ Voortbouwend op niet-gemergd voorstel v1.8 (#282), onder de eigenaarspoort voor 
 | 1.9 concept | 20-11-2026 | Niet-gemergd voorstel in PR #315: De Visdief-bronroute en bewijs per media-item; als inhoudelijk relevant concept geïntegreerd, niet stilzwijgend als eerdere FINAL geclaimd. |
 | 1.10 FINAL | 22-11-2026 | Eigenaarbesluit: leidende daadwerkelijk gelezen ANWB/Vogelbescherming, foto als snelle check, precieze tekst bij beeldgebrek, eigenaar beslist per materiële lacune, F3 eerst alle 140 inhoudelijk en daarna tweede onafhankelijke/eigenaar-fotoreview. Geen gate-/mediarechtenversoepeling. |
 
+| 1.11 | 02-12-2026 | Eigenaarbesluit: hyperrealistische 3D-generaties, 4K-beeldmateriaal, brongetrouwe soort-, leeftijds- en geslachtskenmerken, reproduceerbare model- en appcontrole (§3.6). |
+
 **Naamupdate 26 november 2026.** Aviandra is de nieuwe naam van App 002. Versie v1.10 en de kwaliteitscriteria blijven van kracht.
 
-**EINDMARKERING — BIRDSPOT KWALITEITSNORM v1.10 FINAL · BRONVERIFICATIE · EIGENAARBESLUIT · DOCUMENT-QA PASS · GEEN LIVE**
+**EINDMARKERING — AVIANDRA KWALITEITSNORM v1.11 · BRONVERIFICATIE EN 3D-GENERATIES**

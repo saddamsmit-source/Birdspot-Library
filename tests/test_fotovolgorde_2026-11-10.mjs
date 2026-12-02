@@ -315,7 +315,7 @@ for (const [label, ids, photos, flight] of [
   ['Kleine en Grote Zilverreiger · in vlucht', ['sp082', 'sp083'],
     ['/assets/species/sp082.webp', '/assets/species/plumage/sp083-flight.webp'], true],
   ['Blauwe Reiger en Purperreiger · volwassen', ['sp081', 'sp084'],
-    ['/assets/species/plumage/sp081-portrait.webp', '/assets/showcase/sp084.webp'], false],
+    ['/assets/species/plumage/sp081-portrait.webp', '/assets/showcase/sp084-portrait-crop.webp'], false],
   ['Blauwe Reiger en Purperreiger · jonge vogels', ['sp081', 'sp084'],
     ['/assets/species/plumage/sp081-juv.webp', '/assets/species/plumage/sp084-juv-europa.webp'], false],
   ['Blauwe Reiger en Purperreiger · in vlucht', ['sp081', 'sp084'],

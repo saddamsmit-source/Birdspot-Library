@@ -38,6 +38,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from guide_filter_controls import click_guide_filter
 
 from test_explorer_species_cluster import LEAFLET_STUB  # offline Leaflet-stub, net als de kaarttests
 
@@ -118,7 +119,7 @@ def main():
 
             def open_species(name, sid):
                 p.locator('.nav-item[data-route="species"]').click()
-                p.locator('#speciesFiltersToggle').click()
+                click_guide_filter(p.locator('#speciesFiltersToggle'))
                 p.locator('#speciesFilters .filter-chip[data-cat="alle"]').click()
                 p.locator('#speciesSearch').fill(name)
                 p.locator(f'.species-row[data-id="{sid}"] .species-row__body').click()
@@ -744,7 +745,7 @@ def main():
 
             open_species("Blauwe Reiger", "sp081")
             purple_heron_card = cmp_card("Purperreiger")
-            assert_photo_pair(cmp_tab(purple_heron_card, "Volwassen"), ["sp081-portrait.webp", "sp084.webp"])
+            assert_photo_pair(cmp_tab(purple_heron_card, "Volwassen"), ["sp081-portrait.webp", "sp084-portrait-crop.webp"])
             assert_photo_pair(cmp_tab(purple_heron_card, "Juveniel"), ["sp081-juv.webp", "sp084-juv-europa.webp"])
             assert_photo_pair(cmp_tab(purple_heron_card, "In vlucht"), ["sp081.webp", "sp084-flight.webp"], in_flight=True)
             close_detail()

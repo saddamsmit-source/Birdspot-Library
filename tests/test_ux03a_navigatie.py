@@ -106,7 +106,7 @@ def main():
         # ── N4 soortengids ───────────────────────────────────────────
         nav(page, 'species')
         guide = page.evaluate("""() => ({ search: !!document.querySelector('#screen-species input[type="search"], #screen-species input'),
-          mine: document.querySelector('#speciesOpenSightings')?.innerText.trim() })""")
+          mine: document.querySelector('#speciesOpenSightings')?.getAttribute('aria-label') })""")
         page.evaluate("""async () => { sessionStorage.setItem('birdspot-open-species', 'sp045'); const a = await import('/src/app.js'); a.navigate('species', { force: true }); }""")
         page.locator('.sd-tabs').wait_for(timeout=12000)
         tabs = page.locator('.sd-tabs [role="tab"]').all_inner_texts()

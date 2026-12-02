@@ -19,7 +19,7 @@ VIEWS = {'under': -89, 'top': 89, 'side': 0, 'quarter': -30}
 def display_bird(page, name, species, *, title=None):
     open_species(page, name, species)
     page.get_by_role('button', name='3D bekijken', exact=True).click()
-    view = page.get_by_role('dialog', name=title or f'{name} · 3D-veldproef', exact=True)
+    view = page.get_by_role('dialog', name=title or f'{name} · 3D', exact=True)
     expect(view).to_have_attribute('data-m3d-state', 'ready', timeout=30_000)
     expect(view).to_have_attribute('data-m3d-species', species)
     return view
@@ -39,7 +39,7 @@ def check_bird(page, base, bird):
 
     page.on('request', observe)
     try:
-        boot(page, base + '?3dtest=1')
+        boot(page, base)
         view = display_bird(page, name, species)
         expect(view.locator('.m3d-vplabel')).to_have_count(1)
         expect(view.locator('.m3d-vplabel')).to_have_text('Mannetje · AI-model')
@@ -96,9 +96,6 @@ def run():
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
             for bird in BIRDS:
-                boot(page, base + '?3dtest=0')
-                open_species(page, *bird[:2])
-                expect(page.locator('[data-open-species-model]')).to_have_count(0)
                 check_bird(page, base, bird)
             assert not errors, errors
             print(f'ROOFVOGELS-3D {width}px PASS · soortscheiding, geslacht, kleed, vier aanzichten en aanwijzers', flush=True)

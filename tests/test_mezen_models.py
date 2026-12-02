@@ -47,10 +47,13 @@ def check_hero(page):
         await img.decode();
         return [new URL(img.src).pathname, img.naturalWidth, img.naturalHeight];
     }""")
-    assert path.endswith('/assets/species/plumage/sp029-hero-portrait.webp')
-    assert (width, height) == (1542, 1600)
-    check_credit(hero, 'TRinaud', 'CC BY 4.0')
+    assert path.endswith('/assets/species/plumage/sp029-hero-sharp.webp')
+    assert (width, height) == (1440, 1800)
+    check_credit(hero, 'Charles J. Sharp', 'CC BY-SA 4.0')
     close_zoom(page, hero.get_by_role('button', name='Vergroot hoofdfoto'))
+    male = page.locator('[data-plumage="adult_m"]')
+    expect(male.locator('.sd-hero-ref')).to_have_text('Foto: de hoofdfoto bovenaan deze kaart.')
+    expect(male.locator('img')).to_have_count(0)
 
 
 def check_view(page, base, bird, files):
@@ -63,13 +66,13 @@ def check_view(page, base, bird, files):
 
     page.on('request', observe)
     try:
-        boot(page, base + '?3dtest=0')
-        open_species(page, name, species)
-        expect(page.get_by_role('button', name='3D bekijken', exact=True)).to_have_count(0)
-        if species == 'sp029':
-            check_hero(page)
-        boot(page, base + '?3dtest=1')
+        boot(page, base)
         assert not requested
+        if species == 'sp029':
+            open_species(page, name, species)
+            check_hero(page)
+            page.locator('.signature-species-detail-close').click()
+            expect(page.locator('.signature-species-detail-overlay')).to_have_count(0)
         view = display_bird(page, name, species)
         expect(view.locator('.m3d-vplabel')).to_have_text('Mannetje · AI-model')
         expect(view.locator('[data-m3d-variants]')).to_be_hidden()
@@ -105,7 +108,7 @@ def check_offline(browser, base, files):
     context = browser.new_context(viewport={'width': 390, 'height': 850}, reduced_motion='reduce')
     page = context.new_page()
     for name, species, _ in MODELS:
-        boot(page, base + '?3dtest=1')
+        boot(page, base)
         view = display_bird(page, name, species)
         view.get_by_role('button', name='Bewaar offline', exact=True).click()
         expect(view.get_by_role('button', name='Wis offline 3D', exact=True)).to_be_enabled(timeout=40000)
@@ -139,10 +142,10 @@ def check_fallback(browser, base, files):
     page = browser.new_page(viewport={'width': 390, 'height': 850}, service_workers='block')
     for name, species, _ in MODELS:
         page.route('**/' + files[species][0], lambda route: route.abort())
-        boot(page, base + '?3dtest=1')
+        boot(page, base)
         open_species(page, name, species)
         page.get_by_role('button', name='3D bekijken', exact=True).click()
-        view = page.get_by_role('dialog', name=f'{name} · 3D-veldproef', exact=True)
+        view = page.get_by_role('dialog', name=f'{name} · 3D', exact=True)
         expect(view).to_have_attribute('data-m3d-state', 'fallback')
         image = view.locator('img')
         assert image.get_attribute('src').endswith(files[species][2])
@@ -167,7 +170,7 @@ if __name__ == '__main__':
             for bird in MODELS:
                 check_view(page, base, bird, files)
             assert not errors, errors
-            print(f'Mezen 3D {width}px PASS · Koolmeesfoto, geslachtsvergelijking, close-ups en testmodus', flush=True)
+            print(f'Mezen 3D {width}px PASS · Koolmeesfoto, geslachtsvergelijking, close-ups en gewone soortkaarten', flush=True)
             page.close()
         check_fallback(browser, base, files)
         check_offline(browser, base, files)

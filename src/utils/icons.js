@@ -63,6 +63,7 @@ const P = {
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',
   binoculars: '<path d="m7 6-2 3-2 8h7l1-8-2-3H7Zm10 0 2 3 2 8h-7l-1-8 2-3h2Z"/><path d="M10 12h4M7 6V4m10 2V4"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="17.5" cy="17" r="2.5"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/>',
+  filter: '<path d="M4 6h16M7 12h10M10 18h4"/>',
 };
 
 export function appIcon(name, className = 'ui-icon') {

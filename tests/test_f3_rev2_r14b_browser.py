@@ -11,6 +11,7 @@ Lokale Chromium; geen Samsung- of previewclaim.
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_filter_controls import click_guide_filter
 
 from test_pilot_offline_new_sighting import Quiet, Server, boot
 from test_plumage_compare_layout import open_species
@@ -29,10 +30,10 @@ def badge(p, sid):
 
 
 def set_status(p, cat):
-    p.locator('#speciesFiltersToggle').click()
+    click_guide_filter(p.locator('#speciesFiltersToggle'))
     p.locator(f'#speciesFilters .filter-chip[data-cat="{cat}"]').click()
     if p.locator('#speciesFilters').is_visible():
-        p.locator('#speciesFiltersToggle').click()
+        click_guide_filter(p.locator('#speciesFiltersToggle'))
 
 
 def list_checks(p):
@@ -41,23 +42,23 @@ def list_checks(p):
     # B1 seizoen
     search.fill('roodstaart')
     p.locator('#speciesList .species-row[data-id="sp051"]').wait_for()
-    p.locator('#seizoenFiltersToggle').click()
+    click_guide_filter(p.locator('#seizoenFiltersToggle'))
     p.locator('.filter-chip--seizoen[data-season="winter"]').click()
-    p.locator('#seizoenFiltersToggle').click()
+    click_guide_filter(p.locator('#seizoenFiltersToggle'))
     p.wait_for_function("() => document.querySelector('#seasonHint').textContent.startsWith('Winter')", timeout=8000)
     assert 'sp051' in rows(p), 'B1 Zwarte Roodstaart ontbreekt in de winterselectie'
-    p.locator('#seizoenFiltersToggle').click()
+    click_guide_filter(p.locator('#seizoenFiltersToggle'))
     p.locator('#seasonHideYearRound').click()
-    p.locator('#seizoenFiltersToggle').click()
+    click_guide_filter(p.locator('#seizoenFiltersToggle'))
     p.wait_for_function("() => document.querySelector('#seasonHint').textContent.includes('zonder jaarrondvogels')", timeout=8000)
     assert 'sp051' not in rows(p), 'B1 Zwarte Roodstaart zichtbaar ondanks Zonder jaarrondvogels'
     search.fill('roodborsttapuit')
     p.wait_for_timeout(300)
     assert 'sp053' not in rows(p), 'B1 Roodborsttapuit (jan-dec) zichtbaar ondanks Zonder jaarrondvogels'
-    p.locator('#seizoenFiltersToggle').click()
+    click_guide_filter(p.locator('#seizoenFiltersToggle'))
     p.locator('#seasonHideYearRound').click()
     p.locator('.filter-chip--seizoen[data-season="winter"]').click()
-    p.locator('#seizoenFiltersToggle').click()
+    click_guide_filter(p.locator('#seizoenFiltersToggle'))
     print('B1 OK — winter: Zwarte Roodstaart zichtbaar; Zonder jaarrondvogels: Zwarte Roodstaart en Roodborsttapuit verborgen', flush=True)
     # B2 status en badges
     search.fill('roodborsttapuit')

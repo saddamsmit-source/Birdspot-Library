@@ -27,6 +27,7 @@ import { profileLists, groupSpeciesByFamily, newSpeciesInYear, topPlaces } from 
 import { availableYears, calculateInsights, validDay } from '../insights/analytics.js';
 import { downloadCsv } from './exportCsv.js';
 import { hasWebLocks } from '../../data/dataLock.js';
+import { appIcon } from '../../utils/icons.js';
 
 const SPECIES_BY_ID = new Map(SPECIES.map(s => [s.id, s]));
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -60,6 +61,14 @@ export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpe
           <p class="profile-header__sub">Jouw waarnemingen, foto's en back-up</p>
         </div>
       </div>
+
+      <section class="profile-update" aria-label="App bijwerken">
+        <button type="button" class="btn btn--secondary" id="profileUpdate" aria-describedby="appVersion profileUpdateStatus">
+          ${appIcon('repeat')} Nu bijwerken
+        </button>
+        <p id="appVersion" class="profile-card__desc">versie ophalen…</p>
+        <p id="profileUpdateStatus" class="profile-update__status" role="status"></p>
+      </section>
 
       <!-- UX-03A: back-up, herstel en instellingen direct bereikbaar (geen zoeken door het hele profiel) -->
       <nav class="profile-jump" aria-label="Snel naar">
@@ -164,16 +173,6 @@ export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpe
         </div>
       </section>
 
-      <!-- App-info -->
-      <section class="profile-section" aria-labelledby="infoHeading">
-        <h2 class="profile-section__title" id="infoHeading">Over de app</h2>
-        <div class="profile-card profile-card--info">
-          <div class="profile-card__info">
-            <div class="profile-card__label">Aviandra</div>
-            <div class="profile-card__desc" id="appVersion">versie ophalen…</div>
-          </div>
-        </div>
-      </section>
     </div>
 
     <!-- Bevestig-dialoog (import) -->
@@ -491,8 +490,8 @@ function renderOverview(sightings) {
       ${st.places ? tile(st.places, st.places === 1 ? 'plek' : 'plekken') : ''}
       ${st.photos ? tile(st.photos, st.photos === 1 ? 'foto' : "foto's") : ''}
     </div>
-    <button type="button" class="profile-row profile-row--sightings" id="profileOpenSightings">
-      <span class="profile-row__name">Mijn waarnemingen</span>
+    <button type="button" class="profile-row profile-row--sightings" id="profileOpenSightings" data-action-tone="sightings">
+      <span class="profile-row__name">${appIcon('observations')} Mijn waarnemingen</span>
       <span class="profile-row__meta">Zoeken, filteren en beheren ›</span>
     </button>
   </section>`;

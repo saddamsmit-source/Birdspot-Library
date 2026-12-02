@@ -5050,6 +5050,28 @@
       "checked": "2026-12-02",
       "certainty": "hoog",
       "publisher": "Ottenby Bird Observatory"
+    },
+    "VB_NOORDSE_KWIK": {
+      "register": "nieuwe soortreferentie",
+      "edition": "Online geraadpleegd 02-12-2026",
+      "scope": "Nederland",
+      "checked": "2026-12-02",
+      "certainty": "hoog",
+      "publisher": "Vogelbescherming Nederland",
+      "label": "Vogelbescherming — Noordse kwikstaart",
+      "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/noordse-kwikstaart",
+      "confirms": "mannetje geheel donker blauwgrijze kop met donkerdere oorstreek, geen wenkbrauwstreep; vrouwtje valer geel; najaar moeilijk te scheiden van Gele Kwikstaart; doortrek eind april–eind mei"
+    },
+    "VB_ENGELSE_KWIK": {
+      "register": "nieuwe soortreferentie",
+      "edition": "Online geraadpleegd 02-12-2026",
+      "scope": "Nederland",
+      "checked": "2026-12-02",
+      "certainty": "hoog",
+      "publisher": "Vogelbescherming Nederland",
+      "label": "Vogelbescherming — Engelse kwikstaart",
+      "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/engelse-kwikstaart",
+      "confirms": "mannetje groengele kop, gele onderdelen; vrouwtjes en jongen van de drie vormen valer en lastiger; uiterst schaarse broedvogel, vooral Bollenstreek"
     }
   },
   "sp021": {
@@ -17276,11 +17298,13 @@
       }
     ],
     "caution": {
-      "text": "Gebruik geel op de onderzijde samen met pootkleur, mantel en staart. Vrouwtjes en jonge vogels kunnen bleek zijn.",
+      "text": "Gebruik geel op de onderzijde samen met pootkleur, mantel en staart. Vrouwtjes en jonge vogels kunnen bleek zijn. Mannetjes van Noordse en Engelse Kwikstaart zijn in het voorjaar goed te herkennen aan de kop; vrouwtjes en jonge vogels van de drie vormen zijn vaak niet met zekerheid te onderscheiden.",
       "sources": [
         "VB_GELE_KWIKSTAART",
         "VB_GROTE_GELE_KWIKSTAART",
-        "BZH_GELE_KWIKSTAART"
+        "BZH_GELE_KWIKSTAART",
+        "VB_NOORDSE_KWIK",
+        "VB_ENGELSE_KWIK"
       ]
     },
     "critical": [
@@ -17316,10 +17340,12 @@
     ],
     "detail": [
       {
-        "text": "Een volwassen vrouwtje is doorgaans valer dan een mannetje in broedkleed. Intensiteit en koptekening variëren per vorm en individu.",
+        "text": "Een volwassen vrouwtje is doorgaans valer dan een mannetje in broedkleed. Intensiteit en koptekening variëren per vorm en individu; vrouwtjes van Gele, Noordse en Engelse Kwikstaart zijn vaak niet met zekerheid te scheiden.",
         "sources": [
+          "BZH_GELE_KWIKSTAART",
+          "VB_ENGELSE_KWIK",
           "VB_GELE_KWIKSTAART",
-          "BZH_GELE_KWIKSTAART"
+          "VB_NOORDSE_KWIK"
         ],
         "topic": "geslacht"
       },

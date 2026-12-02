@@ -3,25 +3,53 @@
 const UPDATE_INTERVAL_MS = 60_000;
 const UPDATE_COOLDOWN_MS = 30_000;
 const ACTIVATION_TIMEOUT_MS = 15_000;
+const INSTALLATION_TIMEOUT_MS = 45_000;
 const AVAILABLE_MESSAGE = 'Nieuwe versie beschikbaar';
+const INPUT_MESSAGE = 'Sla je invoer op of sluit het formulier en tik daarna opnieuw.';
+const OFFLINE_MESSAGE = 'Je bent offline. Maak verbinding om op updates te controleren.';
 
 function hasActiveInput() {
   return Boolean(document.querySelector(
     '#addSightingSheet, .manual-pin-dialog, ' +
     '#mapPinPanel:not([hidden]), #mapDetailSheet.open, #confirmOverlay:not([hidden]), ' +
-    '#btnImport:disabled, #btnExport:disabled, #filmEditor:not([hidden])'
+    '#btnImport:disabled, #btnExport:disabled, #filmEditor:not([hidden]), .sd-guide-editor[open]'
   ));
 }
 
-if ('serviceWorker' in navigator) {
+const profileStatus = () => document.getElementById('profileUpdateStatus');
+
+function showProfileStatus(text) {
+  const status = profileStatus();
+  if (status && status.textContent !== text) status.textContent = text;
+}
+
+function waitForInstallation(worker) {
+  if (!worker || ['installed', 'activated', 'redundant'].includes(worker.state)) return;
+  return new Promise((resolve, reject) => {
+    const timer = window.setTimeout(() => {
+      worker.removeEventListener('statechange', onStateChange);
+      reject(new Error('Installatietijd overschreden'));
+    }, INSTALLATION_TIMEOUT_MS);
+    function onStateChange() {
+      if (!['installed', 'activated', 'redundant'].includes(worker.state)) return;
+      window.clearTimeout(timer);
+      worker.removeEventListener('statechange', onStateChange);
+      resolve();
+    }
+    worker.addEventListener('statechange', onStateChange);
+  });
+}
+
+const ready = (async () => {
+  if (!('serviceWorker' in navigator)) return null;
   const serviceWorker = navigator.serviceWorker;
   // Relatief (i.p.v. vast "/sw.js") zodat registratie en scope ook onder een
   // subpad kloppen (bv. een GitHub Pages-projectpagina) — zie sw.js SCOPE_PATH.
-  serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+  return serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
     let controller = serviceWorker.controller;
     let activationTimer;
     let reloadAvailable = false;
-    let checkingUpdate = false;
+    let updateCheck;
     let lastUpdateCheck = -Infinity;
     const popup = document.createElement('aside');
     popup.id = 'appUpdatePopup';
@@ -53,26 +81,34 @@ if ('serviceWorker' in navigator) {
       popup.hidden = !available && !activationTimer;
     }
 
-    button.addEventListener('click', () => {
+    function applyUpdate() {
+      if (activationTimer) return;
       if (hasActiveInput()) {
-        showMessage('Sla je invoer op of sluit het formulier en tik daarna opnieuw.');
+        showMessage(INPUT_MESSAGE);
+        showProfileStatus(INPUT_MESSAGE);
         return;
       }
       if (reloadAvailable) {
+        showProfileStatus('Aviandra wordt bijgewerkt…');
         location.reload();
       } else if (reg.waiting) {
         const waiting = reg.waiting;
         button.disabled = true;
         showMessage('Aviandra wordt bijgewerkt…');
+        showProfileStatus('Aviandra wordt bijgewerkt…');
+        document.getElementById('profileUpdate')?.setAttribute('aria-busy', 'true');
         activationTimer = window.setTimeout(() => {
           activationTimer = undefined;
           button.disabled = false;
           showAvailableUpdate();
           if (!popup.hidden) showMessage('Bijwerken duurde te lang. Probeer opnieuw.');
+          document.getElementById('profileUpdate')?.removeAttribute('aria-busy');
+          showProfileStatus('Bijwerken duurde te lang. Probeer opnieuw.');
         }, ACTIVATION_TIMEOUT_MS);
         waiting.postMessage({ type: 'apply-update' });
       }
-    });
+    }
+    button.addEventListener('click', applyUpdate);
 
     serviceWorker.addEventListener('controllerchange', () => {
       const previousController = controller;
@@ -83,14 +119,15 @@ if ('serviceWorker' in navigator) {
         activationTimer = undefined;
         reloadAvailable = true;
         button.disabled = false;
+        document.getElementById('profileUpdate')?.removeAttribute('aria-busy');
         if (reloadRequested && !hasActiveInput()) {
           location.reload();
           return;
         }
         showAvailableUpdate();
-        showMessage(hasActiveInput()
-          ? 'Sla je invoer op of sluit het formulier en tik daarna opnieuw.'
-          : AVAILABLE_MESSAGE);
+        const status = hasActiveInput() ? INPUT_MESSAGE : AVAILABLE_MESSAGE;
+        showMessage(status);
+        showProfileStatus(status);
       }
     });
 
@@ -98,23 +135,49 @@ if ('serviceWorker' in navigator) {
       reg.installing?.addEventListener('statechange', showAvailableUpdate);
     }
 
-    async function checkForUpdate(reconnected = false) {
+    function fetchUpdate() {
+      if (!updateCheck) {
+        lastUpdateCheck = performance.now();
+        updateCheck = reg.update().finally(() => {
+          updateCheck = undefined;
+          showAvailableUpdate();
+        });
+      }
+      return updateCheck;
+    }
+
+    function checkForUpdate(reconnected = false) {
       showAvailableUpdate();
       const now = performance.now();
-      if (!reg.active || reg.installing || reg.waiting || reloadAvailable || checkingUpdate ||
+      if (!reg.active || reg.installing || reg.waiting || reloadAvailable || updateCheck ||
           !navigator.onLine || document.visibilityState !== 'visible' ||
           (!reconnected && now - lastUpdateCheck < UPDATE_COOLDOWN_MS)) return;
 
-      checkingUpdate = true;
-      lastUpdateCheck = now;
-      try {
-        await reg.update();
-      } catch {
-        // Een verbroken verbinding of verlopen sessie laat de huidige versie gewoon werken.
-      } finally {
-        checkingUpdate = false;
-        showAvailableUpdate();
+      fetchUpdate().catch(() => {});
+    }
+
+    async function manualUpdate() {
+      if (activationTimer) return true;
+      if (!reg.waiting && !reloadAvailable) {
+        if (!navigator.onLine) { showProfileStatus(OFFLINE_MESSAGE); return false; }
+        try {
+          if (!reg.installing) await fetchUpdate();
+          const worker = reg.installing;
+          await waitForInstallation(worker);
+          if (worker?.state === 'redundant' && !reg.waiting && !reloadAvailable) {
+            throw new Error('Installatie mislukt');
+          }
+        } catch {
+          showProfileStatus(navigator.onLine ? 'Update controleren mislukt. Probeer opnieuw.' : OFFLINE_MESSAGE);
+          return false;
+        }
       }
+      if (!reg.waiting && !reloadAvailable) {
+        showProfileStatus('Je gebruikt de nieuwste versie.');
+        return false;
+      }
+      applyUpdate();
+      return Boolean(activationTimer || (reloadAvailable && !hasActiveInput()));
     }
 
     reg.addEventListener('updatefound', watchInstalling);
@@ -124,7 +187,27 @@ if ('serviceWorker' in navigator) {
     document.addEventListener('visibilitychange', () => checkForUpdate());
     window.setInterval(() => checkForUpdate(), UPDATE_INTERVAL_MS);
     checkForUpdate();
+    return manualUpdate;
   }).catch(err => {
     console.warn('[SW] Registratie mislukt:', err.message);
+    return null;
   });
-}
+})();
+
+let manualCheck;
+document.addEventListener('click', async event => {
+  const button = event.target.closest?.('#profileUpdate');
+  if (!button || manualCheck) return;
+  button.setAttribute('aria-busy', 'true');
+  showProfileStatus('Controleren op updates…');
+  manualCheck = ready.then(update => {
+    if (update) return update();
+    showProfileStatus('Bijwerken is niet beschikbaar. Open Aviandra opnieuw in je browser.');
+    return false;
+  });
+  try {
+    if (!await manualCheck) button.removeAttribute('aria-busy');
+  } finally {
+    manualCheck = undefined;
+  }
+});
