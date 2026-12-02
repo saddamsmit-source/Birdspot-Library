@@ -7,7 +7,7 @@
 // - Offline alleen na "Bewaar offline" in een eigen cache (los van de gidsmedia).
 
 import { egretModel } from './model3dEgret.js';
-import { disposeEgretSculpt, egretPoint, sculptEgret } from './model3dEgretShape.js';
+import { disposePreparedModel, egretPoint, replaceAlbedo, sculptEgret } from './model3dEgretShape.js';
 
 const base = new URL('../../../', import.meta.url);
 const THREE_URL = new URL('src/vendor/three/aviandra-three.min.js', base).href;
@@ -49,6 +49,10 @@ function modelUrls(model, includeFallback = false) {
     ? [...model.a.variants, ...model.b.variants]
     : model.variants;
   const files = variants.flatMap(variant => variant.albedo ? [variant.file, variant.albedo] : [variant.file]);
+  for (const option of model.sexes ?? []) {
+    if (option.file) files.push(option.file);
+    if (option.albedo) files.push(option.albedo);
+  }
   if (includeFallback && model.fallbackImage) files.push(model.fallbackImage);
   return [THREE_URL, MANIFEST_URL, ...new Set(files.map(asset))];
 }
@@ -151,7 +155,7 @@ export function open3D({ id, title, returnFocus }) {
     } catch (error) {
       if (closed) return;
       console.warn('3D-weergave niet beschikbaar:', error);
-      const photos = [{ src: `assets/models3d/${id}.jpg`, label: title, alt: `Aanzicht van het 3D-model · ${title}` }];
+      const photos = [{ src: model?.fallbackImage ?? `assets/models3d/${id}.jpg`, label: title, alt: `Aanzicht van het 3D-model · ${title}` }];
       body.innerHTML = fallbackHtml({ photos, texts: model?.fallback }, navigator.onLine === false
         ? 'Dit 3D-model is offline niet beschikbaar.'
         : 'Dit 3D-model kon niet worden geopend. Sluit het venster om het opnieuw te proberen.');
@@ -168,13 +172,15 @@ async function createViewer({ THREE, model, body, overlay }) {
   const pairMode = model.mode === 'pair';
   const standingPair = pairMode && model.pose === 'staand';
   let sex = model.sexes?.[0];
-  const standing = standingPair || Boolean(sex);
+  const flight = model.pose === 'vlucht';
+  const standing = standingPair || Boolean(sex && !flight);
   const standingViews = {
     side: { azimuth: 0, elevation: 5, distanceFactor: .93 },
     quarter: { azimuth: 30, elevation: 9, distanceFactor: .93 },
     front: { azimuth: 90, elevation: 4, distanceFactor: .93 },
   };
-  const variants = `<div class="m3d-seg" role="group" aria-label="${pairMode || sex ? 'Kleed' : 'Geslacht'}" data-m3d-variants ${standingPair && model.pairs.length === 1 ? 'hidden' : ''}></div>`;
+  const hideVariants = standingPair && model.pairs.length === 1 || flight && !pairMode && model.variants.length === 1;
+  const variants = `<div class="m3d-seg" role="group" aria-label="${pairMode || sex ? 'Kleed' : 'Geslacht'}" data-m3d-variants ${hideVariants ? 'hidden' : ''}></div>`;
   const variantError = '<p class="m3d-note" data-m3d-variant-error role="status" hidden></p>';
   const sexPicker = sex ? `<div class="m3d-plumage-picker m3d-seg" role="group" aria-label="Geslacht">
     ${model.sexes.map(choice => `<button type="button" data-m3d-sex="${esc(choice.key)}" aria-pressed="${choice === sex}">${esc(choice.label)}</button>`).join('')}
@@ -196,12 +202,12 @@ async function createViewer({ THREE, model, body, overlay }) {
           <button type="button" data-view="side">Zijaanzicht</button>
           <button type="button" data-view="quarter">Driekwart</button>
           <button type="button" data-view="front">Vooraanzicht</button></div>`
-        : pairMode ? `<div class="m3d-seg" role="group" aria-label="Aanzicht">
+        : flight ? `<div class="m3d-seg" role="group" aria-label="Aanzicht">
           <button type="button" data-view="under">Onder</button>
           <button type="button" data-view="top">Boven</button>
           <button type="button" data-view="side">Zij</button>
-          <button type="button" data-view="quarter">Driekwart</button></div>
-        <div class="m3d-seg" role="group" aria-label="Staart" data-tail-group>
+          <button type="button" data-view="quarter">Driekwart</button></div>` : ''}
+      ${flight && pairMode ? `<div class="m3d-seg" role="group" aria-label="Staart" data-tail-group>
           <button type="button" data-tail="fanned" aria-pressed="true">Staart gespreid</button>
           <button type="button" data-tail="closed" aria-pressed="false">Staart gesloten</button></div>` : ''}
       <div class="m3d-chips" role="group" aria-label="Kenmerken">
@@ -248,7 +254,7 @@ async function createViewer({ THREE, model, body, overlay }) {
   const slots = pairMode ? { a: { scene: makeScene(), spec: model.a }, b: { scene: makeScene(), spec: model.b } }
     : { a: { scene: makeScene(), spec: model } };
   const glbCache = new Map();
-  const egretSculpts = new Map();
+  const preparedModels = new Map();
   const textureImages = new Map();
   const loadGlb = file => {
     if (!glbCache.has(file)) {
@@ -260,26 +266,35 @@ async function createViewer({ THREE, model, body, overlay }) {
     return glbCache.get(file);
   };
 
-  async function loadEgret(variant, choice) {
+  async function loadIndividual(variant, choice) {
     const key = `${variant.key}:${choice.key}`;
-    if (!egretSculpts.has(key)) {
-      if (variant.albedo && !textureImages.has(variant.albedo)) {
+    if (!preparedModels.has(key)) {
+      const map = choice.albedo || variant.albedo;
+      if (map && !textureImages.has(map)) {
         const image = new Image();
-        image.src = asset(variant.albedo);
-        textureImages.set(variant.albedo, image.decode().then(() => image).catch(error => {
-          textureImages.delete(variant.albedo);
+        image.src = asset(map);
+        textureImages.set(map, image.decode().then(() => image).catch(error => {
+          textureImages.delete(map);
           throw error;
         }));
       }
-      const prepared = Promise.all([loadGlb(variant.file), textureImages.get(variant.albedo)])
-        .then(([source, albedo]) => sculptEgret(source, model.species, choice.key, variant.key, albedo))
+      const prepared = Promise.all([loadGlb(choice.file ?? variant.file), textureImages.get(map)])
+        .then(([source, albedo]) => {
+          if (!flight) return sculptEgret(source, model.species, choice.key, variant.key, albedo);
+          const root = source.clone(true);
+          root.scale.setScalar(choice.scale ?? 1);
+          if (albedo) root.traverse(mesh => {
+            if (mesh.isMesh) replaceAlbedo(mesh, albedo);
+          });
+          return root;
+        })
         .catch(error => {
-          egretSculpts.delete(key);
+          preparedModels.delete(key);
           throw error;
         });
-      egretSculpts.set(key, prepared);
+      preparedModels.set(key, prepared);
     }
-    return egretSculpts.get(key);
+    return preparedModels.get(key);
   }
 
   let pairKey = pairMode ? model.pairs[0].key : null;
@@ -331,7 +346,7 @@ async function createViewer({ THREE, model, body, overlay }) {
       if (tailGroup) tailGroup.hidden = !Object.values(slots).every(sl => hasTailStates(sl.root));
     } else {
       const variant = model.variants.find(v => v.key === selected);
-      const root = choice ? await loadEgret(variant, choice) : await loadGlb(variant.file);
+      const root = choice ? await loadIndividual(variant, choice) : await loadGlb(variant.file);
       if (disposed) return;
       setVariant('a', variant, root);
       variantKey = selected;
@@ -355,7 +370,8 @@ async function createViewer({ THREE, model, body, overlay }) {
     const box = new THREE.Box3();
     for (const s of Object.values(slots)) if (s.root) box.expandByObject(s.root);
     const sphere = box.getBoundingSphere(new THREE.Sphere());
-    radius = sphere.radius;
+    const largestScale = flight && sex ? Math.max(...model.sexes.map(option => option.scale ?? 1)) / (sex.scale ?? 1) : 1;
+    radius = sphere.radius * largestScale;
     centre.copy(pairMode ? new THREE.Vector3(0, sphere.center.y, 0) : sphere.center);
     target.copy(centre);
     controls.target.copy(target);
@@ -363,7 +379,7 @@ async function createViewer({ THREE, model, body, overlay }) {
     controls.maxDistance = radius * 6;
   }
 
-  function setView({ azimuth, elevation, distanceFactor }, focus = null) {
+  function setView({ azimuth, elevation, distanceFactor, level = false }, focus = null) {
     featureOffsets = null;
     // Kenmerkaanzicht: draai rond een punt tussen modelcentrum en kenmerk, zodat het kenmerk in beeld blijft.
     target.copy(focus ? centre.clone().lerp(focus, 0.7) : centre);
@@ -376,19 +392,19 @@ async function createViewer({ THREE, model, body, overlay }) {
     const d = (radius / Math.sin(Math.min(vfov, hfov) / 2)) * (distanceFactor ?? 1);
     const az = THREE.MathUtils.degToRad(azimuth), el = THREE.MathUtils.degToRad(Math.max(-89.5, Math.min(89.5, elevation)));
     camera.position.set(target.x + d * Math.cos(el) * Math.sin(az), target.y + d * Math.sin(el), target.z + d * Math.cos(el) * Math.cos(az));
-    camera.up.set(0, 1, 0);
+    camera.up.set(level ? 1 : 0, level ? 0 : 1, 0);
     controls.update();
     render();
   }
-  // Vliegend paar: vaste aanzichten van onder, boven, opzij (vleugelpunt) en driekwart van onderen.
+  // Show the wings level from above and below. Frame the shorter body more tightly from the side.
   const flightViews = {
-    under: { azimuth: 0, elevation: -89, distanceFactor: 1.0 },
-    top: { azimuth: 0, elevation: 89, distanceFactor: 1.0 },
-    side: { azimuth: 0, elevation: 0, distanceFactor: 1.0 },
-    quarter: { azimuth: 35, elevation: -30, distanceFactor: 1.0 },
+    under: { azimuth: 0, elevation: -89, distanceFactor: 1.02, level: true },
+    top: { azimuth: 0, elevation: 89, distanceFactor: 1.02, level: true },
+    side: { azimuth: 0, elevation: 0, distanceFactor: .56 },
+    quarter: { azimuth: 35, elevation: -30, distanceFactor: .86 },
     front: { azimuth: 90, elevation: 4, distanceFactor: 1.0 },
   };
-  const defaultView = standing ? standingViews.quarter : pairMode ? { azimuth: 25, elevation: -55, distanceFactor: 1.0 } : { azimuth: 18, elevation: 6, distanceFactor: 1.0 };
+  const defaultView = standing ? standingViews.quarter : flight ? flightViews.quarter : { azimuth: 18, elevation: 6, distanceFactor: 1.0 };
 
   function viewports() {
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -428,8 +444,9 @@ async function createViewer({ THREE, model, body, overlay }) {
     const baseAnchor = spec.anchors?.[chip.anchor];
     const variantAnchor = slots[slotKey].variant?.anchors?.[chip.anchor];
     if (!sex) return variantAnchor || baseAnchor;
-    const anchor = { ...baseAnchor, ...variantAnchor };
+    const anchor = { ...baseAnchor, ...variantAnchor, ...sex.anchors?.[chip.anchor] };
     if (anchor.position && anchor.normal) {
+      if (flight) return { ...anchor, position: anchor.position.map(value => value * (sex.scale ?? 1)) };
       return { ...anchor, position: egretPoint(model.species, sex.key, variantKey, ...anchor.position) };
     }
   }
@@ -483,6 +500,7 @@ async function createViewer({ THREE, model, body, overlay }) {
   function chipText(chip) {
     if (!chip) return '';
     if (typeof chip.text === 'string') return chip.text;
+    if (flight && sex && chip.text[sex.key]) return chip.text[sex.key];
     return chip.text[pairMode ? (chip.text[pairKey] !== undefined ? pairKey : 'male') : variantKey] || '';
   }
   function updateChipPanel() {
@@ -640,7 +658,7 @@ async function createViewer({ THREE, model, body, overlay }) {
     cancelAnimationFrame(raf);
     ro.disconnect();
     controls.dispose();
-    for (const prepared of egretSculpts.values()) prepared.then(disposeEgretSculpt, () => {});
+    for (const prepared of preparedModels.values()) prepared.then(disposePreparedModel, () => {});
     for (const asset of glbCache.values()) {
       asset.then(root => root.traverse(object => {
         object.geometry?.dispose?.();

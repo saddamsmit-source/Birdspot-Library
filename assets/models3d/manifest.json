@@ -1200,6 +1200,472 @@
           }
         }
       ]
+    },
+    {
+      "id": "buizerd",
+      "species": "sp005",
+      "mode": "single",
+      "pose": "vlucht",
+      "guideStatus": "TEST_ONLY",
+      "sexes": [
+        {
+          "key": "male",
+          "label": "Mannetje",
+          "scale": 0.9797
+        },
+        {
+          "key": "female",
+          "label": "Vrouwtje",
+          "scale": 1.0203
+        }
+      ],
+      "variants": [
+        {
+          "key": "midden",
+          "label": "Middenkleed",
+          "file": "assets/models3d/sp005-tripo-flight.glb",
+          "aiGenerated": true,
+          "bytes": 3120944,
+          "sha256": "fbca7dd64918d993c93fc1b5f1a476cd4d641d0af528b7542ab7e8c3b316d864"
+        },
+        {
+          "key": "licht",
+          "label": "Licht kleed",
+          "albedo": "assets/models3d/sp005-tripo-licht.webp",
+          "file": "assets/models3d/sp005-tripo-flight.glb",
+          "aiGenerated": true,
+          "bytes": 3120944,
+          "sha256": "fbca7dd64918d993c93fc1b5f1a476cd4d641d0af528b7542ab7e8c3b316d864"
+        },
+        {
+          "key": "donker",
+          "label": "Donker kleed",
+          "albedo": "assets/models3d/sp005-tripo-donker.webp",
+          "file": "assets/models3d/sp005-tripo-flight.glb",
+          "aiGenerated": true,
+          "bytes": 3120944,
+          "sha256": "fbca7dd64918d993c93fc1b5f1a476cd4d641d0af528b7542ab7e8c3b316d864"
+        }
+      ],
+      "anchors": {
+        "borst": {
+          "position": [
+            0.09,
+            -0.06115,
+            0
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "mantel": {
+          "position": [
+            -0.023,
+            0.05856,
+            0.056
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        "pols": {
+          "position": [
+            0.112,
+            0.08542,
+            0.31
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "handpennen": {
+          "position": [
+            0.171443,
+            0.05069,
+            0.539397
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "achterrand": {
+          "position": [
+            -0.011,
+            0.05901,
+            0.29
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "staart": {
+          "position": [
+            -0.218,
+            0.0581,
+            0.013
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      "chips": [
+        {
+          "key": "borst",
+          "anchor": "borst",
+          "label": "Borst",
+          "text": {
+            "midden": "Donkere en lichte borstveren vormen een onregelmatig patroon.",
+            "licht": "Een lichte onderzijde kan samengaan met donkere vlekken op keel en borst.",
+            "donker": "De onderzijde is overwegend donker. Ook donkere vogels houden plaatselijk lichtere veren."
+          },
+          "view": {
+            "azimuth": 15,
+            "elevation": -81,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "mantel",
+          "anchor": "mantel",
+          "label": "Mantel",
+          "text": "De rug en bovenste vleugeldekveren zijn meestal bruin, ook bij lichte vogels.",
+          "view": {
+            "azimuth": 15,
+            "elevation": 81,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "pols",
+          "anchor": "pols",
+          "label": "Pols",
+          "text": "Ook Buizerds kunnen donkere polsmarkeringen hebben. Beoordeel tegelijk staart en vleugelvorm.",
+          "view": {
+            "azimuth": 15,
+            "elevation": -81,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "handpennen",
+          "anchor": "handpennen",
+          "label": "Handpennen",
+          "text": "Let op de langere, uitgespreide buitenste slagpennen met donkere toppen.",
+          "view": {
+            "azimuth": 15,
+            "elevation": -81,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "achterrand",
+          "anchor": "achterrand",
+          "label": "Vleugelachterrand",
+          "text": "Een volwassen vogel heeft vaak een donkere achterrand. De mate van contrast varieert.",
+          "view": {
+            "azimuth": 15,
+            "elevation": -81,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "staart",
+          "anchor": "staart",
+          "label": "Staartbanden",
+          "text": "De bruine staart heeft fijne dwarsbanden en bij volwassen vogels vaak een bredere band bij de punt.",
+          "view": {
+            "azimuth": 15,
+            "elevation": 81,
+            "distanceFactor": 0.5
+          }
+        }
+      ],
+      "note": "Drie voorbeelden van de geleidelijke kleedvariatie bij volwassen Buizerds. Elk kleed komt bij beide geslachten voor. Het vrouwtje is gemiddeld groter, met overlap.",
+      "fallbackImage": "assets/models3d/buizerd.jpg",
+      "fallback": [
+        "Bekijk samen de bouw, fijn gebandeerde bruine staart en brede vleugels. Het verenkleed varieert van zeer licht tot zeer donker."
+      ]
+    },
+    {
+      "id": "ruigpootbuizerd",
+      "species": "sp253",
+      "mode": "single",
+      "pose": "vlucht",
+      "guideStatus": "TEST_ONLY",
+      "sexes": [
+        {
+          "key": "male",
+          "label": "Mannetje",
+          "scale": 0.94,
+          "file": "assets/models3d/sp253-tripo-flight-man.glb",
+          "bytes": 2776780,
+          "sha256": "bca85001b343a8be831942e655e1839be231aef49c7ed4c1b4c44d448e086baa",
+          "anchors": {
+            "borst": {
+              "position": [
+                0.104,
+                -0.0919,
+                0.0
+              ],
+              "normal": [
+                0,
+                -1,
+                0
+              ]
+            },
+            "buikschild": {
+              "position": [
+                -0.013,
+                -0.03152,
+                -0.024
+              ],
+              "normal": [
+                0,
+                -1,
+                0
+              ]
+            },
+            "pols": {
+              "position": [
+                0.12,
+                0.07839,
+                0.34
+              ],
+              "normal": [
+                0,
+                -1,
+                0
+              ]
+            },
+            "handpennen": {
+              "position": [
+                0.09,
+                0.02785,
+                0.575
+              ],
+              "normal": [
+                0,
+                -1,
+                0
+              ]
+            },
+            "staartbasis": {
+              "position": [
+                -0.16,
+                0.08235,
+                0.012
+              ],
+              "normal": [
+                0,
+                1,
+                0
+              ]
+            },
+            "staartbanden": {
+              "position": [
+                -0.268,
+                0.06345,
+                0.012
+              ],
+              "normal": [
+                0,
+                1,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "key": "female",
+          "label": "Vrouwtje",
+          "scale": 1
+        }
+      ],
+      "variants": [
+        {
+          "key": "adult",
+          "label": "Volwassen",
+          "file": "assets/models3d/sp253-tripo-flight.glb",
+          "aiGenerated": true,
+          "bytes": 2960536,
+          "sha256": "b6ddeb47510ed2768ce0ab8c813d3f55e8ed323035a3e2130c3bcfd232b1617a"
+        }
+      ],
+      "anchors": {
+        "borst": {
+          "position": [
+            0.103,
+            -0.08336,
+            0
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "buikschild": {
+          "position": [
+            -0.011,
+            -0.04776,
+            -0.026
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "pols": {
+          "position": [
+            0.145,
+            0.08558,
+            0.32
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "handpennen": {
+          "position": [
+            0.101,
+            0.04826,
+            0.6
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "staartbasis": {
+          "position": [
+            -0.157,
+            0.07933,
+            0.012
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        "staartbanden": {
+          "position": [
+            -0.232,
+            0.04962,
+            0.012
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      "chips": [
+        {
+          "key": "borst",
+          "anchor": "borst",
+          "label": "Kop en borst",
+          "text": {
+            "male": "Bij dit mannetje zijn kop en bovenborst sterker donker getekend.",
+            "female": "Bij dit vrouwtje steken de lichtere kop en borst af tegen de donkere buik."
+          },
+          "view": {
+            "azimuth": 15,
+            "elevation": -81,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "buikschild",
+          "anchor": "buikschild",
+          "label": "Buikschild",
+          "text": {
+            "male": "De buik kan lichter getekend zijn dan de bovenborst, met plaatselijk witte veertjes.",
+            "female": "Dit volwassen vrouwtje heeft een groot, donker en vrij aaneengesloten buikschild."
+          },
+          "view": {
+            "azimuth": 15,
+            "elevation": -81,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "pols",
+          "anchor": "pols",
+          "label": "Polsvlek",
+          "text": {
+            "male": "Deze polsvlek valt minder op tegen de sterker getekende ondervleugeldekveren.",
+            "female": "De donkere polsvlek contrasteert met lichtere dekveren eromheen."
+          },
+          "view": {
+            "azimuth": 15,
+            "elevation": -81,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "handpennen",
+          "anchor": "handpennen",
+          "label": "Handpennen",
+          "text": "Lichtgekleurde slagpennen eindigen doorgaans in donkere toppen.",
+          "view": {
+            "azimuth": 15,
+            "elevation": -81,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "staartbasis",
+          "anchor": "staartbasis",
+          "label": "Lichte staartbasis",
+          "text": "Een brede lichte staartbasis valt het duidelijkst op aan de bovenzijde.",
+          "view": {
+            "azimuth": 15,
+            "elevation": 81,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "staartbanden",
+          "anchor": "staartbanden",
+          "label": "Staartbanden",
+          "text": {
+            "male": "Bij dit mannetje liggen smallere dwarsbanden vóór de brede band bij de punt.",
+            "female": "Dit vrouwtje toont één brede, donkere band bij het uiteinde."
+          },
+          "view": {
+            "azimuth": 15,
+            "elevation": 81,
+            "distanceFactor": 0.5
+          }
+        }
+      ],
+      "note": "Twee volwassen voorbeeldvogels. Bekijk staartbanden, polsvlek en buik samen. Jonge vogels kunnen qua patroon op een vrouwtje lijken.",
+      "fallbackImage": "assets/models3d/ruigpootbuizerd.jpg",
+      "fallback": [
+        "Let samen op de lichte staartbasis, donkere staartband en polsvlekken. Bij deze soort zijn de loopbenen bevederd."
+      ],
+      "legacyFiles": [
+        "assets/models3d/sp253-tripo-man.webp"
+      ]
     }
   ]
 }
