@@ -1954,7 +1954,7 @@
       "speciesLabel": "Goudhaantje",
       "mode": "single",
       "pose": "staand",
-      "guideStatus": "TEST_ONLY",
+      "guideStatus": "RELEASED",
       "sexes": [
         {
           "key": "male",
@@ -2053,15 +2053,16 @@
           }
         }
       ],
-      "note": "AI-model van een volwassen vogel. In rust kunnen gele veertjes het oranje in de kruin bedekken.",
+      "note": "Volwassen AI-model. Tik op Kruin voor het oranje midden van het mannetje en het overwegend gele midden van het vrouwtje. Bij een rustige vogel kunnen gele veertoppen het oranje bedekken.",
       "fallback": [
-        "Egaal grijsbeige, met een lichte zone rond het zwarte oog. De opvallende witte wenkbrauw en zwarte oogstreep horen bij de Vuurgoudhaan."
+        "Egaal grijsbeige, met een lichte zone rond het zwarte oog. De opvallende witte wenkbrauw en zwarte oogstreep horen bij de Vuurgoudhaan.",
+        "Bij volwassen vogels is het midden van de kruin oranje bij het mannetje en overwegend geel bij het vrouwtje."
       ],
       "fallbackImage": "assets/models3d/sp063-tripo-veld-preview.jpg",
       "standingQuarterView": {
         "azimuth": 22,
-        "elevation": 15,
-        "distanceFactor": 0.9
+        "elevation": 26,
+        "distanceFactor": 0.82
       },
       "standingTopView": true
     },
@@ -2071,7 +2072,7 @@
       "speciesLabel": "Vuurgoudhaan",
       "mode": "single",
       "pose": "staand",
-      "guideStatus": "TEST_ONLY",
+      "guideStatus": "RELEASED",
       "sexes": [
         {
           "key": "male",
@@ -2170,15 +2171,16 @@
           }
         }
       ],
-      "note": "AI-model van een volwassen vogel. In rust kunnen gele veertjes het oranje in de kruin bedekken.",
+      "note": "Volwassen AI-model. Tik op Kruin voor het felle oranje van het mannetje en het overwegend goudgeel van het vrouwtje. De witte wenkbrauw en zwarte oogstreep zie je bij beide.",
       "fallback": [
-        "De brede witte wenkbrauw, zwarte oogstreep en lichte veeg onder het oog blijven bij beide geslachten zichtbaar."
+        "De brede witte wenkbrauw, zwarte oogstreep en lichte veeg onder het oog blijven bij beide geslachten zichtbaar.",
+        "Bij volwassen vogels is het midden van de kruin feloranje bij het mannetje en overwegend goudgeel bij het vrouwtje."
       ],
       "fallbackImage": "assets/models3d/sp064-tripo-veld-preview.jpg",
       "standingQuarterView": {
         "azimuth": 22,
-        "elevation": 15,
-        "distanceFactor": 0.9
+        "elevation": 26,
+        "distanceFactor": 0.82
       },
       "standingTopView": true
     }

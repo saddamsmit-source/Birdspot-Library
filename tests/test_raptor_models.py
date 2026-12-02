@@ -16,10 +16,10 @@ BIRDS = (
 VIEWS = {'under': -89, 'top': 89, 'side': 0, 'quarter': -30}
 
 
-def display_bird(page, name, species):
+def display_bird(page, name, species, *, title=None):
     open_species(page, name, species)
     page.get_by_role('button', name='3D bekijken', exact=True).click()
-    view = page.get_by_role('dialog', name=f'{name} · 3D-veldproef')
+    view = page.get_by_role('dialog', name=title or f'{name} · 3D-veldproef', exact=True)
     expect(view).to_have_attribute('data-m3d-state', 'ready', timeout=30_000)
     expect(view).to_have_attribute('data-m3d-species', species)
     return view

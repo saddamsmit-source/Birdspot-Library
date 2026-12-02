@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.115 · 3D op de soortkaarten van de goudhanen
+
+Open **3D bekijken** op de gewone soortkaart van **Goudhaantje** of **Vuurgoudhaan**. Elk model opent met zicht op het gezicht en de kruin. Met **Kruin** vergroot je het oranje van het volwassen mannetje of het overwegend geel van het volwassen vrouwtje. Bij Vuurgoudhaan blijft de witte wenkbrauw naast de zwarte oogstreep het duidelijkste soortkenmerk. [Veldtoets](docs/3d/goudhanen-veldtoets.md)
+
 ## Aviandra 1.27.113 · Afzonderlijke 3D-goudhanen en gidsupdates
 
 Open met `?3dtest=1` en kies **3D bekijken** op de eigen soortkaart van Goudhaantje of Vuurgoudhaan. Elke soort heeft een eigen Artlist-model, volwassen mannetje en vrouwtje, een bovenaanzicht en afzonderlijke offline opslag. **Vergelijk met** staat als vervolgwens geregistreerd. [3D-veldtoets](docs/3d/goudhanen-veldtoets.md)
