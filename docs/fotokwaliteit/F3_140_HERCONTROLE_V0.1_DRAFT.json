@@ -17344,7 +17344,135 @@
             "automatedSameShot": true,
             "reference": "docs/media-intake/2026-11-20/origcheck-r22/visual-review.json"
           }
-        ]
+        ],
+        "secondReview": {
+          "round": "F3-REV2-R22",
+          "date": "2026-12-02",
+          "base": "e3fb0691b6993e7e44be639adac53cc1b55eb334",
+          "pr": 443,
+          "reviewer": "ChatGPT Work / Codex",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R22_BLAUWE_REIGER_ZILVERREIGERS_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/plumage/sp081-portrait.webp",
+              "blobSha": "a68502961aed4e00642f74b61892628380d43002",
+              "source": "https://commons.wikimedia.org/wiki/File:Grey_heron_(Ardea_cinerea).jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 3.0",
+              "identity": "VERIFIED (lokaal beeld en eerdere match met bronopname)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op het beeld)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (bestandsbytes gelijk; maker en licentie uit eerdere bronregistratie)",
+              "sourceSha1": "7aa807f1ec92b0b2ef1418b254274ec17dffccae",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r22/visual-review.json",
+              "findings": "Grijze rug, bleke nek en stevige geeloranje dolksnavel aan de slootrand."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp081-juv.webp",
+              "blobSha": "9ab82d9aebe026454238796a116964dd9fd71299",
+              "source": "https://commons.wikimedia.org/wiki/File:Ardea_cinerea_juvenile_v2.jpg",
+              "author": "Ralf Hüsges",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (lokaal beeld en eerdere match met bronopname)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op het beeld)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (bestandsbytes gelijk; maker en licentie uit eerdere bronregistratie)",
+              "sourceSha1": "b6bed02788376bda7cff49997f3ee7b211578618",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r22/visual-review.json",
+              "findings": "Donkergrijze kruin, diepgrijze mantel en ontbrekende lange volwassen sierveren."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/sp081.webp",
+              "blobSha": "5869073c3e63dd4f33005f83838010d30e7b7870",
+              "source": "https://commons.wikimedia.org/wiki/File:Ardea_cinerea_in_flight.jpg",
+              "author": "Dinkum",
+              "license": "CC0",
+              "identity": "VERIFIED (lokaal beeld en eerdere match met bronopname)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op het beeld)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (bestandsbytes gelijk; maker en licentie uit eerdere bronregistratie)",
+              "sourceSha1": "145a7e542f20e8e66e197a2c826c9f4575d4387c",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r22/visual-review.json",
+              "findings": "Vrije vlucht boven water. De poten steken achter uit en de hals is relatief gestrekt."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (herkenning en voorkomen gelezen 2026-12-02)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/blauwe-reiger"
+            },
+            "sovon": {
+              "status": "VERIFIED (aantalpassages gelezen 2026-12-02)",
+              "url": "https://stats.sovon.nl/stats/soort/1220",
+              "findings": "11.000–12.000 broedparen in 2025. Geschat trekmaximum 29.400–37.500 in september (2016/17–2020/21)."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen soortpassage ingezien)"
+            },
+            "independence": "NOT VERIFIED (eigen REV2-beoordeling; tweede review op dit dossier open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (Grijze mantel, dolksnavel en doorgaans ingetrokken hals in vlucht. Op de foto is de hals relatief gestrekt.)",
+            "statusAndHabitat": "PARTIALLY TESTED (Standvogel en Wintergast staan in app; Doortrekker ontbreekt. Geschat trekmaximum 29.400–37.500 in september.)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Blauwe Reiger ↔ Purperreiger",
+              "bothDirections": "VERIFIED (lokale Chromium 320/360/390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (bestaande fotopanelen lokaal in beide richtingen)",
+              "diagnosticText": "VERIFIED (kenmerken gecontroleerd tegen Vogelbescherming)"
+            },
+            {
+              "pair": "Blauwe Reiger ↔ Grote Zilverreiger",
+              "bothDirections": "VERIFIED (lokale Chromium 320/360/390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (bestaande fotopanelen lokaal in beide richtingen)",
+              "diagnosticText": "VERIFIED (kenmerken gecontroleerd tegen Vogelbescherming)"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (lokale bestanden en afspeelinterface gecontroleerd; luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp081-a1.mp3",
+                "label": "Opgewonden roep · jonge vogel",
+                "source": "https://commons.wikimedia.org/wiki/File:Ardea_cinerea_-_Grey_Heron_XC432231.mp3",
+                "author": "Joost van Bruggen",
+                "license": "CC BY-SA 4.0",
+                "rights": "VERIFIED (Commons-credits en CC BY-SA 4.0 gelezen; bronmetadata)",
+                "listening": "NOT TESTED (onafhankelijke auditieve determinatie open)"
+              },
+              {
+                "path": "/assets/species/audio/sp081-a2.mp3",
+                "label": "Vluchtroep · schreeuw",
+                "source": "https://commons.wikimedia.org/wiki/File:Ardea_cinerea_-_Grey_Heron_XC436360.mp3",
+                "author": "Joost van Bruggen",
+                "license": "CC BY-SA 4.0",
+                "rights": "VERIFIED (Commons-credits en CC BY-SA 4.0 gelezen; bronmetadata)",
+                "listening": "NOT TESTED (onafhankelijke auditieve determinatie open)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokale Chromium 320/360/390 px. Bestaande vergelijkingen met zoom en terugnavigatie. Op 390 px lijst- en hoofdfoto en zichtbare audiostatus.)",
+          "materialGaps": [
+            "Doortrekker ontbreekt in het statuslabel en filter. Trekmaximum 29.400–37.500 in september.",
+            "Bronverschil in spanwijdte: 175–195 cm RSPB, 110–145 cm Vogelbescherming. Het appbereik volgt RSPB.",
+            "Onafhankelijke luistercontrole en ANWB open."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -17522,7 +17650,157 @@
             "observation": "Vrije vlucht, witte vleugels, donkere fijne snavel en gele tenen; hals ingetrokken. Geen nieuwe sekse- of leeftijdsclaim.",
             "publication": "retained; independent biological review open"
           }
-        ]
+        ],
+        "secondReview": {
+          "round": "F3-REV2-R22",
+          "date": "2026-12-02",
+          "base": "e3fb0691b6993e7e44be639adac53cc1b55eb334",
+          "pr": 443,
+          "reviewer": "ChatGPT Work / Codex",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R22_BLAUWE_REIGER_ZILVERREIGERS_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto (Volwassen)",
+              "path": "/assets/species/plumage/sp082-portrait.webp",
+              "blobSha": "1687aeb47edf6de1e23a6da874bd73dae86ff4ed",
+              "source": "https://commons.wikimedia.org/wiki/File:Little_egret_(Egretta_garzetta)_Cyprus.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (lokaal beeld en eerdere match met bronopname)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op het beeld)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (bestandsbytes gelijk; maker en licentie uit eerdere bronregistratie)",
+              "sourceSha1": "c422938876701b35df00418079852e896b1f9077",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r23/visual-review.json",
+              "findings": "Volledig zichtbaar zijaanzicht. Donkere fijne snavel en donkere poten met licht geelgroene tenen."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp082-juv.webp",
+              "blobSha": "893af940565b88b6fd08711a14227420bc7e0a35",
+              "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/92502660/original.jpeg",
+              "author": "Paulo Martins",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (lokaal beeld en eerdere match met bronopname)",
+              "quality": "PARTIALLY TESTED (tenen deels onzichtbaar)",
+              "roleCheck": "PARTIALLY TESTED (juvenielenannotatie uit bron; visueel ook winterkleed mogelijk)",
+              "rightsREV2": "PARTIALLY TESTED (bestandsbytes gelijk; maker en licentie uit eerdere bronregistratie)",
+              "sourceSha1": null,
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r23/visual-review.json",
+              "findings": "De witte vogel staat aan de waterkant zonder uitgesproken sierveren. Tenen deels verborgen."
+            },
+            {
+              "role": "Verenkleed (Broedkleed)",
+              "path": "/assets/species/plumage/sp082-breeding.webp",
+              "blobSha": "dec928da512e202e98c962b7e52c25d94b030e93",
+              "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/364893145/original.jpg",
+              "author": "Donald Davesne",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (lokaal beeld en eerdere match met bronopname)",
+              "quality": "PARTIALLY TESTED (vogel klein in beeld; kopveren zichtbaar)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (bestandsbytes gelijk; maker en licentie uit eerdere bronregistratie)",
+              "sourceSha1": null,
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r23/visual-review.json",
+              "findings": "Twee lange witte kopveren zijn zichtbaar. De vogel beslaat een beperkt deel van het beeld."
+            },
+            {
+              "role": "Verenkleed (Winterkleed)",
+              "path": "/assets/species/plumage/sp082-winter.webp",
+              "blobSha": "c786d76cdf855690239e6e0d21f2bedd200d1cfe",
+              "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/172413835/original.jpg",
+              "author": "Florin Feneru",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (lokaal beeld en eerdere match met bronopname)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op het beeld)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (bestandsbytes gelijk; maker en licentie uit eerdere bronregistratie)",
+              "sourceSha1": null,
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r23/visual-review.json",
+              "findings": "Donkere snavel en poten, gele tenen en geen lange kopveren. Opname uit december."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/sp082.webp",
+              "blobSha": "11893b8d950dc60df77ce4badef6e9fa8921ba12",
+              "source": "https://commons.wikimedia.org/wiki/File:Little_egret_(Egretta_garzetta)_in_flight.jpg",
+              "author": "Hobbyfotowiki",
+              "license": "CC0",
+              "identity": "VERIFIED (lokaal beeld en eerdere match met bronopname)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op het beeld)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (bestandsbytes gelijk; maker en licentie uit eerdere bronregistratie)",
+              "sourceSha1": "d62de9cb79ef89c92c565d99782d292932ce9dd4",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r23/visual-review.json",
+              "findings": "Vrije vlucht met ingetrokken hals en zichtbare gele tenen."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (herkenning en voorkomen gelezen 2026-12-02)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kleine-zilverreiger"
+            },
+            "sovon": {
+              "status": "VERIFIED (aantalpassages gelezen 2026-12-02)",
+              "url": "https://stats.sovon.nl/stats/soort/1190",
+              "findings": "130–150 broedparen in 2025. Geschat trekmaximum 600–830 in september (2016/17–2020/21)."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen soortpassage ingezien)"
+            },
+            "independence": "NOT VERIFIED (eigen REV2-beoordeling; tweede review op dit dossier open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (Kleine witte reiger met een kortere hals, doorgaans een donkere snavel en gele tenen aan donkere poten.)",
+            "statusAndHabitat": "PARTIALLY TESTED (Standvogel en Wintergast staan in app; Doortrekker ontbreekt. Geschat trekmaximum 600–830 in september.)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Kleine Zilverreiger ↔ Grote Zilverreiger",
+              "bothDirections": "VERIFIED (lokale Chromium 320/360/390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (bestaande fotopanelen lokaal in beide richtingen)",
+              "diagnosticText": "VERIFIED (kenmerken gecontroleerd tegen Vogelbescherming)"
+            },
+            {
+              "pair": "Kleine Zilverreiger ↔ Koereiger",
+              "bothDirections": "VERIFIED (lokale Chromium 320/360/390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (bestaande fotopanelen lokaal in beide richtingen)",
+              "diagnosticText": "VERIFIED (kenmerken gecontroleerd tegen Vogelbescherming)"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (lokale bestanden en afspeelinterface gecontroleerd; luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp082-flight-call.mp3",
+                "label": "Vluchtroep",
+                "source": "https://xeno-canto.org/705915",
+                "author": "Corentin Rivière / Sonothèque ADVL",
+                "license": "CC0",
+                "rights": "BLOCKED (Xeno-canto deze controle niet toegankelijk; eerdere registratie behouden)",
+                "listening": "NOT TESTED (onafhankelijke auditieve determinatie open)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokale Chromium 320/360/390 px. Bestaande vergelijkingen met zoom en terugnavigatie. Op 390 px lijst- en hoofdfoto en zichtbare audiostatus.)",
+          "materialGaps": [
+            "Doortrekker ontbreekt in het statuslabel en filter. Trekmaximum 600–830 in september.",
+            "Standaardlijst toont vluchtbeeld en soortkaart toont Sharp-portret.",
+            "Juvenielenbron is geannoteerd. Visueel onderscheid tegen winterkleed blijft open.",
+            "Onafhankelijke luistercontrole en ANWB open."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -17673,7 +17951,142 @@
             "observation": "Vrije vlucht in Roemeense Donaudelta, witte vleugels, ingetrokken hals, lange uitstekende donkere poten. Europese herkomst.",
             "publication": "retained; independent biological review open"
           }
-        ]
+        ],
+        "secondReview": {
+          "round": "F3-REV2-R22",
+          "date": "2026-12-02",
+          "base": "e3fb0691b6993e7e44be639adac53cc1b55eb334",
+          "pr": 443,
+          "reviewer": "ChatGPT Work / Codex",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R22_BLAUWE_REIGER_ZILVERREIGERS_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto (Volwassen)",
+              "path": "/assets/species/sp083.webp",
+              "blobSha": "8fbb40b53337c7a52aef5e640d149311d9611e2a",
+              "source": "https://commons.wikimedia.org/wiki/File:Great_Egret_(Ardea_alba)_(25562005404).jpg",
+              "author": "Bernard DUPONT from FRANCE",
+              "license": "CC BY-SA 2.0",
+              "identity": "VERIFIED (lokaal beeld en eerdere match met bronopname)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op het beeld)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (bestandsbytes gelijk; maker en licentie uit eerdere bronregistratie)",
+              "sourceSha1": "7b71f6e7fee9c0d58d91f2efea1ae532acf9ee5a",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r23/visual-review.json",
+              "findings": "Witte vogel in rietwater, lange hals en gele dolksnavel. De voeten zitten onder water."
+            },
+            {
+              "role": "Verenkleed (Broedkleed)",
+              "path": "/assets/species/plumage/sp083-breeding.webp",
+              "blobSha": "10fa270b68791d65a95e9555b1d9f15148b1e776",
+              "source": "https://inaturalist-open-data.s3.amazonaws.com/photos/243252269/original.jpeg",
+              "author": "Olivier Morel",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (lokaal beeld en eerdere match met bronopname)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op het beeld)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (bestandsbytes gelijk; maker en licentie uit eerdere bronregistratie)",
+              "sourceSha1": null,
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r23/visual-review.json",
+              "findings": "Donkere snavel en groenige teugel passen bij de getoonde broedkleedrol."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp083-flight.webp",
+              "blobSha": "5bb42398f264273afbee8dcee2cd45fca44ac42f",
+              "source": "https://commons.wikimedia.org/wiki/File:Great_egret_(Ardea_alba)_in_flight_Danube_delta.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (lokaal beeld en eerdere match met bronopname)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op het beeld)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (bestandsbytes gelijk; maker en licentie uit eerdere bronregistratie)",
+              "sourceSha1": "9e0a0386206492ce4f3bc481519fcc75af91d1e2",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r23/visual-review.json",
+              "findings": "Vrije vlucht boven riet, ingetrokken hals en uitstekende lange poten."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (herkenning en voorkomen gelezen 2026-12-02)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/grote-zilverreiger"
+            },
+            "sovon": {
+              "status": "VERIFIED (aantalpassages gelezen 2026-12-02)",
+              "url": "https://stats.sovon.nl/stats/soort/1210",
+              "findings": "570–630 broedparen in 2025. Geschat trekmaximum 9.600–18.600 in oktober (2016/17–2020/21)."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen soortpassage ingezien)"
+            },
+            "independence": "NOT VERIFIED (eigen REV2-beoordeling; tweede review op dit dossier open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (Grote witte reiger met lange hals en meestal een gele dolksnavel buiten het broedkleed.)",
+            "statusAndHabitat": "PARTIALLY TESTED (Standvogel en Wintergast staan in app; Doortrekker ontbreekt. Geschat trekmaximum 9.600–18.600 in oktober.)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Grote Zilverreiger ↔ Kleine Zilverreiger",
+              "bothDirections": "VERIFIED (lokale Chromium 320/360/390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (bestaande fotopanelen lokaal in beide richtingen)",
+              "diagnosticText": "VERIFIED (kenmerken gecontroleerd tegen Vogelbescherming)"
+            },
+            {
+              "pair": "Grote Zilverreiger ↔ Blauwe Reiger",
+              "bothDirections": "VERIFIED (lokale Chromium 320/360/390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (bestaande fotopanelen lokaal in beide richtingen)",
+              "diagnosticText": "VERIFIED (kenmerken gecontroleerd tegen Vogelbescherming)"
+            },
+            {
+              "pair": "Grote Zilverreiger ↔ Lepelaar",
+              "bothDirections": "OPEN (wederzijdse vergelijking ontbreekt)",
+              "photoEquivalence": "OPEN (geen fotopaar beoordeeld)",
+              "diagnosticText": "OPEN (vergelijk snavelvorm en halshouding in vlucht)"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (lokale bestanden en afspeelinterface gecontroleerd; luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp083-flight-call.mp3",
+                "label": "Vluchtroep",
+                "source": "https://xeno-canto.org/705918",
+                "author": "Corentin Rivière / Sonothèque ADVL",
+                "license": "CC0",
+                "rights": "BLOCKED (Xeno-canto deze controle niet toegankelijk; eerdere registratie behouden)",
+                "listening": "NOT TESTED (onafhankelijke auditieve determinatie open)"
+              },
+              {
+                "path": "/assets/species/audio/sp083-alarm-call.mp3",
+                "label": "Alarmroep",
+                "source": "https://xeno-canto.org/1180934",
+                "author": "Lionel Triboulin",
+                "license": "CC0",
+                "rights": "BLOCKED (Xeno-canto deze controle niet toegankelijk; eerdere registratie behouden)",
+                "listening": "NOT TESTED (onafhankelijke auditieve determinatie open)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "VERIFIED (lokale Chromium 320/360/390 px. Bestaande vergelijkingen met zoom en terugnavigatie. Op 390 px lijst- en hoofdfoto en zichtbare audiostatus.)",
+          "materialGaps": [
+            "Doortrekker ontbreekt in het statuslabel en filter. Trekmaximum 9.600–18.600 in oktober.",
+            "Wederzijdse vergelijking met Lepelaar ontbreekt.",
+            "Europese juvenielenfoto ontbreekt. Californische foto is afwezig in de app.",
+            "Onafhankelijke luistercontrole en ANWB open."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -25584,12 +25997,26 @@
           "note": "Eigenaar koos B voor Fuut, Meerkoet en Waterhoen, met behoud van het Waterhoen-watermerk.",
           "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7355888345"
         }
+      },
+      {
+        "round": "F3-REV2-R22",
+        "species": [
+          "sp081",
+          "sp082",
+          "sp083"
+        ],
+        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "date": "2026-12-02",
+        "baseSHA": "e3fb0691b6993e7e44be639adac53cc1b55eb334",
+        "ownerStart": "Aansluitend op het uitgevoerde besluit B voor R21, in de vaste registervolgorde.",
+        "dossier": "docs/fotokwaliteit/F3_REV2_R22_BLAUWE_REIGER_ZILVERREIGERS_2026-12-02_DRAFT.md",
+        "pr": 443
       }
     ],
     "counts": {
       "total": 140,
-      "reexamined": 63,
-      "ownerGateOpen": 3,
+      "reexamined": 66,
+      "ownerGateOpen": 6,
       "ownerDecisions": 60,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
