@@ -17,3 +17,10 @@ De Pimpelmees heeft een blauwe kruin, donkere oogstreep en witte wangen. Het man
 - De Artlist-uitvoer kon via de bestaande downloadroute worden opgehaald toen de statusaanvraag geen resultaat gaf. De oorspronkelijke generaties en het creditverbruik bleven gelijk.
 
 Gebruik `tools/models3d/mezen_tripo.py` met de twee oorspronkelijke Tripo-GLB’s voor herhaalbare textuurcorrecties en geometrische uitlijning. Oorspronkelijke SHA-256 Koolmees `3d797fb074063fb05666a1b9f1f82109172b14d9258473d6035977784b82fb6b`. Oorspronkelijke SHA-256 Pimpelmees `0fb2c768ebcae9bd356e44082a2fae5082c50806473ddd7c971ba3199a533dfd`.
+
+## Verfijning in 1.27.109
+
+- Beoordeel het geslachtsverschil eerst op de hoek die de gebruiker bij het openen ziet. De Koolmees opent meer van voren met zicht op de buikstreep. De Pimpelmees opent hoger met zicht op de kruin. In de vergelijking blijft de camera op precies dezelfde plek staan.
+- De vrouwelijke Koolmees heeft een smallere buikstreep. De gele veertextuur loopt door tot de rand van de streep. Bij de Pimpelmees zijn kruin, halsband en dekveren dieper blauw bij het mannetje en grijzer blauw bij het vrouwtje. De tinten zijn gekozen binnen de variatie van volwassen vogels.
+- Beide modellen gebruiken de oorspronkelijke Tripo-uitvoer met 3200 px kleurtexturen en een normal map van 3072 px. Controleer het veerdetail op mobiele openingsgrootte en in een uitsnede onder hetzelfde licht. De optionele offline pakketten bevatten circa 7,4 MB voor de Koolmees en 7,7 MB voor de Pimpelmees, exclusief de gedeelde viewer. Extra Artlist-tegoed was niet nodig.
+- Als hoofdfoto van de Koolmees is een scherpe opname van een mannetje gekozen met de hele vogel groot in beeld. Controleer bij vervanging ook het beeld in de mobiele kaart, de vergroting en de foto-informatie. De opname van TRinaud is uitgesneden rond de vogel en als 1542 × 1600 px WebP opgeslagen. [Fotobron en licentie](https://commons.wikimedia.org/wiki/File:Great_tit_%28Parus_major%29_2020.jpg)

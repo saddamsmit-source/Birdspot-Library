@@ -176,7 +176,7 @@ async function createViewer({ THREE, model, body, overlay }) {
   const standing = standingPair || Boolean(sex && !flight);
   const standingViews = {
     side: { azimuth: 0, elevation: 5, distanceFactor: .93 },
-    quarter: { azimuth: 30, elevation: 9, distanceFactor: .93 },
+    quarter: model.standingQuarterView ?? { azimuth: 30, elevation: 9, distanceFactor: .93 },
     front: { azimuth: 90, elevation: 4, distanceFactor: .93 },
   };
   const hideVariants = standingPair

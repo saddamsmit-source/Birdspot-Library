@@ -1691,17 +1691,17 @@
         {
           "key": "female",
           "label": "Vrouwtje",
-          "albedo": "assets/models3d/sp029-tripo-vrouwtje.webp"
+          "albedo": "assets/models3d/sp029-tripo-detail-vrouwtje.webp"
         }
       ],
       "variants": [
         {
           "key": "adult",
           "label": "Volwassen",
-          "file": "assets/models3d/sp029-tripo-adult.glb",
+          "file": "assets/models3d/sp029-tripo-detail.glb",
           "aiGenerated": true,
-          "bytes": 4027716,
-          "sha256": "c05dfae73828ff0b5cf31a13c5c7c7901e2a8802b583da75d3ff227c7c2de956"
+          "bytes": 5549700,
+          "sha256": "0124d2815222c17c639786f2e685e51111e440403f28f5228ec47f4457081d9c"
         }
       ],
       "anchors": {
@@ -1749,7 +1749,7 @@
           "label": "Borststreep",
           "text": {
             "male": "Bij het mannetje in dit voorbeeld loopt een brede zwarte streep van de keel over de gele borst en buik.",
-            "female": "Bij het vrouwtje in dit voorbeeld is vooral het onderste deel van de zwarte borststreep smaller."
+            "female": "Onder de zwarte keel loopt bij dit vrouwtje een smallere donkere streep over de gele borst en buik."
           },
           "view": {
             "azimuth": 90,
@@ -1780,11 +1780,21 @@
           }
         }
       ],
-      "note": "Vergelijk de breedte van de borststreep in vooraanzicht. De twee volwassen voorbeeldvogels laten de gebruikelijke verschillen zien.",
+      "note": "Tik op Borststreep en wissel tussen Mannetje en Vrouwtje. Vergelijk vooral de breedte van de streep op de buik.",
       "fallback": [
         "Let op de zwarte kap, grote witte wangen en donkere borststreep op de gele onderzijde."
       ],
-      "fallbackImage": "assets/models3d/sp029-tripo-preview.jpg"
+      "fallbackImage": "assets/models3d/sp029-tripo-detail-preview.jpg",
+      "legacyFiles": [
+        "assets/models3d/sp029-tripo-adult.glb",
+        "assets/models3d/sp029-tripo-vrouwtje.webp",
+        "assets/models3d/sp029-tripo-preview.jpg"
+      ],
+      "standingQuarterView": {
+        "azimuth": 70,
+        "elevation": 6,
+        "distanceFactor": 0.82
+      }
     },
     {
       "id": "pimpelmees",
@@ -1800,17 +1810,17 @@
         {
           "key": "female",
           "label": "Vrouwtje",
-          "albedo": "assets/models3d/sp030-tripo-vrouwtje.webp"
+          "albedo": "assets/models3d/sp030-tripo-detail-vrouwtje.webp"
         }
       ],
       "variants": [
         {
           "key": "adult",
           "label": "Volwassen",
-          "file": "assets/models3d/sp030-tripo-adult.glb",
+          "file": "assets/models3d/sp030-tripo-detail.glb",
           "aiGenerated": true,
-          "bytes": 4143036,
-          "sha256": "b46b96d7e7f861ab65c152c4c10d948c09df3fdd8e85f534fc97c26d8a2b27dc"
+          "bytes": 5776404,
+          "sha256": "a76ccb50196fc3a6134c0f727112de0f543a82624e96c2227cacd9cbfdadd1f8"
         }
       ],
       "anchors": {
@@ -1857,8 +1867,8 @@
           "anchor": "kruin",
           "label": "Kruin",
           "text": {
-            "male": "De kruin is in dit mannelijke voorbeeld dieper blauw.",
-            "female": "De kruin is in dit vrouwelijke voorbeeld wat grijzer blauw."
+            "male": "De kruin en halsband zijn dieper blauw. Dat zie je ook terug op de vleugeldekveren.",
+            "female": "De kruin en halsband zijn wat grijzer blauw. Ook op de vleugeldekveren is het blauw gedempter."
           },
           "view": {
             "azimuth": 48,
@@ -1889,11 +1899,21 @@
           }
         }
       ],
-      "note": "Vergelijk de kruin, hals en vleugeldekveren. De blauwtinten van mannetjes en vrouwtjes overlappen in het veld.",
+      "note": "Tik op Kruin en wissel tussen Mannetje en Vrouwtje. Bij echte vogels overlappen de blauwtinten van beide geslachten.",
       "fallback": [
         "Let op de blauwe kruin, donkere oogstreep, witte wangen en gele borst."
       ],
-      "fallbackImage": "assets/models3d/sp030-tripo-preview.jpg"
+      "fallbackImage": "assets/models3d/sp030-tripo-detail-preview.jpg",
+      "legacyFiles": [
+        "assets/models3d/sp030-tripo-adult.glb",
+        "assets/models3d/sp030-tripo-vrouwtje.webp",
+        "assets/models3d/sp030-tripo-preview.jpg"
+      ],
+      "standingQuarterView": {
+        "azimuth": 41,
+        "elevation": 26,
+        "distanceFactor": 0.82
+      }
     }
   ]
 }

@@ -4098,6 +4098,18 @@
    "decision": "goedgekeurd",
    "note": "Mannetje Koolmees met zwarte kop, witte wang en brede donkere buikstreep."
   },
+  "/assets/species/plumage/sp029-hero-portrait.webp": {
+   "refs": [
+    "sp029 GUIDE_POSES[1]",
+    "sp029 GUIDE_HEROES"
+   ],
+   "sha1": "c3ddbe3d52b02ced8ebc098bab238ef3e0fb5c3f",
+   "class": "stilstaand",
+   "airborne": false,
+   "source": "M4-beeldreview 2026-12-02",
+   "decision": "goedgekeurd",
+   "note": "Koolmeesmannetje op een verticale tak, met een scherpe kop en de hele vogel in beeld."
+  },
   "/assets/species/plumage/sp029-adult_f.webp": {
    "refs": [
     "sp029 GUIDE_PLUMAGE.adult_f"

@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Verify the two species cards and their cached 3D models in Chromium."""
 
+from base64 import b64decode
+from io import BytesIO
 import json
 from pathlib import Path
 import threading
 
+from PIL import Image, ImageChops
 from playwright.sync_api import expect, sync_playwright
 
-
+from test_lookalike_r32_browser import check_credit
+from test_lookalike_r46_browser import close_zoom
 from test_raptor_models import WEBGL_ARGS, Quiet, Server, boot, display_bird, pixels
 from test_plumage_compare_layout import open_species
 
@@ -27,6 +31,28 @@ def model_files():
     ) for m in catalog['models'] if m.get('species') in {'sp029', 'sp030'}}
 
 
+def visible_change(before, after):
+    def frame(data):
+        return Image.open(BytesIO(b64decode(data.split(',', 1)[1]))).convert('RGB')
+
+    red, green, blue = ImageChops.difference(frame(before), frame(after)).split()
+    difference = ImageChops.lighter(ImageChops.lighter(red, green), blue)
+    return sum(difference.histogram()[18:]) / (difference.width * difference.height)
+
+
+def check_hero(page):
+    hero = page.locator('#detailThumb-sp029')
+    image = hero.locator('.sd-hero-photo img')
+    path, width, height = image.evaluate("""async img => {
+        await img.decode();
+        return [new URL(img.src).pathname, img.naturalWidth, img.naturalHeight];
+    }""")
+    assert path.endswith('/assets/species/plumage/sp029-hero-portrait.webp')
+    assert (width, height) == (1542, 1600)
+    check_credit(hero, 'TRinaud', 'CC BY 4.0')
+    close_zoom(page, hero.get_by_role('button', name='Vergroot hoofdfoto'))
+
+
 def check_view(page, base, bird, files):
     name, species, features = bird
     requested = []
@@ -40,6 +66,8 @@ def check_view(page, base, bird, files):
         boot(page, base + '?3dtest=0')
         open_species(page, name, species)
         expect(page.get_by_role('button', name='3D bekijken', exact=True)).to_have_count(0)
+        if species == 'sp029':
+            check_hero(page)
         boot(page, base + '?3dtest=1')
         assert not requested
         view = display_bird(page, name, species)
@@ -47,16 +75,18 @@ def check_view(page, base, bird, files):
         expect(view.locator('[data-m3d-variants]')).to_be_hidden()
         assert requested.count(files[species][0].removeprefix('assets/')) == 1, requested
         expect(view.locator('[data-view]')).to_have_count(3)
-        view.get_by_role('button', name='Vooraanzicht', exact=True).click()
         before = pixels(view)
         camera = view.evaluate('el => el.m3d.camera()')
         view.get_by_role('button', name='Vrouwtje', exact=True).click()
         expect(view).to_have_attribute('data-m3d-sex', 'female')
         expect(view.locator('.m3d-vplabel')).to_have_text('Vrouwtje · AI-model')
-        assert pixels(view) != before
+        change = visible_change(before, pixels(view))
+        assert change >= .0015, (species, page.viewport_size, change)
         assert view.evaluate('el => el.m3d.camera()') == camera
         assert requested.count(files[species][0].removeprefix('assets/')) == 1, requested
         assert requested.count(files[species][1].removeprefix('assets/')) == 1, requested
+        view.get_by_role('button', name='Vooraanzicht', exact=True).click()
+        camera = view.evaluate('el => el.m3d.camera()')
         for feature in features:
             view.get_by_role('button', name=feature, exact=True).click()
             expect(view.locator('[data-chip-panel]')).to_be_visible()
@@ -94,6 +124,8 @@ def check_offline(browser, base, files):
         view.get_by_role('button', name='Vrouwtje', exact=True).click()
         expect(view).to_have_attribute('data-m3d-sex', 'female')
         page.keyboard.press('Escape')
+        if species == 'sp029':
+            check_hero(page)
     context.set_offline(False)
     boot(page, base)
     view = display_bird(page, 'Koolmees', 'sp029')
@@ -135,9 +167,9 @@ if __name__ == '__main__':
             for bird in MODELS:
                 check_view(page, base, bird, files)
             assert not errors, errors
-            print(f'Mezen 3D {width}px PASS · eigen soortkaart, geslacht, close-ups en testmodus', flush=True)
+            print(f'Mezen 3D {width}px PASS · Koolmeesfoto, geslachtsvergelijking, close-ups en testmodus', flush=True)
             page.close()
         check_fallback(browser, base, files)
         check_offline(browser, base, files)
-        print('Mezen 3D PASS · terugvalbeeld, beide geslachten offline en gescheiden cache', flush=True)
+        print('Mezen 3D PASS · terugvalbeeld, hoofdfoto en beide geslachten offline, gescheiden cache', flush=True)
         browser.close()

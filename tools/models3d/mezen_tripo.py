@@ -18,7 +18,8 @@ import raptor_tripo
 from raptor_tripo import atlas_coordinates, ease, jpeg, pack, source_image
 
 
-ALBEDO_SIZE = 2560
+ALBEDO_SIZE = 3200
+NORMAL_SIZE = 3072
 POSES = {'sp029': (0, .137), 'sp030': (-50, .119)}
 FEATURES = {
     'sp029': {
@@ -62,14 +63,14 @@ def settle_nape_normals(points, normals):
 def female_great_tit(rgb, detail, points):
     """Reduce the adult Great Tit's black central stripe below the bib."""
     x, y, z = points.T
-    front = ease(.112, .227, x)
-    chest = ease(-.220, -.150, y) * (1 - ease(.157, .205, y))
-    middle = -.009 + .013 * np.sin(y * 10)
+    front = ease(.055, .185, x)
+    chest = ease(-.287, -.230, y) * (1 - ease(.145, .198, y))
+    middle = -.007 + .013 * np.sin(y * 11)
     lateral = np.abs(z - middle)
-    keep = .027 + .012 * ease(.018, .157, y)
-    sides = ease(keep * .7, keep * 1.55, lateral) * (1 - ease(.101, .152, lateral))
-    luma = rgb @ np.array([.22, .71, .07])
-    dark_feather = 1 - ease(60, 127, luma)
+    keep = .014 + .016 * ease(-.097, .152, y) + .002 * np.sin(y * 89)
+    sides = ease(keep * .65, keep * 1.65, lateral) * (1 - ease(.104, .166, lateral))
+    luma = rgb @ np.array([.22, .71, .07], dtype=np.float32)
+    dark_feather = 1 - ease(75, 135, luma)
     strength = front * chest * sides * dark_feather
     edit = strength > .012
     yellow = (front > .2) & (chest > .2) & (rgb[:, 0] - rgb[:, 2] > 45)
@@ -83,29 +84,37 @@ def female_great_tit(rgb, detail, points):
     return rgb
 
 
-def female_blue_tit(rgb, points):
-    """Keep the blue pattern and soften its shade across feather tracts."""
+def blue_tit_plumage(rgb, points, female):
+    """Grade the existing blue feather tracts within the adult colour range."""
     x, y, z = points.T
-    blue = ease(5, 23, rgb[:, 2] - rgb[:, 0]) * ease(1, 13, rgb[:, 2] - rgb[:, 1])
-    cap = ease(.240, .310, y) * (1 - ease(.256, .314, x))
-    neck = ease(.098, .20, y) * (1 - ease(.119, .235, x))
-    neck *= ease(.083, .134, np.abs(z))
-    coverts = ease(.075, .157, np.abs(z)) * (1 - ease(-.12, .09, x))
-    coverts *= ease(-.012, .075, y) * (1 - ease(.194, .272, y))
-    weight = blue * np.maximum.reduce([.90 * cap, .75 * neck, .80 * coverts])
-    grey_blue = rgb * np.array([.92, .91, .87]) + np.array([14, 14, 12])
-    return rgb + weight[:, None] * (grey_blue - rgb)
+    flank = np.abs(z)
+    blue = ease(3, 21, rgb[:, 2] - rgb[:, 0]) * ease(0, 12, rgb[:, 2] - rgb[:, 1])
+    cap = ease(.228, .299, y) * (1 - ease(.257, .330, x))
+    neck = ease(.083, .150, y) * (1 - ease(.233, .294, y)) * (1 - ease(.113, .234, x))
+    neck *= ease(.056, .114, flank)
+    coverts = ease(.072, .152, flank) * (1 - ease(-.119, .106, x))
+    coverts *= ease(-.022, .072, y) * (1 - ease(.192, .279, y))
+    weight = blue * np.maximum.reduce([cap, .78 * neck, .83 * coverts])
+    luma = rgb @ np.array([.22, .71, .07], dtype=np.float32)
+    chroma = rgb - luma[:, None]
+    if female:
+        delta = 6 - .40 * chroma
+    else:
+        delta = .23 * chroma + np.array([-6, -3, 10], dtype=np.float32)
+    return rgb + weight[:, None] * delta
 
 
-def painted_female(species, albedo, atlas, covered):
+def plumage(species, albedo, atlas, covered, female):
+    if species == 'sp029' and not female:
+        return albedo
     pixels = np.asarray(albedo).copy()
     rgb = pixels[covered].astype(np.float32)
     if species == 'sp029':
         small_blur = albedo.convert('L').filter(ImageFilter.GaussianBlur(5))
-        detail = rgb @ np.array([.299, .587, .114]) - np.asarray(small_blur)[covered]
+        detail = rgb @ np.array([.299, .587, .114], dtype=np.float32) - np.asarray(small_blur)[covered]
         result = female_great_tit(rgb, detail, atlas[covered, :3])
     else:
-        result = female_blue_tit(rgb, atlas[covered, :3])
+        result = blue_tit_plumage(rgb, atlas[covered, :3], female)
     pixels[covered] = np.uint8(np.clip(result, 0, 255))
     return Image.fromarray(pixels)
 
@@ -151,8 +160,10 @@ def build(species, source, output):
     raptor_tripo.SIZE = ALBEDO_SIZE
     atlas, covered = atlas_coordinates(uv, faces, points, normals)
     base = source_image(doc, binary, 0).resize((ALBEDO_SIZE, ALBEDO_SIZE), Image.Resampling.LANCZOS)
-    female = painted_female(species, base, atlas, covered)
-    female.save(output / f'{species}-tripo-vrouwtje.webp', quality=92, method=5)
+    base = base.filter(ImageFilter.UnsharpMask(radius=1.35, percent=90, threshold=3))
+    female = plumage(species, base, atlas, covered, female=True)
+    male = plumage(species, base, atlas, covered, female=False)
+    female.save(output / f'{species}-tripo-detail-vrouwtje.webp', quality=94, method=5)
 
     anchors = {}
     for key, (axis, first, second) in FEATURES[species].items():
@@ -162,15 +173,15 @@ def build(species, source, output):
     (output / f'{species}-anchors.json').write_text(json.dumps(anchors, indent=2) + '\n')
 
     rough = source_image(doc, binary, 1).resize((800, 800), Image.Resampling.LANCZOS)
-    normal = source_image(doc, binary, 2).resize((2304, 2304), Image.Resampling.LANCZOS)
+    normal = source_image(doc, binary, 2).resize((NORMAL_SIZE, NORMAL_SIZE), Image.Resampling.LANCZOS)
     doc['nodes'][0]['name'] = species
     doc['materials'][0]['pbrMetallicRoughness']['metallicFactor'] = 0
-    doc['materials'][0]['normalTexture']['scale'] = .90
+    doc['materials'][0]['normalTexture']['scale'] = 1.06
     doc['extras'] = {'source': 'Artlist Tripo H3.1 High; Aviandra tit field refinement', 'status': 'TEST_ONLY'}
     arrays = [faces.astype('<u2').reshape(-1), (points * scale).astype('<f4'),
               uv.astype('<f4'), normals.astype('<f4')]
-    photos = [jpeg(base, 94), jpeg(rough, 87), jpeg(normal, 93)]
-    (output / f'{species}-tripo-adult.glb').write_bytes(pack(doc, arrays, photos))
+    photos = [jpeg(male, 94), jpeg(rough, 87), jpeg(normal, 93)]
+    (output / f'{species}-tripo-detail.glb').write_bytes(pack(doc, arrays, photos))
     print(species, f'{len(faces)} triangles', flush=True)
 
 
