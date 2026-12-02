@@ -689,7 +689,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
         '<button type="button" class="signature-species-detail-close" aria-label="Sluit soortdetail">×</button>' +
       '</div>' +
       '<div class="sheet__content">' +
-        (hasSpeciesModel(speciesId) ? speciesModelButton : '') +
+        (hasSpeciesModel(speciesId) ? speciesModelButton(speciesId) : '') +
         '<div class="signature-species-detail-hero' + (guidePhoto ? ' has-guide-photo' : '') + '">' +
           '<div id="detailThumb-' + escHtml(s.id) + '" class="signature-species-detail-image">' +
             personalGuideSlot('hero', 'Hoofdfoto', stockHero) + '</div>' +
