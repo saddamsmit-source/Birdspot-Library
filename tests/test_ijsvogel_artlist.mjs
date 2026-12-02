@@ -10,7 +10,7 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const { models } = JSON.parse(read('assets/models3d/manifest.json'));
 
 test('only approved species offer the 3D entry without a preview flag', () => {
-  const approved = new Set(['sp063', 'sp064', 'sp075', 'sp082', 'sp245']);
+  const approved = new Set(['sp031', 'sp032', 'sp063', 'sp064', 'sp075', 'sp082', 'sp245']);
   const released = new Set();
   for (const id of approved) assert.equal(hasSpeciesModel(id), true);
   assert.equal(hasSpeciesModel('constructor'), false);
@@ -25,7 +25,8 @@ test('only approved species offer the 3D entry without a preview flag', () => {
     for (const bird of birds) {
       released.add(bird.species);
       assert.equal(hasSpeciesModel(bird.species), true);
-      for (const variant of bird.variants) {
+      const sexFiles = (bird.sexes ?? []).filter(sex => sex.file);
+      for (const variant of [...bird.variants, ...sexFiles]) {
         const bytes = read(variant.file);
         assert.equal(bytes.toString('ascii', 0, 4), 'glTF');
         assert.equal(bytes.readUInt32LE(4), 2);
