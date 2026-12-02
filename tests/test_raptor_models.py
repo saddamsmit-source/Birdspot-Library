@@ -72,7 +72,7 @@ def check_bird(page, base, bird):
         expect(view.locator('[data-pointer="a"]')).to_be_visible()
         view.locator('[data-view="under"]').click()
         expect(view.locator('[data-pointer="a"]')).to_be_hidden()
-        expected = {'sp005-veld-vlucht.glb'} if species == 'sp005' else {f'{species}-tripo-flight.glb'}
+        expected = {'sp005-tripo-v3-vlucht.glb'} if species == 'sp005' else {f'{species}-tripo-flight.glb'}
         if species == 'sp253':
             expected.add('sp253-tripo-flight-man.glb')
             assert requested[0] == 'sp253-tripo-flight-man.glb', requested

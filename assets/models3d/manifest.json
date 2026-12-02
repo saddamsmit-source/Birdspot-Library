@@ -1223,35 +1223,35 @@
         {
           "key": "midden",
           "label": "Middenkleed",
-          "file": "assets/models3d/sp005-veld-vlucht.glb",
+          "file": "assets/models3d/sp005-tripo-v3-vlucht.glb",
           "aiGenerated": true,
-          "bytes": 3398168,
-          "sha256": "451bc8c93612d786f2fc6c2fe597432b7af80c70dc257bfe12f1ea51f14f6c95"
+          "bytes": 3697540,
+          "sha256": "d89bab184647bc39f4aa308f1c6970c85af2bc25719f2bca875d22d77cd32dfa"
         },
         {
           "key": "licht",
           "label": "Licht kleed",
-          "albedo": "assets/models3d/sp005-veld-licht.webp",
-          "file": "assets/models3d/sp005-veld-vlucht.glb",
+          "albedo": "assets/models3d/sp005-tripo-v3-licht.webp",
+          "file": "assets/models3d/sp005-tripo-v3-vlucht.glb",
           "aiGenerated": true,
-          "bytes": 3398168,
-          "sha256": "451bc8c93612d786f2fc6c2fe597432b7af80c70dc257bfe12f1ea51f14f6c95"
+          "bytes": 3697540,
+          "sha256": "d89bab184647bc39f4aa308f1c6970c85af2bc25719f2bca875d22d77cd32dfa"
         },
         {
           "key": "donker",
           "label": "Donker kleed",
-          "albedo": "assets/models3d/sp005-veld-donker.webp",
-          "file": "assets/models3d/sp005-veld-vlucht.glb",
+          "albedo": "assets/models3d/sp005-tripo-v3-donker.webp",
+          "file": "assets/models3d/sp005-tripo-v3-vlucht.glb",
           "aiGenerated": true,
-          "bytes": 3398168,
-          "sha256": "451bc8c93612d786f2fc6c2fe597432b7af80c70dc257bfe12f1ea51f14f6c95"
+          "bytes": 3697540,
+          "sha256": "d89bab184647bc39f4aa308f1c6970c85af2bc25719f2bca875d22d77cd32dfa"
         }
       ],
       "anchors": {
         "borst": {
           "position": [
-            0.09,
-            -0.058619,
+            0.094,
+            -0.085743,
             0.0
           ],
           "normal": [
@@ -1262,9 +1262,9 @@
         },
         "mantel": {
           "position": [
-            -0.023,
-            0.058061,
-            0.056
+            -0.01,
+            0.061743,
+            0.043
           ],
           "normal": [
             0,
@@ -1274,9 +1274,9 @@
         },
         "pols": {
           "position": [
-            0.112,
-            0.096521,
-            0.31
+            0.104054,
+            0.065709,
+            0.359
           ],
           "normal": [
             0,
@@ -1286,9 +1286,9 @@
         },
         "handpennen": {
           "position": [
-            0.171443,
-            0.081016,
-            0.539397
+            0.074124,
+            0.037961,
+            0.537
           ],
           "normal": [
             0,
@@ -1298,9 +1298,9 @@
         },
         "achterrand": {
           "position": [
-            -0.011,
-            0.068075,
-            0.29
+            -0.045277,
+            0.065385,
+            0.293
           ],
           "normal": [
             0,
@@ -1310,9 +1310,9 @@
         },
         "staart": {
           "position": [
-            -0.218,
-            0.057598,
-            0.013
+            -0.214,
+            0.020377,
+            0.014
           ],
           "normal": [
             0,
@@ -1394,7 +1394,7 @@
         }
       ],
       "note": "Drie voorbeelden van de geleidelijke kleedvariatie bij volwassen Buizerds. Elk kleed komt bij beide geslachten voor. Het vrouwtje is gemiddeld groter, met overlap.",
-      "fallbackImage": "assets/models3d/sp005-veld-preview.jpg",
+      "fallbackImage": "assets/models3d/sp005-tripo-v3-preview.jpg",
       "fallback": [
         "Bekijk samen de bouw, fijn gebandeerde bruine staart en brede vleugels. Het verenkleed varieert van zeer licht tot zeer donker."
       ],
@@ -1402,7 +1402,11 @@
         "assets/models3d/buizerd.jpg",
         "assets/models3d/sp005-tripo-donker.webp",
         "assets/models3d/sp005-tripo-flight.glb",
-        "assets/models3d/sp005-tripo-licht.webp"
+        "assets/models3d/sp005-tripo-licht.webp",
+        "assets/models3d/sp005-veld-donker.webp",
+        "assets/models3d/sp005-veld-licht.webp",
+        "assets/models3d/sp005-veld-preview.jpg",
+        "assets/models3d/sp005-veld-vlucht.glb"
       ]
     },
     {
