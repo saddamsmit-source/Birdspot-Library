@@ -31,3 +31,23 @@ Optie A registreert de bevindingen. Optie B voert de tabel uit met bestaande app
 | Geluid | Vijf lokale bestanden met bron, maker en licentie. De Commons-records bevestigen de twee Blauwe Reiger-credits. Xeno-canto voor de drie zilverreigeropnamen is BLOCKED. Onafhankelijke luistercontrole blijft open. |
 | Browser | Chromium 320/360/390 px. Bestaande vergelijkingen met foto’s, zoom en terugnavigatie geslaagd. Op 390 px zijn lijst- en hoofdfoto’s en de audiomeldingen voor alle drie de soortkaarten gecontroleerd. De Californische juvenielenfoto is afwezig. |
 | Preview en toestel | NOT TESTED. |
+
+## Eigenaarbesluit R22 uitgevoerd (2 december 2026, Claude Opus 5.5)
+
+Eigenaar keurde **B** goed (opdracht ca. 20:40 CET, vastgelegd in [writerclaim](https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7356557428)). Uitgevoerd op base `e0ded96`, appversie **1.27.122** (1.27.119 en 1.27.121 zijn bezet door parallelle kandidaten).
+
+| Soort | Uitgevoerd | Blijft open |
+| --- | --- | --- |
+| Blauwe Reiger | Status "Standvogel, ook doortrekker en wintergast" via `status_tekst` en `extra_ook`; vindbaar onder Standvogel, Doortrekker en Wintergast | luistercontrole, ANWB |
+| Kleine Zilverreiger | Zelfde status. Sharp-rustportret (`sp082-portrait.webp`, Charles J. Sharp, CC BY-SA 4.0) is de standaardlijstfoto en heeft dezelfde credits als de hoofdfoto. Vluchtbeeld `sp082.webp` (Hobbyfotowiki, CC0) staat met eigen credits onder In vlucht; een persoonlijke voorkeursfoto gaat in de lijst nog steeds voor | leeftijdscontrole juvenielenfoto, luistercontrole (xeno-canto BLOCKED), ANWB |
+| Grote Zilverreiger | Zelfde status. Wederzijdse tekstvergelijking met Lepelaar (sp172): dolksnavel en doorgaans ingetrokken hals in vlucht tegenover een lepelvormige snavel en gestrekte hals ([Vogelbescherming Lepelaar](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/lepelaar), gelezen 2-12-2026) | Europese juvenielenfoto, luistercontrole (xeno-canto BLOCKED), ANWB |
+
+Teller: 66/140, 63 besluiten, 3 open (R17), 0 volledige F3-PASS.
+
+Lokaal getest op deze tree:
+- REV2-tests inclusief het nieuwe `test_f3_rev2_r22.mjs`.
+- I1–I5 met de drie reigers onder Doortrekker en Wintergast.
+- R22-browser op 360 en 390 px.
+- R46 offline.
+- Serviceworker-upgrade e0ded96 → 1.27.122 (RU-01..07).
+- Hertest op 390 px: lijstfoto Kleine Zilverreiger, vluchtfoto met eigen credits, en Lepelaar ↔ Grote Zilverreiger in beide richtingen.

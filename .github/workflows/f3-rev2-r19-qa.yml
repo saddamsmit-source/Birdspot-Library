@@ -22,6 +22,7 @@ jobs:
           node tests/test_f3_rev2_r19.mjs
           node tests/test_f3_rev2_r20.mjs
           node tests/test_f3_rev2_r21.mjs
+          node tests/test_f3_rev2_r22.mjs
           node tests/test_f3_rev2_r18.mjs
           node tests/test_f3_rev2_r17.mjs
           node tests/test_f3_rev2_r16.mjs

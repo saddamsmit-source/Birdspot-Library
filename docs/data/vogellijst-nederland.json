@@ -4080,7 +4080,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R22, eigenaarbesluit B): doortrekker toegevoegd volgens Sovon-trekmaxima en Vogelbescherming.",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Purperreiger",
@@ -4108,7 +4112,11 @@
    "frequentie": "Vrij algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R22, eigenaarbesluit B): doortrekker toegevoegd volgens Sovon-trekmaxima en Vogelbescherming.",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Kleine Zilverreiger",
@@ -4122,7 +4130,11 @@
    "frequentie": "Schaars",
    "broedvogel": "Ja",
    "rode_lijst": "Gevoelig",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R22, eigenaarbesluit B): doortrekker toegevoegd volgens Sovon-trekmaxima en Vogelbescherming.",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Koereiger",

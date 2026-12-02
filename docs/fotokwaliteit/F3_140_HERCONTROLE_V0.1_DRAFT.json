@@ -17417,7 +17417,7 @@
           },
           "text": {
             "recognition": "VERIFIED (Grijze mantel, dolksnavel en doorgaans ingetrokken hals in vlucht. Op de foto is de hals relatief gestrekt.)",
-            "statusAndHabitat": "PARTIALLY TESTED (Standvogel en Wintergast staan in app; Doortrekker ontbreekt. Geschat trekmaximum 29.400–37.500 in september.)"
+            "statusAndHabitat": "VERIFIED na R22-B (status met doortrekker volgens Sovon-trekmaxima)"
           },
           "lookalikes": [
             {
@@ -17464,14 +17464,20 @@
             "Onafhankelijke luistercontrole en ANWB open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7356557428",
+            "remainingOpen": [
+              "Onafhankelijke luistercontrole van beide opnamen open.",
+              "ANWB-soortpassage niet ingezien."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "B 2-12-2026: canonieke status \"Standvogel, ook doortrekker en wintergast\" (status_tekst + extra_ook Doortrekker); vindbaar onder Standvogel, Doortrekker en Wintergast. Bron: Sovon 1220 trekmaximum 29.400-37.500 in september."
+          ]
         }
       }
     },
@@ -17753,7 +17759,7 @@
           },
           "text": {
             "recognition": "VERIFIED (Kleine witte reiger met een kortere hals, doorgaans een donkere snavel en gele tenen aan donkere poten.)",
-            "statusAndHabitat": "PARTIALLY TESTED (Standvogel en Wintergast staan in app; Doortrekker ontbreekt. Geschat trekmaximum 600–830 in september.)"
+            "statusAndHabitat": "VERIFIED na R22-B (status met doortrekker volgens Sovon-trekmaxima)"
           },
           "lookalikes": [
             {
@@ -17792,14 +17798,22 @@
             "Onafhankelijke luistercontrole en ANWB open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7356557428",
+            "remainingOpen": [
+              "Juvenielfoto: leeftijd tegenover winterkleed niet onafhankelijk bevestigd.",
+              "Onafhankelijke luistercontrole open; xeno-canto BLOCKED.",
+              "ANWB-soortpassage niet ingezien."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "B 2-12-2026: canonieke status \"Standvogel, ook doortrekker en wintergast\" (status_tekst + extra_ook Doortrekker); vindbaar onder Standvogel, Doortrekker en Wintergast. Bron: Sovon 1190 trekmaximum 600-830 in september.",
+            "Standaardlijstfoto = Sharp-rustportret sp082-portrait.webp (Charles J. Sharp, CC BY-SA 4.0, Commons \"Little egret (Egretta garzetta) Cyprus.jpg\"), gelijk aan de hoofdfoto. Vluchtbeeld sp082.webp (Hobbyfotowiki, CC0) blijft In vlucht met eigen credits. Persoonlijke voorkeursfoto gaat in de lijst nog steeds voor."
+          ]
         }
       }
     },
@@ -18020,11 +18034,16 @@
             "anwb": {
               "status": "NOT TESTED (geen soortpassage ingezien)"
             },
-            "independence": "NOT VERIFIED (eigen REV2-beoordeling; tweede review op dit dossier open)"
+            "independence": "NOT VERIFIED (eigen REV2-beoordeling; tweede review op dit dossier open)",
+            "lepelaar": {
+              "status": "VERIFIED (soortpagina gelezen 2-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/lepelaar",
+              "findings": "Lepelvormige snavel; hals in vlucht gestrekt, zilverreigers trekken hem in; lijkt op Grote en Kleine Zilverreiger."
+            }
           },
           "text": {
             "recognition": "VERIFIED (Grote witte reiger met lange hals en meestal een gele dolksnavel buiten het broedkleed.)",
-            "statusAndHabitat": "PARTIALLY TESTED (Standvogel en Wintergast staan in app; Doortrekker ontbreekt. Geschat trekmaximum 9.600–18.600 in oktober.)"
+            "statusAndHabitat": "VERIFIED na R22-B (status met doortrekker volgens Sovon-trekmaxima)"
           },
           "lookalikes": [
             {
@@ -18044,6 +18063,12 @@
               "bothDirections": "OPEN (wederzijdse vergelijking ontbreekt)",
               "photoEquivalence": "OPEN (geen fotopaar beoordeeld)",
               "diagnosticText": "OPEN (vergelijk snavelvorm en halshouding in vlucht)"
+            },
+            {
+              "pair": "Grote Zilverreiger ↔ Lepelaar (sp172)",
+              "bothDirections": "VERIFIED (tekst beide richtingen op 390 px, R22-B)",
+              "photoEquivalence": "N/A (tekstvergelijking)",
+              "diagnosticText": "VERIFIED"
             }
           ],
           "audio": {
@@ -18078,14 +18103,22 @@
             "Onafhankelijke luistercontrole en ANWB open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7356557428",
+            "remainingOpen": [
+              "Europese juvenielenfoto ontbreekt.",
+              "Onafhankelijke luistercontrole open; xeno-canto BLOCKED.",
+              "ANWB-soortpassage niet ingezien."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "B 2-12-2026: canonieke status \"Standvogel, ook doortrekker en wintergast\" (status_tekst + extra_ook Doortrekker); vindbaar onder Standvogel, Doortrekker en Wintergast. Bron: Sovon 1210 en Vogelbescherming, doortrekkers 9.600-18.600, vooral oktober.",
+            "Wederzijdse tekstvergelijking Grote Zilverreiger ↔ Lepelaar (sp172): dolksnavel en doorgaans ingetrokken hals in vlucht tegenover lepelvormige snavel en gestrekte hals (Vogelbescherming lepelaar en grote-zilverreiger, gelezen 2-12-2026)."
+          ]
         }
       }
     },
@@ -26005,19 +26038,26 @@
           "sp082",
           "sp083"
         ],
-        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "status": "OWNER DECISION B EXECUTED / OPEN POINTS REMAIN",
         "date": "2026-12-02",
         "baseSHA": "e3fb0691b6993e7e44be639adac53cc1b55eb334",
         "ownerStart": "Aansluitend op het uitgevoerde besluit B voor R21, in de vaste registervolgorde.",
         "dossier": "docs/fotokwaliteit/F3_REV2_R22_BLAUWE_REIGER_ZILVERREIGERS_2026-12-02_DRAFT.md",
-        "pr": 443
+        "pr": 443,
+        "ownerDecision": {
+          "status": "DECIDED",
+          "decision": "B",
+          "date": "2026-12-02",
+          "note": "Eigenaar keurde B goed voor Blauwe Reiger, Kleine Zilverreiger en Grote Zilverreiger (opdracht 2-12-2026 ca. 20:40 CET, vastgelegd in writerclaim).",
+          "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7356557428"
+        }
       }
     ],
     "counts": {
       "total": 140,
       "reexamined": 66,
-      "ownerGateOpen": 6,
-      "ownerDecisions": 60,
+      "ownerGateOpen": 3,
+      "ownerDecisions": 63,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
     },
@@ -26172,6 +26212,12 @@
         "batch": "F3-REV2-R21",
         "decision": "Eigenaar koos B voor Fuut, Meerkoet en Waterhoen, met behoud van het Waterhoen-watermerk.",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7355888345"
+      },
+      {
+        "date": "2026-12-02",
+        "batch": "F3-REV2-R22",
+        "decision": "B voor sp081, sp082, sp083",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7356557428"
       }
     ]
   }

@@ -1042,6 +1042,19 @@ export const GUIDE_COMPARISONS = [
     tip: 'Kijk eerst of de lichte flanktekening in de lengte of dwars loopt. Jonge Waterhoentjes hebben een bruiner kleed en missen de opvallend rode snavel.',
   },
   {
+    label: 'Grote Zilverreiger en Lepelaar · veldkenmerken',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp083', source: 'grote-zilverreiger', textOnly: true, marks: 'Grote witte reiger met een lange, spitse dolksnavel: geel buiten de broedtijd, in de broedtijd zwart. In vlucht is de hals doorgaans ingetrokken.'},
+      {id: 'sp172', source: 'lepelaar', textOnly: true, marks: 'Grote witte vogel met een lange snavel die aan de punt verbreedt tot een lepel. In vlucht blijft de hals gestrekt.'},
+    ],
+    rows: [
+      {label: 'Snavel', values: ['Spits en dolkvormig', 'Aan de punt lepelvormig verbreed']},
+      {label: 'Hals in vlucht', values: ['Doorgaans ingetrokken', 'Gestrekt']},
+    ],
+    tip: 'Op afstand: een witte vogel die met gestrekte hals vliegt is een Lepelaar. Zittend houdt een zilverreiger het lichaam rechter op.',
+  },
+  {
     label: 'Blauwe Reiger en Purperreiger · volwassen',
     birds: [
       {id: 'sp081', source: 'blauwe-reiger', photo: '/assets/species/plumage/sp081-portrait.webp', marks: 'Grijze mantel, lichte hals en een stevige dolksnavel.'},

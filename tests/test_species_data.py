@@ -173,7 +173,8 @@ def main():
             p.locator("#speciesSearch").fill("")
             print("I1-06b OK — Veldleeuwerik onder", badge)
 
-            for name, species_id in (("Fuut", "sp077"), ("Meerkoet", "sp078"), ("Waterhoen", "sp079")):
+            for name, species_id in (("Fuut", "sp077"), ("Meerkoet", "sp078"), ("Waterhoen", "sp079"),
+                                     ("Blauwe Reiger", "sp081"), ("Kleine Zilverreiger", "sp082"), ("Grote Zilverreiger", "sp083")):
                 p.locator("#speciesSearch").fill(name)
                 assert p.locator(f'.species-row[data-id="{species_id}"] .species-row__rarity').inner_text() == "Ook doortrekker"
             p.locator("#speciesSearch").fill("")
@@ -181,11 +182,12 @@ def main():
             # A documented secondary status is discoverable and labelled as such.
             status_toggle.click()
             p.locator('#speciesFilters [data-cat="wintergast"]').click()
-            for name, species_id in (("Merel", "sp045"), ("Fuut", "sp077"), ("Meerkoet", "sp078"), ("Waterhoen", "sp079")):
+            for name, species_id in (("Merel", "sp045"), ("Fuut", "sp077"), ("Meerkoet", "sp078"), ("Waterhoen", "sp079"),
+                                     ("Blauwe Reiger", "sp081"), ("Kleine Zilverreiger", "sp082"), ("Grote Zilverreiger", "sp083")):
                 p.locator("#speciesSearch").fill(name)
                 assert p.locator(f'.species-row[data-id="{species_id}"] .species-row__rarity').inner_text() == "Ook wintergast"
             p.locator("#speciesSearch").fill("")
-            print("F3-REV2-R21 OK — Fuut, Meerkoet en Waterhoen onder Doortrekker en Wintergast")
+            print("F3-REV2-R21/R22 OK — Fuut, Meerkoet, Waterhoen en drie reigers onder Doortrekker en Wintergast")
 
             status_toggle.click()
             p.locator('#speciesFilters [data-cat="alle"]').click()

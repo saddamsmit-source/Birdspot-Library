@@ -10499,6 +10499,30 @@ export const GUIDE_POSES = Object.freeze({
       "note": "De vogel vliegt vrij boven water met de lange poten naar achteren. Op deze opname is de hals relatief gestrekt."
     }
   ],
+  "sp082": [
+    {
+      "file": "Little egret (Egretta garzetta) in flight.jpg",
+      "author": "Hobbyfotowiki",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Little_egret_(Egretta_garzetta)_in_flight.jpg",
+      "width": 1600,
+      "height": 1064,
+      "nl": "Kleine Zilverreiger",
+      "latin": "Egretta garzetta",
+      "image": "/assets/species/sp082.webp",
+      "batch": "water-07",
+      "modifications": "Resized to max 1600 px and converted to WebP; no crop",
+      "reviewed": "2026-11-06",
+      "verification": "Commons identity and license checked against visible field marks in the cited species account.",
+      "visualCheck": "Volledige vogel in vlucht boven riet. Wit verenkleed, donkere snavel en opvallend gele tenen.",
+      "alt": "Kleine Zilverreiger — Volledige vogel in vlucht boven riet. Wit verenkleed, donkere snavel en opvallend gele tenen.",
+      "verificationSource": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kleine-zilverreiger",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "flight": true,
+      "label": "In vlucht",
+      "note": "Volwassen Kleine Zilverreiger in vrije vlucht boven riet. De gele tenen steken af tegen de donkere poten."
+    }
+  ],
   "sp118": [
     {
       "file": "iNaturalist photo 435367037",

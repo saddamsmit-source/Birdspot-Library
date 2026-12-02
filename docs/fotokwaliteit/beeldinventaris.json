@@ -3457,7 +3457,7 @@
   },
   "/assets/species/sp082.webp": {
    "refs": [
-    "sp082 GUIDE_PHOTOS"
+    "sp082 GUIDE_POSES[0]"
    ],
    "sha1": "8bb7c3d5e39d8c485ffc7b29807b42edcd81e698",
    "class": "vlucht",
@@ -4921,7 +4921,8 @@
   "/assets/species/plumage/sp082-portrait.webp": {
    "refs": [
     "sp082 GUIDE_PLUMAGE.adult_m",
-    "sp082 GUIDE_HEROES"
+    "sp082 GUIDE_HEROES",
+    "sp082 GUIDE_PHOTOS"
    ],
    "sha1": "07ddbb1334a87c58ffc50faf484fb3df7b2da23b",
    "class": "stilstaand",
