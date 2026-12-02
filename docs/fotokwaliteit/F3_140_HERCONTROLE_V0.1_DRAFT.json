@@ -15853,6 +15853,110 @@
           "plumageAndTrueFlight": {
             "reason": "Geslachten gelijk; juveniel niet gezocht (eigenaarbesluit 16/17-11); positie open, niet VERIFIED."
           }
+        },
+        "secondReview": {
+          "round": "F3-REV2-R20",
+          "date": "2026-12-02",
+          "base": "4a2b25258846fcab0c0c65830a089dfcc0938e82",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R20_VELDLEEUWERIK_GRASPIEPER_IJSVOGEL_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp070.webp",
+              "blobSha": "adb39ff7a93a153b9b828003b431c61a4395a82d",
+              "source": "https://commons.wikimedia.org/wiki/File:Skylark_2,_Lake_District,_England_-_June_2009.jpg",
+              "author": "User:Diliff",
+              "license": "CC BY-SA 3.0",
+              "identity": "VERIFIED (visueel: gestreepte bruine leeuwerik, forse korte snavel, witte buik; voedsel in de snavel)",
+              "quality": "VERIFIED (scherp, volledige vogel; kuif niet opgericht)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslachten gelijk)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r20: zelfde opname, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "919cedace8ed54b860ed65a4bf136524f5cd6097",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r20/origcheck.json",
+              "findings": "Engeland (Lake District)."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp070-flight.webp",
+              "blobSha": "3fe69c446c4416bee6642a231ee3742c550da35f",
+              "source": "https://commons.wikimedia.org/wiki/File:Skylark_(Alauda_arvensis)_in_flight.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: Veldleeuwerik in vrije vlucht)",
+              "quality": "PARTIALLY TESTED (witte vleugelachterrand en staartzijden klein in beeld)",
+              "roleCheck": "VERIFIED (In vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r20: zelfde opname, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "128d340368bc6da3ef6b64036e86d7c7fa8d10b0",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r20/origcheck.json",
+              "findings": "Echte vrije vlucht."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 2-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/veldleeuwerik",
+              "readDate": "2026-12-02",
+              "findings": "16-18 cm; stompe kuif, witte vleugelachterrand en buitenste staartveren; talrijke broedvogel, deels wegtrekkend, doortrekker en wintergast in grote aantallen; ca. 95% afname sinds begin jaren 70, laatste tien jaar stabiel; Rode Lijst; lijkt op Kuif-, Boomleeuwerik, Grote pieper en Graspieper."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (bestaande kennisbron SV_VLL; deze sessie niet opnieuw geopend)"
+            },
+            "redList": {
+              "status": "VERIFIED (Gevoelig; Vogelbescherming bevestigt Rode Lijst)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (kuif, staart, vleugelachterrand, geslachten gelijk)",
+            "statusAndHabitat": "PARTIALLY TESTED (statustegel \"Standvogel, ook wintergast\" mist doortrekker; verspreidingstekst \"sterk afnemend\" is verouderd: laatste tien jaar stabiel op laag niveau)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Veldleeuwerik ↔ Graspieper",
+              "bothDirections": "VERIFIED (rust- en vluchtpaar op 390 px)",
+              "photoEquivalence": "VERIFIED",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Veldleeuwerik ↔ Boomleeuwerik (sp071)",
+              "bothDirections": "PARTIALLY TESTED (tekst via kennisprofiel)",
+              "photoEquivalence": "N/A",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Veldleeuwerik ↔ Kuifleeuwerik (sp267) / Grote Pieper (sp291)",
+              "bothDirections": "NOT TESTED (ontbreekt)",
+              "photoEquivalence": "NOT TESTED",
+              "diagnosticText": "NOT TESTED"
+            }
+          ],
+          "audio": {
+            "status": "NOT TESTED (geen opname in de app; zang is hoofdkenmerk)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "Chromium 390 px: lijst → soortkaart → herkenning, foto's, credits en Lijkt op (lokaal, deze sessie)",
+          "materialGaps": [
+            "Statuslabel mist doortrekker: Vogelbescherming noemt broedvogel, deels wegtrekkend, en doortrekker en wintergast in grote aantallen.",
+            "Verspreidingstekst \"sterk afnemend\" verouderd: ca. 95% afname sinds de jaren zeventig, de laatste tien jaar stabiel op laag niveau.",
+            "\"Lijkt op\" mist Kuifleeuwerik en Grote Pieper, die Vogelbescherming noemt.",
+            "Geen zang- of roepopname (luisterbewijs open); geen juveniel-foto."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
         }
       }
     },
@@ -15964,7 +16068,126 @@
             "automatedSameShot": false,
             "reference": "docs/media-intake/2026-11-19/origcheck-r21/visual-review.json"
           }
-        ]
+        ],
+        "secondReview": {
+          "round": "F3-REV2-R20",
+          "date": "2026-12-02",
+          "base": "4a2b25258846fcab0c0c65830a089dfcc0938e82",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R20_VELDLEEUWERIK_GRASPIEPER_IJSVOGEL_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp072.webp",
+              "blobSha": "e75bda5b44955c9fc4fc9cec6b0141eab86b5fb0",
+              "source": "https://commons.wikimedia.org/wiki/File:Meadow_pipit_(Anthus_pratensis_pratensis)_Marken.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: Graspieper, zware flankstreping, fijne snavel, oogring; Marken)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslachten gelijk)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r21: zelfde opname, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "470b3b11aa905c9c9f294222819b0b7453f91aae",
+              "rightsEvidence": "docs/media-intake/2026-11-19/origcheck-r21/origcheck.json",
+              "findings": "Nederlandse opname."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp072-juv.webp",
+              "blobSha": "31eab573f23a013168ebbda75e1ce1cdce687f40",
+              "source": "https://commons.wikimedia.org/wiki/File:Juvenile_Meadow_Pipit_(50181136792).jpg",
+              "author": "caroline legg",
+              "license": "CC BY 2.0",
+              "identity": "PARTIALLY TESTED (visueel passend: vers kleed met lichte veerranden; leeftijd volgt de fotograaf)",
+              "quality": "VERIFIED (scherp)",
+              "roleCheck": "PARTIALLY TESTED (onafhankelijke leeftijdscontrole open)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r21: zelfde opname, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "2f2ec663a16a33ee200751dfd3843bf3d236043f",
+              "rightsEvidence": "docs/media-intake/2026-11-19/origcheck-r21/origcheck.json",
+              "findings": "Leeftijd niet onafhankelijk bevestigd."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp072-flight.webp",
+              "blobSha": "c3262f6c7fb5159bb04482f8ffe7c8df16f294b0",
+              "source": "https://commons.wikimedia.org/wiki/File:Meadow_Pipit_in_flight_(51113279347).jpg",
+              "author": "caroline legg",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (visueel: pieper in vrije vlucht, witte buitenste staartpennen)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (In vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r21: zelfde opname, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "1c3616ffda003e434dca34a52141c5a5c2dc6296",
+              "rightsEvidence": "docs/media-intake/2026-11-19/origcheck-r21/origcheck.json",
+              "findings": "Echte vrije vlucht."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 2-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/graspieper",
+              "readDate": "2026-12-02",
+              "findings": "14-15 cm; zwaar gestreepte flanken (Boompieper veel dunner), opvallende oogring, witte buitenste staartpennen; talrijke broedvogel, doortrekker en wintergast in groot aantal met pieken april en oktober; Rode Lijst en Oranje Lijst; lijkt op Boompieper, Water-, Oever-, Grote pieper en Grauwe gors."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (bestaande kennisbron SOV_GRAS; deze sessie niet opnieuw geopend)"
+            },
+            "redList": {
+              "status": "VERIFIED (Gevoelig; Vogelbescherming bevestigt Rode Lijst)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (streping borst en flanken, oogring, dunne snavel)",
+            "statusAndHabitat": "PARTIALLY TESTED (statustegel \"Standvogel, ook wintergast\" mist doortrekker met pieken in april en oktober)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Graspieper ↔ Boompieper (sp073)",
+              "bothDirections": "VERIFIED (tekst beide richtingen; fotopaar verborgen)",
+              "photoEquivalence": "N/A",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Graspieper ↔ Veldleeuwerik",
+              "bothDirections": "VERIFIED",
+              "photoEquivalence": "VERIFIED",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Graspieper ↔ Waterpieper (sp074) / Oeverpieper (sp294)",
+              "bothDirections": "NOT TESTED (ontbreekt)",
+              "photoEquivalence": "NOT TESTED",
+              "diagnosticText": "NOT TESTED"
+            }
+          ],
+          "audio": {
+            "status": "NOT TESTED (geen opname in de app; roep onderscheidt van Boompieper)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "Chromium 390 px: lijst → soortkaart → herkenning, foto's, credits en Lijkt op (lokaal, deze sessie)",
+          "materialGaps": [
+            "Statuslabel mist doortrekker (Vogelbescherming: doortrekker en wintergast in groot aantal, pieken april en oktober).",
+            "\"Lijkt op\" mist Water- en Oeverpieper (en Grote Pieper), die Vogelbescherming noemt.",
+            "Geen zang- of roepopname terwijl het geluid het verschil met Boompieper maakt (luisterbewijs open).",
+            "Juvenielfoto: leeftijd niet onafhankelijk bevestigd."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -16103,7 +16326,144 @@
             "automatedSameShot": true,
             "reference": "docs/media-intake/2026-11-19/origcheck-r21/visual-review.json"
           }
-        ]
+        ],
+        "secondReview": {
+          "round": "F3-REV2-R20",
+          "date": "2026-12-02",
+          "base": "4a2b25258846fcab0c0c65830a089dfcc0938e82",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R20_VELDLEEUWERIK_GRASPIEPER_IJSVOGEL_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Verenkleed (Mannetje)",
+              "path": "/assets/species/plumage/sp075-hero-male.webp",
+              "blobSha": "b10006ea164891ab5ac0b8597ecf410e51404ccd",
+              "source": "https://commons.wikimedia.org/wiki/File:Guarda-rios-comum,_macho,_Common_Kingfisher,_male_(54530531861).jpg",
+              "author": "Luiz Lapa from Oeiras, Portugal",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (visueel: IJsvogel, donkere ondersnavel)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (mannetje: zwarte snavelbasis)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r21: zelfde opname, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "673f3060010093786a66ea4db6c0073517d62267",
+              "rightsEvidence": "docs/media-intake/2026-11-19/origcheck-r21/origcheck.json",
+              "findings": "Portugal."
+            },
+            {
+              "role": "Hoofdfoto (Mannetje)",
+              "path": "/assets/species/plumage/sp075-male-review.webp",
+              "blobSha": "ec806f53cb8b1fefd8b04f81cb1a89f3538a7f37",
+              "source": "https://commons.wikimedia.org/wiki/File:Male_Alcedo_atthis_ispida_looking_to_the_left_(19636115768).jpg",
+              "author": "Andy Morffew",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (visueel: IJsvogel, volledig donkere snavel)",
+              "quality": "VERIFIED (scherp, vooraanzicht)",
+              "roleCheck": "VERIFIED (mannetje: zwarte snavelbasis zichtbaar)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r21: zelfde opname, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "fed1638c5204f9b5011ea8c3d3eac5698407b34c",
+              "rightsEvidence": "docs/media-intake/2026-11-19/origcheck-r21/origcheck.json",
+              "findings": "Andy Morffew."
+            },
+            {
+              "role": "Verenkleed (Vrouwtje)",
+              "path": "/assets/species/plumage/sp075-female-review.webp",
+              "blobSha": "16d36845cced2e97d21782e55e23382dfd9c0c82",
+              "source": "https://commons.wikimedia.org/wiki/File:Common_Kingfisher_perching_(Alcedo_atthis).jpg",
+              "author": "Roland Riedel",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: IJsvogel)",
+              "quality": "VERIFIED",
+              "roleCheck": "PARTIALLY TESTED (oranjerode tint op de ondersnavel zichtbaar maar gedempt)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r21: zelfde opname, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "768e480029baddc1bb03cb52a564f1ce78037251",
+              "rightsEvidence": "docs/media-intake/2026-11-19/origcheck-r21/origcheck.json",
+              "findings": "De ongelabelde Trepte-foto toont de oranje snavelbasis duidelijker."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp075-flight.webp",
+              "blobSha": "6aa0d9550f368f197fddaf6bf2f5ea2f1aa06800",
+              "source": "https://commons.wikimedia.org/wiki/File:Common_kingfisher_(Alcedo_atthis_ispida)_in_flight.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: IJsvogel in vrije vlucht met vis)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (In vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r21: zelfde opname, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "cab2482071020db08b3b8b738a81d6efd04ceebe",
+              "rightsEvidence": "docs/media-intake/2026-11-19/origcheck-r21/origcheck.json",
+              "findings": "Echte vrije vlucht."
+            },
+            {
+              "role": "Overige herkenningsfoto's",
+              "path": "/assets/showcase/sp075.webp",
+              "blobSha": "7ac3ac2f38a359f5a2e281a36ab494fec9ffc9a2",
+              "source": "https://commons.wikimedia.org/wiki/File:Common_Kingfisher_Alcedo_atthis.jpg",
+              "author": "Andreas Trepte",
+              "license": "CC BY-SA 2.5",
+              "identity": "VERIFIED (visueel: IJsvogel; oranje snavelbasis duidt op vrouwtje)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (ongelabeld)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r21: zelfde opname, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "b72cae08ddb2c4a4d06d91d052cf0b78ed1ab74c",
+              "rightsEvidence": "docs/media-intake/2026-11-19/origcheck-r21/origcheck.json",
+              "findings": "Ook lijstfoto: wijkt af van de hoofdfoto."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 2-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/ijsvogel",
+              "readDate": "2026-12-02",
+              "findings": "17-19,5 cm; vrouwtje oranjerode snavelbasis, mannetje zwart; schaarse broedvogel jaarrond, 950-1100 paar (2024); strenge winters kunnen tot de helft doden; trend sinds 1990 positief."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (bestaande kennisbron SOV_IJSVOGEL; deze sessie niet opnieuw geopend)"
+            },
+            "redList": {
+              "status": "VERIFIED (app toont geen Rode Lijst-status)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (kleur, snavel, geslachtskenmerk snavelbasis, juveniel-waarschuwing)",
+            "statusAndHabitat": "PARTIALLY TESTED (frequentie \"vrij algemeen\" tegenover \"schaarse broedvogel, 950-1100 paar\" bij Vogelbescherming; lengte \"ca. 16-18 cm\" tegenover 17-19,5 cm bij Vogelbescherming)"
+          },
+          "lookalikes": [
+            {
+              "pair": "IJsvogel ↔ Bijeneter (sp257)",
+              "bothDirections": "VERIFIED (paneel op 390 px)",
+              "photoEquivalence": "PARTIALLY TESTED",
+              "diagnosticText": "VERIFIED"
+            }
+          ],
+          "audio": {
+            "status": "NOT TESTED (geen opname in de app)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "Chromium 390 px: lijst → soortkaart → herkenning, foto's, credits en Lijkt op (lokaal, deze sessie)",
+          "materialGaps": [
+            "Frequentie \"vrij algemeen\" past niet bij \"schaarse broedvogel\" (950-1100 paar) volgens Vogelbescherming; canonieke waarde toetsen.",
+            "Lengte \"ca. 16-18 cm\" wijkt af van Vogelbescherming 17-19,5 cm; biometriebronnen opnieuw middelen.",
+            "Lijstfoto (Trepte, vermoedelijk vrouwtje) wijkt af van de hoofdfoto (mannetje); vrouwtjesfoto toont de oranje snavelbasis minder duidelijk dan de Trepte-foto.",
+            "Geen zang- of roepopname; juveniel-foto niet vrijgegeven."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -24748,12 +25108,26 @@
           "date": "2026-12-02",
           "note": "Eigenaar koos B voor sp067, sp068 en sp069 (2-12-2026 ca. 17:00 CET)."
         }
+      },
+      {
+        "round": "F3-REV2-R20",
+        "species": [
+          "sp070",
+          "sp072",
+          "sp075"
+        ],
+        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "date": "2026-12-02",
+        "baseSHA": "4a2b25258846fcab0c0c65830a089dfcc0938e82",
+        "ownerStart": "2-12-2026: eigenaar vraagt R20 na verwerking van R19-besluit B",
+        "dossier": "docs/fotokwaliteit/F3_REV2_R20_VELDLEEUWERIK_GRASPIEPER_IJSVOGEL_2026-12-02_DRAFT.md",
+        "pr": 443
       }
     ],
     "counts": {
       "total": 140,
-      "reexamined": 57,
-      "ownerGateOpen": 3,
+      "reexamined": 60,
+      "ownerGateOpen": 6,
       "ownerDecisions": 54,
       "secondReviewClosed": 0,
       "fullF3Pass": 0

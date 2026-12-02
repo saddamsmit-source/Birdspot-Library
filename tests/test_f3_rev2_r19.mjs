@@ -19,7 +19,8 @@ const batch = sr.batches.find(b => b.round === 'F3-REV2-R19');
 assert.deepEqual(batch.species, R19);
 const reviewed = f3.records.map(r => r.F3.secondReview).filter(Boolean);
 assert.equal(sr.counts.reexamined, sr.batches.reduce((n, b) => n + b.species.length, 0));
-assert.equal(sr.counts.reexamined, 57, 'mezenhercontrole telt niet opnieuw mee');
+assert.ok(sr.counts.reexamined >= 57, 'R19 brengt de tweede ronde op 57; mezenhercontrole telt niet mee');
+assert.ok(!sr.batches.some(b => b.species.includes('sp029') && b.round >= 'F3-REV2-R19'), 'mezenhercontrole is geen nieuwe batch');
 assert.equal(sr.counts.ownerGateOpen, reviewed.filter(r => r.ownerDecision?.status !== 'DECIDED').length);
 assert.equal(sr.counts.fullF3Pass, 0);
 for (const id of R19) {
