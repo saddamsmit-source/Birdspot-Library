@@ -19297,11 +19297,19 @@
             "anwb": {
               "status": "NOT TESTED (geen soortpassage ingezien)"
             },
-            "independence": "NOT VERIFIED (eigen REV2-beoordeling, tweede review open)"
+            "independence": "NOT VERIFIED (eigen REV2-beoordeling, tweede review open)",
+            "vogelbeschermingR24B": {
+              "status": "VERIFIED (gelezen 2-12-2026 voor R24-B)",
+              "urls": [
+                "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/wintertaling",
+                "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/wilde-eend"
+              ],
+              "findings": "Wintertaling 34-38 cm, vrouwtje glanzend groene spiegel, lijkt op Wilde Eend; Wilde Eend 50-65 cm, spiegel donkerblauw met witte rand bij beide geslachten."
+            }
           },
           "text": {
             "recognition": "VERIFIED (Mannetje met groene kop en gele snavel. Vrouwtje bruin getekend.)",
-            "statusAndHabitat": "PARTIALLY TESTED (Standvogel en Wintergast staan in app. Doortrekker ontbreekt. Trekmaximum 450.000–550.000, november.)"
+            "statusAndHabitat": "VERIFIED na R24-B (doortrekker toegevoegd; bestaande statussen behouden)"
           },
           "lookalikes": [
             {
@@ -19315,6 +19323,12 @@
               "bothDirections": "VERIFIED (Chromium 320 en 390 px)",
               "photoEquivalence": "PARTIALLY TESTED (bestaande fotopanelen werken in beide richtingen)",
               "diagnosticText": "VERIFIED (herkenningskenmerken teruggevonden in soortbronnen)"
+            },
+            {
+              "pair": "Wintertaling ↔ Wilde Eend",
+              "bothDirections": "VERIFIED (tekst beide richtingen, R24-B)",
+              "photoEquivalence": "N/A (tekstvergelijking)",
+              "diagnosticText": "VERIFIED"
             }
           ],
           "audio": {
@@ -19352,14 +19366,23 @@
             "Onafhankelijke luistercontrole en ANWB open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7360601904",
+            "remainingOpen": [
+              "Geslachtsclaim eclipsbeeld blijft voorlopig (tegenstrijdige bronbijschriften).",
+              "Onafhankelijke luistercontrole open.",
+              "ANWB-soortpassage niet ingezien."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "B 2-12-2026: canonieke status \"Standvogel, ook doortrekker en wintergast\" (status_tekst + extra_ook Doortrekker); vindbaar onder Standvogel, Doortrekker en Wintergast. Bron: Vogelbescherming en Sovon 1860, trekmaximum 450.000-550.000 in november.",
+            "Fotopaar met Slobeend heet \"mannetjes in vlucht\"; de tip vermeldt dat de vliegfase van de Slobeend-foto niet is vastgesteld.",
+            "Wederzijdse tekstvergelijking met Wintertaling: formaat 50-65 tegenover 34-38 cm en vleugelspiegel donkerblauw met witte randen tegenover glanzend groen (Vogelbescherming, gelezen 2-12-2026)."
+          ]
         }
       }
     },
@@ -19534,11 +19557,19 @@
             "anwb": {
               "status": "NOT TESTED (geen soortpassage ingezien)"
             },
-            "independence": "NOT VERIFIED (eigen REV2-beoordeling, tweede review open)"
+            "independence": "NOT VERIFIED (eigen REV2-beoordeling, tweede review open)",
+            "vogelbeschermingR24B": {
+              "status": "VERIFIED (gelezen 2-12-2026 voor R24-B)",
+              "urls": [
+                "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/wintertaling",
+                "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/wilde-eend"
+              ],
+              "findings": "Wintertaling 34-38 cm, vrouwtje glanzend groene spiegel, lijkt op Wilde Eend; Wilde Eend 50-65 cm, spiegel donkerblauw met witte rand bij beide geslachten."
+            }
           },
           "text": {
             "recognition": "VERIFIED (Brede spatelvormige snavel. Mannetje in prachtkleed met groene kop, witte borst en kastanjebruine flank.)",
-            "statusAndHabitat": "PARTIALLY TESTED (Standvogel en Wintergast staan in app. Doortrekker ontbreekt. Trekmaximum 35.300–44.400, oktober–november.)"
+            "statusAndHabitat": "VERIFIED na R24-B (doortrekker toegevoegd; bestaande statussen behouden)"
           },
           "lookalikes": [
             {
@@ -19573,14 +19604,23 @@
             "Onafhankelijke luistercontrole en ANWB open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7360601904",
+            "remainingOpen": [
+              "Vrije vliegfase van de vluchtfoto niet zelfstandig bevestigd.",
+              "Juvenielenleeftijd volgt eerdere bronannotatie.",
+              "Onafhankelijke luistercontrole open; roep komt volgens bronregister van een gehouden vogel.",
+              "ANWB-soortpassage niet ingezien."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "B 2-12-2026: canonieke status \"Standvogel, ook doortrekker en wintergast\" (status_tekst + extra_ook Doortrekker). Bron: Sovon 1940, trekmaximum 35.300-44.400 in oktober-november.",
+            "Fotopaar met Wilde Eend heet \"mannetjes in vlucht\" met de vermelding dat de vliegfase niet is vastgesteld."
+          ]
         }
       }
     },
@@ -19823,11 +19863,19 @@
             "anwb": {
               "status": "NOT TESTED (geen soortpassage ingezien)"
             },
-            "independence": "NOT VERIFIED (eigen REV2-beoordeling, tweede review open)"
+            "independence": "NOT VERIFIED (eigen REV2-beoordeling, tweede review open)",
+            "vogelbeschermingR24B": {
+              "status": "VERIFIED (gelezen 2-12-2026 voor R24-B)",
+              "urls": [
+                "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/wintertaling",
+                "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/wilde-eend"
+              ],
+              "findings": "Wintertaling 34-38 cm, vrouwtje glanzend groene spiegel, lijkt op Wilde Eend; Wilde Eend 50-65 cm, spiegel donkerblauw met witte rand bij beide geslachten."
+            }
           },
           "text": {
             "recognition": "VERIFIED (Kleine eend. De man in prachtkleed heeft een kastanjebruine kop met groen oogveld. De vleugelspiegel is groen.)",
-            "statusAndHabitat": "PARTIALLY TESTED (Wintergast en Standvogel staan in app. Doortrekker ontbreekt. Trekmaximum 100.000–140.000, oktober–november.)"
+            "statusAndHabitat": "VERIFIED na R24-B (doortrekker toegevoegd; bestaande statussen behouden)"
           },
           "lookalikes": [
             {
@@ -19841,6 +19889,12 @@
               "bothDirections": "OPEN (vergelijking ontbreekt)",
               "photoEquivalence": "N/A (voorstel tekstvergelijking)",
               "diagnosticText": "OPEN (formaat en vleugelspiegel)"
+            },
+            {
+              "pair": "Wintertaling ↔ Wilde Eend",
+              "bothDirections": "VERIFIED (tekst beide richtingen, R24-B)",
+              "photoEquivalence": "N/A (tekstvergelijking)",
+              "diagnosticText": "VERIFIED"
             }
           ],
           "audio": {
@@ -19913,14 +19967,23 @@
             "Onafhankelijke luistercontrole en ANWB open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7360601904",
+            "remainingOpen": [
+              "Pose-gelijk eclipskleedpaar met Zomertaling ontbreekt.",
+              "Onafhankelijke luistercontrole open.",
+              "ANWB-soortpassage niet ingezien."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "B 2-12-2026: canonieke status \"Wintergast, ook standvogel en doortrekker\" (primaire status en aanvullende status behouden, extra_ook Doortrekker). Bron: Vogelbescherming en Sovon 1840, 100.000-140.000 doortrekkers in oktober-november.",
+            "Standaardlijstfoto = Sharp-portret sp091-hero-male.webp (Charles J. Sharp, CC BY-SA 4.0), gelijk aan de hoofdfoto. Groepsbeeld sp091.webp (gailhampshire, CC BY 2.0) staat als \"Groep · rustend\" bij Overige met eigen credits.",
+            "Wederzijdse tekstvergelijking met Wilde Eend (formaat en vleugelspiegel)."
+          ]
         }
       }
     },
@@ -27088,19 +27151,26 @@
           "sp090",
           "sp091"
         ],
-        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "status": "OWNER DECISION B EXECUTED / OPEN POINTS REMAIN",
         "date": "2026-12-02",
         "baseSHA": "f14218ebbb45818bbc542a5b07d530ebd1f674c3",
         "ownerStart": "Na uitvoering van R23-B in de vaste registervolgorde.",
         "dossier": "docs/fotokwaliteit/F3_REV2_R24_WILDE_EEND_SLOBEEND_WINTERTALING_2026-12-02_DRAFT.md",
-        "pr": 443
+        "pr": 443,
+        "ownerDecision": {
+          "status": "DECIDED",
+          "decision": "B",
+          "date": "2026-12-02",
+          "note": "Eigenaar koos B voor Wilde Eend, Slobeend en Wintertaling (2-12-2026 ca. 23:25 CET, vastgelegd in writerclaim).",
+          "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7360601904"
+        }
       }
     ],
     "counts": {
       "total": 140,
       "reexamined": 72,
-      "ownerGateOpen": 6,
-      "ownerDecisions": 66,
+      "ownerGateOpen": 3,
+      "ownerDecisions": 69,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
     },
@@ -27267,6 +27337,12 @@
         "batch": "F3-REV2-R23",
         "decision": "B voor Purperreiger, Kwak en Grauwe Gans",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7358462884"
+      },
+      {
+        "date": "2026-12-02",
+        "batch": "F3-REV2-R24",
+        "decision": "B voor sp089, sp090, sp091",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7360601904"
       }
     ]
   }

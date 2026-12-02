@@ -404,7 +404,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "Kwetsbaar",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R24, eigenaarbesluit B): doortrekker toegevoegd volgens Sovon-trekmaxima en Vogelbescherming; bestaande primaire en aanvullende status behouden.",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Krakeend",
@@ -474,7 +478,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R24, eigenaarbesluit B): doortrekker toegevoegd volgens Sovon-trekmaxima en Vogelbescherming; bestaande primaire en aanvullende status behouden.",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Pijlstaart",
@@ -502,7 +510,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "Kwetsbaar",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R24, eigenaarbesluit B): doortrekker toegevoegd volgens Sovon-trekmaxima en Vogelbescherming; bestaande primaire en aanvullende status behouden.",
+   "status_tekst": "Wintergast, ook standvogel en doortrekker",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Amerikaanse Wintertaling",

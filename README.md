@@ -5,6 +5,17 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Gefaseerde Aviandra-release
+
+1. Bevestig het vaste adres van de geïnstalleerde app en de versie die de eigenaar daar ziet. Leg het huidige terugvalpunt vast.
+2. Voeg de goedgekeurde wijzigingen samen in één kandidaat. Test de kernroutes en een upgrade vanaf de liveversie met bestaande waarnemingen, foto's en instellingen. Bij meldingen over een oudere installatie hoort ook dat versiepad in de proef.
+3. Controleer welke versie en bestanden de besloten kandidaat werkelijk serveert. Laat de eigenaar het versienummer en de gewijzigde functies op de Samsung bevestigen. Volg CI op dezelfde commit tot de eindstatus.
+4. Rol de geteste kandidaat na vrijgave uit op het vaste adres. Als de host een aparte productiebuild vereist, laat die uit dezelfde kandidaat maken en controleer commit en serveerbestanden. Controleer op het vaste adres opnieuw de appversie, de update van de bestaande installatie en de gewijzigde functies. Leg het bewijs per stap vast in de release-PR.
+
+## Aviandra 1.27.130 · Gidsronde 24
+
+Wilde Eend, Slobeend en Wintertaling zijn ook vindbaar als doortrekker. Wintertaling toont het Sharp-portret in de soortenlijst met de bijbehorende bronvermelding. De vergelijking van Wilde Eend en Wintertaling werkt vanaf beide kaarten. In de vergelijking met Slobeend volgt de naam van het fotopaneel de aantoonbare houding van de vogels. [Gidsronde 24](docs/fotokwaliteit/F3_REV2_R24_WILDE_EEND_SLOBEEND_WINTERTALING_2026-12-02_DRAFT.md)
+
 ## Aviandra 1.27.129 · De app-update op één adres
 
 Open de gewone soortkaart en tik op **3D bekijken**. Er zijn dertien 3D-ingangen: IJsvogel, Buizerd, Ruigpootbuizerd, Koereiger, Kleine Zilverreiger, Koolmees, Pimpelmees, Matkop, Glanskop, Goudhaantje, Vuurgoudhaan, Grote Bonte Specht en Groene Specht. Koolmees gebruikt de geverifieerde hoofdfoto van Charles J. Sharp met bron en licentie. De afgeronde soortkaartcorrecties tot R23 zijn opgenomen.

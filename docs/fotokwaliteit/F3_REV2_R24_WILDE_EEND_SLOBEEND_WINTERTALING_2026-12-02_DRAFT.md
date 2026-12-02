@@ -32,3 +32,17 @@
 ## Geraadpleegde bronnen
 
 [Vogelbescherming Wilde Eend](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/wilde-eend) · [Sovon Wilde Eend](https://stats.sovon.nl/stats/soort/1860) · [Vogelbescherming Slobeend](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/slobeend) · [Sovon Slobeend](https://stats.sovon.nl/stats/soort/1940) · [Vogelbescherming Wintertaling](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/wintertaling) · [Sovon Wintertaling](https://stats.sovon.nl/stats/soort/1840)
+
+## Eigenaarbesluit R24 uitgevoerd (2 december 2026, Claude Opus 5.5)
+
+De eigenaar koos **B** (ca. 23:25 CET, vastgelegd in de [writerclaim](https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7360601904)). Uitgevoerd op `0d691a3`. Appversie **1.27.124**: 1.27.125 en 1.27.127 zijn bezet door #453 en #454.
+
+| Soort | Uitgevoerd | Blijft open |
+| --- | --- | --- |
+| Wilde Eend | Status "Standvogel, ook doortrekker en wintergast"; vindbaar onder Standvogel, Doortrekker en Wintergast. Wederzijdse tekstvergelijking met Wintertaling op formaat (50–65 tegenover 34–38 cm) en vleugelspiegel (donkerblauw met witte randen tegenover glanzend groen); bron [Vogelbescherming](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/wilde-eend), gelezen 2-12-2026 | geslachtsclaim eclipsbeeld, luistercontrole, ANWB |
+| Slobeend | Zelfde status. Het fotopaar heet nu "Wilde Eend en Slobeend · mannetjes in vlucht"; de tip zegt dat de vliegfase van de Slobeend-foto niet is vastgesteld | vrije vliegfase, juvenielleeftijd, luistercontrole (roep van een gehouden vogel), ANWB |
+| Wintertaling | Status "Wintergast, ook standvogel en doortrekker"; de primaire status Wintergast blijft. Sharp-portret is de standaardlijstfoto, met dezelfde credits als de hoofdfoto. Het groepsbeeld (gailhampshire, CC BY 2.0) staat als "Groep · rustend" bij Overige | pose-gelijk eclipskleedpaar met Zomertaling, luistercontrole, ANWB |
+
+Teller: 72/140, 69 besluiten, 3 open (R17), 0 volledige F3-PASS.
+
+Ook hersteld: `tests/test_species_detail.py` verwachtte na R23-B nog `sp084.webp` in het paneel Blauwe Reiger ↔ Purperreiger. Dat veroorzaakte de mislukte Species Data QA op `0d691a3`. De verwachting is nu de uitsnede `sp084-portrait-crop.webp`. In `test_lookalike_r24.mjs` sluit de fotocontrole tekstvergelijkingen voortaan uit.
