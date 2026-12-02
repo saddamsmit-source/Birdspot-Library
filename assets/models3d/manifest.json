@@ -2489,6 +2489,246 @@
           }
         }
       ]
+    },
+    {
+      "id": "grote-bonte-specht",
+      "species": "sp016",
+      "speciesLabel": "Grote Bonte Specht",
+      "mode": "single",
+      "pose": "staand",
+      "guideStatus": "TEST_ONLY",
+      "variants": [
+        {
+          "key": "adult",
+          "label": "Volwassen",
+          "file": "assets/models3d/sp016-specht-volwassen.glb",
+          "aiGenerated": true,
+          "bytes": 7892852,
+          "sha256": "cfc563fb36ed1721b2ac48addcabcb02c9cb99de290efafecb18a18d6f8007c9"
+        }
+      ],
+      "anchors": {
+        "achterhoofd": {
+          "position": [
+            0.013982,
+            0.079502,
+            0.007112
+          ],
+          "normal": [
+            -0.6979749798774719,
+            0.5118399858474731,
+            0.5008500218391418
+          ]
+        },
+        "schouder": {
+          "position": [
+            0.00242,
+            0.022257,
+            0.033768
+          ],
+          "normal": [
+            -0.3575980067253113,
+            0.26658499240875244,
+            0.8950170278549194
+          ]
+        },
+        "onderstaart": {
+          "position": [
+            -0.016044,
+            -0.048708,
+            0.010107
+          ],
+          "normal": [
+            0.2938059866428375,
+            -0.904699981212616,
+            0.3085390031337738
+          ]
+        }
+      },
+      "chips": [
+        {
+          "key": "achterhoofd",
+          "anchor": "achterhoofd",
+          "label": "Achterhoofd",
+          "text": {
+            "male": "De kleine rode achterhoofdvlek kenmerkt het volwassen mannetje. De kruin blijft zwart.",
+            "female": "Bij het volwassen vrouwtje is het achterhoofd blauwzwart. De kruin is ook zwart."
+          },
+          "view": {
+            "azimuth": -48,
+            "elevation": 23,
+            "distanceFactor": 0.52
+          }
+        },
+        {
+          "key": "schouder",
+          "anchor": "schouder",
+          "label": "Schouder",
+          "text": "Beide geslachten hebben grote lichte schoudervlekken en een zwart-wit vleugelpatroon.",
+          "view": {
+            "azimuth": -8,
+            "elevation": 15,
+            "distanceFactor": 0.55
+          }
+        },
+        {
+          "key": "onderstaart",
+          "anchor": "onderstaart",
+          "label": "Onderstaart",
+          "text": "De rode onderstaartdekveren komen voor bij beide geslachten.",
+          "view": {
+            "azimuth": 7,
+            "elevation": -13,
+            "distanceFactor": 0.52
+          }
+        }
+      ],
+      "note": "Volwassen Grote Bonte Specht · AI-model met Tripo High.",
+      "fallback": [
+        "De kleine rode achterhoofdvlek kenmerkt het volwassen mannetje. De kruin blijft zwart. Bij het volwassen vrouwtje is het achterhoofd blauwzwart. De kruin is ook zwart.",
+        "Beide geslachten hebben grote lichte schoudervlekken en een zwart-wit vleugelpatroon.",
+        "De rode onderstaartdekveren komen voor bij beide geslachten."
+      ],
+      "fallbackImage": "assets/models3d/sp016-specht-preview.jpg",
+      "standingQuarterView": {
+        "azimuth": -16,
+        "elevation": 14,
+        "distanceFactor": 1.04
+      },
+      "standingTopView": true,
+      "sexes": [
+        {
+          "key": "male",
+          "label": "Mannetje"
+        },
+        {
+          "key": "female",
+          "label": "Vrouwtje",
+          "albedo": "assets/models3d/sp016-specht-vrouwtje.webp",
+          "bytes": 1606162,
+          "sha256": "44de35ad18bd9d1ef82b41349197e8e8105c048baf08d7a3d8ee0e0745efbad0"
+        }
+      ]
+    },
+    {
+      "id": "groene-specht",
+      "species": "sp019",
+      "speciesLabel": "Groene Specht",
+      "mode": "single",
+      "pose": "staand",
+      "guideStatus": "TEST_ONLY",
+      "variants": [
+        {
+          "key": "adult",
+          "label": "Volwassen",
+          "file": "assets/models3d/sp019-specht-volwassen.glb",
+          "aiGenerated": true,
+          "bytes": 8554120,
+          "sha256": "01eb5795292655f22f6d6a60e1f901ed521608b62b6daf272e431328faddd8a2"
+        }
+      ],
+      "anchors": {
+        "baardstreep": {
+          "position": [
+            0.082584,
+            0.054352,
+            0.020921
+          ],
+          "normal": [
+            0.15038399398326874,
+            0.15312199294567108,
+            0.9766979813575745
+          ]
+        },
+        "kruin": {
+          "position": [
+            0.073691,
+            0.083181,
+            0.008691
+          ],
+          "normal": [
+            -0.03250600025057793,
+            0.9337670207023621,
+            0.3564020097255707
+          ]
+        },
+        "stuit": {
+          "position": [
+            -0.068705,
+            -0.035601,
+            0.004176
+          ],
+          "normal": [
+            -0.3981280028820038,
+            0.4504440128803253,
+            0.7991210222244263
+          ]
+        }
+      },
+      "chips": [
+        {
+          "key": "baardstreep",
+          "anchor": "baardstreep",
+          "label": "Baardstreep",
+          "text": {
+            "male": "Het mannetje heeft een rode baardstreep met zwarte rand.",
+            "female": "De baardstreep van het vrouwtje is zwart. De rode kruin hebben beide geslachten."
+          },
+          "view": {
+            "azimuth": 12,
+            "elevation": 12,
+            "distanceFactor": 0.48
+          }
+        },
+        {
+          "key": "kruin",
+          "anchor": "kruin",
+          "label": "Kruin",
+          "text": "De volwassen man en vrouw hebben allebei een rode kruin.",
+          "view": {
+            "azimuth": -4,
+            "elevation": 48,
+            "distanceFactor": 0.47
+          }
+        },
+        {
+          "key": "stuit",
+          "anchor": "stuit",
+          "label": "Stuit",
+          "text": "De olijfgroene rug gaat bij beide geslachten over in een geelgroene stuit.",
+          "view": {
+            "azimuth": -24,
+            "elevation": 35,
+            "distanceFactor": 0.58
+          }
+        }
+      ],
+      "note": "Volwassen Groene Specht · AI-model met Tripo High.",
+      "fallback": [
+        "Het mannetje heeft een rode baardstreep met zwarte rand. De baardstreep van het vrouwtje is zwart. De rode kruin hebben beide geslachten.",
+        "De volwassen man en vrouw hebben allebei een rode kruin.",
+        "De olijfgroene rug gaat bij beide geslachten over in een geelgroene stuit."
+      ],
+      "fallbackImage": "assets/models3d/sp019-specht-preview.jpg",
+      "standingQuarterView": {
+        "azimuth": 14,
+        "elevation": 14,
+        "distanceFactor": 0.94
+      },
+      "standingTopView": true,
+      "sexes": [
+        {
+          "key": "male",
+          "label": "Mannetje"
+        },
+        {
+          "key": "female",
+          "label": "Vrouwtje",
+          "albedo": "assets/models3d/sp019-specht-vrouwtje.webp",
+          "bytes": 2035970,
+          "sha256": "468b3853a5472824eb9536750ea4ac1db75bdd4afce25d6c60b5b90d26ac902c"
+        }
+      ]
     }
   ]
 }

@@ -1,4 +1,6 @@
 const models = {
+  sp016: { id: 'grote-bonte-specht', title: 'Grote Bonte Specht · 3D-veldproef', testOnly: true },
+  sp019: { id: 'groene-specht', title: 'Groene Specht · 3D-veldproef', testOnly: true },
   sp029: { id: 'koolmees', title: 'Koolmees · 3D-veldproef', testOnly: true },
   sp030: { id: 'pimpelmees', title: 'Pimpelmees · 3D-veldproef', testOnly: true },
   sp031: { id: 'matkop', title: 'Matkop · 3D' },
