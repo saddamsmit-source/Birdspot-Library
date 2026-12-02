@@ -15914,7 +15914,7 @@
           },
           "text": {
             "recognition": "VERIFIED (kuif, staart, vleugelachterrand, geslachten gelijk)",
-            "statusAndHabitat": "PARTIALLY TESTED (statustegel \"Standvogel, ook wintergast\" mist doortrekker; verspreidingstekst \"sterk afnemend\" is verouderd: laatste tien jaar stabiel op laag niveau)"
+            "statusAndHabitat": "VERIFIED na R20-B (status met doortrekker; verspreiding en trend bijgewerkt)"
           },
           "lookalikes": [
             {
@@ -15949,14 +15949,23 @@
             "Geen zang- of roepopname (luisterbewijs open); geen juveniel-foto."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7354800839",
+            "remainingOpen": [
+              "Geen zang- of roepopname; luistercontrole open.",
+              "Geen juveniel-foto.",
+              "ANWB-soortpassage niet ingezien."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "B 2-12-2026: canonieke status \"Standvogel, ook doortrekker en wintergast\" (status_tekst + extra_ook Doortrekker; ook vindbaar onder Doortrekker).",
+            "Verspreiding: \"sinds de jaren zeventig ca. 95% afgenomen, de laatste jaren stabiel op laag niveau\" (Vogelbescherming; Sovon-trend al in kennisprofiel).",
+            "Wederzijdse tekstvergelijkingen met Kuifleeuwerik (sp267) en Grote Pieper (sp291), bronnen Vogelbescherming."
+          ]
         }
       }
     },
@@ -16144,7 +16153,7 @@
           },
           "text": {
             "recognition": "VERIFIED (streping borst en flanken, oogring, dunne snavel)",
-            "statusAndHabitat": "PARTIALLY TESTED (statustegel \"Standvogel, ook wintergast\" mist doortrekker met pieken in april en oktober)"
+            "statusAndHabitat": "VERIFIED na R20-B (status met doortrekker)"
           },
           "lookalikes": [
             {
@@ -16179,14 +16188,22 @@
             "Juvenielfoto: leeftijd niet onafhankelijk bevestigd."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7354800839",
+            "remainingOpen": [
+              "Juvenielfoto: leeftijd volgt alleen de fotograaf; onafhankelijke leeftijdscontrole open.",
+              "Geen zang- of roepopname; luistercontrole open.",
+              "ANWB-soortpassage niet ingezien."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "B 2-12-2026: canonieke status \"Standvogel, ook doortrekker en wintergast\" (status_tekst + extra_ook Doortrekker).",
+            "Wederzijdse tekstvergelijkingen met Waterpieper (sp074) en Oeverpieper (sp294), bronnen Vogelbescherming."
+          ]
         }
       }
     },
@@ -16364,7 +16381,7 @@
               "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r21: zelfde opname, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
               "sourceSha1": "fed1638c5204f9b5011ea8c3d3eac5698407b34c",
               "rightsEvidence": "docs/media-intake/2026-11-19/origcheck-r21/origcheck.json",
-              "findings": "Andy Morffew."
+              "findings": "Andy Morffew; hoofd- en lijstfoto sinds R20-B."
             },
             {
               "role": "Verenkleed (Vrouwtje)",
@@ -16397,7 +16414,7 @@
               "findings": "Echte vrije vlucht."
             },
             {
-              "role": "Overige herkenningsfoto's",
+              "role": "Overige herkenningsfoto's (Volwassen · op een tak)",
               "path": "/assets/showcase/sp075.webp",
               "blobSha": "7ac3ac2f38a359f5a2e281a36ab494fec9ffc9a2",
               "source": "https://commons.wikimedia.org/wiki/File:Common_Kingfisher_Alcedo_atthis.jpg",
@@ -16405,11 +16422,11 @@
               "license": "CC BY-SA 2.5",
               "identity": "VERIFIED (visueel: IJsvogel; oranje snavelbasis duidt op vrouwtje)",
               "quality": "VERIFIED",
-              "roleCheck": "VERIFIED (ongelabeld)",
+              "roleCheck": "VERIFIED (neutraal Volwassen; vrouwtjeslabel wacht op origineel)",
               "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r21: zelfde opname, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
               "sourceSha1": "b72cae08ddb2c4a4d06d91d052cf0b78ed1ab74c",
               "rightsEvidence": "docs/media-intake/2026-11-19/origcheck-r21/origcheck.json",
-              "findings": "Ook lijstfoto: wijkt af van de hoofdfoto."
+              "findings": "Niet langer lijstfoto (R20-B). Oranje snavelbasis zichtbaar op de 1600 px-afgeleide; label pas na controle van het origineel."
             }
           ],
           "sources": {
@@ -16423,7 +16440,9 @@
               "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
             },
             "sovon": {
-              "status": "PARTIALLY TESTED (bestaande kennisbron SOV_IJSVOGEL; deze sessie niet opnieuw geopend)"
+              "status": "VERIFIED (stats.sovon.nl 8310 gelezen 2-12-2026)",
+              "url": "https://stats.sovon.nl/stats/soort/8310",
+              "findings": "950-1.100 paren (2024); broedtrend sinds 1990 toename, laatste 12 jaar stabiel; winter 1.500-4.000; strenge winters kunnen de broedstand halveren."
             },
             "redList": {
               "status": "VERIFIED (app toont geen Rode Lijst-status)"
@@ -16432,7 +16451,7 @@
           },
           "text": {
             "recognition": "VERIFIED (kleur, snavel, geslachtskenmerk snavelbasis, juveniel-waarschuwing)",
-            "statusAndHabitat": "PARTIALLY TESTED (frequentie \"vrij algemeen\" tegenover \"schaarse broedvogel, 950-1100 paar\" bij Vogelbescherming; lengte \"ca. 16-18 cm\" tegenover 17-19,5 cm bij Vogelbescherming)"
+            "statusAndHabitat": "VERIFIED na R20-B (frequentie Schaars; lengte volgens biometrieregel met vastgelegd bronverschil)"
           },
           "lookalikes": [
             {
@@ -16455,14 +16474,24 @@
             "Geen zang- of roepopname; juveniel-foto niet vrijgegeven."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7354800839",
+            "remainingOpen": [
+              "Trepte-foto als vrouwtje labelen: BLOCKED tot het Commons-origineel deze sessie bereikbaar is (proxy/url_not_found).",
+              "Geen zang- of roepopname; luistercontrole open.",
+              "Geen juveniel-foto.",
+              "ANWB-soortpassage niet ingezien."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "B 2-12-2026: frequentie Vrij algemeen → Schaars (Vogelbescherming \"schaarse broedvogel\"; Sovon 950-1.100 paren 2024).",
+            "Lengte hertoetst: Vogelbescherming 17-19,5 cm en Blasco-Zumeta & Heinze 15-17 cm (pdf gelezen 2-12-2026); afgeronde gidswaarde \"ca. 16-18 cm\" volgt de biometrieregel en blijft; verschil staat bij discrepancies.",
+            "Hoofdfoto (Morffew, mannetje) is ook lijstfoto; Trepte-foto naar Overige als \"Volwassen · op een tak\", zonder geslachtslabel."
+          ]
         }
       }
     },
@@ -25116,19 +25145,25 @@
           "sp072",
           "sp075"
         ],
-        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "status": "OWNER DECISION B EXECUTED / OPEN POINTS REMAIN",
         "date": "2026-12-02",
         "baseSHA": "4a2b25258846fcab0c0c65830a089dfcc0938e82",
         "ownerStart": "2-12-2026: eigenaar vraagt R20 na verwerking van R19-besluit B",
         "dossier": "docs/fotokwaliteit/F3_REV2_R20_VELDLEEUWERIK_GRASPIEPER_IJSVOGEL_2026-12-02_DRAFT.md",
-        "pr": 443
+        "pr": 443,
+        "ownerDecision": {
+          "status": "DECIDED",
+          "decision": "B",
+          "date": "2026-12-02",
+          "note": "Eigenaar koos B voor sp070, sp072 en sp075 (2-12-2026 ca. 19:35 CET)."
+        }
       }
     ],
     "counts": {
       "total": 140,
       "reexamined": 60,
-      "ownerGateOpen": 6,
-      "ownerDecisions": 54,
+      "ownerGateOpen": 3,
+      "ownerDecisions": 57,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
     },
@@ -25271,6 +25306,12 @@
         "batch": "F3-REV2-R19",
         "decision": "B voor sp067, sp068, sp069",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7351324355"
+      },
+      {
+        "date": "2026-12-02",
+        "batch": "F3-REV2-R20",
+        "decision": "B voor sp070, sp072, sp075",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7354800839"
       }
     ]
   }

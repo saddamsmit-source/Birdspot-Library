@@ -8292,6 +8292,28 @@
         "width": 1600,
         "height": 914,
         "image": "/assets/species/plumage/sp075-hero-male.webp"
+      },
+      {
+        "label": "Volwassen · op een tak",
+        "flight": false,
+        "age": "adult",
+        "note": "Volwassen IJsvogel op een tak; de oranje snavelbasis wijst op een vrouwtje, maar het label wacht op controle van het origineel.",
+        "file": "Common Kingfisher Alcedo atthis.jpg",
+        "nl": "IJsvogel",
+        "latin": "Alcedo atthis",
+        "author": "Andreas Trepte",
+        "license": "CC BY-SA 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+        "source": "https://commons.wikimedia.org/wiki/File:Common_Kingfisher_Alcedo_atthis.jpg",
+        "alt": "Volwassen IJsvogel op een tak, met helderblauwe rug, oranje onderzijde en lange rechte snavel.",
+        "modifications": "Existing local showcase WebP; reused without further crop",
+        "reviewed": "2026-12-02",
+        "verificationSource": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/ijsvogel",
+        "visualCheck": "Vogel op een tak, met een helderblauwe rug, oranje onderzijde en lange rechte snavel.",
+        "width": 1600,
+        "height": 1600,
+        "image": "/assets/showcase/sp075.webp",
+        "verification": "Origcheck-r21: zelfde opname als Commons-origineel (SHA-1 b72cae08…). Geslachtslabel open tot het origineel deze snavelbasis bevestigt (F3-REV2-R20)."
       }
     ],
     "sp078": [

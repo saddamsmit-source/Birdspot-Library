@@ -50,3 +50,15 @@ Eigenaarbesluit R20 (A = verder uitzoeken, B = gerichte correctie, C = doorgaan 
 Volgende batch R21 na dit besluit: Fuut (sp077), Meerkoet (sp078), Waterhoen (sp079).
 
 **Eindmarkering · F3-REV2-R20 · PARTIALLY TESTED · eigenaarbesluit open.**
+
+## Eigenaarbesluit R20 uitgevoerd (2 december 2026, ca. 19:35 CET)
+
+De eigenaar koos **B** voor alle drie. Uitgevoerd in 1.27.118 (versienummer 1.27.117 is in gebruik door #449).
+
+| Soort | Correctie | Bron | Open |
+| --- | --- | --- | --- |
+| Veldleeuwerik | Canonieke status "Standvogel, ook doortrekker en wintergast" (nieuw veld `extra_ook` → `statusAlso`: ook vindbaar onder Doortrekker, label "Ook doortrekker"); verspreiding "sinds de jaren zeventig ca. 95% afgenomen, de laatste jaren stabiel op laag niveau"; wederzijdse tekstvergelijkingen met Kuifleeuwerik en Grote Pieper | [Vogelbescherming Veldleeuwerik](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/veldleeuwerik), [Kuifleeuwerik](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kuifleeuwerik), [Grote pieper](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/grote-pieper) | geluid, luistercontrole, juveniel-foto, ANWB |
+| Graspieper | Zelfde canonieke status; wederzijdse tekstvergelijkingen met Waterpieper en Oeverpieper | [Graspieper](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/graspieper), [Waterpieper](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/waterpieper), [Oeverpieper](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/oeverpieper) | leeftijdscontrole juvenielfoto, geluid, luistercontrole, ANWB |
+| IJsvogel | Frequentie Vrij algemeen → Schaars; lengte hertoetst (VB 17–19,5, Blasco-Zumeta & Heinze 15–17 cm): gidswaarde "ca. 16–18 cm" blijft volgens de biometrieregel; hoofdfoto is ook lijstfoto; Trepte-foto naar Overige als "Volwassen · op een tak" | [Vogelbescherming IJsvogel](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/ijsvogel), [Sovon 8310](https://stats.sovon.nl/stats/soort/8310), [Blasco-Zumeta & Heinze](https://www.blascozumeta.com/specie_files/08310_Aldedo_atthis_E.pdf) | vrouwtjeslabel Trepte BLOCKED (origineel niet bereikbaar), geluid, luistercontrole, juveniel-foto, ANWB |
+
+De vergelijking IJsvogel ↔ Bijeneter blijft de Trepte-foto gebruiken (expliciet foto-veld; neutraal volwassen). Teller na besluit: 60/140, 57 besluiten, 3 open (R17).

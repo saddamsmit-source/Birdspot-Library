@@ -1919,6 +1919,62 @@ export const GUIDE_COMPARISONS = [
     tip: 'Beide beelden tonen bewezen vrije vlucht. Bepaal de soort vooral via vluchtpatroon, geluid en meerdere kenmerken; niet via de schijnbare grootte van de foto’s.',
   },
   {
+    label: 'Veldleeuwerik en Kuifleeuwerik · veldkenmerken',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp070', source: 'veldleeuwerik', textOnly: true, marks: 'korte, stompe kuif, duidelijke borststrepen, witte vleugelachterrand en witte buitenste staartpennen.'},
+      {id: 'sp267', source: 'kuifleeuwerik', textOnly: true, marks: 'lange, spitse kuif, grijzer met minder duidelijke borststrepen, geen witte vleugelachterrand, geelbruine buitenste staartpennen en rossige ondervleugel. In Nederland als broedvogel uitgestorven; nu uiterst zeldzaam.'},
+    ],
+    rows: [
+      {label: 'Kuif', values: ['Kort en stomp, vaak plat', 'Lang en spits']},
+      {label: 'Vleugelachterrand', values: ['Wit', 'Geen witte rand']},
+      {label: 'Buitenste staartpennen', values: ['Wit', 'Geelbruin']},
+    ],
+    tip: 'Let in vlucht op de witte vleugelachterrand: die heeft alleen de Veldleeuwerik.',
+  },
+  {
+    label: 'Veldleeuwerik en Grote Pieper · veldkenmerken',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp070', source: 'veldleeuwerik', textOnly: true, marks: 'gedrongen leeuwerik met korte, stompe kuif, korte poten, witte vleugelachterrand; zingt hoog in de lucht.'},
+      {id: 'sp291', source: 'grote-pieper', textOnly: true, marks: 'grote pieper (17-18 cm) met lange poten, rechtopstaande houding, lange snavel, lichte teugel en warmbeige flanken; explosieve, musachtige roep in de vlucht. Uiterst schaarse doortrekker, vooral september-november langs de kust.'},
+    ],
+    rows: [
+      {label: 'Houding en poten', values: ['Gedrongen, korte poten', 'Rechtop, lange poten']},
+      {label: 'Kop', values: ['Stompe kuif, korte forse snavel', 'Geen kuif, lange snavel, lichte teugel']},
+      {label: 'Geluid', values: ['Langdurige zang in zangvlucht', 'Explosieve, musachtige roep die wegsterft']},
+    ],
+    tip: 'De Grote Pieper hoor je vaak eerder dan je hem ziet; buiten de najaarstrek is hij zeer onwaarschijnlijk.',
+  },
+  {
+    label: 'Graspieper en Waterpieper · veldkenmerken',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp072', source: 'graspieper', textOnly: true, marks: 'zwaar gestreepte flanken, weinig oogstreep maar een opvallende oogring, witte buitenste staartpennen; broedvogel en talrijke doortrekker.'},
+      {id: 'sp074', source: 'waterpieper', textOnly: true, marks: 'witte flanken en buik met duidelijke streping, duidelijke witte wenkbrauwstreep, grijsbruine bovendelen; in zomerkleed grijze kop en roze getinte borst. Wintergast van oktober tot half april in natte zoetwatergebieden.'},
+    ],
+    rows: [
+      {label: 'Wenkbrauw', values: ['Weinig oogstreep, wel oogring', 'Duidelijke witte wenkbrauwstreep']},
+      {label: 'Leefgebied', values: ['Open grasland, heide, duinen', 'Natte uiterwaarden en oevers, zoet water']},
+      {label: 'Seizoen', values: ['Jaarrond, pieken april en oktober', 'Oktober tot half april']},
+    ],
+    tip: 'Een pieper met duidelijke witte wenkbrauw in een natte uiterwaard in de winter is eerder Waterpieper.',
+  },
+  {
+    label: 'Graspieper en Oeverpieper · veldkenmerken',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp072', source: 'graspieper', textOnly: true, marks: 'lichtere, contrastrijke pieper met zwaar gestreepte flanken, opvallende oogring en witte buitenste staartpennen.'},
+      {id: 'sp294', source: 'oeverpieper', textOnly: true, marks: 'stevige, donkere pieper met weinig contrast, donkere poten, vrij lange donkere snavel, korte vage wenkbrauw en grijswitte buitenste staartpennen. Wintergast aan de kust (kwelders, pieren, basaltblokken), vooral Delta en Waddenzee.'},
+    ],
+    rows: [
+      {label: 'Contrast', values: ['Lichter, scherp gestreept', 'Donker, weinig contrast']},
+      {label: 'Buitenste staartpennen', values: ['Wit', 'Grijswit']},
+      {label: 'Leefgebied', values: ['Open grasland, heide, duinen', 'Kust: kwelders, pieren, dijken']},
+    ],
+    tip: 'Op basaltblokken of pieren langs de kust in de winter is een donkere pieper eerder Oeverpieper.',
+  },
+  {
     label: 'Graspieper en Boompieper · veldkenmerken',
     reciprocalText: true,
     birds: [

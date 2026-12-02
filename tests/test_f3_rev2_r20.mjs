@@ -21,8 +21,29 @@ for (const id of R20) {
   assert.match(r.sources.anwb.status, /^NOT TESTED/);
   assert.match(r.audio.status, /^NOT TESTED/, 'geen lokale opname: audio- en luisterbewijs open');
   assert.ok(r.materialGaps.length >= 3);
-  if (r.ownerDecision.status !== 'DECIDED') assert.equal(r.ownerDecision.decision, null);
   assert.deepEqual(r.photos.map(p => p.path), rec.currentAssets.imageSlots.map(s => s.path));
   for (const p of r.photos) { assert.equal(p.blobSha, blob(p.path)); assert.match(p.rightsREV2, /^PARTIALLY TESTED/); }
 }
-console.log('F3-REV2-R20 structuur PASS: 60/140, drie soorten met open foto-, audio-, luister- en ANWB-bewijs');
+const { SPECIES, matchesSpeciesStatus } = await import('../src/data/species.js');
+const by = new Map(SPECIES.map(s => [s.id, s]));
+for (const id of ['sp070', 'sp072']) {
+  const s = by.get(id);
+  assert.equal(s.statusLabel, 'Standvogel, ook doortrekker en wintergast');
+  assert.ok(matchesSpeciesStatus(s, 'trekvogel') && matchesSpeciesStatus(s, 'wintergast') && matchesSpeciesStatus(s, 'standvogel'));
+}
+assert.match(by.get('sp070').distribution, /95% afgenomen/);
+assert.equal(by.get('sp075').frequency, 'schaars');
+const media = JSON.parse(readFileSync(new URL('../assets/species/field-guide-media.json', import.meta.url), 'utf8'));
+const credits = JSON.parse(readFileSync(new URL('../assets/species/credits.json', import.meta.url), 'utf8'));
+assert.equal(credits.sp075.image, media.heroes.sp075, 'IJsvogel: hoofdfoto is ook lijstfoto');
+const trepte = media.poses.sp075.find(p => p.image === '/assets/showcase/sp075.webp');
+assert.equal(trepte.sex, undefined); assert.match(trepte.label, /^Volwassen/);
+const { GUIDE_COMPARISONS } = await import('../src/features/species/guideComparisons.js');
+for (const [a, b] of [['sp070', 'sp267'], ['sp070', 'sp291'], ['sp072', 'sp074'], ['sp072', 'sp294']])
+  assert.ok(GUIDE_COMPARISONS.some(c => c.reciprocalText && c.birds.some(x => x.id === a) && c.birds.some(x => x.id === b)), a + ' ↔ ' + b);
+for (const id of R20) {
+  const r = f3.records.find(x => x.id === id).F3.secondReview;
+  assert.equal(r.ownerDecision.decision, 'B');
+  assert.ok(r.ownerDecision.remainingOpen.some(x => /luistercontrole/.test(x)), id + ': geluid en luisteren open');
+}
+console.log('F3-REV2-R20 PASS: besluit B uitgevoerd (status, trend, frequentie, lijstfoto, vier vergelijkingen); geluid, luisteren en ANWB open');

@@ -4835,10 +4835,10 @@
    "status": "Standvogel",
    "extra": "",
    "maanden": "jan-dec",
-   "frequentie": "Vrij algemeen",
+   "frequentie": "Schaars",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Frequentie 2-12-2026 (F3-REV2-R20, eigenaarbesluit B): Vogelbescherming \"schaarse broedvogel\"; Sovon 950–1.100 paren (2024)."
   },
   {
    "nl": "Bandijsvogel",
@@ -5707,7 +5707,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "Gevoelig",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R20, eigenaarbesluit B) volgens Vogelbescherming: broedvogel, deels wegtrekkend; doortrekker en wintergast in groot aantal.",
+   "extra_ook": [
+    "Doortrekker"
+   ],
+   "status_tekst": "Standvogel, ook doortrekker en wintergast"
   },
   {
    "nl": "Kuifleeuwerik",
@@ -7767,7 +7771,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "Gevoelig",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R20, eigenaarbesluit B) volgens Vogelbescherming: broedvogel, deels wegtrekkend; doortrekker en wintergast in groot aantal.",
+   "extra_ook": [
+    "Doortrekker"
+   ],
+   "status_tekst": "Standvogel, ook doortrekker en wintergast"
   },
   {
    "nl": "Boompieper",

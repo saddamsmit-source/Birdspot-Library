@@ -49,7 +49,7 @@
   },
   "/assets/showcase/sp075.webp": {
    "refs": [
-    "sp075 GUIDE_PHOTOS"
+    "sp075 GUIDE_POSES[4]"
    ],
    "sha1": "d2eed6c075af80d70773840e69da6bc2fb5effc5",
    "class": "stilstaand",
@@ -1181,7 +1181,8 @@
   },
   "/assets/species/plumage/sp075-male-review.webp": {
    "refs": [
-    "sp075 GUIDE_POSES[3]"
+    "sp075 GUIDE_POSES[3]",
+    "sp075 GUIDE_PHOTOS"
    ],
    "sha1": "1436453b087b2107741d64fe56fd7ab7e11e60af",
    "class": "stilstaand",

@@ -152,7 +152,8 @@ def main():
             for cat in data["active"]:
                 status_toggle.click()
                 p.locator(f'#speciesFilters .filter-chip[data-cat="{cat}"]').click()
-                ids = [s["id"] for s in data["species"] if cat in (s["category"], s["statusExtra"])]
+                ids = [s["id"] for s in data["species"]
+                       if cat in (s["category"], s["statusExtra"]) or cat in (s.get("statusAlso") or [])]
                 p.wait_for_function(
                     """(ids) => { const rows=[...document.querySelectorAll('#speciesList .species-row')];
                        return rows.length > 0 && rows.every(r => ids.includes(r.dataset.id)); }""",
@@ -162,6 +163,15 @@ def main():
                 if cat in ("standvogel", "zomergast", "exoot", "ontsnapt", "dwaalgast"):
                     p.screenshot(path=str(SHOTS / f"species_i1_{cat}_390.png"))
             print("I1-05 OK — tabs:", tabs)
+
+            # R20-B: een verdere rol uit extra_ook (statusAlso) is ook vindbaar en gelabeld.
+            status_toggle.click()
+            p.locator('#speciesFilters [data-cat="trekvogel"]').click()
+            p.locator("#speciesSearch").fill("Veldleeuwerik")
+            badge = p.locator('.species-row[data-id="sp070"] .species-row__rarity').inner_text()
+            assert badge.startswith("Ook "), badge
+            p.locator("#speciesSearch").fill("")
+            print("I1-06b OK — Veldleeuwerik onder", badge)
 
             # A documented secondary status is discoverable and labelled as such.
             status_toggle.click()

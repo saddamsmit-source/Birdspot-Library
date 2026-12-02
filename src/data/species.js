@@ -519,8 +519,8 @@ export const SPECIES = [
     fieldmarks:'Bruingestreept met een korte, soms opgerichte kuif. Witte staartzijden en een lichte vleugelachterrand helpen in vlucht; mannetjes zingen lang en hoog boven open land.',
     size:{ length:'16–18 cm', wingspan:'30–36 cm', weight:'33–45 g' },
     plumage:{ adult_m:'Mannetje en vrouwtje lijken op elkaar: bruingestreepte rug en borst, korte soms opgerichte kuif en witte buitenste staartpennen.', adult_f:null, juv:null, jaarling:null, breeding:null, winter:null, eclipse:null },
-    distribution:'Akkers, polders en heide heel NL; sterk afnemend', status:'Standvogel, ook wintergast · jaarrond',
-    statusExtra:'wintergast', months:'jan-dec', frequency:'algemeen', breeding:'ja', redList:'Gevoelig' },
+    distribution:'Akkers, polders en heide heel NL; sinds de jaren zeventig ca. 95% afgenomen, de laatste jaren stabiel op laag niveau', status:'Standvogel, ook doortrekker en wintergast · jaarrond',
+    statusExtra:'wintergast', months:'jan-dec', frequency:'algemeen', breeding:'ja', redList:'Gevoelig', statusLabel:'Standvogel, ook doortrekker en wintergast', statusAlso:['trekvogel'] },
   { id:'sp071', nameNL:'Boomleeuwerik',       nameEN:'Wood Lark',                 nameSci:'Lullula arborea',            family:'Leeuweriken',     category:'zomergast', icon:'🐦', regions:['heide','bos'],
     fieldmarks:'Kortere staart dan Veldleeuwerik, witte wenkbrauw, melodieuze zang.',
     size:{ length:'13–15 cm', wingspan:'27–30 cm', weight:'24–36 g' },
@@ -531,8 +531,8 @@ export const SPECIES = [
     fieldmarks:'Dunne snavel, lichte oogring en duidelijke streping op borst én flanken. Hoge, vaak herhaalde vluchtroep.',
     size:{ length:'14–15 cm', wingspan:'22–25 cm', weight:'15–22 g' },
     plumage:{ adult_m:'Olijfbruine bovendelen, lichte onderzijde met duidelijke streping op borst en flanken en lichte poten.', adult_f:null, juv:'Op de foto zijn de lichte randen aan de vleugeldekveren en donkere borststrepen goed te zien.', jaarling:null, breeding:null, winter:null, eclipse:null },
-    distribution:'Open gebieden, heide, duinen en grasland heel NL', status:'Standvogel, ook wintergast · jaarrond',
-    statusExtra:'wintergast', months:'jan-dec', frequency:'algemeen', breeding:'ja', redList:'Gevoelig' },
+    distribution:'Open gebieden, heide, duinen en grasland heel NL', status:'Standvogel, ook doortrekker en wintergast · jaarrond',
+    statusExtra:'wintergast', months:'jan-dec', frequency:'algemeen', breeding:'ja', redList:'Gevoelig', statusLabel:'Standvogel, ook doortrekker en wintergast', statusAlso:['trekvogel'] },
   { id:'sp073', nameNL:'Boompieper',          nameEN:'Tree Pipit',                nameSci:'Anthus trivialis',           family:'Piepers',         category:'zomergast', icon:'🐦', regions:['bos','heide'],
     fieldmarks:'Gestreept bruin, paraglides zingend van boomtop omlaag.',
     size:{ length:'14–16 cm', wingspan:'25–27 cm', weight:'20–25 g' },
@@ -554,7 +554,7 @@ export const SPECIES = [
     guideReview:{"date":"2026-11-12","dimensions":["length"],"similarSexes":false,"sources":[{"label":"Vogelbescherming","url":"https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/ijsvogel"},{"label":"Blasco-Zumeta & Heinze","url":"https://www.blascozumeta.com/specie_files/08310_Aldedo_atthis_E.pdf"}]},
     photoTip:'Wacht vanaf een vaste plek met zicht op een laaghangende vistak. Begin rond 1/800 s als de vogel zit en probeer 1/2500 s met continue autofocus voor een duik.',
     distribution:'Langs beken, rivieren en kanalen heel NL; lokaal broedvogel', status:'Standvogel · jaarrond',
-    statusExtra:null, months:'jan-dec', frequency:'vrij-algemeen', breeding:'ja', redList:null },
+    statusExtra:null, months:'jan-dec', frequency:'schaars', breeding:'ja', redList:null },
 
   // ── FUTEN ────────────────────────────────────────────────────
   { id:'sp076', nameNL:'Dodaars',             nameEN:'Little Grebe',              nameSci:'Tachybaptus ruficollis',     family:'Futen',           category:'standvogel', icon:'🐦', regions:['moeras','polder','rivierengebied'],
@@ -3378,7 +3378,8 @@ export function getCategories() {
 
 /** Een soort kan meerdere rollen hebben in Nederland. */
 export function matchesSpeciesStatus(species, status) {
-  return !status || species.category === status || species.statusExtra === status;
+  return !status || species.category === status || species.statusExtra === status
+    || !!species.statusAlso?.includes(status);
 }
 
 /** Alleen statussen waarin minstens één soort vindbaar is. */
