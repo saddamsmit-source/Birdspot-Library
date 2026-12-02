@@ -71,7 +71,11 @@ for (const file of [...walk('src'), ...walk('api')].filter(f => /\.m?js$/.test(f
 const runtimeText = [...walk('src'), ...walk('assets'), 'sw.js', 'index.html', 'feedback-inbox.html'].filter(f => /\.(m?js|json|html|css)$/.test(f));
 for (const file of runtimeText) {
   const s = readFileSync(join(ROOT, file), 'utf8');
-  for (const [, p] of s.matchAll(/["'`(]\/?((?:assets|icons|styles)\/[^"'`)\s?#]+\.(?:webp|avif|png|jpe?g|svg|mp3|wav|ogg|json|css))/g)) if (!p.includes('${')) need(p, file); // sjabloonpaden worden via de data gecontroleerd
+  // Legacy model paths are cache keys for removal, so no download needs to exist.
+  const references = file === 'assets/models3d/manifest.json'
+    ? JSON.stringify(JSON.parse(s), (key, value) => key === 'legacyFiles' ? undefined : value)
+    : s;
+  for (const [, p] of references.matchAll(/["'`(]\/?((?:assets|icons|styles)\/[^"'`)\s?#]+\.(?:webp|avif|png|jpe?g|svg|mp3|wav|ogg|json|css|glb))/g)) if (!p.includes('${')) need(p, file); // sjabloonpaden worden via de data gecontroleerd
   // Uitgesloten mappen mogen alleen als tekst (bronvermelding, commentaar) voorkomen, nooit als laadpad.
   for (const [, p] of s.matchAll(/(?:fetch|import|importScripts|new\s+URL|atScope|assetUrl)\s*\(\s*['"`]\/?((?:docs|tests|tools)\/[^'"`]+)/g)) assert.fail(`${file} laadt ${p} uit een uitgesloten map`);
 }
