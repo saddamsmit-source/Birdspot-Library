@@ -1,6 +1,20 @@
 const WEATHER_TTL_MS = 15 * 60 * 1000;
+const PHOTO_WEATHER = ['weather_code', 'cloud_cover', 'is_day', 'shortwave_radiation', 'wind_speed_10m'];
 let cachedWeather;
 let pendingWeather;
+
+function photoHours(current, hourly) {
+  if (typeof current.time !== 'string' || !Array.isArray(hourly?.time)) return [];
+  const day = current.time.slice(0, 10);
+  return hourly.time.flatMap((time, index) => {
+    if (typeof time !== 'string' || !time.startsWith(day + 'T') || time <= current.time) return [];
+    const hour = { time };
+    for (const field of PHOTO_WEATHER) {
+      if (Number.isFinite(hourly[field]?.[index])) hour[field] = hourly[field][index];
+    }
+    return Number.isFinite(hour.weather_code) || Number.isFinite(hour.cloud_cover) || hour.is_day === 0 ? [hour] : [];
+  });
+}
 
 /** Home and species tips share one request. Only rounded coordinates leave the device. */
 export function loadFieldWeather({ lat, lon }) {
@@ -11,14 +25,16 @@ export function loadFieldWeather({ lat, lon }) {
   if (pendingWeather?.key === key) return pendingWeather.request;
 
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}` +
-    '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,relative_humidity_2m,is_day,cloud_cover' +
-    '&wind_speed_unit=ms&timezone=auto';
+    '&current=temperature_2m,apparent_temperature,wind_direction_10m,relative_humidity_2m,' + PHOTO_WEATHER.join(',') +
+    '&hourly=' + PHOTO_WEATHER.join(',') +
+    '&forecast_days=1&wind_speed_unit=ms&timezone=auto';
   const request = fetch(url).then(async response => {
     if (!response.ok) throw new Error('Weerdata niet beschikbaar');
-    const { current } = await response.json();
+    const { current, hourly } = await response.json();
     if (!current) throw new Error('Weerdata ontbreekt');
-    cachedWeather = { key, at: Date.now(), current };
-    return current;
+    const weather = { ...current, photoHours: photoHours(current, hourly) };
+    cachedWeather = { key, at: Date.now(), current: weather };
+    return weather;
   }).finally(() => {
     if (pendingWeather?.request === request) pendingWeather = undefined;
   });

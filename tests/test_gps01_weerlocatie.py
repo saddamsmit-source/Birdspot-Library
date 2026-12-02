@@ -382,7 +382,58 @@ def check_photo_settings(browser, url):
         check('F2', 'foto-instellingen zonder GPS of weerservice; tikvlakken van 44 px',
               not page.weather_requests and all(
                   box['height'] >= 44 and box['x'] + box['width'] <= 320
-                  for box in (select.bounding_box() for select in panel.locator('select').all())))
+                  for box in (select.bounding_box() for select in panel.locator('select:visible').all())))
+
+    with browser.new_context(viewport={'width': 320, 'height': 740}, geolocation=GPS,
+                             permissions=['geolocation'], service_workers='block',
+                             reduced_motion='reduce') as context:
+        day = '2026-12-02T'
+        forecast = {'current': {
+            **PAYLOAD['current'], 'time': day + '12:15', 'weather_code': 0,
+            'cloud_cover': 10, 'shortwave_radiation': 210,
+        }, 'hourly': {
+            'time': [day + hour for hour in ('11:00', '13:00', '15:00', '17:00')] + ['2026-12-03T08:00'],
+            'weather_code': [0, 0, 3, 95, 1],
+            'cloud_cover': [0, 10, 90, 100, 25],
+            'is_day': [1, 1, 1, 0, 1],
+            'shortwave_radiation': [150, 195, 40, 0, 100],
+            'wind_speed_10m': [2, 9, 3, 9, 4],
+        }}
+        forecast_requests = []
+
+        def weather_today(route):
+            forecast_requests.append(route.request.url)
+            route.fulfill(status=200, json=forecast)
+
+        context.route(WEATHER, weather_today)
+        page = context.new_page()
+        boot(page, url)
+        panel = page.get_by_role('region', name='Foto-instellingen')
+        time = panel.get_by_label('Tijd')
+        expect(time.locator('option')).to_have_text(['Nu', '13:00', '15:00', '17:00'])
+        expect(panel.locator('[data-photo-shutter]')).to_have_text('1/800 s')
+        time.select_option(label='13:00')
+        expect(panel.locator('[data-photo-shutter]')).to_have_text('1/1000 s')
+        expect(panel.locator('[data-photo-tip]')).to_contain_text('Bij wind')
+        time.select_option(label='15:00')
+        expect(panel.locator('[data-photo-source]')).to_contain_text('verwachting vandaag 15:00')
+        expect(panel.locator('[data-photo-aperture]')).to_have_text('Grootste lensopening')
+        expect(panel.locator('[data-photo-shutter]')).to_have_text('1/400 s')
+        panel.get_by_label('Licht').select_option('bright')
+        expect(panel.locator('[data-photo-source]')).to_contain_text('zelf gekozen')
+        expect(panel.locator('[data-photo-shutter]')).to_have_text('1/800 s')
+        time.select_option(label='17:00')
+        expect(panel.locator('[data-photo-shutter]')).to_have_text('—')
+        expect(panel.locator('[data-photo-tip]')).to_contain_text('Onweer')
+        open_species(page, 'IJsvogel', 'sp075')
+        page.locator('#sdTab-waar').click()
+        panel = page.locator('#sdPanel-waar [data-photo-settings]')
+        panel.get_by_label('Tijd').select_option(label='15:00')
+        panel.get_by_label('Vogel').select_option('flight')
+        expect(panel.locator('[data-photo-shutter]')).to_have_text('1/1600 s')
+        expect(panel.locator('[data-photo-iso]')).to_have_text('Auto ISO')
+        check('F3', 'vandaag per uur, wind, daglicht, handmatige keuze en soortprofiel',
+              len(forecast_requests) == 1 and 'forecast_days=1' in forecast_requests[0])
 
 
 def run():

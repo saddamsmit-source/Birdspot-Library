@@ -2278,12 +2278,16 @@
           "key": "vleugel",
           "anchor": "vleugel",
           "label": "Vleugel",
-          "text": "Lichte randen van de slagpennen vormen vaak een subtiel licht veld op de gevouwen vleugel.",
+          "text": {
+            "male": "Lichte randen van de slagpennen vormen vaak een subtiel licht veld op de gevouwen vleugel. Gemiddelde vleugelmaat voor deze sekse (Britse ringgegevens, BTO): 60,4 mm.",
+            "female": "Lichte randen van de slagpennen vormen vaak een subtiel licht veld op de gevouwen vleugel. Gemiddelde vleugelmaat voor deze sekse (Britse ringgegevens, BTO): 59 mm."
+          },
           "view": {
             "azimuth": 0,
             "elevation": 10,
             "distanceFactor": 0.54
-          }
+          },
+          "caution": "Maten overlappen: 58–63 mm bij mannetjes en 56–62 mm bij vrouwtjes. Een ringmaat wordt gemeten aan een vogel in de hand."
         },
         {
           "key": "kruin",
@@ -2297,7 +2301,7 @@
           }
         }
       ],
-      "note": "Volwassen Matkop · AI-model met Artlist Tripo High. Luister bij twijfel ook naar de roep.",
+      "note": "Volwassen modelvoorbeelden · Artlist Tripo High. Het verenkleed van man en vrouw is vrijwel gelijk. De Vleugel-knop toont de gemiddelde ringmaat.",
       "fallback": [
         "De bovensnavelbasis is doorgaans donker. Een bleke snavelrand kan ook bij Matkop voorkomen.",
         "De lichte wang loopt verder door richting de nek.",
@@ -2309,7 +2313,29 @@
         "elevation": 13,
         "distanceFactor": 0.89
       },
-      "standingTopView": true
+      "standingTopView": true,
+      "sexes": [
+        {
+          "key": "male",
+          "label": "Mannetje"
+        },
+        {
+          "key": "female",
+          "label": "Vrouwtje",
+          "file": "assets/models3d/sp031-tripo-vrouwtje.glb",
+          "bytes": 5302876,
+          "sha256": "710e653fc8852d856d19bd2a15126a88397f68d269f59f5284310877ec24bab9",
+          "anchors": {
+            "vleugel": {
+              "position": [
+                0.005013,
+                -0.001471,
+                0.015691
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "glanskop",
@@ -2405,12 +2431,16 @@
           "key": "vleugel",
           "anchor": "vleugel",
           "label": "Vleugel",
-          "text": "De gevouwen vleugel oogt vrij egaal grijsbruin. Kijk ook goed naar de snavelbasis en de wang.",
+          "text": {
+            "male": "De gevouwen vleugel oogt vrij egaal grijsbruin. Kijk ook goed naar de snavelbasis en de wang. Gemiddelde vleugelmaat voor deze sekse (Britse ringgegevens, BTO): 63,3 mm.",
+            "female": "De gevouwen vleugel oogt vrij egaal grijsbruin. Kijk ook goed naar de snavelbasis en de wang. Gemiddelde vleugelmaat voor deze sekse (Britse ringgegevens, BTO): 61,5 mm."
+          },
           "view": {
             "azimuth": 0,
             "elevation": 9,
             "distanceFactor": 0.54
-          }
+          },
+          "caution": "Maten overlappen: 60–66 mm bij mannetjes en 59–64 mm bij vrouwtjes. Een ringmaat wordt gemeten aan een vogel in de hand."
         },
         {
           "key": "kruin",
@@ -2424,7 +2454,7 @@
           }
         }
       ],
-      "note": "Volwassen Glanskop · AI-model met Artlist Tripo High. Luister bij twijfel ook naar de roep.",
+      "note": "Volwassen modelvoorbeelden · Artlist Tripo High. Het verenkleed van man en vrouw is vrijwel gelijk. De Vleugel-knop toont de gemiddelde ringmaat.",
       "fallback": [
         "Kijk vlak onder het neusgat. Aan beide kanten van de bovensnavelbasis zit vaak een klein bleek vlekje.",
         "De lichte voorwang loopt over in een grijzere achterwang.",
@@ -2436,7 +2466,29 @@
         "elevation": 13,
         "distanceFactor": 0.89
       },
-      "standingTopView": true
+      "standingTopView": true,
+      "sexes": [
+        {
+          "key": "male",
+          "label": "Mannetje"
+        },
+        {
+          "key": "female",
+          "label": "Vrouwtje",
+          "file": "assets/models3d/sp032-tripo-vrouwtje.glb",
+          "bytes": 4643280,
+          "sha256": "8b03d70547bac50c02a8cace5598378539243a733e2e6e9598ceb3bb2580ec52",
+          "anchors": {
+            "vleugel": {
+              "position": [
+                -0.003308,
+                0.006345,
+                0.020289
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }
