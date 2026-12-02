@@ -9,10 +9,10 @@ import { egretPoint } from '../src/features/species/model3dEgretShape.js';
 const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const { models } = JSON.parse(read('assets/models3d/manifest.json'));
 
-test('only the three approved species offer the 3D entry without a preview flag', () => {
-  for (const id of ['sp075', 'sp082', 'sp245']) assert.equal(hasSpeciesModel(id), true);
-  assert.equal(hasSpeciesModel('sp253'), false);
-  assert.equal(hasSpeciesModel('sp005'), false);
+test('only approved species offer the 3D entry without a preview flag', () => {
+  const approved = new Set(['sp063', 'sp064', 'sp075', 'sp082', 'sp245']);
+  const released = new Set();
+  for (const id of approved) assert.equal(hasSpeciesModel(id), true);
   assert.equal(hasSpeciesModel('constructor'), false);
   for (const model of models) {
     if (model.guideStatus === 'TEST_ONLY') {
@@ -21,7 +21,9 @@ test('only the three approved species offer the 3D entry without a preview flag'
       continue;
     }
     assert.equal(model.guideStatus, 'RELEASED');
-    for (const bird of [model.a, model.b]) {
+    const birds = model.mode === 'single' ? [model] : [model.a, model.b];
+    for (const bird of birds) {
+      released.add(bird.species);
       assert.equal(hasSpeciesModel(bird.species), true);
       for (const variant of bird.variants) {
         const bytes = read(variant.file);
@@ -31,6 +33,7 @@ test('only the three approved species offer the 3D entry without a preview flag'
       }
     }
   }
+  assert.deepEqual(released, approved);
 });
 
 test('kingfisher snapshots match the accepted assets', () => {
