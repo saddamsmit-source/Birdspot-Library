@@ -67,6 +67,16 @@
    "source": "contactsheet 10-11-2026",
    "note": ""
   },
+  "/assets/showcase/sp084-portrait-crop.webp": {
+   "refs": [
+    "sp084 GUIDE_PHOTOS"
+   ],
+   "sha1": "e7681b9a5db09d01eaf3cc3cdc0b5cddc559d112",
+   "class": "stilstaand",
+   "airborne": false,
+   "source": "Visuele controle van de uitsnede tegen de bronfoto op 2026-12-02, F3-REV2-R23",
+   "note": "De volledige vogel staat tussen oevervegetatie, met zichtbare poten. Uitsnede van de bestaande gidsfoto."
+  },
   "/assets/showcase/sp085.webp": {
    "refs": [
     "sp085 GUIDE_PHOTOS"

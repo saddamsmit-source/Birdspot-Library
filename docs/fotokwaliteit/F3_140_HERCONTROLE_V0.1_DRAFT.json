@@ -19177,7 +19177,190 @@
           }
         ],
         "contentStatus": "PARTIALLY REVIEWED (not FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device/offline/release; targeted R24 browser proof per exact SHA in PR #317."
+        "functionTests": "DEFERRED BY OWNER for physical device/offline/release; targeted R24 browser proof per exact SHA in PR #317.",
+        "secondReview": {
+          "round": "F3-REV2-R24",
+          "date": "2026-12-02",
+          "base": "f14218ebbb45818bbc542a5b07d530ebd1f674c3",
+          "pr": 443,
+          "reviewer": "ChatGPT Work / Codex",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R24_WILDE_EEND_SLOBEEND_WINTERTALING_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp089.webp",
+              "blobSha": "c47817900a2d4282d32284879865a51936658fa8",
+              "sha256": "c4a3431e8a2f9e9aefe550112c5737e56405336aa15d50d7d5aacd6ca1ff47a8",
+              "source": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female.jpg",
+              "author": "Richard Bartz",
+              "license": "CC BY-SA 2.5",
+              "identity": "VERIFIED (lokale foto en historische beeldcontrole)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op de foto)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (foto gelijk aan eerdere registratie van maker en licentie)",
+              "sourceSha1": "1ac09a57e6912efd967430732a414362c4ae4243",
+              "rightsEvidence": "docs/fotokwaliteit/F2_29_BRON_EN_LIMIETEN.json",
+              "findings": "Paar aan de oever. Mannetje met groene kop en gele snavel. Vrouwtje bruin getekend."
+            },
+            {
+              "role": "Verenkleed (Vrouwtje)",
+              "path": "/assets/species/plumage/sp089-adult_f.webp",
+              "blobSha": "e0c1cade6c7e4f78b32cb33901cf11715ba6a6f5",
+              "sha256": "9816f30f46c5411cc745891639e8c7d424a7b91f636c803a8cb31f7c373edba9",
+              "source": "https://commons.wikimedia.org/wiki/File:Female_Mallard_Swimming.jpg",
+              "author": "Roshan Kumar Ban",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (lokale foto en historische beeldcontrole)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op de foto)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (foto gelijk aan eerdere registratie van maker en licentie)",
+              "sourceSha1": "f66add2be77d1806547a80d670aac1f74ba717e3",
+              "rightsEvidence": "docs/fotokwaliteit/F2_29_BRON_EN_LIMIETEN.json",
+              "findings": "Bruine vogel op het water met oranje en donker getekende snavel."
+            },
+            {
+              "role": "Verenkleed (Juvenielen)",
+              "path": "/assets/species/plumage/sp089-juv-review.webp",
+              "blobSha": "71f703ea307f13eb42c0a73311c3503358ccb325",
+              "sha256": "cc288556a7bd861469bc0e8a52e2b27bb40577bb1bc365483f43398bd29a9311",
+              "source": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_juvenile_JdP_2013-06-14_n01.jpg",
+              "author": "Marie-Lan Nguyen / Wikimedia Commons",
+              "license": "CC BY 2.5",
+              "identity": "VERIFIED (lokale foto en historische beeldcontrole)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op de foto)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (foto gelijk aan eerdere registratie van maker en licentie)",
+              "sourceSha1": "42d453231bc5ea540e2921a9de99200c488e29b9",
+              "rightsEvidence": "docs/fotokwaliteit/F2_29_BRON_EN_LIMIETEN.json",
+              "findings": "Twee jonge vogels aan de oever. Leeftijd volgt de eerdere bronregistratie."
+            },
+            {
+              "role": "Verenkleed (Eclipskleed, voorlopig)",
+              "path": "/assets/species/plumage/sp089-eclipse.webp",
+              "blobSha": "037547ed9ea21929f9e218918178e3d29b3e013b",
+              "sha256": "27a0882f70250ce6ea280153d2197cb9528e1a50d91341dd002728a15f41ef7f",
+              "source": "https://commons.wikimedia.org/wiki/File:Male_eclipse_Mallard_on_Lake_Bled.jpg",
+              "author": "Mihael Grmek",
+              "license": "CC BY-SA 3.0",
+              "identity": "VERIFIED (lokale foto en historische beeldcontrole)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op de foto)",
+              "roleCheck": "PARTIALLY TESTED (detail over leeftijd, kleed of vliegfase blijft open)",
+              "rightsREV2": "PARTIALLY TESTED (foto gelijk aan eerdere registratie van maker en licentie)",
+              "sourceSha1": "f91d3f71976b35f1b3712b43a2b59db66641aba7",
+              "rightsEvidence": "docs/fotokwaliteit/F2_29_BRON_EN_LIMIETEN.json",
+              "findings": "Bruin kleed met een gele snavel. Bronbijschriften verschillen over het geslacht."
+            },
+            {
+              "role": "Verenkleed (Mannetje)",
+              "path": "/assets/species/plumage/sp089-flight.webp",
+              "blobSha": "0f2d8f1ccf71dadae5134307da3d1a9a7a510b42",
+              "sha256": "de9d366da22aea530ce4d0ac4aabb7a07da17ce2abb8a41a303e0963a51ae874",
+              "source": "https://commons.wikimedia.org/wiki/File:Mallard_male_in_flight.jpg",
+              "author": "VJAnderson",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (lokale foto en historische beeldcontrole)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op de foto)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (foto gelijk aan eerdere registratie van maker en licentie)",
+              "sourceSha1": "68eeda47197c5e2d4f5ee22a16dd9af2f59cd155",
+              "rightsEvidence": "docs/fotokwaliteit/F2_29_BRON_EN_LIMIETEN.json",
+              "findings": "Mannetje luchtgedragen met poten uitgestrekt. De foto blijft onder Verenkleed."
+            },
+            {
+              "role": "In vlucht (Mannetje)",
+              "path": "/assets/species/plumage/sp089-free-flight.webp",
+              "blobSha": "426a1562081da35015abd4c680828e7686cde174",
+              "sha256": "67cd363413184379d820b9ace8950ab5e75261f5987e5166b25057ead0997105",
+              "source": "https://commons.wikimedia.org/wiki/File:Mallard_duck_in_flight.jpg",
+              "author": "Bert de Tilly",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (lokale foto en historische beeldcontrole)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op de foto)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (foto gelijk aan eerdere registratie van maker en licentie)",
+              "sourceSha1": "b3fb3f13befc36cff4aad8e3acb0e99bd71102f0",
+              "rightsEvidence": "docs/fotokwaliteit/F2_29_BRON_EN_LIMIETEN.json",
+              "findings": "Mannetje met vleugels gespreid, hals naar voren en poten ingetrokken."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (herkenning en voorkomen gelezen 2026-12-02)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/wilde-eend"
+            },
+            "sovon": {
+              "status": "VERIFIED (aantalpassage gelezen 2026-12-02)",
+              "url": "https://stats.sovon.nl/stats/soort/1860",
+              "findings": "Geschat trekmaximum 450.000–550.000, november (2016/17–2020/21)."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen soortpassage ingezien)"
+            },
+            "independence": "NOT VERIFIED (eigen REV2-beoordeling, tweede review open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (Mannetje met groene kop en gele snavel. Vrouwtje bruin getekend.)",
+            "statusAndHabitat": "PARTIALLY TESTED (Standvogel en Wintergast staan in app. Doortrekker ontbreekt. Trekmaximum 450.000–550.000, november.)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Wilde Eend ↔ Krakeend",
+              "bothDirections": "VERIFIED (Chromium 320 en 390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (bestaande fotopanelen werken in beide richtingen)",
+              "diagnosticText": "VERIFIED (herkenningskenmerken teruggevonden in soortbronnen)"
+            },
+            {
+              "pair": "Wilde Eend ↔ Slobeend",
+              "bothDirections": "VERIFIED (Chromium 320 en 390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (bestaande fotopanelen werken in beide richtingen)",
+              "diagnosticText": "VERIFIED (herkenningskenmerken teruggevonden in soortbronnen)"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (technisch getest, onafhankelijke luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp089-a1.mp3",
+                "label": "Roep · vrouwtje",
+                "source": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_XC112828.mp3",
+                "author": "Jonathon Jongsma",
+                "license": "CC BY-SA 3.0",
+                "sha256": "828669ec656d6c3a5265210373d289b97d5d296068ae050e548054c235fd234f",
+                "technical": "VERIFIED (volledig gedecodeerd en technisch afgespeeld op 320 en 390 px)",
+                "rights": "PARTIALLY TESTED (maker en licentie uit bestaande registratie)",
+                "listening": "NOT TESTED (onafhankelijke auditieve determinatie open)"
+              },
+              {
+                "path": "/assets/species/audio/sp089-a2.mp3",
+                "label": "Roep",
+                "source": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_XC62258.mp3",
+                "author": "Jonathon Jongsma",
+                "license": "CC BY-SA 3.0",
+                "sha256": "ba23b183770716665a9c0ea738257d9854ba8887a4e34ee6dfbb0eaea65a2220",
+                "technical": "VERIFIED (volledig gedecodeerd en technisch afgespeeld op 320 en 390 px)",
+                "rights": "PARTIALLY TESTED (maker en licentie uit bestaande registratie)",
+                "listening": "NOT TESTED (onafhankelijke auditieve determinatie open)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "VERIFIED (Chromium 320 en 390 px, beide vergelijkingsrichtingen, zoom, terug en technische audio)",
+          "materialGaps": [
+            "Doortrekker ontbreekt. Trekmaximum 450.000–550.000, november (2016/17–2020/21).",
+            "Geslachtsclaim van het eclipsbeeld blijft voorlopig door verschillende bronbijschriften.",
+            "Onafhankelijke luistercontrole en ANWB open."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -19263,7 +19446,142 @@
         "fullPass": false,
         "photoFilesInspected": 4,
         "contentStatus": "PARTIALLY REVIEWED (not FULL PASS)",
-        "functionTests": "NOT TESTED at content checkpoint; PR #323 CI to be checked on exact head"
+        "functionTests": "NOT TESTED at content checkpoint; PR #323 CI to be checked on exact head",
+        "secondReview": {
+          "round": "F3-REV2-R24",
+          "date": "2026-12-02",
+          "base": "f14218ebbb45818bbc542a5b07d530ebd1f674c3",
+          "pr": 443,
+          "reviewer": "ChatGPT Work / Codex",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R24_WILDE_EEND_SLOBEEND_WINTERTALING_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto (Mannetje)",
+              "path": "/assets/species/sp090.webp",
+              "blobSha": "33713550ca4fa407399d268bae48d2b0121c31ac",
+              "sha256": "95189ab40383b20eba80d2c5b204112536a6a08f7e25335bd90273090acffb2c",
+              "source": "https://commons.wikimedia.org/wiki/File:Northern_shoveler_2024_02_03.jpg",
+              "author": "Alexis Lours",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (lokale foto en historische beeldcontrole)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op de foto)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (foto gelijk aan eerdere registratie van maker en licentie)",
+              "sourceSha1": null,
+              "rightsEvidence": "docs/fotokwaliteit/F2_29_BRON_EN_LIMIETEN.json",
+              "findings": "Mannetje met groene kop, brede snavel en kastanjebruine flank."
+            },
+            {
+              "role": "Verenkleed (Vrouwtje)",
+              "path": "/assets/species/plumage/sp090-adult_f.webp",
+              "blobSha": "80207df7f2aa30041c0ab731d1c97db69daee50e",
+              "sha256": "12bfe797d657f0d681170eb53b3e8186743d9f62666744643657441997a85448",
+              "source": "https://commons.wikimedia.org/wiki/File:Northern_Shoveler-Anas_clypeata_female.jpg",
+              "author": "Andreas Trepte, www.avi-fauna.info",
+              "license": "CC BY-SA 2.5",
+              "identity": "VERIFIED (lokale foto en historische beeldcontrole)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op de foto)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (foto gelijk aan eerdere registratie van maker en licentie)",
+              "sourceSha1": null,
+              "rightsEvidence": "docs/fotokwaliteit/F2_29_BRON_EN_LIMIETEN.json",
+              "findings": "Bruin vrouwtje op het water met de brede snavel goed zichtbaar."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp090-juv.webp",
+              "blobSha": "ba6b79c73dcc048aae843262e632129805f4bde8",
+              "sha256": "567c8f5cf234e5f36b68b177ac5240be0df352b89d86c24f40d0ac629eefa6f2",
+              "source": "https://www.inaturalist.org/photos/760982120",
+              "author": "Hal",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (lokale foto en historische beeldcontrole)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op de foto)",
+              "roleCheck": "PARTIALLY TESTED (detail over leeftijd, kleed of vliegfase blijft open)",
+              "rightsREV2": "PARTIALLY TESTED (foto gelijk aan eerdere registratie van maker en licentie)",
+              "sourceSha1": null,
+              "rightsEvidence": "docs/fotokwaliteit/F2_29_BRON_EN_LIMIETEN.json",
+              "findings": "Bruine vogel met brede snavel. De eerdere annotatie noemt juveniel."
+            },
+            {
+              "role": "In vlucht (Mannetje)",
+              "path": "/assets/species/plumage/sp090-flight.webp",
+              "blobSha": "9817b046a88c09c30125fab1a7513ba8bb53bd41",
+              "sha256": "0a809fa9e9241cfe84a4ca6ac28820bf58690221328e3ff523395cde2a274178",
+              "source": "https://commons.wikimedia.org/wiki/File:Male_northern_shoveler_in_flight-0208.jpg",
+              "author": "Frank Schulenburg",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (lokale foto en historische beeldcontrole)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op de foto)",
+              "roleCheck": "PARTIALLY TESTED (detail over leeftijd, kleed of vliegfase blijft open)",
+              "rightsREV2": "PARTIALLY TESTED (foto gelijk aan eerdere registratie van maker en licentie)",
+              "sourceSha1": null,
+              "rightsEvidence": "docs/fotokwaliteit/F2_29_BRON_EN_LIMIETEN.json",
+              "findings": "Luchtgedragen mannetje. Groene spiegel en lichtblauwe voorvleugel zichtbaar. De poten hangen omlaag."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (herkenning en voorkomen gelezen 2026-12-02)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/slobeend"
+            },
+            "sovon": {
+              "status": "VERIFIED (aantalpassage gelezen 2026-12-02)",
+              "url": "https://stats.sovon.nl/stats/soort/1940",
+              "findings": "Geschat trekmaximum 35.300–44.400, oktober–november (2016/17–2020/21)."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen soortpassage ingezien)"
+            },
+            "independence": "NOT VERIFIED (eigen REV2-beoordeling, tweede review open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (Brede spatelvormige snavel. Mannetje in prachtkleed met groene kop, witte borst en kastanjebruine flank.)",
+            "statusAndHabitat": "PARTIALLY TESTED (Standvogel en Wintergast staan in app. Doortrekker ontbreekt. Trekmaximum 35.300–44.400, oktober–november.)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Slobeend ↔ Wilde Eend",
+              "bothDirections": "VERIFIED (Chromium 320 en 390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (bestaande fotopanelen werken in beide richtingen)",
+              "diagnosticText": "VERIFIED (herkenningskenmerken teruggevonden in soortbronnen)"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (technisch getest, onafhankelijke luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp090-a1.mp3",
+                "label": "Roep op het water",
+                "source": "https://commons.wikimedia.org/wiki/File:Northern_shoveler.ogg",
+                "author": "Bubulcus",
+                "license": "CC BY 3.0",
+                "sha256": "54f91c9bb88be7edfde2ac28503aa49a4b137499a03b839b0159bdfd37bc351e",
+                "technical": "VERIFIED (volledig gedecodeerd en technisch afgespeeld op 320 en 390 px)",
+                "rights": "PARTIALLY TESTED (maker en licentie uit bestaande registratie)",
+                "listening": "NOT TESTED (onafhankelijke auditieve determinatie open)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "VERIFIED (Chromium 320 en 390 px, beide vergelijkingsrichtingen, zoom, terug en technische audio)",
+          "materialGaps": [
+            "Doortrekker ontbreekt. Trekmaximum 35.300–44.400, oktober–november (2016/17–2020/21).",
+            "Slobeend-foto is luchtgedragen met poten omlaag. Vrije vliegfase niet zelfstandig bevestigd.",
+            "Juvenielenleeftijd volgt eerdere bronannotatie.",
+            "Onafhankelijke luistercontrole en ANWB open."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -19369,7 +19687,241 @@
         "fullPass": false,
         "photoFilesInspected": 7,
         "contentStatus": "PARTIALLY REVIEWED (not FULL PASS)",
-        "functionTests": "NOT TESTED at content checkpoint; PR #323 CI to be checked on exact head"
+        "functionTests": "NOT TESTED at content checkpoint; PR #323 CI to be checked on exact head",
+        "secondReview": {
+          "round": "F3-REV2-R24",
+          "date": "2026-12-02",
+          "base": "f14218ebbb45818bbc542a5b07d530ebd1f674c3",
+          "pr": 443,
+          "reviewer": "ChatGPT Work / Codex",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R24_WILDE_EEND_SLOBEEND_WINTERTALING_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/plumage/sp091-hero-male.webp",
+              "blobSha": "3d7c51f8c2355a4987656c2f5a3e8c43a674d556",
+              "sha256": "e8f3ca5f0bcc126ecd35dab030088728f0106f2c6df8ec202db8fa2c5d265342",
+              "source": "https://commons.wikimedia.org/wiki/File%3AEurasian_teal_%28Anas_crecca_crecca%29_male_Qingshui.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (lokale foto en historische beeldcontrole)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op de foto)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (foto gelijk aan eerdere registratie van maker en licentie)",
+              "sourceSha1": null,
+              "rightsEvidence": "docs/fotokwaliteit/F2_29_BRON_EN_LIMIETEN.json",
+              "findings": "Mannetje met kastanjebruine kop, groen oogveld en lichte flank."
+            },
+            {
+              "role": "Verenkleed (Mannetje)",
+              "path": "/assets/species/plumage/sp091-adult_m.webp",
+              "blobSha": "7bd22f9050380a266911709914c26d2ddbb668c5",
+              "sha256": "c812b5a917a0bebde5ee54faa488dd78af51c7cd7b932eba421702974673c0b1",
+              "source": "https://commons.wikimedia.org/wiki/File:Common_Teal_Male_(8602525826).jpg",
+              "author": "Koshy Koshy from Faridabad, Haryana, India",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (lokale foto en historische beeldcontrole)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op de foto)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (foto gelijk aan eerdere registratie van maker en licentie)",
+              "sourceSha1": null,
+              "rightsEvidence": "docs/fotokwaliteit/F2_29_BRON_EN_LIMIETEN.json",
+              "findings": "Rustend mannetje met groen oogveld en witte flankstreep."
+            },
+            {
+              "role": "Verenkleed (Vrouwtje)",
+              "path": "/assets/species/plumage/sp091-adult_f.webp",
+              "blobSha": "b961faf47e49568e30420e1a599c0ce59a387467",
+              "sha256": "c205f483064a63493edec2e34d289dcaf7393cf5e5348e2aac1fda91057340e1",
+              "source": "https://commons.wikimedia.org/wiki/File:Female_Eurasian_Teal_(Anas_crecca),_Parc_du_Rouge_Clo%C3%AEtre,_Brussels_(13353864095).jpg",
+              "author": "Frank Vassen from Brussels, Belgium",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (lokale foto en historische beeldcontrole)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op de foto)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (foto gelijk aan eerdere registratie van maker en licentie)",
+              "sourceSha1": null,
+              "rightsEvidence": "docs/fotokwaliteit/F2_29_BRON_EN_LIMIETEN.json",
+              "findings": "Bruine vogel met fijn getekende keel en kop. Bronlabel vrouwtje."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp091-juv.webp",
+              "blobSha": "5e797e6d124dee9391dafae290ca5c3530f00ff5",
+              "sha256": "4503558543e265c4958ee9a54bdcbfc5cd75833e877e9af1bd2e1e0f9fefe406",
+              "source": "https://www.inaturalist.org/photos/169592753",
+              "author": "Se Lena",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (lokale foto en historische beeldcontrole)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op de foto)",
+              "roleCheck": "PARTIALLY TESTED (detail over leeftijd, kleed of vliegfase blijft open)",
+              "rightsREV2": "PARTIALLY TESTED (foto gelijk aan eerdere registratie van maker en licentie)",
+              "sourceSha1": null,
+              "rightsEvidence": "docs/fotokwaliteit/F2_29_BRON_EN_LIMIETEN.json",
+              "findings": "Bruine vogel met zichtbaar stukje groene spiegel. Leeftijd uit eerdere bronannotatie."
+            },
+            {
+              "role": "Verenkleed (Overgang naar eclipskleed)",
+              "path": "/assets/species/plumage/sp091-eclipse.webp",
+              "blobSha": "4645b3b1de8b2443e3b99db09b9e76cff0892228",
+              "sha256": "ee35b64e2a4dde6d69484b71ad04e5ae6ed5b689d62d6c8064ee51ae06d89869",
+              "source": "https://www.inaturalist.org/photos/76374524",
+              "author": "Roy Lowry",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (lokale foto en historische beeldcontrole)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op de foto)",
+              "roleCheck": "PARTIALLY TESTED (detail over leeftijd, kleed of vliegfase blijft open)",
+              "rightsREV2": "PARTIALLY TESTED (foto gelijk aan eerdere registratie van maker en licentie)",
+              "sourceSha1": null,
+              "rightsEvidence": "docs/fotokwaliteit/F2_29_BRON_EN_LIMIETEN.json",
+              "findings": "Bruinere vogel met groene restveren op de kop. Exacte ruifase blijft open."
+            },
+            {
+              "role": "In vlucht (Mannetje)",
+              "path": "/assets/species/plumage/sp091-flight.webp",
+              "blobSha": "3f85ea33d973a6cb2a4be53da04d43881daa98ec",
+              "sha256": "6444b2f289d1030a6bcd86abb8ce18aaa0514dea4cc3645ba82184f313c2c76c",
+              "source": "https://commons.wikimedia.org/wiki/File:Cerceta_com%C3%BAn_-_Flickr_-_ferran_pesta%C3%B1a.jpg",
+              "author": "Ferran Pestaña",
+              "license": "CC BY-SA 2.0",
+              "identity": "VERIFIED (lokale foto en historische beeldcontrole)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op de foto)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (foto gelijk aan eerdere registratie van maker en licentie)",
+              "sourceSha1": null,
+              "rightsEvidence": "docs/fotokwaliteit/F2_29_BRON_EN_LIMIETEN.json",
+              "findings": "Mannetje met groene spiegel en gespreide vleugels in vrije vlucht."
+            },
+            {
+              "role": "Overige herkenningsfoto's",
+              "path": "/assets/species/sp091.webp",
+              "blobSha": "f4dd2f1e8d3c877d9c75b283c764ffba7108d008",
+              "sha256": "173dda8989dc34478dc88eca5eacbb5759b442510dd43b6ca4c4933a5f83fa78",
+              "source": "https://commons.wikimedia.org/wiki/File:Eurasian_Teal_Anas_crecca,_RSPB_Titchwell,_Norfolk_(33675784246).jpg",
+              "author": "gailhampshire from Cradley, Malvern, U.K",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (lokale foto en historische beeldcontrole)",
+              "quality": "VERIFIED (herkenningskenmerken zichtbaar op de foto)",
+              "roleCheck": "VERIFIED (visueel passend bij de geregistreerde rol)",
+              "rightsREV2": "PARTIALLY TESTED (foto gelijk aan eerdere registratie van maker en licentie)",
+              "sourceSha1": null,
+              "rightsEvidence": "docs/fotokwaliteit/F2_29_BRON_EN_LIMIETEN.json",
+              "findings": "Twee talingen. Een man in prachtkleed en een bruine vogel met open leeftijd en geslacht."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (herkenning en voorkomen gelezen 2026-12-02)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/wintertaling"
+            },
+            "sovon": {
+              "status": "VERIFIED (aantalpassage gelezen 2026-12-02)",
+              "url": "https://stats.sovon.nl/stats/soort/1840",
+              "findings": "Geschat trekmaximum 100.000–140.000, oktober–november (2016/17–2020/21)."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen soortpassage ingezien)"
+            },
+            "independence": "NOT VERIFIED (eigen REV2-beoordeling, tweede review open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (Kleine eend. De man in prachtkleed heeft een kastanjebruine kop met groen oogveld. De vleugelspiegel is groen.)",
+            "statusAndHabitat": "PARTIALLY TESTED (Wintergast en Standvogel staan in app. Doortrekker ontbreekt. Trekmaximum 100.000–140.000, oktober–november.)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Wintertaling ↔ Zomertaling",
+              "bothDirections": "VERIFIED (Chromium 320 en 390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (bestaande fotopanelen werken in beide richtingen)",
+              "diagnosticText": "VERIFIED (herkenningskenmerken teruggevonden in soortbronnen)"
+            },
+            {
+              "pair": "Wintertaling ↔ Wilde Eend",
+              "bothDirections": "OPEN (vergelijking ontbreekt)",
+              "photoEquivalence": "N/A (voorstel tekstvergelijking)",
+              "diagnosticText": "OPEN (formaat en vleugelspiegel)"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (technisch getest, onafhankelijke luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp091-both-sexes.mp3",
+                "label": "Roepen van man en vrouw",
+                "source": "https://commons.wikimedia.org/wiki/File:Eurasian_Teal_(Anas_crecca)_(W1CDR0001378_BD3).ogg",
+                "author": "Lawrence Shove / British Library",
+                "license": "CC BY-SA 4.0",
+                "sha256": "a23c29fd950ea80b6983a8f37a33529ed26b7383712c7289997e4f99ad756b4a",
+                "technical": "VERIFIED (volledig gedecodeerd en technisch afgespeeld op 320 en 390 px)",
+                "rights": "PARTIALLY TESTED (maker en licentie uit bestaande registratie)",
+                "listening": "NOT TESTED (onafhankelijke auditieve determinatie open)"
+              },
+              {
+                "path": "/assets/species/audio/sp091-rotterdam-flight.mp3",
+                "label": "Vluchtroep bij Rotterdam",
+                "source": "https://xeno-canto.org/791789",
+                "author": "Jochem Verweij",
+                "license": "CC BY-SA 4.0",
+                "sha256": "cc73697a19df0327aa5c2bbe0d1d9e713946b32ad017e95f3980b62b01d75db1",
+                "technical": "VERIFIED (volledig gedecodeerd en technisch afgespeeld op 320 en 390 px)",
+                "rights": "PARTIALLY TESTED (maker en licentie uit bestaande registratie)",
+                "listening": "NOT TESTED (onafhankelijke auditieve determinatie open)"
+              },
+              {
+                "path": "/assets/species/audio/sp091-night-flight.mp3",
+                "label": "Nachtelijke vluchtroepen",
+                "source": "https://xeno-canto.org/630780",
+                "author": "Jens Loose",
+                "license": "CC BY-SA 4.0",
+                "sha256": "2e39bd0a2503c736f718a8dae11e5f5e10b3631bbe0d56f645e66ef24d1b09a1",
+                "technical": "VERIFIED (volledig gedecodeerd en technisch afgespeeld op 320 en 390 px)",
+                "rights": "PARTIALLY TESTED (maker en licentie uit bestaande registratie)",
+                "listening": "NOT TESTED (onafhankelijke auditieve determinatie open)"
+              },
+              {
+                "path": "/assets/species/audio/sp091-mixed-calls.mp3",
+                "label": "Roepen en vluchtroepen",
+                "source": "https://xeno-canto.org/1089314",
+                "author": "Noé Ferrari",
+                "license": "CC BY 4.0",
+                "sha256": "9538c908e39e6a927a107ef1b231c61d3ac94da131527c82fbe1df8d1338c08c",
+                "technical": "VERIFIED (volledig gedecodeerd en technisch afgespeeld op 320 en 390 px)",
+                "rights": "PARTIALLY TESTED (maker en licentie uit bestaande registratie)",
+                "listening": "NOT TESTED (onafhankelijke auditieve determinatie open)"
+              },
+              {
+                "path": "/assets/species/audio/sp091-short-call.mp3",
+                "label": "Korte roep",
+                "source": "https://xeno-canto.org/710408",
+                "author": "Camille Vacher",
+                "license": "CC BY 4.0",
+                "sha256": "96de02a89fc76b7fb07ae58db23a3e8421bdf2229a7171d9370e07d77c76fb4b",
+                "technical": "VERIFIED (volledig gedecodeerd en technisch afgespeeld op 320 en 390 px)",
+                "rights": "PARTIALLY TESTED (maker en licentie uit bestaande registratie)",
+                "listening": "NOT TESTED (onafhankelijke auditieve determinatie open)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "VERIFIED (Chromium 320 en 390 px, beide vergelijkingsrichtingen, zoom, terug en technische audio)",
+          "materialGaps": [
+            "Doortrekker ontbreekt. Trekmaximum 100.000–140.000, oktober–november (2016/17–2020/21).",
+            "Lijstfoto toont twee vogels, de soortkaart het Sharp-portret van een man.",
+            "Wederzijdse vergelijking met Wilde Eend ontbreekt.",
+            "Eclipsfoto’s met Zomertaling tonen verschillende houdingen.",
+            "Onafhankelijke luistercontrole en ANWB open."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -26528,12 +27080,26 @@
           "date": "2026-12-02",
           "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7358462884"
         }
+      },
+      {
+        "round": "F3-REV2-R24",
+        "species": [
+          "sp089",
+          "sp090",
+          "sp091"
+        ],
+        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "date": "2026-12-02",
+        "baseSHA": "f14218ebbb45818bbc542a5b07d530ebd1f674c3",
+        "ownerStart": "Na uitvoering van R23-B in de vaste registervolgorde.",
+        "dossier": "docs/fotokwaliteit/F3_REV2_R24_WILDE_EEND_SLOBEEND_WINTERTALING_2026-12-02_DRAFT.md",
+        "pr": 443
       }
     ],
     "counts": {
       "total": 140,
-      "reexamined": 69,
-      "ownerGateOpen": 3,
+      "reexamined": 72,
+      "ownerGateOpen": 6,
       "ownerDecisions": 66,
       "secondReviewClosed": 0,
       "fullF3Pass": 0

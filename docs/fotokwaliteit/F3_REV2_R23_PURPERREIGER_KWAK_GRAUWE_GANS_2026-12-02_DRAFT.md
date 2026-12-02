@@ -12,6 +12,8 @@ Beoordeelde commit `e72bb0f` (1.27.122, na uitvoering van R22-B), branch `claude
 
 Stand na uitvoering: **69/140**, 66 besluiten, 3 open (R17), 0 volledige F3-PASS. Release HOLD. [Eigenaarsbesluit](https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7358462884)
 
+De uitsnede is als eigen beeld met SHA-1 opgenomen in de beeldinventaris en actief beoordeeld in soortaudit M8. Daar is de eerdere hoofdfoto met haar oorspronkelijke beoordeling bewaard. Vluchtcontrole en soortaudit slagen lokaal op de gecorrigeerde registratie.
+
 ## 1. Bewijs bij de oorspronkelijke beoordeling
 
 | Laag | Status | Zelf gecontroleerd op deze SHA | Uit het archief |
