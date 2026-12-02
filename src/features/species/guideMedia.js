@@ -8730,6 +8730,28 @@ export const GUIDE_POSES = Object.freeze({
       "width": 1600,
       "height": 1067,
       "image": "/assets/species/plumage/sp091-hero-male.webp"
+    },
+    {
+      "file": "Eurasian Teal Anas crecca, RSPB Titchwell, Norfolk (33675784246).jpg",
+      "author": "gailhampshire from Cradley, Malvern, U.K",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Eurasian_Teal_Anas_crecca,_RSPB_Titchwell,_Norfolk_(33675784246).jpg",
+      "width": 1600,
+      "height": 1173,
+      "nl": "Wintertaling",
+      "latin": "Anas crecca",
+      "image": "/assets/species/sp091.webp",
+      "modifications": "Resized to max 1600 px and converted to WebP; no crop",
+      "verification": "Commons identity and license checked against visible field marks in Vogelbescherming.",
+      "visualCheck": "Mannetje en vrouwtje op ondiep water. Mannetje met kastanjebruine kop, donkergroen oogveld en horizontale witte flankstreep. Vrouwtje bruin getekend.",
+      "verificationSource": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/wintertaling",
+      "alt": "Wintertaling — Mannetje en vrouwtje op ondiep water. Mannetje met kastanjebruine kop, donkergroen oogveld en horizontale witte flankstreep. Vrouwtje bruin getekend.",
+      "label": "Groep · rustend",
+      "flight": false,
+      "note": "Groep Wintertalingen in rust; formaat en houding in een groep. Niet de standaardlijstfoto.",
+      "reviewed": "2026-12-02",
+      "batch": "F3-REV2-R24"
     }
   ],
   "sp092": [

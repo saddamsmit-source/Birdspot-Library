@@ -1172,7 +1172,20 @@ export const GUIDE_COMPARISONS = [
     "tip": "Begin met de snavelvorm. De spiegel kan onder de gevouwen vleugel verborgen zijn."
   },
   {
-    label: 'Wilde Eend en Slobeend · mannetjes in vrije vlucht',
+    label: 'Wintertaling en Wilde Eend · formaat en vleugelspiegel',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp091', source: 'wintertaling', textOnly: true, marks: 'Kleine eend van 34–38 cm. Het vrouwtje heeft een glanzend groene vleugelspiegel.'},
+      {id: 'sp089', source: 'wilde-eend', textOnly: true, marks: 'Grote eend van 50–65 cm. Beide geslachten hebben een donkerblauwe vleugelspiegel met witte randen.'},
+    ],
+    rows: [
+      {label: 'Formaat', values: ['Klein, 34–38 cm', 'Groot, 50–65 cm']},
+      {label: 'Vleugelspiegel', values: ['Glanzend groen', 'Donkerblauw met witte randen']},
+    ],
+    tip: 'Vooral bruine vrouwtjes lijken op elkaar. Let eerst op het formaat naast andere eenden en dan op de kleur van de spiegel.',
+  },
+  {
+    label: 'Wilde Eend en Slobeend · mannetjes in vlucht',
     flight: true,
     birds: [
       {id: 'sp089', source: 'wilde-eend', plumage: 'adult_m', photo: '/assets/species/plumage/sp089-free-flight.webp', marks: 'Gele snavel, smalle witte halsring, donkere borst en grijs lichaam.'},
@@ -1183,7 +1196,7 @@ export const GUIDE_COMPARISONS = [
       {label: 'Borst', values: ['Donkere borst onder een smalle witte halsring', 'Opvallend witte borst']},
       {label: 'Flank', values: ['Lichtgrijs', 'Kastanjebruin']},
     ],
-    tip: 'Beide mannetjes hebben een groene kop. Begin met de snavel en borst. Bij Slobeend zie je op deze foto ook de lichtblauwe voorvleugel.',
+    tip: 'Beide mannetjes hebben een groene kop. Begin met de snavel en borst. Bij Slobeend zie je op deze foto ook de lichtblauwe voorvleugel. Of de Slobeend hier in vrije vlucht is of vlak voor de landing, is niet vastgesteld.',
   },
   {
     label: 'Kuifeend en Topper · mannetjes in rust',

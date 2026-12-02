@@ -24,6 +24,6 @@ assert.ok(!guidePlumageGroups(birds.get('sp086')).find(x=>x.key==='juv').photos.
 assert.equal(GUIDE_POSES.sp089.find(x=>x.image.endsWith('/sp089-flight.webp')).flight,false);
 assert.ok(GUIDE_POSES.sp089.find(x=>x.image.endsWith('sp089-free-flight.webp')).flight);
 for(const [a,b] of [['sp085','sp081'],['sp085','sp084'],['sp086','sp121'],['sp089','sp129'],['sp089','sp090']])for(const [id,other] of [[a,b],[b,a]])assert.ok(recognitionPanel(birds.get(id)).includes(`data-compare-species="${other}"`),`${id} missing ${other}`);
-for(const c of GUIDE_COMPARISONS.filter(c=>c.birds.some(x=>x.id==='sp089')&&!c.birds.some(x=>x.photoMissing))){assert.ok(c.rows?.length>=2);assert.ok(c.birds.every(x=>comparisonPhoto(x,!!c.flight)?.image));}
+for(const c of GUIDE_COMPARISONS.filter(c=>c.birds.some(x=>x.id==='sp089')&&!c.birds.some(x=>x.photoMissing||x.textOnly))){assert.ok(c.rows?.length>=2);assert.ok(c.birds.every(x=>comparisonPhoto(x,!!c.flight)?.image));}
 assert.deepEqual(f3.records.filter(x=>x.F3.recheckBatch==='F3-R24').map(x=>x.id),['sp085','sp086','sp089']);assert.equal(f3.counts.contentInspected,f3.records.filter(x=>x.F3.reviewedThisRound).length);assert.equal(f3.counts.F3FullPass,0);
 console.log('F3-R24 PASS: 15 unchanged original-matched photos, five automatic credit mismatches retained, six audio rights-only checks, current Kwak inventory, chick/juvenile and landing/free-flight roles, sourced size bands and reciprocal comparisons.');

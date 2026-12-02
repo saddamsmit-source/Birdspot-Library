@@ -1501,7 +1501,8 @@
   },
   "/assets/species/plumage/sp091-hero-male.webp": {
    "refs": [
-    "sp091 GUIDE_POSES[1]"
+    "sp091 GUIDE_POSES[1]",
+    "sp091 GUIDE_PHOTOS"
    ],
    "sha1": "584a32a8d2726af8ab33ebf42ab8ca38b398e956",
    "class": "stilstaand",
@@ -3518,7 +3519,7 @@
   },
   "/assets/species/sp091.webp": {
    "refs": [
-    "sp091 GUIDE_PHOTOS"
+    "sp091 GUIDE_POSES[2]"
    ],
    "sha1": "bf123e5230f63961e5c37669ef02d5e81dd62aca",
    "class": "stilstaand",

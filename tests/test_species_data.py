@@ -175,7 +175,7 @@ def main():
 
             for name, species_id in (("Fuut", "sp077"), ("Meerkoet", "sp078"), ("Waterhoen", "sp079"),
                                      ("Blauwe Reiger", "sp081"), ("Kleine Zilverreiger", "sp082"), ("Grote Zilverreiger", "sp083"),
-                                     ("Grauwe Gans", "sp086")):
+                                     ("Grauwe Gans", "sp086"), ("Wilde Eend", "sp089"), ("Slobeend", "sp090"), ("Wintertaling", "sp091")):
                 p.locator("#speciesSearch").fill(name)
                 assert p.locator(f'.species-row[data-id="{species_id}"] .species-row__rarity').inner_text() == "Ook doortrekker"
             p.locator("#speciesSearch").fill("")
@@ -185,11 +185,11 @@ def main():
             p.locator('#speciesFilters [data-cat="wintergast"]').click()
             for name, species_id in (("Merel", "sp045"), ("Fuut", "sp077"), ("Meerkoet", "sp078"), ("Waterhoen", "sp079"),
                                      ("Blauwe Reiger", "sp081"), ("Kleine Zilverreiger", "sp082"), ("Grote Zilverreiger", "sp083"),
-                                     ("Kwak", "sp085")):
+                                     ("Kwak", "sp085"), ("Wilde Eend", "sp089"), ("Slobeend", "sp090")):
                 p.locator("#speciesSearch").fill(name)
                 assert p.locator(f'.species-row[data-id="{species_id}"] .species-row__rarity').inner_text() == "Ook wintergast"
             p.locator("#speciesSearch").fill("")
-            print("F3-REV2-R21/R22/R23 OK — aanvullende labels in Doortrekker en Wintergast")
+            print("F3-REV2-R21/R22/R23/R24 OK — aanvullende labels in Doortrekker en Wintergast")
 
             status_toggle.click()
             p.locator('#speciesFilters [data-cat="alle"]').click()
