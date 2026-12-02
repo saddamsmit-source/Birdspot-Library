@@ -1691,17 +1691,17 @@
         {
           "key": "female",
           "label": "Vrouwtje",
-          "albedo": "assets/models3d/sp029-tripo-detail-vrouwtje.webp"
+          "albedo": "assets/models3d/sp029-tripo-veld-vrouwtje.webp"
         }
       ],
       "variants": [
         {
           "key": "adult",
           "label": "Volwassen",
-          "file": "assets/models3d/sp029-tripo-detail.glb",
+          "file": "assets/models3d/sp029-tripo-veld.glb",
           "aiGenerated": true,
-          "bytes": 5549700,
-          "sha256": "0124d2815222c17c639786f2e685e51111e440403f28f5228ec47f4457081d9c"
+          "bytes": 5565116,
+          "sha256": "1fb403bc231d7040df8aa7a7d8a0fbfaec49dd24d91a387318ecf3a74941f734"
         }
       ],
       "anchors": {
@@ -1739,6 +1739,18 @@
             0,
             0,
             1
+          ]
+        },
+        "staartpennen": {
+          "position": [
+            -0.054252,
+            -0.039186,
+            0.013837
+          ],
+          "normal": [
+            0,
+            1,
+            0
           ]
         }
       },
@@ -1778,17 +1790,31 @@
             "elevation": 18,
             "distanceFactor": 0.5
           }
+        },
+        {
+          "key": "staartpennen",
+          "anchor": "staartpennen",
+          "label": "Staartpennen",
+          "text": "Aan weerszijden van de gesloten staart zie je een lichte buitenrand. In vlucht valt het wit op de buitenste staartpennen sterker op.",
+          "view": {
+            "azimuth": -69,
+            "elevation": 55,
+            "distanceFactor": 0.49
+          }
         }
       ],
       "note": "Tik op Borststreep en wissel tussen Mannetje en Vrouwtje. Vergelijk vooral de breedte van de streep op de buik.",
       "fallback": [
         "Let op de zwarte kap, grote witte wangen en donkere borststreep op de gele onderzijde."
       ],
-      "fallbackImage": "assets/models3d/sp029-tripo-detail-preview.jpg",
+      "fallbackImage": "assets/models3d/sp029-tripo-veld-preview.jpg",
       "legacyFiles": [
         "assets/models3d/sp029-tripo-adult.glb",
         "assets/models3d/sp029-tripo-vrouwtje.webp",
-        "assets/models3d/sp029-tripo-preview.jpg"
+        "assets/models3d/sp029-tripo-preview.jpg",
+        "assets/models3d/sp029-tripo-detail.glb",
+        "assets/models3d/sp029-tripo-detail-vrouwtje.webp",
+        "assets/models3d/sp029-tripo-detail-preview.jpg"
       ],
       "standingQuarterView": {
         "azimuth": 70,
@@ -1810,17 +1836,17 @@
         {
           "key": "female",
           "label": "Vrouwtje",
-          "albedo": "assets/models3d/sp030-tripo-detail-vrouwtje.webp"
+          "albedo": "assets/models3d/sp030-tripo-veld-vrouwtje.webp"
         }
       ],
       "variants": [
         {
           "key": "adult",
           "label": "Volwassen",
-          "file": "assets/models3d/sp030-tripo-detail.glb",
+          "file": "assets/models3d/sp030-tripo-veld.glb",
           "aiGenerated": true,
-          "bytes": 5776404,
-          "sha256": "a76ccb50196fc3a6134c0f727112de0f543a82624e96c2227cacd9cbfdadd1f8"
+          "bytes": 5775804,
+          "sha256": "d5962f69916d7cecf875df180e742f4e39b78e96bfa79d903c88d41075673194"
         }
       ],
       "anchors": {
@@ -1903,11 +1929,14 @@
       "fallback": [
         "Let op de blauwe kruin, donkere oogstreep, witte wangen en gele borst."
       ],
-      "fallbackImage": "assets/models3d/sp030-tripo-detail-preview.jpg",
+      "fallbackImage": "assets/models3d/sp030-tripo-veld-preview.jpg",
       "legacyFiles": [
         "assets/models3d/sp030-tripo-adult.glb",
         "assets/models3d/sp030-tripo-vrouwtje.webp",
-        "assets/models3d/sp030-tripo-preview.jpg"
+        "assets/models3d/sp030-tripo-preview.jpg",
+        "assets/models3d/sp030-tripo-detail.glb",
+        "assets/models3d/sp030-tripo-detail-vrouwtje.webp",
+        "assets/models3d/sp030-tripo-detail-preview.jpg"
       ],
       "standingQuarterView": {
         "azimuth": 41,

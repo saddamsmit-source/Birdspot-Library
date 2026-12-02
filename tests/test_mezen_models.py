@@ -17,7 +17,7 @@ from test_plumage_compare_layout import open_species
 
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = (
-    ('Koolmees', 'sp029', ('Borststreep', 'Wangen', 'Vleugelstreep')),
+    ('Koolmees', 'sp029', ('Borststreep', 'Wangen', 'Vleugelstreep', 'Staartpennen')),
     ('Pimpelmees', 'sp030', ('Kruin', 'Oogstreep', 'Vleugelstreep')),
 )
 

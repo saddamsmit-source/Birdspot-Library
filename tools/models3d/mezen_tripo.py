@@ -26,6 +26,7 @@ FEATURES = {
         'borststreep': (0, .039, -.005),
         'wangen': (2, .230, .350),
         'vleugelstreep': (2, .048, .127),
+        'staartpennen': (1, -.396, .101),
     },
     'sp030': {
         'kruin': (1, .162, -.016),
@@ -49,12 +50,43 @@ def settle_nape(points):
     feather = ease(.382, .406, y) * (1 - ease(.418, .437, y))
     feather *= ease(.005, .023, z) * (1 - ease(.048, .068, z))
     # Fold the protruding strand into the nape while keeping the feather surface continuous.
-    return np.column_stack((x + .90 * feather * np.maximum(boundary - x, 0), y, z))
+    x = x + .90 * feather * np.maximum(boundary - x, 0)
+    # Follow the surrounding nape surface under the remaining protruding strand.
+    nape_y = .3786 + .88 * x - 3.2 * (z - .033) ** 2
+    nape = ease(-.025, .003, x) * (1 - ease(.038, .054, x))
+    nape *= ease(.010, .025, z) * (1 - ease(.054, .069, z))
+    return np.column_stack((x, y - .86 * nape * np.maximum(y - nape_y, 0), z))
 
 
-def settle_nape_normals(points, normals):
+def tuck_blue_tit_wings(points):
+    """Bring the distal folded feathers against the body in the resting pose."""
+    x, y, z = points.T
+    outer = z - .047
+    distal = ease(-.405, -.327, x) * (1 - ease(-.169, -.101, x))
+    # Follow the upper seam of the folded wing. The lower flank stays in place.
+    wing_height = .173 + .76 * (x + .164)
+    seam = ease(wing_height - .037, wing_height - .009, y)
+    sides = ease(.038, .132, np.abs(outer))
+    return np.column_stack((x, y, z - .039 * np.sign(outer) * distal * seam * sides))
+
+
+def shape_bird(species, points):
+    # Match the shallow notch in the closed adult tail, preserving its outer tips.
+    if species == 'sp029':
+        centre, width, tip, reach, slope = .026, .035, -.446, .018, 1.24
+    else:
+        points = tuck_blue_tit_wings(settle_nape(points))
+        centre, width, tip, reach, slope = .082, .030, -.542, .036, .41
+    x, y, z = points.T
+    middle = 1 - ease(.005, width, np.abs(z - centre))
+    length = ease(tip, tip + 1.65 * reach, x) * (1 - ease(tip + .067, tip + .147, x))
+    extension = reach * middle * length
+    return np.column_stack((x - extension, y - slope * extension, z))
+
+
+def shaped_normals(species, points, normals):
     offsets = np.eye(3) * .0001
-    basis = [settle_nape(points + v) - settle_nape(points - v) for v in offsets]
+    basis = [shape_bird(species, points + v) - shape_bird(species, points - v) for v in offsets]
     moved = sum(np.cross(basis[(i + 1) % 3], basis[(i + 2) % 3]) * normals[:, i:i+1]
                 for i in range(3))
     return moved / np.linalg.norm(moved, axis=1, keepdims=True)
@@ -84,6 +116,25 @@ def female_great_tit(rgb, detail, points):
     return rgb
 
 
+def great_tit_cap_and_tail(rgb, detail, points, female):
+    """Grade the black crown and preserve white on the outer tail webs."""
+    x, y, z = points.T
+    luma = rgb @ np.array([.22, .71, .07], dtype=np.float32)
+    chroma = rgb - luma[:, None]
+    cap = ease(.266, .341, y) * ease(-.011, .094, x)
+    blue_black = ease(2, 18, rgb[:, 2] - rgb[:, 0]) * ease(21, 64, luma)
+    blue_black *= 1 - ease(99, 158, luma)
+    reduction = .67 if female else .28
+    rgb -= (cap * blue_black)[:, None] * (reduction * chroma + .07 * luma[:, None])
+
+    # On a folded tail the pale outer webs are narrow and the central tips stay dark.
+    tail = (1 - ease(-.327, -.278, x)) * (1 - ease(.036, .073, np.abs(y - (1.24 * x + .21))))
+    edge = np.abs(z - .027 + .0025 * np.sin(x * 33))
+    web = ease(.064, .078, edge) * tail
+    feather_white = np.array([214, 218, 218], dtype=np.float32) + .75 * detail[:, None]
+    return rgb + web[:, None] * (feather_white - rgb)
+
+
 def blue_tit_plumage(rgb, points, female):
     """Grade the existing blue feather tracts within the adult colour range."""
     x, y, z = points.T
@@ -105,17 +156,36 @@ def blue_tit_plumage(rgb, points, female):
 
 
 def plumage(species, albedo, atlas, covered, female):
-    if species == 'sp029' and not female:
-        return albedo
     pixels = np.asarray(albedo).copy()
     rgb = pixels[covered].astype(np.float32)
     if species == 'sp029':
         small_blur = albedo.convert('L').filter(ImageFilter.GaussianBlur(5))
         detail = rgb @ np.array([.299, .587, .114], dtype=np.float32) - np.asarray(small_blur)[covered]
-        result = female_great_tit(rgb, detail, atlas[covered, :3])
+        points = atlas[covered, :3]
+        if female:
+            rgb = female_great_tit(rgb, detail, points)
+        result = great_tit_cap_and_tail(rgb, detail, points, female)
     else:
         result = blue_tit_plumage(rgb, atlas[covered, :3], female)
     pixels[covered] = np.uint8(np.clip(result, 0, 255))
+    return Image.fromarray(pixels)
+
+
+def repair_nape_texture(albedo, atlas, covered):
+    # Borrow adjacent feather colour where the displaced strand left a mark in the bake.
+    pixels = np.asarray(albedo).copy()
+    points = atlas[covered, :3]
+    x, y, z = points.T
+    radius = np.hypot((x - .022) / .037, (z - .034) / .035)
+    weight = (1 - ease(.68, 1, radius)) * ease(.348, .379, y)
+    damage = weight > .01
+    nearby = (radius >= 1.03) & (radius < 1.65) & (y > .357)
+    coordinates = points * np.array([2, 1, 1], dtype=np.float32)
+    donors = cKDTree(coordinates[nearby]).query(coordinates[damage], k=4)[1]
+    colour = pixels[covered].astype(np.float32)
+    intact = colour[nearby][donors].mean(axis=1)
+    colour[damage] += weight[damage, None] * (intact - colour[damage])
+    pixels[covered] = np.uint8(np.clip(colour, 0, 255))
     return Image.fromarray(pixels)
 
 
@@ -154,16 +224,17 @@ def build(species, source, output):
     normals = accessor(doc, binary, 3, 3)
     yaw, scale = POSES[species]
     points, normals = aligned(points, normals, yaw)
-    if species == 'sp030':
-        normals = settle_nape_normals(points, normals)
-        points = settle_nape(points)
+    normals = shaped_normals(species, points, normals)
+    points = shape_bird(species, points)
     raptor_tripo.SIZE = ALBEDO_SIZE
     atlas, covered = atlas_coordinates(uv, faces, points, normals)
     base = source_image(doc, binary, 0).resize((ALBEDO_SIZE, ALBEDO_SIZE), Image.Resampling.LANCZOS)
     base = base.filter(ImageFilter.UnsharpMask(radius=1.35, percent=90, threshold=3))
+    if species == 'sp030':
+        base = repair_nape_texture(base, atlas, covered)
     female = plumage(species, base, atlas, covered, female=True)
     male = plumage(species, base, atlas, covered, female=False)
-    female.save(output / f'{species}-tripo-detail-vrouwtje.webp', quality=94, method=5)
+    female.save(output / f'{species}-tripo-veld-vrouwtje.webp', quality=94, method=5)
 
     anchors = {}
     for key, (axis, first, second) in FEATURES[species].items():
@@ -181,7 +252,7 @@ def build(species, source, output):
     arrays = [faces.astype('<u2').reshape(-1), (points * scale).astype('<f4'),
               uv.astype('<f4'), normals.astype('<f4')]
     photos = [jpeg(male, 94), jpeg(rough, 87), jpeg(normal, 93)]
-    (output / f'{species}-tripo-detail.glb').write_bytes(pack(doc, arrays, photos))
+    (output / f'{species}-tripo-veld.glb').write_bytes(pack(doc, arrays, photos))
     print(species, f'{len(faces)} triangles', flush=True)
 
 
