@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.104 · Zoeken en seizoensfilters
+
+Het zoekvenster toont bij het typen één lichte rand rond het zoekveld. De invoer en zoekknop hebben ruimere tikvlakken. In de soortengids krijgen de vier seizoenen duidelijkere kleuren en een gekleurde vulling met vinkje bij selectie.
+
 ## Aviandra 1.27.102 · Soortengids, foto-advies en reigers in 3D
 
 De foto van de Baardman heeft een lichtere overgang. Seizoenen krijgen een eigen kleur en de gebiedsfilters gebruiken herkenbare lijniconen. Foto-instellingen op Home en op de soortkaart geven een merkneutraal startadvies op basis van beweging, afstand, de soort en het geschatte lokale licht. De keuze voor handmatig licht werkt ook zonder weerdata.
