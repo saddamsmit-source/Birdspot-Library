@@ -5031,6 +5031,28 @@ const DATA = {
    "checked": "2026-11-30",
    "certainty": "midden",
    "publisher": "Vogelwerkgroep Amsterdam"
+  },
+  "OTT_KOOL": {
+   "register": "nieuwe soortreferentie",
+   "label": "Ringers' DigiGuide (Ottenby) — Great Tit, sexing",
+   "url": "https://ringersdigiguide.ottenby.se/species/parus-major/sexing/",
+   "edition": "Online geraadpleegd 02-12-2026",
+   "scope": "Europa",
+   "confirms": "geslachtsbepaling: halszijband, kapglans, buikstreep en zwarte achterbuikvlek; alleen na de jeugdrui; enkele procenten tussenvormen",
+   "checked": "2026-12-02",
+   "certainty": "hoog",
+   "publisher": "Ottenby Bird Observatory"
+  },
+  "OTT_PIMPEL": {
+   "register": "nieuwe soortreferentie",
+   "label": "Ringers' DigiGuide (Ottenby) — Blue Tit, sexing",
+   "url": "https://ringersdigiguide.ottenby.se/species/cyanistes-caeruleus/sexing/",
+   "edition": "Online geraadpleegd 02-12-2026",
+   "scope": "Europa",
+   "confirms": "geslachtsbepaling: kruin, halszijvlek, oogstreep en dekveren gemiddeld dieper blauw bij mannetje; veel tussenvormen, eerste- en tweedejaars het lastigst",
+   "checked": "2026-12-02",
+   "certainty": "hoog",
+   "publisher": "Ottenby Bird Observatory"
   }
  },
  "profiles": {
@@ -12721,9 +12743,10 @@ const DATA = {
     }
    ],
    "caution": {
-    "text": "De buikstreep is bij mannetjes doorgaans breder. Gebruik een volledig zichtbare borst en buik, zeker bij een foto onder een schuine hoek.",
+    "text": "De streep is bij mannetjes meestal breder en eindigt vaak tussen de poten in een brede zwarte achterbuikvlek; bij vrouwtjes is ze smaller en versmalt naar achteren. Alleen bruikbaar bij volledig zicht op borst én buik, en pas na de eerste rui. Enkele procenten zijn tussenvormen; juvenielen zijn zo niet te seksen.",
     "sources": [
      "VB_KOOL",
+     "OTT_KOOL",
      "BZH_KOOL"
     ]
    },
@@ -12762,9 +12785,10 @@ const DATA = {
    ],
    "detail": [
     {
-     "text": "De donkere middenstreep is doorgaans breder en loopt verder door bij het mannetje. Bij juvenielen is geslacht aan verenkleed moeilijk te bepalen.",
+     "text": "Mannetje: brede zwarte middenstreep die tussen de poten uitloopt in een brede zwarte vlek, brede zwarte halszijband en glanzende kap. Vrouwtje: smallere streep zonder brede achterbuikvlek, smallere halszijband en mattere kap. Betrouwbaar pas na de eerste rui; enkele procenten blijven tussenvorm en worden niet gesekst.",
      "sources": [
       "VB_KOOL",
+      "OTT_KOOL",
       "BZH_KOOL"
      ],
      "topic": "geslacht"
@@ -12880,9 +12904,10 @@ const DATA = {
     }
    ],
    "caution": {
-    "text": "Blauwtinten overlappen tussen mannetje en vrouwtje. Een doorsneefoto biedt vaak onvoldoende zicht op de geschikte veerdetails.",
+    "text": "Blauwtinten overlappen tussen mannetje en vrouwtje; vooral eerste- en tweedejaars zijn vaak niet te seksen. Een losse foto volstaat niet; vergelijk hooguit twee vogels naast elkaar in goed licht.",
     "sources": [
-     "BZH_PIMPEL"
+     "BZH_PIMPEL",
+     "OTT_PIMPEL"
     ]
    },
    "critical": [
@@ -12920,9 +12945,11 @@ const DATA = {
    ],
    "detail": [
     {
-     "text": "Juvenielen zijn aan het verenkleed niet op geslacht te brengen. Bij oudere vogels overlappen kleurkenmerken.",
+     "text": "Mannetjes hebben gemiddeld een dieper blauwe kruin, een bredere en donkerder halszijvlek, een duidelijker donkere oogstreep en dieper blauwe dekveren. Tussenvormen komen vaak voor. Juvenielen zijn aan het verenkleed niet op geslacht te brengen.",
      "sources": [
-      "BZH_PIMPEL"
+      "BZH_PIMPEL",
+      "OTT_PIMPEL",
+      "VB_PIMPEL"
      ],
      "topic": "geslacht"
     },

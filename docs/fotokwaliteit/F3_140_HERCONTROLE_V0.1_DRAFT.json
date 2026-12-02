@@ -6657,7 +6657,20 @@
             ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "targetedRechecks": [
+            {
+              "round": "F3-REV2-R19a",
+              "date": "2026-12-02",
+              "base": "f1f2d3e084614efea17b7f3c3deb2a16890317a6",
+              "pr": 443,
+              "review": "https://github.com/saddamsmit-source/Birdspot-Library/pull/442#issuecomment-7342829330",
+              "ownerDecision": "B (2-12-2026)",
+              "countsInREV2": false,
+              "status": "PARTIALLY TESTED",
+              "summary": "Hoofdfoto 1.27.107 onleesbaar op kaartformaat; TRinaud (1.27.109) zonder zichtbare buik → neutraal Volwassen; vrouwtje als 4:5-buikuitsnede; geslachtstekst met achterbuikvlek, leeftijdsvoorwaarde en tussenvormen (Vogelbescherming, Ottenby); 3D rug olijfgroen en staart donker blauwgrijs met lichte buitenranden. Nieuwe hoofdfoto uit Sharp-origineel BLOCKED tot het origineel beschikbaar is."
+            }
+          ]
         }
       }
     },
@@ -7006,7 +7019,20 @@
             ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "targetedRechecks": [
+            {
+              "round": "F3-REV2-R19a",
+              "date": "2026-12-02",
+              "base": "f1f2d3e084614efea17b7f3c3deb2a16890317a6",
+              "pr": 443,
+              "review": "https://github.com/saddamsmit-source/Birdspot-Library/pull/442#issuecomment-7342829330",
+              "ownerDecision": "B (2-12-2026)",
+              "countsInREV2": false,
+              "status": "PARTIALLY TESTED",
+              "summary": "Status \"Standvogel, ook doortrekker en wintergast\" (Vogelbescherming); 3D-vrouwtje met duidelijk blauwe kruin, verschil subtiel; donkerblauwe kinvlek in beide geslachten; geslachtstekst met tussenvormen (Ottenby)."
+            }
+          ]
         }
       }
     },
@@ -14658,10 +14684,10 @@
             "ANWB NOT TESTED; onafhankelijke review open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443",
             "remainingOpen": []
           },
           "fullPass": false,
@@ -14670,9 +14696,12 @@
             {
               "date": "2026-11-30",
               "proposal": "Statuslabel Vuurgoudhaan wijzigen naar \"Broedvogel, doortrekker en wintergast\" (via vogellijst → apply_status)",
-              "status": "OPEN (eigenaarbesluit)",
+              "status": "UITGEVOERD (R18b, 2-12-2026, eigenaarakkoord; #443)",
               "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/427"
             }
+          ],
+          "executed": [
+            "R18b 2-12-2026: label \"Broedvogel, doortrekker en wintergast · jaarrond\" via vogellijst (status_tekst) → apply_status; statustegel toont het label; filtercategorie ongewijzigd."
           ]
         }
       }
@@ -14895,10 +14924,10 @@
             "ANWB NOT TESTED; onafhankelijke review open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443",
             "remainingOpen": []
           },
           "fullPass": false,
@@ -14907,9 +14936,12 @@
             {
               "date": "2026-11-30",
               "proposal": "Na akkoord de geverifieerde credits overnemen: \"hedera.baltica from Wrocław, Poland\" (sp065-head-down) en \"C. Robiller / naturlichter.de\" (sp065-flight)",
-              "status": "OPEN (eigenaarakkoord; advies ja)",
+              "status": "UITGEVOERD (R18b, 2-12-2026, eigenaarakkoord; #443)",
               "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/427"
             }
+          ],
+          "executed": [
+            "R18b 2-12-2026: kop-omlaagfoto krijgt de volledige Commons-vermelding \"hedera.baltica from Wrocław, Poland\"; vluchtcredit \"C. Robiller / naturlichter.de\" was al volledig en is in de ⓘ-weergave op 390 px gecontroleerd."
           ]
         }
       }
@@ -15124,10 +15156,10 @@
             "ANWB NOT TESTED; onafhankelijke review open."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443",
             "remainingOpen": []
           },
           "fullPass": false,
@@ -15222,6 +15254,114 @@
           "plumageAndTrueFlight": {
             "reason": "Geslachten gelijk; juveniel en vrije vlucht niet gezocht (eigenaarbesluit 16/17-11); posities open, niet VERIFIED."
           }
+        },
+        "secondReview": {
+          "round": "F3-REV2-R19",
+          "date": "2026-12-02",
+          "base": "f1f2d3e084614efea17b7f3c3deb2a16890317a6",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R19_TAIGABOOMKRUIPER_KWIKSTAARTEN_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp067.webp",
+              "blobSha": "bd0b9ac24e8e58b98f4c138eb1aab0ad10f0d7c6",
+              "source": "https://commons.wikimedia.org/wiki/File:Certhia_familiaris_EM1B0410_(48689577163).jpg",
+              "author": "Bengt Nyman from Vaxholm, Sweden",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (visueel: witte onderzijde tot achter de poten, spierwitte lange wenkbrauw, kromme snavel; Vaxholm, Zweden: buiten het areaal van Boomkruiper)",
+              "quality": "VERIFIED (scherp, volledige vogel op de stam)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslachten gelijk)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck origcheck-r19 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "78bd6cb90d3d9064b4001d5905ac4e7f35ed1e7d",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r19/origcheck.json",
+              "findings": "Toont de nominaat familiaris (Noord-Europa). De Nederlandse broedvorm macrodactyla is minder wit en lijkt meer op Boomkruiper."
+            },
+            {
+              "role": "Overige herkenningsfoto's",
+              "path": "/assets/species/plumage/sp067-wing.webp",
+              "blobSha": "e92f404dd6dd35af35900454277871eccb72a78b",
+              "source": "https://commons.wikimedia.org/wiki/File:Eurasian_Treecreeper_-_Certhia_familiaris_(54192274817).jpg",
+              "author": "caroline legg",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (visueel: Certhia op de stam met witte flank en vleugelband; Verenigd Koninkrijk: buiten het areaal van Boomkruiper)",
+              "quality": "VERIFIED (scherp, gevouwen vleugel zichtbaar)",
+              "roleCheck": "VERIFIED (Overige: vleugelband op de stam)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck origcheck-r19 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "9d8ebd2d9becf05cba1b98e6305749030f62e93c",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r19/origcheck.json",
+              "findings": "Britse vorm britannica; vleugelpatroon bruikbaar, kleur niet representatief voor Nederlandse vogels."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 2-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/taigaboomkruiper",
+              "readDate": "2026-12-02",
+              "findings": "Vleugelpatroon belangrijkste kenmerk; nominaat zeldzame trekvogel vooral op de Waddeneilanden vanaf half oktober, geen broedvogel; kortsnavelboomkruiper broedt in kleine aantallen sinds 1993, hoofdzakelijk standvogel; 12,5 cm."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (bestaande kennisbron SOV_TAIGA: geen landelijke aantallen of trend; deze sessie niet opnieuw geopend)"
+            },
+            "redList": {
+              "status": "VERIFIED (app toont geen Rode Lijst-status; niet op Rode Lijst 2017 volgens R18-bron)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (vleugelpatroon, witte onderzijde en wenkbrauw van de nominaat, korte snavel kortsnavelvorm met overlap; consistent met Vogelbescherming)",
+            "statusAndHabitat": "PARTIALLY TESTED (statustegel \"Standvogel\" past bij macrodactyla; verspreidingstekst noemt familiaris \"schaarse trek- en wintergast\", Vogelbescherming: \"zeldzame trekvogel\", overwinteraars onbekend)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Taigaboomkruiper ↔ Boomkruiper (LK-040)",
+              "bothDirections": "VERIFIED (getest in R18-browser, 320/360/390 px en offline)",
+              "photoEquivalence": "VERIFIED (vleugel naast vleugel op de stam)",
+              "diagnosticText": "VERIFIED (vleugelpatroon, flanken/wenkbrauw, geluid; met overlap)"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (zang en roep aanwezig, in de app \"Niet gecontroleerd\"; menselijke luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp067-song.mp3",
+                "blobSha": "ec4ff6d458da4b0bb5b9ffcd2208f9b86d0151a3",
+                "source": "https://commons.wikimedia.org/wiki/File:Certhia_familiaris_song.ogg",
+                "author": "Alexander Kürthy",
+                "license": "CC BY-SA 4.0",
+                "status": "NOT TESTED (niet beluisterd; rechten uit eerste ronde)"
+              },
+              {
+                "path": "/assets/species/audio/sp067-call.mp3",
+                "blobSha": "939f6594d22bde24f5a355299900c5e2281ba053",
+                "source": "https://commons.wikimedia.org/wiki/File:Eurasian_Treecreeper_%28Certhia_familiaris%29_%28W1CDR0001463_BD5%29.ogg",
+                "author": "Aubrey John Williams / The British Library Board",
+                "license": "CC BY-SA 4.0",
+                "status": "NOT TESTED (niet beluisterd; rechten uit eerste ronde)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "Chromium 390 px: lijst → soortkaart → herkenning, foto's en credits gedecodeerd (lokaal, deze sessie)",
+          "materialGaps": [
+            "Beide foto's tonen niet-Nederlandse vormen (familiaris uit Zweden, britannica uit het VK); een foto van de Nederlandse broedvorm macrodactyla ontbreekt (bewijs nodig: brongedetermineerde macrodactyla uit Zuid-Limburg/Duitsland).",
+            "Verspreidingstekst: \"schaarse trek- en wintergast\" wijkt af van Vogelbescherming (\"zeldzame trekvogel, vooral Waddeneilanden, vanaf half oktober; overwinteraars onbekend\"). Eigenaarbesluit nodig.",
+            "Geen juveniel- of vluchtfoto; zang en roep niet beluisterd (geluid is hoofdkenmerk tegenover Boomkruiper)."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
         }
       }
     },
@@ -15309,6 +15449,105 @@
           "plumageAndTrueFlight": {
             "reason": "Geen juveniele foto gezocht: juveniel is nooit een vulpositie (eigenaarbesluit 16/17-11); positie open, niet VERIFIED."
           }
+        },
+        "secondReview": {
+          "round": "F3-REV2-R19",
+          "date": "2026-12-02",
+          "base": "f1f2d3e084614efea17b7f3c3deb2a16890317a6",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R19_TAIGABOOMKRUIPER_KWIKSTAARTEN_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp068.webp",
+              "blobSha": "7a64e6b828948bab6d75646875ae067e5e7fb7e1",
+              "source": "https://commons.wikimedia.org/wiki/File:Bachstelze_(motacilla_alba)_auf_Singwarte_-_Spiekeroog,_Nationalpark_nieders%C3%A4chsisches_Wattenmeer.jpg",
+              "author": "Stephan Sprinz",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: alba in broedkleed, zwarte kruin, keel en bef, grijze rug; Spiekeroog)",
+              "quality": "VERIFIED (scherp, volledige vogel op zangpost)",
+              "roleCheck": "VERIFIED (neutraal; zwarte kruin scherp begrensd past bij mannetje, niet gelabeld)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck origcheck-r20 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "86738ccd171663a875478cda8c8ad2e8cce3dc2a",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r20/origcheck.json",
+              "findings": "Goede snelle determinatiefoto."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp068-flight.webp",
+              "blobSha": "491244682e303239aabb5c545386123789791adc",
+              "source": "https://commons.wikimedia.org/wiki/File:Motacilla_alba,_Kalkara,_(2026)_(01).jpg",
+              "author": "Tranceliner",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: Witte Kwikstaart, donkere bef, lange staart met witte buitenveren)",
+              "quality": "VERIFIED (echte vrije vlucht, onderaanzicht)",
+              "roleCheck": "VERIFIED (In vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck origcheck-r20 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "643e96314b340741f5ab07e15dcb809119918516",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r20/origcheck.json",
+              "findings": "Malta (Kalkara); kleed passend bij alba."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 2-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/witte-kwikstaart",
+              "readDate": "2026-12-02",
+              "findings": "Man in prachtkleed zwarte keel, vrouw minder sterk zwart-wit, jong valer met veel wit op de kop; 16,5-19 cm; broedvogel 70.000-110.000 paar, doortrekker (eind feb-eind apr, half sep-half nov), wegtrekkend, schaarse wintergast in zachte winters (2.000-8.000)."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "sovon": {
+              "status": "VERIFIED (stats.sovon.nl 10201 gelezen 2-12-2026)",
+              "url": "https://stats.sovon.nl/stats/soort/10201",
+              "findings": "Eigen broedvogels trekken weg tot in Noord-Afrika; doortrek maart-april en september-oktober; in zachte winters kleine aantallen, in strenge winters vrijwel afwezig; broedtrend significante afname."
+            },
+            "redList": {
+              "status": "VERIFIED (app toont geen Rode Lijst-status)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (kleedteksten man, vrouw, juveniel, broed- en winterkleed consistent met Vogelbescherming)",
+            "statusAndHabitat": "PARTIALLY TESTED (statustegel \"Zomergast, ook standvogel\": Vogelbescherming en Sovon noemen wegtrekkende broedvogels, doortrek en een schaarse wintergast in zachte winters; \"standvogel\" wordt niet gestaafd)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Witte Kwikstaart ↔ Rouwkwikstaart",
+              "bothDirections": "PARTIALLY TESTED (tekst rug, stuit en flanken; geen fotopaneel)",
+              "photoEquivalence": "N/A (geen Rouwkwikstaart-foto)",
+              "diagnosticText": "VERIFIED (consistent met Vogelbescherming: zwarte rug bij man, zwarte stuit en donkere flanken)"
+            },
+            {
+              "pair": "Witte Kwikstaart ↔ Gele Kwikstaart",
+              "bothDirections": "VERIFIED (fotopaneel en teksten op 390 px)",
+              "photoEquivalence": "PARTIALLY TESTED (volwassen in rust tegenover mannetje)",
+              "diagnosticText": "VERIFIED"
+            }
+          ],
+          "audio": {
+            "status": "NOT TESTED (geen opname in de app)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "Chromium 390 px: lijst → soortkaart → herkenning, foto's en credits gedecodeerd (lokaal, deze sessie)",
+          "materialGaps": [
+            "Statuslabel \"Zomergast, ook standvogel\" niet gestaafd; voorstel \"Zomergast, ook doortrekker en schaarse wintergast\" (Vogelbescherming, Sovon). Eigenaarbesluit nodig.",
+            "Geen foto's voor vrouwtje, juveniel en winterkleed terwijl de kaart die kleden beschrijft; juvenielenvergelijking met Gele Kwikstaart heeft photoMissing.",
+            "Geen zang- of roepopname."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
         }
       }
     },
@@ -15397,7 +15636,119 @@
         "audioSourceMatches": [],
         "unmatchedAudio": [],
         "contentStatus": "PARTIALLY REVIEWED (all shown photos checked against source images; no FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R20 node/browser tests run separately."
+        "functionTests": "DEFERRED BY OWNER for physical device, offline, import and release QA. Targeted F3-R20 node/browser tests run separately.",
+        "secondReview": {
+          "round": "F3-REV2-R19",
+          "date": "2026-12-02",
+          "base": "f1f2d3e084614efea17b7f3c3deb2a16890317a6",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R19_TAIGABOOMKRUIPER_KWIKSTAARTEN_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp069.webp",
+              "blobSha": "5f8c3a2bcc81a282c92dd89afca1d4c7ae46b1d4",
+              "source": "https://commons.wikimedia.org/wiki/File:Wiesenschafstelze_(Motacilla_flava_flava)_im_LSG_Bergstra%C3%9Fe-Nord_08.jpg",
+              "author": "Stephan Sprinz",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: mannetje flava, blauwgrijze kop, witte wenkbrauw, felgele onderzijde)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Hoofdfoto; Mannetje verwijst naar de hoofdfoto)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck origcheck-r20 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "98578864aad7bbe8cbeac328053f9cfb563bc4f2",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r20/origcheck.json",
+              "findings": "Bestandstitel noemt Motacilla flava flava."
+            },
+            {
+              "role": "Vrouwtje",
+              "path": "/assets/species/plumage/sp069-adult_f.webp",
+              "blobSha": "54563378371c6a5baafca76302f18ed2dfb8787d",
+              "source": "https://www.inaturalist.org/photos/122430547",
+              "author": "Donald Davesne",
+              "license": "CC BY 4.0",
+              "identity": "PARTIALLY TESTED (visueel passend bij vrouwtje Gele Kwikstaart; ondersoort niet bepaalbaar)",
+              "quality": "PARTIALLY TESTED (884 × 588 px; vergroting beperkt)",
+              "roleCheck": "VERIFIED (vrouwtje volgens fotograaf; kleed passend)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck origcheck-r20 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": null,
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r20/origcheck.json",
+              "findings": "Vrouwtjes van flava, thunbergi en flavissima zijn vaak niet te onderscheiden."
+            },
+            {
+              "role": "Overige herkenningsfoto's",
+              "path": "/assets/species/plumage/sp069-flight.webp",
+              "blobSha": "42d5f34df4fb16e7b219a87b6034cfcf27029415",
+              "source": "https://commons.wikimedia.org/wiki/File:Schafstelze_-_Motacilla_flava.jpg",
+              "author": "Ralf Hüsges",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: Gele Kwikstaart, gele onderzijde, blauwgrijze kop)",
+              "quality": "VERIFIED (scherp genoeg)",
+              "roleCheck": "VERIFIED (label \"Landend bij een paal\"; niet als vrije vlucht gebruikt)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck origcheck-r20 17-11-2026: zelfde opname r=1.0, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "6558ca12b5ca141a4558efa10568420f7450d5ea",
+              "rightsEvidence": "docs/media-intake/2026-11-17/origcheck-r20/origcheck.json",
+              "findings": "Landingshouding; geen vluchtrol."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 2-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/gele-kwikstaart",
+              "readDate": "2026-12-02",
+              "findings": "Man prachtkleed: gele keel en borst, blauwgrijze kop, brede witte wenkbrauw, olijfgroene bovendelen; 15-16 cm; talrijke broedvogel 42.000-74.000 paar, doortrek eind maart-mei en half aug-eind sep, 1-5 overwinteraars; Rode Lijst; lijkt op Grote Gele, Noordse en Engelse Kwikstaart."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "sovon": {
+              "status": "PARTIALLY TESTED (bestaande kennisbron SOV_GELE_KWIKSTAART; deze sessie niet opnieuw geopend)"
+            },
+            "redList": {
+              "status": "VERIFIED (Gevoelig, Rode Lijst broedvogels; Vogelbescherming bevestigt Rode Lijst-plaatsing)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (mannetje nominaat klopt; lengte \"ca. 16-17 cm\" volgt de biometrieregel uit VB 15-16 en BZH 16-17)",
+            "statusAndHabitat": "VERIFIED (\"Zomergast · april-september\" binnen de bronperiode; doortrek vanaf eind maart buiten de maandbalk)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Gele Kwikstaart ↔ Grote Gele Kwikstaart",
+              "bothDirections": "VERIFIED (tekstvergelijking mantel, poten en staart)",
+              "photoEquivalence": "PARTIALLY TESTED",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Gele Kwikstaart ↔ Noordse Kwikstaart (sp180) / Engelse Kwikstaart (sp289)",
+              "bothDirections": "NOT TESTED (ontbreekt op de kaart)",
+              "photoEquivalence": "NOT TESTED",
+              "diagnosticText": "NOT TESTED (Vogelbescherming noemt beide als lijkt-op)"
+            }
+          ],
+          "audio": {
+            "status": "NOT TESTED (geen opname in de app)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "Chromium 390 px: lijst → soortkaart → herkenning, foto's en credits gedecodeerd (lokaal, deze sessie)",
+          "materialGaps": [
+            "\"Lijkt op\" mist Noordse Kwikstaart (sp180) en Engelse Kwikstaart (sp289), die Vogelbescherming als verwarringssoorten noemt en die als eigen kaart in de app staan (harde eigenaarregel: zo uitgebreid mogelijke vergelijking). Eigenaarbesluit nodig.",
+            "Vrouwtjesfoto klein (884 × 588 px); ondersoort niet bepaalbaar en tekst noemt de overlap tussen ondersoorten niet.",
+            "Geen juveniel- of vrije-vluchtfoto (juveniel eerder niet vrijgegeven); geen zang- of roepopname."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -24339,7 +24690,7 @@
           "sp065",
           "sp066"
         ],
-        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "status": "OWNER DECISION B EXECUTED (R18b) / OPEN POINTS REMAIN",
         "date": "2026-11-30",
         "baseSHA": "782e5a53eedc4195eac9ec1de5b31d0f30d0888d",
         "ownerStart": "30-11-2026 16:44: eigenaar gaf opdracht R18 te hervatten na offline-herstel en Dagboek-UX (checkpoints #425)",
@@ -24349,17 +24700,37 @@
           {
             "date": "2026-11-30",
             "advice": "B na geslaagde cachehertest (#427): open punten registreren en door naar R19 (Taigaboomkruiper sp067, Witte Kwikstaart sp068, Gele Kwikstaart sp069). R19 start pas na eigenaarakkoord.",
-            "status": "OPEN (eigenaarbesluit)",
+            "status": "DECIDED (B, 2-12-2026)",
             "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/427"
           }
-        ]
+        ],
+        "ownerDecision": {
+          "status": "DECIDED",
+          "decision": "B",
+          "date": "2026-12-02",
+          "note": "2-12-2026 12:13 CET: eigenaar akkoord op optie B voor Koolmees en Pimpelmees, beide R18-correcties en uitvoering van R19 na de hertest"
+        }
+      },
+      {
+        "round": "F3-REV2-R19",
+        "species": [
+          "sp067",
+          "sp068",
+          "sp069"
+        ],
+        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "date": "2026-12-02",
+        "baseSHA": "f1f2d3e084614efea17b7f3c3deb2a16890317a6",
+        "ownerStart": "2-12-2026 12:13 CET: eigenaar akkoord op optie B voor Koolmees en Pimpelmees, beide R18-correcties en uitvoering van R19 na de hertest",
+        "dossier": "docs/fotokwaliteit/F3_REV2_R19_TAIGABOOMKRUIPER_KWIKSTAARTEN_2026-12-02_DRAFT.md",
+        "pr": 443
       }
     ],
     "counts": {
       "total": 140,
-      "reexamined": 54,
+      "reexamined": 57,
       "ownerGateOpen": 6,
-      "ownerDecisions": 48,
+      "ownerDecisions": 51,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
     },
@@ -24490,6 +24861,12 @@
         "batch": "F3-REV2-R16",
         "decision": "B — eigenaar keurt goed (uitgevoerd in R16b, 1.27.81): Zwartkop jan-dec \"Zomergast, ook wintergast · jaarrond\" met toelichting dat overwintering schaars is; Flight design.jpg uit Overige bij Tjiftjaf (gearchiveerd); alleen de Fitis-roep verborgen tot de luistercontrole. Overige R16-punten geregistreerd; R17 (Grasmus, Braamsluiper, Goudhaantje) gestart.",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/423"
+      },
+      {
+        "date": "2026-12-02",
+        "batch": "F3-REV2-R18 + R19a (mezen)",
+        "decision": "B — 2-12-2026 12:13 CET: eigenaar akkoord op optie B voor Koolmees en Pimpelmees, beide R18-correcties en uitvoering van R19 na de hertest",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443"
       }
     ]
   }
