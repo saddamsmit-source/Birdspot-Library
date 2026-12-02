@@ -1676,6 +1676,224 @@
       "legacyFiles": [
         "assets/models3d/sp253-tripo-man.webp"
       ]
+    },
+    {
+      "id": "koolmees",
+      "species": "sp029",
+      "mode": "single",
+      "pose": "staand",
+      "guideStatus": "TEST_ONLY",
+      "sexes": [
+        {
+          "key": "male",
+          "label": "Mannetje"
+        },
+        {
+          "key": "female",
+          "label": "Vrouwtje",
+          "albedo": "assets/models3d/sp029-tripo-vrouwtje.webp"
+        }
+      ],
+      "variants": [
+        {
+          "key": "adult",
+          "label": "Volwassen",
+          "file": "assets/models3d/sp029-tripo-adult.glb",
+          "aiGenerated": true,
+          "bytes": 4027716,
+          "sha256": "c05dfae73828ff0b5cf31a13c5c7c7901e2a8802b583da75d3ff227c7c2de956"
+        }
+      ],
+      "anchors": {
+        "borststreep": {
+          "position": [
+            0.041506,
+            0.005343,
+            -0.000685
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        },
+        "wangen": {
+          "position": [
+            0.03151,
+            0.04795,
+            0.015526
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "vleugelstreep": {
+          "position": [
+            0.006576,
+            0.017399,
+            0.024229
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "chips": [
+        {
+          "key": "borststreep",
+          "anchor": "borststreep",
+          "label": "Borststreep",
+          "text": {
+            "male": "Bij het mannetje in dit voorbeeld loopt een brede zwarte streep van de keel over de gele borst en buik.",
+            "female": "Bij het vrouwtje in dit voorbeeld is vooral het onderste deel van de zwarte borststreep smaller."
+          },
+          "view": {
+            "azimuth": 90,
+            "elevation": 0,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "wangen",
+          "anchor": "wangen",
+          "label": "Wangen",
+          "text": "De grote witte wang ligt tussen de donkere kap en keel.",
+          "view": {
+            "azimuth": 24,
+            "elevation": 8,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "vleugelstreep",
+          "anchor": "vleugelstreep",
+          "label": "Vleugelstreep",
+          "text": "Een lichte streep loopt over de dekveren van de blauwgrijze vleugel.",
+          "view": {
+            "azimuth": 0,
+            "elevation": 18,
+            "distanceFactor": 0.5
+          }
+        }
+      ],
+      "note": "Vergelijk de breedte van de borststreep in vooraanzicht. De twee volwassen voorbeeldvogels laten de gebruikelijke verschillen zien.",
+      "fallback": [
+        "Let op de zwarte kap, grote witte wangen en donkere borststreep op de gele onderzijde."
+      ],
+      "fallbackImage": "assets/models3d/sp029-tripo-preview.jpg"
+    },
+    {
+      "id": "pimpelmees",
+      "species": "sp030",
+      "mode": "single",
+      "pose": "staand",
+      "guideStatus": "TEST_ONLY",
+      "sexes": [
+        {
+          "key": "male",
+          "label": "Mannetje"
+        },
+        {
+          "key": "female",
+          "label": "Vrouwtje",
+          "albedo": "assets/models3d/sp030-tripo-vrouwtje.webp"
+        }
+      ],
+      "variants": [
+        {
+          "key": "adult",
+          "label": "Volwassen",
+          "file": "assets/models3d/sp030-tripo-adult.glb",
+          "aiGenerated": true,
+          "bytes": 4143036,
+          "sha256": "b46b96d7e7f861ab65c152c4c10d948c09df3fdd8e85f534fc97c26d8a2b27dc"
+        }
+      ],
+      "anchors": {
+        "kruin": {
+          "position": [
+            0.019278,
+            0.055257,
+            -0.001904
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        "oogstreep": {
+          "position": [
+            0.027727,
+            0.042245,
+            0.015488
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "vleugelstreep": {
+          "position": [
+            -0.010115,
+            0.017136,
+            0.026306
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "chips": [
+        {
+          "key": "kruin",
+          "anchor": "kruin",
+          "label": "Kruin",
+          "text": {
+            "male": "De kruin is in dit mannelijke voorbeeld dieper blauw.",
+            "female": "De kruin is in dit vrouwelijke voorbeeld wat grijzer blauw."
+          },
+          "view": {
+            "azimuth": 48,
+            "elevation": 43,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "oogstreep",
+          "anchor": "oogstreep",
+          "label": "Oogstreep",
+          "text": "Een smalle donkere oogstreep scheidt de bleke wenkbrauw van de witte wang.",
+          "view": {
+            "azimuth": 12,
+            "elevation": 5,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "vleugelstreep",
+          "anchor": "vleugelstreep",
+          "label": "Vleugelstreep",
+          "text": "Een smalle lichte streep ligt over de blauwgrijze dekveren.",
+          "view": {
+            "azimuth": 0,
+            "elevation": 18,
+            "distanceFactor": 0.5
+          }
+        }
+      ],
+      "note": "Vergelijk de kruin, hals en vleugeldekveren. De blauwtinten van mannetjes en vrouwtjes overlappen in het veld.",
+      "fallback": [
+        "Let op de blauwe kruin, donkere oogstreep, witte wangen en gele borst."
+      ],
+      "fallbackImage": "assets/models3d/sp030-tripo-preview.jpg"
     }
   ]
 }
