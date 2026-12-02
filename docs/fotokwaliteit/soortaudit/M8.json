@@ -234,12 +234,13 @@
     },
     "sp084": {
       "assets": {
-        "/assets/showcase/sp084.webp": {
+        "/assets/showcase/sp084-portrait-crop.webp": {
           "role": "Hoofdfoto (Volwassen)",
           "content": "Slanke vogel met lange bruinoranje hals en donkere halsstrepen in oevervegetatie.",
           "sexAge": "Volwassen veldkleed. Geslacht onbekend.",
-          "quality": "Hele vogel in zijaanzicht met herkenbare bouw.",
-          "verdict": "goedgekeurd"
+          "quality": "Volledige vogel in een krapper kader. Kop, hals, romp en poten zichtbaar op 390 px.",
+          "verdict": "goedgekeurd",
+          "derivedFrom": "/assets/showcase/sp084.webp"
         },
         "/assets/species/plumage/sp084-juv-europa.webp": {
           "role": "Verenkleed (Juveniel)",
@@ -257,13 +258,26 @@
         }
       },
       "corrections": [
-        "Juvenielenfoto uit Portugal toegevoegd als Europees veldvoorbeeld. Eerdere opname uit India blijft met bronbewijs in de repo. Kennisprofiel en vergelijking met Blauwe Reiger gecontroleerd."
+        "Juvenielenfoto uit Portugal toegevoegd als Europees veldvoorbeeld. Eerdere opname uit India blijft met bronbewijs in de repo. Kennisprofiel en vergelijking met Blauwe Reiger gecontroleerd.",
+        "2026-12-02: uitsnede van de eerdere hoofdfoto visueel gecontroleerd. De bronfoto en het eerste oordeel zijn vastgelegd bij retiredAssets."
       ],
       "missing": [],
       "wishes": [],
       "uncertain": [],
       "date": "2026-11-12",
-      "sexPolicy": "De geslachten lijken op elkaar in het veld. Volwassen en vliegende vogels krijgen een neutraal label."
+      "sexPolicy": "De geslachten lijken op elkaar in het veld. Volwassen en vliegende vogels krijgen een neutraal label.",
+      "retiredAssets": {
+        "/assets/showcase/sp084.webp": {
+          "role": "Hoofdfoto (Volwassen)",
+          "content": "Slanke vogel met lange bruinoranje hals en donkere halsstrepen in oevervegetatie.",
+          "sexAge": "Volwassen veldkleed. Geslacht onbekend.",
+          "quality": "Hele vogel in zijaanzicht met herkenbare bouw.",
+          "verdict": "goedgekeurd",
+          "retiredIn": "F3-REV2-R23",
+          "retiredOn": "2026-12-02",
+          "retiredReason": "Originele gidsfoto behouden als bron en vervangen in de soortkaart door een uitsnede."
+        }
+      }
     },
     "sp090": {
       "assets": {

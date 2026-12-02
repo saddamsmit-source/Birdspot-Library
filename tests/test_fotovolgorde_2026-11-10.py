@@ -22,6 +22,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from guide_filter_controls import click_guide_filter
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "tests" / "screenshots"
@@ -59,7 +60,7 @@ def main():
                 p.locator('.nav-item[data-route="species"]').click()
                 toggle = p.locator('#speciesFiltersToggle')
                 if toggle.count():
-                    toggle.click()
+                    click_guide_filter(toggle)
                 p.locator('#speciesFilters .filter-chip[data-cat="alle"]').click()
                 p.locator('#speciesSearch').fill(name)
                 p.locator(f'.species-row[data-id="{sid}"] .species-row__body').click()
@@ -174,7 +175,7 @@ def main():
             dp.locator('.nav-item[data-route="species"]').click()
             toggle = dp.locator('#speciesFiltersToggle')
             if toggle.count():
-                toggle.click()
+                click_guide_filter(toggle)
             dp.locator('#speciesFilters .filter-chip[data-cat="alle"]').click()
             dp.locator('#speciesSearch').fill("Blauwe Kiekendief")
             dp.locator('.species-row[data-id="sp249"] .species-row__body').click()

@@ -1,6 +1,8 @@
 const models = {
-  sp029: { id: 'koolmees', title: 'Koolmees · 3D-veldproef', testOnly: true },
-  sp030: { id: 'pimpelmees', title: 'Pimpelmees · 3D-veldproef', testOnly: true },
+  sp016: { id: 'grote-bonte-specht', title: 'Grote Bonte Specht · 3D' },
+  sp019: { id: 'groene-specht', title: 'Groene Specht · 3D' },
+  sp029: { id: 'koolmees', title: 'Koolmees · 3D' },
+  sp030: { id: 'pimpelmees', title: 'Pimpelmees · 3D' },
   sp031: { id: 'matkop', title: 'Matkop · 3D' },
   sp032: { id: 'glanskop', title: 'Glanskop · 3D' },
   sp063: { id: 'goudhaantje', title: 'Goudhaantje · 3D' },
@@ -8,24 +10,12 @@ const models = {
   sp075: { id: 'ijsvogel', title: 'IJsvogel · mannetje en vrouwtje' },
   sp082: { id: 'kleine-zilverreiger', title: 'Kleine Zilverreiger · 3D' },
   sp245: { id: 'koereiger', title: 'Koereiger · 3D' },
-  sp005: { id: 'buizerd', title: 'Buizerd · 3D-veldproef', testOnly: true },
-  sp253: { id: 'ruigpootbuizerd', title: 'Ruigpootbuizerd · 3D-veldproef', testOnly: true },
+  sp005: { id: 'buizerd', title: 'Buizerd · 3D' },
+  sp253: { id: 'ruigpootbuizerd', title: 'Ruigpootbuizerd · 3D' },
 };
 
-const TEST_KEY = 'aviandra-3d-test';
-function testMode() {
-  const flag = new URLSearchParams(globalThis.location?.search).get('3dtest');
-  try {
-    if (flag === '1') localStorage.setItem(TEST_KEY, '1');
-    if (flag === '0') localStorage.removeItem(TEST_KEY);
-    return localStorage.getItem(TEST_KEY) === '1';
-  } catch {
-    return flag === '1';
-  }
-}
-
 export function hasSpeciesModel(speciesId) {
-  return Object.hasOwn(models, speciesId) && (!models[speciesId].testOnly || testMode());
+  return Object.hasOwn(models, speciesId);
 }
 
 export const speciesModelButton = `

@@ -63,6 +63,12 @@ def main():
             for route in ('home', 'species', 'map', 'profile', 'sightings'):
                 nav(page, route)
                 overflow[route] = page.evaluate("() => document.documentElement.scrollWidth > innerWidth || document.getElementById('main-view').scrollWidth > innerWidth + 1")
+                if overflow[route]:
+                    offenders = page.evaluate("""() => [...document.querySelectorAll('#main-view *')]
+                      .filter(node => node.getClientRects().length && node.getBoundingClientRect().right > innerWidth + 1)
+                      .map(node => [node.nodeName, node.id, node.getAttribute('class'), Math.round(node.getBoundingClientRect().right)])
+                      .slice(0, 20)""")
+                    print(f'N10 overloop bij {route}, {width}px — {offenders}')
             navs = page.evaluate("() => [...document.querySelectorAll('#app-nav .nav-item, #fab')].map(b => Math.round(Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height)))")
             layout[width] = (core, overflow, navs)
             if width == 390:
@@ -106,7 +112,7 @@ def main():
         # ── N4 soortengids ───────────────────────────────────────────
         nav(page, 'species')
         guide = page.evaluate("""() => ({ search: !!document.querySelector('#screen-species input[type="search"], #screen-species input'),
-          mine: document.querySelector('#speciesOpenSightings')?.innerText.trim() })""")
+          mine: document.querySelector('#speciesOpenSightings')?.getAttribute('aria-label') })""")
         page.evaluate("""async () => { sessionStorage.setItem('birdspot-open-species', 'sp045'); const a = await import('/src/app.js'); a.navigate('species', { force: true }); }""")
         page.locator('.sd-tabs').wait_for(timeout=12000)
         tabs = page.locator('.sd-tabs [role="tab"]').all_inner_texts()

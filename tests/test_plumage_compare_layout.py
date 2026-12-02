@@ -8,6 +8,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from guide_filter_controls import click_guide_filter
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
 
 SHOTS = ROOT / "tests/screenshots/plumage_compare"
@@ -16,7 +17,7 @@ SHOTS = ROOT / "tests/screenshots/plumage_compare"
 def open_species(p, name, sid):
     p.locator('.nav-item[data-route="species"]').click()
     if p.locator("#speciesFiltersToggle").count():
-        p.locator("#speciesFiltersToggle").click()
+        click_guide_filter(p.locator("#speciesFiltersToggle"))
     p.locator('#speciesFilters .filter-chip[data-cat="alle"]').click()
     p.locator("#speciesSearch").fill(name)
     p.locator(f'.species-row[data-id="{sid}"] .species-row__body').click()

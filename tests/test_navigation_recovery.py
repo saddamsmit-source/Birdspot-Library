@@ -1,6 +1,7 @@
 """User regressions: retained record, repeated species, browser Back, page pinch scope."""
 import threading,json,io,zipfile
 from playwright.sync_api import sync_playwright,expect
+from guide_filter_controls import click_guide_filter
 from test_cinematic_wetland import Server,Quiet,ROOT
 from test_explorer_species_cluster import LEAFLET_STUB
 
@@ -18,7 +19,7 @@ def main():
    raw=json.dumps({'schemaVersion':2,'custom':'keep','sightings':[None,{'id':'test-existing','speciesId':'sp055','date':'2026-11-01','observationMethod':'heard','photoIds':[],'unknownField':42}]})
    p.evaluate('(raw)=>localStorage.setItem("birdspot-sightings",raw)',raw)
    p.locator('[data-route="species"]').click();p.locator('#speciesSearch').fill('Winterkoning')
-   p.locator('#speciesFiltersToggle').click()
+   click_guide_filter(p.locator('#speciesFiltersToggle'))
    p.locator('#speciesFilters [data-cat="standvogel"]').click()
    p.locator('.species-row[data-id="sp055"] .species-row__body').click()
    p.locator('[data-sd-tab="mijn"]').click()
@@ -27,17 +28,17 @@ def main():
    assert p.evaluate('localStorage.getItem("birdspot-sightings")')==raw
    p.go_back();p.locator('.signature-species-detail-overlay').wait_for(state='detached')
    assert p.locator('#screen-species').is_visible()
-   p.locator('#seizoenFiltersToggle').click()
+   click_guide_filter(p.locator('#seizoenFiltersToggle'))
    p.locator('#seizoenFilters').wait_for()
    p.go_back();p.locator('#seizoenFilters').wait_for(state='hidden')
-   assert p.locator('#speciesSearch').input_value()==''
-   assert p.locator('#speciesFiltersToggle strong').inner_text()=='Alle vogels'
-   assert p.locator('#speciesList .species-row').count()>1
+   assert p.locator('#speciesSearch').input_value()=='Winterkoning'
+   assert p.locator('#speciesFilters [data-cat="standvogel"]').get_attribute('aria-pressed') == 'true'
+   assert p.locator('#speciesList .species-row').count()==1
    p.locator('#speciesSearch').fill('Winterkoning')
    p.locator('.species-row[data-id="sp055"] .species-row__body').click()
    p.locator('.signature-species-detail-close').click()
    p.locator('.signature-species-detail-overlay').wait_for(state='detached')
-   assert p.locator('#speciesSearch').input_value()==''
+   assert p.locator('#speciesSearch').input_value()=='Winterkoning'
    p.locator('#speciesSearch').fill('Winterkoning')
    # Nested picker Back closes only the top layer; form values survive.
    p.locator('#fab').click();p.locator('[data-quick-action="seen"]').click();p.locator('#sightLocation').fill('Terugtest')
@@ -65,7 +66,7 @@ def main():
    assert p.locator('#screen-profile').is_visible()
    assert p.evaluate('localStorage.getItem("birdspot-sightings")')==before
    p.go_back();p.locator('#screen-species').wait_for()
-   assert p.locator('#speciesSearch').input_value()==''
+   assert p.locator('#speciesSearch').input_value()=='Winterkoning'
    p.go_back();p.locator('#screen-home').wait_for()
    p.go_forward();p.locator('#screen-species').wait_for()
    # Native page pinch is blocked outside Leaflet, while events reach map handling.

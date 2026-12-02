@@ -59,33 +59,6 @@ function resetGuideFilters() {
   _listKey = '';
 }
 
-function restoreGuideDefaults(el, ctx) {
-  const changed = _searchQuery || _currentCategory !== ALL || _currentRegions.length || _seasons.length ||
-    _hideYearRound || _onlyFavorites || _listLimit !== LIST_PAGE;
-  if (!changed) return false;
-  resetGuideFilters();
-  el.querySelector('#speciesSearch').value = '';
-  el.querySelectorAll('.species-filter').forEach(menu => {
-    menu.open = false;
-    refreshFilterSummary(menu);
-  });
-  el.querySelectorAll('.species-filter .filter-chip').forEach(chip => {
-    const selected = chip.dataset.cat === ALL;
-    chip.classList.toggle('active', selected);
-    chip.setAttribute('aria-pressed', String(selected));
-  });
-  el.querySelector('#seasonHideYearRound').hidden = true;
-  el.querySelector('#speciesClearRegions').hidden = true;
-  const favorites = el.querySelector('#speciesOnlyFavorites');
-  if (favorites) {
-    favorites.classList.remove('is-selected');
-    favorites.setAttribute('aria-pressed', 'false');
-  }
-  renderList(el, undefined, ctx);
-  el.closest('#main-view')?.scrollTo({ top: 0, behavior: 'instant' });
-  return true;
-}
-
 function filterLabel(id) {
   if (id === 'speciesFilters') return CATEGORY_LABELS[_currentCategory] || 'Alle vogels';
   if (id === 'gebiedFilters') {
@@ -217,8 +190,9 @@ function getRecentSpeciesIds(limit = 8) {
 }
 
 // ── Render entrypoint ──────────────────────────────────────────
-export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, linkedDetail, detailTab, rememberTarget, onSearchSelect } = {}) {
+export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, linkedDetail, detailTab, guideQuery, rememberTarget, onSearchSelect } = {}) {
   if (_speciesCtx?.cleanup) _speciesCtx.cleanup();
+  _searchQuery = guideQuery ?? '';
   const ctx = { destroyed:false, urls:new Set(), detailCleanup:null, listGeneration:0, cleanup:null, filterEvents:new AbortController(), rememberTarget, onSearchSelect };
   _speciesCtx = ctx;
   const seenIds = getObservedIds();
@@ -252,13 +226,18 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
     <div class="species-toolbar">
       ${ctx.yearList ? `<div class="phase3-route-scope" id="speciesYearScope" aria-label="Soortenlijstfilter">
         <strong>${ctx.yearLabel}</strong><button type="button" id="speciesClearYear">Alle soorten</button></div>` : ''}
-      <div class="species-search-wrap">
-        ${appIcon('search', 'species-search-icon')}
-        <input id="speciesSearch" class="species-search" type="search"
-          placeholder="Zoek soort, familie, gebied…" aria-label="Zoek soort, familie of gebied" autocomplete="off"
-          value="${escHtml(_searchQuery)}">
+      <div class="species-search-row">
+        <form class="species-search-wrap" role="search">
+          ${appIcon('search', 'species-search-icon')}
+          <input id="speciesSearch" class="species-search" type="search" enterkeyhint="search"
+            placeholder="Zoek een vogel…" aria-label="Zoek soort, familie of gebied" autocomplete="off"
+            value="${escHtml(_searchQuery)}">
+        </form>
+        <button id="speciesFilterPanelToggle" class="species-filter-button" type="button" aria-expanded="false" aria-controls="speciesFilterPanel">
+          ${appIcon('filter')} Filters <span id="speciesFilterCount" hidden></span>
+        </button>
       </div>
-      <div class="species-filter-menus">
+      <div class="species-filter-menus" id="speciesFilterPanel" hidden>
         ${filterMenu('speciesFilters', 'Status', FILTER_CATEGORIES.map(([key, lbl]) => `
           <button type="button" class="filter-chip${_currentCategory === key ? ' active' : ''}"
             data-cat="${key}" aria-pressed="${_currentCategory === key}">
@@ -287,14 +266,13 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
     </div>
 
     <section class="species-saved" aria-label="Bewaarde vogels">
-      <button id="speciesOnlyFavorites" class="species-saved-favorites${_onlyFavorites ? ' is-selected' : ''}" type="button" aria-pressed="${_onlyFavorites}">
-        ${appIcon('star')} <span>Alleen mijn favorieten</span>
+      <button id="speciesOnlyFavorites" class="species-saved-favorites${_onlyFavorites ? ' is-selected' : ''}" type="button"
+        data-action-tone="favorites" aria-label="Alleen mijn favorieten" aria-pressed="${_onlyFavorites}">
+        ${appIcon('star')} <span>Favorieten</span>
         <span class="species-saved-count" id="speciesFavoriteCount">${favoriteCount}</span>
       </button>
-      <div class="species-saved-actions">
-        <button id="speciesOpenSightings" type="button">${appIcon('observations')}<span>Mijn waarnemingen</span></button>
-        <button id="speciesOpenMedia" type="button">${appIcon('media')}<span>Mijn fotocollectie</span></button>
-      </div>
+      <button id="speciesOpenSightings" data-action-tone="sightings" aria-label="Mijn waarnemingen" type="button">${appIcon('observations')}<span>Waarnemingen</span></button>
+      <button id="speciesOpenMedia" data-action-tone="media" aria-label="Mijn fotocollectie" type="button">${appIcon('media')}<span>Foto’s</span></button>
       <p class="species-save-status" id="speciesFavoriteStatus" role="status" hidden></p>
     </section>
 
@@ -380,6 +358,13 @@ function renderList(el, seenIds, ctx = _speciesCtx) {
   const generation = ctx ? ++ctx.listGeneration : 0;
   const list    = el.querySelector('#speciesList');
   if (!list) return;
+  const recent = el.querySelector('#recentSection');
+  if (recent) recent.hidden = Boolean(_searchQuery.trim() || _onlyFavorites || _currentCategory !== ALL ||
+    _currentRegions.length || _seasons.length);
+  const badge = el.querySelector('#speciesFilterCount');
+  const filterCount = ['speciesFilters', 'gebiedFilters', 'seizoenFilters'].filter(filterIsActive).length;
+  badge.textContent = filterCount;
+  badge.hidden = filterCount === 0;
   const key = [_currentCategory, _searchQuery, _currentRegions.join('+'), _onlyFavorites, _seasons.join('+'), _hideYearRound].join('|');
   if (key !== _listKey) { _listKey = key; _listLimit = LIST_PAGE; }
 
@@ -459,8 +444,9 @@ function speciesRow(s, seenIds, favorites = getCollectionIds("species")) {
   const registeredOnly = !seen && !!seenIds.registeredOnly?.has(s.id);
   const rarity = getRarity(s);
   const rm     = rarity ? RARITY_MAP[rarity] : null;
-  const secondary = s.category !== _currentCategory && s.statusExtra === _currentCategory;
-  const badge = secondary ? `Ook ${CATEGORY_BADGES[s.statusExtra].toLowerCase()}`
+  const secondary = s.category !== _currentCategory
+    && (s.statusExtra === _currentCategory || !!s.statusAlso?.includes(_currentCategory));
+  const badge = secondary ? `Ook ${CATEGORY_BADGES[_currentCategory].toLowerCase()}`
     : rm?.label || CATEGORY_BADGES[s.category] || 'Soort';
 
   return `
@@ -485,8 +471,17 @@ function speciesRow(s, seenIds, favorites = getCollectionIds("species")) {
 // ── Events ─────────────────────────────────────────────────────
 function bindEvents(el, ctx = _speciesCtx) {
   const menus = el.querySelector('.species-filter-menus');
+  const filterToggle = el.querySelector('#speciesFilterPanelToggle');
+  const input = el.querySelector('#speciesSearch');
   const signal = ctx.filterEvents.signal;
+  function showFilters(open) {
+    filterToggle.setAttribute('aria-expanded', String(open));
+    menus.hidden = !open;
+    if (!open) menus.querySelectorAll('.species-filter[open]').forEach(menu => { menu.open = false; });
+  }
+  filterToggle.addEventListener('click', () => showFilters(menus.hidden));
   document.addEventListener('click', e => {
+    if (!menus.contains(e.target) && !filterToggle.contains(e.target)) showFilters(false);
     for (const menu of menus.querySelectorAll('.species-filter[open]')) {
       if (!menu.contains(e.target)) menu.open = false;
     }
@@ -498,6 +493,10 @@ function bindEvents(el, ctx = _speciesCtx) {
       e.preventDefault();
       menu.open = false;
       menu.querySelector('summary').focus({preventScroll:true});
+    } else if (!menus.hidden && !el.querySelector('.signature-species-detail-overlay.open')) {
+      e.preventDefault();
+      showFilters(false);
+      filterToggle.focus({preventScroll:true});
     }
   }, {signal});
 
@@ -524,9 +523,14 @@ function bindEvents(el, ctx = _speciesCtx) {
     renderList(el,undefined,ctx);
   });
   // Zoekbalk
-  el.querySelector('#speciesSearch')?.addEventListener('input', e => {
-    _searchQuery = e.target.value;
+  input.addEventListener('input', () => {
+    _searchQuery = input.value;
+    ctx.rememberTarget?.({ guideQuery: _searchQuery });
     renderList(el);
+  });
+  input.form.addEventListener('submit', event => {
+    event.preventDefault();
+    input.blur();
   });
 
   // Categorie-chips
@@ -620,7 +624,7 @@ function bindEvents(el, ctx = _speciesCtx) {
       return;
     }
     const row = e.target.closest('.species-row');
-    if (row) openDetail(row.dataset.id, el);
+    if (row) openDetail(row.dataset.id, el, row.querySelector('.species-row__name'));
   });
 }
 
@@ -653,6 +657,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   if (!s) return;
   const ctx = _speciesCtx;
   if (ctx?.destroyed) return;
+  screenEl.querySelector('#speciesSearch')?.blur();
   ctx?.detailCleanup?.(false);
   _detailSpeciesId = speciesId;
 
@@ -814,13 +819,9 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       for (const url of personalAudioUrls.values()) URL.revokeObjectURL(url);
       personalAudioUrls.clear();
       if (ctx?.detailCleanup === close) ctx.detailCleanup = null;
-      if (animate && !ctx?.destroyed && !ctx?.detailCleanup && restoreGuideDefaults(screenEl, ctx)) {
-        const id = returnFocus?.closest('.species-row')?.dataset.id;
-        const row = id && screenEl.querySelector(`.species-row[data-id="${CSS.escape(id)}"] .species-row__name`);
-        const focus = returnFocus?.isConnected ? returnFocus : row || screenEl.querySelector('h1');
+      if (animate && !ctx?.destroyed && !ctx?.detailCleanup) {
+        const focus = returnFocus?.isConnected ? returnFocus : screenEl.querySelector('h1');
         focus?.focus({ preventScroll: true });
-      } else if (!ctx?.destroyed && !ctx?.detailCleanup) {
-        returnFocus?.focus?.();
       }
     };
     if (animate && sheet.isConnected && !matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(cleanup,250);

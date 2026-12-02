@@ -1,0 +1,28 @@
+[
+ {
+  "image": "/assets/species/plumage/sp029-hero-sharp.webp",
+  "species": "sp029",
+  "source": "https://commons.wikimedia.org/wiki/File:Great_tit_%28Parus_major%29_male.jpg",
+  "sourceAuthor": "Charles J. Sharp",
+  "sourceLicense": "CC BY-SA 4.0",
+  "sourceImageSha1": "b603440554bab414f37fb67fe854c18cf309b92d",
+  "sourceImageSize": [
+   3282,
+   2188
+  ],
+  "crop": [
+   1088,
+   330,
+   2528,
+   2130
+  ],
+  "localSize": [
+   1440,
+   1800
+  ],
+  "assetSha1": "827267afb5d2fc5d6421c4b6e8858ce6b1c97fff",
+  "auditDate": "02-12-2026",
+  "sameShot": true,
+  "visualRoleCheck": "Mannetje volgens de fotograaf; brede zwarte streep tot tussen de poten zichtbaar."
+ }
+]

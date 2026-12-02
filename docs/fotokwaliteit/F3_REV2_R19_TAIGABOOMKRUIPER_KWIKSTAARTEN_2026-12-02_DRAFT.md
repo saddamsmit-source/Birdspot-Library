@@ -87,3 +87,13 @@ Eigenaarbesluit R19 (per soort A = verder uitzoeken, B = gerichte correctie, C =
 Advies: B voor alle drie. Volgende batch R20: Veldleeuwerik (sp070), Graspieper (sp072), IJsvogel (sp075), pas na dit besluit.
 
 **Eindmarkering · F3-REV2-R19 · PARTIALLY TESTED · eigenaarbesluit open · Koolmees-hoofdfoto BLOCKED (origineel).**
+
+## 8 · Eigenaarbesluit R19 uitgevoerd (2 december 2026, ca. 17:00 CET)
+
+De eigenaar koos **B** voor alle drie. Uitgevoerd op `4a2b252` (1.27.116):
+
+- **Taigaboomkruiper:** verspreidingstekst: "Noordelijke familiaris is een zeldzame trekvogel, vooral op de Waddeneilanden vanaf half oktober; hoeveel er overwinteren is onbekend." Foto van *macrodactyla* blijft open fotopunt.
+- **Witte Kwikstaart:** canonieke status "Zomergast, ook doortrekker en schaarse wintergast · februari–november" (extra Doortrekker); statustegel toont het label. Kleedfoto's en geluid blijven open.
+- **Gele Kwikstaart:** wederzijdse tekstvergelijkingen met Noordse (sp180) en Engelse Kwikstaart (sp289) volgens [Vogelbescherming Noordse](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/noordse-kwikstaart) en [Engelse](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/engelse-kwikstaart); overlap bij vrouwtjes in kleedtekst, waarschuwing en detail. Op 390 px zichtbaar vanaf alle drie de kaarten.
+
+Teller na besluit: 57/140, 54 besluiten, 3 open (R17).
