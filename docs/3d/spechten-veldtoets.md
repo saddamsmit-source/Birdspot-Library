@@ -20,6 +20,17 @@ Bronnen voor Grote Bonte Specht: [Vogelbescherming](https://www.vogelbescherming
 
 De beelden zijn geopend en gecontroleerd op de brononderbouwde mannetjeskenmerken. De Grote Bonte Specht gebruikt een vrijstaand invoerbeeld in klimhouding. Controleer in de uiteindelijke weergave expliciet de greep en het staartcontact. Bij de Groene Specht moet de vrouwtjesbewerking het rode kruinveld intact laten. Invoer kostte samen 560 credits.
 
-De twee Tripo High-generaties hebben elk een Artlist-offerte van 1.800 credits. Providerstatus: bevestiging vereist. GLB-details, vierzijdige en technische QA, appweergave en offline gedrag zijn nog te toetsen.
+## Volwassen modellen · controle en bestanden
 
-**EINDMARKERING — AVIANDRA 3D-VELDTOETS SPECHTEN · INVOERCONTROLE**
+De vier varianten zijn onder gelijk licht van beide zijden, voor, achter, boven en onder bekeken. De beslissende close-ups zijn gerenderd op 3840 × 2160 px. Beide oorspronkelijke Tripo-modellen hebben drie 4096 × 4096-texturen. De vrouwtjes gebruiken dezelfde geometrie, met andere kleur alleen in de brononderbouwde zone. Bij Grote Bonte Specht is de sterk warme voorhoofdstint in beide varianten gedempt. De Groene Specht heeft ook bij het vrouwtje dezelfde rode kruin. Greep, onderzijde, gesloten vleugels, snavel en staart zijn in de renders bekeken. De Grote Bonte Specht wordt als vrijstaand model in klimhouding getoond.
+
+| Standalone bestand | Grootte in bytes | SHA-256 |
+|---|---:|---|
+| Aviandra_Grote_Bonte_Specht_Mannetje.glb | 11.316.504 | `4b4be652c3086246bd536e2333706a65e1fdbd9b8959ca759534c2e3179cd84b` |
+| Aviandra_Grote_Bonte_Specht_Vrouwtje.glb | 11.319.364 | `90b21f3c5df64270bf0094609ca314b293f2a84b83e02b4462baf1b81357afac` |
+| Aviandra_Groene_Specht_Mannetje.glb | 13.228.500 | `d4b39c74a44bf67454c93da6f31ca72262c456b0e962dd2a9ccf8c4fcbceed65` |
+| Aviandra_Groene_Specht_Vrouwtje.glb | 14.133.608 | `361a44e9cbefd9001a64563c0362058e77ceef6d46e4643abae282fafd66f751` |
+
+De app gebruikt per soort één mesh met 4K-texturen en een optioneel geladen 4K-kleurtextuur voor het vrouwtje. De modellen verschijnen in de besloten proef via `?3dtest=1`. De GLB-hashes en de texturehashes van de proef staan in het modelmanifest. 4.160 Artlist-credits totaal voor de twee beelden en de twee High-generaties. 
+
+**EINDMARKERING — AVIANDRA 3D-VELDTOETS SPECHTEN · MODEL- EN BEELDCONTROLE**
