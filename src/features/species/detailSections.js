@@ -555,8 +555,10 @@ export function monthBar({months, category, breeding: breedingStatus}, breedingM
 export function statusPanel(s, life = null) {
   const out = ['<h3 class="sd-h">Wanneer in Nederland</h3>', monthBar(s, life?.breeding?.months)];
   const tiles = [];
-  const extra = s.statusExtra ? `<small>ook ${esc((CATEGORY_BADGES[s.statusExtra] || s.statusExtra).toLowerCase())}</small>` : '';
-  tiles.push(tile('status', 'Status', esc(CATEGORY_BADGES[s.category] || s.category), extra));
+  // statusLabel (canonieke status_tekst) beschrijft soorten die meer dan één extra rol hebben,
+  // bijvoorbeeld "Broedvogel, doortrekker en wintergast"; de filtercategorie blijft ongewijzigd.
+  const extra = s.statusLabel ? '' : s.statusExtra ? `<small>ook ${esc((CATEGORY_BADGES[s.statusExtra] || s.statusExtra).toLowerCase())}</small>` : '';
+  tiles.push(tile('status', 'Status', esc(s.statusLabel || CATEGORY_BADGES[s.category] || s.category), extra));
   const f = FREQ[s.frequency];
   if (f) {
     const meter = '<span class="sd-meter" aria-hidden="true">' + [1, 2, 3, 4, 5].map(n => `<i class="${n <= f[0] ? 'on' : ''}"></i>`).join('') + '</span>';

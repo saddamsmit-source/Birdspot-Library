@@ -224,7 +224,7 @@ export const SPECIES = [
     photoTip:'Maak een zijaanzicht voor oogstreep en wang, en houd ook de kruin zichtbaar. Vergelijk bij jonge vogels vooral de wangkleur; licht beïnvloedt hoe blauw de kruin lijkt.',
     guideReview:{ date:'2026-11-06', similarSexes:true, dimensions:['length'], sources:[{ label:'Vogelbescherming · herkenning, leefwijze en broeden', url:'https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/pimpelmees' }, { label:'BTO · jonge vogels en rui', url:'https://www.bto.org/learn/skills/bird-identification/young-birds' }] },
     distribution:'Loofbossen, parken en tuinen door heel Nederland; in de winter ook rietkragen.', status:'Standvogel, ook doortrekker en wintergast · jaarrond',
-    statusExtra:'wintergast', months:'jan-dec', frequency:'algemeen', breeding:'ja', redList:null },
+    statusExtra:'wintergast', months:'jan-dec', frequency:'algemeen', breeding:'ja', redList:null, statusLabel:'Standvogel, ook doortrekker en wintergast' },
   { id:'sp031', nameNL:'Matkop',              nameEN:'Willow Tit',                nameSci:'Poecile montanus',           family:'Mezen',           category:'standvogel', icon:'🐦', regions:['bos','moeras'],
     fieldmarks:'Bruingrijze mees met zwarte kap en lichte wang. Een licht vleugelveld en een langgerekte nasale roep helpen bij herkenning.',
     size:{ length:'ca. 12–13 cm', wingspan:'17–20 cm', weight:'9–13 g' },
@@ -471,7 +471,7 @@ export const SPECIES = [
     photoTip:'Een scherp zijaanzicht van het hoofd laat wenkbrauw en oogstreep zien. Voeg een beeld van boven schuin op de kruin toe als je het geslacht wilt beoordelen; gebruik kleur alleen bij goed licht.',
     guideReview:{"date":"2026-11-12","dimensions":["length"],"similarSexes":false,"sources":[{"label":"Vogelbescherming","url":"https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/vuurgoudhaan"},{"label":"Blasco-Zumeta & Heinze","url":"https://blascozumeta.com/specie_files/13150_ENG_Regulus_ignicapilla_aranzadi.pdf"},{"label":"Naturalis","url":"https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130927"},{"label":"RSPB","url":"https://www.rspb.org.uk/birds-and-wildlife/firecrest"}]},
     distribution:'Broedt vooral in de oostelijke helft van Nederland, in naald- en gemengd bos en soms boomrijke parken of tuinen. Buiten de broedtijd ook elders, onder meer in gemengde mezengroepen.', status:'Broedvogel, doortrekker en wintergast · jaarrond',
-    statusExtra:'trekvogel', months:'jan-dec', frequency:'vrij-algemeen', breeding:'ja', redList:null },
+    statusExtra:'trekvogel', months:'jan-dec', frequency:'vrij-algemeen', breeding:'ja', redList:null, statusLabel:'Broedvogel, doortrekker en wintergast' },
 
   // ── BOOMKLEVER & BOOMKRUIPER ────────────────────────────────
   { id:'sp065', nameNL:'Boomklever',          nameEN:'Eurasian Nuthatch',         nameSci:'Sitta europaea',             family:'Boomklevers',     category:'standvogel', icon:'🐦', regions:['bos'],

@@ -67,7 +67,8 @@ def main():
         body = re.sub(r"category:'[a-z]+'", f"category:'{CATEGORY[r['status']]}'", body, count=1)
         fields = (f"status:{js(status_text(r))},\n    statusExtra:{js(CATEGORY.get(r['extra']))}, "
                   f"months:{js(r['maanden'])}, frequency:{js(FREQ[r['frequentie']])}, "
-                  f"breeding:{js(BREEDING[r['broedvogel']])}, redList:{js(r['rode_lijst'] or None)}")
+                  f"breeding:{js(BREEDING[r['broedvogel']])}, redList:{js(r['rode_lijst'] or None)}"
+                  + (f", statusLabel:{js(r['status_tekst'])}" if r.get("status_tekst") else ""))
         return body + fields + m.group(3)
 
     out = block.sub(fix, text)
