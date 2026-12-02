@@ -4108,16 +4108,16 @@
    "airborne": false,
    "source": "M4-beeldreview 2026-12-02",
    "decision": "goedgekeurd",
-   "note": "Koolmeesmannetje op een verticale tak, met een scherpe kop en de hele vogel in beeld."
+   "note": "Volwassen Koolmees op een verticale tak, met een scherpe kop en de hele vogel in beeld; buik afgewend, daarom zonder geslachtslabel."
   },
-  "/assets/species/plumage/sp029-adult_f.webp": {
+  "/assets/species/plumage/sp029-adult_f-buik.webp": {
    "refs": [
     "sp029 GUIDE_PLUMAGE.adult_f"
    ],
-   "sha1": "50108909b3b49c08582855b3e2372cfc58914c97",
+   "sha1": "6a23ebba919426b866a39554e295e8567f29d7bf",
    "class": "stilstaand",
    "airborne": false,
-   "source": "M4-fase 1",
+   "source": "M4-fase 1; 4:5-uitsnede F3-REV2-R19 2026-12-02",
    "decision": "goedgekeurd",
    "note": "Vrouwtje Koolmees met witte wangen en een smalle, onderbroken donkere buikstreep."
   },

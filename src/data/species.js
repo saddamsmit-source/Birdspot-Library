@@ -213,7 +213,7 @@ export const SPECIES = [
   { id:'sp029', nameNL:'Koolmees',            nameEN:'Great Tit',                 nameSci:'Parus major',                family:'Mezen',           category:'standvogel', icon:'🐦', regions:['bos','stedelijk','agrarisch'],
     fieldmarks:'Gele buik met zwarte lengtestreep, zwarte kop en witte wangen.',
     size:{ length:'13,5–15 cm', wingspan:'22–25 cm', weight:'14–22 g' },
-    plumage:{ adult_m:'Brede zwarte buikstreep. Groene rug en lichte vleugelstreep.', adult_f:'Dezelfde basiskleuren als het mannetje, met meestal een smallere donkere buikstreep.', juv:'Doffere kap en vaak gelig getinte wangen.', jaarling:null, breeding:null, winter:null, eclipse:null },
+    plumage:{ adult_m:'Brede zwarte buikstreep die tussen de poten meestal uitloopt in een brede zwarte vlek. Olijfgroene rug en lichte vleugelstreep.', adult_f:'Dezelfde basiskleuren als het mannetje, met een smallere buikstreep die naar achteren versmalt, zonder brede zwarte vlek tussen de poten. Alleen bij volwassen vogels met zicht op de buik; tussenvormen komen voor.', juv:'Doffere kap en vaak gelig getinte wangen.', jaarling:null, breeding:null, winter:null, eclipse:null },
     guideReview:{"date":"2026-11-06","dimensions":["length"],"sources":[{"label":"Vogelbescherming","url":"https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/koolmees"}]},
     distribution:'Vooral loofbossen, parken en tuinen met bomen en nestholtes.', status:'Standvogel, ook wintergast · jaarrond',
     statusExtra:'wintergast', months:'jan-dec', frequency:'algemeen', breeding:'ja', redList:null },
@@ -223,8 +223,8 @@ export const SPECIES = [
     plumage:{ adult_m:'Blauw petje, witte wangen, donkere oogstreep en gele onderzijde. Mannetjes zijn gemiddeld feller gekleurd; kleur alleen maakt een losse foto niet tot een zekere geslachtsbepaling.', adult_f:null, juv:'Bleekgele wangen in plaats van wit; koptekening en kleuren zijn minder scherp. Binnen enkele weken na het uitvliegen begint de rui naar een meer volwassen uiterlijk.', jaarling:null, breeding:null, winter:null, eclipse:null },
     photoTip:'Maak een zijaanzicht voor oogstreep en wang, en houd ook de kruin zichtbaar. Vergelijk bij jonge vogels vooral de wangkleur; licht beïnvloedt hoe blauw de kruin lijkt.',
     guideReview:{ date:'2026-11-06', similarSexes:true, dimensions:['length'], sources:[{ label:'Vogelbescherming · herkenning, leefwijze en broeden', url:'https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/pimpelmees' }, { label:'BTO · jonge vogels en rui', url:'https://www.bto.org/learn/skills/bird-identification/young-birds' }] },
-    distribution:'Loofbossen, parken en tuinen door heel Nederland; in de winter ook rietkragen.', status:'Standvogel · jaarrond',
-    statusExtra:null, months:'jan-dec', frequency:'algemeen', breeding:'ja', redList:null },
+    distribution:'Loofbossen, parken en tuinen door heel Nederland; in de winter ook rietkragen.', status:'Standvogel, ook doortrekker en wintergast · jaarrond',
+    statusExtra:'wintergast', months:'jan-dec', frequency:'algemeen', breeding:'ja', redList:null },
   { id:'sp031', nameNL:'Matkop',              nameEN:'Willow Tit',                nameSci:'Poecile montanus',           family:'Mezen',           category:'standvogel', icon:'🐦', regions:['bos','moeras'],
     fieldmarks:'Bruingrijze mees met zwarte kap en lichte wang. Een licht vleugelveld en een langgerekte nasale roep helpen bij herkenning.',
     size:{ length:'ca. 12–13 cm', wingspan:'17–20 cm', weight:'9–13 g' },
@@ -470,7 +470,7 @@ export const SPECIES = [
     plumage:{ adult_m:'Fel oranje middenkruin met zwarte randen; brede witte wenkbrauw en zwarte oogstreep.', adult_f:'Middenkruin doorgaans geel. Witte wenkbrauw boven een donkere oogstreep.', juv:'Mist aanvankelijk de opvallende kruinstreep. De gezichtstekening is vaak zwakker dan bij volwassenen.', jaarling:null, breeding:null, winter:null, eclipse:null },
     photoTip:'Een scherp zijaanzicht van het hoofd laat wenkbrauw en oogstreep zien. Voeg een beeld van boven schuin op de kruin toe als je het geslacht wilt beoordelen; gebruik kleur alleen bij goed licht.',
     guideReview:{"date":"2026-11-12","dimensions":["length"],"similarSexes":false,"sources":[{"label":"Vogelbescherming","url":"https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/vuurgoudhaan"},{"label":"Blasco-Zumeta & Heinze","url":"https://blascozumeta.com/specie_files/13150_ENG_Regulus_ignicapilla_aranzadi.pdf"},{"label":"Naturalis","url":"https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130927"},{"label":"RSPB","url":"https://www.rspb.org.uk/birds-and-wildlife/firecrest"}]},
-    distribution:'Broedt vooral in de oostelijke helft van Nederland, in naald- en gemengd bos en soms boomrijke parken of tuinen. Buiten de broedtijd ook elders, onder meer in gemengde mezengroepen.', status:'Standvogel, ook doortrekker · jaarrond',
+    distribution:'Broedt vooral in de oostelijke helft van Nederland, in naald- en gemengd bos en soms boomrijke parken of tuinen. Buiten de broedtijd ook elders, onder meer in gemengde mezengroepen.', status:'Broedvogel, doortrekker en wintergast · jaarrond',
     statusExtra:'trekvogel', months:'jan-dec', frequency:'vrij-algemeen', breeding:'ja', redList:null },
 
   // ── BOOMKLEVER & BOOMKRUIPER ────────────────────────────────

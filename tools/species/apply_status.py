@@ -40,8 +40,10 @@ def months_text(m):
 
 
 def status_text(r):
-    t = r["status"]
-    if r["extra"]:
+    # Optional "status_tekst" overrides the readable label when one extra category
+    # cannot describe the species (e.g. both migrant and winter visitor).
+    t = r.get("status_tekst") or r["status"]
+    if r["extra"] and not r.get("status_tekst"):
         t += ", ook " + r["extra"].lower()
     return f"{t} · {months_text(r['maanden'])}"
 

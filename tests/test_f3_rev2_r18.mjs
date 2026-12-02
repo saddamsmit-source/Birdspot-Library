@@ -49,7 +49,8 @@ assert.equal(sr.counts.fullF3Pass, 0);
 
 // 2. Statusdata ongewijzigd; Vuurgoudhaan-statuslabel als open bewijs, niet stil aangepast.
 for (const id of R18) { assert.equal(byId.get(id).redList, null); assert.equal(byId.get(id).months, 'jan-dec'); }
-assert.equal(byId.get('sp064').status, 'Standvogel, ook doortrekker · jaarrond');
+// R18b (2-12-2026, eigenaarakkoord): label volgens Vogelbescherming en Sovon.
+assert.equal(byId.get('sp064').status, 'Broedvogel, doortrekker en wintergast · jaarrond');
 // 30-11 19:43: bronbewijs voor "Broedvogel, doortrekker en wintergast" geregistreerd; labelwijziging open, app ongewijzigd.
 assert.match(records[0].text.statusAndHabitat, /^PARTIALLY TESTED .*Broedvogel, doortrekker en wintergast.*eigenaarbesluit/);
 assert.ok(records[0].pendingProposals.some(x => /Broedvogel, doortrekker en wintergast/.test(x.proposal) && /^OPEN/.test(x.status)));
