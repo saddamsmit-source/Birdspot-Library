@@ -176,10 +176,12 @@ async function createViewer({ THREE, model, body, overlay }) {
   const standing = standingPair || Boolean(sex && !flight);
   const standingViews = {
     side: { azimuth: 0, elevation: 5, distanceFactor: .93 },
-    quarter: { azimuth: 30, elevation: 9, distanceFactor: .93 },
+    quarter: model.standingQuarterView ?? { azimuth: 30, elevation: 9, distanceFactor: .93 },
     front: { azimuth: 90, elevation: 4, distanceFactor: .93 },
   };
-  const hideVariants = standingPair && model.pairs.length === 1 || flight && !pairMode && model.variants.length === 1;
+  const hideVariants = standingPair
+    ? model.pairs.length === 1
+    : !pairMode && (flight || sex) && model.variants.length === 1;
   const variants = `<div class="m3d-seg" role="group" aria-label="${pairMode || sex ? 'Kleed' : 'Geslacht'}" data-m3d-variants ${hideVariants ? 'hidden' : ''}></div>`;
   const variantError = '<p class="m3d-note" data-m3d-variant-error role="status" hidden></p>';
   const sexPicker = sex ? `<div class="m3d-plumage-picker m3d-seg" role="group" aria-label="Geslacht">
@@ -280,7 +282,7 @@ async function createViewer({ THREE, model, body, overlay }) {
       }
       const prepared = Promise.all([loadGlb(choice.file ?? variant.file), textureImages.get(map)])
         .then(([source, albedo]) => {
-          if (!flight) return sculptEgret(source, model.species, choice.key, variant.key, albedo);
+          if (model.egretGeometry) return sculptEgret(source, model.species, choice.key, variant.key, albedo);
           const root = source.clone(true);
           root.scale.setScalar(choice.scale ?? 1);
           if (albedo) root.traverse(mesh => {
@@ -446,8 +448,10 @@ async function createViewer({ THREE, model, body, overlay }) {
     if (!sex) return variantAnchor || baseAnchor;
     const anchor = { ...baseAnchor, ...variantAnchor, ...sex.anchors?.[chip.anchor] };
     if (anchor.position && anchor.normal) {
-      if (flight) return { ...anchor, position: anchor.position.map(value => value * (sex.scale ?? 1)) };
-      return { ...anchor, position: egretPoint(model.species, sex.key, variantKey, ...anchor.position) };
+      if (model.egretGeometry) {
+        return { ...anchor, position: egretPoint(model.species, sex.key, variantKey, ...anchor.position) };
+      }
+      return { ...anchor, position: anchor.position.map(value => value * (sex.scale ?? 1)) };
     }
   }
   function anchorVisible(anchor) {
@@ -457,7 +461,8 @@ async function createViewer({ THREE, model, body, overlay }) {
     return n.dot(toCam) > 0.2;
   }
   // Aanwijzer alleen als het kenmerk niet achter het eigen model ligt: straal camera → kenmerk mag niets eerder raken.
-  const raycaster = model.pose === 'vlucht' && THREE.Raycaster ? new THREE.Raycaster() : null;
+  const useOcclusion = flight || (standing && !pairMode && !model.egretGeometry);
+  const raycaster = useOcclusion && THREE.Raycaster ? new THREE.Raycaster() : null;
   const shown = o => { for (let x = o; x; x = x.parent) if (x.visible === false) return false; return true; };
   function occluded(slotKey, anchor) {
     const root = slots[slotKey]?.root;
@@ -500,7 +505,7 @@ async function createViewer({ THREE, model, body, overlay }) {
   function chipText(chip) {
     if (!chip) return '';
     if (typeof chip.text === 'string') return chip.text;
-    if (flight && sex && chip.text[sex.key]) return chip.text[sex.key];
+    if (sex && chip.text[sex.key]) return chip.text[sex.key];
     return chip.text[pairMode ? (chip.text[pairKey] !== undefined ? pairKey : 'male') : variantKey] || '';
   }
   function updateChipPanel() {
