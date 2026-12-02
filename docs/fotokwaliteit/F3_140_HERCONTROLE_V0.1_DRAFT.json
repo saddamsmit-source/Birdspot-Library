@@ -20081,7 +20081,187 @@
         "fullPass": false,
         "photoFilesInspected": 6,
         "contentStatus": "PARTIALLY REVIEWED (not FULL PASS)",
-        "functionTests": "NOT TESTED at content checkpoint; PR #323 CI to be checked on exact head"
+        "functionTests": "NOT TESTED at content checkpoint; PR #323 CI to be checked on exact head",
+        "secondReview": {
+          "round": "F3-REV2-R25",
+          "date": "2026-12-02",
+          "base": "4f3b962af385c441263bd4a9b52dc355b68811eb",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R25_KUIFEEND_ZILVERMEEUW_KLEINE_MANTELMEEUW_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto (Mannetje)",
+              "path": "/assets/species/plumage/sp092-hero-male.webp",
+              "blobSha": "d8944211a3400caf44d7cf9917f1586d4c19ad2b",
+              "sha256": "176a082893b5ec7d2c8ef58a17c2e29e0adbbfae144d4680ae3733b5392c3c2a",
+              "source": "https://commons.wikimedia.org/wiki/File%3AAythya_fuligula_%28male%29_2022_03_20.jpg",
+              "author": "Alexis Lours",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: zwart met witte flank, afhangende kuif, gele iris)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (Mannetje)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-30; archief: origineelpagina in F2-30 gelezen; deze sessie geen hercontrole: proxy weigert Commons)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_30_BRON_EN_LIMIETEN.json",
+              "findings": "Alexis Lours."
+            },
+            {
+              "role": "Verenkleed (Mannetje)",
+              "path": "/assets/species/sp092.webp",
+              "blobSha": "1a9c33aadcff8e164d19f7d81af25ab891fbc93d",
+              "sha256": "83d66aa1ff3d39e32f2a9c1a1936795d712f00a97dbad47c20cb5bd9b3d62bd6",
+              "source": "https://commons.wikimedia.org/wiki/File:Tufted_Duck_Aythya_fuligula_Male_by_Dr._Raju_Kasambe_DSCN9795_(17).jpg",
+              "author": "Dr. Raju Kasambe",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: mannetje, lange kuif)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (Mannetje)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-30; archief: origineelpagina in F2-30 gelezen; deze sessie geen hercontrole: proxy weigert Commons)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_30_BRON_EN_LIMIETEN.json",
+              "findings": "Dr. Raju Kasambe, India; ook de standaardlijstfoto (credits.json), terwijl de hoofdfoto Lours is."
+            },
+            {
+              "role": "Verenkleed (Vrouwtje)",
+              "path": "/assets/species/plumage/sp092-adult_f.webp",
+              "blobSha": "4aecef3e075ba63b4c64ded20bba124496f15060",
+              "sha256": "28aa998b9bf26ebb38d0c7aa576d477f1094c013cf694c71eed9e321c0d7646e",
+              "source": "https://commons.wikimedia.org/wiki/File:Aythya_fuligula_%28female%29.jpg",
+              "author": "Hans Hillewaert",
+              "license": "CC BY-SA 3.0",
+              "identity": "VERIFIED (visueel: bruin, korte kuif, lichtere flank)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (Vrouwtje)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-30; archief: origineelpagina in F2-30 gelezen; deze sessie geen hercontrole: proxy weigert Commons)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_30_BRON_EN_LIMIETEN.json",
+              "findings": "Hans Hillewaert."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp092-juv.webp",
+              "blobSha": "d4a45936af7eb6c2525068750aeef6e37f7a9df6",
+              "sha256": "9451e8f26303844404ea468e7e26f878c469842f6eb27c75849e3da80f2b99cc",
+              "source": "https://www.inaturalist.org/photos/736323053",
+              "author": "SkippingShoe",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: bruine duikeend zonder lange kuif)",
+              "quality": "VERIFIED",
+              "roleCheck": "PARTIALLY TESTED (leeftijd volgt bronannotatie; Vogelbescherming beschrijft het jong niet; origineelpagina niet bereikbaar in F2-30)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-30; archief: origineelpagina in F2-30 niet bereikbaar geweest; deze sessie geen hercontrole: proxy weigert Commons)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_30_BRON_EN_LIMIETEN.json",
+              "findings": "SkippingShoe."
+            },
+            {
+              "role": "Verenkleed (Juveniel, jonger stadium)",
+              "path": "/assets/species/plumage/sp092-juv-review.webp",
+              "blobSha": "340fd9c8882c5b2232fc5b0b4865f961f776abb9",
+              "sha256": "49b7ed9d457f6903d70af1250d1ae3ca15a8873728057bbeb9b66c9471135cfb",
+              "source": "https://commons.wikimedia.org/wiki/File:Aythya_fuligula_%D0%A7%D0%B5%D1%80%D0%BD%D0%B5%D1%82%D1%8C_%D1%85%D0%BE%D1%85%D0%BB%D0%B0%D1%82%D0%B0%D1%8F_%D0%9F%D1%82%D0%B5%D0%BD%D0%B5%D1%86_%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D1%81.jpg",
+              "author": "Tsyganov Sergey",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: jong met resten dons en gele iris)",
+              "quality": "VERIFIED",
+              "roleCheck": "PARTIALLY TESTED (leeftijd volgt bronannotatie; origineelpagina niet bereikbaar in F2-30)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-30; archief: origineelpagina in F2-30 niet bereikbaar geweest; deze sessie geen hercontrole: proxy weigert Commons)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_30_BRON_EN_LIMIETEN.json",
+              "findings": "Tsyganov Sergey."
+            },
+            {
+              "role": "In vlucht (Mannetje)",
+              "path": "/assets/species/plumage/sp092-flight.webp",
+              "blobSha": "7e59efc96710aef8866863aaf3e49abd59c4023f",
+              "sha256": "04fd8a0f2f92336d19f6ee758dec38940226dafae08b8318e560423fe6718537",
+              "source": "https://commons.wikimedia.org/wiki/File:Tufted_Duck_(Aythya_fuligula)_-_Flickr_-_gilgit2.jpg",
+              "author": "Imran Shah / Birds of Gilgit-Baltistan",
+              "license": "CC BY-SA 2.0",
+              "identity": "VERIFIED (visueel: mannetje, witte vleugelstreep over de slagpennen)",
+              "quality": "PARTIALLY TESTED (scherp, maar ingebrand watermerk \"IMRAN SHAH (2023)\" linksonder)",
+              "roleCheck": "VERIFIED (In vlucht, mannetje)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-30; archief: origineelpagina in F2-30 niet bereikbaar geweest; deze sessie geen hercontrole: proxy weigert Commons)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_30_BRON_EN_LIMIETEN.json",
+              "findings": "Imran Shah / Birds of Gilgit-Baltistan; origineelpagina niet bereikbaar in F2-30."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 2-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kuifeend",
+              "readDate": "2026-12-02",
+              "findings": "40-47 cm, spanwijdte 65-72 cm; man zwart met witte flanken en lange kuif; vrouw bruin met kortere kuif; witte streep over de slagpennen; vrij talrijke broedvogel 17.000-20.500 paar, gedeeltelijk wegtrekkend, doortrekker en wintergast in groot aantal (winter 220.000-280.000, trek 210.000-270.000 in november); lijkt op Brilduiker en Topper; jong niet beschreven."
+            },
+            "sovon": {
+              "status": "VERIFIED (stats.sovon.nl 2030 gelezen 2-12-2026)",
+              "url": "https://stats.sovon.nl/stats/soort/2030",
+              "findings": "17.000-20.500 paren (2018-2020); geen significante verandering sinds 1990, laatste 12 jaar significante afname; winter 220.000-280.000; trekmaximum 210.000-270.000 in november; geen Rode Lijst."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "redList": {
+              "status": "VERIFIED (geen Rode Lijst)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (man, vrouw, eclips, waarschuwing witte snavelbasis)",
+            "statusAndHabitat": "PARTIALLY TESTED (statustegel \"Standvogel, ook wintergast\" mist doortrekker; lengte \"ca. 40-45 cm\" tegenover VB 40-47 cm, historische band)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Kuifeend ↔ Tafeleend",
+              "bothDirections": "VERIFIED (3 fotopanelen per richting, 320/360/390 px)",
+              "photoEquivalence": "VERIFIED",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Kuifeend ↔ Topper",
+              "bothDirections": "PARTIALLY TESTED (fotoparen verborgen omdat Topper-foto ontbreekt; tekst alleen in algemene kenmerken, geen Lijkt-op-tekstkaart)",
+              "photoEquivalence": "N/A",
+              "diagnosticText": "PARTIALLY TESTED"
+            },
+            {
+              "pair": "Kuifeend ↔ Brilduiker",
+              "bothDirections": "NOT TESTED (ontbreekt; Vogelbescherming noemt het)",
+              "photoEquivalence": "NOT TESTED",
+              "diagnosticText": "NOT TESTED"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (1 opname technisch afspeelbaar; luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp092-a1.mp3",
+                "label": "Roep",
+                "source": "https://commons.wikimedia.org/wiki/File:Tufted_Duck.ogg",
+                "author": "Jamescandless",
+                "license": "CC BY-SA 3.0",
+                "sha256": "2e0d503857f726621bf9fe6e74040994ff2029f5c8a7ee73aecc60e5adf6f133",
+                "technical": "VERIFIED (deze SHA: ffmpeg decodeert het hele bestand zonder fouten; Chromium speelt af op 320/360/390 px)",
+                "rights": "PARTIALLY TESTED (archief: eerste-rondecontrole bronlabel en licentie)",
+                "listening": "NOT TESTED (geen onafhankelijke auditieve determinatie; geslacht en plaats niet vermeld in de bron)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "Chromium 320/360/390 px: echte soortkaarten, fotoparen Kuifeend/Tafeleend en Zilvermeeuw/Kleine Mantelmeeuw, tekst Kuifeend/Topper, technische afspeelbeurt (tests/test_f3_rev2_r25_browser.py)",
+          "materialGaps": [
+            "Statuslabel mist doortrekker (trekmaximum 210.000-270.000 in november).",
+            "Standaardlijstfoto (Kasambe, India) wijkt af van de hoofdfoto (Lours).",
+            "Vluchtfoto heeft een ingebrand watermerk.",
+            "Topper alleen in algemene tekst; Brilduiker ontbreekt.",
+            "Leeftijd van beide juvenielfoto's volgt bronannotatie.",
+            "Opname niet onafhankelijk beluisterd; ANWB niet ingezien."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -20156,7 +20336,113 @@
         "fullPass": false,
         "photoFilesInspected": 2,
         "contentStatus": "PARTIALLY REVIEWED (not FULL PASS)",
-        "functionTests": "NOT TESTED at content checkpoint; CI on exact R26 head pending"
+        "functionTests": "NOT TESTED at content checkpoint; CI on exact R26 head pending",
+        "secondReview": {
+          "round": "F3-REV2-R25",
+          "date": "2026-12-02",
+          "base": "4f3b962af385c441263bd4a9b52dc355b68811eb",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R25_KUIFEEND_ZILVERMEEUW_KLEINE_MANTELMEEUW_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp094.webp",
+              "blobSha": "36f56c9a9577c237403cb395e9c91bb0c105a402",
+              "sha256": "4d1485c8e69026fa185b2cbe3a0eeb9bf7f4bf42eaa775e44736793f43e6aa3d",
+              "source": "https://commons.wikimedia.org/wiki/File:Silberm%C3%B6we_auf_Eis_-_Spiekeroog,_Nationalpark_nieders%C3%A4chsisches_Wattenmeer.jpg",
+              "author": "Stephan Sprinz",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: volwassen, lichtgrijze mantel, roze poten, gele snavel met rode vlek)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-30; archief: origineelpagina in F2-30 gelezen; deze sessie geen hercontrole: proxy weigert Commons)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_30_BRON_EN_LIMIETEN.json",
+              "findings": "Stephan Sprinz; op sneeuw."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp094-flight.webp",
+              "blobSha": "c9b0ce4ee075299f36d753cc0aa608391ea7b0d0",
+              "sha256": "372a92aaad591b29255cd6db15e5cc69942c7963f0a96a8f5315dab8a6fc350e",
+              "source": "https://commons.wikimedia.org/wiki/File:Larus_argentatus_in_flight.jpg",
+              "author": "Andreas Trepte",
+              "license": "CC BY-SA 2.5",
+              "identity": "VERIFIED (visueel: volwassen, lichtgrijze vleugel met zwart-witte top)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (In vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-30; archief: origineelpagina in F2-30 gelezen; deze sessie geen hercontrole: proxy weigert Commons)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_30_BRON_EN_LIMIETEN.json",
+              "findings": "Andreas Trepte; verzoek om hergebruik te melden staat in F2-30."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 2-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/zilvermeeuw",
+              "readDate": "2026-12-02",
+              "findings": "55-67 cm, spanwijdte 125-155 cm; volwassen grijze mantel en roze poten; jong grijsbruin, grijze bovendelen pas in de tweede winter; lijkt op Stormmeeuw, Geelpootmeeuw, Pontische Meeuw, Kleine Mantelmeeuw en beide burgemeesters; eerste winter: duidelijk gekartelde tertials; 24.500-28.500 paar (2025), sinds de jaren negentig bijna gehalveerd; winter 130.000-240.000; doortrek 130.000-290.000 september-november."
+            },
+            "sovon": {
+              "status": "VERIFIED (stats.sovon.nl 5920 gelezen 2-12-2026)",
+              "url": "https://stats.sovon.nl/stats/soort/5920",
+              "findings": "24.500-28.500 paren (2025); significante afname sinds 1986 en laatste 12 jaar; winter 130.000-240.000; trekmaximum 130.000-290.000 september-november; geen Rode Lijst."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "redList": {
+              "status": "VERIFIED (geen Rode Lijst)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (mantel, poten, Geelpootmeeuw-pootkleur, eerstejaars tertials)",
+            "statusAndHabitat": "PARTIALLY TESTED (statustegel mist doortrekker; dalende broedtrend niet in de verspreidingstekst)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Zilvermeeuw ↔ Kleine Mantelmeeuw (volwassen, vlucht)",
+              "bothDirections": "VERIFIED (2 fotopanelen per richting)",
+              "photoEquivalence": "VERIFIED",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Zilvermeeuw ↔ Kleine Mantelmeeuw (eerste winter)",
+              "bothDirections": "PARTIALLY TESTED (fotopaar ontbreekt en is verborgen; tertials-tekst alleen op de Zilvermeeuw-kaart)",
+              "photoEquivalence": "NOT TESTED",
+              "diagnosticText": "PARTIALLY TESTED"
+            },
+            {
+              "pair": "Zilvermeeuw ↔ Geelpootmeeuw",
+              "bothDirections": "PARTIALLY TESTED (pootkleur als kritisch kenmerk in het kennisprofiel; geen Lijkt-op-kaart)",
+              "photoEquivalence": "N/A",
+              "diagnosticText": "VERIFIED"
+            }
+          ],
+          "audio": {
+            "status": "NOT TESTED (geen opname geregistreerd; kaart toont geen speler, gecontroleerd op 320/360/390 px)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "Chromium 320/360/390 px: echte soortkaarten, fotoparen Kuifeend/Tafeleend en Zilvermeeuw/Kleine Mantelmeeuw, tekst Kuifeend/Topper, technische afspeelbeurt (tests/test_f3_rev2_r25_browser.py)",
+          "materialGaps": [
+            "Statuslabel mist doortrekker (130.000-290.000, september-november).",
+            "Geen juveniel- of eerste-winterfoto; eerste-winterpaar met Kleine Mantelmeeuw blijft verborgen.",
+            "Dalende broedtrend (bijna gehalveerd sinds de jaren negentig) staat niet in de verspreidingstekst.",
+            "Geen opname geregistreerd; ANWB niet ingezien."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -20230,7 +20516,114 @@
         "fullPass": false,
         "photoFilesInspected": 2,
         "contentStatus": "PARTIALLY REVIEWED (not FULL PASS)",
-        "functionTests": "NOT TESTED at content checkpoint; CI on exact R26 head pending"
+        "functionTests": "NOT TESTED at content checkpoint; CI on exact R26 head pending",
+        "secondReview": {
+          "round": "F3-REV2-R25",
+          "date": "2026-12-02",
+          "base": "4f3b962af385c441263bd4a9b52dc355b68811eb",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R25_KUIFEEND_ZILVERMEEUW_KLEINE_MANTELMEEUW_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp095.webp",
+              "blobSha": "551a98e0e8f337cc3ccb80dbb9035dfc9a7ecae5",
+              "sha256": "f7f84b0f61f9d4c578df09f10506d936291d0a6da7cdbe9c3245140b4427f3aa",
+              "source": "https://commons.wikimedia.org/wiki/File:Heringsm%C3%B6we_auf_Spiekeroog_04.jpg",
+              "author": "Stephan Sprinz",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: volwassen, donkergrijze mantel, gele poten)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-30; archief: origineelpagina in F2-30 gelezen; deze sessie geen hercontrole: proxy weigert Commons)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_30_BRON_EN_LIMIETEN.json",
+              "findings": "Stephan Sprinz."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp095-flight.webp",
+              "blobSha": "b587292beb4793cfe34b2a68133f6c0de7f5baad",
+              "sha256": "7c62a3312d2ff274ce90034375fb97e5fd1d74c6b2036581979ee5c7c3d3d94b",
+              "source": "https://commons.wikimedia.org/wiki/File:Lesser_black-backed_gull_(Larus_fuscus)_2.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: volwassen, donkergrijze bovenvleugel)",
+              "quality": "VERIFIED (poten niet zichtbaar)",
+              "roleCheck": "VERIFIED (In vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-30; archief: origineelpagina in F2-30 gelezen; deze sessie geen hercontrole: proxy weigert Commons)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_30_BRON_EN_LIMIETEN.json",
+              "findings": "Charles J. Sharp."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 2-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kleine-mantelmeeuw",
+              "readDate": "2026-12-02",
+              "findings": "51-61 cm, spanwijdte 124-127 cm; gele poten (onder de grote meeuwen alleen gedeeld met Geelpootmeeuw); mantel donkerder dan Zilver- en Geelpootmeeuw; jong met donkere ondervleugels; lijkt op Zilvermeeuw, Geelpootmeeuw, Pontische Meeuw en Grote Mantelmeeuw; 67.000-73.000 paar (2025); trek half juli-eind september, terug maart-mei; winter 530-1.240, doortrek 94.600-260.000; pagina noemt ook \"verdrievoudigd tot ca. 100.000\", wat botst met 2025."
+            },
+            "sovon": {
+              "status": "VERIFIED (stats.sovon.nl 5910 gelezen 2-12-2026)",
+              "url": "https://stats.sovon.nl/stats/soort/5910",
+              "findings": "67.000-73.000 paren (2025); toename sinds 1990, laatste 12 jaar significante afname; winter 530-1.240; trekmaximum 94.600-260.000 in juli-augustus en april-mei; geen Rode Lijst."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "redList": {
+              "status": "VERIFIED (geen Rode Lijst)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (mantel, gele poten, donkere ondervleugel jong)",
+            "statusAndHabitat": "PARTIALLY TESTED (status \"Zomergast, ook standvogel\" mist doortrekker; spanwijdte \"ca. 130-140 cm\" tegenover VB 124-127 cm, tweede biometriebron nodig; lengte \"ca. 50-65\" tegenover 51-61 cm)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Kleine Mantelmeeuw ↔ Zilvermeeuw",
+              "bothDirections": "VERIFIED (2 fotopanelen per richting)",
+              "photoEquivalence": "VERIFIED",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Kleine Mantelmeeuw ↔ Grote Mantelmeeuw",
+              "bothDirections": "VERIFIED (archief R46/F3; fotopaneel volwassen)",
+              "photoEquivalence": "VERIFIED",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Kleine Mantelmeeuw ↔ Zilvermeeuw (eerste winter)",
+              "bothDirections": "PARTIALLY TESTED (tertials-verschil niet zichtbaar op deze kaart; alleen ondervleugel)",
+              "photoEquivalence": "NOT TESTED",
+              "diagnosticText": "PARTIALLY TESTED"
+            }
+          ],
+          "audio": {
+            "status": "NOT TESTED (geen opname geregistreerd; kaart toont geen speler, gecontroleerd op 320/360/390 px)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "Chromium 320/360/390 px: echte soortkaarten, fotoparen Kuifeend/Tafeleend en Zilvermeeuw/Kleine Mantelmeeuw, tekst Kuifeend/Topper, technische afspeelbeurt (tests/test_f3_rev2_r25_browser.py)",
+          "materialGaps": [
+            "Statuslabel mist doortrekker (94.600-260.000).",
+            "Spanwijdte \"ca. 130-140 cm\" wijkt af van Vogelbescherming 124-127 cm; tweede biometriebron nodig.",
+            "Tertials-verschil met Zilvermeeuw (eerste winter) niet zichtbaar op deze kaart.",
+            "Geen juveniel- of eerste-winterfoto.",
+            "Geen opname geregistreerd; ANWB niet ingezien."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -27164,12 +27557,26 @@
           "note": "Eigenaar koos B voor Wilde Eend, Slobeend en Wintertaling (2-12-2026 ca. 23:25 CET, vastgelegd in writerclaim).",
           "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7360601904"
         }
+      },
+      {
+        "round": "F3-REV2-R25",
+        "species": [
+          "sp092",
+          "sp094",
+          "sp095"
+        ],
+        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "date": "2026-12-02",
+        "baseSHA": "4f3b962af385c441263bd4a9b52dc355b68811eb",
+        "ownerStart": "2-12-2026: eigenaar vraagt R25 na uitvoering van R24-besluit B, in registervolgorde",
+        "dossier": "docs/fotokwaliteit/F3_REV2_R25_KUIFEEND_ZILVERMEEUW_KLEINE_MANTELMEEUW_2026-12-02_DRAFT.md",
+        "pr": 443
       }
     ],
     "counts": {
       "total": 140,
-      "reexamined": 72,
-      "ownerGateOpen": 3,
+      "reexamined": 75,
+      "ownerGateOpen": 6,
       "ownerDecisions": 69,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
