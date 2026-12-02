@@ -1,7 +1,9 @@
-/** F3-REV2-R21 (Fuut, Meerkoet, Waterhoen): registerstructuur, hergebruik origcheck-r21/r22 en open eigenaarpoort. */
+/** F3-REV2-R21: besluit B, statussen, tekstvergelijking en behouden foto- en audiobewijs. */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
+import { SPECIES, matchesSpeciesStatus } from '../src/data/species.js';
+import { GUIDE_COMPARISONS } from '../src/features/species/guideComparisons.js';
 
 const f3 = JSON.parse(readFileSync(new URL('../docs/fotokwaliteit/F3_140_HERCONTROLE_V0.1_DRAFT.json', import.meta.url), 'utf8'));
 const blob = path => { const b = readFileSync(new URL('..' + path, import.meta.url)); return createHash('sha1').update('blob ' + b.length + '\0').update(b).digest('hex'); };
@@ -9,6 +11,7 @@ const sr = f3.secondReview;
 const R21 = ['sp077', 'sp078', 'sp079'];
 const batch = sr.batches.find(b => b.round === 'F3-REV2-R21');
 assert.deepEqual(batch.species, R21);
+assert.equal(batch.ownerDecision.decision, 'B');
 assert.equal(sr.counts.reexamined, sr.batches.reduce((n, b) => n + b.species.length, 0));
 assert.ok(sr.counts.reexamined >= 63);
 assert.equal(sr.counts.fullF3Pass, 0);
@@ -31,7 +34,17 @@ for (const id of R21) {
     assert.match(p.rightsEvidence, /origcheck-r2[12]/);
     assert.match(p.rightsREV2, /^PARTIALLY TESTED/);
   }
-  assert.equal(r.ownerDecision.status, 'OPEN');
+  assert.equal(r.ownerDecision.status, 'DECIDED');
+  assert.equal(r.ownerDecision.decision, 'B');
+  assert.ok(r.ownerDecision.remainingOpen.some(item => /luistercontrole/i.test(item)));
+  const species = SPECIES.find(s => s.id === id);
+  assert.equal(species.statusLabel, 'Standvogel, ook doortrekker en wintergast');
+  for (const status of ['standvogel', 'trekvogel', 'wintergast']) {
+    assert.ok(matchesSpeciesStatus(species, status), id + ': ' + status);
+  }
 }
 assert.match(f3.records.find(x => x.id === 'sp079').F3.secondReview.photos[2].quality, /watermerk/);
-console.log('F3-REV2-R21 structuur PASS: 63/140, 9 foto-blobs gelijk, besluit open, geluid/luisteren en ANWB open');
+const pair = GUIDE_COMPARISONS.filter(c => c.birds.some(b => b.id === 'sp079') && c.birds.some(b => b.id === 'sp201'));
+assert.equal(pair.length, 1);
+assert.ok(pair[0].reciprocalText && pair[0].birds.every(b => b.textOnly));
+console.log('F3-REV2-R21 PASS: besluit B, drie soortstatussen, wederzijdse tekstvergelijking en 9 ongewijzigde foto’s');

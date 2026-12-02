@@ -1380,7 +1380,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Geoorde Fuut",
@@ -1781,12 +1785,16 @@
    "familie": "Rallen",
    "familie_lat": "Rallidae",
    "status": "Standvogel",
-   "extra": "",
+   "extra": "Wintergast",
    "maanden": "jan-dec",
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Meerkoet",
@@ -1800,7 +1808,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Afrikaans Purperhoen",

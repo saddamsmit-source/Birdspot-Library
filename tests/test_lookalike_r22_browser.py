@@ -56,8 +56,11 @@ def main():
                     p=ctx.new_page();p.on('pageerror',lambda e:errors.append(str(e)));boot(p,url)
                     for args in [('Meerkoet','sp078','sp079',2),('Waterhoen','sp079','sp078',2),('Blauwe Reiger','sp081','sp084',3),('Purperreiger','sp084','sp081',3),('Blauwe Reiger','sp081','sp085',2),('Kwak','sp085','sp081',2)]:
                         paired(p,width,*args)
-                    for name,sid,other,othername in [('Waterhoen','sp079','sp080','Waterral'),('Waterral','sp080','sp079','Waterhoen')]:
-                        text_only(p,name,sid,['snavel','flank'],[other])
+                    for name,sid,other,othername in [
+                        ('Waterhoen','sp079','sp080','Waterral'), ('Waterral','sp080','sp079','Waterhoen'),
+                        ('Waterhoen','sp079','sp201','Porseleinhoen'), ('Porseleinhoen','sp201','sp079','Waterhoen'),
+                    ]:
+                        text_only(p,name,sid,['snavel','flank',othername.lower()],[other])
                         open_species(p,name,sid)
                         p.locator(f'#sdPanel-herkenning [data-compare-species="{other}"]').first.click()
                         expect(p.locator('.signature-species-detail-sheet h2')).to_have_text(othername)

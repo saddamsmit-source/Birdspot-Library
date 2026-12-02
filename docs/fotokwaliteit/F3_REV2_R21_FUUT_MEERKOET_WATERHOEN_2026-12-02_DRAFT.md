@@ -2,7 +2,15 @@
 
 Base `df97e0d` (1.27.118, branch `claude/aviandra-mezen-r18-r19-20261202`, PR #443). Beoordelaar: Claude (Opus 5.5, Claude Code web), eigen beoordeling; onafhankelijke QA open. Teller na R21: **63/140** hercontroleerd, 57 besluiten, 6 open (R17 drie, R21 drie). Volledige F3-PASS: 0.
 
-## 1. Bewijs per laag
+## Uitgevoerd eigenaarbesluit B · 1.27.120
+
+Fuut, Meerkoet en Waterhoen staan onder Standvogel, Doortrekker en Wintergast. Hun statustegel toont “Standvogel, ook doortrekker en wintergast”. De gids vergelijkt volwassen Waterhoen en Porseleinhoen nu in beide richtingen op snavel, bles en flanktekening.
+
+De vluchtfoto van Imran Shah behoudt het ingebakken makerswatermerk en fotocredits. Voor dit beeld blijft een geschikt alternatief of toestemming voor verwijdering open. De vrije-vluchtfoto en winterkleedfoto van de Fuut, de dagroep van de Meerkoet, de onafhankelijke luistercontrole en ANWB blijven open.
+
+Stand na uitvoering: **63/140** hercontroleerd, 60 besluiten, 3 open (R17). Volledige F3-PASS: 0. [Checkpoint eigenaarbesluit](https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7355888345).
+
+## 1. Bewijs per laag bij de oorspronkelijke beoordeling
 
 | Laag | Status | Toelichting |
 | --- | --- | --- |
@@ -59,7 +67,7 @@ Base `df97e0d` (1.27.118, branch `claude/aviandra-mezen-r18-r19-20261202`, PR #4
 - **Trend:** Vogelbescherming noemt de broedvogel geleidelijk afnemend en de soort staat op de Oranje lijst. [Sovon](https://stats.sovon.nl/stats/soort/4240) meldt sinds 1990 een afname, maar de laatste 12 jaar een toename.
 - **Lijkt op:** Meerkoet heeft foto's in beide richtingen. Waterral is tekst-only, het fotopaar is verborgen. Porseleinhoen ontbreekt, terwijl Vogelbescherming die soort noemt.
 
-## 3. Eigenaarbesluit R21 (open)
+## 3. Oorspronkelijke keuzeopties voor R21
 
 | Optie | Inhoud |
 | --- | --- |

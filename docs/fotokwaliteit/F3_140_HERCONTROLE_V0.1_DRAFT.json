@@ -16688,14 +16688,20 @@
             "Roep niet onafhankelijk beluisterd; ANWB niet ingezien."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7355888345",
+            "remainingOpen": [
+              "Vrije-vluchtfoto en winterkleedfoto ontbreken.",
+              "Luistercontrole van de roep en ANWB-soortpassage open."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "Status: Standvogel, ook doortrekker en wintergast. Vindbaar onder Standvogel, Doortrekker en Wintergast."
+          ]
         }
       }
     },
@@ -16954,14 +16960,20 @@
             "Opnamen niet onafhankelijk beluisterd; ANWB niet ingezien."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7355888345",
+            "remainingOpen": [
+              "Keffende dagroep ontbreekt.",
+              "Luistercontrole van beide nachtelijke roepen en ANWB-soortpassage open."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "Status: Standvogel, ook doortrekker en wintergast. Vindbaar onder Standvogel, Doortrekker en Wintergast."
+          ]
         }
       }
     },
@@ -17205,14 +17217,22 @@
             "Opnamen niet onafhankelijk beluisterd; ANWB niet ingezien."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7355888345",
+            "remainingOpen": [
+              "Vluchtfoto met ingebrand makerswatermerk behouden. Een alternatief zonder watermerk of toestemming voor verwijdering blijft open.",
+              "Luistercontrole van beide opnamen en ANWB-soortpassage open."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "Status: Standvogel, ook doortrekker en wintergast. Vindbaar onder Standvogel, Doortrekker en Wintergast.",
+            "Wederzijdse tekstvergelijking Waterhoen en Porseleinhoen toegevoegd.",
+            "Vluchtfoto, watermerk en bijbehorende fotocredits behouden."
+          ]
         }
       }
     },
@@ -25551,19 +25571,26 @@
           "sp078",
           "sp079"
         ],
-        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "status": "OWNER DECISION B EXECUTED / OPEN POINTS REMAIN",
         "date": "2026-12-02",
         "baseSHA": "df97e0d4d220bf1776156549f729f20a198e87e2",
         "ownerStart": "2-12-2026: eigenaar vraagt R21 na verwerking van R20-besluit B; origcheck-r21/r22 hergebruiken",
         "dossier": "docs/fotokwaliteit/F3_REV2_R21_FUUT_MEERKOET_WATERHOEN_2026-12-02_DRAFT.md",
-        "pr": 443
+        "pr": 443,
+        "ownerDecision": {
+          "status": "DECIDED",
+          "decision": "B",
+          "date": "2026-12-02",
+          "note": "Eigenaar koos B voor Fuut, Meerkoet en Waterhoen, met behoud van het Waterhoen-watermerk.",
+          "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7355888345"
+        }
       }
     ],
     "counts": {
       "total": 140,
       "reexamined": 63,
-      "ownerGateOpen": 6,
-      "ownerDecisions": 57,
+      "ownerGateOpen": 3,
+      "ownerDecisions": 60,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
     },
@@ -25712,6 +25739,12 @@
         "batch": "F3-REV2-R20",
         "decision": "B voor sp070, sp072, sp075",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7354800839"
+      },
+      {
+        "date": "2026-12-02",
+        "batch": "F3-REV2-R21",
+        "decision": "Eigenaar koos B voor Fuut, Meerkoet en Waterhoen, met behoud van het Waterhoen-watermerk.",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7355888345"
       }
     ]
   }

@@ -1029,6 +1029,19 @@ export const GUIDE_COMPARISONS = [
     tip: 'Deze kleurenvergelijking betreft volwassen vogels. Gebruik bij jonge vogels ook snavelvorm en de flanktekening. Een passend fotopaar ontbreekt.',
   },
   {
+    label: 'Waterhoen en Porseleinhoen · volwassen',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp079', source: 'waterhoen', textOnly: true, marks: 'Donker verenkleed met een witte lengtestreep op de flank. De rode snavel heeft een gele punt en loopt over in een rode voorhoofdsbles.'},
+      {id: 'sp201', source: 'porseleinhoen', textOnly: true, marks: 'Kleine ral met een korte roodgele snavel. Witte stippen op kop en borst gaan op de flanken over in lichte dwarsstrepen.'},
+    ],
+    rows: [
+      {label: 'Kop en snavel', values: ['Rode voorhoofdsbles en rode snavel met gele punt', 'Korte roodgele snavel en witte stippen op de kop']},
+      {label: 'Flank', values: ['Witte lengtestreep', 'Lichte dwarsstrepen']},
+    ],
+    tip: 'Kijk eerst of de lichte flanktekening in de lengte of dwars loopt. Jonge Waterhoentjes hebben een bruiner kleed en missen de opvallend rode snavel.',
+  },
+  {
     label: 'Blauwe Reiger en Purperreiger · volwassen',
     birds: [
       {id: 'sp081', source: 'blauwe-reiger', photo: '/assets/species/plumage/sp081-portrait.webp', marks: 'Grijze mantel, lichte hals en een stevige dolksnavel.'},
