@@ -593,27 +593,39 @@
 #screen-species #speciesClearRegions, #screen-species #seasonHideYearRound { grid-column: 1 / -1; }
 @supports (color: light-dark(#fff, #000)) {
   #screen-species .filter-chip[data-season="winter"] {
-    --choice-ink: light-dark(#254f73, #c0dcfd);
-    --choice-surface: light-dark(#deeaf7, #2c455d);
+    --choice-ink: light-dark(#1b4e79, #b4e0ff);
+    --choice-surface: light-dark(#eaf5ff, #1b3d5c);
+    --choice-highlight: #9bd5ff;
   }
   #screen-species .filter-chip[data-season="lente"] {
-    --choice-ink: light-dark(#644277, #ead1f4);
-    --choice-surface: light-dark(#efe4f4, #523f60);
+    --choice-ink: light-dark(#6a337c, #f0caff);
+    --choice-surface: light-dark(#f6eafa, #482759);
+    --choice-highlight: #e2b9f4;
   }
   #screen-species .filter-chip[data-season="zomer"] {
-    --choice-ink: light-dark(#674914, #ffe2a1);
-    --choice-surface: light-dark(#f8ebca, #584629);
+    --choice-ink: light-dark(#6c4608, #ffe091);
+    --choice-surface: light-dark(#fff1d2, #51360d);
+    --choice-highlight: #ffd37f;
   }
   #screen-species .filter-chip[data-season="herfst"] {
-    --choice-ink: light-dark(#763f2e, #f8c7b4);
-    --choice-surface: light-dark(#f8e6dd, #593d34);
+    --choice-ink: light-dark(#86351d, #ffbca8);
+    --choice-surface: light-dark(#fce9df, #532c21);
+    --choice-highlight: #f9ad93;
   }
   #screen-species .filter-chip[data-season] {
     color: var(--choice-ink);
-    background: color-mix(in srgb, var(--choice-surface) 58%, var(--surface));
-    border-color: color-mix(in srgb, var(--choice-ink) 44%, var(--line));
+    background: var(--choice-surface);
+    border-color: var(--choice-ink);
+    transition-property: border-color;
   }
-  #screen-species .filter-chip[data-season][aria-pressed="true"] { border-color: currentColor; }
+  #screen-species .filter-chip[data-season][aria-pressed="true"] {
+    color: #172528;
+    background: var(--choice-highlight);
+    border-color: currentColor;
+  }
+  #screen-species .filter-chip[data-season][aria-pressed="true"] svg {
+    color: currentColor;
+  }
 }
 @media (min-width: 560px) {
   #screen-species .species-filter[open] > .species-filters--gebied { grid-template-columns: repeat(3, minmax(0, 1fr)); }

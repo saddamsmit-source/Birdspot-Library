@@ -23,6 +23,7 @@ SIZE = 2048
 ALIGNMENT = {
     'sp005': ([.5939, .7442, .3057], [-.8025, .521, .2908], 1.20),
     'sp253': ([.1744, .7997, .5745], [-.9822, .1824, .0442], 1.36),
+    'sp253-man': ([.73902, .61866, .26666], [-.67078, .71245, .20608], 1.36),
 }
 
 
@@ -154,6 +155,26 @@ def plumages(photo, atlas, mask, species):
     return {'midden': photographic(base), 'licht': photographic(light), 'donker': photographic(dark)}
 
 
+def rough_male_plumage(photo, atlas, mask):
+    """Keep the original feather detail and correct the bars on both sides of the tail."""
+    pixels = np.asarray(photo).copy()
+    rgb = pixels[mask].astype(np.float32)
+    luma = rgb @ np.array([.25, .66, .09], dtype=np.float32)
+    blurred = np.asarray(photo.filter(ImageFilter.GaussianBlur(7)).convert('L'), dtype=np.float32)[mask]
+    detail = luma - blurred
+    x, _, z, _ = atlas[mask].T
+    tail = (1 - ease(-.146, -.096, x)) * (1 - ease(.155, .206, np.abs(z)))
+    arc = .004 * np.sin(z * 78) + .0025 * np.sin(z * 191 + x * 20)
+    t = np.clip((-x - .118 + arc + .18 * np.abs(z)) / .199, 0, 1)
+    band = ease(.735, .782, t) * (1 - ease(.965, 1.01, t))
+    band += ease(.473, .493, t) * (1 - ease(.520, .543, t))
+    band += ease(.600, .620, t) * (1 - ease(.653, .678, t))
+    cream = tone(luma, detail, .41, 143, (9, 5, -8))
+    charcoal = tone(luma, detail, .34, 20, (7, 3, -3))
+    pixels[mask] = np.uint8(np.clip(mixed(rgb, mixed(cream, charcoal, band), tail), 0, 255))
+    return {'volwassen': Image.fromarray(pixels)}
+
+
 def source_image(doc, binary, index):
     image = doc['images'][index]
     return Image.open(io.BytesIO(read_view(doc, binary, image['bufferView']))).convert('RGB')
@@ -199,11 +220,12 @@ def build(species, source, output):
     faces = accessor(doc, binary, 0, 1).reshape(-1, 3)
     points, uv, normals = (accessor(doc, binary, i, dim) for i, dim in enumerate((3, 2, 3), start=1))
     points, normals = align(points, normals, species)
-    norms = shape_normals(points, normals, species)
-    warped = shape(points, species)
+    separate_male = species == 'sp253-man'
+    norms = normals if separate_male else shape_normals(points, normals, species)
+    warped = points if separate_male else shape(points, species)
     atlas, mask = atlas_coordinates(uv, faces, points, normals)
     image = source_image(doc, binary, 0).resize((SIZE, SIZE), Image.Resampling.LANCZOS)
-    examples = plumages(image, atlas, mask, species)
+    examples = rough_male_plumage(image, atlas, mask) if separate_male else plumages(image, atlas, mask, species)
     first, *alternate = examples
     for key in alternate:
         examples[key].save(output / f'{species}-tripo-{key}.webp', quality=90, method=5)
@@ -216,7 +238,8 @@ def build(species, source, output):
     doc['materials'][0]['normalTexture']['scale'] = .85
     doc['extras'] = {'source': 'Artlist Tripo H3.1 High; Aviandra field refinement', 'status': 'TEST_ONLY'}
     arrays = [faces.astype('<u2').reshape(-1), warped.astype('<f4'), uv.astype('<f4'), norms.astype('<f4')]
-    (output / f'{species}-tripo-flight.glb').write_bytes(pack(doc, arrays, photos))
+    filename = 'sp253-tripo-flight-man.glb' if separate_male else f'{species}-tripo-flight.glb'
+    (output / filename).write_bytes(pack(doc, arrays, photos))
 
 
 if __name__ == '__main__':
@@ -224,7 +247,10 @@ if __name__ == '__main__':
     parser.add_argument('buizerd', type=Path)
     parser.add_argument('ruigpootbuizerd', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--ruigpoot-man', type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     build('sp005', args.buizerd, args.output)
     build('sp253', args.ruigpootbuizerd, args.output)
+    if args.ruigpoot_man:
+        build('sp253-man', args.ruigpoot_man, args.output)

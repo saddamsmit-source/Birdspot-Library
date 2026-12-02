@@ -1410,7 +1410,83 @@
           "key": "male",
           "label": "Mannetje",
           "scale": 0.94,
-          "albedo": "assets/models3d/sp253-tripo-man.webp"
+          "file": "assets/models3d/sp253-tripo-flight-man.glb",
+          "bytes": 2776780,
+          "sha256": "bca85001b343a8be831942e655e1839be231aef49c7ed4c1b4c44d448e086baa",
+          "anchors": {
+            "borst": {
+              "position": [
+                0.104,
+                -0.0919,
+                0.0
+              ],
+              "normal": [
+                0,
+                -1,
+                0
+              ]
+            },
+            "buikschild": {
+              "position": [
+                -0.013,
+                -0.03152,
+                -0.024
+              ],
+              "normal": [
+                0,
+                -1,
+                0
+              ]
+            },
+            "pols": {
+              "position": [
+                0.12,
+                0.07839,
+                0.34
+              ],
+              "normal": [
+                0,
+                -1,
+                0
+              ]
+            },
+            "handpennen": {
+              "position": [
+                0.09,
+                0.02785,
+                0.575
+              ],
+              "normal": [
+                0,
+                -1,
+                0
+              ]
+            },
+            "staartbasis": {
+              "position": [
+                -0.16,
+                0.08235,
+                0.012
+              ],
+              "normal": [
+                0,
+                1,
+                0
+              ]
+            },
+            "staartbanden": {
+              "position": [
+                -0.268,
+                0.06345,
+                0.012
+              ],
+              "normal": [
+                0,
+                1,
+                0
+              ]
+            }
+          }
         },
         {
           "key": "female",
@@ -1586,6 +1662,9 @@
       "fallbackImage": "assets/models3d/ruigpootbuizerd.jpg",
       "fallback": [
         "Let samen op de lichte staartbasis, donkere staartband en polsvlekken. Bij deze soort zijn de loopbenen bevederd."
+      ],
+      "legacyFiles": [
+        "assets/models3d/sp253-tripo-man.webp"
       ]
     }
   ]

@@ -49,7 +49,10 @@ function modelUrls(model, includeFallback = false) {
     ? [...model.a.variants, ...model.b.variants]
     : model.variants;
   const files = variants.flatMap(variant => variant.albedo ? [variant.file, variant.albedo] : [variant.file]);
-  for (const option of model.sexes ?? []) if (option.albedo) files.push(option.albedo);
+  for (const option of model.sexes ?? []) {
+    if (option.file) files.push(option.file);
+    if (option.albedo) files.push(option.albedo);
+  }
   if (includeFallback && model.fallbackImage) files.push(model.fallbackImage);
   return [THREE_URL, MANIFEST_URL, ...new Set(files.map(asset))];
 }
@@ -275,7 +278,7 @@ async function createViewer({ THREE, model, body, overlay }) {
           throw error;
         }));
       }
-      const prepared = Promise.all([loadGlb(variant.file), textureImages.get(map)])
+      const prepared = Promise.all([loadGlb(choice.file ?? variant.file), textureImages.get(map)])
         .then(([source, albedo]) => {
           if (!flight) return sculptEgret(source, model.species, choice.key, variant.key, albedo);
           const root = source.clone(true);
@@ -441,7 +444,7 @@ async function createViewer({ THREE, model, body, overlay }) {
     const baseAnchor = spec.anchors?.[chip.anchor];
     const variantAnchor = slots[slotKey].variant?.anchors?.[chip.anchor];
     if (!sex) return variantAnchor || baseAnchor;
-    const anchor = { ...baseAnchor, ...variantAnchor };
+    const anchor = { ...baseAnchor, ...variantAnchor, ...sex.anchors?.[chip.anchor] };
     if (anchor.position && anchor.normal) {
       if (flight) return { ...anchor, position: anchor.position.map(value => value * (sex.scale ?? 1)) };
       return { ...anchor, position: egretPoint(model.species, sex.key, variantKey, ...anchor.position) };

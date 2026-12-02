@@ -64,12 +64,19 @@ def check_bird(page, base, bird):
                 expect(view).to_have_attribute('data-m3d-sex', 'female')
                 outcomes.add(pixels(view))
             assert len(outcomes) == 3
+        if species == 'sp253':
+            view.get_by_role('button', name='Mannetje', exact=True).click()
+            expect(view).to_have_attribute('data-m3d-sex', 'male')
         view.get_by_role('button', name='Staartbanden', exact=True).click()
         expect(view.locator('[data-chip-panel]')).to_be_visible()
         expect(view.locator('[data-pointer="a"]')).to_be_visible()
         view.locator('[data-view="under"]').click()
         expect(view.locator('[data-pointer="a"]')).to_be_hidden()
-        assert set(requested) == {f'{species}-tripo-flight.glb'}, requested
+        expected = {f'{species}-tripo-flight.glb'}
+        if species == 'sp253':
+            expected.add('sp253-tripo-flight-man.glb')
+            assert requested[0] == 'sp253-tripo-flight-man.glb', requested
+        assert set(requested) == expected, requested
         assert page.evaluate('document.documentElement.scrollWidth') <= page.viewport_size['width']
         page.keyboard.press('Escape')
         expect(view).to_have_count(0)
