@@ -16592,7 +16592,111 @@
             "automatedSameShot": true,
             "reference": "docs/media-intake/2026-11-19/origcheck-r21/visual-review.json"
           }
-        ]
+        ],
+        "secondReview": {
+          "round": "F3-REV2-R21",
+          "date": "2026-12-02",
+          "base": "df97e0d4d220bf1776156549f729f20a198e87e2",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R21_FUUT_MEERKOET_WATERHOEN_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp077.webp",
+              "blobSha": "1c58203cdcef7f46c54e25d2d23e725568d0848d",
+              "source": "https://commons.wikimedia.org/wiki/File:Great_crested_grebe_swimming_2022-02-27.jpg",
+              "author": "Alexis Lours",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: Fuut in zomerkleed, roodbruine kraag, zwarte kuif, roze spitse snavel)",
+              "quality": "VERIFIED (scherp, volledige vogel, zijaanzicht op water)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslachten gelijk)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r21 hergebruikt: zelfde opname (r=1.0), auteur en licentie gelijk, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "3d9e9f79070543d1c55534cf0550686b06b09ff0",
+              "rightsEvidence": "docs/media-intake/2026-11-19/origcheck-r21/origcheck.json",
+              "findings": "Frankrijk, februari: al in (bijna) zomerkleed."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp077-juv.webp",
+              "blobSha": "05a9a0997b64db97b5e7cc592510657f78f6a802",
+              "source": "https://commons.wikimedia.org/wiki/File:Great_crested_grebe_(Podiceps_cristatus)_juvenile_France.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: zwart-wit gestreepte kop en hals, geen kraag)",
+              "quality": "VERIFIED (scherp)",
+              "roleCheck": "VERIFIED (Juveniel: kopstreping is leeftijdskenmerk volgens Vogelbescherming)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r21 hergebruikt: zelfde opname (r=1.0), auteur en licentie gelijk, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "dc80427d88ef63895d944187c85d1b36650630e6",
+              "rightsEvidence": "docs/media-intake/2026-11-19/origcheck-r21/origcheck.json",
+              "findings": "Charles J. Sharp, Frankrijk."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 2-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/fuut",
+              "readDate": "2026-12-02",
+              "findings": "46-51 cm, spanwijdte 85-90 cm; zomerkleed witte kop met roodbruine krans, winterkleed wit boven de zwarte teugel; geslachten gelijk; jong zwart-wit gestreept; vrij talrijke broedvogel 11.000-16.000 paar, gedeeltelijk wegtrekkend, wintergast 22.300-30.000, doortrekkers 28.800-37.000 in september; Oranje lijst doortrekkers/overwinteraars; lijkt op Roodhalsfuut; territoriumroep ver dragend."
+            },
+            "sovon": {
+              "status": "VERIFIED (stats.sovon.nl 90 gelezen 2-12-2026)",
+              "url": "https://stats.sovon.nl/stats/soort/90",
+              "findings": "11.000-16.000 paren (2018-2020); broedtrend sinds 1990 lichte afname, laatste 12 jaar stabiel; winter max. 22.300-30.000, sinds 1980 toename, laatste 12 jaar stabiel; geen Rode Lijst."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "redList": {
+              "status": "VERIFIED (geen Rode Lijst; app toont niets)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (lange hals, spitse snavel, zomer- en winterkleed, wit boven de teugel, geslachten gelijk, juveniel gestreept)",
+            "statusAndHabitat": "PARTIALLY TESTED (maten gelijk aan Vogelbescherming; statustegel \"Standvogel, ook wintergast\" mist doortrekker)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Fuut ↔ Roodhalsfuut",
+              "bothDirections": "VERIFIED (tekst beide richtingen; fotopaar verborgen)",
+              "photoEquivalence": "N/A (winterkleedfoto ontbreekt)",
+              "diagnosticText": "VERIFIED"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (1 opname: bronlabel en licentie gecontroleerd; luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp077-a1.mp3",
+                "label": "Roep",
+                "source": "https://commons.wikimedia.org/wiki/File:Great_Crested_Grebe_%28Podiceps_cristatus%29_%28W1CDR0001488_BD4%29.ogg",
+                "author": "Aubrey John Williams / © The British Library Board",
+                "license": "CC BY-SA 4.0",
+                "rights": "PARTIALLY TESTED (eerste-rondecontrole van bronlabel en licentie; deze sessie niet opnieuw geopend)",
+                "listening": "NOT TESTED (geen onafhankelijke auditieve determinatie)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "Chromium 390 px: lijst → soortkaart → herkenning, foto's, credits, Lijkt op en geluid (lokaal, deze sessie)",
+          "materialGaps": [
+            "Statuslabel mist doortrekker: Vogelbescherming noemt doortrekkers in september (28.800-37.000). Gedeeltelijk wegtrekkend.",
+            "Geen vrije-vluchtfoto, terwijl §3.5 voor grotere vogels een vluchtfoto aanbeveelt (vleugelpatroon met witte voor- en achterrand).",
+            "Geen winterkleedfoto; Fuut ↔ Roodhalsfuut blijft daardoor tekst-only.",
+            "Roep niet onafhankelijk beluisterd; ANWB niet ingezien."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -16716,7 +16820,149 @@
             "automatedSameShot": true,
             "reference": "docs/media-intake/2026-11-20/origcheck-r22/visual-review.json"
           }
-        ]
+        ],
+        "secondReview": {
+          "round": "F3-REV2-R21",
+          "date": "2026-12-02",
+          "base": "df97e0d4d220bf1776156549f729f20a198e87e2",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R21_FUUT_MEERKOET_WATERHOEN_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp078.webp",
+              "blobSha": "9184084572bf8aa3b980f086d77f6b020a9e92eb",
+              "source": "https://commons.wikimedia.org/wiki/File:Eurasian_Coot_2025_11_30_03.jpg",
+              "author": "Alexis Lours",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: Meerkoet, witte snavel en bles, rode iris)",
+              "quality": "VERIFIED (scherp, warm licht)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslachten gelijk)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r22 hergebruikt: zelfde opname (r=1.0), auteur en licentie gelijk, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "0653faac61fd1fd2689e5fd7991a3f11a44437d9",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r22/origcheck.json",
+              "findings": "Alexis Lours."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp078-juv-grown.webp",
+              "blobSha": "60bc8ae0d0a0751591dfe8d5dfbd1cd1472f3d8b",
+              "source": "https://commons.wikimedia.org/wiki/File:Eurasian_coot_2025_06_18.jpg",
+              "author": "Alexis Lours",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: grijsbruin kleed, lichte keel en wangen, klein schild)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (Juveniel, ouder jong)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r22 hergebruikt: zelfde opname (r=1.0), auteur en licentie gelijk, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "f5522453133053691b4b821a106fe80c0bde1e10",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r22/origcheck.json",
+              "findings": "Alexis Lours, juni."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp078-flight.webp",
+              "blobSha": "bf34a35df8bb60fc3f5b2ebbd477bb979bac6998",
+              "source": "https://commons.wikimedia.org/wiki/File:Galeir%C3%A3o,_Coot_(50501136202).jpg",
+              "author": "Luiz Lapa",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (visueel: Meerkoet in vrije vlucht, witte vleugelachterrand, gestrekte poten)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (In vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r22 hergebruikt: uitsnede, automatische r=0.848 (visueel dezelfde vogel en waterdetails), auteur en licentie gelijk, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "e1d463f8b282365dce521c81878d21f064e5f637",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r22/origcheck.json",
+              "findings": "Krappere uitsnede dan bron; origcheck r=0.848 maar dezelfde opname."
+            },
+            {
+              "role": "Overige herkenningsfoto's (Donsjong)",
+              "path": "/assets/species/plumage/sp078-juv.webp",
+              "blobSha": "f57cd43b4b0cd4c6e3143730a0a23df89959e1ca",
+              "source": "https://commons.wikimedia.org/wiki/File:Eurasian_coot_(Fulica_atra)_juvenile.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: donsjong met rood-oranje kop)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (Donsjong)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r22 hergebruikt: zelfde opname (r=1.0), auteur en licentie gelijk, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "8d3e29317bd6f86570a72b2284e036f9bc9c0b4d",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r22/origcheck.json",
+              "findings": "Charles J. Sharp."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 2-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/meerkoet",
+              "readDate": "2026-12-02",
+              "findings": "36-42 cm, spanwijdte 70-80 cm; roetgrijs, zwarte kop, witte snavel en bles, smalle witte vleugelachterrand, rode iris; zeer talrijke broedvogel 120.000-150.000 paar, standvogel; doortrekker (390.000-470.000, oktober-november) en wintergast (420.000-450.000) in zeer groot aantal; trend stabiel; lijkt op Waterhoen; keffende en niesende roepen, vluchtroep."
+            },
+            "sovon": {
+              "status": "VERIFIED (stats.sovon.nl 4290 gelezen 2-12-2026)",
+              "url": "https://stats.sovon.nl/stats/soort/4290",
+              "findings": "120.000-150.000 paren (2018-2020); broedtrend sinds 1990 stabiel, laatste 12 jaar lichte toename; winter max. 420.000-450.000, stabiel; geen Rode Lijst."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "redList": {
+              "status": "VERIFIED (geen Rode Lijst)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (witte snavel en bles, rode iris, jong en donsjong)",
+            "statusAndHabitat": "PARTIALLY TESTED (lengte \"ca. 35-45 cm\" volgt de vastgelegde gemiddelde-grenzenmethode tegenover VB 36-42 cm; statustegel mist doortrekker)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Meerkoet ↔ Waterhoen",
+              "bothDirections": "VERIFIED (fotopanelen volwassen en juveniel op 390 px, beide richtingen)",
+              "photoEquivalence": "VERIFIED",
+              "diagnosticText": "VERIFIED"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (2 nachtelijke vluchtroepen; geen opname van de gewone dagroep; luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp078-a1.mp3",
+                "label": "Nachtelijke vluchtroep",
+                "source": "https://commons.wikimedia.org/wiki/File:Fulica_atra_-_Eurasian_Coot_XC432890.mp3",
+                "author": "Joost van Bruggen",
+                "license": "CC BY-SA 4.0",
+                "rights": "PARTIALLY TESTED (eerste-rondecontrole van bronlabel en licentie; deze sessie niet opnieuw geopend)",
+                "listening": "NOT TESTED (geen onafhankelijke auditieve determinatie)"
+              },
+              {
+                "path": "/assets/species/audio/sp078-a2.mp3",
+                "label": "Nachtelijke vluchtroep · Finland",
+                "source": "https://commons.wikimedia.org/wiki/File:Fulica_atra_-_Eurasian_Coot_XC467829.mp3",
+                "author": "Mikko Heikkinen",
+                "license": "CC BY-SA 4.0",
+                "rights": "PARTIALLY TESTED (eerste-rondecontrole van bronlabel en licentie; deze sessie niet opnieuw geopend)",
+                "listening": "NOT TESTED (geen onafhankelijke auditieve determinatie)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "Chromium 390 px: lijst → soortkaart → herkenning, foto's, credits, Lijkt op en geluid (lokaal, deze sessie)",
+          "materialGaps": [
+            "Statuslabel mist doortrekker: Vogelbescherming noemt doortrekkers in zeer groot aantal (390.000-470.000, oktober-november).",
+            "Alleen nachtelijke vluchtroepen; de typische keffende dagroep ontbreekt.",
+            "Opnamen niet onafhankelijk beluisterd; ANWB niet ingezien."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -16827,7 +17073,147 @@
             "automatedSameShot": true,
             "reference": "docs/media-intake/2026-11-20/origcheck-r22/visual-review.json"
           }
-        ]
+        ],
+        "secondReview": {
+          "round": "F3-REV2-R21",
+          "date": "2026-12-02",
+          "base": "df97e0d4d220bf1776156549f729f20a198e87e2",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R21_FUUT_MEERKOET_WATERHOEN_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp079.webp",
+              "blobSha": "c9738b1abe42c74d27bcecd51213ecf44b0ba368",
+              "source": "https://commons.wikimedia.org/wiki/File:Common_moorhen_(Gallinula_chloropus)_France.jpg",
+              "author": "Alexis Lours",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: Waterhoen, rode snavel met gele punt, witte flankstreep, groengele poten)",
+              "quality": "VERIFIED (scherp, volledige vogel met poten)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslachten gelijk)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r22 hergebruikt: zelfde opname (r=1.0), auteur en licentie gelijk, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "02a76fd33b5e1414a0504f0b3f0aeb03a569b6f4",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r22/origcheck.json",
+              "findings": "Alexis Lours, Frankrijk."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp079-juv.webp",
+              "blobSha": "0659a20ccbb84d6362af8e16e194688430a118cc",
+              "source": "https://commons.wikimedia.org/wiki/File:Common_Moorhen_(Gallinula_chloropus)_juvenile.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 3.0",
+              "identity": "VERIFIED (visueel: bruinig kleed, lichte keel, geen rood voorhoofd)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (Juveniel)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r22 hergebruikt: zelfde opname (r=1.0), auteur en licentie gelijk, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "1a8bf9f45ff3a1a1005c43f2a5655a2700730ceb",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r22/origcheck.json",
+              "findings": "Charles J. Sharp."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp079-flight.webp",
+              "blobSha": "a0cc8a7ef03fcd52df81f483dcc2f6b5118d9cfa",
+              "source": "https://commons.wikimedia.org/wiki/File:Common_Moorhen_(Gallinula_chloropus)_(49249725853).jpg",
+              "author": "Imran Shah",
+              "license": "CC BY-SA 2.0",
+              "identity": "VERIFIED (visueel: jong Waterhoen in vrije vlucht, lichte flankstreep, gestrekte poten)",
+              "quality": "PARTIALLY TESTED (vogel klein in beeld; ingebrand watermerk \"IMRAN SHAH (2018)\" in de onderrand)",
+              "roleCheck": "VERIFIED (In vlucht, juveniel; tekst zegt dat)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronde-registratie; origcheck-r22 hergebruikt: zelfde opname (r=1.0), auteur en licentie gelijk, Commons-SHA-1 vastgelegd; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "4eeabc4dc2a888c1520bf057960b2b261e25c6bf",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r22/origcheck.json",
+              "findings": "Pakistan; watermerk is de makersnaam, geen rechtenprobleem maar wel beeldvervuiling. Uitsnede tot 1280x900 verwijdert het zonder de vogel te raken."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 2-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/waterhoen",
+              "readDate": "2026-12-02",
+              "findings": "27-31 cm, spanwijdte 50-55 cm; witte flankvlekken, witte onderstaart met zwarte middenstreep, rode snavel met gele punt, groengele poten; jong donkerbruin zonder rode snavel; talrijke broedvogel 28.000-40.000 paar, jaarrond, doortrekker (80.000-93.000, november) en wintergast (97.000-120.000) in grote aantallen; broedvogel geleidelijk afnemend; Oranje lijst; lijkt op Waterral, Meerkoet, Porseleinhoen; territoriumroep \"poerrr\", nachtelijke vluchtroep."
+            },
+            "sovon": {
+              "status": "VERIFIED (stats.sovon.nl 4240 gelezen 2-12-2026)",
+              "url": "https://stats.sovon.nl/stats/soort/4240",
+              "findings": "28.000-40.000 paren (2018-2020); broedtrend sinds 1990 afname, laatste 12 jaar toename; winter max. 97.000-120.000, sinds 1980 afname, laatste 12 jaar toename; geen Rode Lijst."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "redList": {
+              "status": "VERIFIED (geen Rode Lijst; Oranje lijst wordt in de app niet getoond)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (snavel, bles, flankstreep, onderstaart, juveniel)",
+            "statusAndHabitat": "PARTIALLY TESTED (lengte \"ca. 26-30 cm\" volgt de biometrieregel tegenover VB 27-31 cm; statustegel \"Standvogel\" mist doortrekker en wintergast in grote aantallen)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Waterhoen ↔ Meerkoet",
+              "bothDirections": "VERIFIED",
+              "photoEquivalence": "VERIFIED",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Waterhoen ↔ Waterral",
+              "bothDirections": "VERIFIED (tekst beide richtingen; fotopaar verborgen)",
+              "photoEquivalence": "N/A",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Waterhoen ↔ Porseleinhoen",
+              "bothDirections": "NOT TESTED (ontbreekt; Vogelbescherming noemt het)",
+              "photoEquivalence": "NOT TESTED",
+              "diagnosticText": "NOT TESTED"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (roep en nachtelijke vluchtroep; luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp079-a1.mp3",
+                "label": "Roep",
+                "source": "https://commons.wikimedia.org/wiki/File:Gallinula_chloropus_-_Common_Moorhen_XC424197.mp3",
+                "author": "Borja",
+                "license": "CC BY-SA 4.0",
+                "rights": "PARTIALLY TESTED (eerste-rondecontrole van bronlabel en licentie; deze sessie niet opnieuw geopend)",
+                "listening": "NOT TESTED (geen onafhankelijke auditieve determinatie)"
+              },
+              {
+                "path": "/assets/species/audio/sp079-a2.mp3",
+                "label": "Nachtelijke vluchtroep",
+                "source": "https://commons.wikimedia.org/wiki/File:Gallinula_chloropus_-_Common_Moorhen_XC432930.mp3",
+                "author": "Joost van Bruggen",
+                "license": "CC BY-SA 4.0",
+                "rights": "PARTIALLY TESTED (eerste-rondecontrole van bronlabel en licentie; deze sessie niet opnieuw geopend)",
+                "listening": "NOT TESTED (geen onafhankelijke auditieve determinatie)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "Chromium 390 px: lijst → soortkaart → herkenning, foto's, credits, Lijkt op en geluid (lokaal, deze sessie)",
+          "materialGaps": [
+            "Statuslabel \"Standvogel\" mist doortrekker (80.000-93.000, november) en wintergast (97.000-120.000) in grote aantallen.",
+            "Vluchtfoto heeft een ingebrand watermerk (makersnaam) in de onderrand.",
+            "Vergelijking met Porseleinhoen ontbreekt.",
+            "Opnamen niet onafhankelijk beluisterd; ANWB niet ingezien."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -25157,12 +25543,26 @@
           "date": "2026-12-02",
           "note": "Eigenaar koos B voor sp070, sp072 en sp075 (2-12-2026 ca. 19:35 CET)."
         }
+      },
+      {
+        "round": "F3-REV2-R21",
+        "species": [
+          "sp077",
+          "sp078",
+          "sp079"
+        ],
+        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "date": "2026-12-02",
+        "baseSHA": "df97e0d4d220bf1776156549f729f20a198e87e2",
+        "ownerStart": "2-12-2026: eigenaar vraagt R21 na verwerking van R20-besluit B; origcheck-r21/r22 hergebruiken",
+        "dossier": "docs/fotokwaliteit/F3_REV2_R21_FUUT_MEERKOET_WATERHOEN_2026-12-02_DRAFT.md",
+        "pr": 443
       }
     ],
     "counts": {
       "total": 140,
-      "reexamined": 60,
-      "ownerGateOpen": 3,
+      "reexamined": 63,
+      "ownerGateOpen": 6,
       "ownerDecisions": 57,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
