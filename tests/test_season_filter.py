@@ -121,10 +121,28 @@ def main():
             assert p.locator("#seasonHideYearRound").is_hidden(), "I6-06 optie zichtbaar zonder seizoen"
             seasons = p.locator('#seizoenFilters [data-season]')
             assert seasons.locator('svg').count() == 4
+            def season_contrast():
+                return seasons.evaluate_all("""chips => {
+                  const luminance = css => css.match(/[0-9.]+/g).slice(0, 3).map(Number)
+                    .map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
+                    .reduce((l, v, i) => l + v * [.2126, .7152, .0722][i], 0);
+                  return chips.map(chip => {
+                    const css = getComputedStyle(chip);
+                    const levels = [luminance(css.color), luminance(css.backgroundColor)].sort((a,b) => a-b);
+                    return (levels[1] + .05) / (levels[0] + .05);
+                  });
+                }""")
+
             for scheme in ('light', 'dark'):
-                p.emulate_media(color_scheme=scheme)
+                p.emulate_media(color_scheme=scheme, reduced_motion='reduce')
                 colours = seasons.evaluate_all("chips => chips.map(chip => getComputedStyle(chip).color)")
                 assert len(set(colours)) == 4, (scheme, colours)
+                assert min(season_contrast()) >= 4.5, (scheme, season_contrast())
+                for chip in seasons.all():
+                    chip.click()
+                    assert chip.get_attribute('aria-pressed') == 'true'
+                    assert min(season_contrast()) >= 4.5, (scheme, season_contrast())
+                    chip.click()
             print("I6-07 OK — vier herkenbare kleuraccenten in licht en donker")
             season_toggle.click()
             assert f"/{len(species)} soorten waargenomen" in p.locator("#speciesSub").inner_text()

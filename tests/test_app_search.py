@@ -43,6 +43,13 @@ def main():
         field = run_search(page)
         dialog = page.locator('#appSearchDialog')
         assert dialog.bounding_box() == {'x': 0, 'y': 0, 'width': 320, 'height': 760}
+        ring = field.evaluate("""input => {
+          const field = getComputedStyle(input), form = getComputedStyle(input.form);
+          return [field.boxShadow, field.outlineStyle, form.outlineStyle, input.clientHeight];
+        }""")
+        assert ring[:3] == ['none', 'none', 'none'] and ring[3] >= 44, ring
+        form = dialog.locator('.app-search-form')
+        expect(form).to_have_css('border-top-color', form.evaluate('el => getComputedStyle(el).color'))
         field.fill('zqgeenresultaat')
         expect(dialog.get_by_role('status')).to_contain_text('Geen resultaten')
         page.keyboard.press('Escape')
