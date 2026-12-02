@@ -5,6 +5,14 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.127 · App bijwerken en sneller door de soortengids
+
+Bovenaan **Profiel** toont **Nu bijwerken** de geïnstalleerde versie. De knop controleert het huidige appadres op een nieuwe release en past de update toe zodra die gereed is. Een open invoerformulier of een lopende back-up krijgt voorrang. Waarnemingen, instellingen en foto's blijven lokaal bewaard.
+
+De soortengids houdt de zoekterm en filters vast bij het bekijken van meerdere soortkaarten. De zoektoets sluit de invoer. **Filters** blijft bij de zoekbalk tijdens het scrollen. Goud met een ster staat voor favorieten, blauw met een klembord voor waarnemingen en violet met een foto-icoon voor de fotocollectie.
+
+**Foto-instellingen** is direct bereikbaar vanaf de Home-kop en staat bovenaan **Waar** op de soortkaart.
+
 ## Aviandra 1.27.121 · Matkop en Glanskop in 3D en fotoadvies voor vandaag
 
 Op de soortkaarten van Matkop en Glanskop opent **3D bekijken** het volwassen mannetje of vrouwtje. Bij wisselen blijft de kijkhoek gelijk. Onder **Vleugel** staan de gemiddelde ringmaten en de overlap. Met **Bewaar offline** is het modelpaar per soort zonder netwerk te openen.

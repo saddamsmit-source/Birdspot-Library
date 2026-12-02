@@ -157,8 +157,11 @@ function buildSkeleton() {
       <nav class="home-core-actions" aria-label="Wat wil je doen?">
         <button type="button" class="home-core-action" data-signature-route="species">${appIcon('binoculars')}<span>Ontdekken</span></button>
         <button type="button" class="home-core-action home-core-action--primary" id="homeCoreObserve">${appIcon('eye')}<span>Waarnemen</span></button>
-        <button type="button" class="home-core-action" data-signature-route="sightings">${appIcon('observations')}<span>Mijn collectie</span></button>
+        <button type="button" class="home-core-action" data-signature-route="sightings" data-action-tone="sightings">${appIcon('observations')}<span>Mijn collectie</span></button>
       </nav>
+      <button type="button" class="home-photo-jump" data-home-section="homePhotoSettings" aria-controls="homePhotoSettings">
+        ${appIcon('camera')} Foto-instellingen <span aria-hidden="true">↓</span>
+      </button>
     </header>
 
     <section class="slideshow featured-birds" id="slideshow" aria-label="Foto van de dag">
@@ -251,7 +254,7 @@ function buildSkeleton() {
           <span class="spinner" aria-hidden="true"></span> Weer laden…
         </div>
       </section>
-      ${photoSettingsMarkup()}
+      ${photoSettingsMarkup('homePhotoSettings')}
       <section class="dash-section" id="sunSection">
         <div class="section-head">
           <span class="section-head__title">Gouden uur</span>
@@ -266,8 +269,8 @@ function buildSkeleton() {
     <section class="dash-section" id="recentSection">
       <div class="section-head">
         <span class="section-head__title">Mijn waarnemingen</span>
-        <button class="section-head__link" id="allSightingsBtn" aria-label="Alle waarnemingen: zoeken en filteren" data-signature-route="sightings">
-          Alle waarnemingen
+        <button class="section-head__link" id="allSightingsBtn" aria-label="Alle waarnemingen: zoeken en filteren" data-signature-route="sightings" data-action-tone="sightings">
+          ${appIcon('observations')} Alle waarnemingen
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
             <polyline points="9 18 15 12 9 6"/>
           </svg>
@@ -280,7 +283,7 @@ function buildSkeleton() {
       </div>
     </section>
 
-    <button class="home-media-link" id="stat-photos" type="button" data-signature-route="media" aria-label="Open Media">
+    <button class="home-media-link" id="stat-photos" type="button" data-signature-route="media" data-action-tone="media" aria-label="Open Media">
       ${appIcon('media')} <span>Media</span> <span class="stat-tile__value">—</span><span aria-hidden="true">›</span>
     </button>
 

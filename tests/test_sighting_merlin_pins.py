@@ -5,6 +5,7 @@ from __future__ import annotations
 import http.server, socketserver, threading, tempfile, zipfile, json, base64
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from guide_filter_controls import click_guide_filter
 
 ROOT=Path(__file__).resolve().parents[1]
 SHOTS=ROOT/"tests"/"screenshots"
@@ -196,7 +197,7 @@ def main():
             assert page.locator('.species-saved #speciesOnlyFavorites').count()==1
             assert page.locator('.species-toolbar #speciesOnlyFavorites').count()==0
             assert page.locator('.species-row[data-id="sp002"] .species-observation-status').inner_text()==''
-            page.locator('#speciesFiltersToggle').click()
+            click_guide_filter(page.locator('#speciesFiltersToggle'))
             page.locator('#speciesFilters [data-cat="alle"]').click()
             page.locator('#speciesSearch').fill('Stadsduif')
             assert page.locator('.species-row[data-id="sp001"] .species-observation-status').inner_text()=='Waargenomen'

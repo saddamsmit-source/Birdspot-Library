@@ -6,11 +6,12 @@ production deployment. A keyboard automation run is not a physical device QA.
 """
 import threading
 from playwright.sync_api import expect, sync_playwright
+from guide_filter_controls import click_guide_filter
 from test_pilot_offline_new_sighting import Quiet, ROOT, Server, boot
 
 def open_bird(page, name, id_):
     page.locator('.nav-item[data-route="species"]').click()
-    page.locator('#speciesFiltersToggle').click()
+    click_guide_filter(page.locator('#speciesFiltersToggle'))
     page.locator('#speciesFilters .filter-chip[data-cat="alle"]').click()
     page.locator('#speciesSearch').fill(name)
     page.locator(f'.species-row[data-id="{id_}"] .species-row__body').click()

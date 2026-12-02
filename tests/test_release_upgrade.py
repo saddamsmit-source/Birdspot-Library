@@ -28,6 +28,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from guide_filter_controls import click_guide_filter
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE_REF = sys.argv[sys.argv.index("--base") + 1] if "--base" in sys.argv else "5bf6704"
@@ -89,7 +90,7 @@ def open_card(page, base, name, sid):
     wait_ready(page)
     page.locator('.nav-item[data-route="species"]').click()
     if page.locator('#speciesFiltersToggle').count():
-        page.locator('#speciesFiltersToggle').click()
+        click_guide_filter(page.locator('#speciesFiltersToggle'))
     page.locator('#speciesFilters .filter-chip[data-cat="alle"]').click()
     page.locator('#speciesSearch').fill(name)
     page.locator(f'.species-row[data-id="{sid}"] .species-row__body').click()

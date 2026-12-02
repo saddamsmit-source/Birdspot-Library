@@ -12,6 +12,7 @@ Lokale Chromium; geen Samsung- of previewclaim.
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_filter_controls import click_guide_filter
 
 from test_pilot_offline_new_sighting import Quiet, Server, boot
 from test_plumage_compare_layout import open_species
@@ -32,10 +33,10 @@ def badge(p, sid):
 
 
 def set_status(p, cat):
-    p.locator('#speciesFiltersToggle').click()
+    click_guide_filter(p.locator('#speciesFiltersToggle'))
     p.locator(f'#speciesFilters .filter-chip[data-cat="{cat}"]').click()
     if p.locator('#speciesFilters').is_visible():
-        p.locator('#speciesFiltersToggle').click()
+        click_guide_filter(p.locator('#speciesFiltersToggle'))
 
 
 def list_checks(p):
@@ -43,20 +44,20 @@ def list_checks(p):
     search = p.locator('#speciesSearch')
     search.fill('zwartkop')
     p.locator('#speciesList .species-row[data-id="sp059"]').wait_for()
-    p.locator('#seizoenFiltersToggle').click()
+    click_guide_filter(p.locator('#seizoenFiltersToggle'))
     p.locator('.filter-chip--seizoen[data-season="winter"]').click()
-    p.locator('#seizoenFiltersToggle').click()
+    click_guide_filter(p.locator('#seizoenFiltersToggle'))
     p.wait_for_function("() => document.querySelector('#seasonHint').textContent.startsWith('Winter')", timeout=8000)
     assert 'sp059' in rows(p), 'C1 Zwartkop ontbreekt in de winterselectie'
-    p.locator('#seizoenFiltersToggle').click()
+    click_guide_filter(p.locator('#seizoenFiltersToggle'))
     p.locator('#seasonHideYearRound').click()
-    p.locator('#seizoenFiltersToggle').click()
+    click_guide_filter(p.locator('#seizoenFiltersToggle'))
     p.wait_for_function("() => document.querySelector('#seasonHint').textContent.includes('zonder jaarrondvogels')", timeout=8000)
     assert 'sp059' not in rows(p), 'C1 Zwartkop zichtbaar ondanks Zonder jaarrondvogels'
-    p.locator('#seizoenFiltersToggle').click()
+    click_guide_filter(p.locator('#seizoenFiltersToggle'))
     p.locator('#seasonHideYearRound').click()
     p.locator('.filter-chip--seizoen[data-season="winter"]').click()
-    p.locator('#seizoenFiltersToggle').click()
+    click_guide_filter(p.locator('#seizoenFiltersToggle'))
     set_status(p, 'standvogel')
     p.wait_for_timeout(300)
     assert 'sp059' not in rows(p), 'C1 Zwartkop onder Standvogel'

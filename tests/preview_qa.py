@@ -30,6 +30,7 @@ import urllib.parse
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from guide_filter_controls import click_guide_filter
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOW = {l[1:].strip() for l in (ROOT / '.vercelignore').read_text().splitlines() if l.startswith('!')}
@@ -120,7 +121,7 @@ def run(base, widths, secret, launch):
             # 4. Soortdetail: hoofdfoto geladen, credits, Snel herkennen, Lijkt op, Let op, audio.
             page.locator('.nav-item[data-route="species"]').first.click()
             if page.locator('#speciesFiltersToggle').count():
-                page.locator('#speciesFiltersToggle').click()
+                click_guide_filter(page.locator('#speciesFiltersToggle'))
             page.locator('#speciesFilters .filter-chip[data-cat="alle"]').click()
             page.locator('#speciesSearch').fill(SPECIES[0])
             page.locator(f'.species-row[data-id="{SPECIES[1]}"] .species-row__body').click()

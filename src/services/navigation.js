@@ -39,6 +39,8 @@ function closeTopLayer(leavingEntry) {
   if (visible(home) && closePhotoInfo(home)) return true;
   const filter = document.querySelector('.species-filter[open] > summary');
   if (visible(filter)) { filter.click(); filter.focus({preventScroll:true}); return true; }
+  const filters = document.querySelector('#speciesFilterPanelToggle[aria-expanded="true"]');
+  if (visible(filters)) { filters.click(); filters.focus({preventScroll:true}); return true; }
   return false;
 }
 export function recordRoute(route, replace = false, entry = `${performance.timeOrigin}:${++sequence}`, target = {},
