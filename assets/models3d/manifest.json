@@ -1223,36 +1223,36 @@
         {
           "key": "midden",
           "label": "Middenkleed",
-          "file": "assets/models3d/sp005-tripo-flight.glb",
+          "file": "assets/models3d/sp005-veld-vlucht.glb",
           "aiGenerated": true,
-          "bytes": 3120944,
-          "sha256": "fbca7dd64918d993c93fc1b5f1a476cd4d641d0af528b7542ab7e8c3b316d864"
+          "bytes": 3398168,
+          "sha256": "451bc8c93612d786f2fc6c2fe597432b7af80c70dc257bfe12f1ea51f14f6c95"
         },
         {
           "key": "licht",
           "label": "Licht kleed",
-          "albedo": "assets/models3d/sp005-tripo-licht.webp",
-          "file": "assets/models3d/sp005-tripo-flight.glb",
+          "albedo": "assets/models3d/sp005-veld-licht.webp",
+          "file": "assets/models3d/sp005-veld-vlucht.glb",
           "aiGenerated": true,
-          "bytes": 3120944,
-          "sha256": "fbca7dd64918d993c93fc1b5f1a476cd4d641d0af528b7542ab7e8c3b316d864"
+          "bytes": 3398168,
+          "sha256": "451bc8c93612d786f2fc6c2fe597432b7af80c70dc257bfe12f1ea51f14f6c95"
         },
         {
           "key": "donker",
           "label": "Donker kleed",
-          "albedo": "assets/models3d/sp005-tripo-donker.webp",
-          "file": "assets/models3d/sp005-tripo-flight.glb",
+          "albedo": "assets/models3d/sp005-veld-donker.webp",
+          "file": "assets/models3d/sp005-veld-vlucht.glb",
           "aiGenerated": true,
-          "bytes": 3120944,
-          "sha256": "fbca7dd64918d993c93fc1b5f1a476cd4d641d0af528b7542ab7e8c3b316d864"
+          "bytes": 3398168,
+          "sha256": "451bc8c93612d786f2fc6c2fe597432b7af80c70dc257bfe12f1ea51f14f6c95"
         }
       ],
       "anchors": {
         "borst": {
           "position": [
             0.09,
-            -0.06115,
-            0
+            -0.058619,
+            0.0
           ],
           "normal": [
             0,
@@ -1263,7 +1263,7 @@
         "mantel": {
           "position": [
             -0.023,
-            0.05856,
+            0.058061,
             0.056
           ],
           "normal": [
@@ -1275,7 +1275,7 @@
         "pols": {
           "position": [
             0.112,
-            0.08542,
+            0.096521,
             0.31
           ],
           "normal": [
@@ -1287,7 +1287,7 @@
         "handpennen": {
           "position": [
             0.171443,
-            0.05069,
+            0.081016,
             0.539397
           ],
           "normal": [
@@ -1299,7 +1299,7 @@
         "achterrand": {
           "position": [
             -0.011,
-            0.05901,
+            0.068075,
             0.29
           ],
           "normal": [
@@ -1311,7 +1311,7 @@
         "staart": {
           "position": [
             -0.218,
-            0.0581,
+            0.057598,
             0.013
           ],
           "normal": [
@@ -1327,9 +1327,9 @@
           "anchor": "borst",
           "label": "Borst",
           "text": {
-            "midden": "Donkere en lichte borstveren vormen een onregelmatig patroon.",
-            "licht": "Een lichte onderzijde kan samengaan met donkere vlekken op keel en borst.",
-            "donker": "De onderzijde is overwegend donker. Ook donkere vogels houden plaatselijk lichtere veren."
+            "midden": "Een onregelmatige lichte borstband kan opvallen tussen de bruine borstveren.",
+            "licht": "De lichte borst kan donkere spikkels en bruine veren langs de flanken houden.",
+            "donker": "De kop en borst zijn donkerbruin. De lichtere delen van de slagpennen kunnen sterk afsteken."
           },
           "view": {
             "azimuth": 15,
@@ -1341,7 +1341,7 @@
           "key": "mantel",
           "anchor": "mantel",
           "label": "Mantel",
-          "text": "De rug en bovenste vleugeldekveren zijn meestal bruin, ook bij lichte vogels.",
+          "text": "De mantel is meestal bruin. Sommige lichte Buizerds hebben ook blekere schouderveren en vleugeldekveren.",
           "view": {
             "azimuth": 15,
             "elevation": 81,
@@ -1394,9 +1394,15 @@
         }
       ],
       "note": "Drie voorbeelden van de geleidelijke kleedvariatie bij volwassen Buizerds. Elk kleed komt bij beide geslachten voor. Het vrouwtje is gemiddeld groter, met overlap.",
-      "fallbackImage": "assets/models3d/buizerd.jpg",
+      "fallbackImage": "assets/models3d/sp005-veld-preview.jpg",
       "fallback": [
         "Bekijk samen de bouw, fijn gebandeerde bruine staart en brede vleugels. Het verenkleed varieert van zeer licht tot zeer donker."
+      ],
+      "legacyFiles": [
+        "assets/models3d/buizerd.jpg",
+        "assets/models3d/sp005-tripo-donker.webp",
+        "assets/models3d/sp005-tripo-flight.glb",
+        "assets/models3d/sp005-tripo-licht.webp"
       ]
     },
     {
