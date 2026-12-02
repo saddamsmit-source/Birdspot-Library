@@ -5,9 +5,10 @@ Gebruik (vanuit repo-root):
   python3 -I tools/species/prepare_sp029_hero_sharp.py <pad/naar/Great_tit_(Parus_major)_male.jpg>
 
 Controleert SHA-1 en afmetingen van het origineel, snijdt (1088, 330, 2528, 2130) uit (1440 × 1800, 4:5),
-slaat zonder EXIF/GPS/XMP op als WebP en werkt hoofdfoto, lijstfoto, beeldinventaris en M4-audit bij.
+slaat zonder EXIF/GPS/XMP op als WebP en werkt hoofdfoto, lijstfoto en bronbewijs bij.
 De mannetjestegel verwijst daarna naar de hoofdfoto, zodat dezelfde opname maar één keer in de hoofdsecties staat
-(kwaliteitsnorm §3.3). Daarna: python3 tools/species/build.py.
+(kwaliteitsnorm §3.3). Bevestig het exacte beeld ook in de beeldinventaris en de M4-audit.
+Daarna: python3 tools/species/build.py.
 """
 import hashlib
 import json

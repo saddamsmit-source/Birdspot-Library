@@ -4088,9 +4088,7 @@
    "note": "Gierzwaluw in vrije vlucht, met lange, smalle vleugels en een gespreide gevorkte staart."
   },
   "/assets/species/plumage/sp029-adult_m-buik.webp": {
-   "refs": [
-    "sp029 GUIDE_PLUMAGE.adult_m"
-   ],
+   "refs": [],
    "sha1": "367f70aba17ac25608491f9a54b0f77fa86e1e2d",
    "class": "stilstaand",
    "airborne": false,
@@ -4100,8 +4098,7 @@
   },
   "/assets/species/plumage/sp029-hero-portrait.webp": {
    "refs": [
-    "sp029 GUIDE_POSES[1]",
-    "sp029 GUIDE_HEROES"
+    "sp029 GUIDE_POSES[1]"
    ],
    "sha1": "c3ddbe3d52b02ced8ebc098bab238ef3e0fb5c3f",
    "class": "stilstaand",
@@ -4109,6 +4106,19 @@
    "source": "M4-beeldreview 2026-12-02",
    "decision": "goedgekeurd",
    "note": "Volwassen Koolmees op een verticale tak, met een scherpe kop en de hele vogel in beeld; buik afgewend, daarom zonder geslachtslabel."
+  },
+  "/assets/species/plumage/sp029-hero-sharp.webp": {
+   "refs": [
+    "sp029 GUIDE_PHOTOS",
+    "sp029 GUIDE_HEROES",
+    "sp029 GUIDE_PLUMAGE.adult_m"
+   ],
+   "sha1": "827267afb5d2fc5d6421c4b6e8858ce6b1c97fff",
+   "class": "stilstaand",
+   "airborne": false,
+   "source": "F3-REV2-R19a · Charles J. Sharp, origineel gecontroleerd 2-12-2026",
+   "decision": "goedgekeurd",
+   "note": "Volwassen mannetje op een tak. Oog, borst, brede zwarte buikstreep, poten en staart staan in de 4:5-uitsnede."
   },
   "/assets/species/plumage/sp029-adult_f-buik.webp": {
    "refs": [
