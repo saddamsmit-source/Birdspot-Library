@@ -18254,7 +18254,150 @@
             "observation": "Frankrijk: vrije vlucht met donkere vleugels, roestbruine hals/hoekige halsknik en ver uitstekende tenen; geen nieuw geslacht of ondersoort.",
             "publication": "retained; independent biological review open"
           }
-        ]
+        ],
+        "secondReview": {
+          "round": "F3-REV2-R23",
+          "date": "2026-12-02",
+          "base": "e72bb0f7f66c4f76675e6b9066059558e40eedb0",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R23_PURPERREIGER_KWAK_GRAUWE_GANS_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto (Volwassen)",
+              "path": "/assets/showcase/sp084.webp",
+              "blobSha": "490949fd8002f817c7abbb254d26900cc2efdb61",
+              "source": "https://commons.wikimedia.org/wiki/File:Purple_heron_in_Zimbabwe.jpg",
+              "author": "Bernard Gagnon",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: slanke reiger, roodbruine hals met zwarte strepen, donkere rug)",
+              "quality": "PARTIALLY TESTED (scherp, maar de vogel beslaat een klein deel van het beeld tussen vegetatie; op 390 px weinig detail)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslachten gelijk)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronderegistratie; archiefbewijs origcheck-r23: zelfde opname (r=1.0), auteur en licentie gelijk; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "f3dfbfb45846ead5567f28bac37c1de4ef58167e",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r23/origcheck.json",
+              "findings": "Zimbabwe/Zambezi; geen Europese of ondersoortclaim."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp084-juv-europa.webp",
+              "blobSha": "7fc21807e9bd0867045297f6c0c044f5d5b63f58",
+              "source": "https://commons.wikimedia.org/wiki/File:Gar%C3%A7a-vermelha,_juvenil,_Purple_Heron,_juvenile_(50904679921).jpg",
+              "author": "Luiz Lapa",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (visueel: geelbruin kleed, licht gerande dekveren, slanke hals)",
+              "quality": "VERIFIED",
+              "roleCheck": "PARTIALLY TESTED (leeftijd volgt bron en kleed; Vogelbescherming: jongen geelbruin tot het tweede jaar)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronderegistratie; archiefbewijs origcheck-r23: zelfde opname (r=1.0), auteur en licentie gelijk; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "03b76e82484672e02dcad1923682aee54c30468f",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r23/origcheck.json",
+              "findings": "Portugal, Luiz Lapa."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp084-flight.webp",
+              "blobSha": "1fda4921d211d65c2040fcf03642d8ad67b398ca",
+              "source": "https://commons.wikimedia.org/wiki/File:Purple_heron_in_flight_01.jpg",
+              "author": "Alexis Lours",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: hoekige halsknik, ver uitstekende tenen)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (In vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronderegistratie; archiefbewijs origcheck-r23: zelfde opname (r=1.0), auteur en licentie gelijk; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "e786ffe7d315791560a4c9280d71716a59dd0756",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r23/origcheck.json",
+              "findings": "Frankrijk, Alexis Lours."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 2-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/purperreiger",
+              "readDate": "2026-12-02",
+              "findings": "78-90 cm, spanwijdte 120-150 cm; roodbruine hals met zwarte strepen; man gemiddeld iets groter; jong geelbruin tot het tweede jaar; in vlucht hoekige keelzak en ver uitstekende tenen; schaarse broedvogel 1.400-1.475 paar (2025), wegtrekkend; terugkeer maart-mei, vertrek augustus-september; 1-5 overwinteraars; sinds 2017 niet meer op de Rode Lijst; lijkt op Blauwe Reiger en Roerdomp."
+            },
+            "sovon": {
+              "status": "VERIFIED (stats.sovon.nl 1240 gelezen 2-12-2026)",
+              "url": "https://stats.sovon.nl/stats/soort/1240",
+              "findings": "1.400-1.475 paren (2025); toename sinds 1980 en laatste 12 jaar; vertrek augustus-september; geen Rode Lijst-status."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "redList": {
+              "status": "VERIFIED (geen Rode Lijst; app toont niets)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (hals, vlucht, jong, geslachten gelijk)",
+            "statusAndHabitat": "PARTIALLY TESTED (status Zomergast en frequentie Schaars kloppen; maanden \"apr-sep\" terwijl terugkeer vanaf maart; lengte \"ca. 75-90 cm\" volgt de biometrieregel tegenover VB 78-90 cm)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Purperreiger ↔ Blauwe Reiger",
+              "bothDirections": "VERIFIED (3 fototabs beide richtingen, 320/360/390 px)",
+              "photoEquivalence": "VERIFIED",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Purperreiger ↔ Kwak (jong)",
+              "bothDirections": "VERIFIED (1 fototab beide richtingen)",
+              "photoEquivalence": "VERIFIED",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Purperreiger ↔ Roerdomp",
+              "bothDirections": "VERIFIED (tekst beide richtingen; fotopaar verborgen)",
+              "photoEquivalence": "N/A",
+              "diagnosticText": "VERIFIED"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (2 opnamen technisch afspeelbaar; luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp084-a1.mp3",
+                "label": "Vluchtroep",
+                "source": "https://commons.wikimedia.org/wiki/File:Ardea_purpurea_-_Purple_Heron_XC432223.mp3",
+                "author": "Joost van Bruggen",
+                "license": "CC BY-SA 4.0",
+                "sha256": "ae9e1a1e090bdea2627f053aae300e9e049d3f71e0873e29abeec9a5b4efcdf2",
+                "technical": "VERIFIED (deze SHA: ffmpeg decodeert het hele bestand zonder fouten; Chromium speelt af op 320/360/390 px)",
+                "rights": "PARTIALLY TESTED (archief: eerste-rondecontrole bronlabel en licentie; Commons deze sessie niet bereikbaar)",
+                "listening": "NOT TESTED (geen onafhankelijke auditieve determinatie)"
+              },
+              {
+                "path": "/assets/species/audio/sp084-a2.mp3",
+                "label": "Alarmroep",
+                "source": "https://commons.wikimedia.org/wiki/File:Ardea_purpurea_-_Purple_Heron_XC135429.ogg",
+                "author": "Sudipto Roy",
+                "license": "CC BY-SA 3.0",
+                "sha256": "83f27f07fe5207d20983932f1463cbaeffd27175791307be0f7e9ae948a6b67b",
+                "technical": "VERIFIED (deze SHA: ffmpeg decodeert het hele bestand zonder fouten; Chromium speelt af op 320/360/390 px)",
+                "rights": "PARTIALLY TESTED (archief: eerste-rondecontrole bronlabel en licentie; Commons deze sessie niet bereikbaar)",
+                "listening": "NOT TESTED (geen onafhankelijke auditieve determinatie)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "Chromium 320/360/390 px: echte soortkaarten, fotopaar Kwak/Purperreiger, vier tekstrichtingen, zes technische afspeelbeurten (tests/test_f3_rev2_r23_browser.py)",
+          "materialGaps": [
+            "Hoofdfoto: vogel klein in beeld tussen vegetatie; geen sterke snelle-veldcheckfoto (§3.5).",
+            "Maanden \"apr-sep\": Vogelbescherming noemt terugkeer in maart-mei.",
+            "Opnamen niet onafhankelijk beluisterd; ANWB niet ingezien."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -18388,7 +18531,151 @@
           }
         ],
         "contentStatus": "PARTIALLY REVIEWED (not FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device/offline/release; targeted R24 browser proof per exact SHA in PR #317."
+        "functionTests": "DEFERRED BY OWNER for physical device/offline/release; targeted R24 browser proof per exact SHA in PR #317.",
+        "secondReview": {
+          "round": "F3-REV2-R23",
+          "date": "2026-12-02",
+          "base": "e72bb0f7f66c4f76675e6b9066059558e40eedb0",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R23_PURPERREIGER_KWAK_GRAUWE_GANS_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto (Volwassen)",
+              "path": "/assets/showcase/sp085.webp",
+              "blobSha": "760a934cfee68a822827c357afedeeb11f618532",
+              "source": "https://commons.wikimedia.org/wiki/File:Nycticorax_nycticorax_5.jpg",
+              "author": "Mike & Chris",
+              "license": "CC BY-SA 2.0",
+              "identity": "VERIFIED (visueel: zwarte kruin en rug, grijze vleugel, rood oog, dikke zwarte snavel)",
+              "quality": "VERIFIED (scherp, groot in beeld)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geen geslachtsverschil)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronderegistratie; archiefbewijs origcheck-r24: zelfde opname (r=1.0), auteur en licentie gelijk; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "85b870e2e84bbe61ce3f2e3d391dd6fa9955fed4",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r24/origcheck.json",
+              "findings": "Mike & Chris."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp085-juv.webp",
+              "blobSha": "021c649c6b5663344dee59463cd863c09b15f1d8",
+              "source": "https://commons.wikimedia.org/wiki/File:Nycticorax_nycticorax_young.jpg",
+              "author": "Matteo Sorrentino",
+              "license": "CC BY-SA 3.0",
+              "identity": "VERIFIED (visueel: bruin met witte druppels, gestreepte borst, gelige snavelbasis)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (Juveniel volgens Vogelbescherming-kenmerken)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronderegistratie; archiefbewijs origcheck-r24: zelfde opname (r=1.0), auteur en licentie gelijk; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "b762043b6e05f7f8b4278dcec5345b5e19e84647",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r24/origcheck.json",
+              "findings": "Matteo Sorrentino."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp085-flight.webp",
+              "blobSha": "606f8bb94309e3f8f114fffe66c2ff547f0dddd1",
+              "source": "https://commons.wikimedia.org/wiki/File:Black-crowned_night_heron_(Nycticorax_nycticorax)_in_flight.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: volwassen, zwarte kruin, grijze brede vleugels)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (In vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronderegistratie; archiefbewijs origcheck-r24: uitsnede, automatische r=0.96 (visueel dezelfde opname), auteur en licentie gelijk; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "ab583fe83f5e0d451ee135836c086a2c66b4f7af",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r24/origcheck.json",
+              "findings": "Charles J. Sharp; uitsnede."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 2-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kwak",
+              "readDate": "2026-12-02",
+              "findings": "56-65 cm, spanwijdte 90-100 cm; volwassen zwarte kruin en rug, grijze vleugels, rood oog; jong met gele snavel en witte druppels; 2e zomer valer; 60-65 broedparen (2025), uiterst schaars, gedeeltelijk wegtrekkend; 30-50 overwinteraars; Rode Lijst ernstig bedreigd; lijkt op Roerdomp en Ralreiger; roep hard krakend."
+            },
+            "sovon": {
+              "status": "VERIFIED (stats.sovon.nl 1040 gelezen 2-12-2026)",
+              "url": "https://stats.sovon.nl/stats/soort/1040",
+              "findings": "60-65 paren (2025); toename sinds 1989 en laatste 12 jaar; winter max. 30-50; gedeeltelijk trekkend; Rode Lijst ernstig bedreigd."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "redList": {
+              "status": "VERIFIED (Ernstig bedreigd in app en bronnen)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "PARTIALLY TESTED (volwassen kenmerken kloppen; jeugdtekst noemt de gele snavel niet)",
+            "statusAndHabitat": "PARTIALLY TESTED (status alleen Zomergast; bronnen noemen 30-50 overwinteraars)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Kwak ↔ Blauwe Reiger (jong, vlucht)",
+              "bothDirections": "VERIFIED (2 fototabs)",
+              "photoEquivalence": "VERIFIED",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Kwak ↔ Purperreiger (jong)",
+              "bothDirections": "VERIFIED",
+              "photoEquivalence": "VERIFIED",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Kwak ↔ Roerdomp (sp243) / Ralreiger (sp458)",
+              "bothDirections": "NOT TESTED (ontbreekt; Vogelbescherming noemt beide)",
+              "photoEquivalence": "NOT TESTED",
+              "diagnosticText": "NOT TESTED"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (2 opnamen technisch afspeelbaar; luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp085-a1.mp3",
+                "label": "Roep",
+                "source": "https://commons.wikimedia.org/wiki/File:Nycticorax_nycticorax_-_Black-crowned_Night_Heron_XC383999.mp3",
+                "author": "Jan Cibulka",
+                "license": "CC BY-SA 3.0",
+                "sha256": "b28d8abc4f3e58ba42b0c025e08599db782e0506fe82e90313767ecf97ab7257",
+                "technical": "VERIFIED (deze SHA: ffmpeg decodeert het hele bestand zonder fouten; Chromium speelt af op 320/360/390 px)",
+                "rights": "PARTIALLY TESTED (archief: eerste-rondecontrole bronlabel en licentie; Commons deze sessie niet bereikbaar)",
+                "listening": "NOT TESTED (geen onafhankelijke auditieve determinatie)"
+              },
+              {
+                "path": "/assets/species/audio/sp085-a2.mp3",
+                "label": "Vluchtroep",
+                "source": "https://commons.wikimedia.org/wiki/File:Nycticorax_nycticorax_-_Black-crowned_Night_Heron_XC431999.mp3",
+                "author": "Joost van Bruggen",
+                "license": "CC BY-SA 4.0",
+                "sha256": "247185f22fbf574e994aae77da44cbaf8f785f4b6eb7db715eb322dad3729a21",
+                "technical": "VERIFIED (deze SHA: ffmpeg decodeert het hele bestand zonder fouten; Chromium speelt af op 320/360/390 px)",
+                "rights": "PARTIALLY TESTED (archief: eerste-rondecontrole bronlabel en licentie; Commons deze sessie niet bereikbaar)",
+                "listening": "NOT TESTED (geen onafhankelijke auditieve determinatie)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "Chromium 320/360/390 px: echte soortkaarten, fotopaar Kwak/Purperreiger, vier tekstrichtingen, zes technische afspeelbeurten (tests/test_f3_rev2_r23_browser.py)",
+          "materialGaps": [
+            "Status mist de 30-50 overwinteraars (Vogelbescherming, Sovon).",
+            "Jeugdtekst mist de gele snavel die Vogelbescherming noemt.",
+            "Vergelijking met Roerdomp en Ralreiger ontbreekt.",
+            "Opnamen niet onafhankelijk beluisterd; ANWB niet ingezien."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -18522,7 +18809,145 @@
           }
         ],
         "contentStatus": "PARTIALLY REVIEWED (not FULL PASS)",
-        "functionTests": "DEFERRED BY OWNER for physical device/offline/release; targeted R24 browser proof per exact SHA in PR #317."
+        "functionTests": "DEFERRED BY OWNER for physical device/offline/release; targeted R24 browser proof per exact SHA in PR #317.",
+        "secondReview": {
+          "round": "F3-REV2-R23",
+          "date": "2026-12-02",
+          "base": "e72bb0f7f66c4f76675e6b9066059558e40eedb0",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R23_PURPERREIGER_KWAK_GRAUWE_GANS_2026-12-02_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp086.webp",
+              "blobSha": "75cca6776840a5971a92ea37827c480705c946a0",
+              "source": "https://commons.wikimedia.org/wiki/File:Greylag_Goose_-_St_James%27s_Park,_London_-_Nov_2006.jpg",
+              "author": "David Iliff (Diliff)",
+              "license": "CC BY-SA 3.0",
+              "identity": "VERIFIED (visueel: forse bruingrijze gans, oranje snavel, roze poten)",
+              "quality": "VERIFIED (scherp, volledige vogel)",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen; geslachten gelijk)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronderegistratie; archiefbewijs origcheck-r24: zelfde opname (r=1.0), auteur en licentie gelijk; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "70101fd500cf5a7f703a65250b2c17d0992cc558",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r24/origcheck.json",
+              "findings": "St James's Park, Londen; wilde herkomst niet bewezen, geen claim."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp086-flight.webp",
+              "blobSha": "51939c92c8d56d4430f9ce50a625bf157004c7bc",
+              "source": "https://commons.wikimedia.org/wiki/File:Greylag_goose_(Anser_anser)_in_flight_Marken.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: lichte voorvleugel tegen donkere slagpennen)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (In vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronderegistratie; archiefbewijs origcheck-r24: zelfde opname (r=1.0), auteur en licentie gelijk; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "24ccb9852d146c2864968f96a8d18f854a17bc20",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r24/origcheck.json",
+              "findings": "Marken, Charles J. Sharp."
+            },
+            {
+              "role": "Overige herkenningsfoto's (Donsjong)",
+              "path": "/assets/species/plumage/sp086-juv.webp",
+              "blobSha": "94c7ce664100cce2ed1e778c8824454b9b76bf4f",
+              "source": "https://commons.wikimedia.org/wiki/File:Graugans-Jungtier-Schwalm-Nette-2013-01.jpg",
+              "author": "Tuxyso / Wikimedia Commons",
+              "license": "CC BY-SA 3.0",
+              "identity": "VERIFIED (visueel: donsjong)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (Donsjong)",
+              "rightsREV2": "PARTIALLY TESTED (blob gelijk aan de eerste-ronderegistratie; archiefbewijs origcheck-r24: zelfde opname (r=1.0), auteur en licentie gelijk; deze sessie geen hercontrole van het bronorigineel: proxy weigert Commons)",
+              "sourceSha1": "db3119e9962d1f0fa684d40e54d03fa285c06024",
+              "rightsEvidence": "docs/media-intake/2026-11-20/origcheck-r24/origcheck.json",
+              "findings": "Tuxyso."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 2-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/grauwe-gans",
+              "readDate": "2026-12-02",
+              "findings": "76-89 cm, spanwijdte 147-180 cm; grootste bruingrijze gans, oranjeroze snavel en poten, tweekleurige ondervleugel; zeer talrijke broedvogel 100.000-165.000 paar; gedeeltelijk wegtrekkend; doortrekker en wintergast in zeer groot aantal (550.000-670.000); lijkt op Taiga- en Toendrarietgans, Dwerggans, Kleine Rietgans en Kolgans."
+            },
+            "sovon": {
+              "status": "VERIFIED (stats.sovon.nl 1610 gelezen 2-12-2026)",
+              "url": "https://stats.sovon.nl/stats/soort/1610",
+              "findings": "100.000-165.000 paren (2018-2020); sterke toename sinds 1990; winter max. 550.000-670.000; trekmaximum 550.000-660.000 in november; geen Rode Lijst."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "redList": {
+              "status": "VERIFIED (geen Rode Lijst)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (snavel, poten, voorvleugel, jong)",
+            "statusAndHabitat": "PARTIALLY TESTED (statustegel \"Standvogel, ook wintergast\" mist doortrekker; trekmaximum 550.000-660.000 in november)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Grauwe Gans ↔ Kolgans",
+              "bothDirections": "VERIFIED (tekst beide richtingen; fotopaar verborgen)",
+              "photoEquivalence": "N/A",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Grauwe Gans ↔ Kleine Rietgans (sp123) / Toendrarietgans (sp122) / Taigarietgans (sp183) / Dwerggans (sp182)",
+              "bothDirections": "NOT TESTED (ontbreekt; Vogelbescherming noemt ze)",
+              "photoEquivalence": "NOT TESTED",
+              "diagnosticText": "NOT TESTED"
+            }
+          ],
+          "audio": {
+            "status": "PARTIALLY TESTED (2 opnamen technisch afspeelbaar; luistercontrole open)",
+            "files": [
+              {
+                "path": "/assets/species/audio/sp086-a1.mp3",
+                "label": "Vluchtroep",
+                "source": "https://commons.wikimedia.org/wiki/File:Anser_anser_-_Greylag_Goose_XC436358.mp3",
+                "author": "Joost van Bruggen",
+                "license": "CC BY-SA 4.0",
+                "sha256": "acd30dc426bb09c471d145d4bbf9b58ec7c2d096a47135c5e147a4c04ae2efcb",
+                "technical": "VERIFIED (deze SHA: ffmpeg decodeert het hele bestand zonder fouten; Chromium speelt af op 320/360/390 px)",
+                "rights": "PARTIALLY TESTED (archief: eerste-rondecontrole bronlabel en licentie; Commons deze sessie niet bereikbaar)",
+                "listening": "NOT TESTED (geen onafhankelijke auditieve determinatie)"
+              },
+              {
+                "path": "/assets/species/audio/sp086-a2.mp3",
+                "label": "Nachtelijke vluchtroep",
+                "source": "https://commons.wikimedia.org/wiki/File:Anser_anser_-_Greylag_Goose_XC518305.mp3",
+                "author": "Jens Loose",
+                "license": "CC BY-SA 4.0",
+                "sha256": "88925ba805081c49de0e0eabd727361662f0e3c40fcf6027b749e9a0da31657b",
+                "technical": "VERIFIED (deze SHA: ffmpeg decodeert het hele bestand zonder fouten; Chromium speelt af op 320/360/390 px)",
+                "rights": "PARTIALLY TESTED (archief: eerste-rondecontrole bronlabel en licentie; Commons deze sessie niet bereikbaar)",
+                "listening": "NOT TESTED (geen onafhankelijke auditieve determinatie)"
+              }
+            ],
+            "candidates": []
+          },
+          "browser": "Chromium 320/360/390 px: echte soortkaarten, fotopaar Kwak/Purperreiger, vier tekstrichtingen, zes technische afspeelbeurten (tests/test_f3_rev2_r23_browser.py)",
+          "materialGaps": [
+            "Statuslabel mist doortrekker (trekmaximum 550.000-660.000 in november).",
+            "Vergelijking met Kleine Rietgans en Toendrarietgans ontbreekt (lichte voorvleugel en roze poten zijn de verwarringsbron).",
+            "Geen foto van een ouder jong; alleen donsjong.",
+            "Opnamen niet onafhankelijk beluisterd; ANWB niet ingezien."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -26051,12 +26476,26 @@
           "note": "Eigenaar keurde B goed voor Blauwe Reiger, Kleine Zilverreiger en Grote Zilverreiger (opdracht 2-12-2026 ca. 20:40 CET, vastgelegd in writerclaim).",
           "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7356557428"
         }
+      },
+      {
+        "round": "F3-REV2-R23",
+        "species": [
+          "sp084",
+          "sp085",
+          "sp086"
+        ],
+        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "date": "2026-12-02",
+        "baseSHA": "e72bb0f7f66c4f76675e6b9066059558e40eedb0",
+        "ownerStart": "2-12-2026: eigenaar vraagt R23 na uitvoering van R22-besluit B, in registervolgorde",
+        "dossier": "docs/fotokwaliteit/F3_REV2_R23_PURPERREIGER_KWAK_GRAUWE_GANS_2026-12-02_DRAFT.md",
+        "pr": 443
       }
     ],
     "counts": {
       "total": 140,
-      "reexamined": 66,
-      "ownerGateOpen": 3,
+      "reexamined": 69,
+      "ownerGateOpen": 6,
       "ownerDecisions": 63,
       "secondReviewClosed": 0,
       "fullF3Pass": 0

@@ -23,6 +23,7 @@ jobs:
           node tests/test_f3_rev2_r20.mjs
           node tests/test_f3_rev2_r21.mjs
           node tests/test_f3_rev2_r22.mjs
+          node tests/test_f3_rev2_r23.mjs
           node tests/test_f3_rev2_r18.mjs
           node tests/test_f3_rev2_r17.mjs
           node tests/test_f3_rev2_r16.mjs
@@ -38,5 +39,6 @@ jobs:
         run: |
           set -o pipefail
           python tests/test_f3_rev2_r18_browser.py 2>&1 | tee r18_browser.log
+          python tests/test_f3_rev2_r23_browser.py 2>&1 | tee r23_browser.log
           python tests/test_mezen_models.py 2>&1 | tee mezen.log
           python tests/test_species_data.py 2>&1 | tail -3
