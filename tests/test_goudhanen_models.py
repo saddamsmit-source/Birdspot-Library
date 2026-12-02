@@ -33,16 +33,22 @@ def model_files():
 def check_cards(page, base, files):
     for name, species in BIRDS:
         boot(page, base + '?3dtest=0')
-        open_species(page, name, species)
-        expect(page.get_by_role('button', name='3D bekijken', exact=True)).to_have_count(0)
-        boot(page, base + '?3dtest=1')
         model_url = '**/' + files[species][0]
         with page.expect_request(model_url, timeout=30_000):
-            view = display_bird(page, name, species)
+            view = display_bird(page, name, species, title=f'{name} · 3D')
         for label in ('Vergelijk de soorten', 'Vergelijk met'):
             expect(page.get_by_role('button', name=label, exact=True)).to_have_count(0)
         expect(view.locator('[data-vp]')).to_have_count(1)
         expect(view.locator('.m3d-vplabel')).to_have_text('Mannetje · AI-model')
+        opening = view.evaluate('el => el.m3d.camera()')
+        assert 24 < opening['elevation'] < 29
+        opening_male = pixels(view)
+        view.get_by_role('button', name='Vrouwtje', exact=True).click()
+        expect(view).to_have_attribute('data-m3d-sex', 'female')
+        assert visible_change(opening_male, pixels(view)) > .0008, (name, page.viewport_size)
+        assert view.evaluate('el => el.m3d.camera()') == opening
+        view.get_by_role('button', name='Mannetje', exact=True).click()
+        expect(view).to_have_attribute('data-m3d-sex', 'male')
         view.get_by_role('button', name='Bovenaanzicht', exact=True).click()
         assert view.evaluate('el => el.m3d.camera().elevation') > 85
         view.get_by_role('button', name='Kruin', exact=True).click()
@@ -74,8 +80,8 @@ def check_offline(browser, base, files):
     }"""
     paths = [asset for _, species in BIRDS for asset in files[species]]
     for index, bird in enumerate(BIRDS):
-        boot(page, base + '?3dtest=1')
-        view = display_bird(page, *bird)
+        boot(page, base)
+        view = display_bird(page, *bird, title=f'{bird[0]} · 3D')
         view.get_by_role('button', name='Bewaar offline', exact=True).click()
         expect(view.get_by_role('button', name='Wis offline 3D', exact=True)).to_be_enabled(timeout=40_000)
         assert page.evaluate(cache_has, paths) == [True] * (3 * (index + 1)) + [False] * (3 * (1 - index))
@@ -84,13 +90,13 @@ def check_offline(browser, base, files):
     context.set_offline(True)
     for bird in BIRDS:
         boot(page, base)
-        view = display_bird(page, *bird)
+        view = display_bird(page, *bird, title=f'{bird[0]} · 3D')
         view.get_by_role('button', name='Vrouwtje', exact=True).click()
         expect(view).to_have_attribute('data-m3d-sex', 'female')
         page.keyboard.press('Escape')
     context.set_offline(False)
     boot(page, base)
-    view = display_bird(page, *BIRDS[0])
+    view = display_bird(page, *BIRDS[0], title=f'{BIRDS[0][0]} · 3D')
     view.get_by_role('button', name='Wis offline 3D', exact=True).click()
     expect(view.get_by_role('button', name='Bewaar offline', exact=True)).to_be_enabled()
     assert page.evaluate(cache_has, paths) == [False] * 3 + [True] * 3
@@ -101,11 +107,12 @@ def check_fallback(browser, base, files):
     page = browser.new_page(viewport={'width': 390, 'height': 850}, service_workers='block')
     for name, species in BIRDS:
         page.route('**/' + files[species][0], lambda route: route.abort())
-        boot(page, base + '?3dtest=1')
+        boot(page, base)
         open_species(page, name, species)
         page.get_by_role('button', name='3D bekijken', exact=True).click()
-        view = page.get_by_role('dialog', name=f'{name} · 3D-veldproef', exact=True)
+        view = page.get_by_role('dialog', name=f'{name} · 3D', exact=True)
         expect(view).to_have_attribute('data-m3d-state', 'fallback')
+        expect(view.locator('[data-m3d-fallback]')).to_contain_text('vrouwtje')
         image = view.locator('img')
         assert image.get_attribute('src').endswith(files[species][2])
         image.evaluate('image => image.decode()')

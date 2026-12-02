@@ -1,5 +1,11 @@
 # Goudhaantje en Vuurgoudhaan in 3D
 
+## Kandidaat 1.27.115
+
+De twee modellen openen via **3D bekijken** op de gewone soortkaarten, ook met de proefmodus uit. Het hogere driekwartbeeld zet zowel het gezicht als de voorzijde van de kruin in beeld. De kleuren komen uit de bestaande, afzonderlijke modeltexturen. In **Kruin** wissel je bij gelijke kijkhoek tussen volwassen mannetje en vrouwtje. De tekst bij het terugvalbeeld noemt de kruintinten van beide geslachten.
+
+## Veldproef 1.27.113
+
 2 december 2026 · Aviandra 1.27.113 · #446 · TEST_ONLY
 
 Open de app met `?3dtest=1` en zoek in de veldgids op Goudhaantje of Vuurgoudhaan. **3D bekijken** opent het afzonderlijk gegenereerde model van die soort. Gebruik **Gezicht** voor de soortkenmerken en **Kruin** om bij dezelfde kijkhoek tussen volwassen mannetje en vrouwtje te wisselen. Elke soort kan zelfstandig offline worden bewaard. **Vergelijk met** is een vervolgwens van de eigenaar.
