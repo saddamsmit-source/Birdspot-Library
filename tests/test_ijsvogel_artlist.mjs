@@ -16,8 +16,14 @@ test('only the three approved species offer the 3D entry without a preview flag'
   assert.equal(hasSpeciesModel('constructor'), false);
   for (const model of models) {
     if (model.guideStatus === 'TEST_ONLY') {
-      assert.equal(hasSpeciesModel(model.species), false);
-      assert.equal(model.mode, 'single');
+      const birds = model.mode === 'pair'
+        ? [model.a, model.b].map(id => models.find(bird => bird.id === id))
+        : [model];
+      for (const bird of birds) {
+        assert.equal(bird.guideStatus, 'TEST_ONLY');
+        assert.equal(bird.mode, 'single');
+        assert.equal(hasSpeciesModel(bird.species), false);
+      }
       continue;
     }
     assert.equal(model.guideStatus, 'RELEASED');

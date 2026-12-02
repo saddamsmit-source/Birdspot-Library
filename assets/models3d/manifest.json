@@ -1943,6 +1943,313 @@
         "elevation": 26,
         "distanceFactor": 0.82
       }
+    },
+    {
+      "id": "goudhaantje",
+      "species": "sp063",
+      "speciesLabel": "Goudhaantje",
+      "mode": "single",
+      "pose": "staand",
+      "guideStatus": "TEST_ONLY",
+      "sexes": [
+        {
+          "key": "male",
+          "label": "Mannetje"
+        },
+        {
+          "key": "female",
+          "label": "Vrouwtje",
+          "albedo": "assets/models3d/sp063-tripo-veld-vrouwtje.webp"
+        }
+      ],
+      "variants": [
+        {
+          "key": "adult",
+          "label": "Volwassen",
+          "file": "assets/models3d/sp063-tripo-veld.glb",
+          "aiGenerated": true,
+          "bytes": 4532132,
+          "sha256": "5317c8aa00a883546d372a55fe121fdd18f433a966af83575d7276b65d009864"
+        }
+      ],
+      "anchors": {
+        "crown": {
+          "position": [
+            0.029461,
+            0.033525,
+            0.000249
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        "face": {
+          "position": [
+            0.029461,
+            0.024986,
+            0.008373
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wing": {
+          "position": [
+            -0.007956,
+            0.008329,
+            0.008358
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "chips": [
+        {
+          "key": "crown",
+          "anchor": "crown",
+          "label": "Kruin",
+          "text": {
+            "male": "Warm oranje midden met gele randen en twee donkere zijstrepen.",
+            "female": "Een overwegend gele middenkruin, omlijst door twee donkere zijstrepen."
+          },
+          "view": {
+            "azimuth": 10,
+            "elevation": 76,
+            "distanceFactor": 0.4
+          },
+          "caution": "De kruin ligt vaak plat. Aan een vluchtige zijblik kun je het geslacht meestal niet met zekerheid aflezen."
+        },
+        {
+          "key": "face",
+          "anchor": "face",
+          "label": "Gezicht",
+          "text": "Egaal grijsbeige, met een lichte zone rond het zwarte oog. De opvallende witte wenkbrauw en zwarte oogstreep horen bij de Vuurgoudhaan.",
+          "view": {
+            "azimuth": 24,
+            "elevation": 9,
+            "distanceFactor": 0.39
+          }
+        },
+        {
+          "key": "wing",
+          "anchor": "wing",
+          "label": "Vleugelstrepen",
+          "text": "Lichte streepjes op de samengevouwen olijfgroene vleugel. Kijk ook naar het gezicht voor het soortverschil.",
+          "view": {
+            "azimuth": 0,
+            "elevation": 16,
+            "distanceFactor": 0.54
+          }
+        }
+      ],
+      "note": "AI-model van een volwassen vogel. In rust kunnen gele veertjes het oranje in de kruin bedekken.",
+      "fallback": [
+        "Egaal grijsbeige, met een lichte zone rond het zwarte oog. De opvallende witte wenkbrauw en zwarte oogstreep horen bij de Vuurgoudhaan."
+      ],
+      "fallbackImage": "assets/models3d/sp063-tripo-veld-preview.jpg",
+      "standingQuarterView": {
+        "azimuth": 22,
+        "elevation": 15,
+        "distanceFactor": 0.9
+      },
+      "standingTopView": true
+    },
+    {
+      "id": "vuurgoudhaan",
+      "species": "sp064",
+      "speciesLabel": "Vuurgoudhaan",
+      "mode": "single",
+      "pose": "staand",
+      "guideStatus": "TEST_ONLY",
+      "sexes": [
+        {
+          "key": "male",
+          "label": "Mannetje"
+        },
+        {
+          "key": "female",
+          "label": "Vrouwtje",
+          "albedo": "assets/models3d/sp064-tripo-veld-vrouwtje.webp"
+        }
+      ],
+      "variants": [
+        {
+          "key": "adult",
+          "label": "Volwassen",
+          "file": "assets/models3d/sp064-tripo-veld.glb",
+          "aiGenerated": true,
+          "bytes": 4511860,
+          "sha256": "ff72464b399edf0487439b180eb422f68f71a63d3bc371c5961fa9974890fd86"
+        }
+      ],
+      "anchors": {
+        "crown": {
+          "position": [
+            0.028325,
+            0.029027,
+            0.0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        "face": {
+          "position": [
+            0.035092,
+            0.019426,
+            0.007253
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wing": {
+          "position": [
+            -0.011405,
+            0.0094,
+            0.007534
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "chips": [
+        {
+          "key": "crown",
+          "anchor": "crown",
+          "label": "Kruin",
+          "text": {
+            "male": "Een uitgesproken oranje middenkruin met goudgele randen en zwarte zijstrepen.",
+            "female": "Een overwegend goudgele middenkruin met zwarte zijstrepen. Soms is er een zweem van oranje."
+          },
+          "view": {
+            "azimuth": 10,
+            "elevation": 76,
+            "distanceFactor": 0.4
+          },
+          "caution": "De kruin ligt vaak plat. Aan een vluchtige zijblik kun je het geslacht meestal niet met zekerheid aflezen."
+        },
+        {
+          "key": "face",
+          "anchor": "face",
+          "label": "Gezicht",
+          "text": "De brede witte wenkbrauw, zwarte oogstreep en lichte veeg onder het oog blijven bij beide geslachten zichtbaar.",
+          "view": {
+            "azimuth": 24,
+            "elevation": 9,
+            "distanceFactor": 0.39
+          }
+        },
+        {
+          "key": "wing",
+          "anchor": "wing",
+          "label": "Vleugelstrepen",
+          "text": "De lichte vleugelstrepen liggen onder de warme geelgroene nekzijde. Het sterkste verschil met het Goudhaantje zit in het gezicht.",
+          "view": {
+            "azimuth": 0,
+            "elevation": 16,
+            "distanceFactor": 0.54
+          }
+        }
+      ],
+      "note": "AI-model van een volwassen vogel. In rust kunnen gele veertjes het oranje in de kruin bedekken.",
+      "fallback": [
+        "De brede witte wenkbrauw, zwarte oogstreep en lichte veeg onder het oog blijven bij beide geslachten zichtbaar."
+      ],
+      "fallbackImage": "assets/models3d/sp064-tripo-veld-preview.jpg",
+      "standingQuarterView": {
+        "azimuth": 22,
+        "elevation": 15,
+        "distanceFactor": 0.9
+      },
+      "standingTopView": true
+    },
+    {
+      "id": "goudhanen",
+      "mode": "pair",
+      "pose": "staand",
+      "guideStatus": "TEST_ONLY",
+      "a": "goudhaantje",
+      "b": "vuurgoudhaan",
+      "variantLabel": "Geslacht",
+      "pairs": [
+        {
+          "key": "male",
+          "a": "male",
+          "b": "male",
+          "label": "Mannetjes"
+        },
+        {
+          "key": "female",
+          "a": "female",
+          "b": "female",
+          "label": "Vrouwtjes"
+        }
+      ],
+      "chips": [
+        {
+          "key": "crown",
+          "anchor": "crown",
+          "label": "Kruin",
+          "text": {
+            "male": "Beide mannetjes hebben oranje middenveren met gele randen. Bij de Vuurgoudhaan kan het oranje intenser zijn. Kijk voor soortherkenning ook naar het gezicht.",
+            "female": "Het Goudhaantje heeft hier een citroengele kern en de Vuurgoudhaan een goudgele. De kleur varieert per vogel. Gebruik de gezichtstekening voor de soort."
+          },
+          "view": {
+            "azimuth": 10,
+            "elevation": 76,
+            "distanceFactor": 0.4
+          },
+          "caution": "De kruin ligt vaak plat. Aan een vluchtige zijblik kun je het geslacht meestal niet met zekerheid aflezen."
+        },
+        {
+          "key": "face",
+          "anchor": "face",
+          "label": "Gezicht",
+          "text": "Het Goudhaantje heeft een rustig grijsbeige gezicht. De Vuurgoudhaan heeft een witte wenkbrauw met een zwarte oogstreep en een lichte veeg eronder.",
+          "view": {
+            "azimuth": 24,
+            "elevation": 9,
+            "distanceFactor": 0.39
+          }
+        },
+        {
+          "key": "wing",
+          "anchor": "wing",
+          "label": "Vleugelstrepen",
+          "text": "Beide soorten hebben lichte strepen op de gevouwen vleugel. Bij de Vuurgoudhaan springt ook de warme geelgroene nekzijde in het oog.",
+          "view": {
+            "azimuth": 0,
+            "elevation": 16,
+            "distanceFactor": 0.54
+          }
+        }
+      ],
+      "note": "AI-modellen van volwassen vogels, op dezelfde schaal. Gebruik Gezicht om de soorten te vergelijken. Kies Kruin en wissel van geslacht om de kleur te zien.",
+      "fallback": [
+        "Het Goudhaantje heeft een rustig grijsbeige gezicht. De Vuurgoudhaan heeft een witte wenkbrauw met een zwarte oogstreep en een lichte veeg eronder."
+      ],
+      "fallbackImage": "assets/models3d/goudhanen-tripo-veld-preview.jpg",
+      "standingQuarterView": {
+        "azimuth": 22,
+        "elevation": 15,
+        "distanceFactor": 0.9
+      },
+      "standingTopView": true
     }
   ]
 }

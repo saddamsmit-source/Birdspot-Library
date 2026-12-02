@@ -33,6 +33,19 @@ async function loadManifest() {
   return response.json();
 }
 
+function manifestModel(models, id) {
+  const model = models.find(item => item.id === id);
+  if (!model || model.mode !== 'pair' || typeof model.a !== 'string') return model;
+  const comparisonSide = speciesId => {
+    const species = models.find(item => item.id === speciesId);
+    return {
+      anchors: species.anchors,
+      variants: species.sexes.map(sex => ({ ...species.variants[0], ...sex, label: species.speciesLabel })),
+    };
+  };
+  return { ...model, a: comparisonSide(model.a), b: comparisonSide(model.b) };
+}
+
 async function loadEngine() {
   // Browsers onthouden een mislukte module-import op hetzelfde URL tot de pagina herlaadt.
   const url = engineAttempt ? `${THREE_URL}?retry=${engineAttempt}` : THREE_URL;
@@ -135,7 +148,7 @@ export function open3D({ id, title, returnFocus }) {
     try {
       const manifest = await loadManifest();
       if (closed) return;
-      model = manifest.models.find(item => item.id === id) || egretModel(manifest.models, id);
+      model = manifestModel(manifest.models, id) || egretModel(manifest.models, id);
       if (!model) throw new Error('Model ontbreekt');
       const engine = await loadEngine();
       if (closed) return;
@@ -178,11 +191,13 @@ async function createViewer({ THREE, model, body, overlay }) {
     side: { azimuth: 0, elevation: 5, distanceFactor: .93 },
     quarter: model.standingQuarterView ?? { azimuth: 30, elevation: 9, distanceFactor: .93 },
     front: { azimuth: 90, elevation: 4, distanceFactor: .93 },
+    top: { azimuth: 0, elevation: 89, distanceFactor: .88, level: true },
   };
   const hideVariants = standingPair
     ? model.pairs.length === 1
     : !pairMode && (flight || sex) && model.variants.length === 1;
-  const variants = `<div class="m3d-seg" role="group" aria-label="${pairMode || sex ? 'Kleed' : 'Geslacht'}" data-m3d-variants ${hideVariants ? 'hidden' : ''}></div>`;
+  const variantLabel = model.variantLabel ?? (pairMode || sex ? 'Kleed' : 'Geslacht');
+  const variants = `<div class="m3d-seg" role="group" aria-label="${esc(variantLabel)}" data-m3d-variants ${hideVariants ? 'hidden' : ''}></div>`;
   const variantError = '<p class="m3d-note" data-m3d-variant-error role="status" hidden></p>';
   const sexPicker = sex ? `<div class="m3d-plumage-picker m3d-seg" role="group" aria-label="Geslacht">
     ${model.sexes.map(choice => `<button type="button" data-m3d-sex="${esc(choice.key)}" aria-pressed="${choice === sex}">${esc(choice.label)}</button>`).join('')}
@@ -203,7 +218,8 @@ async function createViewer({ THREE, model, body, overlay }) {
       ${standing ? `<div class="m3d-seg" role="group" aria-label="Aanzicht">
           <button type="button" data-view="side">Zijaanzicht</button>
           <button type="button" data-view="quarter">Driekwart</button>
-          <button type="button" data-view="front">Vooraanzicht</button></div>`
+          <button type="button" data-view="front">Vooraanzicht</button>
+          ${model.standingTopView ? '<button type="button" data-view="top">Bovenaanzicht</button>' : ''}</div>`
         : flight ? `<div class="m3d-seg" role="group" aria-label="Aanzicht">
           <button type="button" data-view="under">Onder</button>
           <button type="button" data-view="top">Boven</button>
@@ -269,7 +285,8 @@ async function createViewer({ THREE, model, body, overlay }) {
   };
 
   async function loadIndividual(variant, choice) {
-    const key = `${variant.key}:${choice.key}`;
+    const file = choice.file ?? variant.file;
+    const key = `${file}:${variant.key}:${choice.key}`;
     if (!preparedModels.has(key)) {
       const map = choice.albedo || variant.albedo;
       if (map && !textureImages.has(map)) {
@@ -280,7 +297,7 @@ async function createViewer({ THREE, model, body, overlay }) {
           throw error;
         }));
       }
-      const prepared = Promise.all([loadGlb(choice.file ?? variant.file), textureImages.get(map)])
+      const prepared = Promise.all([loadGlb(file), textureImages.get(map)])
         .then(([source, albedo]) => {
           if (model.egretGeometry) return sculptEgret(source, model.species, choice.key, variant.key, albedo);
           const root = source.clone(true);
@@ -336,7 +353,8 @@ async function createViewer({ THREE, model, body, overlay }) {
       const p = model.pairs.find(x => x.key === selected);
       const left = model.a.variants.find(v => v.key === p.a);
       const right = model.b.variants.find(v => v.key === p.b);
-      const [leftRoot, rightRoot] = await Promise.all([loadGlb(left.file), loadGlb(right.file)]);
+      const loadSide = variant => variant.albedo ? loadIndividual(variant, variant) : loadGlb(variant.file);
+      const [leftRoot, rightRoot] = await Promise.all([loadSide(left), loadSide(right)]);
       if (disposed) return;
       setVariant('a', left, leftRoot);
       setVariant('b', right, rightRoot);
@@ -426,6 +444,7 @@ async function createViewer({ THREE, model, body, overlay }) {
     if (!w || !h) return;
     if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) renderer.setSize(w, h, false);
     if (standingPair) stage.classList.toggle('m3d-stage-stacked', w < 560);
+    const cameraPosition = featureOffsets && camera.position.clone();
     for (const vp of viewports()) {
       camera.aspect = vp.w / vp.h;
       camera.updateProjectionMatrix();
@@ -435,7 +454,7 @@ async function createViewer({ THREE, model, body, overlay }) {
       if (offset) camera.position.add(offset);
       renderer.render(slots[vp.key].scene, camera);
       placePointer(vp); // met dezelfde (eventueel verschoven) camera als de weergave
-      if (offset) camera.position.sub(offset);
+      if (offset) camera.position.copy(cameraPosition);
     }
     overlay.dataset.m3dFrames = String(Number(overlay.dataset.m3dFrames || 0) + 1);
   }
