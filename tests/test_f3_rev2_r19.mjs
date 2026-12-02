@@ -27,7 +27,9 @@ for (const id of R19) {
   assert.equal(r.round, 'F3-REV2-R19');
   assert.equal(r.status, 'PARTIALLY TESTED');
   assert.equal(r.fullPass, false);
-  assert.equal(r.ownerDecision.status, 'OPEN', 'nieuwe materiële lacunes vragen A/B/C');
+  // 2-12-2026: eigenaar koos B; resterende foto- en audiogaten blijven open geregistreerd.
+  assert.equal(r.ownerDecision.status, 'DECIDED'); assert.equal(r.ownerDecision.decision, 'B');
+  assert.ok(r.executed.length && r.ownerDecision.remainingOpen.length);
   assert.ok(r.materialGaps.length >= 2);
   assert.ok(existsSync(new URL('../' + r.dossier, import.meta.url)));
   assert.match(r.sources.anwb.status, /^NOT TESTED/);
@@ -73,4 +75,15 @@ for (const id of ['sp029', 'sp030']) {
 }
 assert.match(manifest.models.find(x => x.species === 'sp029').chips.find(c => c.key === 'borststreep').text.male, /vlek/);
 assert.match(manifest.models.find(x => x.species === 'sp030').chips.find(c => c.key === 'kruin').text.female, /duidelijk blauw/);
-console.log('F3-REV2-R19 structuur PASS: 57/140, R19 drie soorten met open eigenaarpoort, R18b uitgevoerd, mezencorrecties en 3D-bestanden consistent');
+// R19-B: tekst, status en vergelijkingen.
+assert.match(byId.get('sp067').distribution, /zeldzame trekvogel, vooral op de Waddeneilanden/);
+assert.equal(byId.get('sp068').statusLabel, 'Zomergast, ook doortrekker en schaarse wintergast');
+assert.equal(byId.get('sp068').statusExtra, 'trekvogel');
+import('../src/features/species/guideComparisons.js').then(({ GUIDE_COMPARISONS }) => {
+  for (const id of ['sp180', 'sp289']) {
+    const c = GUIDE_COMPARISONS.find(x => x.reciprocalText && x.birds.some(b => b.id === 'sp069') && x.birds.some(b => b.id === id));
+    assert.ok(c, 'Gele Kwikstaart ↔ ' + id); assert.match(c.birds.find(b => b.id === id).marks, /niet van Gele Kwikstaart te scheiden/);
+  }
+});
+assert.match(byId.get('sp069').plumage.adult_f, /Noordse en Engelse/);
+console.log('F3-REV2-R19 structuur PASS: 57/140, R19 besluit B uitgevoerd, R18b uitgevoerd, mezencorrecties en 3D-bestanden consistent');

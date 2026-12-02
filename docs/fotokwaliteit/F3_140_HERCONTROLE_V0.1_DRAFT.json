@@ -15354,14 +15354,20 @@
             "Geen juveniel- of vluchtfoto; zang en roep niet beluisterd (geluid is hoofdkenmerk tegenover Boomkruiper)."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7351324355",
+            "remainingOpen": [
+              "Foto van de Nederlandse broedvorm macrodactyla ontbreekt (geregistreerd open fotopunt).",
+              "Geen juveniel- of vluchtfoto; zang en roep niet door een mens beluisterd."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "B 2-12-2026: verspreidingstekst gelijkgetrokken met Vogelbescherming (zeldzame trekvogel, vooral Waddeneilanden vanaf half oktober; overwinteraars onbekend)."
+          ]
         }
       }
     },
@@ -15540,14 +15546,20 @@
             "Geen zang- of roepopname."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7351324355",
+            "remainingOpen": [
+              "Geen foto's voor vrouwtje, juveniel en winterkleed (geregistreerd open fotopunt).",
+              "Geen zang- of roepopname (geregistreerd open audiopunt)."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "B 2-12-2026: status via vogellijst (status_tekst, extra Doortrekker) → \"Zomergast, ook doortrekker en schaarse wintergast · februari–november\"; statustegel toont het label, filter onder Doortrekker."
+          ]
         }
       }
     },
@@ -15740,14 +15752,20 @@
             "Geen juveniel- of vrije-vluchtfoto (juveniel eerder niet vrijgegeven); geen zang- of roepopname."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "B",
+            "date": "2026-12-02",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7351324355",
+            "remainingOpen": [
+              "Vrouwtjesfoto klein (884 × 588 px), ondersoort onbepaald.",
+              "Geen juveniel- of vrije-vluchtfoto; geen zang- of roepopname."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "B 2-12-2026: wederzijdse tekstvergelijkingen Gele ↔ Noordse (sp180) en Gele ↔ Engelse Kwikstaart (sp289), bronnen Vogelbescherming; overlap vrouwtjes in kleedtekst, waarschuwing en detail."
+          ]
         }
       }
     },
@@ -24718,19 +24736,25 @@
           "sp068",
           "sp069"
         ],
-        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "status": "OWNER DECISION B EXECUTED / OPEN POINTS REMAIN",
         "date": "2026-12-02",
         "baseSHA": "f1f2d3e084614efea17b7f3c3deb2a16890317a6",
         "ownerStart": "2-12-2026 12:13 CET: eigenaar akkoord op optie B voor Koolmees en Pimpelmees, beide R18-correcties en uitvoering van R19 na de hertest",
         "dossier": "docs/fotokwaliteit/F3_REV2_R19_TAIGABOOMKRUIPER_KWIKSTAARTEN_2026-12-02_DRAFT.md",
-        "pr": 443
+        "pr": 443,
+        "ownerDecision": {
+          "status": "DECIDED",
+          "decision": "B",
+          "date": "2026-12-02",
+          "note": "Eigenaar koos B voor sp067, sp068 en sp069 (2-12-2026 ca. 17:00 CET)."
+        }
       }
     ],
     "counts": {
       "total": 140,
       "reexamined": 57,
-      "ownerGateOpen": 6,
-      "ownerDecisions": 51,
+      "ownerGateOpen": 3,
+      "ownerDecisions": 54,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
     },
@@ -24867,6 +24891,12 @@
         "batch": "F3-REV2-R18 + R19a (mezen)",
         "decision": "B — 2-12-2026 12:13 CET: eigenaar akkoord op optie B voor Koolmees en Pimpelmees, beide R18-correcties en uitvoering van R19 na de hertest",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443"
+      },
+      {
+        "date": "2026-12-02",
+        "batch": "F3-REV2-R19",
+        "decision": "B voor sp067, sp068, sp069",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7351324355"
       }
     ]
   }

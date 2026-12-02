@@ -7691,12 +7691,13 @@
    "familie": "Kwikstaarten en piepers",
    "familie_lat": "Motacillidae",
    "status": "Zomergast",
-   "extra": "Standvogel",
+   "extra": "Doortrekker",
    "maanden": "feb-nov",
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R19, eigenaarbesluit B) volgens Vogelbescherming en Sovon: broedvogels trekken weg, doortrek in voor- en najaar, in zachte winters kleine aantallen.",
+   "status_tekst": "Zomergast, ook doortrekker en schaarse wintergast"
   },
   {
    "nl": "Rouwkwikstaart",

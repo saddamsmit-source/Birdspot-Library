@@ -1416,6 +1416,34 @@ export const GUIDE_COMPARISONS = [
     tip: 'Let op mantel, poten en staartverhouding. Gebruik de omgeving als extra aanwijzing.',
   },
   {
+    label: 'Gele Kwikstaart en Noordse Kwikstaart · mannetje in voorjaar',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp069', source: 'gele-kwikstaart', plumage: 'adult_m', marks: 'mannetje in voorjaar met blauwgrijze kop en witte wenkbrauwstreep.'},
+      {id: 'sp180', source: 'noordse-kwikstaart', textOnly: true, marks: 'mannetje in voorjaar met geheel donker blauwgrijze kop, nog donkerdere oorstreek en geen wenkbrauwstreep; trekt later door (eind april–eind mei). Vrouwtjes en najaarsvogels zijn vaak niet van Gele Kwikstaart te scheiden.'},
+    ],
+    rows: [
+      {label: 'Wenkbrauw', values: ['Duidelijke witte wenkbrauwstreep', 'Geen wenkbrauwstreep']},
+      {label: 'Kop', values: ['Blauwgrijs, lichter dan bij Noordse', 'Donker blauwgrijs met donkerdere oorstreek']},
+      {label: 'Voorjaarstrek', values: ['Vanaf eind maart', 'Later, meestal eind april tot eind mei']},
+    ],
+    tip: 'Alleen betrouwbaar bij mannetjes in voorjaar. In het najaar en bij vrouwtjes en jonge vogels zijn beide vormen veel lastiger te scheiden; laat de vogel dan als Gele Kwikstaart (s.l.) staan.',
+  },
+  {
+    label: 'Gele Kwikstaart en Engelse Kwikstaart · mannetje in voorjaar',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp069', source: 'gele-kwikstaart', plumage: 'adult_m', marks: 'mannetje in voorjaar met blauwgrijze kop en witte wenkbrauwstreep.'},
+      {id: 'sp289', source: 'engelse-kwikstaart', textOnly: true, marks: 'mannetje in voorjaar met groengele kop, gele wenkbrauw en geel gezicht; uiterst schaarse broedvogel. Vrouwtjes en jonge vogels zijn vaak niet van Gele Kwikstaart te scheiden.'},
+    ],
+    rows: [
+      {label: 'Kop', values: ['Blauwgrijs', 'Groengeel tot olijfgeel']},
+      {label: 'Wenkbrauw', values: ['Wit', 'Geel']},
+      {label: 'In Nederland', values: ['Talrijke broedvogel van open boerenland', 'Uiterst schaarse broedvogel, vooral in de Bollenstreek']},
+    ],
+    tip: 'Mannetjes in voorjaar zijn goed te scheiden. Vrouwtjes en jonge vogels van beide vormen zijn valer en vaak niet met zekerheid te onderscheiden.',
+  },
+  {
     label: 'Oeverzwaluw en Huiszwaluw · vrije vlucht',
     flight: true,
     reciprocalText: true,
