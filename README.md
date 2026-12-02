@@ -5,6 +5,12 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.121 · Matkop en Glanskop in 3D en fotoadvies voor vandaag
+
+Op de soortkaarten van Matkop en Glanskop opent **3D bekijken** het volwassen mannetje of vrouwtje. Bij wisselen blijft de kijkhoek gelijk. Onder **Vleugel** staan de gemiddelde ringmaten en de overlap. Met **Bewaar offline** is het modelpaar per soort zonder netwerk te openen.
+
+Onder **Home** en **Waar** geeft **Foto-instellingen** merkneutraal startadvies voor sluitertijd, diafragma en ISO. De lokale uurverwachting van vandaag is beschikbaar zodra er weerdata zijn. Handmatige lichtkeuze werkt ook zonder locatie of verbinding.
+
 ## Aviandra 1.27.115 · 3D op de soortkaarten van de goudhanen
 
 Open **3D bekijken** op de gewone soortkaart van **Goudhaantje** of **Vuurgoudhaan**. Elk model opent met zicht op het gezicht en de kruin. Met **Kruin** vergroot je het oranje van het volwassen mannetje of het overwegend geel van het volwassen vrouwtje. Bij Vuurgoudhaan blijft de witte wenkbrauw naast de zwarte oogstreep het duidelijkste soortkenmerk. [Veldtoets](docs/3d/goudhanen-veldtoets.md)

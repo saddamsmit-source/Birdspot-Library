@@ -2190,7 +2190,7 @@
       "speciesLabel": "Matkop",
       "mode": "single",
       "pose": "staand",
-      "guideStatus": "TEST_ONLY",
+      "guideStatus": "RELEASED",
       "variants": [
         {
           "key": "adult",
@@ -2343,7 +2343,7 @@
       "speciesLabel": "Glanskop",
       "mode": "single",
       "pose": "staand",
-      "guideStatus": "TEST_ONLY",
+      "guideStatus": "RELEASED",
       "variants": [
         {
           "key": "adult",
