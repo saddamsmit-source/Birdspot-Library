@@ -2183,6 +2183,260 @@
         "distanceFactor": 0.82
       },
       "standingTopView": true
+    },
+    {
+      "id": "matkop",
+      "species": "sp031",
+      "speciesLabel": "Matkop",
+      "mode": "single",
+      "pose": "staand",
+      "guideStatus": "TEST_ONLY",
+      "variants": [
+        {
+          "key": "adult",
+          "label": "Volwassen",
+          "file": "assets/models3d/sp031-tripo-volwassen.glb",
+          "aiGenerated": true,
+          "bytes": 5302668,
+          "sha256": "ecb43da5b889377f0c759fcc07cba8978fc6d2508ca31cb56b5c05ce36c26943"
+        }
+      ],
+      "anchors": {
+        "snavel": {
+          "position": [
+            0.049395,
+            0.021447,
+            0.003051
+          ],
+          "normal": [
+            -0.015867,
+            0.495212,
+            0.868627
+          ]
+        },
+        "wang": {
+          "position": [
+            0.031671,
+            0.019107,
+            0.012068
+          ],
+          "normal": [
+            0.266671,
+            0.270794,
+            0.924963
+          ]
+        },
+        "vleugel": {
+          "position": [
+            0.004928,
+            -0.001515,
+            0.015691
+          ],
+          "normal": [
+            -0.008513,
+            0.162825,
+            0.986618
+          ]
+        },
+        "kruin": {
+          "position": [
+            0.030457,
+            0.037027,
+            -0.004595
+          ],
+          "normal": [
+            0.037034,
+            0.998913,
+            -0.028324
+          ]
+        }
+      },
+      "chips": [
+        {
+          "key": "snavel",
+          "anchor": "snavel",
+          "label": "Snavelbasis",
+          "text": "De bovensnavelbasis is doorgaans donker. Een bleke snavelrand kan ook bij Matkop voorkomen.",
+          "view": {
+            "azimuth": 0,
+            "elevation": 14,
+            "distanceFactor": 0.4
+          }
+        },
+        {
+          "key": "wang",
+          "anchor": "wang",
+          "label": "Wang",
+          "text": "De lichte wang loopt verder door richting de nek.",
+          "view": {
+            "azimuth": 2,
+            "elevation": 10,
+            "distanceFactor": 0.45
+          }
+        },
+        {
+          "key": "vleugel",
+          "anchor": "vleugel",
+          "label": "Vleugel",
+          "text": "Lichte randen van de slagpennen vormen vaak een subtiel licht veld op de gevouwen vleugel.",
+          "view": {
+            "azimuth": 0,
+            "elevation": 10,
+            "distanceFactor": 0.54
+          }
+        },
+        {
+          "key": "kruin",
+          "anchor": "kruin",
+          "label": "Kruin",
+          "text": "De kap oogt meestal dof. De belichting beïnvloedt hoe sterk het verschil opvalt.",
+          "view": {
+            "azimuth": 0,
+            "elevation": 74,
+            "distanceFactor": 0.52
+          }
+        }
+      ],
+      "note": "Volwassen Matkop · AI-model met Artlist Tripo High. Luister bij twijfel ook naar de roep.",
+      "fallback": [
+        "De bovensnavelbasis is doorgaans donker. Een bleke snavelrand kan ook bij Matkop voorkomen.",
+        "De lichte wang loopt verder door richting de nek.",
+        "Lichte randen van de slagpennen vormen vaak een subtiel licht veld op de gevouwen vleugel."
+      ],
+      "fallbackImage": "assets/models3d/sp031-tripo-volwassen-preview.jpg",
+      "standingQuarterView": {
+        "azimuth": 21,
+        "elevation": 13,
+        "distanceFactor": 0.89
+      },
+      "standingTopView": true
+    },
+    {
+      "id": "glanskop",
+      "species": "sp032",
+      "speciesLabel": "Glanskop",
+      "mode": "single",
+      "pose": "staand",
+      "guideStatus": "TEST_ONLY",
+      "variants": [
+        {
+          "key": "adult",
+          "label": "Volwassen",
+          "file": "assets/models3d/sp032-tripo-volwassen.glb",
+          "aiGenerated": true,
+          "bytes": 4643072,
+          "sha256": "56ab1fb4c2d067ffb07d37ab3a810436309c7c2b1db453da17cd74abc0f00e89"
+        }
+      ],
+      "anchors": {
+        "snavel": {
+          "position": [
+            0.046857,
+            0.034605,
+            0.007102
+          ],
+          "normal": [
+            0.194967,
+            0.846596,
+            0.49524
+          ]
+        },
+        "wang": {
+          "position": [
+            0.029065,
+            0.03473,
+            0.017946
+          ],
+          "normal": [
+            0.160669,
+            0.288374,
+            0.943942
+          ]
+        },
+        "vleugel": {
+          "position": [
+            -0.003638,
+            0.006146,
+            0.020289
+          ],
+          "normal": [
+            -0.221779,
+            -0.363955,
+            0.904627
+          ]
+        },
+        "kruin": {
+          "position": [
+            0.021673,
+            0.04084,
+            -0.005209
+          ],
+          "normal": [
+            -0.338141,
+            0.74706,
+            -0.57233
+          ]
+        }
+      },
+      "chips": [
+        {
+          "key": "snavel",
+          "anchor": "snavel",
+          "label": "Snavelbasis",
+          "text": "Kijk vlak onder het neusgat. Aan beide kanten van de bovensnavelbasis zit vaak een klein bleek vlekje.",
+          "view": {
+            "azimuth": 4,
+            "elevation": 17,
+            "distanceFactor": 0.41
+          }
+        },
+        {
+          "key": "wang",
+          "anchor": "wang",
+          "label": "Wang",
+          "text": "De lichte voorwang loopt over in een grijzere achterwang.",
+          "view": {
+            "azimuth": 0,
+            "elevation": 9,
+            "distanceFactor": 0.45
+          }
+        },
+        {
+          "key": "vleugel",
+          "anchor": "vleugel",
+          "label": "Vleugel",
+          "text": "De gevouwen vleugel oogt vrij egaal grijsbruin. Kijk ook goed naar de snavelbasis en de wang.",
+          "view": {
+            "azimuth": 0,
+            "elevation": 9,
+            "distanceFactor": 0.54
+          }
+        },
+        {
+          "key": "kruin",
+          "anchor": "kruin",
+          "label": "Kruin",
+          "text": "De donkere kap kan licht glanzen. Beoordeel dit samen met de andere kenmerken.",
+          "view": {
+            "azimuth": 0,
+            "elevation": 74,
+            "distanceFactor": 0.52
+          }
+        }
+      ],
+      "note": "Volwassen Glanskop · AI-model met Artlist Tripo High. Luister bij twijfel ook naar de roep.",
+      "fallback": [
+        "Kijk vlak onder het neusgat. Aan beide kanten van de bovensnavelbasis zit vaak een klein bleek vlekje.",
+        "De lichte voorwang loopt over in een grijzere achterwang.",
+        "De gevouwen vleugel oogt vrij egaal grijsbruin. Kijk ook goed naar de snavelbasis en de wang."
+      ],
+      "fallbackImage": "assets/models3d/sp032-tripo-volwassen-preview.jpg",
+      "standingQuarterView": {
+        "azimuth": 21,
+        "elevation": 13,
+        "distanceFactor": 0.89
+      },
+      "standingTopView": true
     }
   ]
 }

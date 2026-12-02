@@ -173,7 +173,7 @@ async function createViewer({ THREE, model, body, overlay }) {
   const standingPair = pairMode && model.pose === 'staand';
   let sex = model.sexes?.[0];
   const flight = model.pose === 'vlucht';
-  const standing = standingPair || Boolean(sex && !flight);
+  const standing = model.pose === 'staand' || Boolean(sex && !flight);
   const standingViews = {
     side: { azimuth: 0, elevation: 5, distanceFactor: .93 },
     quarter: model.standingQuarterView ?? { azimuth: 30, elevation: 9, distanceFactor: .93 },
@@ -182,8 +182,8 @@ async function createViewer({ THREE, model, body, overlay }) {
   };
   const hideVariants = standingPair
     ? model.pairs.length === 1
-    : !pairMode && (flight || sex) && model.variants.length === 1;
-  const variants = `<div class="m3d-seg" role="group" aria-label="${pairMode || sex ? 'Kleed' : 'Geslacht'}" data-m3d-variants ${hideVariants ? 'hidden' : ''}></div>`;
+    : !pairMode && (flight || standing) && model.variants.length === 1;
+  const variants = `<div class="m3d-seg" role="group" aria-label="${pairMode || standing || sex ? 'Kleed' : 'Geslacht'}" data-m3d-variants ${hideVariants ? 'hidden' : ''}></div>`;
   const variantError = '<p class="m3d-note" data-m3d-variant-error role="status" hidden></p>';
   const sexPicker = sex ? `<div class="m3d-plumage-picker m3d-seg" role="group" aria-label="Geslacht">
     ${model.sexes.map(choice => `<button type="button" data-m3d-sex="${esc(choice.key)}" aria-pressed="${choice === sex}">${esc(choice.label)}</button>`).join('')}
@@ -322,7 +322,6 @@ async function createViewer({ THREE, model, body, overlay }) {
   }
 
   function showIndividual() {
-    overlay.dataset.m3dSpecies = model.species;
     overlay.dataset.m3dSex = sex.key;
     body.querySelector('[data-vp="a"]').textContent = vpLabel({
       label: sex.label,
@@ -355,6 +354,7 @@ async function createViewer({ THREE, model, body, overlay }) {
       setVariant('a', variant, root);
       variantKey = selected;
       sex = choice;
+      overlay.dataset.m3dSpecies = model.species;
       if (sex) showIndividual();
     }
     overlay.dataset.m3dVariant = pairMode ? pairKey : variantKey;
@@ -595,7 +595,7 @@ async function createViewer({ THREE, model, body, overlay }) {
     const c = e.target.closest('[data-chip]');
     if (c) {
       activeChip = activeChip === c.dataset.chip ? null : c.dataset.chip;
-      if ((pairMode || sex) && activeChip) showFeature(model.chips.find(chip => chip.key === activeChip));
+      if ((pairMode || standing || sex) && activeChip) showFeature(model.chips.find(chip => chip.key === activeChip));
       updateChipPanel();
       return;
     }
