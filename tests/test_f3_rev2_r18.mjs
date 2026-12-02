@@ -25,8 +25,9 @@ for (const [i, r] of records.entries()) {
   assert.equal(r.round, 'F3-REV2-R18');
   assert.equal(r.status, 'PARTIALLY TESTED');
   assert.equal(r.fullPass, false, 'geen FULL PASS zonder volledig bewijs');
-  assert.equal(r.ownerDecision.status, 'OPEN');
-  assert.equal(r.ownerDecision.decision, null);
+  // 2-12-2026: eigenaar koos B (R18b uitgevoerd in #443).
+  assert.equal(r.ownerDecision.status, 'DECIDED');
+  assert.equal(r.ownerDecision.decision, 'B');
   assert.ok(existsSync(new URL('../' + r.dossier, import.meta.url)), 'dossier ontbreekt');
   assert.ok(r.materialGaps.length >= 3 && r.materialGaps.some(g => /bewijs nodig|Eigenaarbesluit/.test(g)));
   assert.match(r.sources.anwb.status, /^NOT TESTED/);
@@ -44,16 +45,17 @@ assert.ok(reexamined >= 54, 'R18 brengt de tweede ronde op ten minste 54');
 const reviewed = f3.records.map(r => r.F3.secondReview).filter(Boolean);
 assert.equal(sr.counts.ownerGateOpen, reviewed.filter(r => r.ownerDecision?.status !== 'DECIDED').length);
 assert.equal(sr.counts.ownerDecisions, reviewed.filter(r => r.ownerDecision?.status === 'DECIDED').length);
-assert.ok(R18.every(id => f3.records.find(r => r.id === id).F3.secondReview.ownerDecision.status === 'OPEN'));
+assert.ok(R18.every(id => f3.records.find(r => r.id === id).F3.secondReview.ownerDecision.status === 'DECIDED'));
 assert.equal(sr.counts.fullF3Pass, 0);
 
 // 2. Statusdata ongewijzigd; Vuurgoudhaan-statuslabel als open bewijs, niet stil aangepast.
 for (const id of R18) { assert.equal(byId.get(id).redList, null); assert.equal(byId.get(id).months, 'jan-dec'); }
-assert.equal(byId.get('sp064').status, 'Standvogel, ook doortrekker · jaarrond');
+// R18b (2-12-2026, eigenaarakkoord): label volgens Vogelbescherming en Sovon.
+assert.equal(byId.get('sp064').status, 'Broedvogel, doortrekker en wintergast · jaarrond');
 // 30-11 19:43: bronbewijs voor "Broedvogel, doortrekker en wintergast" geregistreerd; labelwijziging open, app ongewijzigd.
 assert.match(records[0].text.statusAndHabitat, /^PARTIALLY TESTED .*Broedvogel, doortrekker en wintergast.*eigenaarbesluit/);
-assert.ok(records[0].pendingProposals.some(x => /Broedvogel, doortrekker en wintergast/.test(x.proposal) && /^OPEN/.test(x.status)));
-assert.ok(records[1].pendingProposals.some(x => /hedera\.baltica from Wrocław, Poland/.test(x.proposal) && /C\. Robiller \/ naturlichter\.de/.test(x.proposal) && /^OPEN/.test(x.status)));
+assert.ok(records[0].pendingProposals.some(x => /Broedvogel, doortrekker en wintergast/.test(x.proposal) && /^UITGEVOERD \(R18b/.test(x.status)));
+assert.ok(records[1].pendingProposals.some(x => /hedera\.baltica from Wrocław, Poland/.test(x.proposal) && /C\. Robiller \/ naturlichter\.de/.test(x.proposal) && /^UITGEVOERD \(R18b/.test(x.status)));
 assert.ok(sr.batches.find(b => b.round === 'F3-REV2-R18').adviceLog.some(x => /^B na geslaagde cachehertest/.test(x.advice) && /pas na eigenaarakkoord/.test(x.advice)));
 
 // 3. Vergelijkingen: vier fotoparen in beide richtingen; LK-039 zonder fotopaneel.
@@ -73,6 +75,8 @@ assert.match(records[0].lookalikes.find(l => /LK-039/.test(l.pair)).bothDirectio
 assert.match(records[1].photos.find(p => p.path.endsWith('sp065-flight.webp')).quality, /^PARTIALLY TESTED .*640/);
 assert.match(records[2].photos.find(p => p.path.endsWith('sp066.webp')).quality, /^PARTIALLY TESTED .*nabewerkt/);
 for (const f of ['sp065-head-down.webp', 'sp065-flight.webp']) assert.match(records[1].photos.find(p => p.path.endsWith(f)).rightsREV2, /auteursnaam ingekort/);
+// R18b: volledige vermelding nu in de app.
+assert.equal(JSON.parse(readFileSync(new URL('../assets/species/field-guide-media.json', import.meta.url))).poses.sp065[0].author, 'hedera.baltica from Wrocław, Poland');
 
 // 5. Audio: zang en roep aanwezig, nooit automatisch geverifieerd.
 for (const [i, id] of R18.entries()) {
@@ -90,4 +94,4 @@ assert.ok(!oe('sp062').some(x => /pootkleur/.test(x)) && sp062.resolvedEvidence.
 assert.ok(oe('sp063').some(x => /LK-039/.test(x)) && oe('sp063').some(x => /Luistercontrole Goudhaantje-roep/.test(x)) && oe('sp063').some(x => /vluchtfoto japonensis blijft open/.test(x)));
 assert.ok(oe('sp057').some(x => /Luistercontrole Fitis-roep/.test(x)));
 for (const id of ['sp061', 'sp062', 'sp063']) assert.ok(oe(id).some(x => /Bronoriginelen/.test(x)));
-console.log('F3-REV2-R18 structuur PASS: register en teller consistent (54/140, 6 open), status ongewijzigd met Vuurgoudhaan-label als open bewijs, 4 fotoparen in beide richtingen, LK-039 zonder paneel, beeld- en audiogrenzen, open bewijs R17/R16b geregistreerd');
+console.log('F3-REV2-R18 structuur PASS: register en teller consistent, R18b uitgevoerd (Vuurgoudhaan-label, Boomklever-credit), 4 fotoparen in beide richtingen, LK-039 zonder paneel, beeld- en audiogrenzen, open bewijs R17/R16b geregistreerd');

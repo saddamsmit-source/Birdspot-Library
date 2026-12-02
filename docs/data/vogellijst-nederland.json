@@ -5589,12 +5589,13 @@
    "familie": "Mezen",
    "familie_lat": "Paridae",
    "status": "Standvogel",
-   "extra": "",
+   "extra": "Wintergast",
    "maanden": "jan-dec",
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 volgens Vogelbescherming: broedvogel, jaarrond; doortrekker en wintergast in zeer groot aantal.",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast"
   },
   {
    "nl": "Koolmees",
@@ -6658,7 +6659,8 @@
    "frequentie": "Vrij algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Label 2-12-2026 volgens Vogelbescherming en Sovon (F3-REV2-R18b).",
+   "status_tekst": "Broedvogel, doortrekker en wintergast"
   },
   {
    "nl": "Rotskruiper",

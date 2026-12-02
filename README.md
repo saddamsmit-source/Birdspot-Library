@@ -5,6 +5,12 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.113 · Afzonderlijke 3D-goudhanen en gidsupdates
+
+Open met `?3dtest=1` en kies **3D bekijken** op de eigen soortkaart van Goudhaantje of Vuurgoudhaan. Elke soort heeft een eigen Artlist-model, volwassen mannetje en vrouwtje, een bovenaanzicht en afzonderlijke offline opslag. **Vergelijk met** staat als vervolgwens geregistreerd. [3D-veldtoets](docs/3d/goudhanen-veldtoets.md)
+
+De gids bevat de beschikbare correcties voor Koolmees, Pimpelmees, Vuurgoudhaan en Boomklever uit [#443](https://github.com/saddamsmit-source/Birdspot-Library/pull/443). Het Sharp-origineel voor de Koolmees-hoofdfoto en de inhoudelijke besluiten over Taigaboomkruiper, Witte Kwikstaart en Gele Kwikstaart staan open. [Integratie en bewijs](https://github.com/saddamsmit-source/Birdspot-Library/pull/446)
+
 ## Aviandra 1.27.104 · Zoeken en seizoensfilters
 
 Het zoekvenster toont bij het typen één lichte rand rond het zoekveld. De invoer en zoekknop hebben ruimere tikvlakken. In de soortengids krijgen de vier seizoenen duidelijkere kleuren en een gekleurde vulling met vinkje bij selectie.

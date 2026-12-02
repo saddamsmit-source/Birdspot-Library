@@ -4087,25 +4087,37 @@
    "decision": "goedgekeurd",
    "note": "Gierzwaluw in vrije vlucht, met lange, smalle vleugels en een gespreide gevorkte staart."
   },
-  "/assets/species/plumage/sp029-adult_m.webp": {
+  "/assets/species/plumage/sp029-adult_m-buik.webp": {
    "refs": [
     "sp029 GUIDE_PLUMAGE.adult_m"
    ],
-   "sha1": "fdd5f978ff7b1af1d16c13dbc5e3217f3fd36b3e",
+   "sha1": "367f70aba17ac25608491f9a54b0f77fa86e1e2d",
    "class": "stilstaand",
    "airborne": false,
-   "source": "M4-fase 1",
+   "source": "M4-fase 1; 4:5-uitsnede F3-REV2-R19 2026-12-02",
    "decision": "goedgekeurd",
    "note": "Mannetje Koolmees met zwarte kop, witte wang en brede donkere buikstreep."
   },
-  "/assets/species/plumage/sp029-adult_f.webp": {
+  "/assets/species/plumage/sp029-hero-portrait.webp": {
+   "refs": [
+    "sp029 GUIDE_POSES[1]",
+    "sp029 GUIDE_HEROES"
+   ],
+   "sha1": "c3ddbe3d52b02ced8ebc098bab238ef3e0fb5c3f",
+   "class": "stilstaand",
+   "airborne": false,
+   "source": "M4-beeldreview 2026-12-02",
+   "decision": "goedgekeurd",
+   "note": "Volwassen Koolmees op een verticale tak, met een scherpe kop en de hele vogel in beeld; buik afgewend, daarom zonder geslachtslabel."
+  },
+  "/assets/species/plumage/sp029-adult_f-buik.webp": {
    "refs": [
     "sp029 GUIDE_PLUMAGE.adult_f"
    ],
-   "sha1": "50108909b3b49c08582855b3e2372cfc58914c97",
+   "sha1": "6a23ebba919426b866a39554e295e8567f29d7bf",
    "class": "stilstaand",
    "airborne": false,
-   "source": "M4-fase 1",
+   "source": "M4-fase 1; 4:5-uitsnede F3-REV2-R19 2026-12-02",
    "decision": "goedgekeurd",
    "note": "Vrouwtje Koolmees met witte wangen en een smalle, onderbroken donkere buikstreep."
   },

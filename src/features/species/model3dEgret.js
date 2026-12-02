@@ -46,6 +46,7 @@ export function egretModel(models, id) {
     id,
     mode: 'single',
     pose: pair.pose,
+    egretGeometry: true,
     sexes: [
       { key: 'male', label: 'Mannetje' },
       { key: 'female', label: 'Vrouwtje' },

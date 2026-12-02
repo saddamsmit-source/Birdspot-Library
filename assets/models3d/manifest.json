@@ -1676,6 +1676,511 @@
       "legacyFiles": [
         "assets/models3d/sp253-tripo-man.webp"
       ]
+    },
+    {
+      "id": "koolmees",
+      "species": "sp029",
+      "mode": "single",
+      "pose": "staand",
+      "guideStatus": "TEST_ONLY",
+      "sexes": [
+        {
+          "key": "male",
+          "label": "Mannetje"
+        },
+        {
+          "key": "female",
+          "label": "Vrouwtje",
+          "albedo": "assets/models3d/sp029-tripo-veld2-vrouwtje.webp"
+        }
+      ],
+      "variants": [
+        {
+          "key": "adult",
+          "label": "Volwassen",
+          "file": "assets/models3d/sp029-tripo-veld2.glb",
+          "aiGenerated": true,
+          "bytes": 5652716,
+          "sha256": "93ef195aaea9661b92e100d7b4f857feef95fd09ae0e6e168d6fd6c3110272a4"
+        }
+      ],
+      "anchors": {
+        "borststreep": {
+          "position": [
+            0.041506,
+            0.005343,
+            -0.000685
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        },
+        "wangen": {
+          "position": [
+            0.03151,
+            0.04795,
+            0.015526
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "vleugelstreep": {
+          "position": [
+            0.006576,
+            0.017399,
+            0.024229
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "staartpennen": {
+          "position": [
+            -0.054252,
+            -0.039186,
+            0.013837
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        }
+      },
+      "chips": [
+        {
+          "key": "borststreep",
+          "anchor": "borststreep",
+          "label": "Borststreep",
+          "text": {
+            "male": "Bij dit mannetje loopt een brede zwarte streep van de keel over borst en buik en eindigt tussen de poten in een brede zwarte vlek.",
+            "female": "Bij dit vrouwtje is de streep smaller en versmalt naar achteren, zonder brede zwarte vlek tussen de poten. Vanaf de eerste rui bruikbaar; enkele procenten zijn tussenvormen."
+          },
+          "view": {
+            "azimuth": 90,
+            "elevation": 0,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "wangen",
+          "anchor": "wangen",
+          "label": "Wangen",
+          "text": "De grote witte wang ligt tussen de donkere kap en keel.",
+          "view": {
+            "azimuth": 24,
+            "elevation": 8,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "vleugelstreep",
+          "anchor": "vleugelstreep",
+          "label": "Vleugelstreep",
+          "text": "Een lichte streep loopt over de dekveren van de blauwgrijze vleugel.",
+          "view": {
+            "azimuth": 0,
+            "elevation": 18,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "staartpennen",
+          "anchor": "staartpennen",
+          "label": "Staartpennen",
+          "text": "Aan weerszijden van de gesloten staart zie je een lichte buitenrand. In vlucht valt het wit op de buitenste staartpennen sterker op.",
+          "view": {
+            "azimuth": -69,
+            "elevation": 55,
+            "distanceFactor": 0.49
+          }
+        }
+      ],
+      "note": "Tik op Borststreep en wissel tussen Mannetje en Vrouwtje. Vergelijk de breedte van de streep en de zwarte vlek tussen de poten. Juveniele vogels zijn zo niet te seksen.",
+      "fallback": [
+        "Let op de zwarte kap, grote witte wangen en donkere borststreep op de gele onderzijde."
+      ],
+      "fallbackImage": "assets/models3d/sp029-tripo-veld-preview.jpg",
+      "legacyFiles": [
+        "assets/models3d/sp029-tripo-adult.glb",
+        "assets/models3d/sp029-tripo-vrouwtje.webp",
+        "assets/models3d/sp029-tripo-preview.jpg",
+        "assets/models3d/sp029-tripo-detail.glb",
+        "assets/models3d/sp029-tripo-detail-vrouwtje.webp",
+        "assets/models3d/sp029-tripo-detail-preview.jpg",
+        "assets/models3d/sp029-tripo-veld.glb",
+        "assets/models3d/sp029-tripo-veld-vrouwtje.webp"
+      ],
+      "standingQuarterView": {
+        "azimuth": 70,
+        "elevation": 6,
+        "distanceFactor": 0.82
+      }
+    },
+    {
+      "id": "pimpelmees",
+      "species": "sp030",
+      "mode": "single",
+      "pose": "staand",
+      "guideStatus": "TEST_ONLY",
+      "sexes": [
+        {
+          "key": "male",
+          "label": "Mannetje"
+        },
+        {
+          "key": "female",
+          "label": "Vrouwtje",
+          "albedo": "assets/models3d/sp030-tripo-veld2-vrouwtje.webp"
+        }
+      ],
+      "variants": [
+        {
+          "key": "adult",
+          "label": "Volwassen",
+          "file": "assets/models3d/sp030-tripo-veld2.glb",
+          "aiGenerated": true,
+          "bytes": 5788632,
+          "sha256": "ce4f6cb785f9d02cbcf91f62ca48e1318e8307cc71f5bffc438802d4c6972b9e"
+        }
+      ],
+      "anchors": {
+        "kruin": {
+          "position": [
+            0.019278,
+            0.055257,
+            -0.001904
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        "oogstreep": {
+          "position": [
+            0.027727,
+            0.042245,
+            0.015488
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "vleugelstreep": {
+          "position": [
+            -0.010115,
+            0.017136,
+            0.026306
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "chips": [
+        {
+          "key": "kruin",
+          "anchor": "kruin",
+          "label": "Kruin",
+          "text": {
+            "male": "De kruin, halsband en vleugeldekveren zijn diep blauw.",
+            "female": "De kruin is duidelijk blauw, net iets minder diep dan bij het mannetje; ook halsband en dekveren zijn iets lichter blauw. Het verschil is gemiddeld en overlapt."
+          },
+          "view": {
+            "azimuth": 48,
+            "elevation": 43,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "oogstreep",
+          "anchor": "oogstreep",
+          "label": "Oogstreep",
+          "text": "Een smalle donkere oogstreep scheidt de bleke wenkbrauw van de witte wang.",
+          "view": {
+            "azimuth": 12,
+            "elevation": 5,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "vleugelstreep",
+          "anchor": "vleugelstreep",
+          "label": "Vleugelstreep",
+          "text": "Een smalle lichte streep ligt over de blauwgrijze dekveren.",
+          "view": {
+            "azimuth": 0,
+            "elevation": 18,
+            "distanceFactor": 0.5
+          }
+        }
+      ],
+      "note": "Tik op Kruin en wissel tussen Mannetje en Vrouwtje. Bij echte vogels overlappen de blauwtinten; vooral eerste- en tweedejaars zijn vaak niet te seksen. Vergelijk alleen twee vogels naast elkaar in goed licht.",
+      "fallback": [
+        "Let op de blauwe kruin, donkere oogstreep, witte wangen en gele borst."
+      ],
+      "fallbackImage": "assets/models3d/sp030-tripo-veld-preview.jpg",
+      "legacyFiles": [
+        "assets/models3d/sp030-tripo-adult.glb",
+        "assets/models3d/sp030-tripo-vrouwtje.webp",
+        "assets/models3d/sp030-tripo-preview.jpg",
+        "assets/models3d/sp030-tripo-detail.glb",
+        "assets/models3d/sp030-tripo-detail-vrouwtje.webp",
+        "assets/models3d/sp030-tripo-detail-preview.jpg",
+        "assets/models3d/sp030-tripo-veld.glb",
+        "assets/models3d/sp030-tripo-veld-vrouwtje.webp"
+      ],
+      "standingQuarterView": {
+        "azimuth": 41,
+        "elevation": 26,
+        "distanceFactor": 0.82
+      }
+    },
+    {
+      "id": "goudhaantje",
+      "species": "sp063",
+      "speciesLabel": "Goudhaantje",
+      "mode": "single",
+      "pose": "staand",
+      "guideStatus": "TEST_ONLY",
+      "sexes": [
+        {
+          "key": "male",
+          "label": "Mannetje"
+        },
+        {
+          "key": "female",
+          "label": "Vrouwtje",
+          "albedo": "assets/models3d/sp063-tripo-veld-vrouwtje.webp"
+        }
+      ],
+      "variants": [
+        {
+          "key": "adult",
+          "label": "Volwassen",
+          "file": "assets/models3d/sp063-tripo-veld.glb",
+          "aiGenerated": true,
+          "bytes": 4532132,
+          "sha256": "5317c8aa00a883546d372a55fe121fdd18f433a966af83575d7276b65d009864"
+        }
+      ],
+      "anchors": {
+        "crown": {
+          "position": [
+            0.029461,
+            0.033525,
+            0.000249
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        "face": {
+          "position": [
+            0.029461,
+            0.024986,
+            0.008373
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wing": {
+          "position": [
+            -0.007956,
+            0.008329,
+            0.008358
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "chips": [
+        {
+          "key": "crown",
+          "anchor": "crown",
+          "label": "Kruin",
+          "text": {
+            "male": "Warm oranje midden met gele randen en twee donkere zijstrepen.",
+            "female": "Een overwegend gele middenkruin, omlijst door twee donkere zijstrepen."
+          },
+          "view": {
+            "azimuth": 10,
+            "elevation": 76,
+            "distanceFactor": 0.4
+          },
+          "caution": "De kruin ligt vaak plat. Aan een vluchtige zijblik kun je het geslacht meestal niet met zekerheid aflezen."
+        },
+        {
+          "key": "face",
+          "anchor": "face",
+          "label": "Gezicht",
+          "text": "Egaal grijsbeige, met een lichte zone rond het zwarte oog. De opvallende witte wenkbrauw en zwarte oogstreep horen bij de Vuurgoudhaan.",
+          "view": {
+            "azimuth": 24,
+            "elevation": 9,
+            "distanceFactor": 0.39
+          }
+        },
+        {
+          "key": "wing",
+          "anchor": "wing",
+          "label": "Vleugelstrepen",
+          "text": "Lichte streepjes op de samengevouwen olijfgroene vleugel. Kijk ook naar het gezicht voor het soortverschil.",
+          "view": {
+            "azimuth": 0,
+            "elevation": 16,
+            "distanceFactor": 0.54
+          }
+        }
+      ],
+      "note": "AI-model van een volwassen vogel. In rust kunnen gele veertjes het oranje in de kruin bedekken.",
+      "fallback": [
+        "Egaal grijsbeige, met een lichte zone rond het zwarte oog. De opvallende witte wenkbrauw en zwarte oogstreep horen bij de Vuurgoudhaan."
+      ],
+      "fallbackImage": "assets/models3d/sp063-tripo-veld-preview.jpg",
+      "standingQuarterView": {
+        "azimuth": 22,
+        "elevation": 15,
+        "distanceFactor": 0.9
+      },
+      "standingTopView": true
+    },
+    {
+      "id": "vuurgoudhaan",
+      "species": "sp064",
+      "speciesLabel": "Vuurgoudhaan",
+      "mode": "single",
+      "pose": "staand",
+      "guideStatus": "TEST_ONLY",
+      "sexes": [
+        {
+          "key": "male",
+          "label": "Mannetje"
+        },
+        {
+          "key": "female",
+          "label": "Vrouwtje",
+          "albedo": "assets/models3d/sp064-tripo-veld-vrouwtje.webp"
+        }
+      ],
+      "variants": [
+        {
+          "key": "adult",
+          "label": "Volwassen",
+          "file": "assets/models3d/sp064-tripo-veld.glb",
+          "aiGenerated": true,
+          "bytes": 4511860,
+          "sha256": "ff72464b399edf0487439b180eb422f68f71a63d3bc371c5961fa9974890fd86"
+        }
+      ],
+      "anchors": {
+        "crown": {
+          "position": [
+            0.028325,
+            0.029027,
+            0.0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ]
+        },
+        "face": {
+          "position": [
+            0.035092,
+            0.019426,
+            0.007253
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wing": {
+          "position": [
+            -0.011405,
+            0.0094,
+            0.007534
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "chips": [
+        {
+          "key": "crown",
+          "anchor": "crown",
+          "label": "Kruin",
+          "text": {
+            "male": "Een uitgesproken oranje middenkruin met goudgele randen en zwarte zijstrepen.",
+            "female": "Een overwegend goudgele middenkruin met zwarte zijstrepen. Soms is er een zweem van oranje."
+          },
+          "view": {
+            "azimuth": 10,
+            "elevation": 76,
+            "distanceFactor": 0.4
+          },
+          "caution": "De kruin ligt vaak plat. Aan een vluchtige zijblik kun je het geslacht meestal niet met zekerheid aflezen."
+        },
+        {
+          "key": "face",
+          "anchor": "face",
+          "label": "Gezicht",
+          "text": "De brede witte wenkbrauw, zwarte oogstreep en lichte veeg onder het oog blijven bij beide geslachten zichtbaar.",
+          "view": {
+            "azimuth": 24,
+            "elevation": 9,
+            "distanceFactor": 0.39
+          }
+        },
+        {
+          "key": "wing",
+          "anchor": "wing",
+          "label": "Vleugelstrepen",
+          "text": "De lichte vleugelstrepen liggen onder de warme geelgroene nekzijde. Het sterkste verschil met het Goudhaantje zit in het gezicht.",
+          "view": {
+            "azimuth": 0,
+            "elevation": 16,
+            "distanceFactor": 0.54
+          }
+        }
+      ],
+      "note": "AI-model van een volwassen vogel. In rust kunnen gele veertjes het oranje in de kruin bedekken.",
+      "fallback": [
+        "De brede witte wenkbrauw, zwarte oogstreep en lichte veeg onder het oog blijven bij beide geslachten zichtbaar."
+      ],
+      "fallbackImage": "assets/models3d/sp064-tripo-veld-preview.jpg",
+      "standingQuarterView": {
+        "azimuth": 22,
+        "elevation": 15,
+        "distanceFactor": 0.9
+      },
+      "standingTopView": true
     }
   ]
 }

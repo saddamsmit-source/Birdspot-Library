@@ -81,7 +81,7 @@ def check_data(species, labels, active):
         assert s["frequency"] == FREQ.get(r["frequentie"]), f"I1-04 {s['nameNL']} frequency"
         assert s["breeding"] == BREEDING[r["broedvogel"]], f"I1-04 {s['nameNL']} breeding"
         assert s["redList"] == (r["rode_lijst"] or None), f"I1-04 {s['nameNL']} redList"
-        assert s["status"].startswith(r["status"]), f"I1-04 {s['nameNL']} status-tekst"
+        assert s["status"].startswith(r.get("status_tekst") or r["status"]), f"I1-04 {s['nameNL']} status-tekst"
 
     # I2-01: elke algemene/vrij algemene regelmatige soort uit de bron staat in de app
     regular = {"Standvogel", "Zomergast", "Wintergast", "Doortrekker"}

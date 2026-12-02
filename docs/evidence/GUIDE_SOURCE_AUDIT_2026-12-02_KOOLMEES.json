@@ -1,0 +1,21 @@
+[
+ {
+  "image": "/assets/species/plumage/sp029-hero-portrait.webp",
+  "species": "sp029",
+  "source": "https://commons.wikimedia.org/wiki/File:Great_tit_%28Parus_major%29_2020.jpg",
+  "sourceTitle": "File:Great tit (Parus major) 2020.jpg",
+  "sourceAuthor": "TRinaud",
+  "sourceLicense": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "taxonInSource": "Great tit (Parus major)",
+  "sameShot": true,
+  "method": "De originele Commons-JPEG met gecontroleerde SHA-1 is uitgesneden (50, 320, 3260, 3650), verkleind en omgezet naar WebP. Bron en lokale uitsnede zijn visueel gecontroleerd.",
+  "auditDate": "02-12-2026",
+  "assetSha1": "c3ddbe3d52b02ced8ebc098bab238ef3e0fb5c3f",
+  "sourceImageSha1": "a848cd8a0ce3e99aa0268ddba3535967e688c890",
+  "sourceImageSize": [5568, 3712],
+  "localSize": [1542, 1600],
+  "originalURL": "https://upload.wikimedia.org/wikipedia/commons/1/18/Great_tit_%28Parus_major%29_2020.jpg",
+  "visualRoleCheck": "Mannetje volgens de fotograaf. Koolmees op een verticale tak met de hele vogel groot in beeld en scherp zicht op oog en wang."
+ }
+]
