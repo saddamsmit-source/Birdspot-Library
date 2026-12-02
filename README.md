@@ -5,7 +5,7 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
-## Aviandra 1.27.126 · App bijwerken en sneller door de soortengids
+## Aviandra 1.27.127 · App bijwerken en sneller door de soortengids
 
 Bovenaan **Profiel** toont **Nu bijwerken** de geïnstalleerde versie. De knop controleert het huidige appadres op een nieuwe release en past de update toe zodra die gereed is. Een open invoerformulier of een lopende back-up krijgt voorrang. Waarnemingen, instellingen en foto's blijven lokaal bewaard.
 

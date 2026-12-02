@@ -283,7 +283,7 @@ function buildSkeleton() {
       </div>
     </section>
 
-    <button class="home-media-link" id="stat-photos" type="button" data-signature-route="media" aria-label="Open Media">
+    <button class="home-media-link" id="stat-photos" type="button" data-signature-route="media" data-action-tone="media" aria-label="Open Media">
       ${appIcon('media')} <span>Media</span> <span class="stat-tile__value">—</span><span aria-hidden="true">›</span>
     </button>
 

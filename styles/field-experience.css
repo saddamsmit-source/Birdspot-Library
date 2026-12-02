@@ -727,6 +727,7 @@
 }
 #screen-home .home-core-action[data-action-tone],
 #screen-home .section-head__link[data-action-tone],
+#screen-home .home-media-link[data-action-tone],
 #screen-profile .profile-row[data-action-tone],
 #screen-map .map-icon-btn[data-action-tone] {
   color: var(--action-ink);
