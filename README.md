@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.114 · Koolmeesfoto voor review
+
+De soortenlijst en de Koolmeeskaart gebruiken een 4:5-uitsnede uit het geverifieerde origineel van Charles J. Sharp. De uitsnede toont de hele vogel, met zicht op de brede buikstreep. De kaart verwijst vanuit **Mannetje** naar de hoofdfoto. De foto van TRinaud blijft als volwassen kleedbeeld in de galerij. [Bron- en fotobewijs](docs/evidence/GUIDE_SOURCE_AUDIT_2026-12-02_KOOLMEES_SHARP.json)
+
 ## Aviandra 1.27.113 · Afzonderlijke 3D-goudhanen en gidsupdates
 
 Open met `?3dtest=1` en kies **3D bekijken** op de eigen soortkaart van Goudhaantje of Vuurgoudhaan. Elke soort heeft een eigen Artlist-model, volwassen mannetje en vrouwtje, een bovenaanzicht en afzonderlijke offline opslag. **Vergelijk met** staat als vervolgwens geregistreerd. [3D-veldtoets](docs/3d/goudhanen-veldtoets.md)
