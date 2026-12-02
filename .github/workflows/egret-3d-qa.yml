@@ -10,6 +10,7 @@ on:
       - 'tests/test_raptor_models.py'
       - 'tests/test_mezen_models.py'
       - 'tests/test_goudhanen_models.py'
+      - 'tests/test_matkop_glanskop_models.py'
       - '.github/workflows/egret-3d-qa.yml'
 
 permissions:
@@ -40,6 +41,8 @@ jobs:
         run: python tests/test_mezen_models.py
       - name: Goudhaantje en Vuurgoudhaan op eigen 3D-kaarten
         run: python tests/test_goudhanen_models.py
+      - name: Matkop en Glanskop op eigen 3D-kaarten met offline opslag
+        run: python tests/test_matkop_glanskop_models.py
       - name: Upgrade vanaf de vorige release met bestaande gegevens
         env:
           BASE_REF: ${{ github.event.pull_request.base.sha }}
