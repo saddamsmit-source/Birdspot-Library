@@ -57,6 +57,7 @@ assert.equal(media.poses.sp065[1].author, 'C. Robiller / naturlichter.de');
 const tr = media.poses.sp029.find(p => p.author === 'TRinaud');
 assert.equal(tr.sex, undefined); assert.equal(tr.age, 'adult'); assert.match(tr.label, /^Volwassen/);
 assert.equal(media.plumage.sp029.adult_f.image, '/assets/species/plumage/sp029-adult_f-buik.webp');
+assert.equal(media.plumage.sp029.adult_m.image, '/assets/species/plumage/sp029-adult_m-buik.webp');
 assert.equal(media.plumage.sp029.adult_f.sha1, createHash('sha1').update(readFileSync(new URL('../assets/species/plumage/sp029-adult_f-buik.webp', import.meta.url))).digest('hex'));
 assert.match(byId.get('sp029').plumage.adult_m, /zwarte vlek/);
 assert.match(byId.get('sp029').plumage.adult_f, /tussenvormen/);
