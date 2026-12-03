@@ -20734,7 +20734,113 @@
         "fullPass": false,
         "photoFilesInspected": 2,
         "contentStatus": "PARTIALLY REVIEWED (not FULL PASS)",
-        "functionTests": "NOT TESTED at content checkpoint; CI on exact R26 head pending"
+        "functionTests": "NOT TESTED at content checkpoint; CI on exact R26 head pending",
+        "secondReview": {
+          "round": "F3-REV2-R26",
+          "date": "2026-12-03",
+          "base": "3e95458c33201f2984d26d45b2e1c8821e030b09",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R26_STORMMEEUW_KOKMEEUW_SCHOLEKSTER_2026-12-03_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp096.webp",
+              "blobSha": "e34cba23b55af2569957f7d391fae44d89eef192",
+              "sha256": "a5765f5af0815936a58870f201a4d5ccb7434361acf7735655b9e87bcc6fb6f7",
+              "source": "https://commons.wikimedia.org/wiki/File:Common_gull_(Larus_canus)_adult_breeding_Oppdal.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: middengrijze mantel, donker oog, dunne gele snavel, geelgroene poten)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen, broedkleed)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-31; archief: origineelpagina gelezen in F2-31; deze sessie geen hercontrole: Commons 403)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_31_BRON_EN_LIMIETEN.json",
+              "findings": "Charles J. Sharp."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp096-flight.webp",
+              "blobSha": "506e523aec44cd21db87b3c4442f0a5fbaf4d8da",
+              "sha256": "e688575f1e87cbd15c8c0e0149d5b097c4bc6efadbaa023516f7e886787f799a",
+              "source": "https://commons.wikimedia.org/wiki/File:Common_gull_(Larus_canus)_adult_breeding_in_flight_Oppdal_2.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: volwassen, zwarte vleugeltop met witte vlekken)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (In vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-31; archief: origineelpagina gelezen in F2-31; deze sessie geen hercontrole: Commons 403)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_31_BRON_EN_LIMIETEN.json",
+              "findings": "Charles J. Sharp."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 3-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/stormmeeuw",
+              "readDate": "2026-12-03",
+              "findings": "Lengte 40-60 cm (bovengrens in het kennisprofiel als waarschijnlijke fout uitgesloten), spanwijdte 110-125 cm; donker oog, geelgroene poten, dunnere snavel dan Zilvermeeuw; jong bruin gevlekt; lijkt op Zilvermeeuw, Kokmeeuw, Geelpootmeeuw en Pontische Meeuw; 3.500-3.650 paar (2024), sinds 1980 afname, mede door vossen; jaarrond; doortrekker en wintergast in zeer groot aantal (winter 270.000-380.000, trek 240.000-380.000 in maart); Oranje lijst; roep hoog en schril."
+            },
+            "sovon": {
+              "status": "VERIFIED (stats.sovon.nl 5900 gelezen 3-12-2026)",
+              "url": "https://stats.sovon.nl/stats/soort/5900",
+              "findings": "3.500-3.650 paren (2024); significante afname sinds 1986 en laatste 12 jaar; winter 270.000-380.000; trekmaximum 240.000-380.000 in maart; geen Rode Lijst."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "redList": {
+              "status": "VERIFIED (geen Rode Lijst; Oranje lijst niet getoond)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (oog, poten, snavel, mantel)",
+            "statusAndHabitat": "PARTIALLY TESTED (statustegel \"Standvogel, ook wintergast\" mist doortrekker; dalende broedtrend niet in de verspreidingstekst; lengte ca. 40-45 cm volgt het vastgelegde bronregister met VB 40-60 uitgesloten)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Stormmeeuw ↔ Zilvermeeuw (volwassen)",
+              "bothDirections": "VERIFIED (fotopaneel beide richtingen, 320-430 px)",
+              "photoEquivalence": "VERIFIED",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Stormmeeuw ↔ Kokmeeuw (winterkleed)",
+              "bothDirections": "PARTIALLY TESTED (Stormmeeuw-kaart noemt Kokmeeuw in het kennisprofiel; de Kokmeeuw-kaart toont geen Stormmeeuw-tekst)",
+              "photoEquivalence": "NOT TESTED (Stormmeeuw-winterfoto ontbreekt)",
+              "diagnosticText": "PARTIALLY TESTED"
+            },
+            {
+              "pair": "Stormmeeuw ↔ Geelpootmeeuw / Pontische Meeuw",
+              "bothDirections": "PARTIALLY TESTED (alleen als \"let op\" in het kennisprofiel)",
+              "photoEquivalence": "NOT TESTED",
+              "diagnosticText": "PARTIALLY TESTED"
+            }
+          ],
+          "audio": {
+            "status": "NOT TESTED (geen opname geregistreerd; de kaart toont geen speler, gecontroleerd op 320/360/390/430 px)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "Chromium 320/360/390/430 px: echte soortkaarten, drie fotoparen in beide richtingen, tekstverwijzing en audiocontrole (tests/test_f3_rev2_r26_browser.py)",
+          "materialGaps": [
+            "Statuslabel mist doortrekker (240.000-380.000 in maart).",
+            "Dalende broedtrend (sinds 1986, 3.500-3.650 paar in 2024) staat niet in de verspreidingstekst.",
+            "Geen juveniel- of winterkleedfoto; Kokmeeuw/Stormmeeuw-winterpaar blijft verborgen en de Kokmeeuw-kaart noemt de Stormmeeuw niet.",
+            "Geen opname; ANWB niet ingezien."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -20820,7 +20926,129 @@
           "443d53de5f189fa57f0ef7baee4a45aa3faa3582"
         ],
         "contentStatus": "PARTIALLY REVIEWED (not FULL PASS)",
-        "functionTests": "NOT TESTED at content checkpoint; CI per exact R27 SHA to follow"
+        "functionTests": "NOT TESTED at content checkpoint; CI per exact R27 SHA to follow",
+        "secondReview": {
+          "round": "F3-REV2-R26",
+          "date": "2026-12-03",
+          "base": "3e95458c33201f2984d26d45b2e1c8821e030b09",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R26_STORMMEEUW_KOKMEEUW_SCHOLEKSTER_2026-12-03_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto (broedkleed, geslacht neutraal)",
+              "path": "/assets/species/sp097.webp",
+              "blobSha": "67da99af07679d106b3d5b1efad55c0ea09d938f",
+              "sha256": "714a9462866768da8fd733a49ef558260c763f7be2e0ce9044bb4d8a3473bf8d",
+              "source": "https://commons.wikimedia.org/wiki/File:Black-headed_gull_breeding_plumage.jpg",
+              "author": "Alexis Lours",
+              "license": "CC BY 4.0",
+              "identity": "VERIFIED (visueel: chocoladebruine kap, witte oogrand, donkerrode snavel en poten)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (Hoofdfoto broedkleed)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-31; archief: origineelpagina gelezen in F2-31; deze sessie geen hercontrole: Commons 403)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_31_BRON_EN_LIMIETEN.json",
+              "findings": "Alexis Lours."
+            },
+            {
+              "role": "Verenkleed (Volwassen winter)",
+              "path": "/assets/species/plumage/sp097-winter.webp",
+              "blobSha": "2ec4627d62969e0563ae7ec785dff3c3410824d5",
+              "sha256": "d5617dfa6903f3c51c1e744207f613c4cd0001694902deeeaab793350d2146f2",
+              "source": "https://commons.wikimedia.org/wiki/File:Black-headed_gull_(winter_plumage).JPG",
+              "author": "Bartosz MORĄG",
+              "license": "CC BY-SA 3.0",
+              "identity": "VERIFIED (visueel: witte kop met donkere oorvlek, rode snavel en poten)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (Volwassen winter)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-31; archief: origineelpagina gelezen in F2-31; deze sessie geen hercontrole: Commons 403)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_31_BRON_EN_LIMIETEN.json",
+              "findings": "Bartosz Morąg."
+            },
+            {
+              "role": "In vlucht (Broedkleed, geslacht neutraal)",
+              "path": "/assets/species/plumage/sp097-flight.webp",
+              "blobSha": "443d53de5f189fa57f0ef7baee4a45aa3faa3582",
+              "sha256": "277e4b4ab4f5d9da4a6360f420f2ea4919419c76f61ad3ac304f9d77b3142d9e",
+              "source": "https://commons.wikimedia.org/wiki/File:Black-headed_gull_(Chroicocephalus_ridibundus)_in_flight.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 3.0",
+              "identity": "VERIFIED (visueel: broedkleed, witte vleugelvoorrand)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (In vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-31; archief: origineelpagina gelezen in F2-31; deze sessie geen hercontrole: Commons 403)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_31_BRON_EN_LIMIETEN.json",
+              "findings": "Charles J. Sharp."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 3-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kokmeeuw",
+              "readDate": "2026-12-03",
+              "findings": "37-43 cm, spanwijdte 94-110 cm; chocoladebruine kopkap; in winter koptekening als een koptelefoontje; na twee jaar volwassen; lijkt op Zwartkopmeeuw, Vorkstaartmeeuw, Dwergmeeuw en Stormmeeuw; 78.000-81.500 paar (2025), sinds 1990 afname, laatste tien jaar stabiel; winter 310.000-470.000; doortrekker 480.000-640.000 vooral in september en maart; Oranje lijst; roep schel en lachend."
+            },
+            "sovon": {
+              "status": "VERIFIED (stats.sovon.nl 5820 gelezen 3-12-2026)",
+              "url": "https://stats.sovon.nl/stats/soort/5820",
+              "findings": "78.000-81.500 paren (2025); significante afname sinds 1987 én over de laatste 12 jaar (VB noemt de laatste tien jaar stabiel: bronverschil); winter 310.000-470.000; trekmaximum 480.000-640.000 in september en maart; geen Rode Lijst."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "redList": {
+              "status": "VERIFIED (geen Rode Lijst; Oranje lijst niet getoond)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (kap, oorvlek, snavel, vleugelvoorrand)",
+            "statusAndHabitat": "PARTIALLY TESTED (statustegel mist doortrekker; maten gelijk aan VB)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Kokmeeuw ↔ Zwartkopmeeuw (broedkleed)",
+              "bothDirections": "VERIFIED (fotopaneel beide richtingen)",
+              "photoEquivalence": "VERIFIED",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Kokmeeuw ↔ Stormmeeuw (winterkleed)",
+              "bothDirections": "PARTIALLY TESTED (alleen op de Stormmeeuw-kaart; geen wederzijdse tekst)",
+              "photoEquivalence": "NOT TESTED",
+              "diagnosticText": "PARTIALLY TESTED"
+            },
+            {
+              "pair": "Kokmeeuw ↔ Dwergmeeuw / Vorkstaartmeeuw",
+              "bothDirections": "NOT TESTED (ontbreekt; Vogelbescherming noemt ze)",
+              "photoEquivalence": "NOT TESTED",
+              "diagnosticText": "NOT TESTED"
+            }
+          ],
+          "audio": {
+            "status": "NOT TESTED (geen opname geregistreerd; de kaart toont geen speler, gecontroleerd op 320/360/390/430 px)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "Chromium 320/360/390/430 px: echte soortkaarten, drie fotoparen in beide richtingen, tekstverwijzing en audiocontrole (tests/test_f3_rev2_r26_browser.py)",
+          "materialGaps": [
+            "Statuslabel mist doortrekker (480.000-640.000, september en maart).",
+            "Geen juveniel- of eerstejaarsfoto.",
+            "Winterverschil met Stormmeeuw niet zichtbaar op de Kokmeeuw-kaart; Dwergmeeuw ontbreekt.",
+            "Bronverschil trend laatste jaren (Sovon afname, VB stabiel).",
+            "Geen opname; ANWB niet ingezien."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -20906,7 +21134,124 @@
           "2bb38a6f38254fc0a6d746986411cc1a0b36b156"
         ],
         "contentStatus": "PARTIALLY REVIEWED (not FULL PASS)",
-        "functionTests": "NOT TESTED at content checkpoint; CI per exact R27 SHA to follow"
+        "functionTests": "NOT TESTED at content checkpoint; CI per exact R27 SHA to follow",
+        "secondReview": {
+          "round": "F3-REV2-R26",
+          "date": "2026-12-03",
+          "base": "3e95458c33201f2984d26d45b2e1c8821e030b09",
+          "pr": 443,
+          "reviewer": "Claude (Opus 5.5, Claude Code web) - eigen beoordeling, geen onafhankelijke review",
+          "status": "PARTIALLY TESTED",
+          "dossier": "docs/fotokwaliteit/F3_REV2_R26_STORMMEEUW_KOKMEEUW_SCHOLEKSTER_2026-12-03_DRAFT.md",
+          "photos": [
+            {
+              "role": "Hoofdfoto",
+              "path": "/assets/species/sp098.webp",
+              "blobSha": "8fd14cf43ff9d73c2d38e41c300df8b6587cdebf",
+              "sha256": "eb29ff6f2ac67a91546c1d1b6afc7f2d23039d9e433ffa7eea8a016f1251c5f4",
+              "source": "https://commons.wikimedia.org/wiki/File:Eurasian_oystercatcher_(Haematopus_ostralegus)_at_Amrum.jpg",
+              "author": "Hobbyfotowiki",
+              "license": "CC0",
+              "identity": "VERIFIED (visueel: zwart-wit, rood oog, lange oranjerode snavel, roze poten)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (Hoofdfoto volwassen)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-31; archief: origineelpagina gelezen in F2-31; deze sessie geen hercontrole: Commons 403)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_31_BRON_EN_LIMIETEN.json",
+              "findings": "Hobbyfotowiki, CC0."
+            },
+            {
+              "role": "Verenkleed (Juveniel)",
+              "path": "/assets/species/plumage/sp098-juv.webp",
+              "blobSha": "88165163ee4ee1be9cf450a7b6ce061c879559de",
+              "sha256": "06ab8a1537759ea186a7cbfd5923d57d3558c8e9fb3f29c7e8bab33204fff0b4",
+              "source": "https://commons.wikimedia.org/wiki/File:Juvenile_oystercatcher_%2852310150796%29.jpg",
+              "author": "Andrey Gulivanov",
+              "license": "CC BY 2.0",
+              "identity": "VERIFIED (visueel: Scholekster met donkere snavelpunt en grijzige poten)",
+              "quality": "VERIFIED",
+              "roleCheck": "PARTIALLY TESTED (leeftijd volgt bronbeschrijving; origineelpagina niet gelezen in F2-31; Vogelbescherming beschrijft het jong niet)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-31; archief: origineelpagina NIET gelezen in F2-31; deze sessie geen hercontrole: Commons 403)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_31_BRON_EN_LIMIETEN.json",
+              "findings": "Andrey Gulivanov."
+            },
+            {
+              "role": "In vlucht",
+              "path": "/assets/species/plumage/sp098-flight.webp",
+              "blobSha": "2bb38a6f38254fc0a6d746986411cc1a0b36b156",
+              "sha256": "310c3c260bed1dc7ce7c345d0b4273f2042ca56657029862bcc1409e265262dc",
+              "source": "https://commons.wikimedia.org/wiki/File:Oystercatcher_(Haematopus_ostralegus)_in_flight.jpg",
+              "author": "Charles J. Sharp",
+              "license": "CC BY-SA 4.0",
+              "identity": "VERIFIED (visueel: Scholekster in de lucht laag boven water, witte vleugelstreep)",
+              "quality": "VERIFIED",
+              "roleCheck": "VERIFIED (In vlucht)",
+              "rightsREV2": "PARTIALLY TESTED (SHA-256 gelijk aan F2-31; archief: origineelpagina NIET gelezen in F2-31; deze sessie geen hercontrole: Commons 403)",
+              "rightsEvidence": "docs/fotokwaliteit/F2_31_BRON_EN_LIMIETEN.json",
+              "findings": "Charles J. Sharp; origineelpagina niet gelezen in F2-31."
+            }
+          ],
+          "sources": {
+            "vogelbescherming": {
+              "status": "VERIFIED (soortpagina gelezen 3-12-2026)",
+              "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/scholekster",
+              "readDate": "2026-12-03",
+              "findings": "39-44 cm, spanwijdte 72-83 cm; zwart-wit, lange oranjerode snavel, roze poten, witte vleugelstreep; lijkt op Kievit en Steltkluut; 30.000-37.000 paar (2018-2020), afname sinds midden jaren tachtig; doortrekker 170.000-190.000 in augustus-september; winter 160.000-180.000; Oranje lijst; roep (te-)piet."
+            },
+            "sovon": {
+              "status": "VERIFIED (stats.sovon.nl 4500 gelezen 3-12-2026)",
+              "url": "https://stats.sovon.nl/stats/soort/4500",
+              "findings": "30.000-37.000 paren (2018-2020); significante afname sinds 1990 en laatste 12 jaar; winter 160.000-180.000; trekmaximum 170.000-190.000 in augustus-september; geen Rode Lijst."
+            },
+            "anwb": {
+              "status": "NOT TESTED (geen rechtmatig toegankelijke soortpassage ingezien)"
+            },
+            "redList": {
+              "status": "VERIFIED (geen Rode Lijst; Oranje lijst niet getoond)"
+            },
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+          },
+          "text": {
+            "recognition": "VERIFIED (snavel, poten, vleugelstreep)",
+            "statusAndHabitat": "PARTIALLY TESTED (statustegel mist doortrekker; spanwijdte 80-86 cm tegenover VB 72-83 cm staat al als open discrepantie in het kennisprofiel; dalende trend niet in de verspreidingstekst)"
+          },
+          "lookalikes": [
+            {
+              "pair": "Scholekster ↔ Kluut",
+              "bothDirections": "VERIFIED (fotopaneel beide richtingen)",
+              "photoEquivalence": "VERIFIED",
+              "diagnosticText": "VERIFIED"
+            },
+            {
+              "pair": "Scholekster ↔ Kievit / Steltkluut",
+              "bothDirections": "NOT TESTED (ontbreekt; Vogelbescherming noemt ze)",
+              "photoEquivalence": "NOT TESTED",
+              "diagnosticText": "NOT TESTED"
+            }
+          ],
+          "audio": {
+            "status": "NOT TESTED (geen opname geregistreerd; de kaart toont geen speler, gecontroleerd op 320/360/390/430 px)",
+            "files": [],
+            "candidates": []
+          },
+          "browser": "Chromium 320/360/390/430 px: echte soortkaarten, drie fotoparen in beide richtingen, tekstverwijzing en audiocontrole (tests/test_f3_rev2_r26_browser.py)",
+          "materialGaps": [
+            "Statuslabel mist doortrekker (170.000-190.000, augustus-september).",
+            "Spanwijdte 80-86 cm: bestaande discrepantie (VB 72-83 cm) wacht nog op een tweede vergelijkbare bronband.",
+            "Dalende broedtrend niet in de verspreidingstekst.",
+            "Juveniel: leeftijd volgt bronbeschrijving; origineel niet gelezen.",
+            "Kievit en Steltkluut ontbreken bij Lijkt op.",
+            "Geen opname; ANWB niet ingezien."
+          ],
+          "ownerDecision": {
+            "status": "OPEN",
+            "decision": null,
+            "date": null,
+            "reference": null,
+            "remainingOpen": []
+          },
+          "fullPass": false,
+          "closed": false
+        }
       }
     },
     {
@@ -27615,12 +27960,26 @@
           "note": "Eigenaar koos aangepaste optie C (C+) met correcties uit de onafhankelijke ChatGPT-review (3-12-2026 ca. 10:12 CET).",
           "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7373364318"
         }
+      },
+      {
+        "round": "F3-REV2-R26",
+        "species": [
+          "sp096",
+          "sp097",
+          "sp098"
+        ],
+        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "date": "2026-12-03",
+        "baseSHA": "3e95458c33201f2984d26d45b2e1c8821e030b09",
+        "ownerStart": "3-12-2026: eigenaar vraagt R26 na een geslaagd R25-checkpoint; R27 niet automatisch",
+        "dossier": "docs/fotokwaliteit/F3_REV2_R26_STORMMEEUW_KOKMEEUW_SCHOLEKSTER_2026-12-03_DRAFT.md",
+        "pr": 443
       }
     ],
     "counts": {
       "total": 140,
-      "reexamined": 75,
-      "ownerGateOpen": 3,
+      "reexamined": 78,
+      "ownerGateOpen": 6,
       "ownerDecisions": 72,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
