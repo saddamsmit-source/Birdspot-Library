@@ -1,7 +1,7 @@
 /** Soortengids, persoonlijke collectie en gedeelde soortdetailroute. */
 import { SPECIES, CATEGORY_LABELS, REGIONS, searchSpecies, activeCategories, CATEGORY_BADGES } from '../../data/species.js';
 import { tabBar, guideHeroPhoto, guideHeroPhotos, guideOverviewPhotos, guidePhotoRole, overviewComparisons, dimensionTiles, recognitionPanel, voicePanel, voiceText, statusPanel, wherePanel, wherePlaces, minePanel, sightingStats } from './detailSections.js';
-import { SEASONS, SEASON_ORDER, toggleSeason, seasonPeriod, presentIn, periodMonthsText, isYearRound } from '../../data/seasons.js';
+import { SEASONS, SEASON_ORDER, toggleSeason, seasonPeriod, presentIn, periodMonthsText, isYearRound, monthSet, MONTH_NAMES } from '../../data/seasons.js';
 import { getPhotosBySpecies, getPhoto, changePhotos, isSightingAudio, isPersonalGuidePhoto } from '../../data/db.js';
 import { withDataLock } from '../../data/dataLock.js';
 import { getSightings, getSightingsSnapshot }                 from '../../data/sightings.js';
@@ -1150,9 +1150,13 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       voice.innerHTML = voicePanel(s, life.voice);
       mountGuideAudio(sheet,voice,voiceJump);
     }
-    if (life.breeding?.period) {
+    const months = [...monthSet(life.breeding?.months)];
+    if (months.length) {
+      const labels = months.map(month => MONTH_NAMES[month].slice(0,3));
+      const continuous = months.every((month,index) => !index || month === months[index-1]+1);
+      const short = continuous && labels.length > 1 ? labels[0] + ' – ' + labels.at(-1) : labels.join(', ');
       const breeding = facts.querySelector('.guide-breeding');
-      breeding.querySelector('strong').textContent = life.breeding.period;
+      breeding.querySelector('strong').textContent = short;
       breeding.hidden = false;
       facts.hidden = false;
     }

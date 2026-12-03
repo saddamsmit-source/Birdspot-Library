@@ -21,7 +21,7 @@ def main():
    browser=pw.chromium.launch(headless=True)
    for width in (390,1365):
     ctx=browser.new_context(viewport={'width':width,'height':844},service_workers='block',reduced_motion='reduce')
-    p=ctx.new_page();p.goto(url,wait_until='domcontentloaded');p.locator('#birdspotSplashSkip').click()
+    p=ctx.new_page();p.goto(url,wait_until='domcontentloaded');p.locator('#birdspotSplash').wait_for(state='detached',timeout=20000)
     p.locator('[data-nav="species"]').click() if p.locator('[data-nav="species"]').count() else p.get_by_role('button',name='Soorten',exact=True).click()
     assert p.locator('#speciesFilters [data-cat="alle"]').get_attribute('aria-pressed') == 'true'
     for sid,photo in pictured_species.items():
