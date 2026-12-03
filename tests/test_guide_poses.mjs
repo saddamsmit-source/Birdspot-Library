@@ -478,7 +478,9 @@ const tufted = species.get('sp092'), greaterScaup = species.get('sp133');
 assert.equal(tufted?.nameSci, 'Aythya fuligula', 'Kuifeend must retain scientific identity');
 assert.equal(greaterScaup?.nameSci, 'Aythya marila', 'Topper must retain scientific identity');
 const duckPairings = GUIDE_COMPARISONS.filter(pair =>
-  pair.birds.length === 2 && ['sp092', 'sp133'].every(id => pair.birds.some(bird => bird.id === id)));
+  pair.birds.length === 2 && !pair.birds.some(bird => bird.textOnly) && ['sp092', 'sp133'].every(id => pair.birds.some(bird => bird.id === id)));
+// F3-REV2-R25 C+ (3-12-2026): naast de twee fotoparen bestaat één wederzijdse tekstvergelijking per geslacht.
+assert.equal(GUIDE_COMPARISONS.filter(pair => pair.reciprocalText && ['sp092', 'sp133'].every(id => pair.birds.some(bird => bird.id === id))).length, 1);
 assert.equal(duckPairings.length, 2, 'Both adult male and female identification comparisons must be defined');
 assert.deepEqual(new Set(duckPairings.map(pair => pair.birds[0].plumage)),
   new Set(['adult_m', 'adult_f']), 'Male and female comparisons need separate matching plumages');
@@ -496,10 +498,16 @@ const scaupHasApprovedMedia = Boolean(GUIDE_PHOTOS.sp133 ||
   Object.values(GUIDE_PLUMAGE.sp133 || {}).some(photo => photo?.image) ||
   (GUIDE_POSES.sp133 || []).some(photo => photo?.image));
 if (!scaupHasApprovedMedia) {
-  assert.doesNotMatch(recognitionPanel(tufted), /data-compare-species="sp133"/,
-    'Without a verified Topper photo no misleading incomplete Kuifeend–Topper card may appear');
-  assert.doesNotMatch(recognitionPanel(greaterScaup), /data-compare-species="sp092"/,
-    'Without a verified Topper photo the reverse comparison must also stay hidden');
+  // F3-REV2-R25 C+ (3-12-2026): het bron-gecontroleerde tekstpaar mag als tekst ("Open Topper") verschijnen;
+  // een onvolledige fotovergelijkingskaart blijft verboden.
+  const noPhotoCard = (html, other) => !html.split('<div class="sd-cmp-card">').slice(1)
+    .map(seg => seg.split('kb-similar')[0]).some(seg => seg.includes(other));
+  assert.ok(noPhotoCard(recognitionPanel(tufted), 'sp133'),
+    'Without a verified Topper photo no misleading incomplete Kuifeend–Topper photo card may appear');
+  assert.ok(noPhotoCard(recognitionPanel(greaterScaup), 'sp092'),
+    'Without a verified Topper photo the reverse photo comparison must also stay hidden');
+  assert.match(recognitionPanel(tufted), /class="sd-compare-open" data-compare-species="sp133"/, 'tekstvergelijking Kuifeend → Topper zichtbaar');
+  assert.match(recognitionPanel(greaterScaup), /class="sd-compare-open" data-compare-species="sp092"/, 'tekstvergelijking Topper → Kuifeend zichtbaar');
 }
 console.log('Kuifeend/Topper: species IDs, adult plumage pairs, non-diagnostic cautions and incomplete-photo gate checked');
 
