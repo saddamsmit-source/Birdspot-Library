@@ -1246,7 +1246,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     }
     const photo = event.target.closest('[data-guide-image]');
     if (photo) {
-      if (gallery.length > 1 && photo.matches('.sd-guide-stock .sd-hero-photo')) openOverviewViewer(photo,galleryIndex);
+      if ((trialPhotos.length || galleryIndex > 0) && photo.matches('.sd-guide-stock .sd-hero-photo')) openOverviewViewer(photo,galleryIndex);
       else {
         const {items,index} = guideGallery(photo);
         openViewer(photo.dataset.guideImage,photo.querySelector('img')?.alt || s.nameNL,photo,items,index);
