@@ -1271,6 +1271,36 @@ export const GUIDE_COMPARISONS = [
     "tip": "Een kleine kuif kan platliggen of slecht zichtbaar zijn. Gebruik ook oogkleur, kopvorm en wangtekening."
   },
   {
+    label: 'Kuifeend en Topper · veldkenmerken per geslacht',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp092', source: 'kuifeend', textOnly: true, marks: 'Mannetje: zwarte rug en een lange, afhangende kuif. Vrouwtje: donkerbruine rug en een kortere kuif. Een witte snavelbasis of een niet zichtbare kuif komt ook bij Kuifeenden voor en is niet doorslaggevend.'},
+      {id: 'sp133', source: 'topper', textOnly: true, marks: 'Forser, zonder kuif. Mannetje: lichtgrijze rug en zwarte kop met groene glans. Vrouwtje: brede witte band rond de snavelbasis en een lichtbruine tot grijze, fijn getekende rug. Let vooral op rugkleur en formaat.'},
+    ],
+    rows: [
+      {label: 'Mannetje · rug', values: ['Zwart', 'Lichtgrijs']},
+      {label: 'Mannetje · kuif', values: ['Lange afhangende kuif', 'Geen kuif']},
+      {label: 'Vrouwtje · rug', values: ['Donkerbruin', 'Lichtbruin tot grijs, fijn getekend']},
+      {label: 'Vrouwtje · snavelbasis', values: ['Soms wit (overlap)', 'Brede witte band']},
+    ],
+    tip: 'Een witte snavelbasis of een niet zichtbare kuif is op zichzelf niet doorslaggevend: ook Kuifeend-vrouwtjes en jongen kunnen dat tonen. Kijk vooral naar de rugkleur en het formaat.',
+  },
+  {
+    label: 'Kuifeend en Brilduiker · veldkenmerken per geslacht',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp092', source: 'kuifeend', textOnly: true, marks: 'Mannetje: zwarte kop met afhangende kuif en witte flanken. Vrouwtje: bruin met een kortere kuif. Beide mannetjes hebben een geel oog; dat zegt dus niets.'},
+      {id: 'sp136', source: 'brilduiker', textOnly: true, marks: 'Mannetje: wat puntige, donkergroene kop met een witte vlek tussen oog en snavel. Vrouwtje: bruine kop met witte halsband, asgrijs lichaam en een grijze snavel met gele vlek bij de punt.'},
+    ],
+    rows: [
+      {label: 'Mannetje · kop', values: ['Zwart met afhangende kuif', 'Puntig, witte vlek tussen oog en snavel']},
+      {label: 'Mannetje · oog', values: ['Geel (overlap)', 'Geel (overlap)']},
+      {label: 'Vrouwtje · kop en hals', values: ['Bruin, kortere kuif', 'Bruine kop met witte halsband']},
+      {label: 'Vrouwtje · lichaam en snavel', values: ['Bruin, lichtere flanken', 'Asgrijs; grijze snavel met gele vlek bij de punt']},
+    ],
+    tip: 'Het gele oog delen de mannetjes en zegt dus niets. Let bij mannetjes op kopvorm en witte wangvlek, bij vrouwtjes op halsband en lichaamskleur.',
+  },
+  {
     label: 'Kuifeend en Tafeleend · mannetjes in vrije vlucht',
     flight: true,
     birds: [
@@ -1295,6 +1325,19 @@ export const GUIDE_COMPARISONS = [
       {label: 'Bouw', values: ['Oogt doorgaans forser', 'Oogt doorgaans slanker']},
     ],
     tip: 'Combineer mantelkleur en pootkleur. Licht en schaduw kunnen de mantel donkerder of lichter doen lijken.',
+  },
+  {
+    label: 'Zilvermeeuw en Kleine Mantelmeeuw · eerste winter, veldkenmerken',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp094', source: 'zilvermeeuw', textOnly: true, marks: 'Jong geheel grijsbruin. De binnenste armpennen (tertials) hebben duidelijk gekartelde lichte randen.'},
+      {id: 'sp095', source: 'kleine-mantelmeeuw', textOnly: true, marks: 'Jong met donkere ondervleugels. De tertials missen de duidelijk gekartelde randen van de Zilvermeeuw.'},
+    ],
+    rows: [
+      {label: 'Tertials (zijaanzicht)', values: ['Duidelijk gekartelde lichte randen', 'Niet duidelijk gekarteld']},
+      {label: 'Formaat', values: ['Iets groter', 'Iets kleiner']},
+    ],
+    tip: 'Jonge meeuwen variëren sterk en zijn ook voor ervaren kijkers lastig. Geen enkel kenmerk is hier op zichzelf doorslaggevend: combineer tertials, ondervleugel en formaat, en houd "niet zeker" open.',
   },
   {
     label: 'Zilvermeeuw en Kleine Mantelmeeuw · eerste winter',

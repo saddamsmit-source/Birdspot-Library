@@ -640,7 +640,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Status 3-12-2026 (F3-REV2-R25, eigenaarbesluit C+): doortrekker toegevoegd; Sovon 2030 trekmaximum 210.000-270.000 in november. Bestaande primaire en aanvullende status behouden.",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Topper",
@@ -3382,7 +3386,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Status 3-12-2026 (F3-REV2-R25, eigenaarbesluit C+): doortrekker toegevoegd; Sovon 5920 trekmaximum 130.000-290.000 september-november. Bestaande primaire en aanvullende status behouden.",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Geelpootmeeuw",
@@ -3452,7 +3460,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Status 3-12-2026 (F3-REV2-R25, eigenaarbesluit C+): doortrekker toegevoegd; Sovon 5910 trekmaximum 94.600-260.000; de 530-1.240 overwinteraars vallen onder ook standvogel (jaarrond); een apart Wintergast-filter valt buiten dit besluit. Bestaande primaire en aanvullende status behouden.",
+   "status_tekst": "Zomergast, ook standvogel en doortrekker",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Grote Burgemeester",

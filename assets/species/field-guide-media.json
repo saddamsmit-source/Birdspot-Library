@@ -4066,7 +4066,22 @@
     },
     "sp092": {
       "adult_m": {
-        "reuseGuidePhoto": true
+        "file": "Tufted Duck Aythya fuligula Male by Dr. Raju Kasambe DSCN9795 (17).jpg",
+        "author": "Dr. Raju Kasambe",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tufted_Duck_Aythya_fuligula_Male_by_Dr._Raju_Kasambe_DSCN9795_(17).jpg",
+        "width": 1600,
+        "height": 1014,
+        "nl": "Kuifeend",
+        "latin": "Aythya fuligula",
+        "image": "/assets/species/sp092.webp",
+        "modifications": "Resized to max 1600 px and converted to WebP; no crop",
+        "reviewed": "2026-12-03",
+        "verification": "Commons identity and license checked against visible field marks in the cited species account.",
+        "visualCheck": "Zwemmend mannetje met lange kuif, gele iris en witte flanken.",
+        "alt": "Kuifeend — Zwemmend mannetje met lange kuif, gele iris en witte flanken.",
+        "verificationSource": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kuifeend",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
       },
       "adult_f": {
         "file": "Aythya fuligula (female).jpg",

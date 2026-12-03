@@ -23,21 +23,25 @@ def main():
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
             try:
-                for width in (320, 360, 390):
+                for width in (320, 360, 390, 430):
                     ctx = browser.new_context(viewport={'width': width, 'height': 844}, reduced_motion='reduce', service_workers='block')
                     p = ctx.new_page(); p.on('pageerror', lambda e: errors.append(str(e))); boot(p, url)
                     for args in [('Kuifeend', 'sp092', 'sp132', 3), ('Tafeleend', 'sp132', 'sp092', 3),
                                  ('Zilvermeeuw', 'sp094', 'sp095', 2), ('Kleine Mantelmeeuw', 'sp095', 'sp094', 2)]:
                         paired(p, width, *args)
-                    for name, sid, other, needles in [('Kuifeend', 'sp092', 'sp133', ['topper']), ('Topper', 'sp133', 'sp092', ['kuifeend']),
-                                                      ]:
-                        text_only(p, name, sid, needles, [other])
-                    for name, sid, needles in [('Zilvermeeuw', 'sp094', ['tertials', 'geelpootmeeuw']), ('Kleine Mantelmeeuw', 'sp095', ['ondervleugel', 'geelpootmeeuw'])]:
+                    for name, sid, other, needles in [('Kuifeend', 'sp092', 'sp133', ['topper', 'niet doorslaggevend']), ('Topper', 'sp133', 'sp092', ['kuifeend', 'niet doorslaggevend']),
+                                                      ('Kuifeend', 'sp092', 'sp136', ['brilduiker', 'halsband', 'zegt dus niets']), ('Brilduiker', 'sp136', 'sp092', ['kuifeend', 'halsband', 'zegt dus niets'])]:
+                        text_only(p, name, sid, needles, [other] if other == 'sp133' or sid == 'sp133' else [])
+                    for name, sid, needles in [('Zilvermeeuw', 'sp094', ['tertials', 'geelpootmeeuw']), ('Kleine Mantelmeeuw', 'sp095', ['tertials', 'ondervleugel', 'doorslaggevend'])]:
                         text_only(p, name, sid, needles, [])
                         open_species(p, name, sid)
                         assert p.locator('#sdPanel-herkenning .sd-cmp-tab', has_text='Eerste winter').count() == 0, sid + ': onvolledig eerste-winterpaar blijft verborgen'
                         close(p)
                     open_species(p, 'Kuifeend', 'sp092'); panel = p.locator('#sdPanel-herkenning')
+                    assert p.locator('.signature-species-detail-sheet img[src*="sp092-hero-male"]').count() >= 1
+                    srcs = p.evaluate("[...document.querySelectorAll('.signature-species-detail-sheet img')].map(i=>new URL(i.getAttribute('src')||i.getAttribute('data-src')||'x',location.href).pathname)")
+                    assert srcs.count('/assets/species/plumage/sp092-hero-male.webp') <= 2, ('Lours alleen als hoofdfoto (kop + kopiebeeld, zoals bij elke soort)', srcs)
+                    assert '/assets/species/sp092.webp' in srcs, ('Kasambe blijft als mannetjeskleed', srcs)
                     expect(panel.locator('.sd-audio-status')).to_contain_text('nog niet onafhankelijk bevestigd')
                     playback = panel.evaluate('''async el=>{const out=[];
                       for(const a of el.querySelectorAll('.sd-audio audio')){a.muted=true;a.load();
@@ -57,7 +61,7 @@ def main():
                     assert not p.evaluate('document.documentElement.scrollWidth>innerWidth+2')
                     assert not errors, errors
                     ctx.close()
-                    print(f'R25-BROWSER {width}px PASS: vier fotorichtingen (10 panelen), vier tekstrichtingen, één technische afspeelbeurt, meeuwen zonder opname.', flush=True)
+                    print(f'R25-BROWSER {width}px PASS: vier fotorichtingen (10 panelen), zes tekstrichtingen (Topper, Brilduiker, eerste winter), Lours/Kasambe, één afspeelbeurt, meeuwen zonder opname.', flush=True)
             finally:
                 browser.close()
         server.shutdown()

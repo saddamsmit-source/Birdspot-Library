@@ -9528,10 +9528,11 @@ const DATA = {
      ]
     },
     {
-     "text": "Jonge vogels met donkere ondervleugels.",
+     "text": "Jonge vogels met donkere ondervleugels. Eerstejaars: tertials zonder duidelijk getande lichte randen; bij de Zilvermeeuw zijn die wel duidelijk getand. Geen van beide is op zichzelf doorslaggevend.",
      "reliability": "ondersteunend",
      "sources": [
-      "VB_KMM"
+      "VB_KMM",
+      "VB_ZILV"
      ]
     }
    ],

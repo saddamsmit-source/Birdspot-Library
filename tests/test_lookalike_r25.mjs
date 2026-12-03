@@ -68,8 +68,10 @@ assert.equal(seenImages,17);assert.equal(seenAudio,7);
 const lk006=confusion.pairs.find(x=>x.id==='LK-006');
 assert.deepEqual(lk006.birds,['sp092','sp133']);
 assert.equal(lk006.photoState,'MISSING_VERIFIED_PAIR');
-const topperPanels=GUIDE_COMPARISONS.filter(c=>c.birds.some(b=>b.id==='sp092')&&c.birds.some(b=>b.id==='sp133'));
+const topperPanels=GUIDE_COMPARISONS.filter(c=>c.birds.some(b=>b.id==='sp092')&&c.birds.some(b=>b.id==='sp133')&&!c.birds.some(b=>b.textOnly));
 assert.equal(topperPanels.length,2,'Retain both historically specified male/female comparisons');
+// F3-REV2-R25 C+ (3-12-2026): daarnaast een wederzijdse tekstvergelijking per geslacht.
+assert.equal(GUIDE_COMPARISONS.filter(c=>c.reciprocalText&&c.birds.some(b=>b.id==='sp092')&&c.birds.some(b=>b.id==='sp133')).length,1);
 assert.ok(topperPanels.every(c=>c.birds.some(b=>b.id==='sp133'&&b.photoMissing===true)),
  'Unverified Topper photos must remain explicitly unavailable; never show a false pair');
 const winter=GUIDE_COMPARISONS.filter(c=>c.birds.some(b=>b.id==='sp091')&&c.birds.some(b=>b.id==='sp188'));

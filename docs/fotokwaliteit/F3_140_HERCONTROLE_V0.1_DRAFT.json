@@ -20204,7 +20204,7 @@
           },
           "text": {
             "recognition": "VERIFIED (man, vrouw, eclips, waarschuwing witte snavelbasis)",
-            "statusAndHabitat": "PARTIALLY TESTED (statustegel \"Standvogel, ook wintergast\" mist doortrekker; lengte \"ca. 40-45 cm\" tegenover VB 40-47 cm, historische band)"
+            "statusAndHabitat": "VERIFIED na R25-C+ (doortrekker toegevoegd)"
           },
           "lookalikes": [
             {
@@ -20253,14 +20253,25 @@
             "Opname niet onafhankelijk beluisterd; ANWB niet ingezien."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "C+",
+            "date": "2026-12-03",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7373364318",
+            "remainingOpen": [
+              "Betere vluchtfoto zonder storend watermerk: BLOCKED: commons.wikimedia.org en upload.wikimedia.org weigeren via de proxy (HTTP 403, 3-12-2026; één alternatieve route via de Commons-API geprobeerd). Eigenaaractie: deze domeinen toestaan in claude.ai Settings > Capabilities, of de kandidaat aanleveren.",
+              "Herkontrole van beide juvenielfoto's tegen het origineel: BLOCKED: commons.wikimedia.org en upload.wikimedia.org weigeren via de proxy (HTTP 403, 3-12-2026; één alternatieve route via de Commons-API geprobeerd). Eigenaaractie: deze domeinen toestaan in claude.ai Settings > Capabilities, of de kandidaat aanleveren.",
+              "Onafhankelijke luistercontrole open.",
+              "ANWB-soortpassage niet ingezien."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "C+ 3-12-2026: status \"Standvogel, ook doortrekker en wintergast\" (status_tekst + extra_ook); Standvogel en Wintergast behouden. Bron Sovon 2030.",
+            "Lours-portret (sp092-hero-male.webp, CC BY 4.0) is hoofd- en standaardlijstfoto; herkomst en rechten ongewijzigd uit de pose overgenomen. Kasambe (sp092.webp, CC BY-SA 4.0) blijft mannetjeskleedfoto met eigen credits (plumage.adult_m, geen reuseGuidePhoto meer).",
+            "Wederzijdse tekstvergelijkingen Kuifeend ↔ Topper en Kuifeend ↔ Brilduiker per geslacht, met overlappende kenmerken benoemd (witte snavelbasis, niet zichtbare kuif, geel oog). Bronnen: https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/topper, https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/brilduiker, https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kuifeend (gelezen 3-12-2026). Tafeleend-vergelijkingen ongewijzigd.",
+            "Watermerk Imran Shah NIET verwijderd of verborgen (CC BY-SA 2.0 §4.3, eigenaarcorrectie); het beeld blijft met volledige credits."
+          ]
         }
       }
     },
@@ -20399,7 +20410,7 @@
           },
           "text": {
             "recognition": "VERIFIED (mantel, poten, Geelpootmeeuw-pootkleur, eerstejaars tertials)",
-            "statusAndHabitat": "PARTIALLY TESTED (statustegel mist doortrekker; dalende broedtrend niet in de verspreidingstekst)"
+            "statusAndHabitat": "VERIFIED na R25-C+ (doortrekker toegevoegd; dalende trend in verspreidingstekst)"
           },
           "lookalikes": [
             {
@@ -20434,14 +20445,24 @@
             "Geen opname geregistreerd; ANWB niet ingezien."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "C+",
+            "date": "2026-12-03",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7373364318",
+            "remainingOpen": [
+              "Juveniel- en eerste-winterfoto (kandidaat Larus_argentatus_first_winter_Tuileries_2018-03-03_n01.jpg, CC BY 4.0 geregistreerd): BLOCKED: commons.wikimedia.org en upload.wikimedia.org weigeren via de proxy (HTTP 403, 3-12-2026; één alternatieve route via de Commons-API geprobeerd). Eigenaaractie: deze domeinen toestaan in claude.ai Settings > Capabilities, of de kandidaat aanleveren.",
+              "Commercieel herbruikbare opname: BLOCKED: commons.wikimedia.org en upload.wikimedia.org weigeren via de proxy (HTTP 403, 3-12-2026; één alternatieve route via de Commons-API geprobeerd). Eigenaaractie: deze domeinen toestaan in claude.ai Settings > Capabilities, of de kandidaat aanleveren. xeno-canto is ook geblokkeerd en vaak NC.",
+              "Verzoek van Andreas Trepte om hergebruik te melden blijft open; geen extern bericht verstuurd.",
+              "ANWB-soortpassage niet ingezien."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "C+ 3-12-2026: status \"Standvogel, ook doortrekker en wintergast\"; bestaande statussen behouden. Bron Sovon 5920.",
+            "Verspreidingstekst: \"De broedpopulatie neemt al decennia af: 24.500-28.500 paren in 2025, bijna de helft minder dan in de jaren negentig\" (Sovon 5920 en Vogelbescherming, gelezen 3-12-2026).",
+            "Wederzijdse tekstvergelijking eerste winter met Kleine Mantelmeeuw: tertials (duidelijk gekarteld tegenover niet duidelijk gekarteld) en formaat; ondervleugel van het KMM-jong in de soorttekst. Geen kenmerk als doorslaggevend; \"niet zeker\" blijft open. Vleugelpatroon (binnenste handpennen) niet opgenomen: geen bereikbare bron die het onderbouwt (NatureScot noemt het niet, Cornell gaf client_error)."
+          ]
         }
       }
     },
@@ -20575,11 +20596,16 @@
             "redList": {
               "status": "VERIFIED (geen Rode Lijst)"
             },
-            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)"
+            "independence": "NOT VERIFIED (eigen beoordeling Claude; onafhankelijke QA open)",
+            "kentWildlifeTrust": {
+              "status": "VERIFIED (gelezen 3-12-2026)",
+              "url": "https://www.kentwildlifetrust.org.uk/wildlife-explorer/birds/seabirds/lesser-black-backed-gull",
+              "findings": "Lengte 52-67 cm, spanwijdte 135-150 cm; geen jeugdkenmerken."
+            }
           },
           "text": {
             "recognition": "VERIFIED (mantel, gele poten, donkere ondervleugel jong)",
-            "statusAndHabitat": "PARTIALLY TESTED (status \"Zomergast, ook standvogel\" mist doortrekker; spanwijdte \"ca. 130-140 cm\" tegenover VB 124-127 cm, tweede biometriebron nodig; lengte \"ca. 50-65\" tegenover 51-61 cm)"
+            "statusAndHabitat": "VERIFIED na R25-C+ (doortrekker toegevoegd; spanwijdte ca. 130-140 cm volgt de vastgelegde gemiddelde-grenzenmethode met VB_KMM en WT_KMM; lengte ca. 50-65 idem)"
           },
           "lookalikes": [
             {
@@ -20609,20 +20635,31 @@
           "browser": "Chromium 320/360/390 px: echte soortkaarten, fotoparen Kuifeend/Tafeleend en Zilvermeeuw/Kleine Mantelmeeuw, tekst Kuifeend/Topper, technische afspeelbeurt (tests/test_f3_rev2_r25_browser.py)",
           "materialGaps": [
             "Statuslabel mist doortrekker (94.600-260.000).",
-            "Spanwijdte \"ca. 130-140 cm\" wijkt af van Vogelbescherming 124-127 cm; tweede biometriebron nodig.",
+            "Correctie 3-12-2026: spanwijdte ca. 130-140 cm is wél onderbouwd (VB_KMM 124-127 en WT_KMM 135-150, gemiddelde grenzen); de bronwaarden lopen uiteen en de afgeronde band dekt niet de volledige biologische variatie.",
             "Tertials-verschil met Zilvermeeuw (eerste winter) niet zichtbaar op deze kaart.",
             "Geen juveniel- of eerste-winterfoto.",
             "Geen opname geregistreerd; ANWB niet ingezien."
           ],
           "ownerDecision": {
-            "status": "OPEN",
-            "decision": null,
-            "date": null,
-            "reference": null,
-            "remainingOpen": []
+            "status": "DECIDED",
+            "decision": "C+",
+            "date": "2026-12-03",
+            "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7373364318",
+            "remainingOpen": [
+              "Pose-gelijke eerste-winterfoto's: BLOCKED: commons.wikimedia.org en upload.wikimedia.org weigeren via de proxy (HTTP 403, 3-12-2026; één alternatieve route via de Commons-API geprobeerd). Eigenaaractie: deze domeinen toestaan in claude.ai Settings > Capabilities, of de kandidaat aanleveren.",
+              "Commercieel herbruikbare opname: BLOCKED: commons.wikimedia.org en upload.wikimedia.org weigeren via de proxy (HTTP 403, 3-12-2026; één alternatieve route via de Commons-API geprobeerd). Eigenaaractie: deze domeinen toestaan in claude.ai Settings > Capabilities, of de kandidaat aanleveren.",
+              "Extra Wintergast-status: eigenaarkeuze.",
+              "ANWB-soortpassage niet ingezien."
+            ]
           },
           "fullPass": false,
-          "closed": false
+          "closed": false,
+          "executed": [
+            "C+ 3-12-2026: status \"Zomergast, ook standvogel en doortrekker\"; Zomergast en Standvogel behouden. Bron Sovon 5910.",
+            "Winterdekking getoetst: de 530-1.240 overwinteraars vallen onder \"ook standvogel\" (jaarrond, maanden jan-dec), maar de soort staat niet onder het filter Wintergast. Een extra Wintergast-status valt buiten dit besluit en is als aparte keuze voorgelegd.",
+            "Wederzijdse tekstvergelijking eerste winter met Zilvermeeuw (zie sp094).",
+            "Spanwijdte ca. 130-140 cm blijft: knowledge.json sp095.basis.biometrics bevat VB_KMM 124-127 en WT_KMM 135-150 met gemiddelde grenzen 129,5-138,5 → 130-140 (Kwaliteitsnorm §1.2). Kent Wildlife Trust 135-150 cm opnieuw gelezen 3-12-2026. De R25-bevinding \"tweede biometriebron nodig\" was onjuist en is gecorrigeerd."
+          ]
         }
       }
     },
@@ -27565,19 +27602,26 @@
           "sp094",
           "sp095"
         ],
-        "status": "PARTIALLY TESTED / OWNER DECISION OPEN",
+        "status": "OWNER DECISION C+ EXECUTED / MEDIA BLOCKED / OPEN POINTS REMAIN",
         "date": "2026-12-02",
         "baseSHA": "4f3b962af385c441263bd4a9b52dc355b68811eb",
         "ownerStart": "2-12-2026: eigenaar vraagt R25 na uitvoering van R24-besluit B, in registervolgorde",
         "dossier": "docs/fotokwaliteit/F3_REV2_R25_KUIFEEND_ZILVERMEEUW_KLEINE_MANTELMEEUW_2026-12-02_DRAFT.md",
-        "pr": 443
+        "pr": 443,
+        "ownerDecision": {
+          "status": "DECIDED",
+          "decision": "C+",
+          "date": "2026-12-03",
+          "note": "Eigenaar koos aangepaste optie C (C+) met correcties uit de onafhankelijke ChatGPT-review (3-12-2026 ca. 10:12 CET).",
+          "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7373364318"
+        }
       }
     ],
     "counts": {
       "total": 140,
       "reexamined": 75,
-      "ownerGateOpen": 6,
-      "ownerDecisions": 69,
+      "ownerGateOpen": 3,
+      "ownerDecisions": 72,
       "secondReviewClosed": 0,
       "fullF3Pass": 0
     },
@@ -27750,6 +27794,12 @@
         "batch": "F3-REV2-R24",
         "decision": "B voor sp089, sp090, sp091",
         "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7360601904"
+      },
+      {
+        "date": "2026-12-03",
+        "batch": "F3-REV2-R25",
+        "decision": "C+ voor sp092, sp094, sp095",
+        "reference": "https://github.com/saddamsmit-source/Birdspot-Library/pull/443#issuecomment-7373364318"
       }
     ]
   }
