@@ -718,7 +718,12 @@
   font:650 .7rem/1.1 var(--font-body);
   overflow-wrap:anywhere;
 }
-.guide-detail .sd-tab.is-active { color:var(--guide-selected-ink);background:var(--guide-selected); }
+.guide-detail .sd-tab.is-active,
+.guide-detail .sd-cmp-tab.is-active {
+  color:var(--guide-selected-ink);
+  background:var(--guide-selected);
+  border-color:var(--guide-selected);
+}
 .guide-detail :is(#guideHabitat,#sdVoice,#guideDistribution,#guideSeason) { scroll-margin-block-start:124px; }
 .guide-detail #sdTab-herkenning { scroll-margin-block-start:65px; }
 .guide-detail-feedback { font-size:.8rem;color:var(--guide-muted);padding:3px 0; }
