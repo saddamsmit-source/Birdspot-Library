@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.133 · Spechtenvergelijking (reviewkandidaat)
+
+Grote Bonte Specht en Groene Specht openen in het aanzicht van hun geslachtskenmerk. Boven het 3D-beeld staan **Bekijk geslachtsverschil** en **Hele vogel**. Bij wisselen van man naar vrouw blijven kijkhoek en zoom gelijk. De tekst bij de geslachtskeuze legt het verschil uit. De bestaande modelbestanden blijven ongewijzigd. De pixelcontrole toetst specifiek een zichtbaar rood-naar-donker verschil en behoud van het gemeenschappelijke rood; biologische en mobiele visuele acceptatie blijven afzonderlijke controles. De Kleine Bonte Specht en Zwarte Specht vallen onder het afzonderlijke modelspoor #457 en zijn hier nog niet opgenomen. Release HOLD.
+
 ## Aviandra 1.27.129 · De app-update op één adres
 
 Open de gewone soortkaart en tik op **3D bekijken**. Er zijn dertien 3D-ingangen: IJsvogel, Buizerd, Ruigpootbuizerd, Koereiger, Kleine Zilverreiger, Koolmees, Pimpelmees, Matkop, Glanskop, Goudhaantje, Vuurgoudhaan, Grote Bonte Specht en Groene Specht. Koolmees gebruikt de geverifieerde hoofdfoto van Charles J. Sharp met bron en licentie. De afgeronde soortkaartcorrecties tot R23 zijn opgenomen.
