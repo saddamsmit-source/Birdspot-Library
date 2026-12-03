@@ -59,7 +59,10 @@ def main():
             p.get_by_role("heading",name="Soortengids").wait_for()
             p.locator("#speciesSearch").fill("Houtduif")
             assert p.locator(".species-row").count()>0
-            p.locator(".species-row[data-id='sp002'] [data-species-fav]").click()
+            p.locator(".species-row[data-id='sp002'] .species-row__name").click()
+            p.locator("#guideDetailFavorite").click()
+            p.locator(".signature-species-detail-close").click()
+            p.locator(".signature-species-detail-overlay").wait_for(state="detached")
             assert p.evaluate("() => JSON.parse(localStorage.getItem('birdspot-favorite-species')).includes('sp002')")
             p.locator("#speciesFilterPanelToggle").click()
             p.locator("#speciesOnlyFavorites").click()

@@ -111,7 +111,7 @@ def mobile_workflow(browser, url):
     expect(page.locator('#guideResultCount')).to_have_text('1 soort')
     page.locator('#speciesSearch').fill('Pimpelmees')
     page.locator('[data-quick-filter=group]').click()
-    page.locator('#guideGroupFilter').select_option('Mezen')
+    page.locator('#guideGroupFilter').select_option('10')
     page.locator('#guideFilterClose').click()
     page.locator('[data-quick-filter=status]').click()
     page.locator('[data-cat=standvogel]').click()
@@ -138,27 +138,17 @@ def mobile_workflow(browser, url):
     clip(page,'01-az-mobile','#guide-letter-G img')
     page.locator('#speciesSearch').fill('')
     page.locator('[data-guide-view="Groepen"]').click()
-    page.locator('#guideFamilyPicker').select_option('Mezen')
-    expect(page.get_by_role('heading',name='Mezen',exact=True)).to_be_visible()
+    expect(page.locator('[data-guide-group="10"]')).to_have_attribute('aria-pressed','true')
+    expect(page.get_by_role('heading',name='Groep 10',exact=True)).to_be_visible()
+    page.locator('#speciesSearch').fill('Pimpelmees')
     clip(page,'02-groepen-mobile','.guide-photo-card img')
-    page.locator('#guideGroupSearch').fill('Pimpelmees')
-    page.locator('#guideGroupCompact').click()
     expect(page.locator('#guideResultCount')).to_have_text('1 soort')
-    page.locator('.species-row__name').click()
+    page.locator('[data-guide-bird="sp030"]').click()
     close_species(page)
-    expect(page.locator('#guideGroupSearch')).to_have_value('Pimpelmees')
-    expect(page.locator('#guideFamilyPicker')).to_have_value('Mezen')
-    page.locator('[data-guide-view="Silhouet"]').click()
-    page.locator('[data-guide-shape=stam]').click()
-    expect(page.locator('[data-guide-shape=stam]')).to_be_focused()
-    page.locator('#speciesSearch').fill('bonte specht')
-    expect(page.get_by_role('button',name='Middelste Bonte Specht',exact=True)).to_be_visible()
-    clip(page,'03-silhouet-mobile')
-    page.locator('[data-guide-view="Historie"]').click()
-    page.locator('#speciesSearch').fill('')
-    expect(page.locator('.species-row__name').first).to_have_text('Pimpelmees')
-    clip(page,'04-historie-mobile','.species-row__thumb img')
+    expect(page.locator('#speciesSearch')).to_have_value('Pimpelmees')
+    expect(page.locator('[data-guide-group="10"]')).to_have_attribute('aria-pressed','true')
     page.locator('[data-guide-view="A–Z"]').click()
+    page.locator('#guideAll').click()
     detail=open_species(page,'Pimpelmees')
     expect(detail.get_by_role('heading',name='Pimpelmees')).to_be_visible()
     expect(detail.locator('.signature-species-detail-image img')).to_be_visible()
@@ -221,13 +211,13 @@ def mobile_workflow(browser, url):
     page.locator('#guideAll').click()
     page.locator('#speciesSearch').fill('')
     page.locator('#speciesCollection').click()
-    expect(page.locator('.guide-empty')).to_contain_text('nog geen meetellende soorten')
+    expect(page.locator('.guide-empty')).to_contain_text('nog geen soorten')
     page.evaluate(FIXTURES)
     page.reload(wait_until='domcontentloaded')
     page.locator('#birdspotSplash').wait_for(state='detached',timeout=20000)
     if not page.locator('#speciesSearch').is_visible():
         guide(page)
-    expect(page.locator('#guideResultCount')).to_have_text('4 soorten')
+    expect(page.locator('#guideResultCount')).to_have_text('5 soorten')
     expect(page.locator('#guideCollectionCounts strong').nth(1)).to_have_text('1')
     expect(page.locator('#guideCollectionCounts strong').nth(2)).to_have_text('2')
     own = page.locator('[data-guide-bird=sp030]')
@@ -240,9 +230,10 @@ def mobile_workflow(browser, url):
     page.locator('#main-view').evaluate('el => el.scrollTop=0')
     clip(page,'07-mijn-soorten-mobile','.guide-personal-card img')
     own.click()
-    expect(detail.locator('.signature-species-detail-hero')).to_have_class(re.compile('has-personal-cover'))
-    close_species(page)
-    expect(own).to_be_focused()
+    expect(page.locator('#sightingsChips')).to_contain_text('Pimpelmees')
+    page.go_back()
+    expect(page.locator('#speciesCollection')).to_have_attribute('aria-selected','true')
+    expect(own).to_contain_text('2× geregistreerd')
     page.locator('[data-collection=discover]').click()
     page.locator('#speciesSearch').fill('goudhaan')
     expect(page.locator('#guideResultCount')).to_have_text('0 soorten')
@@ -272,12 +263,11 @@ def mobile_workflow(browser, url):
     page.locator('#speciesSearch').fill('Pimpelmees')
     expect(own).to_contain_text('Eigen foto')
     own.click()
-    expect(detail.locator('.signature-species-detail-hero')).to_have_class(re.compile('has-personal-cover'))
-    detail.locator('#sdTab-mijn').click()
-    expect(detail.locator('#speciesDetailSightings [data-sighting-id]')).to_have_count(2)
+    expect(page.locator('#sightingsChips')).to_contain_text('Pimpelmees')
+    expect(page.locator('#sightingsResult')).to_contain_text('2')
     assert not errors, errors
     context.close()
-    print('PASS mobile: filters, alfabet, groepen, silhouetten, historie, media, detailtabs, vergelijking, 3D, favorieten, collectie, centrale +, offline en terug.')
+    print('PASS mobile: filters, alfabet, groepen, media, detailtabs, vergelijking, 3D, favorieten, collectie, centrale +, offline en terug.')
 
 
 def desktop_workflow(browser,url):
@@ -288,17 +278,14 @@ def desktop_workflow(browser,url):
     guide(page)
     page.locator('#speciesSearch').fill('goudhaan')
     clip(page,'01-az-desktop','#guide-letter-G img')
-    page.get_by_role('button',name='Ga naar V',exact=True).click()
+    page.locator('#guideLetter').select_option('V')
     expect(page.locator('#guide-label-V')).to_be_focused()
     page.locator('#speciesSearch').fill('')
     page.locator('[data-guide-view="Groepen"]').click()
-    page.locator('#guideFamilyPicker').select_option('Mezen')
+    page.locator('#speciesSearch').fill('Pimpelmees')
     clip(page,'02-groepen-desktop','.guide-photo-card img')
-    page.locator('[data-guide-view="Silhouet"]').click()
-    page.locator('[data-guide-shape=stam]').click()
-    page.locator('#speciesSearch').fill('specht')
-    clip(page,'03-silhouet-desktop','.species-row__thumb img')
     page.locator('[data-guide-view="A–Z"]').click()
+    page.locator('#guideAll').click()
     detail=open_species(page,'Pimpelmees')
     layout(page,'.guide-detail .sheet')
     clip(page,'05-detail-desktop','.signature-species-detail-image img')
@@ -310,8 +297,6 @@ def desktop_workflow(browser,url):
     detail=open_species(page,'Middelste Bonte Specht')
     close_species(page)
     page.locator('#speciesSearch').fill('')
-    page.locator('[data-guide-view="Historie"]').click()
-    clip(page,'04-historie-desktop','.species-row__thumb img')
     page.evaluate(FIXTURES)
     page.locator('#speciesCollection').click()
     expect(page.locator('#guideCollectionCounts strong').nth(1)).to_have_text('1')
@@ -402,6 +387,108 @@ def blue_tit_photo_trial(browser, url):
         print(f'PASS {width}×{height}: zes 4K-proeffoto’s, fotostrook, beeldwisseling vanaf hoofdfoto, credits en zoom.')
 
 
+def three_species_views(browser, url):
+    for width, height in ((320, 568), (390, 844)):
+        context = browser.new_context(viewport={'width': width, 'height': height},
+                                      is_mobile=True, has_touch=True, reduced_motion='reduce')
+        page = context.new_page()
+
+        def capture(name, selector):
+            if not SHOTS:
+                return
+            if width == 320:
+                page.set_viewport_size({'width':width,'height':760})
+            page.locator('#main-view').evaluate('el => el.scrollTop=0')
+            if name == 'Groepen':
+                page.locator('.guide-family-strip').evaluate("""async el => {
+                  const bounds=el.getBoundingClientRect();
+                  const imgs=[...el.querySelectorAll('img')].filter(img=>{
+                    const box=img.getBoundingClientRect();
+                    return box.right > bounds.left && box.left < bounds.right;
+                  });
+                  await Promise.all(imgs.map(img=>img.decode()));
+                }""")
+            clip(page, f'{name}-{width}', selector)
+            if width == 320:
+                page.set_viewport_size({'width':width,'height':height})
+
+        page.goto(url, wait_until='domcontentloaded')
+        page.locator('#birdspotSplash').wait_for(state='detached', timeout=20000)
+        page.evaluate(FIXTURES)
+        page.evaluate("""async () => {
+          const {toggleCollectionItem} = await import('/src/storage/collections.js');
+          for (const id of ['sp030','sp063','sp064','sp087']) toggleCollectionItem('species',id);
+        }""")
+        guide(page)
+        expect(page.get_by_role('tab', name='Soortengids')).to_have_attribute('aria-selected', 'true')
+        assert page.locator('[data-guide-view]').all_inner_texts() == ['A–Z', 'Groepen']
+        page.locator('#speciesFilterPanelToggle').tap()
+        page.locator('#speciesOnlyFavorites').tap()
+        page.locator('#guideFilterClose').tap()
+        expect(page.locator('#guideResultCount')).to_have_text('4 soorten')
+        for letter in ('C','G','P','V'):
+            expect(page.locator(f'#guide-label-{letter} small')).to_have_text('1 soort')
+        assert page.locator('.species-row__name').all_inner_texts() == ['Canadese Gans','Goudhaantje','Pimpelmees','Vuurgoudhaan']
+        layout(page, '.guide-page')
+        if width == 320:
+            page.locator('#speciesSearch').fill('Pimpelmees')
+        capture('AZ', '.species-row[data-id="sp030"] img')
+        page.locator('#guideAll').tap()
+        page.locator('[data-guide-view="Groepen"]').tap()
+        page.locator('#speciesSearch').fill('Pimpelmees')
+        expect(page.locator('[data-guide-group="10"]')).to_have_attribute('aria-pressed', 'true')
+        expect(page.locator('.guide-group-controls')).to_contain_text('Mezen')
+        page.locator('[data-quick-filter=group]').tap()
+        expect(page.locator('#guideGroupFilter')).to_have_value('10')
+        page.locator('#guideGroupFilter').select_option('1')
+        expect(page.locator('[data-guide-group="1"]')).to_have_attribute('aria-pressed', 'true')
+        expect(page.locator('#guideResultCount')).to_have_text('0 soorten')
+        page.locator('#guideFilterClose').tap()
+        page.locator('[data-guide-group="10"]').tap()
+        expect(page.locator('#guideGroupFilter')).to_have_value('10')
+        expect(page.locator('#guideResultCount')).to_have_text('1 soort')
+        layout(page, '.guide-page')
+        capture('Groepen', '#speciesList [data-guide-bird="sp030"] img')
+        bird = page.locator('#speciesList [data-guide-bird="sp030"]')
+        bird.scroll_into_view_if_needed()
+        before = page.locator('#main-view').evaluate('el => el.scrollTop')
+        bird.tap()
+        expect(page.get_by_role('dialog', name='Pimpelmees', exact=True)).to_be_visible()
+        page.go_back()
+        expect(page.locator('.guide-detail')).to_have_count(0)
+        expect(page.locator('#speciesSearch')).to_have_value('Pimpelmees')
+        expect(page.locator('[data-guide-group="10"]')).to_have_attribute('aria-pressed', 'true')
+        expect(page.locator('#main-view')).to_have_js_property('scrollTop', before)
+        page.locator('#speciesCollection').tap()
+        expect(page.get_by_role('tab', name='Mijn soorten')).to_have_attribute('aria-selected', 'true')
+        page.locator('#speciesSearch').fill('mees')
+        expect(bird).to_contain_text('2× geregistreerd')
+        expect(bird).to_contain_text('2 gezien')
+        expect(bird).to_contain_text('1 gehoord')
+        expect(bird).to_contain_text('Eigen foto')
+        expect(bird).to_contain_text('2 foto')
+        expect(page.locator('[data-guide-bird="sp029"]')).to_contain_text('Gidsbeeld')
+        layout(page, '.guide-page')
+        capture('Mijn-soorten', '[data-guide-bird="sp030"] img')
+        bird.scroll_into_view_if_needed()
+        before = page.locator('#main-view').evaluate('el => el.scrollTop')
+        bird.tap()
+        expect(page.locator('#sightingsChips')).to_contain_text('Pimpelmees')
+        expect(page.locator('#sightingsResult')).to_contain_text('2')
+        page.go_back()
+        expect(page.locator('#speciesCollection')).to_have_attribute('aria-selected', 'true')
+        expect(page.locator('#speciesSearch')).to_have_value('mees')
+        expect(page.locator('#main-view')).to_have_js_property('scrollTop', before)
+        page.locator('[data-collection="discover"]').tap()
+        expect(bird).to_have_count(0)
+        page.locator('#guideCatalogue').tap()
+        expect(page.locator('#speciesSearch')).to_have_value('Pimpelmees')
+        expect(page.locator('[data-guide-view="Groepen"]')).to_have_attribute('aria-pressed', 'true')
+        expect(page.locator('[data-guide-group="10"]')).to_have_attribute('aria-pressed', 'true')
+        context.close()
+        print(f'PASS {width}×{height}: A–Z, gedeelde groepsselectie, Mijn soorten, Pimpelmees-waarnemingen en scrollherstel.')
+
+
 def main():
     with Server(('127.0.0.1',0),Quiet) as server,sync_playwright() as pw:
         threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -411,6 +498,7 @@ def main():
         desktop_workflow(browser,url)
         small_viewports(browser,url)
         blue_tit_photo_trial(browser,url)
+        three_species_views(browser,url)
 
 
 if __name__ == '__main__':
