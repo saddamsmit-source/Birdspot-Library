@@ -46,16 +46,16 @@ function detailIntro(bird,photos,showPhotoLabels) {
         ${links.map(([tab,anchor,icon,label,subtitle]) => `<button type="button" data-guide-jump="${tab}" data-guide-anchor="${anchor}"${anchor === 'sdVoice' ? ' hidden' : ''}>
           ${appIcon(icon)}<span><strong>${label}</strong><small>${subtitle}</small></span>${appIcon('chevronRight')}</button>`).join('')}
       </div>
-      <section class="guide-related" aria-labelledby="guideRelatedTitle">
+      ${compare.length ? `<section class="guide-related" aria-labelledby="guideRelatedTitle">
         <header><h3 id="guideRelatedTitle">Vergelijkbare soorten</h3>
-        <button type="button" class="guide-compare-link" data-open-comparison="${compare[0]?.bird.id || ''}">Vergelijk met ${appIcon('chevronRight')}</button>
+        <button type="button" class="guide-compare-link" data-open-comparison="${compare[0].bird.id}">Vergelijk met ${appIcon('chevronRight')}</button>
         </header>
-        ${compare.length ? `<div class="guide-related-cards">${compare.map(({bird:other,photo},index) => `<button type="button" data-open-comparison="${other.id}"
+        <div class="guide-related-cards">${compare.map(({bird:other,photo},index) => `<button type="button" data-open-comparison="${other.id}"
           aria-label="Vergelijk met ${escHtml(other.nameNL)}"${index >= 2 ? ' data-compare-extra hidden' : ''}>
           ${guidePicture(photo)}<span><strong>${escHtml(other.nameNL)}</strong><em lang="la">${escHtml(other.nameSci)}</em></span>
-        </button>`).join('')}</div>` : ''}
+        </button>`).join('')}</div>
         ${compare.length > 2 ? '<button type="button" class="guide-button" id="guideMoreCompare" aria-expanded="false">Bekijk allemaal</button>' : ''}
-      </section>`,
+      </section>` : ''}`,
   };
 }
 

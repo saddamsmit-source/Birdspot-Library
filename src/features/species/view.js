@@ -26,7 +26,6 @@ import { openPhotoViewer } from '../../utils/photoViewer.js';
 import { createSpeciesDetail } from './speciesDetailTemplate.js';
 import { openGuideComparison } from './guideComparisonView.js';
 import { mountMonthMap } from './guideMonthMap.js';
-import { openSpeciesPicker } from '../sightings/speciesPicker.js';
 
 import { BREEDING_BEHAVIORS, methodLabel, observationMethodKey, sourceLabel, speciesTally } from '../sightings/evidence.js';
 import { validDay } from '../insights/analytics.js';
@@ -852,7 +851,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   const photoList = [];
   let closed = false;
   let closeViewer;
-  let closeComparison, closeComparisonPicker;
+  let closeComparison;
   const sheet = createSpeciesDetail(s, {guidePhoto, gallery, linkedDetail, photoTrial: trialPhotos.length > 0});
   mountMonthMap(sheet,s);
 
@@ -1037,7 +1036,6 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     sheet.querySelectorAll('audio').forEach(audio => audio.pause());
     closeViewer?.(false);
     closeComparison?.(false);
-    closeComparisonPicker?.();
     document.removeEventListener('keydown',keyHandler);
     sheet.removeAttribute('data-route-detail');
     sheet.classList.remove('open');
@@ -1067,7 +1065,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     openDetail(previous.id,screenEl,returnFocus,previous.linked,previous.tab,previous.previous,previous);
   }
   function keyHandler(event) {
-    if (event.defaultPrevented || closeViewer || closeComparison || closeComparisonPicker ||
+    if (event.defaultPrevented || closeViewer || closeComparison ||
         document.querySelector('.m3d-overlay[open], #addSightingSheet, .sd-guide-editor[open]')) return;
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -1083,20 +1081,13 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     if (shortcut) { jump(shortcut.dataset.guideJump,shortcut.dataset.guideAnchor); return; }
     const newComparison = event.target.closest('[data-open-comparison]');
     if (newComparison) {
-      const start = right => {
-        if (!right || right.id === s.id) { newComparison.focus({preventScroll:true}); return; }
-        sheet.querySelectorAll('audio').forEach(audio => audio.pause());
-        sheet.inert = true;
-        closeComparison = openGuideComparison({left:s,right,trigger:newComparison,openViewer,onClose:() => {
-          sheet.inert = false;
-          closeComparison = undefined;
-        }});
-      };
       const right = speciesById.get(newComparison.dataset.openComparison);
-      if (right) start(right);
-      else closeComparisonPicker = openSpeciesPicker(start, {guideStyle:true,onClose:() => {
-        closeComparisonPicker = undefined;
-        if (!closed) newComparison.focus({preventScroll:true});
+      if (!right) return;
+      sheet.querySelectorAll('audio').forEach(audio => audio.pause());
+      sheet.inert = true;
+      closeComparison = openGuideComparison({left:s,right,trigger:newComparison,openViewer,onClose:() => {
+        sheet.inert = false;
+        closeComparison = undefined;
       }});
       return;
     }

@@ -819,7 +819,7 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
 .guide-detail .signature-species-detail-intro {
   position:relative;
   margin-top:0;
-  padding-top:11px;
+  padding-block:4px 5px;
   background:linear-gradient(180deg,#0d231ae8,var(--guide-ground) 70%);
 }
 .guide-detail .signature-species-detail-intro h2::after,
