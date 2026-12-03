@@ -18,6 +18,7 @@ import { assetUrl } from '../../utils/assetUrl.js';
 import { appIcon } from '../../utils/icons.js';
 import { personalGuideSlot } from './personalGuide.js';
 import { photoSettingsMarkup } from '../photography/settings.js';
+import { monthMapMarkup } from './guideMonthMap.js';
 import { knowledgeFor, quickPanel, recognitionDetails, criticalDetails, lifeDetails, whereDetails, similarExtra, voiceDetails } from './knowledgeSections.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -123,6 +124,18 @@ export function guidePhotoRole(photo) {
   const role = ROLE_LABELS[photoRole(photo)] || photo?.label || '';
   if (photo?.flight) return role && role !== 'In vlucht' ? `${role} · in vlucht` : 'In vlucht';
   return role;
+}
+
+export function guideGalleryRole(photo, index, speciesId) {
+  const role = guideComparisonRole(photo,speciesId);
+  if (!index && !role) return 'Portret';
+  return guidePhotoRole(photo) || ROLE_LABELS[role] || 'Gidsfoto';
+}
+
+export function guideComparisonRole(photo,speciesId) {
+  if (photo.flight) return /^(uit-rol|archief)/.test(photo.flightReview || '') ? null : 'flight';
+  if (photo.image === GUIDE_PLUMAGE[speciesId]?.juv?.image) return 'juv';
+  return photoRole(photo);
 }
 
 function photoRole(photo) {
@@ -293,6 +306,21 @@ function cmpRows({entry, focal, partner}) {
     rows.push({label: '', own: own[i] || '', other: other[i] || ''});
   }
   return rows;
+}
+
+export function alignedComparisonRows(id, otherId, role) {
+  const entries = GUIDE_COMPARISONS.filter(pair => !pair.pairHidden && pair.birds.some(bird => bird.id === id) &&
+    pair.birds.some(bird => bird.id === otherId));
+  const entry = entries.find(pair => {
+    const subjects = pair.birds.filter(bird => bird.id === id || bird.id === otherId);
+    if (role === 'flight') return pair.flight;
+    if (pair.flight) return false;
+    if (role === 'juv') return subjects.every(bird => bird.plumage === 'juv');
+    return subjects.every(bird => !bird.plumage || bird.plumage === role);
+  });
+  if (!entry) return [];
+  const [focal, partner] = [id, otherId].map(key => entry.birds.find(bird => bird.id === key));
+  return cmpRows({entry, focal, partner});
 }
 
 /** Vergelijkingen van één soort gegroepeerd per andere soort, rijkste groep eerst. Eén entry kan meerdere
@@ -645,7 +673,7 @@ function distributionLegend() {
 
 function distributionMap(s) {
   const cells = DISTRIBUTION[s.id]?.[1];
-  const title = '<h3 class="sd-h" id="guideDistribution">Verspreiding in Nederland</h3>';
+  const title = '<h4 class="sd-h">Verspreiding in Nederland · jaarrond</h4>';
   if (!cells) return `${title}<p class="sd-empty">Voor deze soort is geen onderbouwde verspreidingskaart beschikbaar.</p>`;
   const status = CATEGORY_BADGES[s.category] || 'Overig';
   const backdrop = ['BEL', 'DEU', 'FRA', 'GBR'].map(key => `<path d="${MAP_PATHS[key]}"/>`).join('');
@@ -682,7 +710,7 @@ function distributionMap(s) {
 
 /** Tab 3 — vaste gidsinhoud, onafhankelijk van het laden van eigen waarnemingen. */
 export function wherePanel(s) {
-  const out = [photoSettingsMarkup(), distributionMap(s)];
+  const out = [monthMapMarkup(s, distributionMap(s)), photoSettingsMarkup()];
   const habitats = (s.regions || []).filter(r => HABITAT[r]);
   if (habitats.length) {
     out.push('<h3 class="sd-h" id="guideHabitat">Leefgebied</h3><div class="sd-habitats">' + habitats.map(r =>

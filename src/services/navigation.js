@@ -27,7 +27,7 @@ function closeTopLayer(leavingEntry) {
     // Ronde 2B: een open omgevingsfoto in het plekkaartje gaat eerst terug naar de plek.
     const envBack = el.querySelector('.place-env-detail:not([hidden]) .place-env-back');
     if (envBack && visible(envBack)) { envBack.click(); return true; }
-    const button = el.querySelector('#confirmCancel,.confirm-cancel,.signature-lightbox-close,.lightbox__close,#spPickerClose,#pinCancel,#addSheetCancel,#detailClose,.signature-species-detail-close,#mapSheetClose,#mapPinCancel');
+    const button = el.querySelector('#confirmCancel,.confirm-cancel,.signature-lightbox-close,.lightbox__close,#spPickerClose,#pinCancel,#addSheetCancel,#detailClose,.guide-compare-back,.signature-species-detail-close,#mapSheetClose,#mapPinCancel');
     if (button && visible(button)) {
       if (!el.querySelector('#addSheetSubmit:disabled')) {
         const linkedDetail = el.hasAttribute('data-route-detail');

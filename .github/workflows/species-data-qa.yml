@@ -12,6 +12,8 @@ on:
       - "tests/test_species_groups_az.py"
       - "tests/test_species_redesign.py"
       - "tests/test_shared_species_detail.py"
+      - "tests/test_species_approved_designs.py"
+      - "src/data/speciesMonthMaps.js"
       - "styles/species-guide.css"
       - "src/data/seasons.js"
       - "src/features/map/**"
@@ -58,6 +60,8 @@ jobs:
         run: python tests/test_species_detail.py
       - name: Shared species detail catalogue and mobile review
         run: python tests/test_shared_species_detail.py
+      - name: Approved species screens and offline month layers
+        run: python tests/test_species_approved_designs.py
       - name: Personal guide mobile QA
         run: python tests/test_personal_guide.py
       - uses: actions/setup-node@v4

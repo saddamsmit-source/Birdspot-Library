@@ -1,3 +1,5 @@
+import { appIcon } from '../../utils/icons.js';
+
 const models = {
   sp016: { id: 'grote-bonte-specht', title: 'Grote Bonte Specht · 3D' },
   sp017: { id: 'kleine-bonte-specht', title: 'Kleine Bonte Specht · 3D' },
@@ -23,7 +25,7 @@ export function hasSpeciesModel(speciesId) {
 
 export const speciesModelButton = `
   <div class="sd-model3d-entry">
-    <button type="button" class="sd-action" data-open-species-model aria-haspopup="dialog">3D bekijken</button>
+    <button type="button" class="sd-action" data-open-species-model aria-haspopup="dialog">${appIcon('cube')}<span>3D bekijken</span></button>
     <p data-species-model-error role="status" hidden></p>
   </div>`;
 

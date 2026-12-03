@@ -1,0 +1,199 @@
+"""Browser acceptance for the guide detail, paired comparison and historical month map."""
+import os
+import re
+import threading
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+from test_species_redesign import Server, Quiet, close_species, guide, layout
+from test_ux03c_afwerking import SWEEP
+
+SHOTS = os.environ.get('AVIANDRA_DESIGN_SHOTS')
+
+
+def open_bird(page, sid, name):
+    page.locator('#speciesSearch').fill(name)
+    page.locator(f'.species-row[data-id="{sid}"] .species-row__name').click()
+    panel = page.get_by_role('dialog', name=name, exact=True)
+    expect(panel).to_be_visible()
+    return panel
+
+
+def screenshot(page, name):
+    if SHOTS:
+        path = Path(SHOTS) / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        page.screenshot(path=str(path), animations='disabled')
+
+
+def verify_comparison(page, detail):
+    detail.get_by_role('tab', name='Leefwijze', exact=True).click()
+    trigger = detail.get_by_role('button', name='Vergelijk met Koolmees', exact=True)
+    trigger.scroll_into_view_if_needed()
+    offset = detail.evaluate('el => el.scrollTop')
+    trigger.click()
+    comparison = page.get_by_role('dialog', name='Vergelijk soorten', exact=True)
+    expect(comparison).to_be_visible()
+    expect(comparison.get_by_role('button', name='Juveniel')).to_have_attribute('aria-pressed', 'true')
+    expect(comparison.locator('article h3')).to_have_text(['Pimpelmees', 'Koolmees'])
+    expect(comparison.locator('tbody tr')).to_have_count(3)
+    assert comparison.locator('article').evaluate_all(
+        'els => Math.abs(els[0].getBoundingClientRect().width-els[1].getBoundingClientRect().width) <= 1')
+    assert all(comparison.locator('.guide-compare-roles button, .guide-compare-back, [data-compare-picker]').evaluate_all(
+        'els => els.map(el => el.offsetHeight >= 44 && el.offsetWidth >= 44)'))
+    assert not page.evaluate(SWEEP, '.guide-compare-panel')
+    comparison.get_by_role('button', name='Mannetje').click()
+    expect(comparison.get_by_text('Geen foto voor mannetje', exact=True)).to_have_count(1)
+    expect(comparison.get_by_role('button', name='Mannetje')).to_have_attribute('aria-pressed', 'true')
+    comparison.get_by_role('button', name='Vrouwtje').click()
+    expect(comparison.get_by_text('Geen foto voor vrouwtje', exact=True)).to_have_count(1)
+    comparison.get_by_role('button', name='In vlucht').click()
+    expect(comparison.get_by_text(re.compile('verschillende kijkrichtingen'))).to_be_visible()
+    comparison.get_by_role('button', name='Juveniel').click()
+    comparison.get_by_role('button', name='Vergroot Pimpelmees').click()
+    zoom = page.get_by_role('button', name='Inzoomen', exact=True)
+    zoom.click()
+    expect(page.locator('.sd-photo-viewport')).to_have_class(re.compile('is-zoomed'))
+    page.get_by_role('button', name='Sluit foto', exact=True).click()
+    comparison.get_by_text('Vergelijk geluid', exact=True).click()
+    sounds = comparison.locator('audio')
+    sounds.nth(0).evaluate('a => a.play()')
+    second = comparison.locator('audio[aria-label$="van Koolmees"]').first
+    second.evaluate('a => a.play()')
+    assert sounds.nth(0).evaluate('a => a.paused')
+    assert not second.evaluate('a => a.paused')
+    comparison.get_by_text('Vergelijk geluid', exact=True).click()
+    comparison.get_by_role('button', name='Wijzig soort').click()
+    picker = page.locator('#speciesPickerOverlay')
+    picker.get_by_role('searchbox').fill('Fluiter')
+    picker.locator('.species-row[data-id=sp058]').click()
+    expect(comparison.locator('article h3')).to_have_text(['Pimpelmees', 'Fluiter'])
+    expect(comparison.get_by_role('button', name='Juveniel')).to_have_attribute('aria-pressed', 'true')
+    page.go_back()
+    expect(comparison).to_have_count(0)
+    expect(detail.get_by_role('tab', name='Leefwijze', exact=True)).to_have_attribute('aria-selected', 'true')
+    expect(trigger).to_be_focused()
+    assert abs(detail.evaluate('el => el.scrollTop') - offset) <= 1
+
+
+def verify_maps(page):
+    detail = open_bird(page, 'sp114','Boerenzwaluw')
+    detail.locator('[data-guide-anchor=guideDistribution]').click()
+    month_map = detail.locator('.guide-month-map')
+    expect(month_map.locator('output')).to_have_text('juli')
+    expect(month_map.locator('[data-month-kind=zomergast]')).to_have_text('Zomergast')
+    july = month_map.locator('.guide-month-mark').count()
+    assert july >= 10
+    expect(month_map.locator('.guide-month-metric')).to_contain_text('2020–2025')
+    month_map.get_by_role('button', name='Kaart inzoomen').click()
+    view = month_map.locator('.guide-month-svg')
+    zoomed = view.get_attribute('viewBox')
+    month_map.get_by_role('button', name='Winter', exact=True).click()
+    expect(month_map.locator('output')).to_have_text('januari')
+    assert month_map.locator('.guide-month-mark').count() < july
+    expect(view).to_have_attribute('viewBox', zoomed)
+    expect(month_map.locator('[data-coverage=empty]').first).to_be_attached()
+    expect(month_map.locator('[data-coverage=insufficient]').first).to_be_attached()
+    slider = month_map.get_by_role('slider')
+    slider.focus()
+    page.keyboard.press('End')
+    expect(slider).to_have_attribute('aria-valuetext','december')
+    assert slider.evaluate("el => getComputedStyle(el).outlineStyle !== 'none'")
+    month_map.get_by_role('button', name='Broedkaart').click()
+    expect(month_map).to_contain_text('geen gecontroleerde kaartgegevens')
+    close_species(page)
+
+    detail = open_bird(page, 'sp130','Smient')
+    detail.locator('[data-guide-anchor=guideDistribution]').click()
+    month_map = detail.locator('.guide-month-map')
+    expect(month_map.locator('[data-month-kind=wintergast]')).to_have_text('Wintergast')
+    month_map.get_by_role('button', name='Overwintering').click()
+    expect(month_map.locator('.guide-map-badge')).to_have_text('Vlaanderen · januari')
+    assert month_map.locator('.guide-month-mark').count() >= 5
+    expect(month_map.get_by_role('link', name='INBO Watervogels via GBIF')).to_have_attribute('href','https://doi.org/10.15468/lj0udq')
+    close_species(page)
+
+    detail = open_bird(page, 'sp030','Pimpelmees')
+    detail.locator('[data-guide-anchor=guideDistribution]').click()
+    month_map = detail.locator('.guide-month-map')
+    month_map.get_by_role('button', name='Broedkaart').click()
+    expect(month_map.locator('.guide-map-badge')).to_have_text('Nederland · broedseizoen 2023')
+    assert month_map.locator('.guide-month-mark').count() == 2
+    expect(month_map.get_by_role('link', name='NIOO-KNAW / SPI-Birds via GBIF')).to_be_visible()
+    close_species(page)
+
+    detail = open_bird(page, 'sp058','Fluiter')
+    detail.locator('[data-guide-anchor=guideDistribution]').click()
+    expect(detail.get_by_text(re.compile('Geen kaartgegevens voor januari'))).to_be_visible()
+    expect(detail.locator('.guide-month-annual')).to_be_visible()
+    close_species(page)
+
+
+def review(browser, base):
+    for width,height,theme in ((320,568,'dark'),(390,844,'light'),(1366,1024,'dark')):
+        ctx = browser.new_context(viewport={'width':width,'height':height}, color_scheme=theme,
+                                  is_mobile=width<500,has_touch=width<500,reduced_motion='reduce')
+        page = ctx.new_page()
+        page.goto(base, wait_until='domcontentloaded')
+        page.locator('#birdspotSplash').wait_for(state='detached',timeout=20000)
+        guide(page)
+        page.locator('[data-quick-filter=group]').click()
+        page.locator('#guideGroupFilter').select_option('10')
+        page.locator('#guideFilterClose').click()
+        detail = open_bird(page, 'sp030','Pimpelmees')
+        layout(page,'.guide-detail .sheet')
+        expect(detail.locator('.guide-detail-media-bar')).to_contain_text('Zang en roep')
+        expect(detail.locator('.guide-detail-media-bar')).to_contain_text('3D bekijken')
+        assert detail.locator('.guide-gallery-thumb img').evaluate_all(
+            'els => els.every(img => getComputedStyle(img).objectFit === "contain")')
+        expect(detail.locator('.guide-gallery-thumb').first).to_contain_text('Portret')
+        verify_comparison(page,detail)
+        close_species(page)
+        expect(page.locator('#speciesSearch')).to_have_value('Pimpelmees')
+        expect(page.locator('#guideGroupFilter')).to_have_value('10')
+        page.locator('#guideAll').click()
+        verify_maps(page)
+        if width == 390:
+            page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=30000)
+            ctx.set_offline(True)
+            page.reload(wait_until='domcontentloaded')
+            page.locator('#birdspotSplash').wait_for(state='detached',timeout=20000)
+            guide(page)
+            detail = open_bird(page, 'sp114','Boerenzwaluw')
+            detail.locator('[data-guide-anchor=guideDistribution]').click()
+            expect(detail.locator('.guide-map-badge')).to_have_text('Nederland · juli')
+            assert detail.locator('.guide-month-mark').count() >= 10
+        ctx.close()
+        print(f'PASS soortdetail, vergelijking en maandkaart op {width}×{height}, {theme}',flush=True)
+
+
+def capture(browser, base):
+    context = browser.new_context(viewport={'width':390,'height':1050}, is_mobile=True,has_touch=True,
+                                  color_scheme='dark',reduced_motion='reduce')
+    page = context.new_page()
+    page.goto(base,wait_until='domcontentloaded')
+    page.locator('#birdspotSplash').wait_for(state='detached',timeout=20000)
+    guide(page)
+    detail = open_bird(page,'sp030','Pimpelmees')
+    detail.locator('.sd-hero-photo img').evaluate('img => img.decode()')
+    screenshot(page,'01-Soortdetail-Pimpelmees.png')
+    detail.get_by_role('button',name='Vergelijk met Koolmees',exact=True).click()
+    comparison = page.get_by_role('dialog',name='Vergelijk soorten',exact=True)
+    comparison.locator('.guide-compare-photo img').evaluate_all('imgs => Promise.all(imgs.map(img => img.decode()))')
+    screenshot(page,'02-Vergelijk-Pimpelmees-Koolmees.png')
+    comparison.get_by_role('button',name='Terug naar soortdetail').click()
+    close_species(page)
+    detail = open_bird(page,'sp114','Boerenzwaluw')
+    detail.locator('[data-guide-anchor=guideDistribution]').click()
+    screenshot(page,'03-Maandkaart-Boerenzwaluw.png')
+    context.close()
+
+
+if __name__ == '__main__':
+    with Server(('127.0.0.1',0),Quiet) as server,sync_playwright() as pw:
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        browser = pw.chromium.launch()
+        base = f'http://127.0.0.1:{server.server_address[1]}/'
+        review(browser,base)
+        if SHOTS:
+            capture(browser,base)

@@ -15,7 +15,7 @@ export function mountGuideAudio(sheet, voice, voiceJump) {
   player.className = 'guide-audio-row';
   player.innerHTML = `
     <button class="guide-audio-toggle" type="button" aria-label="Speel opname af">${appIcon('play')}</button>
-    <div class="guide-audio-caption"><strong>Geluid</strong><span></span></div>
+    <div class="guide-audio-caption"><strong>Zang en roep</strong><span></span></div>
     <label class="sr-only" for="guideAudioPosition">Positie in opname</label>
     <input id="guideAudioPosition" type="range" min="0" max="1" value="0" step="any" disabled>
     <output>–:––</output>

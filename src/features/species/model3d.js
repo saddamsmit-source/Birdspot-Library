@@ -108,6 +108,9 @@ function fallbackHtml(fallback, reason) {
 export function open3D({ id, title, returnFocus }) {
   const overlay = overlayShell(title);
   const body = overlay.querySelector('.m3d-body');
+  const speciesSheet = returnFocus?.closest('.guide-detail');
+  const previouslyInert = speciesSheet?.inert;
+  const previousAriaHidden = speciesSheet?.getAttribute('aria-hidden');
   let closed = false;
   let viewer;
   const close = () => {
@@ -116,6 +119,11 @@ export function open3D({ id, title, returnFocus }) {
     viewer?.dispose();
     overlay.close();
     overlay.remove();
+    if (speciesSheet) {
+      speciesSheet.inert = previouslyInert;
+      if (previousAriaHidden === null) speciesSheet.removeAttribute('aria-hidden');
+      else speciesSheet.setAttribute('aria-hidden',previousAriaHidden);
+    }
     if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
   };
 
@@ -127,6 +135,10 @@ export function open3D({ id, title, returnFocus }) {
   document.body.appendChild(overlay);
   overlay.showModal();
   overlay.querySelector('[data-m3d-close]').focus({ preventScroll: true });
+  if (speciesSheet) {
+    speciesSheet.inert = true;
+    speciesSheet.setAttribute('aria-hidden','true');
+  }
   body.innerHTML = '<p class="m3d-loading" role="status">3D-model laden…</p>';
   overlay.dataset.m3dState = 'loading';
 

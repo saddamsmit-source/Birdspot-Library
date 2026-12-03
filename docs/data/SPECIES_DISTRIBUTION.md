@@ -41,3 +41,21 @@ Gebruik voor een nieuwe momentopname een lege cachemap. De generator koppelt op 
 - In 1.16.5 volgde de wolk de statuskleur van de maandlegenda. De huidige kaart heeft een vaste meldingsschaal voor alle soorten. De soortdetailtest controleert bij Rietgors en Boerenzwaluw dat kaart en kaartlegenda dezelfde meldingskleuren gebruiken.
 
 - CAP-BIRD-012, L-017, L-019. De kaart bewaart nu de onderliggende meldingentotalen per vak. De legenda en de kaart gebruiken dezelfde grenzen en symbolen. Test de klassen tegen de brondata en behoud het onderscheid tussen een lage meldingsfrequentie en weinig vogels. De persoonlijke kaart en de offline gidsroute zijn afzonderlijk gecontroleerd.
+
+## Maandkaart · 1.27.144
+
+| Laag | Bron, periode en dekking | Kaartwaarde |
+|---|---|---|
+| Waarnemingen | Imani et al., EOD – eBird Observation Dataset via [GBIF](https://doi.org/10.15468/aomfnb), CC BY 4.0. Nederland 2020–2025. De proef omvat Pimpelmees, Boerenzwaluw en Smient. | Openbare aanwezigheidsrecords per maand en vak van circa 24 km. |
+| Broedkaart | Visser et al., NIOO-KNAW / SPI-Birds [nestkastmonitoring](https://doi.org/10.15468/n3rm4u), CC BY 4.0. Vier beschikbare onderzoeksrecords per soort in 2023 voor Pimpelmees en Koolmees. Na aggregatie en uitsnede zijn twee kaartvakken per soort zichtbaar. | Som van gepubliceerde broedpaartellingen binnen het vak. |
+| Overwintering | Devos et al., [INBO Watervogels via GBIF](https://doi.org/10.15468/lj0udq), CC0 1.0. Smient in de Vlaamse wetlands binnen het kaartvenster, oktober–maart uit 2010–2016. | Aantal telrecords met minstens één Smient per vak en kalendermaand. |
+
+De op 3 december 2026 geraadpleegde gegevens zijn geaggregeerd. Er worden geen nest-, privé- of individuele meldlocaties opgenomen. Voor het tonen van nul vraagt de proef minimaal dertig openbare vogelmeldingen uit dezelfde bron, maand en cel. Dit is een maat voor bronactiviteit. Een vak met één tot vier meldingen krijgt een stippelrand zonder telling. Een vak zonder soortmelding en met geringe bronactiviteit krijgt arcering. De broed- en winterlaag zijn lokale steekproeven en tonen geen landelijke afwezigheid.
+
+De maandlaag vergelijkt de som van de GBIF-kaarttegels met het resultaat van de gelijk gefilterde zoekopdracht. De afzonderlijke monitoringlagen controleren de ontvangen recordaantallen en de meeteenheid. De oorspronkelijke jaarrondkaart blijft als aparte weergave beschikbaar. Het kaartvenster gebruikt de bestaande Natural Earth-laag. De proef maakt meldingen in Nederland zichtbaar en wintertellingen in het Vlaamse deel van het kaartvenster. Verdere gebieden volgen na broncontrole.
+
+Herbouw vanaf de repo-root met de afhankelijkheden van de jaarrondgenerator. Gebruik voor een volgende momentopname een lege cachemap buiten de repo.
+
+```sh
+python tools/species/build_month_maps.py /pad/naar/download-cache
+```
