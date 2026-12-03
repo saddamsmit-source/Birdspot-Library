@@ -221,7 +221,7 @@ def main():
             cards = p.eval_on_selector_all('#sdPanel-herkenning .sd-plumage strong', 'els => els.map(e => e.innerText)')
             assert any(c.startswith("Broedkleed") for c in cards) and any(c.startswith("Winterkleed") for c in cards), cards
             assert not any("Man en vrouw" in c for c in cards), cards
-            assert p.locator('#sdPanel-herkenning .sd-tile').count() == 3
+            assert p.locator('.guide-bird-facts .sd-tile').count() == 3
             p.screenshot(path=str(SHOTS / "species_h2_herkenning_390.png"))
             tab("status")
             assert p.locator('#sdPanel-status .sd-tile').filter(has_text="Rode Lijst").count() == (1 if ko["redList"] else 0)
@@ -238,7 +238,7 @@ def main():
             open_species("Roodborst", "sp050")
             assert p.locator('#sdPanel-herkenning .sd-badge').filter(has_text="Man en vrouw lijken op elkaar").count() == 1
             assert p.locator("#sdPanel-herkenning .sd-source, #sdPanel-herkenning .kb-src").count() == 0
-            assert p.locator('#sdPanel-herkenning .sd-tile').count() == 1
+            assert p.locator('.guide-bird-facts .sd-tile').count() == 1
             close_detail()
 
             # Grutto: Rode Lijst-tegel

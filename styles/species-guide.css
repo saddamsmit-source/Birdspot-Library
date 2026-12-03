@@ -727,3 +727,11 @@
 @media (min-width:720px) {
   .guide-photo-card:not(.guide-personal-card) .guide-picture { height:clamp(185px,24vw,316px); }
 }
+.guide-page .species-toolbar:has(#speciesFilterPanel:not([hidden])) { position:relative; }
+.guide-page .species-filter-menus { position:relative;inset:auto;margin-top:7px;box-shadow:none; }
+#screen-species .guide-page .guide-row-meta .species-row__rarity {
+  padding:0;
+  background:none;
+  color:var(--guide-gold);
+  font-size:inherit;
+}

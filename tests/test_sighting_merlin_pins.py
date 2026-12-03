@@ -194,8 +194,8 @@ def main():
             # Guide reads the same records as map, including legacy unknown evidence.
             page.evaluate("() => localStorage.setItem('birdspot-seen-species',JSON.stringify(['sp002']))")
             page.locator('.nav-item[data-route="species"]').click()
-            assert page.locator('.species-saved #speciesOnlyFavorites').count()==1
-            assert page.locator('.species-toolbar #speciesOnlyFavorites').count()==0
+            assert page.locator('#speciesFilterPanel #speciesOnlyFavorites').count()==1
+            page.locator('#speciesSearch').fill('Houtduif')
             assert page.locator('.species-row[data-id="sp002"] .species-observation-status').inner_text()==''
             click_guide_filter(page.locator('#speciesFiltersToggle'))
             page.locator('#speciesFilters [data-cat="alle"]').click()

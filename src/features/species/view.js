@@ -2,7 +2,7 @@
 import { SPECIES, CATEGORY_LABELS, REGIONS, searchSpecies, activeCategories, CATEGORY_BADGES } from '../../data/species.js';
 import { tabBar, guideHeroPhoto, guideHeroPhotos, guideOverviewPhotos, guidePhotoRole, overviewComparisons, dimensionTiles, recognitionPanel, voicePanel, voiceText, statusPanel, wherePanel, wherePlaces, minePanel, sightingStats } from './detailSections.js';
 import { SEASONS, SEASON_ORDER, toggleSeason, seasonPeriod, presentIn, periodMonthsText, isYearRound } from '../../data/seasons.js';
-import { getPhotosBySpecies, getPhoto, changePhotos, isSightingAudio } from '../../data/db.js';
+import { getPhotosBySpecies, getPhoto, changePhotos, isSightingAudio, isPersonalGuidePhoto } from '../../data/db.js';
 import { withDataLock } from '../../data/dataLock.js';
 import { getSightings, getSightingsSnapshot }                 from '../../data/sightings.js';
 import { loadPlaces }                   from '../../data/places.js';
@@ -113,7 +113,7 @@ function getRarity(species) {
 
 function speciesMedia(sightings) {
   const records = new Set(sightings.map(record => record.id));
-  const links = new Set(sightings.flatMap(record => record.photoIds || []));
+  const links = new Set(sightings.flatMap(record => [...(record.photoIds || []), ...(record.audioIds || [])]));
   return { records, links };
 }
 
@@ -121,7 +121,7 @@ async function personalMedia(speciesId, sightings) {
   const { records, links } = speciesMedia(sightings);
   const indexed = await getPhotosBySpecies(speciesId);
   const media = new Map(indexed.filter(item => records.has(item.sightingId) || links.has(item.id)
-    || item.speciesId === speciesId && (item.personalSpecies === true || item.id?.startsWith('guide-' + speciesId + '-')))
+    || item.speciesId === speciesId && (item.personalSpecies === true || isPersonalGuidePhoto(item)))
     .map(item => [item.id, item]));
   await Promise.all([...links].filter(id => !media.has(id)).map(async id => {
     const item = await getPhoto(id);
@@ -263,8 +263,8 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
       <div id="speciesList" class="species-list"></div>
       <p class="species-save-status" id="speciesFavoriteStatus" role="status" hidden></p>
       <div class="guide-other-routes">
-        <button id="speciesOpenSightings" class="guide-button" type="button">${appIcon('observations')} Waarnemingen</button>
-        <button id="speciesOpenMedia" class="guide-button" type="button">${appIcon('media')} Foto’s</button>
+        <button id="speciesOpenSightings" class="guide-button" type="button" aria-label="Mijn waarnemingen">${appIcon('observations')} Waarnemingen</button>
+        <button id="speciesOpenMedia" class="guide-button" type="button" aria-label="Mijn fotocollectie">${appIcon('media')} Foto’s</button>
       </div>
     </div>`;
   renderList(el, seenIds, ctx);
@@ -368,7 +368,7 @@ function syncGuideControls(el, ctx) {
   const hint = el.querySelector('#seasonHint');
   const period = seasonPeriod(_seasons);
   hint.hidden = !period;
-  hint.textContent = period ? periodMonthsText(period) + (_hideYearRound ? ' · zonder jaarrondvogels' : '') : '';
+  hint.textContent = period ? period.label + ': ' + periodMonthsText(period) + (_hideYearRound ? ' · zonder jaarrondvogels' : '') : '';
   const isCollection = Boolean(ctx.collection);
   el.querySelector('h1').textContent = isCollection ? 'Mijn collectie' : 'Soortengids';
   el.querySelector('#speciesSub').textContent = ctx.yearLabel || (isCollection ? 'Jouw vogelwaarnemingen' : 'Vogels van Nederland');
@@ -502,6 +502,11 @@ function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
       results = recentlyViewed().filter(id => ids.has(id)).map(id => speciesById.get(id));
     }
   }
+  if (!collection && !ctx.yearList) {
+    const seen = source.filter(bird => seenIds.has(bird.id)).length;
+    el.querySelector('#speciesSub').textContent = 'Nederland · ' + seen + '/' + source.length + ' soorten waargenomen';
+  }
+  if (_seasons.length) el.querySelector('#seasonHint').append(' · ' + speciesCount(results.length));
   count.textContent = speciesCount(results.length) + (historical ? ' recent bekeken' : '');
   const buckets = isAlphabet ? alphabet(results) : new Map();
   ctx.results = results;
@@ -529,7 +534,7 @@ function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
       <h2 tabindex="-1" class="species-group__label" id="guide-label-${letter}">${letter}<small>${speciesCount(buckets.get(letter).length)}</small></h2>
       <div class="guide-letter-rows">${birds.map(row).join('')}</div>
     </section>`).join('') : shown.map(row).join('')) + (shown.length < results.length ?
-      `<button type="button" class="species-show-all guide-button" id="speciesShowAll">Toon meer · ${results.length-shown.length} over</button>` : '');
+      `<button type="button" class="species-show-all guide-button" id="speciesShowAll">Toon alle ${results.length} soorten</button>` : '');
   if (focusedGroup) secondary.querySelector(`[data-guide-shape="${focusedGroup}"]`)?.focus({preventScroll:true});
   for (const bird of shown) {
     if (collection) {
@@ -561,8 +566,7 @@ function speciesRow(bird, seenIds, favorites) {
     <div class="species-row__body">
       <button type="button" class="species-row__name"><span>${escHtml(bird.nameNL)}</span>${appIcon('chevronRight')}</button>
       <em lang="la" class="species-row__sci">${escHtml(bird.nameSci)}</em>
-      <div class="guide-row-meta"><span>${escHtml(speciesBadge(bird))}</span><span>${escHtml(bird.family)}</span>${
-        seen || registeredOnly ? '<span class="species-observation-status">'+ (seen ? 'Waargenomen' : 'Geregistreerd, telt niet mee') + '</span>' : ''}</div>
+      <div class="guide-row-meta"><span class="species-row__rarity">${escHtml(speciesBadge(bird))}</span><span>${escHtml(bird.family)}</span><span class="species-observation-status">${seen ? 'Waargenomen' : registeredOnly ? 'Geregistreerd, telt niet mee' : ''}</span></div>
     </div>
     <button class="signature-species-star${favored ? ' is-on' : ''}" type="button" data-species-fav="${bird.id}" aria-pressed="${favored}"
       aria-label="${favored ? 'Verwijder uit favorieten' : 'Voeg toe aan favorieten'}: ${escHtml(bird.nameNL)}">${appIcon('star')}</button>
@@ -669,6 +673,7 @@ function bindEvents(el, ctx) {
     showFilters('');
     change();
   }
+  input.addEventListener('focus', () => { if (!menus.hidden) showFilters(''); });
   input.addEventListener('input', () => { _searchQuery = input.value; change(); });
   input.form.addEventListener('submit', event => { event.preventDefault(); input.blur(); });
   document.addEventListener('click', event => {
@@ -705,6 +710,13 @@ function bindEvents(el, ctx) {
     if (event.target.matches('.guide-picture img')) event.target.remove();
   },{signal,capture:true});
   el.addEventListener('click', event => {
+    const summary = event.target.closest('.species-filter > summary');
+    if (summary) {
+      menus.querySelectorAll('details[open]').forEach(section => {
+        if (section !== summary.parentElement) section.open = false;
+      });
+      return;
+    }
     const button = event.target.closest('button');
     if (!button) {
       const row = event.target.closest('.species-row');
@@ -728,12 +740,8 @@ function bindEvents(el, ctx) {
     }
     if (cat) {
       _currentCategory = cat;
-      if (ctx.filterMode === 'status') { showFilters(''); returnFilterFocus?.focus({preventScroll:true}); }
-      else {
-        const menu = button.closest('details');
-        menu.open = false;
-        menu.querySelector('summary').focus({preventScroll:true});
-      }
+      showFilters('');
+      returnFilterFocus?.focus({preventScroll:true});
       change();
       return;
     }
@@ -894,6 +902,9 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   if (ctx) markViewed(speciesId);
 
   const guidePhoto = guideHeroPhoto(speciesId);
+  const triggerId = returnFocus?.dataset.guideBird || returnFocus?.closest('.species-row')?.dataset.id;
+  const guideScroll = screenEl.closest('#main-view');
+  const guideTop = guideScroll?.scrollTop;
   const gallery = guideOverviewPhotos(s);
   const intro = detailIntro(s,gallery);
   let galleryIndex = 0;
@@ -942,9 +953,8 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
             '</p>' + intro.badges + '</div>' +
         '</div>' + intro.gallery + '</div><div class="guide-detail-reading">' +
         '<div class="guide-audio" hidden></div>' +
-        '<div class="guide-detail-actions">' + (hasSpeciesModel(speciesId) ? speciesModelButton : '') +
-          '<button type="button" class="guide-button" id="guideObserve">' + appIcon('observations') + ' Waarnemen</button>' +
-        '</div><p class="guide-detail-feedback" role="status" hidden></p>' +
+        (hasSpeciesModel(speciesId) ? '<div class="guide-detail-actions">' + speciesModelButton + '</div>' : '') +
+        '<p class="guide-detail-feedback" role="status" hidden></p>' +
         intro.content + '</div></div>' +
         '<div class="sd-guide-cover-choices" hidden>' +
           '<div class="sd-guide-cover-options" role="group" aria-label="Als eerste tonen">' +
@@ -993,7 +1003,10 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     guideImage.src = guideImage.dataset.src;
   }
   document.body.appendChild(sheet);
-  const unmountModel = mountSpeciesModel(sheet, speciesId, () => closeViewer?.(false));
+  const unmountModel = mountSpeciesModel(sheet, speciesId, () => {
+    closeViewer?.(false);
+    sheet.querySelectorAll('audio').forEach(audio => audio.pause());
+  });
   let coverRevision = 0;
   const unmountPersonalGuide = mountPersonalGuide(sheet, s, () => {
     const own = Boolean(sheet.querySelector('.signature-species-detail-hero.has-personal-cover'));
@@ -1028,6 +1041,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   const tabs = [...sheet.querySelectorAll('[data-sd-tab]')];
   let selectedTab = 'herkenning';
   function selectTab(key) {
+    if (key !== 'herkenning') sheet.querySelectorAll('.sd-audio audio').forEach(audio => audio.pause());
     selectedTab = key;
     tabs.forEach(tab => {
       const active = tab.dataset.sdTab === key;
@@ -1111,10 +1125,6 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       input.select();
     }
   });
-  sheet.querySelector('#guideObserve').addEventListener('click',async () => {
-    const {openObservationForm} = await import('../../app.js');
-    if (!closed) openObservationForm({speciesId:s.id});
-  });
   sheet.querySelector('#guideMoreCompare')?.addEventListener('click', event => {
     const button = event.currentTarget;
     const expanded = button.getAttribute('aria-expanded') === 'true';
@@ -1161,13 +1171,12 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       personalAudioUrls.clear();
       if (ctx?.detailCleanup === close) ctx.detailCleanup = null;
       if (animate && !ctx?.destroyed && !ctx?.detailCleanup) {
-        if (ctx.view === 'Historie' && !ctx.collection) {
-          const primary = returnFocus?.closest('.species-row')?.dataset.id;
-          renderList(screenEl,undefined,ctx);
-          if (primary) returnFocus = screenEl.querySelector(`[data-id="${primary}"] .species-row__name`);
-        }
-        const focus = returnFocus?.isConnected ? returnFocus : screenEl.querySelector('h1');
-        focus?.focus({ preventScroll: true });
+        if (ctx.view === 'Historie' && !ctx.collection) renderList(screenEl,undefined,ctx);
+        const replacement = triggerId && screenEl.querySelector(
+          `[data-guide-bird="${CSS.escape(triggerId)}"],[data-id="${CSS.escape(triggerId)}"] .species-row__name`);
+        const focus = returnFocus?.isConnected ? returnFocus : replacement || screenEl.querySelector('h1');
+        focus?.focus({preventScroll:true});
+        if (guideScroll) guideScroll.scrollTop = guideTop;
       }
     };
     if (animate && sheet.isConnected && !matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(cleanup,250);
@@ -1216,7 +1225,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     }
     const photo = event.target.closest('[data-guide-image]');
     if (photo) {
-      if (photo.classList.contains('sd-hero-photo') && gallery.length) openOverviewViewer(photo,galleryIndex);
+      if (photo.classList.contains('sd-hero-photo') && galleryIndex > 0) openOverviewViewer(photo,galleryIndex);
       else {
         const {items,index} = guideGallery(photo);
         openViewer(photo.dataset.guideImage,photo.querySelector('img')?.alt || s.nameNL,photo,items,index);
@@ -1233,7 +1242,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       close(false);
       openDetail(compare.dataset.compareSpecies,screenEl,returnFocus,false,undefined,snapshot);
     }
-    const cmpTab = e.target.closest('[data-cmp-tab]');
+    const cmpTab = event.target.closest('[data-cmp-tab]');
     if (cmpTab) {
       const card = cmpTab.closest('.sd-cmp-card');
       const index = [...card.querySelectorAll('[data-cmp-tab]')].indexOf(cmpTab);

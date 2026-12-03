@@ -6,6 +6,8 @@ let lastRootBack = 0;
 let sequence = 0;
 const visible = el => el && !el.hidden && el.getClientRects().length > 0;
 function closeTopLayer(leavingEntry) {
+  const modelClose = document.querySelector('.m3d-overlay[open] [data-m3d-close]');
+  if (modelClose) { modelClose.click(); return true; }
   const artlist = document.querySelector('.artlist-kingfisher[open]');
   if (artlist) { artlist.close(); return true; }
   const photoEditor = document.querySelector('.sd-guide-editor[open]');

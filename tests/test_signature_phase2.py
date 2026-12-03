@@ -56,11 +56,14 @@ def main():
                   locationName:'Testpark',photoIds:['test-media-1'],count:1}]}));
             }""")
             p.locator('.nav-item[data-route="species"]').click()
-            p.locator(".signature-species-hero").wait_for()
+            p.get_by_role("heading",name="Soortengids").wait_for()
+            p.locator("#speciesSearch").fill("Houtduif")
             assert p.locator(".species-row").count()>0
             p.locator(".species-row[data-id='sp002'] [data-species-fav]").click()
             assert p.evaluate("() => JSON.parse(localStorage.getItem('birdspot-favorite-species')).includes('sp002')")
+            p.locator("#speciesFilterPanelToggle").click()
             p.locator("#speciesOnlyFavorites").click()
+            p.locator("#guideFilterClose").click()
             assert p.locator(".species-row").count()==1
             p.evaluate("() => document.getElementById('main-view').scrollTo(0,0)")
             p.screenshot(path=str(SHOTS/"phase2_species_overview_390.png"),full_page=True,animations="disabled")
@@ -68,6 +71,7 @@ def main():
             row.focus()
             row.press("Enter")
             p.locator(".signature-species-detail-overlay").wait_for()
+            p.locator("#sdTab-mijn").click()
             p.locator(".signature-species-photo-tile").first.wait_for(timeout=8000)
             assert "Houtduif" in p.locator(".signature-species-detail-intro").inner_text()
             p.screenshot(path=str(SHOTS/"phase2_species_detail_390.png"),full_page=True,animations="disabled")
@@ -76,7 +80,8 @@ def main():
             assert row.evaluate("(node) => document.activeElement === node")
             assert p.locator("#speciesOnlyFavorites").get_attribute("aria-pressed") == "true"
             assert p.locator(".species-row").count() == 1
-            p.locator("#speciesOnlyFavorites").click()
+            p.locator("#guideAll").click()
+            p.locator("#speciesSearch").clear()
             assert p.locator(".species-row").count() > 1
             p.locator('.nav-item[data-route="home"]').click()
             p.locator("#stat-photos").click()

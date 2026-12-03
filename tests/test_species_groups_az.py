@@ -1,13 +1,12 @@
 """
 Birdspot Library — Soortgroepen alfabetisch A-Z (Opdracht 2, 2026-11-10)
-  SG-01  Soorten-pagina: soortgroep-labels (species-group__label) staan A-Z
+  SG-01  Soorten-pagina: namen in de groepkiezer staan A-Z
          op Nederlandse groepsnaam, voor zowel "Alle" als een losse categorie
   SG-02  Soortkiezer bij waarneming loggen (speciesPicker): groep-labels A-Z,
          zowel ongefilterd als na een zoekopdracht
   SG-03  Profiel -> Mijn lijsten -> Alle soorten: bestaande A-Z-groepering
          (groupSpeciesByFamily) blijft intact (regressie, geen nieuwe code)
-  SG-04  Individuele vogelkaarten binnen een groep zijn niet herordend t.o.v.
-         de brondata (alleen de groepsvolgorde is gewijzigd)
+  SG-04  Vogels binnen de gekozen groep behouden de familie uit de soortgegevens
   SG-05  Favorieten, zoeken, seizoenfilter en navigatie blijven werken na de
          sorteerwijziging (lichte rooktest; volledige dekking in andere tests)
 
@@ -106,86 +105,50 @@ def main():
             species = data["species"]
             families_by_id = {s["id"]: s["family"] for s in species}
 
-            # ── SG-01: Soorten-pagina, "Alle" ────────────────────────────
+            # SG-01/04/06: gidsletters en de afzonderlijke groepsweergave.
             page.locator('.nav-item[data-route="species"]').click()
+            initial = page.locator('#speciesList .species-row__name').all_inner_texts()
+            assert initial == nl_sorted(initial), "SG-06 gidsvolgorde bij openen"
+            page.locator('#speciesShowAll').click()
+            expanded = page.locator('#speciesList .species-row__name').all_inner_texts()
+            assert len(expanded) == len(species) and expanded == nl_sorted(expanded), "SG-06 volledige gidsvolgorde"
+            page.locator('#speciesSearch').fill("goudhaan")
+            letters = page.locator('#guideLetter option').all_text_contents()
+            assert letters == ['Ga naar letter', 'G', 'V'], letters
+            assert 'Vuurgoudhaan' in page.locator('#guide-letter-V').inner_text()
+            page.locator('#speciesSearch').clear()
+            page.locator('[data-guide-view="Groepen"]').click()
+            groups = page.locator('#guideFamilyPicker option').all_text_contents()
+            assert len(groups) > 1 and len(groups) == len(set(groups))
+            assert groups == nl_sorted(groups), f"SG-01 groepen A-Z: {groups}"
+            category = data['active'][0]
             ensure_species_filter_open(page)
-            page.locator("#speciesFilters .filter-chip").first.wait_for(timeout=10000)
-            page.locator('#speciesFilters .filter-chip[data-cat="alle"]').click()
-            page.locator("#speciesList .species-group").first.wait_for(timeout=10000)
-
-            labels = page.eval_on_selector_all(
-                "#speciesList .species-group__label", "els => els.map(e => e.textContent.trim())")
-            assert len(labels) > 1, "SG-01 te weinig soortgroepen zichtbaar om A-Z te toetsen"
-            assert labels == nl_sorted(labels), f"SG-01 'Alle' niet A-Z: {labels}"
-            assert labels == sorted(set(labels)) or len(labels) == len(set(labels)), \
-                "SG-01 dubbele groepslabels op 'Alle'"
+            page.locator(f'#speciesFilters [data-cat="{category}"]').click()
+            filtered = page.locator('#guideFamilyPicker option').all_text_contents()
+            assert filtered == nl_sorted(filtered) and set(filtered) <= set(groups)
+            ensure_species_filter_open(page)
+            page.locator('#speciesFilters [data-cat="alle"]').click()
+            page.locator('#guideFamilyPicker').select_option('Mezen')
+            page.locator('#guideGroupCompact').click()
+            rows = page.locator('#speciesList .species-row')
+            ids = rows.evaluate_all("rows => rows.map(row => row.dataset.id)")
+            assert ids and all(families_by_id[sid] == 'Mezen' for sid in ids)
+            names = rows.locator('.species-row__name').all_inner_texts()
+            assert names == nl_sorted(names)
             page.screenshot(path=str(SHOTS / "species_groups_az_alle_390.png"))
 
-            # SG-04: vogelkaarten binnen elke groep ongewijzigd (zelfde set id's
-            # als de brondata voor die familie, binnen de getoonde pagina-limiet)
-            groups_dom = page.eval_on_selector_all(
-                "#speciesList .species-group",
-                """els => els.map(g => ({
-                     label: g.querySelector('.species-group__label').textContent.trim(),
-                     ids: [...g.querySelectorAll('.species-row')].map(r => r.dataset.id),
-                   }))""")
-            for g in groups_dom:
-                for sid in g["ids"]:
-                    assert families_by_id.get(sid) == g["label"], \
-                        f"SG-04 {sid} staat onder groep '{g['label']}', brondata zegt '{families_by_id.get(sid)}'"
-
-            # ── SG-06: Niveau 2 — vogelnamen A-Z binnen elke groep, "Alle" ──
-            name_groups = groups_with_names(page, "#speciesList .species-group", ".species-row__name")
-            assert_groups_az(name_groups, "Soorten-pagina, Alle")
-            total_before = sum(len(g) for g in name_groups)
-
-            # Paginering/"Toon meer" mag de A-Z-volgorde niet verstoren (expliciet gevraagd,
-            # Opdracht 3 §2): als de knop zichtbaar is, klik 'm en herhaal de check.
-            show_all = page.locator("#speciesShowAll")
-            if show_all.count():
-                show_all.click()
-                page.wait_for_function(
-                    "() => !document.querySelector('#speciesShowAll')", timeout=8000)
-                name_groups_all = groups_with_names(page, "#speciesList .species-group", ".species-row__name")
-                assert_groups_az(name_groups_all, "Soorten-pagina, Alle, na 'Toon alle'")
-                total_after = sum(len(g) for g in name_groups_all)
-                assert total_after >= total_before, "SG-06 'Toon alle' toont minder vogels dan voor de klik"
-                print(f"SG-06 OK — vogelnamen A-Z binnen {len(name_groups)} groepen, "
-                      f"ook na 'Toon alle' ({total_before} -> {total_after} vogels)")
-            else:
-                print(f"SG-06 OK — vogelnamen A-Z binnen {len(name_groups)} groepen ('Toon alle' niet nodig)")
-
-            # ── SG-01b: Soorten-pagina, één losse categorie ─────────────
-            cat = data["active"][0]
-            ensure_species_filter_open(page)
-            page.locator(f'#speciesFilters .filter-chip[data-cat="{cat}"]').click()
-            page.wait_for_function(
-                "() => document.querySelectorAll('#speciesList .species-group').length > 0", timeout=8000)
-            labels_cat = page.eval_on_selector_all(
-                "#speciesList .species-group__label", "els => els.map(e => e.textContent.trim())")
-            assert labels_cat == nl_sorted(labels_cat), f"SG-01 categorie '{cat}' niet A-Z: {labels_cat}"
-            print(f"SG-01 OK — 'Alle' ({len(labels)} groepen) en '{cat}' ({len(labels_cat)} groepen) A-Z")
-            assert_groups_az(groups_with_names(page, "#speciesList .species-group", ".species-row__name"),
-                              f"Soorten-pagina, categorie '{cat}'")
-
-            # ── SG-05: zoeken/favorieten/navigatie blijven werken ───────
-            ensure_species_filter_open(page)
-            page.locator('#speciesFilters .filter-chip[data-cat="alle"]').click()
-            search = page.locator("#speciesSearch, input[placeholder*='Zoek soort']").first
+            # SG-05: zoeken, favorieten, seizoen en navigatie werken samen.
+            page.locator('[data-guide-view="A–Z"]').click()
+            search = page.locator("#speciesSearch")
             search.fill("mees")
-            page.wait_for_function(
-                "() => document.querySelectorAll('#speciesList .species-row').length > 0", timeout=8000)
-            labels_search = page.eval_on_selector_all(
-                "#speciesList .species-group__label", "els => els.map(e => e.textContent.trim())")
-            assert labels_search == nl_sorted(labels_search), f"SG-05 zoekresultaat niet A-Z: {labels_search}"
-            assert_groups_az(groups_with_names(page, "#speciesList .species-group", ".species-row__name"),
-                              "Soorten-pagina, na zoeken 'mees'")
+            names = page.locator("#speciesList .species-row__name").all_inner_texts()
+            assert names and names == nl_sorted(names)
             star = page.locator("#speciesList .signature-species-star").first
             star.click()
             assert "is-on" in (star.get_attribute("class") or ""), "SG-05 favoriet-ster reageert niet meer"
-            star.click()  # weer uitzetten, geen blijvende staat voor volgende run
+            star.click()
             search.fill("")
-            print("SG-05 OK — zoeken, favorieten en A-Z blijven samenwerken")
+            print("SG-01/04/05/06 OK — gidsletters en vogelfamilies A-Z, bron-ID’s, zoeken en favorieten")
 
             # ── SG-02: soortkiezer bij waarneming loggen ────────────────
             page.locator('.nav-item[data-route="home"]').click()

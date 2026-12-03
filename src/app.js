@@ -189,7 +189,7 @@ document.getElementById('app-nav').addEventListener('click', e => {
 });
 
 // ── Centrale formule: een opslagroute, ongeacht gekozen ingang ─────
-export function openObservationForm(initial = {}) {
+function openObservationForm(initial = {}) {
   openAddSheet({
     initial,
     onSaved: () => {

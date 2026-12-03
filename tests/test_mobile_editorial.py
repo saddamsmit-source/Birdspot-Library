@@ -142,7 +142,8 @@ def main():
 
       # The guide is informational; creation belongs to the global observation form.
       p.locator('.nav-item[data-route="species"]').click()
-      assert p.locator('.species-toolbar #speciesOnlyFavorites').count()==0
+      assert p.locator('#speciesFilterPanel #speciesOnlyFavorites').count()==1
+      p.locator('#speciesSearch').fill('Houtduif')
       p.locator('.species-row[data-id="sp002"] .species-row__body').first.click()
       p.locator('.signature-species-detail-close').wait_for(timeout=9000)
       assert p.locator('[data-species-observe]').count()==0
