@@ -549,6 +549,9 @@
 }
 .guide-gallery-thumb[aria-pressed="true"] { border-color:var(--guide-gold);outline:1px solid var(--guide-gold); }
 .guide-gallery-thumb img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; }
+.guide-detail[data-blue-tit-photo-trial] .guide-gallery-thumb img { object-fit:contain; }
+.guide-gallery-selection { display:flex;justify-content:space-between;gap:8px;align-items:baseline;color:var(--guide-muted);font-size:.76rem; }
+.guide-gallery-selection output { margin-left:auto; }
 .guide-gallery-bar output { display:block;color:var(--guide-muted);font-size:.76rem;text-align:right; }
 .guide-detail-reading { min-width:0;padding:2px 0 0; }
 .guide-audio {

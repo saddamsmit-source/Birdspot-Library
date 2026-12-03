@@ -10,7 +10,6 @@ export function mountGuideAudio(sheet, voice, voiceJump) {
   if (!first || !current.hidden) return;
   const audio = first.querySelector('audio');
   const label = first.querySelector('strong').textContent;
-  audio.controls = false;
   audio.preload = 'metadata';
   const player = document.createElement('div');
   player.className = 'guide-audio-row';
@@ -38,7 +37,6 @@ export function mountGuideAudio(sheet, voice, voiceJump) {
   };
   const error = first.querySelector('.sd-audio-error').cloneNode(true);
   error.hidden = true;
-  first.hidden = true;
   current.hidden = false;
   current.append(player,error);
   for (const event of ['timeupdate','durationchange','play','pause','ended']) audio.addEventListener(event,sync);
