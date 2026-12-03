@@ -40,7 +40,7 @@ export const TABS = [
   ['herkenning', 'Herkenning', 'eye'],
   ['status', 'Leefwijze', 'lifestyle'],
   ['waar', 'Waar', 'pin'],
-  ['mijn', 'Waarnemingen', 'observations'],
+  ['mijn', 'Mijn waarnemingen', 'observations'],
 ];
 
 export function tabBar(active = 'herkenning') {
@@ -102,6 +102,19 @@ export function guideHeroPhotos(id, sets = GUIDE_HERO_SETS) {
     if (out.length === MAX_HERO_PHOTOS) break;
   }
   return out;
+}
+
+/** Display the curated hero first, followed by credited views of the same bird. */
+export function guideOverviewPhotos(s) {
+  const sources = new Set();
+  return [...guideHeroPhotos(s.id), ...guidePlumageGroups(s).flatMap(group => group.photos),
+    ...(GUIDE_POSES[s.id] || []), GUIDE_PHOTOS[s.id]].filter(photo => {
+    if (!photo?.image || !photo.author || !photo.license) return false;
+    const keys = [photo.image, photo.source].filter(Boolean);
+    if (keys.some(key => sources.has(key))) return false;
+    keys.forEach(key => sources.add(key));
+    return true;
+  });
 }
 
 const ROLE_LABELS = {adult_m: 'Mannetje', adult_f: 'Vrouwtje', juv: 'Juveniel'};
@@ -303,6 +316,23 @@ function groupComparisonsByPartner(id, comparisons) {
   return [...groups.values()].sort((a, b) => b.pairings.length - a.pairings.length);
 }
 
+function speciesComparisonGroups(id) {
+  const entries = GUIDE_COMPARISONS.filter(pair => !pair.pairHidden && pair.birds.some(bird => bird.id === id));
+  return groupComparisonsByPartner(id,[...entries.filter(pair => !pair.flight),...entries.filter(pair => pair.flight)]);
+}
+
+export function overviewComparisons(id) {
+  return speciesComparisonGroups(id).map(group => ({
+    bird: speciesById.get(group.partnerId), photo: group.pairings[0].partnerPhoto,
+  }));
+}
+
+export function dimensionTiles(s) {
+  const fields = [['length', 'ruler', 'Lengte'], ['wingspan', 'wingspan', 'Spanwijdte'], ['weight', 'weight', 'Gewicht']];
+  return fields.filter(([key]) => s.size?.[key] && (!s.guideReview || s.guideReview.dimensions.includes(key)))
+    .map(([key,iconName,label]) => tile(iconName,label,esc(s.size[key]))).join('');
+}
+
 function comparisonCard(id, group) {
   const {pairings} = group;
   const own = speciesById.get(id).nameNL;
@@ -388,7 +418,7 @@ export function voicePanel(s, voice, sourced = '') {
 
 
 /** Tab 1 — Herkenning: maten, kenmerken, verenkleed (incl. broed-, winter- en eclipskleed), zang en roep. */
-export function recognitionPanel(s, life = null, personal = false) {
+export function recognitionPanel(s, life = null, personal = false, overview = false) {
   const out = [];
   const displayed = new Set();
   const takePhoto = photo => {
@@ -400,21 +430,15 @@ export function recognitionPanel(s, life = null, personal = false) {
   };
   // pairHidden (F3-REV2-R01b): beide foto's bestaan, maar het paar is niet gelijkwaardig (Kwaliteitsnorm v1.10 §3.4.3);
   // het paar blijft intern geregistreerd en wordt niet als fotopaneel getoond.
-  const comparisons = GUIDE_COMPARISONS.filter(pair => !pair.pairHidden && pair.birds.some(bird => bird.id === s.id));
-  const regular = comparisons.filter(pair => !pair.flight);
-  const flight = comparisons.filter(pair => pair.flight);
-  const comparisonGroups = groupComparisonsByPartner(s.id, [...regular, ...flight]);
-  if (s.size) {
-    const dimensions = [['length', 'ruler', 'Lengte'], ['wingspan', 'wingspan', 'Spanwijdte'], ['weight', 'weight', 'Gewicht']]
-      .filter(([key]) => s.size[key] && (!s.guideReview || s.guideReview.dimensions.includes(key)));
-    if (dimensions.length) {
-      out.push('<div class="sd-tiles">' + dimensions.map(([key, ic, label]) => tile(ic, label, esc(s.size[key]))).join('') + '</div>');
-    }
+  const comparisonGroups = speciesComparisonGroups(s.id);
+  if (!overview) {
+    const dimensions = dimensionTiles(s);
+    if (dimensions) out.push('<div class="sd-tiles">' + dimensions + '</div>');
   }
   // Kennisbaseline (proef 10-11-2026): met profiel vervangt "Snel herkennen" de korte veldkenmerkregel.
   // Zonder profiel blijft de kaart exact zoals voorheen.
   if (knowledgeFor(s.id)) out.push(quickPanel(s));
-  else if (s.fieldmarks) {
+  else if (s.fieldmarks && !overview) {
     out.push(`<div class="sd-callout">${icon('eye')}<p>${esc(s.fieldmarks)}</p></div>`);
   }
   // Opdracht 3 (10-11-2026): vaste fotovolgorde. Verenkleed toont voortaan uitsluitend stilstaande
@@ -553,7 +577,7 @@ export function monthBar({months, category, breeding: breedingStatus}, breedingM
 
 /** Tab 2 — Leefwijze: seizoen, status, broeden, voedsel, gedrag en trek. `life` uit speciesLife.js (of null). */
 export function statusPanel(s, life = null) {
-  const out = ['<h3 class="sd-h">Wanneer in Nederland</h3>', monthBar(s, life?.breeding?.months)];
+  const out = ['<h3 class="sd-h" id="guideSeason">Wanneer in Nederland</h3>', monthBar(s, life?.breeding?.months)];
   const tiles = [];
   // statusLabel (canonieke status_tekst) beschrijft soorten die meer dan één extra rol hebben,
   // bijvoorbeeld "Broedvogel, doortrekker en wintergast"; de filtercategorie blijft ongewijzigd.
@@ -623,7 +647,7 @@ function distributionLegend() {
 
 function distributionMap(s) {
   const cells = DISTRIBUTION[s.id]?.[1];
-  const title = '<h3 class="sd-h">Verspreiding in Nederland</h3>';
+  const title = '<h3 class="sd-h" id="guideDistribution">Verspreiding in Nederland</h3>';
   if (!cells) return `${title}<p class="sd-empty">Voor deze soort is geen onderbouwde verspreidingskaart beschikbaar.</p>`;
   const status = CATEGORY_BADGES[s.category] || 'Overig';
   const backdrop = ['BEL', 'DEU', 'FRA', 'GBR'].map(key => `<path d="${MAP_PATHS[key]}"/>`).join('');
@@ -663,9 +687,10 @@ export function wherePanel(s) {
   const out = [photoSettingsMarkup(), distributionMap(s)];
   const habitats = (s.regions || []).filter(r => HABITAT[r]);
   if (habitats.length) {
-    out.push('<h3 class="sd-h">Leefgebied</h3><div class="sd-habitats">' + habitats.map(r =>
+    out.push('<h3 class="sd-h" id="guideHabitat">Leefgebied</h3><div class="sd-habitats">' + habitats.map(r =>
       `<span class="sd-habitat">${icon(HABITAT[r][0])}${esc(HABITAT[r][1])}</span>`).join('') + '</div>');
   }
+  if (!habitats.length) out.push('<h3 class="sd-h" id="guideHabitat">Leefgebied</h3><p class="sd-note">Leefgebied volgt nog.</p>');
   if (s.distribution) out.push(`<div class="sd-callout">${icon('map')}<p>${esc(s.distribution)}</p></div>`);
   if (s.photoTip) {
     out.push(`<h3 class="sd-h">Fotografietip</h3><div class="sd-callout sd-photo-tip">${icon('camera')}<p>${esc(s.photoTip)}</p></div>`);

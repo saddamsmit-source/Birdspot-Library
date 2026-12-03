@@ -196,6 +196,7 @@ export function mountPersonalGuide(sheet, species, onCoverChange) {
       if (!record) continue;
       photos.set(key, record);
       redraw(key);
+      if (key === 'hero' && photos.has(key)) onCoverChange?.();
     }
   }).catch(() => {});
 

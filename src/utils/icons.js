@@ -63,7 +63,16 @@ const P = {
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',
   binoculars: '<path d="m7 6-2 3-2 8h7l1-8-2-3H7Zm10 0 2 3 2 8h-7l-1-8 2-3h2Z"/><path d="M10 12h4M7 6V4m10 2V4"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="17.5" cy="17" r="2.5"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/>',
-  filter: '<path d="M4 6h16M7 12h10M10 18h4"/>',
+  filter: '<path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="var(--icon-bg,var(--surface))"/><circle cx="16" cy="12" r="2" fill="var(--icon-bg,var(--surface))"/><circle cx="10" cy="18" r="2" fill="var(--icon-bg,var(--surface))"/>',
+  grid: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+  chevronRight: '<path d="m9 6 6 6-6 6"/>',
+  chevronDown: '<path d="m6 9 6 6 6-6"/>',
+  back: '<path d="m14 6-6 6 6 6"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  heart: '<path d="M12 20 4 12C-1 6 7 1 12 7c5-6 13-1 8 5Z"/>',
+  share: '<path d="M12 15V3m-4 4 4-4 4 4M8 10H5v11h14V10h-3"/>',
+  play: '<path d="m8 5 12 7-12 7Z"/>',
+  pause: '<path d="M9 5v14m6-14v14"/>',
 };
 
 export function appIcon(name, className = 'ui-icon') {
