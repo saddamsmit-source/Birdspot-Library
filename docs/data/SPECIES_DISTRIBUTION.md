@@ -42,7 +42,7 @@ Gebruik voor een nieuwe momentopname een lege cachemap. De generator koppelt op 
 
 - CAP-BIRD-012, L-017, L-019. De kaart bewaart nu de onderliggende meldingentotalen per vak. De legenda en de kaart gebruiken dezelfde grenzen en symbolen. Test de klassen tegen de brondata en behoud het onderscheid tussen een lage meldingsfrequentie en weinig vogels. De persoonlijke kaart en de offline gidsroute zijn afzonderlijk gecontroleerd.
 
-## Maandkaart · 1.27.143
+## Maandkaart · 1.27.144
 
 | Laag | Bron, periode en dekking | Kaartwaarde |
 |---|---|---|

@@ -1114,6 +1114,12 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     const compare = event.target.closest('[data-compare-species]');
     if (compare) {
       if (previous?.id === compare.dataset.compareSpecies) { back(); return; }
+      // Kennislinks openen een zelfstandige kaart. Fotoparen gebruiken de terugroute.
+      if (compare.closest('[data-kb-similar]')) {
+        close(false);
+        openDetail(compare.dataset.compareSpecies,screenEl,returnFocus);
+        return;
+      }
       const snapshot = {
         id: speciesId, tab: selectedTab, linked: linkedDetail, previous,
         top: panel.scrollTop, galleryIndex, compareId: compare.dataset.compareSpecies,
