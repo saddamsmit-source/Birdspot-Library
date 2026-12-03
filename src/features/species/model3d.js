@@ -172,6 +172,8 @@ async function createViewer({ THREE, model, body, overlay }) {
   const pairMode = model.mode === 'pair';
   const standingPair = pairMode && model.pose === 'staand';
   let sex = model.sexes?.[0];
+  // Only explicitly configured models start at their diagnostic sex feature.
+  const sexFeature = sex && model.chips.find(chip => chip.key === model.sexFeature);
   const flight = model.pose === 'vlucht';
   const standing = model.pose === 'staand' || Boolean(sex && !flight);
   const standingViews = {
@@ -190,6 +192,13 @@ async function createViewer({ THREE, model, body, overlay }) {
   </div>` : '';
   body.innerHTML = `
     ${sexPicker}
+    ${sexFeature ? `<div class="m3d-plumage-picker">
+      <div class="m3d-seg" role="group" aria-label="Geslachtsverschil">
+        <button type="button" class="m3d-chip" data-m3d-sex-feature>Bekijk geslachtsverschil</button>
+        <button type="button" data-m3d-full-bird>Hele vogel</button>
+      </div>
+      <p class="m3d-note" data-m3d-sex-summary aria-live="polite"></p>
+    </div>` : ''}
     ${standingPair ? `<div class="m3d-plumage-picker">${variants}${variantError}</div>` : ''}
     <div class="m3d-stage${standing ? ' m3d-stage-standing' : ''}" data-m3d-stage>
       <canvas class="m3d-canvas" tabindex="0" aria-label="3D-model. Sleep of gebruik de pijltjestoetsen om te draaien, plus en min om te zoomen."></canvas>
@@ -511,6 +520,8 @@ async function createViewer({ THREE, model, body, overlay }) {
     return chip.text[pairMode ? (chip.text[pairKey] !== undefined ? pairKey : 'male') : variantKey] || '';
   }
   function updateChipPanel() {
+    const summary = body.querySelector('[data-m3d-sex-summary]');
+    if (summary) summary.textContent = chipText(sexFeature);
     const panel = body.querySelector('[data-chip-panel]');
     const chip = activeChip && model.chips.find(c => c.key === activeChip);
     body.querySelectorAll('[data-chip]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.chip === activeChip)));
@@ -592,6 +603,18 @@ async function createViewer({ THREE, model, body, overlay }) {
       }
       return;
     }
+    if (sexFeature && e.target.closest('[data-m3d-sex-feature]')) {
+      activeChip = sexFeature.key;
+      showFeature(sexFeature);
+      updateChipPanel();
+      return;
+    }
+    if (sexFeature && e.target.closest('[data-m3d-full-bird]')) {
+      activeChip = null;
+      setView(defaultView);
+      updateChipPanel();
+      return;
+    }
     const c = e.target.closest('[data-chip]');
     if (c) {
       activeChip = activeChip === c.dataset.chip ? null : c.dataset.chip;
@@ -644,7 +667,13 @@ async function createViewer({ THREE, model, body, overlay }) {
   try {
     await applyVariants();
     frame();
-    setView(defaultView);
+    if (sexFeature) {
+      activeChip = sexFeature.key;
+      showFeature(sexFeature);
+      updateChipPanel();
+    } else {
+      setView(defaultView);
+    }
     await refreshOffline();
   } catch (error) {
     dispose();

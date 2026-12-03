@@ -2492,6 +2492,7 @@
     },
     {
       "id": "grote-bonte-specht",
+      "sexFeature": "achterhoofd",
       "species": "sp016",
       "speciesLabel": "Grote Bonte Specht",
       "mode": "single",
@@ -2557,7 +2558,7 @@
           "view": {
             "azimuth": -48,
             "elevation": 23,
-            "distanceFactor": 0.52
+            "distanceFactor": 0.44
           }
         },
         {
@@ -2612,6 +2613,7 @@
     },
     {
       "id": "groene-specht",
+      "sexFeature": "baardstreep",
       "species": "sp019",
       "speciesLabel": "Groene Specht",
       "mode": "single",
@@ -2677,7 +2679,7 @@
           "view": {
             "azimuth": 12,
             "elevation": 12,
-            "distanceFactor": 0.48
+            "distanceFactor": 0.44
           }
         },
         {

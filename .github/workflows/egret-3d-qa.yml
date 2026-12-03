@@ -46,6 +46,14 @@ jobs:
         run: python tests/test_matkop_glanskop_models.py
       - name: Grote Bonte Specht en Groene Specht op eigen 3D-kaarten
         run: python tests/test_woodpecker_models.py
+      - name: Bewaar uitsluitend modelcontrolebeelden
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spechten-geslachtscontrole
+          path: qa-artifacts/woodpeckers/
+          retention-days: 3
+          if-no-files-found: ignore
       - name: Upgrade vanaf de vorige release met bestaande gegevens
         env:
           BASE_REF: ${{ github.event.pull_request.base.sha }}
