@@ -118,22 +118,21 @@ def main():
             assert 'Vuurgoudhaan' in page.locator('#guide-letter-V').inner_text()
             page.locator('#speciesSearch').clear()
             page.locator('[data-guide-view="Groepen"]').click()
-            groups = page.locator('#guideFamilyPicker option').all_text_contents()
+            groups = page.locator('[data-guide-group]').evaluate_all("nodes => nodes.map(n => n.dataset.guideGroup)")
             assert len(groups) > 1 and len(groups) == len(set(groups))
-            assert groups == nl_sorted(groups), f"SG-01 groepen A-Z: {groups}"
-            category = data['active'][0]
-            ensure_species_filter_open(page)
-            page.locator(f'#speciesFilters [data-cat="{category}"]').click()
-            filtered = page.locator('#guideFamilyPicker option').all_text_contents()
-            assert filtered == nl_sorted(filtered) and set(filtered) <= set(groups)
-            ensure_species_filter_open(page)
-            page.locator('#speciesFilters [data-cat="alle"]').click()
-            page.locator('#guideFamilyPicker').select_option('Mezen')
-            page.locator('#guideGroupCompact').click()
-            rows = page.locator('#speciesList .species-row')
-            ids = rows.evaluate_all("rows => rows.map(row => row.dataset.id)")
-            assert ids and all(families_by_id[sid] == 'Mezen' for sid in ids)
-            names = rows.locator('.species-row__name').all_inner_texts()
+            assert list(map(int, groups)) == sorted(map(int, groups))
+            page.locator('[data-quick-filter="group"]').click()
+            options = page.locator('#guideGroupFilter option').evaluate_all("nodes => nodes.slice(1).map(n => n.value)")
+            assert options == groups, "Fotostrook en filter moeten dezelfde groepen gebruiken"
+            page.locator('#guideGroupFilter').select_option('10')
+            page.locator('#guideFilterClose').click()
+            assert page.locator('[data-guide-group="10"]').get_attribute('aria-pressed') == 'true'
+            assert 'Mezen' in page.locator('.guide-group-controls').inner_text()
+            rows = page.locator('#speciesList [data-guide-bird]')
+            ids = rows.evaluate_all("rows => rows.map(row => row.dataset.guideBird)")
+            families = page.evaluate("async () => (await import('/src/features/species/guideViews.js')).guideGroups.find(group => group.id === '10').families")
+            assert 'sp030' in ids and all(families_by_id[sid] in families for sid in ids)
+            names = rows.locator('.guide-card-body > strong').all_inner_texts()
             assert names == nl_sorted(names)
             page.screenshot(path=str(SHOTS / "species_groups_az_alle_390.png"))
 
@@ -143,10 +142,13 @@ def main():
             search.fill("mees")
             names = page.locator("#speciesList .species-row__name").all_inner_texts()
             assert names and names == nl_sorted(names)
-            star = page.locator("#speciesList .signature-species-star").first
+            page.locator("#speciesList .species-row__name").first.click()
+            star = page.locator("#guideDetailFavorite")
             star.click()
-            assert "is-on" in (star.get_attribute("class") or ""), "SG-05 favoriet-ster reageert niet meer"
+            assert star.get_attribute("aria-pressed") == "true", "SG-05 favoriet reageert niet"
             star.click()
+            page.locator(".signature-species-detail-close").click()
+            page.locator(".signature-species-detail-overlay").wait_for(state="detached")
             search.fill("")
             print("SG-01/04/05/06 OK — gidsletters en vogelfamilies A-Z, bron-ID’s, zoeken en favorieten")
 

@@ -52,7 +52,7 @@ def guide(browser, url, width):
         expect(filters).to_have_attribute('aria-expanded', 'false')
         expect(page.locator('#speciesFilterCount')).to_have_text('1')
         expect(search).to_have_value('specht')
-        expect(page.get_by_role('button',name='Mijn collectie',exact=True)).to_be_visible()
+        expect(page.get_by_role('tab',name='Mijn soorten',exact=True)).to_be_visible()
         expect(page.get_by_role('button',name='Mijn fotocollectie',exact=True)).to_be_visible()
         overflow = page.locator('#main-view').evaluate('''el => [...el.querySelectorAll('button:not([hidden]),input')].filter(b =>
             b.offsetWidth && b.getBoundingClientRect().right > el.clientWidth).map(b => [b.id, b.className, b.getBoundingClientRect().right])''')
