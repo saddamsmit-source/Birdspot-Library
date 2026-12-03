@@ -12,10 +12,11 @@ import { appIcon } from '../../utils/icons.js';
  * @param {function(species): void} onSelect
  * @param {{ recentIds?: string[] }} [options] UX-01C: recent gekozen soorten bovenaan (verborgen tijdens zoeken)
  */
-export function openSpeciesPicker(onSelect, { recentIds = [] } = {}) {
+export function openSpeciesPicker(onSelect, { recentIds = [], guideStyle = false, onClose } = {}) {
   const recent = [...new Set(recentIds)].map(id => SPECIES.find(x => x.id === id)).filter(Boolean).slice(0, 6);
   const ov = document.createElement('div');
   ov.className = 'sheet-overlay';
+  ov.classList.toggle('guide-comparison-picker',guideStyle);
   // Always above the sighting form and its sticky header in mobile stacking contexts.
   ov.style.zIndex = '2500';
   ov.id = 'speciesPickerOverlay';
@@ -56,17 +57,26 @@ export function openSpeciesPicker(onSelect, { recentIds = [] } = {}) {
   renderOpts(ov, '');
 
   let focusTimer = 0;
+  let closed = false;
   const close = () => {
+    if (closed) return;
+    closed = true;
     // R2B H8: de uitgestelde focus mag nooit meer naar een kiezer gaan die al sluit;
     // anders verliest het volgende veld (bijv. Locatie) zijn focus en getypte tekst.
     clearTimeout(focusTimer);
     ov.classList.remove('open');
     setTimeout(() => ov.remove(), 300);
+    onClose?.();
   };
 
   ov.addEventListener('click', e => { if (e.target === ov) close(); });
   ov.querySelector('#spPickerClose').addEventListener('click', close);
   ov.querySelector('.sheet__handle').addEventListener('click', close);
+  if (guideStyle) ov.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    close();
+  });
 
   ov.querySelector('#spPickerSearch').addEventListener('input', e => {
     renderOpts(ov, e.target.value);
@@ -91,6 +101,7 @@ export function openSpeciesPicker(onSelect, { recentIds = [] } = {}) {
 
   // Focus zoekbalk na animatie
   focusTimer = setTimeout(() => ov.querySelector('#spPickerSearch')?.focus(), 120);
+  return close;
 }
 
 function renderOpts(ov, query) {

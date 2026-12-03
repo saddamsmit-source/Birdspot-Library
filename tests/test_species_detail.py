@@ -329,6 +329,7 @@ def main():
             assert 0 < first["y"] - (may["y"] + may["height"]) <= 6
             assert bar.locator('.sd-month[title="november"]').get_attribute('class') == 'sd-month'
             tab("waar")
+            p.locator('.guide-month-annual summary').click()
             assert_distribution_palette('Zomergast')
             close_detail()
 

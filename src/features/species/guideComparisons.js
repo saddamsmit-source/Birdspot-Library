@@ -855,6 +855,11 @@ export const GUIDE_COMPARISONS = [
         "marks": "Grotere mees met zwarte kop, witte wang en een zwarte lengtestreep midden over de gele buik."
       }
     ],
+    rows: [
+      {label: 'Kruin', values: ['Blauw', 'Zwart']},
+      {label: 'Wang', values: ['Wit met donkere oogstreep', 'Witte wangvlek']},
+      {label: 'Buik', values: ['Geel', 'Geel met zwarte lengtestreep']},
+    ],
     "tip": "Kijk naar de hele koptekening en de buikstreep. Bij jonge vogels van beide soorten kan de wang gelig zijn."
   },
   {
@@ -863,6 +868,11 @@ export const GUIDE_COMPARISONS = [
     birds: [
       {id: 'sp029', source: 'koolmees', plumage: 'juv', marks: 'Donkere kap en keel rond de lichtgele wang. Op de buik kan een donkere lengtestreep zichtbaar zijn.'},
       {id: 'sp030', source: 'pimpelmees', plumage: 'juv', marks: 'Doffe kruin en een donkere lijn door het oog. De wangen zijn vaak lichtgeel.'},
+    ],
+    rows: [
+      {label: 'Kruin', values: ['Doffe, donkere kap', 'Doffe grijsblauwe kruin']},
+      {label: 'Wang', values: ['Lichtgeel met donkere kap en keel', 'Vaak lichtgeel met donkere oogstreep']},
+      {label: 'Onderzijde', values: ['Soms een donkere lengtestreep', 'Gele borst']},
     ],
     tip: 'De wangen kunnen bij beide geel zijn. Kijk naar de kap, de keel en de lijn door het oog.',
   },

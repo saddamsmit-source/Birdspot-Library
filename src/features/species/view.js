@@ -1,7 +1,7 @@
 /** Soortengids, persoonlijke collectie en gedeelde soortdetailroute. */
 import { SPECIES, CATEGORY_LABELS, REGIONS, searchSpecies, activeCategories, CATEGORY_BADGES } from '../../data/species.js';
 import { blueTitTrialPhotos } from './blueTitPhotoTrial.js';
-import { guideHeroPhoto, guideOverviewPhotos, guidePhotoRole, voicePanel, voiceText, statusPanel, wherePlaces, minePanel, sightingStats } from './detailSections.js';
+import { guideHeroPhoto, guideGalleryRole, guideOverviewPhotos, guidePhotoRole, voicePanel, voiceText, statusPanel, wherePlaces, minePanel, sightingStats } from './detailSections.js';
 import { SEASONS, SEASON_ORDER, toggleSeason, seasonPeriod, presentIn, periodMonthsText, isYearRound, monthSet, MONTH_NAMES } from '../../data/seasons.js';
 import { getPhotosBySpecies, getPhoto, changePhotos, isSightingAudio, isPersonalGuidePhoto } from '../../data/db.js';
 import { withDataLock } from '../../data/dataLock.js';
@@ -20,10 +20,13 @@ import { mountSpeciesModel } from './model3dEntry.js';
 import { GUIDE_PHOTOS } from './guidePhotos.js';
 import { getPreferredGuideCover, mountPersonalGuide } from './personalGuide.js';
 import { closePhotoInfo, photoInfoMarkup } from '../../utils/photoInfo.js';
-import { collectionStats, groupByFamily, guideGroups, guidePicture, guideViews, nl, preferredView, saveGuideView, speciesById } from './guideViews.js';
+import { collectionStats, cycleGuideFocus, groupByFamily, guideGroups, guidePicture, guideViews, nl, preferredView, saveGuideView, speciesById } from './guideViews.js';
 import { mountGuideAudio } from './guideAudio.js';
 import { openPhotoViewer } from '../../utils/photoViewer.js';
 import { createSpeciesDetail } from './speciesDetailTemplate.js';
+import { openGuideComparison } from './guideComparisonView.js';
+import { mountMonthMap } from './guideMonthMap.js';
+import { openSpeciesPicker } from '../sightings/speciesPicker.js';
 
 import { BREEDING_BEHAVIORS, methodLabel, observationMethodKey, sourceLabel, speciesTally } from '../sightings/evidence.js';
 import { validDay } from '../insights/analytics.js';
@@ -840,6 +843,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   const triggerId = returnFocus?.dataset.guideBird || returnFocus?.closest('.species-row')?.dataset.id;
   const guideScroll = screenEl.closest('#main-view');
   const guideTop = guideScroll?.scrollTop;
+  const screenWasInert = screenEl.inert;
   const gallery = guideOverviewPhotos(s,trialPhotos);
   let galleryIndex = 0;
 
@@ -848,7 +852,9 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   const photoList = [];
   let closed = false;
   let closeViewer;
+  let closeComparison, closeComparisonPicker;
   const sheet = createSpeciesDetail(s, {guidePhoto, gallery, linkedDetail, photoTrial: trialPhotos.length > 0});
+  mountMonthMap(sheet,s);
 
   const guideImage = sheet.querySelector('img.species-guide-photo');
   if (guideImage) {
@@ -865,6 +871,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     guideImage.src = guideImage.dataset.src;
   }
   document.body.appendChild(sheet);
+  screenEl.inert = true;
   const unmountModel = mountSpeciesModel(sheet, speciesId, () => {
     closeViewer?.(false);
     sheet.querySelectorAll('audio').forEach(audio => audio.pause());
@@ -1023,11 +1030,14 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   function close(animate = true) {
     if (closed) return;
     closed = true;
+    screenEl.inert = screenWasInert;
     if (animate) ctx?.rememberTarget?.({ speciesId: null, detailTab: null, linkedDetail: false });
     unmountModel?.();
     unmountPersonalGuide();
     sheet.querySelectorAll('audio').forEach(audio => audio.pause());
     closeViewer?.(false);
+    closeComparison?.(false);
+    closeComparisonPicker?.();
     document.removeEventListener('keydown',keyHandler);
     sheet.removeAttribute('data-route-detail');
     sheet.classList.remove('open');
@@ -1057,27 +1067,39 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     openDetail(previous.id,screenEl,returnFocus,previous.linked,previous.tab,previous.previous,previous);
   }
   function keyHandler(event) {
-    if (event.defaultPrevented || closeViewer || document.querySelector('.m3d-overlay[open], #addSightingSheet, .sd-guide-editor[open]')) return;
+    if (event.defaultPrevented || closeViewer || closeComparison || closeComparisonPicker ||
+        document.querySelector('.m3d-overlay[open], #addSightingSheet, .sd-guide-editor[open]')) return;
     if (event.key === 'Escape') {
       event.preventDefault();
       if (!closePhotoInfo(sheet)) back();
     }
     if (event.key !== 'Tab') return;
-    const controls = [...panel.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select,summary,audio[controls]')]
-      .filter(node => node.tabIndex >= 0 && node.getClientRects().length);
-    if (!controls.length) return;
-    const inside = panel.contains(document.activeElement);
-    const end = event.shiftKey ? controls[0] : controls.at(-1);
-    if (!inside || end === document.activeElement) {
-      event.preventDefault();
-      (event.shiftKey ? controls.at(-1) : controls[0]).focus();
-    }
+    cycleGuideFocus(event,panel);
   }
   document.addEventListener('keydown',keyHandler);
   sheet.addEventListener('click',event => {
     if (event.target === sheet || event.target.closest('.signature-species-detail-close')) { back(); return; }
     const shortcut = event.target.closest('[data-guide-jump]');
     if (shortcut) { jump(shortcut.dataset.guideJump,shortcut.dataset.guideAnchor); return; }
+    const newComparison = event.target.closest('[data-open-comparison]');
+    if (newComparison) {
+      const start = right => {
+        if (!right || right.id === s.id) { newComparison.focus({preventScroll:true}); return; }
+        sheet.querySelectorAll('audio').forEach(audio => audio.pause());
+        sheet.inert = true;
+        closeComparison = openGuideComparison({left:s,right,trigger:newComparison,openViewer,onClose:() => {
+          sheet.inert = false;
+          closeComparison = undefined;
+        }});
+      };
+      const right = speciesById.get(newComparison.dataset.openComparison);
+      if (right) start(right);
+      else closeComparisonPicker = openSpeciesPicker(start, {guideStyle:true,onClose:() => {
+        closeComparisonPicker = undefined;
+        if (!closed) newComparison.focus({preventScroll:true});
+      }});
+      return;
+    }
     const thumb = event.target.closest('[data-gallery-index]');
     if (thumb) {
       const index = Number(thumb.dataset.galleryIndex);
@@ -1199,7 +1221,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     const hero = guideImage.parentElement;
     const src = assetUrl(photo.image);
     hero.dataset.guideImage = src;
-    hero.dataset.photoLabel = guidePhotoRole(photo) || 'Hoofdfoto';
+    hero.dataset.photoLabel = trialPhotos.length ? guidePhotoRole(photo) : guideGalleryRole(photo,index,s.id);
     hero.setAttribute('aria-label','Vergroot gidsfoto ' + (index + 1));
     guideImage.alt = photo.alt || s.nameNL;
     guideImage.hidden = false;
@@ -1214,9 +1236,9 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       button.setAttribute('aria-pressed',String(Number(button.dataset.galleryIndex) === index)));
   }
   function openOverviewViewer(trigger,index) {
-    const items = gallery.map(photo => ({
+    const items = gallery.map((photo,index) => ({
       url:assetUrl(photo.image), alt:photo.alt || s.nameNL,
-      label:guidePhotoRole(photo), photoInfo:makePhotoCredit(photo), trigger,
+      label:trialPhotos.length ? guidePhotoRole(photo) : guideGalleryRole(photo,index,s.id), photoInfo:makePhotoCredit(photo), trigger,
     }));
     const item = items[index];
     const own = sheet.querySelector('[data-guide-slot="hero"] .sd-guide-own [data-guide-image]');

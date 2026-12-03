@@ -3,7 +3,7 @@ import { assetUrl } from '../../utils/assetUrl.js';
 import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
 import { photoInfoMarkup } from '../../utils/photoInfo.js';
-import { dimensionTiles, guideHeroPhotos, guidePhotoRole, overviewComparisons, recognitionPanel, statusPanel, tabBar, wherePanel } from './detailSections.js';
+import { dimensionTiles, guideGalleryRole, guideHeroPhotos, guidePhotoRole, overviewComparisons, recognitionPanel, statusPanel, tabBar, wherePanel } from './detailSections.js';
 import { hasSpeciesModel, speciesModelButton } from './model3dEntry.js';
 import { personalGuideSlot } from './personalGuide.js';
 
@@ -14,24 +14,27 @@ function detailIntro(bird,photos,showPhotoLabels) {
   const badges = [...new Set([CATEGORY_BADGES[bird.category], bird.breeding === 'ja' ? 'Broedvogel' : null].filter(Boolean))];
   const compare = overviewComparisons(bird.id);
   const links = [
-    ['waar','guideHabitat','tree','Habitat'],
-    ['herkenning','sdVoice','soundwave','Geluid'],
-    ['herkenning','sdTab-herkenning','feather','Kenmerken'],
-    ['waar','guideDistribution','pin','Verspreiding'],
+    ['waar','guideHabitat','tree','Habitat','Leefgebied'],
+    ['herkenning','sdVoice','soundwave','Geluid','Zang en roep'],
+    ['herkenning','guideRecognition','feather','Kenmerken','Kop, kleed en vlucht'],
+    ['waar','guideDistribution','pin','Verspreiding','Open de kaart'],
   ];
   return {
     badges: badges.length ? '<div class="guide-detail-badges">' + badges.map(label => '<span>'+escHtml(label)+'</span>').join('') + '</div>' : '',
     gallery: photos.length > 1 ? `<div class="guide-gallery-bar">
       <div class="guide-gallery-strip" role="group" aria-label="Gidsfoto’s">
-        ${photos.map((photo,index) => `<button type="button" class="guide-gallery-thumb" data-gallery-index="${index}" aria-pressed="${index === 0}"
-          aria-label="Foto ${index+1}${guidePhotoRole(photo) ? ' · '+escHtml(guidePhotoRole(photo)) : ''}">
-          <img alt="" src="${escHtml(guideImageSource(photo))}" loading="lazy" decoding="async">
-          <span hidden>Foto ontbreekt</span>
-        </button>`).join('')}
+        ${photos.map((photo,index) => {
+          const role = showPhotoLabels ? guidePhotoRole(photo) : guideGalleryRole(photo,index,bird.id);
+          return `<button type="button" class="guide-gallery-thumb" data-gallery-index="${index}" aria-pressed="${index === 0}"
+            aria-label="Foto ${index+1} · ${escHtml(role)}">
+            <span class="guide-gallery-picture"><img alt="" src="${escHtml(guideImageSource(photo))}" loading="lazy" decoding="async">
+              <span hidden>Foto ontbreekt</span></span>
+            <span class="guide-gallery-role">${escHtml(role)}</span>
+          </button>`;
+        }).join('')}
       </div>
       <div class="guide-gallery-selection">
         ${showPhotoLabels ? `<span id="guideGalleryLabel">${escHtml(guidePhotoRole(photos[0]))}</span>` : ''}
-        <output id="guideGalleryCount" aria-label="Geselecteerde foto">1 / ${photos.length}</output>
       </div>
     </div>` : '',
     content: `
@@ -40,17 +43,19 @@ function detailIntro(bird,photos,showPhotoLabels) {
         ${appIcon('calendar')}<span>Broedperiode</span><strong></strong>
       </button></div>
       <div class="guide-detail-tiles">
-        ${links.map(([tab,anchor,icon,label]) => `<button type="button" data-guide-jump="${tab}" data-guide-anchor="${anchor}"${anchor === 'sdVoice' ? ' hidden' : ''}>
-          ${appIcon(icon)}<span>${label}</span>${appIcon('chevronRight')}</button>`).join('')}
+        ${links.map(([tab,anchor,icon,label,subtitle]) => `<button type="button" data-guide-jump="${tab}" data-guide-anchor="${anchor}"${anchor === 'sdVoice' ? ' hidden' : ''}>
+          ${appIcon(icon)}<span><strong>${label}</strong><small>${subtitle}</small></span>${appIcon('chevronRight')}</button>`).join('')}
       </div>
-      ${compare.length ? `<section class="guide-related" aria-labelledby="guideRelatedTitle">
+      <section class="guide-related" aria-labelledby="guideRelatedTitle">
         <header><h3 id="guideRelatedTitle">Vergelijkbare soorten</h3>
-        ${compare.length > 2 ? '<button type="button" class="guide-button" id="guideMoreCompare" aria-expanded="false">Bekijk allemaal</button>' : ''}</header>
-        <div class="guide-related-cards">${compare.map(({bird:other,photo},index) => `<button type="button" data-compare-species="${other.id}"
-          aria-label="Bekijk ${escHtml(other.nameNL)}"${index >= 2 ? ' data-compare-extra hidden' : ''}>
+        <button type="button" class="guide-compare-link" data-open-comparison="${compare[0]?.bird.id || ''}">Vergelijk met ${appIcon('chevronRight')}</button>
+        </header>
+        ${compare.length ? `<div class="guide-related-cards">${compare.map(({bird:other,photo},index) => `<button type="button" data-open-comparison="${other.id}"
+          aria-label="Vergelijk met ${escHtml(other.nameNL)}"${index >= 2 ? ' data-compare-extra hidden' : ''}>
           ${guidePicture(photo)}<span><strong>${escHtml(other.nameNL)}</strong><em lang="la">${escHtml(other.nameSci)}</em></span>
-        </button>`).join('')}</div>
-      </section>` : ''}`,
+        </button>`).join('')}</div>` : ''}
+        ${compare.length > 2 ? '<button type="button" class="guide-button" id="guideMoreCompare" aria-expanded="false">Bekijk allemaal</button>' : ''}
+      </section>`,
   };
 }
 
@@ -62,7 +67,7 @@ export function createSpeciesDetail(s, {guidePhoto, gallery, linkedDetail, photo
   const heroExtras = heroPhotos.slice(1);
   const stockHero = guidePhoto
     ? '<button type="button" class="sd-hero-photo" data-guide-image="' + escHtml(assetUrl(guidePhoto.image)) + '"' +
-        ' data-photo-label="' + escHtml(guidePhotoRole(guidePhoto) || 'Hoofdfoto') + '"' +
+        ' data-photo-label="' + escHtml(photoTrial ? guidePhotoRole(guidePhoto) : guideGalleryRole(guidePhoto,0,s.id)) + '"' +
         ' aria-label="' + (heroExtras.length ? 'Vergroot hoofdfoto, 1 van ' + heroPhotos.length + '; veeg of gebruik de pijlen voor de volgende' : 'Vergroot hoofdfoto') + '">' +
       '<img class="species-guide-photo" data-src="' + escHtml(assetUrl(guidePhoto.image)) + '" alt="' + escHtml(guidePhoto.alt) + '">' +
       '<span class="guide-photo-status" role="status" hidden>Gidsfoto niet beschikbaar</span></button>' + photoInfoMarkup(guidePhoto) +
@@ -80,7 +85,7 @@ export function createSpeciesDetail(s, {guidePhoto, gallery, linkedDetail, photo
   sheet.dataset.speciesId = s.id;
   sheet.toggleAttribute('data-blue-tit-photo-trial', photoTrial);
   sheet.innerHTML =
-    '<div class="sheet signature-species-detail-sheet" role="dialog" aria-modal="true" aria-label="' + escHtml(s.nameNL) + '">' +
+    '<div class="sheet signature-species-detail-sheet" role="dialog" aria-label="' + escHtml(s.nameNL) + '">' +
       '<div class="sheet__handle" aria-hidden="true"></div>' +
       '<div class="signature-species-detail-top">' +
         '<button type="button" class="signature-species-detail-close" aria-label="Sluit soortdetail">' + appIcon('back') + '</button>' +
@@ -97,10 +102,11 @@ export function createSpeciesDetail(s, {guidePhoto, gallery, linkedDetail, photo
             '<h2>' + escHtml(s.nameNL) + '</h2>' +
             '<p class="signature-species-detail-names"><em lang="la">' + escHtml(s.nameSci) + '</em>' +
             (s.nameEN ? '<span><span aria-hidden="true">· </span><span lang="en">' + escHtml(s.nameEN) + '</span></span>' : '') +
-            '</p>' + intro.badges + '</div>' +
+            '</p><div class="guide-hero-meta">' + intro.badges + (gallery.length > 1 ?
+            '<output id="guideGalleryCount" aria-label="Geselecteerde foto">1 / ' + gallery.length + '</output>' : '') + '</div></div>' +
         '</div>' + intro.gallery + '</div><div class="guide-detail-reading">' +
-        '<div class="guide-audio" hidden></div>' +
-        (hasSpeciesModel(s.id) ? '<div class="guide-detail-actions">' + speciesModelButton + '</div>' : '') +
+        '<div class="guide-detail-media-bar"><div class="guide-audio" hidden></div>' +
+        (hasSpeciesModel(s.id) ? '<div class="guide-detail-actions">' + speciesModelButton + '</div>' : '') + '</div>' +
         '<p class="guide-detail-feedback" role="status" hidden></p>' +
         intro.content + '</div></div>' +
         '<div class="sd-guide-cover-choices" hidden>' +
@@ -114,7 +120,7 @@ export function createSpeciesDetail(s, {guidePhoto, gallery, linkedDetail, photo
           '<p class="sd-guide-status" role="status"></p>' +
         '</div>' +
         tabBar('herkenning') +
-        '<div class="sd-panel" id="sdPanel-herkenning" role="tabpanel" aria-labelledby="sdTab-herkenning">' + recognitionPanel(s, null, true) + '</div>' +
+        '<div class="sd-panel" id="sdPanel-herkenning" role="tabpanel" aria-labelledby="sdTab-herkenning"><div id="guideRecognition">' + recognitionPanel(s, null, true) + '</div></div>' +
         '<div class="sd-panel" id="sdPanel-status" role="tabpanel" aria-labelledby="sdTab-status" hidden>' + statusPanel(s) + '</div>' +
         '<div class="sd-panel" id="sdPanel-waar" role="tabpanel" aria-labelledby="sdTab-waar" hidden>' + wherePanel(s) + '</div>' +
         '<div class="sd-panel" id="sdPanel-mijn" role="tabpanel" aria-labelledby="sdTab-mijn" hidden>' +

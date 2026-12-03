@@ -9,6 +9,17 @@ export const speciesById = new Map(SPECIES.map(bird => [bird.id, bird]));
 const preferences = 'birdspot-guide-view';
 export const nl = new Intl.Collator('nl');
 
+export function cycleGuideFocus(event, panel) {
+  const nav = document.getElementById('app-nav');
+  const visible = el => el.tabIndex >= 0 && el.getClientRects().length;
+  const controls = [...panel.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select,summary,audio[controls]')].filter(visible);
+  const navigation = [...nav.querySelectorAll('button:not(:disabled)')].filter(visible);
+  const first = controls[0], last = controls.at(-1), navFirst = navigation[0], navLast = navigation.at(-1);
+  const pairs = event.shiftKey ? [[first,navLast],[navFirst,last]] : [[last,navFirst],[navLast,first]];
+  const target = pairs.find(([from]) => document.activeElement === from)?.[1];
+  if (target) { event.preventDefault(); target.focus(); }
+}
+
 export function preferredView() {
   try {
     const view = localStorage.getItem(preferences);
