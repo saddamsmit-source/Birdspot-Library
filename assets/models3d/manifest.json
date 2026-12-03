@@ -2736,7 +2736,7 @@
       "speciesLabel": "Kleine Bonte Specht",
       "mode": "single",
       "pose": "staand",
-      "guideStatus": "TEST_ONLY",
+      "guideStatus": "RELEASED",
       "variants": [
         {
           "key": "adult",
@@ -2833,7 +2833,7 @@
       "speciesLabel": "Zwarte Specht",
       "mode": "single",
       "pose": "staand",
-      "guideStatus": "TEST_ONLY",
+      "guideStatus": "RELEASED",
       "variants": [
         {
           "key": "adult",
@@ -2921,6 +2921,128 @@
           "albedo": "assets/models3d/sp018-specht-vrouwtje.webp",
           "bytes": 709716,
           "sha256": "c8290d875aeec9b3736832a44aea8932d9621e211b2969556af2eb4624c49ec3"
+        }
+      ]
+    },
+    {
+      "id": "middelste-bonte-specht",
+      "species": "sp020",
+      "speciesLabel": "Middelste Bonte Specht",
+      "mode": "single",
+      "pose": "staand",
+      "guideStatus": "RELEASED",
+      "variants": [
+        {
+          "key": "adult",
+          "label": "Volwassen",
+          "file": "assets/models3d/sp020-specht-volwassen.glb",
+          "aiGenerated": true,
+          "bytes": 7533880,
+          "sha256": "ed12ff6b56fa6d4122ee846940894f42231ac09b617b14845c62471623d6b291"
+        }
+      ],
+      "anchors": {
+        "kruin": {
+          "position": [
+            0.018436,
+            0.102033,
+            0.0159
+          ],
+          "normal": [
+            -0.362385,
+            0.347973,
+            0.864634
+          ]
+        },
+        "gezicht": {
+          "position": [
+            0.038362,
+            0.076301,
+            0.018248
+          ],
+          "normal": [
+            0.415074,
+            -0.007588,
+            0.909756
+          ]
+        },
+        "onderstaart": {
+          "position": [
+            -0.056643,
+            -0.06095,
+            0.01624
+          ],
+          "normal": [
+            -0.872016,
+            0.392154,
+            0.292921
+          ]
+        }
+      },
+      "chips": [
+        {
+          "key": "kruin",
+          "anchor": "kruin",
+          "label": "Kruin",
+          "text": {
+            "male": "Bij dit mannetje is de rode kruin intenser en loopt het rood verder door naar achteren.",
+            "female": "Bij dit vrouwtje is de rode kruin aan de achterkant doffer en loopt het rood minder ver door. Bij vrouwtjes is de rode kruin gemiddeld korter, met overlap tussen de geslachten."
+          },
+          "together": "Beide volwassen voorbeelden hebben een rode kruin. De kruin alleen bepaalt het geslacht in het veld niet.",
+          "view": {
+            "azimuth": -40,
+            "elevation": 37,
+            "distanceFactor": 0.45
+          }
+        },
+        {
+          "key": "gezicht",
+          "anchor": "gezicht",
+          "label": "Gezicht",
+          "text": "Het donkere oog ligt vrij in het lichte gezicht. Rondom de rode kruin loopt geen zwarte onderrand.",
+          "view": {
+            "azimuth": 24,
+            "elevation": 14,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "onderstaart",
+          "anchor": "onderstaart",
+          "label": "Onderstaart",
+          "text": "De onderstaart is zalmroze. Op de lichte flanken lopen fijne donkere strepen.",
+          "view": {
+            "azimuth": -55,
+            "elevation": -2,
+            "distanceFactor": 0.58
+          }
+        }
+      ],
+      "note": "Volwassen Middelste Bonte Specht · AI-model met Tripo High.",
+      "fallback": [
+        "Bij dit mannetje is de rode kruin intenser en loopt het rood verder door naar achteren.",
+        "Bij dit vrouwtje is de rode kruin aan de achterkant doffer en loopt het rood minder ver door. Bij vrouwtjes is de rode kruin gemiddeld korter, met overlap tussen de geslachten.",
+        "Het donkere oog ligt vrij in het lichte gezicht. Rondom de rode kruin loopt geen zwarte onderrand.",
+        "De onderstaart is zalmroze. Op de lichte flanken lopen fijne donkere strepen."
+      ],
+      "fallbackImage": "assets/models3d/sp020-specht-preview.jpg",
+      "standingQuarterView": {
+        "azimuth": 16,
+        "elevation": 13,
+        "distanceFactor": 0.86
+      },
+      "standingTopView": true,
+      "sexes": [
+        {
+          "key": "male",
+          "label": "Mannetje"
+        },
+        {
+          "key": "female",
+          "label": "Vrouwtje",
+          "albedo": "assets/models3d/sp020-specht-vrouwtje.webp",
+          "bytes": 1370070,
+          "sha256": "367e1273a6c8e3e231a344a91aea07c363a2b9b5f33c86b16aed88982caa1ae5"
         }
       ]
     }

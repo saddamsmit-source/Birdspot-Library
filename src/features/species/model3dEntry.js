@@ -1,6 +1,9 @@
 const models = {
   sp016: { id: 'grote-bonte-specht', title: 'Grote Bonte Specht · 3D' },
+  sp017: { id: 'kleine-bonte-specht', title: 'Kleine Bonte Specht · 3D' },
+  sp018: { id: 'zwarte-specht', title: 'Zwarte Specht · 3D' },
   sp019: { id: 'groene-specht', title: 'Groene Specht · 3D' },
+  sp020: { id: 'middelste-bonte-specht', title: 'Middelste Bonte Specht · 3D' },
   sp029: { id: 'koolmees', title: 'Koolmees · 3D' },
   sp030: { id: 'pimpelmees', title: 'Pimpelmees · 3D' },
   sp031: { id: 'matkop', title: 'Matkop · 3D' },
@@ -14,21 +17,8 @@ const models = {
   sp253: { id: 'ruigpootbuizerd', title: 'Ruigpootbuizerd · 3D' },
 };
 
-const trialModels = {
-  sp017: { id: 'kleine-bonte-specht', title: 'Kleine Bonte Specht · 3D' },
-  sp018: { id: 'zwarte-specht', title: 'Zwarte Specht · 3D' },
-};
-
-function speciesModel(speciesId) {
-  if (Object.hasOwn(models, speciesId)) return models[speciesId];
-  if (Object.hasOwn(trialModels, speciesId) &&
-      new URLSearchParams(globalThis.location?.search).get('3dtest') === '1') {
-    return trialModels[speciesId];
-  }
-}
-
 export function hasSpeciesModel(speciesId) {
-  return Boolean(speciesModel(speciesId));
+  return Object.hasOwn(models, speciesId);
 }
 
 export const speciesModelButton = `
@@ -39,8 +29,8 @@ export const speciesModelButton = `
 
 export function mountSpeciesModel(sheet, speciesId, closePhoto) {
   const button = sheet.querySelector('[data-open-species-model]');
-  const model = speciesModel(speciesId);
-  if (!button || !model) return;
+  if (!button || !hasSpeciesModel(speciesId)) return;
+  const model = models[speciesId];
   const error = sheet.querySelector('[data-species-model-error]');
   let mounted = true;
   let close;

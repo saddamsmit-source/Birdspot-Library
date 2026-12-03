@@ -1,19 +1,18 @@
-"""Verify both woodpeckers from ordinary species cards and after offline reopening."""
+"""Verify the woodpeckers from their species cards and after offline reopening."""
 import threading
 
 from playwright.sync_api import expect, sync_playwright
 
 from test_mezen_models import visible_change
-from test_raptor_models import WEBGL_ARGS, Quiet, Server, boot, display_bird, open_species, pixels
+from test_raptor_models import WEBGL_ARGS, Quiet, Server, boot, display_bird, pixels
 
 
 BIRDS = (
     ('Grote Bonte Specht', 'sp016', 'Achterhoofd', 'blauwzwart'),
     ('Groene Specht', 'sp019', 'Baardstreep', 'baardstreep van het vrouwtje is zwart'),
-)
-PILOT_BIRDS = (
     ('Kleine Bonte Specht', 'sp017', 'Kruin', 'zonder rood petje'),
     ('Zwarte Specht', 'sp018', 'Kruin', 'alleen op de achterkruin'),
+    ('Middelste Bonte Specht', 'sp020', 'Kruin', 'gemiddeld korter'),
 )
 
 
@@ -28,7 +27,7 @@ def check_birds(page, url, birds=BIRDS):
         expect(view).to_have_attribute('data-m3d-sex', 'female')
         expect(view.locator('[data-chip-panel]')).to_contain_text(marking)
         assert view.evaluate('el => el.m3d.camera()') == camera
-        threshold = .001 if birds == PILOT_BIRDS else .0001
+        threshold = .001 if species in ('sp017', 'sp018', 'sp020') else .0001
         assert visible_change(male, pixels(view)) > threshold
         page.keyboard.press('Escape')
         expect(page.get_by_role('button', name='3D bekijken', exact=True)).to_be_focused()
@@ -48,14 +47,6 @@ def check_offline(browser, url, birds=BIRDS):
         check_birds(page, url, birds)
 
 
-def check_pilot_gate(page, url):
-    for flag in ('', '?3dtest=0'):
-        for name, species, *_ in PILOT_BIRDS:
-            boot(page, url + flag)
-            open_species(page, name, species)
-            expect(page.get_by_role('button', name='3D bekijken', exact=True)).to_have_count(0)
-
-
 def main():
     with Server(('127.0.0.1', 0), Quiet) as server, sync_playwright() as pw:
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -65,13 +56,10 @@ def main():
             height = 568 if width == 320 else 850
             page = browser.new_page(viewport={'width': width, 'height': height}, service_workers='block')
             check_birds(page, url)
-            check_pilot_gate(page, url)
-            check_birds(page, url + '?3dtest=1', PILOT_BIRDS)
             page.close()
-            print(f'Spechten {width}px PASS · soortkaarten, proefschakelaar, geslachtswisseling en vast aanzicht', flush=True)
+            print(f'Spechten {width}px PASS · gewone soortkaarten, geslachtswisseling en vast aanzicht', flush=True)
         check_offline(browser, url)
-        check_offline(browser, url + '?3dtest=1', PILOT_BIRDS)
-        print('Spechten offline PASS · vier soorten en hun geslachtskenmerken na heropening', flush=True)
+        print('Spechten offline PASS · vijf soorten en hun geslachtskenmerken na heropening', flush=True)
         browser.close()
 
 
