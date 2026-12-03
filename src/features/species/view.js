@@ -927,7 +927,8 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     ? '<button type="button" class="sd-hero-photo" data-guide-image="' + escHtml(assetUrl(guidePhoto.image)) + '"' +
         ' data-photo-label="' + escHtml(guidePhotoRole(guidePhoto) || 'Hoofdfoto') + '"' +
         ' aria-label="' + (heroExtras.length ? 'Vergroot hoofdfoto, 1 van ' + heroPhotos.length + '; veeg of gebruik de pijlen voor de volgende' : 'Vergroot hoofdfoto') + '">' +
-      '<img class="species-guide-photo" data-src="' + escHtml(assetUrl(guidePhoto.image)) + '" alt="' + escHtml(guidePhoto.alt) + '"></button>' + photoInfoMarkup(guidePhoto) +
+      '<img class="species-guide-photo" data-src="' + escHtml(assetUrl(guidePhoto.image)) + '" alt="' + escHtml(guidePhoto.alt) + '">' +
+      '<span class="guide-photo-status" role="status" hidden>Gidsfoto niet beschikbaar</span></button>' + photoInfoMarkup(guidePhoto) +
       (heroExtras.length
         ? '<small class="sd-hero-count" aria-hidden="true">1/' + heroPhotos.length + '</small>' +
           heroExtras.map((photo, i) => '<div class="sd-hero-extra" hidden data-hero-extra="' + (i + 1) + '"' +
@@ -997,13 +998,14 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
 
   const guideImage = sheet.querySelector('img.species-guide-photo');
   if (guideImage) {
+    const status = sheet.querySelector('.guide-photo-status');
     guideImage.addEventListener('error', () => {
       guideImage.hidden = true;
-      guideImage.parentElement.classList.add('guide-photo-error');
+      status.hidden = false;
     });
     guideImage.addEventListener('load', () => {
       guideImage.hidden = false;
-      guideImage.parentElement.classList.remove('guide-photo-error');
+      status.hidden = true;
     });
     guideImage.fetchPriority = 'high';
     guideImage.src = guideImage.dataset.src;

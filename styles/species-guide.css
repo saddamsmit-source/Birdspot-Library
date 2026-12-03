@@ -521,7 +521,7 @@
 .guide-detail .guide-hero-missing { align-content:center;gap:6px;opacity:1!important; }
 .guide-hero-missing svg { width:44px;height:44px; }
 .guide-hero-missing small { color:#faf3e6;font:500 .9rem var(--font-body); }
-.guide-photo-error::before { content:"Gidsfoto niet beschikbaar";color:#faf3e6;font-size:.86rem; }
+.guide-photo-status { color:#faf3e6;font-size:.86rem; }
 .guide-gallery-bar { position:relative;padding:7px 0 4px; }
 .guide-gallery-strip {
   display:grid;

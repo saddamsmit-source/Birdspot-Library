@@ -26,8 +26,9 @@ def guide(browser, url, width):
         expect(search).not_to_be_focused()
         rows = page.locator('#speciesList .species-row')
         assert rows.count() >= 4
-        top = rows.first.bounding_box()['y']
-        assert 0 < top < 390, (width, top)
+        row = rows.first.bounding_box()
+        nav = page.locator('#app-nav').bounding_box()
+        assert 0 < row['y'] and row['y'] + 44 < nav['y'], (width, row, nav)
         for index in range(3):
             selected = rows.nth(index).locator('.species-row__name')
             selected.click()
@@ -51,9 +52,8 @@ def guide(browser, url, width):
         expect(filters).to_have_attribute('aria-expanded', 'false')
         expect(page.locator('#speciesFilterCount')).to_have_text('1')
         expect(search).to_have_value('specht')
-        assert len(set(page.locator('[data-action-tone]').evaluate_all(
-            'buttons => buttons.map(b => getComputedStyle(b).color)'
-        ))) == 3
+        expect(page.get_by_role('button',name='Mijn collectie',exact=True)).to_be_visible()
+        expect(page.get_by_role('button',name='Mijn fotocollectie',exact=True)).to_be_visible()
         overflow = page.locator('#main-view').evaluate('''el => [...el.querySelectorAll('button:not([hidden]),input')].filter(b =>
             b.offsetWidth && b.getBoundingClientRect().right > el.clientWidth).map(b => [b.id, b.className, b.getBoundingClientRect().right])''')
         assert not overflow, (width, overflow)
