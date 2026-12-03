@@ -19,6 +19,8 @@ statusvelden worden nooit met de hand in `species.js` aangepast.
 |---|---|
 | `status` | Hoofdstatus: Standvogel, Zomergast, Wintergast, Doortrekker, Schaarse gast, Dwaalgast, Exoot, Ontsnapt, Onbevestigd, Historisch |
 | `extra` | Tweede status, bijvoorbeeld Merel: standvogel, ook wintergast |
+| `status_tekst` | Optioneel: leesbaar statuslabel als één extra rol niet volstaat (bijv. Pimpelmees: Standvogel, ook doortrekker en wintergast); wordt `statusLabel` |
+| `extra_ook` | Optioneel: lijst van verdere rollen voor de statusfilters (bijv. Doortrekker); wordt `statusAlso` |
 | `maanden` | Periode van normale aanwezigheid (`jan-dec` = jaarrond, `-` = onregelmatig) |
 | `frequentie` | Grove klasse: Algemeen, Vrij algemeen, Schaars, Zeldzaam, Zeer zeldzaam |
 | `broedvogel` | Ja (regelmatig), Incidenteel, Verdwenen, Nee |

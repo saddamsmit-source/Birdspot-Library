@@ -64,7 +64,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Kolgans",
@@ -400,7 +404,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "Kwetsbaar",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R24, eigenaarbesluit B): doortrekker toegevoegd volgens Sovon-trekmaxima en Vogelbescherming; bestaande primaire en aanvullende status behouden.",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Krakeend",
@@ -470,7 +478,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R24, eigenaarbesluit B): doortrekker toegevoegd volgens Sovon-trekmaxima en Vogelbescherming; bestaande primaire en aanvullende status behouden.",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Pijlstaart",
@@ -498,7 +510,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "Kwetsbaar",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R24, eigenaarbesluit B): doortrekker toegevoegd volgens Sovon-trekmaxima en Vogelbescherming; bestaande primaire en aanvullende status behouden.",
+   "status_tekst": "Wintergast, ook standvogel en doortrekker",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Amerikaanse Wintertaling",
@@ -624,7 +640,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Status 3-12-2026 (F3-REV2-R25, eigenaarbesluit C+): doortrekker toegevoegd; Sovon 2030 trekmaximum 210.000-270.000 in november. Bestaande primaire en aanvullende status behouden.",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Topper",
@@ -1380,7 +1400,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Geoorde Fuut",
@@ -1781,12 +1805,16 @@
    "familie": "Rallen",
    "familie_lat": "Rallidae",
    "status": "Standvogel",
-   "extra": "",
+   "extra": "Wintergast",
    "maanden": "jan-dec",
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Meerkoet",
@@ -1800,7 +1828,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Afrikaans Purperhoen",
@@ -3354,7 +3386,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Status 3-12-2026 (F3-REV2-R25, eigenaarbesluit C+): doortrekker toegevoegd; Sovon 5920 trekmaximum 130.000-290.000 september-november. Bestaande primaire en aanvullende status behouden.",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Geelpootmeeuw",
@@ -3424,7 +3460,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Status 3-12-2026 (F3-REV2-R25, eigenaarbesluit C+): doortrekker toegevoegd; Sovon 5910 trekmaximum 94.600-260.000; de 530-1.240 overwinteraars vallen onder ook standvogel (jaarrond); een apart Wintergast-filter valt buiten dit besluit. Bestaande primaire en aanvullende status behouden.",
+   "status_tekst": "Zomergast, ook standvogel en doortrekker",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Grote Burgemeester",
@@ -4068,7 +4108,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R22, eigenaarbesluit B): doortrekker toegevoegd volgens Sovon-trekmaxima en Vogelbescherming.",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Purperreiger",
@@ -4078,7 +4122,7 @@
    "familie_lat": "Ardeidae",
    "status": "Zomergast",
    "extra": "",
-   "maanden": "apr-sep",
+   "maanden": "mrt-sep",
    "frequentie": "Schaars",
    "broedvogel": "Ja",
    "rode_lijst": "",
@@ -4096,7 +4140,11 @@
    "frequentie": "Vrij algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R22, eigenaarbesluit B): doortrekker toegevoegd volgens Sovon-trekmaxima en Vogelbescherming.",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Kleine Zilverreiger",
@@ -4110,7 +4158,11 @@
    "frequentie": "Schaars",
    "broedvogel": "Ja",
    "rode_lijst": "Gevoelig",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R22, eigenaarbesluit B): doortrekker toegevoegd volgens Sovon-trekmaxima en Vogelbescherming.",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast",
+   "extra_ook": [
+    "Doortrekker"
+   ]
   },
   {
    "nl": "Koereiger",
@@ -4180,7 +4232,11 @@
    "frequentie": "Zeldzaam",
    "broedvogel": "Ja",
    "rode_lijst": "Ernstig bedreigd",
-   "opmerking": ""
+   "opmerking": "",
+   "status_tekst": "Zomergast, enkele tientallen overwinteren",
+   "extra_ook": [
+    "Wintergast"
+   ]
   },
   {
    "nl": "Geelkruinkwak",
@@ -4835,10 +4891,10 @@
    "status": "Standvogel",
    "extra": "",
    "maanden": "jan-dec",
-   "frequentie": "Vrij algemeen",
+   "frequentie": "Schaars",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Frequentie 2-12-2026 (F3-REV2-R20, eigenaarbesluit B): Vogelbescherming \"schaarse broedvogel\"; Sovon 950–1.100 paren (2024)."
   },
   {
    "nl": "Bandijsvogel",
@@ -5589,12 +5645,13 @@
    "familie": "Mezen",
    "familie_lat": "Paridae",
    "status": "Standvogel",
-   "extra": "",
+   "extra": "Wintergast",
    "maanden": "jan-dec",
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 volgens Vogelbescherming: broedvogel, jaarrond; doortrekker en wintergast in zeer groot aantal.",
+   "status_tekst": "Standvogel, ook doortrekker en wintergast"
   },
   {
    "nl": "Koolmees",
@@ -5706,7 +5763,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "Gevoelig",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R20, eigenaarbesluit B) volgens Vogelbescherming: broedvogel, deels wegtrekkend; doortrekker en wintergast in groot aantal.",
+   "extra_ook": [
+    "Doortrekker"
+   ],
+   "status_tekst": "Standvogel, ook doortrekker en wintergast"
   },
   {
    "nl": "Kuifleeuwerik",
@@ -6658,7 +6719,8 @@
    "frequentie": "Vrij algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Label 2-12-2026 volgens Vogelbescherming en Sovon (F3-REV2-R18b).",
+   "status_tekst": "Broedvogel, doortrekker en wintergast"
   },
   {
    "nl": "Rotskruiper",
@@ -7689,12 +7751,13 @@
    "familie": "Kwikstaarten en piepers",
    "familie_lat": "Motacillidae",
    "status": "Zomergast",
-   "extra": "Standvogel",
+   "extra": "Doortrekker",
    "maanden": "feb-nov",
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R19, eigenaarbesluit B) volgens Vogelbescherming en Sovon: broedvogels trekken weg, doortrek in voor- en najaar, in zachte winters kleine aantallen.",
+   "status_tekst": "Zomergast, ook doortrekker en schaarse wintergast"
   },
   {
    "nl": "Rouwkwikstaart",
@@ -7764,7 +7827,11 @@
    "frequentie": "Algemeen",
    "broedvogel": "Ja",
    "rode_lijst": "Gevoelig",
-   "opmerking": ""
+   "opmerking": "Status 2-12-2026 (F3-REV2-R20, eigenaarbesluit B) volgens Vogelbescherming: broedvogel, deels wegtrekkend; doortrekker en wintergast in groot aantal.",
+   "extra_ook": [
+    "Doortrekker"
+   ],
+   "status_tekst": "Standvogel, ook doortrekker en wintergast"
   },
   {
    "nl": "Boompieper",

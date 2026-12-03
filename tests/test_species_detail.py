@@ -744,7 +744,7 @@ def main():
 
             open_species("Blauwe Reiger", "sp081")
             purple_heron_card = cmp_card("Purperreiger")
-            assert_photo_pair(cmp_tab(purple_heron_card, "Volwassen"), ["sp081-portrait.webp", "sp084.webp"])
+            assert_photo_pair(cmp_tab(purple_heron_card, "Volwassen"), ["sp081-portrait.webp", "sp084-portrait-crop.webp"])
             assert_photo_pair(cmp_tab(purple_heron_card, "Juveniel"), ["sp081-juv.webp", "sp084-juv-europa.webp"])
             assert_photo_pair(cmp_tab(purple_heron_card, "In vlucht"), ["sp081.webp", "sp084-flight.webp"], in_flight=True)
             close_detail()

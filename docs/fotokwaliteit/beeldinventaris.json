@@ -49,7 +49,7 @@
   },
   "/assets/showcase/sp075.webp": {
    "refs": [
-    "sp075 GUIDE_PHOTOS"
+    "sp075 GUIDE_POSES[4]"
    ],
    "sha1": "d2eed6c075af80d70773840e69da6bc2fb5effc5",
    "class": "stilstaand",
@@ -66,6 +66,16 @@
    "airborne": false,
    "source": "contactsheet 10-11-2026",
    "note": ""
+  },
+  "/assets/showcase/sp084-portrait-crop.webp": {
+   "refs": [
+    "sp084 GUIDE_PHOTOS"
+   ],
+   "sha1": "e7681b9a5db09d01eaf3cc3cdc0b5cddc559d112",
+   "class": "stilstaand",
+   "airborne": false,
+   "source": "Visuele controle van de uitsnede tegen de bronfoto op 2026-12-02, F3-REV2-R23",
+   "note": "De volledige vogel staat tussen oevervegetatie, met zichtbare poten. Uitsnede van de bestaande gidsfoto."
   },
   "/assets/showcase/sp085.webp": {
    "refs": [
@@ -1181,7 +1191,8 @@
   },
   "/assets/species/plumage/sp075-male-review.webp": {
    "refs": [
-    "sp075 GUIDE_POSES[3]"
+    "sp075 GUIDE_POSES[3]",
+    "sp075 GUIDE_PHOTOS"
    ],
    "sha1": "1436453b087b2107741d64fe56fd7ab7e11e60af",
    "class": "stilstaand",
@@ -1490,7 +1501,8 @@
   },
   "/assets/species/plumage/sp091-hero-male.webp": {
    "refs": [
-    "sp091 GUIDE_POSES[1]"
+    "sp091 GUIDE_POSES[1]",
+    "sp091 GUIDE_PHOTOS"
    ],
    "sha1": "584a32a8d2726af8ab33ebf42ab8ca38b398e956",
    "class": "stilstaand",
@@ -1531,7 +1543,9 @@
   },
   "/assets/species/plumage/sp092-hero-male.webp": {
    "refs": [
-    "sp092 GUIDE_POSES[2]"
+    "sp092 GUIDE_POSES[2]",
+    "sp092 GUIDE_HEROES",
+    "sp092 GUIDE_PHOTOS"
    ],
    "sha1": "9b2dfb5a59865b3d7a3b0a720e5a94eeba60f61d",
    "class": "stilstaand",
@@ -3456,7 +3470,7 @@
   },
   "/assets/species/sp082.webp": {
    "refs": [
-    "sp082 GUIDE_PHOTOS"
+    "sp082 GUIDE_POSES[0]"
    ],
    "sha1": "8bb7c3d5e39d8c485ffc7b29807b42edcd81e698",
    "class": "vlucht",
@@ -3507,7 +3521,7 @@
   },
   "/assets/species/sp091.webp": {
    "refs": [
-    "sp091 GUIDE_PHOTOS"
+    "sp091 GUIDE_POSES[2]"
    ],
    "sha1": "bf123e5230f63961e5c37669ef02d5e81dd62aca",
    "class": "stilstaand",
@@ -3517,7 +3531,7 @@
   },
   "/assets/species/sp092.webp": {
    "refs": [
-    "sp092 GUIDE_PHOTOS"
+    "sp092 GUIDE_PLUMAGE.adult_m"
    ],
    "sha1": "2261a8a3d1a9df7b65f30fee074ef0a3d6960ef0",
    "class": "stilstaand",
@@ -4087,14 +4101,14 @@
    "decision": "goedgekeurd",
    "note": "Gierzwaluw in vrije vlucht, met lange, smalle vleugels en een gespreide gevorkte staart."
   },
-  "/assets/species/plumage/sp029-adult_m.webp": {
+  "/assets/species/plumage/sp029-adult_m-buik.webp": {
    "refs": [
     "sp029 GUIDE_PLUMAGE.adult_m"
    ],
-   "sha1": "fdd5f978ff7b1af1d16c13dbc5e3217f3fd36b3e",
+   "sha1": "367f70aba17ac25608491f9a54b0f77fa86e1e2d",
    "class": "stilstaand",
    "airborne": false,
-   "source": "M4-fase 1",
+   "source": "M4-fase 1; 4:5-uitsnede F3-REV2-R19 2026-12-02",
    "decision": "goedgekeurd",
    "note": "Mannetje Koolmees met zwarte kop, witte wang en brede donkere buikstreep."
   },
@@ -4108,16 +4122,16 @@
    "airborne": false,
    "source": "M4-beeldreview 2026-12-02",
    "decision": "goedgekeurd",
-   "note": "Koolmeesmannetje op een verticale tak, met een scherpe kop en de hele vogel in beeld."
+   "note": "Volwassen Koolmees op een verticale tak, met een scherpe kop en de hele vogel in beeld; buik afgewend, daarom zonder geslachtslabel."
   },
-  "/assets/species/plumage/sp029-adult_f.webp": {
+  "/assets/species/plumage/sp029-adult_f-buik.webp": {
    "refs": [
     "sp029 GUIDE_PLUMAGE.adult_f"
    ],
-   "sha1": "50108909b3b49c08582855b3e2372cfc58914c97",
+   "sha1": "6a23ebba919426b866a39554e295e8567f29d7bf",
    "class": "stilstaand",
    "airborne": false,
-   "source": "M4-fase 1",
+   "source": "M4-fase 1; 4:5-uitsnede F3-REV2-R19 2026-12-02",
    "decision": "goedgekeurd",
    "note": "Vrouwtje Koolmees met witte wangen en een smalle, onderbroken donkere buikstreep."
   },
@@ -4920,7 +4934,8 @@
   "/assets/species/plumage/sp082-portrait.webp": {
    "refs": [
     "sp082 GUIDE_PLUMAGE.adult_m",
-    "sp082 GUIDE_HEROES"
+    "sp082 GUIDE_HEROES",
+    "sp082 GUIDE_PHOTOS"
    ],
    "sha1": "07ddbb1334a87c58ffc50faf484fb3df7b2da23b",
    "class": "stilstaand",

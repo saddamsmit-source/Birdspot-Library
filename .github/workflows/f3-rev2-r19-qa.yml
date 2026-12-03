@@ -1,0 +1,49 @@
+name: Aviandra F3-REV2-R19 QA (mezen, R18b, Taigaboomkruiper, kwikstaarten)
+on:
+  pull_request:
+    paths: ['.github/workflows/f3-rev2-r19-qa.yml', 'docs/fotokwaliteit/**', 'src/**', 'assets/species/**', 'assets/showcase/**', 'tests/test_f3_rev2_r*', 'docs/data/**', 'tools/**', 'sw.js']
+permissions:
+  contents: read
+jobs:
+  r19:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          python -m pip install -r tests/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Register, vergelijkingen en audiostatus (structuur)
+        run: |
+          node tests/test_f3_rev2_r19.mjs
+          node tests/test_f3_rev2_r20.mjs
+          node tests/test_f3_rev2_r21.mjs
+          node tests/test_f3_rev2_r22.mjs
+          node tests/test_f3_rev2_r23.mjs
+          node tests/test_f3_rev2_r24.mjs
+          node tests/test_f3_rev2_r25.mjs
+          node tests/test_f3_rev2_r26.mjs
+          node tests/test_f3_rev2_r18.mjs
+          node tests/test_f3_rev2_r17.mjs
+          node tests/test_f3_rev2_r16.mjs
+          node tests/test_f3_rev2_r01.mjs
+          node tests/test_f3_rev2_r15.mjs
+          node tests/test_f3_rev2_r14.mjs
+          node tests/test_f3_rev2_r13.mjs
+          node tests/test_f3_rev2_r12.mjs
+          node tests/test_f3_rev2_r11.mjs
+          node tests/test_lookalike_r11.mjs
+          node tests/test_f3_140_unified_rebaseline.mjs
+      - name: Browser 320/360/390 px beide richtingen + offline 390 px
+        run: |
+          set -o pipefail
+          python tests/test_f3_rev2_r18_browser.py 2>&1 | tee r18_browser.log
+          python tests/test_f3_rev2_r23_browser.py 2>&1 | tee r23_browser.log
+          python tests/test_f3_rev2_r25_browser.py 2>&1 | tee r25_browser.log
+          python tests/test_f3_rev2_r26_browser.py 2>&1 | tee r26_browser.log
+          python tests/test_mezen_models.py 2>&1 | tee mezen.log
+          python tests/test_species_data.py 2>&1 | tail -3

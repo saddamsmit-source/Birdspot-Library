@@ -4066,7 +4066,22 @@ export const GUIDE_PLUMAGE = Object.freeze({
   },
   "sp092": {
     "adult_m": {
-      "reuseGuidePhoto": true
+      "file": "Tufted Duck Aythya fuligula Male by Dr. Raju Kasambe DSCN9795 (17).jpg",
+      "author": "Dr. Raju Kasambe",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tufted_Duck_Aythya_fuligula_Male_by_Dr._Raju_Kasambe_DSCN9795_(17).jpg",
+      "width": 1600,
+      "height": 1014,
+      "nl": "Kuifeend",
+      "latin": "Aythya fuligula",
+      "image": "/assets/species/sp092.webp",
+      "modifications": "Resized to max 1600 px and converted to WebP; no crop",
+      "reviewed": "2026-12-03",
+      "verification": "Commons identity and license checked against visible field marks in the cited species account.",
+      "visualCheck": "Zwemmend mannetje met lange kuif, gele iris en witte flanken.",
+      "alt": "Kuifeend — Zwemmend mannetje met lange kuif, gele iris en witte flanken.",
+      "verificationSource": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kuifeend",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     "adult_f": {
       "file": "Aythya fuligula (female).jpg",
@@ -4518,15 +4533,15 @@ export const GUIDE_PLUMAGE = Object.freeze({
       "source": "https://commons.wikimedia.org/wiki/File:Great_tit_%28Parus_major%29_male.jpg",
       "showSourceLink": true,
       "alt": "Mannetje Koolmees met zwarte kop, witte wang en brede donkere buikstreep.",
-      "modifications": "Verkleind tot max. 1400 px en omgezet naar WebP, zonder uitsnede of EXIF/GPS/XMP",
+      "modifications": "Verkleind tot max. 1400 px en omgezet naar WebP zonder EXIF/GPS/XMP; op 2-12-2026 4:5 uitgesneden rond kop, borst, buik en poten (520, 200, 1000, 800 op de 1400 × 933-afgeleide) voor een vergelijkbaar buikaanzicht",
       "reviewed": "2026-11-11",
       "verificationSource": "https://commons.wikimedia.org/wiki/File:Great_tit_%28Parus_major%29_male.jpg",
       "visualCheck": "Mannetje Koolmees met zwarte kop, witte wang en brede donkere buikstreep.",
       "verification": "De fotograaf vermeldt een mannetje. De brede donkere buikstreep ondersteunt dat label.",
-      "width": 1400,
-      "height": 933,
-      "image": "/assets/species/plumage/sp029-adult_m.webp",
-      "sha1": "fdd5f978ff7b1af1d16c13dbc5e3217f3fd36b3e",
+      "width": 480,
+      "height": 600,
+      "image": "/assets/species/plumage/sp029-adult_m-buik.webp",
+      "sha1": "367f70aba17ac25608491f9a54b0f77fa86e1e2d",
       "sourceAudit": "2026-11-11",
       "sex": "male"
     },
@@ -4540,15 +4555,15 @@ export const GUIDE_PLUMAGE = Object.freeze({
       "source": "https://commons.wikimedia.org/wiki/File:Female_Great_tit.jpg",
       "showSourceLink": true,
       "alt": "Vrouwtje Koolmees met witte wangen en een smalle, onderbroken donkere buikstreep.",
-      "modifications": "Verkleind tot max. 1400 px en omgezet naar WebP, zonder uitsnede of EXIF/GPS/XMP",
+      "modifications": "Verkleind tot max. 1400 px en omgezet naar WebP zonder EXIF/GPS/XMP; op 2-12-2026 4:5 uitgesneden rond kop, borst, buik en poten (400, 180, 1000, 930 op de 1400 × 1050-afgeleide) voor een vergelijkbaar buikaanzicht",
       "reviewed": "2026-11-11",
       "verificationSource": "https://commons.wikimedia.org/wiki/File:Female_Great_tit.jpg",
       "visualCheck": "Vrouwtje Koolmees met witte wangen en een smalle, onderbroken donkere buikstreep.",
       "verification": "De fotograaf vermeldt een vrouwtje. Het vooraanzicht toont de smallere buikstreep.",
-      "width": 1400,
-      "height": 1050,
-      "image": "/assets/species/plumage/sp029-adult_f.webp",
-      "sha1": "50108909b3b49c08582855b3e2372cfc58914c97",
+      "width": 600,
+      "height": 750,
+      "image": "/assets/species/plumage/sp029-adult_f-buik.webp",
+      "sha1": "6a23ebba919426b866a39554e295e8567f29d7bf",
       "sourceAudit": "2026-11-11",
       "sex": "female"
     },
@@ -7373,7 +7388,7 @@ export const GUIDE_POSES = Object.freeze({
       "flightReview": "goedgekeurd 2026-11-10: Vrij in de lucht, herkenbare vlieghouding, vleugels/staart/silhouet bruikbaar."
     },
     {
-      "label": "Op een tak",
+      "label": "Volwassen · op een tak",
       "note": "De zwarte kop, witte wang, gele borst en lichte vleugelstreep zijn goed zichtbaar.",
       "file": "Great tit (Parus major) 2020.jpg",
       "nl": "Koolmees",
@@ -7383,18 +7398,18 @@ export const GUIDE_POSES = Object.freeze({
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Great_tit_%28Parus_major%29_2020.jpg",
       "showSourceLink": true,
-      "alt": "Koolmeesmannetje op een tak, met een zwarte kop, grote witte wang en gele borst.",
+      "alt": "Volwassen Koolmees op een tak, met een zwarte kop, grote witte wang en gele borst; de buik is afgewend.",
       "modifications": "Uitgesneden rond de vogel, verkleind en omgezet naar WebP zonder EXIF/GPS/XMP.",
       "reviewed": "2026-12-02",
       "verificationSource": "https://commons.wikimedia.org/wiki/File:Great_tit_%28Parus_major%29_2020.jpg",
       "visualCheck": "Scherp portret met kop, borst, vleugel en staart volledig in beeld.",
-      "verification": "De fotograaf vermeldt een mannetje.",
+      "verification": "De fotograaf vermeldt een mannetje. De buik is afgewend, dus streepbreedte en achterbuikvlek zijn niet zichtbaar; daarom neutraal Volwassen (sexPolicy sp029, F3-REV2-R19).",
       "width": 1542,
       "height": 1600,
       "image": "/assets/species/plumage/sp029-hero-portrait.webp",
       "sha1": "c3ddbe3d52b02ced8ebc098bab238ef3e0fb5c3f",
       "sourceAudit": "2026-12-02",
-      "sex": "male"
+      "age": "adult"
     }
   ],
   "sp030": [
@@ -8124,7 +8139,7 @@ export const GUIDE_POSES = Object.freeze({
       "file": "Eurasian nuthatch (50430565526).jpg",
       "nl": "Boomklever",
       "latin": "Sitta europaea",
-      "author": "hedera.baltica",
+      "author": "hedera.baltica from Wrocław, Poland",
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Eurasian_nuthatch_(50430565526).jpg",
@@ -8345,6 +8360,28 @@ export const GUIDE_POSES = Object.freeze({
       "width": 1600,
       "height": 914,
       "image": "/assets/species/plumage/sp075-hero-male.webp"
+    },
+    {
+      "label": "Volwassen · op een tak",
+      "flight": false,
+      "age": "adult",
+      "note": "Volwassen IJsvogel op een tak; de oranje snavelbasis wijst op een vrouwtje, maar het label wacht op controle van het origineel.",
+      "file": "Common Kingfisher Alcedo atthis.jpg",
+      "nl": "IJsvogel",
+      "latin": "Alcedo atthis",
+      "author": "Andreas Trepte",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_Kingfisher_Alcedo_atthis.jpg",
+      "alt": "Volwassen IJsvogel op een tak, met helderblauwe rug, oranje onderzijde en lange rechte snavel.",
+      "modifications": "Existing local showcase WebP; reused without further crop",
+      "reviewed": "2026-12-02",
+      "verificationSource": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/ijsvogel",
+      "visualCheck": "Vogel op een tak, met een helderblauwe rug, oranje onderzijde en lange rechte snavel.",
+      "width": 1600,
+      "height": 1600,
+      "image": "/assets/showcase/sp075.webp",
+      "verification": "Origcheck-r21: zelfde opname als Commons-origineel (SHA-1 b72cae08…). Geslachtslabel open tot het origineel deze snavelbasis bevestigt (F3-REV2-R20)."
     }
   ],
   "sp078": [
@@ -8708,6 +8745,28 @@ export const GUIDE_POSES = Object.freeze({
       "width": 1600,
       "height": 1067,
       "image": "/assets/species/plumage/sp091-hero-male.webp"
+    },
+    {
+      "file": "Eurasian Teal Anas crecca, RSPB Titchwell, Norfolk (33675784246).jpg",
+      "author": "gailhampshire from Cradley, Malvern, U.K",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Eurasian_Teal_Anas_crecca,_RSPB_Titchwell,_Norfolk_(33675784246).jpg",
+      "width": 1600,
+      "height": 1173,
+      "nl": "Wintertaling",
+      "latin": "Anas crecca",
+      "image": "/assets/species/sp091.webp",
+      "modifications": "Resized to max 1600 px and converted to WebP; no crop",
+      "verification": "Commons identity and license checked against visible field marks in Vogelbescherming.",
+      "visualCheck": "Mannetje en vrouwtje op ondiep water. Mannetje met kastanjebruine kop, donkergroen oogveld en horizontale witte flankstreep. Vrouwtje bruin getekend.",
+      "verificationSource": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/wintertaling",
+      "alt": "Wintertaling — Mannetje en vrouwtje op ondiep water. Mannetje met kastanjebruine kop, donkergroen oogveld en horizontale witte flankstreep. Vrouwtje bruin getekend.",
+      "label": "Groep · rustend",
+      "flight": false,
+      "note": "Groep Wintertalingen in rust; formaat en houding in een groep. Niet de standaardlijstfoto.",
+      "reviewed": "2026-12-02",
+      "batch": "F3-REV2-R24"
     }
   ],
   "sp092": [
@@ -10475,6 +10534,30 @@ export const GUIDE_POSES = Object.freeze({
       "flight": true,
       "label": "In vlucht",
       "note": "De vogel vliegt vrij boven water met de lange poten naar achteren. Op deze opname is de hals relatief gestrekt."
+    }
+  ],
+  "sp082": [
+    {
+      "file": "Little egret (Egretta garzetta) in flight.jpg",
+      "author": "Hobbyfotowiki",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Little_egret_(Egretta_garzetta)_in_flight.jpg",
+      "width": 1600,
+      "height": 1064,
+      "nl": "Kleine Zilverreiger",
+      "latin": "Egretta garzetta",
+      "image": "/assets/species/sp082.webp",
+      "batch": "water-07",
+      "modifications": "Resized to max 1600 px and converted to WebP; no crop",
+      "reviewed": "2026-11-06",
+      "verification": "Commons identity and license checked against visible field marks in the cited species account.",
+      "visualCheck": "Volledige vogel in vlucht boven riet. Wit verenkleed, donkere snavel en opvallend gele tenen.",
+      "alt": "Kleine Zilverreiger — Volledige vogel in vlucht boven riet. Wit verenkleed, donkere snavel en opvallend gele tenen.",
+      "verificationSource": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kleine-zilverreiger",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "flight": true,
+      "label": "In vlucht",
+      "note": "Volwassen Kleine Zilverreiger in vrije vlucht boven riet. De gele tenen steken af tegen de donkere poten."
     }
   ],
   "sp118": [

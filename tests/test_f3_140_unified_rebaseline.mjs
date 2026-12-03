@@ -46,7 +46,11 @@ for(let i=0;i<rows.length;i++){
  if (o.audited || !x.F3.reviewedThisRound) {
   // Assets withheld after QA (retiredIn) stay in the historic record but are no longer live slots.
   const live=(o.assets||[]).filter(y=>!y.retiredIn);
-  assert.deepEqual(paths,live.map(y=>y.image));
+  const derivatives = new Map((x.F3.secondReview?.photos ?? [])
+   .filter(photo => photo.derivedFrom)
+   .map(photo => [photo.path, photo.derivedFrom.path]));
+  assert.deepEqual(paths.map(path => derivatives.get(path) ?? path),live.map(y=>y.image));
+  if (derivatives.size) assert.ok(derivatives.has(guideHeroPhoto(x.id)?.image), x.id + ' approved derivative must be the current guide photo');
   assert.deepEqual(x.currentAssets.imageSlots.map(y=>y.addedIn),live.map(y=>y.addedIn));
  } else {
   // An F3 review can register live photos that were absent from the historic audit.

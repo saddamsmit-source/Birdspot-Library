@@ -81,7 +81,7 @@ def check_data(species, labels, active):
         assert s["frequency"] == FREQ.get(r["frequentie"]), f"I1-04 {s['nameNL']} frequency"
         assert s["breeding"] == BREEDING[r["broedvogel"]], f"I1-04 {s['nameNL']} breeding"
         assert s["redList"] == (r["rode_lijst"] or None), f"I1-04 {s['nameNL']} redList"
-        assert s["status"].startswith(r["status"]), f"I1-04 {s['nameNL']} status-tekst"
+        assert s["status"].startswith(r.get("status_tekst") or r["status"]), f"I1-04 {s['nameNL']} status-tekst"
 
     # I2-01: elke algemene/vrij algemene regelmatige soort uit de bron staat in de app
     regular = {"Standvogel", "Zomergast", "Wintergast", "Doortrekker"}
@@ -152,7 +152,8 @@ def main():
             for cat in data["active"]:
                 status_toggle.click()
                 p.locator(f'#speciesFilters .filter-chip[data-cat="{cat}"]').click()
-                ids = [s["id"] for s in data["species"] if cat in (s["category"], s["statusExtra"])]
+                ids = [s["id"] for s in data["species"]
+                       if cat in (s["category"], s["statusExtra"]) or cat in (s.get("statusAlso") or [])]
                 p.wait_for_function(
                     """(ids) => { const rows=[...document.querySelectorAll('#speciesList .species-row')];
                        return rows.length > 0 && rows.every(r => ids.includes(r.dataset.id)); }""",
@@ -163,12 +164,33 @@ def main():
                     p.screenshot(path=str(SHOTS / f"species_i1_{cat}_390.png"))
             print("I1-05 OK — tabs:", tabs)
 
+            # R20-B: een verdere rol uit extra_ook (statusAlso) is ook vindbaar en gelabeld.
+            status_toggle.click()
+            p.locator('#speciesFilters [data-cat="trekvogel"]').click()
+            p.locator("#speciesSearch").fill("Veldleeuwerik")
+            badge = p.locator('.species-row[data-id="sp070"] .species-row__rarity').inner_text()
+            assert badge.startswith("Ook "), badge
+            p.locator("#speciesSearch").fill("")
+            print("I1-06b OK — Veldleeuwerik onder", badge)
+
+            for name, species_id in (("Fuut", "sp077"), ("Meerkoet", "sp078"), ("Waterhoen", "sp079"),
+                                     ("Blauwe Reiger", "sp081"), ("Kleine Zilverreiger", "sp082"), ("Grote Zilverreiger", "sp083"),
+                                     ("Grauwe Gans", "sp086"), ("Wilde Eend", "sp089"), ("Slobeend", "sp090"), ("Wintertaling", "sp091"),
+                                     ("Kuifeend", "sp092"), ("Zilvermeeuw", "sp094"), ("Kleine Mantelmeeuw", "sp095")):
+                p.locator("#speciesSearch").fill(name)
+                assert p.locator(f'.species-row[data-id="{species_id}"] .species-row__rarity').inner_text() == "Ook doortrekker"
+            p.locator("#speciesSearch").fill("")
+
             # A documented secondary status is discoverable and labelled as such.
             status_toggle.click()
             p.locator('#speciesFilters [data-cat="wintergast"]').click()
-            p.locator("#speciesSearch").fill("Merel")
-            assert p.locator('.species-row[data-id="sp045"] .species-row__rarity').inner_text() == "Ook wintergast"
+            for name, species_id in (("Merel", "sp045"), ("Fuut", "sp077"), ("Meerkoet", "sp078"), ("Waterhoen", "sp079"),
+                                     ("Blauwe Reiger", "sp081"), ("Kleine Zilverreiger", "sp082"), ("Grote Zilverreiger", "sp083"),
+                                     ("Kwak", "sp085"), ("Wilde Eend", "sp089"), ("Slobeend", "sp090")):
+                p.locator("#speciesSearch").fill(name)
+                assert p.locator(f'.species-row[data-id="{species_id}"] .species-row__rarity').inner_text() == "Ook wintergast"
             p.locator("#speciesSearch").fill("")
+            print("F3-REV2-R21/R22/R23/R24/R25 OK — aanvullende labels in Doortrekker en Wintergast")
 
             status_toggle.click()
             p.locator('#speciesFilters [data-cat="alle"]').click()

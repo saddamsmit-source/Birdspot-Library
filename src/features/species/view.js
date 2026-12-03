@@ -459,8 +459,9 @@ function speciesRow(s, seenIds, favorites = getCollectionIds("species")) {
   const registeredOnly = !seen && !!seenIds.registeredOnly?.has(s.id);
   const rarity = getRarity(s);
   const rm     = rarity ? RARITY_MAP[rarity] : null;
-  const secondary = s.category !== _currentCategory && s.statusExtra === _currentCategory;
-  const badge = secondary ? `Ook ${CATEGORY_BADGES[s.statusExtra].toLowerCase()}`
+  const secondary = s.category !== _currentCategory
+    && (s.statusExtra === _currentCategory || !!s.statusAlso?.includes(_currentCategory));
+  const badge = secondary ? `Ook ${CATEGORY_BADGES[_currentCategory].toLowerCase()}`
     : rm?.label || CATEGORY_BADGES[s.category] || 'Soort';
 
   return `

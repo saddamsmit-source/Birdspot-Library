@@ -5028,6 +5028,50 @@
       "checked": "2026-11-30",
       "certainty": "midden",
       "publisher": "Vogelwerkgroep Amsterdam"
+    },
+    "OTT_KOOL": {
+      "register": "nieuwe soortreferentie",
+      "label": "Ringers' DigiGuide (Ottenby) — Great Tit, sexing",
+      "url": "https://ringersdigiguide.ottenby.se/species/parus-major/sexing/",
+      "edition": "Online geraadpleegd 02-12-2026",
+      "scope": "Europa",
+      "confirms": "geslachtsbepaling: halszijband, kapglans, buikstreep en zwarte achterbuikvlek; alleen na de jeugdrui; enkele procenten tussenvormen",
+      "checked": "2026-12-02",
+      "certainty": "hoog",
+      "publisher": "Ottenby Bird Observatory"
+    },
+    "OTT_PIMPEL": {
+      "register": "nieuwe soortreferentie",
+      "label": "Ringers' DigiGuide (Ottenby) — Blue Tit, sexing",
+      "url": "https://ringersdigiguide.ottenby.se/species/cyanistes-caeruleus/sexing/",
+      "edition": "Online geraadpleegd 02-12-2026",
+      "scope": "Europa",
+      "confirms": "geslachtsbepaling: kruin, halszijvlek, oogstreep en dekveren gemiddeld dieper blauw bij mannetje; veel tussenvormen, eerste- en tweedejaars het lastigst",
+      "checked": "2026-12-02",
+      "certainty": "hoog",
+      "publisher": "Ottenby Bird Observatory"
+    },
+    "VB_NOORDSE_KWIK": {
+      "register": "nieuwe soortreferentie",
+      "edition": "Online geraadpleegd 02-12-2026",
+      "scope": "Nederland",
+      "checked": "2026-12-02",
+      "certainty": "hoog",
+      "publisher": "Vogelbescherming Nederland",
+      "label": "Vogelbescherming — Noordse kwikstaart",
+      "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/noordse-kwikstaart",
+      "confirms": "mannetje geheel donker blauwgrijze kop met donkerdere oorstreek, geen wenkbrauwstreep; vrouwtje valer geel; najaar moeilijk te scheiden van Gele Kwikstaart; doortrek eind april–eind mei"
+    },
+    "VB_ENGELSE_KWIK": {
+      "register": "nieuwe soortreferentie",
+      "edition": "Online geraadpleegd 02-12-2026",
+      "scope": "Nederland",
+      "checked": "2026-12-02",
+      "certainty": "hoog",
+      "publisher": "Vogelbescherming Nederland",
+      "label": "Vogelbescherming — Engelse kwikstaart",
+      "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/engelse-kwikstaart",
+      "confirms": "mannetje groengele kop, gele onderdelen; vrouwtjes en jongen van de drie vormen valer en lastiger; uiterst schaarse broedvogel, vooral Bollenstreek"
     }
   },
   "sp021": {
@@ -9480,10 +9524,11 @@
         ]
       },
       {
-        "text": "Jonge vogels met donkere ondervleugels.",
+        "text": "Jonge vogels met donkere ondervleugels. Eerstejaars: tertials zonder duidelijk getande lichte randen; bij de Zilvermeeuw zijn die wel duidelijk getand. Geen van beide is op zichzelf doorslaggevend.",
         "reliability": "ondersteunend",
         "sources": [
-          "VB_KMM"
+          "VB_KMM",
+          "VB_ZILV"
         ]
       }
     ],
@@ -12717,9 +12762,10 @@
       }
     ],
     "caution": {
-      "text": "De buikstreep is bij mannetjes doorgaans breder. Gebruik een volledig zichtbare borst en buik, zeker bij een foto onder een schuine hoek.",
+      "text": "De streep is bij mannetjes meestal breder en eindigt vaak tussen de poten in een brede zwarte achterbuikvlek; bij vrouwtjes is ze smaller en versmalt naar achteren. Alleen bruikbaar bij volledig zicht op borst én buik, en pas na de eerste rui. Enkele procenten zijn tussenvormen; juvenielen zijn zo niet te seksen.",
       "sources": [
         "VB_KOOL",
+        "OTT_KOOL",
         "BZH_KOOL"
       ]
     },
@@ -12758,9 +12804,10 @@
     ],
     "detail": [
       {
-        "text": "De donkere middenstreep is doorgaans breder en loopt verder door bij het mannetje. Bij juvenielen is geslacht aan verenkleed moeilijk te bepalen.",
+        "text": "Mannetje: brede zwarte middenstreep die tussen de poten uitloopt in een brede zwarte vlek, brede zwarte halszijband en glanzende kap. Vrouwtje: smallere streep zonder brede achterbuikvlek, smallere halszijband en mattere kap. Betrouwbaar pas na de eerste rui; enkele procenten blijven tussenvorm en worden niet gesekst.",
         "sources": [
           "VB_KOOL",
+          "OTT_KOOL",
           "BZH_KOOL"
         ],
         "topic": "geslacht"
@@ -12876,9 +12923,10 @@
       }
     ],
     "caution": {
-      "text": "Blauwtinten overlappen tussen mannetje en vrouwtje. Een doorsneefoto biedt vaak onvoldoende zicht op de geschikte veerdetails.",
+      "text": "Blauwtinten overlappen tussen mannetje en vrouwtje; vooral eerste- en tweedejaars zijn vaak niet te seksen. Een losse foto volstaat niet; vergelijk hooguit twee vogels naast elkaar in goed licht.",
       "sources": [
-        "BZH_PIMPEL"
+        "BZH_PIMPEL",
+        "OTT_PIMPEL"
       ]
     },
     "critical": [
@@ -12916,9 +12964,11 @@
     ],
     "detail": [
       {
-        "text": "Juvenielen zijn aan het verenkleed niet op geslacht te brengen. Bij oudere vogels overlappen kleurkenmerken.",
+        "text": "Mannetjes hebben gemiddeld een dieper blauwe kruin, een bredere en donkerder halszijvlek, een duidelijker donkere oogstreep en dieper blauwe dekveren. Tussenvormen komen vaak voor. Juvenielen zijn aan het verenkleed niet op geslacht te brengen.",
         "sources": [
-          "BZH_PIMPEL"
+          "BZH_PIMPEL",
+          "OTT_PIMPEL",
+          "VB_PIMPEL"
         ],
         "topic": "geslacht"
       },
@@ -17249,11 +17299,13 @@
       }
     ],
     "caution": {
-      "text": "Gebruik geel op de onderzijde samen met pootkleur, mantel en staart. Vrouwtjes en jonge vogels kunnen bleek zijn.",
+      "text": "Gebruik geel op de onderzijde samen met pootkleur, mantel en staart. Vrouwtjes en jonge vogels kunnen bleek zijn. Mannetjes van Noordse en Engelse Kwikstaart zijn in het voorjaar goed te herkennen aan de kop; vrouwtjes en jonge vogels van de drie vormen zijn vaak niet met zekerheid te onderscheiden.",
       "sources": [
         "VB_GELE_KWIKSTAART",
         "VB_GROTE_GELE_KWIKSTAART",
-        "BZH_GELE_KWIKSTAART"
+        "BZH_GELE_KWIKSTAART",
+        "VB_NOORDSE_KWIK",
+        "VB_ENGELSE_KWIK"
       ]
     },
     "critical": [
@@ -17289,10 +17341,12 @@
     ],
     "detail": [
       {
-        "text": "Een volwassen vrouwtje is doorgaans valer dan een mannetje in broedkleed. Intensiteit en koptekening variëren per vorm en individu.",
+        "text": "Een volwassen vrouwtje is doorgaans valer dan een mannetje in broedkleed. Intensiteit en koptekening variëren per vorm en individu; vrouwtjes van Gele, Noordse en Engelse Kwikstaart zijn vaak niet met zekerheid te scheiden.",
         "sources": [
+          "BZH_GELE_KWIKSTAART",
+          "VB_ENGELSE_KWIK",
           "VB_GELE_KWIKSTAART",
-          "BZH_GELE_KWIKSTAART"
+          "VB_NOORDSE_KWIK"
         ],
         "topic": "geslacht"
       },

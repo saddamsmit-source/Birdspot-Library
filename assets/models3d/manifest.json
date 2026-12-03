@@ -1691,17 +1691,17 @@
         {
           "key": "female",
           "label": "Vrouwtje",
-          "albedo": "assets/models3d/sp029-tripo-veld-vrouwtje.webp"
+          "albedo": "assets/models3d/sp029-tripo-veld2-vrouwtje.webp"
         }
       ],
       "variants": [
         {
           "key": "adult",
           "label": "Volwassen",
-          "file": "assets/models3d/sp029-tripo-veld.glb",
+          "file": "assets/models3d/sp029-tripo-veld2.glb",
           "aiGenerated": true,
-          "bytes": 5565116,
-          "sha256": "1fb403bc231d7040df8aa7a7d8a0fbfaec49dd24d91a387318ecf3a74941f734"
+          "bytes": 5652716,
+          "sha256": "93ef195aaea9661b92e100d7b4f857feef95fd09ae0e6e168d6fd6c3110272a4"
         }
       ],
       "anchors": {
@@ -1760,8 +1760,8 @@
           "anchor": "borststreep",
           "label": "Borststreep",
           "text": {
-            "male": "Bij het mannetje in dit voorbeeld loopt een brede zwarte streep van de keel over de gele borst en buik.",
-            "female": "Onder de zwarte keel loopt bij dit vrouwtje een smallere donkere streep over de gele borst en buik."
+            "male": "Bij dit mannetje loopt een brede zwarte streep van de keel over borst en buik en eindigt tussen de poten in een brede zwarte vlek.",
+            "female": "Bij dit vrouwtje is de streep smaller en versmalt naar achteren, zonder brede zwarte vlek tussen de poten. Vanaf de eerste rui bruikbaar; enkele procenten zijn tussenvormen."
           },
           "view": {
             "azimuth": 90,
@@ -1803,7 +1803,7 @@
           }
         }
       ],
-      "note": "Tik op Borststreep en wissel tussen Mannetje en Vrouwtje. Vergelijk vooral de breedte van de streep op de buik.",
+      "note": "Tik op Borststreep en wissel tussen Mannetje en Vrouwtje. Vergelijk de breedte van de streep en de zwarte vlek tussen de poten. Juveniele vogels zijn zo niet te seksen.",
       "fallback": [
         "Let op de zwarte kap, grote witte wangen en donkere borststreep op de gele onderzijde."
       ],
@@ -1814,7 +1814,9 @@
         "assets/models3d/sp029-tripo-preview.jpg",
         "assets/models3d/sp029-tripo-detail.glb",
         "assets/models3d/sp029-tripo-detail-vrouwtje.webp",
-        "assets/models3d/sp029-tripo-detail-preview.jpg"
+        "assets/models3d/sp029-tripo-detail-preview.jpg",
+        "assets/models3d/sp029-tripo-veld.glb",
+        "assets/models3d/sp029-tripo-veld-vrouwtje.webp"
       ],
       "standingQuarterView": {
         "azimuth": 70,
@@ -1836,17 +1838,17 @@
         {
           "key": "female",
           "label": "Vrouwtje",
-          "albedo": "assets/models3d/sp030-tripo-veld-vrouwtje.webp"
+          "albedo": "assets/models3d/sp030-tripo-veld2-vrouwtje.webp"
         }
       ],
       "variants": [
         {
           "key": "adult",
           "label": "Volwassen",
-          "file": "assets/models3d/sp030-tripo-veld.glb",
+          "file": "assets/models3d/sp030-tripo-veld2.glb",
           "aiGenerated": true,
-          "bytes": 5775804,
-          "sha256": "d5962f69916d7cecf875df180e742f4e39b78e96bfa79d903c88d41075673194"
+          "bytes": 5788632,
+          "sha256": "ce4f6cb785f9d02cbcf91f62ca48e1318e8307cc71f5bffc438802d4c6972b9e"
         }
       ],
       "anchors": {
@@ -1893,8 +1895,8 @@
           "anchor": "kruin",
           "label": "Kruin",
           "text": {
-            "male": "De kruin en halsband zijn dieper blauw. Dat zie je ook terug op de vleugeldekveren.",
-            "female": "De kruin en halsband zijn wat grijzer blauw. Ook op de vleugeldekveren is het blauw gedempter."
+            "male": "De kruin, halsband en vleugeldekveren zijn diep blauw.",
+            "female": "De kruin is duidelijk blauw, net iets minder diep dan bij het mannetje; ook halsband en dekveren zijn iets lichter blauw. Het verschil is gemiddeld en overlapt."
           },
           "view": {
             "azimuth": 48,
@@ -1925,7 +1927,7 @@
           }
         }
       ],
-      "note": "Tik op Kruin en wissel tussen Mannetje en Vrouwtje. Bij echte vogels overlappen de blauwtinten van beide geslachten.",
+      "note": "Tik op Kruin en wissel tussen Mannetje en Vrouwtje. Bij echte vogels overlappen de blauwtinten; vooral eerste- en tweedejaars zijn vaak niet te seksen. Vergelijk alleen twee vogels naast elkaar in goed licht.",
       "fallback": [
         "Let op de blauwe kruin, donkere oogstreep, witte wangen en gele borst."
       ],
@@ -1936,7 +1938,9 @@
         "assets/models3d/sp030-tripo-preview.jpg",
         "assets/models3d/sp030-tripo-detail.glb",
         "assets/models3d/sp030-tripo-detail-vrouwtje.webp",
-        "assets/models3d/sp030-tripo-detail-preview.jpg"
+        "assets/models3d/sp030-tripo-detail-preview.jpg",
+        "assets/models3d/sp030-tripo-veld.glb",
+        "assets/models3d/sp030-tripo-veld-vrouwtje.webp"
       ],
       "standingQuarterView": {
         "azimuth": 41,

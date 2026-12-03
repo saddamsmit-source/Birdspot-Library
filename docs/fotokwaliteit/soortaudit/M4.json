@@ -23,18 +23,18 @@
           "quality": "Oog en kop scherp. De hele vogel is groot in beeld tegen een rustige achtergrond.",
           "verdict": "goedgekeurd"
         },
-        "/assets/species/plumage/sp029-adult_m.webp": {
+        "/assets/species/plumage/sp029-adult_m-buik.webp": {
           "role": "Verenkleed (Mannetje)",
           "content": "Mannetje Koolmees met zwarte kop, witte wang en brede donkere buikstreep.",
           "sexAge": "Fotograaf vermeldt een mannetje. Brede buikstreep zichtbaar.",
           "quality": "Herkenbare kop en onderzijde.",
           "verdict": "goedgekeurd"
         },
-        "/assets/species/plumage/sp029-adult_f.webp": {
+        "/assets/species/plumage/sp029-adult_f-buik.webp": {
           "role": "Verenkleed (Vrouwtje)",
           "content": "Vrouwtje Koolmees met witte wangen en een smalle, onderbroken donkere buikstreep.",
           "sexAge": "Fotograaf vermeldt een vrouwtje. Smalle, onderbroken buikstreep zichtbaar.",
-          "quality": "Vooraanzicht toont de streep goed.",
+          "quality": "Vooraanzicht toont de streep goed. 4:5-uitsnede (2-12-2026) zet buik en poten op vergelijkbare schaal met het mannetje.",
           "verdict": "goedgekeurd"
         },
         "/assets/species/plumage/sp029-juv.webp": {

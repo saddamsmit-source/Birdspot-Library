@@ -40,8 +40,10 @@ def months_text(m):
 
 
 def status_text(r):
-    t = r["status"]
-    if r["extra"]:
+    # Optional "status_tekst" overrides the readable label when one extra category
+    # cannot describe the species (e.g. both migrant and winter visitor).
+    t = r.get("status_tekst") or r["status"]
+    if r["extra"] and not r.get("status_tekst"):
         t += ", ook " + r["extra"].lower()
     return f"{t} · {months_text(r['maanden'])}"
 
@@ -65,7 +67,9 @@ def main():
         body = re.sub(r"category:'[a-z]+'", f"category:'{CATEGORY[r['status']]}'", body, count=1)
         fields = (f"status:{js(status_text(r))},\n    statusExtra:{js(CATEGORY.get(r['extra']))}, "
                   f"months:{js(r['maanden'])}, frequency:{js(FREQ[r['frequentie']])}, "
-                  f"breeding:{js(BREEDING[r['broedvogel']])}, redList:{js(r['rode_lijst'] or None)}")
+                  f"breeding:{js(BREEDING[r['broedvogel']])}, redList:{js(r['rode_lijst'] or None)}"
+                  + (f", statusLabel:{js(r['status_tekst'])}" if r.get("status_tekst") else "")
+                  + (", statusAlso:[" + ", ".join(js(CATEGORY[x]) for x in r['extra_ook']) + "]" if r.get("extra_ook") else ""))
         return body + fields + m.group(3)
 
     out = block.sub(fix, text)

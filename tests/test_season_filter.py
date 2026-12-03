@@ -90,7 +90,7 @@ def main():
             assert r["p3"]["months"] == [5, 6, 7], r["p3"]
             print("I6-03 OK — overgangsperiodes")
 
-            species = p.evaluate("async () => (await import('/src/data/species.js')).SPECIES.map(({id, months, category, statusExtra, regions}) => ({id, months, category, statusExtra, regions}))")
+            species = p.evaluate("async () => (await import('/src/data/species.js')).SPECIES.map(({id, months, category, statusExtra, statusAlso, regions}) => ({id, months, category, statusExtra, statusAlso: statusAlso || [], regions}))")
 
             def expected(months):
                 return {s["id"] for s in species if months_of(s["months"]) & set(months)}
@@ -208,7 +208,7 @@ def main():
             assert "Lente–zomer" in season_toggle.inner_text()
             assert "Doortrekkers" in p.locator("#speciesFiltersToggle").inner_text()
             assert "2 gebieden" in p.locator("#gebiedFiltersToggle").inner_text()
-            exp = expected([4, 5]) & {s["id"] for s in species if "trekvogel" in (s["category"], s["statusExtra"])
+            exp = expected([4, 5]) & {s["id"] for s in species if ("trekvogel" in (s["category"], s["statusExtra"]) or "trekvogel" in s["statusAlso"])
                                      and {"bos", "wad"}.intersection(s["regions"])}
             rows = set(p.eval_on_selector_all("#speciesList .species-row", "els => els.map(e => e.dataset.id)"))
             assert rows and rows == exp, f"Gecombineerde filters: {rows} vs {exp}"
