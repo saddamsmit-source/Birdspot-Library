@@ -110,6 +110,7 @@ def run():
             page.locator('#speciesSearch').fill('Merel')
             page.locator('.species-row[data-id="sp045"] .species-row__body').click()
             card=page.get_by_role('dialog', name='Merel', exact=True)
+            card.get_by_role('tab',name='Mijn waarnemingen').click()
             expect(card.locator('#speciesOwnAudioSection')).to_be_visible()
             expect(card.locator('#speciesOwnAudioList audio[controls]')).to_have_count(1)
             card.get_by_role('button', name='Sluit soortdetail').click()

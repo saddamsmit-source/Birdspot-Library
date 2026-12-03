@@ -10,7 +10,8 @@ from test_lookalike_r20_browser import open_pair,text_only
 SHOTS=ROOT/'tests/screenshots/lookalike_r22'
 
 def close(p):
-    p.locator('.signature-species-detail-close').click()
+    while p.locator('.signature-species-detail-overlay.open').count():
+        p.locator('.signature-species-detail-overlay.open .signature-species-detail-close').click()
     p.locator('.signature-species-detail-overlay').wait_for(state='detached',timeout=12000)
 
 def paired(p,width,name,sid,other,expected):

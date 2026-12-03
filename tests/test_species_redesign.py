@@ -1,0 +1,361 @@
+"""Focused regression of the Aviandra guide, shared detail and collection.
+
+Run with python tests/test_species_redesign.py. AVIANDRA_SPECIES_SHOTS can point
+to an output directory for desktop/mobile screenshots (fixture data only).
+"""
+import os
+import re
+import threading
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+from test_species_detail import Quiet, Server
+
+SHOTS = os.environ.get("AVIANDRA_SPECIES_SHOTS")
+if SHOTS:
+    Path(SHOTS).mkdir(parents=True, exist_ok=True)
+
+FIXTURES = """async () => {
+  const {addSightings} = await import('/src/data/sightings.js');
+  const {savePhoto} = await import('/src/data/db.js');
+  const base = {date:'2026-12-03',certainty:'certain',identificationSource:'self'};
+  await addSightings([
+    {...base,id:'qa-pimpel-1',speciesId:'sp030',observationMethod:'both',photoIds:['qa-pimpel-photo']},
+    {...base,id:'qa-pimpel-2',speciesId:'sp030',observationMethod:'seen'},
+    {...base,id:'qa-goudhaan-1',speciesId:'sp063',observationMethod:'heard',audioIds:['qa-goudhaan-audio']},
+    {...base,id:'qa-ijsvogel-1',speciesId:'sp075',observationMethod:'seen'},
+    {...base,id:'qa-koolmees-1',speciesId:'sp029',observationMethod:'seen'},
+    {...base,id:'qa-vuurgoudhaan-mogelijk',speciesId:'sp064',observationMethod:'seen',certainty:'possible'},
+  ]);
+  const image = await (await fetch('/assets/species/sp030.webp')).blob();
+  const bitmap = await createImageBitmap(image);
+  const canvas = new OffscreenCanvas(bitmap.width,bitmap.height);
+  canvas.getContext('2d').drawImage(bitmap,0,0);
+  const blob = await canvas.convertToBlob({type:'image/jpeg',quality:.85});
+  await savePhoto({id:'guide-sp030-hero',speciesId:'sp030',guideCoverFirst:true,type:blob.type,blob});
+  await savePhoto({id:'qa-pimpel-photo',speciesId:'sp030',sightingId:'qa-pimpel-1',type:blob.type,blob});
+  const audio = await (await fetch('/assets/species/audio/sp030-song.mp3')).blob();
+  await savePhoto({id:'qa-goudhaan-audio',speciesId:'sp063',sightingId:'qa-goudhaan-1',kind:'sighting-audio',type:audio.type,blob:audio});
+}"""
+
+
+def guide(page):
+    page.locator('.nav-item[data-route="species"]').click()
+    expect(page.locator('#speciesSearch')).to_be_visible()
+
+
+def open_species(page, query):
+    page.locator('#speciesSearch').fill(query)
+    page.locator('.species-row__name').first.click()
+    return page.locator('.guide-detail.open .sheet[role="dialog"]')
+
+
+def close_species(page):
+    page.locator('.guide-detail.open .signature-species-detail-close').click()
+    expect(page.locator('.guide-detail')).to_have_count(0)
+
+
+def clip(page, name, image_selector=None):
+    if not SHOTS:
+        return
+    if image_selector:
+        page.locator(image_selector).first.evaluate('img => img.decode()')
+    page.locator('body').evaluate('el => document.activeElement?.blur()')
+    page.screenshot(path=str(Path(SHOTS) / f'{name}.png'), animations='disabled')
+
+
+def layout(page, screen):
+    report = page.evaluate(r"""selector => {
+      const area = document.querySelector(selector);
+      const boundary = area.getBoundingClientRect();
+      const clipped = [...area.querySelectorAll('.guide-button, .guide-photo-card, .sd-tab, .species-row__name, .signature-species-star, .guide-detail-tiles button')]
+        .filter(el => el.getClientRects().length > 0)
+        .map(el => [el.textContent.trim(), el.getBoundingClientRect()])
+        .filter(([,box]) => box.width < 43.9 || box.height < 43.9
+          || box.left < -1 || box.right > innerWidth + 1);
+      const tokens = getComputedStyle(area.closest('.guide-page,.guide-detail'));
+      const level = name => tokens.getPropertyValue('--guide-'+name).trim().match(/\w{2}/g)
+        .map(hex => parseInt(hex,16)/255)
+        .map(v => v<=.04045 ? v/12.92 : ((v+.055)/1.055)**2.4)
+        .reduce((sum,v,index)=>sum+v*[.2126,.7152,.0722][index],0);
+      const palette = ['ground','card','soft'].flatMap(bg => ['ink','muted','gold'].map(fg=>[bg,fg]));
+      palette.push(['selected','selected-ink']);
+      const minContrast = Math.min(...palette.map(([bg,fg]) => {
+        const a = level(bg), b=level(fg);
+        return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+      }));
+      return { overflow:area.scrollWidth - area.clientWidth, clipped:clipped.map(([label,rect])=>[label,rect.width,rect.height]), width:boundary.width, minContrast };
+    }""", screen)
+    assert report['overflow'] <= 1 and not report['clipped'] and report['minContrast'] >= 4.5, report
+
+
+def mobile_workflow(browser, url):
+    context = browser.new_context(viewport={'width':390,'height':844},is_mobile=True,
+                                  has_touch=True, color_scheme='dark',reduced_motion='reduce')
+    page = context.new_page()
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(url,wait_until='domcontentloaded')
+    page.locator('#birdspotSplash').wait_for(state='detached',timeout=20000)
+    guide(page)
+    expect(page.get_by_role('button',name='A–Z',exact=True)).to_have_attribute('aria-pressed','true')
+    page.locator('#speciesSearch').fill('goudhaan')
+    expect(page.locator('#guideResultCount')).to_have_text('2 soorten')
+    expect(page.locator('#guide-letter-G')).to_contain_text('Goudhaantje')
+    expect(page.locator('#guide-letter-V')).to_contain_text('Vuurgoudhaan')
+    letters = page.locator('#guideLetter')
+    assert letters.locator('option').all_text_contents() == ['Ga naar letter','G','V']
+    letters.select_option('V')
+    expect(page.locator('#guide-label-V')).to_be_focused()
+    page.locator('#speciesSearch').fill('Cyanistes caeruleus')
+    expect(page.locator('#guideResultCount')).to_have_text('1 soort')
+    page.locator('#speciesSearch').fill('Pimpelmees')
+    page.locator('[data-quick-filter=group]').click()
+    page.locator('#guideGroupFilter').select_option('Mezen')
+    page.locator('#guideFilterClose').click()
+    page.locator('[data-quick-filter=status]').click()
+    page.locator('[data-cat=standvogel]').click()
+    page.locator('[data-quick-filter=region]').click()
+    page.locator('[data-region=bos]').click()
+    page.locator('[data-region=stedelijk]').click()
+    page.locator('#guideFilterClose').click()
+    expect(page.locator('#guideResultCount')).to_have_text('1 soort')
+    assert page.locator('#guideActiveFilters button').count() == 4
+    page.locator('.species-row__name').click()
+    page.go_back()
+    expect(page.locator('.guide-detail')).to_have_count(0)
+    expect(page.locator('#speciesSearch')).to_have_value('Pimpelmees')
+    assert page.locator('#guideActiveFilters button').count() == 4
+    page.locator('#guideAll').click()
+    expect(page.locator('#speciesSearch')).to_have_value('Pimpelmees')
+    expect(page.locator('#guideActiveFilters')).to_be_hidden()
+    page.locator('#speciesSearch').fill('geen testresultaat')
+    expect(page.get_by_text('Geen soorten gevonden binnen deze selectie.')).to_be_visible()
+    page.locator('#guideClearSearch').click()
+    assert int(page.locator('#guideResultCount').inner_text().split()[0]) > 500
+    page.locator('#speciesSearch').fill('goudhaan')
+    page.locator('#main-view').evaluate('el => el.scrollTop=0')
+    clip(page,'01-az-mobile','#guide-letter-G img')
+    page.locator('#speciesSearch').fill('')
+    page.locator('[data-guide-view="Groepen"]').click()
+    page.locator('#guideFamilyPicker').select_option('Mezen')
+    expect(page.get_by_role('heading',name='Mezen',exact=True)).to_be_visible()
+    clip(page,'02-groepen-mobile','.guide-photo-card img')
+    page.locator('#guideGroupSearch').fill('Pimpelmees')
+    page.locator('#guideGroupCompact').click()
+    expect(page.locator('#guideResultCount')).to_have_text('1 soort')
+    page.locator('.species-row__name').click()
+    close_species(page)
+    expect(page.locator('#guideGroupSearch')).to_have_value('Pimpelmees')
+    expect(page.locator('#guideFamilyPicker')).to_have_value('Mezen')
+    page.locator('[data-guide-view="Silhouet"]').click()
+    page.locator('[data-guide-shape=stam]').click()
+    expect(page.locator('[data-guide-shape=stam]')).to_be_focused()
+    page.locator('#speciesSearch').fill('bonte specht')
+    expect(page.get_by_role('button',name='Middelste Bonte Specht',exact=True)).to_be_visible()
+    clip(page,'03-silhouet-mobile')
+    page.locator('[data-guide-view="Historie"]').click()
+    page.locator('#speciesSearch').fill('')
+    expect(page.locator('.species-row__name').first).to_have_text('Pimpelmees')
+    clip(page,'04-historie-mobile','.species-row__thumb img')
+    page.locator('[data-guide-view="A–Z"]').click()
+    detail=open_species(page,'Pimpelmees')
+    expect(detail.get_by_role('heading',name='Pimpelmees')).to_be_visible()
+    expect(detail.locator('.signature-species-detail-image img')).to_be_visible()
+    page.context.grant_permissions(['clipboard-read','clipboard-write'])
+    detail.get_by_role('button',name='Deel deze soort').click()
+    expect(detail.get_by_role('status').filter(has_text='Link naar de soort gekopieerd.')).to_be_visible()
+    assert page.evaluate('navigator.clipboard.readText()') == url + '?soort=sp030'
+    clip(page,'05-detail-mobile','.signature-species-detail-image img')
+    second=detail.locator('[data-gallery-index="1"]')
+    second.click()
+    expect(second).to_have_attribute('aria-pressed','true')
+    detail.locator('.sd-hero-photo').click()
+    viewer=page.locator('.sd-photo-viewer')
+    viewer.get_by_role('button',name='Inzoomen').click()
+    expect(viewer.locator('.sd-photo-viewport')).to_have_class(re.compile('is-zoomed'))
+    viewer.get_by_role('button',name='Sluit foto').click()
+    expect(second).to_have_attribute('aria-pressed','true')
+    play=detail.get_by_role('button',name='Speel opname af')
+    play.click()
+    expect(detail.get_by_role('button',name='Pauzeer opname')).to_be_visible()
+    assert detail.locator('#sdVoice audio').first.evaluate('el => Number.isFinite(el.duration) && el.duration > 0')
+    detail.get_by_role('button',name='Pauzeer opname').click()
+    for tab in ['herkenning','status','waar','mijn']:
+        detail.locator('#sdTab-'+tab).click()
+        expect(detail.locator('#sdPanel-'+tab)).to_be_visible()
+        detail.locator('#sdPanel-'+tab).evaluate('el => el.scrollIntoView()')
+        clip(page,'06-detail-'+tab+'-mobile')
+    detail.locator('[data-guide-anchor=guideHabitat]').click()
+    expect(detail.locator('#guideHabitat')).to_be_focused()
+    detail.locator('[data-guide-anchor=guideDistribution]').click()
+    expect(detail.locator('#guideDistribution')).to_be_focused()
+    detail.locator('[data-guide-anchor=sdVoice]').click()
+    expect(detail.locator('#sdVoice')).to_be_focused()
+    detail.locator('#sdTab-herkenning').focus()
+    page.keyboard.press('ArrowRight')
+    expect(detail.locator('#sdTab-status')).to_be_focused()
+    detail.locator('.guide-related [data-compare-species]').first.click()
+    expect(page.locator('.guide-detail h2').first).not_to_have_text('Pimpelmees')
+    page.go_back()
+    expect(detail.locator('.signature-species-detail-intro h2')).to_have_text('Pimpelmees')
+    expect(detail.locator('#sdTab-status')).to_have_attribute('aria-selected','true')
+    expect(second).to_have_attribute('aria-pressed','true')
+    detail.get_by_role('button',name='Voeg toe aan favorieten: Pimpelmees').click()
+    detail.locator('[data-open-species-model]').click()
+    expect(page.locator('.m3d-overlay')).to_have_attribute('data-m3d-state','ready',timeout=35000)
+    page.go_back()
+    expect(page.locator('.m3d-overlay')).to_have_count(0)
+    expect(detail.locator('#sdTab-status')).to_have_attribute('aria-selected','true')
+    close_species(page)
+    page.locator('#speciesFilterPanelToggle').click()
+    page.locator('#speciesOnlyFavorites').click()
+    page.locator('#guideFilterClose').click()
+    expect(page.locator('#guideResultCount')).to_have_text('1 soort')
+    page.locator('#speciesSearch').fill('koolmees')
+    expect(page.locator('#guideResultCount')).to_have_text('0 soorten')
+    page.locator('#guideAll').click()
+    page.locator('#speciesSearch').fill('')
+    page.locator('#speciesCollection').click()
+    expect(page.locator('.guide-empty')).to_contain_text('nog geen meetellende soorten')
+    page.evaluate(FIXTURES)
+    page.reload(wait_until='domcontentloaded')
+    page.locator('#birdspotSplash').wait_for(state='detached',timeout=20000)
+    if not page.locator('#speciesSearch').is_visible():
+        guide(page)
+    expect(page.locator('#guideResultCount')).to_have_text('4 soorten')
+    expect(page.locator('#guideCollectionCounts strong').nth(1)).to_have_text('1')
+    expect(page.locator('#guideCollectionCounts strong').nth(2)).to_have_text('2')
+    own = page.locator('[data-guide-bird=sp030]')
+    expect(own).to_contain_text('Eigen foto')
+    expect(own.locator('img')).to_have_attribute('src',re.compile('^blob:'))
+    heard = page.locator('[data-guide-bird=sp063]')
+    expect(heard).to_contain_text('1 gehoord')
+    expect(heard).to_contain_text('1 opname')
+    assert 'gezien' not in heard.inner_text()
+    page.locator('#main-view').evaluate('el => el.scrollTop=0')
+    clip(page,'07-mijn-soorten-mobile','.guide-personal-card img')
+    own.click()
+    expect(detail.locator('.signature-species-detail-hero')).to_have_class(re.compile('has-personal-cover'))
+    close_species(page)
+    expect(own).to_be_focused()
+    page.locator('[data-collection=discover]').click()
+    page.locator('#speciesSearch').fill('goudhaan')
+    expect(page.locator('#guideResultCount')).to_have_text('0 soorten')
+    page.locator('#speciesSearch').fill('mees')
+    expect(page.locator('#guideResultCount')).not_to_have_text('0 soorten')
+    page.locator('#speciesSearch').fill('vink')
+    page.locator('#main-view').evaluate('el => el.scrollTop=0')
+    clip(page,'08-nog-ontdekken-mobile','.guide-personal-card img')
+    discover = page.locator('.guide-personal-card').first
+    discover.click()
+    expect(detail).to_be_visible()
+    close_species(page)
+    expect(discover).to_be_focused()
+    page.locator('#fab').click()
+    expect(page.get_by_role('heading',name='Wat wil je vastleggen?')).to_be_visible()
+    page.go_back()
+    expect(page.get_by_role('heading',name='Wat wil je vastleggen?')).to_have_count(0)
+    page.wait_for_function('navigator.serviceWorker.controller',timeout=35000)
+    page.evaluate("async () => (await navigator.serviceWorker.ready).active.state")
+    context.set_offline(True)
+    page.reload(wait_until='domcontentloaded')
+    page.locator('#birdspotSplash').wait_for(state='detached',timeout=20000)
+    if not page.locator('#speciesSearch').is_visible():
+        guide(page)
+    expect(page.locator('[data-collection=discover]')).to_have_attribute('aria-pressed','true')
+    page.locator('[data-collection=mine]').click()
+    page.locator('#speciesSearch').fill('Pimpelmees')
+    expect(own).to_contain_text('Eigen foto')
+    own.click()
+    expect(detail.locator('.signature-species-detail-hero')).to_have_class(re.compile('has-personal-cover'))
+    detail.locator('#sdTab-mijn').click()
+    expect(detail.locator('#speciesDetailSightings [data-sighting-id]')).to_have_count(2)
+    assert not errors, errors
+    context.close()
+    print('PASS mobile: filters, alfabet, groepen, silhouetten, historie, media, detailtabs, vergelijking, 3D, favorieten, collectie, centrale +, offline en terug.')
+
+
+def desktop_workflow(browser,url):
+    context=browser.new_context(viewport={'width':1366,'height':1024},color_scheme='dark',reduced_motion='reduce')
+    page=context.new_page()
+    page.goto(url,wait_until='domcontentloaded')
+    page.locator('#birdspotSplash').wait_for(state='detached',timeout=20000)
+    guide(page)
+    page.locator('#speciesSearch').fill('goudhaan')
+    clip(page,'01-az-desktop','#guide-letter-G img')
+    page.get_by_role('button',name='Ga naar V',exact=True).click()
+    expect(page.locator('#guide-label-V')).to_be_focused()
+    page.locator('#speciesSearch').fill('')
+    page.locator('[data-guide-view="Groepen"]').click()
+    page.locator('#guideFamilyPicker').select_option('Mezen')
+    clip(page,'02-groepen-desktop','.guide-photo-card img')
+    page.locator('[data-guide-view="Silhouet"]').click()
+    page.locator('[data-guide-shape=stam]').click()
+    page.locator('#speciesSearch').fill('specht')
+    clip(page,'03-silhouet-desktop','.species-row__thumb img')
+    page.locator('[data-guide-view="A–Z"]').click()
+    detail=open_species(page,'Pimpelmees')
+    layout(page,'.guide-detail .sheet')
+    clip(page,'05-detail-desktop','.signature-species-detail-image img')
+    for tab in ['herkenning','status','waar','mijn']:
+        detail.locator('#sdTab-'+tab).click()
+        detail.locator('#sdPanel-'+tab).evaluate('el => el.scrollIntoView()')
+        clip(page,'06-detail-'+tab+'-desktop')
+    close_species(page)
+    detail=open_species(page,'Middelste Bonte Specht')
+    close_species(page)
+    page.locator('#speciesSearch').fill('')
+    page.locator('[data-guide-view="Historie"]').click()
+    clip(page,'04-historie-desktop','.species-row__thumb img')
+    page.evaluate(FIXTURES)
+    page.locator('#speciesCollection').click()
+    expect(page.locator('#guideCollectionCounts strong').nth(1)).to_have_text('1')
+    clip(page,'07-mijn-soorten-desktop','.guide-personal-card img')
+    page.locator('[data-collection=discover]').click()
+    page.locator('#speciesSearch').fill('vink')
+    clip(page,'08-nog-ontdekken-desktop','.guide-personal-card img')
+    page.goto(url + '?soort=sp030',wait_until='domcontentloaded')
+    page.locator('#birdspotSplash').wait_for(state='detached',timeout=20000)
+    expect(page.locator('.guide-detail h2').first).to_have_text('Pimpelmees')
+    context.close()
+    print('PASS desktop: alle hoofdweergaven op 1366 px, inclusief de vier detailtabs.')
+
+
+def small_viewports(browser,url):
+    for width,height,theme in [(320,568,'light'),(320,568,'dark'),(360,780,'dark'),(430,932,'light')]:
+        context=browser.new_context(viewport={'width':width,'height':height},
+                                    is_mobile=True,has_touch=True,color_scheme=theme,reduced_motion='reduce')
+        page=context.new_page()
+        page.goto(url,wait_until='domcontentloaded')
+        page.locator('#birdspotSplash').wait_for(state='detached',timeout=20000)
+        guide(page)
+        layout(page,'.guide-page')
+        detail=open_species(page,'Amerikaanse Goudplevier')
+        layout(page,'.guide-detail .sheet')
+        close_species(page)
+        detail=open_species(page,'Noordse Waterlijster')
+        expect(detail.get_by_text('Gidsfoto ontbreekt')).to_be_visible()
+        layout(page,'.guide-detail .sheet')
+        if width == 320 and theme == 'light':
+            clip(page,'09-ontbrekend-beeld-320x568-licht')
+        close_species(page)
+        if width == 320 and theme == 'light':
+            page.locator('#speciesSearch').fill('goudhaan')
+            clip(page,'10-az-320x568-licht','.species-row__thumb img')
+        context.close()
+        print(f'PASS {width}×{height} {theme}: overloop en tikdoelen, lange naam, ontbrekend beeld.')
+
+
+def main():
+    with Server(('127.0.0.1',0),Quiet) as server,sync_playwright() as pw:
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        url=f'http://127.0.0.1:{server.server_address[1]}/'
+        browser=pw.chromium.launch()
+        mobile_workflow(browser,url)
+        desktop_workflow(browser,url)
+        small_viewports(browser,url)
+
+
+if __name__ == '__main__':
+    main()

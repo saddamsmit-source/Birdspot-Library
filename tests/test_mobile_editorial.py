@@ -142,7 +142,8 @@ def main():
 
       # The guide is informational; creation belongs to the global observation form.
       p.locator('.nav-item[data-route="species"]').click()
-      assert p.locator('.species-toolbar #speciesOnlyFavorites').count()==0
+      assert p.locator('#speciesFilterPanel #speciesOnlyFavorites').count()==1
+      p.locator('#speciesSearch').fill('Houtduif')
       p.locator('.species-row[data-id="sp002"] .species-row__body').first.click()
       p.locator('.signature-species-detail-close').wait_for(timeout=9000)
       assert p.locator('[data-species-observe]').count()==0
@@ -281,7 +282,7 @@ def main():
       # Final page should not be wider than mobile viewport.
       for width in (320,360,390,430):
         p.set_viewport_size({"width":width,"height":844})
-        assert p.locator('.signature-species-hero').is_visible()
+        assert p.get_by_role('heading',name='Soortengids').is_visible()
         assert p.evaluate("() => document.documentElement.scrollWidth<=window.innerWidth+2"),width
       assert not errors,errors
       print("PASS: daily photo, personal shortcuts, stacked months, cross-year tap/keyboard and return")

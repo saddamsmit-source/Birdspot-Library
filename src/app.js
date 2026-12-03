@@ -14,6 +14,7 @@ import './services/gestures.js';
 
 import { renderHome }       from './features/home/view.js';
 import { renderSpecies }    from './features/species/view.js';
+import { speciesById } from './features/species/guideViews.js';
 import { renderSightings }  from './features/sightings/view.js';
 import { renderMap, getMapView }        from './features/map/view.js';
 import { renderProfile }    from './features/profile/view.js';
@@ -266,7 +267,14 @@ else await Promise.race([recovery, new Promise(resolve => setTimeout(resolve, 15
 await Promise.race([initPlaces().catch(error => console.error('[places] init', error)), new Promise(resolve => setTimeout(resolve, 1500))]);
 startLocation();
 const startupUrl = new URL(location.href);
-if (startupUrl.searchParams.get('proef') === 'ijsvogel-3d') {
+const sharedSpecies = startupUrl.searchParams.get('soort');
+if (speciesById.has(sharedSpecies)) {
+  startupUrl.searchParams.delete('soort');
+  history.replaceState(history.state,'',startupUrl);
+  const target = { speciesId: sharedSpecies, linkedDetail: true };
+  recordRoute('species',initialRoute === 'species',undefined,target);
+  navigate('species',{history:false,target});
+} else if (startupUrl.searchParams.get('proef') === 'ijsvogel-3d') {
   startupUrl.searchParams.delete('proef');
   history.replaceState(history.state, '', startupUrl);
   const target = { speciesId: 'sp075', linkedDetail: true };

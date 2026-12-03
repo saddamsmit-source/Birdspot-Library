@@ -123,7 +123,7 @@ def main():
         page.locator('#speciesOpenSightings').click()
         page.locator('#screen-sightings #sightingCards').wait_for(timeout=8000)
         check('N4', 'soortengids: zoekveld, Mijn waarnemingen en soortdetail met tabbladen direct zichtbaar',
-              guide['search'] and guide['mine'] == 'Mijn waarnemingen' and len(tabs) >= 3 and 'Waarnemingen' in tabs and has_mine_tab, (guide, tabs))
+              guide['search'] and guide['mine'] == 'Mijn waarnemingen' and len(tabs) >= 3 and 'Mijn waarnemingen' in tabs and has_mine_tab, (guide, tabs))
 
         # ── N5 formulier ─────────────────────────────────────────────
         page.locator('#fab').click()

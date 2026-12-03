@@ -127,7 +127,7 @@ def main():
    page.get_by_text('Weer niet beschikbaar', exact=True).wait_for()
    assert weather_tip.count()==0
    page.locator('.nav-item[data-route="species"]').click()
-   page.locator('.signature-species-hero').wait_for()
+   page.get_by_role('heading',name='Soortengids').wait_for()
    assert not errors,errors
    print("PASS: real 9:16 Artlist source when online, offline SVG fallback, layered dashboard, playback controls",flush=True)
    ctx.close();browser.close()

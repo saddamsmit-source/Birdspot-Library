@@ -126,7 +126,8 @@ def main():
                 p.locator('.sd-tabs').wait_for(timeout=8000)
 
             def close_detail():
-                p.locator('.signature-species-detail-close').click()
+                while p.locator('.signature-species-detail-overlay.open').count():
+                    p.locator('.signature-species-detail-overlay.open .signature-species-detail-close').click()
                 p.locator('.signature-species-detail-overlay').wait_for(state="detached", timeout=5000)
 
             def tab(key):
@@ -221,7 +222,7 @@ def main():
             cards = p.eval_on_selector_all('#sdPanel-herkenning .sd-plumage strong', 'els => els.map(e => e.innerText)')
             assert any(c.startswith("Broedkleed") for c in cards) and any(c.startswith("Winterkleed") for c in cards), cards
             assert not any("Man en vrouw" in c for c in cards), cards
-            assert p.locator('#sdPanel-herkenning .sd-tile').count() == 3
+            assert p.locator('.guide-bird-facts .sd-tile').count() == 3
             p.screenshot(path=str(SHOTS / "species_h2_herkenning_390.png"))
             tab("status")
             assert p.locator('#sdPanel-status .sd-tile').filter(has_text="Rode Lijst").count() == (1 if ko["redList"] else 0)
@@ -238,7 +239,7 @@ def main():
             open_species("Roodborst", "sp050")
             assert p.locator('#sdPanel-herkenning .sd-badge').filter(has_text="Man en vrouw lijken op elkaar").count() == 1
             assert p.locator("#sdPanel-herkenning .sd-source, #sdPanel-herkenning .kb-src").count() == 0
-            assert p.locator('#sdPanel-herkenning .sd-tile').count() == 1
+            assert p.locator('.guide-bird-facts .sd-tile').count() == 1
             close_detail()
 
             # Grutto: Rode Lijst-tegel
@@ -615,7 +616,7 @@ def main():
             expect(grauwe_card.locator('[data-guide-image$="sp251-adult_f.webp"]')).to_have_count(0)
             tab("status")
             assert p.get_by_text("Incidentele broedgevallen in Nederland.", exact=True).is_visible()
-            p.get_by_text("Incidentele broedgevallen in Nederland, onder meer in 2017 en 2019", exact=True).wait_for()
+            p.locator("#sdPanel-status").get_by_text("Incidentele broedgevallen in Nederland, onder meer in 2017 en 2019", exact=True).wait_for()
             assert p.locator('#sdPanel-status .sd-month-breeding').count() == 0
             close_detail()
             print("H4-03 OK — Bruine/Blauwe Kiekendief per kleed (tabs, met foto-rotatie en -pan); Steppekiekendief zonder vaste broedmaanden")

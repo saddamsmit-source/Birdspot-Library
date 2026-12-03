@@ -166,7 +166,7 @@ def main():
             print("I1-05 OK — tabs:", tabs)
 
             # R20-B: een verdere rol uit extra_ook (statusAlso) is ook vindbaar en gelabeld.
-            status_toggle.click()
+            click_guide_filter(status_toggle)
             p.locator('#speciesFilters [data-cat="trekvogel"]').click()
             p.locator("#speciesSearch").fill("Veldleeuwerik")
             badge = p.locator('.species-row[data-id="sp070"] .species-row__rarity').inner_text()
