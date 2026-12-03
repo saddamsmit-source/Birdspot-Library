@@ -32,7 +32,8 @@ def main():
       # src is sinds de subpad-fix een opgeloste absolute URL (assetUrl.js), geen
       # ruw root-relatief pad meer — vergelijk daarom op het einde van de waarde.
       assert thumb.get_attribute('src').endswith(photo['image'])
-      assert thumb.evaluate('(i)=>getComputedStyle(i).objectFit')=='contain'
+      # A–Z uses compact, filled card previews. The detail below shows the full photo.
+      assert thumb.evaluate('(i)=>getComputedStyle(i).objectFit')=='cover'
      row.click()
      hero=p.locator(f'#detailThumb-{sid} img')
      p.wait_for_function('(id)=>{const i=document.querySelector("#detailThumb-"+id+" img");return i&&i.complete&&i.naturalWidth>0}',arg=sid)

@@ -1,7 +1,7 @@
 /** Soortengids, persoonlijke collectie en gedeelde soortdetailroute. */
 import { SPECIES, CATEGORY_LABELS, REGIONS, searchSpecies, activeCategories, CATEGORY_BADGES } from '../../data/species.js';
 import { blueTitTrialPhotos } from './blueTitPhotoTrial.js';
-import { tabBar, guideHeroPhoto, guideHeroPhotos, guideOverviewPhotos, guidePhotoRole, overviewComparisons, dimensionTiles, recognitionPanel, voicePanel, voiceText, statusPanel, wherePanel, wherePlaces, minePanel, sightingStats } from './detailSections.js';
+import { guideHeroPhoto, guideOverviewPhotos, guidePhotoRole, voicePanel, voiceText, statusPanel, wherePlaces, minePanel, sightingStats } from './detailSections.js';
 import { SEASONS, SEASON_ORDER, toggleSeason, seasonPeriod, presentIn, periodMonthsText, isYearRound, monthSet, MONTH_NAMES } from '../../data/seasons.js';
 import { getPhotosBySpecies, getPhoto, changePhotos, isSightingAudio, isPersonalGuidePhoto } from '../../data/db.js';
 import { withDataLock } from '../../data/dataLock.js';
@@ -10,18 +10,20 @@ import { loadPlaces }                   from '../../data/places.js';
 import { getPhotoUrl, revokePhotoUrl }  from '../../utils/photoUrl.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { appIcon } from '../../utils/icons.js';
+import { escHtml } from '../../utils/html.js';
 import { getCollectionIds, toggleCollectionItem } from '../../storage/collections.js';
 import { resolveLocation } from '../../services/location.js';
 import { loadFieldWeather } from '../../services/fieldWeather.js';
 import { mountPhotoSettings } from '../photography/settings.js';
-import { hasSpeciesModel, speciesModelButton, mountSpeciesModel } from './model3dEntry.js';
+import { mountSpeciesModel } from './model3dEntry.js';
 
 import { GUIDE_PHOTOS } from './guidePhotos.js';
-import { getPreferredGuideCover, mountPersonalGuide, personalGuideSlot } from './personalGuide.js';
+import { getPreferredGuideCover, mountPersonalGuide } from './personalGuide.js';
 import { closePhotoInfo, photoInfoMarkup } from '../../utils/photoInfo.js';
-import { collectionStats, groupByFamily, guideGroups, guideViews, nl, preferredView, saveGuideView, speciesById } from './guideViews.js';
+import { collectionStats, groupByFamily, guideGroups, guidePicture, guideViews, nl, preferredView, saveGuideView, speciesById } from './guideViews.js';
 import { mountGuideAudio } from './guideAudio.js';
 import { openPhotoViewer } from '../../utils/photoViewer.js';
+import { createSpeciesDetail } from './speciesDetailTemplate.js';
 
 import { BREEDING_BEHAVIORS, methodLabel, observationMethodKey, sourceLabel, speciesTally } from '../sightings/evidence.js';
 import { validDay } from '../insights/analytics.js';
@@ -135,7 +137,6 @@ async function personalMedia(speciesId, sightings) {
 const photoBlob = item => item.blob instanceof Blob && (item.blob.type || item.type || '').startsWith('image/');
 const guideImage = bird => guideHeroPhoto(bird.id);
 const guideThumbnail = id => GUIDE_PHOTOS[id] || guideHeroPhoto(id);
-const imageSource = photo => assetUrl(photo.thumb || photo.thumbnail || photo.image);
 
 async function loadSpeciesThumb(speciesId) {
   const preferred = await getPreferredGuideCover(speciesId).catch(() => null);
@@ -431,13 +432,6 @@ function groupOverview(secondary,ctx) {
   const controls = secondary.querySelector('.guide-group-controls');
   controls.querySelector('h2').textContent = group ? 'Groep ' + group.id : 'Alle groepen';
   controls.querySelector('p').textContent = group?.families.slice().sort(nl.compare).join(', ') || '';
-}
-
-function guidePicture(photo, fallback = 'Foto ontbreekt') {
-  return `<span class="guide-picture">
-    <span class="bird-placeholder">${appIcon('bird')}<span>${fallback}</span></span>
-    ${photo ? `<img alt="" src="${escHtml(imageSource(photo))}" loading="lazy" decoding="async">` : ''}
-  </span>`;
 }
 
 function speciesCount(total) { return total + (total === 1 ? ' soort' : ' soorten'); }
@@ -820,51 +814,6 @@ function guideTriggerLabel(el) {
   return el.closest('.sd-compare-card')?.querySelector('strong')?.textContent?.trim() || '';
 }
 
-function detailIntro(bird,photos,showPhotoLabels) {
-  const snapshot = bird.fieldmarks || '';
-  const badges = [...new Set([CATEGORY_BADGES[bird.category], bird.breeding === 'ja' ? 'Broedvogel' : null].filter(Boolean))];
-  const compare = overviewComparisons(bird.id);
-  const links = [
-    ['waar','guideHabitat','tree','Habitat'],
-    ['herkenning','sdVoice','soundwave','Geluid'],
-    ['herkenning','sdTab-herkenning','feather','Kenmerken'],
-    ['waar','guideDistribution','pin','Verspreiding'],
-  ];
-  return {
-    badges: badges.length ? '<div class="guide-detail-badges">' + badges.map(label => '<span>'+escHtml(label)+'</span>').join('') + '</div>' : '',
-    gallery: photos.length ? `<div class="guide-gallery-bar">
-      <div class="guide-gallery-strip" role="group" aria-label="Gidsfoto’s">
-        ${photos.map((photo,index) => `<button type="button" class="guide-gallery-thumb" data-gallery-index="${index}" aria-pressed="${index === 0}"
-          aria-label="Foto ${index+1}${guidePhotoRole(photo) ? ' · '+escHtml(guidePhotoRole(photo)) : ''}">
-          <img alt="" src="${escHtml(imageSource(photo))}" loading="lazy" decoding="async">
-          <span hidden>Foto ontbreekt</span>
-        </button>`).join('')}
-      </div>
-      <div class="guide-gallery-selection">
-        ${showPhotoLabels ? `<span id="guideGalleryLabel">${escHtml(guidePhotoRole(photos[0]))}</span>` : ''}
-        <output id="guideGalleryCount" aria-label="Geselecteerde foto">1 / ${photos.length}</output>
-      </div>
-    </div>` : '',
-    content: `
-      ${snapshot ? '<p class="guide-fieldmarks">'+escHtml(snapshot)+'</p>' : ''}
-      <div class="guide-bird-facts" hidden>${dimensionTiles(bird)}<button type="button" class="guide-breeding" data-guide-jump="status" data-guide-anchor="guideSeason" hidden>
-        ${appIcon('calendar')}<span>Broedperiode</span><strong></strong>
-      </button></div>
-      <div class="guide-detail-tiles">
-        ${links.map(([tab,anchor,icon,label]) => `<button type="button" data-guide-jump="${tab}" data-guide-anchor="${anchor}">
-          ${appIcon(icon)}<span>${label}</span>${appIcon('chevronRight')}</button>`).join('')}
-      </div>
-      ${compare.length ? `<section class="guide-related" aria-labelledby="guideRelatedTitle">
-        <header><h3 id="guideRelatedTitle">Vergelijkbare soorten</h3>
-        ${compare.length > 2 ? '<button type="button" class="guide-button" id="guideMoreCompare" aria-expanded="false">Bekijk allemaal</button>' : ''}</header>
-        <div class="guide-related-cards">${compare.map(({bird:other,photo},index) => `<button type="button" data-compare-species="${other.id}"
-          aria-label="Bekijk ${escHtml(other.nameNL)}"${index >= 2 ? ' data-compare-extra hidden' : ''}>
-          ${guidePicture(photo)}<span><strong>${escHtml(other.nameNL)}</strong><em lang="la">${escHtml(other.nameSci)}</em></span>
-        </button>`).join('')}</div>
-      </section>` : ''}`,
-  };
-}
-
 function makePhotoCredit(photo) {
   const template = document.createElement('template');
   template.innerHTML = photoInfoMarkup(photo);
@@ -892,7 +841,6 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   const guideScroll = screenEl.closest('#main-view');
   const guideTop = guideScroll?.scrollTop;
   const gallery = guideOverviewPhotos(s,trialPhotos);
-  const intro = detailIntro(s,gallery,trialPhotos.length > 0);
   let galleryIndex = 0;
 
   const photosUrls = new Set();
@@ -900,83 +848,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   const photoList = [];
   let closed = false;
   let closeViewer;
-  // FOT-02: extra hoofdfoto's (max. 3) komen alleen uit de gecontroleerde lijst; zonder lijst blijft het één foto.
-  const heroPhotos = guidePhoto ? guideHeroPhotos(speciesId) : [];
-  const heroExtras = heroPhotos.slice(1);
-  const stockHero = guidePhoto
-    ? '<button type="button" class="sd-hero-photo" data-guide-image="' + escHtml(assetUrl(guidePhoto.image)) + '"' +
-        ' data-photo-label="' + escHtml(guidePhotoRole(guidePhoto) || 'Hoofdfoto') + '"' +
-        ' aria-label="' + (heroExtras.length ? 'Vergroot hoofdfoto, 1 van ' + heroPhotos.length + '; veeg of gebruik de pijlen voor de volgende' : 'Vergroot hoofdfoto') + '">' +
-      '<img class="species-guide-photo" data-src="' + escHtml(assetUrl(guidePhoto.image)) + '" alt="' + escHtml(guidePhoto.alt) + '">' +
-      '<span class="guide-photo-status" role="status" hidden>Gidsfoto niet beschikbaar</span></button>' + photoInfoMarkup(guidePhoto) +
-      (heroExtras.length
-        ? '<small class="sd-hero-count" aria-hidden="true">1/' + heroPhotos.length + '</small>' +
-          heroExtras.map((photo, i) => '<div class="sd-hero-extra" hidden data-hero-extra="' + (i + 1) + '"' +
-            ' data-guide-image="' + escHtml(assetUrl(photo.image)) + '" data-alt="' + escHtml(photo.alt || s.nameNL) + '"' +
-            ' data-photo-label="' + escHtml(guidePhotoRole(photo) || 'Hoofdfoto ' + (i + 2)) + '">' + photoInfoMarkup(photo) + '</div>').join('')
-        : '')
-    : '<span class="bird-placeholder guide-hero-missing">' + appIcon('bird') + '<small>Gidsfoto ontbreekt</small></span>';
-
-  const sheet = document.createElement('div');
-  sheet.className = 'sheet-overlay signature-species-detail-overlay guide-detail';
-  sheet.toggleAttribute('data-route-detail', linkedDetail);
-  sheet.toggleAttribute('data-blue-tit-photo-trial', trialPhotos.length > 0);
-  sheet.innerHTML =
-    '<div class="sheet signature-species-detail-sheet" role="dialog" aria-modal="true" aria-label="' + escHtml(s.nameNL) + '">' +
-      '<div class="sheet__handle" aria-hidden="true"></div>' +
-      '<div class="signature-species-detail-top">' +
-        '<button type="button" class="signature-species-detail-close" aria-label="Sluit soortdetail">' + appIcon('back') + '</button>' +
-        '<div class="guide-brand"><img src="' + assetUrl('icons/aviandra-emblem.svg') + '" alt="" width="34" height="34"><span class="aviandra-wordmark">Aviandra</span></div>' +
-        '<button type="button" id="guideDetailFavorite" aria-label="Favoriet">' + appIcon('heart') + '</button>' +
-        '<button type="button" id="guideDetailShare" aria-label="Deel deze soort">' + appIcon('share') + '</button>' +
-      '</div>' +
-      '<div class="sheet__content">' +
-        '<div class="guide-detail-overview"><div class="guide-detail-media">' +
-        '<div class="signature-species-detail-hero' + (guidePhoto ? ' has-guide-photo' : '') + '">' +
-          '<div id="detailThumb-' + escHtml(s.id) + '" class="signature-species-detail-image">' +
-            personalGuideSlot('hero', 'Hoofdfoto', stockHero) + '</div>' +
-          '<div class="signature-species-detail-intro"><span class="signature-eyebrow">' + escHtml(s.family) + '</span>' +
-            '<h2>' + escHtml(s.nameNL) + '</h2>' +
-            '<p class="signature-species-detail-names"><em lang="la">' + escHtml(s.nameSci) + '</em>' +
-            (s.nameEN ? '<span><span aria-hidden="true">· </span><span lang="en">' + escHtml(s.nameEN) + '</span></span>' : '') +
-            '</p>' + intro.badges + '</div>' +
-        '</div>' + intro.gallery + '</div><div class="guide-detail-reading">' +
-        '<div class="guide-audio" hidden></div>' +
-        (hasSpeciesModel(speciesId) ? '<div class="guide-detail-actions">' + speciesModelButton + '</div>' : '') +
-        '<p class="guide-detail-feedback" role="status" hidden></p>' +
-        intro.content + '</div></div>' +
-        '<div class="sd-guide-cover-choices" hidden>' +
-          '<div class="sd-guide-cover-options" role="group" aria-label="Als eerste tonen">' +
-            '<button type="button" data-cover-first="guide" aria-pressed="true">' +
-              (guidePhoto ? '<img alt="" src="' + escHtml(assetUrl(guidePhoto.image)) + '">' : appIcon('bird')) +
-              '<span>' + (guidePhoto ? 'Gidsfoto' : 'Standaard') + '</span></button>' +
-            '<button type="button" data-cover-first="own" aria-pressed="false">' +
-              '<img alt="" data-own-cover-thumb><span>Mijn foto</span></button>' +
-          '</div><p class="sd-guide-cover-hint">Kies welke foto je als eerste ziet in Soorten.</p>' +
-          '<p class="sd-guide-status" role="status"></p>' +
-        '</div>' +
-        tabBar('herkenning') +
-        '<div class="sd-panel" id="sdPanel-herkenning" role="tabpanel" aria-labelledby="sdTab-herkenning">' + recognitionPanel(s, null, true) + '</div>' +
-        '<div class="sd-panel" id="sdPanel-status" role="tabpanel" aria-labelledby="sdTab-status" hidden>' + statusPanel(s) + '</div>' +
-        '<div class="sd-panel" id="sdPanel-waar" role="tabpanel" aria-labelledby="sdTab-waar" hidden>' + wherePanel(s) + '</div>' +
-        '<div class="sd-panel" id="sdPanel-mijn" role="tabpanel" aria-labelledby="sdTab-mijn" hidden>' +
-        '<section class="detail-section sd-photos" aria-labelledby="speciesPhotosTitle">' +
-          '<div class="sd-photos-head"><h3 class="detail-section__label" id="speciesPhotosTitle">Eigen vogelfoto’s</h3>' +
-          '<button type="button" class="signature-species-media-link" id="speciesDetailMedia" aria-label="Open Media Studio">Media Studio <span aria-hidden="true">↗</span></button></div>' +
-          '<div class="signature-species-photo-grid" id="speciesDetailPhotos">' +
-            '<div class="detail-photos-loading"><span class="spinner" aria-hidden="true"></span></div></div>' +
-        '</section>' +
-        '<section class="detail-section sd-own-audio" id="speciesOwnAudioSection" hidden>' +
-          '<h3 class="detail-section__label">Mijn soortgeluiden</h3>' +
-          '<p>Eigen, zelf gecontroleerde opnamen. Privé op dit toestel.</p>' +
-          '<div id="speciesOwnAudioList" class="sd-own-audio-list"></div>' +
-        '</section>' +
-          '<p class="sd-mine-note">Je eigen waarnemingen. Hun herkenningsstatus staat los van de gidsinformatie over deze soort.</p>' +
-          '<div id="sdMineStats"></div>' +
-          '<div id="speciesDetailSightings" class="detail-sightings-list">' +
-            '<div class="detail-photos-loading"><span class="spinner" aria-hidden="true"></span></div></div>' +
-        '</div>' +
-      '</div></div>';
+  const sheet = createSpeciesDetail(s, {guidePhoto, gallery, linkedDetail, photoTrial: trialPhotos.length > 0});
 
   const guideImage = sheet.querySelector('img.species-guide-photo');
   if (guideImage) {
@@ -1079,6 +951,8 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   const facts = sheet.querySelector('.guide-bird-facts');
   if (facts.querySelector('.sd-tile')) facts.hidden = false;
   const voiceJump = () => jump('herkenning','sdVoice');
+  const voiceShortcut = sheet.querySelector('[data-guide-anchor="sdVoice"]');
+  voiceShortcut.hidden = !primaryVoice.firstElementChild;
   mountGuideAudio(sheet,primaryVoice,voiceJump);
   const detailStatus = sheet.querySelector('.guide-detail-feedback');
   const report = message => {
@@ -1125,14 +999,14 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   import('../../data/speciesLife.js').then(({ LIFE }) => {
     const life = LIFE[speciesId];
     if (!life || closed) return;
-    const voice = sheet.querySelector('#sdVoice');
-    const description = voice.querySelector('.sd-voice-text');
+    const description = primaryVoice.querySelector('.sd-voice-text');
     if (description) {
       // Kennisprofiel: de gebronde zang/roep-tekst blijft staan; de grove veldgidsregel vervangt die niet.
       if (life.voice && !description.querySelector('[data-kb-voice]')) description.innerHTML = voiceText(life.voice);
     } else {
-      voice.innerHTML = voicePanel(s, life.voice);
-      mountGuideAudio(sheet,voice,voiceJump);
+      primaryVoice.innerHTML = voicePanel(s, life.voice);
+      voiceShortcut.hidden = !primaryVoice.firstElementChild;
+      mountGuideAudio(sheet,primaryVoice,voiceJump);
     }
     const months = [...monthSet(life.breeding?.months)];
     if (months.length) {
@@ -1519,10 +1393,6 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
 }
 
 // ── Iconen ─────────────────────────────────────────────────────
-function escHtml(s) {
-  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
 function fmtDate(dateStr) {
   if (!dateStr) return '';
   try {

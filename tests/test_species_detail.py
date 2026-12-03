@@ -351,10 +351,11 @@ def main():
             assert abs(end["x"] + end["width"] - july["x"] - july["width"]) < 1
             assert start["y"] - (march["y"] + march["height"]) == 2
             legend_line = p.locator('#sdPanel-status .sd-month-legend [data-month-kind="broed"] span')
-            for theme, red in (("light", "rgb(201, 37, 45)"), ("dark", "rgb(255, 85, 72)")):
+            for theme in ("light", "dark"):
                 p.evaluate("(theme) => document.documentElement.dataset.theme = theme", theme)
-                expect(first).to_have_css("background-color", red)
-                expect(legend_line).to_have_css("background-color", red)
+                expect(p.locator('.guide-detail .sheet')).to_have_css("background-color", "rgb(13, 35, 26)")
+                expect(first).to_have_css("background-color", "rgb(255, 85, 72)")
+                expect(legend_line).to_have_css("background-color", "rgb(255, 85, 72)")
             p.evaluate("delete document.documentElement.dataset.theme")
             close_detail()
             print("H3-04 OK — Pimpelmees maart–juli, rode lijn en legenda in beide thema's")

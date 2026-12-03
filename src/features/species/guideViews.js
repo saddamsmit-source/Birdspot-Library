@@ -1,4 +1,7 @@
 import { SPECIES } from '../../data/species.js';
+import { assetUrl } from '../../utils/assetUrl.js';
+import { escHtml } from '../../utils/html.js';
+import { appIcon } from '../../utils/icons.js';
 import { countsForList, observedBySound, observedVisually } from '../sightings/evidence.js';
 
 export const guideViews = ['A–Z', 'Groepen'];
@@ -48,3 +51,12 @@ export const guideGroups = [
 ].map(([label, featured, families], index) => ({ id: String(index + 1), label, featured, families }));
 
 export const groupByFamily = new Map(guideGroups.flatMap(group => group.families.map(family => [family, group.id])));
+
+export const guideImageSource = photo => assetUrl(photo.thumb || photo.thumbnail || photo.image);
+
+export function guidePicture(photo) {
+  return `<span class="guide-picture">
+    <span class="bird-placeholder">${appIcon('bird')}<span>Foto ontbreekt</span></span>
+    ${photo ? `<img alt="" src="${escHtml(guideImageSource(photo))}" loading="lazy" decoding="async">` : ''}
+  </span>`;
+}

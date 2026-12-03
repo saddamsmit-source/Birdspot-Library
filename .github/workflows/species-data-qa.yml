@@ -11,6 +11,7 @@ on:
       - "tests/test_season_filter.py"
       - "tests/test_species_groups_az.py"
       - "tests/test_species_redesign.py"
+      - "tests/test_shared_species_detail.py"
       - "styles/species-guide.css"
       - "src/data/seasons.js"
       - "src/features/map/**"
@@ -55,6 +56,8 @@ jobs:
         run: python tests/test_species_redesign.py
       - name: Species detail tabs QA
         run: python tests/test_species_detail.py
+      - name: Shared species detail catalogue and mobile review
+        run: python tests/test_shared_species_detail.py
       - name: Personal guide mobile QA
         run: python tests/test_personal_guide.py
       - uses: actions/setup-node@v4

@@ -1,39 +1,36 @@
 /* Aviandra Soortengids. Shared colours for the guide and the species dialog. */
 .guide-page, .guide-detail {
-  --guide-ground:#f3f5ed;
-  --guide-card:#fffef9;
-  --guide-soft:#e9efe4;
-  --guide-ink:#162c22;
-  --guide-muted:#405948;
-  --guide-line:#aab8a7;
-  --guide-gold:#725018;
-  --guide-selected:#eaca8c;
-  --guide-selected-ink:#212013;
+  --guide-ground:#0d231a;
+  --guide-card:#142f24;
+  --guide-soft:#1d382d;
+  --guide-ink:#fff5e3;
+  --guide-muted:#c6d6cc;
+  --guide-line:#658275;
+  --guide-gold:#f3d28a;
+  --guide-selected:#f0cb80;
+  --guide-selected-ink:#19271d;
   --guide-gutter:clamp(12px,4vw,25px);
   color:var(--guide-ink);
-  color-scheme:light;
-}
-:root[data-theme="dark"] :is(.guide-page,.guide-detail) {
-  --guide-ground:#101d17;
-  --guide-card:#1a2a22;
-  --guide-soft:#22372c;
-  --guide-ink:#faf3e6;
-  --guide-muted:#c9d6c8;
-  --guide-line:#50685a;
-  --guide-gold:#edcd8b;
   color-scheme:dark;
 }
-@media (prefers-color-scheme:dark) {
-  :root:not([data-theme="light"]) :is(.guide-page,.guide-detail) {
-    --guide-ground:#101d17;
-    --guide-card:#1a2a22;
-    --guide-soft:#22372c;
-    --guide-ink:#faf3e6;
-    --guide-muted:#c9d6c8;
-    --guide-line:#50685a;
-    --guide-gold:#edcd8b;
-    color-scheme:dark;
-  }
+.guide-detail {
+  --bg:var(--guide-ground);
+  --surface:var(--guide-card);
+  --surface-2:var(--guide-soft);
+  --line:var(--guide-line);
+  --ink:var(--guide-ink);
+  --ink-2:var(--guide-muted);
+  --muted:var(--guide-muted);
+  --brand-mid:#a8d7b8;
+  --gold-ink:var(--guide-gold);
+  --icon-ink:#b7e4c7;
+  --info-soft:#263f31;
+  --info-ink:#e0f0e2;
+  --warn-soft:#382c1f;
+  --warn-ink:#f3dbab;
+  --danger-ink:#f4a08a;
+  --accent-soft:#1a3560;
+  --guide-month-breed:#ff5548;
 }
 :where(.guide-page,.guide-detail) :is(button,input,select,a,summary,[tabindex]):focus-visible {
   outline:2px solid var(--guide-gold);
@@ -677,6 +674,7 @@
   font:700 1rem/1.04 var(--font-display);
   overflow-wrap:anywhere;
 }
+.guide-detail-tiles button[hidden] { display:none; }
 .guide-detail-tiles button svg { flex:none;width:18px;height:18px;color:var(--guide-gold); }
 .guide-detail-tiles button svg:last-child { width:13px;margin-left:auto; }
 .guide-related header { display:flex;justify-content:space-between;align-items:center;gap:4px;padding-block:6px; }
@@ -720,7 +718,12 @@
   font:650 .7rem/1.1 var(--font-body);
   overflow-wrap:anywhere;
 }
-.guide-detail .sd-tab.is-active { color:var(--guide-selected-ink);background:var(--guide-selected); }
+.guide-detail .sd-tab.is-active,
+.guide-detail .sd-cmp-tab.is-active {
+  color:var(--guide-selected-ink);
+  background:var(--guide-selected);
+  border-color:var(--guide-selected);
+}
 .guide-detail :is(#guideHabitat,#sdVoice,#guideDistribution,#guideSeason) { scroll-margin-block-start:124px; }
 .guide-detail #sdTab-herkenning { scroll-margin-block-start:65px; }
 .guide-detail-feedback { font-size:.8rem;color:var(--guide-muted);padding:3px 0; }
@@ -774,22 +777,9 @@
   max-width:100%;
   flex-shrink:1;
 }
-.guide-page .species-row__thumb img.species-guide-photo { object-fit:contain; }
 
 /* The species screens share the forest-green guide palette in both app themes. */
 #screen-species { background:#0d231a; }
-#screen-species .guide-page {
-  --guide-ground:#0d231a;
-  --guide-card:#142f24;
-  --guide-soft:#1d382d;
-  --guide-ink:#fff5e3;
-  --guide-muted:#c6d6cc;
-  --guide-line:#658275;
-  --guide-gold:#f3d28a;
-  --guide-selected:#f0cb80;
-  --guide-selected-ink:#19271d;
-  color-scheme:dark;
-}
 #screen-species .guide-page .species-toolbar { background:var(--guide-ground); }
 #screen-species .guide-page .species-search { background:transparent;border-radius:30px 0 0 30px; }
 #screen-species .guide-page .species-search-icon,
