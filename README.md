@@ -5,6 +5,14 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.134 · Besloten 3D-proef voor twee spechten
+
+Open de proef met `?3dtest=1`. Zoek **Kleine Bonte Specht** of **Zwarte Specht**
+onder **Soorten** en tik op **3D bekijken**. **Kruin** vergroot het onderscheid
+tussen **Mannetje** en **Vrouwtje**. Met **Bewaar offline** kun je beide
+weergaven van de gekozen soort zonder netwerk heropenen. Zie de
+[model- en broncontrole](docs/3d/spechten-veldtoets.md).
+
 ## Aviandra 1.27.129 · De app-update op één adres
 
 Open de gewone soortkaart en tik op **3D bekijken**. Er zijn dertien 3D-ingangen: IJsvogel, Buizerd, Ruigpootbuizerd, Koereiger, Kleine Zilverreiger, Koolmees, Pimpelmees, Matkop, Glanskop, Goudhaantje, Vuurgoudhaan, Grote Bonte Specht en Groene Specht. Koolmees gebruikt de geverifieerde hoofdfoto van Charles J. Sharp met bron en licentie. De afgeronde soortkaartcorrecties tot R23 zijn opgenomen.

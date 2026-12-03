@@ -14,8 +14,21 @@ const models = {
   sp253: { id: 'ruigpootbuizerd', title: 'Ruigpootbuizerd · 3D' },
 };
 
+const trialModels = {
+  sp017: { id: 'kleine-bonte-specht', title: 'Kleine Bonte Specht · 3D' },
+  sp018: { id: 'zwarte-specht', title: 'Zwarte Specht · 3D' },
+};
+
+function speciesModel(speciesId) {
+  if (Object.hasOwn(models, speciesId)) return models[speciesId];
+  if (Object.hasOwn(trialModels, speciesId) &&
+      new URLSearchParams(globalThis.location?.search).get('3dtest') === '1') {
+    return trialModels[speciesId];
+  }
+}
+
 export function hasSpeciesModel(speciesId) {
-  return Object.hasOwn(models, speciesId);
+  return Boolean(speciesModel(speciesId));
 }
 
 export const speciesModelButton = `
@@ -26,7 +39,8 @@ export const speciesModelButton = `
 
 export function mountSpeciesModel(sheet, speciesId, closePhoto) {
   const button = sheet.querySelector('[data-open-species-model]');
-  if (!button || !hasSpeciesModel(speciesId)) return;
+  const model = speciesModel(speciesId);
+  if (!button || !model) return;
   const error = sheet.querySelector('[data-species-model-error]');
   let mounted = true;
   let close;
@@ -37,7 +51,7 @@ export function mountSpeciesModel(sheet, speciesId, closePhoto) {
       const { open3D } = await import('./model3d.js');
       if (!mounted) return;
       closePhoto?.();
-      close = open3D({ ...models[speciesId], returnFocus: button });
+      close = open3D({ ...model, returnFocus: button });
     } catch {
       error.textContent = 'De 3D-weergave kon niet starten. Probeer het opnieuw.';
       error.hidden = false;
