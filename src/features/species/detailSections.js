@@ -105,9 +105,9 @@ export function guideHeroPhotos(id, sets = GUIDE_HERO_SETS) {
 }
 
 /** Display the curated hero first, followed by credited views of the same bird. */
-export function guideOverviewPhotos(s) {
+export function guideOverviewPhotos(s, featured = []) {
   const sources = new Set();
-  return [...guideHeroPhotos(s.id), ...guidePlumageGroups(s).flatMap(group => group.photos),
+  return [...featured, ...guideHeroPhotos(s.id), ...guidePlumageGroups(s).flatMap(group => group.photos),
     ...(GUIDE_POSES[s.id] || []), GUIDE_PHOTOS[s.id]].filter(photo => {
     if (!photo?.image || !photo.author || !photo.license) return false;
     const keys = [photo.image, photo.source].filter(Boolean);
@@ -418,7 +418,7 @@ export function voicePanel(s, voice, sourced = '') {
 
 
 /** Tab 1 — Herkenning: maten, kenmerken, verenkleed (incl. broed-, winter- en eclipskleed), zang en roep. */
-export function recognitionPanel(s, life = null, personal = false, overview = false) {
+export function recognitionPanel(s, life = null, personal = false) {
   const out = [];
   const displayed = new Set();
   const takePhoto = photo => {
@@ -431,14 +431,12 @@ export function recognitionPanel(s, life = null, personal = false, overview = fa
   // pairHidden (F3-REV2-R01b): beide foto's bestaan, maar het paar is niet gelijkwaardig (Kwaliteitsnorm v1.10 §3.4.3);
   // het paar blijft intern geregistreerd en wordt niet als fotopaneel getoond.
   const comparisonGroups = speciesComparisonGroups(s.id);
-  if (!overview) {
-    const dimensions = dimensionTiles(s);
-    if (dimensions) out.push('<div class="sd-tiles">' + dimensions + '</div>');
-  }
+  const dimensions = dimensionTiles(s);
+  if (dimensions) out.push('<div class="sd-tiles">' + dimensions + '</div>');
   // Kennisbaseline (proef 10-11-2026): met profiel vervangt "Snel herkennen" de korte veldkenmerkregel.
   // Zonder profiel blijft de kaart exact zoals voorheen.
   if (knowledgeFor(s.id)) out.push(quickPanel(s));
-  else if (s.fieldmarks && !overview) {
+  else if (s.fieldmarks) {
     out.push(`<div class="sd-callout">${icon('eye')}<p>${esc(s.fieldmarks)}</p></div>`);
   }
   // Opdracht 3 (10-11-2026): vaste fotovolgorde. Verenkleed toont voortaan uitsluitend stilstaande

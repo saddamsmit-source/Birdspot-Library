@@ -192,6 +192,10 @@ def mobile_workflow(browser, url):
     expect(detail.locator('#guideDistribution')).to_be_focused()
     detail.locator('[data-guide-anchor=sdVoice]').click()
     expect(detail.locator('#sdVoice')).to_be_focused()
+    primary = detail.locator('#sdVoice audio').first
+    expect(primary).to_be_visible()
+    expect(primary).to_have_attribute('controls', '')
+    expect(detail.locator('#sdPanel-herkenning')).to_contain_text('Lengte')
     detail.locator('#sdTab-herkenning').focus()
     page.keyboard.press('ArrowRight')
     expect(detail.locator('#sdTab-status')).to_be_focused()
@@ -347,6 +351,57 @@ def small_viewports(browser,url):
         print(f'PASS {width}×{height} {theme}: overloop en tikdoelen, lange naam, ontbrekend beeld.')
 
 
+def blue_tit_photo_trial(browser, url):
+    roles = ('Hoofdfoto', 'Zijaanzicht', 'Driekwartaanzicht', 'In vlucht', 'Natuurlijke scène', 'Juveniel')
+    trial_url = url + '?soort=sp030&fotoproef=pimpelmees'
+    for width, height in ((320, 568), (390, 844)):
+        context = browser.new_context(viewport={'width': width, 'height': height},
+                                      is_mobile=True, has_touch=True, reduced_motion='reduce')
+        page = context.new_page()
+        page.goto(trial_url, wait_until='domcontentloaded')
+        page.locator('#birdspotSplash').wait_for(state='detached', timeout=20000)
+        page.wait_for_function('navigator.serviceWorker.controller !== null', timeout=30000)
+        page.reload(wait_until='domcontentloaded')
+        detail = page.locator('.guide-detail[data-blue-tit-photo-trial]')
+        expect(detail.get_by_role('heading', name='Pimpelmees')).to_be_visible()
+        hero = detail.locator('.sd-guide-stock .sd-hero-photo')
+        strip = detail.locator('.guide-gallery-strip')
+        assert strip.evaluate('el => el.scrollWidth > el.clientWidth')
+        layout(page, '.guide-detail .sheet')
+        assert hero.locator('img').evaluate("img => getComputedStyle(img).objectFit") == 'contain'
+        hero.tap()
+        viewer = page.locator('.sd-photo-viewer.is-gallery')
+        expect(viewer.locator('.sd-photo-caption strong')).to_have_text(roles[0])
+        expect(viewer.locator('[data-step="-1"]')).to_be_disabled()
+        for index, role in enumerate(roles):
+            if index:
+                viewer.get_by_role('button', name=f'Volgende foto: {role}').tap()
+            image = viewer.locator('img')
+            expect(viewer.locator('.sd-photo-caption strong')).to_have_text(role)
+            expect(image).to_have_js_property('naturalWidth', 3840)
+            assert image.evaluate('img => img.naturalWidth') == 3840
+            expect(viewer.locator('.photo-info summary')).to_be_visible()
+            viewer.get_by_role('button', name='Inzoomen').tap()
+            expect(viewer.locator('.sd-photo-viewport')).to_have_class(re.compile('is-zoomed'))
+        viewer.get_by_role('button', name='Sluit foto').tap()
+        thumb = strip.locator('[data-gallery-index="5"]')
+        thumb.tap()
+        expect(thumb).to_have_attribute('aria-pressed', 'true')
+        expect(detail.locator('#guideGalleryLabel')).to_have_text('Juveniel')
+        assert hero.locator('img').evaluate('async img => { await img.decode(); return img.naturalWidth; }') == 3840
+        clip(page, f'11-pimpelmees-fotoproef-{width}', '.sd-hero-photo img')
+        if width == 390:
+            context.set_offline(True)
+            page = context.new_page()
+            page.goto(trial_url, wait_until='domcontentloaded')
+            restored = page.locator('.guide-detail[data-blue-tit-photo-trial] .sd-hero-photo img')
+            assert restored.evaluate('async img => { await img.decode(); return img.naturalWidth; }') == 3840
+            preview = page.locator('.guide-gallery-strip [data-gallery-index="1"] img')
+            expect(preview).to_have_js_property('naturalWidth', 320)
+        context.close()
+        print(f'PASS {width}×{height}: zes 4K-proeffoto’s, fotostrook, beeldwisseling vanaf hoofdfoto, credits en zoom.')
+
+
 def main():
     with Server(('127.0.0.1',0),Quiet) as server,sync_playwright() as pw:
         threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -355,6 +410,7 @@ def main():
         mobile_workflow(browser,url)
         desktop_workflow(browser,url)
         small_viewports(browser,url)
+        blue_tit_photo_trial(browser,url)
 
 
 if __name__ == '__main__':

@@ -1,5 +1,6 @@
 /** Soortengids, persoonlijke collectie en gedeelde soortdetailroute. */
 import { SPECIES, CATEGORY_LABELS, REGIONS, searchSpecies, activeCategories, CATEGORY_BADGES } from '../../data/species.js';
+import { blueTitTrialPhotos } from './blueTitPhotoTrial.js';
 import { tabBar, guideHeroPhoto, guideHeroPhotos, guideOverviewPhotos, guidePhotoRole, overviewComparisons, dimensionTiles, recognitionPanel, voicePanel, voiceText, statusPanel, wherePanel, wherePlaces, minePanel, sightingStats } from './detailSections.js';
 import { SEASONS, SEASON_ORDER, toggleSeason, seasonPeriod, presentIn, periodMonthsText, isYearRound, monthSet, MONTH_NAMES } from '../../data/seasons.js';
 import { getPhotosBySpecies, getPhoto, changePhotos, isSightingAudio, isPersonalGuidePhoto } from '../../data/db.js';
@@ -843,7 +844,7 @@ function guideTriggerLabel(el) {
   return el.closest('.sd-compare-card')?.querySelector('strong')?.textContent?.trim() || '';
 }
 
-function detailIntro(bird,photos) {
+function detailIntro(bird,photos,showPhotoLabels) {
   const snapshot = bird.fieldmarks || '';
   const badges = [...new Set([CATEGORY_BADGES[bird.category], bird.breeding === 'ja' ? 'Broedvogel' : null].filter(Boolean))];
   const compare = overviewComparisons(bird.id);
@@ -863,7 +864,10 @@ function detailIntro(bird,photos) {
           <span hidden>Foto ontbreekt</span>
         </button>`).join('')}
       </div>
-      <output id="guideGalleryCount" aria-label="Geselecteerde foto">1 / ${photos.length}</output>
+      <div class="guide-gallery-selection">
+        ${showPhotoLabels ? `<span id="guideGalleryLabel">${escHtml(guidePhotoRole(photos[0]))}</span>` : ''}
+        <output id="guideGalleryCount" aria-label="Geselecteerde foto">1 / ${photos.length}</output>
+      </div>
     </div>` : '',
     content: `
       ${snapshot ? '<p class="guide-fieldmarks">'+escHtml(snapshot)+'</p>' : ''}
@@ -907,12 +911,13 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   ctx?.detailCleanup?.(false);
   if (ctx) markViewed(speciesId);
 
-  const guidePhoto = guideHeroPhoto(speciesId);
+  const trialPhotos = blueTitTrialPhotos(speciesId);
+  const guidePhoto = trialPhotos[0] || guideHeroPhoto(speciesId);
   const triggerId = returnFocus?.dataset.guideBird || returnFocus?.closest('.species-row')?.dataset.id;
   const guideScroll = screenEl.closest('#main-view');
   const guideTop = guideScroll?.scrollTop;
-  const gallery = guideOverviewPhotos(s);
-  const intro = detailIntro(s,gallery);
+  const gallery = guideOverviewPhotos(s,trialPhotos);
+  const intro = detailIntro(s,gallery,trialPhotos.length > 0);
   let galleryIndex = 0;
 
   const photosUrls = new Set();
@@ -940,6 +945,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   const sheet = document.createElement('div');
   sheet.className = 'sheet-overlay signature-species-detail-overlay guide-detail';
   sheet.toggleAttribute('data-route-detail', linkedDetail);
+  sheet.toggleAttribute('data-blue-tit-photo-trial', trialPhotos.length > 0);
   sheet.innerHTML =
     '<div class="sheet signature-species-detail-sheet" role="dialog" aria-modal="true" aria-label="' + escHtml(s.nameNL) + '">' +
       '<div class="sheet__handle" aria-hidden="true"></div>' +
@@ -957,6 +963,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
           '<div class="signature-species-detail-intro"><span class="signature-eyebrow">' + escHtml(s.family) + '</span>' +
             '<h2>' + escHtml(s.nameNL) + '</h2>' +
             '<p class="signature-species-detail-names"><em lang="la">' + escHtml(s.nameSci) + '</em>' +
+            (s.nameEN ? '<span><span aria-hidden="true">· </span><span lang="en">' + escHtml(s.nameEN) + '</span></span>' : '') +
             '</p>' + intro.badges + '</div>' +
         '</div>' + intro.gallery + '</div><div class="guide-detail-reading">' +
         '<div class="guide-audio" hidden></div>' +
@@ -974,7 +981,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
           '<p class="sd-guide-status" role="status"></p>' +
         '</div>' +
         tabBar('herkenning') +
-        '<div class="sd-panel" id="sdPanel-herkenning" role="tabpanel" aria-labelledby="sdTab-herkenning">' + recognitionPanel(s, null, true, true) + '</div>' +
+        '<div class="sd-panel" id="sdPanel-herkenning" role="tabpanel" aria-labelledby="sdTab-herkenning">' + recognitionPanel(s, null, true) + '</div>' +
         '<div class="sd-panel" id="sdPanel-status" role="tabpanel" aria-labelledby="sdTab-status" hidden>' + statusPanel(s) + '</div>' +
         '<div class="sd-panel" id="sdPanel-waar" role="tabpanel" aria-labelledby="sdTab-waar" hidden>' + wherePanel(s) + '</div>' +
         '<div class="sd-panel" id="sdPanel-mijn" role="tabpanel" aria-labelledby="sdTab-mijn" hidden>' +
@@ -1022,6 +1029,8 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       button.setAttribute('aria-pressed',String(!own && Number(button.dataset.galleryIndex) === galleryIndex)));
     const photoCount = sheet.querySelector('#guideGalleryCount');
     if (photoCount) photoCount.textContent = own ? 'Eigen foto' : (galleryIndex + 1) + ' / ' + gallery.length;
+    const photoLabel = sheet.querySelector('#guideGalleryLabel');
+    if (photoLabel) photoLabel.hidden = own;
     if (ctx?.collection) {
       ctx.media.delete(s.id);
       renderList(screenEl,undefined,ctx);
@@ -1237,7 +1246,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     }
     const photo = event.target.closest('[data-guide-image]');
     if (photo) {
-      if (photo.classList.contains('sd-hero-photo') && galleryIndex > 0) openOverviewViewer(photo,galleryIndex);
+      if ((trialPhotos.length || galleryIndex > 0) && photo.matches('.sd-guide-stock .sd-hero-photo')) openOverviewViewer(photo,galleryIndex);
       else {
         const {items,index} = guideGallery(photo);
         openViewer(photo.dataset.guideImage,photo.querySelector('img')?.alt || s.nameNL,photo,items,index);
@@ -1353,6 +1362,8 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     credit?.remove();
     hero.insertAdjacentHTML('afterend',photoInfoMarkup(photo));
     sheet.querySelector('#guideGalleryCount').textContent = (index + 1) + ' / ' + gallery.length;
+    const label = sheet.querySelector('#guideGalleryLabel');
+    if (label) label.textContent = guidePhotoRole(photo) || 'Gidsfoto';
     sheet.querySelectorAll('[data-gallery-index]').forEach(button =>
       button.setAttribute('aria-pressed',String(Number(button.dataset.galleryIndex) === index)));
   }

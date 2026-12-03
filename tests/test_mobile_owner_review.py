@@ -257,6 +257,7 @@ def main():
         names = intro.locator('.signature-species-detail-names')
         expect(names.locator('em')).to_have_text('Phylloscopus sibilatrix')
         expect(names.locator('[lang="en"]')).to_have_text('Wood Warbler')
+        flute.get_by_role('tab', name='Mijn waarnemingen', exact=True).click()
         gallery = flute.get_by_role('region', name='Eigen vogelfoto’s')
         media = gallery.get_by_role('button', name='Open Media Studio')
         expect(gallery.get_by_text('Nog geen foto bij een waarneming.')).to_be_visible()
@@ -304,7 +305,7 @@ def main():
         assert field.locator('svg path').first.get_attribute('d') != heath.locator('svg path').first.get_attribute('d')
         assert contrast(field.locator('svg'), '.sd-habitat') >= 3
         assert contrast(heath.locator('svg'), '.sd-habitat') >= 3
-        expect(harrier.get_by_role('tab', name='Waarnemingen').locator('[data-icon="observations"]')).to_have_count(1)
+        expect(harrier.get_by_role('tab', name='Mijn waarnemingen', exact=True).locator('[data-icon="observations"]')).to_have_count(1)
         harrier.locator('.sd-habitats').screenshot(path=str(SHOTS / 'mobile_owner_habitat_390.png'))
         close_species(harrier)
 
@@ -333,6 +334,7 @@ def main():
             }"""
             page.evaluate(await_fixture, {'sid': sid, 'name': name})
             card = open_species(page, name, sid)
+            card.get_by_role('tab', name='Mijn waarnemingen', exact=True).click()
             expect(card.locator('#speciesDetailPhotos img')).to_have_count(1)
             expect(card.locator('[data-guide-slot="hero"] .sd-guide-stock img')).to_be_visible()
             card.locator('[data-guide-slot="hero"] .sd-guide-action').click()
