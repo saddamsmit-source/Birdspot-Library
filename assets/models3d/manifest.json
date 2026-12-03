@@ -2729,6 +2729,200 @@
           "sha256": "468b3853a5472824eb9536750ea4ac1db75bdd4afce25d6c60b5b90d26ac902c"
         }
       ]
+    },
+    {
+      "id": "kleine-bonte-specht",
+      "species": "sp017",
+      "speciesLabel": "Kleine Bonte Specht",
+      "mode": "single",
+      "pose": "staand",
+      "guideStatus": "TEST_ONLY",
+      "variants": [
+        {
+          "key": "adult",
+          "label": "Volwassen",
+          "file": "assets/models3d/sp017-specht-volwassen.glb",
+          "aiGenerated": true,
+          "bytes": 7492884,
+          "sha256": "6693dcee8804e548c8b35fef1d55ab9b8e2ef2536717e129dc8421afa58afb8d"
+        }
+      ],
+      "anchors": {
+        "kruin": {
+          "position": [
+            -0.008687,
+            0.069164,
+            0.006097
+          ],
+          "normal": [
+            0.171554,
+            0.943916,
+            0.282121
+          ]
+        },
+        "rug": {
+          "position": [
+            -0.019434,
+            0.005558,
+            0.019171
+          ],
+          "normal": [
+            -0.3185,
+            -0.140506,
+            0.937452
+          ]
+        }
+      },
+      "chips": [
+        {
+          "key": "kruin",
+          "anchor": "kruin",
+          "label": "Kruin",
+          "text": {
+            "male": "Het volwassen mannetje heeft een rood petje op de kruin.",
+            "female": "Het volwassen vrouwtje heeft een lichte voorkruin en een donkere kruin zonder rood petje."
+          },
+          "view": {
+            "azimuth": 8,
+            "elevation": 34,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "rug",
+          "anchor": "rug",
+          "label": "Rug",
+          "text": "De rug heeft lichte dwarsbanden. De grote witte schoudervlek van de Grote Bonte Specht ontbreekt.",
+          "view": {
+            "azimuth": -38,
+            "elevation": 12,
+            "distanceFactor": 0.68
+          }
+        }
+      ],
+      "note": "Volwassen Kleine Bonte Specht · AI-model met Tripo High.",
+      "fallback": [
+        "Het volwassen mannetje heeft een rood petje op de kruin.",
+        "Het volwassen vrouwtje heeft een lichte voorkruin en een donkere kruin zonder rood petje.",
+        "De rug heeft lichte dwarsbanden. De grote witte schoudervlek van de Grote Bonte Specht ontbreekt."
+      ],
+      "fallbackImage": "assets/models3d/sp017-specht-preview.jpg",
+      "standingQuarterView": {
+        "azimuth": 16,
+        "elevation": 13,
+        "distanceFactor": 0.85
+      },
+      "standingTopView": true,
+      "sexes": [
+        {
+          "key": "male",
+          "label": "Mannetje"
+        },
+        {
+          "key": "female",
+          "label": "Vrouwtje",
+          "albedo": "assets/models3d/sp017-specht-vrouwtje.webp",
+          "bytes": 1322338,
+          "sha256": "2ad1b2dc677cbb3fb0f74f62873f117384bb23c56741c4aef5ac1e76decbefac"
+        }
+      ]
+    },
+    {
+      "id": "zwarte-specht",
+      "species": "sp018",
+      "speciesLabel": "Zwarte Specht",
+      "mode": "single",
+      "pose": "staand",
+      "guideStatus": "TEST_ONLY",
+      "variants": [
+        {
+          "key": "adult",
+          "label": "Volwassen",
+          "file": "assets/models3d/sp018-specht-volwassen.glb",
+          "aiGenerated": true,
+          "bytes": 5568740,
+          "sha256": "86b5405cc5b6db7af13a0051b232da753509b893093ca9213deccf829f3c5449"
+        }
+      ],
+      "anchors": {
+        "kruin": {
+          "position": [
+            0.017649,
+            0.206616,
+            0.0092
+          ],
+          "normal": [
+            -0.009435,
+            0.755964,
+            0.654545
+          ]
+        },
+        "snavel": {
+          "position": [
+            0.08062,
+            0.208642,
+            9.0e-05
+          ],
+          "normal": [
+            0.490577,
+            -0.870357,
+            -0.042576
+          ]
+        }
+      },
+      "chips": [
+        {
+          "key": "kruin",
+          "anchor": "kruin",
+          "label": "Kruin",
+          "text": {
+            "male": "Het volwassen mannetje heeft rood over de hele kruin.",
+            "female": "Bij het volwassen vrouwtje zit rood alleen op de achterkruin."
+          },
+          "view": {
+            "azimuth": 8,
+            "elevation": 34,
+            "distanceFactor": 0.5
+          }
+        },
+        {
+          "key": "snavel",
+          "anchor": "snavel",
+          "label": "Snavel",
+          "text": "De lange lichte dolksnavel steekt af tegen het zwarte verenkleed.",
+          "view": {
+            "azimuth": 25,
+            "elevation": 16,
+            "distanceFactor": 0.55
+          }
+        }
+      ],
+      "note": "Volwassen Zwarte Specht · AI-model met Tripo High.",
+      "fallback": [
+        "Het volwassen mannetje heeft rood over de hele kruin.",
+        "Bij het volwassen vrouwtje zit rood alleen op de achterkruin.",
+        "De lange lichte dolksnavel steekt af tegen het zwarte verenkleed."
+      ],
+      "fallbackImage": "assets/models3d/sp018-specht-preview.jpg",
+      "standingQuarterView": {
+        "azimuth": 16,
+        "elevation": 13,
+        "distanceFactor": 0.85
+      },
+      "standingTopView": true,
+      "sexes": [
+        {
+          "key": "male",
+          "label": "Mannetje"
+        },
+        {
+          "key": "female",
+          "label": "Vrouwtje",
+          "albedo": "assets/models3d/sp018-specht-vrouwtje.webp",
+          "bytes": 709716,
+          "sha256": "c8290d875aeec9b3736832a44aea8932d9621e211b2969556af2eb4624c49ec3"
+        }
+      ]
     }
   ]
 }
