@@ -36,11 +36,11 @@ export function mountGuideAudio(sheet, voice, voiceJump) {
     play.innerHTML = appIcon(paused ? 'play' : 'pause');
     play.setAttribute('aria-label', paused ? 'Speel opname af' : 'Pauzeer opname');
   };
-  const error = first.querySelector('.sd-audio-error');
+  const error = first.querySelector('.sd-audio-error').cloneNode(true);
   error.hidden = true;
-
+  first.hidden = true;
   current.hidden = false;
-  current.append(player, first);
+  current.append(player,error);
   for (const event of ['timeupdate','durationchange','play','pause','ended']) audio.addEventListener(event,sync);
   progress.addEventListener('input', () => { audio.currentTime = Number(progress.value); sync(); });
   play.addEventListener('click', () => {

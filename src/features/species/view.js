@@ -15,6 +15,7 @@ import { loadFieldWeather } from '../../services/fieldWeather.js';
 import { mountPhotoSettings } from '../photography/settings.js';
 import { hasSpeciesModel, speciesModelButton, mountSpeciesModel } from './model3dEntry.js';
 
+import { GUIDE_PHOTOS } from './guidePhotos.js';
 import { getPreferredGuideCover, mountPersonalGuide, personalGuideSlot } from './personalGuide.js';
 import { closePhotoInfo, photoInfoMarkup } from '../../utils/photoInfo.js';
 import { collectionStats, guideViews, markViewed, nl, preferredView, recentlyViewed, saveGuideView, silhouettes, speciesById } from './guideViews.js';
@@ -132,12 +133,13 @@ async function personalMedia(speciesId, sightings) {
 
 const photoBlob = item => item.blob instanceof Blob && (item.blob.type || item.type || '').startsWith('image/');
 const guideImage = bird => guideHeroPhoto(bird.id);
+const guideThumbnail = id => GUIDE_PHOTOS[id] || guideHeroPhoto(id);
 const imageSource = photo => assetUrl(photo.thumb || photo.thumbnail || photo.image);
 
 async function loadSpeciesThumb(speciesId) {
   const preferred = await getPreferredGuideCover(speciesId).catch(() => null);
   if (preferred) return getPhotoUrl(preferred);
-  const guide = guideHeroPhoto(speciesId);
+  const guide = guideThumbnail(speciesId);
   if (guide) return guide.thumb || guide.thumbnail || guide.image;
   const sightings = guideSightings().filter(record => record.speciesId === speciesId);
   if (!sightings.length) return null;
@@ -512,7 +514,10 @@ function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
   ctx.results = results;
   const selectedLetter = letters.querySelector('select')?.value || '';
   letters.innerHTML = buckets.size > 1 ? `<label class="sr-only" for="guideLetter">Ga naar letter</label>
-    <select id="guideLetter"><option value="">Ga naar letter</option>${[...buckets.keys()].map(letter => `<option>${letter}</option>`).join('')}</select>` : '';
+    <select id="guideLetter"><option value="">Ga naar letter</option>${[...buckets.keys()].map(letter => `<option>${letter}</option>`).join('')}</select>
+    <div class="guide-letters" role="group" aria-label="Ga naar letter">
+      ${[...buckets.keys()].map(letter => `<button type="button" class="guide-button" data-guide-letter="${letter}" aria-label="Ga naar ${letter}">${letter}</button>`).join('')}
+    </div>` : '';
   if (buckets.has(selectedLetter) && letters.firstElementChild) letters.querySelector('select').value = selectedLetter;
   const grid = collection || (grouped && !ctx.groupCompact);
   list.className = 'species-list' + (grid ? ' guide-grid' : '') + (collection ? ' guide-collection-grid' : '');
@@ -541,7 +546,7 @@ function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
       updateCollectionCard(el,ctx,bird,generation);
     } else if (!grid) {
       const thumb = list.querySelector(`[data-id="${bird.id}"] .species-row__thumb`);
-      const fallback = guideImage(bird);
+      const fallback = guideThumbnail(bird.id);
       if (fallback) mountSpeciesThumb(thumb,fallback.thumb || fallback.thumbnail || fallback.image,ctx);
       loadSpeciesThumb(bird.id).then(url => {
         if (ctx.destroyed || generation !== ctx.listGeneration) revokePhotoUrl(url);
@@ -691,20 +696,20 @@ function bindEvents(el, ctx) {
     ctx.groupQuery = event.target.value;
     change();
   },{signal});
+  function jumpToLetter(letter) {
+    const index = ctx.results.findIndex(bird => initial(bird) === letter);
+    if (index >= ctx.pageLimit) { ctx.pageLimit = index + LIST_PAGE; change({keepPage:true}); }
+    const heading = el.querySelector('#guide-label-' + letter);
+    if (heading) {
+      heading.scrollIntoView({block:'start'});
+      heading.focus({preventScroll:true});
+    }
+  }
   el.addEventListener('change',event => {
     const control = event.target;
     if (control.id === 'guideGroupFilter') { ctx.family = control.value; change(); }
     if (control.id === 'guideFamilyPicker') { ctx.group = control.value; ctx.groupQuery = ''; change(); }
-    if (control.id === 'guideLetter' && control.value) {
-      const letter = control.value;
-      const index = ctx.results.findIndex(bird => initial(bird) === letter);
-      if (index >= ctx.pageLimit) { ctx.pageLimit = index + LIST_PAGE; change({keepPage:true}); }
-      const heading = el.querySelector('#guide-label-' + letter);
-      if (heading) {
-        heading.scrollIntoView({block:'start'});
-        heading.focus({preventScroll:true});
-      }
-    }
+    if (control.id === 'guideLetter' && control.value) jumpToLetter(control.value);
   },{signal});
   el.addEventListener('error', event => {
     if (event.target.matches('.guide-picture img')) event.target.remove();
@@ -723,7 +728,8 @@ function bindEvents(el, ctx) {
       if (row) openDetail(row.dataset.id,el,row.querySelector('.species-row__name'));
       return;
     }
-    const {quickFilter, guideView, collection, guideClear, guideGroup, guideShape, cat, region, season, speciesFav, guideBird} = button.dataset;
+    const {quickFilter, guideView, collection, guideClear, guideGroup, guideShape, cat, region, season, speciesFav, guideBird, guideLetter} = button.dataset;
+    if (guideLetter) { jumpToLetter(guideLetter); return; }
     if (quickFilter) { showFilters(ctx.filterMode === quickFilter ? '' : quickFilter,button); return; }
     if (guideView) { ctx.view = guideView; saveGuideView(guideView); change(); return; }
     if (collection) { ctx.collection = collection; change(); return; }
@@ -1233,6 +1239,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     }
     const compare = event.target.closest('[data-compare-species]');
     if (compare) {
+      if (previous?.id === compare.dataset.compareSpecies) { back(); return; }
       const snapshot = {
         id: speciesId, tab: selectedTab, linked: linkedDetail, previous,
         top: panel.scrollTop, galleryIndex, compareId: compare.dataset.compareSpecies,

@@ -282,7 +282,7 @@ def main():
       # Final page should not be wider than mobile viewport.
       for width in (320,360,390,430):
         p.set_viewport_size({"width":width,"height":844})
-        assert p.locator('.signature-species-hero').is_visible()
+        assert p.get_by_role('heading',name='Soortengids').is_visible()
         assert p.evaluate("() => document.documentElement.scrollWidth<=window.innerWidth+2"),width
       assert not errors,errors
       print("PASS: daily photo, personal shortcuts, stacked months, cross-year tap/keyboard and return")
