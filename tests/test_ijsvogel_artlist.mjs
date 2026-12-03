@@ -10,7 +10,7 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url));
 const { models } = JSON.parse(read('assets/models3d/manifest.json'));
 
 test('only approved species offer the 3D entry without a preview flag', () => {
-  const approved = new Set(['sp005', 'sp016', 'sp019', 'sp029', 'sp030', 'sp031', 'sp032', 'sp063', 'sp064', 'sp075', 'sp082', 'sp245', 'sp253']);
+  const approved = new Set(['sp005', 'sp016', 'sp017', 'sp018', 'sp019', 'sp020', 'sp029', 'sp030', 'sp031', 'sp032', 'sp063', 'sp064', 'sp075', 'sp082', 'sp245', 'sp253']);
   const released = new Set();
   for (const id of approved) assert.equal(hasSpeciesModel(id), true);
   assert.equal(hasSpeciesModel('constructor'), false);

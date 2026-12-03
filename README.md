@@ -5,6 +5,14 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.135 · Drie nieuwe spechten op de soortkaarten
+
+Zoek **Kleine Bonte Specht**, **Zwarte Specht** of **Middelste Bonte Specht**
+onder **Soorten** en tik op **3D bekijken**. Op de Middelste Bonte Specht
+vergelijkt **Kruin** twee volwassen voorbeelden onder dezelfde kijkhoek.
+Beide hebben een rode kruin. Met **Bewaar offline** kun je elke soort zonder
+netwerk heropenen. Zie de [veldtoets](docs/3d/spechten-veldtoets.md).
+
 ## Aviandra 1.27.134 · Besloten 3D-proef voor twee spechten
 
 Open de proef met `?3dtest=1`. Zoek **Kleine Bonte Specht** of **Zwarte Specht**
