@@ -73,9 +73,21 @@ export function openSpeciesPicker(onSelect, { recentIds = [], guideStyle = false
   ov.querySelector('#spPickerClose').addEventListener('click', close);
   ov.querySelector('.sheet__handle').addEventListener('click', close);
   if (guideStyle) ov.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    event.preventDefault();
-    close();
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close();
+    } else if (['Enter', ' '].includes(event.key) && event.target.matches('[role="option"]')) {
+      event.preventDefault();
+      event.target.click();
+    } else if (event.key === 'Tab') {
+      const controls = [...ov.querySelectorAll('button, input, [role="option"]')].filter(el => el.getClientRects().length);
+      const first = controls[0], last = controls.at(-1);
+      const from = event.shiftKey ? first : last;
+      if (event.target === from) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    }
   });
 
   ov.querySelector('#spPickerSearch').addEventListener('input', e => {
@@ -99,8 +111,10 @@ export function openSpeciesPicker(onSelect, { recentIds = [], guideStyle = false
     onSelect(sp);
   });
 
-  // Focus zoekbalk na animatie
-  focusTimer = setTimeout(() => ov.querySelector('#spPickerSearch')?.focus(), 120);
+  // The comparison picker must receive Escape from the moment it opens.
+  const search = ov.querySelector('#spPickerSearch');
+  if (guideStyle) search.focus({preventScroll:true});
+  else focusTimer = setTimeout(() => search.focus(), 120);
   return close;
 }
 

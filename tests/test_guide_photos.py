@@ -3,6 +3,28 @@ import json,threading
 from playwright.sync_api import expect, sync_playwright
 from test_cinematic_wetland import Server,Quiet,ROOT
 
+def assert_clear_hero(page, sid, width):
+ geometry = page.locator(f'#detailThumb-{sid} img').evaluate('''img => {
+   const box = img.getBoundingClientRect();
+   const css = getComputedStyle(img);
+   const title = document.querySelector('.signature-species-detail-intro h2').getBoundingClientRect();
+   if (css.objectFit === 'contain') {
+     return { fit: css.objectFit, photoBottom: box.bottom - parseFloat(css.paddingBottom), titleTop: title.top };
+   }
+   // The portret of Pimpelmees is the only full-bleed source. Check the whole
+   // bird's measured bounds in the 1600×1067 photo, from tail to beak and toes.
+   const scale = Math.max(box.width / img.naturalWidth, box.height / img.naturalHeight);
+   const [xPercent, yPercent] = css.objectPosition.split(' ').map(value => parseFloat(value) / 100);
+   const x = box.left + (box.width - img.naturalWidth * scale) * xPercent;
+   const y = box.top + (box.height - img.naturalHeight * scale) * yPercent;
+   return { fit: css.objectFit, portrait: img.src.endsWith('/assets/species/sp030.webp'),
+     inFrame: x + 150 * scale >= box.left && x + 1030 * scale <= box.right && y + 180 * scale >= box.top,
+     photoBottom: y + 905 * scale, titleTop: title.top };
+ }''')
+ assert geometry['fit'] == 'contain' or (geometry['fit'] == 'cover' and geometry['portrait'] and geometry['inFrame']), (width, sid, geometry)
+ assert geometry['titleTop'] >= geometry['photoBottom'] - 1, (width, sid, geometry)
+
+
 def main():
  photos=json.loads((ROOT/'assets/species/credits.json').read_text())
  guide_media=json.loads((ROOT/'assets/species/field-guide-media.json').read_text())
@@ -38,7 +60,7 @@ def main():
      hero=p.locator(f'#detailThumb-{sid} img')
      p.wait_for_function('(id)=>{const i=document.querySelector("#detailThumb-"+id+" img");return i&&i.complete&&i.naturalWidth>0}',arg=sid)
      assert hero.get_attribute('src').endswith(hero_paths.get(sid, photo['image'])), (sid, hero.get_attribute('src'), photo['image'])
-     assert hero.evaluate('(i)=>getComputedStyle(i).objectFit')=='contain'
+     assert_clear_hero(p, sid, width)
      credit=p.locator(f'#detailThumb-{sid} .photo-info')
      assert credit.locator('summary').is_visible()
      assert not credit.locator('.photo-info__panel').is_visible()
@@ -72,9 +94,6 @@ def main():
       flight=p.locator('#sdPanel-herkenning section[aria-label="In vlucht"] [data-plumage="adult_f"] img[src$="-adult_f.webp"]')
       flight.evaluate('i => i.decode()')
       assert flight.count() == 1 and flight.bounding_box()['width'] > 100
-     # The title must not obscure the photo.
-     geometry=p.evaluate('''(id)=>{const i=document.querySelector('#detailThumb-'+id+' img').getBoundingClientRect();const t=document.querySelector('.signature-species-detail-intro').getBoundingClientRect();return {imageBottom:i.bottom,titleTop:t.top}}''',sid)
-     assert geometry['titleTop'] >= geometry['imageBottom'], (width,sid,geometry)
      p.get_by_role('button',name='Sluit soortdetail',exact=True).click()
      p.locator('.signature-species-detail-overlay').wait_for(state='detached')
     # Explicit broken-photo state, no unrelated external fallback image.

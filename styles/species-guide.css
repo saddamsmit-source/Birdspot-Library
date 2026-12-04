@@ -492,7 +492,7 @@
 .guide-detail .signature-species-detail-top button.is-on { color:#edcd8b; }
 .guide-detail .signature-species-detail-top button.is-on svg { fill:currentColor; }
 .guide-detail .signature-species-detail-sheet .sheet__content {
-  padding:0 var(--guide-gutter) calc(env(safe-area-inset-bottom,0px) + 35px);
+  padding:0 var(--guide-gutter) 8px;
 }
 .guide-detail .signature-species-detail-hero {
   margin:0 calc(-1 * var(--guide-gutter));
@@ -509,7 +509,8 @@
 .guide-detail .signature-species-detail-image .sd-guide-own img { width:100%;height:100%;object-fit:contain; }
 .guide-detail .signature-species-detail-image .sd-guide-action {
   min-height:44px;
-  bottom:5px;
+  top:5px;
+  bottom:auto;
   left:8px;
   border:1px solid #87968a;
   color:#faf3e6;
@@ -529,24 +530,17 @@
   font-size:clamp(31px,8vw,50px);
   letter-spacing:-.03em;
 }
-.guide-detail .signature-species-detail-intro .signature-eyebrow { color:#e7cc92;font-size:.73rem; }
+.guide-detail .signature-species-detail-intro .signature-eyebrow { display:block;margin-top:5px;color:var(--guide-muted);font-size:.64rem; }
 .guide-detail-badges { display:flex;flex-wrap:wrap;gap:6px;margin-top:8px; }
 .guide-detail-badges span {
+  display:inline-flex;align-items:center;gap:4px;
   padding:3px 8px;
   border:1px solid #819586;
   color:#f9f2e4;
   font-size:.73rem;
   border-radius:30px;
 }
-.guide-detail-badges span:first-child::before {
-  content:"";
-  display:inline-block;
-  margin-right:5px;
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:#b9daaa;
-}
+.guide-detail-badges svg { width:13px;height:13px;flex:none;color:var(--sd-month-color,var(--guide-gold)); }
 .guide-detail .guide-hero-missing { align-content:center;gap:6px;opacity:1!important; }
 .guide-hero-missing svg { width:44px;height:44px; }
 .guide-hero-missing small { color:#faf3e6;font:500 .9rem var(--font-body); }
@@ -643,19 +637,21 @@
 }
 .guide-bird-facts .sd-tile,.guide-breeding {
   display:grid;
-  justify-items:center;
-  text-align:center;
+  grid-template-columns:22px minmax(0,1fr);
+  grid-template-rows:auto auto;
+  justify-items:start;
+  text-align:start;
   align-content:center;
-  gap:4px;
-  padding:5px;
-  min-height:62px;
+  gap:3px 7px;
+  padding:6px 8px;
+  min-height:52px;
   border:1px solid var(--guide-line);
   border-radius:10px;
   background:var(--guide-card);
   color:var(--guide-ink);
   overflow-wrap:anywhere;
 }
-.guide-bird-facts :is(svg,.sd-icon) { width:18px;height:18px;color:var(--guide-gold); }
+.guide-bird-facts :is(.sd-tile,.guide-breeding)>:is(svg,.sd-icon) { grid-row:1 / span 2;align-self:center;width:20px;height:20px;color:var(--guide-gold); }
 .guide-bird-facts :is(.sd-tile__label,.guide-breeding span) { color:var(--guide-muted);font-size:.73rem; }
 .guide-bird-facts :is(.sd-tile__value,.guide-breeding strong) { color:var(--guide-ink);font-size:.85rem; }
 .guide-detail-tiles { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0; }
@@ -702,13 +698,15 @@
 .guide-related-cards em { color:var(--guide-muted);font-size:.69rem;line-height:1.18; }
 .guide-detail .sd-tabs {
   position:sticky;
-  inset-block-start:53px;
+  inset-block-end:8px;
   z-index:4;
   grid-template-columns:repeat(4,minmax(0,1fr));
   margin-top:12px;
   padding:4px;
-  background:var(--guide-soft);
+  background:var(--guide-card);
   border:1px solid var(--guide-line);
+  border-radius:16px;
+  box-shadow:0 3px 12px #07191080;
 }
 .guide-detail .sd-tab {
   min-width:44px;
@@ -724,8 +722,8 @@
   background:var(--guide-selected);
   border-color:var(--guide-selected);
 }
-.guide-detail :is(#guideHabitat,#sdVoice,#guideDistribution,#guideSeason) { scroll-margin-block-start:124px; }
-.guide-detail #sdTab-herkenning { scroll-margin-block-start:65px; }
+.guide-detail :is(.sd-cmp-tab,.sd-compare-open) { min-width:44px;min-height:44px; }
+.guide-detail :is(.sd-panel,#guideHabitat,#sdVoice,#guideDistribution,#guideSeason) { scroll-margin-block-start:63px; }
 .guide-detail-feedback { font-size:.8rem;color:var(--guide-muted);padding:3px 0; }
 .guide-detail-feedback label { display:grid;gap:4px; }
 .guide-detail-feedback input { width:100%;min-height:44px;padding:4px;background:var(--guide-card);color:var(--guide-ink);border:1px solid var(--guide-line);border-radius:8px; }
@@ -740,7 +738,6 @@
     padding-top:14px;
   }
   .guide-detail .signature-species-detail-hero { margin:0;border-radius:16px;overflow:hidden; }
-  .guide-detail .signature-species-detail-image { height:clamp(205px,31vw,370px); }
   .guide-detail .signature-species-detail-intro { padding-inline:15px; }
   .guide-detail .signature-species-detail-intro h2 { font-size:clamp(32px,4.7vw,50px); }
   .guide-detail .sd-tab { font-size:.85rem; }
@@ -811,17 +808,42 @@
   max-height:calc(100dvh - var(--nav-h) - env(safe-area-inset-bottom,0px) - max(env(safe-area-inset-top,0px),6px));
 }
 body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.signature-lightbox)) #app-nav { z-index:151; }
+.guide-detail .signature-species-detail-hero { --guide-caption-overlap:clamp(40px,12vw,58px); }
 .guide-detail .signature-species-detail-image {
-  height:clamp(170px,59vw,370px);
+  height:clamp(245px,79vw,410px);
   background:radial-gradient(ellipse at 42% 25%,#31452a,#142a1b 65%,#0d231a);
 }
-.guide-detail .signature-species-detail-image .sd-hero-photo img { object-fit:contain; }
+@media (min-width:780px) {
+  .guide-detail .signature-species-detail-image { height:clamp(245px,31vw,410px); }
+}
+.guide-detail .signature-species-detail-hero:not(:is(.has-guide-photo,.has-personal-cover)) .signature-species-detail-image {
+  height:clamp(120px,38vw,180px);
+}
+.guide-detail .signature-species-detail-image .sd-hero-photo { touch-action:pan-y; }
+.guide-detail .signature-species-detail-image .sd-hero-photo img {
+  object-fit:contain;
+  padding-bottom:calc(var(--guide-caption-overlap) - 12px);
+}
+/* The mobile frame can fill this source while keeping the head, feet and tail clear. */
+@media (max-width:649px) {
+  .guide-detail .signature-species-detail-image .sd-hero-photo img[src$="/assets/species/sp030.webp"] {
+    object-fit:cover;object-position:24% 50%;padding:0;
+  }
+}
 .guide-detail .signature-species-detail-intro {
   position:relative;
-  margin-top:0;
-  padding-block:4px 5px;
-  background:linear-gradient(180deg,#0d231ae8,var(--guide-ground) 70%);
+  padding-block:6px 3px;
+  background:var(--guide-ground);
+  pointer-events:none;
 }
+.guide-detail .signature-species-detail-hero:is(.has-guide-photo,.has-personal-cover) .signature-species-detail-intro {
+  margin-top:calc(-1 * var(--guide-caption-overlap));
+  padding-top:12px;
+  background:linear-gradient(180deg,transparent 0,#0d231af5 11px,var(--guide-ground) 64px);
+}
+.guide-detail .signature-species-detail-intro h2 { margin-bottom:1px; }
+.guide-detail .signature-species-detail-intro .signature-eyebrow { margin-top:2px; }
+.guide-detail-badges { margin-top:5px; }
 .guide-detail .signature-species-detail-intro h2::after,
 .guide-compare-body h2::after,
 .guide-month-map h3#guideDistribution::after {
@@ -833,20 +855,26 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
   border-radius:3px;
   background:var(--guide-gold);
 }
-.guide-hero-meta { display:flex;align-items:end;justify-content:space-between;gap:8px; }
+.guide-detail .signature-species-detail-intro h2::after { height:2px;margin-top:3px; }
+.guide-hero-meta { display:flex;align-items:end;justify-content:space-between;gap:7px; }
 .guide-hero-meta output {
+  display:inline-flex;align-items:center;gap:5px;
+  margin-inline-start:auto;
   flex:none;
-  margin-top:7px;
-  padding:4px 8px;
+  margin-top:5px;
+  padding:2px 8px;
   color:var(--guide-ink);
   border:1px solid var(--guide-line);
   border-radius:20px;
   font-size:.75rem;
 }
-.guide-gallery-strip { grid-auto-columns:clamp(58px,19%,106px);align-items:start;gap:6px; }
+.guide-hero-meta output svg { width:15px;height:15px; }
+.guide-gallery-strip { grid-auto-columns:clamp(68px,26%,120px);align-items:start;gap:8px; }
+.guide-gallery-strip[data-gallery-size="2"] { grid-auto-columns:minmax(0,1fr);grid-template-columns:repeat(2,minmax(0,1fr)); }
+.guide-gallery-strip[data-gallery-size="3"] { grid-auto-columns:minmax(0,1fr);grid-template-columns:repeat(3,minmax(0,1fr)); }
 .guide-gallery-thumb {
   display:grid;
-  grid-template-rows:auto minmax(1.7em,auto);
+  grid-template-rows:auto minmax(1.2em,auto);
   gap:4px;
   width:100%;
   aspect-ratio:auto;
@@ -864,7 +892,7 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
   display:grid;
   place-items:center;
   width:100%;
-  aspect-ratio:1.04;
+  aspect-ratio:1.4;
   overflow:hidden;
   border:1px solid var(--guide-line);
   border-radius:10px;
@@ -889,14 +917,14 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
   display:flex;
   align-items:center;
   gap:6px;
-  padding:3px 5px;
+  padding:3px 7px;
   border:1px solid var(--guide-line);
   border-radius:13px;
   background:var(--guide-card);
 }
 .guide-detail-media-bar:not(:has(.guide-audio:not([hidden]),[data-open-species-model])) { display:none; }
 .guide-detail-media-bar .guide-audio { flex:1;min-width:0;border:0;background:none; }
-.guide-detail-media-bar .guide-audio-row { padding:0; }
+.guide-detail-media-bar .guide-audio-row { padding:0;min-height:44px; }
 .guide-detail-actions { flex:none;padding:0; }
 .guide-detail-actions [data-open-species-model] {
   display:flex;
@@ -921,20 +949,25 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
 .guide-detail-tiles button small { color:var(--guide-muted);font:500 .68rem/1.14 var(--font-body); }
 .guide-detail [data-guide-month-map],
 .guide-detail #guideRecognition,
+.guide-detail #guideRecognition > :is(.kb-quick,.sd-callout),
 .guide-detail #guideHabitat,
-.guide-detail #sdVoice { scroll-margin-block-start:118px; }
+.guide-detail #sdVoice { scroll-margin-block-start:63px; }
 .guide-compare-link {
   display:flex;align-items:center;gap:4px;min-height:44px;min-width:44px;flex:none;
   color:var(--guide-gold);font-size:.77rem;
 }
 .guide-compare-link svg { width:15px;height:15px; }
-@media (max-width:530px) {
+@media (max-width:460px) {
   .guide-detail-media-bar:has([data-open-species-model]) .guide-audio-row {
-    grid-template-columns:44px minmax(0,1fr) 44px;
-    gap:2px;
+    grid-template-columns:44px minmax(0,1fr) clamp(44px,12vw,60px) 44px;
+    gap:3px;
   }
-  .guide-detail-media-bar:has([data-open-species-model]) .guide-audio-row :is(input,output) { display:none; }
-  .guide-detail-media-bar:has([data-open-species-model]) .guide-audio-caption strong { font-size:.83rem; }
+  .guide-detail-media-bar:has([data-open-species-model]) .guide-audio-row output { display:none; }
+  .guide-detail-media-bar:has([data-open-species-model]) .guide-audio-caption strong { font-size:.85rem; }
+}
+@media (max-width:365px) {
+  .guide-detail-media-bar:has([data-open-species-model]) .guide-audio-row { grid-template-columns:44px minmax(0,1fr) 44px; }
+  .guide-detail-media-bar:has([data-open-species-model]) .guide-audio-row input { display:none; }
 }
 
 /* Vergelijk soorten */
@@ -948,7 +981,8 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
   align-items:center;gap:12px;padding:4px var(--guide-gutter);
   background:var(--guide-ground);border-bottom:1px solid var(--guide-line);
 }
-.guide-compare-top .guide-brand { color:var(--guide-gold); }
+.guide-compare-top .guide-brand,
+.guide-detail .signature-species-detail-top .guide-brand { color:var(--guide-ink);font:700 clamp(1.24rem,4.6vw,1.52rem)/1 var(--font-display); }
 .guide-compare-back,
 .guide-month-zoom button {
   display:grid;place-items:center;width:44px;height:44px;
@@ -961,7 +995,9 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
 .guide-compare-roles,.guide-map-layers,.guide-month-seasons {
   display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;
 }
-.guide-compare-roles,.guide-map-layers { padding:3px;border:1px solid var(--guide-line);border-radius:18px;background:var(--guide-card); }
+.guide-compare-roles,.guide-map-layers { padding:3px;border:1px solid var(--guide-line);border-radius:20px;background:var(--guide-card); }
+.guide-compare-roles button + button:not([aria-pressed="true"]) { box-shadow:-1px 0 var(--guide-line); }
+.guide-compare-roles button[aria-pressed="true"] + button { box-shadow:none; }
 .guide-compare-roles button,.guide-map-layers button,.guide-month-seasons button {
   display:flex;justify-content:center;align-items:center;gap:4px;
   min-height:44px;min-width:44px;padding:4px;color:var(--guide-ink);border-radius:15px;font-size:.81rem;
@@ -973,39 +1009,41 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
 .guide-month-seasons button[aria-pressed="true"] {
   background:var(--guide-selected);color:var(--guide-selected-ink);font-weight:700;
 }
-.guide-compare-role-label {
-  display:flex;align-items:center;gap:9px;margin:12px 0 6px;color:var(--guide-muted);font-style:italic;
-}
+.guide-compare-role-label { display:flex;align-items:center;gap:9px;margin:12px 0 8px;color:var(--guide-ink);font:italic 600 1.03rem/1.2 var(--font-display); }
 .guide-compare-role-label::after { content:"";height:1px;flex:1;background:var(--guide-line); }
 .guide-compare-cards { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px; }
 .guide-compare-cards article {
   min-width:0;border:1px solid var(--guide-line);border-radius:13px;
   background:var(--guide-card);overflow:hidden;
 }
-.guide-compare-image { position:relative;display:grid;aspect-ratio:1;background:#10251c; }
+.guide-compare-image { position:relative;display:grid;aspect-ratio:4/3;background:#10251c; }
 .guide-compare-photo,.guide-compare-missing {
   width:100%;height:100%;min-height:44px;
   position:relative;display:grid;align-content:center;justify-items:center;gap:4px;overflow:hidden;
 }
 .guide-compare-photo img { position:absolute;inset:0;width:100%;height:100%;object-fit:contain; }
+.guide-compare-photo img[data-compare-framing] { object-fit:cover; }
+.guide-compare-photo img[data-compare-framing="blue-tit"] { object-position:50% 43%; }
 .guide-compare-photo > svg {
   position:absolute;inset-block-start:7px;inset-inline-start:7px;width:25px;height:25px;padding:4px;
   color:var(--guide-ink);background:var(--guide-ground);border-radius:50%;
 }
 .guide-compare-photo:focus-visible { outline-offset:-4px;z-index:1; }
 .guide-compare-missing { padding:5px;text-align:center;color:var(--guide-muted);font-size:.8rem; }
-.guide-compare-name { padding:7px 8px 9px;overflow-wrap:anywhere; }
+.guide-compare-name { padding:9px 9px 10px;overflow-wrap:anywhere; }
 .guide-compare-name h3 { margin:0;font:700 clamp(1.12rem,5vw,1.9rem)/1.14 var(--font-display);color:var(--guide-ink); }
 .guide-compare-name p { margin:4px 0;color:var(--guide-muted);font-size:.72rem;font-style:italic; }
-.guide-compare-name .guide-compare-choose { min-height:44px;color:var(--guide-gold);border-color:var(--guide-gold); }
+.guide-compare-name .guide-compare-choose { min-height:44px;margin:3px auto 0;color:var(--guide-gold);border-color:var(--guide-gold);border-radius:20px; }
+.guide-compare-name .guide-compare-choose svg { width:16px;height:16px;flex:none; }
 .guide-compare-differences h3 { margin:15px 0 6px;color:var(--guide-ink);font:700 1.4rem/1.15 var(--font-display); }
 .guide-compare-differences table { width:100%;table-layout:fixed;border-collapse:collapse; }
 .guide-compare-differences table :is(th,td) {
   padding:7px 5px;line-height:1.24;color:var(--guide-ink);font-size:.84rem;text-align:left;
   border-top:1px solid var(--guide-line);overflow-wrap:anywhere;
 }
-.guide-compare-differences th[scope="row"] { width:24%;color:var(--guide-gold); }
-.guide-compare-differences table td + td { border-left:1px solid var(--guide-line); }
+.guide-compare-differences th[scope="row"] { width:24%;color:var(--guide-gold);font-family:var(--font-display); }
+.guide-compare-differences table td { border-left:1px solid var(--guide-line); }
+.guide-compare-differences table tr:first-child > * { border-top:0; }
 .guide-compare-differences > div,
 .guide-compare-sound details,
 .guide-month-controls,
@@ -1013,7 +1051,6 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
   border:1px solid var(--guide-line);border-radius:12px;background:var(--guide-card);
 }
 .guide-compare-note,.guide-month-absence { margin:0;padding:12px;color:var(--guide-muted); }
-.guide-compare-sound:empty { display:none; }
 .guide-compare-sound { margin-top:12px; }
 .guide-compare-sound summary,.guide-month-source summary {
   display:flex;align-items:center;gap:7px;padding:7px 9px;min-height:44px;cursor:pointer;color:var(--guide-ink);
@@ -1041,14 +1078,17 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
   min-height:31px;margin-bottom:5px;color:var(--guide-muted);font-size:.83rem;
 }
 .guide-map-status {
-  border-radius:22px;padding:4px 10px;
-  background:var(--sd-month-color,var(--guide-card));color:var(--sd-month-ink,var(--on-brand));font-weight:700;
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid var(--guide-line);border-radius:22px;padding:5px 10px;
+  background:var(--guide-card);color:var(--guide-ink);font-weight:700;
 }
+.guide-map-status::before { content:"";width:7px;height:7px;border-radius:50%;background:var(--sd-month-color,var(--guide-gold)); }
+.guide-map-status[data-month-kind="zomergast"] { background:#43351e;color:var(--guide-gold);border-color:#ad9061; }
 .guide-map-layers { margin-bottom:9px; }
 .guide-map-layers button { font-size:.77rem; }
 .guide-month-frame {
   position:relative;overflow:hidden;border:1px solid var(--guide-line);
-  border-radius:14px;background:#1c333b;
+  border-radius:15px;background:#14343c;
 }
 .guide-month-svg { display:block;width:100%;height:auto;max-height:430px;aspect-ratio:1.04; }
 .guide-map-badge {
@@ -1057,9 +1097,9 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
 }
 .guide-month-land { fill:#486353; }
 .guide-month-neighbour { fill:#324740;stroke:#718d7e;stroke-width:1.4; }
-.guide-month-water { fill:#1c333b;stroke:#718d7e;stroke-width:1; }
+.guide-month-water { fill:#14343c;stroke:#718d7e;stroke-width:1; }
 .guide-month-outline { fill:none;stroke:#adc4ae;stroke-width:2; }
-.guide-month-labels { fill:#d6e5dc;font:21px var(--font-body); }
+.guide-month-labels { fill:#e0ede5;font:28px var(--font-body); }
 .guide-month-labels text:first-child { font-style:italic; }
 .guide-month-grid rect { fill:none;stroke:#93a590;stroke-width:1;stroke-opacity:.43; }
 .guide-month-grid rect[data-coverage="insufficient"] { fill:url(#guideMonthHatch); }
@@ -1071,8 +1111,12 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
 .guide-month-mark[data-band="2"],.guide-month-legend i[data-band="2"] { --guide-map-marker:#f9c869; }
 .guide-month-mark[data-band="3"],.guide-month-legend i[data-band="3"] { --guide-map-marker:#e8a745; }
 .guide-month-zoom { position:absolute;right:6px;bottom:6px;display:grid;gap:4px; }
-.guide-month-zoom button { font-size:1.2rem; }
+.guide-month-zoom button { font-size:1.2rem;background:#0d2b21; }
 .guide-month-zoom button:disabled { opacity:.58; }
+.guide-month-map-credit {
+  position:absolute;bottom:7px;left:8px;max-width:calc(100% - 65px);padding:3px 7px;
+  border-radius:14px;background:#102721;color:#fff5e3;font-size:.67rem;line-height:1.25;
+}
 .guide-month-legend {
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;margin:4px 0;padding:0;
   list-style:none;color:var(--guide-ink);font-size:.73rem;
@@ -1082,21 +1126,32 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
 .guide-month-legend li:last-child i { width:14px;height:14px; }
 .guide-month-legend li:nth-child(3) i { width:12px;height:12px; }
 .guide-month-metric { margin:7px 0 2px;color:var(--guide-ink);font-size:.79rem;font-weight:650; }
-.guide-month-key { display:flex;gap:3px 8px;flex-wrap:wrap;margin:5px 0;color:var(--guide-muted);font-size:.69rem; }
 .guide-month-layer p:not(.guide-month-absence),.guide-month-source p { color:var(--guide-muted); }
-.guide-month-layer #guideMonthDescription,.guide-month-attribution { margin:5px 0;font-size:.73rem;line-height:1.28; }
 .guide-month-attribution a,.guide-month-source a { color:inherit;text-decoration:underline; }
 .guide-month-controls { margin-top:10px;padding:8px; }
 .guide-month-head { display:flex;justify-content:space-between;gap:7px;font-size:.92rem;font-weight:700; }
 .guide-month-head output { color:var(--guide-gold);text-transform:capitalize; }
-.guide-month-controls input { height:44px;width:100%;accent-color:var(--guide-gold); }
+.guide-month-controls input { height:44px;width:100%;appearance:none;background:transparent;cursor:pointer; }
+.guide-month-controls input::-webkit-slider-runnable-track {
+  height:4px;border-radius:3px;
+  background:linear-gradient(90deg,var(--guide-gold) var(--guide-month-progress),var(--guide-line) var(--guide-month-progress));
+}
+.guide-month-controls input::-webkit-slider-thumb {
+  appearance:none;width:17px;height:17px;margin-top:-6.5px;border:1px solid #fff3cc;border-radius:50%;background:var(--guide-selected);
+}
+.guide-month-controls input::-moz-range-track { height:4px;border-radius:3px;background:var(--guide-line); }
+.guide-month-controls input::-moz-range-progress { height:4px;border-radius:3px;background:var(--guide-gold); }
+.guide-month-controls input::-moz-range-thumb { width:16px;height:16px;border:1px solid #fff3cc;border-radius:50%;background:var(--guide-selected); }
 .guide-month-ticks { display:grid;grid-template-columns:repeat(12,minmax(0,1fr));text-align:center;gap:2px;color:var(--guide-muted);font-size:.62rem; }
+.guide-month-ticks .is-current { color:var(--guide-gold);font-weight:700; }
 .guide-month-seasons { margin-top:7px; }
-.guide-month-seasons button { border:1px solid var(--guide-line); }
+.guide-month-seasons button { border:1px solid var(--guide-line);border-radius:13px; }
+.guide-month-seasons button[aria-pressed="true"] { background:#43351e;color:var(--guide-gold);border-color:#ad9061; }
 .guide-month-source { margin-top:7px; }
 .guide-month-source p { margin:5px 9px 10px;font-size:.82rem; }
-.guide-month-source summary span { display:grid;gap:3px; }
+.guide-month-source summary span { display:grid;min-width:0;gap:3px; }
 .guide-month-source summary small { color:var(--guide-muted);font:500 .76rem/1.1 var(--font-body); }
+.guide-month-source .guide-month-attribution a { display:inline-flex;align-items:center;min-height:44px;min-width:44px; }
 @media (max-width:440px) {
   .guide-compare-roles button { flex-direction:column;gap:3px;font-size:.68rem; }
   .guide-compare-roles button svg { width:15px;height:15px; }

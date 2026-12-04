@@ -14,20 +14,27 @@ const ROLES = [
   ['juv', 'Juveniel', 'chick'],
 ];
 
+// These two source photos have enough room around the entire bird for a 4:3 crop.
+const JUVENILE_FRAMING = {
+  '/assets/species/plumage/sp030-juv2.webp': 'blue-tit',
+  '/assets/species/plumage/sp029-juv.webp': 'great-tit',
+};
+
 function roleImages(bird) {
   const photos = guideOverviewPhotos(bird);
   return Object.fromEntries(ROLES.map(([id]) => [id,photos.find(photo => guideComparisonRole(photo,bird.id) === id)]));
 }
 
 function comparisonCard(bird, photo, label, index) {
+  const framing = photo && JUVENILE_FRAMING[photo.image];
   const content = photo
     ? `<button type="button" class="guide-compare-photo" data-compare-zoom="${index}" aria-label="Vergroot ${escHtml(bird.nameNL)}">
-        <img src="${escHtml(assetUrl(photo.image))}" alt="${escHtml(photo.alt || bird.nameNL)}">
+        <img src="${escHtml(assetUrl(photo.image))}" alt="${escHtml(photo.alt || bird.nameNL)}"${framing ? ` data-compare-framing="${framing}"` : ''}>
         ${appIcon('search')}</button>${photoInfoMarkup(photo)}`
     : `<div class="guide-compare-missing">${appIcon('bird')}<span>Geen foto voor ${escHtml(label.toLowerCase())}</span></div>`;
   return `<article><div class="guide-compare-image photo-info-frame">${content}</div>
     <div class="guide-compare-name"><h3>${escHtml(bird.nameNL)}</h3><p lang="la">${escHtml(bird.nameSci)}</p>
-    ${index ? '<button type="button" class="guide-button guide-compare-choose" data-compare-picker>Wijzig soort</button>' : ''}</div>
+    ${index ? '<button type="button" class="guide-button guide-compare-choose" data-compare-picker>' + appIcon('repeat') + 'Wijzig soort</button>' : ''}</div>
   </article>`;
 }
 
@@ -68,11 +75,9 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
   function renderSound() {
     overlay.querySelectorAll('audio').forEach(audio => audio.pause());
     const birds = [left,right];
-    sound.innerHTML = birds.some(bird => GUIDE_AUDIO[bird.id]?.length)
-      ? `<details><summary>${appIcon('soundwave')}Vergelijk geluid${appIcon('chevronRight')}</summary>
+    sound.innerHTML = `<details><summary>${appIcon('soundwave')}Vergelijk geluid${appIcon('chevronRight')}</summary>
           ${birds.map(bird => `<section><h4>${escHtml(bird.nameNL)}</h4>
-            ${voicePanel(bird) || '<p>Geen afspeelbare bronopname.</p>'}</section>`).join('')}</details>`
-      : '';
+            ${GUIDE_AUDIO[bird.id]?.length ? voicePanel(bird) : '<p>Geen afspeelbare bronopname.</p>'}</section>`).join('')}</details>`;
   }
 
   function renderRole() {
@@ -130,7 +135,7 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
     }
   });
   function onKeyDown(event) {
-    if (event.defaultPrevented || (!overlay.contains(event.target) && !nav.contains(event.target))) return;
+    if (picker || event.defaultPrevented || (!overlay.contains(event.target) && !nav.contains(event.target))) return;
     if (event.key === 'Escape') {
       event.preventDefault();
       if (!closePhotoInfo(overlay)) close();

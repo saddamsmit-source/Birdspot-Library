@@ -5,8 +5,9 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from test_guide_photos import assert_clear_hero
 from test_species_redesign import Server, Quiet, close_species, guide, layout
-from test_ux03c_afwerking import SWEEP
+from test_ux03c_afwerking import SMALL, SWEEP
 
 SHOTS = os.environ.get('AVIANDRA_DESIGN_SHOTS')
 
@@ -26,10 +27,16 @@ def screenshot(page, name):
         page.screenshot(path=str(path), animations='disabled')
 
 
+def assert_accessibility(page, selector):
+    low_contrast = page.evaluate(SWEEP, selector)
+    small_targets = page.evaluate(SMALL, selector)
+    assert not low_contrast and not small_targets, (selector, low_contrast, small_targets)
+
+
 def verify_comparison(page, detail):
     detail.get_by_role('tab', name='Leefwijze', exact=True).click()
     trigger = detail.get_by_role('button', name='Vergelijk met Koolmees', exact=True)
-    trigger.scroll_into_view_if_needed()
+    trigger.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
     offset = detail.evaluate('el => el.scrollTop')
     trigger.click()
     comparison = page.get_by_role('dialog', name='Vergelijk soorten', exact=True)
@@ -39,9 +46,14 @@ def verify_comparison(page, detail):
     expect(comparison.locator('tbody tr')).to_have_count(3)
     assert comparison.locator('article').evaluate_all(
         'els => Math.abs(els[0].getBoundingClientRect().width-els[1].getBoundingClientRect().width) <= 1')
+    assert comparison.locator('.guide-compare-image').evaluate_all('''els => {
+      const [left, right] = els.map(el => el.getBoundingClientRect());
+      return Math.abs(left.height - right.height) <= 1 && Math.abs(left.width / left.height - 4/3) < 0.02;
+    }''')
+    expect(comparison.locator('img[data-compare-framing]')).to_have_count(2)
     assert all(comparison.locator('.guide-compare-roles button, .guide-compare-back, [data-compare-picker]').evaluate_all(
         'els => els.map(el => el.offsetHeight >= 44 && el.offsetWidth >= 44)'))
-    assert not page.evaluate(SWEEP, '.guide-compare-panel')
+    assert_accessibility(page, '.guide-compare-panel')
     comparison.get_by_role('button', name='Mannetje').click()
     expect(comparison.get_by_text('Geen foto voor mannetje', exact=True)).to_have_count(1)
     expect(comparison.get_by_role('button', name='Mannetje')).to_have_attribute('aria-pressed', 'true')
@@ -65,15 +77,21 @@ def verify_comparison(page, detail):
     comparison.get_by_text('Vergelijk geluid', exact=True).click()
     comparison.get_by_role('button', name='Wijzig soort').click()
     picker = page.locator('#speciesPickerOverlay')
+    page.keyboard.press('Escape')
+    expect(picker).to_have_count(0)
+    expect(comparison.locator('article h3')).to_have_text(['Pimpelmees', 'Koolmees'])
+    expect(comparison.get_by_role('button', name='Juveniel')).to_have_attribute('aria-pressed', 'true')
+    comparison.get_by_role('button', name='Wijzig soort').click()
     picker.get_by_role('searchbox').fill('Fluiter')
-    picker.locator('.species-row[data-id=sp058]').click()
+    picker.locator('.species-row[data-id=sp058]').press('Enter')
     expect(comparison.locator('article h3')).to_have_text(['Pimpelmees', 'Fluiter'])
     expect(comparison.get_by_role('button', name='Juveniel')).to_have_attribute('aria-pressed', 'true')
     page.go_back()
     expect(comparison).to_have_count(0)
     expect(detail.get_by_role('tab', name='Leefwijze', exact=True)).to_have_attribute('aria-selected', 'true')
     expect(trigger).to_be_focused()
-    assert abs(detail.evaluate('el => el.scrollTop') - offset) <= 1
+    returned = detail.evaluate('el => el.scrollTop')
+    assert abs(returned - offset) <= 1, (offset, returned)
 
 
 def verify_maps(page):
@@ -81,6 +99,7 @@ def verify_maps(page):
     detail.locator('[data-guide-anchor=guideDistribution]').click()
     month_map = detail.locator('.guide-month-map')
     expect(month_map.locator('output')).to_have_text('juli')
+    assert_accessibility(page, '.guide-month-map')
     expect(month_map.locator('[data-month-kind=zomergast]')).to_have_text('Zomergast')
     july = month_map.locator('.guide-month-mark').count()
     assert july >= 10
@@ -91,6 +110,7 @@ def verify_maps(page):
     month_map.get_by_role('button', name='Winter', exact=True).click()
     expect(month_map.locator('output')).to_have_text('januari')
     assert month_map.locator('.guide-month-mark').count() < july
+    expect(month_map.locator('.guide-month-ticks .is-current')).to_have_text(re.compile('jan',re.I))
     expect(view).to_have_attribute('viewBox', zoomed)
     expect(month_map.locator('[data-coverage=empty]').first).to_be_attached()
     expect(month_map.locator('[data-coverage=insufficient]').first).to_be_attached()
@@ -99,6 +119,10 @@ def verify_maps(page):
     page.keyboard.press('End')
     expect(slider).to_have_attribute('aria-valuetext','december')
     assert slider.evaluate("el => getComputedStyle(el).outlineStyle !== 'none'")
+    month_map.locator('.guide-month-source:not(.guide-month-annual) summary').click()
+    expect(month_map.get_by_role('link', name='EOD – eBird Observation Dataset via GBIF')).to_be_visible()
+    expect(month_map.get_by_text(re.compile('nul meldingen kunnen voorkomen'))).to_be_visible()
+    expect(month_map.locator('.guide-month-annual summary')).to_be_visible()
     month_map.get_by_role('button', name='Broedkaart').click()
     expect(month_map).to_contain_text('geen gecontroleerde kaartgegevens')
     close_species(page)
@@ -110,6 +134,7 @@ def verify_maps(page):
     month_map.get_by_role('button', name='Overwintering').click()
     expect(month_map.locator('.guide-map-badge')).to_have_text('Vlaanderen · januari')
     assert month_map.locator('.guide-month-mark').count() >= 5
+    month_map.locator('.guide-month-source:not(.guide-month-annual) summary').click()
     expect(month_map.get_by_role('link', name='INBO Watervogels via GBIF')).to_have_attribute('href','https://doi.org/10.15468/lj0udq')
     close_species(page)
 
@@ -119,6 +144,7 @@ def verify_maps(page):
     month_map.get_by_role('button', name='Broedkaart').click()
     expect(month_map.locator('.guide-map-badge')).to_have_text('Nederland · broedseizoen 2023')
     assert month_map.locator('.guide-month-mark').count() == 2
+    month_map.locator('.guide-month-source:not(.guide-month-annual) summary').click()
     expect(month_map.get_by_role('link', name='NIOO-KNAW / SPI-Birds via GBIF')).to_be_visible()
     close_species(page)
 
@@ -129,10 +155,45 @@ def verify_maps(page):
     close_species(page)
 
 
+def verify_gallery(page, detail, touch_swipe):
+    hero = detail.locator('.sd-guide-stock .sd-hero-photo')
+    image = hero.locator('img')
+    expect(image).to_be_visible()
+    assert image.evaluate('img => img.decode().then(() => img.naturalWidth > 0)')
+    counter = detail.locator('#guideGalleryCount')
+    expect(counter).to_have_text('1 / 3')
+    expect(hero).to_have_attribute('aria-label',re.compile('Portret.*1 van 3'))
+    for role in ('Juveniel','In vlucht'):
+        detail.get_by_role('button',name=re.compile('Foto [23] · ' + role)).click()
+        expect(hero).to_have_attribute('aria-label',re.compile(role))
+    hero.press('ArrowLeft')
+    expect(counter).to_have_text('2 / 3')
+    hero.press('ArrowLeft')
+    expect(counter).to_have_text('1 / 3')
+    if touch_swipe:
+        rect = hero.bounding_box()
+        x, y = round(rect['x'] + rect['width'] * .72), round(rect['y'] + rect['height'] * .36)
+        device = page.context.new_cdp_session(page)
+        for state, points in [('touchStart',[{'x':x,'y':y}]),('touchMove',[{'x':x-105,'y':y}]),('touchEnd',[])]:
+            device.send('Input.dispatchTouchEvent',{'type':state,'touchPoints':points})
+        expect(counter).to_have_text('2 / 3')
+        expect(page.get_by_role('dialog',name='Vogelfoto bekijken')).to_have_count(0)
+        hero.press('ArrowLeft')
+    expect(counter).to_have_text('1 / 3')
+    tabbar = detail.locator('.sd-tabs').bounding_box()
+    nav = page.locator('#app-nav').bounding_box()
+    assert tabbar['y'] + tabbar['height'] <= nav['y'] + 1, (tabbar, nav)
+    controls = detail.locator('.sd-tabs [role=tab], .guide-gallery-thumb, .guide-detail-tiles button:not([hidden]), .guide-audio-toggle, [data-open-species-model]')
+    assert controls.evaluate_all('els => els.every(el => el.offsetWidth >= 44 && el.offsetHeight >= 44)')
+
+
 def review(browser, base):
-    for width,height,theme in ((320,568,'dark'),(390,844,'light'),(1366,1024,'dark')):
+    sizes = ((320,568),(360,780),(390,844),(430,932),(650,844),(780,844),(1024,844),(1366,1024))
+    for (width,height),theme in ((size,palette) for size in sizes for palette in ('dark','light')):
+        offline = width == 390 and theme == 'light'
         ctx = browser.new_context(viewport={'width':width,'height':height}, color_scheme=theme,
-                                  is_mobile=width<500,has_touch=width<500,reduced_motion='reduce')
+                                  is_mobile=width<500,has_touch=width<500,reduced_motion='reduce',
+                                  service_workers='allow' if offline else 'block')
         page = ctx.new_page()
         page.goto(base, wait_until='domcontentloaded')
         page.locator('#birdspotSplash').wait_for(state='detached',timeout=20000)
@@ -147,13 +208,16 @@ def review(browser, base):
         assert detail.locator('.guide-gallery-thumb img').evaluate_all(
             'els => els.every(img => getComputedStyle(img).objectFit === "contain")')
         expect(detail.locator('.guide-gallery-thumb').first).to_contain_text('Portret')
+        verify_gallery(page,detail,width == 390 and theme == 'dark')
+        assert_clear_hero(page, 'sp030', width)
+        assert_accessibility(page, '.guide-detail .sheet')
         verify_comparison(page,detail)
         close_species(page)
         expect(page.locator('#speciesSearch')).to_have_value('Pimpelmees')
         expect(page.locator('#guideGroupFilter')).to_have_value('10')
         page.locator('#guideAll').click()
         verify_maps(page)
-        if width == 390:
+        if offline:
             page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=30000)
             ctx.set_offline(True)
             page.reload(wait_until='domcontentloaded')
