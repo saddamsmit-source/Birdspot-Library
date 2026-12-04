@@ -126,8 +126,7 @@ def verify_maps(page):
     expect(month_map.get_by_role('link', name='EOD – eBird Observation Dataset via GBIF')).to_be_visible()
     expect(month_map.get_by_text(re.compile('nul meldingen kunnen voorkomen'))).to_be_visible()
     expect(month_map.locator('.guide-month-annual summary')).to_be_visible()
-    month_map.get_by_role('button', name='Broedkaart').click()
-    expect(month_map).to_contain_text('geen gecontroleerde kaartgegevens')
+    expect(month_map.get_by_role('button', name='Broedkaart')).to_have_count(0)
     close_species(page)
 
     detail = open_bird(page, 'sp130','Smient')
@@ -151,10 +150,27 @@ def verify_maps(page):
     expect(month_map.get_by_role('link', name='NIOO-KNAW / SPI-Birds via GBIF')).to_be_visible()
     close_species(page)
 
+    detail = open_bird(page, 'sp104','Aalscholver')
+    detail.locator('[data-guide-anchor=guideDistribution]').click()
+    expect(detail.get_by_text('Geen maandgegevens beschikbaar.', exact=True)).to_be_visible()
+    expect(detail.locator('.guide-month-annual')).to_be_visible()
+    expect(detail.locator('.guide-month-map input[type="range"]')).to_have_count(0)
+    expect(detail.locator('.guide-month-annual h4')).to_have_text('Verspreiding in Nederland · jaarrond')
+    close_species(page)
+
+    detail = open_bird(page, 'sp029','Koolmees')
+    detail.locator('[data-guide-anchor=guideDistribution]').click()
+    expect(detail.get_by_role('button', name='Jaarrondkaart', exact=True)).to_have_attribute('aria-pressed','true')
+    expect(detail.locator('.guide-month-annual .sd-distribution-map')).to_be_visible()
+    detail.get_by_role('button', name='Broedkaart', exact=True).click()
+    expect(detail.locator('.guide-map-badge')).to_have_text('Nederland · broedseizoen 2023')
+    expect(detail.locator('.guide-month-map input[type="range"]')).to_have_count(0)
+    close_species(page)
+
     detail = open_bird(page, 'sp058','Fluiter')
     detail.locator('[data-guide-anchor=guideDistribution]').click()
-    expect(detail.get_by_text(re.compile('Geen kaartgegevens voor januari'))).to_be_visible()
-    expect(detail.locator('.guide-month-annual')).to_be_visible()
+    expect(detail.get_by_text('Voor deze soort is geen onderbouwde verspreidingskaart beschikbaar.')).to_be_visible()
+    expect(detail.locator('[data-month-layer], .guide-month-annual svg')).to_have_count(0)
     close_species(page)
 
 

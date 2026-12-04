@@ -219,6 +219,26 @@
 .home-weather :is(.sun-card, .weather-card) { color: var(--ink); }
 .home-weather .sun-sub.golden { color: var(--gold-ink); }
 
+.home-phototip {
+  display: grid;
+  grid-template-columns: 19px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-height: var(--hit-field);
+  margin-bottom: 5px;
+  padding: 6px 8px;
+  border: 1px solid #769080;
+  border-radius: var(--r-sm);
+  background: #19372b;
+  color: #fff5e3;
+  text-align: start;
+}
+.home-phototip .ui-icon { width: 100%; height: auto; color: var(--aviandra-gold); }
+.home-phototip__copy { display: grid; gap: 2px; min-width: 0; font-size: .8125rem; line-height: 1.22; }
+.home-phototip__copy strong { font-size: .9375rem; }
+.home-phototip:focus-visible { outline: 2px solid var(--aviandra-gold); outline-offset: 1px; }
+
 .home-media-link {
   display: flex;
   align-items: center;

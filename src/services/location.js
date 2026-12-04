@@ -15,6 +15,7 @@ const ASKED_KEY = 'aviandra-location-requested';
 export const FIX_REUSE_MS = 2 * 60 * 1000;
 export const FIX_TIMEOUT_MS = 15000;
 export const LAST_VALID_MS = 24 * 60 * 60 * 1000;
+export const FIELD_REFRESH_MS = 10 * 60 * 1000;
 
 let inflight = null;
 let temporaryManualLocation = null;

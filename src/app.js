@@ -22,6 +22,7 @@ import { renderMedia }      from './features/media/view.js';
 import { renderJournal }    from './features/journal/view.js';
 import { renderInsights }   from './features/insights/view.js';
 import { renderFilmStudio } from './features/film/view.js';
+import { renderPhotography } from './features/photography/view.js';
 import { openAddSheet }     from './features/sightings/addSheet.js';
 import { openQuickAdd }      from './features/sightings/quickAdd.js';
 import { holdTabPresence, withDataLock } from './data/dataLock.js';
@@ -48,6 +49,7 @@ const ROUTES = {
   journal:   { render: renderJournal,   fab: true  },
   insights:  { render: renderInsights,  fab: true  },
   film:      { render: renderFilmStudio, fab: true  },
+  photography: { render: renderPhotography, fab: true },
 };
 
 let currentRoute  = null;
@@ -57,7 +59,7 @@ let currentTarget = {};
 const routeViews = new Map();
 let currentCleanup = null; // cleanup-functie van het huidige scherm (bijv. renderHome)
 const refreshTargets = {
-  species: ['speciesId'],
+  species: ['speciesId', 'detailReturn'],
   sightings: ['sightingId', 'speciesId'],
   map: ['placeId', 'sightingId', 'placeMediaId'],
   media: ['mediaId'],
@@ -75,6 +77,7 @@ export function navigate(route, { force = false, history: addHistory = true, tar
       scrollTop: main.scrollTop,
       mapView: previousRoute === 'map' ? getMapView(main) : undefined,
       insightAction: previousRoute === 'insights' ? document.activeElement?.dataset.insightsAction : undefined,
+      returningFromPhotography: previousRoute === 'home' && route === 'photography',
     });
   }
   // Een hertekening na bewerken leest de lijstfilters opnieuw en opent geen oude detailvensters.
@@ -88,7 +91,7 @@ export function navigate(route, { force = false, history: addHistory = true, tar
   currentDepth = history.state?.birdspotDepth ?? 0;
   currentTarget = target ?? history.state?.birdspotTarget ?? {};
   target = currentTarget;
-  document.getElementById('appBackBar').hidden = currentDepth<=0 || route==='home';
+  document.getElementById('appBackBar').hidden = currentDepth<=0 || route==='home' || route==='photography';
   const saved = routeViews.get(currentEntry);
   if (saved?.mapView && route === 'map' && !direct) target = { ...target, mapView: saved.mapView };
   currentRoute = route;
@@ -157,6 +160,9 @@ export function navigate(route, { force = false, history: addHistory = true, tar
         screen.querySelector(`[data-insights-action="${CSS.escape(saved.insightAction)}"]`)?.focus({ preventScroll: true });
       }
     }).catch(() => {});
+  }
+  if (!addHistory && saved?.returningFromPhotography && route === 'home') {
+    screen.querySelector('.home-phototip')?.focus({ preventScroll: true });
   }
 }
 

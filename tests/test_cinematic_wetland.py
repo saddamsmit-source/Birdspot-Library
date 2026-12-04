@@ -46,12 +46,15 @@ def main():
    weather_tip = page.locator('.weather-tip')
    weather_tip.get_by_text('Bewolking dempt licht · Auto ISO').wait_for()
    assert weather_tip.locator('li').count()==1
+   page.locator('.home-phototip').click()
    photo_settings = page.get_by_role('region', name='Foto-instellingen')
-   assert 'Bewolkt · geschat uit lokaal weer' in photo_settings.locator('[data-photo-source]').inner_text()
+   photo_settings.get_by_text('Bewolkt · automatisch', exact=True).wait_for()
    assert photo_settings.locator('[data-photo-shutter]').inner_text() == '1/640 s'
-   photo_settings.get_by_label('Vogel').select_option('flight')
+   photo_settings.get_by_role('button', name='In vlucht', exact=True).click()
    assert photo_settings.locator('[data-photo-shutter]').inner_text() == '1/2000 s'
-   assert photo_settings.locator('[data-photo-iso]').inner_text() == 'Auto ISO'
+   assert photo_settings.locator('[data-photo-iso]').inner_text() == 'Auto'
+   page.get_by_role('button', name='Terug', exact=True).click()
+   page.locator('#ambientWetland').wait_for()
 
    # Simulated network can fail in CI; the SVG/CSS fallback must still display
    # and keep all text legible. Report real video decode separately.

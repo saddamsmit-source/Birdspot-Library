@@ -1,5 +1,3 @@
-import { appIcon } from '../../utils/icons.js';
-
 // Starting points for freezing motion with a telephoto lens. Similar flight styles share a profile.
 const SHUTTER = {
   quick: { perched: [1000, 800, 500], flight: [3200, 2500, 1600] },
@@ -17,12 +15,45 @@ const THUNDER = new Set([95, 96, 99]);
 const ICE = new Set([56, 57, 66, 67]);
 const SHUTTER_STEPS = [320, 400, 500, 640, 800, 1000, 1250];
 
+export const MOTIONS = [['perched', 'Stilzittend'], ['flight', 'In vlucht']];
+export const LIGHT_CHOICES = [['auto', 'Automatisch'], ['bright', 'Helder'], ['overcast', 'Bewolkt'], ['low', 'Schemer']];
+export const DISTANCES = [['near', 'Dichtbij'], ['far', 'Veraf']];
+export const photoLightLabel = light => LIGHT_LABEL[light];
+
+export function displayValue(key, value) {
+  if (key === 'iso' && value === 'Auto ISO') return 'Auto';
+  return key === 'aperture' ? value.replaceAll('.', ',').replace('–f/', '–') : value;
+}
+
 export function weatherLight(current) {
   if (!current) return null;
   if (current.is_day === 0 || LOW_VISIBILITY.has(current.weather_code)) return 'low';
   if (current.is_day === 1 && Number.isFinite(current.shortwave_radiation) && current.shortwave_radiation < 65) return 'low';
   if (!Number.isFinite(current.weather_code) && !Number.isFinite(current.cloud_cover)) return null;
   return (current.weather_code ?? 0) <= 1 && (current.cloud_cover ?? 0) <= 35 ? 'bright' : 'overcast';
+}
+
+export function photoWarning(code) {
+  if (THUNDER.has(code)) return 'Onweer';
+  if (ICE.has(code)) return 'Kans op gladheid';
+  return '';
+}
+
+const TIPS = {
+  bright: { title: 'Helder · fel licht', text: 'Let op detail in lichte veren.' },
+  overcast: { title: 'Bewolkt · zacht licht', text: 'Stel scherp op het oog.' },
+  low: { title: 'Weinig licht', text: 'Steun je camera bij weinig licht.' },
+};
+
+/** Both entry points use the same tip for the same current conditions. */
+export function photoWeatherTip(conditions) {
+  const warning = photoWarning(conditions?.weather_code);
+  if (warning) return { title: warning, text: warning === 'Onweer' ? 'Stel foto’s uit bij onweer.' : 'Stel foto’s uit bij gladheid.' };
+  if (conditions?.is_day === 0) return { title: 'Donker', text: 'Wacht op daglicht.' };
+  const light = weatherLight(conditions);
+  if (!light) return { title: 'Weer niet beschikbaar', text: 'Kies het licht zelf.' };
+  if (conditions.wind_speed_10m >= 8) return { title: 'Wind · bewegende takken', text: 'Zoek beschutting bij wind.' };
+  return TIPS[light];
 }
 
 export function photoSettings({ speciesId, family, motion, light, distance, wind }) {
@@ -37,11 +68,17 @@ export function photoSettings({ speciesId, family, motion, light, distance, wind
     : distance === 'near' && motion === 'perched'
       ? (light === 'bright' ? 'f/7.1–f/8' : 'f/5.6–f/7.1')
       : (light === 'bright' ? 'f/5.6–f/7.1' : 'f/4–f/5.6');
-  let tip = light === 'low'
-    ? 'Bij een stilzittende vogel kun je een langere sluitertijd proberen. Gebruik steun en laat de flitser uit.'
-    : distance === 'near' && motion === 'perched'
-      ? 'Stel scherp op het oog. Een kleiner diafragma helpt om meer van kop en snavel scherp te krijgen.'
-      : 'Kies bij vlucht continue autofocus. Gebruik de ruimste opening die je lens toelaat als het beeld te donker blijft.';
+  let tip = motion === 'flight'
+    ? 'Gebruik continue autofocus. Open het diafragma verder als het beeld te donker blijft.'
+    : 'Stel scherp op het oog en houd ruimte in de kijkrichting.';
+  if (motion === 'perched' && distance === 'near') {
+    tip = 'Stel scherp op het oog. Een kleiner diafragma helpt om meer van kop en snavel scherp te krijgen.';
+  }
+  if (light === 'low') {
+    tip = motion === 'perched'
+      ? 'Gebruik steun en laat de flitser uit. Probeer bij een rustige vogel een langere sluitertijd.'
+      : 'Volg de vogel met continue autofocus. Reken in weinig licht op meer bewegingsonscherpte.';
+  }
   if (gliding && motion === 'flight') {
     tip = 'Dit startpunt past bij glijvlucht. Kies een kortere sluitertijd bij snel klapwieken als het licht dat toelaat.';
   } else if (WHITE_SPECIES.has(speciesId) && light !== 'low') {
@@ -49,82 +86,4 @@ export function photoSettings({ speciesId, family, motion, light, distance, wind
   }
   if (windyPerch) tip = 'Bij wind kan de tak bewegen. Gebruik een korte sluitertijd en stel scherp op het oog.';
   return { shutter: `1/${shutter} s`, aperture, iso: 'Auto ISO', tip };
-}
-
-export function photoSettingsMarkup(id) {
-  return `<section class="photo-settings"${id ? ` id="${id}" tabindex="-1"` : ''} data-photo-settings aria-label="Foto-instellingen">
-    <h3 class="photo-settings__heading"><span aria-hidden="true">${appIcon('camera')}</span>Foto-instellingen</h3>
-    <p class="photo-settings__advice">Startadvies voor deze situatie. Pas het aan op je camera, lens en het licht ter plekke.</p>
-    <div class="photo-settings__controls">
-      <label>Vogel<select data-photo-motion>
-        <option value="perched">Stilzittend</option><option value="flight">In vlucht</option>
-      </select></label>
-      <label>Licht<select data-photo-light>
-        <option value="auto">Automatisch</option><option value="bright">Helder</option>
-        <option value="overcast">Bewolkt</option><option value="low">Schemer</option>
-      </select></label>
-      <label>Afstand<select data-photo-distance>
-        <option value="far">Veraf</option><option value="near">Dichtbij</option>
-      </select></label>
-      <label data-photo-time-field hidden>Tijd<select data-photo-time><option value="now">Nu</option></select></label>
-    </div>
-    <div class="photo-settings__result" role="status">
-      <p data-photo-source></p>
-      <dl>
-        <div><dt>Sluitertijd</dt><dd data-photo-shutter></dd></div>
-        <div><dt>Diafragma</dt><dd data-photo-aperture></dd></div>
-        <div><dt>ISO</dt><dd data-photo-iso></dd></div>
-      </dl>
-      <p data-photo-tip></p>
-    </div>
-  </section>`;
-}
-
-export function mountPhotoSettings(panel, { id: speciesId, family } = {}) {
-  const motion = panel.querySelector('[data-photo-motion]');
-  const light = panel.querySelector('[data-photo-light]');
-  const distance = panel.querySelector('[data-photo-distance]');
-  const time = panel.querySelector('[data-photo-time]');
-  const timeField = panel.querySelector('[data-photo-time-field]');
-  const source = panel.querySelector('[data-photo-source]');
-  let weather = null;
-  let locationState = null;
-
-  function render() {
-    const forecast = weather?.photoHours?.find(hour => hour.time === time.value);
-    const conditions = forecast ?? weather;
-    const observedLight = weatherLight(conditions);
-    const automatic = light.value === 'auto';
-    const effectiveLight = automatic ? observedLight ?? 'overcast' : light.value;
-    const settings = photoSettings({
-      speciesId, family, motion: motion.value, light: effectiveLight, distance: distance.value, wind: conditions?.wind_speed_10m,
-    });
-    const details = locationState === 'last' ? 'weer bij je laatst bekende plek'
-      : locationState === 'manual' ? 'weer bij je gekozen plek' : 'lokaal weer';
-    const timing = forecast ? ` · verwachting vandaag ${forecast.time.slice(11, 16)}` : '';
-    const flightHint = effectiveLight === 'low' && motion.value === 'flight' ? ' · kans op bewegingsonscherpte' : '';
-    source.textContent = automatic && !observedLight
-      ? 'Startadvies bij bewolking. Kies het licht dat je ter plekke ziet.'
-      : `${LIGHT_LABEL[effectiveLight]} · ${automatic ? `geschat uit ${details}` : 'zelf gekozen'}${timing}${flightHint}`;
-    const code = conditions?.weather_code;
-    const reason = THUNDER.has(code) ? 'Onweer' : ICE.has(code) ? 'Kans op gladheid' : '';
-    const advice = reason ? { shutter: '—', aperture: '—', iso: '—', tip: `${reason} · stel fotograferen uit.` } : settings;
-    for (const [field, value] of Object.entries(advice)) {
-      panel.querySelector(`[data-photo-${field}]`).textContent = value;
-    }
-  }
-
-  panel.addEventListener('change', render);
-  render();
-  return (current, state) => {
-    const selected = time.value;
-    weather = current;
-    locationState = state;
-    const hours = weather?.photoHours ?? [];
-    time.replaceChildren(new Option('Nu', 'now'), ...hours.map(hour => new Option(hour.time.slice(11, 16), hour.time)));
-    if (hours.some(hour => hour.time === selected)) time.value = selected;
-    timeField.hidden = !hours.length;
-    panel.toggleAttribute('data-photo-forecast', Boolean(hours.length));
-    render();
-  };
 }
