@@ -17,7 +17,7 @@ import time
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
-from guide_recognition_controls import gallery, select_photo
+from guide_recognition_controls import gallery, open_live_comparison, select_photo
 from guide_filter_controls import click_guide_filter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -85,6 +85,7 @@ def open_species(page, name, sid):
 
 def main():
     base = os.environ.get('BIRDSPOT_BASE_URL')
+    published = bool(base)
     server = None
     if not base:
         server = Server(('127.0.0.1', 0), Quiet)
@@ -281,22 +282,35 @@ def main():
 
         def compare_dir(sid, partner, name):
             open_species(page, name, sid)
-            for d in page.locator('details.sd-cmp-more').all():
-                if d.locator(f'[data-compare-species="{partner}"]').count() and not d.get_attribute('open'):
-                    d.locator('xpath=./summary').click()
-            target = page.locator(f'#sdPanel-herkenning .sd-cmp-panel:has([data-compare-species="{partner}"])').first
-            if target.get_attribute('hidden') is not None:
-                card = target.locator('xpath=ancestor::div[contains(@class,"sd-cmp-card")]').first
-                idx = target.evaluate("e=>[...e.parentElement.children].filter(x=>x.classList.contains('sd-cmp-panel')).indexOf(e)")
-                card.locator('.sd-cmp-tab').nth(idx).click()
+            # The published historical URL has inline comparison panels. The
+            # candidate always exercises the shared comparison dialog.
+            legacy = published and not page.locator('.guide-detail.open .guide-compare-entry').count()
+            if legacy:
+                for disclosure in page.locator('details.sd-cmp-more').all():
+                    if disclosure.locator(f'[data-compare-species="{partner}"]').count() and not disclosure.get_attribute('open'):
+                        disclosure.locator(':scope > summary').click()
+                target = page.locator(f'#sdPanel-herkenning .sd-cmp-panel:has([data-compare-species="{partner}"])').first
+                if target.get_attribute('hidden') is not None:
+                    card = target.locator('xpath=ancestor::div[contains(@class,"sd-cmp-card")]').first
+                    index = target.evaluate("el => [...el.parentElement.querySelectorAll('.sd-cmp-panel')].indexOf(el)")
+                    card.locator('.sd-cmp-tab').nth(index).click()
+                imgs = target.locator('.sd-cmp-who .sd-field-photo img')
+                rows = target.locator('.sd-cmp-row')
+            else:
+                target = open_live_comparison(page,partner)
+                expect(target.locator('[data-compare-mode="photos"]')).to_have_attribute('aria-pressed','true')
+                imgs = target.locator('.guide-compare-cards [data-compare-zoom] img')
+                rows = target.locator('.guide-compare-differences > div > table tbody tr')
             expect(target).to_be_visible()
-            imgs = target.locator('.sd-cmp-who .sd-field-photo img')
             expect(imgs).to_have_count(2)
             for i in imgs.all():
                 i.scroll_into_view_if_needed()
                 assert i.evaluate('x => x.decode().then(() => x.naturalWidth > 0).catch(() => false)'), 'vergelijkingsfoto niet gedecodeerd'
-            rows_n = target.locator('.sd-cmp-row').count()
+            rows_n = rows.count()
+            assert rows_n > 0, 'De vergelijking bevat geen gecontroleerde kenmerkrijen'
             target.screenshot(path=str(OUT / f'F09_{sid}_{partner}.png'))
+            if not legacy:
+                target.get_by_role('button',name='Terug naar soortdetail').click()
             page.locator('.signature-species-detail-close').click()
             page.locator('.signature-species-detail-overlay').wait_for(state='detached', timeout=12000)
             return rows_n

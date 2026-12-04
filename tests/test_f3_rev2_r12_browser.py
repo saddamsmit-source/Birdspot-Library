@@ -8,7 +8,7 @@ import threading
 from playwright.sync_api import expect, sync_playwright
 
 from test_pilot_offline_new_sighting import Quiet, Server, boot
-from test_plumage_compare_layout import open_species
+from test_plumage_compare_layout import open_review_species as open_species
 
 # (naam, id, partner, verwachte panelen met deze partner)
 CASES = [
@@ -110,9 +110,10 @@ def tail_text(p):
     assert flight.count() == 1, 'vluchtpaneel met nieuwe staarttekst ontbreekt'
     show(p, flight.first)
     expect(flight.first.get_by_text('lange, zwartachtige staart', exact=False)).to_be_visible()
-    kb = panel.get_by_text('grijze stuit tegen een zwartachtige staart', exact=False).first
-    for d in kb.locator('xpath=ancestor::details[not(@open)]').all():
-        d.locator('xpath=./summary').click()
+    notes = panel.locator('#guideFieldNotes')
+    notes.locator(':scope > summary').click()
+    notes.locator('[data-kb-section="kritisch"] > summary').click()
+    kb = notes.get_by_text('grijze stuit tegen een zwartachtige staart', exact=False)
     kb.scroll_into_view_if_needed()
     expect(kb).to_be_visible()
     p.locator('.signature-species-detail-close').click()

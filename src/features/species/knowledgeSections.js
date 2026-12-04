@@ -154,6 +154,16 @@ export function criticalDetails(s) {
   return withVs.length ? acc('kritisch', 'Kritische determinatieverschillen', criticalCards(k, c => c.vs?.length), withVs.length) : '';
 }
 
+export function guideFieldNotes(s) {
+  const k = knowledgeFor(s.id);
+  if (!k) return '';
+  const summary = k.summary.text === s.fieldmarks ? '' : `<p>${esc(k.summary.text)}</p>`;
+  const caution = k.caution ? `<p class="kb-caution"><strong>Let op</strong> ${esc(k.caution.text)}</p>` : '';
+  return `<details class="guide-field-notes" id="guideFieldNotes">
+    <summary>Meer kenmerken</summary><div>${summary}${items(k.keyMarks)}${caution}${criticalDetails(s)}${recognitionDetails(s)}</div>
+  </details>`;
+}
+
 /** Zang en roep met bron, getoond in de bestaande sectie "Zang en roep" (één kop, geen dubbele tekst):
  * vervangt daar alleen de ongebronde veldgidsregel; de opnames blijven ongewijzigd. */
 export function voiceDetails(s) {

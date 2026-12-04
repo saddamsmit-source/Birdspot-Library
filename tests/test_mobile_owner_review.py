@@ -3,7 +3,7 @@ import threading
 from datetime import datetime
 
 from playwright.sync_api import expect, sync_playwright
-from guide_recognition_controls import detail, gallery, select_photo
+from guide_recognition_controls import detail, gallery, open_live_comparison, select_photo
 
 from test_species_detail import LEAFLET_STUB, Quiet, Server, SHOTS
 
@@ -276,27 +276,29 @@ def main():
         check_recognition_media(page)
 
         dove = open_species(page, 'Holenduif', 'sp003')
-        # F3-REV2-R01b: de eerste zichtbare Holenduif-vergelijking is het rustpaar met Houtduif; contrast blijft getoetst.
-        tip = dove.locator('.sd-cmp-tip:visible').first
-        expect(tip).to_contain_text('Tip: Beide foto’s tonen een volwassen vogel van opzij.')
+        comparison = open_live_comparison(page,'sp002')
+        tip = comparison.locator('.guide-compare-differences').get_by_text('Beide foto’s tonen een volwassen vogel van opzij.',exact=False)
         expect(tip).to_be_visible()
         themes = ['dark', 'light', '']
         for theme in themes:
             page.locator('html').evaluate('(html, theme) => html.dataset.theme = theme', theme)
             assert contrast(tip) >= 4.5
         tip.screenshot(path=str(SHOTS / 'mobile_owner_comparison_390.png'))
+        comparison.get_by_role('button',name='Terug naar soortdetail').click()
         close_species(dove)
 
         harrier = open_species(page, 'Steppekiekendief', 'sp250')
-        helps = harrier.get_by_text('Helpt', exact=True).first
-        warning = harrier.locator('.kb-caution')
-        expect(helps).to_be_visible()
+        fieldmarks = harrier.locator('.guide-quick-recognition .guide-fieldmarks')
+        notes = harrier.locator('#guideFieldNotes')
+        notes.locator(':scope > summary').click()
+        warning = notes.locator('.kb-caution')
+        expect(fieldmarks).to_be_visible()
         expect(warning).to_be_visible()
         for theme in themes:
             page.locator('html').evaluate('(html, theme) => html.dataset.theme = theme', theme)
-            assert contrast(helps) >= 4.5
+            assert contrast(fieldmarks) >= 4.5
             assert contrast(warning) >= 4.5
-        harrier.locator('.kb-quick').screenshot(path=str(SHOTS / 'mobile_owner_knowledge_390.png'))
+        notes.screenshot(path=str(SHOTS / 'mobile_owner_knowledge_390.png'))
         harrier.get_by_role('tab', name='Waar', exact=True).click()
         field = harrier.locator('.sd-habitat', has_text='Boerenland')
         heath = harrier.locator('.sd-habitat', has_text='Heide')

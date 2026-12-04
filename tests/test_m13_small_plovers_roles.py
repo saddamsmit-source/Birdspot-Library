@@ -16,7 +16,7 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 from guide_recognition_controls import gallery, resting_roles, row, select_photo
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
-from test_plumage_compare_layout import open_species
+from test_plumage_compare_layout import open_review_species as open_species
 
 BIRDS = {
     "sp147": {"name": "Kleine Plevier", "latin": "Charadrius dubius",

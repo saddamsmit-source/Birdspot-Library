@@ -189,7 +189,7 @@ def mobile_workflow(browser, url):
     detail.locator('#sdTab-herkenning').focus()
     page.keyboard.press('ArrowRight')
     expect(detail.locator('#sdTab-status')).to_be_focused()
-    detail.locator('.guide-related-cards [data-open-comparison]').first.click()
+    detail.get_by_role('button',name='Vergelijk met Koolmees',exact=True).click()
     expect(page.get_by_role('dialog', name='Vergelijk soorten')).to_be_visible()
     page.go_back()
     expect(page.get_by_role('dialog', name='Vergelijk soorten')).to_have_count(0)

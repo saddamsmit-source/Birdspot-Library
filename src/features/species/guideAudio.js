@@ -7,7 +7,7 @@ const clock = seconds => Number.isFinite(seconds)
 export function mountGuideAudio(sheet, voice, voiceJump) {
   const first = voice.querySelector('.sd-audio');
   const current = sheet.querySelector('.guide-audio');
-  if (!first || !current.hidden) return;
+  if (!first || current.querySelector('.guide-audio-row')) return;
   const audio = first.querySelector('audio');
   const label = first.querySelector('strong').textContent;
   audio.preload = 'metadata';
@@ -45,8 +45,7 @@ export function mountGuideAudio(sheet, voice, voiceJump) {
   };
   const error = first.querySelector('.sd-audio-error').cloneNode(true);
   error.hidden = true;
-  current.hidden = false;
-  current.append(player,error);
+  current.replaceChildren(player,error);
   for (const event of ['timeupdate','durationchange','play','pause','ended']) audio.addEventListener(event,sync);
   progress.addEventListener('input', () => { audio.currentTime = Number(progress.value); sync(); });
   play.addEventListener('click', () => {

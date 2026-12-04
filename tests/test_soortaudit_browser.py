@@ -27,6 +27,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 from guide_filter_controls import click_guide_filter
+from guide_recognition_controls import mount_review_sections, open_live_comparison
 
 ROOT = Path(__file__).resolve().parent.parent
 AUDIT_DIR = ROOT / "docs" / "fotokwaliteit" / "soortaudit"
@@ -158,6 +159,7 @@ def main():
             # SAB-09 — één vergelijkingssectie (FQA-03)
             def similar_section(page, name, sid, tag):
                 open_card(page, name, sid)
+                mount_review_sections(page)
                 sec = page.locator('#sdPanel-herkenning section.sd-similar')
                 expect(sec).to_have_count(1)
                 assert page.locator('#sdPanel-herkenning .sd-h', has_text=re.compile(r'^Vluchtvergelijking$')).count() == 0, f"SAB-09 {sid}: losse kop Vluchtvergelijking"
@@ -267,11 +269,11 @@ def main():
                               ("Blauwe Kiekendief", "sp249"), ("Grauwe Kiekendief", "sp251"), ("Steppekiekendief", "sp250")]:
                 similar_section(p, name, sid, "390")
                 open_card(p, name, sid)
+                mount_review_sections(p)
                 sec = p.locator('#sdPanel-herkenning section.sd-similar')
-                btn = sec.locator('[data-compare-species]').first
-                btn.scroll_into_view_if_needed()
-                target = btn.get_attribute('data-compare-species')
-                btn.click()
+                target = sec.locator('[data-compare-species]').first.get_attribute('data-compare-species')
+                compared = open_live_comparison(p,target)
+                compared.get_by_role('button',name='Open soortkaart').click()
                 expect(p.locator('.signature-species-detail-overlay')).to_have_count(1)
                 expect(p.locator('.signature-species-detail-sheet h2').first).to_have_text(nm[target])
                 results.setdefault(sid, {})["lijktOp"] = "SAB-09 OK (390 px)"

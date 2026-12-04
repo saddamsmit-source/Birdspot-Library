@@ -25,6 +25,13 @@ def open_species(p, name, sid):
     p.locator(".sd-tabs").wait_for(timeout=12000)
 
 
+def open_review_species(p, name, sid):
+    from guide_recognition_controls import mount_review_sections
+
+    open_species(p, name, sid)
+    mount_review_sections(p)
+
+
 def run_one(browser, base, width, errors):
     context = browser.new_context(
         viewport={"width": width, "height": 844},

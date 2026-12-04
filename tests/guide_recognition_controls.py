@@ -1,5 +1,7 @@
-"""Use the published species gallery and disclosures in browser regressions."""
+"""Published species controls and fixtures for the historical species audits."""
 import json
+
+from playwright.sync_api import expect
 
 
 def detail(scope):
@@ -31,6 +33,62 @@ def resting_roles(scope):
     return gallery(scope, additional=True).and_(detail(scope).locator(
         '.guide-gallery-thumb:not([data-recognition-roles~=flight]):not([data-recognition-role=other])'
     ))
+
+
+def open_live_comparison(page, partner_id):
+    primary = page.locator('.guide-detail.open[data-species-id] .guide-compare-entry')
+    suggestion = primary.get_attribute('data-open-comparison')
+    primary.click()
+    compared = page.get_by_role('dialog', name='Vergelijk soorten', exact=True)
+    if suggestion != partner_id:
+        if suggestion:
+            compared.get_by_role('button', name='Wijzig soort').click()
+        page.locator(f'#speciesPickerOverlay.open [data-id="{partner_id}"]').click()
+    expect(compared).to_be_visible()
+    return compared
+
+
+def mount_review_sections(page):
+    """Render the original F3 source-review panels for historical content tests only."""
+    page.locator('.guide-detail.open[data-species-id]').evaluate("""async sheet => {
+      const {SPECIES} = await import('/src/data/species.js');
+      const {recognitionPanel} = await import('/src/features/species/detailSections.js');
+      function mount(card) {
+        const panel = card.querySelector('#sdPanel-herkenning');
+        if (panel.querySelector('[data-review-comparisons]')) return;
+        const source = document.createElement('template');
+        source.innerHTML = recognitionPanel(SPECIES.find(s => s.id === card.dataset.speciesId));
+        const archive = document.createElement('div');
+        archive.dataset.reviewComparisons = '';
+        archive.append(...source.content.querySelectorAll('.kb-quick,.sd-similar'));
+        panel.append(archive);
+        archive.addEventListener('click', event => {
+          const button = event.target.closest('[data-cmp-tab]');
+          if (button) {
+            const group = button.closest('.sd-cmp-card');
+            const tabs = [...group.querySelectorAll('[data-cmp-tab]')];
+            tabs.forEach(tab => {
+              tab.classList.toggle('is-active', tab === button);
+              tab.setAttribute('aria-selected', String(tab === button));
+            });
+            const index = tabs.indexOf(button);
+            group.querySelectorAll('[data-cmp-panel]').forEach((panel,i) => { panel.hidden = i !== index; });
+          }
+          const selected = event.target.closest('[data-compare-species]');
+          if (!selected) return;
+          const id = selected.dataset.compareSpecies;
+          const primary = card.querySelector('.guide-compare-entry');
+          primary.click();
+          if (primary.dataset.openComparison !== id) {
+            if (primary.dataset.openComparison) document.querySelector('.guide-compare-screen.open [data-compare-picker]').click();
+            document.querySelector(`#speciesPickerOverlay.open [data-id="${CSS.escape(id)}"]`).click();
+          }
+          document.querySelector('.guide-compare-screen.open [data-compare-open-species]').click();
+          mount(document.querySelector('.guide-detail.open[data-species-id]'));
+        });
+      }
+      mount(sheet);
+    }""")
 
 
 def disconnect(context, page):

@@ -1,14 +1,12 @@
 """
 Birdspot Library — kennisbaseline proef, browserdekking (contract v0.1, 10-11-2026)
 
-  KBB-01  Alle 8 proefsoorten op 390 px: "Snel herkennen" zichtbaar met kritisch kenmerk en
-          betrouwbaarheidslabels, vóór de Verenkleed-kop; geen horizontale scroll.
-  KBB-02  Niveau 2 is standaard ingeklapt; een accordion opent en sluit met klik én toetsenbord.
-  KBB-03  Eén vergelijkingsplek: geen chips in Niveau 1; vergelijkingsknop navigeert heen en terug;
-          extra gelijkende soort zonder eigen kaart staat onder "Lijkt op" en navigeert.
-  KBB-04  Tab Leefwijze toont het kennisprofiel met gelinkte bronnen (target=_blank, rel=noopener).
-  KBB-05  Soort zonder profiel (Merel sp037... gekozen via de data) toont geen kb-onderdelen en
-          behoudt de bestaande veldkenmerken-callout.
+  KBB-01  Alle acht proefsoorten op 390 px hebben Snel herkennen vóór Verenkleed.
+          Kritische kenmerken en betrouwbaarheidslabels blijven beschikbaar onder Meer kenmerken.
+  KBB-02  De verdiepende kenmerken zijn ingeklapt en werken met klikken en het toetsenbord.
+  KBB-03  Vergelijk soorten opent bekende paren en tekstvergelijkingen. De soortkaart en terugroute werken.
+  KBB-04  De relevante kennisprofielen blijven zichtbaar bij een tabwissel.
+  KBB-05  Een uit de data gekozen soort zonder profiel behoudt zijn veldkenmerken.
   KBB-06  Bestaande functies: hoofdfoto opent de zoomviewer, audio-element aanwezig waar het al
           was, tabwissel werkt, sluiten werkt.
   KBB-07  Desktop 1280 px: geen horizontale scroll; kritische kaart in 2 kolommen.
@@ -26,6 +24,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 from guide_filter_controls import click_guide_filter
+from guide_recognition_controls import open_live_comparison
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "tests" / "screenshots" / "kennisbaseline"
@@ -112,94 +111,71 @@ def main():
             boot(p, base, first=True)
 
             # ── KBB-01 / KBB-08: alle proefsoorten op 390 px ─────────────────────────
-            offsets = {}
             for name, sid in PILOT:
                 open_species(p, name, sid)
-                panel = p.locator("#sdPanel-herkenning")
-                quick = panel.locator('section.kb-quick')
-                expect(quick).to_have_count(1)
-                expect(quick).to_have_attribute("data-kb", sid)
-                crit = quick.locator("[data-kb-critical]")
-                expect(crit).to_be_visible()
-                assert quick.locator(".kb-rel").count() >= 3, f"KBB-01 {sid}: betrouwbaarheidslabels ontbreken"
-                ys = p.evaluate("""() => {
-                  const panel = document.querySelector('#sdPanel-herkenning');
-                  const h = panel.querySelector('#guidePlumageHeading');
-                  const q = panel.querySelector('.kb-quick');
-                  return [q.getBoundingClientRect().top, h ? h.getBoundingClientRect().top : null];
+                quick = p.locator('.guide-quick-recognition')
+                expect(quick.get_by_role('heading', name='Snel herkennen')).to_be_visible()
+                assert quick.locator('.guide-fieldmarks').inner_text().strip()
+                assert quick.evaluate("""el => {
+                  const plumage = document.querySelector('#guidePlumageHeading');
+                  return !plumage || Boolean(el.compareDocumentPosition(plumage) & Node.DOCUMENT_POSITION_FOLLOWING);
                 }""")
-                if ys[1] is not None:
-                    assert ys[0] < ys[1], f"KBB-01 {sid}: Snel herkennen staat niet vóór Verenkleed {ys}"
                 no_hscroll(p, f"KBB-01 {sid}")
-                # The Kenmerken shortcut opens the first viewport of the detailed recognition content.
-                # The species tabs are part of the fixed header.
                 p.locator('[data-guide-anchor="guideRecognition"]').click()
-                expect(quick).to_be_focused()
-                crit_top, crit_bottom, first, limit = p.evaluate("""() => {
-                  const header = document.querySelector('.guide-detail-header').getBoundingClientRect();
-                  const nav = document.querySelector('#app-nav').getBoundingClientRect();
-                  const crit = document.querySelector('[data-kb-critical]').getBoundingClientRect();
-                  return [crit.top, crit.bottom, header.bottom, nav.top];
-                }""")
-                offsets[sid] = round(crit_bottom)
-                assert crit_top >= first and crit_bottom <= limit, (
-                    f"KBB-01 {sid}: kritisch kenmerk valt buiten het eerste scherm van Kenmerken "
-                    f"({crit_top}–{crit_bottom} buiten {first}–{limit})"
-                )
+                expect(p.locator('#guideRecognition')).to_be_focused()
                 p.screenshot(path=str(SHOTS / f"{sid}_390_eerste-scherm.png"))
-                # Volledige kaart met de kritische kenmerken opengeklapt
-                panel.locator('details[data-kb-section="kritisch"] > summary').click()
+                notes = p.locator('#guideFieldNotes')
+                expect(notes).not_to_have_attribute('open','')
+                notes.locator(':scope > summary').click()
+                critical = notes.locator('details[data-kb-section="kritisch"]')
+                critical.locator('summary').click()
+                expect(critical.locator('.kb-crit-card .kb-rel').first).to_be_visible()
                 full_sheet(p, SHOTS / f"{sid}_390_volledig.png")
                 boot(p, base)
-            print("KBB-01 OK — 8 proefsoorten: Snel herkennen + kritisch kenmerk zichtbaar vóór Verenkleed, geen horizontale scroll")
-            print("        onderkant kritisch kenmerk na Kenmerken (px vanaf boven):", offsets)
+            print("KBB-01 OK — acht compacte soortkaarten en bronkenmerken bereikbaar via Meer kenmerken")
 
-            # ── KBB-02: accordions ──────────────────────────────────────────────────
+            # ── KBB-02: accordions ──────────────────────────────────────────────
             open_species(p, "Fitis", "sp057")
-            details = p.locator('#sdPanel-herkenning details.kb-acc')
-            assert details.count() >= 3, "KBB-02 Niveau 2 (kritisch, herkenning, geslacht/leeftijd) ontbreekt"
-            for i in range(details.count()):
-                assert details.nth(i).evaluate("d => d.open") is False, "KBB-02 accordion standaard open"
-            acc = p.locator('#sdPanel-herkenning details[data-kb-section="kritisch"]')
+            notes = p.locator('#guideFieldNotes')
+            expect(notes).not_to_have_attribute('open','')
+            notes.locator(':scope > summary').click()
+            details = notes.locator('details[data-kb-section]')
+            assert all(item.get_attribute('open') is None for item in details.all())
+            acc = notes.locator('details[data-kb-section="kritisch"]')
             acc.locator("summary").click()
-            assert acc.evaluate("d => d.open") is True
             expect(acc.locator(".kb-crit-card").first).to_be_visible()
             acc.locator("summary").click()
-            assert acc.evaluate("d => d.open") is False
-            geluid = p.locator('#sdPanel-herkenning details[data-kb-section="herkenning"] > summary')
-            geluid.focus()
-            p.keyboard.press("Enter")
-            assert geluid.evaluate("s => s.parentElement.open") is True, "KBB-02 toetsenbord opent accordion niet"
-            print("KBB-02 OK — Niveau 2 standaard ingeklapt; opent/sluit met klik en Enter")
+            expect(acc).not_to_have_attribute('open','')
+            deep = notes.locator('details[data-kb-section="herkenning"]')
+            deep.locator('summary').press('Enter')
+            expect(deep).to_have_attribute('open','')
+            print("KBB-02 OK — verdieping standaard dicht en via klik en Enter te openen")
 
-            # ── KBB-03: chip-navigatie heen en terug ────────────────────────────────
-            expect(p.locator('#sdPanel-herkenning .kb-quick [data-compare-species]')).to_have_count(0)
-            chip = p.locator('#sdPanel-herkenning .sd-cmp-card [data-compare-species="sp056"]').first
-            chip.scroll_into_view_if_needed()
-            chip.click()
+            # ── KBB-03: geïntegreerde vergelijkingsroute ───────────────────────
+            expect(p.locator('.guide-detail.open .guide-compare-entry')).to_have_count(1)
+            comparison = open_live_comparison(p,'sp056')
+            expect(comparison.locator('.guide-compare-cards h3')).to_have_text(['Fitis','Tjiftjaf'])
+            comparison.get_by_role('button',name='Open soortkaart').click()
             expect(p.locator(".signature-species-detail-sheet h2")).to_have_text("Tjiftjaf")
-            expect(p.locator('#sdPanel-herkenning .kb-quick')).to_have_attribute("data-kb", "sp056")
-            back = p.locator('#sdPanel-herkenning .sd-cmp-card [data-compare-species="sp057"]').first
-            back.scroll_into_view_if_needed()
-            back.click()
+            p.locator(".signature-species-detail-close").click()
             expect(p.locator(".signature-species-detail-sheet h2")).to_have_text("Fitis")
             expect(p.locator(".signature-species-detail-overlay")).to_have_count(1)
-            print("KBB-03 OK — geen chips in Niveau 1; vergelijkingsknop Fitis → Tjiftjaf → Fitis, precies één open kaart")
-
-            # KBB-03b: extra gelijkende soort zonder eigen vergelijkingskaart (Zilvermeeuw → Geelpootmeeuw)
             p.locator(".signature-species-detail-close").click()
             expect(p.locator(".signature-species-detail-overlay")).to_have_count(0)
+
             open_species(p, "Zilvermeeuw", "sp094")
-            extra = p.locator('#sdPanel-herkenning [data-kb-similar] [data-compare-species="sp226"]')
-            expect(extra).to_have_count(1)
-            p.locator('#sdPanel-herkenning [data-kb-similar]').scroll_into_view_if_needed()
-            p.screenshot(path=str(SHOTS / "sp094_390_lijkt-op.png"))
-            extra.click()
+            comparison = open_live_comparison(p,'sp226')
+            expect(comparison.locator('.guide-compare-cards h3')).to_have_text(['Zilvermeeuw','Geelpootmeeuw'])
+            expect(comparison.locator('.guide-compare-differences')).to_contain_text('Pootkleur helpt')
+            comparison.locator('.guide-compare-differences').scroll_into_view_if_needed()
+            p.screenshot(path=str(SHOTS / "sp094_390_vergelijk.png"))
+            comparison.get_by_role('button',name='Open soortkaart').click()
             expect(p.locator(".signature-species-detail-sheet h2")).to_have_text("Geelpootmeeuw")
             p.locator(".signature-species-detail-close").click()
-            expect(p.locator(".signature-species-detail-overlay")).to_have_count(0)
+            expect(p.locator(".signature-species-detail-sheet h2")).to_have_text("Zilvermeeuw")
+            p.locator(".signature-species-detail-close").click()
             open_species(p, "Fitis", "sp057")
-            print("KBB-03b OK — Zilvermeeuw: Geelpootmeeuw onder Lijkt op, navigeert")
+            print("KBB-03 OK — fotopaar, tekstvergelijking, gekoppelde soortkaart en terug")
 
             # ── KBB-04: knowledge UI has no optional source labels ──────────
             p.locator("#sdTab-status").click()
@@ -243,7 +219,7 @@ def main():
             # ── KBB-05: soort zonder profiel ───────────────────────────────────────
             open_species(p, plain_name, plain_id)
             expect(p.locator(".signature-species-detail-sheet [class*='kb-']")).to_have_count(0)
-            expect(p.locator("#sdPanel-herkenning .sd-callout, #sdPanel-herkenning [class*='callout']").first).to_be_visible()
+            expect(p.locator(".guide-quick-recognition .guide-fieldmarks")).to_be_visible()
             p.screenshot(path=str(SHOTS / f"{plain_id}_390_zonder-profiel.png"))
             print(f"KBB-05 OK — {plain_name} ({plain_id}) zonder profiel: geen kb-onderdelen, veldkenmerken blijven")
 
@@ -259,7 +235,9 @@ def main():
                 no_hscroll(dp, f"KBB-07 {sid}")
                 dp.locator(".sd-tabs").evaluate("el => el.scrollIntoView({block: 'start'})")
                 dp.screenshot(path=str(SHOTS / f"{sid}_1280_eerste-scherm.png"))
-                acc = dp.locator('#sdPanel-herkenning details[data-kb-section="kritisch"]')
+                notes = dp.locator('#guideFieldNotes')
+                notes.locator(':scope > summary').click()
+                acc = notes.locator('details[data-kb-section="kritisch"]')
                 acc.locator("summary").click()
                 cols = dp.locator(".kb-crit-card dl").first.evaluate(
                     "dl => getComputedStyle(dl).gridTemplateColumns.split(' ').length")
