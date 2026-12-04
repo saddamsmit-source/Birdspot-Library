@@ -849,7 +849,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   let closeViewer;
   let closeComparison;
   const sheet = createSpeciesDetail(s,{guidePhoto,recognition,linkedDetail,photoTrial});
-  mountMonthMap(sheet,s);
+  const mapSnapshot = mountMonthMap(sheet,s,restoreView?.map);
   document.body.appendChild(sheet);
   const selection = mountGuidePhotoGallery(sheet,s,recognition.entries,openViewer,() => selectTab('herkenning'));
   screenEl.inert = true;
@@ -1154,7 +1154,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   photoEntry.addEventListener('click', () => {
     leaveFor({ route: 'photography', speciesId }, {
       photographyOffset: photoEntry.getBoundingClientRect().top - panel.getBoundingClientRect().top,
-      top: panel.scrollTop, galleryIndex: selection.index(), previous,
+      top: panel.scrollTop, galleryIndex: selection.index(), map: mapSnapshot(), previous,
     });
   });
 

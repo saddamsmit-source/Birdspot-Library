@@ -49,7 +49,7 @@
   width: 100%;
   height: clamp(95px, 28vw, 172px);
   object-fit: cover;
-  object-position: center 62%;
+  object-position: center 48%;
   border-radius: var(--r-card);
   background: var(--surface-2);
   color: var(--ink);

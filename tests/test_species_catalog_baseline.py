@@ -19,6 +19,8 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
     const { GUIDE_AUDIO } = await import(new URL('src/features/species/guideMedia.js', root));
     const { comparisonModel } = await import(new URL('src/features/species/model3dEntry.js', root));
     const { FEATURE_PHOTOS } = await import(new URL('src/features/species/guidePhotoFeatures.js', root));
+    const { MONTH_MAPS, BREEDING_MAPS, WINTER_MAPS } = await import(new URL('src/data/speciesMonthMaps.js', root));
+    const { DISTRIBUTION } = await import(new URL('src/data/speciesDistribution.js', root));
     const expectedTabs = ['Herkenning', 'Leefwijze', 'Waar', 'Mijn waarnemingen'];
     const results = [];
     for (const bird of SPECIES.slice(start, start + amount)) {
@@ -46,6 +48,18 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
         }
         require(detail.querySelector('#sdPanel-waar [data-photography-entry]')?.textContent.trim() === 'Foto-instellingen',
             'foto-ingang ontbreekt');
+        const map = detail.querySelector('[data-guide-month-map]');
+        const layers = [...map.querySelectorAll('[data-month-layer]')].map(button => button.dataset.monthLayer);
+        const expectedLayers = [
+            ...(MONTH_MAPS[bird.id]?.some(Boolean) ? ['records'] : []),
+            ...(BREEDING_MAPS[bird.id]?.length ? ['breed'] : []),
+            ...(Object.values(WINTER_MAPS[bird.id] ?? {}).some(cells => cells?.length) ? ['winter'] : []),
+        ];
+        if (expectedLayers.length && !expectedLayers.includes('records') && DISTRIBUTION[bird.id]) expectedLayers.unshift('annual');
+        require(layers.join('|') === expectedLayers.join('|'), 'onjuiste kaartlagen');
+        require(Boolean(map.querySelector('.guide-month-annual svg')) === Boolean(DISTRIBUTION[bird.id]), 'onjuiste jaarrondkaart');
+        require(Boolean(map.querySelector('#guideMonthInput')) === expectedLayers.some(layer => ['records','winter'].includes(layer)),
+            'maandkiezer zonder kaartlaag');
         tabs[0].click();
         const compare = detail.querySelector('.guide-compare-entry');
         require(compare && !compare.disabled && compare.getClientRects().length, 'Vergelijk is niet bereikbaar');
@@ -69,6 +83,7 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
             opnamekeuzes:GUIDE_AUDIO[bird.id]?.length || 0,
             modelhouding:model?.pose || null,
             fotopunten:Boolean(FEATURE_PHOTOS[bird.id]),
+            kaartlagen:layers, jaarrondkaart:Boolean(DISTRIBUTION[bird.id]),
             suggestie:recommendation?.bird.id || null,
             vergelijking:recommendation ? 'voorgesteld paar geopend' : 'soortkiezer geopend',
         });
@@ -108,6 +123,10 @@ def catalog(browser, origin):
             'audio':sum(bool(row['opnamekeuzes']) for row in species),
             'modellen':sum(bool(row['modelhouding']) for row in species),
             'soorten_met_fotopunten':sum(row['fotopunten'] for row in species),
+            'jaarrondkaarten':sum(row['jaarrondkaart'] for row in species),
+            'maandlagen':sum('records' in row['kaartlagen'] for row in species),
+            'broedlagen':sum('breed' in row['kaartlagen'] for row in species),
+            'winterlagen':sum('winter' in row['kaartlagen'] for row in species),
         }
         assert summary['voorgestelde_paren'] and summary['vrije_soortkeuze']
         print('CATALOGUS PASS', json.dumps(summary,ensure_ascii=False),flush=True)
