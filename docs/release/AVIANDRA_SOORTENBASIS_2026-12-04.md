@@ -1,6 +1,6 @@
 # Aviandra · Eén Soortenbasis voor alle vogels
 
-**Status** 1.27.157 · kandidaat voor de gedeelde Soortenbasis. Bewijs en vrijgave horen bij de exacte SHA in [PR #471](https://github.com/saddamsmit-source/Birdspot-Library/pull/471).
+**Status** 1.27.158 · kandidaat voor de gedeelde Soortenbasis. Bewijs en vrijgave horen bij de exacte SHA in [PR #471](https://github.com/saddamsmit-source/Birdspot-Library/pull/471).
 
 1.27.156 op `45be2d8b7d2cb6e9f37aec4c5f5695a7ad038623` in PR #470 is het geteste ontwerp- en herstelcheckpoint. De eigenaar heeft die versie op Samsung goedgekeurd. De bredere catalogus krijgt een eigen testuitslag.
 
@@ -26,6 +26,6 @@ De GitHub-vergelijking bevestigt dat de vier eerdere commits voorouders zijn van
 
 ## Controle en baseline
 
-`tests/test_species_catalog_baseline.py` opent iedere soort via de gewone app-route, controleert de vier tabbladen, juiste namen en gidsmedia en opent het voorgestelde paar of de vrije soortkiezer. De bestaande scherm-, fotopunt-, update- en opslagproeven gebruiken dezelfde kandidaat. De ZIP-regressie wacht op de normale intro en gebruikt de gedeelde Chromium-offlinehelper om de twee eerder vastgestelde testraces af te vangen.
+`tests/test_species_catalog_baseline.py` opent iedere soort via de gewone app-route, controleert de vier tabbladen, juiste namen en gidsmedia en opent het voorgestelde paar of de vrije soortkiezer. Kandidaat 1.27.158 voorkomt dat bij snel heropenen nog twee kiezers in de pagina staan. De bestaande scherm-, fotopunt-, update- en opslagproeven gebruiken dezelfde kandidaat. De ZIP-regressie wacht op de normale intro en gebruikt de gedeelde Chromium-offlinehelper om de twee eerder vastgestelde testraces af te vangen.
 
 Fysieke Samsung/PWA, onafhankelijke gebruikersproef en het akkoord voor deze exacte kandidaat krijgen hun eigen uitslag in het opleverbewijs. Leg de definitieve Soortenbasis pas vast na de toepasselijke controles en akkoord van de eigenaar.

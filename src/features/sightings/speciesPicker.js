@@ -13,6 +13,8 @@ import { appIcon } from '../../utils/icons.js';
  * @param {{ recentIds?: string[], excludeSpeciesId?: string }} [options] Toon recente soorten en sla de eerste vergelijkingssoort over.
  */
 export function openSpeciesPicker(onSelect, { recentIds = [], excludeSpeciesId, guideStyle = false, onClose } = {}) {
+  // Rapid reopening can overlap the previous close animation. Keep only the new picker IDs.
+  document.querySelectorAll('#speciesPickerOverlay:not(.open)').forEach(previous => previous.remove());
   const recent = [...new Set(recentIds)].filter(id => id !== excludeSpeciesId)
     .map(id => SPECIES.find(x => x.id === id)).filter(Boolean).slice(0, 6);
   const ov = document.createElement('div');
@@ -65,6 +67,7 @@ export function openSpeciesPicker(onSelect, { recentIds = [], excludeSpeciesId, 
     // R2B H8: de uitgestelde focus mag nooit meer naar een kiezer gaan die al sluit;
     // anders verliest het volgende veld (bijv. Locatie) zijn focus en getypte tekst.
     clearTimeout(focusTimer);
+    ov.inert = true;
     ov.classList.remove('open');
     setTimeout(() => ov.remove(), 300);
     onClose?.();

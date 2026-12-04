@@ -117,6 +117,7 @@ def catalog(browser, origin):
 
 def select_other(page, trigger, name, species_id):
     trigger.click()
+    expect(page.locator('#speciesPickerOverlay')).to_have_count(1)
     picker = page.locator('#speciesPickerOverlay.open')
     picker.get_by_role('searchbox').fill(name)
     picker.locator(f'[data-id="{species_id}"]').press('Enter')
