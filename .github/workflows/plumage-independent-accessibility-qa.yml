@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'tests/test_plumage_keyboard_credits.py'
+      - 'tests/test_guide_photo_features.py'
       - '.github/workflows/plumage-independent-accessibility-qa.yml'
       - 'src/features/species/**'
       - 'styles/species.css'
@@ -26,10 +27,13 @@ jobs:
         run: |
           set -o pipefail
           python tests/test_plumage_keyboard_credits.py 2>&1 | tee plumage-independent.log
+          python tests/test_guide_photo_features.py 2>&1 | tee photo-features.log
       - name: Preserve synthetic-only log
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: plumage-independent-keyboard-log
-          path: plumage-independent.log
+          path: |
+            plumage-independent.log
+            photo-features.log
           if-no-files-found: warn

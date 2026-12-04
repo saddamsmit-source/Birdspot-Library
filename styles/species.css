@@ -969,6 +969,18 @@
   cursor:zoom-in; user-select:none; visibility:hidden;
 }
 .sd-photo-viewer .sd-photo-frame img[style] { visibility:visible; }
+.photo-point {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.photo-point circle {fill:none;stroke:#ffdc89;stroke-width:1.75;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 1px #0f241a);}
+.sd-photo-frame .photo-point {inset:auto;top:50%;left:50%;}
+.sd-photo-frame:has(.photo-point) :is(img,.photo-point) {transition:none !important;}
+.sd-photo-marking,.sd-photo-res-status {
+  position:absolute;z-index:2;inset-inline-start:12px;padding:8px 12px;border-radius:16px;
+  background:#102a20;color:#fff;border:1px solid #8da99b;
+}
+.sd-photo-marking {top:14px;inset-inline-start:50%;transform:translateX(-50%);min-height:44px;}
+.sd-photo-marking[aria-pressed="true"] {border-color:#f3d28a;color:#f3d28a;}
+.sd-photo-marking:focus-visible {outline:3px solid #f3d28a;outline-offset:2px;}
+.sd-photo-res-status {top:64px;max-width:calc(100% - 24px);margin:0;font-size:.88rem;}
 .sd-photo-viewport.is-zoomed img { cursor:grab; }
 .sd-photo-viewport.is-zoomed img:active { cursor:grabbing; }
 .sd-photo-error { color:#fff; padding:16px; text-align:center; }

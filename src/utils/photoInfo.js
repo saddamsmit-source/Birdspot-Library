@@ -34,6 +34,7 @@ export function photoInfoMarkup(photo) {
       <span>Maker: ${escHtml(photo.author)}</span>
       <span>Licentie: ${link(licenseHref(photo), photo.license)}</span>
       ${photo.source ? `<span>${link(photo.source, 'Open fotobron')}</span>` : ''}
+      ${photo.aiGenerated ? '<span>Herkomst: AI-gegenereerd beeld</span>' : ''}
       ${changes ? `<span>Bewerking: ${escHtml(changes)}</span>` : ''}
     </div>
   </details>`;

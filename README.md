@@ -5,6 +5,12 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.156 · Soorten afronden in vier stappen
+
+Bij **Pimpelmees** staat **Vergelijk met Koolmees** onder de foto-uitleg. Bekijk beide soorten via **Foto’s**, **Geluid** en **3D**. Bij **Matkop → Vergelijk met Glanskop** opent het gecontroleerde zijaanzicht met markeringen rond de wang. Kies een ander kenmerk of zet **Markeringen** uit. **Goudhaantje → Vergelijk met Vuurgoudhaan** gebruikt dezelfde fotobediening voor de wenkbrauw en oogstreek.
+
+De eigen 4K-set van de Pimpelmees wacht op de definitieve bestanden en vrijgave. De bestaande gidsfoto’s en de afzonderlijke 4K-proef blijven beschikbaar. [Ontwerpdossier en 4K-aanlevering](docs/design/BIRDSPOT_V10_VERENKLEED_VERGELIJKING_DRAFT.md#4-december-2026--soorten-afronden-in-vier-stappen) · [Concept-PR #470](https://github.com/saddamsmit-source/Birdspot-Library/pull/470).
+
 ## Aviandra 1.27.135 · Drie nieuwe spechten op de soortkaarten
 
 Zoek **Kleine Bonte Specht**, **Zwarte Specht** of **Middelste Bonte Specht**

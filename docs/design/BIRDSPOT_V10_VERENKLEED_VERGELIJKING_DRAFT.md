@@ -46,3 +46,46 @@
 ### Aanvullende screenshot-review (eigenaarssmaak nog niet bewezen)
 
 De eerste 390px GitHub Actions-screenshot is daadwerkelijk geopend. De 2-kolomsweergave bevatte te lange, altijd zichtbare tekst en een tekst-only Jaarling-kaart; dit was nog onrustig. De vervolgbatch toont daarom eerst alleen rol/foto/kort bijschrift. Volledige tekst zit in één toegankelijk details-paneel per rol; tekst-only rollen onder Andere kleden. Deze verbetering is nog geen door eigenaar geaccepteerde visuele referentie; de nieuwe screenshot en zoom/terugactie moeten opnieuw beoordeeld worden. Geen claim van een subjectief design-PASS door alleen CSS of groene CI.
+
+## 4 december 2026 · Aviandra-soortkaart en vergelijking in 3D
+
+De eigenaar heeft twee interfacebeelden goedgekeurd voor UX02, UX05 en UX12. Deze stap vertrekt vanaf [PR #469](https://github.com/saddamsmit-source/Birdspot-Library/pull/469), versie 1.27.153 op `289b044d9649fe78412b688ebd995c036f7ba799`. De basis omvat de foto-gekoppelde soortkaart uit #468 en de gedeelde kleurinstellingen.
+
+| Akkoordbeeld | Ontwerpscope | SHA-256 |
+| --- | --- | --- |
+| [Aviandra Pimpelmees met Koolmeesvergelijking.png](https://chatgpt.com/library?file_id=libfile_5f0fb8eef2e881919191fcee447071d9&account_id=personal) | UX02 · D078. Eén gouden vergelijkingang onder de foto-uitleg en vóór de audio op mobiel. | `317fb8eb9ea2f513a16f7288b628a28f17673c21ae89fbb5941680a56bd79a7c` |
+| [Pimpelmees en koolmees in 3D.png](https://chatgpt.com/library?file_id=libfile_dbc26043bc7c819182acd72ab59a3d35&account_id=personal) | UX05 · D008/D009 en UX12 · D018. Modi, gelijke beeldvakken, gezamenlijke bediening en snel verschil. | `3089df0af0bdec63f950487b9e4a1eca818cb7f6026b7801fb0db6e8d3a2c5c5` |
+
+De bestaande gidsfoto, geluidsregistratie, gecontroleerde kenmerkrijen en vrijgegeven volwassen GLB-bestanden leveren de inhoud. De twee 3D-vakken kaderen elk model op zijn eigen geometrie en delen standaard de kijkrichting en zoom. De weergave bevat geen maatschaal. De 3D-modellen laden op aanvraag en gebruiken de bestaande offlinecache. Bij een onbeschikbaar model, ontbrekend WebGL of een laadfout opent de gebruiker Foto’s vanuit de melding. Beeldparen, browsers, F-controles en het fysieke toestel hebben afzonderlijk bewijs in PR #470.
+
+Een gecontroleerd paar met rustende vogels krijgt Portret als er geen gedeelde fotovariant is. De vergelijking gebruikt daarvoor de bestaande goedgekeurde foto's en credits, zonder geslacht of leeftijd af te leiden. Bij een gekozen rol zonder foto blijft de rolmelding zichtbaar. Tjiftjaf en Fitis toetsen dit op 320 CSS-px.
+
+## 4 december 2026 · Soorten afronden in vier stappen
+
+De vervolgronde bouwt op de geteste `ff78e2cd76d911351415f41753932b0c63a986e3` (1.27.155, 60 CI-controles). De bestaande concept-PR #470 en de daaronder geïntegreerde #469 blijven het werkspoor. Het vaste adres serveert de afgeschermde herstelbuild 1.27.145 (`72cab4e1600e480f5899fc010ca5801029923c21`).
+
+| Akkoordbeeld | Toepassing | SHA-256 |
+|---|---|---|
+| [Pimpelmees in de Aviandra-app.png](https://chatgpt.com/library?file_id=libfile_8ca073207fbc8191b4c28fe2206974a5&account_id=personal) | UX02 · D078. Gidsfoto’s, uitleg, goudomrande vergelijkingskaart en losse 3D-knop. | `6f84cc06ba0461ad00fca244ff57e72ed579a3ec6abac11a4ef8fc777fd0b9f0` |
+| [Vergelijk juveniele pimpelmees en koolmees.png](https://chatgpt.com/library?file_id=libfile_7740fa656a2c819198190e3716afe2b8&account_id=personal) | UX05 · D008/D009. Gelijke fotovakken, rolkeuze, Wijzig soort onder de vakken en Snel verschil. | `0bbb2f53cc5652f9c07818ade8f0b8d32093de771c00935eddca749b3e37c6ff` |
+| [Vergelijk Matkop en Glanskop.png](https://chatgpt.com/library?file_id=libfile_4c752b4473f881918c848f447018f995&account_id=personal) | UX05 · herkenningspunten per foto. Wang opent standaard bij de gecontroleerde portretten. | `026418ab59f6c821aa4b2c847076407836b1d23ebef6ee5e10dccee845b3f9e6` |
+| [Pimpelmees en koolmees in 3D.png](https://chatgpt.com/library?file_id=libfile_dbc26043bc7c819182acd72ab59a3d35&account_id=personal) | UX12 · D018. Bestaande volwassen modellen, gelijke beeldvakken, gekoppelde bediening en aanzichten. | `3089df0af0bdec63f950487b9e4a1eca818cb7f6026b7801fb0db6e8d3a2c5c5` |
+
+De drie vergelijkingsmodi volgen de aanvullende eigenaarafspraak. De standaardgalerij toont de bestaande drie gidsbeelden van Pimpelmees. Het extra zijaanzicht is beschikbaar in de bestaande zesfotoproef. Foto’s, broninformatie, teksten en het F3/REV2-register blijven herleidbaar naar de bestaande registraties. Voor de 3D-vergelijking gebruiken we de twee bestaande GLB-bestanden met hun modelvermelding en oorspronkelijke Artlist- en Tripo-herkomst. Artlist-credits voor 3D in deze ronde zijn 0.
+
+### Fotoherkenningspunten
+
+| Paar | Gebruikte gidsfoto’s | Gecontroleerde plaatsing |
+|---|---|---|
+| Matkop en Glanskop | `sp031.webp` (Francis Franklin, CC BY-SA 3.0) en `sp032.webp` (PeterRohrbeck, CC BY-SA 4.0) | Beide zijaanzichten bij **Wang**, **Vleugel** en **Kruin**. Bij **Snavelbasis** toont de Matkop een markering. Het lichte puntje is bij de Glanskop onvoldoende scherp af te lezen. Beide teksten blijven bereikbaar. |
+| Goudhaantje en Vuurgoudhaan | `sp063.webp` en `sp064.webp` (Alexis Lours, CC BY 4.0) | **Wenkbrauw** markeert dezelfde streek boven het oog en **Oogstreek** markeert de oogtekening. Tekst volgt het bestaande gecontroleerde koptekeningpaar. |
+
+Elke ring ligt vast ten opzichte van het ongecropte appbestand. De bestandsidentiteiten zijn vastgelegd met SHA-256 in `guidePhotoFeatures.js` en in de browsertest geverifieerd. De ring in de vergroting volgt dezelfde afmetingen en draaiing als de foto. De gekozen uitleg blijft staan wanneer een andere variant of een onbeschikbaar beeld geen veilige positie heeft. Beide wangen worden uitgelicht. De bijschriften beschrijven wat deze foto's tonen, met de bestaande gidskenmerken als basis. De roep en aanvullende kenmerken blijven nodig voor determinatie.
+
+### Definitieve 4K-set aanleveren
+
+De zes bestaande proefbeelden blijven beschikbaar via `?soort=sp030&fotoproef=pimpelmees`. Voor een definitieve set levert de eigenaar minstens de gewenste **Portret**, **Zijaanzicht**, **Juveniel** en **In vlucht** aan, inclusief maker of herkomst, gebruiksrecht en vrijgave per opname. Leg de kijkrichting, bevestigde leeftijd, bevestigd geslacht en kleed apart vast. Voeg een beeldbeschrijving, herkenningsuitleg en bij AI een herkomstregistratie toe. Een onbekend veld blijft leeg.
+
+Per definitief bestand komen drie gelijk gekadreerde uitgaven onder `assets/species/`: het 4K-bestand, een lichte voorvertoning en een kleine miniatuur. Registreer per soort `released: true` en `photos` in `GUIDE_RELEASED_PHOTO_SETS` van `guideHeroSets.js` na expliciete vrijgave. Een fotorecord heeft `image`, `preview`, `thumb`, `width`, `height`, `author`, `license`, `alt` en `note`, plus `source`, `view`, `age`, `sex`, `plumage`, `flight` en `aiGenerated` waar bekend. De gewone kaart gebruikt eerst de lichte voorvertoning. De kijker laadt 4K bij openen en toont bij onbeschikbaar 4K de voorvertoning met een melding. Neem de lichte bestanden op in de bestaande gidscache wanneer de set wordt vrijgegeven.
+
+F3-R47 blijft de afgeronde eerste inhoudsronde. De herbeoordeling loopt verder volgens het bestaande F3/REV2-register en de vastgelegde bron- en eigenaarbesluiten. De huidige proef voegt plaatsingen toe in de interface. De bestaande voortgangs- en rechtenstatussen blijven versieerbaar in hun eigen register.
