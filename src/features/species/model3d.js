@@ -179,9 +179,94 @@ export function open3D({ id, title, returnFocus }) {
   return close;
 }
 
+export async function mountComparison3D({ host, left, right, signal, onUnavailable }) {
+  if (!webglAvailable()) {
+    onUnavailable('Deze browser ondersteunt geen WebGL voor 3D-vergelijking. Gebruik Foto’s.');
+    return;
+  }
+  const manifest = await loadManifest();
+  if (signal.aborted) return;
+  const [a,b] = [left,right].map(bird => {
+    const entry = manifest.models.find(item => item.species === bird.id && item.mode === 'single' && item.pose === 'staand');
+    const variant = entry?.variants.find(item => item.key === 'adult');
+    return variant && { variants:[variant] };
+  });
+  if (!a || !b) {
+    onUnavailable('Voor dit paar ontbreken volwassen 3D-modellen. Gebruik Foto’s.');
+    return;
+  }
+  const THREE = await loadEngine();
+  if (signal.aborted) return;
+  const model = { mode:'pair', pose:'staand', comparison:true, a, b, pairs:[{key:'adult',a:'adult',b:'adult'}], chips:[] };
+  host.querySelector('[data-m3d-stage]').hidden = false;
+  host.querySelector('[data-m3d-ai]').hidden = ![a,b].some(slot => slot.variants[0].aiGenerated);
+  host.querySelector('canvas').addEventListener('webglcontextlost',event => {
+    event.preventDefault();
+    onUnavailable('De 3D-weergave is onderbroken. Gebruik Foto’s of open 3D opnieuw.');
+  },{signal});
+  const viewer = await createViewer({ THREE, model, body:host, overlay:host, signal });
+  if (signal.aborted) return;
+  host.addEventListener('keydown',viewer.key,{signal});
+  host.querySelector('[data-m3d-comparison-controls]').hidden = false;
+  host.dataset.renderMode = 'webgl';
+}
+
+/** Eén OrbitControls en één renderer. Elke vogel kan zijn eigen stand onthouden. */
+function comparisonOrbit(THREE, camera, controls, body) {
+  const positions = {a:new THREE.Vector3(), b:new THREE.Vector3()};
+  let active = 'a';
+  let linked = true;
+  let settingView = false;
+  let preset = 'side';
+
+  function showPreset(view) {
+    preset = view;
+    body.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.view === preset)));
+  }
+
+  function copyBoth() {
+    positions.a.copy(camera.position);
+    positions.b.copy(camera.position);
+  }
+
+  return {
+    position: key => positions[key ?? active],
+    preset: () => preset,
+    move() {
+      if (settingView) return;
+      positions[active].copy(camera.position);
+      if (linked) copyBoth();
+      showPreset(null);
+    },
+    select(key) {
+      if (linked || key === active) return;
+      active = key;
+      settingView = true;
+      camera.position.copy(positions[key]);
+      controls.update();
+      settingView = false;
+      body.querySelectorAll('[data-m3d-target]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.m3dTarget === active)));
+    },
+    toggle(button) {
+      linked = !linked;
+      if (linked) copyBoth();
+      button.setAttribute('aria-pressed',String(linked));
+      body.querySelector('[data-m3d-targets]').hidden = linked;
+    },
+    set(view, reset) {
+      settingView = true;
+      reset();
+      settingView = false;
+      copyBoth();
+      showPreset(view);
+    },
+  };
+}
+
 // ── Viewer ────────────────────────────────────────────────────────────────────────────────
-async function createViewer({ THREE, model, body, overlay }) {
+async function createViewer({ THREE, model, body, overlay, signal }) {
   const pairMode = model.mode === 'pair';
+  const comparison = model.comparison === true;
   const standingPair = pairMode && model.pose === 'staand';
   let sex = model.sexes?.[0];
   const flight = model.pose === 'vlucht';
@@ -200,7 +285,7 @@ async function createViewer({ THREE, model, body, overlay }) {
   const sexPicker = sex ? `<div class="m3d-plumage-picker m3d-seg" role="group" aria-label="Geslacht">
     ${model.sexes.map(choice => `<button type="button" data-m3d-sex="${esc(choice.key)}" aria-pressed="${choice === sex}">${esc(choice.label)}</button>`).join('')}
   </div>` : '';
-  body.innerHTML = `
+  if (!comparison) body.innerHTML = `
     ${sexPicker}
     ${standingPair ? `<div class="m3d-plumage-picker">${variants}${variantError}</div>` : ''}
     <div class="m3d-stage${standing ? ' m3d-stage-standing' : ''}" data-m3d-stage>
@@ -240,7 +325,7 @@ async function createViewer({ THREE, model, body, overlay }) {
     </div>`;
   const canvas = body.querySelector('canvas');
   const stage = body.querySelector('[data-m3d-stage]');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true, powerPreference: 'low-power' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: comparison, preserveDrawingBuffer: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.setScissorTest(pairMode);
@@ -248,11 +333,14 @@ async function createViewer({ THREE, model, body, overlay }) {
   const controls = new THREE.OrbitControls(camera, canvas);
   controls.enableDamping = false;
   controls.enablePan = false;
+  const orbit = comparison ? comparisonOrbit(THREE,camera,controls,body) : null;
+  const viewCamera = comparison ? camera.clone() : camera;
+  const frames = comparison ? [...stage.querySelectorAll('[data-m3d-viewport]')] : [];
   const loader = new THREE.GLTFLoader();
 
   const makeScene = () => {
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(standing ? '#29383e' : '#dfe6e8');
+    if (!comparison) scene.background = new THREE.Color(standing ? '#29383e' : '#dfe6e8');
     if (standing) {
       scene.add(new THREE.HemisphereLight(0xfff6e8, 0xa4a79a, .95));
       const key = new THREE.DirectionalLight(0xffffff, 2.0);
@@ -327,6 +415,21 @@ async function createViewer({ THREE, model, body, overlay }) {
   function setVariant(slotKey, variant, root) {
     const slot = slots[slotKey];
     if (slot.root) slot.scene.remove(slot.root);
+    if (comparison) {
+      // Frame each mesh around its own centre. Model units are not physical measurements.
+      const bounds = new THREE.Box3().setFromObject(root, true);
+      const sphere = bounds.getBoundingSphere(new THREE.Sphere());
+      if (!Number.isFinite(sphere.radius) || sphere.radius <= 0) throw new Error('Empty model bounds');
+      const framed = new THREE.Group();
+      framed.add(root);
+      framed.scale.setScalar(1 / sphere.radius);
+      framed.position.copy(sphere.center).multiplyScalar(-1 / sphere.radius);
+      slot.bounds = new THREE.Box3(
+        bounds.min.sub(sphere.center).divideScalar(sphere.radius),
+        bounds.max.sub(sphere.center).divideScalar(sphere.radius)
+      );
+      root = framed;
+    }
     slot.root = root;
     slot.variant = variant;
     slot.scene.add(root);
@@ -377,12 +480,19 @@ async function createViewer({ THREE, model, body, overlay }) {
 
   function renderVariantButtons() {
     const host = body.querySelector('[data-m3d-variants]');
+    if (!host) return;
     const items = pairMode ? model.pairs.map(p => [p.key, p.label]) : model.variants.map(v => [v.key, v.label.replace('Volwassen ', '').replace(/^./, c => c.toUpperCase())]);
     const current = pairMode ? pairKey : variantKey;
     host.innerHTML = items.map(([k, l]) => `<button type="button" data-variant="${esc(k)}" aria-pressed="${k === current}">${esc(l)}</button>`).join('');
   }
 
   function frame() {
+    if (comparison) {
+      radius = 1;
+      controls.minDistance = .45;
+      controls.maxDistance = 12;
+      return;
+    }
     const box = new THREE.Box3();
     for (const s of Object.values(slots)) if (s.root) box.expandByObject(s.root);
     const sphere = box.getBoundingSphere(new THREE.Sphere());
@@ -405,9 +515,11 @@ async function createViewer({ THREE, model, body, overlay }) {
     const aspect = vp0 && vp0.h ? vp0.w / vp0.h : 1;
     const vfov = THREE.MathUtils.degToRad(camera.fov);
     const hfov = 2 * Math.atan(Math.tan(vfov / 2) * aspect);
-    const d = (radius / Math.sin(Math.min(vfov, hfov) / 2)) * (distanceFactor ?? 1);
     const az = THREE.MathUtils.degToRad(azimuth), el = THREE.MathUtils.degToRad(Math.max(-89.5, Math.min(89.5, elevation)));
-    camera.position.set(target.x + d * Math.cos(el) * Math.sin(az), target.y + d * Math.sin(el), target.z + d * Math.cos(el) * Math.cos(az));
+    const direction = new THREE.Vector3(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az));
+    const d = comparison ? comparisonDistance(direction, vfov, aspect)
+      : (radius / Math.sin(Math.min(vfov, hfov) / 2)) * (distanceFactor ?? 1);
+    camera.position.copy(target).addScaledVector(direction,d);
     camera.up.set(level ? 1 : 0, level ? 0 : 1, 0);
     controls.update();
     render();
@@ -422,9 +534,43 @@ async function createViewer({ THREE, model, body, overlay }) {
   };
   const defaultView = standing ? standingViews.quarter : flight ? flightViews.quarter : { azimuth: 18, elevation: 6, distanceFactor: 1.0 };
 
+  function comparisonDistance(direction, vfov, aspect) {
+    const right = new THREE.Vector3(0,1,0).cross(direction).normalize();
+    const up = direction.clone().cross(right);
+    const vertical = .90 * Math.tan(vfov / 2);
+    const horizontal = vertical * aspect;
+    const corner = new THREE.Vector3();
+    let distance = 1.01;
+    // Fit both bounding boxes at a shared distance in this preset, with an edge margin.
+    for (const {bounds} of Object.values(slots)) {
+      for (const x of [bounds.min.x,bounds.max.x]) {
+        for (const y of [bounds.min.y,bounds.max.y]) {
+          for (const z of [bounds.min.z,bounds.max.z]) {
+            corner.set(x,y,z);
+            distance = Math.max(distance, corner.dot(direction) + Math.max(
+              Math.abs(corner.dot(right)) / horizontal, Math.abs(corner.dot(up)) / vertical
+            ));
+          }
+        }
+      }
+    }
+    return distance;
+  }
+
+  function setComparisonView(name) {
+    orbit.set(name,() => setView({ ...standingViews[name], level:false }));
+  }
+
   function viewports() {
     const w = stage.clientWidth, h = stage.clientHeight;
     if (!pairMode) return [{ key: 'a', x: 0, y: 0, w, h }];
+    if (comparison) {
+      const stageBox = stage.getBoundingClientRect();
+      return frames.map(frame => {
+        const box = frame.getBoundingClientRect();
+        return {key:frame.dataset.m3dViewport, x:box.left - stageBox.left, y:box.top - stageBox.top, w:box.width, h:box.height};
+      });
+    }
     return w >= 560
       ? [{ key: 'a', x: 0, y: 0, w: w / 2, h }, { key: 'b', x: w / 2, y: 0, w: w / 2, h }]
       : [{ key: 'a', x: 0, y: 0, w, h: h / 2 }, { key: 'b', x: 0, y: h / 2, w, h: h / 2 }];
@@ -432,22 +578,31 @@ async function createViewer({ THREE, model, body, overlay }) {
 
   let raf = 0;
   function render() {
-    if (raf) return;
+    if (raf || disposed) return;
     raf = requestAnimationFrame(() => { raf = 0; draw(); });
   }
   function draw() {
     const w = stage.clientWidth, h = stage.clientHeight;
-    if (!w || !h) return;
+    if (disposed || !w || !h) return;
     if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) renderer.setSize(w, h, false);
-    if (standingPair) stage.classList.toggle('m3d-stage-stacked', w < 560);
+    if (standingPair && !comparison) stage.classList.toggle('m3d-stage-stacked', w < 560);
+    if (comparison) {
+      renderer.setScissorTest(false);
+      renderer.clear();
+      renderer.setScissorTest(true);
+    }
     for (const vp of viewports()) {
-      camera.aspect = vp.w / vp.h;
-      camera.updateProjectionMatrix();
+      if (comparison) {
+        viewCamera.position.copy(orbit.position(vp.key));
+        viewCamera.lookAt(target);
+      }
+      viewCamera.aspect = vp.w / vp.h;
+      viewCamera.updateProjectionMatrix();
       if (pairMode) { renderer.setViewport(vp.x, h - vp.y - vp.h, vp.w, vp.h); renderer.setScissor(vp.x, h - vp.y - vp.h, vp.w, vp.h); }
       else renderer.setViewport(0, 0, w, h);
       const offset = featureOffsets?.[vp.key];
       if (offset) camera.position.add(offset);
-      renderer.render(slots[vp.key].scene, camera);
+      renderer.render(slots[vp.key].scene, viewCamera);
       placePointer(vp); // met dezelfde (eventueel verschoven) camera als de weergave
       if (offset) camera.position.sub(offset);
     }
@@ -524,6 +679,7 @@ async function createViewer({ THREE, model, body, overlay }) {
   }
   function updateChipPanel() {
     const panel = body.querySelector('[data-chip-panel]');
+    if (!panel) return;
     const chip = activeChip && model.chips.find(c => c.key === activeChip);
     body.querySelectorAll('[data-chip]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.chip === activeChip)));
     if (!chip) { panel.hidden = true; panel.innerHTML = ''; return; }
@@ -577,7 +733,23 @@ async function createViewer({ THREE, model, body, overlay }) {
     render();
   }
 
+  if (comparison) {
+    const selectViewport = event => {
+      if (event.isPrimary === false) return;
+      const frame = frames.find(el => {
+        const box = el.getBoundingClientRect();
+        return event.clientX >= box.left && event.clientX < box.right;
+      });
+      if (frame) orbit.select(frame.dataset.m3dViewport);
+    };
+    canvas.addEventListener('pointerdown',selectViewport,{capture:true,signal});
+    canvas.addEventListener('wheel',selectViewport,{capture:true,passive:true,signal});
+  }
   body.addEventListener('click', async e => {
+    const sync = e.target.closest('[data-m3d-sync]');
+    if (sync) { orbit.toggle(sync); render(); return; }
+    const targetKey = e.target.closest('[data-m3d-target]')?.dataset.m3dTarget;
+    if (targetKey) { orbit.select(targetKey); return; }
     const sexKey = e.target.closest('button[data-m3d-sex]')?.dataset.m3dSex;
     const v = e.target.closest('[data-variant]');
     if (sexKey || v) {
@@ -613,7 +785,11 @@ async function createViewer({ THREE, model, body, overlay }) {
     }
     if (e.target.closest('[data-chip-view]')) { showFeature(model.chips.find(x => x.key === activeChip)); updateChipPanel(); return; }
     const view = e.target.closest('[data-view]')?.dataset.view;
-    if (view) { setView(standing ? standingViews[view] : flightViews[view]); updateChipPanel(); return; }
+    if (view) {
+      if (comparison) setComparisonView(view);
+      else { setView(standing ? standingViews[view] : flightViews[view]); updateChipPanel(); }
+      return;
+    }
     const t = e.target.closest('[data-tail]')?.dataset.tail;
     if (t) {
       tail = t;
@@ -627,7 +803,7 @@ async function createViewer({ THREE, model, body, overlay }) {
       const error = body.querySelector('[data-m3d-offline-error]');
       off.disabled = true;
       error.hidden = true;
-      const remove = off.dataset.state === 'saved';
+      const remove = !comparison && off.dataset.state === 'saved';
       try {
         if (remove) await removeOffline(model);
         else await saveOffline(model);
@@ -636,27 +812,45 @@ async function createViewer({ THREE, model, body, overlay }) {
         error.hidden = false;
       } finally {
         await refreshOffline();
-        off.disabled = false;
+        off.disabled = comparison && off.dataset.state === 'saved';
       }
     }
-  });
+  },{signal});
 
   async function refreshOffline() {
     const btn = body.querySelector('[data-m3d-offline]');
     const state = await offlineState(model);
+    if (disposed) return;
     btn.dataset.state = state;
     btn.hidden = state === 'unsupported';
-    btn.textContent = state === 'saved' ? 'Wis offline 3D' : 'Bewaar offline';
+    btn.disabled = comparison && state === 'saved';
+    btn.textContent = state === 'saved' ? (comparison ? 'Offline beschikbaar' : 'Wis offline 3D') : 'Bewaar offline';
   }
 
-  controls.addEventListener('change', () => { render(); if (activeChip) requestAnimationFrame(() => { const anyVisible = [...body.querySelectorAll('.m3d-pointer')].some(p => p.dataset.visible === 'true'); const b = body.querySelector('[data-chip-view]'); if (b) b.hidden = anyVisible || standingPair; }); });
-  const ro = new ResizeObserver(() => render());
+  controls.addEventListener('change', () => {
+    orbit?.move();
+    render();
+    if (activeChip) requestAnimationFrame(() => {
+      const anyVisible = [...body.querySelectorAll('.m3d-pointer')].some(p => p.dataset.visible === 'true');
+      const button = body.querySelector('[data-chip-view]');
+      if (button) button.hidden = anyVisible || standingPair;
+    });
+  });
+  const ro = new ResizeObserver(() => {
+    if (disposed) return;
+    const preset = orbit?.preset();
+    if (preset && slots.a.root && slots.b.root) setComparisonView(preset);
+    else render();
+  });
   ro.observe(stage);
+  signal?.addEventListener('abort',dispose,{once:true});
 
   try {
     await applyVariants();
+    if (disposed) return {key,dispose};
     frame();
-    setView(defaultView);
+    if (comparison) setComparisonView('side');
+    else setView(defaultView);
     await refreshOffline();
   } catch (error) {
     dispose();
@@ -665,7 +859,11 @@ async function createViewer({ THREE, model, body, overlay }) {
 
   // Testhaken (alleen lezen): camera-stand en aanwijzerstatus voor geautomatiseerde controles.
   overlay.m3d = {
-    camera: () => { const o = camera.position.clone().sub(target); const r = o.length(); return { azimuth: THREE.MathUtils.radToDeg(Math.atan2(o.x, o.z)), elevation: THREE.MathUtils.radToDeg(Math.asin(o.y / r)), distance: r }; },
+    camera: slotKey => {
+      const o = (orbit ? orbit.position(slotKey) : camera.position).clone().sub(target);
+      const r = o.length();
+      return { azimuth:THREE.MathUtils.radToDeg(Math.atan2(o.x,o.z)), elevation:THREE.MathUtils.radToDeg(Math.asin(o.y / r)), distance:r };
+    },
     setView, render: draw,
     pointers: () => [...body.querySelectorAll('.m3d-pointer')].map(p => ({ key: p.dataset.pointer, visible: p.dataset.visible === 'true', occluded: p.dataset.occluded === 'true' })),
     occludedAt: (slotKey, position) => occluded(slotKey, { position }),
@@ -673,6 +871,7 @@ async function createViewer({ THREE, model, body, overlay }) {
   };
 
   function dispose() {
+    if (disposed) return;
     disposed = true;
     cancelAnimationFrame(raf);
     ro.disconnect();

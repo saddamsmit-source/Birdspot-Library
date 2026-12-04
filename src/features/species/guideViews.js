@@ -12,7 +12,7 @@ export const nl = new Intl.Collator('nl');
 export function cycleGuideFocus(event, panel) {
   const nav = document.getElementById('app-nav');
   const visible = el => el.tabIndex >= 0 && el.getClientRects().length;
-  const controls = [...panel.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select,summary,audio[controls]')].filter(visible);
+  const controls = [...panel.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select,summary,audio[controls],canvas[tabindex]')].filter(visible);
   const navigation = [...nav.querySelectorAll('button:not(:disabled)')].filter(visible);
   const first = controls[0], last = controls.at(-1), navFirst = navigation[0], navLast = navigation.at(-1);
   const pairs = event.shiftKey ? [[first,navLast],[navFirst,last]] : [[last,navFirst],[navLast,first]];

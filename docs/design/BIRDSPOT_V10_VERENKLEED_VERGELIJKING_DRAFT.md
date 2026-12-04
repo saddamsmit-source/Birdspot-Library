@@ -46,3 +46,14 @@
 ### Aanvullende screenshot-review (eigenaarssmaak nog niet bewezen)
 
 De eerste 390px GitHub Actions-screenshot is daadwerkelijk geopend. De 2-kolomsweergave bevatte te lange, altijd zichtbare tekst en een tekst-only Jaarling-kaart; dit was nog onrustig. De vervolgbatch toont daarom eerst alleen rol/foto/kort bijschrift. Volledige tekst zit in één toegankelijk details-paneel per rol; tekst-only rollen onder Andere kleden. Deze verbetering is nog geen door eigenaar geaccepteerde visuele referentie; de nieuwe screenshot en zoom/terugactie moeten opnieuw beoordeeld worden. Geen claim van een subjectief design-PASS door alleen CSS of groene CI.
+
+## 4 december 2026 · Aviandra-soortkaart en vergelijking in 3D
+
+De eigenaar heeft twee interfacebeelden goedgekeurd voor UX02, UX05 en UX12. Deze stap vertrekt vanaf [PR #469](https://github.com/saddamsmit-source/Birdspot-Library/pull/469), versie 1.27.153 op `289b044d9649fe78412b688ebd995c036f7ba799`. De basis omvat de foto-gekoppelde soortkaart uit #468 en de gedeelde kleurinstellingen.
+
+| Akkoordbeeld | Ontwerpscope | SHA-256 |
+| --- | --- | --- |
+| [Aviandra Pimpelmees met Koolmeesvergelijking.png](https://chatgpt.com/library?file_id=libfile_5f0fb8eef2e881919191fcee447071d9&account_id=personal) | UX02 · D078. Eén gouden vergelijkingang onder de foto-uitleg en vóór de audio op mobiel. | `317fb8eb9ea2f513a16f7288b628a28f17673c21ae89fbb5941680a56bd79a7c` |
+| [Pimpelmees en koolmees in 3D.png](https://chatgpt.com/library?file_id=libfile_dbc26043bc7c819182acd72ab59a3d35&account_id=personal) | UX05 · D008/D009 en UX12 · D018. Modi, gelijke beeldvakken, gezamenlijke bediening en snel verschil. | `3089df0af0bdec63f950487b9e4a1eca818cb7f6026b7801fb0db6e8d3a2c5c5` |
+
+De bestaande gidsfoto, geluidsregistratie, gecontroleerde kenmerkrijen en vrijgegeven volwassen GLB-bestanden leveren de inhoud. De twee 3D-vakken kaderen elk model op zijn eigen geometrie en delen standaard de kijkrichting en zoom. De weergave bevat geen maatschaal. De 3D-modellen laden op aanvraag en gebruiken de bestaande offlinecache. Bij een onbeschikbaar model, ontbrekend WebGL of een laadfout opent de gebruiker Foto’s vanuit de melding. Beeldparen, browsers, F-controles en het fysieke toestel hebben afzonderlijk bewijs in PR #470.

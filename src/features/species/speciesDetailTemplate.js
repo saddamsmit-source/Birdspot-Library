@@ -5,7 +5,8 @@ import { appIcon } from '../../utils/icons.js';
 import { photoInfoMarkup } from '../../utils/photoInfo.js';
 import { dimensionTiles, overviewComparisons, recognitionPanel, statusPanel, tabBar, wherePanel } from './detailSections.js';
 import { galleryPhotoMarkup, guideRecognitionNote, guideRecognitionRows } from './guideRecognition.js';
-import { hasSpeciesModel, speciesModelButton } from './model3dEntry.js';
+import { GUIDE_AUDIO } from './guideMedia.js';
+import { hasAdultComparisonModel, hasSpeciesModel, speciesModelButton } from './model3dEntry.js';
 import { personalGuideSlot } from './personalGuide.js';
 
 import { guideImageSource, guidePicture } from './guideViews.js';
@@ -17,6 +18,17 @@ function detailIntro(bird,entries) {
     [bird.breeding === 'ja' ? 'Broedvogel' : '', 'broed', 'calendar'],
   ].filter(([label], index, all) => label && (index === 0 || label !== all[0][0]));
   const compare = overviewComparisons(bird.id);
+  const firstComparison = compare[0];
+  const mediaLabels = ['Foto’s'];
+  if (firstComparison && GUIDE_AUDIO[bird.id]?.length && GUIDE_AUDIO[firstComparison.bird.id]?.length) mediaLabels.push('geluid');
+  if (firstComparison && hasAdultComparisonModel(bird.id) && hasAdultComparisonModel(firstComparison.bird.id)) mediaLabels.push('3D');
+  const compareLabel = firstComparison ? 'Vergelijk met ' + firstComparison.bird.nameNL : '';
+  const comparisonLink = firstComparison ? `<button type="button" class="guide-compare-entry"
+      data-open-comparison="${escHtml(firstComparison.bird.id)}" aria-label="${escHtml(compareLabel)}" aria-haspopup="dialog">
+      <span class="guide-compare-entry-photo" aria-hidden="true">${guidePicture(firstComparison.photo)}</span>
+      <span><strong>${escHtml(compareLabel)}</strong><small>${new Intl.ListFormat('nl').format(mediaLabels)}</small></span>
+      ${appIcon('chevronRight')}
+    </button>` : '';
   const links = [
     ['waar','guideHabitat','tree','Habitat','Leefgebied'],
     ['herkenning','sdVoice','soundwave','Geluid','Zang en roep'],
@@ -34,6 +46,7 @@ function detailIntro(bird,entries) {
         </button>
       </div>
       ${guideRecognitionNote()}
+      ${comparisonLink}
     </div>`,
     content: `
       ${snapshot ? '<p class="guide-fieldmarks">'+escHtml(snapshot)+'</p>' : ''}
@@ -45,11 +58,9 @@ function detailIntro(bird,entries) {
           ${appIcon(icon)}<span><strong>${label}</strong><small>${subtitle}</small></span>${appIcon('chevronRight')}</button>`).join('')}
       </div>
       ${compare.length ? `<section class="guide-related" aria-labelledby="guideRelatedTitle">
-        <header><h3 id="guideRelatedTitle">Vergelijkbare soorten</h3>
-        <button type="button" class="guide-compare-link" data-open-comparison="${compare[0].bird.id}">Vergelijk met ${appIcon('chevronRight')}</button>
-        </header>
+        <header><h3 id="guideRelatedTitle">Vergelijkbare soorten</h3></header>
         <div class="guide-related-cards">${compare.map(({bird:other,photo},index) => `<button type="button" data-open-comparison="${other.id}"
-          aria-label="Vergelijk met ${escHtml(other.nameNL)}"${index >= 2 ? ' data-compare-extra hidden' : ''}>
+          aria-label="Vergelijk ${escHtml(bird.nameNL)} met ${escHtml(other.nameNL)}"${index >= 2 ? ' data-compare-extra hidden' : ''}>
           ${guidePicture(photo)}<span><strong>${escHtml(other.nameNL)}</strong><em lang="la">${escHtml(other.nameSci)}</em></span>
         </button>`).join('')}</div>
         ${compare.length > 2 ? '<button type="button" class="guide-button" id="guideMoreCompare" aria-expanded="false">Bekijk allemaal</button>' : ''}

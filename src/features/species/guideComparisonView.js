@@ -6,6 +6,13 @@ import { openSpeciesPicker } from '../sightings/speciesPicker.js';
 import { alignedComparisonRows, guideComparisonRole, guideOverviewPhotos, voicePanel } from './detailSections.js';
 import { GUIDE_AUDIO } from './guideMedia.js';
 import { cycleGuideFocus } from './guideViews.js';
+import { hasAdultComparisonModel } from './model3dEntry.js';
+
+const MODES = [
+  ['photos', 'Foto’s', 'media'],
+  ['audio', 'Geluid', 'soundwave'],
+  ['3d', '3D', 'cube'],
+];
 
 const ROLES = [
   ['adult_m', 'Mannetje', 'male'],
@@ -14,7 +21,10 @@ const ROLES = [
   ['juv', 'Juveniel', 'chick'],
 ];
 
-// These two source photos have enough room around the entire bird for a 4:3 crop.
+const CHOOSE = `<button type="button" class="guide-button guide-compare-choose" data-compare-picker aria-haspopup="dialog">
+  ${appIcon('repeat')}Wijzig soort</button>`;
+
+// These source photos have room around the entire bird for a 4:3 crop.
 const JUVENILE_FRAMING = {
   '/assets/species/plumage/sp030-juv2.webp': 'blue-tit',
   '/assets/species/plumage/sp029-juv.webp': 'great-tit',
@@ -22,7 +32,7 @@ const JUVENILE_FRAMING = {
 
 function roleImages(bird) {
   const photos = guideOverviewPhotos(bird);
-  return Object.fromEntries(ROLES.map(([id]) => [id,photos.find(photo => guideComparisonRole(photo,bird.id) === id)]));
+  return Object.fromEntries(ROLES.map(([id]) => [id, photos.find(photo => guideComparisonRole(photo,bird.id) === id)]));
 }
 
 function comparisonCard(bird, photo, label, index) {
@@ -34,17 +44,46 @@ function comparisonCard(bird, photo, label, index) {
     : `<div class="guide-compare-missing">${appIcon('bird')}<span>Geen foto voor ${escHtml(label.toLowerCase())}</span></div>`;
   return `<article><div class="guide-compare-image photo-info-frame">${content}</div>
     <div class="guide-compare-name"><h3>${escHtml(bird.nameNL)}</h3><p lang="la">${escHtml(bird.nameSci)}</p>
-    ${index ? '<button type="button" class="guide-button guide-compare-choose" data-compare-picker>' + appIcon('repeat') + 'Wijzig soort</button>' : ''}</div>
+    ${index ? CHOOSE : ''}</div>
   </article>`;
 }
 
 function differenceTable(left, right, role) {
   const rows = alignedComparisonRows(left.id, right.id, role);
-  if (!rows.length) return '<p class="guide-compare-note">Voor deze beeldrol zijn geen gecontroleerde verschillen vastgelegd.</p>';
+  if (!rows.length) return '<p class="guide-compare-note">Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.</p>';
   return `<table><thead class="sr-only"><tr><th>Kenmerk</th><th>${escHtml(left.nameNL)}</th><th>${escHtml(right.nameNL)}</th></tr></thead>
     <tbody>${rows.map(({label,own,other}) => `<tr>
       <th scope="row">${escHtml(label || 'Kenmerk')}</th><td>${escHtml(own || '—')}</td><td>${escHtml(other || '—')}</td>
       </tr>`).join('')}</tbody></table>`;
+}
+
+function modelPane(left, right) {
+  return `<div class="guide-model-stage" data-m3d-stage hidden>
+    ${[[left,'a'],[right,'b']].map(([bird,key]) => `<article class="guide-model-card">
+      <header><h3>${escHtml(bird.nameNL)}</h3><p data-vp="${key}"></p></header>
+      <div class="guide-model-frame" data-m3d-viewport="${key}"></div></article>`).join('')}
+    <canvas class="m3d-canvas" tabindex="0" aria-label="3D-modellen. Sleep of gebruik de pijltjestoetsen om te draaien. Gebruik plus en min om te zoomen."></canvas>
+  </div>
+  <div class="guide-model-status"><p data-compare-model-status role="status">3D-modellen laden…</p>
+    <button class="guide-button" type="button" data-compare-photo-fallback hidden>Naar Foto’s</button></div>
+  <div class="guide-compare-picker-row">${CHOOSE}</div>
+  <div class="guide-model-actions" data-m3d-comparison-controls hidden>
+    <div class="guide-model-controls" role="group" aria-label="3D-bediening">
+      <button type="button" data-m3d-sync aria-pressed="true">${appIcon('link')}<span>Samen draaien</span></button>
+      <button type="button" data-view="side" aria-pressed="true">Zij</button>
+      <button type="button" data-view="front" aria-pressed="false">Voor</button>
+      <button type="button" data-view="top" aria-pressed="false">Boven</button>
+    </div>
+    <div class="guide-model-targets" data-m3d-targets role="group" aria-label="Welk model wil je bedienen?" hidden>
+      <button type="button" data-m3d-target="a" aria-pressed="true">${escHtml(left.nameNL)}</button>
+      <button type="button" data-m3d-target="b" aria-pressed="false">${escHtml(right.nameNL)}</button>
+    </div>
+    <div class="guide-model-meta">
+      <p data-m3d-ai hidden>AI-modellen · weergave zonder maatschaal</p>
+      <button class="guide-button" type="button" data-m3d-offline hidden></button>
+      <p class="guide-model-error" role="status" data-m3d-offline-error hidden></p>
+    </div>
+  </div>`;
 }
 
 export function openGuideComparison({left, right, trigger, openViewer, onClose}) {
@@ -54,57 +93,122 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
     <div class="guide-compare-top"><button type="button" class="guide-compare-back" aria-label="Terug naar soortdetail">${appIcon('back')}</button>
       <div class="guide-brand"><img src="${assetUrl('icons/aviandra-emblem.svg')}" alt="" width="34" height="34"><span class="aviandra-wordmark">Aviandra</span></div></div>
     <div class="guide-compare-body"><h2 id="guideCompareTitle">Vergelijk soorten</h2>
-      <div class="guide-compare-roles" role="group" aria-label="Beeldrol">
-        ${ROLES.map(([id,label,icon]) => `<button type="button" data-compare-role="${id}" aria-pressed="false">${appIcon(icon)}<span>${label}</span></button>`).join('')}
+      <div class="guide-compare-modes" role="group" aria-label="Vergelijkingsmodus">
+        ${MODES.map(([id,label,icon]) => `<button type="button" data-compare-mode="${id}" aria-pressed="false">${appIcon(icon)}<span>${label}</span></button>`).join('')}
       </div>
-      <p class="guide-compare-role-label" aria-live="polite"></p>
-      <div class="guide-compare-cards"></div>
+      <div data-compare-pane></div>
       <section class="guide-compare-differences" aria-labelledby="guideCompareDifference"><h3 id="guideCompareDifference">Snel verschil</h3><div></div></section>
-      <div class="guide-compare-sound"></div>
     </div></div>`;
   const panel = overlay.firstElementChild;
   const nav = document.getElementById('app-nav');
+  const pane = overlay.querySelector('[data-compare-pane]');
+  const differences = overlay.querySelector('.guide-compare-differences');
+  const modeButtons = [...overlay.querySelectorAll('[data-compare-mode]')];
   const leftImages = roleImages(left);
   let rightImages = roleImages(right);
   let role = ['adult_m','juv','adult_f','flight'].find(id => leftImages[id] && rightImages[id]) || 'adult_m';
+  let mode = 'photos';
+  let models;
   let picker;
   let closed = false;
-  const sound = overlay.querySelector('.guide-compare-sound');
-  const roleButtons = [...overlay.querySelectorAll('[data-compare-role]')];
 
-  function renderSound() {
-    overlay.querySelectorAll('audio').forEach(audio => audio.pause());
-    const birds = [left,right];
-    sound.innerHTML = `<details><summary>${appIcon('soundwave')}Vergelijk geluid${appIcon('chevronRight')}</summary>
-          ${birds.map(bird => `<section><h4>${escHtml(bird.nameNL)}</h4>
-            ${GUIDE_AUDIO[bird.id]?.length ? voicePanel(bird) : '<p>Geen afspeelbare bronopname.</p>'}</section>`).join('')}</details>`;
+  function pauseAudio() {
+    pane.querySelectorAll('audio').forEach(audio => audio.pause());
   }
 
   function renderRole() {
     const label = ROLES.find(([id]) => id === role)[1];
-    roleButtons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.compareRole === role)));
-    overlay.querySelector('.guide-compare-role-label').textContent = label;
-    const cards = overlay.querySelector('.guide-compare-cards');
-    cards.innerHTML = comparisonCard(left,leftImages[role],label,0) + comparisonCard(right,rightImages[role],label,1);
-    const difference = overlay.querySelector('.guide-compare-differences > div');
+    pane.querySelectorAll('[data-compare-role]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.compareRole === role)));
+    pane.querySelector('.guide-compare-role-label').textContent = label;
+    pane.querySelector('.guide-compare-cards').innerHTML = comparisonCard(left,leftImages[role],label,0) + comparisonCard(right,rightImages[role],label,1);
     const differingAngles = role === 'flight' && [left.id,right.id].includes('sp029') && [left.id,right.id].includes('sp030');
-    difference.innerHTML = differingAngles
+    differences.querySelector('div').innerHTML = differingAngles
       ? '<p class="guide-compare-note">De vluchtfoto’s tonen verschillende kijkrichtingen. De buikstreep is hierdoor niet direct te vergelijken.</p>'
       : differenceTable(left,right,role);
   }
 
+  function unavailable(message) {
+    pane.dataset.m3dState = 'fallback';
+    pane.querySelector('[data-m3d-stage]').hidden = true;
+    pane.querySelector('[data-m3d-comparison-controls]').hidden = true;
+    pane.querySelector('[data-compare-model-status]').textContent = message;
+    pane.querySelector('[data-compare-photo-fallback]').hidden = false;
+    differences.hidden = true;
+  }
+
+  async function renderModels() {
+    const started = performance.now();
+    pane.innerHTML = modelPane(left,right);
+    pane.dataset.m3dState = 'loading';
+    const missing = [left,right].filter(bird => !hasAdultComparisonModel(bird.id));
+    if (missing.length) {
+      const names = new Intl.ListFormat('nl').format(missing.map(bird => bird.nameNL));
+      unavailable(`Voor ${names} is geen volwassen 3D-model beschikbaar voor vergelijking.`);
+      return;
+    }
+    models = new AbortController();
+    const {signal} = models;
+    const fallback = message => {
+      if (signal.aborted) return;
+      models.abort();
+      unavailable(message);
+    };
+    try {
+      const {mountComparison3D} = await import('./model3d.js');
+      if (signal.aborted) return;
+      await mountComparison3D({ host:pane, left, right, signal, onUnavailable:fallback });
+      if (signal.aborted) return;
+      pane.querySelector('[data-compare-model-status]').textContent = '';
+      pane.dataset.m3dLoadMs = Math.round(performance.now() - started);
+      pane.dataset.m3dState = 'ready';
+      differences.querySelector('div').innerHTML = differenceTable(left,right,'adult');
+      differences.hidden = false;
+    } catch {
+      fallback(navigator.onLine === false
+        ? 'Dit 3D-paar is offline niet beschikbaar. Open Foto’s of bewaar de modellen eerst online.'
+        : 'De 3D-modellen konden niet worden geladen. Gebruik Foto’s of open 3D opnieuw.');
+    }
+  }
+
+  function renderMode(scroll = true) {
+    pauseAudio();
+    models?.abort();
+    models = undefined;
+    delete pane.dataset.m3dState;
+    delete pane.dataset.m3dFrames;
+    delete pane.dataset.m3dLoadMs;
+    delete pane.dataset.renderMode;
+    delete pane.m3d;
+    pane.dataset.comparePane = mode;
+    modeButtons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.compareMode === mode)));
+    differences.hidden = mode !== 'photos';
+    if (scroll) panel.scrollTop = 0;
+    if (mode === 'photos') {
+      pane.innerHTML = `<div class="guide-compare-roles" role="group" aria-label="Beeldrol">
+        ${ROLES.map(([id,label,icon]) => `<button type="button" data-compare-role="${id}">${appIcon(icon)}<span>${label}</span></button>`).join('')}
+        </div><p class="guide-compare-role-label" aria-live="polite"></p><div class="guide-compare-cards"></div>`;
+      renderRole();
+    } else if (mode === 'audio') {
+      pane.innerHTML = `<div class="guide-compare-sound">${[left,right].map(bird => `<section aria-label="Geluid van ${escHtml(bird.nameNL)}">
+        <h3>${escHtml(bird.nameNL)}</h3>${GUIDE_AUDIO[bird.id]?.length ? voicePanel(bird) : '<p>Geen afspeelbare bronopname.</p>'}
+        </section>`).join('')}</div><div class="guide-compare-picker-row">${CHOOSE}</div>`;
+    } else {
+      void renderModels();
+    }
+  }
+
   function choose() {
+    pauseAudio();
     picker = openSpeciesPicker(bird => {
-      if (bird.id !== left.id) {
+      if (bird.id !== left.id && bird.id !== right.id) {
         right = bird;
         rightImages = roleImages(bird);
-        renderRole();
-        renderSound();
+        renderMode(false);
+        pane.querySelector('[data-compare-picker]').focus({preventScroll:true});
       }
-      overlay.querySelector('[data-compare-picker]').focus();
     }, { guideStyle:true, onClose:() => {
       picker = undefined;
-      if (!closed) overlay.querySelector('[data-compare-picker]').focus({preventScroll:true});
+      if (!closed) pane.querySelector('[data-compare-picker]').focus({preventScroll:true});
     } });
   }
 
@@ -112,7 +216,8 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
     if (closed) return;
     closed = true;
     picker?.();
-    overlay.querySelectorAll('audio').forEach(audio => audio.pause());
+    pauseAudio();
+    models?.abort();
     document.removeEventListener('keydown',onKeyDown);
     overlay.remove();
     onClose?.();
@@ -121,6 +226,17 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
   overlay.addEventListener('click', event => {
     if (event.target === overlay || event.target.closest('.guide-compare-back')) { close(); return; }
     if (event.target.closest('[data-compare-picker]')) { choose(); return; }
+    const selectedMode = event.target.closest('[data-compare-mode]')?.dataset.compareMode;
+    const photoFallback = event.target.closest('[data-compare-photo-fallback]');
+    if (selectedMode || photoFallback) {
+      const next = photoFallback ? 'photos' : selectedMode;
+      if (next !== mode || pane.dataset.m3dState === 'fallback') {
+        mode = next;
+        renderMode();
+        if (photoFallback) modeButtons[0].focus({preventScroll:true});
+      }
+      return;
+    }
     const selection = event.target.closest('[data-compare-role]');
     if (selection) {
       role = selection.dataset.compareRole;
@@ -145,7 +261,7 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
   }
   document.addEventListener('keydown',onKeyDown);
   overlay.addEventListener('play', event => {
-    if (event.target.matches('audio')) overlay.querySelectorAll('audio').forEach(audio => {
+    if (event.target.matches('audio')) pane.querySelectorAll('audio').forEach(audio => {
       if (audio !== event.target) audio.pause();
     });
   },true);
@@ -159,8 +275,7 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
     }
   },true);
   document.body.append(overlay);
-  renderRole();
-  renderSound();
+  renderMode();
   overlay.querySelector('.guide-compare-back').focus({preventScroll:true});
   return close;
 }
