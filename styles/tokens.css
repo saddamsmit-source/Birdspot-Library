@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════
    BIRDSPOT LIBRARY — Design Tokens
    Birdspot Library · App 003 · v1.0
-   Palet: diep bosgroen + hemelsblauw accent + warm ivoor
+   Palet: bosgroen, goud en warm ivoor
    ═══════════════════════════════════════════════════════ */
 
 /* Cormorant Garamond, subset to the Aviandra wordmark (SIL OFL 1.1). */
@@ -33,13 +33,23 @@
 }
 
 :root {
-  /* ── Merk ─────────────────────────────────────────── */
-  --brand:        #17382C;   /* diep woudgroen */
+  /* ── Aviandra-merkpalet ───────────────────────────── */
+  --aviandra-forest: #0D231A;
+  --aviandra-card: #142F24;
+  --aviandra-raised: #1D382D;
+  --aviandra-stroke: #658275;
+  --aviandra-cream: #FFF5E3;
+  --aviandra-soft-ink: #C6D6CC;
+  --aviandra-gold: #F3D28A;
+  --aviandra-gold-active: #F0CB80;
+  --aviandra-on-gold: #19271D;
+
+  --brand:        var(--aviandra-raised);
   --brand-mid:    #2D6A4F;   /* middengroen */
   --brand-light:  #52B788;   /* helder groen */
   --brand-pale:   #B7E4C7;   /* zacht groen */
 
-  /* ── Accent (lucht / water) ───────────────────────── */
+  /* ── Informatieve accenten (lucht / water) ────────── */
   --accent:       #4895EF;   /* hemelsblauw */
   --accent-soft:  #D6EAFF;   /* lichtblauw tint */
   --accent-ink:   #1A4D8A;   /* donkerblauw tekst op licht */
@@ -48,12 +58,13 @@
   --icon-ink:     #2D6A4F;
 
   /* ── Neutraal ─────────────────────────────────────── */
-  --bg:           #F8F4E8;   /* licht ivoor-groen */
+  --bg:           #F8F4E8;
   --surface:      #FFFCF4;
-  --surface-2:    #EEECE0;
+  --surface-2:    #EAF0E6;
+  --field-bg:     #F3F4E9;
   --line:         #AEBDB1;
-  --on-brand:     #FFFFFF;
-  --insights-action-surface: #EEE7D8;
+  --on-brand:     var(--aviandra-cream);
+  --insights-action-surface: var(--surface-2);
 
   /* ── Tekst ────────────────────────────────────────── */
   --ink:          #172820;
@@ -72,6 +83,9 @@
   --warn-ink:     #55370E;
   --danger:       #E76F51;
   --danger-ink:   #A8361B;   /* UX-03C: rode tekst op licht vlak, ≥ 4,5:1 */
+  --danger-action: #8C2A17;
+  --danger-action-active: #6D2116;
+  --on-danger:    #FFFFFF;
   --gold-ink:     #7E5A2B;   /* UX-03C: goudkleurige labels als tekst, ≥ 4,5:1 */
   --positive:     #52B788;
 
@@ -121,30 +135,37 @@
   --shadow-float: 0 4px 24px rgba(26,58,42,.18);
   --shadow-sheet: 0 -4px 32px rgba(26,58,42,.12);
 
-  /* ── Navigatie hoogte ─────────────────────────────── */
+  /* ── Navigatie en bediening ───────────────────────── */
   --nav-h: 72px;
-  --selected-gold: #F2D18C;
-  --focus-ink: #17382C;
+  --nav-bg: var(--aviandra-card);
+  --nav-active-bg: var(--aviandra-raised);
+  --selected-gold: var(--aviandra-gold-active);
+  --focus-ring: var(--aviandra-gold);
+  --focus-ink: var(--aviandra-forest);
   --focus-light: #F8F4E8;
   --hit-field: 44px;
-  --field-selected: #DCECDD;
+  --field-selected: var(--selected-gold);
   --field-border: #758779;
-  --field-cta: var(--brand);
-  --field-cta-text: var(--focus-light);
+  --field-cta: var(--aviandra-gold);
+  --field-cta-text: var(--aviandra-on-gold);
+  --field-cta-border: var(--gold-ink);
   --field-motion: 150ms;
+  --overlay-scrim: rgb(5 20 14 / .64);
+  accent-color: var(--gold-ink);
+  color-scheme: light;
 }
 
 /* ── Donker thema ─────────────────────────────────────── */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg:        #0C1E13;
-    --surface:   #1A2821;
-    --surface-2: #25362E;
-    --insights-action-surface: #33372E;
-    --line:      #496558;
-    --ink:       #FAF4E7;
+    --bg:        var(--aviandra-forest);
+    --surface:   var(--aviandra-card);
+    --surface-2: var(--aviandra-raised);
+    --field-bg:  var(--aviandra-forest);
+    --line:      var(--aviandra-stroke);
+    --ink:       var(--aviandra-cream);
     --ink-2:     #D1E0D4;
-    --muted:     #C4D6C8;
+    --muted:     var(--aviandra-soft-ink);
     --method-seen-ink: #9CC9FF;
     --method-heard-ink: var(--method-heard);
     --method-both-ink: #FFB888;
@@ -156,23 +177,21 @@
     --warn-soft: #382C1F;
     --warn-ink: #F3DBAB;
     --danger-ink: #F4A08A;
-    --gold-ink: #D9B77E;
+    --gold-ink: var(--aviandra-gold);
     --guide-month-breed: #FF5548;
     --field-border: #8CA998;
-    --field-cta: var(--field-selected);
-    --field-cta-text: var(--brand);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg:        #0C1E13;
-  --surface:   #1A2821;
-  --surface-2: #25362E;
-  --insights-action-surface: #33372E;
-  --line:      #496558;
-  --ink:       #FAF4E7;
+  --bg:        var(--aviandra-forest);
+  --surface:   var(--aviandra-card);
+  --surface-2: var(--aviandra-raised);
+  --field-bg:  var(--aviandra-forest);
+  --line:      var(--aviandra-stroke);
+  --ink:       var(--aviandra-cream);
   --ink-2:     #D1E0D4;
-  --muted:     #C4D6C8;
+  --muted:     var(--aviandra-soft-ink);
   --method-seen-ink: #9CC9FF;
   --method-heard-ink: var(--method-heard);
   --method-both-ink: #FFB888;
@@ -184,11 +203,9 @@
   --warn-soft: #382C1F;
   --warn-ink: #F3DBAB;
   --danger-ink: #F4A08A;
-  --gold-ink: #D9B77E;
+  --gold-ink: var(--aviandra-gold);
   --guide-month-breed: #FF5548;
   --field-border: #8CA998;
-  --field-cta: var(--field-selected);
-  --field-cta-text: var(--brand);
   color-scheme: dark;
 }
 

@@ -2,17 +2,9 @@
    Scoped premium presentation layer. Existing storage, routes and controls remain canonical.
    All decorative movement honors prefers-reduced-motion. */
 :root {
-  --signature-night: #0d1915;
-  --signature-forest: #153a2d;
-  --signature-teal: #41c6b4;
-  --signature-gold: #d9b77e;
-  --signature-cream: #f3eee3;
-  --signature-ink: #132a23;
+  --signature-gold: var(--aviandra-gold);
   --signature-radius: 24px;
   --signature-motion: 420ms;
-}
-#app {
-  background: radial-gradient(ellipse at 30% -15%, rgba(65,198,180,.11), transparent 58%), var(--bg);
 }
 #main-view { scroll-behavior: smooth; }
 .screen.active { animation: signature-enter var(--signature-motion) cubic-bezier(.18,.65,.25,1) both; }
@@ -23,21 +15,8 @@
 @keyframes signature-drift { 0%,100% {transform:translate3d(0,0,0) scale(1)} 50% {transform:translate3d(-9px,8px,0) scale(1.05)} }
 @keyframes signature-shimmer { to {transform:translateX(120%)} }
 @keyframes signature-breathe { 50% { opacity:.65; transform:scale(1.08) } }
-.app-nav {
-  background: linear-gradient(108deg,#0a1914,#163729 60%,#102820);
-  border-top: 1px solid rgba(225,200,147,.18);
-  box-shadow: 0 -8px 36px rgba(4,24,18,.24);
-}
-.nav-item.active { color: #ebcf99; text-shadow:0 0 16px rgba(217,183,126,.2); }
-.nav-item.active svg {filter: drop-shadow(0 0 5px rgba(217,183,126,.35));}
-.fab-nav {
-  background: linear-gradient(145deg,#ddc18b,#bb9962);
-  color: #102a20;
-  box-shadow: 0 4px 18px rgba(207,167,98,.42),inset 0 1px 0 rgba(255,255,255,.55);
-}
-.fab-nav:active {transform:scale(.95)}
 .page-header {
-  background: linear-gradient(123deg,#0d261c,#184232);
+  background: linear-gradient(123deg,var(--aviandra-forest),var(--aviandra-raised));
   box-shadow: inset 0 -1px rgba(223,190,133,.13);
 }
 .app-header {
@@ -214,7 +193,6 @@
 .signature-journal-copy small,.signature-journal-copy em {font-size:12px;color:var(--muted);font-style:normal;line-height:1.4;}
 .signature-journal-arrow{font-size:18px;color:#b38c58;}
 /* Explorer overlays are outside Leaflet's managed tiles and never cover its controls. */
-.map-toolbar__count {background:rgba(10,30,22,.72);color:#f4dfb3;border-color:rgba(219,189,136,.3);}
 @media(min-width:700px) {
   .signature-content{padding:32px;}
   .signature-media-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
@@ -246,40 +224,58 @@
    abstract contours are decorative, NOT geographic location claims. */
 .map-screen {
   overflow: hidden; /* Closed bottom sheet must not appear above the nav */
-  background: #102b24;
+  background: var(--bg);
 }
 #leafletMap {
   position: relative;
   background:
-    radial-gradient(ellipse at 72% 33%, rgba(53,144,119,.44), transparent 43%),
-    radial-gradient(ellipse at 25% 72%, rgba(33,105,95,.35), transparent 55%),
+    radial-gradient(ellipse at 72% 33%, color-mix(in srgb,var(--icon-ink) 18%,transparent), transparent 43%),
     repeating-radial-gradient(ellipse at 72% 38%,
       transparent 0, transparent 28px,
-      rgba(183,208,168,.14) 29px, transparent 31px, transparent 60px),
-    linear-gradient(145deg,#163d35,#0a2220 76%);
+      color-mix(in srgb,var(--line) 32%,transparent) 29px, transparent 31px, transparent 60px),
+    var(--surface-2);
 }
 .map-screen.signature-map-loading #leafletMap::after {
   content: "KAARTLAAG WORDT GELADEN";
-  position:absolute;left:50%;top:29%;transform:translateX(-50%);
+  position:absolute;left:50%;top:max(150px,29%);transform:translateX(-50%);
   z-index:2;white-space:nowrap;border-radius:999px;
-  padding:10px 14px;border:1px solid rgba(218,184,122,.22);
-  color:#eadab9;background:rgba(13,40,32,.72);font-size:10px;font-weight:750;
+  padding:10px 14px;border:1px solid var(--field-border);
+  color:var(--ink);background:var(--surface);font-size:10px;font-weight:750;
   letter-spacing:.12em;pointer-events:none;
 }
 .map-screen .map-no-gps {
   inset: 9% 0 24%;
-  color:rgba(232,230,207,.8);
+  color:var(--ink);
 }
 .map-screen .map-no-gps p {
-  background:rgba(13,37,31,.68);
-  border:1px solid rgba(207,182,126,.2);
+  background:var(--surface);
+  border:1px solid var(--field-border);
   padding:15px 20px;border-radius:17px;
-  color:#e9eadb;
+  color:var(--ink);
   max-width:280px;
 }
 .map-screen .map-offline-notice {
-  position:absolute;left:50%;top:18%;transform:translateX(-50%);
+  position:absolute;left:50%;top:max(150px,22%);transform:translateX(-50%);
   z-index:3;width:max-content;max-width:85%;padding:10px 14px;
-  border-radius:12px;background:rgba(10,35,28,.8);color:#f1dfbb;
+  border:1px solid var(--field-border);border-radius:12px;
+  background:var(--surface);color:var(--ink);
   text-align:center;font-size:12px;
+}
+#leafletMap.signature-map-offline {
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  gap:var(--space-8);
+  padding:146px var(--space-12) 106px;
+}
+.signature-map-offline :is(.map-offline-notice,.map-no-gps) {
+  position:static;
+  transform:none;
+}
+.signature-map-offline .map-no-gps {
+  padding:0;
+  gap:var(--space-4);
+}
+@media (max-height:620px) {
+  .signature-map-offline .map-no-gps svg { display:none; }
 }

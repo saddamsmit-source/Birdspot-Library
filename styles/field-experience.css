@@ -1,6 +1,6 @@
 /* Veldschrift: warme leesvlakken, bosgroene bediening en goud als accent. */
 :where(button, a[href], input, select, textarea, summary):focus-visible {
-  outline: 2px solid var(--focus-light);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
   box-shadow: 0 0 0 5px var(--focus-ink);
 }
@@ -42,17 +42,16 @@
 .field-action--primary {
   background: var(--field-cta);
   color: var(--field-cta-text);
-  border-color: var(--field-cta);
+  border-color: var(--field-cta-border);
 }
 .field-action--primary:active {
   background: var(--selected-gold);
-  color: var(--brand);
-  border-color: var(--brand);
+  color: var(--field-cta-text);
 }
 .field-action:not(.field-action--primary):active { background: var(--surface-2); }
 .app-header :focus-visible,
 .app-nav :focus-visible {
-  outline: 2px solid var(--focus-light);
+  outline: 2px solid var(--focus-ring);
   outline-offset: -3px;
   box-shadow: 0 0 0 2px var(--focus-ink);
 }
@@ -292,12 +291,12 @@
 .app-nav .nav-item, .app-nav .nav-fab-slot { min-width: 0; }
 .app-nav .nav-fab-slot { flex-grow: 1.45; }
 .app-nav .fab-nav { flex-shrink: 0; }
-.app-nav .nav-item { opacity: 1; color: #f0f5eb; }
-.app-nav .nav-item.active {
-  color: var(--selected-gold);
-  background: #26483a;
-  box-shadow: inset 0 2px 0 var(--selected-gold);
-  border-radius: 9px 9px 0 0;
+.app-nav .fab-nav:focus-visible {
+  outline-color: var(--focus-ink);
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+.app-nav .nav-item.active:focus-visible {
+  box-shadow: inset 0 2px 0 var(--selected-gold), 0 0 0 2px var(--focus-ink);
 }
 .app-nav .nav-item.active span { text-decoration: underline; text-underline-offset: .22em; }
 .app-nav .nav-item span, .app-nav .nav-fab-label {
@@ -306,7 +305,6 @@
   overflow-wrap: anywhere;
   letter-spacing: 0;
 }
-.app-nav .nav-fab-label { color: #f0f5eb; }
 
 .sighting-more {
   margin-block: 8px 12px;
@@ -432,10 +430,6 @@
   height: auto;
   padding-block: 7px;
   white-space: normal;
-}
-.profile-screen .btn--primary {
-  background: var(--field-cta);
-  color: var(--field-cta-text);
 }
 .profile-screen .btn--secondary {
   background: var(--surface);
@@ -711,36 +705,24 @@
   #screen-species .species-saved button { padding-inline: 12px; }
 }
 
-[data-action-tone="favorites"] {
-  --action-ink: light-dark(#64400b, #ffdc92);
-  --action-surface: light-dark(#fbefcf, #352812);
-  --action-border: light-dark(#ddbf81, #705328);
-}
-[data-action-tone="sightings"] {
-  --action-ink: light-dark(#214b75, #bdddff);
-  --action-surface: light-dark(#e8f1fb, #182936);
-  --action-border: light-dark(#acc6e0, #42647e);
-}
-[data-action-tone="media"] {
-  --action-ink: light-dark(#59336f, #eed4ff);
-  --action-surface: light-dark(#f4eafa, #352640);
-  --action-border: light-dark(#cab5d7, #79598a);
-}
 #screen-home .home-core-action[data-action-tone],
 #screen-home .section-head__link[data-action-tone],
 #screen-home .home-media-link[data-action-tone],
-#screen-profile .profile-row[data-action-tone],
-#screen-map .map-icon-btn[data-action-tone] {
-  color: var(--action-ink);
-  background: var(--action-surface);
-  border-color: var(--action-border);
+#screen-profile .profile-row[data-action-tone] {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--field-border);
 }
 #screen-home [data-action-tone] svg,
-#screen-profile [data-action-tone] svg,
-#screen-map [data-action-tone] svg { color: var(--action-ink); }
+#screen-profile [data-action-tone] svg { color: var(--icon-ink); }
 #profileOpenSightings svg { width: 17px; height: 17px; vertical-align: middle; }
 .profile-update { display: grid; justify-items: start; gap: 5px; margin-block: 12px; }
 .profile-update .btn { min-height: var(--hit-field); gap: 7px; }
+.profile-update #profileUpdate:not(:disabled) {
+  background: var(--field-cta);
+  color: var(--field-cta-text);
+  border-color: var(--field-cta-border);
+}
 .profile-update p { margin: 0; }
 .profile-update__status { color: var(--ink-2); font-size: .8125rem; }
 .profile-update__status:empty { display: none; }
@@ -801,10 +783,19 @@
   font-size: .875rem;
 }
 #addSightingSheet :is(.form-input, .form-textarea, .species-picker-btn, .form-btn-secondary, #addSheetCancel) {
-  background: var(--sighting-entry-panel);
+  background: var(--field-bg);
   border-color: var(--sighting-entry-line);
 }
 #addSightingSheet #sightPinBtn { background: var(--sighting-entry-highlight); }
+#addSightingSheet #coordsHint .link-btn {
+  min-width: var(--hit-field);
+  min-height: var(--hit-field);
+  padding-inline: var(--space-4);
+  color: var(--gold-ink);
+  font: inherit;
+  font-weight: 720;
+  text-decoration: underline;
+}
 #addSightingSheet .sheet__header { flex-wrap: wrap; }
 #addSightingSheet .sheet__title { flex: 1 1 0; overflow-wrap: anywhere; }
 #addSightingSheet #addSheetCancel { margin-inline-start: auto; }
@@ -821,12 +812,7 @@
 .map-screen #mapPinConfirm:not(:disabled) {
   background: var(--field-cta);
   color: var(--field-cta-text);
-  border: 1px solid var(--field-cta);
-}
-#addSightingSheet #addSheetSubmit:not(:disabled) {
-  background: #e3bd7b;
-  border-color: #e3bd7b;
-  color: #292014;
+  border: 1px solid var(--field-cta-border);
 }
 #addSightingSheet #addSheetSubmit:disabled {
   opacity: 1;
@@ -836,12 +822,12 @@
 }
 #addSightingSheet .sighting-source-choice.is-selected {
   background: var(--field-selected);
-  color: var(--brand);
-  border-color: var(--brand);
+  color: var(--field-cta-text);
+  border-color: var(--field-cta-border);
 }
 #addSightingSheet .sighting-method-choice strong { font-size: clamp(.75rem, 3.3vw, .875rem); }
 #addSightingSheet :is(.sighting-method-choice, .sighting-source-choice):focus-within {
-  outline: 2px solid var(--focus-light);
+  outline: 2px solid var(--focus-ring);
   box-shadow: 0 0 0 5px var(--focus-ink);
 }
 .toast:not(.app-update) {
@@ -853,26 +839,21 @@
   transition-duration: var(--field-motion);
 }
 
-.map-screen { --map-glass: var(--brand); }
 .map-screen :is(.map-icon-btn, .map-side-controls .map-locate-btn) {
   min-width: var(--hit-field);
   min-height: var(--hit-field);
-  background: var(--focus-light);
-  color: var(--brand);
-  border: 1px solid var(--brand);
 }
 .map-screen .map-icon-btn:is([aria-pressed="true"], [aria-expanded="true"]) {
-  color: var(--brand);
+  color: var(--field-cta-text);
   background: var(--field-selected);
-  outline: 2px solid var(--brand);
+  outline: 2px solid var(--field-cta-text);
   outline-offset: -4px;
 }
 .map-screen .map-icon-btn:focus-visible {
-  outline: 2px solid var(--focus-light);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
   box-shadow: 0 0 0 5px var(--focus-ink);
 }
-.map-screen .map-legend { background: var(--brand); }
 .map-screen .map-filter-dot {
   width: 12px;
   height: 12px;
@@ -916,13 +897,13 @@
 #appUpdate {
   min-height: var(--hit-field);
   padding: 8px 12px;
-  color: var(--brand);
-  background: var(--focus-light);
-  border: 1px solid var(--focus-light);
+  color: var(--field-cta-text);
+  background: var(--field-cta);
+  border: 1px solid var(--field-cta-border);
   border-radius: var(--r-pill);
   font: inherit;
 }
-#appUpdate:focus-visible { outline: 2px solid var(--focus-light); outline-offset: 3px; }
+#appUpdate:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 #appUpdate:disabled { cursor: progress; }
 
 /* UX-03C: meldingen met één vaste vorm per toon. Teken + kleur, nooit kleur alleen.
@@ -941,8 +922,8 @@
 .toast:not(.app-update)[data-tone="success"]::before { content: "✓" / ""; background: var(--positive); color: var(--brand); }
 .toast:not(.app-update)[data-tone="warn"] { background: var(--warn-soft); color: var(--warn-ink); border-color: var(--warn); }
 .toast:not(.app-update)[data-tone="warn"]::before { content: "!" / ""; background: var(--warn); color: #2B1A05; }
-.toast:not(.app-update)[data-tone="error"] { background: #8C2A17; color: #FFFFFF; border-color: #FFB4A3; }
-.toast:not(.app-update)[data-tone="error"]::before { content: "×" / ""; background: #FFFFFF; color: #8C2A17; font-size: 16px; }
+.toast:not(.app-update)[data-tone="error"] { background: var(--danger-action); color: var(--on-danger); border-color: #FFB4A3; }
+.toast:not(.app-update)[data-tone="error"]::before { content: "×" / ""; background: var(--on-danger); color: var(--danger-action); font-size: 16px; }
 
 /* UX-03C: goudkleurige labels in Dagboek en Inzichten haalden op licht 2,3–3,0:1. Zelfde tint, donkerder op licht. */
 .signature-section-head .signature-eyebrow, .phase3-panel .signature-eyebrow, .phase3-top-rank,

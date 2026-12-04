@@ -1,14 +1,14 @@
 /* Aviandra Soortengids. Shared colours for the guide and the species dialog. */
 .guide-page, .guide-detail {
-  --guide-ground:#0d231a;
-  --guide-card:#142f24;
-  --guide-soft:#1d382d;
-  --guide-ink:#fff5e3;
-  --guide-muted:#c6d6cc;
-  --guide-line:#658275;
-  --guide-gold:#f3d28a;
-  --guide-selected:#f0cb80;
-  --guide-selected-ink:#19271d;
+  --guide-ground:var(--aviandra-forest);
+  --guide-card:var(--aviandra-card);
+  --guide-soft:var(--aviandra-raised);
+  --guide-ink:var(--aviandra-cream);
+  --guide-muted:var(--aviandra-soft-ink);
+  --guide-line:var(--aviandra-stroke);
+  --guide-gold:var(--aviandra-gold);
+  --guide-selected:var(--aviandra-gold-active);
+  --guide-selected-ink:var(--aviandra-on-gold);
   --guide-gutter:clamp(12px,4vw,25px);
   color:var(--guide-ink);
   color-scheme:dark;
@@ -796,7 +796,7 @@
 }
 
 /* The species screens share the forest-green guide palette in both app themes. */
-#screen-species { background:#0d231a; }
+#screen-species { background:var(--aviandra-forest); }
 #screen-species .guide-page .species-toolbar { background:var(--guide-ground); }
 #screen-species .guide-page .species-search { background:transparent;border-radius:30px 0 0 30px; }
 #screen-species .guide-page .species-search-icon,
@@ -804,7 +804,6 @@
 .guide-page #speciesFilterCount { color:var(--guide-selected-ink); }
 #screen-species .guide-page .guide-quick .guide-button { white-space:nowrap; }
 #screen-species .guide-page .species-row__thumb .bird-placeholder { position:absolute;inset:0; }
-#app:has(#screen-species) .app-nav { background:#143328; }
 .guide-page .guide-brand { gap:8px;font-size:clamp(1.3rem,5.7vw,2rem); }
 .guide-page .guide-brand img { width:clamp(31px,8.5vw,47px);height:auto; }
 .guide-page .guide-letter-rows { gap:8px; }

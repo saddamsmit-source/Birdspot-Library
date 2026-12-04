@@ -188,7 +188,7 @@
   padding:0 11px;min-width:0;
 }
 .signature-media-tools input:focus,.signature-media-tools select:focus {
-  outline:2px solid var(--signature-teal);outline-offset:1px;
+  outline:2px solid var(--focus-ring);outline-offset:1px;
 }
 .signature-media-feedback:not(:empty) {margin-bottom:14px;padding:10px 13px;
   background:var(--surface-2);border-left:3px solid #a88b5b;

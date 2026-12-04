@@ -6,7 +6,7 @@
   background:
     radial-gradient(ellipse at 90% 15%,rgba(212,171,100,.18),transparent 54%),
     radial-gradient(ellipse at 15% 90%,rgba(106,147,100,.23),transparent 48%),
-    linear-gradient(125deg,#1d3128,#3b4730 57%,#122c29);
+    linear-gradient(125deg,var(--aviandra-forest),var(--aviandra-raised) 57%,var(--aviandra-card));
 }
 .phase3-journal-hero::before {
   background:
@@ -16,9 +16,9 @@
 .phase3-insights-hero {
   padding:43px 24px 51px;
   background:
-    radial-gradient(ellipse at 90% 10%,rgba(90,209,196,.31),transparent 54%),
+    radial-gradient(ellipse at 90% 10%,rgba(106,147,100,.23),transparent 54%),
     radial-gradient(ellipse at 1% 110%,rgba(192,155,85,.15),transparent 56%),
-    linear-gradient(126deg,#0a2729,#164543 58%,#092923);
+    linear-gradient(126deg,var(--aviandra-forest),var(--aviandra-raised) 58%,var(--aviandra-card));
 }
 .phase3-insights-hero::before {
   background:
@@ -66,7 +66,7 @@
   margin-bottom:26px;border-radius:22px;padding:21px 19px 20px;
   background:
     radial-gradient(ellipse at 88% 17%,rgba(152,195,141,.2),transparent 48%),
-    linear-gradient(122deg,#162b22,#31513b);
+    linear-gradient(122deg,var(--aviandra-card),var(--aviandra-raised));
   border:1px solid rgba(215,184,120,.3);
   box-shadow:0 13px 32px rgba(12,40,26,.18);color:#f4ead7;
 }
@@ -119,7 +119,7 @@
   margin-inline-start:auto;padding-inline:8px;border:1px solid var(--line);border-radius:8px;
 }
 .phase3-journal-filters input:focus-visible,.phase3-journal-filters select:focus-visible {
-  outline:2px solid var(--signature-teal);outline-offset:2px;
+  outline:2px solid var(--focus-ring);outline-offset:2px;
 }
 .phase3-journal-timeline {padding-left:21px;}
 .phase3-journal-day {margin-bottom:24px;}
@@ -213,10 +213,11 @@
   font-weight:750;transition:background .2s,color .2s;white-space:nowrap;
 }
 .phase3-segments button.is-active {
-  background:#f2d18c;color:#242c20;box-shadow:0 3px 9px rgba(9,40,35,.12);
+  background:var(--field-selected);color:var(--field-cta-text);
+  box-shadow:inset 0 0 0 1px var(--field-cta-border);
 }
 .phase3-segments button:focus-visible,.phase3-month-detail summary:focus-visible {
-  outline:2px solid var(--accent);outline-offset:2px;
+  outline:2px solid var(--focus-ring);outline-offset:2px;
 }
 .phase3-chart-wrap {width:100%;padding:4px 0 0;}
 .phase3-chart-svg {width:100%;height:auto;display:block;max-width:660px;margin:auto;}
@@ -281,7 +282,7 @@
 .phase3-field-arrow {color:var(--gold-ink);font-size:1.5rem;font-weight:750;line-height:1;text-align:center;}
 .phase3-link-arrow::after {content:"›";color:var(--gold-ink);font-size:1.2rem;font-weight:750;}
 .phase3-insights-screen [data-insights-action]:focus-visible {
-  outline:2px solid var(--accent);outline-offset:2px;
+  outline:2px solid var(--focus-ring);outline-offset:2px;
 }
 @media(hover:hover) {
   .phase3-insights-screen [data-insights-action]:hover {box-shadow:inset 0 0 0 1px var(--gold-ink);}
@@ -337,7 +338,7 @@
 .phase3-insights-empty h3 {font-family:var(--font-display);font-size:23px;color:var(--ink);margin-bottom:12px;}
 .phase3-insights-empty p {font-size:13px;line-height:1.6;}
 .phase3-insights-empty button {margin:21px 0 0;padding:12px 18px;border-radius:12px;
-  background:var(--brand-mid);color:#fff;font-weight:700;font-size:12px;}
+  background:var(--field-cta);color:var(--field-cta-text);font-weight:700;font-size:12px;}
 .phase3-data-note {font-size:11px;color:var(--muted);line-height:1.6;padding:2px 8px 20px;}
 .signature-home-link[data-signature-route="insights"] {
   grid-column:1/-1;
@@ -419,7 +420,7 @@
 }
 .phase3-journal-tile[aria-pressed="true"] {box-shadow:inset 0 0 0 2px var(--metric-accent);}
 .phase3-journal-tile:focus-visible,.phase3-journal-method:focus-visible,.phase3-filter-chip:focus-visible,
-.phase3-insights-content .phase3-method-link:focus-visible {outline:2px solid var(--signature-teal);outline-offset:2px;}
+.phase3-insights-content .phase3-method-link:focus-visible {outline:2px solid var(--focus-ring);outline-offset:2px;}
 .phase3-journal-method {cursor:pointer;font:inherit;}
 .phase3-journal-method[aria-pressed="true"] {
   border-color:var(--observation-color);
@@ -446,4 +447,4 @@
   min-height:44px;border:1px solid var(--field-border);border-radius:11px;background:var(--surface);
   color:var(--ink);padding:0 11px;font-weight:700;max-width:100%;
 }
-.phase3-segment-picker select:focus-visible {outline:2px solid var(--signature-teal);outline-offset:2px;}
+.phase3-segment-picker select:focus-visible {outline:2px solid var(--focus-ring);outline-offset:2px;}
