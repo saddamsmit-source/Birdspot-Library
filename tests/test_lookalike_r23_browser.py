@@ -30,6 +30,7 @@ def main():
                         open_species(p,name,sid);panel=p.locator('#sdPanel-herkenning')
                         expect(panel.locator('img[src*="sp083-juv.webp"]')).to_have_count(0)
                         expect(panel.locator('.sd-audio-status')).to_contain_text('nog niet onafhankelijk bevestigd')
+                        panel.locator('.guide-recognition-voice > summary').click()
                         panel.locator('.sd-audio-credits > summary').focus();p.keyboard.press('Enter')
                         expect(panel.locator('.sd-audio-state',has_text='Niet gecontroleerd')).to_have_count(count)
                         playback=panel.evaluate('''async el=>{const out=[];for(const a of el.querySelectorAll('.sd-audio audio')){a.muted=true;a.load();if(a.readyState<1) await new Promise((ok,no)=>{a.onloadedmetadata=ok;a.onerror=()=>no(Error('audio metadata'));setTimeout(()=>no(Error('audio timeout')),8000);});await a.play();await new Promise(ok=>setTimeout(ok,180));out.push({duration:a.duration,advanced:a.currentTime>0});a.pause();}return out;}''')

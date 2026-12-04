@@ -1,7 +1,7 @@
 /** Soortengids, persoonlijke collectie en gedeelde soortdetailroute. */
 import { SPECIES, CATEGORY_LABELS, REGIONS, searchSpecies, activeCategories, CATEGORY_BADGES } from '../../data/species.js';
 import { blueTitTrialPhotos } from './blueTitPhotoTrial.js';
-import { guideHeroPhoto, guideGalleryRole, guideOverviewPhotos, guidePhotoRole, voicePanel, voiceText, statusPanel, wherePlaces, minePanel, sightingStats } from './detailSections.js';
+import { guideHeroPhoto, guideOverviewPhotos, voicePanel, voiceText, statusPanel, wherePlaces, minePanel, sightingStats } from './detailSections.js';
 import { SEASONS, SEASON_ORDER, toggleSeason, seasonPeriod, presentIn, periodMonthsText, isYearRound, monthSet, MONTH_NAMES } from '../../data/seasons.js';
 import { getPhotosBySpecies, getPhoto, changePhotos, isSightingAudio, isPersonalGuidePhoto } from '../../data/db.js';
 import { withDataLock } from '../../data/dataLock.js';
@@ -19,11 +19,13 @@ import { mountSpeciesModel } from './model3dEntry.js';
 
 import { GUIDE_PHOTOS } from './guidePhotos.js';
 import { getPreferredGuideCover, mountPersonalGuide } from './personalGuide.js';
-import { closePhotoInfo, photoInfoMarkup } from '../../utils/photoInfo.js';
+import { closePhotoInfo } from '../../utils/photoInfo.js';
 import { collectionStats, cycleGuideFocus, groupByFamily, guideGroups, guidePicture, guideViews, nl, preferredView, saveGuideView, speciesById } from './guideViews.js';
 import { mountGuideAudio } from './guideAudio.js';
-import { openPhotoViewer, photoSwipeStep } from '../../utils/photoViewer.js';
+import { openPhotoViewer } from '../../utils/photoViewer.js';
 import { createSpeciesDetail } from './speciesDetailTemplate.js';
+import { guideRecognition } from './guideRecognition.js';
+import { mountGuidePhotoGallery } from './guidePhotoGallery.js';
 import { openGuideComparison } from './guideComparisonView.js';
 import { mountMonthMap } from './guideMonthMap.js';
 
@@ -816,12 +818,6 @@ function guideTriggerLabel(el) {
   return el.closest('.sd-compare-card')?.querySelector('strong')?.textContent?.trim() || '';
 }
 
-function makePhotoCredit(photo) {
-  const template = document.createElement('template');
-  template.innerHTML = photoInfoMarkup(photo);
-  return template.content.firstElementChild;
-}
-
 function shareGuideUrl(speciesId) {
   const url = new URL(location.pathname,location.origin);
   url.searchParams.set('soort',speciesId);
@@ -843,8 +839,9 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   const guideScroll = screenEl.closest('#main-view');
   const guideTop = guideScroll?.scrollTop;
   const screenWasInert = screenEl.inert;
-  const gallery = guideOverviewPhotos(s,trialPhotos);
-  let galleryIndex = 0;
+  const photoTrial = trialPhotos.length > 0;
+  const recognition = guideRecognition(s,photoTrial ? trialPhotos : guideOverviewPhotos(s),photoTrial);
+  let restoreSelection = restoreView?.galleryIndex;
 
   const photosUrls = new Set();
   const personalAudioUrls = new Map();
@@ -852,48 +849,10 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   let closed = false;
   let closeViewer;
   let closeComparison;
-  const sheet = createSpeciesDetail(s, {guidePhoto, gallery, linkedDetail, photoTrial: trialPhotos.length > 0});
+  const sheet = createSpeciesDetail(s,{guidePhoto,recognition,linkedDetail,photoTrial});
   mountMonthMap(sheet,s);
-
-  const guideImage = sheet.querySelector('img.species-guide-photo');
-  const heroButton = guideImage?.parentElement;
-  let suppressHeroClick = false;
-  if (guideImage) {
-    const status = sheet.querySelector('.guide-photo-status');
-    guideImage.addEventListener('error', () => {
-      guideImage.hidden = true;
-      status.hidden = false;
-    });
-    guideImage.addEventListener('load', () => {
-      guideImage.hidden = false;
-      status.hidden = true;
-    });
-    guideImage.fetchPriority = 'high';
-    guideImage.src = guideImage.dataset.src;
-  }
-  if (heroButton && gallery.length > 1) {
-    let start;
-    heroButton.addEventListener('pointerdown', event => {
-      suppressHeroClick = false;
-      start = event.isPrimary && event.button === 0
-        ? {id:event.pointerId,x:event.clientX,y:event.clientY,t:performance.now()} : null;
-    });
-    heroButton.addEventListener('pointerup', event => {
-      const step = photoSwipeStep(start,event);
-      start = null;
-      if (step) {
-        suppressHeroClick = true;
-        setGalleryImage(galleryIndex + step);
-      }
-    });
-    heroButton.addEventListener('pointercancel', () => { start = null; });
-    heroButton.addEventListener('keydown', event => {
-      if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
-      event.preventDefault();
-      setGalleryImage(galleryIndex + (event.key === 'ArrowRight' ? 1 : -1));
-    });
-  }
   document.body.appendChild(sheet);
+  const selection = mountGuidePhotoGallery(sheet,s,recognition.entries,openViewer,() => selectTab('herkenning'));
   screenEl.inert = true;
   const unmountModel = mountSpeciesModel(sheet, speciesId, () => {
     closeViewer?.(false);
@@ -901,13 +860,11 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   });
   let coverRevision = 0;
   const unmountPersonalGuide = mountPersonalGuide(sheet, s, () => {
-    const own = Boolean(sheet.querySelector('.signature-species-detail-hero.has-personal-cover'));
-    sheet.querySelectorAll('[data-gallery-index]').forEach(button =>
-      button.setAttribute('aria-pressed',String(!own && Number(button.dataset.galleryIndex) === galleryIndex)));
-    const photoCount = sheet.querySelector('#guideGalleryCount span');
-    if (photoCount) photoCount.textContent = own ? 'Eigen foto' : (galleryIndex + 1) + ' / ' + gallery.length;
-    const photoLabel = sheet.querySelector('#guideGalleryLabel');
-    if (photoLabel) photoLabel.hidden = own;
+    selection.syncCover();
+    if (Number.isInteger(restoreSelection)) {
+      selection.select(restoreSelection);
+      restoreSelection = undefined;
+    }
     if (ctx?.collection) {
       ctx.media.delete(s.id);
       renderList(screenEl,undefined,ctx);
@@ -929,9 +886,14 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     }
   });
   const panel = sheet.querySelector('.sheet');
+  const header = sheet.querySelector('.guide-detail-header');
+  const measureHeader = () => panel.style.setProperty('--guide-detail-header-height',`${header.offsetHeight}px`);
+  const headerObserver = new ResizeObserver(measureHeader);
+  headerObserver.observe(header);
   const photoPanel = sheet.querySelector('[data-photo-settings]');
   let photoSettingsMounted = false;
   sheet.classList.add('open'); // Immediately interactive, also before the first animation frame.
+  measureHeader();
   const tabs = [...sheet.querySelectorAll('[data-sd-tab]')];
   let selectedTab = 'herkenning';
   function selectTab(key) {
@@ -961,6 +923,8 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       ? section?.querySelector(':scope > :is(.kb-quick,.sd-callout)') || section
       : section;
     if (!target) return;
+    const sound = target.closest('.guide-recognition-voice');
+    if (sound && !sound.hidden) sound.open = true;
     if (!target.matches('button')) target.tabIndex = -1;
     target.focus({preventScroll:true});
     target.scrollIntoView({block:'start'});
@@ -1044,6 +1008,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     } else {
       primaryVoice.innerHTML = voicePanel(s, life.voice);
       voiceShortcut.hidden = !primaryVoice.firstElementChild;
+      primaryVoice.closest('.guide-recognition-voice').hidden = voiceShortcut.hidden;
       mountGuideAudio(sheet,primaryVoice,voiceJump);
     }
     const months = [...monthSet(life.breeding?.months)];
@@ -1061,6 +1026,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   function close(animate = true) {
     if (closed) return;
     closed = true;
+    headerObserver.disconnect();
     screenEl.inert = screenWasInert;
     if (animate) ctx?.rememberTarget?.({ speciesId: null, detailTab: null, linkedDetail: false });
     unmountModel?.();
@@ -1125,23 +1091,9 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       }});
       return;
     }
-    const thumb = event.target.closest('[data-gallery-index]');
-    if (thumb) {
-      const index = Number(thumb.dataset.galleryIndex);
-      if (index === galleryIndex && !sheet.querySelector('.has-personal-cover')) openOverviewViewer(thumb,index);
-      else {
-        // Keep the user's preferred hero in its own mode. Tapping a guide image
-        // opens the guide gallery without changing the saved personal preference.
-        if (sheet.querySelector('.has-personal-cover')) openOverviewViewer(thumb,index);
-        else setGalleryImage(index);
-      }
-      return;
-    }
     const photo = event.target.closest('[data-guide-image]');
     if (photo) {
-      if (photo === heroButton && suppressHeroClick && event.detail > 0) return;
-      if ((trialPhotos.length || galleryIndex > 0) && photo.matches('.sd-guide-stock .sd-hero-photo')) openOverviewViewer(photo,galleryIndex);
-      else {
+      if (!selection.zoom(photo,event.detail)) {
         const {items,index} = guideGallery(photo);
         openViewer(photo.dataset.guideImage,photo.querySelector('img')?.alt || s.nameNL,photo,items,index);
       }
@@ -1157,7 +1109,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       }
       const snapshot = {
         id: speciesId, tab: selectedTab, linked: linkedDetail, previous,
-        top: panel.scrollTop, galleryIndex, compareId: compare.dataset.compareSpecies,
+        top: panel.scrollTop, galleryIndex: selection.index(), compareId: compare.dataset.compareSpecies,
         compareCard: Boolean(compare.closest('.guide-related')),
         showAll: sheet.querySelector('#guideMoreCompare')?.getAttribute('aria-expanded') === 'true',
       };
@@ -1246,69 +1198,29 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     openViewer(item.url, s.nameNL, button);
   });
 
-  function setGalleryImage(index) {
-    const photo = gallery[index];
-    if (!photo || !guideImage || sheet.querySelector('.has-personal-cover')) return;
-    galleryIndex = index;
-    const src = assetUrl(photo.image);
-    const role = trialPhotos.length ? guidePhotoRole(photo) : guideGalleryRole(photo,index,s.id);
-    heroButton.dataset.guideImage = src;
-    heroButton.dataset.photoLabel = role;
-    heroButton.setAttribute('aria-label',`Vergroot hoofdfoto · ${role} · ${index + 1} van ${gallery.length}`);
-    guideImage.alt = photo.alt || s.nameNL;
-    guideImage.hidden = false;
-    guideImage.src = src;
-    const credit = heroButton.parentElement.querySelector(':scope > .photo-info');
-    credit?.remove();
-    heroButton.insertAdjacentHTML('afterend',photoInfoMarkup(photo));
-    sheet.querySelector('#guideGalleryCount span').textContent = (index + 1) + ' / ' + gallery.length;
-    const label = sheet.querySelector('#guideGalleryLabel');
-    if (label) label.textContent = guidePhotoRole(photo) || 'Gidsfoto';
-    sheet.querySelectorAll('[data-gallery-index]').forEach(button =>
-      button.setAttribute('aria-pressed',String(Number(button.dataset.galleryIndex) === index)));
-  }
-  function openOverviewViewer(trigger,index) {
-    const items = gallery.map((photo,index) => ({
-      url:assetUrl(photo.image), alt:photo.alt || s.nameNL,
-      label:trialPhotos.length ? guidePhotoRole(photo) : guideGalleryRole(photo,index,s.id), photoInfo:makePhotoCredit(photo), trigger,
-    }));
-    const item = items[index];
-    const own = sheet.querySelector('[data-guide-slot="hero"] .sd-guide-own [data-guide-image]');
-    if (own) {
-      items.splice(1,0,{url:own.dataset.guideImage, alt:s.nameNL, label:'Mijn foto', trigger});
-    }
-    if (item) openViewer(item.url,item.alt,trigger,items,items.indexOf(item));
-  }
-
-  function openViewer(url, alt, trigger, items = null, index = 0) {
+  function openViewer(url, alt, trigger, items = null, index = 0, onPhotoChange) {
     closeViewer?.(false);
     closeViewer = openPhotoViewer({
-      url, alt, trigger, items, index,
+      url, alt, trigger, items, index, onPhotoChange,
       photoInfo: trigger.parentElement.querySelector('.photo-info'),
       onClose: () => { closeViewer = undefined; },
     });
   }
 
-  /** FOT-01/FOT-02: de zichtbare gidsfoto's uit dezelfde groep (kleedfoto's, vlucht, overige,
-   * één vergelijkingspaar, of de hoofdfotoreeks) worden één doorbladerbare reeks. */
+  /** The existing paired comparison still opens both photos in source order. */
   function guideGallery(trigger) {
-    const hero = trigger.closest('.signature-species-detail-image');
-    const scope = hero || trigger.closest('.sd-cmp-panel, .sd-plumage-list, .sd-compare-grid');
+    const scope = trigger.closest('.sd-cmp-panel, .sd-compare-grid');
     if (!scope) return {items: null, index: 0};
     const visible = [...scope.querySelectorAll('[data-guide-image]')]
-      .filter(el => !el.hasAttribute('data-hero-extra') && el.getClientRects().length);
-    const otherCover = hero && [...scope.querySelectorAll('.sd-guide-stock button[data-guide-image], .sd-guide-own button[data-guide-image]')]
-      .find(el => !visible.includes(el));
-    const extras = hero ? [...scope.querySelectorAll('[data-hero-extra]')] : [];
-    const ordered = [...visible, ...(otherCover ? [otherCover] : []), ...extras];
-    const items = ordered.map(el => ({
+      .filter(el => el.getClientRects().length);
+    const items = visible.map(el => ({
       url: el.dataset.guideImage,
       alt: el.querySelector('img')?.alt || el.dataset.alt || s.nameNL,
       label: guideTriggerLabel(el),
-      photoInfo: el.hasAttribute('data-hero-extra') ? el.querySelector('.photo-info') : el.parentElement.querySelector('.photo-info'),
-      trigger: visible.includes(el) ? el : trigger,
+      photoInfo: el.parentElement.querySelector('.photo-info'),
+      trigger: el,
     }));
-    return {items: items.length > 1 ? items : null, index: Math.max(0, ordered.indexOf(trigger))};
+    return {items: items.length > 1 ? items : null, index: Math.max(0,visible.indexOf(trigger))};
   }
 
   (async()=>{
@@ -1439,7 +1351,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   selectTab(tabs.some(tab => tab.dataset.sdTab === detailTab) ? detailTab : 'herkenning');
   if (restoreView) {
     if (restoreView.showAll) sheet.querySelector('#guideMoreCompare')?.click();
-    if (restoreView.galleryIndex) setGalleryImage(restoreView.galleryIndex);
+    if (Number.isInteger(restoreView.galleryIndex)) selection.select(restoreView.galleryIndex);
     panel.scrollTop = restoreView.top;
     const selector = (restoreView.compareCard ? '.guide-related ' : '#sdPanel-herkenning ') + '[data-compare-species="' + CSS.escape(restoreView.compareId) + '"]';
     (sheet.querySelector(selector) || sheet.querySelector('.signature-species-detail-close')).focus({preventScroll:true});

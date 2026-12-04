@@ -3,6 +3,7 @@ Chromium only; playback is not independent auditory species determination.
 """
 import threading
 from playwright.sync_api import expect,sync_playwright
+from test_lookalike_r32_browser import close_sheet
 from test_pilot_offline_new_sighting import ROOT,Quiet,Server,boot
 from test_plumage_compare_layout import open_species
 from test_lookalike_r20_browser import open_pair,text_only
@@ -10,9 +11,7 @@ from test_lookalike_r20_browser import open_pair,text_only
 SHOTS=ROOT/'tests/screenshots/lookalike_r22'
 
 def close(p):
-    while p.locator('.signature-species-detail-overlay.open').count():
-        p.locator('.signature-species-detail-overlay.open .signature-species-detail-close').click()
-    p.locator('.signature-species-detail-overlay').wait_for(state='detached',timeout=12000)
+    close_sheet(p)
 
 def paired(p,width,name,sid,other,expected):
     open_species(p,name,sid)
@@ -70,6 +69,7 @@ def main():
                     for name,sid in [('Meerkoet','sp078'),('Waterhoen','sp079'),('Blauwe Reiger','sp081')]:
                         open_species(p,name,sid);panel=p.locator('#sdPanel-herkenning')
                         expect(panel.locator('.sd-audio-status')).to_contain_text('nog niet onafhankelijk bevestigd')
+                        panel.locator('.guide-recognition-voice > summary').click()
                         panel.locator('.sd-audio-credits > summary').focus();p.keyboard.press('Enter')
                         expect(panel.locator('.sd-audio-state',has_text='Niet gecontroleerd')).to_have_count(2)
                         playback=panel.evaluate('''async el=>{

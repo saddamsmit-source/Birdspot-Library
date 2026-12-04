@@ -30,7 +30,10 @@ def open_card(page, name, sid):
 
 
 def choose(panel, slot):
-    panel.locator(f'[data-guide-slot="{slot}"] .sd-guide-action').click()
+    control = panel.locator(f'[data-guide-slot="{slot}"] .sd-guide-action')
+    for summary in control.locator('xpath=ancestor::details[not(@open)]/summary').all():
+        summary.click()
+    control.click()
     editor = panel.page.locator(".sd-guide-editor")
     expect(editor).to_be_visible()
     return editor
@@ -124,11 +127,19 @@ def main():
         expect(own_first.locator('img')).to_be_visible()
         stock.locator('.sd-hero-photo').click()
         viewer = page.locator('.sd-photo-viewer')
+        guide_count = kuifeend.locator('.guide-gallery-thumb[data-gallery-image]').count()
+        for _ in range(guide_count - 1):
+            viewer.locator('[data-step="1"]').click()
         viewer.get_by_role('button', name='Volgende foto: Mijn foto').click()
         expect(viewer.locator('.sd-photo-caption strong')).to_have_text('Mijn foto')
         viewer.get_by_role('button', name='Sluit foto').click()
         own_first.click()
         expect(own_first).to_have_attribute('aria-pressed', 'true')
+        kuifeend.locator('.guide-gallery-thumb[data-gallery-index="0"]').click()
+        expect(stock).to_be_visible()
+        expect(own_first).to_have_attribute('aria-pressed','true')
+        kuifeend.locator('.guide-gallery-thumb[data-gallery-index="-1"]').click()
+        expect(own_photo(kuifeend,'hero')).to_be_visible()
         expect(stock).to_be_hidden()
         own_photo(kuifeend, 'hero').evaluate("img => img.decode()")
         thumb = page.locator('.species-row[data-id="sp092"] .species-row__thumb img')
@@ -193,12 +204,13 @@ def main():
           await importBackup(new File([new Uint8Array(bytes)], 'birdspot.zip'));
         }""", list(filepath.read_bytes()))
         restored = open_card(second, "Groene Reiger", "sp459")
+        restored.locator('.guide-recognition-personal > summary').click()
         expect(own_photo(restored, 'flight-neutral')).to_be_visible()
         own_photo(restored, 'flight-neutral').evaluate("img => img.decode()")
         restored.get_by_role('button', name='Sluit soortdetail').click()
         restored = open_card(second, "Kuifeend", "sp092")
         expect(own_photo(restored, 'hero')).to_be_visible()
-        expect(restored.get_by_role('button', name='Mijn foto', exact=True)).to_have_attribute('aria-pressed', 'true')
+        expect(restored.get_by_role('group',name='Als eerste tonen').get_by_role('button', name='Mijn foto', exact=True)).to_have_attribute('aria-pressed', 'true')
         choose(restored, 'hero').get_by_role('button', name='Verwijder mijn foto').click()
         expect(restored.locator('[data-guide-slot="hero"] .sd-guide-stock')).to_be_visible()
         expect(own_photo(restored, 'hero')).to_have_count(0)

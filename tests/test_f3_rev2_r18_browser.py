@@ -76,6 +76,8 @@ def check_case(p, width, name, sid, partner, expected, zoom=True):
 def card_text(p, name, sid, needles, absent_panels=(), audio_status=None):
     open_species(p, name, sid)
     panel = p.locator('#sdPanel-herkenning')
+    for summary in panel.locator('.guide-recognition-row > summary').all():
+        summary.click()
     text = panel.inner_text().lower()
     for needle in needles:
         assert needle in text, f'{name}: tekst mist "{needle}"'
@@ -85,7 +87,13 @@ def card_text(p, name, sid, needles, absent_panels=(), audio_status=None):
     if audio_status is None:
         assert players == 0, f'{name}: onverwachte gidsopname'
     else:
-        assert players >= 1 and audio_status in text, f'{name}: opnamestatus niet zichtbaar'
+        assert players >= 1, f'{name}: opnamen ontbreken'
+        warning = p.locator('#guideAudioWarning')
+        expect(warning).to_be_visible()
+        expect(warning).to_contain_text(audio_status)
+        panel.locator('.guide-recognition-voice > summary').click()
+        expect(panel.locator('.sd-audio-status')).to_contain_text(audio_status)
+        expect(panel.locator('.sd-audio-status')).to_be_visible()
     p.locator('.signature-species-detail-close').click()
     p.locator('.signature-species-detail-overlay').wait_for(state='detached', timeout=12000)
 

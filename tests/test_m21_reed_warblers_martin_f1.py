@@ -9,6 +9,7 @@ import json
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import gallery
 from birdspot_f1_progress import historical_audit_status
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
 from test_plumage_compare_layout import open_species
@@ -207,7 +208,7 @@ def browser_test():
                             assert h["ok"] and h["alt"] and h["src"].endswith(bird["hero"]), (sid,h)
                             panel=page.locator("#sdPanel-herkenning")
                             expect(panel).to_have_count(1)
-                            other = panel.locator("section.sd-flight .sd-field-photo img") if sid=="sp108" else panel.locator("section.sd-poses .sd-field-photo img")
+                            other = gallery(panel,"flight",additional=True).locator("img") if sid=="sp108" else gallery(panel,"other",additional=True).locator("img")
                             expect(other).to_have_count(1)
                             o=other.evaluate("""async img=>{
                                 img.loading='eager';await img.decode();
@@ -217,12 +218,12 @@ def browser_test():
                             assert o["ok"] and o["alt"] and o["src"].endswith(bird["other"]), (sid,o)
                             assert o["src"] != h["src"]
                             if sid=="sp110":
-                                expect(panel.locator("section.sd-flight")).to_have_count(0)
+                                expect(gallery(panel,"flight",additional=True)).to_have_count(0)
                                 assert "opvliegend" in o["alt"].lower()
                             if sid=="sp116":
                                 # A flight that is already the hero may NOT be displayed as a
                                 # second independent image, regardless of section CSS.
-                                repeated=panel.locator(".sd-field-photo:not(.sd-similar *) img").evaluate_all(
+                                repeated=gallery(panel,additional=True).locator("img").evaluate_all(
                                     """(imgs,path)=>imgs.filter(img=>
                                        (img.currentSrc||img.getAttribute('src')||'').endsWith(path)).length""",
                                     bird["hero"])

@@ -3,6 +3,7 @@
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import disconnect, gallery, select_photo
 
 from test_lookalike_r20_browser import open_pair
 from test_lookalike_r32_browser import check_credit, check_geometry, close_sheet
@@ -26,8 +27,8 @@ def check_photos(page, species_id):
     open_species(page, NAMES[species_id], species_id)
     panel = page.locator("#sdPanel-herkenning")
     hero = page.locator(f"#detailThumb-{species_id}")
-    flight = panel.locator(".sd-flight .photo-info-frame")
-    pictures = panel.locator(".sd-field-photo:not(.sd-similar *) img").or_(hero.locator("img"))
+    flight = gallery(panel,"flight",additional=True)
+    pictures = gallery(panel,additional=True).locator("img").or_(hero.locator("img"))
     assets = pictures.evaluate_all("""async images => {
         for (const image of images) { image.loading = 'eager'; await image.decode(); }
         return images.map(image => new URL(image.src).pathname);
@@ -35,9 +36,10 @@ def check_photos(page, species_id):
     assert assets == [HEROES[species_id][0], FLIGHTS[species_id][0]], (species_id, assets)
     expect(flight).to_have_count(1)
     check_credit(hero, *HEROES[species_id][1:])
-    check_credit(flight, *FLIGHTS[species_id][1:])
     close_zoom(page, hero.get_by_role("button", name="Vergroot hoofdfoto"))
-    close_zoom(page, flight.locator(".sd-field-photo"))
+    flight_hero = select_photo(flight)
+    check_credit(flight_hero.locator(".."), *FLIGHTS[species_id][1:])
+    close_zoom(page, flight_hero)
     expect(panel.locator("audio, .sd-audio-credits")).to_have_count(0)
     if species_id == "sp282":
         expect(panel).to_contain_text("snavel")
@@ -101,11 +103,12 @@ def main():
                 boot(page, url)
                 wait_for_media(page)
                 page.close()
-                context.set_offline(True)
                 page = context.new_page()
+                context.set_offline(True)
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 boot(page, url)
-                assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
+                disconnect(context, page)
+                page.wait_for_function("!navigator.onLine && !!navigator.serviceWorker.controller")
                 smoke(page)
                 print("F3-R47 Chromium 390px offline: first-install cache, reopen and both species")
         server.shutdown()

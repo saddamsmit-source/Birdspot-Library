@@ -15,13 +15,21 @@ export function mountGuideAudio(sheet, voice, voiceJump) {
   player.className = 'guide-audio-row';
   player.innerHTML = `
     <button class="guide-audio-toggle" type="button" aria-label="Speel opname af">${appIcon('play')}</button>
-    <div class="guide-audio-caption"><strong>Zang en roep</strong><span></span></div>
+    <button class="guide-audio-more" type="button" aria-label="Alle opnamen en credits">
+      <span class="guide-audio-caption"><strong>Zang en roep</strong><span></span></span>${appIcon('chevronRight')}
+    </button>
     <label class="sr-only" for="guideAudioPosition">Positie in opname</label>
     <input id="guideAudioPosition" type="range" min="0" max="1" value="0" step="any" disabled>
-    <output>–:––</output>
-    <button class="guide-audio-more" type="button" aria-label="Alle opnamen en credits">${appIcon('chevronRight')}</button>`;
+    <output>–:––</output>`;
   player.querySelector('.guide-audio-caption span').textContent = label;
   const play = player.querySelector('.guide-audio-toggle');
+  const warning = voice.querySelector('.sd-audio-status');
+  if (warning) {
+    const notice = sheet.querySelector('#guideAudioWarning');
+    notice.textContent = warning.textContent;
+    notice.hidden = false;
+    play.setAttribute('aria-describedby',notice.id);
+  }
   const progress = player.querySelector('input');
   const duration = player.querySelector('output');
   const sync = () => {

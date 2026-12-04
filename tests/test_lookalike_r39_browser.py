@@ -6,6 +6,7 @@ physical Samsung/PWA validation.
 import json
 import threading
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import disconnect, gallery, select_photo
 from test_cinematic_wetland import ROOT, Quiet, Server
 from test_pilot_offline_new_sighting import boot
 from test_plumage_compare_layout import open_species
@@ -28,6 +29,7 @@ def open_bird(page,sid):
 def check_audio(panel, clips, offline):
     expect(panel.locator("audio")).to_have_count(len(clips))
     expect(panel.locator(".sd-audio-status")).to_contain_text("nog niet onafhankelijk bevestigd")
+    panel.locator(".guide-recognition-voice > summary").click()
     credits=panel.locator(".sd-audio-credits")
     expect(credits).to_have_count(1)
     credits.locator("summary").press("Enter")
@@ -55,7 +57,7 @@ def check_audio(panel, clips, offline):
 def check_own(page,sid,offline=False,capture=False):
     panel=open_bird(page,sid)
     assert not page.evaluate("document.documentElement.scrollWidth > innerWidth + 2"),sid
-    imgs=panel.locator(".sd-field-photo:not(.sd-similar *) img")
+    imgs=gallery(panel,additional=True).locator("img")
     pictures=imgs.evaluate_all("""async imgs=>{
       for(const img of imgs){img.loading='eager';await img.decode();}
       return imgs.map(img=>({path:new URL(img.src).pathname,ok:img.naturalWidth>0}));
@@ -67,9 +69,9 @@ def check_own(page,sid,offline=False,capture=False):
     expected=[x["path"] for x in ROWS[sid]["currentAssets"]["imageSlots"]]
     assert len(all_paths)==len(set(all_paths))==len(expected),(sid,all_paths,expected)
     assert set(all_paths)==set(expected),(sid,all_paths,expected)
-    flight=panel.locator("section.sd-flight")
-    expect(flight.locator(".sd-field-photo")).to_have_count(1)
-    flight.locator(".sd-field-photo").first.click()
+    flight=gallery(panel,"flight",additional=True)
+    expect(flight).to_have_count(1)
+    select_photo(flight.first).click()
     viewer=page.get_by_role("dialog",name="Vogelfoto bekijken")
     expect(viewer).to_be_visible()
     page.keyboard.press("Escape")
@@ -78,7 +80,7 @@ def check_own(page,sid,offline=False,capture=False):
              "sp158":("Prasan Shrestha","CC BY-SA 4.0"),
              "sp159":("Birds of Gilgit-Baltistan","CC BY-SA 2.0")}
     name,license_name=credits[sid]
-    check_credit(flight.locator(".photo-info-frame").first,name,license_name)
+    check_credit(select_photo(flight.first).locator(".."),name,license_name)
     check_audio(panel,AUDIO[sid],offline)
     if capture:
         SHOTS.mkdir(parents=True,exist_ok=True)
@@ -160,11 +162,12 @@ def main():
                     boot(page,url)
                     check_precache(page)
                     page.close()
+                    page = ctx.new_page()
                     ctx.set_offline(True)
-                    page=ctx.new_page()
                     page.on("pageerror",lambda err:errors.append("offline "+str(err)))
                     boot(page,url)
-                    assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
+                    disconnect(ctx, page)
+                    page.wait_for_function("!navigator.onLine && !!navigator.serviceWorker.controller")
                     smoke(page,offline=True)
                     print("R39 Chromium 390px OFFLINE: 12 photos, 10 players and reciprocal partners PASS",flush=True)
                 finally:ctx.close()

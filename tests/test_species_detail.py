@@ -38,6 +38,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import gallery, row, select_photo
 from guide_filter_controls import click_guide_filter
 
 from test_explorer_species_cluster import LEAFLET_STUB  # offline Leaflet-stub, net als de kaarttests
@@ -219,7 +220,7 @@ def main():
             # Kokmeeuw: broed- en winterkleed. Een leeg vrouwtjesveld bewijst geen gelijkheid.
             ko = next(s for s in species if s["nameNL"] == "Kokmeeuw")
             open_species("Kokmeeuw", ko["id"])
-            cards = p.eval_on_selector_all('#sdPanel-herkenning .sd-plumage strong', 'els => els.map(e => e.innerText)')
+            cards = p.eval_on_selector_all('#sdPanel-herkenning .guide-recognition-row > summary strong', 'els => els.map(e => e.innerText)')
             assert any(c.startswith("Broedkleed") for c in cards) and any(c.startswith("Winterkleed") for c in cards), cards
             assert not any("Man en vrouw" in c for c in cards), cards
             assert p.locator('.guide-bird-facts .sd-tile').count() == 3
@@ -231,13 +232,13 @@ def main():
             # Wilde Eend: eclipskleed; man en vrouw verschillend
             we = next(s for s in species if s["nameNL"] == "Wilde Eend")
             open_species("Wilde Eend", we["id"])
-            cards = p.eval_on_selector_all('#sdPanel-herkenning .sd-plumage strong', 'els => els.map(e => e.innerText)')
+            cards = p.eval_on_selector_all('#sdPanel-herkenning .guide-recognition-row > summary strong', 'els => els.map(e => e.innerText)')
             assert any(c.startswith("Eclipskleed") for c in cards) and "Mannetje" in cards and "Vrouwtje" in cards, cards
             assert not any("Man en vrouw" in c for c in cards), cards
             close_detail()
 
             open_species("Roodborst", "sp050")
-            assert p.locator('#sdPanel-herkenning .sd-badge').filter(has_text="Man en vrouw lijken op elkaar").count() == 1
+            assert p.locator('#sdPanel-herkenning .guide-recognition-row summary small').filter(has_text="Man en vrouw lijken op elkaar").count() == 1
             assert p.locator("#sdPanel-herkenning .sd-source, #sdPanel-herkenning .kb-src").count() == 0
             assert p.locator('.guide-bird-facts .sd-tile').count() == 1
             close_detail()
@@ -255,7 +256,7 @@ def main():
             dg = next(s for s in species if s.get("compact") and s["category"] == "dwaalgast")
             open_species(dg["nameNL"], dg["id"])
             assert p.locator('#sdPanel-herkenning .sd-note').count() == 1
-            assert p.locator('#sdPanel-herkenning .sd-plumage').count() == 0
+            assert p.locator('#sdPanel-herkenning .guide-recognition-row').count() == 0
             tab("waar")
             assert p.locator('#sdPanel-waar .sd-distribution-map').count() == 0
             assert p.get_by_text("Voor deze soort is geen onderbouwde verspreidingskaart beschikbaar.").is_visible()
@@ -371,6 +372,7 @@ def main():
             rg = next(s for s in species if s["nameNL"] == "Rotgans")
             assert rg["breeding"] == "nee", "testdata: Rotgans broedt niet in NL"
             open_species("Rotgans", rg["id"])
+            p.locator('#sdPanel-herkenning .guide-recognition-voice > summary').click()
             p.locator('#sdPanel-herkenning .sd-voice').wait_for(timeout=5000)
             tab("status")
             assert p.locator('#sdPanel-status .sd-breed').count() == 0
@@ -385,14 +387,13 @@ def main():
 
             def assert_photo_once(path):
                 photo = p.locator(f'.signature-species-detail-sheet [data-guide-image$="{path}"] img')
-                own = p.locator(f'.signature-species-detail-sheet [data-guide-image$="{path}"]:not(.sd-similar *) img')
+                own = gallery(p,path=path).locator('img')
                 if own.count():
                     expect(own).to_have_count(1)
                 else:
                     assert photo.count(), f"Foto ontbreekt: {path}"
                 target = own.first if own.count() else photo.first
-                target.scroll_into_view_if_needed()
-                target.evaluate("img => img.decode()")
+                target.evaluate("img => { img.loading = 'eager'; return img.decode(); }")
 
             def check_comparison_photo(photo, thorough=False):
                 photo = photo.first
@@ -562,13 +563,13 @@ def main():
             assert gull_panel.locator('.sd-cmp-who small').all_text_contents() == ["Broedkleed", "Broedkleed"]
             assert_photo_once("/assets/species/sp097.webp")
             assert_photo_once("/assets/species/sp225.webp")
-            winter = p.locator('.sd-plumage').filter(has_text="Winterkleed")
+            winter = gallery(p,'winter',path='sp097-winter.webp')
             # src is sinds de subpad-fix een opgeloste absolute URL (assetUrl.js), geen
             # ruw root-relatief pad meer — vergelijk daarom op het einde van de waarde.
             assert winter.locator('img').get_attribute("src").endswith("/assets/species/plumage/sp097-winter.webp")
             close_detail()
             open_species("Wilde Eend", "sp089")
-            eclipse = p.locator('.sd-plumage').filter(has_text="Eclipskleed")
+            eclipse = gallery(p,'eclipse',path='sp089-eclipse.webp')
             assert eclipse.locator('img').get_attribute("src").endswith("/assets/species/plumage/sp089-eclipse.webp")
             close_detail()
             print("H4-02 OK — jonge specht (vergelijkingskaart), Kokmeeuw/Zwartkopmeeuw in broedkleed, Wilde Eend in eclipskleed")
@@ -587,14 +588,14 @@ def main():
                 check_comparison_photo(panel.locator('.sd-field-photo'), thorough=(label == "Mannetje"))
             # Een landende Bruine Kiekendief vormt geen paar met een vrij vliegende Blauwe.
             expect(harrier_card.locator('.sd-cmp-tab', has_text=re.compile(r'^Juveniel$'))).to_have_count(0)
-            flight_section = p.locator('#sdPanel-herkenning section[aria-label="In vlucht"]')
+            flight_section = row(p,"flight")
             expect(flight_section).to_have_count(1)
             # Vluchtcontrole 10-11-2026: de juveniele foto toont een neerstrijkende vogel (landen) en staat daarom
             # niet meer in "In vlucht" maar in de Juveniel-kaart; zichtbaar gebleven, niet verwijderd.
-            expect(flight_section.locator('[data-guide-image$="sp173-juv.webp"]')).to_have_count(0)
-            expect(p.locator('#sdPanel-herkenning [data-plumage="juv"] [data-guide-image$="sp173-juv.webp"]')).to_have_count(1)
-            rest = p.locator('[data-plumage="adult_f"] .sd-field-photo').filter(has=p.locator('img[src$="sp173-female-rest.webp"]'))
-            expect(p.locator('[data-plumage="adult_f"] .sd-field-photo')).to_have_count(2)
+            expect(gallery(p,"flight",path="sp173-juv.webp")).to_have_count(0)
+            expect(gallery(p,"juv",path="sp173-juv.webp")).to_have_count(1)
+            rest = select_photo(gallery(p,"adult_f",path="sp173-female-rest.webp"))
+            expect(gallery(p,"adult_f")).to_have_count(2)
             assert rest.locator('..').get_by_label("Foto-informatie").count() == 1
             check_comparison_photo(rest)
             assert p.get_by_label("Roep van Bruine Kiekendief").count() == 1
@@ -630,13 +631,14 @@ def main():
             flying_falcons = cmp_tab(kestrel_card, "In vlucht · Volwassen")
             assert_photo_pair(flying_falcons, ["sp009-male-flight.webp", "sp008-male-flight.webp"], in_flight=True)
             assert_photo_once("/assets/showcase/sp009.webp")
-            adult_flights = p.locator('.sd-flight [data-plumage="adult"] .sd-plumage-photo')
+            adult_flights = gallery(p,"flight","adult")
             expect(adult_flights).to_have_count(2)
             left, right = (photo.bounding_box() for photo in adult_flights.all())
             assert abs(left['y'] - right['y']) < 2 and left['x'] + left['width'] <= right['x'] + 1
-            young_flight = p.locator('.sd-flight [data-plumage="juv"] [data-guide-image$="sp009-juv-flight.webp"]')
+            young_flight = gallery(p,"flight","juv",path="sp009-juv-flight.webp")
             expect(young_flight).to_have_count(1)
             assert_photo_once("/assets/species/plumage/sp009-juv-flight.webp")
+            young_flight = select_photo(young_flight)
             young_flight.locator("img").evaluate("img => img.decode()")
             flight_credit = young_flight.locator("..").get_by_label("Foto-informatie")
             flight_credit.focus()
@@ -658,7 +660,7 @@ def main():
             assert_photo_once("/assets/species/plumage/sp006-juv.webp")
             flight_section = p.locator('#sdPanel-herkenning section.sd-similar')
             assert flight_section.evaluate(
-                "el => Boolean(el.compareDocumentPosition(document.querySelector('.sd-plumage-list')) & Node.DOCUMENT_POSITION_PRECEDING)")
+                "el => Boolean(el.compareDocumentPosition(document.querySelector('#guidePlumageHeading')) & Node.DOCUMENT_POSITION_PRECEDING)")
             flight_hawk_panel = cmp_card("Havik", flight=True).locator('.sd-cmp-panel:visible')
             assert flight_hawk_panel.locator('.sd-cmp-who strong').all_text_contents() == ["Sperwer", "Havik"]
             expect(flight_section.locator('.sd-cmp-more > summary')).to_have_text("Nog 1 soort: Torenvalk")
@@ -668,8 +670,7 @@ def main():
             for path in ("sp006-flight.webp", "sp007-male-flight.webp", "sp008-flight.webp"):
                 assert_photo_once(f"/assets/species/plumage/{path}")
             expect(p.locator('#sdPanel-herkenning section.sd-similar [data-guide-image$="/sp007-flight.webp"]')).to_have_count(0)
-            sparrow_in_flight = p.locator('#sdPanel-herkenning section[aria-label="In vlucht"]')
-            expect(sparrow_in_flight.get_by_text("Mannetje in vlucht", exact=True)).to_have_count(1)
+            expect(gallery(p,"flight","adult_m")).to_have_count(1)
             assert p.get_by_label("Roep vrouwtje van Sperwer").count() == 1
             flight_hawk_panel.get_by_role("button", name="Open Havik").click()
             assert p.get_by_role("dialog", name="Havik", exact=True).count() == 1
@@ -688,7 +689,7 @@ def main():
             close_detail()
 
             open_species("Buizerd", "sp005")
-            dark = p.locator('.sd-flight [data-guide-image$="sp005-flight-dark.webp"] img')
+            dark = gallery(p,"flight",path="sp005-flight-dark.webp").locator("img")
             expect(dark).to_have_count(1)
             dark.scroll_into_view_if_needed()
             dark.evaluate("img => img.decode()")
@@ -849,7 +850,7 @@ def main():
             assert breeding_panel2.locator('.sd-cmp-who small').all_text_contents() == ["Broedkleed", "Mannetje"]
             breeding_panel2.get_by_role("button", name="Open Strandplevier").click()
             expect(p.get_by_label("Alarmroep van Strandplevier")).to_have_count(1)
-            expect(p.locator('.sd-plumage img[src$="sp206-adult_f.webp"]')).to_have_count(1)
+            expect(gallery(p,"adult_f",path="sp206-adult_f.webp")).to_have_count(1)
             tab("status")
             expect(p.get_by_text('Gebruikelijke broedperiode · mei', exact=True)).to_be_visible()
             expect(p.get_by_text('Jongen vliegvlug', exact=True)).to_be_visible()

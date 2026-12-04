@@ -124,7 +124,7 @@ def main():
                 assert quick.locator(".kb-rel").count() >= 3, f"KBB-01 {sid}: betrouwbaarheidslabels ontbreken"
                 ys = p.evaluate("""() => {
                   const panel = document.querySelector('#sdPanel-herkenning');
-                  const h = [...panel.querySelectorAll('.sd-h')].find(x => x.textContent === 'Verenkleed');
+                  const h = panel.querySelector('#guidePlumageHeading');
                   const q = panel.querySelector('.kb-quick');
                   return [q.getBoundingClientRect().top, h ? h.getBoundingClientRect().top : null];
                 }""")
@@ -132,14 +132,14 @@ def main():
                     assert ys[0] < ys[1], f"KBB-01 {sid}: Snel herkennen staat niet vóór Verenkleed {ys}"
                 no_hscroll(p, f"KBB-01 {sid}")
                 # The Kenmerken shortcut opens the first viewport of the detailed recognition content.
-                # The tab bar stays at the bottom, above the main navigation.
+                # The species tabs are part of the fixed header.
                 p.locator('[data-guide-anchor="guideRecognition"]').click()
                 expect(quick).to_be_focused()
                 crit_top, crit_bottom, first, limit = p.evaluate("""() => {
-                  const header = document.querySelector('.signature-species-detail-top').getBoundingClientRect();
-                  const tabs = document.querySelector('.sd-tabs').getBoundingClientRect();
+                  const header = document.querySelector('.guide-detail-header').getBoundingClientRect();
+                  const nav = document.querySelector('#app-nav').getBoundingClientRect();
                   const crit = document.querySelector('[data-kb-critical]').getBoundingClientRect();
-                  return [crit.top, crit.bottom, header.bottom, tabs.top];
+                  return [crit.top, crit.bottom, header.bottom, nav.top];
                 }""")
                 offsets[sid] = round(crit_bottom)
                 assert crit_top >= first and crit_bottom <= limit, (

@@ -3,6 +3,7 @@ Chromium browser only; no independent biological or acoustic approval.
 """
 import threading
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import gallery, row
 import test_lookalike_r22_browser as prior
 from test_pilot_offline_new_sighting import ROOT,Quiet,Server,boot
 from test_plumage_compare_layout import open_species
@@ -53,11 +54,11 @@ def main():
                         prior.close(p)
                     open_species(p,'Aalscholver','sp104')
                     panel=p.locator('#sdPanel-herkenning')
-                    yearling=panel.locator('[data-plumage="jaarling"]')
+                    yearling=row(panel,"jaarling")
                     expect(yearling).to_be_visible()
-                    assert yearling.locator('img[src*="sp104-jaarling.webp"]').count()==1
-                    assert p.locator('section.sd-flight img[src*="sp104-jaarling.webp"]').count()==0
-                    assert p.locator('section.sd-flight img[src*="sp104-flight.webp"]').count()==1
+                    assert gallery(panel,"jaarling",path="sp104-jaarling.webp").count()==1
+                    assert gallery(p,"flight",path="sp104-jaarling.webp").count()==0
+                    assert gallery(p,"flight",path="sp104-flight.webp").count()==1
                     expect(panel.locator('.sd-audio-status')).to_contain_text('nog niet onafhankelijk bevestigd')
                     sounds=panel.locator('.sd-audio audio')
                     assert sounds.count()==1
@@ -78,7 +79,7 @@ def main():
                         open_species(p,name,sid)
                         assert p.locator('#sdPanel-herkenning .sd-audio audio').count()==0
                         if sid=='sp106':
-                            assert p.locator('section.sd-flight img[src*="sp106-flight.webp"]').count()==1
+                            assert gallery(p,"flight",path="sp106-flight.webp").count()==1
                         prior.close(p)
                     assert not p.evaluate('document.documentElement.scrollWidth>innerWidth+2')
                     assert not errors,errors

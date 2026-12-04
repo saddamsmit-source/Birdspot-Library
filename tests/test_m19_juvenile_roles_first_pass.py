@@ -11,6 +11,7 @@ import json
 import threading
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import gallery, select_photo
 from birdspot_f1_progress import historical_audit_status
 
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
@@ -213,7 +214,7 @@ def test_actual_mobile_cards():
                             assert img["ok"] and img["alt"] and img["src"].endswith(bird["hero"]),(sid,"hero",img)
                             panel=page.locator("#sdPanel-herkenning")
                             expect(panel).to_have_count(1)
-                            juv=panel.locator(".sd-plumage[data-plumage='juv'] .sd-field-photo img")
+                            juv=gallery(panel,"juv",additional=True).locator("img")
                             expect(juv).to_have_count(1)
                             actual=juv.evaluate("""async img=>{
                                 img.loading='eager';await img.decode();
@@ -221,7 +222,7 @@ def test_actual_mobile_cards():
                                         src:img.currentSrc,alt:img.alt};
                             }""")
                             assert actual["ok"] and actual["alt"] and actual["src"].endswith(bird["juv"]), (sid,"juv",actual)
-                            flight=panel.locator("section.sd-flight .sd-field-photo img")
+                            flight=gallery(panel,"flight",additional=True).locator("img")
                             expect(flight).to_have_count(1)
                             f=flight.evaluate("""async img=>{
                                 img.loading='eager';await img.decode();
@@ -243,8 +244,7 @@ def test_actual_mobile_cards():
                                 "document.documentElement.scrollWidth > innerWidth + 2"
                             ), (sid,width,"horizontal overflow")
                             # Zoom a real juvenile photo, not just the hero.
-                            button=juv.locator("xpath=ancestor::button[@data-guide-image]")
-                            expect(button).to_have_count(1)
+                            button=select_photo(gallery(panel,"juv",path=bird["juv"]))
                             button.click()
                             viewer=page.get_by_role("dialog",name="Vogelfoto bekijken")
                             expect(viewer).to_have_count(1)

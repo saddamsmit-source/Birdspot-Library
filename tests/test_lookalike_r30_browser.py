@@ -3,6 +3,7 @@ Only browser behaviour/technical image decode is tested, not image rights or ind
 """
 import threading
 from playwright.sync_api import expect,sync_playwright
+from guide_recognition_controls import gallery, select_photo
 from test_pilot_offline_new_sighting import ROOT,Quiet,Server,boot
 from test_plumage_compare_layout import open_species
 
@@ -31,15 +32,15 @@ def main():
                         sheet=p.locator('.signature-species-detail-sheet')
                         expect(sheet.locator(f'img[src*="{hero}"]').first).to_be_visible()
                         if sid=='sp108':
-                            assert panel.locator('section.sd-flight img[src*="sp108-flight.webp"]').count()==1,'Conditional but genuine flight image must remain in flight section'
-                            assert panel.locator('section.sd-poses img[src*="sp108-flight.webp"]').count()==0
+                            assert gallery(panel,"flight",path="sp108-flight.webp").count()==1,'Conditional but genuine flight image must remain in flight section'
+                            assert gallery(panel,path="sp108-flight.webp").and_(gallery(panel,"other")).count()==0
                         elif sid=='sp110':
-                            assert panel.locator('section.sd-flight img[src*="sp110-flight.webp"]').count()==0,'Branch takeoff must never become free-flight photo'
-                            assert panel.locator('section.sd-poses img[src*="sp110-flight.webp"]').count()==1,'Keep existing takeoff photo under other identification pictures'
+                            assert gallery(panel,"flight",path="sp110-flight.webp").count()==0,'Branch takeoff must never become free-flight photo'
+                            assert gallery(panel,path="sp110-flight.webp").count()==1,'Keep existing takeoff photo under other identification pictures'
                         else:
-                            assert panel.locator('section.sd-flight img[src*="sp112-flight.webp"]').count()==1
-                            assert panel.locator('[data-plumage="adult_f"] img[src*="sp112-adult_f.webp"]').count()==1
-                            assert panel.locator('[data-plumage="juv"] img[src*="sp112-juv.webp"]').count()==1
+                            assert gallery(panel,"flight",path="sp112-flight.webp").count()==1
+                            assert gallery(panel,"adult_f",path="sp112-adult_f.webp").count()==1
+                            assert gallery(panel,"juv",path="sp112-juv.webp").count()==1
                         assert panel.locator('.sd-audio audio').count()==0,'No source audio exists; avoid false availability'
                         pics=sheet.locator('img[src*="sp108"], img[src*="sp110"], img[src*="sp112"]')
                         info=pics.evaluate_all("""async els=>{
@@ -49,7 +50,7 @@ def main():
                         }""")
                         assert info and all(i['ok'] for i in info),info
                         assert not p.evaluate('document.documentElement.scrollWidth>innerWidth+2'),'Horizontal overflow at '+name
-                        zoom=sheet.locator('.sd-field-photo').first
+                        zoom=select_photo(gallery(p,additional=True).first)
                         zoom.click()
                         expect(p.get_by_role('dialog',name='Vogelfoto bekijken')).to_be_visible()
                         p.keyboard.press('Escape')

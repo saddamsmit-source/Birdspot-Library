@@ -8,6 +8,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import gallery, resting_roles, row, select_photo
 from guide_filter_controls import click_guide_filter
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
 
@@ -35,93 +36,53 @@ def run_one(browser, base, width, errors):
         p.on("pageerror", lambda error: errors.append(f"{width}px: {error}"))
         boot(p, base)
         open_species(p, "Zwarte Specht", "sp018")
-        grid = p.locator('#sdPanel-herkenning .sd-plumage-list[data-layout="compare"]')
-        expect(grid).to_have_count(1)
-        expect(grid.locator('[data-plumage="adult_m"]')).to_have_count(1)
-        expect(grid.locator('[data-plumage="adult_f"]')).to_have_count(1)
-        expect(grid.locator('[data-plumage="juv"]')).to_have_count(1)
-        assert p.locator('#sdPanel-herkenning section.sd-flight').count() == 1
-        # Images must genuinely decode; an img src or an image count is not sufficient.
-        decoded = grid.evaluate("""async el => {
-          const pictures = [...el.querySelectorAll('.sd-field-photo img')];
-          for (const img of pictures) {
-            img.loading = 'eager';
-            try { await img.decode(); } catch (e) {}
-          }
-          return pictures.map(img => ({
-            src: img.getAttribute('src'),
-            ok: img.complete && img.naturalWidth > 0
-          }));
+        strip = p.locator('.guide-gallery-strip')
+        roles = resting_roles(p)
+        role_names = roles.evaluate_all('buttons => buttons.map(button => button.dataset.recognitionRole)')
+        assert role_names == ['adult_m', 'adult_f', 'juv'], role_names
+        expect(gallery(p,'flight')).to_have_count(1)
+        decoded = roles.locator('img').evaluate_all("""async pictures => {
+          for (const img of pictures) { img.loading = 'eager'; await img.decode(); }
+          return pictures.map(img => ({src: img.currentSrc, ok: img.naturalWidth > 0}));
         }""")
-        assert len(decoded) >= 3 and all(item["ok"] for item in decoded), decoded
-        layout = grid.evaluate("""el => {
-          const male = el.querySelector('[data-plumage="adult_m"]').getBoundingClientRect();
-          const female = el.querySelector('[data-plumage="adult_f"]').getBoundingClientRect();
-          const photos = [...el.querySelectorAll('[data-guide-image]')];
-          return {
-            male: {x: male.x, y: male.y, right: male.right, width: male.width},
-            female: {x: female.x, y: female.y, right: female.right, width: female.width},
-            scrollWidth: el.scrollWidth, clientWidth: el.clientWidth,
-            exactImageCount: photos.length,
-            uniqueImageCount: new Set(photos.map(p => p.dataset.guideImage)).size,
-          };
-        }""")
-        assert abs(layout["female"]["y"] - layout["male"]["y"]) < 5, layout
-        assert layout["female"]["x"] >= layout["male"]["right"], layout
-        assert abs(layout["female"]["width"] - layout["male"]["width"]) < 2, layout
-        if layout["scrollWidth"] > layout["clientWidth"] + 2:
-            offenders = grid.evaluate("""el => {
-              const boundary = el.getBoundingClientRect().right;
-              return [...el.querySelectorAll('*')].map(n => {
-                const b = n.getBoundingClientRect();
-                return {tag:n.tagName, className: String(n.className?.baseVal || n.className || '').slice(0, 90),
-                        right: Math.round(b.right), width:Math.round(b.width)};
-              }).filter(n => n.right > boundary + 2).slice(0, 14);
-            }""")
-            raise AssertionError(f"Grid overflow: {layout}; offending elements: {offenders}")
-        assert layout["exactImageCount"] == layout["uniqueImageCount"], layout
-        assert not p.evaluate("document.documentElement.scrollWidth > innerWidth + 2"), (
-            f"{width}px horizontal page overflow"
-        )
-        # Photo-first means the long source-backed fieldmarks must be readable
-        # via one clearly labeled disclosure, not crammed into narrow columns.
-        female_info = grid.locator('[data-plumage="adult_f"] details.sd-plumage-more')
-        expect(female_info).to_have_count(1)
-        assert female_info.get_attribute("open") is None, "Details should start collapsed"
-        female_info.locator("summary").click()
-        assert female_info.locator("p:visible").count() >= 1, "Plumage explanation must remain accessible"
-        female_info.locator("summary").click()
-        assert female_info.get_attribute("open") is None
-        other = p.locator('#sdPanel-herkenning details.sd-plumage-other')
-        expect(other).to_have_count(1)
-        assert other.get_attribute("open") is None, "Text-only plumages must not crowd paired photos"
-        other.locator("summary").click()
-        expect(other.locator('[data-plumage="jaarling"]')).to_be_visible()
-        other.locator("summary").click()
-        # Real zoom UI and Escape must remain functional after visual CSS changes.
-        photo_button = grid.locator(".sd-field-photo").first
-        expect(photo_button).to_be_visible()
-        photo_button.click()
-        viewer = p.get_by_role("dialog", name="Vogelfoto bekijken")
+        assert len(decoded) == 3 and all(item['ok'] for item in decoded), decoded
+        assert len({item['src'] for item in decoded}) == len(decoded)
+        boxes = roles.locator('.guide-gallery-picture').evaluate_all("""pictures => pictures.map(img => {
+          const box = img.getBoundingClientRect();
+          return [box.x,box.y,box.width,box.height];
+        })""")
+        assert all(abs(box[1]-boxes[0][1]) <= 1 and abs(box[2]-boxes[0][2]) <= 1 for box in boxes), boxes
+        assert boxes[0][0] < boxes[1][0] < boxes[2][0]
+        assert not p.evaluate('document.documentElement.scrollWidth > innerWidth + 2')
+        female = row(p,'adult_f')
+        expect(female).not_to_have_attribute('open','')
+        female.locator('summary').click()
+        expect(female.locator('.guide-recognition-description')).to_be_visible()
+        female.locator('summary').click()
+        expect(female).not_to_have_attribute('open','')
+        expect(row(p,'jaarling')).to_have_count(1)
+        expect(row(p,'jaarling').locator('[data-guide-gallery-return]')).to_have_count(0)
+        expect(p.locator('.guide-recognition-rows img')).to_have_count(0)
+        photo = select_photo(roles.first)
+        photo.click()
+        viewer = p.get_by_role('dialog', name='Vogelfoto bekijken')
         expect(viewer).to_have_count(1)
-        p.keyboard.press("Escape")
+        p.keyboard.press('Escape')
         expect(viewer).to_have_count(0)
-        expect(grid).to_be_visible()
         if width == 390:
             SHOTS.mkdir(parents=True, exist_ok=True)
-            grid.screenshot(path=str(SHOTS / "sp018_plumage_comparison_390.png"))
-            p.locator(".signature-species-detail-close").click()
-            p.locator(".signature-species-detail-overlay").wait_for(state="detached")
-            open_species(p, "Kleine Bonte Specht", "sp017")
-            # One actual role image plus hero reference must NOT claim a two-photo comparison.
-            assert p.locator('#sdPanel-herkenning .sd-plumage-list[data-layout="compare"]').count() == 0
-            female_photos = p.locator('#sdPanel-herkenning .sd-plumage-list > .sd-plumage[data-plumage="adult_f"] .sd-field-photo')
-            assert female_photos.count() >= 1, "Existing female photos must not disappear"
-            paths = female_photos.evaluate_all("buttons => buttons.map(b => b.dataset.guideImage)")
-            assert len(paths) == len(set(paths)), "A second female photo must not be mistaken for another plumage role"
-            assert p.locator('#sdPanel-herkenning section.sd-flight').count() == 0
-            print("R10 NEGATIVE PASS — sp017 does not fabricate male/flight/juvenile compare")
-        print(f"R10 {width}px PASS — 2-up male/female; {len(decoded)} decoded photos, zoom and no overflow")
+            strip.screenshot(path=str(SHOTS / 'sp018_plumage_comparison_390.png'))
+            p.locator('.signature-species-detail-close').click()
+            p.locator('.signature-species-detail-overlay').wait_for(state='detached')
+            open_species(p,'Kleine Bonte Specht','sp017')
+            expect(gallery(p,'adult_m',additional=True)).to_have_count(0)
+            photos = gallery(p,'adult_f')
+            expect(photos).to_have_count(2)
+            paths = photos.evaluate_all('buttons => buttons.map(button => button.dataset.galleryImage)')
+            assert len(paths) == len(set(paths))
+            expect(gallery(p,'flight')).to_have_count(0)
+            print('R10 NEGATIVE PASS — sp017: eigen vrouwbeelden en geen verzonnen man/vlucht')
+        print(f'R10 {width}px PASS — drie kleden, aparte vlucht, leesbare tekstrijen en zoom')
     finally:
         context.close()
 

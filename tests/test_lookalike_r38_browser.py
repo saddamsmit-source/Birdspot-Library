@@ -4,6 +4,7 @@ Technical Chromium evidence only; no independent media rights/ornithological or 
 import json
 import threading
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import disconnect, gallery, select_photo
 from test_cinematic_wetland import ROOT, Quiet, Server
 from test_pilot_offline_new_sighting import boot
 from test_plumage_compare_layout import open_species
@@ -31,6 +32,7 @@ def check_audio(panel, clips, offline):
     if not clips:
         expect(panel.locator("audio, .sd-audio-credits")).to_have_count(0)
         return
+    panel.locator(".guide-recognition-voice > summary").click()
     credits=panel.locator(".sd-audio-credits")
     expect(credits).to_have_count(1)
     credits.locator("summary").press("Enter")
@@ -58,7 +60,7 @@ def check_audio(panel, clips, offline):
 def check_own(page,id,capture=False,offline=False):
     panel=open_bird(page,id)
     assert not page.evaluate("document.documentElement.scrollWidth > innerWidth+2"),id
-    imgs=panel.locator(".sd-field-photo:not(.sd-similar *) img")
+    imgs=gallery(panel,additional=True).locator("img")
     found=imgs.evaluate_all("""async imgs=>{
       for(const img of imgs){ img.loading='eager'; await img.decode(); }
       return imgs.map(img=>({path:new URL(img.src).pathname,ok:img.naturalWidth>0}));
@@ -70,19 +72,19 @@ def check_own(page,id,capture=False,offline=False):
     expected=[x["path"] for x in ROWS[id]["currentAssets"]["imageSlots"]]
     assert len(paths)==len(set(paths))==len(expected),(id,paths,expected)
     assert set(paths)==set(expected),(id,paths,expected)
-    flight=panel.locator("section.sd-flight")
+    flight=gallery(panel,"flight",additional=True)
     if id=="sp153":
-        expect(flight.locator(".sd-field-photo")).to_have_count(0)
+        expect(flight).to_have_count(0)
     else:
-        expect(flight.locator(".sd-field-photo")).to_have_count(1)
-        flight.locator(".sd-field-photo").first.click()
+        expect(flight).to_have_count(1)
+        select_photo(flight.first).click()
         zoom=page.get_by_role("dialog",name="Vogelfoto bekijken")
         expect(zoom).to_be_visible()
         page.keyboard.press("Escape")
         expect(zoom).to_have_count(0)
         maker="Bengt Nyman" if id=="sp155" else "Prasan Shrestha"
         license="CC BY-SA 2.0" if id=="sp155" else "CC BY-SA 4.0"
-        check_credit(flight.locator(".photo-info-frame").first,maker,license)
+        check_credit(select_photo(flight.first).locator(".."),maker,license)
     check_audio(panel,AUDIO.get(id,[]),offline)
     if capture:
         SHOTS.mkdir(parents=True,exist_ok=True)
@@ -152,11 +154,12 @@ def main():
                     boot(page,url)
                     check_precache(page)
                     page.close()
+                    page = ctx.new_page()
                     ctx.set_offline(True)
-                    page=ctx.new_page()
                     page.on("pageerror",lambda err:errors.append("offline: "+str(err)))
                     boot(page,url)
-                    assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
+                    disconnect(ctx, page)
+                    page.wait_for_function("!navigator.onLine && !!navigator.serviceWorker.controller")
                     smoke(page,offline=True)
                     print("R38 Chromium 390px OFFLINE: photo/clip decode, pair navigation and reopen PASS",flush=True)
                 finally:ctx.close()

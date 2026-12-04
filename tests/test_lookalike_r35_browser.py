@@ -3,6 +3,7 @@ import json
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import disconnect, gallery
 from test_cinematic_wetland import ROOT, Quiet, Server
 from test_lookalike_r20_browser import open_pair
 from test_lookalike_r32_browser import check_credit, close_sheet
@@ -97,6 +98,7 @@ def check_stilt(page):
 
 def check_audio(panel, clips, offline):
     expect(panel.locator(".sd-audio-status")).to_contain_text("nog niet onafhankelijk bevestigd")
+    panel.locator(".guide-recognition-voice > summary").click()
     credits = panel.locator(".sd-audio-credits")
     credits.locator("summary").press("Enter")
     expect(credits.locator(".sd-audio-state", has_text="Gedeeltelijk gecontroleerd")).to_have_count(len(clips))
@@ -125,7 +127,7 @@ def check_audio(panel, clips, offline):
 def check_own_media(page, offline):
     for sid in FOCUS:
         panel = open_bird(page, sid)
-        images = panel.locator(".sd-field-photo:not(.sd-similar *) img")
+        images = gallery(panel,additional=True).locator("img")
         paths = images.evaluate_all("""async list => {
           for (const img of list) { img.loading='eager'; await img.decode(); }
           return list.map(img => new URL(img.src).pathname);
@@ -136,7 +138,7 @@ def check_own_media(page, offline):
         paths.insert(0, hero.evaluate("img => new URL(img.src).pathname"))
         assert len(paths) == len(set(paths))
         assert set(paths) == {slot["path"] for slot in ROWS[sid]["imageSlots"]}
-        flight = panel.locator("section.sd-flight")
+        flight = gallery(panel,"flight",additional=True)
         expect(flight.locator("img")).to_have_count(1)
         if sid == "sp143":
             expect(panel.locator("audio, .sd-audio-credits")).to_have_count(0)
@@ -197,11 +199,12 @@ def main():
                     boot(page, url)
                     check_precache(page)
                     page.close()
-                    ctx.set_offline(True)
                     page = ctx.new_page()
+                    ctx.set_offline(True)
                     page.on("pageerror", lambda error: errors.append(str(error)))
                     boot(page, url)
-                    assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
+                    disconnect(ctx, page)
+                    page.wait_for_function("!navigator.onLine && !!navigator.serviceWorker.controller")
                     smoke(page, offline=True)
                     print("R35 Chromium 390px offline: guide reopened, photos decoded and six clips played from HTTP 206.")
                 finally:

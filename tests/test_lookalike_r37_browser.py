@@ -6,6 +6,7 @@ import json
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import disconnect, gallery, row, select_photo
 from test_cinematic_wetland import ROOT, Quiet, Server
 from test_pilot_offline_new_sighting import boot
 from test_plumage_compare_layout import open_species
@@ -39,7 +40,7 @@ def check_own(page, sid, capture=False):
     panel = open_bird(page, sid)
     assert not page.evaluate("document.documentElement.scrollWidth > innerWidth + 2"), sid
     expect(panel.locator("audio, .sd-audio-credits")).to_have_count(0)
-    images = panel.locator(".sd-field-photo:not(.sd-similar *) img")
+    images = gallery(panel,additional=True).locator("img")
     paths = images.evaluate_all("""async imgs => {
       for (const img of imgs) { img.loading='eager'; await img.decode(); }
       return imgs.map(img => ({path:new URL(img.src).pathname, ready:img.naturalWidth>0}));
@@ -54,20 +55,20 @@ def check_own(page, sid, capture=False):
     assert len(ROWS[sid]["currentAssets"]["existingAudioPaths"]) == 0
 
     if sid in ("sp150", "sp152"):
-        flight = panel.locator("section.sd-flight")
-        expect(flight.locator(".sd-field-photo img")).to_have_count(1)
-        flight.locator(".sd-field-photo").first.click()
+        flight = gallery(panel,"flight",additional=True)
+        expect(flight.locator("img")).to_have_count(1)
+        select_photo(flight.first).click()
         viewer = page.get_by_role("dialog", name="Vogelfoto bekijken")
         expect(viewer).to_be_visible()
         page.keyboard.press("Escape")
         expect(viewer).to_have_count(0)
         if sid == "sp150":
-            check_credit(flight.locator(".photo-info-frame").first, "Charles J. Sharp", "CC BY-SA 4.0")
+            check_credit(select_photo(flight.first).locator(".."), "Charles J. Sharp", "CC BY-SA 4.0")
         else:
-            check_credit(flight.locator(".photo-info-frame").first, "Dominic Sherony", "CC BY-SA 2.0")
-            expect(panel.locator("section.sd-flight")).to_contain_text("onvolwassen vogels")
+            check_credit(select_photo(flight.first).locator(".."), "Dominic Sherony", "CC BY-SA 2.0")
+            expect(row(panel,"flight")).to_contain_text("onvolwassen vogels")
     else:
-        expect(panel.locator("section.sd-flight")).to_have_count(0)
+        expect(gallery(panel,"flight",additional=True)).to_have_count(0)
 
     if capture:
         SHOTS.mkdir(parents=True, exist_ok=True)
@@ -146,11 +147,12 @@ def main():
                     boot(page,url)
                     check_precache(page)
                     page.close()
+                    page = ctx.new_page()
                     ctx.set_offline(True)
-                    page=ctx.new_page()
                     page.on("pageerror",lambda err: errors.append("offline: "+str(err)))
                     boot(page,url)
-                    assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
+                    disconnect(ctx, page)
+                    page.wait_for_function("!navigator.onLine && !!navigator.serviceWorker.controller")
                     smoke(page)
                     print("R37 Chromium 390px OFFLINE: reopen, photo decode, reciprocal pairs and navigation PASS",flush=True)
                 finally: ctx.close()

@@ -3,6 +3,7 @@ import json
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import disconnect, gallery, row
 from test_cinematic_wetland import ROOT, Quiet, Server
 from test_lookalike_r20_browser import open_pair
 from test_lookalike_r32_browser import check_credit, close_sheet
@@ -103,7 +104,7 @@ def check_text_pair(page, own, other, wording):
 def check_local_media(page, offline):
     for sid in FOCUS:
         panel = open_bird(page, sid)
-        photos = panel.locator(".sd-field-photo:not(.sd-similar *) img")
+        photos = gallery(panel,additional=True).locator("img")
         expect(photos).to_have_count(2 if sid == "sp141" else 3)
         image_urls = photos.evaluate_all("""async images => {
           for (const img of images) { img.loading='eager'; await img.decode(); }
@@ -117,9 +118,9 @@ def check_local_media(page, offline):
         if sid == "sp130":
             check_credit(page.locator("#detailThumb-sp130"), "Andreas Trepte, www.avi-fauna.info", "CC BY-SA 2.5")
         if sid == "sp141":
-            expect(panel.locator('[data-plumage="adult"] .sd-hero-ref')).to_be_visible()
-            expect(panel.locator('[data-plumage="adult_m"]')).to_have_count(0)
-            expect(panel.locator("section.sd-flight img")).to_have_count(1)
+            expect(row(panel,"adult").locator("[data-guide-gallery-return=\"0\"]")).to_have_count(1)
+            expect(row(panel,"adult_m")).to_have_count(0)
+            expect(gallery(panel,"flight",additional=True).locator("img")).to_have_count(1)
         if sid == "sp132":
             check_audio(panel, offline)
         else:
@@ -129,6 +130,7 @@ def check_local_media(page, offline):
 
 def check_audio(panel, offline):
     expect(panel.locator(".sd-audio-status")).to_contain_text("nog niet onafhankelijk bevestigd")
+    panel.locator(".guide-recognition-voice > summary").click()
     info = panel.locator(".sd-audio-credits")
     info.locator("summary").press("Enter")
     expect(info.locator(".sd-audio-state", has_text="Niet gecontroleerd")).to_have_count(2)
@@ -209,11 +211,12 @@ def main():
                 boot(page, url)
                 check_precache(page)
                 page.close()
-                ctx.set_offline(True)
                 page = ctx.new_page()
+                ctx.set_offline(True)
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 boot(page, url)
-                assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
+                disconnect(ctx, page)
+                page.wait_for_function("!navigator.onLine && !!navigator.serviceWorker.controller")
                 smoke(page, offline=True)
                 ctx.close()
                 print("R34 Chromium 390px offline: guide and comparisons reopened; both clips played from HTTP 206.", flush=True)

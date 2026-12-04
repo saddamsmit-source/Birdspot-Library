@@ -11,6 +11,7 @@ import json
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import gallery
 from birdspot_f1_progress import historical_audit_status
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
 from test_plumage_compare_layout import open_species
@@ -217,9 +218,9 @@ def check_real_mobile_browser():
                             assert h["ok"] and h["alt"] and h["src"].endswith(bird["hero"]), (bird_id,h)
                             panel=page.locator("#sdPanel-herkenning")
                             expect(panel).to_have_count(1)
-                            expect(panel.locator("section.sd-flight")).to_have_count(0)
+                            expect(gallery(panel,"flight",additional=True)).to_have_count(0)
                             if bird["pose"]:
-                                pose=panel.locator("section.sd-poses .sd-field-photo img")
+                                pose=gallery(panel,"other",additional=True).locator("img")
                                 expect(pose).to_have_count(1)
                                 v=pose.evaluate("""async img=>{
                                     img.loading='eager'; await img.decode();
@@ -230,7 +231,7 @@ def check_real_mobile_browser():
                                 assert v["src"].endswith(bird["pose"])
                                 assert v["src"] != h["src"], (bird_id, "not a duplicate")
                             else:
-                                expect(panel.locator("section.sd-poses")).to_have_count(0)
+                                expect(gallery(panel,"other",additional=True)).to_have_count(0)
                             if bird["similar"]:
                                 assert bird["similar"] in panel.inner_text(), (bird_id, "existing comparison missing")
                             assert not page.evaluate(

@@ -8,6 +8,7 @@ import hashlib
 import json
 import threading
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import gallery, row
 from birdspot_f1_progress import historical_audit_status
 
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
@@ -172,13 +173,13 @@ def browser():
                                         sid, "incomplete photo comparison rendered")
                             # A flight-as-hero must not be duplicated as a second
                             # file in the same species' plumage/flight galleries.
-                            own_repeat=panel.locator(".sd-field-photo:not(.sd-similar *) img").evaluate_all(
+                            own_repeat=gallery(panel,additional=True).locator("img").evaluate_all(
                                 """(imgs,path)=>imgs.filter(x=>
                                   (x.currentSrc||x.getAttribute('src')||'').endsWith(path)).length""",
                                 bird["hero"]
                             )
                             assert own_repeat == 0, (sid,"same photo rendered twice",own_repeat)
-                            flight_panels=panel.locator("section.sd-flight").count()
+                            flight_panels=row(panel,"flight").count()
                             assert flight_panels <= 1, (sid,"duplicate flight sections")
                             if bird["flightHero"]:
                                 print(f"M18 UX-OBSERVED {sid} {width}px: hero is real flight; separate flight section={flight_panels}")

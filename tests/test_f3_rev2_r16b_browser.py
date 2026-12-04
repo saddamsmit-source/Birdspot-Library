@@ -12,6 +12,7 @@ Lokale Chromium; geen Samsung- of previewclaim.
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import gallery, row
 from guide_filter_controls import click_guide_filter
 
 from test_pilot_offline_new_sighting import Quiet, Server, boot
@@ -89,8 +90,8 @@ def card_checks(p, width):
     close(p)
     open_species(p, 'Tjiftjaf', 'sp056')
     herk = p.locator('#sdPanel-herkenning')
-    assert herk.locator(f'img[src$="{TJF}"]').count() == 0 and TJF not in (herk.inner_html() or ''), f'C3 {width}px foto nog op kaart'
-    assert herk.locator('section.sd-poses').count() == 0, f'C3 {width}px Overige-sectie nog aanwezig'
+    assert gallery(p,path=TJF).count() == 0 and TJF not in (herk.inner_html() or ''), f'C3 {width}px foto nog op kaart'
+    assert row(p,"other").count() == 0, f'C3 {width}px Overige-sectie nog aanwezig'
     assert 'Fladderend tussen rietstengels' not in (herk.text_content() or ''), f'C3 {width}px bijschrift nog aanwezig'
     assert not p.evaluate('document.documentElement.scrollWidth > innerWidth + 2'), f'{width}px pagina-overloop'
     close(p)

@@ -4,6 +4,7 @@ import re
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import disconnect, gallery, row
 from test_cinematic_wetland import ROOT, Quiet, Server
 from test_lookalike_r20_browser import open_pair
 from test_lookalike_r32_browser import check_geometry, close_sheet
@@ -99,7 +100,7 @@ def check_text_pair(page, own, other):
 
 def check_own_media(page, sid, capture, offline):
     panel = open_bird(page, sid)
-    own_images = panel.locator(".sd-field-photo:not(.sd-similar *) img")
+    own_images = gallery(panel,additional=True).locator("img")
     expect(own_images).to_have_count(4)
     paths = own_images.evaluate_all("""async images => {
       for (const image of images) { image.loading='eager'; await image.decode(); }
@@ -108,16 +109,17 @@ def check_own_media(page, sid, capture, offline):
     hero = page.locator(f"#detailThumb-{sid} img")
     expect(hero).to_be_visible()
     assert hero.get_attribute("src") not in paths and len(paths) == len(set(paths))
-    expect(panel.locator("section.sd-flight img")).to_have_count(FLIGHT_COUNTS[sid])
+    expect(gallery(panel,"flight",additional=True).locator("img")).to_have_count(FLIGHT_COUNTS[sid])
     if sid == "sp128":
-        expect(panel.locator(".sd-plumage[data-plumage='juv'] img")).to_have_attribute(
+        expect(gallery(panel,"juv").locator("img")).to_have_attribute(
             "src", re.compile("sp128-juv-grown.webp$"))
-        expect(panel.locator("section.sd-poses")).to_contain_text("Donsjongen")
-        expect(panel.locator("section.sd-poses img[src$='sp128-juv.webp']")).to_have_count(1)
-        expect(panel.locator("section.sd-flight")).to_contain_text("Vrouwtje")
-        expect(panel.locator("section.sd-flight")).not_to_contain_text("Bij deze man")
+        expect(gallery(panel,path="sp128-juv.webp")).to_contain_text("Donsjongen")
+        expect(gallery(panel,"other",path="sp128-juv.webp")).to_have_count(1)
+        expect(gallery(panel,"flight","adult_f")).to_have_count(1)
+        expect(row(panel,"flight")).not_to_contain_text("Bij deze man")
     expect(panel.locator(".sd-audio audio")).to_have_count(SOUND_COUNTS[sid])
     expect(panel.locator(".sd-audio-status")).to_contain_text("nog niet onafhankelijk bevestigd")
+    panel.locator(".guide-recognition-voice > summary").click()
     info = panel.locator(".sd-audio-credits")
     info.locator("summary").focus()
     page.keyboard.press("Enter")
@@ -190,11 +192,12 @@ def main():
                 boot(page, url)
                 check_precache(page)
                 page.close()
-                context.set_offline(True)
                 page = context.new_page()
+                context.set_offline(True)
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 boot(page, url)
-                assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
+                disconnect(context, page)
+                page.wait_for_function("!navigator.onLine && !!navigator.serviceWorker.controller")
                 smoke(page, offline=True)
                 context.close()
                 print("R33 Chromium 390px offline: cached reopening, photos, and four actual playbacks with HTTP 206 byte ranges.", flush=True)

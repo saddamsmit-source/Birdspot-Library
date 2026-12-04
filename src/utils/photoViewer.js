@@ -22,7 +22,7 @@ export function photoSwipeStep(start, event) {
  */
 export function openPhotoViewer({
   url, alt, trigger, photoInfo, onClose, label = 'Vogelfoto bekijken', closeLabel = 'Sluit foto',
-  items = null, index = 0,
+  items = null, index = 0, onPhotoChange,
 }) {
   const gallery = Array.isArray(items) && items.length > 1 ? items : null;
   let current = gallery ? Math.max(0, Math.min(gallery.length - 1, Number(index) || 0)) : 0;
@@ -145,6 +145,7 @@ export function openPhotoViewer({
     if (next < 0 || next >= gallery.length) return false;
     const hadFocus = document.activeElement;
     show(next);
+    onPhotoChange?.(next);
     // Focus blijft op een bruikbare knop als de vorige uitgeschakeld raakt.
     if (hadFocus?.disabled) (stepButtons.find(button => !button.disabled) || viewport).focus({preventScroll: true});
     return true;

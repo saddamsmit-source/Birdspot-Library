@@ -14,6 +14,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import gallery, resting_roles, row, select_photo
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
 from test_plumage_compare_layout import open_species
 
@@ -129,18 +130,17 @@ def inspect_ui_on(browser, url: str, width: int, data: dict, errors: list[str]) 
         for species_id, bird in BIRDS.items():
             open_species(page, bird["name"], species_id)
             panel = page.locator("#sdPanel-herkenning")
-            grid = panel.locator('.sd-plumage-list[data-layout="compare"]')
-            expect(grid).to_have_count(1)
-            actual_roles = grid.locator(":scope > .sd-plumage").evaluate_all(
-                "els => els.map(e => e.dataset.plumage)"
+            grid = resting_roles(panel)
+            actual_roles = grid.evaluate_all(
+                "els => els.map(e => e.dataset.recognitionRole)"
             )
             assert actual_roles == bird["roles"], (
                 species_id, width, "unexpected sex/season/juvenile role ordering", actual_roles
             )
-            assert grid.locator('[data-plumage="adult_m"]').count() == 0, (
+            assert grid.and_(gallery(panel,"adult_m")).count() == 0, (
                 species_id, "do not duplicate hero as false second male card"
             )
-            imgs = grid.locator(".sd-field-photo img")
+            imgs = grid.locator("img")
             expect(imgs).to_have_count(len(bird["roles"]))
             decoded = imgs.evaluate_all("""async images => {
               for (const img of images) {
@@ -160,12 +160,10 @@ def inspect_ui_on(browser, url: str, width: int, data: dict, errors: list[str]) 
             # The male hero of sp206 belongs above this gallery; its
             # reference must not be mistaken for a second distinct male photo.
             if bird["male_hero"]:
-                assert panel.locator(
-                    'details.sd-plumage-other [data-plumage="adult_m"]'
-                ).count() >= 1, "Male hero reference missing from text-only roles"
-            flight_section = panel.locator("section.sd-flight")
+                assert row(panel,"adult_m").locator('[data-guide-gallery-return="0"]').count() == 1, "Male hero reference missing from text-only roles"
+            flight_section=gallery(panel,"flight",additional=True)
             expect(flight_section).to_have_count(1)
-            flight_img = flight_section.locator(".sd-field-photo img")
+            flight_img = flight_section.locator("img")
             expect(flight_img).to_have_count(1)
             f = flight_img.evaluate("""async img => {
               img.loading = 'eager'; await img.decode();
@@ -174,9 +172,8 @@ def inspect_ui_on(browser, url: str, width: int, data: dict, errors: list[str]) 
             assert f["ok"] and f["src"] not in {x["src"] for x in decoded}, (
                 species_id, width, "true-flight source missing/duplicated"
             )
-            assert grid.locator("details.photo-info").count() == len(decoded), (
-                species_id, width, "each role needs its own source credits"
-            )
+            for thumb in grid.all():
+                assert select_photo(thumb).locator("..").locator("details.photo-info summary").is_visible()
             # Connected app comparison must still include Bontbekplevier.
             assert "Bontbekplevier" in panel.inner_text(), (
                 species_id, "comparison with Bontbekplevier disappeared"

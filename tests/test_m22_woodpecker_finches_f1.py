@@ -10,6 +10,7 @@ import json
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import gallery, row
 from birdspot_f1_progress import historical_audit_status
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
 from test_plumage_compare_layout import open_species
@@ -256,17 +257,17 @@ def mobile_ui():
                             panel = page.locator("#sdPanel-herkenning")
                             expect(panel).to_have_count(1)
                             if bird.get("adult"):
-                                adult_photo = panel.locator(f'.sd-plumage[data-plumage="adult"] img[src$="{bird["adult"]}"]')
+                                adult_photo = gallery(panel,"adult",path=bird["adult"])
                                 expect(adult_photo).to_have_count(1)
-                                expect(panel.locator('[data-plumage="adult_m"]')).to_have_count(0)
-                            others = panel.locator("section.sd-poses .sd-field-photo img")
+                                expect(row(panel,"adult_m")).to_have_count(0)
+                            others = gallery(panel,"other",additional=True).locator("img")
                             expect(others).to_have_count(len(bird["others"]))
                             for path in bird["others"]:
                                 found = others.evaluate_all("""(imgs, path)=>
                                   imgs.filter(i => (i.currentSrc||i.getAttribute('src')||'').endsWith(path)).length
                                 """, path)
                                 assert found == 1, (sid,path,found)
-                            flight = panel.locator("section.sd-flight .sd-field-photo img")
+                            flight = gallery(panel,"flight",additional=True).locator("img")
                             expect(flight).to_have_count(1 if bird["flight"] else 0)
                             if bird["flight"]:
                                 details=flight.evaluate("""async img=>{

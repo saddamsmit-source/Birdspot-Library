@@ -446,7 +446,7 @@ export function voicePanel(s, voice, sourced = '') {
 
 
 /** Tab 1 — Herkenning: maten, kenmerken, verenkleed (incl. broed-, winter- en eclipskleed), zang en roep. */
-export function recognitionPanel(s, life = null, personal = false) {
+function legacyRecognitionMedia(s, personal) {
   const out = [];
   const displayed = new Set();
   const takePhoto = photo => {
@@ -456,17 +456,6 @@ export function recognitionPanel(s, life = null, personal = false) {
     keys.forEach(key => displayed.add(key));
     return true;
   };
-  // pairHidden (F3-REV2-R01b): beide foto's bestaan, maar het paar is niet gelijkwaardig (Kwaliteitsnorm v1.10 §3.4.3);
-  // het paar blijft intern geregistreerd en wordt niet als fotopaneel getoond.
-  const comparisonGroups = speciesComparisonGroups(s.id);
-  const dimensions = dimensionTiles(s);
-  if (dimensions) out.push('<div class="sd-tiles">' + dimensions + '</div>');
-  // Kennisbaseline (proef 10-11-2026): met profiel vervangt "Snel herkennen" de korte veldkenmerkregel.
-  // Zonder profiel blijft de kaart exact zoals voorheen.
-  if (knowledgeFor(s.id)) out.push(quickPanel(s));
-  else if (s.fieldmarks) {
-    out.push(`<div class="sd-callout">${icon('eye')}<p>${esc(s.fieldmarks)}</p></div>`);
-  }
   // Opdracht 3 (10-11-2026): vaste fotovolgorde. Verenkleed toont voortaan uitsluitend stilstaande
   // foto's per geslacht/leeftijd; elke vluchtfoto die daar vandaan komt gaat naar de nieuwe, altijd
   // aparte sectie "In vlucht" (ná Juveniel, vóór de vergelijkingen) — met behoud van het geslachts-/
@@ -522,6 +511,20 @@ export function recognitionPanel(s, life = null, personal = false) {
   flightEntries.sort((a, b) => slotRank(a.key) - slotRank(b.key));
   out.push(flightSection(flightEntries, personal));
   out.push(posesPanel(neutralRest));
+  return out.join('');
+}
+
+export function recognitionPanel(s, life = null, personal = false, mediaMarkup) {
+  const out = [];
+  const compact = mediaMarkup !== undefined;
+  const dimensions = dimensionTiles(s);
+  if (dimensions) out.push('<div class="sd-tiles">' + dimensions + '</div>');
+  if (knowledgeFor(s.id)) out.push(quickPanel(s));
+  else if (s.fieldmarks) out.push(`<div class="sd-callout">${icon('eye')}<p>${esc(s.fieldmarks)}</p></div>`);
+  // The audit renderer still exposes the historic photo sections to the content checks.
+  out.push(compact ? mediaMarkup : legacyRecognitionMedia(s,personal));
+  // pairHidden (F3-REV2-R01b): an unbalanced pair stays recorded without a comparison card.
+  const comparisonGroups = speciesComparisonGroups(s.id);
   // FQA-03 (10-11-2026): één sectie "Lijkt op" met één kaart per gelijkende soort. Kleed- en vluchtvergelijking
   // van dezelfde soort staan als tabbladen in die ene kaart. De vergelijking mag gidsfoto's hergebruiken.
   const cardsHtml = comparisonsSection(s.id, comparisonGroups);
@@ -538,13 +541,17 @@ export function recognitionPanel(s, life = null, personal = false) {
     });
   const extra = similarExtra(s, covered, fallback);
   const critical = criticalDetails(s);
-  if (cardsHtml || extra || critical) {
-    out.push(`<section class="sd-similar" aria-label="Lijkt op"><h3 class="sd-h">Lijkt op</h3>${cardsHtml}${extra}${critical}</section>`);
+  const recognition = recognitionDetails(s);
+  if (compact) out.push(critical, recognition);
+  if (cardsHtml || extra || (!compact && critical)) {
+    out.push(`<section class="sd-similar" aria-label="Lijkt op"><h3 class="sd-h">Lijkt op</h3>${cardsHtml}${extra}${compact ? '' : critical}</section>`);
   }
 
-  out.push(recognitionDetails(s));
+  if (!compact) out.push(recognition);
   const sourcedVoice = voiceDetails(s);
-  out.push(`<div id="sdVoice" class="sd-voice-section">${voicePanel(s, sourcedVoice ? null : life?.voice, sourcedVoice)}</div>`);
+  const voice = voicePanel(s, sourcedVoice ? null : life?.voice, sourcedVoice);
+  const sound = `<div id="sdVoice" class="sd-voice-section">${voice}</div>`;
+  out.push(compact ? `<details class="guide-recognition-voice"${voice ? '' : ' hidden'}><summary>${icon('play')}<span>Zang en roep</span>${icon('chevronRight')}</summary>${sound}</details>` : sound);
   if (s.compact) {
     out.push(`<p class="sd-note">${icon('info')}Zeldzame dwaalgast: een uitgebreide beschrijving volgt nog.</p>`);
   }

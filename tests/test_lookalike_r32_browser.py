@@ -3,6 +3,7 @@ import re
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import disconnect, gallery
 from test_lookalike_r20_browser import open_pair
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
 from test_plumage_compare_layout import open_species
@@ -13,8 +14,13 @@ BUNTINGS = (("Geelgors", "sp117", "sp118"), ("Rietgors", "sp118", "sp117"))
 
 
 def close_sheet(page):
-    page.locator(".signature-species-detail-close").click()
-    expect(page.locator(".signature-species-detail-overlay")).to_have_count(0)
+    sheet = page.locator(".guide-detail.open")
+    current = sheet.get_attribute("data-species-id")
+    sheet.locator(".signature-species-detail-close").click()
+    if sheet.count():
+        expect(sheet).not_to_have_attribute("data-species-id", current)
+        sheet.locator(".signature-species-detail-close").click()
+    expect(sheet).to_have_count(0)
 
 
 def check_geometry(panel, expected_paths):
@@ -59,8 +65,8 @@ def check_swallow(page, case, capture):
     expect(recognition.locator("audio, .sd-audio-credits")).to_have_count(0)
     if sid == "sp116":
         expect(page.locator("#detailThumb-sp116 img[src$='sp116-flight.webp']")).to_be_visible()
-        expect(recognition.locator("section.sd-flight img[src$='sp116-flight.webp']")).to_have_count(0)
-        expect(recognition.locator("section.sd-poses img[src$='sp116-nestwand.webp']")).to_have_count(1)
+        expect(gallery(recognition,"flight",path="sp116-flight.webp",additional=True)).to_have_count(0)
+        expect(gallery(recognition,"other",path="sp116-nestwand.webp")).to_have_count(1)
     panel = open_pair(page, other)
     expect(panel).to_have_attribute("data-cmp-flight", "")
     paths = [f"/assets/species/plumage/{item}-flight.webp" for item in (sid, other)]
@@ -121,11 +127,12 @@ def check_offline(browser, url, errors):
     boot(page, url)
     page.wait_for_function("() => !!navigator.serviceWorker.controller", timeout=90000)
     page.close()
-    context.set_offline(True)
     page = context.new_page()
+    context.set_offline(True)
     page.on("pageerror", lambda error: errors.append(f"offline: {error}"))
     boot(page, url)
-    assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
+    disconnect(context, page)
+    page.wait_for_function("!navigator.onLine && !!navigator.serviceWorker.controller")
     smoke(page, 390, capture=False)
     context.close()
     print("R32 Chromium 390 px offline: cached reopening, paired media and actual partner navigation.", flush=True)

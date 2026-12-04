@@ -3,6 +3,7 @@ import threading
 from datetime import datetime
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import detail, gallery, select_photo
 
 from test_species_detail import LEAFLET_STUB, Quiet, Server, SHOTS
 
@@ -38,29 +39,28 @@ def check_photo_pair(photos):
     expect(photos).to_have_count(2)
     result = photos.evaluate_all("""nodes => {
       const [first, second] = nodes.map(node => node.getBoundingClientRect());
-      const parent = nodes[0].parentElement.getBoundingClientRect();
       return Math.abs(first.top - second.top) <= 1 && first.right <= second.left &&
-        Math.abs(first.width - second.width) <= 1 && Math.abs(parent.right - second.right) <= 1;
+        Math.abs(first.width - second.width) <= 1 && Math.abs(first.height - second.height) <= 1;
     }""")
     assert result, 'Both photos must fill the same row'
 
 
 def check_recognition_media(page):
     buzzard = open_species(page, 'Buizerd', 'sp005')
-    flight = buzzard.get_by_role('region', name='In vlucht')
-    flight_pair = flight.locator('[data-plumage="neutral"] .sd-plumage-photo')
+    flight = gallery(buzzard,'flight',path='sp005-flight-dark.webp').or_(
+        gallery(buzzard,'flight',path='sp005-female-flight.webp'))
     for width in (320, 390, 430, 1280):
         page.set_viewport_size({'width': width, 'height': 844})
-        check_photo_pair(flight_pair)
-        assert abs(flight_pair.last.bounding_box()['x'] + flight_pair.last.bounding_box()['width'] -
-                   flight.bounding_box()['x'] - flight.bounding_box()['width']) < 12
+        check_photo_pair(flight.locator('.guide-gallery-picture'))
     page.set_viewport_size({'width': 390, 'height': 844})
-    flight_pair.last.locator('.sd-field-photo').click()
+    select_photo(flight.last).click()
     viewer = page.get_by_role('dialog', name='Vogelfoto bekijken')
     expect(viewer).to_be_visible()
     page.keyboard.press('Escape')
     expect(viewer).to_be_hidden()
-    flight.locator('[data-plumage="neutral"]').screenshot(path=str(SHOTS / 'mobile_owner_buizerd_flight_390.png'))
+    expect(buzzard.locator('#guideGalleryLabel')).to_have_text('In vlucht')
+    buzzard.locator('.guide-gallery-strip').screenshot(path=str(SHOTS / 'mobile_owner_buizerd_flight_390.png'))
+    buzzard.get_by_role('button',name='Alle opnamen en credits').click()
 
     sounds = buzzard.locator('#sdVoice')
     rows = sounds.locator('.sd-audio')
@@ -91,13 +91,13 @@ def check_recognition_media(page):
     sounds.screenshot(path=str(SHOTS / 'mobile_owner_buizerd_audio_390.png'))
     close_species(buzzard)
 
-    for name, sid, selector in (
-        ('Kleine Bonte Specht', 'sp017', '[data-plumage="adult_f"] .sd-plumage-photo'),
-        ('Merel', 'sp045', '[data-layout="compare"] > [data-plumage="adult_m"] .sd-plumage-photo'),
-        ('Kuifmees', 'sp033', '.sd-poses .sd-compare-card'),
+    for name, sid, role in (
+        ('Kleine Bonte Specht', 'sp017', 'adult_f'),
+        ('Merel', 'sp045', 'adult_m'),
+        ('Kuifmees', 'sp033', 'other'),
     ):
         card = open_species(page, name, sid)
-        check_photo_pair(card.locator(selector))
+        check_photo_pair(gallery(card,role,additional=True).and_(detail(card).locator('.guide-gallery-thumb:not([data-recognition-roles~=flight])')).locator('.guide-gallery-picture'))
         close_species(card)
 
 
@@ -313,7 +313,10 @@ def main():
             card = open_species(page, name, sid)
             expect(card.locator('[data-guide-slot="hero"] .species-guide-photo')).to_have_count(0)
             for slot in ('hero', 'flight-neutral'):
-                card.locator(f'[data-guide-slot="{slot}"] .sd-guide-action').click()
+                control = card.locator(f'[data-guide-slot="{slot}"] .sd-guide-action')
+                if slot == 'flight-neutral':
+                    control.locator('xpath=ancestor::details[1]/summary').click()
+                control.click()
                 editor = page.locator('.sd-guide-editor[open]')
                 expect(editor.get_by_role('button', name='Gebruik in mijn gids')).to_be_visible()
                 expect(editor.get_by_text('Foto voorstellen aan de beheerder', exact=True)).to_be_visible()
