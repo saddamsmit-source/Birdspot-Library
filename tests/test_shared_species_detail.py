@@ -10,6 +10,7 @@ CATALOGUE_CHECK = r"""async () => {
   const {LIFE} = await import('/src/data/speciesLife.js');
   const {guideHeroPhoto,guideOverviewPhotos,recognitionPanel,statusPanel,wherePanel} =
     await import('/src/features/species/detailSections.js');
+  const {guideRecognition,guideRecognitionRows} = await import('/src/features/species/guideRecognition.js');
   const {hasSpeciesModel} = await import('/src/features/species/model3dEntry.js');
   const rows = new Map([...document.querySelectorAll('#speciesList .species-row')]
     .map(row => [row.dataset.id,row]));
@@ -52,16 +53,21 @@ CATALOGUE_CHECK = r"""async () => {
       counts.fallback++;
     }
     const images = guideOverviewPhotos(species);
-    const thumbs = [...sheet.querySelectorAll('.guide-gallery-thumb img')];
-    assert(thumbs.length === (images.length > 1 ? images.length : 0),id,'available photo strip');
+    const thumbs = [...sheet.querySelectorAll('.guide-gallery-thumb[data-gallery-image] img')];
+    assert(thumbs.length === images.length,id,'available photo strip');
+    assert(sheet.querySelector('.guide-gallery-strip').hidden === (images.length < 2),id,'one or no photo needs no strip');
     assert(thumbs.every((img,index) => img.src.endsWith(images[index].thumb || images[index].thumbnail || images[index].image)),
       id,'photo strip sources and order');
-    if (thumbs.length) counts.galleries++;
+    if (thumbs.length > 1) counts.galleries++;
+    assert(new Set(thumbs.map(img => img.parentElement.parentElement.dataset.galleryImage)).size === images.length,
+      id,'distinct image sources in a single gallery');
+    assert(!sheet.querySelector('.guide-recognition-rows img'),id,'recognition rows use text and gallery links');
     assert(!sheet.hasAttribute('data-blue-tit-photo-trial'),id,'4K trial must be opt-in');
     assert(Boolean(sheet.querySelector('[data-open-species-model]')) === hasSpeciesModel(id),id,'available 3D action');
     if (hasSpeciesModel(id)) counts.models++;
 
-    const recognition = expected(recognitionPanel(species,LIFE[id],true));
+    const recognition = expected(recognitionPanel(species,LIFE[id],true,
+      guideRecognitionRows(guideRecognition(species,images))));
     const life = expected(statusPanel(species,LIFE[id]));
     const where = expected(wherePanel(species));
     const until = performance.now() + 1500;
@@ -192,7 +198,7 @@ def browser_review(browser, url):
             elif sid == 'sp593':
                 expect(detail.get_by_text('Gidsfoto ontbreekt',exact=True)).to_be_visible()
                 expect(detail.locator('.sd-hero-photo')).to_have_count(0)
-                expect(detail.locator('.guide-gallery-strip')).to_have_count(0)
+                expect(detail.locator('.guide-gallery-strip')).to_be_hidden()
                 expect(detail.locator('[data-guide-anchor=sdVoice]')).to_be_hidden()
             close_species(page)
 

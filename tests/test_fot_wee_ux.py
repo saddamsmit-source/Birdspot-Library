@@ -35,6 +35,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from guide_recognition_controls import gallery, select_photo
 
 ROOT = Path(os.environ.get('BIRDSPOT_APP_ROOT') or Path(__file__).resolve().parents[1])
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -70,34 +71,25 @@ def wait_img(page):
     page.wait_for_function("() => { const i = document.querySelector('.sd-photo-viewer .sd-photo-frame img'); return i && (i.hasAttribute('style') || i.hidden); }", timeout=15000)
 
 
-def group_info(page, min_count):
-    """Eerste zichtbare fotogroep met minstens min_count foto's: [{src, maker}] en index in de pagina."""
-    return page.evaluate("""min => {
-      const scopes = [...document.querySelectorAll('.signature-species-detail-overlay .sd-plumage-list, .signature-species-detail-overlay .sd-compare-grid, .signature-species-detail-overlay .sd-cmp-panel')];
-      for (const [i, scope] of scopes.entries()) {
-        const btns = [...scope.querySelectorAll('[data-guide-image]')].filter(b => b.getClientRects().length);
-        if (btns.length >= min) return { scope: i, items: btns.map(b => ({ src: b.dataset.guideImage.split('/').pop(),
-          maker: (b.parentElement.querySelector('.photo-info .photo-info__panel')?.textContent.match(/Maker: ([^\\n]+)/) || [])[1]?.trim() || null })) };
-      }
-      return null; }""", min_count)
+def gallery_items(page, minimum):
+    thumbs = gallery(page)
+    if thumbs.count() < minimum:
+        return []
+    items = []
+    for thumb in thumbs.all():
+        hero = select_photo(thumb)
+        panel = hero.locator('..').locator('.photo-info__panel')
+        maker = panel.locator('span').filter(has_text=re.compile(r'^Maker:')).text_content()
+        items.append({'src': hero.get_attribute('data-guide-image').split('/')[-1],
+                      'maker': maker.removeprefix('Maker: ').strip()})
+    return items
 
 
 SCROLLS = "() => [...document.querySelectorAll('.signature-species-detail-overlay, .signature-species-detail-sheet, .signature-species-detail-sheet .sheet__content')].map(e => Math.round(e.scrollTop))"
 
 
-def scroll_to_group_photo(page, scope_index, photo_index):
-    page.evaluate("""([s, p]) => {
-      const scope = [...document.querySelectorAll('.signature-species-detail-overlay .sd-plumage-list, .signature-species-detail-overlay .sd-compare-grid, .signature-species-detail-overlay .sd-cmp-panel')][s];
-      const btn = [...scope.querySelectorAll('[data-guide-image]')].filter(b => b.getClientRects().length)[p];
-      btn.scrollIntoView({block: 'center'}); }""", [scope_index, photo_index])
-    page.wait_for_timeout(150)
-
-
-def click_group_photo(page, scope_index, photo_index):
-    scroll_to_group_photo(page, scope_index, photo_index)
-    page.evaluate("""([s, p]) => {
-      const scope = [...document.querySelectorAll('.signature-species-detail-overlay .sd-plumage-list, .signature-species-detail-overlay .sd-compare-grid, .signature-species-detail-overlay .sd-cmp-panel')][s];
-      [...scope.querySelectorAll('[data-guide-image]')].filter(b => b.getClientRects().length)[p].click(); }""", [scope_index, photo_index])
+def open_gallery_photo(page, index):
+    select_photo(gallery(page).nth(index)).click()
     page.locator('.sd-photo-viewer').wait_for(timeout=10000)
     wait_img(page)
 
@@ -120,25 +112,24 @@ def close_species(page):
 
 def fot01(page, cdp, width):
     open_species(page, 'Merel', 'sp045')
-    g3 = group_info(page, 3)
-    if not g3:
+    photos = gallery_items(page, 3)
+    if not photos:
         check(f'A1@{width}', 'groep met 3+ foto\'s gevonden', False, 'geen groep')
         return
-    scroll_to_group_photo(page, g3['scope'], 1)
+    open_gallery_photo(page, 1)
     sheet_scroll_before = page.evaluate(SCROLLS)
-    click_group_photo(page, g3['scope'], 1)
-    n = len(g3['items'])
+    n = len(photos)
     st = state(page)
     check(f'A1@{width}', 'start bij aangetikte foto, rol + teller, credits van deze foto',
-          st['gallery'] and st['src'] == g3['items'][1]['src'] and st['count'] == f'2 van {n}' and st['label'] and st['maker'] == g3['items'][1]['maker'] and st['live'] == 'polite', st)
+          st['gallery'] and st['src'] == photos[1]['src'] and st['count'] == f'2 van {n}' and st['label'] and st['maker'] == photos[1]['maker'] and st['live'] == 'polite', st)
     page.locator('.sd-photo-viewer [data-step="-1"]').click(); wait_img(page)
     a = state(page)
     page.locator('.sd-photo-viewer [data-step="1"]').click(); wait_img(page)
     page.locator('.sd-photo-viewer [data-step="1"]').click(); wait_img(page)
     b = state(page)
     check(f'A2@{width}', 'knoppen bladeren; eerste/laatste uitgeschakeld; labels noemen de buurfoto',
-          a['src'] == g3['items'][0]['src'] and a['prevDisabled'] and a['count'] == f'1 van {n}' and 'eerste' in a['prev']
-          and b['src'] == g3['items'][2]['src'] and b['maker'] == g3['items'][2]['maker'] and b['count'] == f'3 van {n}'
+          a['src'] == photos[0]['src'] and a['prevDisabled'] and a['count'] == f'1 van {n}' and 'eerste' in a['prev']
+          and b['src'] == photos[2]['src'] and b['maker'] == photos[2]['maker'] and b['count'] == f'3 van {n}'
           and (b['nextDisabled'] == (n == 3)), {'a': a, 'b': b})
     # A3: swipe naar rechts (vorige) en links (volgende), touch en muis.
     box = viewer_box(page)
@@ -149,10 +140,10 @@ def fot01(page, cdp, width):
     wait_img(page); back = state(page)
     page.mouse.move(box['x'] + box['width'] * 0.8, cy); page.mouse.down(); page.mouse.move(box['x'] + box['width'] * 0.25, cy, steps=6); page.mouse.up()
     wait_img(page); mouse_next = state(page)
-    expected_left = g3['items'][3]['src'] if n > 3 else g3['items'][2]['src']
+    expected_left = photos[3]['src'] if n > 3 else photos[2]['src']
     check(f'A3@{width}', 'touch- en muisswipe bij 1×: links volgende, rechts vorige',
-          after_left['src'] == expected_left and back['src'] == (g3['items'][2]['src'] if n > 3 else g3['items'][1]['src'])
-          and mouse_next['src'] == (g3['items'][3]['src'] if n > 3 else g3['items'][2]['src']),
+          after_left['src'] == expected_left and back['src'] == (photos[2]['src'] if n > 3 else photos[1]['src'])
+          and mouse_next['src'] == (photos[3]['src'] if n > 3 else photos[2]['src']),
           {'left': after_left['src'], 'back': back['src'], 'mouse': mouse_next['src']})
     # A4: ingezoomd: slepen = verschuiven, geen wissel; pijltoets geen wissel.
     page.locator('.sd-photo-viewer [data-zoom="in"]').click()
@@ -191,91 +182,81 @@ def fot01(page, cdp, width):
     page.locator('.sd-photo-viewer').wait_for(state='detached')
     focus = page.evaluate("() => document.activeElement?.dataset?.guideImage?.split('/').pop() || null")
     sheet_scroll_after = page.evaluate(SCROLLS)
-    click_group_photo(page, g3['scope'], 0)
+    open_gallery_photo(page, 0)
     re_open = state(page)
     page.keyboard.press('Escape'); page.locator('.sd-photo-viewer').wait_for(state='detached')
     check(f'A6@{width}', 'sluiten: focus op laatst getoonde foto, scrollpositie gelijk; opnieuw openen bij foto 1',
-          focus == shown and sheet_scroll_after == sheet_scroll_before and re_open['src'] == g3['items'][0]['src'],
+          focus == shown and sheet_scroll_after == sheet_scroll_before and re_open['src'] == photos[0]['src'],
           {'focus': focus, 'shown': shown, 'scroll': [sheet_scroll_before, sheet_scroll_after]})
     close_species(page)
 
 
 def fot01_counts(page):
     out = {}
-    # 0 foto's: soort zonder gidsfoto.
-    open_species(page, 'Stadsduif', 'sp001')
-    out['0'] = page.locator('.signature-species-detail-overlay [data-guide-image]').count()
-    close_species(page)
-    # 1 foto in groep → geen galerij.
-    open_species(page, 'Houtduif', 'sp002')
-    single = page.evaluate("""() => { const b = [...document.querySelectorAll('.signature-species-detail-overlay .sd-plumage-list [data-guide-image]')].filter(x => x.getClientRects().length);
-      const lists = [...document.querySelectorAll('.signature-species-detail-overlay .sd-plumage-list')].map(l => [...l.querySelectorAll('[data-guide-image]')].filter(x => x.getClientRects().length).length);
-      if (!b.length) return null; b[0].scrollIntoView({block:'center'}); b[0].click(); return lists; }""")
-    if single is not None:
-        page.locator('.sd-photo-viewer').wait_for(); wait_img(page)
-        st = state(page)
-        out['1'] = (single, st['gallery'], st['count'])
-        page.keyboard.press('Escape'); page.locator('.sd-photo-viewer').wait_for(state='detached')
-    close_species(page)
-    # 2 foto's: eerste soort met een groep van precies 2.
-    for name, sid in (('Torenvalk', 'sp008'), ('Sperwer', 'sp006'), ('Havik', 'sp007'), ('Kuifeend', 'sp092')):
+    for name, sid, expected in (('Stadsduif','sp001',0),('Fitis','sp057',1),('Staartmees','sp034',2)):
         open_species(page, name, sid)
-        two = page.evaluate("""() => { const scopes = [...document.querySelectorAll('.signature-species-detail-overlay .sd-plumage-list, .signature-species-detail-overlay .sd-compare-grid, .signature-species-detail-overlay .sd-cmp-panel')];
-          return scopes.findIndex(s => [...s.querySelectorAll('[data-guide-image]')].filter(b => b.getClientRects().length).length === 2); }""")
-        if two >= 0:
-            click_group_photo(page, two, 0)
-            st = state(page)
-            out['2'] = (sid, st['gallery'], st['count'])
-            page.keyboard.press('Escape'); page.locator('.sd-photo-viewer').wait_for(state='detached')
-            close_species(page)
-            break
+        count = gallery(page).count()
+        if count:
+            page.locator('.sd-guide-stock .sd-hero-photo').click()
+            page.locator('.sd-photo-viewer').wait_for()
+            wait_img(page)
+            viewer = state(page)
+            assert viewer['gallery'] == (count > 1)
+            assert viewer['count'] == ('1 van 2' if count == 2 else None)
+            page.keyboard.press('Escape')
+            page.locator('.sd-photo-viewer').wait_for(state='detached')
+        out[expected] = count
         close_species(page)
-    check('A7', 'fotoaantallen: 0 geen kijker, 1 zonder galerij, 2 als galerij "1 van 2"',
-          out.get('0') == 0 and out.get('1') and out['1'][1] is False and out['1'][2] is None
-          and out.get('2') and out['2'][1] is True and out['2'][2] == '1 van 2', out)
+    check('A7', 'fotoaantallen: 0 geen kijker, 1 zonder fotostrook, 2 als galerij "1 van 2"',
+          out == {0:0,1:1,2:2},out)
 
 
 def fot02(page):
-    open_species(page, 'Groene Specht', 'sp019')
-    b1 = page.evaluate("() => ({count: document.querySelectorAll('.signature-species-detail-overlay .sd-hero-count').length, extras: document.querySelectorAll('[data-hero-extra]').length})")
-    page.locator('.signature-species-detail-overlay .sd-hero-photo').click(); page.locator('.sd-photo-viewer').wait_for(); wait_img(page)
+    open_species(page, 'Fitis', 'sp057')
+    b1 = page.locator('#guideGalleryCount').is_hidden() and page.locator('.guide-gallery-strip').is_hidden()
+    page.locator('.sd-guide-stock .sd-hero-photo').click()
+    page.locator('.sd-photo-viewer').wait_for()
+    wait_img(page)
     s1 = state(page)
-    page.keyboard.press('Escape'); page.locator('.sd-photo-viewer').wait_for(state='detached')
+    page.keyboard.press('Escape')
+    page.locator('.sd-photo-viewer').wait_for(state='detached')
     close_species(page)
-    check('B1', 'zonder lijst: één hoofdfoto, geen teller, geen galerij', b1 == {'count': 0, 'extras': 0} and s1['gallery'] is False, (b1, s1['gallery']))
+    check('B1', 'één hoofdfoto zonder teller of fotostrook', b1 and not s1['gallery'], s1)
 
     page.evaluate("""async () => { const m = await import('/src/features/species/guideHeroSets.js');
       m.GUIDE_HERO_SETS.sp019 = ['/assets/species/plumage/sp019-female-ground.webp', '/assets/species/plumage/sp019-flight.webp']; }""")
-    performance_before = page.evaluate("() => performance.getEntriesByType('resource').filter(e => /sp019-(female-ground|flight)/.test(e.name)).length")
     open_species(page, 'Groene Specht', 'sp019')
-    page.wait_for_timeout(400)
-    hero_badge = page.locator('.signature-species-detail-overlay .sd-hero-count').inner_text()
-    loaded_early = page.evaluate("""() => [...document.querySelectorAll('.signature-species-detail-hero img')].map(i => i.currentSrc.split('/').pop())""")
-    page.locator('.signature-species-detail-overlay .sd-hero-photo').click(); page.locator('.sd-photo-viewer').wait_for(); wait_img(page)
+    hero_badge = page.locator('#guideGalleryCount').inner_text()
+    loaded_early = page.locator('.sd-guide-stock .sd-hero-photo img').count()
+    open_gallery_photo(page, 0)
     seq = [state(page)]
     for _ in range(2):
-        page.locator('.sd-photo-viewer [data-step="1"]').click(); wait_img(page); seq.append(state(page))
-    page.keyboard.press('Escape'); page.locator('.sd-photo-viewer').wait_for(state='detached')
+        page.locator('.sd-photo-viewer [data-step="1"]').click()
+        wait_img(page)
+        seq.append(state(page))
+    page.keyboard.press('Escape')
+    page.locator('.sd-photo-viewer').wait_for(state='detached')
     expected = [('sp019-hero-male.webp', 'Mannetje'), ('sp019-female-ground.webp', 'Vrouwtje'), ('sp019-flight.webp', 'Vrouwtje · in vlucht')]
-    makers = [x['maker'] for x in seq]
-    check('B2', 'teller 1/3; kijker 3 foto\'s met vastgelegde rol en eigen credits; extra\'s niet vooraf geladen',
-          hero_badge == '1/3' and [(x['src'], x['label']) for x in seq] == expected and all(makers) and len(set(makers)) >= 2
-          and [x['count'] for x in seq] == ['1 van 3', '2 van 3', '3 van 3'] and not any('female-ground' in s or 'sp019-flight' in s for s in loaded_early),
-          {'badge': hero_badge, 'seq': [(x['src'], x['label'], x['maker']) for x in seq], 'early': loaded_early, 'perfBefore': performance_before})
+    makers = [item['maker'] for item in seq]
+    check('B2', 'gecrediteerde voorkeursbeelden vooraan in galerij met alle vijf gidsfoto’s',
+          hero_badge == '1 / 5' and [(item['src'], item['label']) for item in seq] == expected
+          and all(makers) and len(set(makers)) >= 2 and loaded_early == 1
+          and [item['count'] for item in seq] == ['1 van 5', '2 van 5', '3 van 5'], seq)
     close_species(page)
 
     page.evaluate("""async () => { const m = await import('/src/features/species/guideHeroSets.js');
       m.GUIDE_HERO_SETS.sp019 = ['/assets/species/plumage/sp019-hero-male.webp', '/assets/species/sp045.webp', '/nope.webp',
         '/assets/species/plumage/sp019-juv.webp', '/assets/species/plumage/sp019-juv.webp']; }""")
     open_species(page, 'Groene Specht', 'sp019')
-    badge = page.locator('.signature-species-detail-overlay .sd-hero-count').inner_text()
-    page.locator('.signature-species-detail-overlay .sd-hero-photo').click(); page.locator('.sd-photo-viewer').wait_for(); wait_img(page)
-    page.locator('.sd-photo-viewer [data-step="1"]').click(); wait_img(page)
+    paths = gallery(page).evaluate_all("buttons => buttons.map(button => button.dataset.galleryImage)")
+    open_gallery_photo(page, 1)
     s2 = state(page)
-    page.keyboard.press('Escape'); page.locator('.sd-photo-viewer').wait_for(state='detached')
+    page.keyboard.press('Escape')
+    page.locator('.sd-photo-viewer').wait_for(state='detached')
     close_species(page)
-    check('B3', '1 geldige extra → 1/2; dubbele, vreemde soort en onbekende paden genegeerd',
-          badge == '1/2' and s2['src'] == 'sp019-juv.webp' and s2['label'] == 'Juveniel' and s2['count'] == '2 van 2', (badge, s2['src'], s2['label']))
+    check('B3', 'geldige juveniele foto vooraan, dubbele en vreemde foto’s geweigerd',
+          len(paths) == len(set(paths)) == 5 and not any(path.endswith(('sp045.webp','/nope.webp')) for path in paths)
+          and s2['src'] == 'sp019-juv.webp' and s2['label'] == 'Juveniel' and s2['count'] == '2 van 5', (paths, s2))
     page.evaluate("async () => { const m = await import('/src/features/species/guideHeroSets.js'); delete m.GUIDE_HERO_SETS.sp019; }")
 
     page.evaluate("""async () => { const {openPhotoViewer} = await import('/src/utils/photoViewer.js');
@@ -368,20 +349,20 @@ def offline_viewer(browser, url):
     page.wait_for_function("async () => !!(await navigator.serviceWorker.ready)", timeout=30000)
     page.reload(wait_until='domcontentloaded'); boot(page, url)
     open_species(page, 'Merel', 'sp045')
-    g = group_info(page, 3)
-    click_group_photo(page, g['scope'], 0)
-    for _ in range(len(g['items']) - 1):
+    photos = gallery_items(page, 3)
+    open_gallery_photo(page, 0)
+    for _ in range(len(photos) - 1):
         page.locator('.sd-photo-viewer [data-step="1"]').click(); wait_img(page)
     page.keyboard.press('Escape'); page.locator('.sd-photo-viewer').wait_for(state='detached')
     close_species(page)
     ctx.set_offline(True)
     page.reload(wait_until='domcontentloaded'); boot(page, url)
     open_species(page, 'Merel', 'sp045')
-    click_group_photo(page, g['scope'], 0)
+    open_gallery_photo(page, 0)
     page.locator('.sd-photo-viewer [data-step="1"]').click(); wait_img(page)
     page.locator('.sd-photo-viewer [data-zoom="in"]').click()
     st = state(page)
-    ok = st['src'] == g['items'][1]['src'] and st['zoom'] == '2×' and page.locator('.sd-photo-viewer .sd-photo-error').count() == 0
+    ok = st['src'] == photos[1]['src'] and st['zoom'] == '2×' and page.locator('.sd-photo-viewer .sd-photo-error').count() == 0
     check('A9', 'offline: bladeren en zoomen blijven werken na eerdere weergave', ok, st)
     ctx.close()
 

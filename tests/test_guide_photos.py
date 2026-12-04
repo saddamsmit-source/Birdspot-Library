@@ -1,6 +1,7 @@
 """Browser integration: local guide images, uncropped layout, failure and offline cache."""
 import json,threading
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import gallery, select_photo
 from test_cinematic_wetland import Server,Quiet,ROOT
 
 def assert_clear_hero(page, sid, width):
@@ -66,14 +67,14 @@ def main():
      assert not credit.locator('.photo-info__panel').is_visible()
      if sid == 'sp063':
       # F3-R18 QA: geslacht alleen bronclaim -> neutrale "Volwassen"-kaart, nooit in de Vrouwtje-galerij.
-      assert p.locator('#sdPanel-herkenning [data-plumage="adult_f"] img[src$="sp063-adult-f.webp"]').count()==0
-      frame=p.locator('#sdPanel-herkenning .sd-poses .photo-info-frame').filter(
-          has=p.locator('img[src$="sp063-adult-f.webp"]'))
+      assert gallery(p,'adult_f',path='sp063-adult-f.webp').count()==0
+      primary=select_photo(gallery(p,path='sp063-adult-f.webp'))
+      frame=primary.locator('..')
       expected_credit='© Francis C. Franklin / CC-BY-SA-3.0'
       expect(frame.locator('.photo-visible-credit')).to_have_text(expected_credit)
       assert frame.locator('.photo-visible-credit').is_visible()
-      frame.locator('[data-guide-image]').click()
-      viewer=p.get_by_role('dialog',name='Vogelfoto bekijken',exact=True)
+      primary.click()
+      viewer=p.get_by_role('dialog',name='Vogelfoto bekijken')
       expect(viewer.locator('.photo-visible-credit')).to_have_text(expected_credit)
       viewer.get_by_role('button',name='Sluit foto',exact=True).click()
      if sid == 'sp045':
@@ -84,16 +85,13 @@ def main():
       p.keyboard.press('Escape')
       assert not credit.locator('.photo-info__panel').is_visible()
      if sid == 'sp173':
-      # FQA-01 (ChatGPT-QA 10-11-2026): de vrouwtjesfoto in vlucht staat niet meer naast de zittende foto in de
-      # Vrouwtje-galerij, maar één keer onder "In vlucht" met het label Vrouwtje.
-      veren=p.locator('xpath=//*[@id="sdPanel-herkenning"]//*[@data-plumage="adult_f"][not(ancestor::section[@aria-label="In vlucht"])]//*[contains(@class,"sd-plumage-gallery")]')
-      sitting=veren.locator('img[src$="-female-rest.webp"]')
+      # One gallery, two genuine female views, only one of them in free flight.
+      sitting=gallery(p,'adult_f',path='sp173-female-rest.webp').locator('img')
       sitting.evaluate('i => i.decode()')
-      assert sitting.bounding_box()['width'] > 100
-      assert veren.locator('img[src$="-adult_f.webp"]').count() == 0
-      flight=p.locator('#sdPanel-herkenning section[aria-label="In vlucht"] [data-plumage="adult_f"] img[src$="-adult_f.webp"]')
+      assert gallery(p,'flight',path='sp173-female-rest.webp').count()==0
+      flight=gallery(p,'adult_f','flight',path='sp173-adult_f.webp').locator('img')
       flight.evaluate('i => i.decode()')
-      assert flight.count() == 1 and flight.bounding_box()['width'] > 100
+      assert flight.count() == 1 and flight.bounding_box()['width'] >= 44
      p.get_by_role('button',name='Sluit soortdetail',exact=True).click()
      p.locator('.signature-species-detail-overlay').wait_for(state='detached')
     # Explicit broken-photo state, no unrelated external fallback image.

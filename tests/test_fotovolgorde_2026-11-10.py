@@ -22,6 +22,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import detail, gallery, row, select_photo
 from guide_filter_controls import click_guide_filter
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -96,8 +97,8 @@ def main():
                   const panel = document.querySelector('#sdPanel-herkenning');
                   const find = sel => panel.querySelector(sel);
                   const marks = [
-                    ['Verenkleed', [...panel.querySelectorAll('.sd-h')].find(h => h.textContent === 'Verenkleed')],
-                    ['In vlucht', find('section[aria-label="In vlucht"]')],
+                    ['Verenkleed en vlucht', find('#guidePlumageHeading')],
+                    ['In vlucht', find('[data-recognition-row=flight]')],
                     ['Lijkt op', [...panel.querySelectorAll('.sd-h')].find(h => h.textContent === 'Lijkt op')],
                   ].filter(([, el]) => el);
                   return marks.map(([name, el]) => [name, el.getBoundingClientRect().top]);
@@ -105,11 +106,11 @@ def main():
 
             # ── FVB-01/05/06: vijf representatieve soorten, volgorde + screenshot op 390 px ──
             cases = [
-                ("Bruine Kiekendief", "sp173", ["Verenkleed", "In vlucht", "Lijkt op"]),
-                ("Blauwe Kiekendief", "sp249", ["Verenkleed", "In vlucht", "Lijkt op"]),
-                ("Ruigpootbuizerd", "sp253", ["Verenkleed", "In vlucht", "Lijkt op"]),
-                ("Zwartkop", "sp059", ["Verenkleed"]),
-                ("Torenvalk", "sp008", ["Verenkleed", "In vlucht", "Lijkt op"]),
+                ("Bruine Kiekendief", "sp173", ["Verenkleed en vlucht", "In vlucht", "Lijkt op"]),
+                ("Blauwe Kiekendief", "sp249", ["Verenkleed en vlucht", "In vlucht", "Lijkt op"]),
+                ("Ruigpootbuizerd", "sp253", ["Verenkleed en vlucht", "In vlucht", "Lijkt op"]),
+                ("Zwartkop", "sp059", ["Verenkleed en vlucht", "Lijkt op"]),
+                ("Torenvalk", "sp008", ["Verenkleed en vlucht", "In vlucht", "Lijkt op"]),
             ]
             for name, sid, expected in cases:
                 open_species(name, sid)
@@ -119,7 +120,7 @@ def main():
                 ys = [y for _, y in order]
                 assert ys == sorted(ys), f"FVB-01 {sid} secties staan visueel niet in volgorde: {order}"
                 if sid == "sp059":
-                    expect(p.locator('#sdPanel-herkenning section[aria-label="In vlucht"]')).to_have_count(0)
+                    expect(row(p,"flight")).to_have_count(0)
                 screenshot_full_sheet(p, str(SHOTS / f"fotovolgorde_{sid}_390.png"))
                 # Na het tijdelijk opheffen van de vaste hoogte (voor het screenshot) staat de
                 # pagina-opmaak niet meer overeind; herladen is hier schoner dan de sheet sluiten.
@@ -129,28 +130,25 @@ def main():
 
             # ── FVB-02: sp249 — beide geslachten + juveniel bevestigd in vlucht ─────────────
             open_species("Blauwe Kiekendief", "sp249")
-            flight = p.locator('#sdPanel-herkenning section[aria-label="In vlucht"]')
-            titles = flight.locator('.sd-plumage strong').all_inner_texts()
-            assert titles == ["Mannetje", "Vrouwtje", "Juveniel"], f"FVB-02 sp249: {titles}"
-            images = flight.locator('[data-guide-image] img').all()
-            assert len({img.get_attribute('src') for img in images}) == len(images), \
-                "FVB-02 sp249 dubbele vluchtfoto in de DOM"
-            print("FVB-02 OK — sp249 toont Mannetje + Vrouwtje + Juveniel, alle drie bevestigd in vlucht")
+            flight = gallery(p, "flight", additional=True)
+            roles = flight.evaluate_all("buttons => buttons.map(b => b.dataset.recognitionRoles)")
+            assert any('adult_m' in role for role in roles)
+            assert any('adult_f' in role for role in roles)
+            assert any('juv' in role for role in roles)
+            images = flight.locator('img').all()
+            assert len({img.get_attribute('src') for img in images}) == len(images)
+            print("FVB-02 OK — sp249 toont bevestigde mannelijke, vrouwelijke en juveniele vluchtfoto’s")
             close_detail()
 
-            # ── FVB-03/FVB-04: sp008 — bevestigd mannetje + neutrale kaart, zoom/info werkt ──
             open_species("Torenvalk", "sp008")
-            flight = p.locator('#sdPanel-herkenning section[aria-label="In vlucht"]')
-            male_card = flight.locator('.sd-plumage[data-plumage="adult_m"]')
-            neutral_card = flight.locator('.sd-plumage[data-plumage="neutral"]')
-            expect(male_card).to_have_count(1)
-            expect(neutral_card).to_have_count(1)
-            assert male_card.locator('strong').inner_text() == "Mannetje"
-            assert neutral_card.locator('strong').inner_text() == "In vlucht"
-            expect(flight.locator('.sd-plumage[data-plumage="adult_f"]')).to_have_count(0)
-            print('FVB-03 OK — sp008 toont een bevestigd mannetje naast een neutrale vluchtkaart, geen verzonnen geslacht')
-
-            photo = male_card.locator('.sd-field-photo').first
+            male = gallery(p,"flight","adult_m",additional=True)
+            neutral = gallery(p,"flight",additional=True).and_(detail(p).locator(
+                '.guide-gallery-thumb:not([data-recognition-roles~=adult_m]):not([data-recognition-roles~=adult_f])'))
+            expect(male).to_have_count(1)
+            expect(neutral).to_have_count(1)
+            expect(gallery(p,"flight","adult_f")).to_have_count(0)
+            print('FVB-03 OK — sp008 toont een bevestigd mannetje naast een neutrale vluchtfoto')
+            photo = select_photo(male)
             photo.scroll_into_view_if_needed()
             photo.locator('img').evaluate("img => img.decode()")
             info = photo.locator('..').get_by_label("Foto-informatie")

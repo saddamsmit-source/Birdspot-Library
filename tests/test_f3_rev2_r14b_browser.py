@@ -11,6 +11,7 @@ Lokale Chromium; geen Samsung- of previewclaim.
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import gallery, row
 from guide_filter_controls import click_guide_filter
 
 from test_pilot_offline_new_sighting import Quiet, Server, boot
@@ -102,14 +103,13 @@ def card_checks(p, width):
             expect(zin).to_be_visible()
             p.locator('#sdTab-herkenning').click()
             herk = p.locator('#sdPanel-herkenning')
-            juv = herk.locator('[data-plumage="juv"]')
+            juv = row(p,"juv")
             expect(juv).to_have_count(1)
-            assert juv.locator(f'img[src$="{JUV}"]').count() == 0, f'B4 {width}px: foto nog onder Juveniel'
-            poses = herk.locator('section.sd-poses')
-            card = poses.locator('.sd-compare-card', has=p.locator(f'img[src$="{JUV}"]'))
+            assert gallery(p,"juv",path=JUV).count() == 0, f'B4 {width}px: foto nog onder Juveniel'
+            card = gallery(p,"other",path=JUV)
             expect(card).to_have_count(1)
             card.scroll_into_view_if_needed()
-            expect(card.locator('strong')).to_have_text('Zwarte Roodstaart met voer')
+            expect(card.locator('.guide-gallery-role')).to_have_text('Zwarte Roodstaart met voer')
             assert card.locator('img').evaluate('async i => { i.loading = "eager"; try { await i.decode(); } catch (e) {} return i.complete && i.naturalWidth > 0; }'), f'B4 {width}px: foto niet geladen'
             assert not p.evaluate('document.documentElement.scrollWidth > innerWidth + 2'), f'{width}px pagina-overloop'
         p.locator('.signature-species-detail-close').click()

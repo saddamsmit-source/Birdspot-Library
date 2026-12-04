@@ -4,6 +4,7 @@ import json
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import disconnect, gallery
 
 from test_lookalike_r20_browser import open_pair
 from test_lookalike_r32_browser import check_credit, close_sheet
@@ -59,7 +60,7 @@ def close_zoom(page, button):
 def check_own_card(page, species_id, offline):
     panel = open_recognition(page, species_id)
     hero = page.locator(f"#detailThumb-{species_id}")
-    pictures = panel.locator(".sd-field-photo:not(.sd-similar *) img").or_(hero.locator("img"))
+    pictures = gallery(panel,additional=True).locator("img").or_(hero.locator("img"))
     paths = pictures.evaluate_all("""async images => {
         for (const image of images) {
             image.loading = 'eager';
@@ -75,10 +76,10 @@ def check_own_card(page, species_id, offline):
     check_credit(hero, *HERO_CREDITS[species_id])
     close_zoom(page, hero.get_by_role("button", name="Vergroot hoofdfoto"))
     if species_id == "sp178":
-        expect(panel.locator("section.sd-poses img[src$='sp178-flight.webp']")).to_have_count(1)
-        expect(panel.locator("section.sd-flight img[src$='sp178-flight.webp']")).to_have_count(0)
+        expect(gallery(panel,path="sp178-flight.webp")).to_have_count(1)
+        expect(gallery(panel,"flight",path="sp178-flight.webp")).to_have_count(0)
     if species_id == "sp188":
-        expect(panel.locator("section.sd-flight [data-plumage='eclipse'] img[src$='sp188-eclipse.webp']")).to_have_count(1)
+        expect(gallery(panel,"flight","eclipse",path="sp188-eclipse.webp")).to_have_count(1)
         expect(panel.locator(".sd-audio-status")).to_contain_text("nog niet onafhankelijk bevestigd")
     check_audio(panel, AUDIO.get(species_id, []), offline)
     close_sheet(page)
@@ -151,11 +152,12 @@ def main():
                 boot(page, url)
                 assert_precache(page)
                 page.close()
-                context.set_offline(True)
                 page = context.new_page()
+                context.set_offline(True)
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 boot(page, url)
-                assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
+                disconnect(context, page)
+                page.wait_for_function("!navigator.onLine && !!navigator.serviceWorker.controller")
                 smoke(page, offline=True)
                 print("F3-R43 Chromium 390px offline: reopen, photos, all comparison tabs and three playable MP3 byte ranges", flush=True)
         server.shutdown()

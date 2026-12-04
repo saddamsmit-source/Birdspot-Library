@@ -9,6 +9,7 @@ import json
 import threading
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import gallery, resting_roles
 from birdspot_f1_progress import historical_audit_status
 
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
@@ -140,16 +141,11 @@ def test_real_mobile_browser():
                             assert info["ok"] and info["alt"] and f"{sid}.webp" in info["src"], (sid, info)
                             panel = page.locator("#sdPanel-herkenning")
                             expect(panel).to_have_count(1)
-                            # A flight card intentionally reuses the sd-plumage-gallery
-                            # CSS component; only galleries OUTSIDE section.sd-flight
-                            # would incorrectly claim an absent non-flight plumage photo.
-                            false_gallery_count = panel.locator(".sd-plumage-gallery img").evaluate_all(
-                                "imgs => imgs.filter(img => !img.closest('section.sd-flight')).length"
-                            )
+                            false_gallery_count = resting_roles(panel).count()
                             assert false_gallery_count == 0, (
                                 sid, "Do not show invented non-flight plumage photographs", false_gallery_count
                             )
-                            flight = panel.locator("section.sd-flight .sd-field-photo img")
+                            flight = gallery(panel,"flight",additional=True).locator("img")
                             if sid == "sp150":
                                 expect(flight).to_have_count(1)
                                 f = flight.evaluate("""async img => {

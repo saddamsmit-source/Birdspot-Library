@@ -6,6 +6,7 @@ production deployment. A keyboard automation run is not a physical device QA.
 """
 import threading
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import resting_roles, row
 from guide_filter_controls import click_guide_filter
 from test_pilot_offline_new_sighting import Quiet, ROOT, Server, boot
 
@@ -31,13 +32,13 @@ def main():
                     page.on("pageerror", lambda err: errors.append(str(err)))
                     boot(page,url)
                     open_bird(page,"Zwarte Specht","sp018")
-                    root=page.locator('#sdPanel-herkenning .sd-plumage-list[data-layout="compare"]')
-                    expect(root).to_have_count(1)
+                    root=page.locator('.guide-gallery-strip')
+                    expect(root).to_be_visible()
                     expected=["adult_m","adult_f","juv"]
-                    actual=root.locator(':scope > .sd-plumage').evaluate_all("els => els.map(e => e.dataset.plumage)")
+                    actual=resting_roles(page).evaluate_all("els => els.map(e => e.dataset.recognitionRole)")
                     assert actual==expected,(width, actual)
                     # All role photos must actually decode and have accessible names.
-                    buttons=root.locator('button.sd-field-photo')
+                    buttons=resting_roles(page)
                     assert buttons.count()>=3
                     images=buttons.locator('img')
                     imgs=images.evaluate_all("""async els => {
@@ -48,14 +49,14 @@ def main():
                     assert all(i["ok"] and i["alt"].strip() and i["src"] for i in imgs),imgs
                     assert len({x["src"] for x in imgs})==len(imgs),"Repeated image in plumage roles"
                     labels=buttons.evaluate_all("els => els.map(b=>b.getAttribute('aria-label'))")
-                    assert all(label and "Vergroot foto" in label for label in labels),labels
+                    assert all(label and label.startswith("Foto ") for label in labels),labels
                     # No portion of compare section may be clipped horizontally.
                     sizes=root.evaluate("""el => {
                       const rect=el.getBoundingClientRect();
                       return {overflow:el.scrollWidth-el.clientWidth,left:rect.left,right:rect.right,
                               windowWidth:innerWidth,docWidth:document.documentElement.scrollWidth};
                     }""")
-                    assert sizes["overflow"]<=2 and sizes["docWidth"]<=width+2,sizes
+                    assert sizes["docWidth"]<=width+2,sizes
                     assert sizes["left"]>=-2 and sizes["right"]<=width+2,sizes
                     print(f"R11-{width}A PASS — 3 genuine photo roles, unique decoded images, alt and no overflow")
                     # True keyboard invocation for the existing photo button.
@@ -63,13 +64,16 @@ def main():
                     first.focus()
                     assert first.evaluate("e=>document.activeElement===e")
                     page.keyboard.press("Enter")
+                    expect(first).to_have_attribute("aria-pressed","true")
+                    hero = page.locator(".sd-guide-stock .sd-hero-photo")
+                    hero.press("Enter")
                     viewer=page.get_by_role("dialog",name="Vogelfoto bekijken")
                     expect(viewer).to_have_count(1)
                     page.keyboard.press("Escape")
                     expect(viewer).to_have_count(0)
                     print(f"R11-{width}B PASS — keyboard Enter opens photo zoom, Escape returns to guide")
                     # Real license/photographer display must still be available.
-                    info=root.locator('details.photo-info').first
+                    info=hero.locator('..').locator('details.photo-info')
                     summary=info.locator('summary')
                     summary.focus()
                     page.keyboard.press("Enter")
@@ -82,11 +86,12 @@ def main():
                     assert info.get_attribute("open") is None
                     print(f"R11-{width}C PASS — keyboard-accessible source attribution and license remain available")
                     # Role descriptions are intentionally collapsed, but reachable.
-                    summary2=root.locator('[data-plumage="adult_f"] details.sd-plumage-more summary')
+                    female=row(page,'adult_f')
+                    summary2=female.locator('summary')
                     summary2.focus()
                     page.keyboard.press("Enter")
-                    assert "Vrouwtje" in root.locator('[data-plumage="adult_f"]').inner_text()
-                    assert root.locator('[data-plumage="adult_f"] details.sd-plumage-more').get_attribute("open") is not None
+                    assert "Vrouwtje" in female.inner_text()
+                    assert female.get_attribute("open") is not None
                     summary2.focus()
                     page.keyboard.press("Enter")
                     print(f"R11-{width}D PASS — identification details available by keyboard")

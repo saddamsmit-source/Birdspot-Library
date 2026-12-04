@@ -34,6 +34,7 @@ def assert_accessibility(page, selector):
 
 
 def verify_comparison(page, detail):
+    detail.get_by_role('button', name='Foto 2 · Juveniel',exact=True).click()
     detail.get_by_role('tab', name='Leefwijze', exact=True).click()
     trigger = detail.get_by_role('button', name='Vergelijk met Koolmees', exact=True)
     trigger.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
@@ -92,6 +93,8 @@ def verify_comparison(page, detail):
     expect(trigger).to_be_focused()
     returned = detail.evaluate('el => el.scrollTop')
     assert abs(returned - offset) <= 1, (offset, returned)
+    expect(detail.locator('#guideGalleryCount')).to_have_text('2 / 3')
+    expect(detail.locator('#guideGalleryLabel')).to_have_text('Juveniel')
 
 
 def verify_maps(page):
@@ -163,9 +166,45 @@ def verify_gallery(page, detail, touch_swipe):
     counter = detail.locator('#guideGalleryCount')
     expect(counter).to_have_text('1 / 3')
     expect(hero).to_have_attribute('aria-label',re.compile('Portret.*1 van 3'))
-    for role in ('Juveniel','In vlucht'):
+    note = detail.locator('.guide-photo-note')
+    checked = {'Juveniel':'gelige wang', 'In vlucht':'blauwe kruin'}
+    for role, phrase in checked.items():
         detail.get_by_role('button',name=re.compile('Foto [23] · ' + role)).click()
         expect(hero).to_have_attribute('aria-label',re.compile(role))
+        expect(note.locator('h3')).to_have_text(role)
+        expect(note.locator('[data-guide-photo-description]')).to_contain_text(phrase)
+    note.get_by_role('button',name='Meer vluchtkenmerken').click()
+    row = detail.locator('[data-recognition-row=flight]')
+    expect(row).to_have_attribute('open','')
+    expect(row.locator('summary')).to_be_focused()
+    expect(row.get_by_text('Let op de blauwe kruin',exact=False)).to_be_visible()
+    expect(detail.locator('.guide-recognition-rows img')).to_have_count(0)
+    row.get_by_role('button',name='Naar foto 3 · In vlucht').click()
+    flight = detail.get_by_role('button',name='Foto 3 · In vlucht',exact=True)
+    expect(flight).to_be_focused()
+    expect(flight).to_have_attribute('aria-pressed','true')
+    expect(note.locator('h3')).to_have_text('In vlucht')
+    if page.viewport_size['width'] == 320:
+        for locator in (detail.locator('.guide-gallery-strip'),note):
+            assert locator.evaluate('''element => {
+              const {top,bottom}=element.getBoundingClientRect();
+              const header=document.querySelector('.guide-detail-header').getBoundingClientRect();
+              return top >= header.bottom && bottom <= document.querySelector('#app-nav').getBoundingClientRect().top;
+            }''')
+        expect(detail.get_by_role('tab',name='Mijn waarnemingen')).to_have_css('word-break','normal')
+    flight.press('ArrowLeft')
+    expect(note.locator('h3')).to_have_text('Juveniel')
+    expect(detail.get_by_role('button',name='Foto 2 · Juveniel',exact=True)).to_be_focused()
+    assert detail.get_by_role('button',name='Foto 2 · Juveniel',exact=True).evaluate("el => el.matches(':focus-visible')")
+    flight.press('Home')
+    expect(note.locator('h3')).to_have_text('Portret')
+    hero.click()
+    viewer = page.get_by_role('dialog',name='Vogelfoto bekijken')
+    expect(viewer).to_be_visible()
+    page.keyboard.press('Escape')
+    expect(viewer).to_have_count(0)
+    hero.press('ArrowRight')
+    hero.press('ArrowRight')
     hero.press('ArrowLeft')
     expect(counter).to_have_text('2 / 3')
     hero.press('ArrowLeft')
@@ -180,11 +219,59 @@ def verify_gallery(page, detail, touch_swipe):
         expect(page.get_by_role('dialog',name='Vogelfoto bekijken')).to_have_count(0)
         hero.press('ArrowLeft')
     expect(counter).to_have_text('1 / 3')
+    header = detail.locator('.guide-detail-header').bounding_box()
     tabbar = detail.locator('.sd-tabs').bounding_box()
     nav = page.locator('#app-nav').bounding_box()
+    assert tabbar['y'] >= header['y'] and tabbar['y'] + tabbar['height'] <= header['y'] + header['height']
     assert tabbar['y'] + tabbar['height'] <= nav['y'] + 1, (tabbar, nav)
-    controls = detail.locator('.sd-tabs [role=tab], .guide-gallery-thumb, .guide-detail-tiles button:not([hidden]), .guide-audio-toggle, [data-open-species-model]')
+    controls = detail.locator('.sd-tabs [role=tab], .guide-gallery-thumb:not([hidden]), .guide-detail-tiles button:not([hidden]), .guide-audio-toggle, [data-open-species-model], .guide-photo-note button')
     assert controls.evaluate_all('els => els.every(el => el.offsetWidth >= 44 && el.offsetHeight >= 44)')
+
+
+def verify_photo_roles(browser, base):
+    ctx = browser.new_context(viewport={'width':390,'height':844}, reduced_motion='reduce')
+    page = ctx.new_page()
+    page.goto(base + '?soort=sp030&fotoproef=pimpelmees',wait_until='domcontentloaded')
+    detail = page.get_by_role('dialog', name='Pimpelmees', exact=True)
+    expect(page.locator('.guide-detail.open')).to_have_attribute('data-blue-tit-photo-trial','')
+    thumbs = detail.locator('.guide-gallery-thumb[data-gallery-image]')
+    expect(thumbs).to_have_count(6)
+    descriptions = set()
+    for i, button in enumerate(thumbs.all(),1):
+        source = button.get_attribute('data-gallery-image')
+        button.click()
+        expect(detail.locator('#guideGalleryCount')).to_have_text(f'{i} / 6')
+        expect(detail.locator('.sd-guide-stock .sd-hero-photo')).to_have_attribute('data-guide-image',source)
+        expect(detail.locator('#guideGalleryLabel')).to_have_text(button.inner_text().strip())
+        descriptions.add(detail.locator('[data-guide-photo-description]').inner_text())
+    assert len(descriptions) == 6
+    close_species(page)
+    guide(page)
+    bird = open_bird(page,'sp104','Aalscholver')
+    cases = (('adult','Man en vrouw lijken op elkaar'),('juv','lichtere onderzijde'),
+             ('jaarling','volgens de fotograaf'),('breeding','Witte dijvlekken'),('winter','winterkleed'))
+    for role, phrase in cases:
+        item = bird.locator(f'[data-recognition-row={role}]')
+        item.locator('summary').click()
+        expect(item).to_contain_text(re.compile(phrase,re.I))
+        if role in ('juv','breeding','winter'):
+            expect(item.locator('[data-guide-gallery-return]')).to_have_count(0)
+        item.locator('summary').click()
+    bird.locator('.guide-gallery-thumb[data-recognition-roles~=flight]').click()
+    expect(bird.locator('.guide-photo-note')).to_contain_text('vooruitgestrekte hals')
+    bird.get_by_role('button',name='Alle opnamen en credits').click()
+    expect(bird.locator('.sd-audio-status')).to_have_text(re.compile('nog niet onafhankelijk bevestigd'))
+    expect(bird.locator('.sd-audio-status')).to_be_visible()
+    close_species(page)
+    bird = open_bird(page,'sp057','Fitis')
+    expect(bird.locator('.guide-gallery-strip')).to_be_hidden()
+    expect(bird.locator('.guide-photo-note')).to_be_visible()
+    close_species(page)
+    bird = open_bird(page,'sp593','Noordse Waterlijster')
+    expect(bird.locator('.guide-hero-missing')).to_be_visible()
+    expect(bird.locator('.guide-photo-note')).to_be_hidden()
+    ctx.close()
+    print('PASS zes proefbeelden, leeftijd en kleden Aalscholver, één en nul gidsfoto’s',flush=True)
 
 
 def review(browser, base):
@@ -259,5 +346,6 @@ if __name__ == '__main__':
         browser = pw.chromium.launch()
         base = f'http://127.0.0.1:{server.server_address[1]}/'
         review(browser,base)
+        verify_photo_roles(browser,base)
         if SHOTS:
             capture(browser,base)

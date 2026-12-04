@@ -6,12 +6,9 @@ from playwright.sync_api import expect, sync_playwright
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
 from test_plumage_compare_layout import open_species
 from test_lookalike_r20_browser import check_pair, text_only
+from test_lookalike_r32_browser import close_sheet
 
 SHOTS = ROOT / 'tests/screenshots/lookalike_r21'
-
-def close(p):
-    p.locator('.signature-species-detail-close').click()
-    p.locator('.signature-species-detail-overlay').wait_for(state='detached', timeout=12000)
 
 def main():
     errors=[]
@@ -40,7 +37,7 @@ def main():
                         expect(p.locator('.signature-species-detail-sheet h2')).to_have_text(other_name)
                         p.locator(f'#sdPanel-herkenning [data-compare-species="{sid}"]').first.click()
                         expect(p.locator('.signature-species-detail-sheet h2')).to_have_text(name)
-                        close(p)
+                        close_sheet(p)
                     for name,sid in [('Graspieper','sp072'),('IJsvogel','sp075'),('Fuut','sp077')]:
                         open_species(p,name,sid)
                         panel=p.locator('#sdPanel-herkenning')
@@ -49,13 +46,14 @@ def main():
                         if sid=='sp077':
                             status=panel.locator('.sd-audio-status')
                             expect(status).to_contain_text('nog niet onafhankelijk bevestigd')
+                            panel.locator('.guide-recognition-voice > summary').click()
                             panel.locator('.sd-audio-credits > summary').focus()
                             p.keyboard.press('Enter')
                             expect(panel.locator('.sd-audio-state',has_text='Niet gecontroleerd').first).to_be_visible()
                         if width==390:
                             SHOTS.mkdir(parents=True,exist_ok=True)
                             panel.screenshot(path=str(SHOTS / f'{sid}_{width}.png'))
-                        close(p)
+                        close_sheet(p)
                     assert not errors,errors
                     ctx.close()
                 print('LOOKALIKE-R21-BROWSER PASS: 320/360/390 px, four photo directions, four text directions, three cards and honest Fuut audio status.',flush=True)

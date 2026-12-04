@@ -10,6 +10,7 @@ import json
 import threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
+from guide_recognition_controls import detail, gallery, resting_roles, select_photo
 from birdspot_f1_progress import historical_audit_status
 
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
@@ -151,16 +152,15 @@ def check_browser():
                             boot(page,url)
                             open_species(page,dutch,bird_id)
                             panel=page.locator("#sdPanel-herkenning")
-                            grid=panel.locator('.sd-plumage-list[data-layout="compare"]')
-                            expect(grid).to_have_count(1)
-                            roles=grid.locator(":scope > .sd-plumage").evaluate_all(
-                                "els => els.map(el => el.dataset.plumage)"
+                            grid=resting_roles(panel)
+                            roles=grid.evaluate_all(
+                                "els => els.map(el => el.dataset.recognitionRole)"
                             )
                             assert roles == ["juv","winter"],(bird_id,width,roles)
                             # We only have two separate non-flight plumage images.
-                            assert grid.locator('[data-plumage="adult_m"]').count()==0
-                            assert grid.locator('[data-plumage="adult_f"]').count()==0
-                            photos=grid.locator(".sd-field-photo img")
+                            assert grid.and_(gallery(panel,"adult_m")).count()==0
+                            assert grid.and_(gallery(panel,"adult_f")).count()==0
+                            photos=grid.locator("img")
                             expect(photos).to_have_count(2)
                             result=photos.evaluate_all("""async els => {
                               for(const img of els) {
@@ -173,10 +173,11 @@ def check_browser():
                             }""")
                             assert all(a["ok"] and a["alt"] for a in result),(bird_id,result)
                             assert len({a["src"] for a in result})==2
-                            expect(grid.locator("details.photo-info")).to_have_count(2)
-                            flight=panel.locator("section.sd-flight")
+                            for thumb in grid.all():
+                                assert select_photo(thumb).locator("..").locator("details.photo-info summary").is_visible()
+                            flight=gallery(panel,"flight",additional=True)
                             expect(flight).to_have_count(1)
-                            flight_picture=flight.locator(".sd-field-photo img")
+                            flight_picture=flight.locator("img")
                             expect(flight_picture).to_have_count(1)
                             photo=flight_picture.evaluate("""async img=>{
                                 img.loading='eager'; await img.decode();
@@ -192,9 +193,9 @@ def check_browser():
                             assert not page.evaluate(
                                 "document.documentElement.scrollWidth > innerWidth + 2"
                             ),(bird_id,width,"horizontal overflow")
-                            first=grid.locator("button.sd-field-photo").first
-                            first.focus()
-                            page.keyboard.press("Enter")
+                            first=grid.first
+                            first.press("Enter")
+                            detail(panel).locator(".sd-guide-stock .sd-hero-photo").press("Enter")
                             viewer=page.get_by_role("dialog", name="Vogelfoto bekijken")
                             expect(viewer).to_have_count(1)
                             page.keyboard.press("Escape")

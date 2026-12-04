@@ -4,6 +4,7 @@ Does not certify original-photo rights, biological age/sex, ANWB or physical Sam
 import json
 import threading
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import disconnect, gallery, select_photo
 from test_cinematic_wetland import ROOT, Quiet, Server
 from test_pilot_offline_new_sighting import boot
 from test_plumage_compare_layout import open_species
@@ -32,7 +33,7 @@ def check_own(page,sid,capture=False):
     panel=open_bird(page,sid)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),sid
     expect(panel.locator("audio,.sd-audio-credits")).to_have_count(0)
-    thumbs=panel.locator(".sd-field-photo:not(.sd-similar *) img")
+    thumbs=gallery(panel,additional=True).locator("img")
     pictures=thumbs.evaluate_all("""async imgs=>{
         for(const i of imgs){i.loading='eager';await i.decode();}
         return imgs.map(i=>({path:new URL(i.src).pathname,ok:i.naturalWidth>0}));
@@ -51,9 +52,9 @@ def check_own(page,sid,capture=False):
     expect(viewer).to_be_visible()
     page.keyboard.press("Escape")
     expect(viewer).to_have_count(0)
-    flight=panel.locator("section.sd-flight")
-    expect(flight.locator(".sd-field-photo")).to_have_count(1)
-    flight.locator(".sd-field-photo").first.click()
+    flight=gallery(panel,"flight",additional=True)
+    expect(flight).to_have_count(1)
+    select_photo(flight.first).click()
     expect(viewer).to_be_visible()
     page.keyboard.press("Escape")
     expect(viewer).to_have_count(0)
@@ -92,7 +93,7 @@ def smoke(page,capture=False):
 
 def check_precache(page):
     photos={slot["path"] for r in ROWS.values() for slot in r["currentAssets"]["imageSlots"]}
-    photos.update(["/assets/species/sp029.webp","/assets/species/sp034.webp"])
+    photos.update(["/assets/species/plumage/sp029-hero-sharp.webp","/assets/species/sp034.webp"])
     page.wait_for_function("() => !!navigator.serviceWorker.controller",timeout=90000)
     missing=page.evaluate("""async paths=>{
       const cache=await caches.open('birdspot-media');
@@ -127,11 +128,12 @@ def main():
                     boot(page,url)
                     check_precache(page)
                     page.close()
+                    page = ctx.new_page()
                     ctx.set_offline(True)
-                    page=ctx.new_page()
                     page.on("pageerror",lambda e:errors.append("offline "+str(e)))
                     boot(page,url)
-                    assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
+                    disconnect(ctx, page)
+                    page.wait_for_function("!navigator.onLine && !!navigator.serviceWorker.controller")
                     smoke(page)
                     print("R42 Chromium 390px offline reopen: photo bytes, panels, comparisons, back PASS",flush=True)
                 finally:ctx.close()

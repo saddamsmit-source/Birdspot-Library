@@ -11,6 +11,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import gallery, resting_roles, row
 from birdspot_f1_progress import historical_audit_status
 
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
@@ -189,19 +190,16 @@ def mobile_browser():
                             assert hero_img["src"].endswith(bird["hero"]), (bird_id, hero_img)
                             panel = page.locator("#sdPanel-herkenning")
                             expect(panel).to_have_count(1)
-                            standalone = panel.locator(".sd-plumage-gallery img").evaluate_all("""imgs =>
-                              imgs.filter(img => !img.closest('section.sd-flight'))
-                                  .map(img => img.getAttribute('src'))
-                            """)
+                            standalone = resting_roles(panel).evaluate_all("buttons => buttons.map(button => button.dataset.galleryImage)")
                             if bird["winter"]:
                                 assert len(standalone) == 1 and standalone[0].endswith(bird["winter"]), (
                                     bird_id, standalone
                                 )
                             else:
                                 assert standalone == [], (bird_id, "No duplicate hero or fake winter image")
-                            flight_area = panel.locator("section.sd-flight")
+                            flight_area=gallery(panel,"flight",additional=True)
                             expect(flight_area).to_have_count(1)
-                            flight_image = flight_area.locator(".sd-field-photo img")
+                            flight_image = flight_area.locator("img")
                             expect(flight_image).to_have_count(1)
                             flight = flight_image.evaluate("""async img => {
                                 img.loading = 'eager';
@@ -218,7 +216,7 @@ def mobile_browser():
                             if bird_id == "sp164":
                                 # Source slot named adult_m is not an individual male claim.
                                 # Photo is reused as hero and referenced (not duplicated) below.
-                                assert "Foto: de hoofdfoto bovenaan deze kaart" in panel.inner_text()
+                                assert row(panel,"adult").locator('[data-guide-gallery-return="0"]').count() == 1
                             assert bird["similar"] in panel.inner_text(), (
                                 bird_id, "Existing species comparison information lost")
                             assert "Nog geen passende foto" not in panel.inner_text()

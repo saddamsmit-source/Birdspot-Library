@@ -3,6 +3,7 @@
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import gallery, select_photo
 
 from test_lookalike_r20_browser import open_pair
 from test_lookalike_r32_browser import check_credit, close_sheet
@@ -90,18 +91,17 @@ def check_havik_r02c(page):
     for attempt in range(2):  # openen en opnieuw openen
         open_species(page, NAMES["sp007"], "sp007")
         panel = page.locator("#sdPanel-herkenning")
+        expect(gallery(panel,path="sp007-flight.webp")).to_have_count(0)
         expect(panel.locator('[data-guide-image$="/sp007-flight.webp"]')).to_have_count(0)
-        own = panel.locator('section.sd-flight [data-guide-image$="/sp007-male-flight.webp"] img')
+        own = gallery(panel,"flight",path="sp007-male-flight.webp").locator("img")
         expect(own).to_have_count(1)
-        expect(panel.locator('section.sd-flight [data-guide-image$="/sp007-adult_f.webp"] img')).to_have_count(1)
+        expect(gallery(panel,"flight","adult_f",path="sp007-adult_f.webp")).to_have_count(1)
         flights = panel.locator(".sd-cmp-panel[data-cmp-flight] img").evaluate_all(
             "imgs => imgs.map(i => new URL(i.src).pathname)")
         assert "/assets/species/plumage/sp007-male-flight.webp" in flights, flights
         assert "/assets/species/plumage/sp006-flight.webp" in flights and "/assets/species/plumage/sp008-flight.webp" in flights, flights
-        frame = panel.locator('[data-guide-image$="/sp007-male-flight.webp"]').first.locator(
-            "xpath=ancestor::*[contains(@class,'photo-info-frame')][1]")
-        if frame.count():
-            check_credit(frame, "Вячеслав Юсупов", "CC BY 4.0")
+        credited = select_photo(gallery(panel,"flight",path="sp007-male-flight.webp")).locator("..")
+        check_credit(credited, "Вячеслав Юсупов", "CC BY 4.0")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
         if attempt == 0:
             page.go_back()  # terugnavigatie sluit eerst het soortblad
@@ -234,7 +234,7 @@ def smoke(page):
                     "/assets/species/plumage/sp003-flight-open-sky.webp" in paths), paths
         assert "/assets/species/plumage/sp004-flight.webp" in paths, paths
         if own == "sp003":
-            own_flight = page.locator('#sdPanel-herkenning section.sd-flight img')
+            own_flight = gallery(page,"flight",additional=True).locator("img")
             expect(own_flight).to_have_count(1)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
         close_sheet(page)

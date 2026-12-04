@@ -10,6 +10,7 @@ import hashlib
 import json
 import threading
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import gallery
 from birdspot_f1_progress import historical_audit_status
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
 from test_plumage_compare_layout import open_species
@@ -217,14 +218,14 @@ def browser_checks():
                             panel=page.locator("#sdPanel-herkenning")
                             expect(panel).to_have_count(1)
                             # Never count a source metadata reference as a second image.
-                            shown=panel.locator(".sd-field-photo:not(.sd-similar *) img").evaluate_all(
+                            shown=gallery(panel,additional=True).locator("img").evaluate_all(
                                 """imgs=>imgs.map(img=>img.currentSrc||img.getAttribute('src'))"""
                             )
                             assert not any(src.endswith(bird["hero"]) for src in shown), (
                                 sid, "Duplicate flight/hero photograph visible in gallery"
                             )
                             if sid == "sp113":
-                                flights=panel.locator("section.sd-flight .sd-field-photo img")
+                                flights=gallery(panel,"flight",additional=True).locator("img")
                                 expect(flights).to_have_count(1)
                                 f=flights.first.evaluate("""async img=>{
                                     img.loading='eager';await img.decode();
@@ -233,14 +234,14 @@ def browser_checks():
                                 }""")
                                 assert f["ok"] and f["alt"] and f["src"].endswith(bird["flight"])
                             if sid == "sp128":
-                                flights=panel.locator("section.sd-flight .sd-field-photo img")
+                                flights=gallery(panel,"flight",additional=True).locator("img")
                                 expect(flights).to_have_count(2)
                                 observed = flights.evaluate_all("""imgs=>imgs.map(img=>img.getAttribute('src'))""")
                                 assert all(any(src.endswith(path) for src in observed) for path in bird["flights"]), (sid,observed)
-                                juv=panel.locator(".sd-plumage[data-plumage='juv'] .sd-field-photo img")
+                                juv=gallery(panel,"juv",additional=True).locator("img")
                                 expect(juv).to_have_count(1)
                                 assert juv.get_attribute("src").endswith(bird["juvenile"])
-                                poses=panel.locator("section.sd-poses .sd-field-photo img")
+                                poses=gallery(panel,"other",additional=True).locator("img")
                                 # Donspulletjes must be discoverable without lying about their age.
                                 assert any((src or "").endswith(bird["chick"]) for src in poses.evaluate_all(
                                     """imgs=>imgs.map(img=>img.getAttribute('src'))"""

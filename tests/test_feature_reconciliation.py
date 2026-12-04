@@ -17,6 +17,7 @@ import time
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import gallery, select_photo
 from guide_filter_controls import click_guide_filter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -260,12 +261,13 @@ def main():
 
         def guide_photo_zoom_back():
             open_species(page, 'Merel', 'sp045')
-            img = page.locator('#sdPanel-herkenning .sd-field-photo img').first
+            button = select_photo(gallery(page,additional=True).first)
+            img = button.locator('img')
             expect(img).to_be_visible()
             src = img.get_attribute('src')
             img.scroll_into_view_if_needed()
             assert img.evaluate('i => i.decode().then(() => i.naturalWidth > 0).catch(() => false)'), 'gidsfoto niet gedecodeerd'
-            page.locator('#sdPanel-herkenning .sd-field-photo').first.click()
+            button.click()
             viewer = page.get_by_role('dialog', name='Vogelfoto bekijken')
             expect(viewer).to_be_visible()
             page.keyboard.press('Escape')

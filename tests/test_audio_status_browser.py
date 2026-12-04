@@ -22,6 +22,7 @@ def main():
                     for name, sid, needle in CASES:
                         open_species(p, name, sid)
                         panel = p.locator('#sdPanel-herkenning')
+                        panel.locator('.guide-recognition-voice > summary').press('Enter')
                         status = panel.locator('.sd-audio-status')
                         expect(status).to_be_visible()
                         expect(status).to_contain_text('nog niet onafhankelijk bevestigd')

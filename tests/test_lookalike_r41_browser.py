@@ -4,6 +4,7 @@ import re
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import disconnect, gallery, select_photo
 from test_cinematic_wetland import ROOT, Quiet, Server
 from test_lookalike_r20_browser import open_pair
 from test_lookalike_r32_browser import close_sheet, check_credit
@@ -42,7 +43,7 @@ def open_bird(page, species_id):
 def check_own(page, species_id, capture, offline):
     panel = open_bird(page, species_id)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"), species_id
-    pictures = panel.locator(".sd-field-photo:not(.sd-similar *) img")
+    pictures = gallery(panel,additional=True).locator("img")
     paths = pictures.evaluate_all("""async images => {
         for (const image of images) {
             image.loading = 'eager';
@@ -65,8 +66,8 @@ def check_own(page, species_id, capture, offline):
     page.keyboard.press("Escape")
     expect(viewer).to_have_count(0)
     if species_id == "sp173":
-        expect(panel.locator("section.sd-flight img[src$='sp173-juv.webp']")).to_have_count(0)
-        juvenile = panel.locator(".photo-info-frame:has(img[src$='sp173-juv.webp'])")
+        expect(gallery(panel,"flight",path="sp173-juv.webp")).to_have_count(0)
+        juvenile = select_photo(gallery(panel,"juv",path="sp173-juv.webp")).locator("..")
         check_credit(juvenile, "Codrin Bucur", "CC BY 4.0")
     check_audio(panel, AUDIO.get(species_id, []), offline)
     if species_id == "sp173":
@@ -162,11 +163,12 @@ def main():
                     boot(page, url)
                     check_precache(page)
                     page.close()
-                    context.set_offline(True)
                     page = context.new_page()
+                    context.set_offline(True)
                     page.on("pageerror", lambda err: errors.append(str(err)))
                     boot(page, url)
-                    assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
+                    disconnect(context, page)
+                    page.wait_for_function("!navigator.onLine && !!navigator.serviceWorker.controller")
                     smoke(page, offline=True)
                     print("R41 Chromium 390px OFFLINE: actual photos, pairs and MP3 HTTP 206 playback PASS", flush=True)
                 finally:

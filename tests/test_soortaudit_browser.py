@@ -5,7 +5,7 @@ Voor iedere soort in docs/fotokwaliteit/soortaudit/M*.json, op 390 px (Chromium)
   SAB-01  Elke eigen foto op de kaart laadt echt (img.complete en naturalWidth > 0).
   SAB-02  De set getoonde eigen foto's is exact de set visueel beoordeelde foto's (niets extra, niets kwijt).
   SAB-03  Geen eigen foto twee keer op de kaart.
-  SAB-04  Volgorde: Hoofdfoto boven Verenkleed boven In vlucht boven Overige; secties visueel in die volgorde.
+  SAB-04  Volgorde: hoofdfoto, fotostrook, daarna tekstvolle kleden en vlucht.
   SAB-05  In "In vlucht" staan alleen foto's met een goedgekeurde/voorwaardelijke vluchtbeoordeling;
           uit-rol-foto's staan er niet in. Holenduif sp003 heeft één gevalideerde vluchtfoto. Tjiftjaf sp056 heeft géén "In vlucht".
   SAB-06  Kaartlabels tonen geen geslacht bij soorten waarvan de audit zegt dat geslacht niet op kleed te zien is.
@@ -34,7 +34,7 @@ SHOTS = ROOT / "tests" / "screenshots" / "soortaudit"
 SHOTS.mkdir(parents=True, exist_ok=True)
 (SHOTS / ".gitignore").write_text("*\n", encoding="utf-8")
 FLIGHT = json.loads((ROOT / "docs" / "fotokwaliteit" / "vluchtcontrole.json").read_text(encoding="utf-8"))["assets"]
-ORDER = ["Hoofdfoto", "Verenkleed", "In vlucht", "Overige herkenningsfoto's"]
+ORDER = ["Hoofdfoto", "Fotostrook", "Verenkleed en vlucht"]
 SEX_WORDS = ("Mannetje", "Vrouwtje")
 
 
@@ -68,24 +68,17 @@ class Server(http.server.ThreadingHTTPServer):
 
 COLLECT = """() => {
   const sheet = document.querySelector('.signature-species-detail-sheet');
-  const panel = document.querySelector('#sdPanel-herkenning');
-  const out = [];
-  const hero = sheet.querySelector('.sd-hero-photo img, .sd-hero img');
-  if (hero) out.push({section: 'Hoofdfoto', src: new URL(hero.currentSrc || hero.src).pathname, ok: hero.complete && hero.naturalWidth > 0, top: hero.getBoundingClientRect().top, label: ''});
-  const sectionOf = el => {
-    const fl = el.closest('section[aria-label]');
-    if (fl) return fl.getAttribute('aria-label').replace(/\u2019/g, "'");
-    const heads = [...panel.querySelectorAll('.sd-h')].filter(h => h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
-    return heads.length ? heads[heads.length - 1].textContent.replace(/\u2019/g, "'") : '?';
-  };
-  for (const btn of panel.querySelectorAll('[data-guide-image]')) {
-    const img = btn.querySelector('img');
-    if (!img) continue;
-    const card = btn.closest('.sd-plumage, .sd-compare-card');
-    out.push({section: sectionOf(btn), src: new URL(img.currentSrc || img.src).pathname, ok: img.complete && img.naturalWidth > 0,
-              top: btn.getBoundingClientRect().top, label: card ? (card.querySelector('strong')?.textContent || '') : (btn.closest('figure')?.querySelector('figcaption')?.textContent || '')});
-  }
-  return out;
+  const hero = sheet.querySelector('.sd-guide-stock .sd-hero-photo img');
+  const thumbs = [...sheet.querySelectorAll('.guide-gallery-thumb[data-gallery-image]')];
+  const photos = thumbs.map(button => {
+    const img = button.querySelector('img');
+    return {src:new URL(button.dataset.galleryImage).pathname, ok:img.complete && img.naturalWidth > 0,
+      label:button.querySelector('.guide-gallery-role').textContent, flight:button.dataset.recognitionRoles.split(' ').includes('flight')};
+  });
+  const parts = [hero,sheet.querySelector('.guide-gallery-strip:not([hidden])'),sheet.querySelector('#guidePlumageHeading')];
+  return {photos, hero:hero && new URL(hero.src).pathname,
+    shown:hero && hero.complete && hero.naturalWidth > 0,
+    tops:parts.map(el => el && el.getBoundingClientRect().top)};
 }"""
 
 
@@ -116,20 +109,22 @@ def main():
                 p.locator('.sd-tabs').wait_for(timeout=8000)
                 # Alle lazy-afbeeldingen laden voordat we meten.
                 p.evaluate("""async () => { for (const img of document.querySelectorAll('.signature-species-detail-sheet img')) { img.loading = 'eager'; try { await img.decode(); } catch (e) {} } }""")
-                shots = p.evaluate(COLLECT)
-                own = [x for x in shots if x["section"] in ORDER]
-                srcs = [x["src"] for x in own]
-                judged = set(entry["assets"])
-                # SAB-01..03
-                assert all(x["ok"] for x in own), f"SAB-01 {sid}: foto laadt niet: {[x['src'] for x in own if not x['ok']]}"
+                layout = p.evaluate(COLLECT)
+                own = layout['photos']
+                srcs = [x['src'] for x in own]
+                judged = set(entry['assets'])
+                # SAB-01..03. The active image also has its control in the gallery.
+                assert layout['shown'] and all(x['ok'] for x in own), f"SAB-01 {sid}: gidsfoto laadt niet"
+                assert srcs and srcs[0] == layout['hero'], f"SAB-02 {sid}: hoofdfoto niet vooraan"
                 assert set(srcs) == judged, f"SAB-02 {sid}: getoond {sorted(set(srcs))} != beoordeeld {sorted(judged)}"
-                assert len(srcs) == len(set(srcs)), f"SAB-03 {sid}: dubbele foto"
+                assert len(srcs) == len(set(srcs)), f"SAB-03 {sid}: dubbele foto in fotostrook"
+                expect(p.locator('.guide-recognition-rows img')).to_have_count(0)
                 # SAB-04
-                firsts = [min(x["top"] for x in own if x["section"] == sec) for sec in ORDER if any(x["section"] == sec for x in own)]
-                order = [sec for sec in ORDER if any(x["section"] == sec for x in own)]
-                assert firsts == sorted(firsts), f"SAB-04 {sid}: secties niet in volgorde {list(zip(order, firsts))}"
+                firsts = [top for top in layout['tops'] if top is not None]
+                order = [label for label, top in zip(ORDER,layout['tops']) if top is not None]
+                assert firsts == sorted(firsts), f"SAB-04 {sid}: {list(zip(order,firsts))}"
                 # SAB-05
-                fl = [x["src"] for x in own if x["section"] == "In vlucht"]
+                fl = [x["src"] for x in own if x["flight"]]
                 for s in fl:
                     assert FLIGHT.get(s, {}).get("decision") in ("goedgekeurd", "voorwaardelijk"), f"SAB-05 {sid}: {s} in In vlucht zonder goedkeuring"
                     assert entry["assets"][s]["verdict"] != "uit-rol", f"SAB-05 {sid}: uit-rol-foto in In vlucht"

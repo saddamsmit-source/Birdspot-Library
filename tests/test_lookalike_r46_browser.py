@@ -4,6 +4,7 @@ import json
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import disconnect, gallery
 
 from test_lookalike_r20_browser import open_pair
 from test_lookalike_r32_browser import check_credit, close_sheet
@@ -54,7 +55,7 @@ def close_zoom(page, button):
 def check_own_card(page, species_id, offline):
     panel = open_recognition(page, species_id)
     hero = page.locator(f"#detailThumb-{species_id}")
-    pictures = panel.locator(".sd-field-photo:not(.sd-similar *) img").or_(hero.locator("img"))
+    pictures = gallery(panel,additional=True).locator("img").or_(hero.locator("img"))
     paths = pictures.evaluate_all("""async images => {
         for (const image of images) {
             image.loading = 'eager';
@@ -69,7 +70,7 @@ def check_own_card(page, species_id, offline):
 
     check_credit(hero, *HERO_CREDITS[species_id])
     close_zoom(page, hero.get_by_role("button", name="Vergroot hoofdfoto"))
-    in_flight = panel.locator("section.sd-flight img")
+    in_flight = gallery(panel,"flight",additional=True).locator("img")
     if species_id == "sp251":
         expect(in_flight).to_have_count(1)
         assert in_flight.evaluate("image => new URL(image.src).pathname") == "/assets/species/sp251.webp"
@@ -158,11 +159,12 @@ def main():
                 boot(page, url)
                 assert_precache(page)
                 page.close()
-                context.set_offline(True)
                 page = context.new_page()
+                context.set_offline(True)
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 boot(page, url)
-                assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
+                disconnect(context, page)
+                page.wait_for_function("!navigator.onLine && !!navigator.serviceWorker.controller")
                 smoke(page, offline=True)
                 print("F3-R46 Chromium 390px offline: reopen, six own photos, four photo directions and two text links", flush=True)
         server.shutdown()

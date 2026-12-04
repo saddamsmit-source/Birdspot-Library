@@ -2,6 +2,7 @@
 import threading
 
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import disconnect, gallery
 from test_lookalike_r20_browser import open_pair
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
 from test_plumage_compare_layout import open_species
@@ -103,8 +104,8 @@ def check_oriole(page):
     assert_no_audio(panel)
     assert_text_pair(panel, "sp019")
     expect(panel).to_contain_text("fijn gestreept")
-    expect(panel.locator("section.sd-flight img[src$='sp113-flight.webp']")).to_have_count(1)
-    expect(panel.locator("img[src$='sp113-flight.webp']")).to_have_count(1)
+    expect(gallery(panel,"flight",path="sp113-flight.webp")).to_have_count(1)
+    expect(gallery(panel,path="sp113-flight.webp")).to_have_count(1)
     hero = page.locator("#detailThumb-sp113")
     expect(hero.locator("img[src$='/assets/showcase/sp113.webp']")).to_be_visible()
     assert_author_and_source(hero, "dog_funtom")
@@ -118,11 +119,12 @@ def check_offline(browser, url, errors):
     boot(page, url)
     page.wait_for_function("() => !!navigator.serviceWorker.controller", timeout=90000)
     page.close()
-    context.set_offline(True)
     page = context.new_page()
+    context.set_offline(True)
     page.on("pageerror", lambda error: errors.append(f"offline: {error}"))
     boot(page, url)
-    assert page.evaluate("!navigator.onLine && !!navigator.serviceWorker.controller")
+    disconnect(context, page)
+    page.wait_for_function("!navigator.onLine && !!navigator.serviceWorker.controller")
     for case in SWALLOWS:
         check_swallow(page, case, 390, capture=False)
     check_oriole(page)

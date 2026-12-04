@@ -12,6 +12,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright, expect
+from guide_recognition_controls import gallery, resting_roles, row, select_photo
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
 from test_plumage_compare_layout import open_species
 
@@ -103,15 +104,14 @@ def check_browser():
                         boot(page, url)
                         open_species(page, info["name"], id_)
                         panel = page.locator("#sdPanel-herkenning")
-                        two = panel.locator('.sd-plumage-list[data-layout="compare"]')
-                        expect(two).to_have_count(1)
-                        actual = two.locator(":scope > .sd-plumage").evaluate_all(
-                            "els => els.map(e => e.dataset.plumage)"
+                        two = resting_roles(panel)
+                        actual = two.evaluate_all(
+                            "els => els.map(e => e.dataset.recognitionRole)"
                         )
                         assert actual == ["juv", "winter"], (id_, actual)  # Fixed Birdspot role priority, not season priority
                         # Do not misrepresent the adult breeding hero as a male.
-                        assert two.locator('[data-plumage="adult_m"]').count() == 0, id_
-                        imgs = two.locator(".sd-field-photo img")
+                        assert two.and_(gallery(panel,"adult_m")).count() == 0, id_
+                        imgs = two.locator("img")
                         expect(imgs).to_have_count(2)
                         decode = imgs.evaluate_all("""async images => {
                           for (const img of images) {
@@ -122,10 +122,11 @@ def check_browser():
                         }""")
                         assert all(p["ok"] and p["alt"].strip() for p in decode), (id_, decode)
                         assert len({p["source"] for p in decode}) == 2, (id_, "duplicated role image")
-                        assert two.locator("details.photo-info").count() == 2, id_
-                        flight = panel.locator("section.sd-flight")
+                        for thumb in two.all():
+                            assert select_photo(thumb).locator("..").locator("details.photo-info summary").is_visible()
+                        flight=gallery(panel,"flight",additional=True)
                         expect(flight).to_have_count(1)
-                        flight_img = flight.locator(".sd-field-photo img")
+                        flight_img = flight.locator("img")
                         expect(flight_img).to_have_count(1)
                         flight_check = flight_img.evaluate("""async img => {
                           img.loading='eager'; await img.decode();
@@ -133,13 +134,13 @@ def check_browser():
                         }""")
                         assert flight_check["ok"], (id_, "flight image not decoded")
                         assert flight_check["src"] not in {p["source"] for p in decode}
-                        assert panel.locator("details.sd-plumage-other").count() >= 1
+                        assert row(panel,"breeding").count() == 1
                         overflow = page.evaluate(
                             "() => document.documentElement.scrollWidth - window.innerWidth"
                         )
                         assert overflow <= 2, (id_, overflow)
                         assert not errors, errors
-                        print(f"M12 {id_} UI PASS — winter/juvenile two-up, true flight separate, real decode, no duplicate/overflow")
+                        print(f"M12 {id_} UI PASS — winter/juvenile distinct gallery roles, verified flight, real decode, no duplicate/overflow")
                     finally:
                         ctx.close()
             finally:
