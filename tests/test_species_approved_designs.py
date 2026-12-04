@@ -5,8 +5,9 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from test_guide_photos import assert_clear_hero
 from test_species_redesign import Server, Quiet, close_species, guide, layout
-from test_ux03c_afwerking import SWEEP
+from test_ux03c_afwerking import SMALL, SWEEP
 
 SHOTS = os.environ.get('AVIANDRA_DESIGN_SHOTS')
 
@@ -24,6 +25,12 @@ def screenshot(page, name):
         path = Path(SHOTS) / name
         path.parent.mkdir(parents=True, exist_ok=True)
         page.screenshot(path=str(path), animations='disabled')
+
+
+def assert_accessibility(page, selector):
+    low_contrast = page.evaluate(SWEEP, selector)
+    small_targets = page.evaluate(SMALL, selector)
+    assert not low_contrast and not small_targets, (selector, low_contrast, small_targets)
 
 
 def verify_comparison(page, detail):
@@ -46,7 +53,7 @@ def verify_comparison(page, detail):
     expect(comparison.locator('img[data-compare-framing]')).to_have_count(2)
     assert all(comparison.locator('.guide-compare-roles button, .guide-compare-back, [data-compare-picker]').evaluate_all(
         'els => els.map(el => el.offsetHeight >= 44 && el.offsetWidth >= 44)'))
-    assert not page.evaluate(SWEEP, '.guide-compare-panel')
+    assert_accessibility(page, '.guide-compare-panel')
     comparison.get_by_role('button', name='Mannetje').click()
     expect(comparison.get_by_text('Geen foto voor mannetje', exact=True)).to_have_count(1)
     expect(comparison.get_by_role('button', name='Mannetje')).to_have_attribute('aria-pressed', 'true')
@@ -92,6 +99,7 @@ def verify_maps(page):
     detail.locator('[data-guide-anchor=guideDistribution]').click()
     month_map = detail.locator('.guide-month-map')
     expect(month_map.locator('output')).to_have_text('juli')
+    assert_accessibility(page, '.guide-month-map')
     expect(month_map.locator('[data-month-kind=zomergast]')).to_have_text('Zomergast')
     july = month_map.locator('.guide-month-mark').count()
     assert july >= 10
@@ -201,6 +209,8 @@ def review(browser, base):
             'els => els.every(img => getComputedStyle(img).objectFit === "contain")')
         expect(detail.locator('.guide-gallery-thumb').first).to_contain_text('Portret')
         verify_gallery(page,detail,width == 390 and theme == 'dark')
+        assert_clear_hero(page, 'sp030', width)
+        assert_accessibility(page, '.guide-detail .sheet')
         verify_comparison(page,detail)
         close_species(page)
         expect(page.locator('#speciesSearch')).to_have_value('Pimpelmees')

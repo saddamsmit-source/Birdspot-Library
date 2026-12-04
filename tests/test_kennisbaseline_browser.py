@@ -131,23 +131,27 @@ def main():
                 if ys[1] is not None:
                     assert ys[0] < ys[1], f"KBB-01 {sid}: Snel herkennen staat niet vóór Verenkleed {ys}"
                 no_hscroll(p, f"KBB-01 {sid}")
-                # Eerste scherm van de Herkenning-tab: tab in beeld scrollen en screenshot
-                p.locator(".sd-tabs").scroll_into_view_if_needed()
-                p.locator(".sd-tabs").evaluate("el => el.scrollIntoView({block: 'start'})")
-                crit_bottom, limit = p.evaluate("""() => {
-                  const nav = document.querySelector('#app-nav');
-                  const limit = nav ? nav.getBoundingClientRect().top : window.innerHeight;
-                  return [document.querySelector('[data-kb-critical]').getBoundingClientRect().bottom, limit];
+                # The Kenmerken shortcut opens the first viewport of the detailed recognition content.
+                # The tab bar stays at the bottom, above the main navigation.
+                p.locator('[data-guide-anchor="guideRecognition"]').click()
+                crit_top, crit_bottom, first, limit = p.evaluate("""() => {
+                  const header = document.querySelector('.signature-species-detail-top').getBoundingClientRect();
+                  const tabs = document.querySelector('.sd-tabs').getBoundingClientRect();
+                  const crit = document.querySelector('[data-kb-critical]').getBoundingClientRect();
+                  return [crit.top, crit.bottom, header.bottom, tabs.top];
                 }""")
                 offsets[sid] = round(crit_bottom)
-                assert crit_bottom <= limit, f"KBB-01 {sid}: kritisch kenmerk valt buiten het eerste scherm ({crit_bottom} > {limit})"
+                assert crit_top >= first and crit_bottom <= limit, (
+                    f"KBB-01 {sid}: kritisch kenmerk valt buiten het eerste scherm van Kenmerken "
+                    f"({crit_top}–{crit_bottom} buiten {first}–{limit})"
+                )
                 p.screenshot(path=str(SHOTS / f"{sid}_390_eerste-scherm.png"))
                 # Volledige kaart met de kritische kenmerken opengeklapt
                 panel.locator('details[data-kb-section="kritisch"] > summary').click()
                 full_sheet(p, SHOTS / f"{sid}_390_volledig.png")
                 boot(p, base)
             print("KBB-01 OK — 8 proefsoorten: Snel herkennen + kritisch kenmerk zichtbaar vóór Verenkleed, geen horizontale scroll")
-            print("        onderkant kritisch kenmerk (px vanaf boven, tab bovenaan):", offsets)
+            print("        onderkant kritisch kenmerk na Kenmerken (px vanaf boven):", offsets)
 
             # ── KBB-02: accordions ──────────────────────────────────────────────────
             open_species(p, "Fitis", "sp057")
