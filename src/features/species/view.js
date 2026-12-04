@@ -979,13 +979,6 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       input.select();
     }
   });
-  sheet.querySelector('#guideMoreCompare')?.addEventListener('click', event => {
-    const button = event.currentTarget;
-    const expanded = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded',String(!expanded));
-    button.textContent = expanded ? 'Bekijk allemaal' : 'Toon minder';
-    sheet.querySelectorAll('[data-compare-extra]').forEach(card => { card.hidden = expanded; });
-  });
   import('../../data/speciesLife.js').then(({ LIFE }) => {
     const life = LIFE[speciesId];
     if (!life || closed) return;
@@ -1077,7 +1070,16 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       };
       const compareWith = bird => {
         sheet.inert = true;
-        closeComparison = openGuideComparison({left:s,right:bird,trigger:newComparison,openViewer,onClose:restoreDetail});
+        const openPartner = partner => {
+          const snapshot = {
+            id: speciesId, tab: selectedTab, linked: linkedDetail, previous,
+            top: returnTop, galleryIndex: selection.index(), focusComparison: true,
+          };
+          close(false);
+          openDetail(partner.id,screenEl,returnFocus,false,undefined,snapshot);
+        };
+        closeComparison = openGuideComparison({left:s,right:bird,trigger:newComparison,openViewer,
+          onClose:restoreDetail,onOpenSpecies:openPartner});
       };
       if (right) compareWith(right);
       else {
@@ -1095,34 +1097,6 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
         const {items,index} = guideGallery(photo);
         openViewer(photo.dataset.guideImage,photo.querySelector('img')?.alt || s.nameNL,photo,items,index);
       }
-    }
-    const compare = event.target.closest('[data-compare-species]');
-    if (compare) {
-      if (previous?.id === compare.dataset.compareSpecies) { back(); return; }
-      // Kennislinks openen een zelfstandige kaart. Fotoparen gebruiken de terugroute.
-      if (compare.closest('[data-kb-similar]')) {
-        close(false);
-        openDetail(compare.dataset.compareSpecies,screenEl,returnFocus);
-        return;
-      }
-      const snapshot = {
-        id: speciesId, tab: selectedTab, linked: linkedDetail, previous,
-        top: panel.scrollTop, galleryIndex: selection.index(), compareId: compare.dataset.compareSpecies,
-        compareCard: Boolean(compare.closest('.guide-related')),
-        showAll: sheet.querySelector('#guideMoreCompare')?.getAttribute('aria-expanded') === 'true',
-      };
-      close(false);
-      openDetail(compare.dataset.compareSpecies,screenEl,returnFocus,false,undefined,snapshot);
-    }
-    const cmpTab = event.target.closest('[data-cmp-tab]');
-    if (cmpTab) {
-      const card = cmpTab.closest('.sd-cmp-card');
-      const index = [...card.querySelectorAll('[data-cmp-tab]')].indexOf(cmpTab);
-      card.querySelectorAll('[data-cmp-tab]').forEach((tab, i) => {
-        tab.classList.toggle('is-active', i === index);
-        tab.setAttribute('aria-selected', String(i === index));
-      });
-      card.querySelectorAll('[data-cmp-panel]').forEach((panel, i) => { panel.hidden = i !== index; });
     }
   });
   sheet.addEventListener('play', e => {
@@ -1354,7 +1328,6 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   })();
   selectTab(tabs.some(tab => tab.dataset.sdTab === detailTab) ? detailTab : 'herkenning');
   if (restoreView) {
-    if (restoreView.showAll) sheet.querySelector('#guideMoreCompare')?.click();
     if (Number.isInteger(restoreView.galleryIndex)) selection.select(restoreView.galleryIndex);
     panel.scrollTop = restoreView.top;
     if (Number.isFinite(restoreView.photographyOffset)) {
@@ -1362,8 +1335,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       panel.scrollTop += photoEntry.getBoundingClientRect().top - panel.getBoundingClientRect().top - restoreView.photographyOffset;
       photoEntry.focus({preventScroll:true});
     } else {
-      const selector = (restoreView.compareCard ? '.guide-related ' : '#sdPanel-herkenning ') + '[data-compare-species="' + CSS.escape(restoreView.compareId) + '"]';
-      (sheet.querySelector(selector) || sheet.querySelector('.signature-species-detail-close')).focus({preventScroll:true});
+      sheet.querySelector(restoreView.focusComparison ? '.guide-compare-entry' : '.signature-species-detail-close').focus({preventScroll:true});
     }
   } else sheet.querySelector('.signature-species-detail-close').focus({preventScroll:true});
 }

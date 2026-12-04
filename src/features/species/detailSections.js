@@ -7,6 +7,7 @@
  */
 import { observedVisually, observedBySound, validPin, observationMethodKey, OBSERVATION_BREAKDOWN } from '../sightings/evidence.js';
 import { CATEGORY_BADGES, SPECIES } from '../../data/species.js';
+import { KNOWLEDGE_SOURCES } from '../../data/speciesKnowledge.js';
 import { monthSet, MONTH_NAMES } from '../../data/seasons.js';
 import { DISTRIBUTION, GBIF_YEARS, MAP_CELL, MAP_COLUMNS, MAP_MIN_RECORDS, MAP_PATHS, MAP_VIEW_BOX } from '../../data/speciesDistribution.js';
 import { GUIDE_COMPARISONS } from './guideComparisons.js';
@@ -18,7 +19,7 @@ import { assetUrl } from '../../utils/assetUrl.js';
 import { appIcon } from '../../utils/icons.js';
 import { personalGuideSlot } from './personalGuide.js';
 import { monthMapMarkup } from './guideMonthMap.js';
-import { knowledgeFor, quickPanel, recognitionDetails, criticalDetails, lifeDetails, whereDetails, similarExtra, voiceDetails } from './knowledgeSections.js';
+import { knowledgeFor, quickPanel, recognitionDetails, criticalDetails, lifeDetails, whereDetails, similarExtra, voiceDetails, guideFieldNotes } from './knowledgeSections.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -307,9 +308,13 @@ function cmpRows({entry, focal, partner}) {
   return rows;
 }
 
-export function alignedComparisonRows(id, otherId, role) {
-  const entries = GUIDE_COMPARISONS.filter(pair => !pair.pairHidden && pair.birds.some(bird => bird.id === id) &&
+function comparisonEntries(id, otherId) {
+  return GUIDE_COMPARISONS.filter(pair => pair.birds.some(bird => bird.id === id) &&
     pair.birds.some(bird => bird.id === otherId));
+}
+
+export function alignedComparisonRows(id, otherId, role) {
+  const entries = comparisonEntries(id,otherId).filter(pair => !pair.pairHidden);
   const entry = entries.find(pair => {
     const subjects = pair.birds.filter(bird => bird.id === id || bird.id === otherId);
     if (role === 'flight') return pair.flight;
@@ -322,6 +327,69 @@ export function alignedComparisonRows(id, otherId, role) {
   return cmpRows({entry, focal, partner});
 }
 
+function sourcedLookalikes(id) {
+  return (knowledgeFor(id)?.similar || []).filter(({id:partner,why,sources}) =>
+    partner !== id && speciesById.has(partner) && why?.trim() &&
+    sources?.length && sources.every(source => KNOWLEDGE_SOURCES[source]?.url));
+}
+
+function recommendedLookalikes(id) {
+  return sourcedLookalikes(id).filter(({why}) => !why.startsWith('Door de bron') && !why.includes('weinig verwarring'));
+}
+
+const reverseLookalikes = new Map();
+for (const {id} of SPECIES) {
+  for (const {id:other} of recommendedLookalikes(id)) {
+    if (!reverseLookalikes.has(other)) reverseLookalikes.set(other,[]);
+    reverseLookalikes.get(other).push(id);
+  }
+}
+
+// For these reverse-only suggestions the cited comparisons distinguish the
+// closest lookalike more precisely: blue-grey pigeons, falcons in flight and adult gulls.
+const reverseLookalikeOrder = {
+  sp001:['sp003','sp002'], // Stadsduif: Holenduif before Houtduif (broad white wing bar).
+  sp226:['sp094','sp095'], // Geelpootmeeuw: adult Zilvermeeuw before Kleine Mantelmeeuw (mantle shade).
+  sp260:['sp008','sp009'], // Smelleken: similar small falcon silhouette to Torenvalk.
+  sp261:['sp009','sp008'], // Boomvalk: long pointed wings in flight, as in Slechtvalk.
+};
+
+// Prefer the species editor's ordered lookalikes, then reviewed field-guide
+// comparisons and the reverse direction of a sourced comparison.
+export function comparisonSuggestions(id) {
+  const ids = new Set(recommendedLookalikes(id).map(other => other.id));
+  for (const pair of GUIDE_COMPARISONS) {
+    if (pair.pairHidden || !pair.birds.some(bird => bird.id === id)) continue;
+    for (const bird of pair.birds) if (bird.id !== id && speciesById.has(bird.id)) ids.add(bird.id);
+  }
+  const reverse = reverseLookalikes.get(id) || [];
+  for (const other of reverseLookalikeOrder[id] || []) if (reverse.includes(other)) ids.add(other);
+  for (const other of reverse) ids.add(other);
+  return [...ids].filter(partner => {
+    const entries = comparisonEntries(id,partner);
+    return !entries.length || entries.some(entry => !entry.pairHidden);
+  });
+}
+
+export function comparisonEvidence(id, otherId) {
+  const entries = comparisonEntries(id,otherId);
+  const notes = [...new Set([sourcedLookalikes(id).find(other => other.id === otherId)?.why,
+    sourcedLookalikes(otherId).find(other => other.id === id)?.why].filter(Boolean))];
+  const pairings = entries.filter(entry => !entry.pairHidden).map(entry => {
+    const focal = entry.birds.find(bird => bird.id === id);
+    const partner = entry.birds.find(bird => bird.id === otherId);
+    const images = comparisonImages(entry,focal,partner);
+    const ownLabel = cmpPlumageTitle(entry,focal,images.ownPhoto,images.inFlight);
+    const partnerLabel = cmpPlumageTitle(entry,partner,images.partnerPhoto,images.inFlight);
+    return {...images, rows:cmpRows({entry,focal,partner}), tip:entry.tip, ownLabel, partnerLabel,
+      label:entry.tabLabel || ownLabel};
+  });
+  return {
+    pairings, notes,
+    excludedFlight:entries.find(entry => entry.pairHidden && entry.flight),
+  };
+}
+
 /** Vergelijkingen van één soort gegroepeerd per andere soort, rijkste groep eerst. Eén entry kan meerdere
  * paringen opleveren wanneer hij meer dan twee vogels bevat (bv. Sperwer/Havik/Torenvalk in vlucht). */
 function groupComparisonsByPartner(id, comparisons) {
@@ -332,9 +400,7 @@ function groupComparisonsByPartner(id, comparisons) {
     for (const partner of entry.birds) {
       if (partner.id === id) continue;
       const images = comparisonImages(entry, focal, partner);
-      // Eigenaarbesluit: toon uitsluitend complete, vergelijkbare fotoparen.
-      // Ontbrekende of afgewezen foto (ook bij vlucht/juveniel) blijft intern open,
-      // maar veroorzaakt geen verwarrend leeg vak of tekst-only vergelijkingskaart.
+      // De historische fotoreview bevat uitsluitend complete, vergelijkbare fotoparen.
       if (!images.ownPhoto || !images.partnerPhoto) continue;
       if (!groups.has(partner.id)) groups.set(partner.id, {partnerId: partner.id, pairings: []});
       groups.get(partner.id).pairings.push({entry, focal, partner, ...images});
@@ -346,16 +412,6 @@ function groupComparisonsByPartner(id, comparisons) {
 function speciesComparisonGroups(id) {
   const entries = GUIDE_COMPARISONS.filter(pair => !pair.pairHidden && pair.birds.some(bird => bird.id === id));
   return groupComparisonsByPartner(id,[...entries.filter(pair => !pair.flight),...entries.filter(pair => pair.flight)]);
-}
-
-export function overviewComparisons(id) {
-  return speciesComparisonGroups(id).map(group => {
-    const pairing = group.pairings[0];
-    return {
-      bird:speciesById.get(group.partnerId), photo:pairing.partnerPhoto,
-      ownPhoto:pairing.ownPhoto, inFlight:pairing.inFlight, rows:cmpRows(pairing),
-    };
-  });
 }
 
 export function dimensionTiles(s) {
@@ -518,14 +574,25 @@ function legacyRecognitionMedia(s, personal) {
 }
 
 export function recognitionPanel(s, life = null, personal = false, mediaMarkup) {
+  const sourcedVoice = voiceDetails(s);
+  const voice = voicePanel(s, sourcedVoice ? null : life?.voice, sourcedVoice);
+  const sound = `<div id="sdVoice" class="sd-voice-section">${voice}</div>`;
+  const descriptionPending = s.compact
+    ? `<p class="sd-note">${icon('info')}Zeldzame dwaalgast: een uitgebreide beschrijving volgt nog.</p>` : '';
+  if (mediaMarkup !== undefined) {
+    const dimensions = dimensionTiles(s);
+    return `${dimensions ? `<div class="sd-tiles">${dimensions}</div>` : ''}${mediaMarkup}${guideFieldNotes(s)}
+      <details class="guide-recognition-voice"${voice ? '' : ' hidden'}><summary>${icon('play')}<span>Zang en roep</span>${icon('chevronRight')}</summary>${sound}</details>
+      ${descriptionPending}`;
+  }
+
   const out = [];
-  const compact = mediaMarkup !== undefined;
   const dimensions = dimensionTiles(s);
   if (dimensions) out.push('<div class="sd-tiles">' + dimensions + '</div>');
   if (knowledgeFor(s.id)) out.push(quickPanel(s));
   else if (s.fieldmarks) out.push(`<div class="sd-callout">${icon('eye')}<p>${esc(s.fieldmarks)}</p></div>`);
   // The audit renderer still exposes the historic photo sections to the content checks.
-  out.push(compact ? mediaMarkup : legacyRecognitionMedia(s,personal));
+  out.push(legacyRecognitionMedia(s,personal));
   // pairHidden (F3-REV2-R01b): an unbalanced pair stays recorded without a comparison card.
   const comparisonGroups = speciesComparisonGroups(s.id);
   // FQA-03 (10-11-2026): één sectie "Lijkt op" met één kaart per gelijkende soort. Kleed- en vluchtvergelijking
@@ -545,19 +612,11 @@ export function recognitionPanel(s, life = null, personal = false, mediaMarkup) 
   const extra = similarExtra(s, covered, fallback);
   const critical = criticalDetails(s);
   const recognition = recognitionDetails(s);
-  if (compact) out.push(critical, recognition);
-  if (cardsHtml || extra || (!compact && critical)) {
-    out.push(`<section class="sd-similar" aria-label="Lijkt op"><h3 class="sd-h">Lijkt op</h3>${cardsHtml}${extra}${compact ? '' : critical}</section>`);
+  if (cardsHtml || extra || critical) {
+    out.push(`<section class="sd-similar" aria-label="Lijkt op"><h3 class="sd-h">Lijkt op</h3>${cardsHtml}${extra}${critical}</section>`);
   }
 
-  if (!compact) out.push(recognition);
-  const sourcedVoice = voiceDetails(s);
-  const voice = voicePanel(s, sourcedVoice ? null : life?.voice, sourcedVoice);
-  const sound = `<div id="sdVoice" class="sd-voice-section">${voice}</div>`;
-  out.push(compact ? `<details class="guide-recognition-voice"${voice ? '' : ' hidden'}><summary>${icon('play')}<span>Zang en roep</span>${icon('chevronRight')}</summary>${sound}</details>` : sound);
-  if (s.compact) {
-    out.push(`<p class="sd-note">${icon('info')}Zeldzame dwaalgast: een uitgebreide beschrijving volgt nog.</p>`);
-  }
+  out.push(recognition,sound,descriptionPending);
   // Soort- en determinatiebronnen blijven in de interne datasets en audits, niet op de publiekskaart.
   return out.join('');
 }

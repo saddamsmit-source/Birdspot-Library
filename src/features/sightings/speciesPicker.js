@@ -10,9 +10,9 @@ import { appIcon } from '../../utils/icons.js';
 
 /**
  * @param {function(species): void} onSelect
- * @param {{ recentIds?: string[], excludeSpeciesId?: string }} [options] Toon recente soorten en sla de eerste vergelijkingssoort over.
+ * @param {{ recentIds?: string[], suggestedIds?: string[], excludeSpeciesId?: string, guideStyle?: boolean, onClose?: function }} [options]
  */
-export function openSpeciesPicker(onSelect, { recentIds = [], excludeSpeciesId, guideStyle = false, onClose } = {}) {
+export function openSpeciesPicker(onSelect, { recentIds = [], suggestedIds = [], excludeSpeciesId, guideStyle = false, onClose } = {}) {
   // Rapid reopening can overlap the previous close animation. Keep only the new picker IDs.
   document.querySelectorAll('#speciesPickerOverlay:not(.open)').forEach(previous => previous.remove());
   const recent = [...new Set(recentIds)].filter(id => id !== excludeSpeciesId)
@@ -57,7 +57,7 @@ export function openSpeciesPicker(onSelect, { recentIds = [], excludeSpeciesId, 
   document.body.appendChild(ov);
   ov.classList.add('open');
 
-  renderOpts(ov, '', excludeSpeciesId);
+  renderOpts(ov, '', excludeSpeciesId, suggestedIds);
 
   let focusTimer = 0;
   let closed = false;
@@ -95,7 +95,7 @@ export function openSpeciesPicker(onSelect, { recentIds = [], excludeSpeciesId, 
   });
 
   ov.querySelector('#spPickerSearch').addEventListener('input', e => {
-    renderOpts(ov, e.target.value, excludeSpeciesId);
+    renderOpts(ov, e.target.value, excludeSpeciesId, suggestedIds);
     const recentBox = ov.querySelector('#spPickerRecent');
     if (recentBox) recentBox.hidden = Boolean(e.target.value.trim());
   });
@@ -122,7 +122,7 @@ export function openSpeciesPicker(onSelect, { recentIds = [], excludeSpeciesId, 
   return close;
 }
 
-function renderOpts(ov, query, excludeSpeciesId) {
+function renderOpts(ov, query, excludeSpeciesId, suggestedIds) {
   const q = query.toLowerCase().trim();
   const hits = SPECIES.filter(s => s.id !== excludeSpeciesId && (
     !q ||
@@ -136,21 +136,26 @@ function renderOpts(ov, query, excludeSpeciesId) {
       <p>Geen soort gevonden voor "${escHtml(query)}"</p></div>`;
     return;
   }
-  // Groepeer op familie
+  const found = new Map(hits.map(bird => [bird.id,bird]));
+  const suggested = [...new Set(suggestedIds)].map(id => found.get(id)).filter(Boolean);
+  const suggestedKeys = new Set(suggested.map(bird => bird.id));
   const byFamily = {};
   hits.forEach(s => {
+    if (suggestedKeys.has(s.id)) return;
     if (!byFamily[s.family]) byFamily[s.family] = [];
     byFamily[s.family].push(s);
   });
   // Soortgroepen A-Z op Nederlandse groepsnaam (Opdracht 2, 2026-11-10).
   // Niveau 2 (Opdracht 3, 2026-11-10): binnen iedere soortgroep ook de individuele vogels A-Z op
   // Nederlandse naam, niet op database-volgorde of ID.
-  list.innerHTML = Object.entries(byFamily)
+  const families = Object.entries(byFamily)
     .sort((a, b) => a[0].localeCompare(b[0], 'nl'))
-    .map(([fam, birds]) => `
-    <div class="species-group">
+    .map(([name, birds]) => [name,[...birds].sort((a, b) => a.nameNL.localeCompare(b.nameNL, 'nl'))]);
+  const groups = suggested.length ? [['Gecontroleerde suggesties',suggested], ...families] : families;
+  list.innerHTML = groups.map(([fam, birds], index) => `
+    <div class="species-group"${index === 0 && suggested.length ? ' data-compare-suggestions' : ''}>
       <div class="species-group__label">${escHtml(fam)}</div>
-      ${[...birds].sort((a, b) => a.nameNL.localeCompare(b.nameNL, 'nl')).map(s => `
+      ${birds.map(s => `
         <div class="species-row" data-id="${s.id}" role="option" tabindex="0">
           <div class="species-row__icon bird-placeholder" aria-hidden="true">${appIcon('bird')}</div>
           <div class="species-row__body">

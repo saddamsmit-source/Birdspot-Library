@@ -187,7 +187,9 @@ def browser_review(browser, url):
             if sid == 'sp058':
                 expect(detail.locator('#sdVoice')).to_contain_text('Zang en roep')
                 expect(detail.locator('.guide-audio-toggle')).to_have_count(0)
-                expect(detail.locator('.sd-similar')).to_contain_text('Fitis')
+                expect(detail.get_by_role('button',name='Vergelijk met Fitis',exact=True)).to_be_visible()
+                expect(detail.get_by_role('button',name='3D bekijken',exact=True)).to_be_disabled()
+                expect(detail.locator('.guide-audio-unavailable')).to_contain_text('Nog geen opname')
             elif sid == 'sp089':
                 expect(detail.locator('#sdPanel-herkenning')).to_contain_text('Eclipskleed')
             elif sid == 'sp075':

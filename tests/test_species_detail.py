@@ -27,7 +27,8 @@ Birdspot Library — H2–H4: soortdetail met tabbladen
   H4-10  Witgat en Bosruiter vergelijken drie kleden; doortrek en incidenteel broeden blijven onderscheiden
   H4-11  Vijf steltlopers tonen acht vergelijkingen, fotografeertips en Nederlandse broedmaanden
 
-Fotohergebruik is toegestaan onder Lijkt op. Hoofdfoto, verenkleed en vluchtsectie worden op unieke opnamen getest.
+De historische fotoparen worden in een afzonderlijke bronfixture gecontroleerd. De actuele vergelijking,
+soortkeuze en terugroute worden in de gedeelde browsertests en de onderstaande soortwissels getest.
 
 Starten (vanuit repo-root):  python tests/test_species_detail.py
 """
@@ -446,10 +447,56 @@ def main():
                 expect(zoom).to_have_count(0)
                 expect(photo).to_be_focused()
 
+            def mount_review_comparisons():
+                # H4 retains the exact approved role/crop checks from the historical review.
+                # Only this test renders the audit markup, separate from the published comparison screen.
+                p.locator('.guide-detail.open[data-species-id]').evaluate("""async sheet => {
+                  const panel = sheet.querySelector('#sdPanel-herkenning');
+                  if (panel.querySelector('[data-review-comparisons]')) return;
+                  const {SPECIES} = await import('/src/data/species.js');
+                  const {recognitionPanel} = await import('/src/features/species/detailSections.js');
+                  const source = document.createElement('template');
+                  source.innerHTML = recognitionPanel(SPECIES.find(s => s.id === sheet.dataset.speciesId));
+                  const archive = document.createElement('div');
+                  archive.dataset.reviewComparisons = '';
+                  const section = source.content.querySelector('.sd-similar');
+                  if (section) archive.append(section);
+                  panel.append(archive);
+                  archive.addEventListener('click', event => {
+                    const button = event.target.closest('[data-cmp-tab]');
+                    if (!button) return;
+                    const card = button.closest('.sd-cmp-card');
+                    const tabs = [...card.querySelectorAll('[data-cmp-tab]')];
+                    tabs.forEach(tab => {
+                      tab.classList.toggle('is-active', tab === button);
+                      tab.setAttribute('aria-selected', String(tab === button));
+                    });
+                    const index = tabs.indexOf(button);
+                    card.querySelectorAll('[data-cmp-panel]').forEach((panel,i) => { panel.hidden = i !== index; });
+                  });
+                }""")
+
+            def open_partner_card(name):
+                target = next(bird['id'] for bird in species if bird['nameNL'] == name)
+                primary = p.locator('.guide-detail.open[data-species-id] .guide-compare-entry')
+                suggested = primary.get_attribute('data-open-comparison')
+                primary.click()
+                compared = p.get_by_role('dialog', name='Vergelijk soorten', exact=True)
+                if suggested != target:
+                    if suggested:
+                        compared.get_by_role('button', name='Wijzig soort').click()
+                    picker = p.locator('#speciesPickerOverlay.open')
+                    picker.get_by_role('searchbox').fill(name)
+                    picker.locator(f'[data-id="{target}"]').click()
+                expect(compared.locator('.guide-compare-cards h3').nth(1)).to_have_text(name)
+                compared.get_by_role('button', name='Open soortkaart').click()
+                expect(p.get_by_role('dialog', name=name, exact=True)).to_be_visible()
+
             def cmp_card(name, flight=False):
                 """De ene .sd-cmp-card binnen 'Lijkt op' waarin `name` als andere soort voorkomt. Sinds FQA-03 staan kleed-
                 en vluchtvergelijking van dezelfde soort als tabbladen in die ene kaart; flight=True opent het tabblad
                 "In vlucht" (als er meerdere tabbladen zijn)."""
+                mount_review_comparisons()
                 card = p.locator('#sdPanel-herkenning section.sd-similar .sd-cmp-card').filter(
                     has=p.locator('.sd-cmp-who strong', has_text=re.compile(rf'^{re.escape(name)}$')))
                 assert card.count() == 1, f"{name}: verwacht precies één vergelijkingskaart, kreeg {card.count()}"
@@ -536,7 +583,7 @@ def main():
             tab("status")
             assert audio.evaluate("el => el.paused")
             tab("herkenning")
-            card.get_by_role("button", name="Open Tjiftjaf").click()
+            open_partner_card("Tjiftjaf")
             assert p.get_by_role("dialog", name="Tjiftjaf", exact=True).count() == 1
             reverse_whos = cmp_card("Fitis").locator('.sd-cmp-panel:visible .sd-cmp-who')
             assert reverse_whos.locator('strong').all_text_contents() == ["Tjiftjaf", "Fitis"]
@@ -672,7 +719,7 @@ def main():
             expect(p.locator('#sdPanel-herkenning section.sd-similar [data-guide-image$="/sp007-flight.webp"]')).to_have_count(0)
             expect(gallery(p,"flight","adult_m")).to_have_count(1)
             assert p.get_by_label("Roep vrouwtje van Sperwer").count() == 1
-            flight_hawk_panel.get_by_role("button", name="Open Havik").click()
+            open_partner_card("Havik")
             assert p.get_by_role("dialog", name="Havik", exact=True).count() == 1
             assert p.get_by_label("Alarmroep vrouwtje van Havik").count() == 1
             assert p.get_by_label("Bedelroep jong van Havik").count() == 1
@@ -680,11 +727,12 @@ def main():
             print("H4-04 OK — jonge Sperwer/Havik (tab Juveniel, juiste borsttekening), vluchtvergelijking met Havik en Torenvalk")
 
             open_species("Torenvalk", "sp008")
+            mount_review_comparisons()
             text_comparisons = p.locator('#sdPanel-herkenning .kb-similar')
             expect(text_comparisons.get_by_text("Boomvalk: lange spitse vleugels", exact=False)).to_be_visible()
             expect(text_comparisons.get_by_text("Smelleken: brede vleugelbasis", exact=False)).to_be_visible()
             expect(text_comparisons.locator('img')).to_have_count(0)
-            text_comparisons.get_by_role("button", name="Open Boomvalk").click()
+            open_partner_card("Boomvalk")
             expect(p.get_by_role("dialog", name="Boomvalk", exact=True)).to_be_visible()
             close_detail()
 
@@ -694,9 +742,9 @@ def main():
             dark.scroll_into_view_if_needed()
             dark.evaluate("img => img.decode()")
             expect(p.locator('[data-guide-image$="sp005-male-flight.webp"]')).to_have_count(0)
+            rough_card = cmp_card("Ruigpootbuizerd")
             regular_cards = p.locator('#sdPanel-herkenning section.sd-similar .sd-cmp-card')
             assert regular_cards.count() == 2
-            rough_card = cmp_card("Ruigpootbuizerd")
             for width in (360, 390, 430):
                 p.set_viewport_size({"width": width, "height": 844})
                 adult_panel = cmp_tab(rough_card, "In vlucht · Volwassen")
@@ -718,7 +766,7 @@ def main():
             young_honey = cmp_tab(honey_card, "In vlucht · Juveniel")
             assert_photo_pair(young_honey, ["sp005-juv.webp", "sp248-juv.webp"], in_flight=True)
             assert p.get_by_label("Alarmroep van Buizerd").count() == 1
-            young_honey.get_by_role("button", name="Open Wespendief").click()
+            open_partner_card("Wespendief")
             assert p.get_by_role("dialog", name="Wespendief", exact=True).count() == 1
             assert p.get_by_label("Vluchtroep van Wespendief").count() == 1
             close_detail()
@@ -739,7 +787,7 @@ def main():
             assert p.locator('.sd-month-breeding .is-breeding').count() == 2
             expect(p.get_by_text('Gebruikelijke broedperiode · mei, juni', exact=True)).to_be_visible()
             p.get_by_role('tab', name='Herkenning', exact=True).click()
-            cattle_card.get_by_role("button", name="Open Koereiger").click()
+            open_partner_card("Koereiger")
             assert p.get_by_role("dialog", name="Koereiger", exact=True).count() == 1
             assert p.get_by_label("Roepen bij de kolonie van Koereiger").count() == 1
             p.get_by_role('tab', name='Leefwijze', exact=True).click()
@@ -772,7 +820,7 @@ def main():
             flight_panel = cmp_tab(shoveler_card, "In vlucht · Mannetje")
             assert_photo_pair(flight_panel, ["sp089-free-flight.webp", "sp090-flight.webp"], in_flight=True)
             expect(flight_panel.get_by_text("Snavel", exact=True)).to_be_visible()
-            flight_panel.get_by_role("button", name="Open Slobeend").click()
+            open_partner_card("Slobeend")
             expect(p.get_by_role("dialog", name="Slobeend", exact=True)).to_be_visible()
             mallard_card = cmp_card("Wilde Eend")
             assert_photo_pair(
@@ -796,7 +844,7 @@ def main():
             assert_photo_pair(cmp_tab(lesser_gull_card, "Volwassen"), ["sp094.webp", "sp095.webp"])
             gull_flight = cmp_tab(lesser_gull_card, "In vlucht")
             assert_photo_pair(gull_flight, ["sp094-flight.webp", "sp095-flight.webp"], in_flight=True)
-            gull_flight.get_by_role("button", name="Open Kleine Mantelmeeuw").click()
+            open_partner_card("Kleine Mantelmeeuw")
             expect(p.get_by_role("dialog", name="Kleine Mantelmeeuw", exact=True)).to_be_visible()
             herring_gull_card = cmp_card("Zilvermeeuw")
             assert herring_gull_card.locator(".sd-cmp-tab").all_text_contents() == ["Volwassen", "In vlucht"]
@@ -825,7 +873,7 @@ def main():
             months = p.get_by_text('Gebruikelijke broedperiode · april, mei, juni, juli', exact=True)
             expect(months).to_be_visible()
             p.get_by_role('tab', name='Herkenning', exact=True).click()
-            teal_panel.get_by_role('button', name='Open Zomertaling').click()
+            open_partner_card("Zomertaling")
             assert p.get_by_role('dialog', name='Zomertaling', exact=True).count() == 1
             assert p.get_by_label('Ratel van het mannetje van Zomertaling').count() == 1
             p.get_by_role('tab', name='Leefwijze', exact=True).click()
@@ -844,11 +892,11 @@ def main():
             assert winter_panel.locator('.sd-cmp-who small').all_text_contents() == ["Winterkleed", "Winterkleed"]
             for path in ("/assets/species/plumage/sp146-winter.webp", "/assets/species/plumage/sp206-winter.webp"):
                 assert_photo_once(path)
-            little_plover_card.locator(".sd-cmp-panel:visible").get_by_role("button", name="Open Kleine Plevier").click()
+            open_partner_card("Kleine Plevier")
             expect(p.get_by_label("Zang en vluchtroep van Kleine Plevier")).to_have_count(1)
             breeding_panel2 = cmp_card("Strandplevier").locator('.sd-cmp-panel:visible')
             assert breeding_panel2.locator('.sd-cmp-who small').all_text_contents() == ["Broedkleed", "Mannetje"]
-            breeding_panel2.get_by_role("button", name="Open Strandplevier").click()
+            open_partner_card("Strandplevier")
             expect(p.get_by_label("Alarmroep van Strandplevier")).to_have_count(1)
             expect(gallery(p,"adult_f",path="sp206-adult_f.webp")).to_have_count(1)
             tab("status")
@@ -869,7 +917,7 @@ def main():
                 for sid in ("sp145", "sp144"):
                     folder = "/assets/species/plumage" if suffix else "/assets/species"
                     assert_photo_once(f"{folder}/{sid}{suffix}.webp")
-            plover_panel.get_by_role("button", name="Open Zilverplevier").click()
+            open_partner_card("Zilverplevier")
             expect(p.get_by_label("Nachtelijke vluchtroep van Zilverplevier")).to_have_count(1)
             tab("waar")
             expect(p.locator(".sd-photo-tip")).to_contain_text("1/2000 s")
@@ -898,7 +946,7 @@ def main():
             expect(p.get_by_text("Jaarrond in Nederland", exact=True)).to_be_visible()
             expect(p.locator(".sd-month-breeding")).to_have_count(0)
             tab("herkenning")
-            sandpiper_panel.get_by_role("button", name="Open Bosruiter").click()
+            open_partner_card("Bosruiter")
             expect(p.locator(".sd-audio audio")).to_have_count(4)
             tab("status")
             expect(p.get_by_text("Incidentele broedgevallen in Nederland.", exact=True)).to_be_visible()

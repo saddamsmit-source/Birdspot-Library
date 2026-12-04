@@ -5,6 +5,12 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.161 · Eén kaart voor alle soorten
+
+De foto-uitleg, gouden vergelijkingskaart en rij **Zang en roep** met **3D bekijken** volgen bij iedere soort dezelfde opbouw. De 3D-knop is beschikbaar zodra voor die soort een model is vrijgegeven. Een ontbrekend model of opname heeft een zichtbare status op de vaste plek.
+
+Een gecontroleerde tekstvergelijking kan de vergelijkingskaart vullen. Bij **Gaai** opent **Vergelijk met Pestvogel** rechtstreeks de kenmerken. **Wijzig soort** toont **Hop** bovenaan. Foto’s in de vergelijking houden hun eigen kleedlabel en een uitgesloten vluchtfotopaar kan niet als gecontroleerd paar verschijnen. Teststatus en afgeschermde kandidaat staan bij [concept-PR #473](https://github.com/saddamsmit-source/Birdspot-Library/pull/473).
+
 ## Aviandra 1.27.160 · Vogelfotografie
 
 Open op Home **Fototip** voor het huidige licht of op een soortkaart **Waar → Foto-instellingen** voor advies bij die soort. **Licht vandaag** gebruikt dezelfde weergegevens als Home. Een later uur staat als **Verwachting** aangegeven. Onder **Licht en afstand aanpassen** blijft handmatig licht bruikbaar zonder gps of internet.

@@ -15,9 +15,9 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
     const root = new URL(document.baseURI);
     const { navigate } = await import(new URL('src/app.js', root));
     const { SPECIES } = await import(new URL('src/data/species.js', root));
-    const { guideOverviewPhotos, overviewComparisons } = await import(new URL('src/features/species/detailSections.js', root));
+    const { guideOverviewPhotos, comparisonSuggestions, comparisonEvidence } = await import(new URL('src/features/species/detailSections.js', root));
     const { GUIDE_AUDIO } = await import(new URL('src/features/species/guideMedia.js', root));
-    const { comparisonModel } = await import(new URL('src/features/species/model3dEntry.js', root));
+    const { comparisonModel, hasSpeciesModel } = await import(new URL('src/features/species/model3dEntry.js', root));
     const { FEATURE_PHOTOS } = await import(new URL('src/features/species/guidePhotoFeatures.js', root));
     const { MONTH_MAPS, BREEDING_MAPS, WINTER_MAPS } = await import(new URL('src/data/speciesMonthMaps.js', root));
     const { DISTRIBUTION } = await import(new URL('src/data/speciesDistribution.js', root));
@@ -25,8 +25,11 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
     const results = [];
     for (const bird of SPECIES.slice(start, start + amount)) {
         const photos = guideOverviewPhotos(bird);
-        const recommendation = overviewComparisons(bird.id)[0];
+        const suggestions = comparisonSuggestions(bird.id);
+        const recommendation = SPECIES.find(other => other.id === suggestions[0]);
+        const evidence = recommendation && comparisonEvidence(bird.id,recommendation.id);
         const model = comparisonModel(bird.id);
+        const hasModel = hasSpeciesModel(bird.id);
         const require = (condition, message) => {
             if (!condition) throw new Error(bird.id + ' ' + bird.nameNL + ': ' + message);
         };
@@ -37,7 +40,19 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
         require(detail.querySelector('.signature-species-detail-names em').textContent === bird.nameSci, 'verkeerde wetenschappelijke naam');
         require(detail.querySelectorAll('.guide-gallery-thumb[data-gallery-image]').length === photos.length, 'fotostrook wijkt af van bron');
         require(Boolean(detail.querySelector('.sd-guide-stock img')) === Boolean(photos.length), 'hoofdfoto wijkt af van bron');
-        require(Boolean(detail.querySelector('[data-open-species-model]')) === Boolean(model), 'losse 3D wijkt af van modelregister');
+        require(Boolean(detail.querySelector('[data-open-species-model]')) === hasModel, 'losse 3D wijkt af van modelregister');
+        const bar = detail.querySelector('.guide-detail-media-bar');
+        const [audio, slot] = bar.children;
+        const modelButton = slot.querySelector('button.guide-model-control');
+        const recording = Boolean(GUIDE_AUDIO[bird.id]?.length);
+        require(audio.classList.contains('guide-audio') && slot.classList.contains('guide-detail-actions'), 'media staan in de verkeerde volgorde');
+        require(modelButton && modelButton.disabled === !hasModel, 'vaste 3D-knop heeft onjuiste status');
+        require(Boolean(audio.querySelector('.guide-audio-toggle')) === recording, 'audio wijkt af van audioregister');
+        if (!recording) require(audio.textContent.includes('Zang en roep') && audio.textContent.includes('Nog geen opname'), 'status bij ontbrekend geluid');
+        if (!hasModel) {
+            const description = document.getElementById(modelButton.getAttribute('aria-describedby'));
+            require(description?.textContent === 'Nog geen 3D-model', 'ontbrekend model is onduidelijk');
+        }
         const tabs = [...detail.querySelectorAll('.sd-tabs [role=tab]')];
         require(tabs.map(tab => tab.textContent.trim()).join('|') === expectedTabs.join('|'), 'onjuiste tabvolgorde');
         for (const tab of tabs) {
@@ -61,18 +76,38 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
         require(Boolean(map.querySelector('#guideMonthInput')) === expectedLayers.some(layer => ['records','winter'].includes(layer)),
             'maandkiezer zonder kaartlaag');
         tabs[0].click();
-        const compare = detail.querySelector('.guide-compare-entry');
+        const cards = detail.querySelectorAll('[data-open-comparison]');
+        require(cards.length === 1 && cards[0].classList.contains('guide-compare-entry'), 'meer dan één primaire vergelijkingskaart');
+        const compare = cards[0];
         require(compare && !compare.disabled && compare.getClientRects().length, 'Vergelijk is niet bereikbaar');
-        require(compare.dataset.openComparison === (recommendation?.bird.id || ''), 'verkeerde voorgestelde soort');
-        require(detail.querySelector('.guide-photo-note').compareDocumentPosition(compare) & 4, 'Vergelijk staat boven de foto-uitleg');
-        require(compare.compareDocumentPosition(detail.querySelector('.guide-detail-media-bar')) & 4, 'Vergelijk staat onder audio en 3D');
+        require(compare.dataset.openComparison === (recommendation?.id || ''), 'verkeerde voorgestelde soort');
+        const sections = ['.guide-detail-header','.signature-species-detail-hero','.guide-gallery-strip','.guide-photo-note',
+            '.guide-compare-entry','.guide-detail-media-bar','.guide-quick-recognition','#guideRecognition'].map(selector => detail.querySelector(selector));
+        require(sections.every((section,i) => section && (i === 0 || (sections[i-1].compareDocumentPosition(section) & 4))), 'onjuiste kaartvolgorde');
+        require(detail.querySelectorAll('.guide-quick-recognition').length === 1 && !detail.querySelector('.guide-related,.sd-similar,.kb-quick'), 'dubbele herkennings- of vergelijkingskaart');
+        const audioBox = audio.getBoundingClientRect();
+        const modelBox = modelButton.getBoundingClientRect();
+        require(audioBox.right <= modelBox.left && modelBox.width >= 44 && modelBox.height >= 44, '3D-plek staat niet rechts naast audio of is te klein');
         compare.click();
         if (recommendation) {
+            require(evidence.pairings.length || evidence.notes.length, 'onbewezen primaire suggestie');
             const paired = document.querySelector('.guide-compare-screen.open');
             require(paired?.querySelector('[data-compare-mode="photos"]').getAttribute('aria-pressed') === 'true',
                 'Vergelijk opent niet op Foto’s');
             const names = [...paired.querySelectorAll('.guide-compare-cards h3')].map(name => name.textContent);
-            require(names[0] === bird.nameNL && names[1] === recommendation.bird.nameNL, 'verkeerde soorten in vergelijking');
+            require(names[0] === bird.nameNL && names[1] === recommendation.nameNL, 'verkeerde soorten in vergelijking');
+            const checked = evidence.pairings.filter(pair => pair.ownPhoto && pair.partnerPhoto);
+            if (checked.length) {
+                const seen = new Set();
+                for (const control of paired.querySelectorAll('[data-compare-role]')) {
+                    control.click();
+                    const shown = [...paired.querySelectorAll('[data-compare-image]')].map(el =>
+                        new URL(el.dataset.compareImage, root).pathname);
+                    if (shown.length === 2) seen.add(shown.join('|'));
+                }
+                require(checked.every(pair => seen.has([pair.ownPhoto.image,pair.partnerPhoto.image]
+                    .map(image => new URL(image,root).pathname).join('|'))), 'eerder vrijgegeven fotopaar ontbreekt in Foto’s');
+            }
         } else {
             const picker = document.querySelector('#speciesPickerOverlay.open');
             require(picker?.querySelectorAll('[data-id]').length === SPECIES.length - 1, 'catalogus ontbreekt in soortkiezer');
@@ -81,10 +116,11 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
         results.push({
             id:bird.id, soort:bird.nameNL, tabs:4, gidsfotos:photos.length,
             opnamekeuzes:GUIDE_AUDIO[bird.id]?.length || 0,
-            modelhouding:model?.pose || null,
+            heeftModel:hasModel, modelhouding:model?.pose || null,
             fotopunten:Boolean(FEATURE_PHOTOS[bird.id]),
             kaartlagen:layers, jaarrondkaart:Boolean(DISTRIBUTION[bird.id]),
-            suggestie:recommendation?.bird.id || null,
+            suggestie:recommendation?.id || null, overigeSuggesties:suggestions.slice(1),
+            suggestieMetFotopaar:Boolean(evidence?.pairings.some(pair => pair.ownPhoto && pair.partnerPhoto)),
             vergelijking:recommendation ? 'voorgesteld paar geopend' : 'soortkiezer geopend',
         });
         if (results.length % 5 === 0) await new Promise(resolve => setTimeout(resolve,0));
@@ -119,9 +155,12 @@ def catalog(browser, origin):
             'soorten':len(species), 'tabs':sum(row['tabs'] for row in species),
             'voorgestelde_paren':sum(bool(row['suggestie']) for row in species),
             'vrije_soortkeuze':sum(not row['suggestie'] for row in species),
+            'primaire_suggestie_met_fotopaar':sum(row['suggestieMetFotopaar'] for row in species),
+            'primaire_suggestie_tekst':sum(bool(row['suggestie']) and not row['suggestieMetFotopaar'] for row in species),
             'fotogids':sum(bool(row['gidsfotos']) for row in species),
             'audio':sum(bool(row['opnamekeuzes']) for row in species),
-            'modellen':sum(bool(row['modelhouding']) for row in species),
+            'modellen':sum(row['heeftModel'] for row in species),
+            'zonder_model':sum(not row['heeftModel'] for row in species),
             'soorten_met_fotopunten':sum(row['fotopunten'] for row in species),
             'jaarrondkaarten':sum(row['jaarrondkaart'] for row in species),
             'maandlagen':sum('records' in row['kaartlagen'] for row in species),
@@ -183,13 +222,74 @@ def manual_pairs(browser, origin):
             expect(compare.get_by_role('button',name='Juveniel',exact=True)).to_have_attribute('aria-pressed','true')
             compare.get_by_role('button',name='Terug naar soortdetail').click()
             close_species(page)
-            blank = open_bird(page,'sp001','Stadsduif')
+            blank = open_bird(page,'sp593','Noordse Waterlijster')
             expect(blank.locator('.guide-hero-missing')).to_be_visible()
             compare = select_other(page,blank.get_by_role('button',name='Vergelijk met…',exact=True),'Ekster','sp021')
-            expect(compare.locator('article h3')).to_have_text(['Stadsduif','Ekster'])
+            expect(compare.locator('article h3')).to_have_text(['Noordse Waterlijster','Ekster'])
             expect(compare.locator('article').first.locator('.guide-compare-missing')).to_be_visible()
             expect(compare.get_by_role('button',name='Vergroot Ekster',exact=True)).to_be_visible()
         print(f'VRIJE SOORTKEUZE PASS {viewport["width"]} {theme} · annuleren, portret, ontbrekende foto, modus en terug',flush=True)
+
+
+def gaai_and_empty_media(browser, origin):
+    for width,height in ((320,568),(360,780),(390,844),(430,932)):
+        for theme in ('light','dark'):
+            with browser.new_context(viewport={'width':width,'height':height}, color_scheme=theme,
+                                     is_mobile=True,has_touch=True,reduced_motion='reduce') as context:
+                page = context.new_page()
+                boot(page,origin)
+                gaai = open_bird(page,'sp026','Gaai')
+                model = gaai.get_by_role('button',name='3D bekijken',exact=True)
+                expect(model).to_be_disabled()
+                expect(model).to_have_accessible_description('Nog geen 3D-model')
+                juvenile = gaai.locator('[data-gallery-index="1"]')
+                juvenile.click()
+                exact_photo = juvenile.get_attribute('data-gallery-image')
+                gaai.locator('.guide-photo-note').get_by_role('button',name='Meer kenmerken').click()
+                row = gaai.locator('[data-recognition-row="juv"]')
+                expect(row).to_have_attribute('open','')
+                row.locator('[data-guide-gallery-return="1"]').click()
+                expect(juvenile).to_be_focused()
+                expect(juvenile).to_have_attribute('aria-pressed','true')
+                expect(gaai.locator('.sd-hero-photo')).to_have_attribute('data-guide-image',exact_photo)
+                gaai.get_by_role('tab',name='Leefwijze',exact=True).click()
+                card = gaai.get_by_role('button',name='Vergelijk met Pestvogel',exact=True)
+                card.scroll_into_view_if_needed()
+                assert_accessibility(page,'.guide-detail-media-bar')
+                assert_accessibility(page,'.guide-compare-entry')
+                offset = gaai.evaluate('el => el.scrollTop')
+                compare = open_pair(page,card)
+                expect(compare.locator('article h3')).to_have_text(['Gaai','Pestvogel'])
+                expect(compare.get_by_text('Kuif, zwart oogmasker en gele staartpunt.',exact=True).first).to_be_visible()
+                expect(compare.locator('[data-compare-image-status]')).to_contain_text('geen gecontroleerd fotopaar')
+                compare.get_by_role('button',name='Wijzig soort').click()
+                picker = page.locator('#speciesPickerOverlay.open')
+                expect(picker.locator('[data-compare-suggestions] [data-id]')).to_have_count(1)
+                picker.locator('[data-compare-suggestions] [data-id="sp256"]').click()
+                expect(compare.locator('article h3')).to_have_text(['Gaai','Hop'])
+                expect(compare.locator('.guide-compare-differences')).to_contain_text('neergebogen snavel')
+                choose(page,compare,'Ekster','sp021')
+                compare.get_by_role('button',name='In vlucht',exact=True).click()
+                expect(compare.locator('[data-compare-image-status]')).to_contain_text('geen gelijkwaardig vluchtfotopaar')
+                expect(compare.get_by_role('button',name='Vergroot Ekster',exact=True)).to_have_count(0)
+                compare.get_by_role('button',name='Terug naar soortdetail').click()
+                expect(card).to_be_focused()
+                expect(gaai.get_by_role('tab',name='Leefwijze',exact=True)).to_have_attribute('aria-selected','true')
+                expect(juvenile).to_have_attribute('aria-pressed','true')
+                assert abs(gaai.evaluate('el => el.scrollTop') - offset) <= 1
+                compare = open_pair(page,card)
+                compare.get_by_role('button',name='Open soortkaart').click()
+                partner = page.get_by_role('dialog',name='Pestvogel',exact=True)
+                expect(partner).to_be_visible()
+                expect(partner.locator('.guide-hero-missing')).to_be_visible()
+                expect(partner.locator('.guide-audio-unavailable')).to_contain_text('Nog geen opname')
+                expect(partner.get_by_role('button',name='3D bekijken')).to_be_disabled()
+                assert_accessibility(page,'.guide-detail-media-bar')
+                partner.get_by_role('button',name='Sluit soortdetail').click()
+                expect(gaai.get_by_role('tab',name='Leefwijze',exact=True)).to_have_attribute('aria-selected','true')
+                expect(juvenile).to_have_attribute('aria-pressed','true')
+                assert abs(gaai.evaluate('el => el.scrollTop') - offset) <= 1
+            print(f'GAAI PASS {width}×{height} {theme} · fotokoppeling, Pestvogel, Hop, Ekster, terug, lege media',flush=True)
 
 
 def models_for_other_birds(browser, origin):
@@ -263,5 +363,6 @@ if __name__ == '__main__':
         with pw.chromium.launch(args=WEBGL_ARGS) as browser:
             catalog(browser,origin)
             manual_pairs(browser,origin)
+            gaai_and_empty_media(browser,origin)
             models_for_other_birds(browser,origin)
             fast_switches(browser,origin)

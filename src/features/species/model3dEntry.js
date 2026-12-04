@@ -37,11 +37,16 @@ export function canCompareSpeciesModels(leftId, rightId) {
   return Boolean(left && left.pose === comparisonModel(rightId)?.pose);
 }
 
-export const speciesModelButton = `
-  <div class="sd-model3d-entry">
-    <button type="button" class="sd-action" data-open-species-model aria-haspopup="dialog">${appIcon('cube')}<span>3D bekijken</span></button>
-    <p data-species-model-error role="status" hidden></p>
+export function speciesModelControl(speciesId) {
+  const available = hasSpeciesModel(speciesId);
+  return `<div class="sd-model3d-entry">
+    <button type="button" class="sd-action guide-model-control" ${available ? 'data-open-species-model aria-haspopup="dialog"' :
+      'disabled aria-label="3D bekijken" aria-describedby="guideModelUnavailable"'}>
+      ${appIcon('cube')}<span>3D bekijken</span>${available ? '' : '<small id="guideModelUnavailable">Nog geen 3D-model</small>'}
+    </button>
+    ${available ? '<p data-species-model-error role="status" hidden></p>' : ''}
   </div>`;
+}
 
 export function mountSpeciesModel(sheet, speciesId, closePhoto) {
   const button = sheet.querySelector('[data-open-species-model]');
