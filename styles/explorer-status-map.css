@@ -7,10 +7,10 @@
   top:131px;left:13px;
   width:min(355px,calc(100% - 26px));
   padding:12px 12px 9px;border-radius:19px;
-  color:#f3ede0;
-  background:linear-gradient(140deg,rgba(10,38,33,.95),rgba(19,66,56,.94));
-  box-shadow:0 12px 34px rgba(4,24,21,.29);
-  border:1px solid rgba(224,190,135,.36);
+  color:var(--ink);
+  background:var(--surface);
+  box-shadow:var(--shadow-float);
+  border:1px solid var(--field-border);
   backdrop-filter:blur(14px);
 }
 .bird-map-filter-head {
@@ -18,40 +18,38 @@
   margin-bottom:7px;
 }
 .bird-map-filter-head label {
-  color:#ead3a5;font-size:10px;letter-spacing:.12em;
+  color:var(--gold-ink);font-size:10px;letter-spacing:.12em;
   text-transform:uppercase;font-weight:800;
 }
 #mapClearFilters {
-  color:#f1d6a4;text-decoration:underline;text-underline-offset:3px;
+  color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px;
   font-size:11px;font-weight:700;
 }
 #mapSpeciesSearch {
   display:block;box-sizing:border-box;width:100%;
   height:42px;padding:9px 13px;border-radius:12px;
-  background:rgba(240,248,237,.10);
-  color:#fff8e8;border:1px solid rgba(230,234,219,.28);
+  background:var(--field-bg);
+  color:var(--ink);border:1px solid var(--field-border);
   font:600 13px var(--font-body,system-ui);
 }
-#mapSpeciesSearch::placeholder {color:#b9cfc4;opacity:1;}
-#mapSpeciesSearch:focus-visible {outline:2px solid #e4c38d;outline-offset:2px;}
+#mapSpeciesSearch::placeholder {color:var(--muted);opacity:1;}
 /* Compact single-select replaces horizontal scrolling chips.
    Native <select> uses the phone's familiar accessible picker. */
 .bird-map-dropdown-label {
   display:block;margin:11px 0 7px;
-  color:#ead3a5;font-size:10px;font-weight:800;
+  color:var(--gold-ink);font-size:10px;font-weight:800;
   letter-spacing:.12em;text-transform:uppercase;
 }
 .bird-map-dropdown-wrap {
   position:relative;display:flex;align-items:center;
   min-height:46px;border-radius:13px;
-  border:1px solid rgba(219,196,145,.42);
-  background:rgba(231,245,233,.09);
+  border:1px solid var(--field-border);
+  background:var(--field-bg);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
   transition:background .15s ease,border-color .15s ease;
 }
 .bird-map-dropdown-wrap:focus-within {
-  border-color:#edcb90;outline:2px solid #e5c590;outline-offset:2px;
-  background:rgba(231,245,233,.16);
+  border-color:var(--gold-ink);outline:2px solid var(--gold-ink);outline-offset:2px;
 }
 .bird-map-dropdown-dot {
   position:absolute;left:14px;top:50%;transform:translateY(-50%);
@@ -70,21 +68,21 @@
   appearance:none;-webkit-appearance:none;
   display:block;box-sizing:border-box;width:100%;
   padding:12px 39px 12px 37px;border:0;border-radius:inherit;
-  background:transparent;color:#fff5df;
+  background:transparent;color:var(--ink);
   font:750 13px var(--font-body,system-ui);
   line-height:1.3;cursor:pointer;
   min-height:46px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.bird-map-dropdown:focus {outline:none;}
-.bird-map-dropdown option {color:#152c26;background:#fcf7eb;}
+.bird-map-dropdown:focus {outline:none;box-shadow:none;}
+.bird-map-dropdown option {color:var(--ink);background:var(--surface);}
 .bird-map-dropdown-chevron {
   position:absolute;right:14px;top:50%;transform:translateY(-55%);
-  pointer-events:none;color:#edd2a3;font-size:22px;font-weight:600;
+  pointer-events:none;color:var(--gold-ink);font-size:22px;font-weight:600;
 }
 .bird-map-filter-feedback {
   padding:7px 2px 2px;font-size:11px;line-height:1.45;
-  color:#d7e3d8;
+  color:var(--ink-2);
 }
 .map-screen .bird-pin {
   /* K3: druppelpin; de punt onderaan is de exacte plek */

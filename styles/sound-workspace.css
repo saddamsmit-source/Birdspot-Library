@@ -1,40 +1,25 @@
 .quick-add-sheet.sound-workspace {
-  --sound-ink: #f3f0e7;
-  --sound-muted: #b6c8cd;
-  --sound-line: #3a5761;
-  --sound-tint: #203741;
-  --sound-panel: #192c36;
-  --sound-gold: #f3cf8b;
-  --ink: var(--sound-ink);
-  --ink-2: var(--sound-muted);
-  --line: var(--sound-line);
-  --surface: var(--sound-panel);
-  --surface-2: var(--sound-tint);
-  --info-soft: #29424b;
-  --accent-soft: #263f48;
-  --info-ink: var(--sound-gold);
   max-width: 660px;
   max-height: calc(100dvh - max(12px, env(safe-area-inset-top, 0px)));
-  background: #10212b;
-  color: var(--sound-ink);
-  color-scheme: dark;
+  background: var(--bg);
+  color: var(--ink);
 }
 
 .sound-workspace .sheet__header {
   z-index: 3;
   padding: 12px 18px;
-  background: #10212b;
+  background: var(--surface);
 }
 
 .sound-workspace .sheet__title {
-  color: var(--sound-gold);
+  color: var(--ink);
   font-size: clamp(1.4rem, 5.8vw, 2rem);
 }
 
 .sound-workspace .btn-close,
 .sound-workspace .quick-add-back {
   background: transparent;
-  border-color: var(--sound-line);
+  border-color: var(--field-border);
 }
 
 .sound-workspace .quick-add-options { padding: 0 16px calc(12px + env(safe-area-inset-bottom, 0px)); }
@@ -54,7 +39,7 @@
 }
 
 .sound-capture__header h3 { font-size: 1rem; font-weight: 740; }
-.sound-capture__header span { color: var(--sound-muted); font-size: .8rem; }
+.sound-capture__header span { color: var(--muted); font-size: .8rem; }
 
 .sound-frequency {
   display: grid;
@@ -66,7 +51,7 @@
 .sound-frequency__time {
   display: flex;
   justify-content: space-between;
-  color: var(--sound-muted);
+  color: var(--muted);
   font: 600 .72rem/1 ui-monospace, monospace;
 }
 
@@ -76,7 +61,7 @@
 .sound-frequency__plot {
   position: relative;
   isolation: isolate;
-  border: 1px solid var(--sound-line);
+  border: 1px solid var(--line);
   border-radius: 10px;
   overflow: hidden;
 }
@@ -96,14 +81,14 @@
   inset-block: 0;
   inset-inline-start: var(--sound-cursor, 0%);
   width: 2px;
-  background: var(--sound-gold);
+  background: var(--aviandra-gold);
   pointer-events: none;
 }
 
 .sound-workspace #soundTimeline { padding: 0; border: 0; background: transparent; }
-.sound-workspace #soundWaveform { height: 26px; color: #a9c6cb; --sound-hit: #f3cf8b; }
+.sound-workspace #soundWaveform { height: 26px; color: var(--icon-ink); --sound-hit: var(--gold-ink); }
 .sound-workspace .sound-ruler { display: none; }
-.sound-workspace #soundCaptureState { color: var(--sound-ink); }
+.sound-workspace #soundCaptureState { color: var(--ink); }
 
 .sound-spectral-nav,
 .sound-clip-actions:has(button:not([hidden])) {
@@ -116,11 +101,11 @@
 .sound-clip-actions button,
 .sound-spectral-nav button {
   min-height: 44px;
-  border: 1px solid var(--sound-line);
+  border: 1px solid var(--field-border);
   border-radius: 9px;
   padding: 7px 12px;
-  background: var(--sound-panel);
-  color: var(--sound-ink);
+  background: var(--surface);
+  color: var(--ink);
   text-align: start;
   font-size: .83rem;
 }
@@ -128,7 +113,7 @@
 .sound-spectral-nav button { flex: 1; }
 .sound-workspace :is(.sound-species, #soundReview fieldset) {
   border: 0;
-  border-block-start: 1px solid var(--sound-line);
+  border-block-start: 1px solid var(--line);
   border-radius: 0;
   padding: 14px 2px 4px;
   background: transparent;
@@ -141,7 +126,7 @@
   z-index: 2;
   margin-inline: -16px;
   padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
-  background: #10212b;
+  background: var(--surface);
 }
 
 .sound-workspace #soundRecord {
@@ -150,8 +135,9 @@
   justify-content: center;
   gap: 10px;
   border-radius: 50px;
-  background: var(--sound-gold);
-  color: #192b31;
+  background: var(--field-cta);
+  color: var(--field-cta-text);
+  border: 1px solid var(--field-cta-border);
 }
 
 .sound-workspace #soundRecord::before {
@@ -165,8 +151,12 @@
 .sound-workspace [data-sound-mode="recording"] #soundRecord { background: #f2aaaa; }
 .sound-workspace [data-sound-mode="recording"] #soundRecord::before { border-radius: 2px; }
 .sound-workspace [data-sound-mode="review"] .sound-record-dock { display: none; }
-.sound-workspace #soundElapsed { font-family: ui-monospace, monospace; color: var(--sound-gold); }
-.sound-workspace #soundSave { background: var(--sound-gold); color: #192b31; }
+.sound-workspace #soundElapsed { font-family: ui-monospace, monospace; color: var(--gold-ink); }
+.sound-workspace #soundSave {
+  background: var(--field-cta);
+  color: var(--field-cta-text);
+  border: 1px solid var(--field-cta-border);
+}
 
 @media (max-width: 600px) {
   .quick-add-sheet.sound-workspace {

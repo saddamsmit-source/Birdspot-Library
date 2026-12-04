@@ -869,7 +869,7 @@
   background: var(--camera-control);
   font: inherit;
 }
-.photo-settings__controls select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.photo-settings__controls select:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .photo-settings__result { display: grid; gap: 8px; }
 .photo-settings__result p, .photo-settings__result dl, .photo-settings__result dd { margin: 0; }
 .photo-settings__result p { font-size: .82rem; line-height: 1.4; }

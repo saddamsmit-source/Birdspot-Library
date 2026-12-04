@@ -110,32 +110,18 @@
   z-index:4;
 }
 
-/* Waarnemingsformulier: warm papier, rustige groepen en vaste acties. */
+/* Waarnemingsformulier: dezelfde lagen als de rest van de app. */
 #addSightingSheet {
-  --sighting-entry-paper: #f4eee3;
-  --sighting-entry-panel: #fffbf3;
-  --sighting-entry-line: #a0917d;
-  --sighting-entry-highlight: #e9d9bc;
-}
-@media (prefers-color-scheme:dark) {
-  :root:not([data-theme="light"]) #addSightingSheet {
-    --sighting-entry-paper: #24231f;
-    --sighting-entry-panel: #312c26;
-    --sighting-entry-line: #847561;
-    --sighting-entry-highlight: #463b2d;
-  }
-}
-:root[data-theme="dark"] #addSightingSheet {
-  --sighting-entry-paper: #24231f;
-  --sighting-entry-panel: #312c26;
-  --sighting-entry-line: #847561;
-  --sighting-entry-highlight: #463b2d;
+  --sighting-entry-paper: var(--bg);
+  --sighting-entry-panel: var(--surface);
+  --sighting-entry-line: var(--field-border);
+  --sighting-entry-highlight: var(--surface-2);
 }
 #addSightingSheet.sheet-overlay {
   align-items:flex-end;
   overflow:hidden;
   padding:0;
-  background:rgba(3,18,15,.68);
+  background:var(--overlay-scrim);
 }
 #addSightingSheet .sheet {
   box-sizing:border-box;

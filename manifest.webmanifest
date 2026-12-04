@@ -4,8 +4,8 @@
   "description": "Persoonlijke vogelwaarnemingen bibliotheek",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0C2820",
-  "theme_color": "#17382C",
+  "background_color": "#0D231A",
+  "theme_color": "#0D231A",
   "lang": "nl",
   "icons": [
     {

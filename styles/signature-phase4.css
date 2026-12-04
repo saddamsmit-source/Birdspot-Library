@@ -159,13 +159,13 @@
   border:1px solid var(--line);border-radius:12px;
 }
 .film-studio-setting button.is-active {
-  background:linear-gradient(120deg,#173e33,#2d6855);
-  color:#f9f1df;border-color:rgba(216,186,123,.35);
+  background:var(--field-selected);
+  color:var(--field-cta-text);border-color:var(--field-cta-border);
 }
 .film-studio-title-label input:focus-visible,
 .film-studio-setting button:focus-visible,
 .film-studio-shot button:focus-visible,
-.film-studio-preview-controls button:focus-visible {outline:2px solid var(--signature-teal);outline-offset:2px;}
+.film-studio-preview-controls button:focus-visible {outline:2px solid var(--focus-ring);outline-offset:2px;}
 .film-studio-format-note {
   margin-top:21px;padding:13px 14px;border-radius:12px;font-size:11px;line-height:1.55;
   background:var(--surface-2);border-left:3px solid #c8a36d;color:var(--ink-2);
@@ -199,9 +199,9 @@
 }
 .film-studio-shot-actions button:last-child {color:#b46c63;}
 .film-studio-shot-actions button:disabled {opacity:.22;cursor:not-allowed;}
-.film-studio-add-more {font-size:12px;color:var(--brand-mid);font-weight:800;margin-top:16px;padding:8px 0;}
+.film-studio-add-more {font-size:12px;color:var(--icon-ink);font-weight:800;margin-top:16px;padding:8px 0;}
 .film-studio-panel--export {
-  background:linear-gradient(160deg,#102d2a,#1b4a3e);
+  background:linear-gradient(160deg,var(--aviandra-forest),var(--aviandra-raised));
   border:1px solid rgba(222,191,127,.27);
   color:#f2e9d8;
   box-shadow:0 14px 38px rgba(6,37,30,.2);
@@ -212,8 +212,8 @@
 .film-studio-primary {
   display:block;width:100%;border-radius:14px;padding:16px 10px;
   font-size:14px;font-weight:850;
-  background:linear-gradient(110deg,#d7b677,#f0d59c 52%,#c7a16c);
-  color:#162b22;
+  background:var(--field-cta);
+  color:var(--field-cta-text);
   box-shadow:0 7px 22px rgba(13,27,22,.25),inset 0 1px 0 rgba(255,255,255,.35);
   transition:transform .2s,filter .2s;
 }
@@ -238,7 +238,7 @@
 .film-studio-result h4 {font-family:var(--font-display);font-size:22px;margin:9px 0 13px;color:#fff4e4;}
 .film-studio-result video {display:block;width:100%;max-height:380px;border-radius:11px;background:#071c1a;}
 .film-studio-download {
-  display:block;margin-top:17px;background:#d8b77e;color:#142820;
+  display:block;margin-top:17px;background:var(--field-cta);color:var(--field-cta-text);
   border-radius:11px;text-align:center;padding:13px;
   text-decoration:none;font-size:13px;font-weight:850;
 }
@@ -246,7 +246,7 @@
 .film-studio-media-launch {
   display:block;margin-top:19px;width:100%;
   padding:14px 16px;border:1px solid rgba(233,210,169,.46);
-  color:#102c24;background:linear-gradient(130deg,#e7c992,#cda86e);
+  color:var(--field-cta-text);background:var(--field-cta);
   font-weight:800;border-radius:12px;font-size:13px;
 }
 .signature-home-link--film {
