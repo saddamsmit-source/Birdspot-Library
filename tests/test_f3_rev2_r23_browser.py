@@ -51,6 +51,7 @@ def main():
                             expect(image).to_be_visible()
                             assert urlparse(image.get_attribute('src')).path == '/assets/showcase/sp084-portrait-crop.webp'
                             assert image.evaluate('async img => { await img.decode(); return img.naturalWidth; }') == 1000
+                        panel.locator('.guide-recognition-voice > summary').click()
                         expect(panel.locator('.sd-audio-status')).to_contain_text('nog niet onafhankelijk bevestigd')
                         playback = panel.evaluate('''async el=>{
                           const out=[];

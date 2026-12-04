@@ -100,6 +100,7 @@ export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, p
         '</div>' + intro.gallery + '</div><div class="guide-detail-reading">' +
         '<div class="guide-detail-media-bar"><div class="guide-audio" hidden></div>' +
         (hasSpeciesModel(s.id) ? '<div class="guide-detail-actions">' + speciesModelButton + '</div>' : '') + '</div>' +
+        '<p id="guideAudioWarning" class="guide-audio-warning" hidden></p>' +
         '<p class="guide-detail-feedback" role="status" hidden></p>' +
         intro.content + '</div></div>' +
         '<div class="sd-guide-cover-choices" hidden>' +

@@ -5,6 +5,7 @@ from base64 import b64decode
 from io import BytesIO
 import json
 from pathlib import Path
+import re
 import threading
 
 from PIL import Image, ImageChops
@@ -51,9 +52,14 @@ def check_hero(page):
     assert (width, height) == (1440, 1800)
     check_credit(hero, 'Charles J. Sharp', 'CC BY-SA 4.0')
     close_zoom(page, hero.get_by_role('button', name='Vergroot hoofdfoto'))
-    male = page.locator('[data-plumage="adult_m"]')
-    expect(male.locator('.sd-hero-ref')).to_have_text('Foto: de hoofdfoto bovenaan deze kaart.')
+    male = page.locator('[data-recognition-row="adult_m"]')
+    male.locator('summary').click()
+    link = male.locator('[data-guide-gallery-return="0"]')
+    expect(link).to_be_visible()
+    expect(link).to_have_accessible_name('Naar foto 1 · Mannetje')
     expect(male.locator('img')).to_have_count(0)
+    link.click()
+    expect(image).to_have_attribute('src', re.compile(r'sp029-hero-sharp\.webp$'))
 
 
 def check_view(page, base, bird, files):

@@ -1067,6 +1067,13 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
 .guide-detail-media-bar:not(:has(.guide-audio:not([hidden]),[data-open-species-model])) { display:none; }
 .guide-detail-media-bar .guide-audio { flex:1;min-width:0;border:0;background:none; }
 .guide-detail-media-bar .guide-audio-row { padding:0;min-height:44px; }
+.guide-audio-warning {
+  margin:5px 0 1px;
+  color:var(--guide-muted);
+  font-size:.78rem;
+  line-height:1.4;
+}
+.guide-audio-warning[hidden] { display:none; }
 .guide-detail-actions { flex:none;padding:0; }
 .guide-detail-actions [data-open-species-model] {
   display:flex;

@@ -23,6 +23,13 @@ export function mountGuideAudio(sheet, voice, voiceJump) {
     <output>–:––</output>`;
   player.querySelector('.guide-audio-caption span').textContent = label;
   const play = player.querySelector('.guide-audio-toggle');
+  const warning = voice.querySelector('.sd-audio-status');
+  if (warning) {
+    const notice = sheet.querySelector('#guideAudioWarning');
+    notice.textContent = warning.textContent;
+    notice.hidden = false;
+    play.setAttribute('aria-describedby',notice.id);
+  }
   const progress = player.querySelector('input');
   const duration = player.querySelector('output');
   const sync = () => {

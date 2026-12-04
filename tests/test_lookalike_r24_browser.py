@@ -24,6 +24,7 @@ def main():
                         p.locator(f'#sdPanel-herkenning [data-compare-species="{sid}"]').first.click();expect(p.locator('.signature-species-detail-sheet h2')).to_have_text(name);prior.close(p)
                     for name,sid in [('Kwak','sp085'),('Grauwe Gans','sp086'),('Wilde Eend','sp089')]:
                         open_species(p,name,sid);panel=p.locator('#sdPanel-herkenning');expect(panel.locator('.sd-audio-status')).to_contain_text('nog niet onafhankelijk bevestigd')
+                        panel.locator('.guide-recognition-voice > summary').click()
                         panel.locator('.sd-audio-credits > summary').focus();p.keyboard.press('Enter');expect(panel.locator('.sd-audio-state',has_text='Niet gecontroleerd')).to_have_count(2)
                         playback=panel.evaluate('''async el=>{const out=[];for(const a of el.querySelectorAll('.sd-audio audio')){a.muted=true;a.load();if(a.readyState<1)await new Promise((ok,no)=>{a.onloadedmetadata=ok;a.onerror=()=>no(Error('audio metadata'));setTimeout(()=>no(Error('timeout')),8000);});await a.play();await new Promise(ok=>setTimeout(ok,180));out.push({duration:a.duration,advanced:a.currentTime>0});a.pause();}return out;}''');assert len(playback)==2 and all(x['duration']>0 and x['advanced'] for x in playback),playback
                         if width==390:

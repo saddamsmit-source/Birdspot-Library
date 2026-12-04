@@ -261,7 +261,9 @@ def main():
 
         def guide_photo_zoom_back():
             open_species(page, 'Merel', 'sp045')
-            button = select_photo(gallery(page,additional=True).first)
+            photos = gallery(page,additional=True)
+            button = (select_photo(photos.first) if photos.count()
+                      else page.locator('#sdPanel-herkenning .sd-field-photo').first)
             img = button.locator('img')
             expect(img).to_be_visible()
             src = img.get_attribute('src')
