@@ -134,6 +134,7 @@ def main():
                 # The Kenmerken shortcut opens the first viewport of the detailed recognition content.
                 # The tab bar stays at the bottom, above the main navigation.
                 p.locator('[data-guide-anchor="guideRecognition"]').click()
+                expect(quick).to_be_focused()
                 crit_top, crit_bottom, first, limit = p.evaluate("""() => {
                   const header = document.querySelector('.signature-species-detail-top').getBoundingClientRect();
                   const tabs = document.querySelector('.sd-tabs').getBoundingClientRect();

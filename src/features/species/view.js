@@ -956,7 +956,10 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   }
   const jump = (tab,anchor) => {
     selectTab(tab);
-    const target = sheet.querySelector('#' + anchor);
+    const section = sheet.querySelector('#' + anchor);
+    const target = anchor === 'guideRecognition'
+      ? section?.querySelector(':scope > :is(.kb-quick,.sd-callout)') || section
+      : section;
     if (!target) return;
     if (!target.matches('button')) target.tabIndex = -1;
     target.focus({preventScroll:true});

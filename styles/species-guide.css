@@ -952,6 +952,7 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
 .guide-detail-tiles button small { color:var(--guide-muted);font:500 .68rem/1.14 var(--font-body); }
 .guide-detail [data-guide-month-map],
 .guide-detail #guideRecognition,
+.guide-detail #guideRecognition > :is(.kb-quick,.sd-callout),
 .guide-detail #guideHabitat,
 .guide-detail #sdVoice { scroll-margin-block-start:63px; }
 .guide-compare-link {
