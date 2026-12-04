@@ -11,7 +11,10 @@ import { guideImageSource, guidePicture } from './guideViews.js';
 
 function detailIntro(bird,photos,showPhotoLabels) {
   const snapshot = bird.fieldmarks || '';
-  const badges = [...new Set([CATEGORY_BADGES[bird.category], bird.breeding === 'ja' ? 'Broedvogel' : null].filter(Boolean))];
+  const badges = [
+    [CATEGORY_BADGES[bird.category], bird.category, 'leaf'],
+    [bird.breeding === 'ja' ? 'Broedvogel' : '', 'broed', 'calendar'],
+  ].filter(([label], index, all) => label && (index === 0 || label !== all[0][0]));
   const compare = overviewComparisons(bird.id);
   const links = [
     ['waar','guideHabitat','tree','Habitat','Leefgebied'],
@@ -20,9 +23,10 @@ function detailIntro(bird,photos,showPhotoLabels) {
     ['waar','guideDistribution','pin','Verspreiding','Open de kaart'],
   ];
   return {
-    badges: badges.length ? '<div class="guide-detail-badges">' + badges.map(label => '<span>'+escHtml(label)+'</span>').join('') + '</div>' : '',
+    badges: badges.length ? `<div class="guide-detail-badges">${badges.map(([label, kind, icon]) =>
+      `<span data-month-kind="${escHtml(kind)}">${appIcon(icon)}${escHtml(label)}</span>`).join('')}</div>` : '',
     gallery: photos.length > 1 ? `<div class="guide-gallery-bar">
-      <div class="guide-gallery-strip" role="group" aria-label="Gidsfoto’s">
+      <div class="guide-gallery-strip" data-gallery-size="${photos.length}" role="group" aria-label="Gidsfoto’s">
         ${photos.map((photo,index) => {
           const role = showPhotoLabels ? guidePhotoRole(photo) : guideGalleryRole(photo,index,bird.id);
           return `<button type="button" class="guide-gallery-thumb" data-gallery-index="${index}" aria-pressed="${index === 0}"
@@ -68,7 +72,8 @@ export function createSpeciesDetail(s, {guidePhoto, gallery, linkedDetail, photo
   const stockHero = guidePhoto
     ? '<button type="button" class="sd-hero-photo" data-guide-image="' + escHtml(assetUrl(guidePhoto.image)) + '"' +
         ' data-photo-label="' + escHtml(photoTrial ? guidePhotoRole(guidePhoto) : guideGalleryRole(guidePhoto,0,s.id)) + '"' +
-        ' aria-label="' + (heroExtras.length ? 'Vergroot hoofdfoto, 1 van ' + heroPhotos.length + '; veeg of gebruik de pijlen voor de volgende' : 'Vergroot hoofdfoto') + '">' +
+        ' aria-label="Vergroot hoofdfoto · ' + escHtml(photoTrial ? guidePhotoRole(guidePhoto) : guideGalleryRole(guidePhoto,0,s.id)) +
+        (gallery.length > 1 ? ' · 1 van ' + gallery.length : '') + '">' +
       '<img class="species-guide-photo" data-src="' + escHtml(assetUrl(guidePhoto.image)) + '" alt="' + escHtml(guidePhoto.alt) + '">' +
       '<span class="guide-photo-status" role="status" hidden>Gidsfoto niet beschikbaar</span></button>' + photoInfoMarkup(guidePhoto) +
       (heroExtras.length
@@ -98,12 +103,13 @@ export function createSpeciesDetail(s, {guidePhoto, gallery, linkedDetail, photo
         '<div class="signature-species-detail-hero' + (guidePhoto ? ' has-guide-photo' : '') + '">' +
           '<div id="detailThumb-' + escHtml(s.id) + '" class="signature-species-detail-image">' +
             personalGuideSlot('hero', 'Hoofdfoto', stockHero) + '</div>' +
-          '<div class="signature-species-detail-intro"><span class="signature-eyebrow">' + escHtml(s.family) + '</span>' +
+          '<div class="signature-species-detail-intro">' +
             '<h2>' + escHtml(s.nameNL) + '</h2>' +
             '<p class="signature-species-detail-names"><em lang="la">' + escHtml(s.nameSci) + '</em>' +
             (s.nameEN ? '<span><span aria-hidden="true">· </span><span lang="en">' + escHtml(s.nameEN) + '</span></span>' : '') +
             '</p><div class="guide-hero-meta">' + intro.badges + (gallery.length > 1 ?
-            '<output id="guideGalleryCount" aria-label="Geselecteerde foto">1 / ' + gallery.length + '</output>' : '') + '</div></div>' +
+            '<output id="guideGalleryCount" aria-label="Geselecteerde foto">' + appIcon('camera') + '<span>1 / ' + gallery.length + '</span></output>' : '') + '</div>' +
+            '<span class="signature-eyebrow">' + escHtml(s.family) + '</span></div>' +
         '</div>' + intro.gallery + '</div><div class="guide-detail-reading">' +
         '<div class="guide-detail-media-bar"><div class="guide-audio" hidden></div>' +
         (hasSpeciesModel(s.id) ? '<div class="guide-detail-actions">' + speciesModelButton + '</div>' : '') + '</div>' +
@@ -119,7 +125,6 @@ export function createSpeciesDetail(s, {guidePhoto, gallery, linkedDetail, photo
           '</div><p class="sd-guide-cover-hint">Kies welke foto je als eerste ziet in Soorten.</p>' +
           '<p class="sd-guide-status" role="status"></p>' +
         '</div>' +
-        tabBar('herkenning') +
         '<div class="sd-panel" id="sdPanel-herkenning" role="tabpanel" aria-labelledby="sdTab-herkenning"><div id="guideRecognition">' + recognitionPanel(s, null, true) + '</div></div>' +
         '<div class="sd-panel" id="sdPanel-status" role="tabpanel" aria-labelledby="sdTab-status" hidden>' + statusPanel(s) + '</div>' +
         '<div class="sd-panel" id="sdPanel-waar" role="tabpanel" aria-labelledby="sdTab-waar" hidden>' + wherePanel(s) + '</div>' +
@@ -139,7 +144,7 @@ export function createSpeciesDetail(s, {guidePhoto, gallery, linkedDetail, photo
           '<div id="sdMineStats"></div>' +
           '<div id="speciesDetailSightings" class="detail-sightings-list">' +
             '<div class="detail-photos-loading"><span class="spinner" aria-hidden="true"></span></div></div>' +
-        '</div>' +
+        '</div>' + tabBar('herkenning') +
       '</div></div>';
 
   return sheet;

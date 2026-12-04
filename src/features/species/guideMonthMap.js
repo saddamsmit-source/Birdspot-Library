@@ -6,9 +6,10 @@ import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
 
 const SEASONS = [['lente',4], ['zomer',7], ['herfst',10], ['winter',1]];
-const OBSERVATION_SOURCE = ['https://doi.org/10.15468/aomfnb','EOD – eBird Observation Dataset via GBIF','CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'];
-const BREEDING_SOURCE = ['https://doi.org/10.15468/n3rm4u','NIOO-KNAW / SPI-Birds via GBIF','CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'];
-const WINTER_SOURCE = ['https://doi.org/10.15468/lj0udq','INBO Watervogels via GBIF','CC0 1.0','https://creativecommons.org/publicdomain/zero/1.0/'];
+const OBSERVATION_SOURCE = ['https://doi.org/10.15468/aomfnb','EOD – eBird Observation Dataset via GBIF','CC BY 4.0','https://creativecommons.org/licenses/by/4.0/','eBird via GBIF'];
+const BREEDING_SOURCE = ['https://doi.org/10.15468/n3rm4u','NIOO-KNAW / SPI-Birds via GBIF','CC BY 4.0','https://creativecommons.org/licenses/by/4.0/','NIOO-KNAW via GBIF'];
+const WINTER_SOURCE = ['https://doi.org/10.15468/lj0udq','INBO Watervogels via GBIF','CC0 1.0','https://creativecommons.org/publicdomain/zero/1.0/','INBO via GBIF'];
+const BANDS = [24,99,499,Infinity];
 const [MIN_X,MIN_Y,WIDTH,HEIGHT] = MAP_VIEW_BOX.split(' ').map(Number);
 
 function sourceLinks([url,name,license,licenseUrl]) {
@@ -21,9 +22,9 @@ function coordinates(index) {
   return [(index % MAP_COLUMNS) * MAP_CELL,Math.floor(index / MAP_COLUMNS) * MAP_CELL];
 }
 
-function marker([index,count], bands) {
+function marker([index,count]) {
   const [x,y] = coordinates(index);
-  const band = bands.findIndex(max => count <= max);
+  const band = BANDS.findIndex(max => count <= max);
   return `<circle class="guide-month-mark" data-band="${band}" cx="${x+MAP_CELL/2}" cy="${y+MAP_CELL/2}" r="${[9,15,22,28][band]}"/>`;
 }
 
@@ -42,7 +43,7 @@ function grid(covered, visible, suppressed) {
   return `<g class="guide-month-grid" clip-path="url(#guideMonthNL)" aria-hidden="true">${rectangles.join('')}</g>`;
 }
 
-function mapMarkup(bird, title, vectors, marks, coverageMarkup) {
+function mapMarkup(bird, {title, vectors, cells, coverage = '', source}) {
   return `<div class="guide-month-frame">
     <div class="guide-map-badge">${escHtml(title)}</div>
     <svg class="guide-month-svg" viewBox="${MAP_VIEW_BOX}" role="img"
@@ -55,12 +56,13 @@ function mapMarkup(bird, title, vectors, marks, coverageMarkup) {
       ${['GBR','FRA','BEL','DEU'].map(id => `<path class="guide-month-neighbour" d="${MAP_PATHS[id]}"/>`).join('')}
       <path class="guide-month-land" fill-rule="evenodd" d="${MAP_PATHS.NLD}"/>
       <path class="guide-month-water" d="${MAP_PATHS.water}"/>
-      ${coverageMarkup}
+      ${coverage}
       <path class="guide-month-outline" fill-rule="evenodd" d="${MAP_PATHS[vectors]}"/>
       <g class="guide-month-labels" aria-hidden="true"><text x="620" y="835">Noordzee</text><text x="1325" y="1285">Duitsland</text>
         <text x="770" y="1450">België</text></g>
-      <g class="guide-month-marks" aria-hidden="true">${marks}</g>
+      <g class="guide-month-marks" aria-hidden="true">${cells.map(marker).join('')}</g>
     </svg>
+    <span class="guide-month-map-credit">${escHtml(source[4])} · Natural Earth</span>
     <div class="guide-month-zoom" role="group" aria-label="Kaart vergroten of verkleinen">
       <button type="button" data-map-zoom="in" aria-label="Kaart inzoomen">+</button>
       <button type="button" data-map-zoom="out" aria-label="Kaart uitzoomen" disabled>−</button>
@@ -68,55 +70,59 @@ function mapMarkup(bird, title, vectors, marks, coverageMarkup) {
   </div>`;
 }
 
-function legend(bands, metric, showCoverage) {
-  const values = bands.map((max,index) => {
-    const min = index ? bands[index-1]+1 : 5;
+function legend(metric) {
+  const values = BANDS.map((max,index) => {
+    const min = index ? BANDS[index-1]+1 : 5;
     return Number.isFinite(max) ? `${min}–${max}` : `≥ ${min}`;
   });
   return `<p class="guide-month-metric">${metric}</p>
     <ul class="guide-month-legend" aria-label="${escHtml(metric)}">${values.map((entry,index) =>
-      `<li><i data-band="${index}" aria-hidden="true"></i>${entry}</li>`).join('')}</ul>
-    ${showCoverage ? '<p class="guide-month-key"><span>Leeg · 0 meldingen</span><span>Gearceerd · onvoldoende bronactiviteit</span><span>Gestippeld · 1–4 meldingen afgeschermd</span></p>' : ''}`;
+      `<li><i data-band="${index}" aria-hidden="true"></i>${entry}</li>`).join('')}</ul>`;
+}
+
+function availableLayer(bird, options) {
+  const {metric,description,source,coverage} = options;
+  return {
+    content: `${mapMarkup(bird, options)}${legend(metric)}<p class="sr-only" id="guideMonthDescription">${escHtml(description)}</p>`,
+    details: `<p>${escHtml(description)}</p>${coverage ? '<p class="guide-month-key">Leeg · 0 meldingen · Gearceerd · onvoldoende bronactiviteit · Gestippeld · 1–4 meldingen afgeschermd</p>' : ''}
+      <p class="guide-month-attribution">${sourceLinks(source)}</p>`,
+  };
+}
+
+function unavailableLayer(message) {
+  return {content:`<p class="guide-month-absence">${escHtml(message)}</p>`,details:''};
 }
 
 function layerMarkup(bird, layer, month) {
   const label = MONTH_NAMES[month-1];
-  const mayBeMissing = '<p class="guide-month-absence">Voor deze soort en laag zijn geen gecontroleerde kaartgegevens beschikbaar.</p>';
   if (layer === 'breed') {
-    const data = BREEDING_MAPS[bird.id];
-    if (!data?.length) return mayBeMissing;
-    const bands = [24,99,499,Infinity];
-    return mapMarkup(bird,'Nederland · broedseizoen 2023','NLD',data.map(x=>marker(x,bands)).join(''),'') +
-      legend(bands,'Aantal broedparen per vak · steekproef nestkastlocaties',false) +
-      `<p id="guideMonthDescription">Enkele onderzochte locaties. Lege vakken vallen buiten de getoonde steekproef of drempel.</p>
-        <p class="guide-month-attribution">${sourceLinks(BREEDING_SOURCE)}</p>`;
+    const cells = BREEDING_MAPS[bird.id];
+    if (!cells?.length) return unavailableLayer('Voor deze soort en laag zijn geen gecontroleerde kaartgegevens beschikbaar.');
+    return availableLayer(bird,{title:'Nederland · broedseizoen 2023',vectors:'NLD',cells,source:BREEDING_SOURCE,
+      metric:'Aantal broedparen per vak · steekproef nestkastlocaties',
+      description:'Enkele onderzochte locaties. Lege vakken vallen buiten de getoonde steekproef of drempel.'});
   }
   if (layer === 'winter') {
-    const data = WINTER_MAPS[bird.id]?.[month];
-    if (!data?.length) return `<p class="guide-month-absence">Geen getoonde wintertellingen in ${escHtml(label)}. Kies oktober tot en met maart.</p>`;
-    const bands = [24,99,499,Infinity];
-    return mapMarkup(bird,`Vlaanderen · ${label.toLowerCase()}`,'BEL',data.map(x=>marker(x,bands)).join(''),'') +
-      legend(bands,'Positieve watervogeltellingen per vak · 2010–2016',false) +
-      `<p id="guideMonthDescription">Onderzochte Vlaamse wetlands binnen het kaartvenster. Een leeg vak kan buiten het telgebied vallen.</p>
-        <p class="guide-month-attribution">${sourceLinks(WINTER_SOURCE)}</p>`;
+    const cells = WINTER_MAPS[bird.id]?.[month];
+    if (!cells?.length) return unavailableLayer(`Geen getoonde wintertellingen in ${label}. Kies oktober tot en met maart.`);
+    return availableLayer(bird,{title:`Vlaanderen · ${label.toLowerCase()}`,vectors:'BEL',cells,source:WINTER_SOURCE,
+      metric:'Positieve watervogeltellingen per vak · 2010–2016',
+      description:'Onderzochte Vlaamse wetlands binnen het kaartvenster. Een leeg vak kan buiten het telgebied vallen.'});
   }
   const data = MONTH_MAPS[bird.id]?.[month-1];
-  if (!data) return `<p class="guide-month-absence">Geen kaartgegevens voor ${escHtml(label)}.${DISTRIBUTION[bird.id] ?
-    ' De jaarrondkaart toont alle seizoenen samen.' : ''}</p>`;
+  if (!data) return unavailableLayer(`Geen kaartgegevens voor ${label}.${DISTRIBUTION[bird.id] ?
+    ' De jaarrondkaart toont alle seizoenen samen.' : ''}`);
   const [cells,suppressed] = data;
-  const coverage = MONTH_COVERAGE[month-1];
-  const bands = [24,99,499,Infinity];
-  return mapMarkup(bird,`Nederland · ${label.toLowerCase()}`,'NLD',
-    cells.map(entry=>marker(entry,bands)).join(''),grid(coverage,cells,suppressed)) +
-    legend(bands,`Openbare meldingen per vak · ${GBIF_YEARS}`,true) +
-    `<p id="guideMonthDescription">${cells.length} vakken met minstens vijf meldingen. Elk vak is circa 24 km breed.</p>
-      <p class="guide-month-attribution">${sourceLinks(OBSERVATION_SOURCE)}</p>`;
+  return availableLayer(bird,{title:`Nederland · ${label.toLowerCase()}`,vectors:'NLD',cells,source:OBSERVATION_SOURCE,
+    coverage:grid(MONTH_COVERAGE[month-1],cells,suppressed),metric:`Openbare meldingen per vak · ${GBIF_YEARS}`,
+    description:`${cells.length} vakken met minstens vijf meldingen. Elk vak is circa 24 km breed.`});
 }
 
 export function monthMapMarkup(bird, annualMap) {
   const month = ({sp030:4,sp114:7,sp130:1})[bird.id] || 1;
   const status = CATEGORY_BADGES[bird.category];
   const hasMonthlyData = Boolean(MONTH_MAPS[bird.id]);
+  const initial = layerMarkup(bird,'records',month);
   return `<section class="guide-month-map" aria-labelledby="guideDistribution" data-guide-month-map="${bird.id}">
     <h3 id="guideDistribution">${escHtml(bird.nameNL)}</h3><p class="guide-map-latin" lang="la">${escHtml(bird.nameSci)}</p>
     <div class="guide-map-context">${status ? `<span class="guide-map-status" data-month-kind="${escHtml(bird.category)}">${escHtml(status)}</span>` : '<span></span>'}<span>Verspreiding</span></div>
@@ -125,21 +131,21 @@ export function monthMapMarkup(bird, annualMap) {
       <button type="button" data-month-layer="breed" aria-pressed="false">Broedkaart</button>
       ${WINTER_MAPS[bird.id] ? '<button type="button" data-month-layer="winter" aria-pressed="false">Overwintering</button>' : ''}
     </div>
-    <div class="guide-month-layer">${layerMarkup(bird,'records',month)}</div>
+    <div class="guide-month-layer">${initial.content}</div>
     ${!hasMonthlyData ? `<div class="guide-month-annual">${annualMap}</div>` : ''}
     <div class="guide-month-controls">
       <div class="guide-month-head"><label for="guideMonthInput">Maand selecteren</label><output for="guideMonthInput">${MONTH_NAMES[month-1]}</output></div>
-      <input id="guideMonthInput" type="range" min="1" max="12" step="1" value="${month}" aria-valuetext="${MONTH_NAMES[month-1]}">
-      <div class="guide-month-ticks" aria-hidden="true">${MONTH_KEYS.map(name=>'<span>'+name+'</span>').join('')}</div>
+      <input id="guideMonthInput" type="range" min="1" max="12" step="1" value="${month}" style="--guide-month-progress:${(month-1)/11*100}%" aria-valuetext="${MONTH_NAMES[month-1]}">
+      <div class="guide-month-ticks" aria-hidden="true">${MONTH_KEYS.map((name,index) => `<span${index+1 === month ? ' class="is-current"' : ''}>${name}</span>`).join('')}</div>
       <div class="guide-month-seasons" role="group" aria-label="Seizoen">
         ${SEASONS.map(([key,representative]) =>
           `<button type="button" data-season-month="${representative}" aria-pressed="${GUIDE_SEASONS[key].months.includes(month-1)}">${GUIDE_SEASONS[key].label}</button>`).join('')}
       </div>
     </div>
     <details class="guide-month-source"><summary><span><strong>Bron en kaartdekking</strong><small>Meetperiode en legenda</small></span>${appIcon('chevronRight')}</summary>
-      <p>Maandmeldingen zijn een historische selectie uit eBird (Nederland, 2020–2025). Een vak heeft voldoende bronactiviteit voor het tonen van nul vanaf 30 vogelmeldingen uit diezelfde maand in de bron. Dit is geen gestandaardiseerde telinspanning. Geen stip betekent geen getoonde soortmelding of onvoldoende dekking.</p>
+      <div data-month-source>${initial.details}</div>
+      <p>Maandmeldingen zijn een historische selectie uit eBird (Nederland, 2020–2025). Een vak heeft voldoende bronactiviteit voor het tonen van nul vanaf 30 vogelmeldingen uit diezelfde maand in de bron. Dit is geen gestandaardiseerde telinspanning. Geen stip betekent geen getoonde soortmelding of onvoldoende dekking. Ook nul meldingen kunnen voorkomen waar de soort aanwezig was.</p>
       <p>De broedlaag gebruikt het meetjaar 2023 van NIOO-KNAW. Voor Smient toont de winterlaag geselecteerde wintertellingen uit Vlaamse wetlands (2010–2016). Er worden geen privéwaarnemingen of exacte locaties getoond.</p>
-      <p>${sourceLinks(OBSERVATION_SOURCE)}</p>
     </details>
     ${hasMonthlyData ? `<details class="guide-month-source guide-month-annual"><summary>Jaarrondkaart ${GBIF_YEARS}${appIcon('chevronRight')}</summary>${annualMap}</details>` : ''}
   </section>`;
@@ -149,6 +155,7 @@ export function mountMonthMap(sheet,bird) {
   const section = sheet.querySelector('[data-guide-month-map]');
   const slider = section.querySelector('input[type="range"]');
   const view = section.querySelector('.guide-month-layer');
+  const source = section.querySelector('[data-month-source]');
   const buttons = [...section.querySelectorAll('[data-month-layer]')];
   let selected = 'records';
   let zoom = 1;
@@ -165,13 +172,17 @@ export function mountMonthMap(sheet,bird) {
   function update() {
     const month = +slider.value;
     slider.setAttribute('aria-valuetext',MONTH_NAMES[month-1]);
+    slider.style.setProperty('--guide-month-progress',`${(month-1)/11*100}%`);
     section.querySelector('output').textContent = MONTH_NAMES[month-1];
+    section.querySelectorAll('.guide-month-ticks span').forEach((tick,index) => tick.classList.toggle('is-current',index+1 === month));
     section.querySelectorAll('[data-season-month]').forEach((button,index) =>
       button.setAttribute('aria-pressed',String(GUIDE_SEASONS[SEASONS[index][0]].months.includes(month-1))));
     section.querySelector('.guide-month-controls').hidden = selected === 'breed';
     section.querySelector('.guide-month-annual').hidden = selected !== 'records';
     buttons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.monthLayer === selected)));
-    view.innerHTML = layerMarkup(bird,selected,month);
+    const layer = layerMarkup(bird,selected,month);
+    view.innerHTML = layer.content;
+    source.innerHTML = layer.details;
     applyZoom();
   }
   slider.addEventListener('input',update);

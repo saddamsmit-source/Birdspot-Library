@@ -4,6 +4,14 @@ import { closePhotoInfo } from './photoInfo.js';
 const SWIPE_MIN_PX = 48;     // horizontale afstand voor een fotowissel
 const SWIPE_MAX_MS = 900;    // langzaam slepen telt niet als swipe
 
+export function photoSwipeStep(start, event) {
+  if (!start || start.id !== event.pointerId || event.type !== 'pointerup') return 0;
+  const dx = event.clientX - start.x;
+  const dy = event.clientY - start.y;
+  return Math.abs(dx) >= SWIPE_MIN_PX && Math.abs(dx) > Math.abs(dy) * 1.5 && performance.now() - start.t <= SWIPE_MAX_MS
+    ? (dx < 0 ? 1 : -1) : 0;
+}
+
 /** Open the same zoomable viewer for guide images and personal photos.
  *
  * FOT-01 (24-11-2026): met `items` (2 of meer) wordt dezelfde kijker een galerij:
@@ -168,12 +176,10 @@ export function openPhotoViewer({
     const start = swipe;
     swipe = null;
     // Alleen bij 1× zoom: een duidelijke horizontale veeg wisselt van foto.
-    if (!start || start.id !== event.pointerId || event.type !== 'pointerup' || zoom !== 1) return;
-    const dx = event.clientX - start.x;
-    const dy = event.clientY - start.y;
-    if (Math.abs(dx) >= SWIPE_MIN_PX && Math.abs(dx) > Math.abs(dy) * 1.5 && performance.now() - start.t <= SWIPE_MAX_MS) {
+    const direction = zoom === 1 ? photoSwipeStep(start,event) : 0;
+    if (direction) {
       suppressClick = true;
-      step(dx < 0 ? 1 : -1);
+      step(direction);
     }
   }
   viewport.addEventListener('pointerup', endDrag);
