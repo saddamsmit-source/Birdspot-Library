@@ -1,30 +1,40 @@
 import { appIcon } from '../../utils/icons.js';
 
+const adult = {pose:'staand', variant:'adult'};
+const egret = {pose:'staand', manifestId:'reigers', variant:'tripo', label:'Broedkleed'};
+
 const models = {
-  sp016: { id: 'grote-bonte-specht', title: 'Grote Bonte Specht · 3D', adultPair: true },
-  sp017: { id: 'kleine-bonte-specht', title: 'Kleine Bonte Specht · 3D', adultPair: true },
-  sp018: { id: 'zwarte-specht', title: 'Zwarte Specht · 3D', adultPair: true },
-  sp019: { id: 'groene-specht', title: 'Groene Specht · 3D', adultPair: true },
-  sp020: { id: 'middelste-bonte-specht', title: 'Middelste Bonte Specht · 3D', adultPair: true },
-  sp029: { id: 'koolmees', title: 'Koolmees · 3D', adultPair: true },
-  sp030: { id: 'pimpelmees', title: 'Pimpelmees · 3D', adultPair: true },
-  sp031: { id: 'matkop', title: 'Matkop · 3D', adultPair: true },
-  sp032: { id: 'glanskop', title: 'Glanskop · 3D', adultPair: true },
-  sp063: { id: 'goudhaantje', title: 'Goudhaantje · 3D', adultPair: true },
-  sp064: { id: 'vuurgoudhaan', title: 'Vuurgoudhaan · 3D', adultPair: true },
-  sp075: { id: 'ijsvogel', title: 'IJsvogel · mannetje en vrouwtje' },
-  sp082: { id: 'kleine-zilverreiger', title: 'Kleine Zilverreiger · 3D' },
-  sp245: { id: 'koereiger', title: 'Koereiger · 3D' },
-  sp005: { id: 'buizerd', title: 'Buizerd · 3D' },
-  sp253: { id: 'ruigpootbuizerd', title: 'Ruigpootbuizerd · 3D' },
+  sp016: { id: 'grote-bonte-specht', title: 'Grote Bonte Specht · 3D', comparison: adult },
+  sp017: { id: 'kleine-bonte-specht', title: 'Kleine Bonte Specht · 3D', comparison: adult },
+  sp018: { id: 'zwarte-specht', title: 'Zwarte Specht · 3D', comparison: adult },
+  sp019: { id: 'groene-specht', title: 'Groene Specht · 3D', comparison: adult },
+  sp020: { id: 'middelste-bonte-specht', title: 'Middelste Bonte Specht · 3D', comparison: adult },
+  sp029: { id: 'koolmees', title: 'Koolmees · 3D', comparison: adult },
+  sp030: { id: 'pimpelmees', title: 'Pimpelmees · 3D', comparison: adult },
+  sp031: { id: 'matkop', title: 'Matkop · 3D', comparison: adult },
+  sp032: { id: 'glanskop', title: 'Glanskop · 3D', comparison: adult },
+  sp063: { id: 'goudhaantje', title: 'Goudhaantje · 3D', comparison: adult },
+  sp064: { id: 'vuurgoudhaan', title: 'Vuurgoudhaan · 3D', comparison: adult },
+  sp075: { id: 'ijsvogel', title: 'IJsvogel · mannetje en vrouwtje', comparison: {pose:'staand', variant:'man'} },
+  sp082: { id: 'kleine-zilverreiger', title: 'Kleine Zilverreiger · 3D', comparison: egret },
+  sp245: { id: 'koereiger', title: 'Koereiger · 3D', comparison: egret },
+  sp005: { id: 'buizerd', title: 'Buizerd · 3D', comparison: {pose:'vlucht', variant:'midden'} },
+  sp253: { id: 'ruigpootbuizerd', title: 'Ruigpootbuizerd · 3D', comparison: {pose:'vlucht', variant:'adult'} },
 };
 
 export function hasSpeciesModel(speciesId) {
   return Object.hasOwn(models, speciesId);
 }
 
-export function hasAdultComparisonModel(speciesId) {
-  return models[speciesId]?.adultPair === true;
+export function comparisonModel(speciesId) {
+  const entry = models[speciesId];
+  if (!entry?.comparison) return null;
+  return {manifestId:entry.id, ...entry.comparison};
+}
+
+export function canCompareSpeciesModels(leftId, rightId) {
+  const left = comparisonModel(leftId);
+  return Boolean(left && left.pose === comparisonModel(rightId)?.pose);
 }
 
 export const speciesModelButton = `

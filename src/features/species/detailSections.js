@@ -351,8 +351,11 @@ function speciesComparisonGroups(id) {
 
 export function overviewComparisons(id) {
   return speciesComparisonGroups(id).map(group => {
-    const {ownPhoto, partnerPhoto, inFlight} = group.pairings[0];
-    return { bird: speciesById.get(group.partnerId), photo: partnerPhoto, ownPhoto, inFlight };
+    const pairing = group.pairings[0];
+    return {
+      bird:speciesById.get(group.partnerId), photo:pairing.partnerPhoto,
+      ownPhoto:pairing.ownPhoto, inFlight:pairing.inFlight, rows:cmpRows(pairing),
+    };
   });
 }
 
