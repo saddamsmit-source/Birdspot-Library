@@ -5,6 +5,7 @@ Chromium only; afspelen is geen onafhankelijke auditieve soortbepaling.
 import threading
 from urllib.parse import urlparse
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import open_live_comparison
 from test_pilot_offline_new_sighting import Quiet, Server, boot
 from test_plumage_compare_layout import open_species
 from test_lookalike_r20_browser import text_only
@@ -41,7 +42,9 @@ def main():
                     ]:
                         text_only(p, name, sid, needles, [other])
                         open_species(p, name, sid)
-                        p.locator(f'#sdPanel-herkenning [data-compare-species="{other}"]').first.click()
+                        compare = open_live_comparison(p,other)
+                        expect(compare.locator('.guide-compare-cards h3').nth(1)).to_have_text(othername)
+                        compare.get_by_role('button',name='Open soortkaart').click()
                         expect(p.locator('.signature-species-detail-sheet h2')).to_have_text(othername)
                         close(p)
                     for name, sid in [('Purperreiger', 'sp084'), ('Kwak', 'sp085'), ('Grauwe Gans', 'sp086')]:

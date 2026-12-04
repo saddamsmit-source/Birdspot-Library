@@ -4,8 +4,9 @@ Structural UI/browser proof only. No independent original-photo rights or physic
 import threading
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
+from guide_recognition_controls import mount_review_sections
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
-from test_plumage_compare_layout import open_species
+from test_plumage_compare_layout import open_review_species as open_species
 
 SHOTS = ROOT / 'tests' / 'screenshots' / 'lookalike_r20'
 CASES = [
@@ -16,6 +17,7 @@ CASES = [
 ]
 
 def open_pair(p, other):
+    mount_review_sections(p)
     # Other comparison groups may take precedence and put this pair inside
     # the accessible 'Nog X soorten' disclosure. Open it, not a hidden DOM stub.
     for details in p.locator('details.sd-cmp-more').all():
