@@ -30,6 +30,7 @@ import { openGuideComparison } from './guideComparisonView.js';
 import { mountMonthMap } from './guideMonthMap.js';
 
 import { BREEDING_BEHAVIORS, methodLabel, observationMethodKey, sourceLabel, speciesTally } from '../sightings/evidence.js';
+import { openSpeciesPicker } from '../sightings/speciesPicker.js';
 import { validDay } from '../insights/analytics.js';
 function guideSightings() { return getSightingsSnapshot().filter(s=>s && typeof s === 'object' && typeof s.speciesId === 'string'); }
 // UX-03R: 'Waargenomen' en de teller volgen de centrale telregel; een soort met alleen suggesties zonder
@@ -1081,15 +1082,25 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     const newComparison = event.target.closest('[data-open-comparison]');
     if (newComparison) {
       const right = speciesById.get(newComparison.dataset.openComparison);
-      if (!right) return;
       const returnTop = panel.scrollTop;
       sheet.querySelectorAll('audio').forEach(audio => audio.pause());
-      sheet.inert = true;
-      closeComparison = openGuideComparison({left:s,right,trigger:newComparison,openViewer,onClose:() => {
+      const restoreDetail = () => {
         sheet.inert = false;
         panel.scrollTop = returnTop;
         closeComparison = undefined;
-      }});
+      };
+      const compareWith = bird => {
+        sheet.inert = true;
+        closeComparison = openGuideComparison({left:s,right:bird,trigger:newComparison,openViewer,onClose:restoreDetail});
+      };
+      if (right) compareWith(right);
+      else {
+        sheet.inert = true;
+        closeComparison = openSpeciesPicker(compareWith,{guideStyle:true,excludeSpeciesId:s.id,onClose:() => {
+          restoreDetail();
+          if (!closed) newComparison.focus({preventScroll:true});
+        }});
+      }
       return;
     }
     const photo = event.target.closest('[data-guide-image]');

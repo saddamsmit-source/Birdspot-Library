@@ -8,6 +8,7 @@
 
 import { egretModel } from './model3dEgret.js';
 import { disposePreparedModel, egretPoint, replaceAlbedo, sculptEgret } from './model3dEgretShape.js';
+import { comparisonModel } from './model3dEntry.js';
 
 const base = new URL('../../../', import.meta.url);
 const THREE_URL = new URL('src/vendor/three/aviandra-three.min.js', base).href;
@@ -187,17 +188,25 @@ export async function mountComparison3D({ host, left, right, signal, onUnavailab
   const manifest = await loadManifest();
   if (signal.aborted) return;
   const [a,b] = [left,right].map(bird => {
-    const entry = manifest.models.find(item => item.species === bird.id && item.mode === 'single' && item.pose === 'staand');
-    const variant = entry?.variants.find(item => item.key === 'adult');
-    return variant && { variants:[variant] };
+    const choice = comparisonModel(bird.id);
+    const entry = manifest.models.find(item => item.id === choice?.manifestId &&
+      item.guideStatus === 'RELEASED' && item.pose === choice.pose);
+    if (!entry) return null;
+    const sources = entry.mode === 'pair' ? [entry.a,entry.b] : [entry];
+    const variant = sources.filter(source => source?.species === bird.id)
+      .flatMap(source => source.variants || []).find(item => item.key === choice.variant && item.file);
+    return variant && { pose:entry.pose, variants:[{ ...variant, label:choice.label || variant.label }] };
   });
-  if (!a || !b) {
+  if (!a || !b || a.pose !== b.pose) {
     onUnavailable('Voor dit paar ontbreken volwassen 3D-modellen. Gebruik Foto’s.');
     return;
   }
   const THREE = await loadEngine();
   if (signal.aborted) return;
-  const model = { mode:'pair', pose:'staand', comparison:true, a, b, pairs:[{key:'adult',a:'adult',b:'adult'}], chips:[] };
+  const model = {
+    mode:'pair', pose:a.pose, comparison:true, a, b,
+    pairs:[{key:'adult',a:a.variants[0].key,b:b.variants[0].key}], chips:[],
+  };
   host.querySelector('[data-m3d-stage]').hidden = false;
   host.querySelector('[data-m3d-ai]').hidden = ![a,b].some(slot => slot.variants[0].aiGenerated);
   host.querySelector('canvas').addEventListener('webglcontextlost',event => {
@@ -457,8 +466,8 @@ async function createViewer({ THREE, model, body, overlay, signal }) {
       setVariant('a', left, leftRoot);
       setVariant('b', right, rightRoot);
       pairKey = selected;
-      body.querySelector('[data-vp="a"]').textContent = standingPair ? left.label : vpLabel(left);
-      body.querySelector('[data-vp="b"]').textContent = standingPair ? right.label : vpLabel(right);
+      body.querySelector('[data-vp="a"]').textContent = comparison || standingPair ? left.label : vpLabel(left);
+      body.querySelector('[data-vp="b"]').textContent = comparison || standingPair ? right.label : vpLabel(right);
       // Staartknoppen alleen als beide modellen een gespreide én gesloten staart hebben.
       const tailGroup = body.querySelector('[data-tail-group]');
       if (tailGroup) tailGroup.hidden = !Object.values(slots).every(sl => hasTailStates(sl.root));
@@ -558,7 +567,7 @@ async function createViewer({ THREE, model, body, overlay, signal }) {
   }
 
   function setComparisonView(name) {
-    orbit.set(name,() => setView({ ...standingViews[name], level:false }));
+    orbit.set(name,() => setView({ ...(flight ? flightViews : standingViews)[name], level:false }));
   }
 
   function viewports() {

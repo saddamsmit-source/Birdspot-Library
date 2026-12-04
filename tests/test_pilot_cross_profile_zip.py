@@ -16,6 +16,7 @@ import zipfile
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from guide_recognition_controls import disconnect
 from test_pilot_offline_new_sighting import IMAGE, check_real_photo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,9 +37,6 @@ class Server(http.server.ThreadingHTTPServer):
 
 def start(page, url):
     page.goto(url, wait_until="domcontentloaded", timeout=30000)
-    skip = page.locator("#birdspotSplashSkip")
-    if skip.count() and skip.is_visible():
-        skip.click()
     page.locator("#birdspotSplash").wait_for(state="detached", timeout=30000)
     page.locator("#fab").wait_for(state="visible", timeout=15000)
 
@@ -212,6 +210,7 @@ def main():
                 destination = dest_context.new_page()
                 destination.on("pageerror", lambda error: errors.append("dest-offline: " + str(error)))
                 start(destination, url)
+                disconnect(dest_context, destination)
                 assert not destination.evaluate("navigator.onLine")
                 records = current(destination)
                 assert len(records) == 1 and records[0]["id"] == row["id"]

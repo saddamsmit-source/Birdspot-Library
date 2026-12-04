@@ -4,6 +4,7 @@ on:
     paths:
       - 'tests/test_plumage_keyboard_credits.py'
       - 'tests/test_guide_photo_features.py'
+      - 'tests/test_species_catalog_baseline.py'
       - '.github/workflows/plumage-independent-accessibility-qa.yml'
       - 'src/features/species/**'
       - 'styles/species.css'
@@ -28,6 +29,7 @@ jobs:
           set -o pipefail
           python tests/test_plumage_keyboard_credits.py 2>&1 | tee plumage-independent.log
           python tests/test_guide_photo_features.py 2>&1 | tee photo-features.log
+          AVIANDRA_CATALOG_REPORT=catalogus.json python tests/test_species_catalog_baseline.py 2>&1 | tee catalogus.log
       - name: Preserve synthetic-only log
         if: always()
         uses: actions/upload-artifact@v4
@@ -36,4 +38,6 @@ jobs:
           path: |
             plumage-independent.log
             photo-features.log
+            catalogus.log
+            catalogus.json
           if-no-files-found: warn

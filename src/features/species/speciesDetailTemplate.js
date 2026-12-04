@@ -6,7 +6,7 @@ import { photoInfoMarkup } from '../../utils/photoInfo.js';
 import { dimensionTiles, overviewComparisons, recognitionPanel, statusPanel, tabBar, wherePanel } from './detailSections.js';
 import { galleryPhotoMarkup, guideRecognitionNote, guideRecognitionRows } from './guideRecognition.js';
 import { GUIDE_AUDIO } from './guideMedia.js';
-import { hasAdultComparisonModel, hasSpeciesModel, speciesModelButton } from './model3dEntry.js';
+import { canCompareSpeciesModels, hasSpeciesModel, speciesModelButton } from './model3dEntry.js';
 import { personalGuideSlot } from './personalGuide.js';
 
 import { guideDisplaySource, guideImageSource, guidePicture } from './guideViews.js';
@@ -21,15 +21,16 @@ function detailIntro(bird,entries) {
   const firstComparison = compare[0];
   const mediaLabels = ['Foto’s'];
   if (firstComparison && GUIDE_AUDIO[bird.id]?.length && GUIDE_AUDIO[firstComparison.bird.id]?.length) mediaLabels.push('geluid');
-  if (firstComparison && hasAdultComparisonModel(bird.id) && hasAdultComparisonModel(firstComparison.bird.id)) mediaLabels.push('3D');
-  const compareLabel = firstComparison ? 'Vergelijk met ' + firstComparison.bird.nameNL : '';
-  const comparisonLink = firstComparison ? `<button type="button" class="guide-compare-entry"
-      data-open-comparison="${escHtml(firstComparison.bird.id)}" aria-label="${escHtml(compareLabel)}"
+  if (firstComparison && canCompareSpeciesModels(bird.id,firstComparison.bird.id)) mediaLabels.push('3D');
+  const compareLabel = firstComparison ? 'Vergelijk met ' + firstComparison.bird.nameNL : 'Vergelijk met…';
+  const compareMedia = firstComparison ? new Intl.ListFormat('nl').format(mediaLabels) : 'Kies een tweede soort';
+  const comparisonLink = `<button type="button" class="guide-compare-entry"
+      data-open-comparison="${escHtml(firstComparison?.bird.id || '')}" aria-label="${escHtml(compareLabel)}"
       aria-describedby="guideCompareMedia" aria-haspopup="dialog">
-      <span class="guide-compare-entry-photo" aria-hidden="true">${guidePicture(firstComparison.photo)}</span>
-      <span><strong>${escHtml(compareLabel)}</strong><small id="guideCompareMedia">${new Intl.ListFormat('nl').format(mediaLabels)}</small></span>
+      <span class="guide-compare-entry-photo${firstComparison ? '' : ' is-chooser'}" aria-hidden="true">${firstComparison ? guidePicture(firstComparison.photo) : appIcon('repeat')}</span>
+      <span><strong>${escHtml(compareLabel)}</strong><small id="guideCompareMedia">${escHtml(compareMedia)}</small></span>
       ${appIcon('chevronRight')}
-    </button>` : '';
+    </button>`;
   const links = [
     ['waar','guideHabitat','tree','Habitat','Leefgebied'],
     ['herkenning','sdVoice','soundwave','Geluid','Zang en roep'],

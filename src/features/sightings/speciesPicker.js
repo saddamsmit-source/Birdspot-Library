@@ -10,10 +10,11 @@ import { appIcon } from '../../utils/icons.js';
 
 /**
  * @param {function(species): void} onSelect
- * @param {{ recentIds?: string[] }} [options] UX-01C: recent gekozen soorten bovenaan (verborgen tijdens zoeken)
+ * @param {{ recentIds?: string[], excludeSpeciesId?: string }} [options] Toon recente soorten en sla de eerste vergelijkingssoort over.
  */
-export function openSpeciesPicker(onSelect, { recentIds = [], guideStyle = false, onClose } = {}) {
-  const recent = [...new Set(recentIds)].map(id => SPECIES.find(x => x.id === id)).filter(Boolean).slice(0, 6);
+export function openSpeciesPicker(onSelect, { recentIds = [], excludeSpeciesId, guideStyle = false, onClose } = {}) {
+  const recent = [...new Set(recentIds)].filter(id => id !== excludeSpeciesId)
+    .map(id => SPECIES.find(x => x.id === id)).filter(Boolean).slice(0, 6);
   const ov = document.createElement('div');
   ov.className = 'sheet-overlay';
   ov.classList.toggle('guide-comparison-picker',guideStyle);
@@ -54,7 +55,7 @@ export function openSpeciesPicker(onSelect, { recentIds = [], guideStyle = false
   document.body.appendChild(ov);
   ov.classList.add('open');
 
-  renderOpts(ov, '');
+  renderOpts(ov, '', excludeSpeciesId);
 
   let focusTimer = 0;
   let closed = false;
@@ -91,7 +92,7 @@ export function openSpeciesPicker(onSelect, { recentIds = [], guideStyle = false
   });
 
   ov.querySelector('#spPickerSearch').addEventListener('input', e => {
-    renderOpts(ov, e.target.value);
+    renderOpts(ov, e.target.value, excludeSpeciesId);
     const recentBox = ov.querySelector('#spPickerRecent');
     if (recentBox) recentBox.hidden = Boolean(e.target.value.trim());
   });
@@ -118,14 +119,14 @@ export function openSpeciesPicker(onSelect, { recentIds = [], guideStyle = false
   return close;
 }
 
-function renderOpts(ov, query) {
+function renderOpts(ov, query, excludeSpeciesId) {
   const q = query.toLowerCase().trim();
-  const hits = SPECIES.filter(s =>
+  const hits = SPECIES.filter(s => s.id !== excludeSpeciesId && (
     !q ||
     s.nameNL.toLowerCase().includes(q) ||
     s.nameSci.toLowerCase().includes(q) ||
     (s.nameEN || '').toLowerCase().includes(q)
-  );
+  ));
   const list = ov.querySelector('#spPickerList');
   if (!hits.length) {
     list.innerHTML = `<div class="empty-state" style="padding-top:32px">
