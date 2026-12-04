@@ -147,6 +147,8 @@
   box-shadow: var(--shadow-card);
   color: var(--ink);
 }
+#screen-home #stat-total { --stat-tone: color-mix(in srgb, var(--surface-2) 85%, var(--brand-light)); }
+#screen-home #stat-hotspot { --stat-tone: color-mix(in srgb, var(--surface-2) 85%, var(--line)); }
 #screen-home #statsRow .stat-tile:hover { transform: none; }
 #screen-home #statsRow .stat-tile__top {
   display: flex;

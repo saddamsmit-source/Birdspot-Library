@@ -323,6 +323,7 @@
 .map-screen .map-icon-btn__label { font-size: 13px; font-weight: 700; }
 @media (max-width: 359px) {
   /* 320 px: zoekveld houdt voorrang; de knop blijft herkenbaar aan icoon en schermlezerlabel. */
+  .map-screen .map-search { padding-inline: 8px; gap: 5px; }
   .map-screen .map-icon-btn__label { display: none; }
   .map-screen .map-icon-btn--labeled { padding: 0 12px; }
 }

@@ -97,7 +97,7 @@
 .phase3-journal-filters label:first-child {grid-column:1/-1;}
 .phase3-journal-filters input,.phase3-journal-filters select {
   width:100%;min-width:0;height:43px;padding:0 12px;
-  background:var(--field-bg);color:var(--ink);border:1px solid var(--field-border);
+  background:var(--bg);color:var(--ink);border:1px solid var(--field-border);
   border-radius:12px;font-family:var(--font-body);font-size:13px;
 }
 .phase3-journal-filters input::placeholder {color:var(--muted);opacity:1;}

@@ -193,7 +193,6 @@
 .signature-journal-copy small,.signature-journal-copy em {font-size:12px;color:var(--muted);font-style:normal;line-height:1.4;}
 .signature-journal-arrow{font-size:18px;color:#b38c58;}
 /* Explorer overlays are outside Leaflet's managed tiles and never cover its controls. */
-.map-toolbar__count {background:rgba(10,30,22,.72);color:#f4dfb3;border-color:rgba(219,189,136,.3);}
 @media(min-width:700px) {
   .signature-content{padding:32px;}
   .signature-media-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
@@ -238,7 +237,7 @@
 }
 .map-screen.signature-map-loading #leafletMap::after {
   content: "KAARTLAAG WORDT GELADEN";
-  position:absolute;left:50%;top:29%;transform:translateX(-50%);
+  position:absolute;left:50%;top:max(150px,29%);transform:translateX(-50%);
   z-index:2;white-space:nowrap;border-radius:999px;
   padding:10px 14px;border:1px solid var(--field-border);
   color:var(--ink);background:var(--surface);font-size:10px;font-weight:750;
@@ -256,9 +255,27 @@
   max-width:280px;
 }
 .map-screen .map-offline-notice {
-  position:absolute;left:50%;top:18%;transform:translateX(-50%);
+  position:absolute;left:50%;top:max(150px,22%);transform:translateX(-50%);
   z-index:3;width:max-content;max-width:85%;padding:10px 14px;
   border:1px solid var(--field-border);border-radius:12px;
   background:var(--surface);color:var(--ink);
   text-align:center;font-size:12px;
+}
+#leafletMap.signature-map-offline {
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  gap:var(--space-8);
+  padding:146px var(--space-12) 106px;
+}
+.signature-map-offline :is(.map-offline-notice,.map-no-gps) {
+  position:static;
+  transform:none;
+}
+.signature-map-offline .map-no-gps {
+  padding:0;
+  gap:var(--space-4);
+}
+@media (max-height:620px) {
+  .signature-map-offline .map-no-gps svg { display:none; }
 }
