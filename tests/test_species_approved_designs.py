@@ -188,7 +188,7 @@ def verify_gallery(page, detail, touch_swipe):
 
 
 def review(browser, base):
-    sizes = ((320,568),(360,780),(390,844),(430,932),(1366,1024))
+    sizes = ((320,568),(360,780),(390,844),(430,932),(650,844),(780,844),(1024,844),(1366,1024))
     for (width,height),theme in ((size,palette) for size in sizes for palette in ('dark','light')):
         offline = width == 390 and theme == 'light'
         ctx = browser.new_context(viewport={'width':width,'height':height}, color_scheme=theme,

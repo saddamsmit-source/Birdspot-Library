@@ -824,13 +824,10 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
   object-fit:contain;
   padding-bottom:calc(var(--guide-caption-overlap) - 12px);
 }
-/* This source has room to fill the hero without cropping the head, feet or tail. */
-.guide-detail .signature-species-detail-image .sd-hero-photo img[src$="/assets/species/sp030.webp"] {
-  object-fit:cover;object-position:24% 50%;padding:0;
-}
-@media (min-width:650px) and (max-width:779px) {
+/* The mobile frame can fill this source while keeping the head, feet and tail clear. */
+@media (max-width:649px) {
   .guide-detail .signature-species-detail-image .sd-hero-photo img[src$="/assets/species/sp030.webp"] {
-    object-fit:contain;object-position:center;padding-bottom:calc(var(--guide-caption-overlap) - 12px);
+    object-fit:cover;object-position:24% 50%;padding:0;
   }
 }
 .guide-detail .signature-species-detail-intro {
