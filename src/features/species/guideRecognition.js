@@ -20,6 +20,7 @@ function verifiedRoles(photo, speciesId, groups) {
   if (photo.sex === 'female') keys.add('adult_f');
   if (photo.age === 'juvenile') keys.add('juv');
   if (photo.age === 'yearling') keys.add('jaarling');
+  if (['breeding','winter','eclipse'].includes(photo.plumage)) keys.add(photo.plumage);
   for (const [key, variant] of Object.entries(GUIDE_PLUMAGE[speciesId] || {})) {
     if (!ROLES[key] || variant.reuseGuidePhoto || !isSamePhoto(variant,photo)) continue;
     // The curated role applies when the source explicitly assigns a sex-specific group.
@@ -39,6 +40,7 @@ function photoLabel(photo, index, keys, trial) {
   if (trial && photo.label) return photo.label;
   const roles = Object.keys(ROLES).filter(key => keys.has(key) && key !== 'other');
   const labels = roles.map(key => key === 'flight' && roles.length > 1 ? 'in vlucht' : ROLES[key][0]);
+  if (photo.view && (!roles.length || roles.every(key => key === 'adult'))) return photo.view;
   if (labels.length === 1 && photo.label?.startsWith(labels[0])) return photo.label;
   if (labels.length) return labels.join(' · ');
   return photo.label || (index === 0 ? 'Portret' : 'Gidsfoto');

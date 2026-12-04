@@ -834,13 +834,14 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   ctx?.detailCleanup?.(false);
 
   const trialPhotos = blueTitTrialPhotos(speciesId);
-  const guidePhoto = trialPhotos[0] || guideHeroPhoto(speciesId);
+  const guidePhotos = trialPhotos.length ? trialPhotos : guideOverviewPhotos(s);
+  const guidePhoto = guidePhotos[0] || guideHeroPhoto(speciesId);
   const triggerId = returnFocus?.dataset.guideBird || returnFocus?.closest('.species-row')?.dataset.id;
   const guideScroll = screenEl.closest('#main-view');
   const guideTop = guideScroll?.scrollTop;
   const screenWasInert = screenEl.inert;
   const photoTrial = trialPhotos.length > 0;
-  const recognition = guideRecognition(s,photoTrial ? trialPhotos : guideOverviewPhotos(s),photoTrial);
+  const recognition = guideRecognition(s,guidePhotos,photoTrial);
   let restoreSelection = restoreView?.galleryIndex;
 
   const photosUrls = new Set();

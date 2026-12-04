@@ -154,7 +154,8 @@ def test_pair(browser, url, width, height, theme):
         expect(models).to_have_attribute('data-render-mode','webgl')
         expect(models.locator('article h3')).to_have_text(['Pimpelmees','Koolmees'])
         expect(models.locator('[data-vp]')).to_have_text(['Volwassen','Volwassen'])
-        expect(models.get_by_text('AI-modellen · weergave zonder maatschaal')).to_be_visible()
+        expect(models.get_by_text('AI-modellen · vormvergelijking zonder maatschaal')).to_be_visible()
+        expect(models.get_by_text('Eigen Artlist-referenties · Tripo H3.1 High')).to_be_visible()
         expect(compare.locator('tbody tr').first).to_have_text('KruinBlauwZwart')
         for path in MODEL_FILES.values():
             assert any(r.endswith(path) for r in requests), path

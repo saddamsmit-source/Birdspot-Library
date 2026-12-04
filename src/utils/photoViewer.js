@@ -12,13 +12,18 @@ export function photoSwipeStep(start, event) {
     ? (dx < 0 ? 1 : -1) : 0;
 }
 
+export function photoPointMarkup({x,y,radius,width,height}) {
+  return `<svg class="photo-point" viewBox="0 0 ${width} ${height}" aria-hidden="true" focusable="false">
+    <circle cx="${x * width}" cy="${y * height}" r="${radius * width}"></circle></svg>`;
+}
+
 /** Open the same zoomable viewer for guide images and personal photos.
  *
  * FOT-01 (24-11-2026): met `items` (2 of meer) wordt dezelfde kijker een galerij:
  * vorige/volgende-knoppen, rol + teller ("Vrouwtje · 2 van 3"), pijltoetsen en swipen.
  * Swipen wisselt alleen bij 1× zoom; ingezoomd blijft een horizontaal gebaar verschuiven.
  * Zonder `items` werkt de kijker exact als voorheen.
- * items: [{url, alt, label, photoInfo, trigger}]
+ * items: [{url, preview, alt, label, photoInfo, trigger, point, showPoint}]
  */
 export function openPhotoViewer({
   url, alt, trigger, photoInfo, onClose, label = 'Vogelfoto bekijken', closeLabel = 'Sluit foto',
@@ -26,7 +31,7 @@ export function openPhotoViewer({
 }) {
   const gallery = Array.isArray(items) && items.length > 1 ? items : null;
   let current = gallery ? Math.max(0, Math.min(gallery.length - 1, Number(index) || 0)) : 0;
-  const itemAt = i => gallery ? gallery[i] : {url, alt, photoInfo, trigger};
+  const itemAt = i => gallery ? gallery[i] : items?.[0] || {url, alt, photoInfo, trigger};
 
   const dialog = document.createElement('div');
   dialog.className = 'signature-lightbox sd-photo-viewer' + (gallery ? ' is-gallery' : '');
@@ -35,6 +40,8 @@ export function openPhotoViewer({
   dialog.setAttribute('aria-label', label);
   dialog.innerHTML = `
     <button type="button" class="signature-lightbox-close" aria-label="${escHtml(closeLabel)}">×</button>
+    <button type="button" class="sd-photo-marking" aria-pressed="false" hidden>Markering</button>
+    <p class="sd-photo-res-status" role="status" hidden></p>
     <div class="sd-photo-viewport" tabindex="0" aria-label="Vogelfoto, verschuif na het inzoomen">
       <div class="sd-photo-stage"><div class="sd-photo-frame"><img alt="" draggable="false"></div></div>
     </div>
@@ -60,6 +67,9 @@ export function openPhotoViewer({
   const rotateButtons = [...dialog.querySelectorAll('[data-turn]')];
   const stepButtons = [...dialog.querySelectorAll('[data-step]')];
   const caption = dialog.querySelector('.sd-photo-caption');
+  const marking = dialog.querySelector('.sd-photo-marking');
+  const resolutionStatus = dialog.querySelector('.sd-photo-res-status');
+  let marker = null;
   let zoom = 1;
   let turns = 0;
   let drag = null;
@@ -80,6 +90,11 @@ export function openPhotoViewer({
     frame.style.height = `${Math.round(naturalHeight * scale)}px`;
     image.style.width = `${Math.round(image.naturalWidth * scale)}px`;
     image.style.transform = `translate(-50%, -50%) rotate(${turns * 90}deg)`;
+    if (marker) {
+      marker.style.width = image.style.width;
+      marker.style.height = `${parseFloat(image.style.width) * image.naturalHeight / image.naturalWidth}px`;
+      marker.style.transform = image.style.transform;
+    }
     viewport.scrollLeft = centerX * stage.offsetWidth - viewport.clientWidth / 2;
     viewport.scrollTop = centerY * stage.offsetHeight - viewport.clientHeight / 2;
     viewport.classList.toggle('is-zoomed', zoom > 1);
@@ -98,6 +113,10 @@ export function openPhotoViewer({
     for (const button of [zoomOut, zoomIn, resetZoom, ...rotateButtons]) button.disabled = true;
     resetZoom.textContent = '1×';
     frame.removeAttribute('style');
+    marker?.remove();
+    marker = null;
+    marking.hidden = true;
+    resolutionStatus.hidden = true;
     const fresh = document.createElement('img');
     fresh.alt = item.alt || '';
     fresh.draggable = false;
@@ -105,20 +124,36 @@ export function openPhotoViewer({
     (image.isConnected ? image : frame.querySelector('img'))?.remove();
     frame.appendChild(fresh);
     image = fresh;
-    image.addEventListener('load', () => {
+    let usingPreview = false;
+    fresh.addEventListener('load', () => {
       if (image !== fresh) return;
       for (const button of [resetZoom, ...rotateButtons]) button.disabled = false;
+      if (item.point && item.point.width * image.naturalHeight === item.point.height * image.naturalWidth) {
+        frame.insertAdjacentHTML('beforeend', photoPointMarkup(item.point));
+        marker = frame.querySelector('.photo-point');
+        marker.toggleAttribute('hidden', item.showPoint === false);
+        marking.setAttribute('aria-pressed',String(item.showPoint !== false));
+        marking.hidden = false;
+      }
       setZoom(1, true);
     }, {once: true});
-    image.addEventListener('error', () => {
+    fresh.addEventListener('error', () => {
       if (image !== fresh) return;
+      if (!usingPreview && item.preview && item.preview !== item.url) {
+        usingPreview = true;
+        resolutionStatus.textContent = '4K-foto niet beschikbaar. Je ziet de voorvertoning.';
+        resolutionStatus.hidden = false;
+        fresh.src = item.preview;
+        return;
+      }
+      resolutionStatus.hidden = true;
       const message = document.createElement('p');
       message.className = 'sd-photo-error';
       message.setAttribute('role', 'status');
       message.textContent = 'Deze foto is nu niet beschikbaar.';
       frame.appendChild(message);
       fresh.hidden = true;
-    }, {once: true});
+    });
     image.src = item.url;
     // Fotocredits horen altijd bij de foto die in beeld is.
     dialog.querySelector(':scope > .photo-info')?.remove();
@@ -239,6 +274,10 @@ export function openPhotoViewer({
     else if (event.target === zoomIn) setZoom(zoom * 2);
     else if (event.target === zoomOut) setZoom(zoom / 2);
     else if (event.target === resetZoom) setZoom(1);
+    else if (event.target === marking && marker) {
+      const visible = marker.toggleAttribute('hidden');
+      marking.setAttribute('aria-pressed',String(!visible));
+    }
     else if (event.target === image) setZoom(zoom === 1 ? 2 : 1);
   });
   return close;

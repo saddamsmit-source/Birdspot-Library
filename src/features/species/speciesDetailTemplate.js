@@ -9,7 +9,7 @@ import { GUIDE_AUDIO } from './guideMedia.js';
 import { hasAdultComparisonModel, hasSpeciesModel, speciesModelButton } from './model3dEntry.js';
 import { personalGuideSlot } from './personalGuide.js';
 
-import { guideImageSource, guidePicture } from './guideViews.js';
+import { guideDisplaySource, guideImageSource, guidePicture } from './guideViews.js';
 
 function detailIntro(bird,entries) {
   const snapshot = bird.fieldmarks || '';
@@ -79,7 +79,7 @@ export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, p
         ' data-photo-label="' + escHtml(heroLabel) + '"' +
         ' aria-label="Vergroot hoofdfoto · ' + escHtml(heroLabel) +
         (entries.length > 1 ? ' · 1 van ' + entries.length : '') + '">' +
-      '<img class="species-guide-photo" data-src="' + escHtml(assetUrl(guidePhoto.image)) + '" alt="' + escHtml(guidePhoto.alt) + '">' +
+      '<img class="species-guide-photo" data-src="' + escHtml(guideDisplaySource(guidePhoto)) + '" alt="' + escHtml(guidePhoto.alt) + '">' +
       appIcon('search','guide-hero-zoom') + '<span class="guide-photo-status" role="status" hidden>Gidsfoto niet beschikbaar</span></button>' + photoInfoMarkup(guidePhoto)
     : '<span class="bird-placeholder guide-hero-missing">' + appIcon('bird') + '<small>Gidsfoto ontbreekt</small></span>';
 
@@ -118,7 +118,7 @@ export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, p
         '<div class="sd-guide-cover-choices" hidden>' +
           '<div class="sd-guide-cover-options" role="group" aria-label="Als eerste tonen">' +
             '<button type="button" data-cover-first="guide" aria-pressed="true">' +
-              (guidePhoto ? '<img alt="" src="' + escHtml(assetUrl(guidePhoto.image)) + '">' : appIcon('bird')) +
+              (guidePhoto ? '<img alt="" src="' + escHtml(guideImageSource(guidePhoto)) + '">' : appIcon('bird')) +
               '<span>' + (guidePhoto ? 'Gidsfoto' : 'Standaard') + '</span></button>' +
             '<button type="button" data-cover-first="own" aria-pressed="false">' +
               '<img alt="" data-own-cover-thumb><span>Mijn foto</span></button>' +

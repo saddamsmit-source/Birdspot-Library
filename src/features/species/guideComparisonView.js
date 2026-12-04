@@ -2,10 +2,12 @@ import { assetUrl } from '../../utils/assetUrl.js';
 import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
 import { closePhotoInfo, photoInfoMarkup } from '../../utils/photoInfo.js';
+import { photoPointMarkup } from '../../utils/photoViewer.js';
 import { openSpeciesPicker } from '../sightings/speciesPicker.js';
 import { alignedComparisonRows, guideComparisonRole, guideOverviewPhotos, overviewComparisons, voicePanel } from './detailSections.js';
 import { GUIDE_AUDIO } from './guideMedia.js';
-import { cycleGuideFocus } from './guideViews.js';
+import { checkedPortrait, guidePhotoFeatures, guidePhotoPoint } from './guidePhotoFeatures.js';
+import { cycleGuideFocus, guideDisplaySource } from './guideViews.js';
 import { hasAdultComparisonModel } from './model3dEntry.js';
 
 const MODES = [
@@ -40,13 +42,22 @@ function comparisonCard(bird, photo, label, index) {
   const framing = photo && JUVENILE_FRAMING[photo.image];
   const content = photo
     ? `<button type="button" class="guide-compare-photo" data-compare-zoom="${index}" aria-label="Vergroot ${escHtml(bird.nameNL)}">
-        <img src="${escHtml(assetUrl(photo.image))}" alt="${escHtml(photo.alt || bird.nameNL)}"${framing ? ` data-compare-framing="${framing}"` : ''}>
+        <img src="${escHtml(guideDisplaySource(photo))}" alt="${escHtml(photo.alt || bird.nameNL)}"${framing ? ` data-compare-framing="${framing}"` : ''}>
         ${appIcon('search')}</button>${photoInfoMarkup(photo)}`
     : `<div class="guide-compare-missing">${appIcon('bird')}<span>Geen foto voor ${escHtml(label.toLowerCase())}</span></div>`;
   return `<article><div class="guide-compare-image photo-info-frame">${content}</div>
-    <div class="guide-compare-name"><h3>${escHtml(bird.nameNL)}</h3><p lang="la">${escHtml(bird.nameSci)}</p>
-    ${index ? CHOOSE : ''}</div>
+    <div class="guide-compare-name"><h3>${escHtml(bird.nameNL)}</h3><p lang="la">${escHtml(bird.nameSci)}</p></div>
   </article>`;
+}
+
+function featuresMarkup(set) {
+  return `<section class="guide-photo-features" aria-label="Herkenningspunten op foto’s">
+    <div class="guide-feature-choices" role="group" aria-label="Kenmerk vergelijken">
+      ${set.features.map(feature => `<button type="button" data-compare-feature="${feature.id}" aria-pressed="false">${feature.label}</button>`).join('')}
+    </div>
+    <div class="guide-feature-explanation" data-compare-feature-explanation aria-live="polite"></div>
+    <p class="guide-feature-tip">${escHtml(set.tip)}</p>
+  </section>`;
 }
 
 function differenceTable(left, right, role) {
@@ -59,6 +70,7 @@ function differenceTable(left, right, role) {
 }
 
 function modelPane(left, right) {
+  const titPair = [left.id,right.id].every(id => id === 'sp029' || id === 'sp030');
   return `<div class="guide-model-stage" data-m3d-stage hidden>
     ${[[left,'a'],[right,'b']].map(([bird,key]) => `<article class="guide-model-card">
       <header><h3>${escHtml(bird.nameNL)}</h3><p data-vp="${key}"></p></header>
@@ -80,7 +92,10 @@ function modelPane(left, right) {
       <button type="button" data-m3d-target="b" aria-pressed="false">${escHtml(right.nameNL)}</button>
     </div>
     <div class="guide-model-meta">
-      <p data-m3d-ai hidden>AI-modellen · weergave zonder maatschaal</p>
+      <div>
+        <p data-m3d-ai hidden>AI-modellen · vormvergelijking zonder maatschaal</p>
+        ${titPair ? '<p>Eigen Artlist-referenties · Tripo H3.1 High</p>' : ''}
+      </div>
       <button class="guide-button" type="button" data-m3d-offline hidden></button>
       <p class="guide-model-error" role="status" data-m3d-offline-error hidden></p>
     </div>
@@ -109,6 +124,8 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
   let rightImages = roleImages(right);
   let portraits;
   let role;
+  let featureSet, featureId;
+  let showPoints = true;
   let mode = 'photos';
   let models;
   let picker;
@@ -120,10 +137,15 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
 
   function updatePhotoChoices() {
     const shared = ['adult_m','juv','adult_f','flight'].find(key => leftImages[key] && rightImages[key]);
+    const nextFeatures = guidePhotoFeatures(left.id,right.id);
+    if (nextFeatures !== featureSet) featureId = nextFeatures?.first;
+    featureSet = nextFeatures;
     // A checked pair of resting photos can also be compared without assigning sex or age.
-    portraits = shared ? undefined : overviewComparisons(left.id)
-      .find(entry => entry.bird.id === right.id && !entry.inFlight);
-    if (!role || (role === 'portrait' && !portraits)) role = shared || (portraits ? 'portrait' : 'adult_m');
+    portraits = featureSet ? {ownPhoto:checkedPortrait(left.id), photo:checkedPortrait(right.id)}
+      : shared ? undefined : overviewComparisons(left.id).find(entry => entry.bird.id === right.id && !entry.inFlight);
+    if (!role || (role === 'portrait' && !portraits)) {
+      role = featureSet ? 'portrait' : shared || (portraits ? 'portrait' : 'adult_m');
+    }
   }
 
   function availableRoles() {
@@ -135,15 +157,46 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
     return (index ? rightImages : leftImages)[role];
   }
 
+  function selectedFeature() {
+    return featureSet?.features.find(feature => feature.id === featureId);
+  }
+
+  function renderFeatures() {
+    const feature = selectedFeature();
+    if (!feature) return;
+    const control = pane.querySelector('[data-compare-points]');
+    control.setAttribute('aria-pressed',String(showPoints));
+    pane.querySelectorAll('[data-compare-feature]').forEach(button =>
+      button.setAttribute('aria-pressed',String(button.dataset.compareFeature === feature.id)));
+    const columns = [left,right].map((bird,index) => {
+      const photoButton = pane.querySelector(`[data-compare-zoom="${index}"]`);
+      const photo = selectedPhoto(index);
+      const point = photoButton && guidePhotoPoint(featureSet,feature,bird.id,photo);
+      photoButton?.querySelector('.photo-point')?.remove();
+      if (point && showPoints) photoButton.insertAdjacentHTML('beforeend',photoPointMarkup(point));
+      const text = feature.text[featureSet.birds.indexOf(bird.id)];
+      let status = '';
+      if (!photoButton) status = 'Foto niet beschikbaar.';
+      else if (photo.image !== checkedPortrait(bird.id)?.image) status = 'Voor deze variant is geen markering gecontroleerd.';
+      else if (!point) status = 'Kenmerk op deze foto niet goed zichtbaar.';
+      return `<div><dt>${escHtml(bird.nameNL)}</dt><dd>${escHtml(text)}
+        ${status ? `<small>${status}</small>` : ''}</dd></div>`;
+    });
+    pane.querySelector('[data-compare-feature-explanation]').innerHTML =
+      `<h3>${escHtml(feature.label)}</h3><dl>${columns.join('')}</dl>`;
+  }
+
   function renderRole() {
     const label = availableRoles().find(([id]) => id === role)[1];
     pane.querySelectorAll('[data-compare-role]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.compareRole === role)));
-    pane.querySelector('.guide-compare-role-label').textContent = label;
+    pane.querySelector('.guide-compare-role-label').textContent =
+      role === 'portrait' && portraits.ownPhoto.view ? `${label} · ${portraits.ownPhoto.view}` : label;
     pane.querySelector('.guide-compare-cards').innerHTML = comparisonCard(left,selectedPhoto(0),label,0) + comparisonCard(right,selectedPhoto(1),label,1);
     const differingAngles = role === 'flight' && [left.id,right.id].includes('sp029') && [left.id,right.id].includes('sp030');
     differences.querySelector('div').innerHTML = differingAngles
       ? '<p class="guide-compare-note">De vluchtfoto’s tonen verschillende kijkrichtingen. De buikstreep is hierdoor niet direct te vergelijken.</p>'
       : differenceTable(left,right,role);
+    renderFeatures();
   }
 
   function unavailable(message) {
@@ -205,7 +258,13 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
     if (mode === 'photos') {
       pane.innerHTML = `<div class="guide-compare-roles" role="group" aria-label="Beeldrol">
         ${availableRoles().map(([id,label,icon]) => `<button type="button" data-compare-role="${id}">${appIcon(icon)}<span>${label}</span></button>`).join('')}
-        </div><p class="guide-compare-role-label" aria-live="polite"></p><div class="guide-compare-cards"></div>`;
+        </div><p class="guide-compare-role-label" aria-live="polite"></p>
+        <div class="guide-compare-cards${featureSet ? ' has-photo-features' : ''}"></div>
+        <div class="guide-compare-picker-row">
+          ${featureSet ? '<button type="button" class="guide-button guide-compare-points" data-compare-points aria-pressed="true">Markeringen</button>' : ''}
+          ${CHOOSE}
+        </div>
+        ${featureSet ? featuresMarkup(featureSet) : ''}`;
       renderRole();
     } else if (mode === 'audio') {
       pane.innerHTML = `<div class="guide-compare-sound">${[left,right].map(bird => `<section aria-label="Geluid van ${escHtml(bird.nameNL)}">
@@ -262,10 +321,24 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
       role = selection.dataset.compareRole;
       renderRole();
     }
+    const featureChoice = event.target.closest('[data-compare-feature]');
+    if (featureChoice) {
+      featureId = featureChoice.dataset.compareFeature;
+      renderFeatures();
+      return;
+    }
+    if (event.target.closest('[data-compare-points]')) {
+      showPoints = !showPoints;
+      renderFeatures();
+      return;
+    }
     const zoom = event.target.closest('[data-compare-zoom]');
     if (zoom) {
-      const photo = selectedPhoto(Number(zoom.dataset.compareZoom));
-      const item = {url:assetUrl(photo.image), alt:photo.alt, label:availableRoles().find(([id]) => id === role)[1],
+      const index = Number(zoom.dataset.compareZoom);
+      const photo = selectedPhoto(index);
+      const item = {url:assetUrl(photo.image), preview:photo.preview && guideDisplaySource(photo),
+        alt:photo.alt, label:availableRoles().find(([id]) => id === role)[1],
+        point:guidePhotoPoint(featureSet,selectedFeature(),index ? right.id : left.id,photo), showPoint:showPoints,
         photoInfo:zoom.parentElement.querySelector('.photo-info'),trigger:zoom};
       openViewer(item.url,item.alt,zoom,[item]);
     }
@@ -292,6 +365,7 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
       message.className = 'guide-compare-missing';
       message.textContent = 'Foto tijdelijk niet beschikbaar';
       event.target.closest('button').replaceWith(message);
+      renderFeatures();
     }
   },true);
   document.body.append(overlay);

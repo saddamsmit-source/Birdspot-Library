@@ -3,6 +3,7 @@ import { appIcon } from '../../utils/icons.js';
 import { photoInfoMarkup } from '../../utils/photoInfo.js';
 import { photoSwipeStep } from '../../utils/photoViewer.js';
 import { recognitionNote } from './guideRecognition.js';
+import { guideDisplaySource } from './guideViews.js';
 
 export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRecognition) {
   const hero = sheet.querySelector('.signature-species-detail-hero');
@@ -26,7 +27,7 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
 
   function updateImage(entry, count) {
     const {photo,label} = entry;
-    const src = assetUrl(photo.image);
+    const src = guideDisplaySource(photo);
     if (image.getAttribute('src') !== src) {
       image.hidden = false;
       status.hidden = true;
@@ -35,7 +36,7 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
       stock.querySelector('.photo-info')?.remove();
       stockButton.insertAdjacentHTML('afterend',photoInfoMarkup(photo));
     }
-    stockButton.dataset.guideImage = src;
+    stockButton.dataset.guideImage = assetUrl(photo.image);
     stockButton.dataset.photoLabel = label;
     stockButton.setAttribute('aria-label',`Vergroot hoofdfoto · ${label}${count > 1 ? ` · ${entry.index + 1} van ${count}` : ''}`);
   }
@@ -168,14 +169,15 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
     const items = entries.map(({photo,label}) => {
       const template = document.createElement('template');
       template.innerHTML = photoInfoMarkup(photo);
-      return {url:assetUrl(photo.image),alt:photo.alt || bird.nameNL,label,photoInfo:template.content.firstElementChild,trigger:stockButton};
+      return {url:assetUrl(photo.image),preview:photo.preview && guideDisplaySource(photo),
+        alt:photo.alt || bird.nameNL,label,photoInfo:template.content.firstElementChild,trigger:stockButton};
     });
     const personal = ownButton();
     if (personal) items.push({url:personal.dataset.guideImage,alt:bird.nameNL,label:'Mijn foto',trigger:personal});
     const selected = index === -1 ? items.length - 1 : index;
     const item = items[selected];
     if (!item) return false;
-    openViewer(item.url,item.alt,trigger,items.length > 1 ? items : null,selected,
+    openViewer(item.url,item.alt,trigger,items,selected,
       next => select(next === entries.length ? -1 : next));
     return true;
   }

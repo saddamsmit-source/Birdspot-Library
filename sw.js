@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.155';
+const APP_VERSION = '1.27.156';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -101,6 +101,7 @@ const PRECACHE_PATHS = [
   'src/features/species/speciesDetailTemplate.js',
   'src/features/species/guideRecognition.js',
   'src/features/species/guidePhotoGallery.js',
+  'src/features/species/guidePhotoFeatures.js',
   'src/features/species/guideComparisonView.js',
   'src/features/species/guideMonthMap.js',
   'src/features/species/detailSections.js',

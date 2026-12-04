@@ -12,7 +12,7 @@ import { DISTRIBUTION, GBIF_YEARS, MAP_CELL, MAP_COLUMNS, MAP_MIN_RECORDS, MAP_P
 import { GUIDE_COMPARISONS } from './guideComparisons.js';
 import { GUIDE_PHOTOS } from './guidePhotos.js';
 import { GUIDE_AUDIO, GUIDE_HEROES, GUIDE_PLUMAGE, GUIDE_POSES } from './guideMedia.js';
-import { GUIDE_HERO_SETS, MAX_HERO_PHOTOS } from './guideHeroSets.js';
+import { GUIDE_HERO_SETS, MAX_HERO_PHOTOS, releasedGuidePhotos } from './guideHeroSets.js';
 import { photoInfoMarkup } from '../../utils/photoInfo.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { appIcon } from '../../utils/icons.js';
@@ -108,7 +108,7 @@ export function guideHeroPhotos(id, sets = GUIDE_HERO_SETS) {
 /** Display the curated hero first, followed by credited views of the same bird. */
 export function guideOverviewPhotos(s, featured = []) {
   const sources = new Set();
-  return [...featured, ...guideHeroPhotos(s.id), ...guidePlumageGroups(s).flatMap(group => group.photos),
+  return [...featured, ...releasedGuidePhotos(s.id), ...guideHeroPhotos(s.id), ...guidePlumageGroups(s).flatMap(group => group.photos),
     ...(GUIDE_POSES[s.id] || []), GUIDE_PHOTOS[s.id]].filter(photo => {
     if (!photo?.image || !photo.author || !photo.license) return false;
     const keys = [photo.image, photo.source].filter(Boolean);

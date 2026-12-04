@@ -63,7 +63,8 @@ export const guideGroups = [
 
 export const groupByFamily = new Map(guideGroups.flatMap(group => group.families.map(family => [family, group.id])));
 
-export const guideImageSource = photo => assetUrl(photo.thumb || photo.thumbnail || photo.image);
+export const guideImageSource = photo => assetUrl(photo.thumb || photo.thumbnail || photo.preview || photo.image);
+export const guideDisplaySource = photo => assetUrl(photo.preview || photo.image);
 
 export function guidePicture(photo) {
   return `<span class="guide-picture">
