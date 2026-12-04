@@ -288,6 +288,34 @@ def test_fallback(browser,url):
     print('PASS laadfout en ontbrekend WebGL geven toegang tot Foto’s',flush=True)
 
 
+def test_checked_portraits(browser,url):
+    with browser.new_context(viewport={'width':320,'height':568},color_scheme='dark',reduced_motion='reduce') as context:
+        page=context.new_page()
+        boot(page,url)
+        detail=open_bird(page,'sp056','Tjiftjaf')
+        trigger=detail.get_by_role('button',name='Vergelijk met Fitis',exact=True)
+        expect(trigger).to_have_accessible_description('Foto’s en geluid')
+        compare=open_pair(page,trigger)
+        portrait=compare.get_by_role('button',name='Portret',exact=True)
+        expect(portrait).to_have_attribute('aria-pressed','true')
+        expect(compare.locator('article h3')).to_have_text(['Tjiftjaf','Fitis'])
+        assert compare.locator('.guide-compare-photo img').evaluate_all(
+            'images => Promise.all(images.map(image => image.decode().then(() => image.naturalWidth))).then(widths => widths.length === 2 && widths.every(Boolean))')
+        assert_accessibility(page,'.guide-compare-panel')
+        assert compare.evaluate('el => el.scrollWidth <= el.clientWidth')
+        compare.get_by_role('button',name='Vergroot Fitis',exact=True).click()
+        expect(page.get_by_role('dialog',name='Vogelfoto bekijken')).to_be_visible()
+        page.get_by_role('button',name='Sluit foto',exact=True).click()
+        compare.get_by_role('button',name='Mannetje',exact=True).click()
+        expect(compare.get_by_text('Geen foto voor mannetje',exact=True)).to_have_count(2)
+        portrait.click()
+        models=open_models(compare)
+        expect(models).to_have_attribute('data-m3d-state','fallback')
+        models.get_by_role('button',name='Naar Foto’s',exact=True).click()
+        expect(portrait).to_have_attribute('aria-pressed','true')
+    print('PASS Tjiftjaf/Fitis · gecontroleerde portretten, eerlijke rolmeldingen en terugval bij ontbrekende 3D',flush=True)
+
+
 if __name__ == '__main__':
     with Server(('127.0.0.1',0),Quiet) as server,sync_playwright() as pw:
         threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -298,3 +326,4 @@ if __name__ == '__main__':
                     test_pair(browser,url,width,height,theme)
             test_offline(browser,url)
             test_fallback(browser,url)
+            test_checked_portraits(browser,url)

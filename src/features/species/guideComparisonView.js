@@ -3,7 +3,7 @@ import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
 import { closePhotoInfo, photoInfoMarkup } from '../../utils/photoInfo.js';
 import { openSpeciesPicker } from '../sightings/speciesPicker.js';
-import { alignedComparisonRows, guideComparisonRole, guideOverviewPhotos, voicePanel } from './detailSections.js';
+import { alignedComparisonRows, guideComparisonRole, guideOverviewPhotos, overviewComparisons, voicePanel } from './detailSections.js';
 import { GUIDE_AUDIO } from './guideMedia.js';
 import { cycleGuideFocus } from './guideViews.js';
 import { hasAdultComparisonModel } from './model3dEntry.js';
@@ -20,6 +20,7 @@ const ROLES = [
   ['flight', 'In vlucht', 'flight'],
   ['juv', 'Juveniel', 'chick'],
 ];
+const PORTRAIT = ['portrait', 'Portret', 'media'];
 
 const CHOOSE = `<button type="button" class="guide-button guide-compare-choose" data-compare-picker aria-haspopup="dialog">
   ${appIcon('repeat')}Wijzig soort</button>`;
@@ -106,7 +107,8 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
   const modeButtons = [...overlay.querySelectorAll('[data-compare-mode]')];
   const leftImages = roleImages(left);
   let rightImages = roleImages(right);
-  let role = ['adult_m','juv','adult_f','flight'].find(id => leftImages[id] && rightImages[id]) || 'adult_m';
+  let portraits;
+  let role;
   let mode = 'photos';
   let models;
   let picker;
@@ -116,11 +118,28 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
     pane.querySelectorAll('audio').forEach(audio => audio.pause());
   }
 
+  function updatePhotoChoices() {
+    const shared = ['adult_m','juv','adult_f','flight'].find(key => leftImages[key] && rightImages[key]);
+    // A checked pair of resting photos can also be compared without assigning sex or age.
+    portraits = shared ? undefined : overviewComparisons(left.id)
+      .find(entry => entry.bird.id === right.id && !entry.inFlight);
+    if (!role || (role === 'portrait' && !portraits)) role = shared || (portraits ? 'portrait' : 'adult_m');
+  }
+
+  function availableRoles() {
+    return portraits ? [PORTRAIT, ...ROLES] : ROLES;
+  }
+
+  function selectedPhoto(index) {
+    if (role === 'portrait') return index ? portraits.photo : portraits.ownPhoto;
+    return (index ? rightImages : leftImages)[role];
+  }
+
   function renderRole() {
-    const label = ROLES.find(([id]) => id === role)[1];
+    const label = availableRoles().find(([id]) => id === role)[1];
     pane.querySelectorAll('[data-compare-role]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.compareRole === role)));
     pane.querySelector('.guide-compare-role-label').textContent = label;
-    pane.querySelector('.guide-compare-cards').innerHTML = comparisonCard(left,leftImages[role],label,0) + comparisonCard(right,rightImages[role],label,1);
+    pane.querySelector('.guide-compare-cards').innerHTML = comparisonCard(left,selectedPhoto(0),label,0) + comparisonCard(right,selectedPhoto(1),label,1);
     const differingAngles = role === 'flight' && [left.id,right.id].includes('sp029') && [left.id,right.id].includes('sp030');
     differences.querySelector('div').innerHTML = differingAngles
       ? '<p class="guide-compare-note">De vluchtfoto’s tonen verschillende kijkrichtingen. De buikstreep is hierdoor niet direct te vergelijken.</p>'
@@ -185,7 +204,7 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
     if (scroll) panel.scrollTop = 0;
     if (mode === 'photos') {
       pane.innerHTML = `<div class="guide-compare-roles" role="group" aria-label="Beeldrol">
-        ${ROLES.map(([id,label,icon]) => `<button type="button" data-compare-role="${id}">${appIcon(icon)}<span>${label}</span></button>`).join('')}
+        ${availableRoles().map(([id,label,icon]) => `<button type="button" data-compare-role="${id}">${appIcon(icon)}<span>${label}</span></button>`).join('')}
         </div><p class="guide-compare-role-label" aria-live="polite"></p><div class="guide-compare-cards"></div>`;
       renderRole();
     } else if (mode === 'audio') {
@@ -203,6 +222,7 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
       if (bird.id !== left.id && bird.id !== right.id) {
         right = bird;
         rightImages = roleImages(bird);
+        updatePhotoChoices();
         renderMode(false);
         pane.querySelector('[data-compare-picker]').focus({preventScroll:true});
       }
@@ -244,8 +264,8 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
     }
     const zoom = event.target.closest('[data-compare-zoom]');
     if (zoom) {
-      const photo = (Number(zoom.dataset.compareZoom) ? rightImages : leftImages)[role];
-      const item = {url:assetUrl(photo.image), alt:photo.alt, label:ROLES.find(([id]) => id === role)[1],
+      const photo = selectedPhoto(Number(zoom.dataset.compareZoom));
+      const item = {url:assetUrl(photo.image), alt:photo.alt, label:availableRoles().find(([id]) => id === role)[1],
         photoInfo:zoom.parentElement.querySelector('.photo-info'),trigger:zoom};
       openViewer(item.url,item.alt,zoom,[item]);
     }
@@ -275,6 +295,7 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose})
     }
   },true);
   document.body.append(overlay);
+  updatePhotoChoices();
   renderMode();
   overlay.querySelector('.guide-compare-back').focus({preventScroll:true});
   return close;

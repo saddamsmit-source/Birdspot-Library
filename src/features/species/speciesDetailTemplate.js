@@ -24,9 +24,10 @@ function detailIntro(bird,entries) {
   if (firstComparison && hasAdultComparisonModel(bird.id) && hasAdultComparisonModel(firstComparison.bird.id)) mediaLabels.push('3D');
   const compareLabel = firstComparison ? 'Vergelijk met ' + firstComparison.bird.nameNL : '';
   const comparisonLink = firstComparison ? `<button type="button" class="guide-compare-entry"
-      data-open-comparison="${escHtml(firstComparison.bird.id)}" aria-label="${escHtml(compareLabel)}" aria-haspopup="dialog">
+      data-open-comparison="${escHtml(firstComparison.bird.id)}" aria-label="${escHtml(compareLabel)}"
+      aria-describedby="guideCompareMedia" aria-haspopup="dialog">
       <span class="guide-compare-entry-photo" aria-hidden="true">${guidePicture(firstComparison.photo)}</span>
-      <span><strong>${escHtml(compareLabel)}</strong><small>${new Intl.ListFormat('nl').format(mediaLabels)}</small></span>
+      <span><strong>${escHtml(compareLabel)}</strong><small id="guideCompareMedia">${new Intl.ListFormat('nl').format(mediaLabels)}</small></span>
       ${appIcon('chevronRight')}
     </button>` : '';
   const links = [
