@@ -14,9 +14,11 @@ def guide(browser, url, width):
         page = context.new_page()
         page.goto(url)
         page.locator('#birdspotSplashSkip').click()
-        home_camera = page.locator('[aria-controls="homePhotoSettings"]')
+        home_camera = page.locator('.home-phototip')
         home_camera.click()
-        expect(page.locator('#homePhotoSettings')).to_be_focused()
+        expect(page.get_by_role('heading', name='Vogelfotografie')).to_be_focused()
+        page.get_by_role('button', name='Terug', exact=True).click()
+        expect(home_camera).to_be_focused()
         page.locator('[data-route="species"]').click()
         filters = page.locator('#speciesFilterPanelToggle')
         expect(filters).to_have_attribute('aria-expanded', 'false')
@@ -34,7 +36,7 @@ def guide(browser, url, width):
             selected.click()
             if index == 0:
                 page.locator('#sdTab-waar').click()
-                expect(page.locator('#sdPanel-waar [data-photo-settings]')).to_be_visible()
+                expect(page.locator('#sdPanel-waar [data-photography-entry]')).to_be_visible()
             if index == 1:
                 page.go_back()
             else:

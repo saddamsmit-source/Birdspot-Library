@@ -726,22 +726,6 @@
 .profile-update p { margin: 0; }
 .profile-update__status { color: var(--ink-2); font-size: .8125rem; }
 .profile-update__status:empty { display: none; }
-.home-photo-jump {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: var(--hit-field);
-  margin-top: 6px;
-  padding: 0 8px;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: .875rem;
-  font-weight: 620;
-  cursor: pointer;
-}
-.home-photo-jump svg { color: var(--icon-ink); }
 .signature-species-detail-sheet .signature-species-detail-top {
   background: var(--brand);
   color: var(--focus-light);

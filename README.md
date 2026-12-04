@@ -5,6 +5,12 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.159 · Vogelfotografie
+
+Open op Home **Fototip** voor het huidige licht of op een soortkaart **Waar → Foto-instellingen** voor advies bij die soort. **Licht vandaag** gebruikt dezelfde weergegevens als Home. Een later uur staat als **Verwachting** aangegeven. Onder **Licht en afstand aanpassen** blijft handmatig licht bruikbaar zonder gps of internet.
+
+**Tips & tricks** bevat veldoefeningen op drie niveaus. Met de **Instellingenquiz** oefen je een situatie en krijg je merkneutraal startadvies op basis van dezelfde instellingenregels. De pagina gebruikt het IJsvogelbeeld uit de bestaande Aviandra-intro. De afgeschermde kandidaat en teststatus staan bij [concept-PR #472](https://github.com/saddamsmit-source/Birdspot-Library/pull/472).
+
 ## Aviandra 1.27.156 · Soorten afronden in vier stappen
 
 Bij **Pimpelmees** staat **Vergelijk met Koolmees** onder de foto-uitleg. Bekijk beide soorten via **Foto’s**, **Geluid** en **3D**. Bij **Matkop → Vergelijk met Glanskop** opent het gecontroleerde zijaanzicht met markeringen rond de wang. Kies een ander kenmerk of zet **Markeringen** uit. **Goudhaantje → Vergelijk met Vuurgoudhaan** gebruikt dezelfde fotobediening voor de wenkbrauw en oogstreek.

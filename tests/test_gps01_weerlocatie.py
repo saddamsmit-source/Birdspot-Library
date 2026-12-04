@@ -342,6 +342,16 @@ def check_gps_retry_after_startup(browser, url):
               page.evaluate('window.gpsCalls') == 2)
 
 
+def open_photography(page, from_species=False):
+    if from_species:
+        page.locator('#sdTab-waar').click()
+        page.locator('#sdPanel-waar [data-photography-entry]').click()
+    else:
+        page.locator('.home-phototip').click()
+    expect(page.get_by_role('heading', name='Vogelfotografie')).to_be_visible()
+    return page.get_by_role('region', name='Foto-instellingen')
+
+
 def check_photo_settings(browser, url):
     with browser.new_context(viewport={'width': 320, 'height': 740}, geolocation=GPS,
                              permissions=['geolocation'], service_workers='block',
@@ -353,36 +363,43 @@ def check_photo_settings(browser, url):
         context.route(WEATHER, weather)
         page = context.new_page()
         boot(page, url)
-        panel = page.get_by_role('region', name='Foto-instellingen')
-        expect(panel.get_by_text('Startadvies voor deze situatie.', exact=False)).to_be_visible()
-        expect(panel.locator('[data-photo-source]')).to_contain_text('Helder licht · geschat uit lokaal weer')
+        expect(page.locator('#homePhotoTip')).to_have_text('Let op detail in lichte veren.')
+        summary = page.locator('#homePhotoTip').inner_text()
+        panel = open_photography(page)
+        expect(page.locator('[data-photography-tip]')).to_have_text(summary)
+        expect(panel.locator('[data-photo-source]')).to_contain_text('Helder licht · automatisch')
         expect(panel.locator('[data-photo-shutter]')).to_have_text('1/800 s')
+        page.get_by_role('button', name='Terug', exact=True).click()
+        expect(page.locator('.home-phototip')).to_be_focused()
         open_species(page, 'IJsvogel', 'sp075')
-        page.locator('#sdTab-waar').click()
-        panel = page.locator('#sdPanel-waar [data-photo-settings]')
+        panel = open_photography(page, from_species=True)
         expect(panel.locator('[data-photo-shutter]')).to_have_text('1/1000 s')
-        panel.get_by_label('Afstand').select_option('near')
-        expect(panel.locator('[data-photo-aperture]')).to_have_text('f/7.1–f/8')
-        panel.get_by_label('Vogel').select_option('flight')
+        panel.get_by_text('Licht en afstand aanpassen').click()
+        panel.get_by_role('button', name='Dichtbij', exact=True).click()
+        expect(panel.locator('[data-photo-aperture]')).to_have_text('f/7,1–8')
+        panel.get_by_role('button', name='In vlucht', exact=True).click()
         expect(panel.locator('[data-photo-shutter]')).to_have_text('1/3200 s')
-        panel.get_by_label('Licht').select_option('low')
+        panel.get_by_role('button', name='Schemer', exact=True).click()
         expect(panel.locator('[data-photo-shutter]')).to_have_text('1/1600 s')
         expect(panel.locator('[data-photo-aperture]')).to_have_text('Grootste lensopening')
-        expect(panel.locator('[data-photo-iso]')).to_have_text('Auto ISO')
-        expect(panel.get_by_text('Pas het aan op je camera, lens en het licht ter plekke.', exact=False)).to_be_visible()
+        expect(panel.locator('[data-photo-iso]')).to_have_text('Auto')
+        page.get_by_role('button', name='Terug', exact=True).click()
+        expect(page.locator('#sdTab-waar')).to_have_attribute('aria-selected', 'true')
+        expect(page.locator('[data-photography-entry]')).to_be_focused()
         check('F1', 'Home en IJsvogel delen afgerond weer; beweging, afstand en licht wijzigen het advies',
               requests == [(51.92, 4.47)], requests)
 
     context, page = home(browser, url, geo=None, width=320)
     with context:
-        panel = page.locator('[data-photo-settings]')
+        panel = open_photography(page)
         expect(panel.locator('[data-photo-source]')).to_contain_text('Startadvies bij bewolking')
-        panel.get_by_label('Licht').select_option('low')
+        panel.get_by_text('Licht en afstand aanpassen').click()
+        panel.get_by_role('button', name='Schemer', exact=True).click()
         expect(panel.locator('[data-photo-shutter]')).to_have_text('1/400 s')
         check('F2', 'foto-instellingen zonder GPS of weerservice; tikvlakken van 44 px',
               not page.weather_requests and all(
                   box['height'] >= 44 and box['x'] + box['width'] <= 320
-                  for box in (select.bounding_box() for select in panel.locator('select:visible').all())))
+                  for box in (button.bounding_box() for button in panel.locator('button:visible').all())))
 
     with browser.new_context(viewport={'width': 320, 'height': 740}, geolocation=GPS,
                              permissions=['geolocation'], service_workers='block',
@@ -408,30 +425,31 @@ def check_photo_settings(browser, url):
         context.route(WEATHER, weather_today)
         page = context.new_page()
         boot(page, url)
-        panel = page.get_by_role('region', name='Foto-instellingen')
-        time = panel.get_by_label('Tijd')
-        expect(time.locator('option')).to_have_text(['Nu', '13:00', '15:00', '17:00'])
+        panel = open_photography(page)
+        time = page.get_by_role('group', name='Tijd', exact=True)
+        expect(time.get_by_role('button')).to_have_text(['Nu', '13:00', '15:00', '17:00'])
         expect(panel.locator('[data-photo-shutter]')).to_have_text('1/800 s')
-        time.select_option(label='13:00')
+        time.get_by_role('button', name='Verwachting 13:00').click()
         expect(panel.locator('[data-photo-shutter]')).to_have_text('1/1000 s')
         expect(panel.locator('[data-photo-tip]')).to_contain_text('Bij wind')
-        time.select_option(label='15:00')
-        expect(panel.locator('[data-photo-source]')).to_contain_text('verwachting vandaag 15:00')
+        time.get_by_role('button', name='Verwachting 15:00').click()
+        expect(page.locator('[data-photo-period]')).to_have_text('Verwachting · 15:00')
         expect(panel.locator('[data-photo-aperture]')).to_have_text('Grootste lensopening')
         expect(panel.locator('[data-photo-shutter]')).to_have_text('1/400 s')
-        panel.get_by_label('Licht').select_option('bright')
+        panel.get_by_text('Licht en afstand aanpassen').click()
+        panel.get_by_role('button', name='Helder', exact=True).click()
         expect(panel.locator('[data-photo-source]')).to_contain_text('zelf gekozen')
         expect(panel.locator('[data-photo-shutter]')).to_have_text('1/800 s')
-        time.select_option(label='17:00')
+        time.get_by_role('button', name='Verwachting 17:00').click()
         expect(panel.locator('[data-photo-shutter]')).to_have_text('—')
-        expect(panel.locator('[data-photo-tip]')).to_contain_text('Onweer')
+        expect(panel.locator('[data-photo-tip]')).to_contain_text('onweer')
+        page.get_by_role('button', name='Terug', exact=True).click()
         open_species(page, 'IJsvogel', 'sp075')
-        page.locator('#sdTab-waar').click()
-        panel = page.locator('#sdPanel-waar [data-photo-settings]')
-        panel.get_by_label('Tijd').select_option(label='15:00')
-        panel.get_by_label('Vogel').select_option('flight')
+        panel = open_photography(page, from_species=True)
+        page.get_by_role('button', name='Verwachting 15:00').click()
+        panel.get_by_role('button', name='In vlucht', exact=True).click()
         expect(panel.locator('[data-photo-shutter]')).to_have_text('1/1600 s')
-        expect(panel.locator('[data-photo-iso]')).to_have_text('Auto ISO')
+        expect(panel.locator('[data-photo-iso]')).to_have_text('Auto')
         check('F3', 'vandaag per uur, wind, daglicht, handmatige keuze en soortprofiel',
               len(forecast_requests) == 1 and 'forecast_days=1' in forecast_requests[0])
 

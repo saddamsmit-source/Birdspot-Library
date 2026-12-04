@@ -44,6 +44,8 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
             require(tab.getAttribute('aria-selected') === 'true' && panel && !panel.hidden &&
                 detail.querySelectorAll('.sd-panel:not([hidden])').length === 1, 'tab opent niet ' + tab.textContent);
         }
+        require(detail.querySelector('#sdPanel-waar [data-photography-entry]')?.textContent.trim() === 'Foto-instellingen',
+            'foto-ingang ontbreekt');
         tabs[0].click();
         const compare = detail.querySelector('.guide-compare-entry');
         require(compare && !compare.disabled && compare.getClientRects().length, 'Vergelijk is niet bereikbaar');

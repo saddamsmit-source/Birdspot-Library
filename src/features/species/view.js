@@ -12,9 +12,6 @@ import { assetUrl } from '../../utils/assetUrl.js';
 import { appIcon } from '../../utils/icons.js';
 import { escHtml } from '../../utils/html.js';
 import { getCollectionIds, toggleCollectionItem } from '../../storage/collections.js';
-import { resolveLocation } from '../../services/location.js';
-import { loadFieldWeather } from '../../services/fieldWeather.js';
-import { mountPhotoSettings } from '../photography/settings.js';
 import { mountSpeciesModel } from './model3dEntry.js';
 
 import { GUIDE_PHOTOS } from './guidePhotos.js';
@@ -174,7 +171,7 @@ function mountSpeciesThumb(container, url, ctx) {
 }
 
 // ── Render entrypoint ──────────────────────────────────────────
-export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, linkedDetail, detailTab, guideQuery, guideState, rememberTarget, onSearchSelect } = {}) {
+export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, linkedDetail, detailTab, detailReturn, guideQuery, guideState, rememberTarget, onSearchSelect } = {}) {
   if (_speciesCtx?.cleanup) _speciesCtx.cleanup();
   _searchQuery = guideQuery ?? '';
   const ctx = { destroyed:false, urls:new Set(), detailCleanup:null, listGeneration:0, cleanup:null, filterEvents:new AbortController(), rememberTarget, onSearchSelect };
@@ -299,7 +296,7 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
     open ||= sessionStorage.getItem('birdspot-open-species');
     sessionStorage.removeItem('birdspot-open-species');
   } catch (_) {}
-  if (open) openDetail(open, el, document.activeElement, linkedDetail===true, detailTab);
+  if (open) openDetail(open, el, document.activeElement, linkedDetail===true, detailTab, detailReturn?.previous, detailReturn);
 
   ctx.cleanup = () => {
     if (ctx.destroyed) return;
@@ -892,8 +889,6 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   const measureHeader = () => panel.style.setProperty('--guide-detail-header-height',`${header.offsetHeight}px`);
   const headerObserver = new ResizeObserver(measureHeader);
   headerObserver.observe(header);
-  const photoPanel = sheet.querySelector('[data-photo-settings]');
-  let photoSettingsMounted = false;
   sheet.classList.add('open'); // Immediately interactive, also before the first animation frame.
   measureHeader();
   const tabs = [...sheet.querySelectorAll('[data-sd-tab]')];
@@ -908,15 +903,6 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       tab.tabIndex = active ? 0 : -1;
       sheet.querySelector('#sdPanel-' + tab.dataset.sdTab).hidden = !active;
     });
-    if (key === 'waar' && !photoSettingsMounted) {
-      photoSettingsMounted = true;
-      const updateWeather = mountPhotoSettings(photoPanel, s);
-      resolveLocation().then(async location => {
-        if (closed || location.state === 'none') return;
-        const current = await loadFieldWeather(location);
-        if (!closed) updateWeather(current, location.state);
-      }).catch(() => { /* Keep locally calculated settings available offline. */ });
-    }
   }
   const jump = (tab,anchor) => {
     selectTab(tab);
@@ -1030,7 +1016,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     closed = true;
     headerObserver.disconnect();
     screenEl.inert = screenWasInert;
-    if (animate) ctx?.rememberTarget?.({ speciesId: null, detailTab: null, linkedDetail: false });
+    if (animate) ctx?.rememberTarget?.({ speciesId: null, detailTab: null, detailReturn: null, linkedDetail: false });
     unmountModel?.();
     unmountPersonalGuide();
     sheet.querySelectorAll('audio').forEach(audio => audio.pause());
@@ -1158,13 +1144,19 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     }
   }, true);
 
-  function leaveFor(target) {
-    const detailTab = sheet.querySelector('[data-sd-tab][aria-selected="true"]')?.dataset.sdTab;
-    ctx?.rememberTarget?.({ speciesId, detailTab, linkedDetail });
+  function leaveFor(target, detailReturn = null) {
+    ctx?.rememberTarget?.({ speciesId, detailTab: selectedTab, linkedDetail, detailReturn });
     close(false);
     ctx?.onSearchSelect?.(target);
   }
   sheet.querySelector('#speciesDetailMedia').addEventListener('click', () => leaveFor({ route: 'media' }));
+  const photoEntry = sheet.querySelector('[data-photography-entry]');
+  photoEntry.addEventListener('click', () => {
+    leaveFor({ route: 'photography', speciesId }, {
+      photographyOffset: photoEntry.getBoundingClientRect().top - panel.getBoundingClientRect().top,
+      top: panel.scrollTop, galleryIndex: selection.index(), previous,
+    });
+  });
 
   sheet.querySelector('#speciesOwnAudioList').addEventListener('click', async event => {
     const button = event.target.closest('[data-private-audio-remove]');
@@ -1365,8 +1357,14 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     if (restoreView.showAll) sheet.querySelector('#guideMoreCompare')?.click();
     if (Number.isInteger(restoreView.galleryIndex)) selection.select(restoreView.galleryIndex);
     panel.scrollTop = restoreView.top;
-    const selector = (restoreView.compareCard ? '.guide-related ' : '#sdPanel-herkenning ') + '[data-compare-species="' + CSS.escape(restoreView.compareId) + '"]';
-    (sheet.querySelector(selector) || sheet.querySelector('.signature-species-detail-close')).focus({preventScroll:true});
+    if (Number.isFinite(restoreView.photographyOffset)) {
+      // Reconstruct the visible point even when the restored guide header wraps differently.
+      panel.scrollTop += photoEntry.getBoundingClientRect().top - panel.getBoundingClientRect().top - restoreView.photographyOffset;
+      photoEntry.focus({preventScroll:true});
+    } else {
+      const selector = (restoreView.compareCard ? '.guide-related ' : '#sdPanel-herkenning ') + '[data-compare-species="' + CSS.escape(restoreView.compareId) + '"]';
+      (sheet.querySelector(selector) || sheet.querySelector('.signature-species-detail-close')).focus({preventScroll:true});
+    }
   } else sheet.querySelector('.signature-species-detail-close').focus({preventScroll:true});
 }
 

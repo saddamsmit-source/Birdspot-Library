@@ -21,9 +21,9 @@ import { initFeaturedBird } from './featuredCarousel.js';
 import { bindAppSearch, searchMarkup } from '../search/index.js';
 import { buildAmbientBackdrop,initAmbientBackdrop } from './ambientBackdrop.js';
 import { windMarkup, weatherPlace, weatherPlaceMarkup, noLocationText } from './weatherFormat.js';
-import { resolveLocation, setManualLocation } from '../../services/location.js';
+import { FIELD_REFRESH_MS, resolveLocation, setManualLocation } from '../../services/location.js';
 import { loadFieldWeather } from '../../services/fieldWeather.js';
-import { mountPhotoSettings, photoSettingsMarkup } from '../photography/settings.js';
+import { photoWarning, photoWeatherTip } from '../photography/settings.js';
 import { openPinPicker } from '../sightings/pinPicker.js';
 import { loadPlaces } from '../../data/places.js';
 import { OBSERVATION_BREAKDOWN, observationMethodKey, speciesTally } from '../sightings/evidence.js';
@@ -32,7 +32,6 @@ import { availableYears, validDay } from '../insights/analytics.js';
 // ── Constanten ─────────────────────────────────────────────
 const MONTHLY_METHODS = Object.entries(OBSERVATION_BREAKDOWN);
 // GPS-01: geen standaardstad meer (was Amsterdam). Weer en zon gebruiken één gedeelde locatiebepaling.
-const RELOCATE_AFTER_MS = 10 * 60 * 1000;  // na hervatten van de app: locatie en weer opnieuw controleren
 
 // ── Hoofd-render ───────────────────────────────────────────
 /**
@@ -46,7 +45,6 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
   const ctx = { destroyed: false, monthsOpen, hotspotYear, chartScroll, rememberTarget };
 
   el.innerHTML = buildSkeleton();
-  ctx.updatePhotoWeather = mountPhotoSettings(el.querySelector('[data-photo-settings]'));
   const more = el.querySelector('#homeMoreFeatures');
   more.open = Boolean(moreOpen);
   more.addEventListener('toggle', () => rememberTarget?.({ moreOpen: more.open }));
@@ -94,10 +92,10 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
   const disposeFeatured = initFeaturedBird(el, ctx);
   const disposeHabitat = initAmbientBackdrop(el,ctx);
   loadStats(el, ctx);
-  loadLocationCards(el, ctx);
+  const locationCards = loadLocationCards(el, ctx);
   // GPS-01: bij hervatten na ≥ 10 min opnieuw locatie bepalen (geen tracking, geen achtergrondlocatie).
   const onResume = () => {
-    if (document.visibilityState === 'visible' && !ctx.destroyed && Date.now() - (ctx.locationAt || 0) >= RELOCATE_AFTER_MS) {
+    if (document.visibilityState === 'visible' && !ctx.destroyed && Date.now() - (ctx.locationAt || 0) >= FIELD_REFRESH_MS) {
       refreshLocationCards(el, ctx, { fresh: true });
     }
   };
@@ -116,6 +114,7 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
   };
   el.addEventListener('click', onLocationAction);
   const ready = Promise.all([
+    locationCards,
     loadRecentSightings(el, ctx),
     loadMonthlyChart(el, ctx),
     loadHotspotsMap(el, ctx),
@@ -243,10 +242,13 @@ function buildSkeleton() {
         </button>
       </h2>
       <p class="home-weather__location">${appIcon('pin')}<span id="homeWeatherLocation">Locatie bepalen…</span></p>
-      <button type="button" class="home-photo-jump" data-home-section="homePhotoSettings" aria-controls="homePhotoSettings">
-        ${appIcon('camera')} Foto-instellingen <span aria-hidden="true">↓</span>
+      <button type="button" class="home-phototip" data-signature-route="photography">
+        ${appIcon('camera')}
+        <span class="home-phototip__copy"><strong>Fototip</strong>
+          <span id="homePhotoTip">${photoWeatherTip(null).text}</span>
+        </span>
+        ${appIcon('chevronRight')}
       </button>
-      ${photoSettingsMarkup('homePhotoSettings')}
       <section class="dash-section" id="weatherSection" tabindex="-1" aria-labelledby="homeWeatherDetailsTitle">
         <div class="section-head">
           <span class="section-head__title" id="homeWeatherDetailsTitle">Weercondities</span>
@@ -481,13 +483,14 @@ async function loadWeather(el, ctx, located) {
 
   const loader = section.querySelector('.dash-section__loading');
   const isCurrent = () => !ctx.destroyed && loader?.isConnected;
+  const updateTip = conditions => { el.querySelector('#homePhotoTip').textContent = photoWeatherTip(conditions).text; };
 
   let location;
   try {
     location = await located;
     if (!isCurrent()) return;
     if (location.state === 'none') {
-      ctx.updatePhotoWeather(null);
+      updateTip(null);
       // GPS-01: geen weer voor een verzonnen plek; eerlijke reden en een handmatige keuze.
       if (loader) loader.outerHTML = `<div class="weather-card weather-card--nolocation" role="status">
         <p class="weather-nolocation" data-location-reason="${escHtml(location.reason || 'unavailable')}">${escHtml(noLocationText(location.reason))}</p>
@@ -496,7 +499,7 @@ async function loadWeather(el, ctx, located) {
     }
     const c = await loadFieldWeather(location);
     if (!isCurrent()) return;
-    ctx.updatePhotoWeather(c, location.state);
+    updateTip(c);
     const code = c.weather_code;
     // WEE-01: plaats zonder coördinaten (eigen plek binnen 3 km, anders "je huidige omgeving").
     let places = [];
@@ -533,15 +536,16 @@ async function loadWeather(el, ctx, located) {
     }
   } catch (_) {
     if (!isCurrent()) return;
-    ctx.updatePhotoWeather(null);
+    updateTip(null);
     if (loader) loader.outerHTML = `<div class="dash-section__error" role="status">Weer niet beschikbaar</div>
       ${location?.state === 'gps' ? '' : LOCATION_ACTIONS}`;
   }
 }
 
 function weatherBirdTips(code, wind, isDay) {
-  if ([95, 96, 99].includes(code)) return ['Onweer · stel fotograferen uit', 'Schuil in een gebouw of gesloten auto.'];
-  if ([56, 57, 66, 67].includes(code)) return ['Kans op gladheid · stel fotograferen uit.'];
+  const warning = photoWarning(code);
+  if (warning === 'Onweer') return ['Onweer · stel fotograferen uit', 'Schuil in een gebouw of gesloten auto.'];
+  if (warning) return ['Kans op gladheid · stel fotograferen uit.'];
   if (isDay === 0) return ['Donker · wacht op daglicht', 'Laat flitslicht uit bij wilde vogels.'];
 
   const windTip = 'Veel wind? Zoek beschutting en verkort de sluitertijd.';
@@ -1024,8 +1028,7 @@ function loadLocationCards(el, ctx, { fresh = false } = {}) {
     status.textContent = place ? `${place.text} · ${place.hint}` : 'Locatie niet beschikbaar';
     return location;
   });
-  loadSunInfo(el, ctx, located);
-  loadWeather(el, ctx, located);
+  return Promise.allSettled([loadSunInfo(el, ctx, located), loadWeather(el, ctx, located)]);
 }
 
 function refreshLocationCards(el, ctx, options) {

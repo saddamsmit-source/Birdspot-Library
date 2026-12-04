@@ -17,7 +17,6 @@ import { photoInfoMarkup } from '../../utils/photoInfo.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { appIcon } from '../../utils/icons.js';
 import { personalGuideSlot } from './personalGuide.js';
-import { photoSettingsMarkup } from '../photography/settings.js';
 import { monthMapMarkup } from './guideMonthMap.js';
 import { knowledgeFor, quickPanel, recognitionDetails, criticalDetails, lifeDetails, whereDetails, similarExtra, voiceDetails } from './knowledgeSections.js';
 
@@ -721,7 +720,8 @@ function distributionMap(s) {
 
 /** Tab 3 — vaste gidsinhoud, onafhankelijk van het laden van eigen waarnemingen. */
 export function wherePanel(s) {
-  const out = [monthMapMarkup(s, distributionMap(s)), photoSettingsMarkup()];
+  const out = [monthMapMarkup(s, distributionMap(s)),
+    `<button type="button" class="sd-action species-photo-entry" data-photography-entry>${icon('camera')} Foto-instellingen ${icon('chevronRight')}</button>`];
   const habitats = (s.regions || []).filter(r => HABITAT[r]);
   if (habitats.length) {
     out.push('<h3 class="sd-h" id="guideHabitat">Leefgebied</h3><div class="sd-habitats">' + habitats.map(r =>
