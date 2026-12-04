@@ -39,7 +39,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
-from guide_recognition_controls import gallery, row, select_photo
+from guide_recognition_controls import gallery, mount_review_sections, open_live_comparison, row, select_photo
 from guide_filter_controls import click_guide_filter
 
 from test_explorer_species_cluster import LEAFLET_STUB  # offline Leaflet-stub, net als de kaarttests
@@ -447,56 +447,18 @@ def main():
                 expect(zoom).to_have_count(0)
                 expect(photo).to_be_focused()
 
-            def mount_review_comparisons():
-                # H4 retains the exact approved role/crop checks from the historical review.
-                # Only this test renders the audit markup, separate from the published comparison screen.
-                p.locator('.guide-detail.open[data-species-id]').evaluate("""async sheet => {
-                  const panel = sheet.querySelector('#sdPanel-herkenning');
-                  if (panel.querySelector('[data-review-comparisons]')) return;
-                  const {SPECIES} = await import('/src/data/species.js');
-                  const {recognitionPanel} = await import('/src/features/species/detailSections.js');
-                  const source = document.createElement('template');
-                  source.innerHTML = recognitionPanel(SPECIES.find(s => s.id === sheet.dataset.speciesId));
-                  const archive = document.createElement('div');
-                  archive.dataset.reviewComparisons = '';
-                  const section = source.content.querySelector('.sd-similar');
-                  if (section) archive.append(section);
-                  panel.append(archive);
-                  archive.addEventListener('click', event => {
-                    const button = event.target.closest('[data-cmp-tab]');
-                    if (!button) return;
-                    const card = button.closest('.sd-cmp-card');
-                    const tabs = [...card.querySelectorAll('[data-cmp-tab]')];
-                    tabs.forEach(tab => {
-                      tab.classList.toggle('is-active', tab === button);
-                      tab.setAttribute('aria-selected', String(tab === button));
-                    });
-                    const index = tabs.indexOf(button);
-                    card.querySelectorAll('[data-cmp-panel]').forEach((panel,i) => { panel.hidden = i !== index; });
-                  });
-                }""")
-
             def open_partner_card(name):
                 target = next(bird['id'] for bird in species if bird['nameNL'] == name)
-                primary = p.locator('.guide-detail.open[data-species-id] .guide-compare-entry')
-                suggested = primary.get_attribute('data-open-comparison')
-                primary.click()
-                compared = p.get_by_role('dialog', name='Vergelijk soorten', exact=True)
-                if suggested != target:
-                    if suggested:
-                        compared.get_by_role('button', name='Wijzig soort').click()
-                    picker = p.locator('#speciesPickerOverlay.open')
-                    picker.get_by_role('searchbox').fill(name)
-                    picker.locator(f'[data-id="{target}"]').click()
-                expect(compared.locator('.guide-compare-cards h3').nth(1)).to_have_text(name)
-                compared.get_by_role('button', name='Open soortkaart').click()
+                comparison = open_live_comparison(p,target)
+                expect(comparison.locator('.guide-compare-cards h3').nth(1)).to_have_text(name)
+                comparison.get_by_role('button', name='Open soortkaart').click()
                 expect(p.get_by_role('dialog', name=name, exact=True)).to_be_visible()
 
             def cmp_card(name, flight=False):
                 """De ene .sd-cmp-card binnen 'Lijkt op' waarin `name` als andere soort voorkomt. Sinds FQA-03 staan kleed-
                 en vluchtvergelijking van dezelfde soort als tabbladen in die ene kaart; flight=True opent het tabblad
                 "In vlucht" (als er meerdere tabbladen zijn)."""
-                mount_review_comparisons()
+                mount_review_sections(p)
                 card = p.locator('#sdPanel-herkenning section.sd-similar .sd-cmp-card').filter(
                     has=p.locator('.sd-cmp-who strong', has_text=re.compile(rf'^{re.escape(name)}$')))
                 assert card.count() == 1, f"{name}: verwacht precies één vergelijkingskaart, kreeg {card.count()}"
@@ -727,7 +689,7 @@ def main():
             print("H4-04 OK — jonge Sperwer/Havik (tab Juveniel, juiste borsttekening), vluchtvergelijking met Havik en Torenvalk")
 
             open_species("Torenvalk", "sp008")
-            mount_review_comparisons()
+            mount_review_sections(p)
             text_comparisons = p.locator('#sdPanel-herkenning .kb-similar')
             expect(text_comparisons.get_by_text("Boomvalk: lange spitse vleugels", exact=False)).to_be_visible()
             expect(text_comparisons.get_by_text("Smelleken: brede vleugelbasis", exact=False)).to_be_visible()

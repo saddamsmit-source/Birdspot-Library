@@ -8,7 +8,7 @@ from guide_recognition_controls import gallery, select_photo
 from test_lookalike_r20_browser import open_pair
 from test_lookalike_r32_browser import check_credit, close_sheet
 from test_pilot_offline_new_sighting import Quiet, Server, boot
-from test_plumage_compare_layout import open_species
+from test_plumage_compare_layout import open_review_species as open_species
 
 NAMES = {"sp002": "Houtduif", "sp003": "Holenduif", "sp004": "Turkse Tortel",
          "sp005": "Buizerd", "sp006": "Sperwer", "sp007": "Havik",
@@ -217,7 +217,7 @@ def check_r04b(page):
             expect(flight).to_have_attribute("aria-selected", "true")
             expect(rows(["Rug en stuit", "Vluchtwijze"])).to_have_attribute("data-cmp-flight", "")
             if own == "sp019":
-                expect(panel.locator(".kb-caution")).to_contain_text("Jonge Groene Spechten zijn sterk gevlekt")
+                expect(panel.locator("#guideFieldNotes .kb-caution")).to_contain_text("Jonge Groene Spechten zijn sterk gevlekt")
                 expect(panel.locator(".sd-cmp-panel [data-compare-species=sp482]")).to_have_count(0)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
         close_sheet(page)

@@ -15,7 +15,7 @@ from guide_recognition_controls import gallery, resting_roles, row
 from birdspot_f1_progress import historical_audit_status
 
 from test_pilot_offline_new_sighting import ROOT, Quiet, Server, boot
-from test_plumage_compare_layout import open_species
+from test_plumage_compare_layout import open_review_species as open_species
 
 SPECIES = {
     "sp097": {

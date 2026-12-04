@@ -10,7 +10,7 @@ import threading
 from playwright.sync_api import expect, sync_playwright
 
 from test_pilot_offline_new_sighting import Quiet, Server, boot
-from test_plumage_compare_layout import open_species
+from test_plumage_compare_layout import open_review_species as open_species
 
 # (naam, id, partner, verwachte panelen met deze partner)
 CASES = [
