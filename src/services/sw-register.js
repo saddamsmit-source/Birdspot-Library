@@ -48,6 +48,7 @@ const ready = (async () => {
   return serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
     let controller = serviceWorker.controller;
     let activationTimer;
+    let activationWorker;
     let reloadAvailable = false;
     let updateCheck;
     let lastUpdateCheck = -Infinity;
@@ -93,12 +94,14 @@ const ready = (async () => {
         location.reload();
       } else if (reg.waiting) {
         const waiting = reg.waiting;
+        activationWorker = waiting;
         button.disabled = true;
         showMessage('Aviandra wordt bijgewerkt…');
         showProfileStatus('Aviandra wordt bijgewerkt…');
         document.getElementById('profileUpdate')?.setAttribute('aria-busy', 'true');
         activationTimer = window.setTimeout(() => {
           activationTimer = undefined;
+          activationWorker = undefined;
           button.disabled = false;
           showAvailableUpdate();
           if (!popup.hidden) showMessage('Bijwerken duurde te lang. Probeer opnieuw.');
@@ -113,10 +116,12 @@ const ready = (async () => {
     serviceWorker.addEventListener('controllerchange', () => {
       const previousController = controller;
       controller = serviceWorker.controller;
-      if (previousController && controller && previousController !== controller) {
+      // A manually requested worker can be the first to control this page.
+      if (controller && previousController !== controller && (previousController || controller === activationWorker)) {
         const reloadRequested = Boolean(activationTimer);
         window.clearTimeout(activationTimer);
         activationTimer = undefined;
+        activationWorker = undefined;
         reloadAvailable = true;
         button.disabled = false;
         document.getElementById('profileUpdate')?.removeAttribute('aria-busy');

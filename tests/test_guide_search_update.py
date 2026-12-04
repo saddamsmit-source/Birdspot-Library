@@ -100,6 +100,41 @@ def update(browser, url, release):
         print('UPDATE — huidige versie, offline, één druk, gegevensbehoud en offline heropening PASS')
 
 
+def update_from_uncontrolled_page(browser, url):
+    with browser.new_context(service_workers='block') as context:
+        page = context.new_page()
+        fixture_url = url + 'qa-update-first-controller'
+        page.route(fixture_url, lambda route: route.fulfill(content_type='text/html', body='''
+            <!doctype html><button id="profileUpdate">Nu bijwerken</button>
+            <p id="profileUpdateStatus" role="status"></p>
+        '''))
+        page.goto(fixture_url)
+        page.evaluate('''async () => {
+            const container = new EventTarget();
+            const registration = new EventTarget();
+            const waiting = {
+                postMessage({ type }) {
+                    if (type !== 'apply-update') return;
+                    sessionStorage.setItem('qa-first-controller', 'applied');
+                    registration.waiting = null;
+                    registration.active = waiting;
+                    container.controller = waiting;
+                    container.dispatchEvent(new Event('controllerchange'));
+                },
+            };
+            registration.active = {};
+            registration.waiting = waiting;
+            container.controller = null;
+            container.register = async () => registration;
+            Object.defineProperty(navigator, 'serviceWorker', { value: container });
+            await import('/src/services/sw-register.js');
+        }''')
+        with page.expect_navigation(timeout=8000):
+            page.get_by_role('button', name='Nu bijwerken', exact=True).click()
+        assert page.evaluate("sessionStorage.getItem('qa-first-controller')") == 'applied'
+        print('UPDATE — de aangevraagde worker bestuurt de pagina voor het eerst en herlaadt eenmaal PASS')
+
+
 def main():
     source = (ROOT / 'sw.js').read_bytes()
     base = re.search(rb"const APP_VERSION = '([^']+)'", source).group(1).decode()
@@ -121,6 +156,7 @@ def main():
         url = f'http://127.0.0.1:{server.server_address[1]}/'
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
+            update_from_uncontrolled_page(browser, url)
             for width in (320, 390):
                 guide(browser, url, width)
             update(browser, url, release)
