@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.165 · Vaste kop bij korte soortkaarten
+
+De kop en tabbladen van elke soortkaart blijven bovenaan. Ook bij soorten zoals Havik houdt **Waar** dezelfde positie en past de melding over ontbrekende kaartgegevens in één compacte rij. Zie [concept-PR #476](https://github.com/saddamsmit-source/Birdspot-Library/pull/476).
+
 ## Aviandra 1.27.164 · Soorten en de maandkaart
 
 Op **Waar** staat de gouden maandschuif direct boven de kaart. **Seizoen** kiest met één tik een representatieve maand. Via **Bron en kaartdekking** zijn de meting, legenda, rechten en beperkingen te zien. Alleen beschikbare lagen krijgen bediening. Lege maandkaarten behouden de ondergrond en de soortstatus. Wanneer een soort uitsluitend jaarrondgegevens heeft, opent die kaart direct.

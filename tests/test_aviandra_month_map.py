@@ -3,7 +3,7 @@ import os
 import threading
 
 from playwright.sync_api import expect, sync_playwright
-from test_species_approved_designs import Quiet, Server, assert_accessibility, open_bird
+from test_species_approved_designs import Quiet, Server, assert_accessibility, open_bird, screenshot
 from test_species_redesign import close_species, guide, layout
 
 
@@ -22,6 +22,74 @@ def shown_between_bars(locator):
       const nav = document.querySelector('#app-nav').getBoundingClientRect();
       return top >= header.bottom - 1 && bottom <= nav.top + 1;
     }''')
+
+
+def assert_species_frame(bird):
+    expect(bird).to_have_css('transform', 'matrix(1, 0, 0, 1, 0, 0)')
+    frame = bird.evaluate('''panel => {
+      const {top, bottom} = panel.getBoundingClientRect();
+      const overlay = panel.parentElement;
+      const overlayBounds = overlay.getBoundingClientRect();
+      const padding = getComputedStyle(overlay);
+      return {
+        top, bottom,
+        headerTop: panel.querySelector('.guide-detail-header').getBoundingClientRect().top,
+        contentTop: overlayBounds.top + parseFloat(padding.paddingTop),
+        contentBottom: overlayBounds.bottom - parseFloat(padding.paddingBottom),
+        navTop: document.querySelector('#app-nav').getBoundingClientRect().top,
+      };
+    }''')
+    assert abs(frame['top'] - frame['contentTop']) <= 1, frame
+    assert abs(frame['headerTop'] - frame['top']) <= 1, frame
+    assert abs(frame['bottom'] - frame['contentBottom']) <= 1, frame
+    assert frame['bottom'] <= frame['navTop'] + 1, frame
+
+
+def verify_short_where(page, origin, width, height, theme):
+    boot(page, origin)
+    guide(page)
+    for sid, name in (('sp007', 'Havik'), ('sp058', 'Fluiter'), ('sp593', 'Noordse Waterlijster')):
+        bird = open_bird(page, sid, name)
+        assert_species_frame(bird)
+        where = bird.get_by_role('tab', name='Waar', exact=True)
+        where.click()
+        assert_species_frame(bird)
+        notice = bird.locator('.guide-map-unavailable')
+        expect(notice).to_have_text('Kaartgegevens zijn nog niet beschikbaar.')
+        assert notice.bounding_box()['height'] <= 54 and shown_between_bars(notice), name
+        if sid == 'sp007' and theme == 'dark':
+            screenshot(page, f'Havik_{width}x{height}_na.png')
+
+        where.press('ArrowRight')
+        records = bird.get_by_role('tab', name='Mijn waarnemingen', exact=True)
+        expect(records).to_be_focused()
+        expect(records).to_have_attribute('aria-selected', 'true')
+        assert_species_frame(bird)
+        records.press('ArrowLeft')
+        expect(where).to_be_focused()
+        assert_species_frame(bird)
+        where.press('ArrowLeft')
+        life = bird.get_by_role('tab', name='Leefwijze', exact=True)
+        expect(life).to_be_focused()
+        expect(life).to_have_attribute('aria-selected', 'true')
+        assert_species_frame(bird)
+        life.press('ArrowRight')
+        expect(where).to_be_focused()
+
+        habitat = bird.locator('.guide-habitat')
+        habitat.locator('#guideHabitat').click()
+        photo = bird.get_by_role('button', name='Foto-instellingen', exact=True)
+        photo.scroll_into_view_if_needed()
+        offset = photo.bounding_box()['y']
+        photo.click()
+        expect(page.get_by_role('tab', name='Tips & tricks')).to_be_visible()
+        page.locator('.photography__back').click()
+        expect(photo).to_be_focused()
+        expect(where).to_have_attribute('aria-selected', 'true')
+        expect(habitat).to_have_attribute('open', '')
+        assert abs(photo.bounding_box()['y'] - offset) <= 2, name
+        assert_species_frame(bird)
+        close_species(page)
 
 
 def drag_slider(page, slider, start_fraction, end_fraction):
@@ -181,7 +249,8 @@ if __name__ == '__main__':
         for width, height in SIZES:
             for theme in ('light','dark'):
                 with browser.new_context(viewport={'width':width,'height':height},is_mobile=width<500,
-                                         color_scheme=theme,reduced_motion='reduce',service_workers='block') as context:
+                                         has_touch=width<500,color_scheme=theme,reduced_motion='reduce',
+                                         service_workers='block') as context:
                     context.add_init_script("localStorage.setItem('aviandra-location-requested','1')")
                     page = context.new_page()
                     errors = []
@@ -189,6 +258,9 @@ if __name__ == '__main__':
                     verify_month_and_return(page, origin, width)
                     if width in (320,390):
                         verified_fallbacks(page, origin)
+                    if width in (390,430):
+                        verify_short_where(page, origin, width, height, theme)
+                        print(f'PASS {width}×{height} {theme} · vaste kop en terugkeer bij drie korte soortkaarten',flush=True)
                     if width == 390 and theme == 'dark':
                         check_map_failure(page, origin)
                     assert not errors, errors
