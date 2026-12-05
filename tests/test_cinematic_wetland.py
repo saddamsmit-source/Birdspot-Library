@@ -47,12 +47,16 @@ def main():
    weather_tip.get_by_text('Bewolking dempt licht · Auto ISO').wait_for()
    assert weather_tip.locator('li').count()==1
    page.locator('.home-phototip').click()
+   page.get_by_role('button', name='Camera-instellingen', exact=True).click()
    photo_settings = page.get_by_role('region', name='Foto-instellingen')
-   photo_settings.get_by_text('Bewolkt · automatisch', exact=True).wait_for()
+   page.get_by_text('Bewolkt · zacht licht', exact=True).wait_for()
+   assert photo_settings.locator('[data-photo-source]').text_content() == 'Bewolkt · automatisch'
    assert photo_settings.locator('[data-photo-shutter]').inner_text() == '1/640 s'
    photo_settings.get_by_role('button', name='In vlucht', exact=True).click()
    assert photo_settings.locator('[data-photo-shutter]').inner_text() == '1/2000 s'
    assert photo_settings.locator('[data-photo-iso]').inner_text() == 'Auto'
+   page.get_by_role('button', name='Terug', exact=True).click()
+   page.get_by_role('button', name='Camera-instellingen', exact=True).wait_for()
    page.get_by_role('button', name='Terug', exact=True).click()
    page.locator('#ambientWetland').wait_for()
 

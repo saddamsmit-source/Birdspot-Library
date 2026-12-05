@@ -96,6 +96,15 @@ def menu_workflow(browser, origin, width, height, theme):
         assert page.locator('.photography__hero').evaluate('image => image.decode().then(() => image.naturalWidth>0)')
         accessible(page)
         capture(page,'03-tips',shots)
+        tips_tab = page.get_by_role('tab',name='Tips & tricks')
+        tips_tab.focus()
+        tips_tab.press('ArrowRight')
+        quiz_tab = page.get_by_role('tab',name='Instellingenquiz')
+        expect(quiz_tab).to_be_focused()
+        assert quiz_tab.evaluate("el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'")
+        quiz_tab.press('ArrowLeft')
+        expect(tips_tab).to_be_focused()
+        expect_overview(page)
 
         page.get_by_role('button',name='Geoefend',exact=True).click()
         composition = page.get_by_role('button',name='Compositie & omgeving',exact=True)
@@ -183,8 +192,13 @@ def menu_workflow(browser, origin, width, height, theme):
         month.get_by_role('button',name='Winter',exact=True).click()
         box = month.locator('.guide-month-svg').get_attribute('viewBox')
         photo = swallow.get_by_role('button',name='Foto-instellingen',exact=True)
+        tip = swallow.locator('#guidePhotoEntryTip')
+        expect(tip).to_have_text('Bewolkt · Stel scherp op het oog.')
+        page.evaluate('document.fonts.ready')
         photo.scroll_into_view_if_needed()
-        top = swallow.evaluate('el => el.scrollTop')
+        photo.evaluate("""el => el.addEventListener('click', () => {
+          window.qaPhotoReturnTop = el.closest('.sheet').scrollTop;
+        }, {capture:true,once:true})""")
         photo.click()
         expect_overview(page)
         assert page.evaluate('history.state.birdspotTarget.speciesId')=='sp114'
@@ -193,7 +207,9 @@ def menu_workflow(browser, origin, width, height, theme):
         expect(month.locator('output')).to_have_text('januari')
         expect(month.locator('.guide-month-svg')).to_have_attribute('viewBox',box)
         expect(photo).to_be_focused()
-        assert abs(swallow.evaluate('el => el.scrollTop')-top)<=2
+        expect(tip).to_have_text('Bewolkt · Stel scherp op het oog.')
+        delta = swallow.evaluate('el => el.scrollTop - window.qaPhotoReturnTop')
+        assert abs(delta)<=2, f'Scrollverschil na terugkeer: {delta} CSS-px'
         assert len(requests)==1,requests
         assert not failures,failures
         print(f'PASS zeven toestanden {width}×{height} {theme} · beide ingangen, focus, camera, quiz, contrast en tikvlak',flush=True)
