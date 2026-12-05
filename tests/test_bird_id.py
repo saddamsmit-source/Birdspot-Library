@@ -79,7 +79,7 @@ def serve(root):
 
 def screenshot(page, output, name):
     if output:
-        page.evaluate("Promise.allSettled([...document.images].filter(img=>img.getClientRects().length).map(img=>img.decode()))")
+        page.evaluate("Promise.race([Promise.allSettled([...document.images].filter(img=>img.getClientRects().length).map(img=>img.decode())),new Promise(r=>setTimeout(r,1500))])")
         page.screenshot(path=output / f'{name}.png', animations='disabled')
 
 
@@ -192,7 +192,7 @@ def main_flow(browser, url, output, download):
     assert merel['birdnetVerification'] == 'suggested'
     print('BI-01 PASS · live rijen tegelijk, golfvorm, herhaalde momenten, microfoon vrij, één opslag', flush=True)
 
-    for offset in (.00070, .00210):
+    for offset in (.00070, .00195):
         context.set_geolocation({'latitude': 51.9200 + offset, 'longitude': 4.4700, 'accuracy': 12})
         start_capture(page)
         expect(page.locator('[data-species="sp045"]')).to_have_count(1, timeout=16000)
@@ -234,6 +234,9 @@ def main_flow(browser, url, output, download):
     expect(page.locator('#observationTab-sound')).to_have_attribute('aria-selected', 'true')
     expect(page.locator('#birdIdArea')).to_have_value('')
     expect(page.locator('.bird-id-summary')).to_contain_text('1 zelf bevestigd')
+    page.locator('#app-nav [data-route="map"]').click()
+    expect(page.locator('#mapStatusSelect option[value="all"]')).to_have_text('Alle waarnemingen (1)')
+    expect(page.locator('.bird-pin')).to_have_count(1)
     print('BI-02 PASS · groepen 2+1, audio en fragment, één gekozen foto en pin, annuleren, bevestiging en terug', flush=True)
 
     page.locator('#app-nav [data-route="home"]').click()
@@ -276,7 +279,7 @@ def restore_flow(browser, url, download):
     page.locator('#appAccountButton').click()
     page.locator('#importFile').set_input_files(download)
     page.locator('#confirmOk').click()
-    expect(page.locator('.toast.show')).to_contain_text('Hersteld:', timeout=15000)
+    expect(page.locator('.toast[data-tone="success"]')).to_contain_text('Hersteld:', timeout=15000)
     expect(page.locator('.profile-photo__preview img')).to_be_visible()
     recovered = page.evaluate(INVENTORY)
     assert len(recovered['recordings']) == 3 and len(recovered['sightings']) == 6
@@ -285,7 +288,7 @@ def restore_flow(browser, url, download):
     assert sum(row['birdnetVerification'] == 'checked' for row in recovered['sightings']) == 1
     page.locator('#btnRestore').click()
     page.locator('#confirmOk').click()
-    expect(page.locator('.toast.show')).to_contain_text('Teruggezet')
+    expect(page.locator('.toast[data-tone="success"]')).to_contain_text('Teruggezet')
     assert page.evaluate(INVENTORY) == {'recordings': [], 'sightings': []}
     context.close()
     print('BI-04 PASS · ZIP-herstel en terugzetten in een schoon profiel', flush=True)
@@ -333,6 +336,16 @@ def failure_flow(browser, url):
 
 
 def viewport_flow(browser, url, output):
+    contrast = r"""elements => elements.map(element => {
+      const rgb = color => color.match(/[\d.]+/g).slice(0,3).map(v => {
+        const x=Number(v)/255; return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;
+      });
+      const l = color => rgb(color).reduce((sum,v,index)=>sum+v*[.2126,.7152,.0722][index],0);
+      let surface=element;
+      while (surface && getComputedStyle(surface).backgroundColor==='rgba(0, 0, 0, 0)') surface=surface.parentElement;
+      const pair=[l(getComputedStyle(element).color),l(getComputedStyle(surface).backgroundColor)].sort((a,b)=>a-b);
+      return (pair[1]+.05)/(pair[0]+.05);
+    })"""
     for width, height in SIZES:
         for theme in ['light', 'dark']:
             context = make_context(browser, width=width, height=height, theme=theme, workers='block')
@@ -341,14 +354,16 @@ def viewport_flow(browser, url, output):
             assert labels == ['Home', 'Soorten', 'Waarnemen', 'Mijn\nwaarnemingen', 'Kaarten'], labels
             assert page.locator('.nav-item--observations span').evaluate('(span) => span.scrollWidth <= span.clientWidth')
             assert page.locator('#app-nav button').evaluate_all('(buttons) => buttons.every(b=> b.offsetWidth>=44 && b.offsetHeight>=44)')
+            assert min(page.locator('#app-nav span').evaluate_all(contrast)) >= 4.5
             screenshot(page, output, f'nav-{width}-{theme}')
             start_capture(page)
             box = page.locator('#birdIdRecord').bounding_box()
             assert box['height'] >= 44 and box['y'] >= 0 and box['y'] + box['height'] <= height
             assert page.locator('#birdIdRecord').evaluate('(button) => { const r=button.getBoundingClientRect(); return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2).closest("button") === button; }')
+            assert min(page.locator('#birdIdRecord, .bird-id-meter p').evaluate_all(contrast)) >= 4.5
             page.locator('#birdIdRecord').click()
             context.close()
-            print(f'BI-06 PASS · {width}×{height}, {theme}, onderbalk en Stop opname', flush=True)
+            print(f'BI-06 PASS · {width}×{height}, {theme}, tikdoelen, contrast en Stop opname', flush=True)
 
 
 def before_flow(browser, url, output):
@@ -359,7 +374,7 @@ def before_flow(browser, url, output):
     screenshot(page, output, 'voor-02-toevoegen')
     page.locator('[data-quick-action="sound"]').click()
     page.locator('#soundRecord').click()
-    expect(page.locator('#soundElapsed')).to_have_text('00:01')
+    expect(page.locator('#soundElapsed')).to_have_text('00:06', timeout=15000)
     screenshot(page, output, 'voor-03-live')
     page.locator('#soundRecord').click()
     expect(page.locator('#soundPlayback')).to_be_visible(timeout=15000)

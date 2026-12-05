@@ -52,7 +52,8 @@ def ready(p):
 
 
 def profile(p):
-    p.locator('[data-route="profile"]').click()
+    if not p.locator('#btnExport').is_visible():
+        p.locator('[data-route="profile"]').click()
     p.locator("#btnExport").wait_for(timeout=10000)
 
 

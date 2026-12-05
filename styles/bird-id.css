@@ -1,9 +1,9 @@
 .app-nav {
   display: grid;
-  grid-template-columns: minmax(44px, 1fr) minmax(44px, 1fr) minmax(52px, 1fr) minmax(74px, 1fr) minmax(44px, 1fr);
+  grid-template-columns: minmax(44px, 1fr) minmax(44px, 1fr) minmax(52px, 1fr) minmax(78px, 1fr) minmax(44px, 1fr);
 }
 .app-nav .nav-item--observations span {
-  font-size: clamp(.625rem, 3vw, .75rem);
+  font-size: clamp(.625rem, 2.7vw, .75rem);
   line-height: 1.04;
   overflow-wrap: normal;
 }

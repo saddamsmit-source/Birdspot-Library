@@ -142,7 +142,8 @@ def main():
                 wait_ready(p)
                 p.wait_for_timeout(2500)
                 sw_text = p.evaluate("() => fetch('sw.js', {cache: 'no-store'}).then(r => r.text())")
-                p.locator('[data-route="profile"]').click()
+                if not p.locator('#appVersion').is_visible():
+                    p.locator('[data-route="profile"]').click()
                 p.wait_for_function("() => { const e = document.querySelector('#appVersion'); return e && !e.textContent.includes('ophalen'); }", timeout=15000)
                 seen = p.locator("#appVersion").inner_text()
                 if NEW_VERSION in seen and f"'{NEW_VERSION}'" in sw_text:

@@ -73,7 +73,8 @@ def wait_ready(p):
 
 
 def version_text(p):
-    p.locator('[data-route="profile"]').click()
+    if not p.locator('#appVersion').is_visible():
+        p.locator('[data-route="profile"]').click()
     p.wait_for_function("() => { const e = document.querySelector('#appVersion'); return e && !/ophalen/.test(e.textContent); }", timeout=15000)
     return p.locator('#appVersion').inner_text()
 
