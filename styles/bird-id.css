@@ -1,12 +1,14 @@
 .app-nav {
   display: grid;
-  grid-template-columns: minmax(44px, 1fr) minmax(44px, 1fr) 68px minmax(84px, 1.3fr) minmax(45px, .7fr);
+  grid-template-columns: minmax(44px, 1fr) minmax(44px, 1fr) 68px minmax(90px, 1.3fr) minmax(45px, .7fr);
 }
-.app-nav .nav-item--observations span {
+#app-nav .nav-item--observations span {
   display: block;
   width: 100%;
   font-size: clamp(.625rem, 2.55vw, .75rem);
   line-height: 1.04;
+  letter-spacing: -.015em;
+  text-align: center;
   white-space: nowrap;
 }
 .app-nav :is(.nav-item--observations, [data-route="map"]) { padding-inline: 1px; }
@@ -68,6 +70,9 @@
 }
 body:has(#quickAddSheet:not(:has(.sound-workspace, .bird-id-workspace))) #app-nav {
   z-index: 151;
+}
+body:has(#quickAddSheet:not(:has(.sound-workspace, .bird-id-workspace))) #app-nav .fab-nav {
+  margin-top: 0;
 }
 .quick-add-sheet:not(.sound-workspace):not(.bird-id-workspace) .quick-add-icon {
   color: var(--gold-ink);
