@@ -102,12 +102,14 @@ export function guideRecognitionNote() {
 }
 
 function photoLinks(row) {
-  return row.photos.map(entry => `<div class="guide-recognition-view">
-    ${entry.key === row.key && entry.description ? `<p>${escHtml(entry.description)}</p>` : ''}
-    <button type="button" class="guide-photo-link" data-guide-gallery-return="${entry.index}"
-      aria-label="Naar foto ${entry.index + 1} · ${escHtml(entry.label)}">
-      ${appIcon('camera')}<span>${escHtml(entry.label)} · Naar foto</span>${appIcon('chevronRight')}
-    </button></div>`).join('');
+  return row.photos.map(entry => {
+    const additional = entry.key === row.key ? entry.description.slice(recognitionNote(entry).text.length).trim() : '';
+    return `<div class="guide-recognition-view">${additional ? `<p>${escHtml(additional)}</p>` : ''}
+      <button type="button" class="guide-photo-link" data-guide-gallery-return="${entry.index}"
+        aria-label="Naar foto ${entry.index + 1} · ${escHtml(entry.label)}">
+        ${appIcon('camera')}<span>${escHtml(entry.label)} · Naar foto</span>${appIcon('chevronRight')}
+      </button></div>`;
+  }).join('');
 }
 
 export function guideRecognitionRows({rows, personal}) {

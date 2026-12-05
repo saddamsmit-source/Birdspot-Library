@@ -910,6 +910,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   function selectTab(key) {
     if (key !== 'herkenning') sheet.querySelectorAll('.sd-audio audio').forEach(audio => audio.pause());
     selectedTab = key;
+    sheet.dataset.detailTab = key;
     tabs.forEach(tab => {
       const active = tab.dataset.sdTab === key;
       tab.classList.toggle('is-active',active);
@@ -928,7 +929,8 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     if (!target) return;
     const sound = target.closest('.guide-recognition-voice');
     if (sound && !sound.hidden) sound.open = true;
-    if (!target.matches('button')) target.tabIndex = -1;
+    if (target.matches('summary')) target.parentElement.open = true;
+    if (!target.matches('button,summary')) target.tabIndex = -1;
     target.focus({preventScroll:true});
     target.scrollIntoView({block:'start'});
   };
@@ -1008,12 +1010,12 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       mountGuideAudio(sheet,primaryVoice,voiceJump);
     }
     const months = [...monthSet(life.breeding?.months)];
-    if (months.length) {
+    if (months.length || life.breeding?.period) {
       const labels = months.map(month => MONTH_NAMES[month].slice(0,3));
       const continuous = months.every((month,index) => !index || month === months[index-1]+1);
       const short = continuous && labels.length > 1 ? labels[0] + ' – ' + labels.at(-1) : labels.join(', ');
       const breeding = facts.querySelector('.guide-breeding');
-      breeding.querySelector('strong').textContent = short;
+      breeding.querySelector('strong').textContent = short || life.breeding.period;
       breeding.hidden = false;
       facts.hidden = false;
     }
@@ -1089,7 +1091,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
         const openPartner = partner => {
           const snapshot = {
             id: speciesId, tab: selectedTab, linked: linkedDetail, previous,
-            top: returnTop, galleryIndex: selection.index(), focusComparison: true,
+            top: returnTop, galleryIndex: selection.index(), map: mapSnapshot(), focusComparison: true,
           };
           close(false);
           openDetail(partner.id,screenEl,returnFocus,false,undefined,snapshot);
@@ -1144,6 +1146,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     leaveFor({ route: 'photography', speciesId }, {
       photographyOffset: photoEntry.getBoundingClientRect().top - panel.getBoundingClientRect().top,
       top: panel.scrollTop, galleryIndex: selection.index(), map: mapSnapshot(), previous,
+      habitatOpen: sheet.querySelector('.guide-habitat').open,
     });
   });
 
@@ -1344,6 +1347,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   selectTab(tabs.some(tab => tab.dataset.sdTab === detailTab) ? detailTab : 'herkenning');
   if (restoreView) {
     if (Number.isInteger(restoreView.galleryIndex)) selection.select(restoreView.galleryIndex);
+    if (restoreView.habitatOpen) sheet.querySelector('.guide-habitat').open = true;
     panel.scrollTop = restoreView.top;
     if (Number.isFinite(restoreView.photographyOffset)) {
       const restorePhotoPosition = () => {

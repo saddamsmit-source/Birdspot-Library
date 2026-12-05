@@ -10,7 +10,6 @@ import { CATEGORY_BADGES, SPECIES } from '../../data/species.js';
 import { KNOWLEDGE_SOURCES } from '../../data/speciesKnowledge.js';
 import { photoWeatherSummary } from '../photography/settings.js';
 import { monthSet, MONTH_NAMES } from '../../data/seasons.js';
-import { DISTRIBUTION, GBIF_YEARS, MAP_CELL, MAP_COLUMNS, MAP_MIN_RECORDS, MAP_PATHS, MAP_VIEW_BOX } from '../../data/speciesDistribution.js';
 import { GUIDE_COMPARISONS } from './guideComparisons.js';
 import { GUIDE_PHOTOS } from './guidePhotos.js';
 import { GUIDE_AUDIO, GUIDE_HEROES, GUIDE_PLUMAGE, GUIDE_POSES } from './guideMedia.js';
@@ -581,8 +580,7 @@ export function recognitionPanel(s, life = null, personal = false, mediaMarkup) 
   const descriptionPending = s.compact
     ? `<p class="sd-note">${icon('info')}Zeldzame dwaalgast: een uitgebreide beschrijving volgt nog.</p>` : '';
   if (mediaMarkup !== undefined) {
-    const dimensions = dimensionTiles(s);
-    return `${dimensions ? `<div class="sd-tiles">${dimensions}</div>` : ''}${mediaMarkup}${guideFieldNotes(s)}
+    return `${mediaMarkup}${guideFieldNotes(s)}
       <details class="guide-recognition-voice"${voice ? '' : ' hidden'}><summary>${icon('play')}<span>Zang en roep</span>${icon('chevronRight')}</summary>${sound}</details>
       ${descriptionPending}`;
   }
@@ -712,92 +710,23 @@ export function statusPanel(s, life = null) {
   return out.join('');
 }
 
-// These sizes apply to both the map and its legend. Each mark represents a whole grid cell.
-const DISTRIBUTION_BANDS = [
-  { max: 24, radius: 10 },
-  { max: 99, radius: 17 },
-  { max: 499, radius: 23 },
-  { max: Infinity, radius: 28 },
-];
-
-function distributionMark(x, y, band) {
-  const { radius } = DISTRIBUTION_BANDS[band];
-  const center = MAP_CELL / 2;
-  return `<circle class="sd-distribution-mark" data-band="${band}"
-    cx="${x + center}" cy="${y + center}" r="${radius}"/>`;
-}
-
-function distributionLegend() {
-  const rows = DISTRIBUTION_BANDS.map(({ max }, band) => {
-    const min = band === 0 ? MAP_MIN_RECORDS : DISTRIBUTION_BANDS[band - 1].max + 1;
-    const range = Number.isFinite(max) ? `${min}–${max}` : `${min} of meer`;
-    return `<tr><td><svg viewBox="0 0 ${MAP_CELL} ${MAP_CELL}" aria-hidden="true">${distributionMark(0, 0, band)}</svg></td>
-      <td>${range}</td></tr>`;
-  }).join('');
-  return `<table class="sd-distribution-legend">
-    <thead><tr><th scope="col">Teken</th><th scope="col">Openbare meldingen per vak</th></tr></thead>
-    <tbody><tr><td><span class="sd-distribution-blank" aria-hidden="true"></span></td>
-      <td>0–${MAP_MIN_RECORDS - 1} · leeg vak</td></tr>${rows}</tbody>
-  </table>`;
-}
-
-function distributionMap(s) {
-  const cells = DISTRIBUTION[s.id]?.[1];
-  const title = '<h4 class="sd-h">Verspreiding in Nederland · jaarrond</h4>';
-  if (!cells) return `${title}<p class="sd-empty">Voor deze soort is geen onderbouwde verspreidingskaart beschikbaar.</p>`;
-  const status = CATEGORY_BADGES[s.category] || 'Overig';
-  const backdrop = ['BEL', 'DEU', 'FRA', 'GBR'].map(key => `<path d="${MAP_PATHS[key]}"/>`).join('');
-  const marks = cells.map(([cell, count]) => {
-    const x = (cell % MAP_COLUMNS) * MAP_CELL;
-    const y = Math.floor(cell / MAP_COLUMNS) * MAP_CELL;
-    return distributionMark(x, y, DISTRIBUTION_BANDS.findIndex(({ max }) => count <= max));
-  }).join('');
-  return `${title}<figure class="sd-distribution">
-    <svg class="sd-distribution-map" viewBox="${MAP_VIEW_BOX}" role="img"
-      aria-label="Kaart van Nederland met het aantal openbare meldingen per vak voor ${esc(s.nameNL)}"
-      aria-describedby="sdDistributionNote">
-      <path class="sd-distribution-land" fill-rule="evenodd" d="${MAP_PATHS.NLD}"/>
-      <path class="sd-distribution-water" d="${MAP_PATHS.water}"/>
-      <g class="sd-distribution-marks" aria-hidden="true">${marks}</g>
-      <g class="sd-distribution-neighbours">${backdrop}</g>
-      <path class="sd-distribution-outline" d="${MAP_PATHS.NLD}"/>
-      <g class="sd-distribution-labels" aria-hidden="true">
-        <text x="620" y="835">Noordzee</text>
-        <text x="1090" y="1110">Nederland</text>
-        <text x="1275" y="1250">Duitsland</text>
-        <text x="770" y="1460">België</text>
-      </g>
-    </svg>
-    <figcaption>
-      ${distributionLegend()}
-      <p class="sd-caption">Hoofdstatus: ${esc(status)}</p>
-      <p class="sd-caption" id="sdDistributionNote">Bij meer meldingen wordt de stip groter en verschuift de kleur van geel naar rood. Elke stip staat voor een vak van ongeveer 24 km breed. Alle seizoenen in ${GBIF_YEARS} zijn samengevoegd.</p>
-      <p class="sd-caption">Plekken die vaker worden bezocht, kunnen meer meldingen hebben. Ook in een leeg vak kan de soort voorkomen.</p>
-      <p class="sd-caption">Waarnemingen <a href="https://doi.org/10.15468/aomfnb" target="_blank" rel="noopener noreferrer">eBird via GBIF</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · Kaart <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></p>
-    </figcaption>
-  </figure>`;
-}
-
 /** Tab 3 — vaste gidsinhoud, onafhankelijk van het laden van eigen waarnemingen. */
 export function wherePanel(s) {
-  const out = [`<button type="button" class="sd-action species-photo-entry" data-photography-entry
+  const habitats = (s.regions || []).filter(r => HABITAT[r]);
+  const habitat = habitats.length ? '<div class="sd-habitats">' + habitats.map(r =>
+    `<span class="sd-habitat">${icon(HABITAT[r][0])}${esc(HABITAT[r][1])}</span>`).join('') + '</div>' :
+    '<p class="sd-note">Leefgebied volgt nog.</p>';
+  return `${monthMapMarkup(s)}
+    <details class="guide-habitat"><summary id="guideHabitat">${icon('tree')}<span>Leefgebied</span>${icon('chevronRight')}</summary>
+      ${habitat}${s.distribution ? `<div class="sd-callout">${icon('map')}<p>${esc(s.distribution)}</p></div>` : ''}
+      ${whereDetails(s)}
+    </details>
+    <button type="button" class="sd-action species-photo-entry" data-photography-entry
       aria-labelledby="guidePhotoEntryLabel" aria-describedby="guidePhotoEntryTip">
       ${icon('camera')}<span><strong id="guidePhotoEntryLabel">Foto-instellingen</strong>
       <small id="guidePhotoEntryTip">${esc(photoWeatherSummary(null))}</small></span>${icon('chevronRight')}
-    </button>`, monthMapMarkup(s, distributionMap(s))];
-  const habitats = (s.regions || []).filter(r => HABITAT[r]);
-  if (habitats.length) {
-    out.push('<h3 class="sd-h" id="guideHabitat">Leefgebied</h3><div class="sd-habitats">' + habitats.map(r =>
-      `<span class="sd-habitat">${icon(HABITAT[r][0])}${esc(HABITAT[r][1])}</span>`).join('') + '</div>');
-  }
-  if (!habitats.length) out.push('<h3 class="sd-h" id="guideHabitat">Leefgebied</h3><p class="sd-note">Leefgebied volgt nog.</p>');
-  if (s.distribution) out.push(`<div class="sd-callout">${icon('map')}<p>${esc(s.distribution)}</p></div>`);
-  if (s.photoTip) {
-    out.push(`<h3 class="sd-h">Fotografietip</h3><div class="sd-callout sd-photo-tip">${icon('camera')}<p>${esc(s.photoTip)}</p></div>`);
-  }
-  out.push(whereDetails(s));
-  out.push(`<div class="sd-places-panel" id="sdWherePlaces">${wherePlaces([])}</div>`);
-  return out.join('');
+    </button>
+    <div class="sd-places-panel" id="sdWherePlaces">${wherePlaces([])}</div>`;
 }
 
 export function wherePlaces(places) {

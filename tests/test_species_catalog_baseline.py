@@ -20,7 +20,7 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
     const { comparisonModel, hasSpeciesModel } = await import(new URL('src/features/species/model3dEntry.js', root));
     const { FEATURE_PHOTOS } = await import(new URL('src/features/species/guidePhotoFeatures.js', root));
     const { MONTH_MAPS, BREEDING_MAPS, WINTER_MAPS } = await import(new URL('src/data/speciesMonthMaps.js', root));
-    const { DISTRIBUTION } = await import(new URL('src/data/speciesDistribution.js', root));
+    const { DISTRIBUTION, MAP_CELL, MAP_COLUMNS } = await import(new URL('src/data/speciesDistribution.js', root));
     const expectedTabs = ['Herkenning', 'Leefwijze', 'Waar', 'Mijn waarnemingen'];
     const results = [];
     for (const bird of SPECIES.slice(start, start + amount)) {
@@ -65,17 +65,58 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
             Boolean(detail.querySelector('#guidePhotoEntryTip')?.textContent.trim()),
             'foto-ingang ontbreekt');
         const map = detail.querySelector('[data-guide-month-map]');
-        const layers = [...map.querySelectorAll('[data-month-layer]')].map(button => button.dataset.monthLayer);
-        const expectedLayers = [
+        const layerButtons = [...map.querySelectorAll('[data-month-layer]')];
+        const layers = [
             ...(MONTH_MAPS[bird.id]?.some(Boolean) ? ['records'] : []),
+            ...(DISTRIBUTION[bird.id] ? ['annual'] : []),
             ...(BREEDING_MAPS[bird.id]?.length ? ['breed'] : []),
             ...(Object.values(WINTER_MAPS[bird.id] ?? {}).some(cells => cells?.length) ? ['winter'] : []),
         ];
-        if (expectedLayers.length && !expectedLayers.includes('records') && DISTRIBUTION[bird.id]) expectedLayers.unshift('annual');
-        require(layers.join('|') === expectedLayers.join('|'), 'onjuiste kaartlagen');
-        require(Boolean(map.querySelector('.guide-month-annual svg')) === Boolean(DISTRIBUTION[bird.id]), 'onjuiste jaarrondkaart');
-        require(Boolean(map.querySelector('#guideMonthInput')) === expectedLayers.some(layer => ['records','winter'].includes(layer)),
-            'maandkiezer zonder kaartlaag');
+        require(layerButtons.map(button => button.dataset.monthLayer).join('|') ===
+            (layers.length > 1 ? layers.join('|') : ''), 'onjuiste laagbediening');
+        require(Boolean(map.querySelector('#guideMonthInput')) === layers.some(layer => ['records','winter'].includes(layer)),
+            'maandkiezer zonder tijdlaag');
+        require(Boolean(map.querySelector('.guide-map-unavailable')) === !layers.length, 'onjuiste toestand zonder kaart');
+        tabs[2].click();
+        const mapChecks = {};
+        const seenCells = selector => [...map.querySelectorAll(selector)].map(mark => {
+            const col = Number(mark.getAttribute('cx')) / MAP_CELL - .5;
+            const row = Number(mark.getAttribute('cy')) / MAP_CELL - .5;
+            return [row * MAP_COLUMNS + col, Number(mark.dataset.band)];
+        });
+        const checkMarks = (cells, selector, message) => {
+            const rendered = seenCells(selector);
+            require(rendered.length === cells.length && cells.every(([index, count], i) =>
+                rendered[i][0] === index && rendered[i][1] === (count < 25 ? 0 : count < 100 ? 1 : count < 500 ? 2 : 3)), message);
+        };
+        for (const layer of layers) {
+            layerButtons.find(button => button.dataset.monthLayer === layer)?.click();
+            require(map.querySelector('.guide-map-card').dataset.activeMapLayer === layer, 'laag opent niet ' + layer);
+            require(map.querySelectorAll('.guide-month-source').length === 1, 'meer dan één bronrij');
+            if (layer === 'annual') {
+                checkMarks(DISTRIBUTION[bird.id][1], '.sd-distribution-marks circle', 'jaarrondvakken wijken af');
+                mapChecks.annual = DISTRIBUTION[bird.id][1].length;
+            } else if (layer === 'breed') {
+                checkMarks(BREEDING_MAPS[bird.id], '.guide-month-marks circle', 'broedvakken wijken af');
+                mapChecks.breed = BREEDING_MAPS[bird.id].length;
+            } else {
+                const input = map.querySelector('#guideMonthInput');
+                const chosen = Number(input.value);
+                const checked = [];
+                for (let month = 1; month <= 12; month++) {
+                    input.value = month;
+                    input.dispatchEvent(new Event('input',{bubbles:true}));
+                    const cells = (layer === 'records' ? MONTH_MAPS[bird.id][month-1]?.[0] : WINTER_MAPS[bird.id][month]) ?? [];
+                    checkMarks(cells,'.guide-month-marks circle','verkeerde kaartvakken voor ' + layer + ' maand ' + month);
+                    require(input.getAttribute('aria-valuetext') === map.querySelector('output').textContent, 'maandlabel wijkt af');
+                    if (layer === 'records' && !cells.length) require(Boolean(map.querySelector('.guide-month-svg') && map.querySelector('.guide-map-empty-month')), 'lege maand ontbreekt');
+                    checked.push(cells.length);
+                }
+                input.value = chosen;
+                input.dispatchEvent(new Event('input',{bubbles:true}));
+                mapChecks[layer] = checked;
+            }
+        }
         tabs[0].click();
         const cards = detail.querySelectorAll('[data-open-comparison]');
         require(cards.length === 1 && cards[0].classList.contains('guide-compare-entry'), 'meer dan één primaire vergelijkingskaart');
@@ -115,7 +156,8 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
             require(!picker.querySelector('[data-id="' + bird.id + '"]'), 'eerste soort staat in soortkiezer');
         }
         results.push({
-            id:bird.id, soort:bird.nameNL, tabs:4, gidsfotos:photos.length,
+            id:bird.id, soort:bird.nameNL, taxonomie:bird.nameSci, tabs:expectedTabs, gidsfotos:photos.length,
+            fotopaden:photos.map(photo => photo.image), kaartvakken:mapChecks, browser:'PASS',
             opnamekeuzes:GUIDE_AUDIO[bird.id]?.length || 0,
             heeftModel:hasModel, modelhouding:model?.pose || null,
             fotopunten:Boolean(FEATURE_PHOTOS[bird.id]),
@@ -153,7 +195,7 @@ def catalog(browser, origin):
         assert len({row['id'] for row in species}) == total
         assert not errors, errors[:8]
         summary = {
-            'soorten':len(species), 'tabs':sum(row['tabs'] for row in species),
+            'soorten':len(species), 'tabs':sum(len(row['tabs']) for row in species),
             'voorgestelde_paren':sum(bool(row['suggestie']) for row in species),
             'vrije_soortkeuze':sum(not row['suggestie'] for row in species),
             'primaire_suggestie_met_fotopaar':sum(row['suggestieMetFotopaar'] for row in species),

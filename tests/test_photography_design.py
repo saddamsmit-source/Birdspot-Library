@@ -201,6 +201,7 @@ def menu_workflow(browser, origin, width, height, theme):
         swallow.get_by_role('tab',name='Waar',exact=True).click()
         month = swallow.locator('.guide-month-map')
         month.get_by_role('button',name='Kaart inzoomen').click()
+        month.locator('.guide-season-menu summary').click()
         month.get_by_role('button',name='Winter',exact=True).click()
         box = month.locator('.guide-month-svg').get_attribute('viewBox')
         photo = swallow.get_by_role('button',name='Foto-instellingen',exact=True)

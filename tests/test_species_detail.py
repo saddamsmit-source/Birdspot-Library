@@ -137,14 +137,14 @@ def main():
                 p.locator(f'#sdPanel-{key}').wait_for(state="visible", timeout=4000)
 
             def assert_distribution_palette(label):
-                figure = p.locator('#sdPanel-waar .sd-distribution')
+                figure = p.locator('#sdPanel-waar .guide-month-map')
                 colors = ['rgb(243, 199, 68)', 'rgb(238, 152, 42)', 'rgb(223, 96, 38)', 'rgb(200, 61, 55)']
                 read_colors = "els => els.map(el => getComputedStyle(el).fill)"
                 assert figure.locator('.sd-distribution-legend svg circle').evaluate_all(read_colors) == colors
                 marks = figure.locator('.sd-distribution-marks circle')
                 bands = marks.evaluate_all("els => els.map(el => Number(el.dataset.band))")
                 assert marks.evaluate_all(read_colors) == [colors[band] for band in bands]
-                assert figure.get_by_text(f'Hoofdstatus: {label}', exact=True).is_visible()
+                assert figure.locator('.guide-map-status').inner_text() == label
 
             # Rietgors: eigen waarnemingen
             rg = next(s for s in species if s["id"] == "sp118")
@@ -172,7 +172,11 @@ def main():
             places = p.eval_on_selector_all('#sdPanel-waar .sd-places li', 'els => els.map(e => e.innerText.replace(/\\s+/g," ").trim())')
             assert places == ["Oostvaardersplassen 2×", "Lauwersmeer 1×"], places
             assert p.locator('#sdPanel-waar .sd-habitat').count() == len(rg["regions"])
-            distribution = p.locator('#sdPanel-waar .sd-distribution')
+            annual = p.get_by_role('button',name='Jaarrondkaart',exact=True)
+            if annual.count():
+                annual.click()
+            p.locator('.guide-month-source summary').click()
+            distribution = p.locator('#sdPanel-waar .guide-month-map')
             marks = distribution.locator('.sd-distribution-marks circle')
             actual = marks.evaluate_all("els => els.map(e => Number(e.dataset.band))")
             counts = p.evaluate("""async () => {
@@ -198,7 +202,7 @@ def main():
             assert_distribution_palette('Standvogel')
             assert "Rietgors" in distribution.locator('.sd-distribution-map').get_attribute('aria-label')
             assert "2020–2025" in distribution.inner_text()
-            assert distribution.get_by_role('link', name='eBird via GBIF').get_attribute('href') == "https://doi.org/10.15468/aomfnb"
+            assert distribution.get_by_role('link', name='EOD – eBird Observation Dataset via GBIF').get_attribute('href') == "https://doi.org/10.15468/aomfnb"
             assert distribution.locator('.sd-distribution-map').bounding_box()["width"] <= 390
             p.screenshot(path=str(SHOTS / "species_h2_waar_390.png"))
 
@@ -260,7 +264,7 @@ def main():
             assert p.locator('#sdPanel-herkenning .guide-recognition-row').count() == 0
             tab("waar")
             assert p.locator('#sdPanel-waar .sd-distribution-map').count() == 0
-            assert p.get_by_text("Voor deze soort is geen onderbouwde verspreidingskaart beschikbaar.").is_visible()
+            assert p.get_by_text("Kaartgegevens zijn nog niet beschikbaar.").is_visible()
             close_detail()
             print("H2-07 OK — compacte dwaalgast:", dg["nameNL"])
 
@@ -331,7 +335,8 @@ def main():
             assert 0 < first["y"] - (may["y"] + may["height"]) <= 6
             assert bar.locator('.sd-month[title="november"]').get_attribute('class') == 'sd-month'
             tab("waar")
-            p.locator('.guide-month-annual summary').click()
+            p.get_by_role('button',name='Jaarrondkaart',exact=True).click()
+            p.locator('.guide-month-source summary').click()
             assert_distribution_palette('Zomergast')
             close_detail()
 

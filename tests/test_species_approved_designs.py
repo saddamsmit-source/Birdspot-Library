@@ -110,6 +110,7 @@ def verify_maps(page):
     month_map.get_by_role('button', name='Kaart inzoomen').click()
     view = month_map.locator('.guide-month-svg')
     zoomed = view.get_attribute('viewBox')
+    month_map.locator('.guide-season-menu summary').click()
     month_map.get_by_role('button', name='Winter', exact=True).click()
     expect(month_map.locator('output')).to_have_text('januari')
     assert month_map.locator('.guide-month-mark').count() < july
@@ -124,8 +125,8 @@ def verify_maps(page):
     assert slider.evaluate("el => getComputedStyle(el).outlineStyle !== 'none'")
     month_map.locator('.guide-month-source:not(.guide-month-annual) summary').click()
     expect(month_map.get_by_role('link', name='EOD – eBird Observation Dataset via GBIF')).to_be_visible()
-    expect(month_map.get_by_text(re.compile('nul meldingen kunnen voorkomen'))).to_be_visible()
-    expect(month_map.locator('.guide-month-annual summary')).to_be_visible()
+    expect(month_map.get_by_text(re.compile('nul meldingen kunnen voorkomen',re.I))).to_be_visible()
+    expect(month_map.get_by_role('button',name='Jaarrondkaart',exact=True)).to_be_visible()
     expect(month_map.get_by_role('button', name='Broedkaart')).to_have_count(0)
     close_species(page)
 
@@ -134,7 +135,7 @@ def verify_maps(page):
     month_map = detail.locator('.guide-month-map')
     expect(month_map.locator('[data-month-kind=wintergast]')).to_have_text('Wintergast')
     month_map.get_by_role('button', name='Overwintering').click()
-    expect(month_map.locator('.guide-map-badge')).to_have_text('Vlaanderen · januari')
+    expect(month_map.locator('.guide-map-badge')).to_have_text('Vlaanderen · januari · 2010–2016')
     assert month_map.locator('.guide-month-mark').count() >= 5
     month_map.locator('.guide-month-source:not(.guide-month-annual) summary').click()
     expect(month_map.get_by_role('link', name='INBO Watervogels via GBIF')).to_have_attribute('href','https://doi.org/10.15468/lj0udq')
@@ -150,9 +151,9 @@ def verify_maps(page):
     expect(month_map.get_by_role('link', name='NIOO-KNAW / SPI-Birds via GBIF')).to_be_visible()
     close_species(page)
 
-    detail = open_bird(page, 'sp104','Aalscholver')
+    detail = open_bird(page, 'sp026','Gaai')
     detail.locator('[data-guide-anchor=guideDistribution]').click()
-    expect(detail.get_by_text('Geen maandgegevens beschikbaar.', exact=True)).to_be_visible()
+    expect(detail.get_by_text('Maandgegevens zijn nog niet beschikbaar.', exact=True)).to_be_visible()
     expect(detail.locator('.guide-month-annual')).to_be_visible()
     expect(detail.locator('.guide-month-map input[type="range"]')).to_have_count(0)
     expect(detail.locator('.guide-month-annual h4')).to_have_text('Verspreiding in Nederland · jaarrond')
@@ -167,9 +168,9 @@ def verify_maps(page):
     expect(detail.locator('.guide-month-map input[type="range"]')).to_have_count(0)
     close_species(page)
 
-    detail = open_bird(page, 'sp058','Fluiter')
+    detail = open_bird(page, 'sp007','Havik')
     detail.locator('[data-guide-anchor=guideDistribution]').click()
-    expect(detail.get_by_text('Voor deze soort is geen onderbouwde verspreidingskaart beschikbaar.')).to_be_visible()
+    expect(detail.get_by_text('Kaartgegevens zijn nog niet beschikbaar.')).to_be_visible()
     expect(detail.locator('[data-month-layer], .guide-month-annual svg')).to_have_count(0)
     close_species(page)
 
@@ -193,7 +194,8 @@ def verify_gallery(page, detail, touch_swipe):
     row = detail.locator('[data-recognition-row=flight]')
     expect(row).to_have_attribute('open','')
     expect(row.locator('summary')).to_be_focused()
-    expect(row.get_by_text('Let op de blauwe kruin',exact=False)).to_be_visible()
+    expect(note.locator('[data-guide-photo-description]')).to_contain_text('Let op de blauwe kruin')
+    expect(row.get_by_text('Let op de blauwe kruin',exact=False)).to_have_count(0)
     expect(detail.locator('.guide-recognition-rows img')).to_have_count(0)
     row.get_by_role('button',name='Naar foto 3 · In vlucht').click()
     flight = detail.get_by_role('button',name='Foto 3 · In vlucht',exact=True)
