@@ -804,6 +804,10 @@
 .guide-detail.signature-species-detail-overlay .sheet {
   max-height:calc(100dvh - var(--nav-h) - env(safe-area-inset-bottom,0px) - max(env(safe-area-inset-top,0px),6px));
 }
+.guide-detail.signature-species-detail-overlay > .signature-species-detail-sheet {
+  height:100%;
+  max-height:100%;
+}
 body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.signature-lightbox)) #app-nav { z-index:151; }
 .guide-detail .signature-species-detail-hero {
   --guide-caption-overlap:clamp(40px,12vw,58px);
@@ -1399,7 +1403,7 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
 .guide-map-card { padding:7px;border:1px solid var(--guide-line);border-radius:15px;background:var(--guide-card); }
 .guide-map-no-months,.guide-map-empty-month { margin:5px 0 7px;color:var(--guide-ink);font-size:.84rem; }
 .guide-map-empty-month { text-align:center;margin:7px 0 2px; }
-.guide-map-unavailable { display:flex;align-items:center;gap:9px;padding:10px;margin:0;border:1px solid var(--guide-line);
+.guide-map-unavailable { display:flex;align-items:center;gap:9px;padding:8px 10px;margin:0;border:1px solid var(--guide-line);
   border-radius:12px;background:var(--guide-card);color:var(--guide-ink);font-size:.91rem; }
 .guide-map-unavailable svg { flex:none;width:24px;height:24px;color:var(--guide-gold); }
 .guide-month-frame { position:relative;overflow:hidden;border:1px solid var(--guide-line);border-radius:12px;background:#133741; }
