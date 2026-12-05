@@ -45,6 +45,7 @@ def verify_month_and_return(page, origin, width):
     expect(slider).to_have_attribute('aria-valuetext', 'juli')
     assert month.locator('.guide-map-card').evaluate('el => el.contains(el.querySelector("input")) && el.contains(el.querySelector("svg.guide-month-svg"))')
     if width == 390:
+        month.locator('.guide-map-card').evaluate("el => el.scrollIntoView({block:'start'})")
         assert shown_between_bars(slider) and shown_between_bars(chart)
         assert shown_between_bars(month.locator('.guide-month-source summary'))
     layout(page, '.signature-species-detail-sheet')
@@ -52,6 +53,7 @@ def verify_month_and_return(page, origin, width):
     assert slider.bounding_box()['height'] >= 44
     july = chart.locator('.guide-month-mark').count()
     assert july >= 10
+    slider.evaluate("el => el.scrollIntoView({block:'center'})")
     drag_slider(page, slider, 6 / 11, 0)
     expect(month.locator('output')).to_have_text('januari')
     expect(chart.locator('.guide-month-mark')).to_have_count(0)
@@ -67,6 +69,7 @@ def verify_month_and_return(page, origin, width):
     expect(month.locator('output')).to_have_text('januari')
     month.get_by_role('button', name='Kaart inzoomen').click()
     zoomed = chart.get_attribute('viewBox')
+    chart.evaluate("el => el.scrollIntoView({block:'center'})")
     box = chart.bounding_box()
     x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
     page.mouse.move(x, y)
@@ -91,7 +94,7 @@ def verify_month_and_return(page, origin, width):
     month.get_by_role('button',name='Toon vakdekking op de kaart').click()
     expect(chart.locator('.guide-month-grid')).to_have_css('visibility','visible')
     source.click()
-    photo = bird.get_by_role('button',name='Foto-instellingen',exact=True)
+    photo = bird.get_by_role('button',name='Vogelfotografie',exact=True)
     photo.scroll_into_view_if_needed()
     offset = photo.evaluate('el => el.getBoundingClientRect().top')
     photo.click()

@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.165';
+const APP_VERSION = '1.27.168';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -66,7 +66,18 @@ const PRECACHE_PATHS = [
   'styles/aviandra-home.css',
   'styles/photography.css',
   'assets/aviandra-intro-still.avif',
-  'assets/species/sp081.webp', // Illustratie bij de offline vluchtquiz.
+  'assets/photography/ijsvogel-home.webp',
+  'assets/photography/ijsvogel-gids.webp',
+  'assets/photography/licht-weer.webp',
+  'assets/photography/camera-instellingen.webp',
+  'assets/photography/scherpstellen.webp',
+  'assets/photography/vlucht-actie.webp',
+  'assets/photography/compositie-omgeving.webp',
+  'assets/photography/compositie-portret.webp',
+  'assets/photography/compositie-leefgebied.webp',
+  'assets/photography/in-het-veld.webp',
+  'assets/photography/quiz-stilzittend.webp',
+  'assets/photography/quiz-in-vlucht.webp',
 
   // JS — app root
   'src/app.js',
@@ -80,6 +91,8 @@ const PRECACHE_PATHS = [
   'src/features/home/view.js',
   'src/features/home/weatherFormat.js',
   'src/features/photography/settings.js',
+  'src/features/photography/conditions.js',
+  'src/features/photography/photos.js',
   'src/features/photography/view.js',
   'src/features/photography/learning.js',
   'src/features/home/hotspots.js',

@@ -44,8 +44,8 @@ def main():
    assert page.locator('.home-weather .dash-section').count()==2
    assert page.locator('#stat-photos').is_visible()
    weather_tip = page.locator('.weather-tip')
-   weather_tip.get_by_text('Bewolking dempt licht · Auto ISO').wait_for()
-   assert weather_tip.locator('li').count()==1
+   weather_tip.get_by_text('Bewolking dempt het licht.').wait_for()
+   assert weather_tip.locator('li').count()==2
    page.locator('.home-phototip').click()
    page.get_by_role('button', name='Camera-instellingen', exact=True).click()
    photo_settings = page.get_by_role('region', name='Foto-instellingen')
@@ -109,7 +109,7 @@ def main():
    for width in (320,360,390,430):
     page.set_viewport_size({"width":width,"height":844})
     assert page.locator('#sunSection .section-head__title').is_visible()
-    assert page.locator('#weatherSection .section-head__title').is_visible()
+    assert page.locator('#weatherSection .home-weather__conditions-title').is_visible()
     assert weather_tip.evaluate("e=>e.scrollWidth <= e.clientWidth")
     assert page.evaluate("""() =>
       document.documentElement.scrollWidth<=window.innerWidth+2
@@ -132,7 +132,8 @@ def main():
    page.reload(wait_until="domcontentloaded")
    page.locator('#birdspotSplashSkip').click()
    page.get_by_text('Weer niet beschikbaar', exact=True).wait_for()
-   assert weather_tip.count()==0
+   assert weather_tip.get_by_role('heading',name='Fotograferen bij dit weer').count()==1
+   assert weather_tip.get_by_text('Kies het licht zelf.',exact=True).is_visible()
    page.locator('.nav-item[data-route="species"]').click()
    page.get_by_role('heading',name='Soortengids').wait_for()
    assert not errors,errors

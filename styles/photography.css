@@ -33,16 +33,30 @@
   font: 550 clamp(.82rem, 3.8vw, 1.03rem)/1.2 var(--font-body);
 }
 .photography__tabs button[aria-selected="true"] { border-color: var(--gold-ink); color: var(--gold-ink); font-weight: 750; }
-.photography__hero {
+.photography__hero,
+.photography__theme-image,
+.photography__frame,
+.photography__answer-image,
+.photography__situation-image {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2.06;
+  aspect-ratio: 2.65;
   object-fit: cover;
-  object-position: center 49%;
+  object-position: center 46%;
   border-radius: var(--r-card);
   background: var(--surface-2);
 }
+.photography__hero--lesson { aspect-ratio: 3.15; }
+.photo-image--pending {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  color: var(--ink-2);
+  font-size: .79rem;
+}
+.photo-image--pending svg { color: var(--gold-ink); }
 .photography h2, .photography h3 { margin: 0; line-height: 1.16; }
 .photography h2 { font-size: clamp(1.11rem, 4.65vw, 1.38rem); }
 .photography h3 { font-size: 1.1rem; }
@@ -61,7 +75,9 @@
   background: var(--surface);
 }
 .photography__card p { font-size: .94rem; }
-.photography__light-overview { display: grid; gap: 9px; margin-top: 22px; border-top: 1px solid var(--line); padding-top: 11px; }
+.photography__light-overview { display: grid; gap: 9px; margin-top: 15px; }
+.photography__light-overview h2 { display: flex; align-items: center; gap: 10px; }
+.photography__light-overview h2::after { content: ''; height: 1px; flex: 1; background: var(--line); }
 .photography__choices {
   display: flex;
   border: 1px solid var(--line);
@@ -141,6 +157,35 @@
 .photography__location small, .species-photo-entry small { color: var(--ink-2); font-size: .83rem; line-height: 1.23; }
 .photography__location svg, .species-photo-entry svg { width: 100%; height: auto; color: var(--gold-ink); }
 .species-photo-entry .ui-icon:last-child { margin: 0; }
+.photo-conditions {
+  display: grid;
+  gap: 4px;
+  text-align: start;
+  font-size: .87rem;
+}
+.photo-conditions h3, .photo-conditions p { margin: 0; }
+.photo-conditions .dash-section__error { padding: 0; color: inherit; }
+.photo-conditions h3, .photo-conditions__place, .photo-conditions__status {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.24;
+}
+.photo-conditions h3 { font: 750 1rem/1.2 var(--font-body); }
+.photo-conditions .ui-icon { width: 1.2em; height: 1.2em; flex: none; }
+.photo-conditions h3 .ui-icon { color: var(--gold-ink); }
+.photo-conditions ul { margin: 0; padding-inline-start: 1.25em; }
+.photo-conditions--species {
+  width: min(760px, 100%);
+  margin: 7px auto;
+  padding: 9px 11px;
+  border: 1px solid var(--guide-line);
+  border-radius: var(--r-card);
+  background: var(--guide-card);
+  color: var(--guide-ink);
+}
+.photo-conditions--species ul, .photo-conditions__place { padding-inline-start: 25px; }
+.photo-conditions__place { color: var(--guide-muted); overflow-wrap: anywhere; }
 .photography button:focus-visible, .photography summary:focus-visible, .photography__answers label:has(input:focus-visible) {
   outline: 2px solid var(--gold-ink);
   outline-offset: -2px;
@@ -148,51 +193,75 @@
 .photography__themes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
 .photography__themes button {
   display: grid;
-  grid-template-columns: 31px minmax(0,1fr);
   align-items: center;
-  gap: 8px;
-  min-height: 53px;
-  padding: 6px 9px;
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
   background: var(--surface);
-  text-align: start;
-  overflow-wrap: anywhere;
+  padding: 0;
+  overflow: hidden;
+  text-align: center;
 }
-.photography__themes button svg, .photography__exercise-label svg { width: 100%; height: 31px; color: var(--gold-ink); }
-.photography__frames { display: grid; grid-template-columns: minmax(0,.66fr) minmax(0,1fr); gap: 9px; margin-top: 5px; }
-.photography__frames figure, .photography__situation-image { margin: 0; min-width: 0; }
-.photography__frames figure > div { height: clamp(123px,44vw,267px); overflow: hidden; border-radius: var(--r-sm); }
-.photography__frames img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
-.photography__frames figure:first-child img { transform: scale(1.6); transform-origin: 50% 49%; }
-.photography__frames figcaption { margin-top: 5px; text-align: center; font-size: .85rem; }
-.photography__exercise-label { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 8px; font-weight: 700; }
-.photography__exercise .photography__options { border-top: 1px solid var(--line); }
-.photography__question, .photography__result { display: grid; gap: 12px; }
+.photography__themes button > span:not(.photo-image--pending) { padding: 6px 4px; font-weight: 710; }
+.photography__theme-image { aspect-ratio: 3.25; border-radius: 0; border-bottom: 1px solid var(--line); }
+.photography__frames { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; margin-block: 4px; }
+.photography__frames figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+.photography__frame { aspect-ratio: 1.48; border-radius: 0; }
+.photography__frames figcaption {
+  display: grid;
+  place-items: center;
+  min-height: 2.45em;
+  padding: 5px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: .85rem;
+  font-weight: 700;
+}
+.photography__exercise { grid-template-columns: 28px minmax(0,1fr); margin: 0; }
+.photography__exercise > .ui-icon { width: 27px; height: 27px; color: var(--gold-ink); }
+.photography__exercise h3 { margin-block: 3px 4px; font: 700 clamp(1.2rem,4.9vw,1.52rem)/1.08 var(--font-display); }
+.photography__exercise-label { color: var(--gold-ink); font-weight: 750; }
+.photography__why { margin: 0; padding-block: 0; }
+.photography__why p { padding-bottom: 10px; }
+.photography__question, .photography__result { display: grid; gap: 10px; }
 .photography__step { font-size: 1.05rem; font-weight: 750; }
 .photography progress { width: 100%; height: 7px; border: 0; border-radius: 999px; accent-color: var(--gold-ink); }
 .photography progress::-webkit-progress-bar { background: var(--line); border-radius: 999px; }
 .photography progress::-webkit-progress-value { background: var(--gold-ink); border-radius: 999px; }
-.photography__situation-image { position: relative; }
-.photography__situation-image img { display: block; width: 100%; aspect-ratio: 2.1; object-fit: cover; object-position: center 45%; border-radius: var(--r-card); }
-.photography__situation-image figcaption { position: absolute; inset: auto auto 6px 6px; padding: 3px 7px; border-radius: 5px; background: #0d231a; color: #fff5e3; font-size: .75rem; }
-.photography__situation { font-size: clamp(1rem, 4.2vw, 1.19rem); }
+.photography__situation-image { aspect-ratio: 2.3; }
+.photography .photography__situation { margin-top: 4px; font-size: clamp(.88rem, 3.95vw, 1.07rem); }
 .photography__question h2 { font-size: clamp(1.2rem,5vw,1.52rem); }
 .photography__answers { display: grid; gap: 6px; }
 .photography__answers label {
-  display: flex;
-  align-items: center;
-  gap: 13px;
+  display: grid;
   min-height: var(--hit-field);
   min-width: 0;
-  padding: 6px 13px;
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
   background: var(--surface);
   font-size: clamp(.98rem,4.2vw,1.17rem);
   cursor: pointer;
 }
-.photography__answers label:has(input:checked) { border-color: var(--gold-ink); box-shadow: inset 0 0 0 1px var(--gold-ink); }
+.photography__answer-label {
+  display: flex;
+  align-items: center;
+  min-height: var(--hit-field);
+  gap: 11px;
+  padding: 5px 12px;
+}
+.photography__answers--photos label { overflow: hidden; }
+.photography__answer-image { aspect-ratio: 2.25; border-radius: 0; border-bottom: 1px solid var(--line); }
+.photography__answers label:has(input:checked) {
+  border-color: var(--gold-ink);
+  outline: 1px solid var(--gold-ink);
+  outline-offset: -2px;
+}
+.photography__answers label:has(input:focus-visible) { outline-width: 3px; }
 .photography__answers input {
   appearance: none;
   width: 21px;
@@ -206,19 +275,18 @@
 .photography__action { width: 100%; padding: 5px 8px; }
 .photography__primary { min-height: 53px; margin-top: 7px; font-size: clamp(1.03rem,4.5vw,1.23rem); }
 .photography__primary:disabled { background: var(--surface-2); color: var(--ink-2); cursor: default; }
-.photography__text-action { text-decoration: underline; text-underline-offset: .24em; font-weight: 500; }
-.photography__result h2 { font-size: clamp(1.75rem,8vw,2.15rem); }
-.photography__result .photography__situation { font-size: clamp(1rem,5vw,1.3rem); }
+.photography__text-action { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
+.photography__result h2 { font-size: clamp(1.3rem,5.9vw,1.65rem); }
 .photography__result .photography__values { border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
-.photography__result .photography__values > div { padding: clamp(14px,5vw,20px) 4px; align-content: center; }
-.photography__result .photography__values dt { font-size: clamp(.85rem,4.35vw,1.16rem); }
-.photography__result .photography__values dd { font-size: clamp(1.05rem,5.75vw,1.55rem); }
-.photography__result .photography__reason { margin: 4px 0 7px; padding: 13px 14px; }
-.photography__result .photography__reason h3 { font-size: clamp(1.08rem,4.9vw,1.24rem); }
-.photography__result .photography__reason p { font-size: clamp(.94rem,4.35vw,1.16rem); }
-.photography__result .photography__primary { min-height: 56px; font-size: clamp(1.05rem,5.2vw,1.35rem); }
+.photography__result .photography__values > div { padding: 9px 4px; align-content: center; }
+.photography__result .photography__values dt { font-size: clamp(.81rem,3.8vw,1.03rem); }
+.photography__result .photography__values dd { font-size: clamp(1rem,4.6vw,1.34rem); }
+.photography__result .photography__reason { margin: 0; gap: 4px; padding: 9px 11px; background: var(--surface-2); }
+.photography__result .photography__reason h3 { font-size: clamp(.92rem,4vw,1.13rem); }
+.photography__result .photography__reason p { font-size: clamp(.85rem,3.85vw,1.01rem); }
+.photography__result .photography__primary { font-size: clamp(1.02rem,4.7vw,1.24rem); }
 .photography__result .photography__text-action { font-size: clamp(.94rem,4.3vw,1.12rem); }
 @media (max-width: 360px) {
-  .photography__themes button { grid-template-columns: 25px minmax(0,1fr); gap: 6px; padding: 5px 6px; }
+  .photography__themes button { font-size: .82rem; }
   .photography__choices button { font-size: .84rem; }
 }

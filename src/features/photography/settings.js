@@ -13,6 +13,9 @@ const LIGHT_LABEL = { bright: 'Helder licht', overcast: 'Bewolkt', low: 'Schemer
 const LOW_VISIBILITY = new Set([45, 48, 55, 65, 75, 82, 86, 95, 96, 99]);
 const THUNDER = new Set([95, 96, 99]);
 const ICE = new Set([56, 57, 66, 67]);
+const MIST = new Set([45, 48]);
+const RAIN = new Set([51, 53, 55, 61, 63, 65, 80, 81, 82]);
+const SNOW = new Set([71, 73, 75, 77, 85, 86]);
 const SHUTTER_STEPS = [320, 400, 500, 640, 800, 1000, 1250];
 
 export const MOTIONS = [['perched', 'Stilzittend'], ['flight', 'In vlucht']];
@@ -47,20 +50,21 @@ const TIPS = {
 
 /** Both entry points use the same tip for the same current conditions. */
 export function photoWeatherTip(conditions, {speciesId, family} = {}) {
-  const warning = photoWarning(conditions?.weather_code);
-  if (warning) return { title: warning, text: warning === 'Onweer' ? 'Stel foto’s uit bij onweer.' : 'Stel foto’s uit bij gladheid.' };
-  if (conditions?.is_day === 0) return { title: 'Donker', text: 'Wacht op daglicht.' };
+  const code = conditions?.weather_code;
+  const warning = photoWarning(code);
+  if (warning === 'Onweer') return { title: warning, text: 'Stel fotograferen uit bij onweer.', detail: 'Schuil in een gebouw of gesloten auto.' };
+  if (warning) return { title: warning, text: 'Stel fotograferen uit bij gladheid.' };
+  if (conditions?.is_day === 0) return { title: 'Donker', text: 'Wacht op daglicht.', detail: 'Laat flitslicht uit bij wilde vogels.' };
   const light = weatherLight(conditions);
   if (!light) return { title: 'Weer niet beschikbaar', text: 'Kies het licht zelf.' };
+  if (MIST.has(code)) return { title: 'Mist · weinig contrast', text: 'Gebruik een klein scherpstelpunt op kop of oog.' };
+  if (RAIN.has(code)) return { title: 'Regen of buien', text: 'Fotografeer beschut en bescherm camera en lens.' };
+  if (SNOW.has(code)) return { title: 'Sneeuw · lichte achtergrond', text: 'Controleer of er detail zichtbaar blijft in sneeuw en lichte veren.' };
   if (conditions.wind_speed_10m >= 8) return { title: 'Wind · bewegende takken', text: 'Zoek beschutting bij wind.' };
   if (light === 'bright' && WHITE_SPECIES.has(speciesId)) return { ...TIPS[light], text: 'Bewaar detail in witte veren.' };
   if (light === 'bright' && QUICK_FAMILIES.has(family)) return { ...TIPS[light], text: 'Kies een korte sluitertijd.' };
+  if (light === 'overcast') return { title: TIPS.overcast.title, detail: 'Bewolking dempt het licht.', text: 'Open het diafragma voor meer licht.' };
   return TIPS[light];
-}
-
-export function photoWeatherSummary(conditions, profile) {
-  const {title, text} = photoWeatherTip(conditions,profile);
-  return `${title.split(' · ')[0]} · ${text}`;
 }
 
 export function photoSettings({ speciesId, family, motion, light, distance, wind }) {

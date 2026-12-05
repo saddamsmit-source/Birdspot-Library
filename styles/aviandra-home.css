@@ -188,7 +188,8 @@
   margin: 0 var(--home-gutter) 16px;
   padding: 0 10px 12px;
   border-radius: var(--home-hero-radius);
-  background: linear-gradient(120deg, var(--brand), #245346);
+  border: 1px solid #769080;
+  background: linear-gradient(120deg, #123f31, #195044);
   color: var(--focus-light);
 }
 .home-weather__jump {
@@ -199,44 +200,73 @@
   min-height: var(--hit-field);
   padding-inline: 4px;
   color: inherit;
-  font: 750 1rem/1.2 var(--font-body);
+  font: 750 clamp(1.16rem,5.5vw,1.42rem)/1.2 var(--font-display);
   text-align: start;
 }
 .home-weather__jump span:last-child { margin-inline-start: auto; }
-.home-weather__location {
+.home-weather .home-weather__location, .home-weather .weather-place {
   display: flex;
   align-items: flex-start;
-  gap: 5px;
-  padding: 0 4px 8px;
-  color: #d0e5d7;
-  font-size: .8125rem;
+  gap: 7px;
+  margin: 0;
+  color: #f0f3e8;
+  font-size: .86rem;
   overflow-wrap: anywhere;
 }
+.home-weather .home-weather__location { min-height: 24px; padding: 0 4px 8px; }
+.home-weather .home-weather__location .ui-icon { flex: 0 0 17px; width: 17px; height: 17px; }
+.home-weather .weather-place__name { color: inherit; }
 .home-weather .dash-section { margin: 0; padding-block: 3px; }
 .home-weather .section-head__title { color: var(--focus-light); }
 .home-weather .dash-section__loading,
-.home-weather .dash-section__error { color: var(--focus-light); }
-.home-weather :is(.sun-card, .weather-card) { color: var(--ink); }
-.home-weather .sun-sub.golden { color: var(--gold-ink); }
+.home-weather #sunSection > .dash-section__error { color: var(--focus-light); }
+.home-weather :is(.sun-card, .weather-card) { border: 1px solid var(--line); color: var(--ink); box-shadow: none; }
+.home-weather .weather-card { padding: 10px; }
+.home-weather__conditions-title { margin: 0 0 8px; font-size: 1rem; line-height: 1.2; }
+.home-weather .home-weather__loading { display: grid; justify-items: start; padding: 8px 10px; }
+.home-weather__loading > span { display: flex; align-items: center; gap: 7px; }
+.home-weather .weather-main { display: grid; grid-template-columns: auto minmax(0,1fr) minmax(0,.95fr); gap: 8px; }
+.home-weather .weather-icon { font-size: 25px; }
+.home-weather .weather-icon svg { width: clamp(30px,10.5vw,52px); height: auto; }
+.home-weather .weather-temp { font-size: clamp(1.7rem,8vw,2.2rem); }
+.home-weather .weather-feels { margin: 0; padding: 5px 0 5px 6px; border-inline-start: 1px solid var(--line); white-space: normal; }
+.home-weather .weather-meta { justify-content: space-between; gap: 4px 12px; }
+.home-weather .weather-humidity { display: inline-flex; align-items: center; gap: 3px; }
+.home-weather :is(.weather-humidity, .weather-wind) svg { width: 15px; height: 15px; }
+.home-weather .weather-tip { padding-inline: 8px; }
+.home-weather .sun-item { min-width: 0; padding: 9px 5px; }
+.home-weather .sun-icon, .home-weather .sun-sub.golden { color: var(--gold-ink); }
+.home-weather .sun-label { color: var(--ink); text-transform: none; letter-spacing: 0; }
+.home-weather .sun-time { font-size: clamp(1.35rem,6.6vw,1.8rem); }
+.home-weather .golden-now { background: var(--aviandra-gold-active); color: var(--aviandra-on-gold); }
 
 .home-phototip {
   display: grid;
-  grid-template-columns: 19px minmax(0, 1fr) 16px;
+  grid-template-columns: 25px minmax(0, 1fr) clamp(47px,24vw,123px) 15px;
   align-items: center;
-  gap: 7px;
-  width: 100%;
-  min-height: var(--hit-field);
-  margin-bottom: 5px;
-  padding: 6px 8px;
+  gap: 6px;
+  width: calc(100% - 2 * var(--home-gutter));
+  min-height: 62px;
+  margin: 0 var(--home-gutter) 11px;
+  padding: 0 8px 0 11px;
   border: 1px solid #769080;
-  border-radius: var(--r-sm);
-  background: #19372b;
+  border-radius: var(--home-hero-radius);
+  background: #102e24;
   color: #fff5e3;
   text-align: start;
+  overflow: hidden;
 }
 .home-phototip .ui-icon { width: 100%; height: auto; color: var(--aviandra-gold); }
+.home-phototip__image {
+  display: block;
+  width: 100%;
+  height: 60px;
+  object-fit: cover;
+  object-position: center 46%;
+  mask-image: linear-gradient(to right, transparent, #000 19%, #000 84%, transparent);
+}
 .home-phototip__copy { display: grid; gap: 2px; min-width: 0; font-size: .8125rem; line-height: 1.22; }
-.home-phototip__copy strong { font-size: .9375rem; }
+.home-phototip__copy strong { font-size: clamp(.91rem,4.55vw,1.12rem); }
 .home-phototip:focus-visible { outline: 2px solid var(--aviandra-gold); outline-offset: 1px; }
 
 .home-media-link {

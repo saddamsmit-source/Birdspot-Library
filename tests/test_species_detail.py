@@ -137,7 +137,7 @@ def main():
                 p.locator(f'#sdPanel-{key}').wait_for(state="visible", timeout=4000)
 
             def species_photo_tip(name, text=None):
-                p.get_by_role('button', name='Foto-instellingen', exact=True).click()
+                p.get_by_role('button', name='Vogelfotografie', exact=True).click()
                 p.get_by_role('button', name='Camera-instellingen', exact=True).click()
                 tip = p.get_by_role('heading', name=f'Fotografeer {name}', exact=True)
                 expect(tip).to_be_visible()
@@ -145,7 +145,7 @@ def main():
                     expect(tip.locator('..')).to_contain_text(text)
                 p.locator('.photography__back').click()
                 p.locator('.photography__back').click()
-                expect(p.get_by_role('button', name='Foto-instellingen', exact=True)).to_be_focused()
+                expect(p.get_by_role('button', name='Vogelfotografie', exact=True)).to_be_focused()
 
             def assert_distribution_palette(label):
                 figure = p.locator('#sdPanel-waar .guide-month-map')

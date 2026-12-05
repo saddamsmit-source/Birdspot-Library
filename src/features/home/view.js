@@ -22,8 +22,9 @@ import { bindAppSearch, searchMarkup } from '../search/index.js';
 import { buildAmbientBackdrop,initAmbientBackdrop } from './ambientBackdrop.js';
 import { windMarkup, weatherPlace, weatherPlaceMarkup, noLocationText } from './weatherFormat.js';
 import { FIELD_REFRESH_MS, resolveLocation, setManualLocation } from '../../services/location.js';
-import { loadFieldWeather } from '../../services/fieldWeather.js';
-import { photoWarning, photoWeatherTip } from '../photography/settings.js';
+import { fieldWeatherIsStale, loadFieldWeather } from '../../services/fieldWeather.js';
+import { photoConditionsMarkup } from '../photography/conditions.js';
+import { photographyImage } from '../photography/photos.js';
 import { openPinPicker } from '../sightings/pinPicker.js';
 import { loadPlaces } from '../../data/places.js';
 import { OBSERVATION_BREAKDOWN, observationMethodKey, speciesTally } from '../sightings/evidence.js';
@@ -31,6 +32,7 @@ import { availableYears, validDay } from '../insights/analytics.js';
 
 // ── Constanten ─────────────────────────────────────────────
 const MONTHLY_METHODS = Object.entries(OBSERVATION_BREAKDOWN);
+const WEATHER_TITLE = '<h3 class="home-weather__conditions-title">Weercondities</h3>';
 // GPS-01: geen standaardstad meer (was Amsterdam). Weer en zon gebruiken één gedeelde locatiebepaling.
 
 // ── Hoofd-render ───────────────────────────────────────────
@@ -100,6 +102,14 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
     }
   };
   document.addEventListener('visibilitychange', onResume);
+  const markOfflineWeather = () => {
+    if (ctx.weather) {
+      el.querySelector('#weatherSection .photo-conditions').outerHTML = photoConditionsMarkup({weather:ctx.weather});
+    }
+  };
+  const refreshOnlineWeather = () => refreshLocationCards(el, ctx);
+  addEventListener('offline',markOfflineWeather);
+  addEventListener('online',refreshOnlineWeather);
   const onLocationAction = event => {
     const action = event.target.closest('[data-location-action]')?.dataset.locationAction;
     if (!action || ctx.destroyed) return;
@@ -125,6 +135,8 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
     el.removeEventListener('click', onSignatureClick);
     el.removeEventListener('click', onLocationAction);
     document.removeEventListener('visibilitychange', onResume);
+    removeEventListener('offline',markOfflineWeather);
+    removeEventListener('online',refreshOnlineWeather);
     disposeSearch();
     disposeFeatured();
     disposeHabitat();
@@ -232,30 +244,25 @@ function buildSkeleton() {
       </div>
     </details>
 
+    <button type="button" class="home-phototip" data-signature-route="photography"
+      aria-labelledby="homePhotographyLabel" aria-describedby="homePhotographyHint">
+      ${appIcon('camera')}
+      <span class="home-phototip__copy"><strong id="homePhotographyLabel">Vogelfotografie</strong>
+        <span id="homePhotographyHint">Leer vogels fotograferen</span>
+      </span>
+      ${photographyImage('home','home-phototip__image',{ decorative:true, lazy:true })}
+      ${appIcon('chevronRight')}
+    </button>
     <section class="home-weather" aria-labelledby="homeWeatherTitle">
       <h2 id="homeWeatherTitle">
         <button class="home-weather__jump" type="button" data-home-section="weatherSection" aria-controls="weatherSection">
-          <svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M6 18h12a4 4 0 0 0 .7-7.9 6 6 0 0 0-11.4.6A3.7 3.7 0 0 0 6 18Z"/>
-          </svg>
+          ${appIcon('cloud')}
           <span>Weer &amp; gouden uur</span><span aria-hidden="true">›</span>
         </button>
       </h2>
-      <p class="home-weather__location">${appIcon('pin')}<span id="homeWeatherLocation">Locatie bepalen…</span></p>
-      <button type="button" class="home-phototip" data-signature-route="photography">
-        ${appIcon('camera')}
-        <span class="home-phototip__copy"><strong>Fototip</strong>
-          <span id="homePhotoTip">${photoWeatherTip(null).text}</span>
-        </span>
-        ${appIcon('chevronRight')}
-      </button>
-      <section class="dash-section" id="weatherSection" tabindex="-1" aria-labelledby="homeWeatherDetailsTitle">
-        <div class="section-head">
-          <span class="section-head__title" id="homeWeatherDetailsTitle">Weercondities</span>
-        </div>
-        <div class="dash-section__loading">
-          <span class="spinner" aria-hidden="true"></span> Weer laden…
-        </div>
+      <section class="dash-section" id="weatherSection" tabindex="-1" aria-label="Weercondities">
+        <div class="section-head home-weather__location" id="homeWeatherLocation">${appIcon('pin')}<span>Locatie bepalen…</span></div>
+        ${weatherLoadingMarkup()}
       </section>
       <section class="dash-section" id="sunSection">
         <div class="section-head">
@@ -415,33 +422,21 @@ async function loadSunInfo(el, ctx, located) {
       <div class="sun-card">
         <div class="sun-row">
           <div class="sun-item">
-            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <circle cx="12" cy="12" r="5"/>
-              <line x1="12" y1="1"  x2="12" y2="3"/>
-              <line x1="12" y1="21" x2="12" y2="23"/>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-              <line x1="1" y1="12" x2="3" y2="12"/>
-              <line x1="21" y1="12" x2="23" y2="12"/>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-            </svg>
+            ${appIcon('sunrise', 'sun-icon')}
             <div class="sun-label">Zonsopgang</div>
             <div class="sun-time">${fmtTime(sunrise)}</div>
-            <div class="sun-sub golden">🌅 Golden t/m ${fmtTime(ghMornEnd)}</div>
+            ${Number.isFinite(ghMornEnd?.getTime()) ? `<div class="sun-sub golden">Tot ${fmtTime(ghMornEnd)}</div>` : ''}
           </div>
           <div class="sun-divider"></div>
           <div class="sun-item">
-            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
+            ${appIcon('sunrise', 'sun-icon')}
             <div class="sun-label">Zonsondergang</div>
             <div class="sun-time">${fmtTime(sunset)}</div>
-            <div class="sun-sub golden">🌇 Golden v.a. ${fmtTime(ghEveStart)}</div>
+            ${Number.isFinite(ghEveStart?.getTime()) ? `<div class="sun-sub golden">Vanaf ${fmtTime(ghEveStart)}</div>` : ''}
           </div>
         </div>
-        ${isGoldenNow ? `<div class="golden-now">✨ Golden hour nu actief — perfecte lichtomstandigheden</div>` : ''}
-        <div class="sun-location" data-location-kind="${escHtml(place.kind)}">📍 ${escHtml(place.text)}${place.kind === 'gps' ? '' : ` · ${escHtml(place.hint)}`}</div>
+        ${isGoldenNow ? '<div class="golden-now">Gouden uur nu actief</div>' : ''}
+        <div class="sun-location sr-only" data-location-kind="${escHtml(place.kind)}">${escHtml(place.text)}${place.kind === 'gps' ? '' : ` · ${escHtml(place.hint)}`}</div>
       </div>
     `;
   }
@@ -477,45 +472,48 @@ const WMO_ICON = {
 const LOCATION_ACTIONS = `<div class="location-actions">
   <button type="button" class="location-action" data-location-action="pick">Kies zelf een plek</button></div>`;
 
+function weatherLoadingMarkup() {
+  return `<div class="dash-section__loading home-weather__loading">${WEATHER_TITLE}
+    <span><span class="spinner" aria-hidden="true"></span> Weer laden…</span></div>`;
+}
+
 async function loadWeather(el, ctx, located) {
   const section = el.querySelector('#weatherSection');
   if (!section) return;
 
   const loader = section.querySelector('.dash-section__loading');
   const isCurrent = () => !ctx.destroyed && loader?.isConnected;
-  const updateTip = conditions => { el.querySelector('#homePhotoTip').textContent = photoWeatherTip(conditions).text; };
+  ctx.weather = null;
 
   let location;
   try {
     location = await located;
     if (!isCurrent()) return;
     if (location.state === 'none') {
-      updateTip(null);
       // GPS-01: geen weer voor een verzonnen plek; eerlijke reden en een handmatige keuze.
-      if (loader) loader.outerHTML = `<div class="weather-card weather-card--nolocation" role="status">
+      if (loader) loader.outerHTML = `<div class="weather-card weather-card--nolocation">${WEATHER_TITLE}
         <p class="weather-nolocation" data-location-reason="${escHtml(location.reason || 'unavailable')}">${escHtml(noLocationText(location.reason))}</p>
+        ${photoConditionsMarkup()}
         ${LOCATION_ACTIONS}</div>`;
       return;
     }
     const c = await loadFieldWeather(location);
     if (!isCurrent()) return;
-    updateTip(c);
+    ctx.weather = c;
     const code = c.weather_code;
-    // WEE-01: plaats zonder coördinaten (eigen plek binnen 3 km, anders "je huidige omgeving").
-    let places = [];
-    try { places = loadPlaces(); } catch (_) { /* plekken niet leesbaar: algemene omschrijving */ }
-    const place = weatherPlace({ ...location, places });
-    const degrees = value => Number.isFinite(Number(value)) && value !== null ? `${Math.round(value)}°C` : '—';
-    const icon = (code === 0 || code === 1) && c.is_day === 0 ? '🌙' : WMO_ICON[code] || '🌡';
+    const degrees = value => Number.isFinite(value) ? `${Math.round(value)} °C` : '—';
+    const icon = c.is_day !== 0 && code <= 1 ? appIcon('sun') : code === 2 || code === 3 ? appIcon('cloud')
+      : (code === 0 || code === 1) && c.is_day === 0 ? '🌙' : WMO_ICON[code] || '🌡';
     const desc = WMO_CODES[code] || 'Onbekend';
-    const [summary, ...tips] = weatherBirdTips(code, c.wind_speed_10m, c.is_day);
+    const stale = fieldWeatherIsStale(c);
 
     if (loader) {
       loader.outerHTML = `
         <div class="weather-card">
-          ${weatherPlaceMarkup(place)}
+          ${WEATHER_TITLE}
+          ${stale ? '<p class="weather-nolocation" role="status">Laatst geladen weer</p>' : ''}
           <div class="weather-main">
-            <span class="weather-icon" role="img" aria-label="${desc}">${icon}</span>
+            <span class="weather-icon" aria-hidden="true">${icon}</span>
             <div>
               <div class="weather-temp">${degrees(c.temperature_2m)}</div>
               <div class="weather-desc">${desc}</div>
@@ -523,56 +521,19 @@ async function loadWeather(el, ctx, located) {
             <div class="weather-feels">Voelt als ${degrees(c.apparent_temperature)}</div>
           </div>
           <div class="weather-meta">
-            ${windMarkup(c.wind_speed_10m, c.wind_direction_10m)}
-            ${Number.isFinite(Number(c.relative_humidity_2m)) && c.relative_humidity_2m !== null ? `<span>💧 ${Math.round(c.relative_humidity_2m)}%</span>` : ''}
+            ${windMarkup(c.wind_speed_10m, c.wind_direction_10m, {compact:true})}
+            ${Number.isFinite(c.relative_humidity_2m) ? `<span class="weather-humidity">${appIcon('drop')}${Math.round(c.relative_humidity_2m)}% vochtigheid</span>` : ''}
           </div>
-          <div class="weather-tip">
-            <strong><span aria-hidden="true">${appIcon('bird')}</span>${summary}</strong>
-            ${tips.length ? `<ul>${tips.map(tip => `<li>${tip}</li>`).join('')}</ul>` : ''}
-          </div>
-          ${place.kind === 'gps' ? '' : LOCATION_ACTIONS}
+          ${photoConditionsMarkup({ weather:c })}
+          ${location.state === 'gps' ? '' : LOCATION_ACTIONS}
         </div>
       `;
     }
   } catch (_) {
     if (!isCurrent()) return;
-    updateTip(null);
-    if (loader) loader.outerHTML = `<div class="dash-section__error" role="status">Weer niet beschikbaar</div>
-      ${location?.state === 'gps' ? '' : LOCATION_ACTIONS}`;
+    if (loader) loader.outerHTML = `<div class="weather-card">${WEATHER_TITLE}
+      ${photoConditionsMarkup({weatherError:true})}${location?.state === 'gps' ? '' : LOCATION_ACTIONS}</div>`;
   }
-}
-
-function weatherBirdTips(code, wind, isDay) {
-  const warning = photoWarning(code);
-  if (warning === 'Onweer') return ['Onweer · stel fotograferen uit', 'Schuil in een gebouw of gesloten auto.'];
-  if (warning) return ['Kans op gladheid · stel fotograferen uit.'];
-  if (isDay === 0) return ['Donker · wacht op daglicht', 'Laat flitslicht uit bij wilde vogels.'];
-
-  const windTip = 'Veel wind? Zoek beschutting en verkort de sluitertijd.';
-  if (code === 0 || code === 1) return [
-    'Helder licht · let op lichte veren',
-    'Controleer het histogram op uitgebeten wit.',
-    wind >= 6 ? windTip : 'Zacht ochtend- of avondlicht geeft minder harde schaduwen.',
-  ];
-  if (code === 2 || code === 3) return [
-    'Bewolking dempt licht · Auto ISO',
-    wind >= 6 ? windTip : 'Open het diafragma voor meer licht.',
-  ];
-  if (code === 45 || code === 48) return [
-    'Mist · weinig contrast',
-    'Gebruik een klein scherpstelpunt op kop of oog.',
-    'Controleer of een lichte mistachtergrond te donker uitvalt.',
-  ];
-  if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return [
-    'Regen of buien · fotografeer beschut',
-    'Gebruik een zonnekap en bescherm camera en lens tegen regen.',
-  ];
-  if ([71, 73, 75, 77, 85, 86].includes(code)) return [
-    'Sneeuw · let op de belichting',
-    'Oogt sneeuw grijs? Probeer positieve belichtingscompensatie.',
-    'Controleer daarna of er nog detail zit in de lichte delen.',
-  ];
-  return ['Controleer het licht ter plekke', 'Kies je sluitertijd op basis van de beweging van de vogel.'];
 }
 
 // ══════════════════════════════════════════════════════════
@@ -1020,24 +981,29 @@ async function loadHotspotsMap(el, ctx) {
 function loadLocationCards(el, ctx, { fresh = false } = {}) {
   ctx.locationAt = Date.now();
   const status = el.querySelector('#homeWeatherLocation');
-  status.textContent = 'Locatie bepalen…';
+  status.innerHTML = `${appIcon('pin')}<span>Locatie bepalen…</span>`;
   const located = resolveLocation({ fresh }).then(location => {
     if (ctx.destroyed) return location;
     ctx.location = location;
-    const place = weatherPlace(location);
-    status.textContent = place ? `${place.text} · ${place.hint}` : 'Locatie niet beschikbaar';
+    let places = [];
+    try { places = loadPlaces(); } catch (_) { /* De algemene plaatsaanduiding blijft bruikbaar. */ }
+    const place = weatherPlace({ ...location, places });
+    status.innerHTML = place ? weatherPlaceMarkup(place) : `${appIcon('pin')}<span>Locatie niet beschikbaar</span>`;
     return location;
   });
   return Promise.allSettled([loadSunInfo(el, ctx, located), loadWeather(el, ctx, located)]);
 }
 
 function refreshLocationCards(el, ctx, options) {
-  const loaders = { sunSection: 'Zonsinformatie laden…', weatherSection: 'Weer laden…' };
-  for (const [id, text] of Object.entries(loaders)) {
+  const loaders = {
+    sunSection: '<div class="dash-section__loading"><span class="spinner" aria-hidden="true"></span> Zonsinformatie laden…</div>',
+    weatherSection: weatherLoadingMarkup(),
+  };
+  for (const [id, markup] of Object.entries(loaders)) {
     const section = el.querySelector('#' + id);
     if (!section) continue;
     [...section.children].filter(child => !child.classList.contains('section-head')).forEach(child => child.remove());
-    section.insertAdjacentHTML('beforeend', `<div class="dash-section__loading"><span class="spinner" aria-hidden="true"></span> ${text}</div>`);
+    section.insertAdjacentHTML('beforeend', markup);
   }
   loadLocationCards(el, ctx, options);
 }

@@ -1,13 +1,12 @@
-import { loadPlaces } from '../../data/places.js';
-import { loadFieldWeather } from '../../services/fieldWeather.js';
+import { fieldWeatherIsStale, loadFieldWeather } from '../../services/fieldWeather.js';
 import { FIELD_REFRESH_MS, resolveLocation, setManualLocation } from '../../services/location.js';
 import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
-import { noLocationText, weatherPlace } from '../home/weatherFormat.js';
 import { openPinPicker } from '../sightings/pinPicker.js';
 import { speciesById } from '../species/guideViews.js';
-import { DISTANCES, LIGHT_CHOICES, MOTIONS, displayValue, photoLightLabel, photoSettings, photoWarning, photoWeatherTip, weatherLight } from './settings.js';
+import { DISTANCES, LIGHT_CHOICES, MOTIONS, displayValue, photoLightLabel, photoSettings, photoWarning, weatherLight } from './settings.js';
 import { CAMERA_THEME, adviceValues, mountQuiz, overviewMarkup, themeMarkup } from './learning.js';
+import { currentPhotoTip, photoWeatherLocation } from './conditions.js';
 
 const EMPTY_ADVICE = { shutter: '—', aperture: '—', iso: '—' };
 let currentSession;
@@ -44,8 +43,8 @@ function lightMarkup(cameraPage) {
   </section>`;
 }
 
-function cameraMarkup(camera, species) {
-  return `${lightMarkup(true)}
+function cameraMarkup(camera, species, cameraPage) {
+  return `${lightMarkup(cameraPage)}
     <section aria-labelledby="photoCameraTitle" data-photo-settings>
       <div class="photography__card">
         <h2 id="photoCameraTitle">Foto-instellingen</h2>
@@ -73,14 +72,6 @@ function cameraMarkup(camera, species) {
     ${species?.photoTip ? `<section class="photography__card"><h2>Fotografeer ${escHtml(species.nameNL)}</h2><p>${escHtml(species.photoTip)}</p></section>` : ''}`;
 }
 
-function weatherLabel(location, weather) {
-  let places = [];
-  try { places = loadPlaces(); } catch (_) { /* A generic label works without saved places. */ }
-  const place = weatherPlace({ ...location, places });
-  if (!place) return noLocationText(location.reason);
-  return [place.text, place.hint, weather && !navigator.onLine ? 'Laatst geladen weer' : null].filter(Boolean).join(' · ');
-}
-
 export function renderPhotography(el, { speciesId, photoKey, photoTheme, photoTab, photoReturn, rememberTarget, onSearchSelect } = {}) {
   const species = speciesById.get(speciesId);
   const profile = { speciesId: species?.id, family: species?.family };
@@ -88,8 +79,8 @@ export function renderPhotography(el, { speciesId, photoKey, photoTheme, photoTa
   const {camera} = session;
   const cameraPage = photoTheme === CAMERA_THEME;
   const overview = photoTheme == null;
-  const tipsMarkup = overview ? overviewMarkup(session.level) + lightMarkup(false)
-    : cameraPage ? cameraMarkup(camera,species) : themeMarkup(photoTheme,session.level);
+  const tipsMarkup = (overview ? overviewMarkup(session.level) : themeMarkup(photoTheme,session.level)) +
+    (overview || cameraPage ? cameraMarkup(camera,species,cameraPage) : '');
 
   el.innerHTML = `<article class="photography">
     <header class="photography__header">
@@ -115,7 +106,7 @@ export function renderPhotography(el, { speciesId, photoKey, photoTheme, photoTa
   let location;
   let weather;
   let refreshRevision = 0;
-  let weatherCheckedAt;
+  let weatherCheckedAt = -Infinity;
   const events = new AbortController();
   const eventOptions = { signal: events.signal };
 
@@ -131,24 +122,27 @@ export function renderPhotography(el, { speciesId, photoKey, photoTheme, photoTa
   }
 
   function openTheme(theme) {
-    rememberTarget?.({photoReturn: theme});
+    rememberTarget?.({photoReturn: quiz.hidden ? theme : 'quiz-lesson'});
     onSearchSelect?.({route:'photography',speciesId,photoKey:session.key,photoTheme:theme});
   }
 
   function renderAdvice() {
     if (!hours) return;
-    const forecast = weather?.photoHours?.find(item => item.time === session.hour);
-    const conditions = forecast ?? weather;
-    const tip = photoWeatherTip(conditions,profile);
+    const stale = fieldWeatherIsStale(weather);
+    if (stale) session.hour = 'now';
+    const forecast = stale ? null : weather?.photoHours?.find(item => item.time === session.hour);
+    const conditions = forecast ?? (stale ? null : weather);
+    const tip = currentPhotoTip(forecast ?? weather,profile);
     const warning = photoWarning(conditions?.weather_code);
     period.hidden = !forecast;
     period.textContent = forecast ? `Verwachting · ${forecast.time.slice(11, 16)}` : '';
     by('[data-photo-weather-title]').textContent = tip.title;
     const summary = by('[data-photography-tip]');
     summary.textContent = tip.text;
-    summary.classList.toggle('sr-only',cameraPage && Boolean(conditions) && !warning);
-    hours.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.photoHour === session.hour)));
-    if (!cameraPage) return;
+    hours.querySelectorAll('button').forEach(button => {
+      button.hidden = stale && button.dataset.photoHour !== 'now';
+      button.setAttribute('aria-pressed',String(button.dataset.photoHour === session.hour));
+    });
 
     const observedLight = weatherLight(conditions);
     const light = camera.light === 'auto' ? observedLight ?? 'overcast' : camera.light;
@@ -165,7 +159,7 @@ export function renderPhotography(el, { speciesId, photoKey, photoTheme, photoTa
     note.hidden = !warning;
     note.textContent = warning ? tip.text : advice.tip;
     if (location) {
-      locationText.textContent = weatherLabel(location,weather);
+      locationText.textContent = photoWeatherLocation(location);
       locationText.dataset.locationKind = location.state;
     }
   }
@@ -174,7 +168,7 @@ export function renderPhotography(el, { speciesId, photoKey, photoTheme, photoTa
     if (!hours) return;
     const revision = ++refreshRevision;
     weatherCheckedAt = Date.now();
-    const nextLocation = await resolveLocation({fresh});
+    const nextLocation = await resolveLocation({fresh}).catch(() => ({state:'none',reason:'unavailable'}));
     const nextWeather = nextLocation.state === 'none' ? null : await loadFieldWeather(nextLocation).catch(() => null);
     if (events.signal.aborted || revision !== refreshRevision) return;
     location = nextLocation;
@@ -220,7 +214,7 @@ export function renderPhotography(el, { speciesId, photoKey, photoTheme, photoTa
       if (overview) tips.querySelectorAll('[data-photo-level]').forEach(button =>
         button.setAttribute('aria-pressed',String(button === level)));
       else {
-        tips.innerHTML = themeMarkup(photoTheme,session.level);
+        by('.photography__lesson').outerHTML = themeMarkup(photoTheme,session.level);
         tips.querySelector(`[data-photo-level][value="${session.level}"]`).focus({preventScroll:true});
       }
     }
@@ -241,7 +235,8 @@ export function renderPhotography(el, { speciesId, photoKey, photoTheme, photoTa
   by('.photography__back').addEventListener('click',() => history.back(),eventOptions);
   mountQuiz(quiz,{profile,state:session.quiz,openTheme,eventOptions});
   showTab(tabs[photoTab === 'quiz' ? 1 : 0]);
-  const returnButton = overview && !tips.hidden && by(`[data-photo-theme][value="${photoReturn}"]`);
+  const returnButton = tips.hidden && photoReturn === 'quiz-lesson' ? by('[data-quiz-lesson]')
+    : overview && !tips.hidden && by(`[data-photo-theme][value="${photoReturn}"]`);
   (returnButton || (!tips.hidden && by('#photoLessonTitle')) || by('h1')).focus({preventScroll:true});
   renderAdvice();
   const ready = refreshWeather();

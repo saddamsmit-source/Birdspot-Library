@@ -27,7 +27,7 @@ import { openGuideComparison } from './guideComparisonView.js';
 import { mountMonthMap } from './guideMonthMap.js';
 import { loadFieldWeather } from '../../services/fieldWeather.js';
 import { FIELD_REFRESH_MS, resolveLocation } from '../../services/location.js';
-import { photoWeatherSummary } from '../photography/settings.js';
+import { photoConditionsMarkup } from '../photography/conditions.js';
 
 import { BREEDING_BEHAVIORS, methodLabel, observationMethodKey, sourceLabel, speciesTally } from '../sightings/evidence.js';
 import { openSpeciesPicker } from '../sightings/speciesPicker.js';
@@ -897,14 +897,15 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   measureHeader();
   const tabs = [...sheet.querySelectorAll('[data-sd-tab]')];
   const photoEntry = sheet.querySelector('[data-photography-entry]');
-  const photoTip = photoEntry.querySelector('#guidePhotoEntryTip');
+  const photoConditions = sheet.querySelector('[data-species-photo-conditions]');
+  const photoProfile = {speciesId, family:s.family};
   let photoCheckedAt = -Infinity;
   async function refreshPhotoTip() {
     if (Date.now() - photoCheckedAt < FIELD_REFRESH_MS) return;
     photoCheckedAt = Date.now();
     const location = await resolveLocation().catch(() => null);
     const weather = location && location.state !== 'none' ? await loadFieldWeather(location).catch(() => null) : null;
-    if (!closed) photoTip.textContent = photoWeatherSummary(weather,{speciesId,family:s.family});
+    if (!closed) photoConditions.innerHTML = photoConditionsMarkup({weather, location, profile:photoProfile});
   }
   let selectedTab = 'herkenning';
   function selectTab(key) {

@@ -1,0 +1,20 @@
+# Aviandra Vogelfotografie · A3-controle vóór wijziging
+5 december 2026 · ontwerpversie van de eigenaar · repo-basis PR #477 op d6be80237eabd992206db29b92ca7c9bbb7c6482 (app 1.27.165).
+
+De drie A3-PDF’s zijn als liggend beeld per pagina geopend. Dezelfde ontwerpen zijn zichtbaar in 38165/38167 (01), 38168 (02) en 38166 (03). 38164 is een extra variant van 02. Voor verschillen zijn de PDF’s leidend. Iedere kolom is een afzonderlijke toestand. De grote omlijsting en de namen boven of onder de kolommen staan buiten de app.
+
+| Ontwerp en toestand | Volgorde, bediening en fotokader | Verschil met 1.27.165 |
+| --- | --- | --- |
+| 01 · Home | Meer ontdekken; zelfstandige camera-rij Vogelfotografie met korte ondertitel, compacte brede uitsnede rechts en gouden chevron; Weer & gouden uur met locatie, hoofdtemperatuur links en gevoel rechts, wind en vochtigheid op één rij, geïntegreerd fotoadvies; zonsopgang en -ondergang in twee gelijke kaders met tijdvensters. | Fototip zit nu binnen de weersectie. De weerkaart herhaalt apart een vogeladvies en de zonkaart herhaalt de locatie. De nieuwe rij komt direct na Meer ontdekken. |
+| 01 · Soortkaart Waar | Bestaand fotokader, kop en vier tabs. In de inhoud staan een camerakaart met locatie, korte weerduiding en advies en daarna een afzonderlijke Vogelfotografie-rij met chevron. | Waar gebruikt alleen een compacte rij Foto-instellingen met twee fragmenten tekst. De weerduiding krijgt een eigen blok. De bestaande maandkaart en haar bediening blijven als eerstvolgende inhoud direct bereikbaar. |
+| 02 · Tips & tricks | Gouden Terug, serifkop, twee tabs met goud onder de actieve tab; volle liggende openingsfoto circa 2,65:1; drie gelijke niveaus; raster 2 × 3 met eigen breed fotokader en titel per tegel; Licht vandaag volgt. | De tegels zijn pictogramknoppen. De bestaande hero gebruikt één verticale still in een breder kader. In het nieuwe raster bepaalt het beeld de hoogte en vult de hele knop het tikvlak. |
+| 02 · Geopende les | De twee tabs blijven zichtbaar. Titel boven een themaspecifieke panoramafoto; drie niveaus; twee ongeveer even brede fotokaders met onderschrift; veldopdracht in één groene kaart; afzonderlijk uitklapbaar blok Waarom dit werkt. | Les mist de brede foto, maakt portret en omgevingskader nog ongelijk en stopt uitleg in de oefenkaart. |
+| 03 · Beweging | Vraag 1 van 4 met voortgang; vraag; twee grote beeldknoppen met radio en tekst onder de foto, geselecteerd met gouden rand; gouden knop Volgende vraag. | Dezelfde vierstapsquiz gebruikt hier nu korte radioregels zonder beeld. Licht en afstand behouden korte radioregels. |
+| 03 · Toepassing | Volle balk bij vraag 4; situatiebeeld circa 2,35:1; situatiesamenvatting; vraag; drie radioregels; gouden Bekijk advies; omlijnde Vorige vraag. | De basis heeft al een vluchtbeeld op deze stap, een onderstreepte terugactie en één scenario per beweging. De nieuwe opmaak en contextgevoelige toepassing volgen het gekozen licht en de afstand. |
+| 03 · Startadvies | Kop; hetzelfde beeld en scenario; drie uitgelijnde instellingen; aparte kaarten voor reden en veldproef; gouden themaknop; omlijnde Pas situatie aan. | De basis toont geen foto en geen apart veldblok. Instellingen blijven uit de gedeelde rekenregels komen. |
+
+Typografie, gouden selectie, bosgroene toon en actiehiërarchie volgen de A3’s via de Aviandra-tokens. Kleine tekst mag ombreken op 320 px en bediening krijgt minimaal 44 CSS-px. De referentie-inhoud is een voorbeeld. Zij toont het donker thema. De lichte uitvoering gebruikt de bestaande lichte tokens.
+
+De gekozen versie bevat aantoonbaar #474 → #475 → #476 en de cataloguscontrole van #477. Werkgebied is de fotografie-ingang en het blok onder Waar. Kop, tabstrip, maandkaartgegevens en -bediening, eigen waarnemingen, vergelijking, zang/roep en 3D vallen onder regressiecontrole. Vaste appadres 1.27.158, commit 2d20280b12317fd777f9ebb81b0f595d070f55da en deployment dpl_FTUMRpEr7epbRxfqVUccrcDBtafa.
+
+EINDE · Aviandra A3-controle vooraf
