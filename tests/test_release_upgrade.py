@@ -28,6 +28,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from guide_filter_controls import click_guide_filter
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -142,13 +143,21 @@ def main():
                 wait_ready(p)
                 p.wait_for_timeout(2500)
                 sw_text = p.evaluate("() => fetch('sw.js', {cache: 'no-store'}).then(r => r.text())")
-                p.locator('#appVersion:visible, [data-route="profile"]:visible').first.wait_for(timeout=15000)
-                if not p.locator('#appVersion').is_visible():
-                    p.locator('[data-route="profile"]').click()
-                p.wait_for_function("() => { const e = document.querySelector('#appVersion'); return e && !e.textContent.includes('ophalen'); }", timeout=15000)
-                seen = p.locator("#appVersion").inner_text()
-                if NEW_VERSION in seen and f"'{NEW_VERSION}'" in sw_text:
-                    break
+                version = p.locator('#appVersion:visible')
+                profile = p.locator('[data-route="profile"]:visible').first
+                try:
+                    p.locator('#appVersion:visible, [data-route="profile"]:visible, #appUpdate:visible').first.wait_for(timeout=15000)
+                except PlaywrightTimeoutError:
+                    # Een oude worker kan tijdens installatie nog oude modules bij de nieuwe pagina leveren.
+                    # Herlaad zoals bij de normale legacy-upgrade en controleer daarna versie en gegevens.
+                    continue
+                if version.is_visible() or profile.is_visible():
+                    if not version.is_visible():
+                        profile.click()
+                    p.wait_for_function("() => { const e = document.querySelector('#appVersion'); return e && !e.textContent.includes('ophalen'); }", timeout=15000)
+                    seen = version.inner_text()
+                    if NEW_VERSION in seen and f"'{NEW_VERSION}'" in sw_text:
+                        break
                 # Basis >= 1.18.0: de wachtende versie wordt via de updateknop toegepast (zoals de gebruiker doet).
                 upd = p.locator("#appUpdate")
                 if upd.count() and upd.is_visible():
@@ -157,7 +166,9 @@ def main():
                         upd.click()
                     wait_ready(p)
                     continue
-                p.locator('.nav-item[data-route="home"]').click()
+                home = p.locator('.nav-item[data-route="home"]:visible')
+                if home.is_visible():
+                    home.click()
             assert NEW_VERSION in (seen or ""), f"RU-02 nieuwe versie niet actief na update: {seen!r}"
             for _ in range(3):
                 p.reload(wait_until="domcontentloaded")

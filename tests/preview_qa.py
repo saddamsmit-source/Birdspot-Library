@@ -35,7 +35,7 @@ from guide_filter_controls import click_guide_filter
 ROOT = Path(__file__).resolve().parents[1]
 ALLOW = {l[1:].strip() for l in (ROOT / '.vercelignore').read_text().splitlines() if l.startswith('!')}
 SPECIES = ('Grote Bonte Specht', 'sp016')  # heeft Snel herkennen, Lijkt op, Let op, kleedfoto's en audio
-NAV = ('species', 'map', 'profile', 'home')
+NAV = ('species', 'sightings', 'map', 'home')
 
 
 class DeploySetHandler(http.server.SimpleHTTPRequestHandler):
@@ -118,6 +118,9 @@ def run(base, widths, secret, launch):
                 nav_ok.append(page.locator(f'.nav-item[data-route="{route}"]').first.get_attribute('aria-current') in ('page', 'true')
                               or route in page.url)
             add(f'{w} navigatie', all(nav_ok), dict(zip(NAV, nav_ok)))
+            page.get_by_role('button', name='Accountinstellingen', exact=True).click()
+            page.locator('#screen-profile #appVersion').wait_for(state='visible')
+            add(f'{w} Accountinstellingen via persoonsknop', True)
             # 4. Soortdetail: hoofdfoto geladen, credits, Snel herkennen, Lijkt op, Let op, audio.
             page.locator('.nav-item[data-route="species"]').first.click()
             if page.locator('#speciesFiltersToggle').count():

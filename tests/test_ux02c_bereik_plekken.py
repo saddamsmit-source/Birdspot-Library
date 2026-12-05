@@ -5,7 +5,7 @@ P1  Home: 'Alle waarnemingen' zichtbaar en opent de lijst
 P2  Kaart: lijstknop met zichtbare tekst, ≥ 44 px, opent de lijst; kaartbalk zonder overloop op 320 px
 P3  Soortkaart: 'Bekijk in Mijn waarnemingen (n)' opent de lijst met soortfilter; filter wissen toont alles
 P4  Profiel: ingang bovenaan opent de lijst
-P5  geen zesde navigatietab
+P5  vijf bedieningselementen in de afgesproken volgorde
 P6  plekken herkenbaar in kaartje en detail: benoemd, automatisch, alleen GPS, alleen plaatsnaam
 P7  automatische plek benoemen: lege naam geweigerd, annuleren, bewaren; alleen naam + nameOrigin van die plek wijzigen
 P8  hergebruiken en terugvinden: bekende automatische plek in formulier herkenbaar; zoeken op de nieuwe naam
@@ -108,9 +108,10 @@ def main():
         page.locator('#screen-sightings #sightingCards').wait_for(timeout=8000)
         check('P1', "Home: 'Alle waarnemingen' zichtbaar en opent de lijst", link_text == 'Alle waarnemingen', link_text)
 
-        # ── P5 geen zesde tab ────────────────────────────────────────
-        tabs = page.locator('#app-nav .nav-item').evaluate_all('els => els.map(e => e.dataset.route)')
-        check('P5', 'geen zesde navigatietab (4 tabs + centrale +)', tabs == ['home', 'species', 'map', 'profile'], tabs)
+        # ── P5 onderbalk ────────────────────────────────────────────
+        tabs = page.locator('#app-nav button').evaluate_all("buttons => buttons.map(button => button.getAttribute('aria-label'))")
+        check('P5', 'vier tabs en Waarnemen op de afgesproken posities',
+              tabs == ['Home', 'Soorten', 'Waarnemen', 'Mijn waarnemingen', 'Kaarten'], tabs)
 
         # ── P2 kaart ─────────────────────────────────────────────────
         page.locator('.nav-item[data-route="map"]').click()
