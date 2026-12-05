@@ -5,6 +5,12 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.171 · Vogelfotografie onderaan Herkenning
+
+Bij elke soort staat **Fotograferen bij dit weer**, gevolgd door **Vogelfotografie** met het onderschrift **Leer vogels fotograferen**, onderaan **Herkenning**. Het weeradvies wordt ook opgehaald als je de soortkaart rechtstreeks opent. Zonder beschikbare locatie of weergegevens kies je het licht zelf in de gids.
+
+**Terug** vanuit Vogelfotografie herstelt de soort, fotokeuze, scrollpositie en focus op de ingang. **Waar** opent met de compacte soortkop en de verspreidingskaart. De ingangen voor fotografie en weer op Home blijven beschikbaar. [Concept-PR #482](https://github.com/saddamsmit-source/Birdspot-Library/pull/482).
+
 ## Aviandra 1.27.170 · IJsvogel en omgeving boven Tips & tricks
 
 Boven **Niveau** zie je de IJsvogel bij water en riet. De brede uitsnede uit de 4K-compositiemaster is onderdeel van de offline appcache. [Fotolijst en herkomst](docs/design/AVIANDRA_VOGELFOTOGRAFIE_A3_BEELDEN_2026-12-05.md).

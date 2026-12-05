@@ -903,8 +903,8 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   async function refreshPhotoTip() {
     if (Date.now() - photoCheckedAt < FIELD_REFRESH_MS) return;
     photoCheckedAt = Date.now();
-    const location = await resolveLocation().catch(() => null);
-    const weather = location && location.state !== 'none' ? await loadFieldWeather(location).catch(() => null) : null;
+    const location = await resolveLocation().catch(() => ({state:'none',reason:'unavailable'}));
+    const weather = location.state !== 'none' ? await loadFieldWeather(location).catch(() => null) : null;
     if (!closed) photoConditions.innerHTML = photoConditionsMarkup({weather, location, profile:photoProfile});
   }
   let selectedTab = 'herkenning';
@@ -919,7 +919,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       tab.tabIndex = active ? 0 : -1;
       sheet.querySelector('#sdPanel-' + tab.dataset.sdTab).hidden = !active;
     });
-    if (key === 'waar') refreshPhotoTip();
+    if (key === 'herkenning') refreshPhotoTip();
   }
   const jump = (tab,anchor) => {
     selectTab(tab);
@@ -1345,12 +1345,13 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       if(rows) rows.innerHTML='<div class="signature-species-empty-photo">Waarnemingen tijdelijk niet beschikbaar.</div>';
     }
   })();
-  selectTab(tabs.some(tab => tab.dataset.sdTab === detailTab) ? detailTab : 'herkenning');
+  const restorePhotography = Number.isFinite(restoreView?.photographyOffset);
+  selectTab(!restorePhotography && tabs.some(tab => tab.dataset.sdTab === detailTab) ? detailTab : 'herkenning');
   if (restoreView) {
     if (Number.isInteger(restoreView.galleryIndex)) selection.select(restoreView.galleryIndex);
     if (restoreView.habitatOpen) sheet.querySelector('.guide-habitat').open = true;
     panel.scrollTop = restoreView.top;
-    if (Number.isFinite(restoreView.photographyOffset)) {
+    if (restorePhotography) {
       const restorePhotoPosition = () => {
         const offset = photoEntry.getBoundingClientRect().top - panel.getBoundingClientRect().top;
         panel.scrollTop += offset - restoreView.photographyOffset;

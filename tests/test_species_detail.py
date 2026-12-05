@@ -23,7 +23,7 @@ Birdspot Library — H2–H4: soortdetail met tabbladen
   H4-06  witte reigers vergelijken het juiste kleed, met eigen broedmaanden en veldopnamen
   H4-07  talingen vergelijken man, vrouw, juveniel en eclipskleed, met lokale roepen
   H4-08  kleine plevieren vergelijken broedkleed, winterkleed en juveniel; broedkalender volgt de eileg
-  H4-09  Goudplevier en Zilverplevier vergelijken drie kleden; optionele fotografietip bij leefgebied
+  H4-09  Goudplevier en Zilverplevier vergelijken drie kleden; fotografietip via Herkenning
   H4-10  Witgat en Bosruiter vergelijken drie kleden; doortrek en incidenteel broeden blijven onderscheiden
   H4-11  Vijf steltlopers tonen acht vergelijkingen, fotografeertips en Nederlandse broedmaanden
 
@@ -137,6 +137,7 @@ def main():
                 p.locator(f'#sdPanel-{key}').wait_for(state="visible", timeout=4000)
 
             def species_photo_tip(name, text=None):
+                tab("herkenning")
                 p.get_by_role('button', name='Vogelfotografie', exact=True).click()
                 p.get_by_role('button', name='Camera-instellingen', exact=True).click()
                 tip = p.get_by_role('heading', name=f'Fotografeer {name}', exact=True)
@@ -898,8 +899,8 @@ def main():
                     assert_photo_once(f"{folder}/{sid}{suffix}.webp")
             open_partner_card("Zilverplevier")
             expect(p.get_by_label("Nachtelijke vluchtroep van Zilverplevier")).to_have_count(1)
-            tab("waar")
             species_photo_tip("Zilverplevier", "1/2000 s")
+            tab("waar")
             expect(p.locator("#guideHabitat")).to_be_visible()
             tab("status")
             expect(p.locator(".sd-month-breeding .is-breeding")).to_have_count(0)
@@ -931,7 +932,6 @@ def main():
             expect(p.get_by_text("Incidentele broedgevallen in Nederland.", exact=True)).to_be_visible()
             expect(p.get_by_text("Doorgaans mei tot half juli in het reguliere broedgebied", exact=True)).to_be_visible()
             expect(p.locator(".sd-month-breeding")).to_have_count(0)
-            tab("waar")
             species_photo_tip("Bosruiter", "lange wenkbrauw")
             close_detail()
             print("H4-10 OK — Witgat/Bosruiter per kleed (tabs), vier roepen per soort en afzonderlijke Nederlandse broedstatus")
@@ -962,7 +962,6 @@ def main():
                 else:
                     assert_photo_pair(cmp_card("Witgat").locator('.sd-cmp-panel:visible'), ["sp155-winter.webp", "sp156-winter.webp"])
                     assert_photo_pair(cmp_card("Bosruiter").locator('.sd-cmp-panel:visible'), ["sp155-juv.webp", "sp159-juv.webp"])
-                tab("waar")
                 species_photo_tip(name)
                 tab("status")
                 if breeding_months:
