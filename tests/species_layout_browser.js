@@ -142,7 +142,8 @@ async ({ action, birds = [] }) => {
         const habitat = panel.querySelector('.guide-habitat');
         habitat.querySelector('summary').click();
         await afterDisclosure(habitat);
-        const trigger = panel.querySelector('[data-photography-entry]');
+        panel.querySelector('[data-sd-tab="herkenning"]').click();
+        const trigger = panel.querySelector('#sdPanel-herkenning [data-photography-entry]');
         trigger.scrollIntoView({ block: 'center', behavior: 'instant' });
         const before = measure(panel);
         const offset = rounded(bounds(trigger).top - bounds(panel).top);
@@ -159,13 +160,13 @@ async ({ action, birds = [] }) => {
         const restored = overlay?.querySelector('.signature-species-detail-sheet');
         if (!restored || overlay.dataset.speciesId !== bird.id) throw new Error('andere soort na terugkeer');
         await settle(restored);
-        await afterDisclosure(restored.querySelector('.guide-habitat'));
+        await afterDisclosure(restored.querySelector('#guideRecognition'));
         const returned = measure(restored);
         const entry = restored.querySelector('[data-photography-entry]');
         const actualOffset = rounded(bounds(entry).top - bounds(restored).top);
         const actualMap = mapState(restored);
         errors.push(...frameErrors(returned, 'na terugkeer'));
-        if (restored.querySelector('[data-sd-tab="waar"]').getAttribute('aria-selected') !== 'true' ||
+        if (restored.querySelector('[data-sd-tab="herkenning"]').getAttribute('aria-selected') !== 'true' ||
             document.activeElement !== entry || !restored.querySelector('.guide-habitat').open) errors.push('tab, focus of Leefgebied niet hersteld');
         if (Math.abs(offset - actualOffset) > 2 || Math.abs(before.scroll - returned.scroll) > 2) errors.push('scrollpositie niet hersteld');
         if (JSON.stringify(actualMap) !== JSON.stringify(expectedMap)) errors.push('kaartlaag, maand of zoom niet hersteld');

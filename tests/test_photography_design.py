@@ -236,12 +236,18 @@ def menu_workflow(browser, origin, width, height, theme):
 
         guide(page)
         tit = open_bird(page,'sp030','Pimpelmees')
+        recognition = tit.locator('#sdPanel-herkenning')
+        expect(recognition.locator('.photo-conditions__status')).to_have_text('Bewolkt · zacht licht')
+        entry = recognition.get_by_role('button',name='Vogelfotografie',exact=True)
+        entry.scroll_into_view_if_needed()
+        assert entry.bounding_box()['height'] >= 44
+        assert not page.evaluate(SWEEP,'#sdPanel-herkenning [data-photography-entry]')
+        assert not page.evaluate(SWEEP,'#sdPanel-herkenning .photo-conditions')
+        capture(page,f'02-herkenning-{width}-{theme}',width in (320,390))
         tit.get_by_role('tab',name='Waar',exact=True).click()
-        expect(tit.locator('.photo-conditions__status')).to_have_text('Bewolkt · zacht licht')
-        assert tit.get_by_role('button',name='Vogelfotografie',exact=True).bounding_box()['height']>=44
-        assert not page.evaluate(SWEEP,'#sdPanel-waar [data-photography-entry]')
-        assert not page.evaluate(SWEEP,'#sdPanel-waar .photo-conditions')
-        capture(page,'02-waar',shots)
+        expect(tit.locator('#sdPanel-waar .guide-month-map')).to_be_visible()
+        expect(tit.locator('#sdPanel-waar [data-photography-entry], #sdPanel-waar .photo-conditions')).to_have_count(0)
+        capture(page,f'02-waar-{width}-{theme}',width in (320,390))
         close_species(page)
         swallow = open_bird(page,'sp114','Boerenzwaluw')
         swallow.get_by_role('tab',name='Waar',exact=True).click()
@@ -250,6 +256,11 @@ def menu_workflow(browser, origin, width, height, theme):
         month.locator('.guide-season-menu summary').click()
         month.get_by_role('button',name='Winter',exact=True).click()
         box = month.locator('.guide-month-svg').get_attribute('viewBox')
+        recognition_tab = swallow.get_by_role('tab',name='Herkenning',exact=True)
+        recognition_tab.click()
+        selected_photo = swallow.locator('[data-gallery-index="1"]')
+        selected_photo.click()
+        expect(selected_photo).to_have_attribute('aria-pressed','true')
         photo = swallow.get_by_role('button',name='Vogelfotografie',exact=True)
         tip = swallow.locator('.photo-conditions__status')
         expect(tip).to_have_text('Bewolkt · zacht licht')
@@ -263,9 +274,8 @@ def menu_workflow(browser, origin, width, height, theme):
         expect_overview(page)
         assert page.evaluate('history.state.birdspotTarget.speciesId')=='sp114'
         page.locator('.photography__back').click()
-        expect(swallow.get_by_role('tab',name='Waar',exact=True)).to_have_attribute('aria-selected','true')
-        expect(month.locator('output')).to_have_text('januari')
-        expect(month.locator('.guide-month-svg')).to_have_attribute('viewBox',box)
+        expect(recognition_tab).to_have_attribute('aria-selected','true')
+        expect(selected_photo).to_have_attribute('aria-pressed','true')
         expect(photo).to_be_focused()
         expect(tip).to_have_text('Bewolkt · zacht licht')
         expect_photo_position(page)
@@ -280,13 +290,30 @@ def menu_workflow(browser, origin, width, height, theme):
             }""")
             expect_photo_position(page)
             expect(photo).to_be_focused()
+        swallow.get_by_role('tab',name='Waar',exact=True).click()
+        expect(month.locator('output')).to_have_text('januari')
+        expect(month.locator('.guide-month-svg')).to_have_attribute('viewBox',box)
         assert len(requests)==1,requests
         assert not failures,failures
         print(f'PASS zeven toestanden {width}×{height} {theme} · beide ingangen, focus, camera, quiz, contrast en tikvlak',flush=True)
 
 
+def direct_recognition(browser, origin):
+    with browser.new_context(viewport={'width':390,'height':844}, geolocation=GPS, permissions=['geolocation'],
+                             timezone_id='Europe/Amsterdam', service_workers='block', reduced_motion='reduce') as context:
+        context.route(WEATHER,lambda route: route.fulfill(status=200,json=FIXTURE))
+        page = context.new_page()
+        open_app(page,origin + '?soort=sp030')
+        bird = page.get_by_role('dialog',name='Pimpelmees',exact=True)
+        expect(bird.get_by_role('tab',name='Herkenning',exact=True)).to_have_attribute('aria-selected','true')
+        expect(bird.locator('#sdPanel-herkenning .photo-conditions__status')).to_have_text('Bewolkt · zacht licht')
+        expect(bird.locator('.photo-conditions__place')).to_contain_text('GPS')
+        print('PASS direct geopende Herkenning haalt het actuele soortadvies op',flush=True)
+
+
 def no_weather(browser, origin):
     with browser.new_context(viewport={'width':320,'height':568},service_workers='block',reduced_motion='reduce') as context:
+        context.add_init_script("localStorage.setItem('aviandra-location-requested','1')")
         context.route(WEATHER,lambda route: route.abort())
         page=context.new_page()
         open_app(page,origin)
@@ -301,7 +328,14 @@ def no_weather(browser, origin):
         answer(page,'Veraf')
         answer(page,'Groter diafragma','Bekijk advies')
         expect(page.locator('#photoQuizPanel [data-photo-shutter]')).to_have_text('1/1250 s')
-        print('PASS handmatige instellingen en quiz zonder actuele weergegevens',flush=True)
+        open_app(page,origin + '?soort=sp030')
+        weather = page.locator('#sdPanel-herkenning [data-species-photo-conditions]')
+        expect(weather.locator('.photo-conditions__place')).not_to_have_text('Locatie bepalen…')
+        expect(weather.locator('.photo-conditions__status')).to_have_text('Weer niet beschikbaar')
+        expect(weather.locator('li')).to_have_text('Kies het licht zelf.')
+        page.locator('#sdPanel-herkenning [data-photography-entry]').click()
+        expect_overview(page)
+        print('PASS handmatige instellingen, quiz en Herkenning zonder GPS of actuele weergegevens',flush=True)
 
 def stale_weather(browser, origin):
     with browser.new_context(viewport={'width':390,'height':844}, geolocation=GPS, permissions=['geolocation'],
@@ -327,11 +361,19 @@ CATALOG = """async ({start,amount}) => {
     const group = SPECIES.slice(start,start+amount);
     for (const bird of group) {
       navigate('species',{history:false,target:{speciesId:bird.id,linkedDetail:true}});
-      document.querySelector('#sdTab-waar').click();
-      const button = document.querySelector('#sdPanel-waar [data-photography-entry]');
-      const conditions = document.querySelector('#sdPanel-waar .photo-conditions');
-      if (!button || conditions?.querySelector('h3')?.textContent.trim() !== 'Fotograferen bij dit weer') {
-        throw Error(`${bird.id} mist de ingang of het fotografie-weerblok`);
+      const detail = document.querySelector('.guide-detail.open');
+      const recognition = detail.querySelector('#guideRecognition');
+      const where = detail.querySelector('#sdPanel-waar');
+      const button = recognition.querySelector('[data-photography-entry]');
+      const conditions = recognition.querySelector('[data-species-photo-conditions]');
+      if (recognition.parentElement.hidden || !button || recognition.lastElementChild !== button ||
+          button.previousElementSibling !== conditions ||
+          conditions?.querySelector('h3')?.textContent.trim() !== 'Fotograferen bij dit weer' ||
+          button.querySelector('small')?.textContent !== 'Leer vogels fotograferen' ||
+          ['[data-photography-entry]','[data-species-photo-conditions]'].some(selector =>
+            detail.querySelectorAll(selector).length !== 1 || where.querySelector(selector)) ||
+          !where.firstElementChild?.matches('[data-guide-month-map]')) {
+        throw Error(`${bird.id} heeft een onjuiste plaatsing van fotografie of de kaart`);
       }
       button.click();
       const remembered = history.state?.birdspotTarget;
@@ -358,7 +400,7 @@ def catalogue(browser, origin):
             assert result['checked']>0
             count += result['checked']
             total = result['total']
-        print(f'PASS fotografie-ingang met juiste context op {count}/{total} soortkaarten',flush=True)
+        print(f'PASS beide fotografiekaarten elk één keer onderaan Herkenning op {count}/{total} soortkaarten · juiste soortcontext en kaart eerst in Waar',flush=True)
 
 
 if __name__ == '__main__':
@@ -369,6 +411,7 @@ if __name__ == '__main__':
             for width,height in ((390,844),(320,568),(360,780),(430,932)):
                 for theme in ('dark','light'):
                     menu_workflow(browser,origin,width,height,theme)
+            direct_recognition(browser,origin)
             no_weather(browser,origin)
             stale_weather(browser,origin)
             catalogue(browser,origin)
