@@ -124,8 +124,8 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
             require(tab.getAttribute('aria-selected') === 'true' && panel && !panel.hidden &&
                 detail.querySelectorAll('.sd-panel:not([hidden])').length === 1, 'tab opent niet ' + tab.textContent);
         }
-        require(detail.querySelector('#guidePhotoEntryLabel')?.textContent === 'Foto-instellingen' &&
-            Boolean(detail.querySelector('#guidePhotoEntryTip')?.textContent.trim()),
+        require(detail.querySelector('#guidePhotoEntryLabel')?.textContent === 'Vogelfotografie' &&
+            Boolean(detail.querySelector('#sdPanel-waar .photo-conditions__status')?.textContent.trim()),
             'foto-ingang ontbreekt');
         const map = detail.querySelector('[data-guide-month-map]');
         const layerButtons = [...map.querySelectorAll('[data-month-layer]')];

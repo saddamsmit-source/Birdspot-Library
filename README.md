@@ -5,6 +5,18 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.166 · Vogelfotografie volgens de drie A3-ontwerpen
+
+Open **Vogelfotografie** direct na **Meer ontdekken** op Home of via **Waar** op een soortkaart.
+**Fotograferen bij dit weer** geeft advies voor nu. Bij ontbrekend of verouderd weer blijven
+de handmatige keuzes in de gids bruikbaar. De gids toont zes thema’s, oefeningen op drie niveaus,
+licht per uur en startwaarden voor je camera. In vier quizvragen oefen je een situatie. Terug
+herstelt de herkomst, inclusief het soorttabblad en de kaartstand.
+
+[A3-beeldtoets](docs/design/AVIANDRA_VOGELFOTOGRAFIE_A3_VOORAF_2026-12-05.md) ·
+[Fotolijst en open beeldplekken](docs/design/AVIANDRA_VOGELFOTOGRAFIE_A3_BEELDEN_2026-12-05.md) ·
+[Concept-PR #478](https://github.com/saddamsmit-source/Birdspot-Library/pull/478).
+
 ## Aviandra 1.27.165 · Vaste kop bij korte soortkaarten
 
 De kop en tabbladen van elke soortkaart blijven bovenaan. Ook bij soorten zoals Havik houdt **Waar** dezelfde positie en past de melding over ontbrekende kaartgegevens in één compacte rij. Zie [concept-PR #476](https://github.com/saddamsmit-source/Birdspot-Library/pull/476).

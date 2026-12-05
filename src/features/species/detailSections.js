@@ -8,7 +8,7 @@
 import { observedVisually, observedBySound, validPin, observationMethodKey, OBSERVATION_BREAKDOWN } from '../sightings/evidence.js';
 import { CATEGORY_BADGES, SPECIES } from '../../data/species.js';
 import { KNOWLEDGE_SOURCES } from '../../data/speciesKnowledge.js';
-import { photoWeatherSummary } from '../photography/settings.js';
+import { photoConditionsMarkup } from '../photography/conditions.js';
 import { monthSet, MONTH_NAMES } from '../../data/seasons.js';
 import { GUIDE_COMPARISONS } from './guideComparisons.js';
 import { GUIDE_PHOTOS } from './guidePhotos.js';
@@ -715,16 +715,17 @@ export function wherePanel(s) {
   const habitat = habitats.length ? '<div class="sd-habitats">' + habitats.map(r =>
     `<span class="sd-habitat">${icon(HABITAT[r][0])}${esc(HABITAT[r][1])}</span>`).join('') + '</div>' :
     '<p class="sd-note">Leefgebied volgt nog.</p>';
-  return `${monthMapMarkup(s)}
+  return `<div data-species-photo-conditions>${photoConditionsMarkup({ profile:{ speciesId:s.id, family:s.family } })}</div>
+    <button type="button" class="sd-action species-photo-entry" data-photography-entry
+      aria-labelledby="guidePhotoEntryLabel" aria-describedby="guidePhotoEntryHint">
+      ${icon('camera')}<span><strong id="guidePhotoEntryLabel">Vogelfotografie</strong>
+      <small id="guidePhotoEntryHint">Leer vogels fotograferen</small></span>${icon('chevronRight')}
+    </button>
+    ${monthMapMarkup(s)}
     <details class="guide-habitat"><summary id="guideHabitat">${icon('tree')}<span>Leefgebied</span>${icon('chevronRight')}</summary>
       ${habitat}${s.distribution ? `<div class="sd-callout">${icon('map')}<p>${esc(s.distribution)}</p></div>` : ''}
       ${whereDetails(s)}
     </details>
-    <button type="button" class="sd-action species-photo-entry" data-photography-entry
-      aria-labelledby="guidePhotoEntryLabel" aria-describedby="guidePhotoEntryTip">
-      ${icon('camera')}<span><strong id="guidePhotoEntryLabel">Foto-instellingen</strong>
-      <small id="guidePhotoEntryTip">${esc(photoWeatherSummary(null))}</small></span>${icon('chevronRight')}
-    </button>
     <div class="sd-places-panel" id="sdWherePlaces">${wherePlaces([])}</div>`;
 }
 

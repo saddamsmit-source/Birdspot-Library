@@ -5,6 +5,7 @@
  * Nederlandse 16-puntskompas: N, NNO, NO, ONO, O, OZO, ZO, ZZO, Z, ZZW, ZW, WZW, W, WNW, NW, NNW.
  */
 import { escHtml } from '../../utils/html.js';
+import { appIcon } from '../../utils/icons.js';
 import { distanceM } from '../../data/places.js';
 
 const POINTS = ['N', 'NNO', 'NO', 'ONO', 'O', 'OZO', 'ZO', 'ZZO', 'Z', 'ZZW', 'ZW', 'WZW', 'W', 'WNW', 'NW', 'NNW'];
@@ -23,12 +24,14 @@ export function compassPoint(degrees) {
 }
 
 /** Windregel: snelheid en (alleen als die bestaat) de richting waar de wind vandaan komt. */
-export function windMarkup(speed, direction) {
+export function windMarkup(speed, direction, { compact = false } = {}) {
   const ms = num(speed);
   const point = compassPoint(direction);
   if (!Number.isFinite(ms) && !point) return '<span class="weather-wind">💨 Wind onbekend</span>';
   const speedText = Number.isFinite(ms) ? `${ms} m/s` : 'snelheid onbekend';
   if (!point) return `<span class="weather-wind" aria-label="Wind ${escHtml(speedText)}, richting onbekend">💨 ${escHtml(speedText)}</span>`;
+  if (compact) return `<span class="weather-wind" aria-label="Wind ${escHtml(speedText)} uit het ${point.name}, ${point.deg} graden">
+    ${appIcon('wind')}${escHtml(speedText)} · ${point.abbr}</span>`;
   // Pijl wijst waar de wind naartoe waait (uit noordoost → naar zuidwest); de tekst blijft leidend.
   return `<span class="weather-wind" title="Windrichting: de wind komt uit het ${point.name}" ` +
     `aria-label="Wind ${escHtml(speedText)} uit het ${point.name}, ${point.deg} graden">` +
@@ -71,6 +74,6 @@ export function noLocationText(reason) {
 }
 
 export function weatherPlaceMarkup(place) {
-  return `<div class="weather-place" data-location-kind="${escHtml(place.kind || 'gps')}"><span aria-hidden="true">📍</span> <span class="weather-place__name">${escHtml(place.text)}</span>` +
-    ` <span class="weather-place__note">— ${place.kind && place.kind !== 'gps' ? 'weer voor deze plek' : 'actueel weer'}${place.hint ? ` · ${escHtml(place.hint)}` : ''}</span></div>`;
+  return `<p class="weather-place" data-location-kind="${escHtml(place.kind)}">${appIcon('pin')}
+    <span><span class="weather-place__name">${escHtml(place.text)}</span>${place.hint ? ` · ${escHtml(place.hint)}` : ''}</span></p>`;
 }

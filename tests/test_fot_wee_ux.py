@@ -17,7 +17,7 @@ FOT-02 meerdere hoofdfoto's
   B3  lijst met 1 extra: 1/2; ongeldige/dubbele/vreemde paden genegeerd
   B4  kapotte foto-URL in de reeks: foutmelding, bladeren blijft werken
 WEE-01 windrichting en locatie
-  C1  windrichting uit API (45° → "wind uit NO (45°)"), aanvraag bevat wind_direction_10m, pijl verborgen voor schermlezer
+  C1  windrichting uit API (45° → "NO"), volledige richting in de toegankelijke naam
   C2  locatie: eigen plek binnen 3 km → "Bij <plek>"; anders "Je huidige omgeving"; nooit coördinaten
   C3  geen GPS-toestemming → geen standaardstad, eerlijke melding (GPS-01, 26-11-2026; was "Amsterdam (standaardlocatie)")
   C4  ontbrekende richting/velden: geen verzonnen richting, "—" en "Wind onbekend"
@@ -292,9 +292,9 @@ def home_weather(browser, url, *, geo, places, payload=None, status=200, abort=F
     page.wait_for_function("() => document.querySelector('#weatherSection .weather-card, #weatherSection .dash-section__error')", timeout=20000)
     info = page.evaluate("""() => { const s = document.querySelector('#weatherSection');
       const card = s.querySelector('.weather-card');
-      return { text: (card || s).innerText, place: card?.querySelector('.weather-place')?.innerText || null,
+      return { text: (card || s).innerText, place: s.querySelector('.weather-place')?.innerText || null,
         wind: card?.querySelector('.weather-wind')?.innerText || null, windAria: card?.querySelector('.weather-wind')?.getAttribute('aria-label') || null,
-        arrowHidden: card?.querySelector('.weather-wind-arrow')?.getAttribute('aria-hidden') || null,
+        iconHidden: card?.querySelector('.weather-wind svg')?.getAttribute('aria-hidden') || null,
         error: s.querySelector('.dash-section__error')?.innerText || null,
         overflow: card ? Math.max(...[...card.querySelectorAll('*')].map(e => e.getBoundingClientRect().right)) - card.getBoundingClientRect().right : 0 }; }""")
     info['requests'] = requests
@@ -309,12 +309,12 @@ def wee01(browser, url):
     plas = [{'id': 'pl_w', 'name': 'Kralingse Plas', 'lat': 51.9285, 'lon': 4.5110, 'createdAt': '2026-05-01T08:00:00.000Z', 'updatedAt': '2026-05-01T08:00:00.000Z'}]
     a = home_weather(browser, url, geo=geo, places=plas, payload=full)
     coord = re.search(r'\d{1,2}[.,]\d{2,}\s*°?\s*[NOE]', a['text'] or '')
-    check('C1', 'windrichting uit API: "wind uit NO (45°)", aanvraag met wind_direction_10m, pijl verborgen',
-          a['wind'] and 'wind uit NO (45°)' in a['wind'] and 'uit het noordoosten' in (a['windAria'] or '') and a['arrowHidden'] == 'true'
+    check('C1', 'windrichting uit API: "5 m/s · NO", graden voor schermlezer',
+          a['wind'] == '5 m/s · NO' and 'uit het noordoosten, 45 graden' in (a['windAria'] or '') and a['iconHidden'] == 'true'
           and a['requests'] and 'wind_direction_10m' in a['requests'][0], a)
     far = home_weather(browser, url, geo={'latitude': 52.09, 'longitude': 5.12}, places=plas, payload=full)
     check('C2', 'locatie: eigen plek binnen 3 km → "Bij Kralingse Plas"; anders "Je huidige omgeving"; geen coördinaten',
-          a['place'] and 'Bij Kralingse Plas' in a['place'] and 'actueel weer' in a['place'] and far['place'] and 'Je huidige omgeving' in far['place']
+          a['place'] and 'Bij Kralingse Plas · eigen plek' in a['place'] and far['place'] and 'Je huidige omgeving · GPS' in far['place']
           and not coord and not re.search(r'\d{1,2}[.,]\d{2,}', (a['place'] or '') + (far['place'] or '')), (a['place'], far['place']))
     no_gps = home_weather(browser, url, geo=None, places=plas, payload=full)
     # GPS-01 (26-11-2026, eigenaareis live GPS): bewuste testwijziging — geen weer voor een standaardstad.
@@ -332,7 +332,7 @@ def wee01(browser, url):
     check('C5', 'Open-Meteo onbereikbaar/offline: bestaande foutmelding', down['error'] == 'Weer niet beschikbaar' and offline['error'] == 'Weer niet beschikbaar',
           (down['error'], offline['error']))
     narrow = home_weather(browser, url, geo=geo, places=[{**plas[0], 'name': 'Een heel lange eigen plaatsnaam bij de Kralingse Plas Noordoever'}], payload=full, width=320)
-    check('C7', '320 px: lange plaatsnaam en windregel zonder overloop', narrow['overflow'] <= 1 and 'wind uit NO' in (narrow['wind'] or ''), narrow['overflow'])
+    check('C7', '320 px: lange plaatsnaam en windregel zonder overloop', narrow['overflow'] <= 1 and '5 m/s · NO' in (narrow['wind'] or ''), narrow['overflow'])
 
 
 def wee01_bounds(page):

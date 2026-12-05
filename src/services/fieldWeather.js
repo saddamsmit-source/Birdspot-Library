@@ -3,6 +3,14 @@ const PHOTO_WEATHER = ['weather_code', 'cloud_cover', 'is_day', 'shortwave_radia
 let cachedWeather;
 let pendingWeather;
 
+export function fieldWeatherIsStale(weather) {
+  return Boolean(weather && (
+    navigator.onLine === false ||
+    Date.now() - weather.receivedAt >= WEATHER_TTL_MS ||
+    Date.now() > weather.observedAt + weather.validFor + WEATHER_TTL_MS
+  ));
+}
+
 function photoHours(current, hourly) {
   if (typeof current.time !== 'string' || !Array.isArray(hourly?.time)) return [];
   const day = current.time.slice(0, 10);
@@ -30,10 +38,13 @@ export function loadFieldWeather({ lat, lon }) {
     '&forecast_days=1&wind_speed_unit=ms&timezone=auto';
   const request = fetch(url).then(async response => {
     if (!response.ok) throw new Error('Weerdata niet beschikbaar');
-    const { current, hourly } = await response.json();
+    const { current, hourly, utc_offset_seconds: offset } = await response.json();
     if (!current) throw new Error('Weerdata ontbreekt');
-    const weather = { ...current, photoHours: photoHours(current, hourly) };
-    cachedWeather = { key, at: Date.now(), current: weather };
+    const receivedAt = Date.now();
+    const observedAt = Number.isFinite(offset) ? Date.parse(`${current.time}Z`) - offset * 1000 : NaN;
+    const validFor = Number.isFinite(current.interval) ? current.interval * 1000 : WEATHER_TTL_MS;
+    const weather = { ...current, receivedAt, observedAt, validFor, photoHours: photoHours(current, hourly) };
+    cachedWeather = { key, at: receivedAt, current: weather };
     return weather;
   }).finally(() => {
     if (pendingWeather?.request === request) pendingWeather = undefined;
