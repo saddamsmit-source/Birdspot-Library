@@ -5,6 +5,12 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.163 · Vogelfotografie in zeven schermtoestanden
+
+**Fototip** op Home en **Waar → Foto-instellingen** op de soortkaart tonen het actuele lichtadvies. Ze openen hetzelfde fotografieoverzicht op **Tips & tricks**. Kies een niveau en een thema, of open Camera-instellingen voor het advies bij **Nu** en de beschikbare uurverwachting. Terug herstelt het niveau en daarna de oorspronkelijke ingang, kaartstand en focus.
+
+De **Instellingenquiz** geeft in vier vragen een startadvies op basis van dezelfde instellingenregels. **Pas situatie aan** heropent de antwoorden. Het introbeeld wordt gebruikt voor beide compositiekaders. De vluchtquiz gebruikt de gecontroleerde bestaande foto van de Blauwe Reiger. [Beeldmaatstaf](docs/design/AVIANDRA_VOGELFOTOGRAFIE_REFERENTIE_2026-12-05.md) · [Concept-PR #474](https://github.com/saddamsmit-source/Birdspot-Library/pull/474).
+
 ## Aviandra 1.27.161 · Eén kaart voor alle soorten
 
 De foto-uitleg, gouden vergelijkingskaart en rij **Zang en roep** met **3D bekijken** volgen bij iedere soort dezelfde opbouw. De 3D-knop is beschikbaar zodra voor die soort een model is vrijgegeven. Een ontbrekend model of opname heeft een zichtbare status op de vaste plek.

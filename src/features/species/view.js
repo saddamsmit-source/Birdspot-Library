@@ -25,6 +25,9 @@ import { guideRecognition } from './guideRecognition.js';
 import { mountGuidePhotoGallery } from './guidePhotoGallery.js';
 import { openGuideComparison } from './guideComparisonView.js';
 import { mountMonthMap } from './guideMonthMap.js';
+import { loadFieldWeather } from '../../services/fieldWeather.js';
+import { FIELD_REFRESH_MS, resolveLocation } from '../../services/location.js';
+import { photoWeatherSummary } from '../photography/settings.js';
 
 import { BREEDING_BEHAVIORS, methodLabel, observationMethodKey, sourceLabel, speciesTally } from '../sightings/evidence.js';
 import { openSpeciesPicker } from '../sightings/speciesPicker.js';
@@ -848,6 +851,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   let closed = false;
   let closeViewer;
   let closeComparison;
+  let stopPhotoPositionRestore;
   const sheet = createSpeciesDetail(s,{guidePhoto,recognition,linkedDetail,photoTrial});
   const mapSnapshot = mountMonthMap(sheet,s,restoreView?.map);
   document.body.appendChild(sheet);
@@ -892,6 +896,16 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   sheet.classList.add('open'); // Immediately interactive, also before the first animation frame.
   measureHeader();
   const tabs = [...sheet.querySelectorAll('[data-sd-tab]')];
+  const photoEntry = sheet.querySelector('[data-photography-entry]');
+  const photoTip = photoEntry.querySelector('#guidePhotoEntryTip');
+  let photoCheckedAt = -Infinity;
+  async function refreshPhotoTip() {
+    if (Date.now() - photoCheckedAt < FIELD_REFRESH_MS) return;
+    photoCheckedAt = Date.now();
+    const location = await resolveLocation().catch(() => null);
+    const weather = location && location.state !== 'none' ? await loadFieldWeather(location).catch(() => null) : null;
+    if (!closed) photoTip.textContent = photoWeatherSummary(weather,{speciesId,family:s.family});
+  }
   let selectedTab = 'herkenning';
   function selectTab(key) {
     if (key !== 'herkenning') sheet.querySelectorAll('.sd-audio audio').forEach(audio => audio.pause());
@@ -903,6 +917,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       tab.tabIndex = active ? 0 : -1;
       sheet.querySelector('#sdPanel-' + tab.dataset.sdTab).hidden = !active;
     });
+    if (key === 'waar') refreshPhotoTip();
   }
   const jump = (tab,anchor) => {
     selectTab(tab);
@@ -1008,6 +1023,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     if (closed) return;
     closed = true;
     headerObserver.disconnect();
+    stopPhotoPositionRestore?.();
     screenEl.inert = screenWasInert;
     if (animate) ctx?.rememberTarget?.({ speciesId: null, detailTab: null, detailReturn: null, linkedDetail: false });
     unmountModel?.();
@@ -1124,7 +1140,6 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     ctx?.onSearchSelect?.(target);
   }
   sheet.querySelector('#speciesDetailMedia').addEventListener('click', () => leaveFor({ route: 'media' }));
-  const photoEntry = sheet.querySelector('[data-photography-entry]');
   photoEntry.addEventListener('click', () => {
     leaveFor({ route: 'photography', speciesId }, {
       photographyOffset: photoEntry.getBoundingClientRect().top - panel.getBoundingClientRect().top,
@@ -1331,9 +1346,25 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     if (Number.isInteger(restoreView.galleryIndex)) selection.select(restoreView.galleryIndex);
     panel.scrollTop = restoreView.top;
     if (Number.isFinite(restoreView.photographyOffset)) {
-      // Reconstruct the visible point even when the restored guide header wraps differently.
-      panel.scrollTop += photoEntry.getBoundingClientRect().top - panel.getBoundingClientRect().top - restoreView.photographyOffset;
+      const restorePhotoPosition = () => {
+        const offset = photoEntry.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+        panel.scrollTop += offset - restoreView.photographyOffset;
+      };
+      restorePhotoPosition();
       photoEntry.focus({preventScroll:true});
+      // The guide adds details such as the breeding period after the sheet opens.
+      // Keep the visual anchor during that layout, then let the user scroll freely.
+      const layout = new ResizeObserver(restorePhotoPosition);
+      const input = new AbortController();
+      stopPhotoPositionRestore = () => {
+        layout.disconnect();
+        input.abort();
+      };
+      layout.observe(header);
+      layout.observe(panel.querySelector('.sheet__content'));
+      for (const type of ['pointerdown','wheel','keydown']) {
+        panel.addEventListener(type,stopPhotoPositionRestore,{signal:input.signal,capture:true,passive:true});
+      }
     } else {
       sheet.querySelector(restoreView.focusComparison ? '.guide-compare-entry' : '.signature-species-detail-close').focus({preventScroll:true});
     }

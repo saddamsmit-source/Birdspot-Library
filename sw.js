@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.161';
+const APP_VERSION = '1.27.163';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -66,6 +66,7 @@ const PRECACHE_PATHS = [
   'styles/aviandra-home.css',
   'styles/photography.css',
   'assets/aviandra-intro-still.avif',
+  'assets/species/sp081.webp', // Illustratie bij de offline vluchtquiz.
 
   // JS — app root
   'src/app.js',

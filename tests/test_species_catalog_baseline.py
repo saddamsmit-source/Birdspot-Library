@@ -61,7 +61,8 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
             require(tab.getAttribute('aria-selected') === 'true' && panel && !panel.hidden &&
                 detail.querySelectorAll('.sd-panel:not([hidden])').length === 1, 'tab opent niet ' + tab.textContent);
         }
-        require(detail.querySelector('#sdPanel-waar [data-photography-entry]')?.textContent.trim() === 'Foto-instellingen',
+        require(detail.querySelector('#guidePhotoEntryLabel')?.textContent === 'Foto-instellingen' &&
+            Boolean(detail.querySelector('#guidePhotoEntryTip')?.textContent.trim()),
             'foto-ingang ontbreekt');
         const map = detail.querySelector('[data-guide-month-map]');
         const layers = [...map.querySelectorAll('[data-month-layer]')].map(button => button.dataset.monthLayer);
