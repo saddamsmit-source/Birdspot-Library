@@ -5,9 +5,13 @@ on:
       - 'tests/test_plumage_keyboard_credits.py'
       - 'tests/test_guide_photo_features.py'
       - 'tests/test_species_catalog_baseline.py'
+      - 'tests/species_layout_browser.js'
       - '.github/workflows/plumage-independent-accessibility-qa.yml'
       - 'src/features/species/**'
+      - 'src/features/photography/**'
+      - 'src/data/species*.js'
       - 'styles/species.css'
+      - 'styles/species-guide.css'
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,3 +45,34 @@ jobs:
             catalogus.log
             catalogus.json
           if-no-files-found: warn
+  shared-species-layout:
+    name: Gedeelde soortkaart · ${{ matrix.width }} px · ${{ matrix.theme }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [320, 360, 390, 430]
+        theme: [light, dark]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tests/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Meet alle soort-ID’s via lijst en soortlink
+        shell: bash
+        run: |
+          set -o pipefail
+          git rev-parse HEAD | tee layout.log
+          python tests/test_species_catalog_baseline.py --layout --width ${{ matrix.width }} --theme ${{ matrix.theme }} 2>&1 | tee -a layout.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: soortkaart-layout-${{ matrix.width }}-${{ matrix.theme }}
+          path: |
+            layout.log
+            soortkaart-layout.jsonl

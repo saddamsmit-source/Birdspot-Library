@@ -1,14 +1,77 @@
 """Verify the shared Aviandra species route and all four tabs for the full catalogue."""
+import argparse
 import json
 import os
 import threading
 from pathlib import Path
+from urllib.parse import urlencode
 
 from playwright.sync_api import expect, sync_playwright
 
 from test_egret_models import WEBGL_ARGS
 from test_guide_3d_comparison import boot, camera, choose, open_models, open_pair, same
 from test_species_approved_designs import Quiet, Server, assert_accessibility, close_species, open_bird
+
+
+LAYOUT_SIZES = ((320, 568), (360, 780), (390, 844), (430, 932))
+LAYOUT_THEMES = ('light', 'dark')
+LAYOUT_CHECK = Path(__file__).with_name('species_layout_browser.js').read_text(encoding='utf-8')
+
+
+def open_layout_page(page, url):
+    page.goto(url, wait_until='commit', timeout=20000)
+    page.locator('#app:not([data-starting])').wait_for(state='attached', timeout=15000)
+    page.evaluate("() => document.querySelector('#birdspotSplashSkip')?.click()")
+
+
+def layout_catalogue(browser, origin, sizes, themes):
+    report_path = Path(os.environ.get('AVIANDRA_LAYOUT_REPORT', 'soortkaart-layout.jsonl'))
+    recorded = 0
+    failures = 0
+    with report_path.open('w', encoding='utf-8') as report:
+        for width, height in sizes:
+            for theme in themes:
+                with browser.new_context(viewport={'width': width, 'height': height}, color_scheme=theme,
+                                         is_mobile=True, has_touch=True, reduced_motion='reduce',
+                                         service_workers='block') as context:
+                    context.add_init_script("localStorage.setItem('aviandra-location-requested','1')")
+                    page = context.new_page()
+                    open_layout_page(page, origin)
+                    birds = page.evaluate(LAYOUT_CHECK, {'action': 'inventory'})
+                    assert birds and len({bird['id'] for bird in birds}) == len(birds)
+                    no_photo = sum(not bird['photos'] for bird in birds)
+                    no_map = sum(not bird['layers'] for bird in birds)
+                    neither = sum(not bird['photos'] and not bird['layers'] for bird in birds)
+                    print(f'{width}×{height} {theme} · {len(birds)} actief · {no_photo} zonder gidsfoto · '
+                          f'{no_map} zonder kaart · {neither} zonder beide', flush=True)
+
+                    def save(rows, route):
+                        nonlocal recorded, failures
+                        for row in rows:
+                            for state in row['states']:
+                                state['status'] = 'FAIL' if state['errors'] else 'PASS'
+                                failures += bool(state['errors'])
+                                if state['errors'] and failures <= 12:
+                                    print(f"FAIL {width} {theme} {route} {row['id']} {state['state']}: "
+                                          + ' | '.join(state['errors']), flush=True)
+                                recorded += 1
+                            row.update(width=width, height=height, theme=theme, route=route)
+                            report.write(json.dumps(row, ensure_ascii=False, separators=(',', ':')) + '\n')
+                        report.flush()
+
+                    page.locator('.nav-item[data-route=species]').click()
+                    for start in range(0, len(birds), 40):
+                        rows = page.evaluate(LAYOUT_CHECK, {'action': 'list', 'birds': birds[start:start + 40]})
+                        save(rows, 'soortenlijst')
+                    print(f'{width} {theme} · soortenlijst {len(birds)}/{len(birds)}', flush=True)
+                    for number, bird in enumerate(birds, start=1):
+                        open_layout_page(page, origin + '?' + urlencode({'soort': bird['id']}))
+                        rows = page.evaluate(LAYOUT_CHECK, {'action': 'link', 'birds': [bird]})
+                        save(rows, 'directe soortlink')
+                        if number % 100 == 0 or number == len(birds):
+                            print(f'{width} {theme} · directe soortlinks {number}/{len(birds)}', flush=True)
+    print(f'LAYOUT · {recorded} toestanden · {failures} FAIL · {report_path}', flush=True)
+    assert recorded and not failures, f'{failures} van {recorded} layouttoestanden afgekeurd'
 
 
 CATALOGUE_CHECK = """async ({start, amount}) => {
@@ -420,12 +483,21 @@ def fast_switches(browser, origin):
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--layout', action='store_true', help='Meet alle soortkaarten op de mobiele maten en thema’s')
+    parser.add_argument('--width', type=int, choices=[size[0] for size in LAYOUT_SIZES])
+    parser.add_argument('--theme', choices=LAYOUT_THEMES)
+    args = parser.parse_args()
     with Server(('127.0.0.1',0),Quiet) as server,sync_playwright() as pw:
         threading.Thread(target=server.serve_forever,daemon=True).start()
         origin = f'http://127.0.0.1:{server.server_port}/'
         with pw.chromium.launch(args=WEBGL_ARGS) as browser:
-            catalog(browser,origin)
-            manual_pairs(browser,origin)
-            gaai_and_empty_media(browser,origin)
-            models_for_other_birds(browser,origin)
-            fast_switches(browser,origin)
+            if args.layout:
+                sizes = tuple(size for size in LAYOUT_SIZES if not args.width or args.width == size[0])
+                layout_catalogue(browser, origin, sizes, (args.theme,) if args.theme else LAYOUT_THEMES)
+            else:
+                catalog(browser,origin)
+                manual_pairs(browser,origin)
+                gaai_and_empty_media(browser,origin)
+                models_for_other_birds(browser,origin)
+                fast_switches(browser,origin)
