@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.170 · IJsvogel en omgeving boven Tips & tricks
+
+Boven **Niveau** zie je de IJsvogel bij water en riet. De brede uitsnede uit de 4K-compositiemaster is onderdeel van de offline appcache. [Fotolijst en herkomst](docs/design/AVIANDRA_VOGELFOTOGRAFIE_A3_BEELDEN_2026-12-05.md).
+
 ## Aviandra 1.27.168 · Vogelfotografie volgens de drie A3-ontwerpen
 
 Open **Vogelfotografie** direct na **Meer ontdekken** op Home of via **Waar** op een soortkaart.

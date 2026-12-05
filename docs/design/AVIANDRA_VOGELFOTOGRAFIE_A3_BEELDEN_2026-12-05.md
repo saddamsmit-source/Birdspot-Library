@@ -4,12 +4,13 @@
 
 De eigenaar heeft acht generaties van elk 100 credits geautoriseerd. Artlist heeft in totaal 800 credits geregistreerd. De acht afzonderlijke JPEG-masters zijn gegenereerd met Artlist Seedream 5.0. Elk origineel is 5.504 × 3.040 pixels, zoals door de aanbieder geleverd. De beelden zijn illustraties voor de fotografielessen en de instellingenquiz. De Artlist-voorwaarden geven de maker gebruiksrechten op de AI-output, ook voor commerciële toepassing binnen die voorwaarden. [Artlist uitleg over gebruiksrechten](https://help.artlist.io/hc/en-us/articles/33210293103005-Artlist-AI-Tools-Image-and-Video-FAQs).
 
-De JPEG-masters zijn afzonderlijk opgeslagen. In de app staan WebP-uitsneden zonder EXIF. De twee compositiekaders komen uit dezelfde master. De quiz toont per beweging hetzelfde beeld in Vraag 1, Vraag 4 en het startadvies. Home en de gidsopening gebruiken twee uitsneden van de bestaande Aviandra-introstill (720 × 1280 px, eerder vrijgegeven in de app). De overige varianten komen uit de acht onderstaande masters.
+De JPEG-masters zijn afzonderlijk opgeslagen. In de app staan WebP-uitsneden zonder EXIF. De twee compositiekaders komen uit dezelfde master. De quiz toont per beweging hetzelfde beeld in Vraag 1, Vraag 4 en het startadvies. Home gebruikt een uitsnede van de bestaande Aviandra-introstill (720 × 1280 px, eerder vrijgegeven in de app). Sinds 1.27.170 heeft de gidsopening een eigen brede uitsnede uit de compositiemaster.
 
 ## Fotolijst
 
 | Plaats | Onderwerp | Artlist-output-ID | Appvarianten |
 | --- | --- | --- | --- |
+| Tips & tricks · openingsfoto | IJsvogel met kijkruimte over het water langs de rietrand | `01a246bf-e01b-71ad-b24d-b5b1b716eaf3` | `ijsvogel-gids-rietwater.webp` (1325 × 500) |
 | Licht & weer | Roodborst in diffuus winterboslicht | `01a246bf-2aeb-7bb0-bd00-b6d72a450d5a` | `licht-weer.webp` (1120 × 355) |
 | Camera-instellingen | Merkneutrale camera met telelens bij een kijkhut | `01a246bf-d880-7a26-8e7f-5553e7d17735` | `camera-instellingen.webp` (1120 × 355) |
 | Scherpstellen | Pimpelmees met zichtbaar scherp oog | `01a246bf-dc9f-7158-a85a-b2c3e0e4f2e5` | `scherpstellen.webp` (1120 × 355) |
@@ -35,5 +36,7 @@ De SHA-256-waarden identificeren de volledige, afzonderlijke uitgeleverde JPEG�
 ## Beeldcontrole
 
 Op bronformaat zijn soortkenmerken, oog, snavel, houding, vleugels, kleuren en herkenbaarheid beoordeeld. De camera is merkneutraal. De beweegbeelden tonen snavel en vleugelpunten ook in het mobiele kader. De compositiebeelden leggen het verschil tussen een krap portret en een ruimer omgevingskader vast.
+
+De openingsfoto van 1.27.170 gebruikt de volle breedte van `Aviandra_A3_05_Compositie_en_omgeving_4K.jpg`. Het kader loopt van pixel `(0, 390)` tot `(5504, 2467)` en toont de volledige kop en snavel met water en riet. De WebP is 82.442 bytes. SHA-256 `6eff528f2dc364993ad9e859563159d58f3768269edce93772214cad25ae61ce`. Hergebruik van de master kostte 0 nieuwe credits.
 
 EINDE · Aviandra A3-beeldregister
