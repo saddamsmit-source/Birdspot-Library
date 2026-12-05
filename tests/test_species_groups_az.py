@@ -185,7 +185,7 @@ def main():
             page.locator("#addSheetCancel").click()
 
             # ── SG-03: Profiel -> Mijn lijsten -> Alle soorten (regressie) ──
-            page.locator('.nav-item[data-route="profile"]').click()
+            page.locator('[data-route="profile"]').click()
             page.locator("#screen-profile").wait_for(timeout=10000)
             lists_tab = page.locator('[data-profile-tab="lists"], .profile-tab[data-tab="lists"]').first
             if lists_tab.count():

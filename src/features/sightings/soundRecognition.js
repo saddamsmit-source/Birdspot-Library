@@ -1,5 +1,6 @@
 export const SOUND_RATE = 32000;
-const WINDOW = SOUND_RATE * 3;
+export const SOUND_WINDOW_SECONDS = 3;
+const WINDOW = SOUND_RATE * SOUND_WINDOW_SECONDS;
 
 export function createSoundResampler(sourceRate) {
   if (sourceRate === SOUND_RATE) return samples => samples;
@@ -35,6 +36,7 @@ export function startSoundRecognition(onStatus, onResults) {
   let closed = false;
   let generation = 0;
   let review;
+  let reviewDone;
   const analyzed = new Set();
 
   function send(samples, second) {
@@ -54,20 +56,26 @@ export function startSoundRecognition(onStatus, onResults) {
       send(samples, second);
       return;
     }
-    review = undefined;
-    onStatus('Analyse afgerond. Kies de soorten die je wilt bewaren.');
+    finishReview('complete');
+    onStatus('Analyse afgerond. Kies de soorten die je wilt bewaren.', 'complete');
   }
 
-  function stop() {
-    closed = true;
+  function finishReview(outcome) {
     review = undefined;
+    reviewDone?.(outcome);
+    reviewDone = undefined;
+  }
+
+  function stop(outcome = 'partial') {
+    closed = true;
+    finishReview(outcome);
     worker.terminate();
   }
 
   function unavailable() {
     if (closed) return;
-    onStatus('Automatische herkenning is nu niet beschikbaar. De opname loopt door.');
-    stop();
+    onStatus('Automatische herkenning is nu niet beschikbaar. De opname loopt door.', 'unavailable');
+    stop('unavailable');
   }
 
   worker.addEventListener('error', unavailable);
@@ -75,7 +83,7 @@ export function startSoundRecognition(onStatus, onResults) {
     if (data.type === 'unavailable') { unavailable(); return; }
     if (data.type === 'ready') {
       ready = true;
-      onStatus(review ? 'Opname wordt geanalyseerd…' : 'Live herkenning actief zodra je opneemt.');
+      onStatus(review ? 'Opname wordt geanalyseerd…' : 'Live herkenning actief zodra je opneemt.', 'ready');
       reviewNext();
       return;
     }
@@ -90,12 +98,13 @@ export function startSoundRecognition(onStatus, onResults) {
     }
   });
 
-  onStatus('Herkenning laden… De eerste keer wordt circa 82 MB gedownload.');
+  onStatus('Herkenning laden… De eerste keer wordt circa 82 MB gedownload.', 'loading');
   return {
     get closed() { return closed; },
+    get ready() { return ready && !closed; },
     begin() {
       generation++;
-      review = undefined;
+      finishReview('partial');
       analyzed.clear();
       buffer = new Float32Array(WINDOW);
       offset = sampled = 0;
@@ -109,19 +118,23 @@ export function startSoundRecognition(onStatus, onResults) {
         offset += amount;
         read += amount;
         if (offset !== WINDOW) continue;
-        if (ready && !inFlight) send(buffer, Math.max(0, Math.floor((sampled + read) / SOUND_RATE) - 3));
+        if (ready && !inFlight) send(buffer, Math.max(0, (sampled + read - WINDOW) / SOUND_RATE));
         buffer = new Float32Array(WINDOW);
         offset = 0;
       }
       sampled += frame.length;
     },
     finish(loadSamples) {
-      if (closed) return;
+      if (closed) return Promise.resolve('unavailable');
       const samples = loadSamples();
-      if (!samples.length) return;
-      review = { samples, offset: 0 };
-      if (ready) onStatus('Opname wordt geanalyseerd…');
-      reviewNext();
+      if (!samples.length) return Promise.resolve('partial');
+      finishReview('partial');
+      return new Promise(resolve => {
+        reviewDone = resolve;
+        review = { samples, offset: 0 };
+        if (ready) onStatus('Opname wordt geanalyseerd…', 'review');
+        reviewNext();
+      });
     },
     stop,
   };

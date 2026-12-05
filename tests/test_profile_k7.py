@@ -124,7 +124,7 @@ def main():
             print("K7-09 OK — groepering op soortgroep A-Z, naam A-Z binnen de groep")
 
             def open_profile():
-                p.locator('.nav-item[data-route="profile"]').click()
+                p.locator('[data-route="profile"]').click()
                 p.locator("#backupStatus").wait_for(timeout=8000)
 
             open_profile()

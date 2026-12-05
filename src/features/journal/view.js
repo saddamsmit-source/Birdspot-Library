@@ -113,7 +113,7 @@ export function renderJournal(el, {
   function mediaIcons(s) {
     const icons=[];
     if(hasLinkedFile(s.photoIds)) icons.push('<span class="phase3-media-icon" data-own-media="photo">'+appIcon('camera')+'<span class="sr-only">Met eigen foto</span></span>');
-    if(hasLinkedFile(s.audioIds)) icons.push('<span class="phase3-media-icon" data-own-media="audio">'+appIcon('mic')+'<span class="sr-only">Met eigen geluidsopname</span></span>');
+    if(hasLinkedFile(s.audioIds)||s.birdId?.recordingId) icons.push('<span class="phase3-media-icon" data-own-media="audio">'+appIcon('mic')+'<span class="sr-only">Met eigen geluidsopname</span></span>');
     return icons.length?'<span class="phase3-media-icons">'+icons.join('')+'</span>':'';
   }
 

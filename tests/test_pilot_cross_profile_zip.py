@@ -62,7 +62,7 @@ def count_photos(page):
 
 
 def profile(page):
-    page.locator('.nav-item[data-route="profile"]').click()
+    page.locator('[data-route="profile"]').click()
     page.locator("#btnExport").wait_for(timeout=12000)
 
 

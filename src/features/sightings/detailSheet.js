@@ -34,6 +34,11 @@ export async function openDetailSheet(sighting, { onDeleted, onUpdated, onPlaceR
   const audioIds = Array.isArray(sighting.audioIds) ? sighting.audioIds : [];
   const audio = [];
   for (const id of audioIds) audio.push({ id, record: await getPhoto(id).catch(() => null) });
+  if (sighting.birdId?.recordingId) {
+    const id = sighting.birdId.recordingId;
+    const recording = await getPhoto(id).catch(() => null);
+    audio.push({ id, record: recording?.birdId ? recording : null });
+  }
   // Fallback for legacy photos linked through sighting.photoIds only.
   const ids = new Set(photos.map(p=>p.id));
   for (const id of (sighting.photoIds || [])) {
@@ -217,7 +222,7 @@ function _renderDetailBody(s, photos, audio, urls) {
       <!-- Aantal (zekerheid staat in de samenvatting bovenaan) -->
       <div class="detail-field">
         <div class="detail-field__label">Aantal</div>
-        <div class="detail-field__value">${s.count ?? 1}</div>
+        <div class="detail-field__value">${s.count ?? (s.birdId ? 'Onbekend' : 1)}</div>
       </div>
 
       <!-- Waarnemingswijze en identificatiebron -->

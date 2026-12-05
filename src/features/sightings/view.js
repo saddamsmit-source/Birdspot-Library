@@ -18,6 +18,7 @@ import { openDetailSheet }  from './detailSheet.js';
 import { methodLabel, observationMethodKey, verificationStatus } from './evidence.js';
 import { escHtml }          from '../../utils/html.js';
 import { SIGHTING_PERIODS, SEASONS, SEASON_ORDER } from '../../data/seasons.js';
+import { bindObservationTabs, observationsTabs, renderBirdIdView } from './birdIdView.js';
 import {
   FILTER_GROUPS, filterSightings, cleanFilters, emptyFilters, activeFilterCount, placeOf, periodFromQuery,
   sightingPlaceChoice, sightingSpeciesKey,
@@ -27,7 +28,6 @@ const VIEW_KEY = 'birdspot-sightings-view';
 const SPECIES_BY_ID = new Map(SPECIES.map(sp => [sp.id, sp]));
 const CERTAINTY_NL = { certain: 'Zeker', probable: 'Waarschijnlijk', possible: 'Mogelijk' };
 const PRIMARY_FILTERS = [
-  { key: 'place', label: 'Plek', options: [['', 'Alle plekken']] },
   { key: 'speciesId', label: 'Vogelsoort', options: [['', 'Alle soorten']] },
   { key: 'period', label: 'Periode', options: [['', 'Alles'], ...SIGHTING_PERIODS.slice(1)] },
   { key: 'season', label: 'Seizoen', options: [['', 'Alle seizoenen'], ...SEASON_ORDER.map(key => [key, SEASONS[key].label])] },
@@ -56,7 +56,12 @@ function saveView(view) {
 }
 
 // ── Entry point ────────────────────────────────────────────
-export async function renderSightings(el, { sightingId, speciesId, linkedDetail, rememberTarget, onSearchSelect } = {}) {
+export function renderSightings(el, options = {}) {
+  return options.viewTab === 'sound' && !options.sightingId && !options.speciesId
+    ? renderBirdIdView(el, options) : renderAllSightings(el, options);
+}
+
+async function renderAllSightings(el, { sightingId, speciesId, linkedDetail, rememberTarget, onSearchSelect, focusTab } = {}) {
   const view = loadView();
   // UX-02C: vanaf een soortkaart opent de lijst met alleen die soort (andere filters leeg, niets verborgen).
   if (typeof speciesId === 'string' && SPECIES_BY_ID.has(speciesId)) {
@@ -68,9 +73,15 @@ export async function renderSightings(el, { sightingId, speciesId, linkedDetail,
 
   el.innerHTML = `
     <div class="page-header">
-      <div class="page-header__title">Mijn waarnemingen</div>
+      <h1 class="page-header__title">Mijn waarnemingen</h1>
       <div class="page-header__sub" id="sightingsCount"></div>
     </div>
+    <div class="observation-area">
+      <label for="sightingsFilter-place">Gebied</label>
+      <select id="sightingsFilter-place" data-primary-filter="place"><option value="">Alle plekken</option></select>
+    </div>
+    ${observationsTabs('all')}
+    <div id="observationPanel" role="tabpanel" aria-labelledby="observationTab-all">
     <div class="sightings-tools" id="sightingsTools">
       <form class="sightings-search" role="search" id="sightingsSearchForm">
         <label class="visually-hidden" for="sightingsSearch">Zoek in je waarnemingen</label>
@@ -108,10 +119,12 @@ export async function renderSightings(el, { sightingId, speciesId, linkedDetail,
         <p class="sightings-filter-note">‘Zeker’ toont geen ongecontroleerde suggesties van BirdNET of Merlin.</p>
       </div>
     </div>
-    <div id="sightingsList"></div>`;
+    <div id="sightingsList"></div></div>`;
 
+  bindObservationTabs(el, onSearchSelect);
   bindTools(ctx);
   await renderList(ctx);
+  if (focusTab && el.isConnected) el.querySelector('#observationTab-all').focus({ preventScroll: true });
   const selected = sightings.find(sighting => sighting?.id === sightingId);
   if (selected && el.isConnected) await openSighting(ctx, selected, linkedDetail===true);
 }
@@ -149,7 +162,7 @@ function bindTools(ctx) {
     else list.push(option.dataset.value);
     apply();
   });
-  panel.addEventListener('change', e => {
+  el.addEventListener('change', e => {
     const key = e.target.dataset.primaryFilter;
     if (!key) return;
     view[key] = e.target.value;
@@ -197,12 +210,13 @@ function renderToolsState(ctx, shown, sightings, placesById) {
     if (speciesKey) species.set(speciesKey, SPECIES_BY_ID.get(speciesKey)?.nameNL || sighting.speciesName || 'Onbekende vogelsoort');
   }
   refreshChoices(select('place'), places, view.place, 'Onbekende plek');
+  select('place').value = view.place;
   refreshChoices(select('speciesId'), species, view.speciesId, SPECIES_BY_ID.get(view.speciesId)?.nameNL || 'Onbekende vogelsoort');
   for (const { key } of PRIMARY_FILTERS) select(key).value = view[key];
 
   el.querySelector('#sightingsCount').textContent = countLabel(total);
   const countEl = el.querySelector('#sightingsFilterCount');
-  const active = activeFilterCount(view.filters) + PRIMARY_FILTERS.filter(({ key }) => view[key]).length;
+  const active = activeFilterCount(view.filters) + Number(Boolean(view.place)) + PRIMARY_FILTERS.filter(({ key }) => view[key]).length;
   countEl.hidden = !active;
   countEl.textContent = active ? String(active) : '';
   el.querySelector('#sightingsFilterBtn').setAttribute('aria-label', active ? `Filters, ${active} actief` : 'Filters');
@@ -215,6 +229,7 @@ function renderToolsState(ctx, shown, sightings, placesById) {
     const period = periodFromQuery(query);
     chips.push(['query', `“${query}”${period.range ? ` · ${fmtRange(period.range)}` : ''}`]);
   }
+  if (view.place) chips.push(['place', `Plek: ${select('place').selectedOptions[0].textContent}`]);
   for (const { key, label } of PRIMARY_FILTERS) {
     if (!view[key]) continue;
     const selectedLabel = select(key).selectedOptions[0].textContent;
@@ -322,7 +337,7 @@ function openSighting(ctx, sighting, linkedDetail = false) {
 // ── Kaart bouwen ───────────────────────────────────────────
 function buildCard(s, placesById) {
   const photos = Array.isArray(s.photoIds) ? s.photoIds.length : 0;
-  const audio = Array.isArray(s.audioIds) ? s.audioIds.length : 0;
+  const audio = (Array.isArray(s.audioIds) ? s.audioIds.length : 0) + Number(Boolean(s.birdId?.recordingId));
   const method = s.observationMethod ? methodLabel(s) : null;
   // UX-03B: één statusbron. Kaartje toont een statuslabel alleen als er iets te melden is
   // (suggestie, zelf gecontroleerd of controle onbekend); gewone eigen herkenning blijft rustig.

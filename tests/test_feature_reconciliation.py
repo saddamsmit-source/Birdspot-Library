@@ -130,11 +130,11 @@ def main():
             page.locator('#fab').click()
             dlg = page.get_by_role('dialog')
             expect(dlg.get_by_role('button', name='Waarneming toevoegen')).to_be_visible()
-            expect(dlg.get_by_role('button', name='Geluid herkennen')).to_be_visible()
+            expect(dlg.get_by_role('button', name='Bird ID')).to_be_visible()
             page.screenshot(path=str(OUT / 'F02_plus.png'))
             page.keyboard.press('Escape')
             expect(page.locator('#quickAddSheet')).to_have_count(0)
-            return 'Centrale + toont "Waarneming toevoegen" en "Geluid herkennen"; Escape sluit'
+            return 'Centrale + toont "Waarneming toevoegen" en "Bird ID"; Escape sluit'
         run('F02', 'Centrale plusknop met twee keuzes', plus_choices)
 
         def seen_route():
@@ -178,6 +178,7 @@ def main():
             n = len(rows(page))
             page.locator('#fab').click()
             page.locator('[data-quick-action="sound"]').click()
+            page.locator('#birdIdLegacy').click()
             sheet = page.get_by_role('dialog', name='Geluid herkennen')
             expect(sheet).to_be_visible()
             pos = sheet.locator('#soundPosition').inner_text()

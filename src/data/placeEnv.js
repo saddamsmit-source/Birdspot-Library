@@ -22,6 +22,14 @@ export const ENV_THUMB_PX = 480;
 /** Alleen formaten die de ZIP-back-up verliesvrij kan bewaren (geen HEIC e.d.). */
 export const ENV_TYPES = Object.freeze(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
 
+export function privatePhoto(file, maxEdge) {
+  if (!ENV_TYPES.includes(file.type) || !file.size || file.size > ENV_MAX_BYTES) {
+    throw new Error('Kies een geldige JPG, PNG, WebP of GIF van maximaal 30 MB.');
+  }
+  // Only decoded pixels are written; GPS, EXIF, XMP and the filename stay outside the app.
+  return makeEnvThumbnail(file, maxEdge);
+}
+
 /** Verkleinde kopie via canvas. Canvas-uitvoer bevat geen EXIF (ook geen GPS of toestel). */
 export async function makeEnvThumbnail(blob, maxPx = ENV_THUMB_PX) {
   const bitmap = await createImageBitmap(blob, { imageOrientation: 'from-image' });

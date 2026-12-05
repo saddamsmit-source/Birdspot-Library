@@ -124,7 +124,7 @@ def main():
               (label, round(box['width']), round(box['height'])))
 
         # ── P4 profiel ───────────────────────────────────────────────
-        page.locator('.nav-item[data-route="profile"]').click()
+        page.locator('[data-route="profile"]').click()
         page.locator('#profileOpenSightings').click()
         page.locator('#screen-sightings #sightingCards').wait_for(timeout=8000)
         check('P4', 'profiel: ingang bovenaan opent de lijst', page.locator('#screen-sightings').count() == 1)

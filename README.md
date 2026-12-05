@@ -5,6 +5,18 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.169 · Bird ID, Mijn waarnemingen en Accountinstellingen
+
+Open **+ → Waarneming toevoegen** voor het bekende formulier of **+ → Bird ID** voor lokale geluidsherkenning. Bird ID bewaart één privéopname per sessie, ook zonder detecties. Herhaalde soortvoorstellen worden als afzonderlijke detectiemomenten bewaard wanneer de modelvensters elkaar niet overlappen. Elk voorstel blijft onbevestigd totdat je de soort zelf bevestigt. Bird ID leidt geen aantal vogels af.
+
+Open **Mijn waarnemingen → Sound ID** voor je soorten, detecties en opnamen per gebied. Betrouwbare opnameposities vormen groepen waarin alle toestellenposities maximaal 150 m van elkaar liggen. Aviandra gebruikt hiervoor GPS met een nauwkeurigheid van 75 m of beter. Een opnamepositie blijft privé. Je kiest zelf een plek voordat er een pin op Kaarten verschijnt. In het soortdetail kun je de opname en de detectiefragmenten terugluisteren en per waarneming een foto of pin toevoegen.
+
+**Accountinstellingen** opent via de persoonsknop rechtsboven. De profielfoto wordt lokaal in de bestaande instellingen bewaard. Nieuwe profiel- en Bird ID-foto’s worden als JPEG zonder oorspronkelijke fotometadata opgeslagen. De back-up bevat de nieuwe opnamen, koppelingen en profielfoto. Oude back-ups blijven leesbaar. Open een nieuw ZIP-bestand met Bird ID of een profielfoto in 1.27.169 of hoger.
+
+Bird ID gebruikt het bestaande model en kan audio opnemen wanneer dat model niet beschikbaar is. Er worden geen opnamen naar de herkenner gestuurd. Eerder handmatig bewaarde concepten blijven via Bird ID te openen. **Nu bijwerken** staat bovenaan Accountinstellingen.
+
+[Concept-PR #479](https://github.com/saddamsmit-source/Birdspot-Library/pull/479).
+
 ## Aviandra 1.27.168 · Vogelfotografie volgens de drie A3-ontwerpen
 
 Open **Vogelfotografie** direct na **Meer ontdekken** op Home of via **Waar** op een soortkaart.

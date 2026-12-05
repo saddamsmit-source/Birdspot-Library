@@ -52,7 +52,7 @@ def boot(ctx, url, rows=None):
 
 
 def open_profile(p):
-    p.locator('.nav-item[data-route="profile"]').click()
+    p.locator('[data-route="profile"]').click()
     p.locator("#backupStatus").wait_for(timeout=8000)
     p.wait_for_timeout(300)
 

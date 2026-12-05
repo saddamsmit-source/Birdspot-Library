@@ -30,6 +30,7 @@ import { recoverOperations, hasPendingMarker } from './data/opJournal.js';
 import { initPlaces }        from './data/places.js';
 import { startLocation }     from './services/location.js';
 import { OBSERVATION_METHOD_COLORS } from './features/sightings/evidence.js';
+import { drawAccountButton } from './features/profile/avatar.js';
 
 for (const [method, color] of Object.entries(OBSERVATION_METHOD_COLORS)) {
   document.documentElement.style.setProperty('--method-' + method, color);
@@ -58,6 +59,8 @@ let currentDepth = 0;
 let currentTarget = {};
 const routeViews = new Map();
 let currentCleanup = null; // cleanup-functie van het huidige scherm (bijv. renderHome)
+const backBar = document.getElementById('appBackBar');
+const accountButton = document.getElementById('appAccountButton');
 const refreshTargets = {
   species: ['speciesId', 'detailReturn'],
   sightings: ['sightingId', 'speciesId'],
@@ -91,7 +94,9 @@ export function navigate(route, { force = false, history: addHistory = true, tar
   currentDepth = history.state?.birdspotDepth ?? 0;
   currentTarget = target ?? history.state?.birdspotTarget ?? {};
   target = currentTarget;
-  document.getElementById('appBackBar').hidden = currentDepth<=0 || route==='home' || route==='photography';
+  backBar.append(accountButton);
+  backBar.hidden = currentDepth <= 0 || route === 'home' || route === 'photography';
+  accountButton.hidden = route === 'profile';
   const saved = routeViews.get(currentEntry);
   if (saved?.mapView && route === 'map' && !direct) target = { ...target, mapView: saved.mapView };
   currentRoute = route;
@@ -126,6 +131,9 @@ export function navigate(route, { force = false, history: addHistory = true, tar
   // Sla cleanup-functie op als de render er één retourneert (bijv. renderHome)
   if (typeof result === 'function') currentCleanup = result;
   else if (typeof result?.cleanup === 'function') currentCleanup = result.cleanup;
+
+  screen.querySelector('[data-account-slot]')?.replaceWith(accountButton);
+  drawAccountButton();
 
   // Navigatie-state
   document.querySelectorAll('.nav-item').forEach(btn => {
@@ -188,10 +196,13 @@ function selectSearchResult({ route, ...target }) {
 
 // ── Navigatie-klikken ─────────────────────────────────────
 document.getElementById('appBack').addEventListener('click', () => history.back());
+accountButton.addEventListener('click', () => navigate('profile'));
 document.getElementById('app-nav').addEventListener('click', e => {
   const btn = e.target.closest('.nav-item');
   if (!btn) return;
-  navigate(btn.dataset.route);
+  if (btn.dataset.route === 'sightings' && currentRoute === 'sightings' && currentTarget.viewTab === 'sound') {
+    navigate('sightings', { target: { viewTab: 'all' } });
+  } else navigate(btn.dataset.route);
 });
 
 // ── Centrale formule: een opslagroute, ongeacht gekozen ingang ─────
@@ -200,6 +211,7 @@ function openObservationForm(initial = {}) {
     initial,
     onSaved: () => {
       if (currentRoute === 'home') navigate('home', { force: true });
+      else if (currentTarget.viewTab === 'sound') navigate('sightings', { target: { viewTab: 'all' } });
       else navigate('sightings', { force: true });
     },
   });
@@ -209,6 +221,7 @@ function openObservationForm(initial = {}) {
 document.getElementById('fab').addEventListener('click', () => {
   openQuickAdd({
     onChoose: openObservationForm,
+    onBirdIdSaved: recordingId => navigate('sightings', { target: { viewTab: 'sound', recordingId } }),
     onSoundSaved: sightings => {
       if (!sightings.length) {
         navigate('species', { force: true });

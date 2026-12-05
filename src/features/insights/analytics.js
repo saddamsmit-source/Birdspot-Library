@@ -56,8 +56,8 @@ export const hasLinkedFile = ids => Array.isArray(ids) && ids.some(id => typeof 
 const namedLocation = row => typeof row.locationName === 'string' ? row.locationName.trim() : '';
 export const FIELD_FILTERS = Object.freeze({
   location: { label: 'Met locatie', matches: row => Boolean(namedLocation(row)) },
-  media: { label: 'Met beeld of geluid', matches: row => hasLinkedFile(row.photoIds) || hasLinkedFile(row.audioIds) },
-  audio: { label: 'Met eigen geluidsopname', matches: row => hasLinkedFile(row.audioIds) },
+  media: { label: 'Met beeld of geluid', matches: row => hasLinkedFile(row.photoIds) || hasLinkedFile(row.audioIds) || Boolean(row.birdId?.recordingId) },
+  audio: { label: 'Met eigen geluidsopname', matches: row => hasLinkedFile(row.audioIds) || Boolean(row.birdId?.recordingId) },
   notes: { label: 'Met notities', matches: row => typeof row.notes === 'string' && row.notes.trim().length > 0 },
   gps: { label: 'Met GPS', matches: row => validPin(row.lat, row.lon) },
   reviewed: { label: 'Zelf gecontroleerd geluid', matches: row => ['merlin-checked','birdnet-checked'].includes(verificationStatus(row).key) },

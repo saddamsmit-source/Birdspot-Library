@@ -98,7 +98,7 @@ export const FILTER_GROUPS = Object.freeze([
 const FILTER_TEST = {
   method: (s, v) => s?.observationMethod === v,
   media: (s, v) => v === 'photo' ? Array.isArray(s?.photoIds) && s.photoIds.length > 0
-    : Array.isArray(s?.audioIds) && s.audioIds.length > 0,
+    : !!s?.birdId?.recordingId || (Array.isArray(s?.audioIds) && s.audioIds.length > 0),
   certainty: (s, v) => certaintyCategory(s) === v,
   source: (s, v) => sourceCategory(s) === v,
 };

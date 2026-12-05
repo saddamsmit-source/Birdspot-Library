@@ -52,7 +52,7 @@ def ready(p):
 
 
 def profile(p):
-    p.locator('.nav-item[data-route="profile"]').click()
+    p.locator('[data-route="profile"]').click()
     p.locator("#btnExport").wait_for(timeout=10000)
 
 

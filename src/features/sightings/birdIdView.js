@@ -1,0 +1,317 @@
+import { getSightings, updateSighting } from '../../data/sightings.js';
+import { attachBirdIdPhoto, BIRD_ID_AREA_METERS, groupBirdIdRecordings, isBirdIdRecording, listBirdIdRecordings } from '../../data/birdId.js';
+import { getPhoto } from '../../data/db.js';
+import { privatePhoto } from '../../data/placeEnv.js';
+import { escHtml } from '../../utils/html.js';
+import { appIcon } from '../../utils/icons.js';
+import { createMediaPicker } from '../../utils/validateMedia.js';
+import { speciesById } from '../species/guideViews.js';
+import { birdIdPicture } from './birdIdCapture.js';
+import { countsForList, validPin } from './evidence.js';
+import { openPinPicker } from './pinPicker.js';
+import { elapsedLabel } from './soundTimeline.js';
+
+const tally = (number, one, many) => `${number} ${number === 1 ? one : many}`;
+const detected = count => tally(count, 'detectie', 'detecties');
+const recordings = count => tally(count, 'opname', 'opnamen');
+const byNewest = (a, b) => b.birdId.startedAt.localeCompare(a.birdId.startedAt);
+const stamp = new Intl.DateTimeFormat('nl-NL', { dateStyle: 'medium', timeStyle: 'short' });
+
+export function observationsTabs(active) {
+  return `<div class="observation-tabs" role="tablist" aria-label="Mijn waarnemingen weergeven">
+    ${[['all', 'Alles'], ['sound', 'Sound ID']].map(([key, name]) =>
+      `<button id="observationTab-${key}" type="button" role="tab" data-observation-tab="${key}"
+        aria-selected="${active === key}" tabindex="${active === key ? 0 : -1}"${active === key ? ' aria-controls="observationPanel"' : ''}>${name}</button>`).join('')}
+  </div>`;
+}
+
+export function bindObservationTabs(root, onSearchSelect) {
+  const tabs = root.querySelector('.observation-tabs');
+  if (!tabs) return;
+  const buttons = [...tabs.querySelectorAll('button')];
+  const pick = button => {
+    if (button && button.getAttribute('aria-selected') === 'false') {
+      onSearchSelect?.({ route: 'sightings', viewTab: button.dataset.observationTab, focusTab: true });
+    }
+  };
+  tabs.addEventListener('click', event => pick(event.target.closest('button')));
+  tabs.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const target = event.key === 'Home' ? buttons[0] : event.key === 'End' ? buttons.at(-1) :
+      buttons.find(button => button !== document.activeElement);
+    pick(target);
+  });
+}
+
+function rowGroups(groups, byRecording) {
+  return groups.map(group => {
+    const species = new Map();
+    const empty = [];
+    for (const recording of [...group.recordings].sort(byNewest)) {
+      const obs = byRecording.get(recording.id) || [];
+      if (!obs.length) empty.push(recording);
+      for (const sighting of obs) {
+        const id = sighting.speciesId;
+        if (!species.has(id)) species.set(id, []);
+        species.get(id).push({ sighting, recording });
+      }
+    }
+    return { ...group, species, empty };
+  });
+}
+
+export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId, region, focusTab, rememberTarget, onSearchSelect } = {}) {
+  let closed = false;
+  let closePin;
+  let media;
+  let clipLimit;
+  let mediaGeneration = 0;
+  const ready = (async () => {
+    el.innerHTML = '<header class="page-header"><h1 class="page-header__title">Mijn waarnemingen</h1></header><p class="bird-id-loading" role="status">Opnamen laden…</p>';
+    let sightings, saved;
+    try { [sightings, saved] = await Promise.all([getSightings(), listBirdIdRecordings()]); }
+    catch (_) {
+      if (!closed) {
+        el.querySelector('.bird-id-loading').textContent = 'De opnamen konden niet worden gelezen.';
+        el.insertAdjacentHTML('beforeend', observationsTabs('sound'));
+        bindObservationTabs(el, onSearchSelect);
+      }
+      return;
+    }
+    if (closed) return;
+    const ids = new Set(saved.map(recording => recording.id));
+    const byRecording = new Map();
+    for (const sighting of sightings) {
+      const id = sighting?.birdId?.recordingId;
+      if (!ids.has(id)) continue;
+      if (!byRecording.has(id)) byRecording.set(id, []);
+      byRecording.get(id).push(sighting);
+    }
+    const groups = rowGroups(groupBirdIdRecordings(saved), byRecording);
+    const selectedGroup = groups.find(group => group.id === soundAreaId);
+    if (selectedGroup?.species.has(soundSpeciesId)) {
+      renderDetail(selectedGroup, soundSpeciesId);
+      return;
+    }
+    const recent = groups.find(group => group.recordings.some(recording => recording.id === recordingId));
+    const activeRegion = groups.some(group => group.id === region) ? region : (recent?.id ?? '');
+    el.innerHTML = `
+      <header class="page-header"><h1 class="page-header__title">Mijn waarnemingen</h1></header>
+      <div class="observation-area">
+        <label for="birdIdArea">Gebied</label>
+        <select id="birdIdArea"><option value="">Alle gebieden</option>${groups.map(group =>
+          `<option value="${escHtml(group.id)}">${escHtml(group.label)}</option>`).join('')}</select>
+      </div>
+      ${observationsTabs('sound')}
+      <section id="observationPanel" class="bird-id-journal" role="tabpanel" aria-labelledby="observationTab-sound"></section>`;
+    bindObservationTabs(el, onSearchSelect);
+    const regionSelect = el.querySelector('#birdIdArea');
+    regionSelect.value = activeRegion;
+    const filter = () => {
+      releaseMedia();
+      const value = regionSelect.value;
+      const shown = value ? groups.filter(group => group.id === value) : groups;
+      const records = shown.flatMap(group => group.recordings);
+      const rows = records.flatMap(recording => byRecording.get(recording.id) || []);
+      const species = new Set(rows.map(sighting => sighting.speciesId));
+      const confirmed = new Set(rows.filter(countsForList).map(sighting => sighting.speciesId));
+      const moments = rows.reduce((sum, sighting) => sum + sighting.birdId.moments.length, 0);
+      const panel = el.querySelector('#observationPanel');
+      panel.innerHTML = `<div class="bird-id-summary">${appIcon('soundwave')}<div>
+        <h2>${tally(species.size, 'soort', 'soorten')} via Sound ID</h2>
+        <p>${confirmed.size} zelf bevestigd</p><p>${detected(moments)} · ${recordings(records.length)}</p>
+        </div></div>
+        <h2>Per gebied</h2>${shown.length ? shown.map(groupMarkup).join('') :
+          '<p class="bird-id-empty">Je hebt nog geen Bird ID-opnamen. Tik op + en kies Bird ID om een opname te maken.</p>'}`;
+      panel.querySelectorAll('[data-bird-id-species]').forEach(button => button.addEventListener('click', () =>
+        onSearchSelect?.({ route: 'sightings', viewTab: 'sound', region: value,
+          soundAreaId: button.dataset.birdIdGroup, soundSpeciesId: button.dataset.birdIdSpecies })));
+      bindPlayers(panel);
+    };
+    regionSelect.addEventListener('change', () => {
+      rememberTarget?.({ region: regionSelect.value, recordingId: null });
+      filter();
+    });
+    filter();
+    if (focusTab) el.querySelector('#observationTab-sound').focus({ preventScroll: true });
+    if (recent) {
+      const recentBlock = [...el.querySelectorAll('[data-sound-area]')].find(block => block.dataset.soundArea === recent.id);
+      recentBlock?.focus({ preventScroll: true });
+      recentBlock?.scrollIntoView({ block: 'nearest' });
+    }
+  })();
+
+  function groupMarkup(group) {
+    const number = group.recordings.length;
+    const items = [...group.species].map(([id, entries]) => {
+      const total = entries.reduce((sum, { sighting }) => sum + sighting.birdId.moments.length, 0);
+      const name = speciesById.get(id)?.nameNL ?? entries[0].sighting.speciesName;
+      return `<li><button type="button" class="bird-id-list-row" id="soundRow-${escHtml(group.id)}-${escHtml(id)}"
+        data-bird-id-species="${escHtml(id)}" data-bird-id-group="${escHtml(group.id)}">${birdIdPicture(id)}
+        <span><strong>${escHtml(name)}</strong><small>${detected(total)}</small></span>${appIcon('chevronRight')}</button></li>`;
+    });
+    return `<section class="bird-id-group" data-sound-area="${escHtml(group.id)}" tabindex="-1">
+      <header>${appIcon('pin')}<h3>${escHtml(group.label)}</h3><span>${recordings(number)}</span></header>
+      ${group.status === 'gps' ? '' : '<p class="bird-id-location-note">De opname is bewaard zonder bruikbare locatie voor gebiedsgroepering.</p>'}
+      ${items.length ? `<ul>${items.join('')}</ul>` : ''}
+      ${group.empty.length ? `<details class="bird-id-empty-recordings"><summary>Opnamen zonder detecties</summary>
+        ${group.empty.map(recording => playerMarkup({ recording })).join('')}</details>` : ''}</section>`;
+  }
+
+  function recordingLabel({ birdId }) { return stamp.format(new Date(birdId.startedAt)); }
+
+  function playerMarkup({ sighting, recording }, open = false) {
+    const moments = sighting?.birdId?.moments ?? [];
+    const audio = recording.birdId;
+    const fragmentButtons = moments.map(({ start, end }) =>
+      `<button class="bird-id-secondary" type="button" data-fragment-start="${start}" data-fragment-end="${end}">
+        ${appIcon('play')} ${elapsedLabel(Math.floor(start))}–${elapsedLabel(Math.ceil(end))}</button>`).join('');
+    const coords = sighting && validPin(sighting.lat, sighting.lon);
+    return `<details class="bird-id-recording" data-recording="${escHtml(recording.id)}" ${open ? 'open' : ''}>
+      <summary>${appIcon('play')}<span><strong>${escHtml(recordingLabel(recording))}</strong><small>${detected(moments.length)}</small></span>${appIcon('chevronDown')}</summary>
+      <div class="bird-id-recording__body">
+        ${audio.analysis === 'complete' ? '' : '<p>De analyse is onvolledig. De beschikbare resultaten zijn bewaard.</p>'}
+        <button type="button" class="bird-id-secondary" data-play-full>${appIcon('play')} Luister hele opname</button>
+        ${fragmentButtons ? `<div class="bird-id-fragments" aria-label="Detectiefragmenten">${fragmentButtons}</div>` : ''}
+        <audio controls preload="none" aria-label="Bird ID-opname" hidden></audio>
+        ${sighting ? `
+          <div class="bird-id-recording__actions" data-observation-id="${escHtml(sighting.id)}">
+            <p data-confirmed>${countsForList(sighting) ? 'Zelf bevestigd' : 'Onbevestigd'}</p>
+            <button type="button" class="bird-id-secondary" data-confirm-sound ${countsForList(sighting) ? 'hidden' : ''}>Bevestig soort</button>
+            <button type="button" class="bird-id-secondary" data-add-sound-photo>${appIcon('camera')} Foto toevoegen</button>
+            <p data-photo-count ${sighting.photoIds.length ? '' : 'hidden'}>${tally(sighting.photoIds.length, 'eigen foto', 'eigen foto’s')}</p>
+            <button type="button" class="bird-id-secondary" data-add-sound-pin>${appIcon('pin')} ${coords ? 'Pin wijzigen' : 'Pin toevoegen'}</button>
+          </div>` : ''}
+        <p class="bird-id-play-status" role="status"></p>
+      </div>
+    </details>`;
+  }
+
+  function releaseMedia() {
+    mediaGeneration++;
+    clipLimit = undefined;
+    if (!media) return;
+    media.player.pause();
+    media.player.removeAttribute('src');
+    media.player.hidden = true;
+    media.player.load();
+    URL.revokeObjectURL(media.url);
+    media = undefined;
+  }
+
+  function bindPlayers(container) {
+    for (const element of container.querySelectorAll('.bird-id-recording')) {
+      const player = element.querySelector('audio');
+      const notice = element.querySelector('.bird-id-play-status');
+      element.addEventListener('toggle', () => {
+        if (!element.open && media?.player === player) releaseMedia();
+      });
+      player.addEventListener('timeupdate', () => {
+        if (clipLimit !== undefined && media?.player === player && player.currentTime >= clipLimit) {
+          player.pause();
+          clipLimit = undefined;
+        }
+      });
+      player.addEventListener('error', () => { if (media?.player === player) notice.textContent = 'Deze opname kan niet worden afgespeeld.'; });
+      element.addEventListener('click', async event => {
+        const button = event.target.closest('[data-play-full],[data-fragment-start]');
+        if (!button) return;
+        notice.textContent = '';
+        releaseMedia();
+        const run = mediaGeneration;
+        try {
+          const record = await getPhoto(element.dataset.recording);
+          if (run !== mediaGeneration || closed) return;
+          if (!isBirdIdRecording(record) || !record.blob?.size) throw new Error('Opname ontbreekt');
+          const url = URL.createObjectURL(record.blob);
+          media = { player, url };
+          player.hidden = false;
+          player.src = url;
+          player.currentTime = Number(button.dataset.fragmentStart ?? 0);
+          clipLimit = button.dataset.fragmentEnd === undefined ? undefined : Number(button.dataset.fragmentEnd);
+          await player.play();
+        } catch (_) {
+          if (run === mediaGeneration && !closed) notice.textContent = 'Deze opname kan nu niet worden afgespeeld.';
+        }
+      });
+    }
+  }
+
+  function renderDetail(group, id) {
+    const entries = group.species.get(id);
+    const name = speciesById.get(id)?.nameNL ?? entries[0].sighting.speciesName;
+    const total = entries.reduce((sum, { sighting }) => sum + sighting.birdId.moments.length, 0);
+    el.innerHTML = `
+      <header class="page-header"><h1 class="page-header__title" id="birdIdSpeciesHeading" tabindex="-1">${escHtml(name)}</h1></header>
+      <div class="bird-id-detail">
+        <figure>${birdIdPicture(id, true)}<figcaption>
+          <strong>Gehoord · via Bird ID</strong>
+          <span>${appIcon('pin')} ${escHtml(group.label)}${group.status === 'gps' ? ` · circa ${BIRD_ID_AREA_METERS} m` : ''}</span>
+          ${group.status === 'gps' ? '<small>Gebaseerd op de opnamepositie van je toestel.</small>' : ''}
+        </figcaption></figure>
+        <h2>${detected(total)} · ${recordings(entries.length)}</h2>
+        ${entries.map((entry, index) => playerMarkup(entry, index === 0)).join('')}
+      </div>`;
+    el.querySelector('#birdIdSpeciesHeading').focus({ preventScroll: true });
+    bindPlayers(el);
+    const input = createMediaPicker({ id: 'birdIdPhotoPicker' });
+    el.append(input);
+    let targetPhoto;
+    for (const { sighting, recording } of entries) {
+      const actions = [...el.querySelectorAll('[data-observation-id]')].find(node => node.dataset.observationId === sighting.id);
+      const notice = actions.parentElement.querySelector('.bird-id-play-status');
+      const confirm = actions.querySelector('[data-confirm-sound]');
+      const addPhoto = actions.querySelector('[data-add-sound-photo]');
+      const pin = actions.querySelector('[data-add-sound-pin]');
+      const change = async (button, apply, success) => {
+        button.disabled = true;
+        notice.textContent = '';
+        try { success(await apply()); }
+        catch (_) { notice.textContent = 'Opslaan lukt niet. Probeer het opnieuw.'; }
+        finally { button.disabled = false; }
+      };
+      confirm.addEventListener('click', () => change(confirm, () =>
+        updateSighting(sighting.id, { certainty: 'certain', identificationSource: 'birdnet', birdnetVerification: 'checked' }), () => {
+        actions.querySelector('[data-confirmed]').textContent = 'Zelf bevestigd';
+        confirm.hidden = true;
+        notice.textContent = 'Soort bevestigd.';
+      }));
+      addPhoto.addEventListener('click', () => {
+        targetPhoto = file => change(addPhoto, async () => {
+          await attachBirdIdPhoto(sighting.id, await privatePhoto(file, 2400));
+          const latest = (await getSightings()).find(row => row.id === sighting.id);
+          return latest?.photoIds.length ?? 0;
+        }, count => {
+          const label = actions.querySelector('[data-photo-count]');
+          label.hidden = false;
+          label.textContent = tally(count, 'eigen foto', 'eigen foto’s');
+          notice.textContent = 'Foto gekoppeld aan deze waarneming.';
+        });
+        input.value = '';
+        input.click();
+      });
+      let pinned = validPin(sighting.lat, sighting.lon) ? sighting : null;
+      pin.addEventListener('click', () => {
+        const position = pinned || (recording.birdId.location.status === 'gps' ? recording.birdId.location : {});
+        closePin = openPinPicker({
+          lat: position.lat ?? null, lon: position.lon ?? null,
+          title: 'Locatie van je waarneming kiezen', showClear: false, confirmLabel: 'Pin opslaan',
+          tip: 'De opnamepositie hoort bij je toestel. Kies zelf waar je de privépin wilt zetten.',
+          onClose: () => { closePin = undefined; },
+          onConfirm: ({ lat, lon, accuracyM }) => {
+            if (closed) return;
+            change(pin, () => updateSighting(sighting.id, { lat, lon, pinAccuracyM: accuracyM, placeId: null }), updated => {
+              pinned = updated;
+              pin.innerHTML = `${appIcon('pin')} Pin wijzigen`;
+              notice.textContent = 'Privépin opgeslagen.';
+            });
+          },
+        });
+      });
+    }
+    input.addEventListener('change', () => { if (input.files[0]) targetPhoto?.(input.files[0]); });
+  }
+
+  return { ready, cleanup() { closed = true; closePin?.(); releaseMedia(); } };
+}

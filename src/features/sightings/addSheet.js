@@ -38,7 +38,7 @@ import { draftKey, draftFields, sameFields, loadDraft, saveDraft, deleteDraft, d
 import { choiceDialog } from './choiceDialog.js';
 import { loadPlaces, placeDecision, reuseRadiusM, resolvePlaceForSave, removeCreatedPlace } from '../../data/places.js';
 import { changePhotos, getPhoto, SIGHTING_AUDIO_KIND, sightingAudioType } from '../../data/db.js';
-import { openMediaPreview } from '../../utils/validateMedia.js';
+import { createMediaPicker, openMediaPreview } from '../../utils/validateMedia.js';
 import { audioBytesProblem, releaseSightingAudio, resolveSightingAudio } from '../../data/sightingAudio.js';
 import { openSpeciesPicker }     from './speciesPicker.js';
 import { placeNameKind }         from './sightingQuery.js';
@@ -142,7 +142,8 @@ export function openEditSheet(sighting, { onSaved } = {}) {
     speciesName:      sighting.speciesName,
     date:             sighting.date         || isoToday(),
     time:             sighting.time         || '',
-    count:            sighting.count        ?? 1,
+    count:            sighting.birdId ? (sighting.count ?? null) : (sighting.count ?? 1),
+    birdId:           Boolean(sighting.birdId),
     certainty:        sighting.certainty    || 'certain',
     observationMethod: sighting.observationMethod || null,
     identificationSource: sighting.identificationSource || null,
@@ -201,12 +202,7 @@ function _openSightingForm(mode, initialState, { onSaved, editId, baseUpdatedAt 
     </div>`;
 
   // Verborgen file-input buiten sheet (scrollt niet mee)
-  const fileInput = document.createElement('input');
-  fileInput.type = 'file';
-  fileInput.id = 'sightingMediaInput';
-  fileInput.accept = 'image/*,video/*';
-  fileInput.multiple = true;
-  fileInput.hidden = true;
+  const fileInput = createMediaPicker({ id: 'sightingMediaInput', accept: 'image/*,video/*', multiple: true });
   document.body.appendChild(fileInput);
   // Ronde 3: aparte kiezer voor geluidsbestanden (bv. geëxporteerde Merlin-WAV)
   const audioInput = document.createElement('input');
@@ -544,7 +540,7 @@ function _renderFormBody() {
       <div class="form-field form-field--half">
         <label class="form-label" for="sightCount">Aantal</label>
         <input type="number" id="sightCount" class="form-input form-input--count"
-          min="1" step="1" value="${_state.count ?? 1}">
+          min="1" step="1" value="${_state.count ?? ''}">
       </div>
       <div class="form-field form-field--half">
         <label class="form-label">Zekerheid</label>
@@ -932,7 +928,7 @@ function _bindFormEvents(ov, fileInput, close, onSaved, { isEdit, editId, ctx })
   // Aantal
   el.querySelector('#sightCount')?.addEventListener('input', e => {
     const v = parseInt(e.target.value, 10);
-    _state.count = isNaN(v) || v < 1 ? 1 : v;
+    _state.count = isNaN(v) || v < 1 ? (_state.birdId ? null : 1) : v;
   });
 
   // Zekerheid (radio)
@@ -1235,7 +1231,7 @@ async function _submitForm(ov, close, onSaved, { isEdit, editId, ctx }) {
       speciesName:  _state.speciesName,
       date:         _state.date,
       time:         _state.time   || null,
-      count:        _state.count  ?? 1,
+      count:        _state.birdId ? _state.count : (_state.count ?? 1),
       certainty:    _state.certainty || 'certain',
       lat:          loc.lat,
       lon:          loc.lon,
