@@ -5,7 +5,7 @@ import { appIcon } from '../../utils/icons.js';
 // Use only reviewed app renditions here. See the photography asset register for the source masters.
 const IMAGES = {
   home: { path: 'assets/photography/ijsvogel-home.webp', alt: 'IJsvogel tussen het riet' },
-  intro: { path: 'assets/photography/ijsvogel-gids.webp', alt: 'Close-up van een IJsvogel tussen het riet' },
+  intro: { path: 'assets/photography/ijsvogel-gids-rietwater.webp', alt: 'IJsvogel op een paaltje bij open water en riet' },
   light: { path: 'assets/photography/licht-weer.webp', alt: 'Roodborst in diffuus winterboslicht' },
   camera: { path: 'assets/photography/camera-instellingen.webp', alt: 'Merkneutrale camera met telelens bij het venster van een kijkhut' },
   focus: { path: 'assets/photography/scherpstellen.webp', alt: 'Het scherp afgebeelde oog van een Pimpelmees' },

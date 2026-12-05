@@ -114,7 +114,11 @@ def menu_workflow(browser, origin, width, height, theme):
         expect_overview(page)
         expect(page.get_by_role('region',name='Foto-instellingen',exact=True)).to_be_visible()
         expect(page.get_by_role('button',name='Weerlocatie',exact=True)).to_be_visible()
-        assert page.locator('.photography__hero').evaluate('image => image.decode().then(() => image.naturalWidth>0)')
+        assert page.locator('.photography__hero').evaluate("""async image => {
+          await image.decode();
+          return new URL(image.src).pathname.endsWith('/assets/photography/ijsvogel-gids-rietwater.webp')
+            && image.naturalWidth === 1325 && image.naturalHeight === 500;
+        }""")
         assert page.locator('.photography__theme-image').evaluate_all("""async nodes => {
           const sources = nodes.map(node => node.getAttribute('src'));
           if (sources.length !== 6 || new Set(sources).size !== 6 || !sources.every(Boolean)) return false;
