@@ -25,6 +25,9 @@ import { guideRecognition } from './guideRecognition.js';
 import { mountGuidePhotoGallery } from './guidePhotoGallery.js';
 import { openGuideComparison } from './guideComparisonView.js';
 import { mountMonthMap } from './guideMonthMap.js';
+import { loadFieldWeather } from '../../services/fieldWeather.js';
+import { FIELD_REFRESH_MS, resolveLocation } from '../../services/location.js';
+import { photoWeatherSummary } from '../photography/settings.js';
 
 import { BREEDING_BEHAVIORS, methodLabel, observationMethodKey, sourceLabel, speciesTally } from '../sightings/evidence.js';
 import { openSpeciesPicker } from '../sightings/speciesPicker.js';
@@ -892,6 +895,16 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   sheet.classList.add('open'); // Immediately interactive, also before the first animation frame.
   measureHeader();
   const tabs = [...sheet.querySelectorAll('[data-sd-tab]')];
+  const photoEntry = sheet.querySelector('[data-photography-entry]');
+  const photoTip = photoEntry.querySelector('#guidePhotoEntryTip');
+  let photoCheckedAt = -Infinity;
+  async function refreshPhotoTip() {
+    if (Date.now() - photoCheckedAt < FIELD_REFRESH_MS) return;
+    photoCheckedAt = Date.now();
+    const location = await resolveLocation().catch(() => null);
+    const weather = location && location.state !== 'none' ? await loadFieldWeather(location).catch(() => null) : null;
+    if (!closed) photoTip.textContent = photoWeatherSummary(weather,{speciesId,family:s.family});
+  }
   let selectedTab = 'herkenning';
   function selectTab(key) {
     if (key !== 'herkenning') sheet.querySelectorAll('.sd-audio audio').forEach(audio => audio.pause());
@@ -903,6 +916,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       tab.tabIndex = active ? 0 : -1;
       sheet.querySelector('#sdPanel-' + tab.dataset.sdTab).hidden = !active;
     });
+    if (key === 'waar') refreshPhotoTip();
   }
   const jump = (tab,anchor) => {
     selectTab(tab);
@@ -1124,7 +1138,6 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     ctx?.onSearchSelect?.(target);
   }
   sheet.querySelector('#speciesDetailMedia').addEventListener('click', () => leaveFor({ route: 'media' }));
-  const photoEntry = sheet.querySelector('[data-photography-entry]');
   photoEntry.addEventListener('click', () => {
     leaveFor({ route: 'photography', speciesId }, {
       photographyOffset: photoEntry.getBoundingClientRect().top - panel.getBoundingClientRect().top,

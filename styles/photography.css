@@ -1,174 +1,217 @@
-/* Vogelfotografie uses the same theme tokens as the guide. */
+/* Vogelfotografie deelt de Aviandra-tokens met Home en de soortengids. */
 .photography {
   color: var(--ink);
   max-width: 640px;
   margin-inline: auto;
-  padding: 0 12px 16px;
+  padding: 0 clamp(12px, 3.6vw, 22px) 22px;
 }
-.photography__header {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  min-height: 48px;
-}
+.photography__header { display: flex; align-items: center; min-height: 53px; }
 .photography__header h1 {
-  font: 650 clamp(25px, 7.4vw, 36px)/1.1 var(--font-display);
   margin: 0;
+  font: 650 clamp(25px, 7.7vw, 36px)/1.1 var(--font-display);
   outline: none;
 }
 .photography__back {
   display: grid;
-  place-items: center;
+  place-items: center start;
+  padding-inline-start: 4px;
   min-width: var(--hit-field);
   min-height: var(--hit-field);
   color: var(--gold-ink);
 }
-.photography__back svg { width: 20px; height: 20px; transform: rotate(180deg); }
-.photography__species {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: .875rem;
-  margin: 0 0 3px 4px;
-}
-.photography__species svg, .photography__location h2 svg { width: 17px; height: 17px; color: var(--gold-ink); }
+.photography__back svg { width: 23px; height: 23px; transform: rotate(180deg); }
 .photography__tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-bottom: 8px;
+  margin-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
 .photography__tabs button {
   min-height: var(--hit-field);
   border-bottom: 3px solid transparent;
-  font: 700 .875rem/1.2 var(--font-body);
-  color: var(--ink-2);
+  color: var(--ink);
+  font: 550 clamp(.82rem, 3.8vw, 1.03rem)/1.2 var(--font-body);
 }
-.photography__tabs button[aria-selected="true"] { border-color: var(--gold-ink); color: var(--gold-ink); }
+.photography__tabs button[aria-selected="true"] { border-color: var(--gold-ink); color: var(--gold-ink); font-weight: 750; }
 .photography__hero {
+  display: block;
   width: 100%;
-  height: clamp(95px, 28vw, 172px);
+  height: auto;
+  aspect-ratio: 2.06;
   object-fit: cover;
-  object-position: center 48%;
+  object-position: center 49%;
   border-radius: var(--r-card);
   background: var(--surface-2);
-  color: var(--ink);
 }
+.photography h2, .photography h3 { margin: 0; line-height: 1.16; }
+.photography h2 { font-size: clamp(1.11rem, 4.65vw, 1.38rem); }
+.photography h3 { font-size: 1.1rem; }
+.photography p { margin: 0; line-height: 1.35; }
+.photography__learning, .photography__lesson { display: grid; gap: 8px; }
+.photography__learning { margin-top: 11px; }
+#photoThemesTitle { margin-top: 4px; }
+.photography__lesson h2 { font-size: clamp(1.25rem, 5.3vw, 1.55rem); }
 .photography__card {
   display: grid;
-  gap: 7px;
-  margin-block: 8px;
-  padding: 9px 10px 10px;
+  gap: 8px;
+  margin-block: 9px;
+  padding: 10px 12px 12px;
   border: 1px solid var(--line);
   border-radius: var(--r-card);
   background: var(--surface);
 }
-.photography__card h2 { font-size: 1.05rem; line-height: 1.2; }
-.photography__card p { font-size: .875rem; line-height: 1.35; }
+.photography__card p { font-size: .94rem; }
+.photography__light-overview { display: grid; gap: 9px; margin-top: 22px; border-top: 1px solid var(--line); padding-top: 11px; }
 .photography__choices {
   display: flex;
-  gap: 1px;
-  padding: 1px;
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
-  background: var(--surface-2);
+  background: var(--surface);
 }
-.photography__choices button, .photography__answers button, .photography__themes button, .photography__action {
+.photography__choices button, .photography__choices--light button,
+.photography__themes button, .photography__action {
   min-width: var(--hit-field);
   min-height: var(--hit-field);
   color: var(--ink);
-  font: 650 .875rem/1.2 var(--font-body);
+  font: 600 .91rem/1.15 var(--font-body);
 }
-.photography__choices button { flex: 1 1 0; padding: 3px 6px; border-radius: 8px; }
-.photography__choices button[aria-pressed="true"], .photography__primary {
+.photography__choices button { flex: 1 1 0; padding: 4px; }
+.photography__choices button + button { border-inline-start: 1px solid var(--line); }
+.photography__choices button[aria-pressed="true"], .photography__choices--light button[aria-pressed="true"], .photography__primary {
   background: var(--aviandra-gold-active);
   color: var(--aviandra-on-gold);
+  border-radius: var(--r-sm);
+  font-weight: 750;
 }
 .photography__hours--scroll { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
-.photography__hours--scroll button { flex: 0 0 30%; scroll-snap-align: start; }
-.photography__weather-tip { min-width: 0; font-size: .875rem; line-height: 1.25; }
-.photography__weather-tip strong { display: block; margin-bottom: 2px; }
-.photography__weather-tip [data-photo-period] { color: var(--gold-ink); font-size: .8125rem; font-weight: 700; }
-.photography__values {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0;
-}
-.photography__values > div { min-width: 0; padding: 3px 4px 3px 6px; }
+.photography__hours--scroll button { flex: 0 0 31%; scroll-snap-align: start; }
+.photography__weather-tip { font-size: .94rem; }
+.photography__weather-tip [data-photo-period] { font-weight: 750; }
+.photography__values { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 4px 0 0; }
+.photography__values > div { min-width: 0; padding: 3px 4px; text-align: center; }
 .photography__values > div + div { border-inline-start: 1px solid var(--line); }
-.photography__values dt { font-size: .75rem; color: var(--ink-2); }
-.photography__values dd { margin-top: 2px; font-size: clamp(.875rem, 3.8vw, 1.125rem); font-weight: 750; overflow-wrap: anywhere; }
-.photography__settings p { color: var(--ink-2); font-size: .8125rem; margin-top: 5px; }
-.photography__settings p:empty { display: none; }
-.photography__options { border-top: 1px solid var(--line); }
+.photography__values dt { font-size: .85rem; color: var(--ink); }
+.photography__values dd {
+  margin: 4px 0 0;
+  font-size: clamp(.98rem, 4.6vw, 1.42rem);
+  line-height: 1.13;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+.photography__settings p { color: var(--ink-2); font-size: .84rem; margin-top: 6px; }
 .photography__options summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 7px;
   min-height: var(--hit-field);
-  padding-inline: 3px;
   list-style: none;
   cursor: pointer;
-  font-size: .875rem;
+  font: 650 1rem/1.2 var(--font-body);
 }
 .photography__options summary::-webkit-details-marker { display: none; }
-.photography__options summary svg { color: var(--gold-ink); width: 16px; height: 16px; }
+.photography__options summary svg { color: var(--gold-ink); width: 19px; height: 19px; flex: none; }
 .photography__options[open] > summary svg { transform: rotate(180deg); }
-.photography__options fieldset { border: 0; min-width: 0; margin-bottom: 8px; }
-.photography__options legend { margin-bottom: 5px; font-size: .8125rem; font-weight: 700; }
-.photography__choices--light { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.photography__location h2 { display: flex; align-items: center; gap: 5px; }
-.photography__location p { color: var(--ink-2); }
-.photography__action {
-  width: 100%;
-  padding: 5px 8px;
+.photography__adjust { padding-block-start: 0; }
+.photography__adjust[open] > summary { border-bottom: 1px solid var(--line); }
+.photography__options fieldset { border: 0; min-width: 0; padding: 0; margin: 5px 0 0; }
+.photography__options legend { margin-bottom: 5px; font-size: .89rem; font-weight: 700; }
+.photography__choices--light { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
+.photography__choices--light button {
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
+  background: var(--surface);
+  padding: 4px;
 }
-.photography__action:disabled { background: var(--surface-2); color: var(--ink-2); cursor: default; }
-.photography button:focus-visible, .photography summary:focus-visible {
+.photography__location, .species-photo-entry {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 24px minmax(0,1fr) 19px;
+  align-items: center;
+  padding: 8px 11px;
+  gap: 10px;
+  min-height: var(--hit-field);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: start;
+}
+.photography__location span, .species-photo-entry span { display: grid; min-width: 0; gap: 2px; }
+.photography__location small, .species-photo-entry small { color: var(--ink-2); font-size: .83rem; line-height: 1.23; }
+.photography__location svg, .species-photo-entry svg { width: 100%; height: auto; color: var(--gold-ink); }
+.species-photo-entry .ui-icon:last-child { margin: 0; }
+.photography button:focus-visible, .photography summary:focus-visible, .photography__answers label:has(input:focus-visible) {
   outline: 2px solid var(--gold-ink);
   outline-offset: -2px;
 }
-.photography__themes, .photography__frames {
+.photography__themes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+.photography__themes button {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-.photography__themes button, .photography__answers button {
-  display: flex;
+  grid-template-columns: 31px minmax(0,1fr);
   align-items: center;
-  gap: 5px;
-  padding: 6px 7px;
+  gap: 8px;
+  min-height: 53px;
+  padding: 6px 9px;
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
+  background: var(--surface);
   text-align: start;
   overflow-wrap: anywhere;
 }
-.photography__themes button { min-height: 54px; }
-.photography__themes button svg { flex: none; width: 16px; height: 16px; color: var(--gold-ink); }
-.photography__themes button[aria-expanded="true"], .photography__answers button[aria-pressed="true"] {
-  border-color: var(--gold-ink);
-  background: var(--surface-2);
+.photography__themes button svg, .photography__exercise-label svg { width: 100%; height: 31px; color: var(--gold-ink); }
+.photography__frames { display: grid; grid-template-columns: minmax(0,.66fr) minmax(0,1fr); gap: 9px; margin-top: 5px; }
+.photography__frames figure, .photography__situation-image { margin: 0; min-width: 0; }
+.photography__frames figure > div { height: clamp(123px,44vw,267px); overflow: hidden; border-radius: var(--r-sm); }
+.photography__frames img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
+.photography__frames figure:first-child img { transform: scale(1.6); transform-origin: 50% 49%; }
+.photography__frames figcaption { margin-top: 5px; text-align: center; font-size: .85rem; }
+.photography__exercise-label { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 8px; font-weight: 700; }
+.photography__exercise .photography__options { border-top: 1px solid var(--line); }
+.photography__question, .photography__result { display: grid; gap: 12px; }
+.photography__step { font-size: 1.05rem; font-weight: 750; }
+.photography progress { width: 100%; height: 7px; border: 0; border-radius: 999px; accent-color: var(--gold-ink); }
+.photography progress::-webkit-progress-bar { background: var(--line); border-radius: 999px; }
+.photography progress::-webkit-progress-value { background: var(--gold-ink); border-radius: 999px; }
+.photography__situation-image { position: relative; }
+.photography__situation-image img { display: block; width: 100%; aspect-ratio: 2.1; object-fit: cover; object-position: center 45%; border-radius: var(--r-card); }
+.photography__situation-image figcaption { position: absolute; inset: auto auto 6px 6px; padding: 3px 7px; border-radius: 5px; background: #0d231a; color: #fff5e3; font-size: .75rem; }
+.photography__situation { font-size: clamp(1rem, 4.2vw, 1.19rem); }
+.photography__question h2 { font-size: clamp(1.2rem,5vw,1.52rem); }
+.photography__answers { display: grid; gap: 6px; }
+.photography__answers label {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: var(--hit-field);
+  min-width: 0;
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font-size: clamp(.98rem,4.2vw,1.17rem);
+  cursor: pointer;
 }
-#photoLesson { display: grid; gap: 6px; padding: 8px 0; }
-.photography__frames img { width: 100%; height: 125px; object-fit: cover; object-position: 50% 63%; border-radius: var(--r-sm); }
-.photography__frames figure:first-child img { object-position: 49% 59%; }
-.photography__frames figure:last-child img { object-fit: contain; background: var(--surface-2); }
-.photography__frames figcaption { margin-top: 3px; font-size: .8125rem; color: var(--ink-2); }
-.photography__answers, .photography__reason { display: grid; gap: 5px; }
-.photography__answers button::before {
-  content: "";
-  width: 15px;
-  height: 15px;
-  flex: none;
-  border: 1px solid var(--gold-ink);
+.photography__answers label:has(input:checked) { border-color: var(--gold-ink); box-shadow: inset 0 0 0 1px var(--gold-ink); }
+.photography__answers input {
+  appearance: none;
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  border: 2px solid var(--ink-2);
   border-radius: 50%;
+  flex: none;
 }
-.photography__answers button[aria-pressed="true"]::before { background: var(--gold-ink); box-shadow: inset 0 0 0 3px var(--surface-2); }
-.photography progress { width: 100%; height: 8px; accent-color: var(--gold-ink); }
-.photography__step { color: var(--ink-2); }
-
-.species-photo-entry { min-height: var(--hit-field); width: 100%; }
-.species-photo-entry .ui-icon:last-child { margin-inline-start: auto; }
+.photography__answers input:checked { border-color: var(--gold-ink); background: var(--gold-ink); box-shadow: inset 0 0 0 4px var(--surface); }
+.photography__action { width: 100%; padding: 5px 8px; }
+.photography__primary { min-height: 53px; margin-top: 7px; font-size: clamp(1.03rem,4.5vw,1.23rem); }
+.photography__primary:disabled { background: var(--surface-2); color: var(--ink-2); cursor: default; }
+.photography__text-action { text-decoration: underline; text-underline-offset: .24em; font-weight: 500; }
+.photography__result h2 { font-size: clamp(1.65rem,6.6vw,2.1rem); }
+.photography__result .photography__values { border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+.photography__result .photography__values > div { padding: 15px 4px; }
+.photography__result .photography__reason { margin: 4px 0 7px; }
+@media (max-width: 360px) {
+  .photography__themes button { grid-template-columns: 25px minmax(0,1fr); gap: 6px; padding: 5px 6px; }
+  .photography__choices button { font-size: .84rem; }
+}

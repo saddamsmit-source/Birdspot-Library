@@ -46,14 +46,21 @@ const TIPS = {
 };
 
 /** Both entry points use the same tip for the same current conditions. */
-export function photoWeatherTip(conditions) {
+export function photoWeatherTip(conditions, {speciesId, family} = {}) {
   const warning = photoWarning(conditions?.weather_code);
   if (warning) return { title: warning, text: warning === 'Onweer' ? 'Stel foto’s uit bij onweer.' : 'Stel foto’s uit bij gladheid.' };
   if (conditions?.is_day === 0) return { title: 'Donker', text: 'Wacht op daglicht.' };
   const light = weatherLight(conditions);
   if (!light) return { title: 'Weer niet beschikbaar', text: 'Kies het licht zelf.' };
   if (conditions.wind_speed_10m >= 8) return { title: 'Wind · bewegende takken', text: 'Zoek beschutting bij wind.' };
+  if (light === 'bright' && WHITE_SPECIES.has(speciesId)) return { ...TIPS[light], text: 'Bewaar detail in witte veren.' };
+  if (light === 'bright' && QUICK_FAMILIES.has(family)) return { ...TIPS[light], text: 'Kies een korte sluitertijd.' };
   return TIPS[light];
+}
+
+export function photoWeatherSummary(conditions, profile) {
+  const {title, text} = photoWeatherTip(conditions,profile);
+  return `${title.split(' · ')[0]} · ${text}`;
 }
 
 export function photoSettings({ speciesId, family, motion, light, distance, wind }) {

@@ -1,0 +1,268 @@
+"""The seven approved photography states, the shared entry points and the catalogue."""
+from datetime import datetime
+import os
+from pathlib import Path
+import threading
+
+from playwright.sync_api import expect, sync_playwright
+
+from test_gps01_weerlocatie import GPS, PAYLOAD, SUN, WEATHER
+from test_species_approved_designs import Quiet, Server, open_bird
+from test_species_redesign import close_species, guide
+from test_ux03c_afwerking import SWEEP
+
+
+NOW = '2026-12-05T08:50'
+FIXTURE = {
+    'current': {**PAYLOAD['current'], 'time': NOW, 'weather_code':3, 'cloud_cover':80,
+                'is_day':1, 'shortwave_radiation':100, 'wind_speed_10m':2},
+    'hourly': {'time':['2026-12-05T09:00','2026-12-05T10:00'], 'weather_code':[0,3],
+               'cloud_cover':[15,80], 'is_day':[1,1], 'shortwave_radiation':[123,110],
+               'wind_speed_10m':[2,2]},
+}
+SHOTS = os.environ.get('AVIANDRA_PHOTO_SHOTS')
+
+
+def open_app(page, origin):
+    page.clock.set_fixed_time(datetime.fromisoformat('2026-12-05T08:50:00+01:00'))
+    page.goto(origin, wait_until='domcontentloaded', timeout=30000)
+    page.locator('#birdspotSplash').wait_for(state='detached', timeout=30000)
+
+
+def capture(page, name, enabled):
+    if SHOTS and enabled:
+        dest = Path(SHOTS)
+        dest.mkdir(parents=True,exist_ok=True)
+        page.evaluate('document.fonts.ready')
+        page.screenshot(path=str(dest/(name+'.png')),animations='disabled')
+
+
+def accessible(page):
+    too_small = page.locator('.photography').evaluate("""panel => [...panel.querySelectorAll('button, summary, label:has(input[type=radio])')]
+      .filter(el => el.getClientRects().length)
+      .filter(el => el.offsetHeight < 44 || el.offsetWidth < 44)
+      .map(el => el.textContent.trim())""")
+    assert not too_small, too_small
+    assert page.locator('.photography').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    assert page.locator('#main-view').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    problems = page.evaluate(SWEEP,'.photography')
+    assert not problems, problems
+
+
+def expect_overview(page):
+    expect(page.get_by_role('tab',name='Tips & tricks')).to_have_attribute('aria-selected','true')
+    expect(page.get_by_role('button',name='Nu',exact=True)).to_have_attribute('aria-pressed','true')
+    expect(page.locator('[data-photo-theme]')).to_have_text([
+        'Licht & weer','Camera-instellingen','Scherpstellen','Vlucht & actie','Compositie & omgeving','In het veld',
+    ])
+    assert page.locator('#photoTipsPanel').evaluate("""panel => {
+      const by = s => panel.querySelector(s);
+      return ['.photography__hero','#photoLearningTitle','#photoThemesTitle','#photoTodayTitle'].every((s,i,array) =>
+        !i || (by(array[i-1]).compareDocumentPosition(by(s)) & Node.DOCUMENT_POSITION_FOLLOWING));
+    }""")
+
+
+def answer(page, name, action='Volgende vraag'):
+    page.get_by_role('radio',name=name,exact=True).check()
+    if action:
+        page.get_by_role('button',name=action,exact=True).click()
+
+
+def menu_workflow(browser, origin, width, height, theme):
+    with browser.new_context(viewport={'width':width,'height':height}, color_scheme=theme,
+            timezone_id='Europe/Amsterdam', geolocation=GPS, permissions=['geolocation'],
+            service_workers='block', has_touch=True, reduced_motion='reduce') as context:
+        failures = []
+        requests = []
+        def weather(route):
+            requests.append(route.request.url)
+            route.fulfill(status=200,json=FIXTURE)
+        context.route(WEATHER,weather)
+        context.add_init_script(SUN)
+        page = context.new_page()
+        page.on('pageerror',lambda error: failures.append(str(error)))
+        open_app(page,origin)
+        shots = width==390 and theme=='dark'
+        entry = page.locator('.home-phototip')
+        expect(page.locator('#homePhotoTip')).to_have_text('Stel scherp op het oog.')
+        expect(page.locator('#sunSection .golden-now')).to_be_visible()
+        assert page.locator('#homePhotoTip').evaluate("el => el.getBoundingClientRect().height <= parseFloat(getComputedStyle(el).lineHeight) * 2 + 1")
+        assert (entry.bounding_box() or {})['height']>=44
+        entry.evaluate("el => el.closest('.home-weather').scrollIntoView({block:'start'})")
+        capture(page,'01-home',shots)
+        home_position = page.locator('#main-view').evaluate('el => el.scrollTop')
+        entry.click()
+        expect_overview(page)
+        assert page.locator('.photography__hero').evaluate('image => image.decode().then(() => image.naturalWidth>0)')
+        accessible(page)
+        capture(page,'03-tips',shots)
+
+        page.get_by_role('button',name='Geoefend',exact=True).click()
+        composition = page.get_by_role('button',name='Compositie & omgeving',exact=True)
+        composition.click()
+        expect(page.get_by_role('heading',name='Geef de vogel kijkruimte',exact=True)).to_be_visible()
+        frames = page.locator('.photography__frames img')
+        assert frames.evaluate_all('imgs => imgs.length === 2 && imgs[0].src === imgs[1].src')
+        expect(page.locator('.photography__frames figcaption')).to_have_text(['Vogelportret','Vogel in zijn omgeving'])
+        accessible(page)
+        capture(page,'04-compositie',shots)
+        page.get_by_text('Waarom dit werkt',exact=True).click()
+        expect(page.locator('.photography__exercise details')).to_have_attribute('open','')
+        page.go_back()
+        expect(composition).to_be_focused()
+        expect(page.get_by_role('button',name='Geoefend',exact=True)).to_have_attribute('aria-pressed','true')
+
+        page.get_by_role('button',name='Camera-instellingen',exact=True).click()
+        hours = page.get_by_role('group',name='Tijd',exact=True)
+        expect(hours.get_by_role('button')).to_have_text(['Nu','09:00','10:00'])
+        hours.get_by_role('button',name='Verwachting 10:00').click()
+        expect(page.locator('[data-photo-period]')).to_have_text('Verwachting · 10:00')
+        panel = page.get_by_role('region',name='Foto-instellingen',exact=True)
+        expect(panel.locator('.photography__values dd')).to_have_text(['1/640 s','f/4–5,6','Auto'])
+        accessible(page)
+        capture(page,'05-camera',shots)
+        panel.get_by_role('button',name='Schemer',exact=True).click()
+        expect(panel.locator('[data-photo-shutter]')).to_have_text('1/400 s')
+        panel.get_by_role('button',name='Automatisch',exact=True).click()
+        page.locator('.photography__back').click()
+        page.locator('.photography__back').click()
+        expect(page.locator('.home-phototip')).to_be_focused()
+        expect(page.locator('#homePhotoTip')).to_have_text('Stel scherp op het oog.')
+        assert abs(page.locator('#main-view').evaluate('el => el.scrollTop')-home_position)<=2
+
+        page.locator('.home-phototip').click()
+        expect_overview(page)
+        page.get_by_role('tab',name='Instellingenquiz',exact=True).click()
+        quiz = page.locator('#photoQuizPanel')
+        answer(page,'In vlucht')
+        answer(page,'Bewolkt')
+        answer(page,'Veraf')
+        expect(quiz.locator('.photography__step')).to_have_text('Vraag 4 van 4')
+        answer(page,'Kortere sluitertijd',None)
+        expect(quiz.get_by_role('radio',name='Kortere sluitertijd')).to_be_checked()
+        assert quiz.locator('img').evaluate('image => image.decode().then(() => image.naturalWidth>0)')
+        accessible(page)
+        capture(page,'06-vraag-4',shots)
+        page.get_by_role('button',name='Vorige vraag',exact=True).click()
+        expect(quiz.get_by_role('radio',name='Veraf')).to_be_checked()
+        page.get_by_role('button',name='Volgende vraag',exact=True).click()
+        expect(quiz.get_by_role('radio',name='Kortere sluitertijd')).to_be_checked()
+        page.get_by_role('button',name='Bekijk advies',exact=True).click()
+        expect(quiz.get_by_role('heading',name='Jouw startadvies',exact=True)).to_be_visible()
+        expect(quiz.locator('.photography__values dd')).to_have_text(['1/2000 s','f/4–5,6','Auto'])
+        accessible(page)
+        capture(page,'07-startadvies',shots)
+        page.get_by_role('button',name='Bekijk Vlucht & actie',exact=True).click()
+        expect(page.get_by_role('heading',name='Vlucht & actie',exact=True)).to_be_visible()
+        page.locator('.photography__back').click()
+        expect(quiz.get_by_role('heading',name='Jouw startadvies',exact=True)).to_be_visible()
+        page.get_by_role('button',name='Pas situatie aan',exact=True).click()
+        expect(quiz.get_by_role('radio',name='In vlucht')).to_be_checked()
+        answer(page,'Stilzittend')
+        expect(quiz.get_by_role('radio',name='Bewolkt')).to_be_checked()
+        page.get_by_role('button',name='Volgende vraag',exact=True).click()
+        expect(quiz.get_by_role('radio',name='Veraf')).to_be_checked()
+        page.get_by_role('button',name='Volgende vraag',exact=True).click()
+        answer(page,'Kleiner diafragma','Bekijk advies')
+        expect(quiz.locator('[data-photo-shutter]')).to_have_text('1/640 s')
+        page.get_by_role('button',name='Bekijk Camera-instellingen',exact=True).click()
+        expect(panel).to_be_visible()
+
+        guide(page)
+        tit = open_bird(page,'sp030','Pimpelmees')
+        tit.get_by_role('tab',name='Waar',exact=True).click()
+        expect(tit.locator('#guidePhotoEntryTip')).to_have_text('Bewolkt · Stel scherp op het oog.')
+        assert tit.get_by_role('button',name='Foto-instellingen',exact=True).bounding_box()['height']>=44
+        assert not page.evaluate(SWEEP,'#sdPanel-waar [data-photography-entry]')
+        capture(page,'02-waar',shots)
+        close_species(page)
+        swallow = open_bird(page,'sp114','Boerenzwaluw')
+        swallow.get_by_role('tab',name='Waar',exact=True).click()
+        month = swallow.locator('.guide-month-map')
+        month.get_by_role('button',name='Kaart inzoomen').click()
+        month.get_by_role('button',name='Winter',exact=True).click()
+        box = month.locator('.guide-month-svg').get_attribute('viewBox')
+        photo = swallow.get_by_role('button',name='Foto-instellingen',exact=True)
+        photo.scroll_into_view_if_needed()
+        top = swallow.evaluate('el => el.scrollTop')
+        photo.click()
+        expect_overview(page)
+        assert page.evaluate('history.state.birdspotTarget.speciesId')=='sp114'
+        page.locator('.photography__back').click()
+        expect(swallow.get_by_role('tab',name='Waar',exact=True)).to_have_attribute('aria-selected','true')
+        expect(month.locator('output')).to_have_text('januari')
+        expect(month.locator('.guide-month-svg')).to_have_attribute('viewBox',box)
+        expect(photo).to_be_focused()
+        assert abs(swallow.evaluate('el => el.scrollTop')-top)<=2
+        assert len(requests)==1,requests
+        assert not failures,failures
+        print(f'PASS zeven toestanden {width}×{height} {theme} · beide ingangen, focus, camera, quiz, contrast en tikvlak',flush=True)
+
+
+def no_weather(browser, origin):
+    with browser.new_context(viewport={'width':320,'height':568},service_workers='block',reduced_motion='reduce') as context:
+        context.route(WEATHER,lambda route: route.abort())
+        page=context.new_page()
+        open_app(page,origin)
+        page.locator('.home-phototip').click()
+        page.get_by_role('button',name='Camera-instellingen',exact=True).click()
+        expect(page.locator('[data-photo-weather-title]')).to_have_text('Weer niet beschikbaar')
+        page.get_by_role('button',name='Schemer',exact=True).click()
+        expect(page.locator('[data-photo-shutter]')).to_have_text('1/400 s')
+        page.get_by_role('tab',name='Instellingenquiz',exact=True).click()
+        answer(page,'In vlucht')
+        answer(page,'Schemer')
+        answer(page,'Veraf')
+        answer(page,'Kortere sluitertijd','Bekijk advies')
+        expect(page.locator('#photoQuizPanel [data-photo-shutter]')).to_have_text('1/1250 s')
+        print('PASS handmatige instellingen en quiz zonder actuele weergegevens',flush=True)
+
+
+CATALOG = """async ({start,amount}) => {
+    const root = new URL(document.baseURI);
+    const {navigate} = await import(new URL('src/app.js',root));
+    const {SPECIES} = await import(new URL('src/data/species.js',root));
+    const group = SPECIES.slice(start,start+amount);
+    for (const bird of group) {
+      navigate('species',{history:false,target:{speciesId:bird.id,linkedDetail:true}});
+      document.querySelector('#sdTab-waar').click();
+      const button = document.querySelector('#sdPanel-waar [data-photography-entry]');
+      if (!button?.querySelector('#guidePhotoEntryTip')?.textContent.trim()) throw Error(`${bird.id} mist de weergebonden ingang`);
+      button.click();
+      const remembered = history.state?.birdspotTarget;
+      if (remembered?.speciesId!==bird.id || remembered?.photoTab!=='tips' ||
+          document.querySelector('[data-photo-hour=now]')?.getAttribute('aria-pressed')!=='true') {
+        throw Error(`${bird.id} opent niet op Tips & tricks met Nu en de juiste soort`);
+      }
+      await new Promise(resolve => setTimeout(resolve,0));
+    }
+    return {checked:group.length,total:SPECIES.length};
+}"""
+
+
+def catalogue(browser, origin):
+    with browser.new_context(service_workers='block',reduced_motion='reduce') as context:
+        context.route(WEATHER,lambda route: route.abort())
+        total = None
+        count = 0
+        while total is None or count<total:
+            page=context.new_page()
+            open_app(page,origin)
+            result = page.evaluate(CATALOG,{'start':count,'amount':60})
+            page.close()
+            assert result['checked']>0
+            count += result['checked']
+            total = result['total']
+        print(f'PASS fotografie-ingang met juiste context op {count}/{total} soortkaarten',flush=True)
+
+
+if __name__ == '__main__':
+    with Server(('127.0.0.1',0),Quiet) as server,sync_playwright() as pw:
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        origin = f'http://127.0.0.1:{server.server_port}/'
+        with pw.chromium.launch() as browser:
+            for width,height in ((390,844),(320,568),(360,780),(430,932)):
+                for theme in ('dark','light'):
+                    menu_workflow(browser,origin,width,height,theme)
+            no_weather(browser,origin)
+            catalogue(browser,origin)

@@ -1,4 +1,6 @@
 import { appIcon } from '../../utils/icons.js';
+import { assetUrl } from '../../utils/assetUrl.js';
+import { escHtml } from '../../utils/html.js';
 import { DISTANCES, LIGHT_CHOICES, MOTIONS, displayValue, photoSettings } from './settings.js';
 
 const LEVELS = ['Beginner', 'Geoefend', 'Ervaren'];
@@ -51,136 +53,134 @@ const PERCHED_QUESTION = {
   correct: 'aperture', explanation: 'Een kleiner diafragma kan meer van kop en snavel scherp houden.', theme: 1,
 };
 
-export function learningMarkup() {
-  return `<section class="photography__card photography__learning" aria-labelledby="photoLearningTitle">
-    <h2 id="photoLearningTitle">Tips oefenen</h2>
-    <div class="photography__choices" role="group" aria-label="Niveau">
-      ${LEVELS.map((label, index) => `<button type="button" value="${index}" data-photo-level aria-pressed="${index === 0}">${label}</button>`).join('')}
+export const COMPOSITION_PHOTO = 'assets/aviandra-intro-still.avif';
+const FLIGHT_PHOTO = 'assets/species/sp081.webp';
+export const CAMERA_THEME = 1;
+
+function levelsMarkup(selected) {
+  return `<div class="photography__choices" role="group" aria-label="Niveau">
+    ${LEVELS.map((label, index) => `<button type="button" value="${index}" data-photo-level
+      aria-pressed="${index === selected}">${label}</button>`).join('')}
+  </div>`;
+}
+
+export function overviewMarkup(level) {
+  return `<img class="photography__hero" src="${assetUrl(COMPOSITION_PHOTO)}" width="720" height="1280"
+    alt="IJsvogel op een tak boven water">
+  <section class="photography__learning" aria-labelledby="photoLearningTitle">
+    <h2 id="photoLearningTitle">Niveau</h2>${levelsMarkup(level)}
+    <h2 id="photoThemesTitle">Thema’s</h2>
+    <div class="photography__themes" role="group" aria-labelledby="photoThemesTitle">
+      ${THEMES.map(({ title, icon }, index) => `<button type="button" value="${index}" data-photo-theme>
+        ${appIcon(icon)}<span>${title}</span></button>`).join('')}
     </div>
-    <div class="photography__themes" role="group" aria-label="Thema’s">
-      ${THEMES.map(({ title, icon }, index) => `<button type="button" value="${index}" data-photo-theme
-        aria-expanded="false" aria-controls="photoLesson">${appIcon(icon)} <span>${title}</span></button>`).join('')}
-    </div>
-    <div id="photoLesson" hidden></div>
   </section>`;
 }
 
-export function mountLearning(page, { profile, picture, eventOptions }) {
-  const [tipsTab, quizTab] = page.querySelectorAll('.photography__tabs [role="tab"]');
-  const [tips, quiz] = [page.querySelector('#photoTipsPanel'), page.querySelector('#photoQuizPanel')];
-  const lesson = tips.querySelector('#photoLesson');
-  let level = 0;
-  let theme = null;
-  let step = 0;
-  const answers = {};
+export function themeMarkup(theme, level) {
+  const {title, icon, lessons} = THEMES[theme];
+  const [lesson, practice, reason] = lessons[level];
+  const photo = assetUrl(COMPOSITION_PHOTO);
+  return `<section class="photography__lesson" aria-labelledby="photoLessonTitle">
+    <h2 id="photoLessonTitle" tabindex="-1">${title}</h2>
+    ${levelsMarkup(level)}
+    ${theme === 4 ? `<div class="photography__frames">
+      <figure><div><img src="${photo}" alt="IJsvogel in een krap kader"></div><figcaption>Vogelportret</figcaption></figure>
+      <figure><div><img src="${photo}" alt="Dezelfde ijsvogel met tak en water in beeld"></div><figcaption>Vogel in zijn omgeving</figcaption></figure>
+    </div>` : ''}
+    <section class="photography__card photography__exercise" aria-labelledby="photoExerciseTitle">
+      <p class="photography__exercise-label">${appIcon(icon)} Probeer in het veld</p>
+      <h3 id="photoExerciseTitle">${lesson}</h3><p>${practice}</p>
+      <details class="photography__options"><summary>Waarom dit werkt ${appIcon('chevronDown')}</summary><p>${reason}</p></details>
+    </section>
+  </section>`;
+}
 
-  function showTab(tab) {
-    const inQuiz = tab === quizTab;
-    for (const button of [tipsTab, quizTab]) {
-      button.setAttribute('aria-selected', String(button === tab));
-      button.tabIndex = button === tab ? 0 : -1;
-    }
-    tips.hidden = inQuiz;
-    quiz.hidden = !inQuiz;
-  }
+export function adviceValues(advice) {
+  const values = [['shutter','Sluitertijd'],['aperture','Diafragma'],['iso','ISO']];
+  return `<dl class="photography__values" aria-label="Startadvies">${values.map(([key,label]) =>
+    `<div><dt>${label}</dt><dd data-photo-${key}>${escHtml(displayValue(key,advice[key]))}</dd></div>`).join('')}</dl>`;
+}
 
-  function showLesson() {
-    tips.querySelectorAll('[data-photo-level]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.value) === level)));
-    tips.querySelectorAll('[data-photo-theme]').forEach(button => button.setAttribute('aria-expanded', String(Number(button.value) === theme)));
-    lesson.hidden = theme === null;
-    if (lesson.hidden) return;
-    const [title, practice, reason] = THEMES[theme].lessons[level];
-    lesson.innerHTML = `<h3 tabindex="-1">${THEMES[theme].title}</h3>
-      ${theme === 4 ? `<div class="photography__frames">
-        <figure><img src="${picture}" alt="IJsvogel in een krap kader"><figcaption>Vogelportret</figcaption></figure>
-        <figure><img src="${picture}" alt="IJsvogel met tak en water in beeld"><figcaption>Vogel en omgeving</figcaption></figure>
-      </div>` : ''}
-      <h4>${title}</h4><p>${practice}</p>
-      <details class="photography__options"><summary>Waarom dit werkt ${appIcon('chevronDown')}</summary><p>${reason}</p></details>`;
-  }
+function situation(answers) {
+  return QUESTIONS.map(({ key, options }) => options.find(([value]) => value === answers[key])?.[1]).filter(Boolean).join(' · ');
+}
 
-  function lastQuestion() { return answers.motion === 'flight' ? FLIGHT_QUESTION : PERCHED_QUESTION; }
+function situationMarkup(answers, speciesId) {
+  const flying = answers.motion === 'flight';
+  const name = flying ? 'Blauwe Reiger' : 'IJsvogel';
+  const differentSpecies = speciesId && speciesId !== (flying ? 'sp081' : 'sp075');
+  return `<figure class="photography__situation-image">
+    <img src="${assetUrl(flying ? FLIGHT_PHOTO : COMPOSITION_PHOTO)}" alt="${name} ${flying ? 'in vlucht boven water' : 'op een tak'}">
+    ${differentSpecies ? `<figcaption>Voorbeeld · ${name}</figcaption>` : ''}
+  </figure><p class="photography__situation">${situation(answers)}</p>`;
+}
+
+export function mountQuiz(quiz, { profile, state, openTheme, eventOptions }) {
+  const {answers} = state;
+  const lastQuestion = () => answers.motion === 'flight' ? FLIGHT_QUESTION : PERCHED_QUESTION;
+  const currentQuestion = () => [...QUESTIONS, lastQuestion()][state.step];
 
   function showQuestion(focus = false) {
-    const question = [...QUESTIONS, lastQuestion()][step];
+    const question = currentQuestion();
     const selected = answers[question.key];
-    quiz.innerHTML = `<section class="photography__card">
-      <p class="photography__step">Vraag ${step + 1} van 4</p>
-      <progress value="${step + 1}" max="4" aria-label="Quizvoortgang"></progress>
+    quiz.innerHTML = `<section class="photography__question">
+      <p class="photography__step">Vraag ${state.step + 1} van 4</p>
+      <progress value="${state.step + 1}" max="4" aria-label="Quizvoortgang"></progress>
+      ${state.step === 3 ? situationMarkup(answers,profile.speciesId) : ''}
       <h2 tabindex="-1" id="photoQuestion">${question.title}</h2>
-      <div class="photography__answers" role="group" aria-labelledby="photoQuestion">
-        ${question.options.map(([value, name]) => `<button type="button" value="${value}" data-quiz-answer aria-pressed="${selected === value}">${name}</button>`).join('')}
+      <div class="photography__answers" role="radiogroup" aria-labelledby="photoQuestion">
+        ${question.options.map(([value, name]) => `<label><input type="radio" name="aviandra-photo-answer" value="${value}"
+          data-quiz-answer${selected === value ? ' checked' : ''}><span>${name}</span></label>`).join('')}
       </div>
       <button type="button" class="photography__action photography__primary" data-quiz-next ${selected ? '' : 'disabled'}>
-        ${step === 3 ? 'Bekijk advies' : 'Volgende vraag'}
+        ${state.step === 3 ? 'Bekijk advies' : 'Volgende vraag'}
       </button>
-      ${step > 0 ? '<button type="button" class="photography__action" data-quiz-back>Vorige vraag</button>' : ''}
+      ${state.step > 0 ? '<button type="button" class="photography__action photography__text-action" data-quiz-back>Vorige vraag</button>' : ''}
     </section>`;
     if (focus) quiz.querySelector('h2').focus();
   }
 
-  function showResult() {
+  function showResult(focus = false) {
     const advice = photoSettings({ ...profile, ...answers });
     const question = lastQuestion();
-    const labels = QUESTIONS.map(({ key, options }) => options.find(([value]) => value === answers[key])[1]);
-    quiz.innerHTML = `<section class="photography__card">
-      <h2 tabindex="-1">Jouw startadvies</h2><p>${labels.join(' · ')}</p>
-      <dl class="photography__values">
-        <div><dt>Sluitertijd</dt><dd>${advice.shutter}</dd></div>
-        <div><dt>Diafragma</dt><dd>${displayValue('aperture', advice.aperture)}</dd></div>
-        <div><dt>ISO</dt><dd>${displayValue('iso', advice.iso)}</dd></div>
-      </dl>
-      <div class="photography__reason"><h3>Waarom deze keuze?</h3>
+    quiz.innerHTML = `<section class="photography__result">
+      <h2 tabindex="-1">Jouw startadvies</h2><p class="photography__situation">${situation(answers)}</p>
+      ${adviceValues(advice)}
+      <div class="photography__card photography__reason"><h3>Waarom deze keuze?</h3>
         <p>${answers.technique === question.correct ? question.explanation : `Probeer ${question.options.find(([key]) => key === question.correct)[1].toLowerCase()}. ${question.explanation}`}</p>
-        <p>${advice.tip}</p>
       </div>
       <button type="button" class="photography__action photography__primary" data-quiz-lesson>Bekijk ${THEMES[question.theme].title}</button>
-      <button type="button" class="photography__action" data-quiz-reset>Pas situatie aan</button>
+      <button type="button" class="photography__action photography__text-action" data-quiz-reset>Pas situatie aan</button>
     </section>`;
-    quiz.querySelector('h2').focus();
+    if (focus) quiz.querySelector('h2').focus();
   }
 
-  for (const tab of [tipsTab, quizTab]) {
-    tab.addEventListener('click', () => showTab(tab), eventOptions);
-    tab.addEventListener('keydown', event => {
-      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-      event.preventDefault();
-      const next = event.key === 'Home' ? tipsTab : event.key === 'End' ? quizTab : tab === tipsTab ? quizTab : tipsTab;
-      showTab(next);
-      next.focus();
-    }, eventOptions);
-  }
-  tips.addEventListener('click', event => {
-    const levelButton = event.target.closest('[data-photo-level]');
-    const themeButton = event.target.closest('[data-photo-theme]');
-    if (levelButton) { level = Number(levelButton.value); showLesson(); }
-    if (themeButton) {
-      const selected = Number(themeButton.value);
-      theme = theme === selected ? null : selected;
-      showLesson();
-      if (theme !== null) lesson.querySelector('h3').focus();
-    }
+  quiz.addEventListener('change', event => {
+    if (!event.target.matches('[data-quiz-answer]')) return;
+    const {key} = currentQuestion();
+    const {value} = event.target;
+    if (key === 'motion' && answers.motion !== value) delete answers.technique;
+    answers[key] = value;
+    quiz.querySelector('[data-quiz-next]').disabled = false;
   }, eventOptions);
   quiz.addEventListener('click', event => {
-    const answer = event.target.closest('[data-quiz-answer]');
-    if (answer) {
-      const key = [...QUESTIONS, lastQuestion()][step].key;
-      if (key === 'motion' && answers.motion !== answer.value) delete answers.technique;
-      answers[key] = answer.value;
-      quiz.querySelectorAll('[data-quiz-answer]').forEach(button => button.setAttribute('aria-pressed', String(button === answer)));
-      quiz.querySelector('[data-quiz-next]').disabled = false;
-    } else if (event.target.closest('[data-quiz-next]')) {
-      if (step === 3) showResult();
-      else { step++; showQuestion(true); }
+    if (event.target.closest('[data-quiz-next]')) {
+      if (state.step === 3) {
+        state.result = true;
+        showResult(true);
+      } else {
+        state.step++;
+        showQuestion(true);
+      }
     } else if (event.target.closest('[data-quiz-back], [data-quiz-reset]')) {
-      step = event.target.matches('[data-quiz-back]') ? step - 1 : 0;
+      state.step = event.target.closest('[data-quiz-back]') ? state.step - 1 : 0;
+      state.result = false;
       showQuestion(true);
     } else if (event.target.closest('[data-quiz-lesson]')) {
-      theme = lastQuestion().theme;
-      showTab(tipsTab);
-      showLesson();
-      lesson.querySelector('h3').focus();
+      openTheme(lastQuestion().theme);
     }
   }, eventOptions);
-  showQuestion();
+  if (state.result) showResult();
+  else showQuestion();
 }

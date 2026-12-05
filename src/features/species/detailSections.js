@@ -8,6 +8,7 @@
 import { observedVisually, observedBySound, validPin, observationMethodKey, OBSERVATION_BREAKDOWN } from '../sightings/evidence.js';
 import { CATEGORY_BADGES, SPECIES } from '../../data/species.js';
 import { KNOWLEDGE_SOURCES } from '../../data/speciesKnowledge.js';
+import { photoWeatherSummary } from '../photography/settings.js';
 import { monthSet, MONTH_NAMES } from '../../data/seasons.js';
 import { DISTRIBUTION, GBIF_YEARS, MAP_CELL, MAP_COLUMNS, MAP_MIN_RECORDS, MAP_PATHS, MAP_VIEW_BOX } from '../../data/speciesDistribution.js';
 import { GUIDE_COMPARISONS } from './guideComparisons.js';
@@ -779,8 +780,11 @@ function distributionMap(s) {
 
 /** Tab 3 — vaste gidsinhoud, onafhankelijk van het laden van eigen waarnemingen. */
 export function wherePanel(s) {
-  const out = [monthMapMarkup(s, distributionMap(s)),
-    `<button type="button" class="sd-action species-photo-entry" data-photography-entry>${icon('camera')} Foto-instellingen ${icon('chevronRight')}</button>`];
+  const out = [`<button type="button" class="sd-action species-photo-entry" data-photography-entry
+      aria-labelledby="guidePhotoEntryLabel" aria-describedby="guidePhotoEntryTip">
+      ${icon('camera')}<span><strong id="guidePhotoEntryLabel">Foto-instellingen</strong>
+      <small id="guidePhotoEntryTip">${esc(photoWeatherSummary(null))}</small></span>${icon('chevronRight')}
+    </button>`, monthMapMarkup(s, distributionMap(s))];
   const habitats = (s.regions || []).filter(r => HABITAT[r]);
   if (habitats.length) {
     out.push('<h3 class="sd-h" id="guideHabitat">Leefgebied</h3><div class="sd-habitats">' + habitats.map(r =>

@@ -1,7 +1,7 @@
 name: Birdspot GPS-01 weerlocatie QA
 on:
   pull_request:
-    paths: ['.github/workflows/gps01-weerlocatie-qa.yml', 'src/**', 'styles/**', 'sw.js', 'index.html', 'tests/test_gps01*', 'tests/test_fot_wee*', 'tests/test_cinematic_wetland.py']
+    paths: ['.github/workflows/gps01-weerlocatie-qa.yml', 'src/**', 'styles/**', 'sw.js', 'index.html', 'tests/test_gps01*', 'tests/test_fot_wee*', 'tests/test_cinematic_wetland.py', 'tests/test_photography_design.py']
 permissions:
   contents: read
 jobs:
@@ -22,6 +22,7 @@ jobs:
         run: |
           set -o pipefail
           python tests/test_gps01_weerlocatie.py 2>&1 | tee gps01.log
+          python tests/test_photography_design.py 2>&1 | tee fotografie.log
       - name: Tegenproef — dezelfde test faalt op 3644487 (1.27.34 vóór GPS-01)
         run: |
           mkdir -p /tmp/base && git archive 36444874c744c16bc007da919c5c4b61c6292d63 | tar -x -C /tmp/base
