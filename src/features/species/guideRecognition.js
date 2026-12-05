@@ -86,7 +86,8 @@ export function guideRecognition(bird, photos, trial = false) {
 }
 
 export function recognitionNote(entry) {
-  const text = entry.description || entry.row.text;
+  const provisional = entry.photo.flightReview?.startsWith('voorwaardelijk') || /^voorlopig/i.test(entry.description);
+  const text = (provisional ? entry.photo.alt : entry.description) || entry.row.text;
   const short = text?.length > 160 ? text.match(/^.+?[.!?](?=\s|$)/)?.[0] || text : text;
   return {title:entry.label, icon:entry.row.icon, text:short || '', general:!entry.description && Boolean(text), key:entry.key};
 }
@@ -102,12 +103,16 @@ export function guideRecognitionNote() {
 }
 
 function photoLinks(row) {
-  return row.photos.map(entry => `<div class="guide-recognition-view">
-    ${entry.key === row.key && entry.description ? `<p>${escHtml(entry.description)}</p>` : ''}
-    <button type="button" class="guide-photo-link" data-guide-gallery-return="${entry.index}"
-      aria-label="Naar foto ${entry.index + 1} · ${escHtml(entry.label)}">
-      ${appIcon('camera')}<span>${escHtml(entry.label)} · Naar foto</span>${appIcon('chevronRight')}
-    </button></div>`).join('');
+  return row.photos.map(entry => {
+    const shown = recognitionNote(entry).text;
+    const additional = entry.key !== row.key ? '' :
+      entry.description.startsWith(shown) ? entry.description.slice(shown.length).trim() : entry.description;
+    return `<div class="guide-recognition-view">${additional ? `<p>${escHtml(additional)}</p>` : ''}
+      <button type="button" class="guide-photo-link" data-guide-gallery-return="${entry.index}"
+        aria-label="Naar foto ${entry.index + 1} · ${escHtml(entry.label)}">
+        ${appIcon('camera')}<span>${escHtml(entry.label)} · Naar foto</span>${appIcon('chevronRight')}
+      </button></div>`;
+  }).join('');
 }
 
 export function guideRecognitionRows({rows, personal}) {

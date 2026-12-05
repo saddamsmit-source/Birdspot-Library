@@ -36,7 +36,6 @@ function detailIntro(bird,entries) {
   const links = [
     ['waar','guideHabitat','tree','Habitat','Leefgebied'],
     ['herkenning','sdVoice','soundwave','Geluid','Zang en roep'],
-    ['herkenning','guideRecognition','feather','Kenmerken','Kop, kleed en vlucht'],
     ['waar','guideDistribution','pin','Verspreiding','Open de kaart'],
   ];
   return {
@@ -53,8 +52,12 @@ function detailIntro(bird,entries) {
       ${comparisonLink}
     </div>`,
     content: `
-      ${snapshot ? `<section class="guide-quick-recognition" aria-labelledby="guideQuickTitle">
-        <h3 id="guideQuickTitle">Snel herkennen</h3><p class="guide-fieldmarks">${escHtml(snapshot)}</p></section>` : ''}
+      <section class="guide-quick-recognition" aria-labelledby="guideQuickTitle">
+        <h3 id="guideQuickTitle">Snel herkennen</h3>${snapshot ? `<p class="guide-fieldmarks">${escHtml(snapshot)}</p>` : ''}
+        <button type="button" class="guide-photo-link" data-guide-jump="herkenning" data-guide-anchor="guideRecognition">
+          ${appIcon('feather')}<span>Herkenningskenmerken</span>${appIcon('chevronRight')}
+        </button>
+      </section>
       <div class="guide-bird-facts" hidden>${dimensionTiles(bird)}<button type="button" class="guide-breeding" data-guide-jump="status" data-guide-anchor="guideSeason" hidden>
         ${appIcon('calendar')}<span>Broedperiode</span><strong></strong>
       </button></div>

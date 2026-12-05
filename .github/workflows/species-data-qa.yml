@@ -13,7 +13,10 @@ on:
       - "tests/test_species_redesign.py"
       - "tests/test_shared_species_detail.py"
       - "tests/test_species_approved_designs.py"
+      - "tests/test_aviandra_month_map.py"
       - "src/data/speciesMonthMaps.js"
+      - "src/data/speciesExtraMonthMaps.js"
+      - "tests/test_month_map_cells.mjs"
       - "styles/species-guide.css"
       - "src/data/seasons.js"
       - "src/features/map/**"
@@ -62,11 +65,15 @@ jobs:
         run: python tests/test_shared_species_detail.py
       - name: Approved species screens and offline month layers
         run: python tests/test_species_approved_designs.py
+      - name: Month map gestures, source and return to species
+        run: python tests/test_aviandra_month_map.py
       - name: Personal guide mobile QA
         run: python tests/test_personal_guide.py
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Verify the bundled grid and survey layers
+        run: node tests/test_month_map_cells.mjs
       - name: Private photo feedback API QA
         run: |
           npm ci --no-audit --no-fund

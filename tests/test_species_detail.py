@@ -136,15 +136,26 @@ def main():
                 p.locator(f'[data-sd-tab="{key}"]').click()
                 p.locator(f'#sdPanel-{key}').wait_for(state="visible", timeout=4000)
 
+            def species_photo_tip(name, text=None):
+                p.get_by_role('button', name='Foto-instellingen', exact=True).click()
+                p.get_by_role('button', name='Camera-instellingen', exact=True).click()
+                tip = p.get_by_role('heading', name=f'Fotografeer {name}', exact=True)
+                expect(tip).to_be_visible()
+                if text:
+                    expect(tip.locator('..')).to_contain_text(text)
+                p.locator('.photography__back').click()
+                p.locator('.photography__back').click()
+                expect(p.get_by_role('button', name='Foto-instellingen', exact=True)).to_be_focused()
+
             def assert_distribution_palette(label):
-                figure = p.locator('#sdPanel-waar .sd-distribution')
+                figure = p.locator('#sdPanel-waar .guide-month-map')
                 colors = ['rgb(243, 199, 68)', 'rgb(238, 152, 42)', 'rgb(223, 96, 38)', 'rgb(200, 61, 55)']
                 read_colors = "els => els.map(el => getComputedStyle(el).fill)"
                 assert figure.locator('.sd-distribution-legend svg circle').evaluate_all(read_colors) == colors
                 marks = figure.locator('.sd-distribution-marks circle')
                 bands = marks.evaluate_all("els => els.map(el => Number(el.dataset.band))")
                 assert marks.evaluate_all(read_colors) == [colors[band] for band in bands]
-                assert figure.get_by_text(f'Hoofdstatus: {label}', exact=True).is_visible()
+                assert figure.locator('.guide-map-status').inner_text() == label
 
             # Rietgors: eigen waarnemingen
             rg = next(s for s in species if s["id"] == "sp118")
@@ -172,7 +183,11 @@ def main():
             places = p.eval_on_selector_all('#sdPanel-waar .sd-places li', 'els => els.map(e => e.innerText.replace(/\\s+/g," ").trim())')
             assert places == ["Oostvaardersplassen 2×", "Lauwersmeer 1×"], places
             assert p.locator('#sdPanel-waar .sd-habitat').count() == len(rg["regions"])
-            distribution = p.locator('#sdPanel-waar .sd-distribution')
+            annual = p.get_by_role('button',name='Jaarrondkaart',exact=True)
+            if annual.count():
+                annual.click()
+            p.locator('.guide-month-source summary').click()
+            distribution = p.locator('#sdPanel-waar .guide-month-map')
             marks = distribution.locator('.sd-distribution-marks circle')
             actual = marks.evaluate_all("els => els.map(e => Number(e.dataset.band))")
             counts = p.evaluate("""async () => {
@@ -198,7 +213,7 @@ def main():
             assert_distribution_palette('Standvogel')
             assert "Rietgors" in distribution.locator('.sd-distribution-map').get_attribute('aria-label')
             assert "2020–2025" in distribution.inner_text()
-            assert distribution.get_by_role('link', name='eBird via GBIF').get_attribute('href') == "https://doi.org/10.15468/aomfnb"
+            assert distribution.get_by_role('link', name='EOD – eBird Observation Dataset via GBIF').get_attribute('href') == "https://doi.org/10.15468/aomfnb"
             assert distribution.locator('.sd-distribution-map').bounding_box()["width"] <= 390
             p.screenshot(path=str(SHOTS / "species_h2_waar_390.png"))
 
@@ -260,7 +275,7 @@ def main():
             assert p.locator('#sdPanel-herkenning .guide-recognition-row').count() == 0
             tab("waar")
             assert p.locator('#sdPanel-waar .sd-distribution-map').count() == 0
-            assert p.get_by_text("Voor deze soort is geen onderbouwde verspreidingskaart beschikbaar.").is_visible()
+            assert p.get_by_text("Kaartgegevens zijn nog niet beschikbaar.").is_visible()
             close_detail()
             print("H2-07 OK — compacte dwaalgast:", dg["nameNL"])
 
@@ -303,7 +318,8 @@ def main():
             tab("status")
             vals = p.eval_on_selector_all('#sdPanel-status .sd-breed .sd-tile__value', 'els => els.map(e => e.innerText)')
             b = ml["breeding"]
-            assert vals == [b["period"], b["eggs"], b["incubation"], b["fledging"], b["broods"]], vals
+            assert vals == [b["eggs"], b["incubation"], b["fledging"], b["broods"]], vals
+            expect(p.locator("#sdPanel-status .sd-breeding-period")).to_have_text(b["period"])
             facts = p.eval_on_selector_all('#sdPanel-status .sd-fact p', 'els => els.map(e => e.innerText)')
             assert facts == [ml["diet"], ml["behaviour"], ml["migration"]], facts
             assert p.locator('#sdPanel-status .sd-note').count() == 0
@@ -331,7 +347,8 @@ def main():
             assert 0 < first["y"] - (may["y"] + may["height"]) <= 6
             assert bar.locator('.sd-month[title="november"]').get_attribute('class') == 'sd-month'
             tab("waar")
-            p.locator('.guide-month-annual summary').click()
+            p.get_by_role('button',name='Jaarrondkaart',exact=True).click()
+            p.locator('.guide-month-source summary').click()
             assert_distribution_palette('Zomergast')
             close_detail()
 
@@ -882,8 +899,8 @@ def main():
             open_partner_card("Zilverplevier")
             expect(p.get_by_label("Nachtelijke vluchtroep van Zilverplevier")).to_have_count(1)
             tab("waar")
-            expect(p.locator(".sd-photo-tip")).to_contain_text("1/2000 s")
-            expect(p.get_by_role("heading", name="Leefgebied")).to_be_visible()
+            species_photo_tip("Zilverplevier", "1/2000 s")
+            expect(p.locator("#guideHabitat")).to_be_visible()
             tab("status")
             expect(p.locator(".sd-month-breeding .is-breeding")).to_have_count(0)
             close_detail()
@@ -915,7 +932,7 @@ def main():
             expect(p.get_by_text("Doorgaans mei tot half juli in het reguliere broedgebied", exact=True)).to_be_visible()
             expect(p.locator(".sd-month-breeding")).to_have_count(0)
             tab("waar")
-            expect(p.locator(".sd-photo-tip")).to_contain_text("lange wenkbrauw")
+            species_photo_tip("Bosruiter", "lange wenkbrauw")
             close_detail()
             print("H4-10 OK — Witgat/Bosruiter per kleed (tabs), vier roepen per soort en afzonderlijke Nederlandse broedstatus")
 
@@ -946,7 +963,7 @@ def main():
                     assert_photo_pair(cmp_card("Witgat").locator('.sd-cmp-panel:visible'), ["sp155-winter.webp", "sp156-winter.webp"])
                     assert_photo_pair(cmp_card("Bosruiter").locator('.sd-cmp-panel:visible'), ["sp155-juv.webp", "sp159-juv.webp"])
                 tab("waar")
-                expect(p.locator(".sd-photo-tip")).to_be_visible()
+                species_photo_tip(name)
                 tab("status")
                 if breeding_months:
                     expect(p.get_by_text(f"Gebruikelijke broedperiode · {breeding_months}", exact=True)).to_be_visible()

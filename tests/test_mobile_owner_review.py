@@ -300,6 +300,7 @@ def main():
             assert contrast(warning) >= 4.5
         notes.screenshot(path=str(SHOTS / 'mobile_owner_knowledge_390.png'))
         harrier.get_by_role('tab', name='Waar', exact=True).click()
+        harrier.locator('#guideHabitat').click()
         field = harrier.locator('.sd-habitat', has_text='Boerenland')
         heath = harrier.locator('.sd-habitat', has_text='Heide')
         expect(field.locator('svg[data-icon="field"]')).to_be_visible()

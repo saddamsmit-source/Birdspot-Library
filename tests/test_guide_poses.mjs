@@ -106,7 +106,9 @@ assert.ok(!photosFor('sp075', 'adult_m').includes('/assets/species/plumage/sp075
 assert.ok(photosFor('sp050', 'juv').includes('/assets/species/plumage/sp050-juv-review.webp'));
 for (const id of ['sp008', 'sp009']) {
   const s = species.get(id);
-  assert.ok(wherePanel(s).includes(s.photoTip));
+  const where = wherePanel(s);
+  assert.ok(s.photoTip && where.includes('data-photography-entry'));
+  assert.ok(!where.includes(s.photoTip)); // The original advice now sits on the photography page.
   assert.ok(GUIDE_PLUMAGE[id].juv && GUIDE_AUDIO[id].length);
 }
 const openQueue = JSON.parse(execFileSync(process.execPath, [
