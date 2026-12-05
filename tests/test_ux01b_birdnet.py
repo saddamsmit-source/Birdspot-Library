@@ -24,6 +24,7 @@ import http.server
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from observation_test_controls import registration_card
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import test_r3_audio as r3  # noqa: E402
@@ -57,7 +58,7 @@ def card_text(page, sid):
     r3.open_detail(page, sid)   # opent via kaartlijst; lijstkaart is dan zichtbaar geweest
     page.locator('#detailClose').click()
     page.locator('#detailSightingSheet').wait_for(state='detached', timeout=8000)
-    return page.locator(f'.sight-card[data-id="{sid}"]').inner_text()
+    return registration_card(page, sid).inner_text()
 
 
 def keyset(r):

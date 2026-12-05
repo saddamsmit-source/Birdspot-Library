@@ -33,6 +33,7 @@ import zipfile
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from observation_test_controls import registration_card
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_feature_reconciliation import boot  # noqa: E402
@@ -132,7 +133,7 @@ def open_detail(page, sid):
     page.locator('.nav-item[data-route="map"]').click()
     page.locator('#explorerSightingsBtn').click()
     page.locator('#sightingCards').wait_for(timeout=12000)
-    page.locator(f'.sight-card[data-id="{sid}"]').click()
+    registration_card(page, sid).click()
     page.locator('#detailSightingSheet.open').wait_for(timeout=10000)
 
 

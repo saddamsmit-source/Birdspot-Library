@@ -195,7 +195,7 @@ export async function deletePhoto(id) {
 }
 
 /** Zoekindex met bestandsgegevens, zonder mediabestanden te bewaren of te openen. */
-export async function getMediaMetadata() {
+export async function getMediaMetadata({ sightingAudio = false } = {}) {
   const db = await getDB();
   return new Promise((resolve, reject) => {
     const results = [];
@@ -206,7 +206,7 @@ export async function getMediaMetadata() {
         resolve(results);
         return;
       }
-      if (isPersonalGuidePhoto(cursor.value) || isPlaceEnvPhoto(cursor.value) || isSightingAudio(cursor.value)) {
+      if (isPersonalGuidePhoto(cursor.value) || isPlaceEnvPhoto(cursor.value) || (!sightingAudio && isSightingAudio(cursor.value))) {
         cursor.continue();
         return;
       }

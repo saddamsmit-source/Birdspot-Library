@@ -27,7 +27,8 @@ import { photoConditionsMarkup } from '../photography/conditions.js';
 import { photographyImage } from '../photography/photos.js';
 import { openPinPicker } from '../sightings/pinPicker.js';
 import { loadPlaces } from '../../data/places.js';
-import { OBSERVATION_BREAKDOWN, observationMethodKey, speciesTally } from '../sightings/evidence.js';
+import { OBSERVATION_BREAKDOWN, observationMethodKey } from '../sightings/evidence.js';
+import { observationMedia, observationTotals } from '../sightings/collection.js';
 import { availableYears, validDay } from '../insights/analytics.js';
 
 // ── Constanten ─────────────────────────────────────────────
@@ -338,15 +339,13 @@ function _revokeRecentThumbUrls() {
 // ══════════════════════════════════════════════════════════
 async function loadStats(el, ctx) {
   try {
-    const sightings  = (await getSightings()).filter(Boolean);
+    const sightings = (await getSightings()).filter(Boolean);
+    const media = await observationMedia(sightings).catch(() => null);
     if (ctx.destroyed) return;
-    // UX-03R: 'Soorten' = soorten op je lijst (centrale telregel), gelijk aan Profiel › Mijn lijsten
-    const speciesSet = speciesTally(sightings).counting;
-    const photoCount = sightings.reduce((n, s) => n + (s.photoIds?.length || 0), 0);
-
-    setStatVal(el, 'stat-species', speciesSet.size);
-    setStatVal(el, 'stat-total',   sightings.length);
-    setStatVal(el, 'stat-photos',  photoCount);
+    const totals = observationTotals(sightings, media);
+    setStatVal(el, 'stat-species', totals.species);
+    setStatVal(el, 'stat-total',   totals.sightings);
+    setStatVal(el, 'stat-photos',  totals.photos);
   } catch (_) {
     if (ctx.destroyed) return;
     ['stat-species','stat-total','stat-photos']

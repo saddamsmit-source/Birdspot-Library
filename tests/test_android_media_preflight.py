@@ -10,6 +10,7 @@ import io
 import threading
 from PIL import Image
 from playwright.sync_api import sync_playwright
+from observation_test_controls import registration_card
 
 from test_pilot_offline_new_sighting import Quiet, Server, boot, check_real_photo
 
@@ -147,7 +148,7 @@ def main():
                     const app = await import('/src/app.js');
                     app.navigate('sightings');
                 }""")
-                card = page.locator(f'.sight-card[data-id="{sighting_id}"]')
+                card = registration_card(page, sighting_id)
                 card.wait_for(state="visible", timeout=12000)
                 page.wait_for_function("""id => {
                     const card = document.querySelector('.sight-card[data-id="' + id + '"]');

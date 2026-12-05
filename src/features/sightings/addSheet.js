@@ -32,7 +32,7 @@
 import { appIcon, observationIcon } from '../../utils/icons.js';
 import { SPECIES } from '../../data/species.js';
 import { openPinPicker } from './pinPicker.js';
-import { normalizeEvidence, validPin, OBSERVATION_METHODS, BREEDING_BEHAVIORS, SELF_CHECK_NOTE } from './evidence.js';
+import { normalizeEvidence, validPin, OBSERVATION_METHODS, BREEDING_BEHAVIORS, SELF_CHECK_NOTE, isBirdIdObservation } from './evidence.js';
 import { addSighting, updateSighting, getSightingsSnapshot } from '../../data/sightings.js';
 import { draftKey, draftFields, sameFields, loadDraft, saveDraft, deleteDraft, draftIsStale } from './sightingDraft.js';
 import { choiceDialog } from './choiceDialog.js';
@@ -142,8 +142,8 @@ export function openEditSheet(sighting, { onSaved } = {}) {
     speciesName:      sighting.speciesName,
     date:             sighting.date         || isoToday(),
     time:             sighting.time         || '',
-    count:            sighting.birdId ? (sighting.count ?? null) : (sighting.count ?? 1),
-    birdId:           Boolean(sighting.birdId),
+    count:            isBirdIdObservation(sighting) ? (sighting.count ?? null) : (sighting.count ?? 1),
+    birdId:           isBirdIdObservation(sighting),
     certainty:        sighting.certainty    || 'certain',
     observationMethod: sighting.observationMethod || null,
     identificationSource: sighting.identificationSource || null,

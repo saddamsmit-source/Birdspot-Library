@@ -1,0 +1,34 @@
+name: Aviandra waarnemingenraster QA
+on:
+  pull_request:
+    paths:
+      - 'src/data/**'
+      - 'src/features/sightings/**'
+      - 'src/features/species/**'
+      - 'src/features/map/**'
+      - 'src/storage/backup.js'
+      - 'src/app.js'
+      - 'styles/observation-grid.css'
+      - 'sw.js'
+      - 'index.html'
+      - 'tests/test_observation_grid.py'
+      - '.github/workflows/observation-grid-qa.yml'
+permissions:
+  contents: read
+jobs:
+  observation-grid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tests/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python -u tests/test_observation_grid.py --evidence /tmp/aviandra-observation-grid
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aviandra-waarnemingenraster
+          path: /tmp/aviandra-observation-grid/

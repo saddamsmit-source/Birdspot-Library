@@ -8,9 +8,9 @@
  * @param {{ onDeleted?: function, onUpdated?: function, isActive?: function }} options
  */
 
-import { deleteSighting, updateSighting }   from '../../data/sightings.js';
+import { deleteSighting, getSightings, updateSighting } from '../../data/sightings.js';
 import { getPhotosBySighting, getPhoto, deletePhoto, isSightingAudio } from '../../data/db.js';
-import { methodLabel, observationMethodKey, verificationStatus, normalizeEvidence, observedBySound, countsForList, validPin } from './evidence.js';
+import { methodLabel, observationMethodKey, verificationStatus, normalizeEvidence, observedBySound, countsForList, isBirdIdObservation, validPin } from './evidence.js';
 import { escHtml }                          from '../../utils/html.js';
 import { openPhotoViewer } from '../../utils/photoViewer.js';
 import { showToast }                        from '../../app.js';
@@ -20,6 +20,12 @@ import { loadPlaces, renamePlace }         from '../../data/places.js';
 import { placeOf }                          from './sightingQuery.js';
 import { SPECIES } from '../../data/species.js';
 import { appIcon, observationIcon }                          from '../../utils/icons.js';
+import { createMediaPicker } from '../../utils/validateMedia.js';
+import { saveObservationAttachment } from './collection.js';
+import { deleteBirdIdRecording, labelBirdIdLocation } from '../../data/birdId.js';
+import { confirmRecordingRemoval } from './choiceDialog.js';
+import { openPinPicker } from './pinPicker.js';
+import { elapsedLabel } from './soundTimeline.js';
 
 const CERTAINTY_NL = {
   certain:  'Zeker',
@@ -27,7 +33,8 @@ const CERTAINTY_NL = {
   possible: 'Mogelijk',
 };
 
-export async function openDetailSheet(sighting, { onDeleted, onUpdated, onPlaceRenamed, isActive = () => true, onClose, onNavigate, linkedDetail = false } = {}) {
+export async function openDetailSheet(sighting, options = {}) {
+  const { onDeleted, onUpdated, onPlaceRenamed, isActive = () => true, onClose, onNavigate, linkedDetail = false } = options;
   // Laad media uit IndexedDB
   // Ronde 3: eigen geluidsopnamen apart houden (nooit in de foto-/videogalerij).
   const photos = (await getPhotosBySighting(sighting.id).catch(() => [])).filter(p => !isSightingAudio(p));
@@ -56,16 +63,20 @@ export async function openDetailSheet(sighting, { onDeleted, onUpdated, onPlaceR
   ov.toggleAttribute('data-route-detail', linkedDetail);
   const species = onNavigate && SPECIES.find(item => item.id === sighting.speciesId);
   const place = onNavigate && loadPlaces().find(item => item.id === sighting.placeId);
+  const recordingId = sighting.birdId?.recordingId;
+  const recording = audio.find(item => item.id === recordingId)?.record?.birdId || sighting.birdIdHistory?.recording;
+  const position = recording?.location;
+  const speciesName = SPECIES.find(item => item.id === sighting.speciesId)?.nameNL || sighting.speciesName || 'Onbekende soort';
   const mapTarget = validPin(sighting.lat, sighting.lon)
     ? { route: 'map', sightingId: sighting.id }
     : place && validPin(place.lat, place.lon) ? { route: 'map', placeId: place.id } : null;
 
   ov.innerHTML = `
     <div class="sheet" role="dialog" aria-modal="true"
-      aria-label="${escHtml(sighting.speciesName)}">
+      aria-label="${escHtml(speciesName)}">
       <div class="sheet__handle"></div>
       <div class="sheet__header detail-header">
-        <span class="sheet__title">${escHtml(sighting.speciesName)}</span>
+        <span class="sheet__title">${escHtml(speciesName)}</span>
         <div class="detail-header-actions">
           <button class="btn-secondary detail-edit-btn" id="detailEdit" type="button">
             Bewerken
@@ -77,10 +88,18 @@ export async function openDetailSheet(sighting, { onDeleted, onUpdated, onPlaceR
         </div>
       </div>
       <div class="sheet__content" id="detailSheetContent">
-        ${onNavigate && (species || mapTarget) ? `<nav class="detail-links" aria-label="Verder bij deze waarneming">
+        ${onNavigate && (species || mapTarget || position?.status === 'gps') ? `<nav class="detail-links" aria-label="Verder bij deze waarneming">
           ${species ? '<button type="button" id="detailOpenSpecies">Bekijk soort in de gids <span aria-hidden="true">›</span></button>' : ''}
           ${mapTarget ? '<button type="button" id="detailOpenMap">Bekijk op de kaart <span aria-hidden="true">›</span></button>' : ''}
+          ${position?.status === 'gps' ? '<button type="button" id="detailOpenRecordingMap">Opnamepositie op de kaart <span aria-hidden="true">›</span></button>' : ''}
         </nav>` : ''}
+        ${recording ? `<p class="detail-recording-location">${escHtml(labelBirdIdLocation(recording))}${sighting.birdIdHistory ? ' · Audio verwijderd' : ''}</p>
+        <button type="button" class="btn-secondary detail-edit-btn" id="detailRecordingPin">${mapTarget ? 'Pin wijzigen' : 'Pin toevoegen'}</button>` : ''}
+        <div class="detail-attachments">
+          <button type="button" class="btn-secondary detail-edit-btn" id="detailAddPhoto">${appIcon('camera')} Foto toevoegen</button>
+          <button type="button" class="btn-secondary detail-edit-btn" id="detailAddVideo">${appIcon('film')} Video toevoegen</button>
+          <p id="detailMediaStatus" role="status"></p>
+        </div>
         ${_renderDetailBody(sighting, photos, audio, urls)}
       </div>
       <div class="sheet__footer detail-footer">
@@ -99,12 +118,12 @@ export async function openDetailSheet(sighting, { onDeleted, onUpdated, onPlaceR
   const onKey = e => {
     if (e.key === 'Escape' && !document.querySelector('.confirm-overlay, .lightbox')) close();
   };
-  const close = (immediate = false) => {
+  const close = (immediate = false, keepTarget = false) => {
     if (closed) return;
     closed = true;
     closePhoto?.(false);
     ov.removeAttribute('data-route-detail');
-    onClose?.();
+    if (!keepTarget) onClose?.();
     ov.classList.remove('open');
     ov.dataset.closing = '';
     document.removeEventListener('keydown',onKey);
@@ -130,6 +149,62 @@ export async function openDetailSheet(sighting, { onDeleted, onUpdated, onPlaceR
   };
   ov.querySelector('#detailOpenSpecies')?.addEventListener('click', () => leaveFor({ route: 'species', speciesId: species.id }));
   ov.querySelector('#detailOpenMap')?.addEventListener('click', () => leaveFor(mapTarget));
+  ov.querySelector('#detailOpenRecordingMap')?.addEventListener('click', () => leaveFor({
+    route: 'map', recordingId, recordingSightingId: sighting.id,
+  }));
+  const redraw = async message => {
+    if (closed || !isActive()) return;
+    const saved = (await getSightings()).find(item => item.id === sighting.id);
+    if (!saved || closed || !isActive()) return;
+    close(true, true);
+    await onUpdated?.(saved);
+    if (isActive()) await openDetailSheet(saved, options);
+    const notice = document.querySelector('#detailMediaStatus');
+    if (notice) notice.textContent = message;
+  };
+  const addPhoto = ov.querySelector('#detailAddPhoto');
+  const addVideo = ov.querySelector('#detailAddVideo');
+  const mediaStatus = ov.querySelector('#detailMediaStatus');
+  for (const [kind, button] of [['image', addPhoto], ['video', addVideo]]) {
+    const picker = createMediaPicker({ id: kind === 'image' ? 'detailPhotoInput' : 'detailVideoInput', accept: kind + '/*' });
+    ov.append(picker);
+    button.addEventListener('click', () => { picker.value = ''; picker.click(); });
+    picker.addEventListener('change', async () => {
+      const selected = picker.files[0];
+      if (!selected) return;
+      addPhoto.disabled = addVideo.disabled = true;
+      mediaStatus.textContent = 'Bestand controleren…';
+      try {
+        await saveObservationAttachment(sighting.id, selected, kind);
+        await redraw(kind === 'image' ? 'Foto toegevoegd.' : 'Video toegevoegd.');
+      } catch (error) {
+        mediaStatus.textContent = error?.name === 'QuotaExceededError' ? 'Onvoldoende opslagruimte. Media is niet toegevoegd.'
+          : 'Bestand kon niet worden toegevoegd. Probeer een ander bestand of probeer opnieuw.';
+      } finally {
+        addPhoto.disabled = addVideo.disabled = false;
+      }
+    });
+  }
+  ov.querySelector('#detailRecordingPin')?.addEventListener('click', () => {
+    const point = validPin(sighting.lat, sighting.lon) ? sighting : position?.status === 'gps' ? position : {};
+    openPinPicker({ lat: point.lat ?? null, lon: point.lon ?? null, title: 'Kaartpin kiezen', showClear: false,
+      confirmLabel: 'Pin opslaan', tip: 'Kies de locatie van de waarneming. De opnamepositie blijft apart bewaard.',
+      onConfirm: async ({ lat, lon, accuracyM }) => {
+        try {
+          await updateSighting(sighting.id, { lat, lon, pinAccuracyM: accuracyM, placeId: null });
+          await redraw('Kaartpin opgeslagen.');
+        } catch (_) { mediaStatus.textContent = 'Locatie kon niet worden opgeslagen.'; }
+      },
+    });
+  });
+  ov.querySelector('#detailRemoveBirdIdAudio')?.addEventListener('click', async event => {
+    const button = event.currentTarget;
+    if (!await confirmRecordingRemoval() || closed) return;
+    button.disabled = true;
+    try { await deleteBirdIdRecording(recordingId); await redraw('Opname verwijderd. Detecties zijn behouden.'); }
+    catch (_) { mediaStatus.textContent = 'Opname kon niet worden verwijderd.'; }
+    finally { button.disabled = false; }
+  });
 
   // ── Bewerken ─────────────────────────────────────────────
   ov.querySelector('#detailEdit').addEventListener('click', () => {
@@ -152,8 +227,11 @@ export async function openDetailSheet(sighting, { onDeleted, onUpdated, onPlaceR
     let updated;
     try {
       updated = await updateSighting(sighting.id, {}, { resolve: current => {
-        if (verificationStatus(current).key !== 'check-unknown') throw new Error('Waarneming is intussen gewijzigd');
-        return normalizeEvidence({ observationMethod: current.observationMethod, identificationSource: 'birdnet', birdnetVerification: 'checked' });
+        const status = verificationStatus(current).key;
+        const birdId = isBirdIdObservation(current) && status === 'birdnet-suggested';
+        if (status !== 'check-unknown' && !birdId) throw new Error('Waarneming is intussen gewijzigd');
+        return { ...normalizeEvidence({ observationMethod: current.observationMethod, identificationSource: 'birdnet', birdnetVerification: 'checked' }),
+          ...(birdId ? { certainty: 'certain' } : {}) };
       } });
     } catch (_) {
       showToast('Eigen controle kon niet worden opgeslagen; er is niets gewijzigd.', 'error');
@@ -194,15 +272,32 @@ export async function openDetailSheet(sighting, { onDeleted, onUpdated, onPlaceR
 
   // ── UX-02C: automatisch benoemde plek een eigen naam geven ─
   _bindPlaceRename(ov, sighting, onPlaceRenamed);
+  const fragmentPlayer = ov.querySelector('[data-bird-id-player] audio');
+  if (fragmentPlayer) {
+    let stopAt;
+    ov.querySelector('[data-bird-id-player]').addEventListener('click', event => {
+      const fragment = event.target.closest('[data-clip-start]');
+      if (!fragment) return;
+      fragmentPlayer.currentTime = Number(fragment.dataset.clipStart);
+      stopAt = Number(fragment.dataset.clipEnd);
+      fragmentPlayer.play().catch(() => { mediaStatus.textContent = 'Fragment kon niet worden afgespeeld.'; });
+    });
+    fragmentPlayer.addEventListener('timeupdate', () => {
+      if (stopAt != null && fragmentPlayer.currentTime >= stopAt) {
+        stopAt = undefined;
+        fragmentPlayer.pause();
+      }
+    });
+  }
 
   // ── Lightbox op mediabestanden ────────────────────────────
   ov.querySelectorAll('.detail-media__item[data-url]').forEach(trigger => {
     trigger.addEventListener('click', () => {
+      closePhoto?.(false);
       if (trigger.dataset.type.startsWith('video/')) {
-        _openVideoLightbox(trigger.dataset.url);
+        closePhoto = _openVideoLightbox(trigger.dataset.url, trigger);
         return;
       }
-      closePhoto?.(false);
       closePhoto = openPhotoViewer({
         url: trigger.dataset.url, alt: trigger.querySelector('img').alt, trigger,
         onClose: () => { closePhoto = undefined; },
@@ -222,7 +317,7 @@ function _renderDetailBody(s, photos, audio, urls) {
       <!-- Aantal (zekerheid staat in de samenvatting bovenaan) -->
       <div class="detail-field">
         <div class="detail-field__label">Aantal</div>
-        <div class="detail-field__value">${s.count ?? (s.birdId ? 'Onbekend' : 1)}</div>
+        <div class="detail-field__value">${s.count ?? (isBirdIdObservation(s) ? 'Onbekend' : 1)}</div>
       </div>
 
       <!-- Waarnemingswijze en identificatiebron -->
@@ -237,7 +332,7 @@ function _renderDetailBody(s, photos, audio, urls) {
         <div class="detail-field detail-field--status" data-status="${st.key}"><div class="detail-field__label">Herkenning</div>
           <div class="detail-field__value"><span class="detail-status detail-status--${st.tone}">${appIcon('shield')} ${escHtml(st.label)}</span></div>
           ${st.hint ? `<p class="detail-field__hint">${escHtml(st.hint)}</p>` : ''}
-          ${st.key === 'check-unknown' ? `<button type="button" class="btn-secondary detail-selfcheck-btn" id="detailSelfCheck">${appIcon('shield')} Identificatie zelf controleren</button>` : ''}
+          ${st.key === 'check-unknown' || isBirdIdObservation(s) && st.key === 'birdnet-suggested' ? `<button type="button" class="btn-secondary detail-selfcheck-btn" id="detailSelfCheck">${appIcon('shield')} Identificatie zelf controleren</button>` : ''}
         </div>
         ${st.tone === 'warn' && s.certainty === 'certain' ? `
         <p class="detail-field__hint sighting-evidence-conflict" role="note">Zekerheid staat op ‘zeker’, maar eigen controle is niet vastgelegd. Deze waarneming telt daarom niet mee in je lijsten.</p>` : ''}`;
@@ -296,10 +391,15 @@ function _renderDetailBody(s, photos, audio, urls) {
     <div class="detail-audio-list">
       ${audio.map(({ id, record }) => {
         const url = record && isSightingAudio(record) ? _blobToUrl(record, urls) : null;
-        return `<div class="detail-audio" data-audioid="${escHtml(id)}">
+        const birdId = id === s.birdId?.recordingId;
+        return `<div class="detail-audio" data-audioid="${escHtml(id)}"${birdId ? ' data-bird-id-player' : ''}>
           <div class="detail-audio__name">${escHtml(record?.filename || 'Opname')}</div>
           ${url ? `<audio class="detail-audio__player" controls preload="metadata" src="${escHtml(url)}"></audio>`
                 : '<p class="detail-field__hint">Opname ontbreekt op dit toestel.</p>'}
+          ${birdId && url ? `<div class="detail-fragments">${s.birdId.moments.map(({ start, end }) =>
+            `<button type="button" class="btn-secondary detail-edit-btn" data-clip-start="${start}" data-clip-end="${end}">
+              ${appIcon('play')} ${elapsedLabel(Math.floor(start))}–${elapsedLabel(Math.ceil(end))}</button>`).join('')}</div>
+            <button type="button" class="btn-secondary detail-edit-btn" id="detailRemoveBirdIdAudio">Opname verwijderen</button>` : ''}
         </div>`;
       }).join('')}
     </div>` : ''}`;
@@ -388,9 +488,12 @@ function _bindPlaceRename(ov, sighting, onPlaceRenamed) {
 }
 
 // ── Lightbox ───────────────────────────────────────────────
-function _openVideoLightbox(url) {
+function _openVideoLightbox(url, trigger) {
   const lb = document.createElement('div');
   lb.className = 'lightbox';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.setAttribute('aria-label', 'Video bij deze waarneming');
   lb.innerHTML = `
     <video src="${escHtml(url)}" controls autoplay playsinline
            style="max-width:100%;max-height:90vh;border-radius:8px"></video>
@@ -402,9 +505,23 @@ function _openVideoLightbox(url) {
       </svg>
     </button>`;
   document.body.appendChild(lb);
+  const close = (restoreFocus = true) => {
+    document.removeEventListener('keydown', onKey, true);
+    lb.remove();
+    if (restoreFocus) trigger.focus({ preventScroll: true });
+  };
+  const onKey = event => {
+    if (event.key !== 'Escape') return;
+    event.stopPropagation();
+    event.preventDefault();
+    close();
+  };
+  document.addEventListener('keydown', onKey, true);
+  lb.querySelector('.lightbox__close').focus();
   lb.addEventListener('click', e => {
-    if (e.target === lb || e.target.closest('.lightbox__close')) lb.remove();
+    if (e.target === lb || e.target.closest('.lightbox__close')) close();
   });
+  return close;
 }
 
 // ── Async bevestiging (geen browser confirm/alert) ─────────

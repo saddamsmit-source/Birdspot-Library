@@ -19,6 +19,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from observation_test_controls import registration_card
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_pilot_offline_new_sighting import Quiet, Server  # noqa: E402
@@ -217,7 +218,7 @@ def main():
 
         def open_edit():
             go_sightings(page)
-            page.locator(f'.sight-card[data-id="{original["id"]}"]').click()
+            registration_card(page, original["id"]).click()
             page.locator('#detailEdit').click()
 
         open_edit()

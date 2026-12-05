@@ -23,6 +23,7 @@ import zipfile
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from observation_test_controls import registration_card
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ux02_fixtures import start_server, seed, boot, go_sightings, rows, SIGHTINGS, PLACES, rec  # noqa: E402
@@ -127,7 +128,7 @@ def main():
 
         # C5 na bewuste eigen controle
         go_sightings(page)
-        page.locator('.sight-card[data-id="s06"]').click(); page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
+        registration_card(page, 's06').click(); page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
         page.locator('#detailSelfCheck').click(); page.locator('#selfCheckConfirm').check(); page.locator('#selfCheckOk').click()
         page.locator('#detailSightingSheet').wait_for(state='detached', timeout=8000)
         page.evaluate("async () => { const a = await import('/src/app.js'); a.navigate('profile', { force: true }); }")

@@ -1,12 +1,11 @@
 /** Soortengids, persoonlijke collectie en gedeelde soortdetailroute. */
 import { SPECIES, CATEGORY_LABELS, REGIONS, searchSpecies, activeCategories, CATEGORY_BADGES } from '../../data/species.js';
 import { blueTitTrialPhotos } from './blueTitPhotoTrial.js';
-import { guideHeroPhoto, guideOverviewPhotos, voicePanel, voiceText, statusPanel, wherePlaces, minePanel, sightingStats } from './detailSections.js';
+import { guideHeroPhoto, guideOverviewPhotos, voicePanel, voiceText, statusPanel } from './detailSections.js';
 import { SEASONS, SEASON_ORDER, toggleSeason, seasonPeriod, presentIn, periodMonthsText, isYearRound, monthSet, MONTH_NAMES } from '../../data/seasons.js';
 import { getPhotosBySpecies, getPhoto, changePhotos, isSightingAudio, isPersonalGuidePhoto } from '../../data/db.js';
 import { withDataLock } from '../../data/dataLock.js';
 import { getSightings, getSightingsSnapshot }                 from '../../data/sightings.js';
-import { loadPlaces }                   from '../../data/places.js';
 import { getPhotoUrl, revokePhotoUrl }  from '../../utils/photoUrl.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { appIcon } from '../../utils/icons.js';
@@ -29,7 +28,7 @@ import { loadFieldWeather } from '../../services/fieldWeather.js';
 import { FIELD_REFRESH_MS, resolveLocation } from '../../services/location.js';
 import { photoConditionsMarkup } from '../photography/conditions.js';
 
-import { BREEDING_BEHAVIORS, methodLabel, observationMethodKey, sourceLabel, speciesTally } from '../sightings/evidence.js';
+import { speciesTally } from '../sightings/evidence.js';
 import { openSpeciesPicker } from '../sightings/speciesPicker.js';
 import { validDay } from '../insights/analytics.js';
 function guideSightings() { return getSightingsSnapshot().filter(s=>s && typeof s === 'object' && typeof s.speciesId === 'string'); }
@@ -191,7 +190,7 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
     pageLimit: state.pageLimit === -1 ? Infinity : state.pageLimit || LIST_PAGE,
     collection: state.collection === 'mine' || state.collection === 'discover' ? state.collection : '',
     collectionQuery: state.collectionQuery || '', groupScroll: state.groupScroll,
-    filterMode: '', media: new Map(),
+    filterMode: '',
   });
   const seenIds = getObservedIds();
 
@@ -272,7 +271,6 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
         <button type="button" class="guide-button" data-collection="mine">Geregistreerd</button>
         <button type="button" class="guide-button" data-collection="discover">Nog ontdekken</button>
       </div>
-      <div id="guideCollectionCounts" class="guide-tallies" hidden></div>
       <p class="sr-only" id="guideResultCount" role="status"></p>
       <section id="guideSecondary"></section>
       <div id="speciesList" class="species-list"></div>
@@ -403,7 +401,6 @@ function syncGuideControls(el, ctx) {
   el.querySelector('#speciesSub').textContent = ctx.yearLabel || (isCollection ? 'Jouw vogelwaarnemingen' : 'Vogels van Nederland');
   el.querySelector('#guideViewTabs').hidden = isCollection;
   el.querySelector('#guideCollectionTabs').hidden = !isCollection;
-  el.querySelector('#guideCollectionCounts').hidden = !isCollection;
 }
 
 function groupOverview(secondary,ctx) {
@@ -469,7 +466,7 @@ function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
   if (grouped) groupOverview(secondary,ctx);
   else secondary.replaceChildren();
   if (collection) {
-    tallies = renderCollectionCounts(el,ctx);
+    tallies = collectionStats(guideSightings());
     results = source.filter(bird => collection === 'mine' ? tallies.has(bird.id) : !tallies.has(bird.id));
   }
   if (!collection && !ctx.yearList) {
@@ -539,11 +536,7 @@ function speciesRow(bird, seenIds) {
 
 function speciesCard(bird, collection, tally) {
   const photo = guideImage(bird);
-  const facts = tally ? `<span class="guide-card-tallies">
-    <strong>${tally.registered}× geregistreerd</strong>
-    ${tally.counting ? '' : '<small>Telt niet mee voor je soortenlijst</small>'}
-    ${observationCount('eye',tally.seen,'gezien')}${observationCount('heard',tally.heard,'gehoord')}<span data-collection-media></span>
-    </span>` : '';
+  const facts = tally ? '<span class="guide-observations-action">Bekijk mijn waarnemingen</span>' : '';
   return `<button type="button" data-guide-bird="${bird.id}" ${tally ? 'data-own-sightings' : ''} class="guide-photo-card${collection ? ' guide-personal-card' : ''}">
     ${guidePicture(photo)}
     <span class="guide-card-body">
@@ -554,57 +547,16 @@ function speciesCard(bird, collection, tally) {
   </button>`;
 }
 
-function observationCount(icon, total, label) {
-  return total ? `<span>${appIcon(icon)}${total} ${label}</span>` : '';
-}
-
-function renderCollectionCounts(el,ctx) {
-  const records = guideSightings();
-  const tally = collectionStats(records);
-  const bySpecies = groupBy(records, record => record.speciesId);
-  const range = [...tally.keys()].filter(id => speciesById.has(id) && (!ctx.yearList || ctx.yearList.has(id)));
-  const counts = el.querySelector('#guideCollectionCounts');
-  if (!counts.firstChild) counts.innerHTML = `<div>${appIcon('bird')}<strong></strong><span>Soorten</span></div>
-    <div>${appIcon('camera')}<strong></strong><span>Met foto</span></div>
-    <div>${appIcon('heard')}<strong></strong><span>Gehoord</span></div>`;
-  const [total, photographed, heard] = counts.querySelectorAll('strong');
-  total.textContent = range.filter(id => tally.get(id).counting > 0).length;
-  heard.textContent = range.filter(id => tally.get(id).heard > 0).length;
-  photographed.textContent = '…';
-  ctx.collectionMedia = new Map(range.map(id => [id, collectionMedia(ctx,id,bySpecies.get(id) || [])]));
-  const snapshot = ctx.collectionMedia;
-  Promise.all([...snapshot.values()]).then(media => {
-    if (!ctx.destroyed && snapshot === ctx.collectionMedia) photographed.textContent = media.some(item => item.unavailable)
-      ? '–' : media.filter(item => item.photos > 0).length;
-  });
-  return tally;
-}
-
-function collectionMedia(ctx,id,sightings) {
-  if (!ctx.media.has(id)) ctx.media.set(id, Promise.all([
-    getPreferredGuideCover(id), personalMedia(id,sightings),
-  ]).then(([preferred,items]) => ({
-    preferred, photos:new Set([...items.filter(photoBlob).map(item => item.id), ...(preferred ? [preferred.id] : [])]).size,
-    recordings:items.filter(isSightingAudio).length,
-  })).catch(() => ({unavailable:true})));
-  return ctx.media.get(id);
-}
-
 async function updateCollectionCard(el,ctx,bird,generation) {
-  const metadata = await ctx.collectionMedia.get(bird.id);
-  if (!metadata || ctx.destroyed || generation !== ctx.listGeneration) return;
+  const preferred = await getPreferredGuideCover(bird.id);
+  if (!preferred || ctx.destroyed || generation !== ctx.listGeneration) return;
   const card = el.querySelector(`[data-guide-bird="${bird.id}"]`);
   if (!card) return;
-  const facts = card.querySelector('[data-collection-media]');
-  if (facts) facts.innerHTML = observationCount('camera',metadata.photos,metadata.photos === 1 ? 'foto' : 'foto’s')
-    + observationCount('mic',metadata.recordings,metadata.recordings === 1 ? 'opname' : 'opnamen');
-  if (metadata.preferred) {
-    const url = getPhotoUrl(metadata.preferred);
-    if (!url) return;
-    card.classList.add('has-own-picture');
-    card.querySelector('.guide-card-source').textContent = 'Eigen foto';
-    mountSpeciesThumb(card.querySelector('.guide-picture'),url,ctx);
-  }
+  const url = getPhotoUrl(preferred);
+  if (!url) return;
+  card.classList.add('has-own-picture');
+  card.querySelector('.guide-card-source').textContent = 'Eigen foto';
+  mountSpeciesThumb(card.querySelector('.guide-picture'),url,ctx);
 }
 
 function bindEvents(el, ctx) {
@@ -869,7 +821,6 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       restoreSelection = undefined;
     }
     if (ctx?.collection) {
-      ctx.media.delete(s.id);
       renderList(screenEl,undefined,ctx);
     }
     const revision = ++coverRevision;
@@ -1287,64 +1238,19 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
           gallery.appendChild(button);
         });
         gallery.querySelector('.detail-photos-loading')?.remove();
-        const stock=sheet.querySelector('[data-guide-slot="hero"] .sd-guide-stock');
-        if(stock && photoList[0] && !guidePhoto) {
-          const img=document.createElement('img');
-          img.alt=s.nameNL;
-          img.src=photoList[0].url;
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = 'sd-hero-photo';
-          button.dataset.guideImage = photoList[0].url;
-          button.setAttribute('aria-label', 'Vergroot hoofdfoto');
-          button.appendChild(img);
-          stock.closest('.signature-species-detail-hero').classList.add('has-guide-photo');
-          stock.replaceChildren(button);
-        }
-      }
-      const stats=sightingStats(matches, loadPlaces());
-      const mineStats=sheet.querySelector('#sdMineStats');
-      mineStats.innerHTML=minePanel(stats,fmtDate);
-      mineStats.querySelectorAll('[data-mine-method]').forEach(btn=>btn.addEventListener('click',()=>{
-        leaveFor({ route: 'journal', speciesId: s.id, method: btn.dataset.mineMethod, resultsFirst: true });
-      }));
-      const where=sheet.querySelector('#sdWherePlaces');
-      where.innerHTML=wherePlaces(stats.places);
-      where.querySelectorAll('[data-place-id]').forEach(btn=>btn.addEventListener('click',()=>{
-        leaveFor({ route: 'map', placeId: btn.dataset.placeId });
-      }));
-      where.querySelector('#sdShowOnMap')?.addEventListener('click',()=>{
-        leaveFor({ route: 'map', speciesSearch: s.nameNL });
-      });
-      const rows=sheet.querySelector('#speciesDetailSightings');
-      if(!matches.length) rows.innerHTML='<div class="signature-species-empty-photo">Nog geen waarnemingen vastgelegd voor deze soort.</div>';
-      else {
-        rows.innerHTML=matches.map(item=>
-          '<button type="button" class="signature-species-sighting" data-sighting-id="'+escHtml(item.id)+'">' +
-          '<span><strong>'+escHtml(fmtDate(item.date))+'</strong><small>'+escHtml(loadPlaces().find(p=>p.id===item.placeId)?.name || item.locationName || (Number.isFinite(item.lat)&&Number.isFinite(item.lon)?item.lat.toFixed(5)+', '+item.lon.toFixed(5):'Locatie niet vastgelegd'))+'</small><small><span class="sighting-method-text" data-observation-method="'+observationMethodKey(item)+'">'+escHtml(methodLabel(item))+'</span> · '+escHtml(sourceLabel(item))+'</small>' +
-          (BREEDING_BEHAVIORS.includes(item.behavior) ? '<small class="sd-breeding-observation">'+escHtml(item.behavior)+'</small>' : '') +
-          '</span><span aria-hidden="true">↗</span></button>').join('');
-        // UX-02C: alle eigen waarnemingen van deze soort in Mijn waarnemingen (zoeken, filteren, beheren).
-        rows.insertAdjacentHTML('beforeend','<button type="button" class="sd-all-sightings" id="sdAllSightings">'+
-          'Bekijk in Mijn waarnemingen ('+matches.length+')</button>');
-        rows.querySelector('#sdAllSightings').addEventListener('click',()=>{
-          leaveFor({ route: 'sightings', speciesId: s.id });
-        });
-        rows.addEventListener('click',e=>{
-          const btn=e.target.closest('[data-sighting-id]');
-          const record=matches.find(item=>item.id===btn?.dataset.sightingId);
-          if (!record) return;
-          leaveFor({ route: 'sightings', sightingId: record.id, speciesId: s.id });
-        });
       }
     } catch (_) {
       if(closed) return;
       const gallery=sheet.querySelector('#speciesDetailPhotos');
       if(gallery) gallery.innerHTML='<div class="signature-species-empty-photo">De eigen foto’s konden niet worden geladen.</div>';
-      const rows=sheet.querySelector('#speciesDetailSightings');
-      if(rows) rows.innerHTML='<div class="signature-species-empty-photo">Waarnemingen tijdelijk niet beschikbaar.</div>';
     }
   })();
+  sheet.querySelector('#sdAllSightings').addEventListener('click', () => {
+    leaveFor({ route: 'sightings', speciesId: s.id });
+  });
+  sheet.querySelector('#sdShowOnMap')?.addEventListener('click', () => {
+    leaveFor({ route: 'map', speciesSearch: s.nameNL });
+  });
   selectTab(tabs.some(tab => tab.dataset.sdTab === detailTab) ? detailTab : 'herkenning');
   if (restoreView) {
     if (Number.isInteger(restoreView.galleryIndex)) selection.select(restoreView.galleryIndex);
@@ -1374,14 +1280,6 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       sheet.querySelector(restoreView.focusComparison ? '.guide-compare-entry' : '.signature-species-detail-close').focus({preventScroll:true});
     }
   } else sheet.querySelector('.signature-species-detail-close').focus({preventScroll:true});
-}
-
-// ── Iconen ─────────────────────────────────────────────────────
-function fmtDate(dateStr) {
-  if (!dateStr) return '';
-  try {
-    return new Date(dateStr).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' });
-  } catch { return dateStr; }
 }
 
 const REGION_TAG_LABELS = {

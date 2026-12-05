@@ -10,6 +10,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_pilot_offline_new_sighting import Quiet, Server  # noqa: E402
 from test_feature_reconciliation import boot, rows  # noqa: E402
+from observation_test_controls import registration_ids  # noqa: E402
 
 PLACES = [
     {'id': 'pl_named', 'name': 'Amstelpark', 'lat': 52.3301, 'lon': 4.8901},
@@ -80,13 +81,13 @@ def seed(page, base, sightings=SIGHTINGS, places=PLACES):
 
 
 def go_sightings(page, **target):
-    page.evaluate("""async target => { const app = await import('/src/app.js'); app.navigate('sightings', { force: true, target }); }""", target)
+    page.evaluate("""async target => { const app = await import('/src/app.js'); app.navigate('sightings', { force: true, target: { viewTab: 'all', ...target } }); }""", target)
     page.locator('#screen-sightings #sightingsList').wait_for(timeout=10000)
     page.wait_for_timeout(250)
 
 
 def shown_ids(page):
-    return page.locator('#sightingCards .sight-card').evaluate_all('els => els.map(e => e.dataset.id)')
+    return registration_ids(page)
 
 
 def stored_places(page):

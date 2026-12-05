@@ -60,11 +60,12 @@ let currentTarget = {};
 const routeViews = new Map();
 let currentCleanup = null; // cleanup-functie van het huidige scherm (bijv. renderHome)
 const backBar = document.getElementById('appBackBar');
+const observationTitle = document.getElementById('appObservationTitle');
 const accountButton = document.getElementById('appAccountButton');
 const refreshTargets = {
   species: ['speciesId', 'detailReturn'],
   sightings: ['sightingId', 'speciesId'],
-  map: ['placeId', 'sightingId', 'placeMediaId'],
+  map: ['placeId', 'sightingId', 'placeMediaId', 'recordingId', 'recordingSightingId'],
   media: ['mediaId'],
 };
 
@@ -95,7 +96,10 @@ export function navigate(route, { force = false, history: addHistory = true, tar
   currentTarget = target ?? history.state?.birdspotTarget ?? {};
   target = currentTarget;
   backBar.append(accountButton);
-  backBar.hidden = currentDepth <= 0 || route === 'home' || route === 'photography';
+  backBar.dataset.route = route;
+  backBar.hidden = route !== 'sightings' && (currentDepth <= 0 || route === 'home' || route === 'photography');
+  document.getElementById('appBack').hidden = currentDepth <= 0;
+  if (observationTitle) observationTitle.hidden = route !== 'sightings';
   accountButton.hidden = route === 'profile';
   const saved = routeViews.get(currentEntry);
   if (saved?.mapView && route === 'map' && !direct) target = { ...target, mapView: saved.mapView };
@@ -200,7 +204,8 @@ accountButton.addEventListener('click', () => navigate('profile'));
 document.getElementById('app-nav').addEventListener('click', e => {
   const btn = e.target.closest('.nav-item');
   if (!btn) return;
-  if (btn.dataset.route === 'sightings' && currentRoute === 'sightings' && currentTarget.viewTab === 'sound') {
+  if (btn.dataset.route === 'sightings' && currentRoute === 'sightings' &&
+      (currentTarget.viewTab === 'sound' || currentTarget.collectionGroup)) {
     navigate('sightings', { target: { viewTab: 'all' } });
   } else navigate(btn.dataset.route);
 });
