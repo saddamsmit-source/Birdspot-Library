@@ -851,6 +851,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   let closed = false;
   let closeViewer;
   let closeComparison;
+  let stopPhotoPositionRestore;
   const sheet = createSpeciesDetail(s,{guidePhoto,recognition,linkedDetail,photoTrial});
   const mapSnapshot = mountMonthMap(sheet,s,restoreView?.map);
   document.body.appendChild(sheet);
@@ -1022,6 +1023,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     if (closed) return;
     closed = true;
     headerObserver.disconnect();
+    stopPhotoPositionRestore?.();
     screenEl.inert = screenWasInert;
     if (animate) ctx?.rememberTarget?.({ speciesId: null, detailTab: null, detailReturn: null, linkedDetail: false });
     unmountModel?.();
@@ -1344,9 +1346,25 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     if (Number.isInteger(restoreView.galleryIndex)) selection.select(restoreView.galleryIndex);
     panel.scrollTop = restoreView.top;
     if (Number.isFinite(restoreView.photographyOffset)) {
-      // Reconstruct the visible point even when the restored guide header wraps differently.
-      panel.scrollTop += photoEntry.getBoundingClientRect().top - panel.getBoundingClientRect().top - restoreView.photographyOffset;
+      const restorePhotoPosition = () => {
+        const offset = photoEntry.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+        panel.scrollTop += offset - restoreView.photographyOffset;
+      };
+      restorePhotoPosition();
       photoEntry.focus({preventScroll:true});
+      // The guide adds details such as the breeding period after the sheet opens.
+      // Keep the visual anchor during that layout, then let the user scroll freely.
+      const layout = new ResizeObserver(restorePhotoPosition);
+      const input = new AbortController();
+      stopPhotoPositionRestore = () => {
+        layout.disconnect();
+        input.abort();
+      };
+      layout.observe(header);
+      layout.observe(panel.querySelector('.sheet__content'));
+      for (const type of ['pointerdown','wheel','keydown']) {
+        panel.addEventListener(type,stopPhotoPositionRestore,{signal:input.signal,capture:true,passive:true});
+      }
     } else {
       sheet.querySelector(restoreView.focusComparison ? '.guide-compare-entry' : '.signature-species-detail-close').focus({preventScroll:true});
     }

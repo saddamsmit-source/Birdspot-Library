@@ -207,10 +207,17 @@
 .photography__primary { min-height: 53px; margin-top: 7px; font-size: clamp(1.03rem,4.5vw,1.23rem); }
 .photography__primary:disabled { background: var(--surface-2); color: var(--ink-2); cursor: default; }
 .photography__text-action { text-decoration: underline; text-underline-offset: .24em; font-weight: 500; }
-.photography__result h2 { font-size: clamp(1.65rem,6.6vw,2.1rem); }
+.photography__result h2 { font-size: clamp(1.75rem,8vw,2.15rem); }
+.photography__result .photography__situation { font-size: clamp(1rem,5vw,1.3rem); }
 .photography__result .photography__values { border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
-.photography__result .photography__values > div { padding: 15px 4px; }
-.photography__result .photography__reason { margin: 4px 0 7px; }
+.photography__result .photography__values > div { padding: clamp(14px,5vw,20px) 4px; align-content: center; }
+.photography__result .photography__values dt { font-size: clamp(.85rem,4.35vw,1.16rem); }
+.photography__result .photography__values dd { font-size: clamp(1.05rem,5.75vw,1.55rem); }
+.photography__result .photography__reason { margin: 4px 0 7px; padding: 13px 14px; }
+.photography__result .photography__reason h3 { font-size: clamp(1.08rem,4.9vw,1.24rem); }
+.photography__result .photography__reason p { font-size: clamp(.94rem,4.35vw,1.16rem); }
+.photography__result .photography__primary { min-height: 56px; font-size: clamp(1.05rem,5.2vw,1.35rem); }
+.photography__result .photography__text-action { font-size: clamp(.94rem,4.3vw,1.12rem); }
 @media (max-width: 360px) {
   .photography__themes button { grid-template-columns: 25px minmax(0,1fr); gap: 6px; padding: 5px 6px; }
   .photography__choices button { font-size: .84rem; }

@@ -68,6 +68,18 @@ def answer(page, name, action='Volgende vraag'):
         page.get_by_role('button',name=action,exact=True).click()
 
 
+def expect_photo_position(page):
+    page.wait_for_function("""() => {
+      const el = document.querySelector('.guide-detail.open [data-photography-entry]');
+      if (!el || !window.qaPhotoReturn) return false;
+      const sheet = el.closest('.sheet');
+      const rect = el.getBoundingClientRect(), panel = sheet.getBoundingClientRect();
+      const header = sheet.querySelector('.guide-detail-header').getBoundingClientRect();
+      return Math.abs(rect.top - panel.top - window.qaPhotoReturn.offset) <= 2 &&
+        rect.top >= header.bottom && rect.bottom <= panel.bottom;
+    }""",timeout=5000)
+
+
 def menu_workflow(browser, origin, width, height, theme):
     with browser.new_context(viewport={'width':width,'height':height}, color_scheme=theme,
             timezone_id='Europe/Amsterdam', geolocation=GPS, permissions=['geolocation'],
@@ -198,7 +210,7 @@ def menu_workflow(browser, origin, width, height, theme):
         photo.scroll_into_view_if_needed()
         photo.evaluate("""el => el.addEventListener('click', () => {
           const sheet = el.closest('.sheet');
-          window.qaPhotoReturn = {top:sheet.scrollTop, offset:el.getBoundingClientRect().top - sheet.getBoundingClientRect().top};
+          window.qaPhotoReturn = {offset:el.getBoundingClientRect().top - sheet.getBoundingClientRect().top};
         }, {capture:true,once:true})""")
         photo.click()
         expect_overview(page)
@@ -209,16 +221,18 @@ def menu_workflow(browser, origin, width, height, theme):
         expect(month.locator('.guide-month-svg')).to_have_attribute('viewBox',box)
         expect(photo).to_be_focused()
         expect(tip).to_have_text('Bewolkt · Stel scherp op het oog.')
-        # A rebuilt guide can wrap differently above the tip. Check where it
-        # reappears inside the scrollable viewport below the sticky header.
-        returned = photo.evaluate("""el => {
-          const sheet = el.closest('.sheet');
-          const rect = el.getBoundingClientRect(), panel = sheet.getBoundingClientRect();
-          const header = sheet.querySelector('.guide-detail-header').getBoundingClientRect();
-          return {offsetDelta:rect.top - panel.top - window.qaPhotoReturn.offset,
-            scrollDelta:sheet.scrollTop - window.qaPhotoReturn.top, clear:rect.top>=header.bottom && rect.bottom<=panel.bottom};
-        }""")
-        assert abs(returned['offsetDelta'])<=2 and returned['clear'], returned
+        expect_photo_position(page)
+        if width == 320 and theme == 'dark':
+            # The breeding period can increase the layout above the tip after restoring focus.
+            photo.evaluate("""async el => {
+              el.closest('.sheet').style.overflowAnchor = 'none';
+              await new Promise(requestAnimationFrame);
+              const added = document.createElement('div');
+              added.style.height = '11px';
+              el.before(added);
+            }""")
+            expect_photo_position(page)
+            expect(photo).to_be_focused()
         assert len(requests)==1,requests
         assert not failures,failures
         print(f'PASS zeven toestanden {width}×{height} {theme} · beide ingangen, focus, camera, quiz, contrast en tikvlak',flush=True)

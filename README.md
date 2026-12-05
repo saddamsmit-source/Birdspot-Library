@@ -5,7 +5,7 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
-## Aviandra 1.27.162 · Vogelfotografie in zeven schermtoestanden
+## Aviandra 1.27.163 · Vogelfotografie in zeven schermtoestanden
 
 **Fototip** op Home en **Waar → Foto-instellingen** op de soortkaart tonen het actuele lichtadvies. Ze openen hetzelfde fotografieoverzicht op **Tips & tricks**. Kies een niveau en een thema, of open Camera-instellingen voor het advies bij **Nu** en de beschikbare uurverwachting. Terug herstelt het niveau en daarna de oorspronkelijke ingang, kaartstand en focus.
 
