@@ -30,8 +30,11 @@ export const SELF_CHECK_NOTE='Eigen controle; geen onafhankelijke wetenschappeli
 export const BREEDING_BEHAVIORS = Object.freeze([
   'nestmateriaal dragen', 'voedsel naar het nest brengen', 'uitgevlogen jongen gezien',
 ]);
+export function isBirdIdObservation(sighting) {
+  return Boolean(sighting?.birdId || sighting?.birdIdHistory);
+}
 export function methodLabel(sighting) {
-  if (sighting?.birdId && sighting.observationMethod === 'heard') return 'Gehoord · via Bird ID';
+  if (isBirdIdObservation(sighting) && sighting.observationMethod === 'heard') return 'Gehoord · via Bird ID';
   return OBSERVATION_METHODS[sighting?.observationMethod]||'Waarnemingswijze niet vastgelegd';
 }
 /**
@@ -54,11 +57,11 @@ export function verificationStatus(sighting) {
           hint: 'Merlin stelde deze soort voor; eigen controle is nog niet vastgelegd.' };
   }
   if (src === 'birdnet') {
-    const source = sighting.birdId ? 'Bird ID' : 'BirdNET';
+    const source = isBirdIdObservation(sighting) ? 'Bird ID' : 'BirdNET';
     return sighting?.birdnetVerification === 'checked'
       ? { key: 'birdnet-checked', label: source + ' · zelf gecontroleerd', tone: 'info', counts: true,
           hint: `${source} stelde de soort voor; je hebt die zelf gecontroleerd. ${SELF_CHECK_NOTE}` }
-      : { key: 'birdnet-suggested', label: source + (sighting.birdId ? ' · onbevestigd' : ' · suggestie'), tone: 'warn', counts: false,
+      : { key: 'birdnet-suggested', label: source + (isBirdIdObservation(sighting) ? ' · onbevestigd' : ' · suggestie'), tone: 'warn', counts: false,
           hint: `${source} stelde deze soort voor; eigen controle is nog niet vastgelegd.` };
   }
   if (sighting?.soundSuggestion) {

@@ -726,7 +726,7 @@ export function wherePanel(s) {
       ${habitat}${s.distribution ? `<div class="sd-callout">${icon('map')}<p>${esc(s.distribution)}</p></div>` : ''}
       ${whereDetails(s)}
     </details>
-    <div class="sd-places-panel" id="sdWherePlaces">${wherePlaces([])}</div>`;
+    <button type="button" class="sd-action" id="sdShowOnMap">${icon('pin')}<span>Toon op de kaart</span>${icon('chevronRight')}</button>`;
 }
 
 export function wherePlaces(places) {

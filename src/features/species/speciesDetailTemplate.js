@@ -141,10 +141,7 @@ export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, p
           '<p>Eigen, zelf gecontroleerde opnamen. Privé op dit toestel.</p>' +
           '<div id="speciesOwnAudioList" class="sd-own-audio-list"></div>' +
         '</section>' +
-          '<p class="sd-mine-note">Je eigen waarnemingen. Hun herkenningsstatus staat los van de gidsinformatie over deze soort.</p>' +
-          '<div id="sdMineStats"></div>' +
-          '<div id="speciesDetailSightings" class="detail-sightings-list">' +
-            '<div class="detail-photos-loading"><span class="spinner" aria-hidden="true"></span></div></div>' +
+          '<button type="button" class="sd-all-sightings" id="sdAllSightings">Bekijk mijn waarnemingen</button>' +
         '</div>' +
       '</div></div>';
 

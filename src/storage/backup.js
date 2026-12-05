@@ -28,7 +28,7 @@ import { withDataLock, assertRestoreSupported, listTombstones, assertImportSafe 
 import { COLLECTION_KEYS, normalizeIds } from './collections.js';
 import { PLACES_KEY, withPlacesTx, refreshPlaces } from '../data/places.js';
 import { prepareOperation, markCommitted, dropInTx, finishOperation, recoverOperations } from '../data/opJournal.js';
-import { isBirdIdRecording, validBirdIdMoments, validBirdIdRecording } from '../data/birdId.js';
+import { isBirdIdRecording, validBirdIdHistory, validBirdIdMoments, validBirdIdRecording } from '../data/birdId.js';
 import { isProfileAvatar, loadSettings, SETTINGS_KEY } from '../data/settings.js';
 
 // ── ZIP-helpers (geen CDN-dependency; pure JS) ─────────────────────────────
@@ -241,6 +241,20 @@ export function hasSafetyCopy() {
   return !!getSafetyCopy();
 }
 
+/** Also remove a deliberately deleted audio link from the local import rollback snapshot. */
+export function safetySightingChanges(update) {
+  const before = localStorage.getItem(SAFETY_KEY);
+  if (!before) return {};
+  let copy, snapshot;
+  try {
+    copy = JSON.parse(before);
+    snapshot = copy.storage ? JSON.parse(copy.storage[STORAGE_KEY]) : copy;
+  } catch (_) { return {}; }
+  if (!Array.isArray(snapshot?.sightings) || !update(snapshot.sightings)) return {};
+  if (copy.storage) copy.storage[STORAGE_KEY] = JSON.stringify(snapshot);
+  return { [SAFETY_KEY]: { before, after: JSON.stringify(copy) } };
+}
+
 // Supported original media formats for lossless ZIP roundtrip.
 const MEDIA_EXT_MIME = Object.freeze({
   jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',
@@ -299,7 +313,7 @@ export async function exportBackup() {
   // gegevens.json
   const gegevens = {
     format:        'birdspot-backup',
-    backupVersion: recordingIds.size || avatar ? BACKUP_VERSION : hasPersonalSpeciesAudio ? 3 : 2,
+    backupVersion: recordingIds.size || avatar || sightings.some(sighting => sighting.birdIdHistory) ? BACKUP_VERSION : hasPersonalSpeciesAudio ? 3 : 2,
     schemaVersion: SCHEMA_VERSION,
     exportedAt:    new Date().toISOString(),
     sightings,
@@ -505,6 +519,9 @@ function assertSightingAudio(data, files, validId) {
     fail(id + ' mist geluidsgegevens');
   }
   for (const sighting of data.sightings) {
+    if (sighting.birdIdHistory != null && (!validBirdIdHistory(sighting.birdIdHistory) || sighting.birdId)) {
+      throw new Error('Ongeldige bewaarde Bird ID-detectie.');
+    }
     if (sighting.birdId == null) continue;
     const meta = metaById.get(sighting.birdId.recordingId);
     if (!isBirdIdRecording(meta) || !validBirdIdMoments(sighting.birdId.moments, meta.birdId.duration)) {

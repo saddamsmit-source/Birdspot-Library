@@ -20,7 +20,8 @@ import { placeStatus, MAP_STATUS, MAP_ORDER, statusForSighting, filteredSighting
 import { escHtml } from '../../utils/html.js';
 import { openPhotoViewer } from '../../utils/photoViewer.js';
 import { ensurePlaces, loadPlaces, placeStats, renamePlace, setPlaceFavorite } from '../../data/places.js';
-import { changePhotos, savePhoto, getMediaByPlace } from '../../data/db.js';
+import { changePhotos, savePhoto, getMediaByPlace, getPhoto } from '../../data/db.js';
+import { birdIdRecordingInfo, isBirdIdRecording, labelBirdIdLocation } from '../../data/birdId.js';
 import { openMediaPreview } from '../../utils/validateMedia.js';
 import { addEnvPhotos, getEnvPhotos, updateEnvCaption, deleteEnvPhoto, ensureEnvThumb, ENV_CAPTION_MAX } from '../../data/placeEnv.js';
 import { showToast } from '../../app.js';
@@ -221,8 +222,15 @@ export function renderMap(el, target = {}) {
       // K4: waarnemingen met een pin hangen aan een vaste plek (eenmalige, additieve migratie)
       try { await ensurePlaces(); } catch (_) { /* opslag vol: kaart werkt per waarneming */ }
       const sightings = await getSightings();
+      const recordingSighting = target.recordingSightingId && sightings.find(s => s?.id === target.recordingSightingId);
+      let recording = null;
+      if (recordingSighting) recording = await birdIdRecordingInfo(recordingSighting).catch(() => null);
+      else if (target.recordingId) {
+        const item = await getPhoto(target.recordingId).catch(() => null);
+        if (isBirdIdRecording(item)) recording = item.birdId;
+      }
       if (destroyed || !el.isConnected) return;
-      initMap(el, sightings, leafletOk, {...target, year});
+      initMap(el, sightings, leafletOk, { ...target, year, recording, recordingSighting });
       const map = _mapInstance;
       if (map && !userMarker) requestPosition({ timeout: 15000, maximumAge: 60000 }).then(({ coords }) => {
         if (!destroyed && el.isConnected && _mapInstance === map && !userMarker && coords) {
@@ -324,7 +332,7 @@ export function getMapView(screen) {
   };
 }
 
-function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section, placeMediaId, mapView, year, speciesSearch: targetSearch, linkedDetail, showFavorites, onSearchSelect, rememberTarget }) {
+function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section, placeMediaId, mapView, year, speciesSearch: targetSearch, linkedDetail, showFavorites, onSearchSelect, rememberTarget, recording, recordingSighting }) {
   const mapEl = screenEl.querySelector('#leafletMap');
   if (!mapEl) return;
 
@@ -457,18 +465,41 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
     ? selectedSighting.placeId : 's:' + selectedSighting.id));
   const selectedPlace = wanted && (groupByPlace(geoSightings).find(group => group.place.id === wanted) ||
     (placeById.has(wanted) ? { place: placeById.get(wanted), records: [] } : null));
+  const point = recording?.location;
+  const recordingPoint = point?.status === 'gps' && validPin(point.lat, point.lon) ? point : null;
+  if (recording) {
+    const info = document.createElement('aside');
+    info.className = 'map-recording-focus';
+    info.id = 'mapRecordingFocus';
+    const title = document.createElement('strong');
+    title.textContent = labelBirdIdLocation(recording);
+    info.append(title);
+    if (recordingPoint) {
+      const coords = document.createElement('small');
+      coords.textContent = coordLabel(recordingPoint.lat, recordingPoint.lon);
+      info.append(coords);
+    }
+    if (recordingSighting) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Open waarneming';
+      button.addEventListener('click', () => onSearchSelect?.({ route: 'sightings', sightingId: recordingSighting.id }));
+      info.append(button);
+    }
+    mapEl.after(info);
+  }
   if (section === 'mapFilterBtn') setFilterOpen(true);
   if (section) screenEl.querySelector('#' + section)?.focus({ preventScroll: true });
 
   // Lege state — altijd tonen als er geen GPS-waarnemingen zijn
-  if (!geoSightings.length) showNoGpsState(screenEl);
+  if (!geoSightings.length && !recordingPoint) showNoGpsState(screenEl);
 
   let map = null;
   let restoringView = Boolean(mapView);
   // K5: bij zoeken komen alle plekken met die vogel (of met die naam) naar voren
   const resultsEl=screenEl.querySelector('#mapSearchResults');
   const sheetActions = { onSearchSelect, rememberTarget };
-  const linkedSheetActions = { ...sheetActions, linkedDetail };
+  const linkedSheetActions = { ...sheetActions, linkedDetail, selectedSightingId: sightingId };
   const focusPlace=(place,records,mediaId,options=sheetActions)=>{
     map?.setView([Number(place.lat),Number(place.lon)],Math.max(map.getZoom(),16));
     openPlaceSheet(screenEl,place,records,map,mediaId,options);
@@ -562,10 +593,10 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
 
   // Bepaal beginpositie: gemiddelde van waarnemingen met GPS, anders NL centrum
   const initialPins=year?applyLegendFilters(geoSightings,{period:filterState.period}):geoSightings;
-  const center = mapView?.center || (initialPins.length
+  const center = mapView?.center || (recordingPoint ? [recordingPoint.lat, recordingPoint.lon] : initialPins.length
     ? averageCenter(initialPins)
     : [52.15, 5.30]);
-  const zoom = mapView?.zoom ?? (initialPins.length > 0 ? 8 : 7);
+  const zoom = mapView?.zoom ?? (recordingPoint ? 16 : initialPins.length > 0 ? 8 : 7);
 
   map = window.L.map(mapEl, {
     center,
@@ -575,14 +606,26 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
     attributionControl: false,
   });
   _mapInstance = map;
+  if (recordingPoint) {
+    window.L.circleMarker([recordingPoint.lat, recordingPoint.lon], {
+      radius: 11, color: '#794d95', fillColor: '#f1daff', fillOpacity: .8, weight: 3,
+      dashArray: '4 3', interactive: false, className: 'map-recording-position',
+    }).addTo(map);
+  }
 
   // Kaart of luchtfoto (PDOK), keuze wordt onthouden
   const layerBtn = screenEl.querySelector('#mapLayerBtn');
+  const tileNotice = document.createElement('p');
+  tileNotice.className = 'map-offline-notice';
+  tileNotice.id = 'mapTileNotice';
+  tileNotice.textContent = 'Kaartachtergrond offline niet beschikbaar. Je eigen locaties blijven zichtbaar.';
+  tileNotice.hidden = true;
+  mapEl.after(tileNotice);
   const toggleLayer = attachBaseLayers(map, window.L, current => {
     layerBtn?.setAttribute('aria-pressed', String(current === 'luchtfoto'));
     const label = screenEl.querySelector('#mapLayerLabel');
     if (label) label.textContent = current === 'luchtfoto' ? LAYERS.kaart.label : LAYERS.luchtfoto.label;
-  });
+  }, missing => { tileNotice.hidden = !missing; });
   layerBtn?.addEventListener('click', () => toggleLayer());
 
   // Attributie rechtsonder (compact)
@@ -696,7 +739,7 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
 
 // ── K4: plekkaartje ───────────────────────────────────────────
 const MEDIA_ACCEPT='image/*,video/*,audio/*';
-function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger = document.activeElement, linkedDetail = false, onSearchSelect, rememberTarget }) {
+function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger = document.activeElement, linkedDetail = false, onSearchSelect, rememberTarget, selectedSightingId }) {
   const sheet    = screenEl.querySelector('#mapDetailSheet');
   const overlay  = screenEl.querySelector('#mapOverlay');
   const closeBtn = screenEl.querySelector('#mapSheetClose');
@@ -775,6 +818,10 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
     body.querySelectorAll('[data-sighting]').forEach(btn=>btn.addEventListener('click',()=>{
       leaveFor({ route: 'sightings', sightingId: btn.dataset.sighting });
     }));
+    if (selectedSightingId) {
+      const selected = [...body.querySelectorAll('[data-sighting]')].find(btn => btn.dataset.sighting === selectedSightingId);
+      selected?.setAttribute('aria-current', 'true');
+    }
     if(place.loose)return;
     const favoriteButton = body.querySelector('#placeFavorite');
     const syncFavorite = value => favoriteButton.setAttribute('aria-pressed', String(value));

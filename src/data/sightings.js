@@ -104,6 +104,60 @@ export function getSightingsSnapshot() {
 
 export function getSightings() { return Promise.resolve(getSightingsSnapshot()); }
 
+/** Call under the data-write lock. Media and the localStorage links share the recovery journal. */
+export async function commitSightingsAndMedia(sightings, { add, remove, relatedKeys = {} }, operation) {
+  const { getDB } = await import('./db.js');
+  const { finishOperation, markCommitted, prepareOperation, recoverOperations } = await import('./opJournal.js');
+  const db = await getDB();
+  const before = localStorage.getItem(STORAGE_KEY);
+  const previous = before === null ? {} : JSON.parse(before);
+  if (before !== null && !Array.isArray(previous?.sightings)) throw new Error('Waarnemingen konden niet worden gelezen');
+  const after = JSON.stringify({ ...previous, schemaVersion: SCHEMA_VERSION, exportedAt: new Date().toISOString(), sightings });
+  const keys = { [STORAGE_KEY]: { before, after }, ...relatedKeys };
+  const op = await prepareOperation(operation, keys);
+  try {
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(['photos', 'opJournal'], 'readwrite');
+      tx.oncomplete = resolve;
+      tx.onabort = () => reject(tx.error ?? new Error('Opslag afgebroken'));
+      try {
+        if (Object.entries(keys).some(([key, values]) => localStorage.getItem(key) !== values.before)) {
+          throw new Error('Waarnemingen zijn intussen gewijzigd');
+        }
+        const photos = tx.objectStore('photos');
+        if (add) photos.add(add);
+        if (remove) photos.delete(remove);
+        markCommitted(tx, op, operation, keys);
+        for (const [key, values] of Object.entries(keys)) localStorage.setItem(key, values.after);
+      } catch (error) {
+        tx.abort();
+        reject(error);
+      }
+    });
+  } catch (error) {
+    await recoverOperations().catch(() => {});
+    throw error;
+  }
+  await finishOperation(op).catch(() => {});
+}
+
+export async function attachSightingMedia(sightingId, { blob, filename }) {
+  if (!blob?.size || !/^(image|video)\//.test(blob.type)) throw new Error('Ongeldig mediabestand');
+  return dataWrite(async () => {
+    const all = getSightingsSnapshot();
+    const sighting = all.find(item => item.id === sightingId);
+    if (!sighting) throw new Error('De waarneming is intussen verwijderd');
+    const now = new Date().toISOString();
+    const id = crypto.randomUUID();
+    sighting.photoIds = [...(sighting.photoIds || []), id];
+    sighting.updatedAt = now;
+    await commitSightingsAndMedia(all, { add: {
+      id, blob, type: blob.type, filename, sightingId, speciesId: sighting.speciesId, addedAt: now,
+    } }, 'sighting-media');
+    return sighting;
+  });
+}
+
 // ── Herstelslot (correctieronde 2B, P1) ───────────────────
 // Schrijvers lezen pas na afgerond herstel van een onderbroken import/Terugzetten, onder de
 // datalock (dus nooit tijdens zo'n bewerking in een ander tabblad). Dynamisch geladen: deze module

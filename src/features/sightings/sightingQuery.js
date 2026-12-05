@@ -97,8 +97,11 @@ export const FILTER_GROUPS = Object.freeze([
 
 const FILTER_TEST = {
   method: (s, v) => s?.observationMethod === v,
-  media: (s, v) => v === 'photo' ? Array.isArray(s?.photoIds) && s.photoIds.length > 0
-    : !!s?.birdId?.recordingId || (Array.isArray(s?.audioIds) && s.audioIds.length > 0),
+  media: (s, v, mediaBySighting) => {
+    const linked = v === 'photo' ? s.photoIds?.length : s.birdId?.recordingId || s.audioIds?.length;
+    return linked || mediaBySighting?.get(s.id)?.some(item =>
+      v === 'audio' ? item.type.startsWith('audio/') : /^(image|video)\//.test(item.type));
+  },
   certainty: (s, v) => certaintyCategory(s) === v,
   source: (s, v) => sourceCategory(s) === v,
 };
@@ -171,7 +174,7 @@ export function periodFromQuery(query, today = new Date()) {
  * @param {{ speciesById?: Map, placesById?: Map, today?: Date }} ctx
  */
 export function filterSightings(sightings, state = {}, ctx = {}) {
-  const { speciesById = new Map(), placesById = new Map(), today = new Date() } = ctx;
+  const { speciesById = new Map(), placesById = new Map(), today = new Date(), mediaBySighting } = ctx;
   const filters = cleanFilters(state.filters);
   const period = periodFromQuery(state.query || '', today);
   const selectedRange = sightingDateRange(state.period, today);
@@ -184,7 +187,7 @@ export function filterSightings(sightings, state = {}, ctx = {}) {
     if (state.season && seasonOf(s.date) !== state.season) return false;
     if (!dateInRange(s.date, selectedRange)) return false;
     for (const group of groups) {
-      if (!filters[group.key].some(value => FILTER_TEST[group.key](s, value))) return false;
+      if (!filters[group.key].some(value => FILTER_TEST[group.key](s, value, mediaBySighting))) return false;
     }
     if (period.range && !(s.date >= period.range[0] && s.date <= period.range[1])) return false;
     if (!words.length) return true;

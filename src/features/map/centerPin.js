@@ -66,9 +66,16 @@ export function saveLayer(key) {
  * Zet de gekozen laag op de kaart en geeft een wisselfunctie terug.
  * Bij Luchtfoto blijft OpenStreetMap eronder, zodat buiten Nederland geen gat ontstaat.
  */
-export function attachBaseLayers(map, L, onChange = () => {}) {
+export function attachBaseLayers(map, L, onChange = () => {}, onOfflineTiles) {
   const street = L.tileLayer(LAYERS.kaart.url, LAYERS.kaart.options);
   const aerial = L.tileLayer(LAYERS.luchtfoto.url, LAYERS.luchtfoto.options);
+  if (onOfflineTiles) {
+    street.on('tileerror', () => { if (!navigator.onLine) onOfflineTiles(true); });
+    street.on('tileload', () => onOfflineTiles(false));
+    const reset = () => onOfflineTiles(false);
+    window.addEventListener('online', reset);
+    map.once('unload', () => window.removeEventListener('online', reset));
+  }
   let current = savedLayer();
   street.addTo(map);
   if (current === 'luchtfoto') aerial.addTo(map);

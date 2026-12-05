@@ -26,7 +26,8 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
     <div class="bird-id-capture">
       <p class="bird-id-status" id="birdIdStatus" role="status">Neem vogelgeluid op. Bird ID bewaart de opname privé op dit toestel.</p>
       <div class="bird-id-meter" hidden>
-        <p><span class="bird-id-dot" aria-hidden="true"></span> Opname loopt · <span id="birdIdElapsed" aria-label="Opnameduur">00:00</span></p>
+        <p><span class="bird-id-dot" aria-hidden="true"></span> Opname loopt</p>
+        <time class="bird-id-timer" id="birdIdElapsed" aria-label="Opnameduur">00:00</time>
         <canvas id="birdIdWaveform" width="640" height="96" role="img" aria-label="Golfvorm van het opgenomen geluid"></canvas>
       </div>
       <p class="bird-id-model" id="birdIdModel" role="status"></p>
@@ -91,10 +92,11 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
   }
 
   function paintRows() {
-    for (const { row, current, heardUntil } of hits.values()) {
+    for (const { row, current, previous, heardUntil } of hits.values()) {
       const audible = state === 'recording' && heardUntil > performance.now();
       row.classList.toggle('is-heard', audible);
       current.hidden = !audible;
+      previous.hidden = audible || state !== 'recording';
     }
   }
 
@@ -108,8 +110,10 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
         const row = document.createElement('li');
         row.dataset.species = id;
         row.innerHTML = `${birdIdPicture(id)}<div><strong>${escHtml(species.nameNL)}</strong>
-          <span class="bird-id-heard" hidden>${appIcon('soundwave')} Nu hoorbaar</span></div>`;
-        hit = { speciesId: id, speciesName: species.nameNL, row, current: row.querySelector('.bird-id-heard'), moments: [] };
+          <span class="bird-id-heard" hidden>${appIcon('soundwave')} Nu hoorbaar</span>
+          <span class="bird-id-previous" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5h4"/></svg>Eerder gehoord</span></div>`;
+        hit = { speciesId: id, speciesName: species.nameNL, row, current: row.querySelector('.bird-id-heard'),
+          previous: row.querySelector('.bird-id-previous'), moments: [] };
         hits.set(id, hit);
         list.append(row);
         setCount();

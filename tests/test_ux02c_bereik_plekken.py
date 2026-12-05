@@ -3,7 +3,7 @@
 
 P1  Home: 'Alle waarnemingen' zichtbaar en opent de lijst
 P2  Kaart: lijstknop met zichtbare tekst, ≥ 44 px, opent de lijst; kaartbalk zonder overloop op 320 px
-P3  Soortkaart: 'Bekijk in Mijn waarnemingen (n)' opent de lijst met soortfilter; filter wissen toont alles
+P3  Soortkaart: 'Bekijk mijn waarnemingen' opent de lijst met soortfilter; filter wissen toont alles
 P4  Profiel: ingang bovenaan opent de lijst
 P5  vijf bedieningselementen in de afgesproken volgorde
 P6  plekken herkenbaar in kaartje en detail: benoemd, automatisch, alleen GPS, alleen plaatsnaam
@@ -21,6 +21,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from observation_test_controls import back_to_grid, registration_card
 from ux02_fixtures import start_server, seed, go_sightings, shown_ids, boot, rows, stored_places  # noqa: E402
 from test_ux01c_vervolg import gps_script  # noqa: E402
 
@@ -37,7 +38,7 @@ def place(page, pid):
 
 
 def open_card(page, sid):
-    page.locator(f'.sight-card[data-id="{sid}"]').click()
+    registration_card(page, sid).click()
     page.locator('#detailSightingSheet.open').wait_for(timeout=10000)
 
 
@@ -86,13 +87,15 @@ def main():
 
         # ── P6 herkenbare plekken (vóór het eerste kaartbezoek: daarna krijgt elke pin een plek, migratie 2B) ──
         go_sightings(page)
-        cards = {sid: page.locator(f'.sight-card[data-id="{sid}"] .sight-card__place').evaluate('e => [e.className, e.innerText]')
+        cards = {sid: registration_card(page, sid).locator('.sight-card__place').evaluate('e => [e.className, e.innerText]')
                  for sid in ('s01', 's02', 's04', 's03')}
+        back_to_grid(page)
         details = {}
         for sid in ('s01', 's02', 's04', 's03'):
             open_card(page, sid)
             details[sid] = summary_where(page)
             close_detail(page)
+        back_to_grid(page)
         check('P6', 'plekken herkenbaar: benoemd, automatisch, alleen GPS, alleen plaatsnaam (kaartje en detail)',
               'named' in cards['s01'][0] and 'auto' in cards['s02'][0] and cards['s04'][1].strip() == 'Alleen GPS' and 'text' in cards['s03'][0]
               and details['s01'] == 'Waar Amstelpark' and 'automatische naam' in details['s02'] and 'Geef een naam' in details['s02']
@@ -144,8 +147,8 @@ def main():
         chip = page.locator('#sightingsChips').inner_text()
         page.locator('#sightingsChips [data-chip^="species"]').click()
         page.wait_for_timeout(300)
-        check('P3', "soortkaart: 'Bekijk in Mijn waarnemingen (3)' opent lijst met soortfilter; wissen toont alles",
-              btn_text == 'Bekijk in Mijn waarnemingen (3)' and merel == ['s01', 's04', 's06'] and 'Soort: Merel' in chip
+        check('P3', "soortkaart: 'Bekijk mijn waarnemingen' opent lijst met soortfilter; wissen toont alles",
+              btn_text == 'Bekijk mijn waarnemingen' and merel == ['s01', 's04', 's06'] and 'Soort: Merel' in chip
               and len(shown_ids(page)) == 9 and not errors, (btn_text, merel))
 
         # ── P7 automatische plek benoemen ────────────────────────────

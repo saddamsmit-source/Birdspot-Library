@@ -10,7 +10,7 @@
  * zoals al bij BirdNET en Merlin, tussen haakjes achter 'waarnemingswijze'; een oud record met een bewaarde
  * BirdNET-suggestie waarvan de eigen controle onbekend is, krijgt '(BirdNET, controle onbekend)'.
  */
-import { verificationStatus } from '../sightings/evidence.js';
+import { isBirdIdObservation, verificationStatus } from '../sightings/evidence.js';
 
 export const CSV_COLUMNS = Object.freeze([
   'datum', 'tijd', 'soort', 'wetenschappelijke_naam', 'aantal', 'zekerheid', 'waarnemingswijze',
@@ -41,14 +41,14 @@ export function sightingsToCsv(sightings, { speciesById = new Map(), places = []
     const method = s.identificationSource === 'merlin'
       ? `${METHOD[s.observationMethod] || 'gehoord'} (Merlin${s.merlinVerification === 'checked' ? ', zelf gecontroleerd' : ', suggestie'})`
       : s.identificationSource === 'birdnet'
-        ? `${METHOD[s.observationMethod] || 'gehoord'} (${s.birdId ? 'Bird ID' : 'BirdNET'}${s.birdnetVerification === 'checked' ? ', zelf gecontroleerd' : ', suggestie'})`
+        ? `${METHOD[s.observationMethod] || 'gehoord'} (${isBirdIdObservation(s) ? 'Bird ID' : 'BirdNET'}${s.birdnetVerification === 'checked' ? ', zelf gecontroleerd' : ', suggestie'})`
         : verificationStatus(s).key === 'check-unknown'
           // geen waarnemingswijze verzinnen: zonder vastgelegde wijze alleen de markering
           ? [METHOD[s.observationMethod], '(BirdNET, controle onbekend)'].filter(Boolean).join(' ')
           : METHOD[s.observationMethod] || '';
     lines.push([
       s.date || '', s.time || '', sp?.nameNL || s.speciesName || '', sp?.nameSci || '',
-      Number.isFinite(s.count) ? s.count : (s.birdId ? '' : 1), CERTAINTY[s.certainty] || '', method,
+      Number.isFinite(s.count) ? s.count : (isBirdIdObservation(s) ? '' : 1), CERTAINTY[s.certainty] || '', method,
       coord(s.lat), coord(s.lon), Number.isFinite(s.pinAccuracyM) ? Math.round(s.pinAccuracyM) : '',
       (s.placeId && placeNames.get(s.placeId)) || s.locationName || '', s.notes || '', s.id || '',
     ].map(cell).join(','));

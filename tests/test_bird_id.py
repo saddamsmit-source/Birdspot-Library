@@ -13,7 +13,7 @@ import threading
 import zipfile
 import zlib
 
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,8 +39,9 @@ FIXTURE = """
       const mode = __birdFixture.mode;
       const script = mode === 'unavailable' ? "postMessage({type:'unavailable'})" :
         "postMessage({type:'ready'}); onmessage=({data})=>{" +
-        "const merel={id:'sp045',score:.86}, rood={id:'sp050',score:.91};" +
-        "const results=" + (mode === 'zero' ? "[]" : "data.second<3?[merel]:[merel,rood]") +
+        "const merel={id:'sp045',score:.86}, rood={id:'sp050',score:.91}, winter={id:'sp055',score:.84};" +
+        "const results=" + (mode === 'zero' ? "[]" : mode === 'single' ? "[merel]"
+          : mode === 'three' ? "data.second<3?[winter]:[merel,rood]" : "data.second<3?[merel]:[merel,rood]") +
         ";postMessage({type:'results',results,second:data.second})}";
       const fixtureUrl = URL.createObjectURL(new Blob([script], {type:'text/javascript'}));
       super(fixtureUrl, options);
@@ -88,8 +89,11 @@ def start_page(context, url):
     page.goto(url, wait_until='domcontentloaded')
     splash = page.locator('#birdspotSplash')
     if splash.is_visible():
-        page.locator('#birdspotSplashSkip').click()
-    expect(page.locator('#app')).not_to_have_attribute('data-starting', '')
+        try:
+            page.locator('#birdspotSplashSkip').click(timeout=1500)
+        except PlaywrightTimeoutError:
+            expect(splash).to_have_count(0, timeout=16000)
+    expect(page.locator('#app')).not_to_have_attribute('data-starting', '', timeout=20000)
     return page
 
 

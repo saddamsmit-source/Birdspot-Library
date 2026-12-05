@@ -12,6 +12,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from observation_test_controls import registration_card
 
 ROOT = Path(__file__).resolve().parents[1]
 # Actual decoded 24x16 RGB PNG; checked independently with Pillow.
@@ -211,7 +212,7 @@ def main():
                   const app = await import('/src/app.js');
                   app.navigate('sightings');
                 }""")
-                card = page.locator(f'.sight-card[data-id="{sighting_id}"]')
+                card = registration_card(page, sighting_id)
                 card.wait_for(state="visible", timeout=15000)
                 assert "Koolmees" in card.inner_text()
                 page.wait_for_function("""id => {

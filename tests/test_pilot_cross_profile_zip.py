@@ -16,6 +16,7 @@ import zipfile
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from observation_test_controls import registration_card
 from guide_recognition_controls import disconnect
 from test_pilot_offline_new_sighting import IMAGE, check_real_photo
 
@@ -222,7 +223,7 @@ def main():
                   const app = await import('/src/app.js');
                   app.navigate('sightings');
                 }""")
-                card = destination.locator(f'.sight-card[data-id="{row["id"]}"]')
+                card = registration_card(destination, row["id"])
                 card.wait_for(state="visible", timeout=12000)
                 destination.wait_for_function("""id => {
                   const c = document.querySelector('.sight-card[data-id="' + id + '"]');

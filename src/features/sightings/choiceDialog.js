@@ -9,6 +9,18 @@
  */
 import { escHtml } from '../../utils/html.js';
 
+export async function confirmRecordingRemoval() {
+  return await choiceDialog({
+    id: 'birdIdRemoveDialog',
+    title: 'Bird ID-opname verwijderen?',
+    body: 'De audio en fragmenten van deze sessie verdwijnen. De detecties blijven bij de soorten staan, met hun bevestigingsstatus, opnamepositie, foto’s, video’s en pins.',
+    choices: [
+      { value: 'cancel', label: 'Annuleren', cancel: true },
+      { value: 'remove', label: 'Opname verwijderen', kind: 'danger' },
+    ],
+  }) === 'remove';
+}
+
 export function choiceDialog({ title, body, note = '', choices, id = 'choiceDialog' }) {
   return new Promise(resolve => {
     document.getElementById(id)?.remove();

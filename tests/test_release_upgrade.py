@@ -190,10 +190,11 @@ def main():
             assert re.search(r"\b2\b", profile_text), "RU-05 profiel toont de 2 waarnemingen niet"
             open_card(p, url, "Merel", "sp045")
             p.locator('[data-sd-tab="mijn"]').click()
-            p.wait_for_timeout(600)
-            card = p.locator("#speciesDetailSightings").inner_text()
-            assert "Lauwersmeer" in card, "RU-05 soortkaart Merel toont de bestaande waarneming niet"
-            print("RU-05 OK — profiel en soortkaart Merel tonen de bestaande waarnemingen")
+            p.locator("#sdAllSightings").click()
+            p.locator('[data-collection-group="sp045"]').click()
+            card = p.locator(".observation-entry").inner_text()
+            assert "Lauwersmeer" in card, "RU-05 Merel toont de bestaande waarneming niet"
+            print("RU-05 OK — profiel en Merel tonen de bestaande waarnemingen")
 
             ctx.set_offline(True)
             open_card(p, url, "Zilvermeeuw", "sp094")

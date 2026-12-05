@@ -5,6 +5,25 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.172 · Waarnemingenraster en lichte Bird ID
+
+**Mijn waarnemingen** toont één kaart per canoniek soort-ID. Open een kaart en kies de registratie
+waarvan je de datum, bron, locatie, opname of bijlagen wilt zien. Het raster volgt de naam en
+hoofdfoto van dezelfde soort in de gids. **Mijn soorten** verwijst met **Bekijk mijn waarnemingen**
+naar die selectie. Home en het raster gebruiken dezelfde cijfers voor bevestigde soorten,
+opgeslagen registraties en aanwezige foto’s. Video’s zijn afzonderlijke bijlagen.
+
+Bird ID houdt tijdens het opnemen een wit scherm. **Nu hoorbaar** markeert actuele detecties.
+**Eerder gehoord** blijft zichtbaar wanneer de detectie afloopt. Na Stop opent **Bekijk mijn
+waarnemingen** de sessie onder Sound ID. De opnamepositie kan op Kaarten worden bekeken.
+Een zelf gekozen kaartpin wordt apart bij de registratie bewaard.
+
+De foto- en videokiezers koppelen een bestand aan de gekozen registratie. De hoofdfotovoorkeur
+wordt via de soortkaart beheerd. **Opname verwijderen** vraagt bevestiging en verwijdert de audio
+van de sessie. De detecties, bevestiging, positie, foto’s, video’s en pins blijven bij hun eigen
+registraties. De privé-ZIP bewaart de overige opnamen, media en posities. Deze kandidaat is bedoeld
+voor afgeschermde review. [Concept-PR #481](https://github.com/saddamsmit-source/Birdspot-Library/pull/481).
+
 ## Aviandra 1.27.169 · Bird ID, Mijn waarnemingen en Accountinstellingen
 
 Open **+ → Waarneming toevoegen** voor het bekende formulier of **+ → Bird ID** voor lokale geluidsherkenning. Bird ID bewaart één privéopname per sessie, ook zonder detecties. Herhaalde soortvoorstellen worden als afzonderlijke detectiemomenten bewaard wanneer de modelvensters elkaar niet overlappen. Elk voorstel blijft onbevestigd totdat je de soort zelf bevestigt. Bird ID leidt geen aantal vogels af.

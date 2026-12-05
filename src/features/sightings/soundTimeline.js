@@ -17,9 +17,17 @@ export function drawSoundTimeline(canvas, levels, seconds, hits = []) {
   const stride = Math.max(1, Math.ceil(levels.length / bins));
   const displayLength = Math.max(24, levels.length);
   pen.clearRect(0, 0, width, height);
-  pen.fillStyle = getComputedStyle(canvas).color;
+  const design = getComputedStyle(canvas);
+  const baseColor = design.color;
+  const peakColor = design.getPropertyValue('--sound-peak').trim();
+  pen.fillStyle = baseColor;
   pen.globalAlpha = 0.2;
   pen.fillRect(0, middle, width, 1);
+  if (peakColor) {
+    for (let x = width / 8; x < width; x += width / 8) {
+      for (let y = height * .08; y < height * .93; y += 6) pen.fillRect(x, y, 1, 3);
+    }
+  }
   let audible = false;
   for (let i = 0; i < levels.length; i += stride) {
     let peak = 0;
@@ -27,11 +35,12 @@ export function drawSoundTimeline(canvas, levels, seconds, hits = []) {
     const active = peak >= QUIET_LEVEL;
     audible ||= active;
     const size = active ? Math.min(height * 0.9, 8 + Math.sqrt(peak) * height * 2) : 2;
+    pen.fillStyle = peakColor && peak > 0.025 ? peakColor : baseColor;
     pen.globalAlpha = active ? 0.95 : 0.36;
     pen.fillRect(i / displayLength * width, middle - size / 2, Math.max(1.5, 0.65 * stride / displayLength * width), size);
   }
   pen.globalAlpha = 0.9;
-  pen.fillStyle = getComputedStyle(canvas).getPropertyValue('--sound-hit');
+  pen.fillStyle = design.getPropertyValue('--sound-hit');
   for (const time of hits) {
     const x = Math.min(width - 2, time * LEVELS_PER_SECOND / displayLength * width);
     pen.fillRect(x, 2, 2, height - 4);

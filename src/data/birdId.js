@@ -1,6 +1,6 @@
-import { getDB, getPhoto, isSightingAudio, SIGHTING_AUDIO_KIND } from './db.js';
-import { getSightingsSnapshot, migrateSighting, SCHEMA_VERSION, STORAGE_KEY } from './sightings.js';
-import { finishOperation, markCommitted, prepareOperation, recoverOperations, withDataWrite } from './opJournal.js';
+import { getDB, getPhoto, deletePhoto, isSightingAudio, SIGHTING_AUDIO_KIND } from './db.js';
+import { commitSightingsAndMedia, getSightingsSnapshot, migrateSighting } from './sightings.js';
+import { withDataWrite } from './opJournal.js';
 import { distanceM } from './places.js';
 import { validPin } from '../features/sightings/evidence.js';
 import { SOUND_WAV_NAME } from '../features/sightings/soundShare.js';
@@ -42,6 +42,9 @@ export function validBirdIdMoments(moments, duration) {
     Number.isFinite(moment?.start) && Number.isFinite(moment.end) && Number.isFinite(moment.score) &&
     moment.start >= 0 && moment.end > moment.start && moment.end <= duration &&
     moment.score >= 0 && moment.score <= 1 && (index === 0 || moments[index - 1].end <= moment.start));
+}
+export function validBirdIdHistory(history) {
+  return validBirdIdRecording(history?.recording) && validBirdIdMoments(history.moments, history.recording.duration);
 }
 
 /** Separate model windows are different moments unless their time intervals overlap. */
@@ -105,36 +108,18 @@ export async function listBirdIdRecordings() {
   });
 }
 
-/** The existing backup journal owns crash recovery for media + observation changes. */
-async function commitWithSightings(store, media, operation) {
-  const db = await getDB();
-  const before = localStorage.getItem(STORAGE_KEY);
-  const previous = before === null ? {} : JSON.parse(before);
-  if (before !== null && !Array.isArray(previous?.sightings)) throw new Error('Waarnemingen konden niet worden gelezen');
-  const after = JSON.stringify({ ...previous, schemaVersion: SCHEMA_VERSION, exportedAt: new Date().toISOString(), sightings: store });
-  const keys = { [STORAGE_KEY]: { before, after } };
-  const op = await prepareOperation(operation, keys);
-  try {
-    await new Promise((resolve, reject) => {
-      const tx = db.transaction(['photos', 'opJournal'], 'readwrite');
-      tx.oncomplete = resolve;
-      tx.onabort = () => reject(tx.error ?? new Error('Opslag afgebroken'));
-      try {
-        if (localStorage.getItem(STORAGE_KEY) !== before) throw new Error('Waarnemingen zijn intussen gewijzigd');
-        tx.objectStore('photos').add(media);
-        markCommitted(tx, op, operation, keys);
-        localStorage.setItem(STORAGE_KEY, after);
-      } catch (error) {
-        tx.abort();
-        reject(error);
-      }
-    });
-  } catch (error) {
-    // Prepared operations restore the old storage, including when a tab closes during the write.
-    await recoverOperations().catch(() => {});
-    throw error;
-  }
-  await finishOperation(op).catch(() => {}); // A committed operation will be cleaned up on the next start/write.
+export async function birdIdRecordingInfo(sighting) {
+  if (sighting.birdIdHistory) return sighting.birdIdHistory.recording;
+  if (!sighting.birdId?.recordingId) return null;
+  const record = await getPhoto(sighting.birdId.recordingId);
+  return isBirdIdRecording(record) ? record.birdId : null;
+}
+
+export function labelBirdIdLocation(recording) {
+  const point = recording?.location;
+  if (point?.status === 'gps') return `Opnamepositie · ±${Math.round(point.accuracyM)} m`;
+  if (point?.status === 'imprecise') return 'Opnamepositie te onnauwkeurig';
+  return point?.status === 'denied' ? 'Geen locatietoestemming' : 'Opnamepositie onbekend';
 }
 
 export function saveBirdIdRecording({ sessionId, blob, startedAt, duration, location, analysis, detections }) {
@@ -159,27 +144,37 @@ export function saveBirdIdRecording({ sessionId, blob, startedAt, duration, loca
         birdId: { recordingId: id, moments }, createdAt: stamp, updatedAt: stamp,
       });
     });
-    await commitWithSightings([...getSightingsSnapshot(), ...sightings], {
+    await commitSightingsAndMedia([...getSightingsSnapshot(), ...sightings], { add: {
       id, kind: SIGHTING_AUDIO_KIND, blob, type: 'audio/wav', filename: SOUND_WAV_NAME,
       sightingId: null, size: blob.size, birdId, addedAt: stamp,
-    }, 'bird-id');
+    } }, 'bird-id');
     return id;
   });
 }
 
-export function attachBirdIdPhoto(sightingId, blob) {
+export function deleteBirdIdRecording(recordingId) {
   return withDataWrite(async () => {
+    const record = await getPhoto(recordingId);
+    if (!isBirdIdRecording(record)) return;
     const all = getSightingsSnapshot();
-    const sighting = all.find(item => item.id === sightingId && item.birdId);
-    if (!sighting) throw new Error('De waarneming is intussen gewijzigd');
     const now = new Date().toISOString();
-    const id = crypto.randomUUID();
-    sighting.photoIds = [...sighting.photoIds, id];
-    sighting.updatedAt = now;
-    await commitWithSightings(all, {
-      id, blob, type: 'image/jpeg', filename: 'aviandra-waarneming.jpg',
-      sightingId, speciesId: sighting.speciesId, addedAt: now,
-    }, 'bird-id-photo');
-    return id;
+    const unlink = sightings => {
+      let updated = false;
+      for (const sighting of sightings) {
+        if (sighting?.birdId?.recordingId !== recordingId) continue;
+        sighting.birdIdHistory = { recording: record.birdId, moments: sighting.birdId.moments };
+        delete sighting.birdId;
+        sighting.updatedAt = now;
+        updated = true;
+      }
+      return updated;
+    };
+    const { safetySightingChanges } = await import('../storage/backup.js');
+    const relatedKeys = safetySightingChanges(unlink);
+    if (!unlink(all) && !Object.keys(relatedKeys).length) {
+      await deletePhoto(recordingId);
+      return;
+    }
+    await commitSightingsAndMedia(all, { remove: recordingId, relatedKeys }, 'bird-id-delete');
   });
 }

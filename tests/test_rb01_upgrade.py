@@ -183,8 +183,12 @@ def main():
 
             # ── U6 nieuwe UI met bestaande gegevens ───────────────────
             p.evaluate("async () => { const a = await import('/src/app.js'); a.navigate('sightings', { force: true }); }")
-            p.locator('#sightingCards .sight-card').first.wait_for(timeout=10000)
-            pills = p.evaluate("() => Object.fromEntries([...document.querySelectorAll('.sight-card')].map(c => [c.dataset.id, c.querySelector('.sighting-status-pill')?.textContent.trim() || null]))")
+            pills = {}
+            for kind in ('sp045', 'sp046'):
+                p.locator(f'[data-collection-group="{kind}"]').click(timeout=10000)
+                p.locator('#sightingCards .sight-card').first.wait_for(timeout=10000)
+                pills.update(p.evaluate("() => Object.fromEntries([...document.querySelectorAll('.sight-card')].map(c => [c.dataset.id, c.querySelector('.sighting-status-pill')?.textContent.trim() || null]))"))
+                p.locator('#appBack').click()
             p.locator('#fab').click()
             p.locator('[data-quick-action="seen"]').click()
             resume = p.get_by_role('button', name='Concept hervatten')
@@ -211,8 +215,10 @@ def main():
             wait_ready(p)
             v_off = version_text(p)
             p.evaluate("async () => { const a = await import('/src/app.js'); a.navigate('sightings', { force: true }); }")
-            p.locator('#sightingCards .sight-card').first.wait_for(timeout=10000)
-            n_cards = p.locator('#sightingCards .sight-card').count()
+            p.locator('#sightingCards .observation-tile').first.wait_for(timeout=10000)
+            n_cards = p.locator('#sightingCards .observation-tile').evaluate_all(
+                'tiles => tiles.reduce((total,tile) => total + Number(tile.dataset.registrationCount), 0)')
+            p.locator('[data-collection-group="sp045"]').click()
             p.locator('.sight-card[data-id="s06"]').click()
             p.locator('#detailSightingSheet.open').wait_for(timeout=8000)
             detail_ok = 'Controle onbekend' in p.locator('#detailSightingSheet').inner_text()
@@ -225,7 +231,7 @@ def main():
                 img_ok = False
             same_off = p.evaluate("() => localStorage.getItem('birdspot-sightings')") == before['ls']['birdspot-sightings']
             ctx.set_offline(False)
-            check('U7', f'offline na update: start op {NEW_VERSION}, {len(DATA)} kaarten, detail en gidsfoto, gegevens gelijk',
+            check('U7', f'offline na update: start op {NEW_VERSION}, {len(DATA)} registraties, detail en gidsfoto, gegevens gelijk',
                   NEW_VERSION in v_off and n_cards == len(DATA) and detail_ok and img_ok and same_off, (v_off, n_cards, detail_ok, img_ok))
             ctx.close()
 

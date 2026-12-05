@@ -180,8 +180,7 @@ def main():
 
             tab("waar")
             p.locator('#sdShowOnMap').wait_for(timeout=8000)
-            places = p.eval_on_selector_all('#sdPanel-waar .sd-places li', 'els => els.map(e => e.innerText.replace(/\\s+/g," ").trim())')
-            assert places == ["Oostvaardersplassen 2×", "Lauwersmeer 1×"], places
+            expect(p.locator('#sdPanel-waar .sd-places li')).to_have_count(0)
             assert p.locator('#sdPanel-waar .sd-habitat').count() == len(rg["regions"])
             annual = p.get_by_role('button',name='Jaarrondkaart',exact=True)
             if annual.count():
@@ -218,15 +217,17 @@ def main():
             p.screenshot(path=str(SHOTS / "species_h2_waar_390.png"))
 
             tab("mijn")
-            tiles = p.eval_on_selector_all('#sdMineStats .sd-tile', 'els => els.map(e => e.innerText.replace(/\\s+/g," ").trim())')
-            assert tiles[0].endswith("3") and tiles[1].endswith("2"), tiles
-            assert any("20 okt 2025" in t for t in tiles) and any("2 mei 2026" in t for t in tiles), tiles
-            # 1.27.82: telling per waarnemingswijze; 'Niet vastgelegd' (zelfde label als Dagboek) opent Dagboek.
-            assert any("Niet vastgelegd" in t and t.endswith("3") for t in tiles), tiles
-            assert p.locator('#sdMineStats [data-mine-method="unrecorded"]').count() == 1
-            assert p.locator('#sdMineStats button[data-mine-method="seen"]').count() == 0, 'telling 0 is geen link'
-            print("H2-06 OK — eigen waarnemingen:", tiles)
+            expect(p.locator('#sdAllSightings')).to_have_text('Bekijk mijn waarnemingen')
+            expect(p.locator('#sdMineStats')).to_have_count(0)
+            print("H2-06 OK — compacte waarnemingeningang")
             p.screenshot(path=str(SHOTS / "species_h2_waarnemingen_390.png"))
+            p.locator('#sdAllSightings').click()
+            p.locator('[data-collection-group="sp118"]').click()
+            expect(p.locator('#sightingCards')).to_contain_text('Oostvaardersplassen')
+            expect(p.locator('#sightingCards')).to_contain_text('Lauwersmeer')
+            p.go_back()
+            p.go_back()
+            expect(p.locator('#sdAllSightings')).to_be_visible()
 
             tab("waar")
             p.locator('#sdShowOnMap').click()
