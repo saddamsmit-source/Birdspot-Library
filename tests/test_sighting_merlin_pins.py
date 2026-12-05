@@ -4,8 +4,9 @@ Synthetic private data only; validates independent records, media and backup.
 from __future__ import annotations
 import http.server, socketserver, threading, tempfile, zipfile, json, base64
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 from guide_filter_controls import click_guide_filter
+from observation_test_controls import registration_card
 
 ROOT=Path(__file__).resolve().parents[1]
 SHOTS=ROOT/"tests"/"screenshots"
@@ -158,9 +159,10 @@ def main():
             page.locator('.nav-item[data-route="map"]').click()
             page.locator("#explorerSightingsBtn").click()
             page.locator("#sightingCards").wait_for(timeout=11000)
-            assert page.locator('.sight-card[data-id="'+heard["id"]+'"] .sighting-merlin-pill').count()==1
-            assert page.locator('.sight-card[data-id="'+heard["id"]+'"] .sighting-observed-pill').count()==1
-            assert page.locator('.sight-card[data-id="legacy"] .sighting-observed-pill').count()==0
+            heard_card = registration_card(page, heard['id'])
+            expect(heard_card.locator('.sighting-merlin-pill')).to_have_count(1)
+            expect(heard_card.locator('.sighting-observed-pill')).to_have_count(1)
+            expect(registration_card(page, 'legacy').locator('.sighting-observed-pill')).to_have_count(0)
 
             # Separate geolocated pins on Explorer Map, no publicly shared data.
             page.locator('.nav-item[data-route="map"]').click()
@@ -203,19 +205,22 @@ def main():
             assert page.locator('.species-row[data-id="sp001"] .species-observation-status').inner_text()=='Waargenomen'
             page.locator('.species-row[data-id="sp001"] .species-row__body').click()
             page.locator('[data-sd-tab="mijn"]').click()
-            page.locator('.signature-species-sighting').first.wait_for()
             assert page.locator('[data-species-observe]').count()==0
-            assert page.locator('.signature-species-sighting').count()==4
             assert page.locator('.signature-species-photo-tile').count()==1
-            stats=page.locator('#sdMineStats').inner_text()
-            # 1.27.82: telling per waarnemingswijze (zelfde labels als Dagboek), elke telling > 0 opent Dagboek.
-            methods=page.locator('#sdMineStats .sd-tiles--methods > *').evaluate_all('els => els.map(e => [e.dataset.observationMethod, e.querySelector(".sd-tile__value").textContent, e.tagName])')
-            assert methods==[['seen','2','BUTTON'],['heard','1','BUTTON'],['both','0','DIV'],['unrecorded','1','BUTTON']],methods
-            row=page.locator('[data-sighting-id="'+heard['id']+'"]')
-            assert 'Brabant testpark' in row.inner_text() and 'Gehoord' in row.inner_text(),row.inner_text()
-            assert page.locator('[data-sighting-id="'+seen['id']+'"] .sd-breeding-observation').inner_text().lower() == "nestmateriaal dragen"
-            page.screenshot(path=str(SHOTS/'sighting_information_guide_390.png'),animations='disabled')
-            page.locator('.signature-species-detail-close').click()
+            expect(page.locator('#sdMineStats, .signature-species-sighting')).to_have_count(0)
+            page.locator('#sdAllSightings').click()
+            group = page.locator('[data-collection-group="sp001"]')
+            expect(group).to_have_attribute('data-registration-count', '4')
+            group.click()
+            expect(page.locator('#sightingCards .sight-card')).to_have_count(4)
+            methods = page.locator('#sightingCards [data-observation-method]').evaluate_all(
+                'nodes => nodes.map(node => node.dataset.observationMethod).sort()')
+            assert methods == ['heard', 'seen', 'seen'], methods
+            expect(registration_card(page, heard['id'])).to_contain_text('Brabant testpark')
+            expect(registration_card(page, heard['id'])).to_contain_text('Gehoord')
+            registration_card(page, seen['id']).click()
+            expect(page.locator('#detailSightingSheet')).to_contain_text('nestmateriaal dragen', ignore_case=True)
+            page.locator('#detailClose').click()
 
             # Existing ZIP backup must retain evidence and separate media links.
             with tempfile.TemporaryDirectory() as folder:

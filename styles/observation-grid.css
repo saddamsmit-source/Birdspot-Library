@@ -53,6 +53,7 @@
   border: 1px solid #c9ab72;
   border-radius: 14px;
   background: radial-gradient(ellipse at 115% 110%, #193c2a 0%, transparent 65%), var(--bg);
+  color: var(--ink);
   text-align: center;
 }
 .observation-stats dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }

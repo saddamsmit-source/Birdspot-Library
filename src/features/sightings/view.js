@@ -376,10 +376,10 @@ async function paintCover(tile, ctx, generation) {
   tile.querySelector('.observation-tile__source').textContent = 'Eigen foto';
 }
 
-function renderGroup(ctx) {
+function renderGroup(ctx, restoreTop) {
   const { el, collectionGroup, onSearchSelect } = ctx;
   const scroller = document.getElementById('main-view');
-  const scrollTop = scroller?.scrollTop || 0;
+  const scrollTop = restoreTop ?? scroller?.scrollTop ?? 0;
   const bird = SPECIES_BY_ID.get(collectionGroup);
   const rows = ctx.sightings.filter(s => groupKey(s) === collectionGroup)
     .sort((a, b) => `${b.date ?? ''} ${b.time ?? ''}`.localeCompare(`${a.date ?? ''} ${a.time ?? ''}`));
@@ -434,12 +434,13 @@ function renderGroup(ctx) {
 }
 
 function openSighting(ctx, sighting, linkedDetail = false) {
+  const groupScroll = ctx.collectionGroup ? ctx.el.parentElement?.scrollTop : undefined;
   const refresh = async () => {
     if (!ctx.el.isConnected) return;
     ctx.sightings = await getSightings();
     if (ctx.collectionGroup) {
       ctx.recordings = new Map((await listBirdIdRecordings().catch(() => [])).map(record => [record.id, record.birdId]));
-      if (ctx.el.isConnected) renderGroup(ctx);
+      if (ctx.el.isConnected) renderGroup(ctx, groupScroll);
       return;
     }
     ctx.media = await observationMedia(ctx.sightings).catch(() => null);

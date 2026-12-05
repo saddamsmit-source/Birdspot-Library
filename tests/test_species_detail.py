@@ -180,8 +180,7 @@ def main():
 
             tab("waar")
             p.locator('#sdShowOnMap').wait_for(timeout=8000)
-            places = p.eval_on_selector_all('#sdPanel-waar .sd-places li', 'els => els.map(e => e.innerText.replace(/\\s+/g," ").trim())')
-            assert places == ["Oostvaardersplassen 2×", "Lauwersmeer 1×"], places
+            expect(p.locator('#sdPanel-waar .sd-places li')).to_have_count(0)
             assert p.locator('#sdPanel-waar .sd-habitat').count() == len(rg["regions"])
             annual = p.get_by_role('button',name='Jaarrondkaart',exact=True)
             if annual.count():
@@ -222,6 +221,13 @@ def main():
             expect(p.locator('#sdMineStats')).to_have_count(0)
             print("H2-06 OK — compacte waarnemingeningang")
             p.screenshot(path=str(SHOTS / "species_h2_waarnemingen_390.png"))
+            p.locator('#sdAllSightings').click()
+            p.locator('[data-collection-group="sp118"]').click()
+            expect(p.locator('#sightingCards')).to_contain_text('Oostvaardersplassen')
+            expect(p.locator('#sightingCards')).to_contain_text('Lauwersmeer')
+            p.go_back()
+            p.go_back()
+            expect(p.locator('#sdAllSightings')).to_be_visible()
 
             tab("waar")
             p.locator('#sdShowOnMap').click()

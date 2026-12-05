@@ -375,8 +375,9 @@ async function handleImport(el, file) {
     showToast(`Hersteld: ${result.merged} waarnemingen in je bibliotheek`, 'success');
 
     // Herlaad data na korte vertraging zodat toast zichtbaar is
-    setTimeout(() => {
-      import('../../app.js').then(({ navigate }) => navigate('profile', { force: true }));
+    setTimeout(async () => {
+      const { navigate } = await import('../../app.js');
+      if (el.isConnected) navigate('profile', { force: true });
     }, 1500);
 
   } catch (e) {
@@ -405,8 +406,9 @@ async function handleRestore(el) {
     const restoreCard = el.querySelector('#restoreCard');
     if (restoreCard) restoreCard.classList.add('profile-card--hidden');
 
-    setTimeout(() => {
-      import('../../app.js').then(({ navigate }) => navigate('profile', { force: true }));
+    setTimeout(async () => {
+      const { navigate } = await import('../../app.js');
+      if (el.isConnected) navigate('profile', { force: true });
     }, 1200);
   } catch (e) {
     showToast(`Terugzetten mislukt: ${e.message}`, 'error');

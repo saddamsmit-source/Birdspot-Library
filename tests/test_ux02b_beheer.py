@@ -170,7 +170,7 @@ def main():
               before['query'] == after['query'] == 'huismus' and before['pressed'] == after['pressed'] == ['heard']
               and before_scroll > 150 and abs(group_scroll - before_scroll) <= 4 and focused == target
               and by_id(page, target)['notes'] == 'Bewerkt via zoeken' and before['result'] == after['result'] and not errors,
-              {'voor': before, 'na': after, 'focus': focused})
+              {'voor': before, 'na': after, 'groepsscroll': [before_scroll, group_scroll], 'focus': focused})
 
         # ── W4 bewerken behoudt media, pin, plek en verificatie ──────
         page.locator('#sightingsClearAll').first.click()
@@ -227,7 +227,8 @@ def main():
         after = state(page)
         check('W6', 'verwijderen: Annuleer houdt alles, bevestigen verwijdert; lijst en scroll blijven',
               still and by_id(page, target) is None and len(rows(page)) == n - 1 and target not in shown_ids(page)
-              and abs(group_scroll - scroll) <= 4 and after['result'] == f'{n - 1} waarnemingen', after)
+              and abs(group_scroll - scroll) <= 4 and after['result'] == f'{n - 1} waarnemingen',
+              {'na': after, 'groepsscroll': [scroll, group_scroll]})
 
         # ── W8 opslagfout bij bewerken ───────────────────────────────
         orig = by_id(page, 's02')

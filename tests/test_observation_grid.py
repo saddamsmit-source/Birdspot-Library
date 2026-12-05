@@ -393,7 +393,7 @@ def visual_seed(page):
 
 def visual(browser, url, output, before=False):
     for width, height in SIZES:
-        for theme in (['dark'] if before else ['dark', 'light']):
+        for theme in ('dark', 'light'):
             context = make_context(browser, width=width, height=height, theme=theme, workers='block')
             page = start_page(context, url)
             visual_seed(page)

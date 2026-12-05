@@ -137,7 +137,7 @@ export async function openDetailSheet(sighting, options = {}) {
     else setTimeout(finish, 300);
   };
   document.addEventListener('keydown',onKey);
-  ov.querySelector('#detailClose')?.focus();
+  ov.querySelector('#detailClose')?.focus({ preventScroll: true });
 
   ov.addEventListener('click', e => { if (e.target === ov) close(); });
   ov.querySelector('.sheet__handle').addEventListener('click', close);
