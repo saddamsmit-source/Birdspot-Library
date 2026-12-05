@@ -157,12 +157,7 @@ function buildSkeleton() {
         <span class="app-header__title aviandra-wordmark">Aviandra</span>
       </div>
 
-      <button type="button" class="app-header__avatar" aria-label="Profiel" data-signature-route="profile">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
-          <circle cx="12" cy="7" r="4"/>
-        </svg>
-      </button>
+      <span data-account-slot hidden></span>
       ${searchMarkup()}
       <!-- UX-03A: de drie kernactiviteiten, met icoon én woord, via bestaande routes -->
       <nav class="home-core-actions" aria-label="Wat wil je doen?">

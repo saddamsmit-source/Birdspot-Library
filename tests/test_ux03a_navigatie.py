@@ -182,7 +182,7 @@ def main():
             page.locator('#sightingLeaveDialog').get_by_role('button', name='Wijzigingen verwerpen').click()
         page.locator('#addSightingSheet').wait_for(state='detached', timeout=8000)
         check('N8', 'iconen: geen soortemoji als placeholder; navigatie met woorden', not any(emoji.values())
-              and icons['nav'] == ['Home', 'Soorten', 'Kaart', 'Profiel'] and not errors, (emoji, icons['nav']))
+              and icons['nav'] == ['Home', 'Soorten', 'Mijn\nwaarnemingen', 'Kaarten'] and not errors, (emoji, icons['nav']))
         ctx.close()
 
         # ── N9 lege toestand ─────────────────────────────────────────
@@ -198,7 +198,7 @@ def main():
         empty = page.locator('#sightingsList').inner_text()
         filters_visible = page.locator('#sightingsFilterBtn').is_visible()
         page.locator('#sightingsFilterBtn').click()
-        empty_selects = page.locator('#sightingsFilterPanel [data-primary-filter]').evaluate_all(
+        empty_selects = page.locator('#screen-sightings [data-primary-filter]').evaluate_all(
             'nodes => nodes.map(node => [node.value, node.options.length])')
         check('N9', 'lege toestand: Mijn waarnemingen toont + uitleg en de filterknop',
               core == 3 and 'Nog geen waarnemingen' in empty and '+' in empty and filters_visible

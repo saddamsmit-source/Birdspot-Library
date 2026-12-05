@@ -109,7 +109,7 @@ def main():
         page.wait_for_timeout(250)
 
         # ── Z12 primaire filters ────────────────────────────────────
-        primary = {'Plek': 'place:pl_named', 'Vogelsoort': 'sp045', 'Periode': '6m', 'Seizoen': 'herfst'}
+        primary = {'Gebied': 'place:pl_named', 'Vogelsoort': 'sp045', 'Periode': '6m', 'Seizoen': 'herfst'}
         for label, value in primary.items():
             page.get_by_label(label, exact=True).select_option(value)
         filtered = sorted(shown_ids(page))

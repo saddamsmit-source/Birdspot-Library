@@ -26,7 +26,7 @@ with sync_playwright() as pw:
       const png2 = await new Promise(r => c.toBlob(r, 'image/png'));
       await savePhoto({ id:'pm_old_k4', blob:png2, type:'image/png', filename:'plek.png', speciesId:null, sightingId:null, placeId:'pl_old_a', addedAt:'2026-05-02T09:00:00.000Z' });
     }""")
-    p.locator('.nav-item[data-route="profile"]').click(); p.locator("#btnExport").wait_for()
+    p.locator('[data-route="profile"]').click(); p.locator("#btnExport").wait_for()
     with p.expect_download() as dl: p.locator("#btnExport").click()
     dl.value.save_as(out); b.close()
 print("fixture", out)

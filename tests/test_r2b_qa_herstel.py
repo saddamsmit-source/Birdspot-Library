@@ -209,6 +209,8 @@ def p3_sound(browser, url):
         page.evaluate("() => { for (const k of Object.keys(localStorage)) if (/sound/i.test(k) && /draft|sessie|session/i.test(k)) localStorage.removeItem(k); }")
         page.locator('#fab').click()
         page.locator('[data-quick-action="sound"]').click()
+        if page.locator('#birdIdLegacy').is_visible():
+            page.locator('#birdIdLegacy').click()
         page.wait_for_function("() => /Bestaande pin|Kies een kaartpin|Nieuwe pin|onnauwkeurig/.test(document.querySelector('#soundPosition')?.textContent || '')", timeout=12000)
         status = page.locator('#soundPosition').inner_text()
         options = page.locator('#soundPlaceOptions [data-sound-place="pl_a"]').count()

@@ -28,6 +28,8 @@ import { withDataLock, assertRestoreSupported, listTombstones, assertImportSafe 
 import { COLLECTION_KEYS, normalizeIds } from './collections.js';
 import { PLACES_KEY, withPlacesTx, refreshPlaces } from '../data/places.js';
 import { prepareOperation, markCommitted, dropInTx, finishOperation, recoverOperations } from '../data/opJournal.js';
+import { isBirdIdRecording, validBirdIdMoments, validBirdIdRecording } from '../data/birdId.js';
+import { isProfileAvatar, loadSettings, SETTINGS_KEY } from '../data/settings.js';
 
 // ── ZIP-helpers (geen CDN-dependency; pure JS) ─────────────────────────────
 
@@ -179,7 +181,7 @@ const SAFETY_KEY = 'birdspot-safety-copy';
 
 // Plekken staan sinds de 2B-afronding leidend in IndexedDB; 'birdspot-places' is alleen een spiegel en
 // hoort daarom niet bij de localStorage-sleutels die import/Terugzetten controleren en vastleggen.
-const DATA_KEYS = [STORAGE_KEY, SEEN_KEY, ...Object.values(COLLECTION_KEYS)];
+const DATA_KEYS = [STORAGE_KEY, SEEN_KEY, ...Object.values(COLLECTION_KEYS), SETTINGS_KEY];
 
 function readStorage() {
   return Object.fromEntries([...DATA_KEYS, SAFETY_KEY].map(key => [key, localStorage.getItem(key)]));
@@ -274,8 +276,11 @@ export async function exportBackup() {
   // Correctie R08 (P1): alleen opnamen die een actuele waarneming noemt. Een verdrongen of via
   // Bewerken losgekoppelde opname blijft lokaal bewaard voor Terugzetten, maar hoort niet in de ZIP.
   const linkedAudio = new Set(sightings.flatMap(s => (Array.isArray(s.audioIds) ? s.audioIds : [])));
-  const photos = (await getAllPhotos()).filter(photo => !isSightingAudio(photo) || linkedAudio.has(photo.id) || photo.personalSpecies === true);
+  const photos = (await getAllPhotos()).filter(photo =>
+    !isSightingAudio(photo) || linkedAudio.has(photo.id) || photo.personalSpecies === true || isBirdIdRecording(photo));
   const hasPersonalSpeciesAudio = photos.some(photo => isSightingAudio(photo) && photo.personalSpecies === true);
+  const recordingIds = new Set(photos.filter(isBirdIdRecording).map(photo => photo.id));
+  const avatar = loadSettings().profileAvatar;
   const photoIds = new Set(photos.filter(photo => photo.blob).map(photo => photo.id));
   if (photos.length !== photoIds.size || sightings.some(s => s.photoIds.some(id => !photoIds.has(id)))) {
     throw new Error('Een of meer mediabestanden ontbreken. Er is geen onvolledige back-up gemaakt.');
@@ -285,19 +290,22 @@ export async function exportBackup() {
   if (missingAudio) {
     throw new Error('Een geluidsopname ontbreekt op dit toestel. Verwijder die koppeling via Bewerken; er is geen onvolledige back-up gemaakt.');
   }
+  if (sightings.some(sighting => sighting.birdId && !recordingIds.has(sighting.birdId.recordingId))) {
+    throw new Error('Een Bird ID-opname ontbreekt. Er is geen onvolledige back-up gemaakt.');
+  }
 
   const encoder = new TextEncoder();
 
   // gegevens.json
   const gegevens = {
     format:        'birdspot-backup',
-    // Use v3 only when the ZIP contains the new relation. Ordinary ZIPs remain readable by v2 clients.
-    backupVersion: hasPersonalSpeciesAudio ? BACKUP_VERSION : 2,
+    backupVersion: recordingIds.size || avatar ? BACKUP_VERSION : hasPersonalSpeciesAudio ? 3 : 2,
     schemaVersion: SCHEMA_VERSION,
     exportedAt:    new Date().toISOString(),
     sightings,
     places: await refreshPlaces(),
     photoIds: photos.map(p => p.id),
+    ...(avatar ? { profileAvatar: avatar } : {}),
     // Metadata per bestand: plek-media (K4) houdt zo zijn plek en exacte type
     mediaMeta: photos.map(p => ({ id: p.id, type: p.type || p.blob?.type || null, filename: p.filename || null,
       speciesId: p.speciesId || null,
@@ -309,6 +317,7 @@ export async function exportBackup() {
         addedAt: p.addedAt || null, updatedAt: p.updatedAt || null } : {}),
       // Ronde 3: eigen geluidsopname bij een waarneming (originele bytes in photos/<id>.<ext>)
       ...(p.kind === SIGHTING_AUDIO_KIND ? { kind: SIGHTING_AUDIO_KIND, addedAt: p.addedAt || null,
+        ...(isBirdIdRecording(p) ? { birdId: p.birdId } : {}),
         ...(p.personalSpecies === true ? { personalSpecies: true } : {}) } : {}) })),
     collections: Object.fromEntries(Object.entries(COLLECTION_KEYS).map(([kind, key]) =>
       [kind, normalizeIds(readList(storage[key]))])),
@@ -377,7 +386,7 @@ export async function validateBackupFile(file) {
   }
 }
 
-const BACKUP_VERSION = 3;
+const BACKUP_VERSION = 4;
 const ENV_CAPTION_LIMIT = 500;
 const validCoordPair = (lat, lon) => lat != null && lon != null && lat !== '' && lon !== '' &&
   Number.isFinite(Number(lat)) && Math.abs(Number(lat)) <= 90 && Number.isFinite(Number(lon)) && Math.abs(Number(lon)) <= 180;
@@ -405,6 +414,9 @@ async function readBackup(file) {
   }
   if (Number.isInteger(data.backupVersion) && data.backupVersion > BACKUP_VERSION) {
     throw new Error('Deze back-up komt uit een nieuwere Aviandra-versie. Werk de app eerst bij.');
+  }
+  if (data.profileAvatar != null && !isProfileAvatar(data.profileAvatar)) {
+    throw new Error('De back-up bevat een ongeldige profielfoto.');
   }
   if (data.places != null && (!Array.isArray(data.places) ||
     data.places.some(place => !validId(place?.id) || !validCoordPair(place.lat, place.lon) ||
@@ -472,7 +484,10 @@ function assertSightingAudio(data, files, validId) {
     if (personal && (!validId(meta.speciesId) || !SPECIES.some(s => s.id === meta.speciesId))) {
       fail(meta.id + ' heeft geen bestaande vogelsoort');
     }
-    if (sightingId) {
+    if (meta.birdId != null) {
+      if (!meta.id.startsWith('au_birdid_') || !validBirdIdRecording(meta.birdId) || meta.type !== 'audio/wav' ||
+          sightingId || photoUse.has(meta.id) || meta.sightingId || personal) fail(meta.id + ' heeft ongeldige Bird ID-gegevens');
+    } else if (sightingId) {
       if (meta.sightingId !== sightingId) fail(meta.id + ' verwijst naar een andere waarneming');
       if (personal && sightingById.get(sightingId)?.speciesId !== meta.speciesId) fail(meta.id + ' verkeerde soort bij waarneming');
     } else if (!personal || meta.sightingId) {
@@ -488,6 +503,13 @@ function assertSightingAudio(data, files, validId) {
   }
   for (const [id] of owner) if (metaById.get(id)?.kind !== SIGHTING_AUDIO_KIND) {
     fail(id + ' mist geluidsgegevens');
+  }
+  for (const sighting of data.sightings) {
+    if (sighting.birdId == null) continue;
+    const meta = metaById.get(sighting.birdId.recordingId);
+    if (!isBirdIdRecording(meta) || !validBirdIdMoments(sighting.birdId.moments, meta.birdId.duration)) {
+      fail(sighting.id + ' mist een Bird ID-opname of geldige detectiemomenten');
+    }
   }
 }
 
@@ -604,6 +626,7 @@ export function importBackup(file) {
           sightingId: audioOwner?.id ?? meta?.sightingId ?? null,
           speciesId: meta?.personalSpecies ? meta.speciesId : null, placeId: null,
           personalSpecies: meta?.personalSpecies === true,
+          ...(isBirdIdRecording(meta) ? { birdId: meta.birdId } : {}),
           addedAt: meta?.addedAt || new Date().toISOString(),
         });
         continue;
@@ -633,6 +656,10 @@ export function importBackup(file) {
     }
 
     const dataChanges = new Map();
+    const settings = loadSettings();
+    if (data.profileAvatar && !settings.profileAvatar) {
+      dataChanges.set(SETTINGS_KEY, JSON.stringify({ ...settings, profileAvatar: data.profileAvatar }));
+    }
     if (JSON.stringify(sightings) !== JSON.stringify(current)) {
       dataChanges.set(STORAGE_KEY, JSON.stringify({
         ...JSON.parse(before[STORAGE_KEY]),
@@ -732,7 +759,16 @@ export function restoreFromSafetyCopy() {
     const changes = new Map();
     let restoredPlaces;
     if (copy?.storage && DATA_KEYS.every(key => copy.storage[key] == null || typeof copy.storage[key] === 'string')) {
-      for (const key of DATA_KEYS) changes.set(key, copy.storage[key] ?? null);
+      for (const key of DATA_KEYS) {
+        if (key !== SETTINGS_KEY) changes.set(key, copy.storage[key] ?? null);
+      }
+      if (Object.hasOwn(copy.storage, SETTINGS_KEY)) {
+        const settings = loadSettings();
+        const oldAvatar = loadSettings({ getItem: () => copy.storage[SETTINGS_KEY] }).profileAvatar;
+        if (oldAvatar) settings.profileAvatar = oldAvatar;
+        else delete settings.profileAvatar;
+        changes.set(SETTINGS_KEY, JSON.stringify(settings));
+      }
       // Nieuwe kopieën: plekken uit IndexedDB. Kopieën van vóór de 2B-afronding: localStorage-snapshot.
       restoredPlaces = Array.isArray(copy.places) ? copy.places : readList(copy.storage[PLACES_KEY] ?? null, 'places');
     } else if (Array.isArray(copy?.sightings)) {
@@ -769,6 +805,11 @@ export function restoreFromSafetyCopy() {
       const byId = new Map(photos.map(photo => [photo.id, photo]));
       const lostAudio = restoredAudio === null ? ['?'] : [...restoredAudio].filter(id =>
         imported.has(id) || !isSightingAudio(byId.get(id)) || !(byId.get(id).blob instanceof Blob));
+      for (const sighting of readList(changes.get(STORAGE_KEY), 'sightings')) {
+        if (!sighting?.birdId) continue;
+        const id = sighting.birdId.recordingId;
+        if (imported.has(id) || !isBirdIdRecording(byId.get(id)) || !(byId.get(id).blob instanceof Blob)) lostAudio.push(id);
+      }
       if (lostAudio.length) {
         throw new Error('Terugzetten kan niet: een geluidsopname uit de veiligheidskopie ontbreekt op dit toestel. Er is niets gewijzigd; je huidige waarnemingen, media en veiligheidskopie blijven bewaard.');
       }

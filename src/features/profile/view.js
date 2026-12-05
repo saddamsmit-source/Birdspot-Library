@@ -28,6 +28,7 @@ import { availableYears, calculateInsights, validDay } from '../insights/analyti
 import { downloadCsv } from './exportCsv.js';
 import { hasWebLocks } from '../../data/dataLock.js';
 import { appIcon } from '../../utils/icons.js';
+import { mountProfileAvatar } from './avatar.js';
 
 const SPECIES_BY_ID = new Map(SPECIES.map(s => [s.id, s]));
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -57,7 +58,7 @@ export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpe
           </svg>
         </div>
         <div>
-          <h1 class="profile-header__title">Bibliotheek</h1>
+          <h1 class="profile-header__title">Accountinstellingen</h1>
           <p class="profile-header__sub">Jouw waarnemingen, foto's en back-up</p>
         </div>
       </div>
@@ -68,6 +69,16 @@ export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpe
         </button>
         <p id="appVersion" class="profile-card__desc">versie ophalen…</p>
         <p id="profileUpdateStatus" class="profile-update__status" role="status"></p>
+      </section>
+
+      <section class="profile-section profile-photo" aria-labelledby="profileAvatarHeading">
+        <h2 class="profile-section__title" id="profileAvatarHeading">Profielfoto</h2>
+        <div class="profile-photo__preview" aria-hidden="true"></div>
+        <div class="profile-photo__actions">
+          <button type="button" class="btn btn--secondary" id="profileAvatarChoose">Afbeelding kiezen</button>
+          <button type="button" class="btn btn--secondary" id="profileAvatarRemove" hidden>Afbeelding verwijderen</button>
+        </div>
+        <p id="profileAvatarStatus" role="status"></p>
       </section>
 
       <!-- UX-03A: back-up, herstel en instellingen direct bereikbaar (geen zoeken door het hele profiel) -->
@@ -189,6 +200,7 @@ export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpe
     </div>
   `;
 
+  mountProfileAvatar(el.querySelector('.profile-photo'));
   attachEvents(el, sightings, places, lists, { onSearchSelect, rememberTarget, allSpeciesOpen });
 
   // Versie ophalen bij de service worker (enige versiebron, L-027)

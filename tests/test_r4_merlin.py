@@ -65,6 +65,8 @@ def open_sound(page):
     page.locator('#fab').click()
     choices = page.locator('#quickAddOptions [data-quick-action]').all_inner_texts()
     page.locator('[data-quick-action="sound"]').click()
+    if page.locator('#birdIdLegacy').is_visible():
+        page.locator('#birdIdLegacy').click()
     page.locator('#soundRecord').wait_for(state='attached', timeout=10000)
     page.wait_for_function("() => !document.querySelector('#quickAddOptions').inert", timeout=10000)
     return choices

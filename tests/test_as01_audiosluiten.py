@@ -6,6 +6,7 @@ T3–T5 gebruiken een gecontroleerde stub (getUserMedia blijft open / stop-event
 Een Playwright-run is geen fysieke Android-test; Samsung blijft NOT TESTED tot de eigenaar test.
 Tegenproef: python tests/test_as01_audiosluiten.py faalt op 3a03c84 (T1: geen zichtbare sluitkeuze tijdens opname).
 """
+import re
 import threading
 
 from playwright.sync_api import expect, sync_playwright
@@ -66,6 +67,8 @@ def new_page(browser, url, width=390, height=844):
 def open_sound(page):
     page.locator('#fab').click()
     page.locator('[data-quick-action="sound"]').click()
+    if page.locator('#birdIdLegacy').is_visible():
+        page.locator('#birdIdLegacy').click()
     page.wait_for_function("document.querySelector('#soundRecord') && !document.querySelector('#quickAddOptions').inert")
     return page.locator('#quickAddSheet')
 
@@ -143,9 +146,11 @@ def run():
             p.locator('#soundRecord').click()  # stop via de vaste knop terwijl de vraag openstaat
             box = prompt(p, 'Wat wil je met deze opname doen?')
             box.locator('[data-sound-exit="keep"]').click()
-            expect(p.get_by_role('heading', name='Wat wil je vastleggen?')).to_be_visible()
+            expect(p.get_by_role('heading', name=re.compile(r'^(Toevoegen|Wat wil je vastleggen\?)$'))).to_be_visible()
             assert (p.evaluate(DRAFT) or 0) > 0, 'Bewaar concept moet de opname bewaren'
             p.locator('[data-quick-action="sound"]').click()
+            if p.locator('#birdIdLegacy').is_visible():
+                p.locator('#birdIdLegacy').click()
             expect(p.locator('#soundDraftState')).to_have_text('Bewaarde sessie geopend.')
             p.locator('#soundDiscard').click()
             expect(p.locator('#soundRecord')).to_have_text('Start opname')
@@ -208,7 +213,7 @@ def run():
                 if how == 'sluiten': p.locator('#addSheetCancel').click()
                 elif how == 'terug-browser': p.evaluate('history.back()')
                 else: p.locator('[data-quick-action="back"]').click()
-                if how == 'terug-keuzes': expect(p.get_by_role('heading', name='Wat wil je vastleggen?')).to_be_visible()
+                if how == 'terug-keuzes': expect(p.get_by_role('heading', name=re.compile(r'^(Toevoegen|Wat wil je vastleggen\?)$'))).to_be_visible()
                 else: expect(p.locator('#quickAddSheet')).to_have_count(0)
                 p.evaluate("window.__as.gum = 'real'; window.__as.pending()")
                 p.wait_for_function('window.__as.streams.length > 0 && window.__as.live() === 0', timeout=5000)

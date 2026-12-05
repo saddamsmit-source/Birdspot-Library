@@ -1,3 +1,13 @@
+export function createMediaPicker({ id, accept = 'image/*', multiple = false } = {}) {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.id = id;
+  input.accept = accept;
+  input.multiple = multiple;
+  input.hidden = true;
+  return input;
+}
+
 /** Check of het gekozen bestand op dit apparaat kan worden weergegeven. */
 export async function openMediaPreview(file, kind) {
   const url = URL.createObjectURL(file);

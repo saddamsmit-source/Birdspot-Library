@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.168';
+const APP_VERSION = '1.27.169';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -52,6 +52,7 @@ const PRECACHE_PATHS = [
   'styles/sound-workspace.css',
   'styles/map.css',
   'styles/profile.css',
+  'styles/bird-id.css',
   'styles/signature.css',
   'styles/signature-phase2.css',
   'styles/signature-phase3.css',
@@ -130,6 +131,8 @@ const PRECACHE_PATHS = [
   'src/features/sightings/sightingQuery.js',
   'src/features/sightings/quickAdd.js',
   'src/features/sightings/soundSession.js',
+  'src/features/sightings/birdIdCapture.js',
+  'src/features/sightings/birdIdView.js',
   'src/features/sightings/soundDraft.js',
   'src/features/sightings/soundShare.js',
   'src/features/sightings/soundTimeline.js',
@@ -153,6 +156,7 @@ const PRECACHE_PATHS = [
   'src/data/sightingAudio.js',
   'src/features/map/visualization.js',
   'src/features/profile/view.js',
+  'src/features/profile/avatar.js',
   'src/features/profile/stats.js',
   'src/features/profile/exportCsv.js',
   'src/data/settings.js',
@@ -165,6 +169,7 @@ const PRECACHE_PATHS = [
 
   // JS — data
   'src/data/sightings.js',
+  'src/data/birdId.js',
   'src/data/db.js',
   'src/data/species.js',
   'src/data/speciesLife.js',
