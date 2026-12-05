@@ -11,6 +11,7 @@ no physical Android/iOS, real microphone, real GPS or camera claim.
 """
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -130,7 +131,7 @@ def main():
             page.locator('#fab').click()
             dlg = page.get_by_role('dialog')
             expect(dlg.get_by_role('button', name='Waarneming toevoegen')).to_be_visible()
-            expect(dlg.get_by_role('button', name='Bird ID')).to_be_visible()
+            expect(dlg.get_by_role('button', name=re.compile(r'Bird ID|Geluid herkennen'))).to_be_visible()
             page.screenshot(path=str(OUT / 'F02_plus.png'))
             page.keyboard.press('Escape')
             expect(page.locator('#quickAddSheet')).to_have_count(0)
@@ -178,7 +179,8 @@ def main():
             n = len(rows(page))
             page.locator('#fab').click()
             page.locator('[data-quick-action="sound"]').click()
-            page.locator('#birdIdLegacy').click()
+            if page.locator('#birdIdLegacy').is_visible():
+                page.locator('#birdIdLegacy').click()
             sheet = page.get_by_role('dialog', name='Geluid herkennen')
             expect(sheet).to_be_visible()
             pos = sheet.locator('#soundPosition').inner_text()

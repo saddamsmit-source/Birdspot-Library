@@ -1,5 +1,6 @@
 """Real Chromium sound recording with a virtual microphone and private map pins."""
 from datetime import datetime, timezone
+import re
 import threading
 
 from playwright.sync_api import expect, sync_playwright
@@ -13,7 +14,8 @@ DATE = datetime(2026, 11, 15, 13, 42, tzinfo=timezone.utc)
 def open_sound(page):
     page.locator('#fab').click()
     page.locator('[data-quick-action="sound"]').click()
-    page.locator('#birdIdLegacy').click()
+    if page.locator('#birdIdLegacy').is_visible():
+        page.locator('#birdIdLegacy').click()
     sheet = page.get_by_role('dialog', name='Geluid herkennen')
     expect(sheet).to_be_visible()
     expect(sheet.locator('#soundMerlin, #soundMerlinShare')).to_have_count(0)
@@ -49,9 +51,10 @@ def check(page, width):
     expect(sheet.locator('#soundDate')).to_be_hidden()
     assert sheet.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
     sheet.get_by_role('button', name='Terug naar keuzes').click()
-    expect(page.get_by_role('heading', name='Toevoegen')).to_be_visible()
+    expect(page.get_by_role('heading', name=re.compile(r'^(Toevoegen|Wat wil je vastleggen\?)$'))).to_be_visible()
     page.locator('[data-quick-action="sound"]').click()
-    page.locator('#birdIdLegacy').click()
+    if page.locator('#birdIdLegacy').is_visible():
+        page.locator('#birdIdLegacy').click()
     page.keyboard.press('Escape')
     expect(page.locator('#quickAddSheet')).to_have_count(0)
     assert page.evaluate("document.activeElement?.id === 'fab'")

@@ -350,9 +350,20 @@ def viewport_flow(browser, url, output):
         for theme in ['light', 'dark']:
             context = make_context(browser, width=width, height=height, theme=theme, workers='block')
             page = start_page(context, url)
-            labels = page.locator('#app-nav .nav-item, #app-nav .nav-fab-label').all_inner_texts()
-            assert labels == ['Home', 'Soorten', 'Waarnemen', 'Mijn\nwaarnemingen', 'Kaarten'], labels
-            assert page.locator('.nav-item--observations span').evaluate('(span) => span.scrollWidth <= span.clientWidth')
+            expect(page.locator('#app-nav')).to_be_visible()
+            page.evaluate('document.fonts.ready')
+            labels = page.locator('#app-nav button').evaluate_all("buttons => buttons.map(button => button.getAttribute('aria-label'))")
+            assert labels == ['Home', 'Soorten', 'Waarnemen', 'Mijn waarnemingen', 'Kaarten'], labels
+            fit = page.locator('.nav-item--observations span').evaluate("""span => {
+              const parent=span.parentElement.getBoundingClientRect();
+              const lineBoxes=[...span.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE).map(node=>{
+                const range=document.createRange(); range.selectNode(node); return range.getBoundingClientRect();
+              });
+              return { lines: lineBoxes.length, verticalGap: lineBoxes[1].top-lineBoxes[0].top,
+                left: Math.min(...lineBoxes.map(line=>line.left))-parent.left,
+                right: parent.right-Math.max(...lineBoxes.map(line=>line.right)) };
+            }""")
+            assert fit['lines'] == 2 and fit['verticalGap'] > 1 and fit['left'] >= -0.5 and fit['right'] >= -0.5, fit
             assert page.locator('#app-nav button').evaluate_all('(buttons) => buttons.every(b=> b.offsetWidth>=44 && b.offsetHeight>=44)')
             assert min(page.locator('#app-nav span').evaluate_all(contrast)) >= 4.5
             screenshot(page, output, f'nav-{width}-{theme}')
