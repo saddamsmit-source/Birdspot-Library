@@ -330,7 +330,7 @@ def core(browser, url, output, directory):
     restore(browser, url, archive, reference)
     page.locator('#btnRestore').click()
     page.locator('#confirmOk').click()
-    expect(page.locator('.toast[data-tone="success"]')).to_contain_text('Teruggezet:')
+    expect(page.locator('.toast[data-tone="success"]')).to_contain_text('Teruggezet naar vorige toestand')
     assert not any(item['id'] == deleted_recording for item in page.evaluate(INVENTORY)['recordings'])
 
     page.wait_for_function('navigator.serviceWorker.controller', timeout=45000)

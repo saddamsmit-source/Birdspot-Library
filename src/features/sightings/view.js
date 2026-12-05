@@ -378,6 +378,8 @@ async function paintCover(tile, ctx, generation) {
 
 function renderGroup(ctx) {
   const { el, collectionGroup, onSearchSelect } = ctx;
+  const scroller = document.getElementById('main-view');
+  const scrollTop = scroller?.scrollTop || 0;
   const bird = SPECIES_BY_ID.get(collectionGroup);
   const rows = ctx.sightings.filter(s => groupKey(s) === collectionGroup)
     .sort((a, b) => `${b.date ?? ''} ${b.time ?? ''}`.localeCompare(`${a.date ?? ''} ${a.time ?? ''}`));
@@ -427,6 +429,7 @@ function renderGroup(ctx) {
     list.append(entry);
   }
   if (!rows.length) list.innerHTML = '<p class="empty-state">Deze waarneming is verwijderd.</p>';
+  scroller?.scrollTo({ top: scrollTop, behavior: 'instant' });
   loadThumbnails(list, rows, () => list.isConnected);
 }
 

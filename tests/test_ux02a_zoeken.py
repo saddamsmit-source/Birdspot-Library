@@ -22,6 +22,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from observation_test_controls import back_to_grid, registration_card
 from ux02_fixtures import start_server, seed, go_sightings, shown_ids, boot, SIGHTINGS  # noqa: E402
 
 RESULTS = []
@@ -109,7 +110,7 @@ def main():
         page.wait_for_timeout(250)
 
         # ── Z12 primaire filters ────────────────────────────────────
-        primary = {'Gebied': 'place:pl_named', 'Vogelsoort': 'sp045', 'Periode': '6m', 'Seizoen': 'herfst'}
+        primary = {'Plek': 'place:pl_named', 'Vogelsoort': 'sp045', 'Periode': '6m', 'Seizoen': 'herfst'}
         for label, value in primary.items():
             page.get_by_label(label, exact=True).select_option(value)
         filtered = sorted(shown_ids(page))
@@ -133,8 +134,9 @@ def main():
         toggle(page, 'unrecorded')
         own = toggle(page, 'self')
         toggle(page, 'self')
-        legacy_card = page.locator('.sight-card[data-id="s06"]').inner_text()
-        contra_card = page.locator('.sight-card[data-id="s08"]').inner_text()
+        legacy_card = registration_card(page, 's06').inner_text()
+        contra_card = registration_card(page, 's08').inner_text()
+        back_to_grid(page)
         check('Z3', "verificatie: 'Zeker' zonder ongecontroleerde/oude suggesties; oude records onder 'Niet vastgelegd'",
               certain == ['s01', 's05', 's07', 's09'] and unknown == ['s06'] and unrecorded == ['s07'] and own == ['s01', 's02', 's09']
               and 'Controle onbekend' in legacy_card and 'Zeker' not in legacy_card
@@ -161,7 +163,7 @@ def main():
               and page.locator('.sightings-filter-option[aria-pressed="true"]').count() == 0)
 
         # ── Z6 oude records ──────────────────────────────────────────
-        old = page.locator('.sight-card[data-id="s07"]')
+        old = registration_card(page, 's07')
         old_text = old.inner_text()
         old_pills = old.locator('.sighting-observed-pill, .sighting-merlin-pill').count()
         old.click()
@@ -173,18 +175,23 @@ def main():
               'Huismus' in old_text and '×4' in old_text and 'Stationsplein' in old_text and old_pills == 0
               and 'Huismus' in detail and not errors, old_text.replace('\n', ' | '))
 
+        back_to_grid(page)
+
         # ── Z9 toetsenbord en schermlezer ────────────────────────────
         page.locator('#sightingsSearch').focus()
         panel_state = 'false' if page.locator('#sightingsFilterPanel').is_hidden() else 'true'
         roles = page.evaluate("""() => ({ result: document.querySelector('#sightingsResult').getAttribute('role'),
           expanded: document.querySelector('#sightingsFilterBtn').getAttribute('aria-expanded'),
           label: document.querySelector('label[for="sightingsSearch"]')?.textContent,
-          card: document.querySelector('.sight-card').getAttribute('role') + '/' + document.querySelector('.sight-card').tabIndex })""")
-        page.locator('.sight-card').first.focus()
+          card: document.querySelector('.observation-tile').tagName.toLowerCase() + '/' + document.querySelector('.observation-tile').tabIndex })""")
+        page.locator('.observation-tile').first.focus()
+        page.keyboard.press('Enter')
+        page.locator('.observation-entry .sight-card').first.focus()
         page.keyboard.press('Enter')
         opened = page.locator('#detailSightingSheet.open').count() == 1 or page.locator('#detailSightingSheet').wait_for(timeout=5000) is None
         page.keyboard.press('Escape')
         page.locator('#detailSightingSheet').wait_for(state='detached', timeout=8000)
+        back_to_grid(page)
         check('Z9', 'toetsenbord en schermlezer: kaartje met Enter, role=status, aria-expanded, label',
               opened and roles == {'result': 'status', 'expanded': panel_state, 'label': 'Zoek in je waarnemingen', 'card': 'button/0'}, roles)
 
@@ -217,10 +224,10 @@ def main():
         t0 = time.perf_counter()
         go_sightings(page)
         first_ms = (time.perf_counter() - t0) * 1000
-        n_all = page.locator('#sightingCards .sight-card').count()
+        n_all = len(shown_ids(page))
         t0 = time.perf_counter()
         page.locator('#sightingsSearch').fill('koolmees plas 7')
-        page.wait_for_function("document.querySelector('#sightingsResult').textContent.startsWith('') && document.querySelectorAll('#sightingCards .sight-card').length < 300", timeout=5000)
+        page.wait_for_function("document.querySelector('#sightingsResult').textContent.includes('van 1500 waarnemingen')", timeout=5000)
         filter_ms = (time.perf_counter() - t0) * 1000
         res = result_text(page)
         check('Z7', 'grote lijst (1500): weergave en zoeken snel, telling klopt',
@@ -241,7 +248,7 @@ def main():
             layout[width] = page.evaluate("""() => {
               const tooSmall = [...document.querySelectorAll('#sightingsTools button, #sightingsTools select, #sightingsSearch, .sight-card')]
                 .filter(e => e.offsetParent).map(e => e.getBoundingClientRect()).filter(r => r.height < 44 || r.width < 44).length;
-              const place = document.querySelector('.sight-card__place-name');
+              const name = document.querySelector('.observation-tile__body strong');
               const period = document.getElementById('sightingsFilter-period');
               const style = getComputedStyle(period);
               const canvas = document.createElement('canvas').getContext('2d');
@@ -250,12 +257,12 @@ def main():
                 period.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 20;
               return { overflow: document.documentElement.scrollWidth > innerWidth, tooSmall,
                 periodFits,
-                ellipsis: place ? place.scrollWidth > place.clientWidth && getComputedStyle(place).textOverflow === 'ellipsis' : null,
+                titleFits: name ? name.scrollWidth <= name.clientWidth : false,
                 inView: [...document.querySelectorAll('#sightingsTools *')].filter(e => e.offsetParent).every(e => e.getBoundingClientRect().right <= innerWidth + .5) };
             }""")
             ctx.close()
         check('Z8', '320/360/390/430: periode leesbaar, geen overloop, aanraakdoelen ≥ 44 px',
-              all(not v['overflow'] and v['tooSmall'] == 0 and v['inView'] and v['ellipsis'] and v['periodFits']
+              all(not v['overflow'] and v['tooSmall'] == 0 and v['inView'] and v['titleFits'] and v['periodFits']
                   for v in layout.values()), layout)
 
         # ── Z10 donker thema ─────────────────────────────────────────
@@ -265,7 +272,7 @@ def main():
         page.locator('.sightings-filter-option[data-value="certain"]').click()
         page.wait_for_timeout(200)
         page.screenshot(path='/tmp/ux02a_dark.png')
-        ratios = page.evaluate(CONTRAST, '#sightingsSearch, .sightings-filter-option, .sightings-filter-btn, .sight-card__name, .sight-card__meta, .sighting-observed-pill, .sighting-merlin-pill, .sight-certainty, .sightings-result')
+        ratios = page.evaluate(CONTRAST, '#sightingsSearch, .sightings-filter-option, .sightings-filter-btn, .observation-tile__body strong, .observation-tile__body i, .observation-tile__source, .observation-tile__facts, .sightings-result')
         low = [r for r in ratios if r[1] < 4.5]
         check('Z10', 'donker thema: contrast ≥ 4,5:1 voor zoekveld, filters, kaarttekst en labels', not low and len(ratios) > 10,
               low[:4] or f'{len(ratios)} elementen, min {min(r[1] for r in ratios)}')

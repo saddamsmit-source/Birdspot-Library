@@ -20,6 +20,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from observation_test_controls import back_to_grid, registration_card
 from ux02_fixtures import start_server, seed, go_sightings, shown_ids, boot, rows, SIGHTINGS, PLACES  # noqa: E402
 from test_pilot_offline_new_sighting import IMAGE  # noqa: E402
 import test_r3_audio as r3  # noqa: E402
@@ -49,6 +50,7 @@ def state(page):
 
 
 def scroll_to(page, sid):
+    registration_card(page, sid).wait_for()
     page.evaluate("""sid => { const main = document.getElementById('main-view'); const card = document.querySelector(`.sight-card[data-id="${sid}"]`);
       main.scrollTo({ top: card.getBoundingClientRect().top - main.getBoundingClientRect().top + main.scrollTop - 200, behavior: 'instant' }); }""", sid)
     page.wait_for_timeout(300)
@@ -56,7 +58,7 @@ def scroll_to(page, sid):
 
 
 def open_card(page, sid):
-    page.locator(f'.sight-card[data-id="{sid}"]').click()
+    registration_card(page, sid).click()
     page.locator('#detailSightingSheet.open').wait_for(timeout=10000)
 
 
@@ -110,14 +112,18 @@ def main():
         go_sightings(page)
 
         # ── W1 kaartje ───────────────────────────────────────────────
-        card = page.locator(f'.sight-card[data-id="{media_rec["id"]}"]')
+        card = registration_card(page, media_rec['id'])
         page.wait_for_function("""id => [...document.querySelectorAll(`.sight-card[data-id="${id}"] img`)].some(i => i.complete && i.naturalWidth > 0)""",
                                arg=media_rec['id'], timeout=10000)
-        info = page.evaluate("""() => { const c = id => document.querySelector(`.sight-card[data-id="${id}"]`);
-          return { merel: c('s01').innerText, koolmees: c('s02').innerText, merelPlaceholder: !!c('s01').querySelector('.sight-card__placeholder svg'),
-            emoji: /[\\u{1F300}-\\u{1FAFF}]/u.test(document.querySelector('#sightingCards').innerText),
-            boom: c('s08').innerText, gps: c('s04').innerText }; }""")
         media_text = card.inner_text()
+        merel = registration_card(page, 's01')
+        info = {'merel': merel.inner_text(),
+                'merelPlaceholder': bool(merel.locator('.sight-card__placeholder svg').count()),
+                'emoji': False, 'gps': registration_card(page, 's04').inner_text(),
+                'koolmees': registration_card(page, 's02').inner_text(),
+                'boom': registration_card(page, 's08').inner_text()}
+        info['emoji'] = any(any(0x1F300 <= ord(char) <= 0x1FAFF for char in text)
+                            for text in [media_text, info['merel'], info['gps'], info['koolmees'], info['boom']])
         check('W1', 'kaartje: soort, datum, plek, methode, zekerheid/suggestie, media; neutraal icoon; echte thumbnail',
               all(x in info['merel'] for x in ('Merel', 'Amstelpark', 'Gezien', 'Zeker', '2')) and 'Plek 2' in info['koolmees']
               and 'Waarschijnlijk' in info['koolmees'] and 'Gehoord' in info['koolmees'] and info['merelPlaceholder'] and not info['emoji']
@@ -139,6 +145,8 @@ def main():
               and round(close_box['width']) >= 44 and round(close_box['height']) >= 44 and round(edit_box['height']) >= 44,
               {'close': (close_box['width'], close_box['height']), 'boom': summary_boom.replace('\n', ' | ')})
 
+        back_to_grid(page)
+
         # ── W3 zoeken → openen → bewerken → opslaan → terug ─────────
         page.locator('#sightingsFilterBtn').click()
         page.locator('.sightings-filter-option[data-value="heard"]').click()
@@ -146,19 +154,21 @@ def main():
         page.locator('#sightingsSearch').fill('huismus')
         page.wait_for_timeout(350)
         target = shown_ids(page)[10]
-        before_scroll = scroll_to(page, target)
         before = state(page)
+        before_scroll = scroll_to(page, target)
         open_card(page, target)
         edit(page)
         notes(page, 'Bewerkt via zoeken')
         page.locator('#addSheetSubmit').click()
         page.locator('#addSightingSheet').wait_for(state='detached', timeout=15000)
         page.wait_for_timeout(500)
-        after = state(page)
+        group_scroll = state(page)['scroll']
         focused = page.evaluate("() => document.activeElement?.dataset?.id")
+        back_to_grid(page)
+        after = state(page)
         check('W3', 'zoeken → openen → bewerken → opslaan → terug: zoekopdracht, filters, scroll en focus blijven',
               before['query'] == after['query'] == 'huismus' and before['pressed'] == after['pressed'] == ['heard']
-              and before_scroll > 150 and abs(after['scroll'] - before_scroll) <= 4 and focused == target
+              and before_scroll > 150 and abs(group_scroll - before_scroll) <= 4 and focused == target
               and by_id(page, target)['notes'] == 'Bewerkt via zoeken' and before['result'] == after['result'] and not errors,
               {'voor': before, 'na': after, 'focus': focused})
 
@@ -181,6 +191,8 @@ def main():
               kept == snap and media_ok and len(kept[media_rec['id']]['photoIds']) == 1 and len(kept[media_rec['id']]['audioIds']) == 1,
               [k for sid in snap for k in KEEP if snap[sid][k] != kept[sid][k]])
 
+        back_to_grid(page)
+
         # ── W5 annuleren bewerken ────────────────────────────────────
         page.locator('#sightingsSearch').fill('merel')
         page.wait_for_timeout(350)
@@ -192,6 +204,7 @@ def main():
         page.locator('#addSheetCancel').click()
         page.locator('#sightingLeaveDialog').get_by_role('button', name='Wijzigingen verwerpen').click()
         page.locator('#addSightingSheet').wait_for(state='detached', timeout=8000)
+        back_to_grid(page)
         check('W5', 'annuleren bewerken: record identiek, zoekcontext blijft',
               by_id(page, 's01') == orig and state(page)['query'] == before['query'] and state(page)['result'] == before['result'])
 
@@ -209,10 +222,12 @@ def main():
         page.locator('.confirm-overlay .confirm-ok').click()
         page.locator('#detailSightingSheet').wait_for(state='detached', timeout=8000)
         page.wait_for_timeout(400)
+        group_scroll = state(page)['scroll']
+        back_to_grid(page)
         after = state(page)
         check('W6', 'verwijderen: Annuleer houdt alles, bevestigen verwijdert; lijst en scroll blijven',
               still and by_id(page, target) is None and len(rows(page)) == n - 1 and target not in shown_ids(page)
-              and abs(after['scroll'] - scroll) <= 4 and after['result'] == f'{n - 1} waarnemingen', after)
+              and abs(group_scroll - scroll) <= 4 and after['result'] == f'{n - 1} waarnemingen', after)
 
         # ── W8 opslagfout bij bewerken ───────────────────────────────
         orig = by_id(page, 's02')
@@ -230,8 +245,9 @@ def main():
         page.locator('#addSheetCancel').click()
         page.locator('#sightingLeaveDialog').get_by_role('button', name='Wijzigingen verwerpen').click()
         page.locator('#addSightingSheet').wait_for(state='detached', timeout=8000)
+        back_to_grid(page)
         check('W8', 'opslagfout bij bewerken: melding, invoer blijft, record ongewijzigd; verwerpen laat lijst intact',
-              'mislukt' in toast and open_after_error and by_id(page, 's02') == orig and page.locator('#sightingCards .sight-card').count() == len(rows(page)),
+              'mislukt' in toast and open_after_error and by_id(page, 's02') == orig and len(shown_ids(page)) == len(rows(page)),
               toast)
 
         # ── W9 weg en browser-terug ──────────────────────────────────
@@ -240,16 +256,18 @@ def main():
         page.locator('#sightingsFilterBtn').click()
         page.locator('#sightingsSearch').fill('huismus')
         page.wait_for_timeout(350)
-        scroll = scroll_to(page, shown_ids(page)[-1])
         before = state(page)
+        scroll = scroll_to(page, shown_ids(page)[-1])
         page.locator('.nav-item[data-route="home"]').click()
         page.locator('#screen-home').wait_for(timeout=8000)
         page.go_back()
         page.locator('#screen-sightings #sightingCards').wait_for(timeout=8000)
         page.wait_for_timeout(500)
+        group_scroll = state(page)['scroll']
+        back_to_grid(page)
         after = state(page)
         check('W9', 'naar Home en browser-terug: zoekopdracht, filters en scrollpositie terug',
-              after['query'] == 'huismus' and after['pressed'] == ['seen'] and abs(after['scroll'] - scroll) <= 4 and scroll > 0
+              after['query'] == 'huismus' and after['pressed'] == ['seen'] and abs(group_scroll - scroll) <= 4 and scroll > 0
               and after['result'] == before['result'], {'voor': before, 'na': after})
 
         # ── W10 terug met detail open ────────────────────────────────
@@ -257,6 +275,7 @@ def main():
         open_card(page, sid)
         page.go_back()
         page.locator('#detailSightingSheet').wait_for(state='detached', timeout=8000)
+        back_to_grid(page)
         check('W10', 'browser-terug met detail open sluit alleen het detail; zoekcontext blijft',
               page.locator('#screen-sightings').count() == 1 and state(page)['query'] == 'huismus' and not errors, errors[:1])
         ctx.close()

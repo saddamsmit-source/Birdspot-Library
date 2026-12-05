@@ -78,7 +78,7 @@ CATALOGUE_CHECK = r"""async () => {
     assert(signature(sheet.querySelector('#sdPanel-herkenning')) === recognition,id,'recognition, comparisons, audio and credits');
     assert(signature(sheet.querySelector('#sdPanel-status')) === life,id,'life and seasonal facts');
     assert(signature(sheet.querySelector('#sdPanel-waar')) === where,id,'distribution and habitat facts');
-    assert(sheet.querySelector('#sdPanel-mijn #speciesDetailSightings'),id,'personal sightings outlet');
+    assert(sheet.querySelector('#sdPanel-mijn #sdAllSightings'),id,'personal sightings outlet');
     const localAudio = Boolean(sheet.querySelector('#sdVoice audio'));
     assert(Boolean(sheet.querySelector('.guide-audio-toggle')) === localAudio,id,'playback requires available local audio');
     assert(sheet.querySelector('[data-guide-anchor=sdVoice]').hidden === !sheet.querySelector('#sdVoice').firstElementChild,
@@ -164,7 +164,7 @@ def browser_review(browser, url):
                 expect(tab).to_have_attribute('aria-selected', 'true')
                 expect(detail.get_by_role('tabpanel', name=label, exact=True)).to_be_visible()
                 if label == 'Mijn waarnemingen' and sid == 'sp030':
-                    expect(detail.locator('#speciesDetailSightings').get_by_text('Testtuin', exact=True)).to_be_visible()
+                    expect(detail.locator('#sdAllSightings')).to_have_text('Bekijk mijn waarnemingen')
             if sid == 'sp030':
                 player = detail.locator('.guide-audio-toggle')
                 player.click()
@@ -214,7 +214,7 @@ def browser_review(browser, url):
             page.locator('.species-row[data-id=sp030] .species-row__name').click()
             page.locator('.sd-hero-photo img').evaluate('img=>img.decode()')
             page.locator('#sdTab-mijn').click()
-            expect(page.locator('#speciesDetailSightings').get_by_text('Testtuin',exact=True)).to_be_visible()
+            expect(page.locator('#sdAllSightings')).to_have_text('Bekijk mijn waarnemingen')
             page.locator('#sdTab-herkenning').click()
             page.locator('.guide-audio-toggle').click()
             expect(page.locator('.guide-audio-toggle')).to_have_attribute('aria-label','Pauzeer opname')
