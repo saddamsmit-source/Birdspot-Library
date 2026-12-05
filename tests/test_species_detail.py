@@ -136,6 +136,17 @@ def main():
                 p.locator(f'[data-sd-tab="{key}"]').click()
                 p.locator(f'#sdPanel-{key}').wait_for(state="visible", timeout=4000)
 
+            def species_photo_tip(name, text=None):
+                p.get_by_role('button', name='Foto-instellingen', exact=True).click()
+                p.get_by_role('button', name='Camera-instellingen', exact=True).click()
+                tip = p.get_by_role('heading', name=f'Fotografeer {name}', exact=True)
+                expect(tip).to_be_visible()
+                if text:
+                    expect(tip.locator('..')).to_contain_text(text)
+                p.locator('.photography__back').click()
+                p.locator('.photography__back').click()
+                expect(p.get_by_role('button', name='Foto-instellingen', exact=True)).to_be_focused()
+
             def assert_distribution_palette(label):
                 figure = p.locator('#sdPanel-waar .guide-month-map')
                 colors = ['rgb(243, 199, 68)', 'rgb(238, 152, 42)', 'rgb(223, 96, 38)', 'rgb(200, 61, 55)']
@@ -307,7 +318,8 @@ def main():
             tab("status")
             vals = p.eval_on_selector_all('#sdPanel-status .sd-breed .sd-tile__value', 'els => els.map(e => e.innerText)')
             b = ml["breeding"]
-            assert vals == [b["period"], b["eggs"], b["incubation"], b["fledging"], b["broods"]], vals
+            assert vals == [b["eggs"], b["incubation"], b["fledging"], b["broods"]], vals
+            expect(p.locator("#sdPanel-status .sd-breeding-period")).to_have_text(b["period"])
             facts = p.eval_on_selector_all('#sdPanel-status .sd-fact p', 'els => els.map(e => e.innerText)')
             assert facts == [ml["diet"], ml["behaviour"], ml["migration"]], facts
             assert p.locator('#sdPanel-status .sd-note').count() == 0
@@ -887,8 +899,8 @@ def main():
             open_partner_card("Zilverplevier")
             expect(p.get_by_label("Nachtelijke vluchtroep van Zilverplevier")).to_have_count(1)
             tab("waar")
-            expect(p.locator(".sd-photo-tip")).to_contain_text("1/2000 s")
-            expect(p.get_by_role("heading", name="Leefgebied")).to_be_visible()
+            species_photo_tip("Zilverplevier", "1/2000 s")
+            expect(p.locator("#guideHabitat")).to_be_visible()
             tab("status")
             expect(p.locator(".sd-month-breeding .is-breeding")).to_have_count(0)
             close_detail()
@@ -920,7 +932,7 @@ def main():
             expect(p.get_by_text("Doorgaans mei tot half juli in het reguliere broedgebied", exact=True)).to_be_visible()
             expect(p.locator(".sd-month-breeding")).to_have_count(0)
             tab("waar")
-            expect(p.locator(".sd-photo-tip")).to_contain_text("lange wenkbrauw")
+            species_photo_tip("Bosruiter", "lange wenkbrauw")
             close_detail()
             print("H4-10 OK — Witgat/Bosruiter per kleed (tabs), vier roepen per soort en afzonderlijke Nederlandse broedstatus")
 
@@ -951,7 +963,7 @@ def main():
                     assert_photo_pair(cmp_card("Witgat").locator('.sd-cmp-panel:visible'), ["sp155-winter.webp", "sp156-winter.webp"])
                     assert_photo_pair(cmp_card("Bosruiter").locator('.sd-cmp-panel:visible'), ["sp155-juv.webp", "sp159-juv.webp"])
                 tab("waar")
-                expect(p.locator(".sd-photo-tip")).to_be_visible()
+                species_photo_tip(name)
                 tab("status")
                 if breeding_months:
                     expect(p.get_by_text(f"Gebruikelijke broedperiode · {breeding_months}", exact=True)).to_be_visible()

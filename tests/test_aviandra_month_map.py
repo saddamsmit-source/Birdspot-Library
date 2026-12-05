@@ -156,6 +156,22 @@ def verified_fallbacks(page, origin):
     close_species(page)
 
 
+def check_map_failure(page, origin):
+    boot(page, origin)
+    page.evaluate("""async () => {
+      const {MONTH_MAPS} = await import('/src/data/speciesMonthMaps.js');
+      MONTH_MAPS.sp114[6] = undefined;
+    }""")
+    guide(page)
+    bird = open_bird(page,'sp114','Boerenzwaluw')
+    bird.get_by_role('tab',name='Waar',exact=True).click()
+    where = bird.locator('.guide-month-map')
+    expect(where.get_by_text('De kaart kon niet worden geladen.',exact=False)).to_be_visible()
+    expect(where.get_by_text('Kaartgegevens zijn nog niet beschikbaar.',exact=True)).to_have_count(0)
+    where.get_by_role('button',name='Jaarrondkaart').click()
+    expect(where.locator('.guide-month-svg')).to_be_visible()
+
+
 if __name__ == '__main__':
     with Server(('127.0.0.1',0),Quiet) as server, sync_playwright() as pw:
         threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -173,5 +189,7 @@ if __name__ == '__main__':
                     verify_month_and_return(page, origin, width)
                     if width in (320,390):
                         verified_fallbacks(page, origin)
+                    if width == 390 and theme == 'dark':
+                        check_map_failure(page, origin)
                     assert not errors, errors
                 print(f'PASS {width}×{height} {theme} · maand, slepen, tikken, toetsenbord, bron, zoom en terug',flush=True)

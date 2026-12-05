@@ -158,6 +158,7 @@ const PRECACHE_PATHS = [
   'src/data/speciesKnowledge.js',
   'src/data/speciesDistribution.js',
   'src/data/speciesMonthMaps.js',
+  'src/data/speciesExtraMonthMaps.js',
   'src/data/seasons.js',
 
   // JS — storage

@@ -118,6 +118,19 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
             }
         }
         tabs[0].click();
+        const photoChecks = photos.map((photo,index) => {
+            const thumb = detail.querySelector('[data-gallery-index="' + index + '"]');
+            thumb.click();
+            const hero = detail.querySelector('.sd-hero-photo');
+            const credit = detail.querySelector('.sd-guide-stock .photo-info');
+            require(new URL(hero.dataset.guideImage,root).pathname === photo.image && hero.querySelector('img')?.alt === (photo.alt || bird.nameNL), 'foto-ID of caption wijkt af');
+            require(credit?.querySelector('summary')?.getClientRects().length && credit.textContent.includes(photo.author) &&
+                credit.textContent.includes(photo.license) && [...credit.querySelectorAll('a')].some(a => a.href === new URL(photo.source,root).href),
+                'maker, licentie of bron wijkt af voor ' + photo.image);
+            if (photo.visibleCredit) require(credit.querySelector('.photo-visible-credit')?.textContent === photo.visibleCredit, 'vereiste zichtbare credit ontbreekt');
+            return {path:photo.image, label:hero.dataset.photoLabel, roles:thumb.dataset.recognitionRoles.split(' '), alt:hero.querySelector('img').alt};
+        });
+        detail.querySelector('[data-gallery-index="0"]')?.click();
         const cards = detail.querySelectorAll('[data-open-comparison]');
         require(cards.length === 1 && cards[0].classList.contains('guide-compare-entry'), 'meer dan één primaire vergelijkingskaart');
         const compare = cards[0];
@@ -145,6 +158,13 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
                     control.click();
                     const shown = [...paired.querySelectorAll('[data-compare-image]')].map(el =>
                         new URL(el.dataset.compareImage, root).pathname);
+                    for (const article of paired.querySelectorAll('.guide-compare-cards article')) {
+                        const image = article.querySelector('[data-compare-image]');
+                        if (image) {
+                            const credit = article.querySelector('.photo-info');
+                            require(Boolean(credit?.querySelector('a[rel]')) && credit.textContent.includes('Maker:') && credit.textContent.includes('Licentie:'), 'beeldcredit ontbreekt in vergelijking');
+                        }
+                    }
                     if (shown.length === 2) seen.add(shown.join('|'));
                 }
                 require(checked.every(pair => seen.has([pair.ownPhoto.image,pair.partnerPhoto.image]
@@ -157,7 +177,7 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
         }
         results.push({
             id:bird.id, soort:bird.nameNL, taxonomie:bird.nameSci, tabs:expectedTabs, gidsfotos:photos.length,
-            fotopaden:photos.map(photo => photo.image), kaartvakken:mapChecks, browser:'PASS',
+            fotopaden:photoChecks, kaartvakken:mapChecks, browser:'PASS',
             opnamekeuzes:GUIDE_AUDIO[bird.id]?.length || 0,
             heeftModel:hasModel, modelhouding:model?.pose || null,
             fotopunten:Boolean(FEATURE_PHOTOS[bird.id]),

@@ -692,8 +692,7 @@ export function statusPanel(s, life = null) {
   }
   const b = life.breeding;
   if (b) {
-    out.push('<h3 class="sd-h">Broeden</h3><div class="sd-tiles sd-tiles--2 sd-breed">' +
-      tile('calendar', 'Broedtijd', esc(b.period)) +
+    out.push(`<h3 class="sd-h">Broeden</h3><p class="sd-breeding-period">${esc(b.period)}</p><div class="sd-tiles sd-tiles--2 sd-breed">` +
       tile('egg', 'Eieren', esc(b.eggs)) +
       tile('timer', 'Broedduur', esc(b.incubation)) +
       tile('chick', b.fledgingLabel || 'Jongen in nest', esc(b.fledging)) +

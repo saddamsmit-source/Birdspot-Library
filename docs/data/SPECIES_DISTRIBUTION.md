@@ -59,3 +59,23 @@ Herbouw vanaf de repo-root met de afhankelijkheden van de jaarrondgenerator. Geb
 ```sh
 python tools/species/build_month_maps.py /pad/naar/download-cache
 ```
+
+## Uitbreiding maandkaart · 1.27.164
+
+De extra maandreeksen gebruiken dezelfde EOD-bron, filters en Nederlandse kaartvakken als de proef. Per actief soort-ID is de koppeling gecontroleerd met de opgeslagen GBIF-soortsleutel of een exacte taxonomische overeenkomst in de GBIF-backbone. Een naamwijziging telt pas mee als de backbone dezelfde soort-ID bevestigt. De som van de twaalf maandfacetten moet gelijk zijn aan het gefilterde zoekresultaat. Per maand zijn de aantallen uit de geografische tegel vergeleken met dat maandtotaal. Bij een afwijking gebruikt de bestaande generator uitsluitend de begrensde, ontdubbelde telling uit dezelfde selectie.
+
+De nieuwe reeks krijgt een ingang zodra ten minste één maand drie kaartvakken haalt met vijf of meer openbare meldingen per vak. Alle twaalf maanden blijven dan kiesbaar. De bundel bevat vak-ID's en gecontroleerde tellingen. Vakken met één tot vier meldingen bevatten uitsluitend een aanduiding voor afscherming. De basis voor de dekkingsweergave is de gecontroleerde proef uit dezelfde bron en periode. De functie deelt geen exacte locaties, persoonsgegevens of ruwe records. **Waarnemingen**, **Jaarrondkaart**, **Broedkaart** en **Overwintering** blijven afzonderlijke bronnen of meetlagen. De losse broed- en wintersteekproeven zijn gelijk aan de proef.
+
+Gaai, Koolmees en Havik houden de expliciet gevraagde referentietoestanden. De jaarrondkaarten staan nog in dezelfde vaste dataset. De bron bepaalt of een niet-ingedekte soort een werkende jaarrondlaag of een compacte melding krijgt.
+
+Herbouw en controle vanaf de repo-root met Node.js en `mapbox-vector-tile` voor Python.
+
+```sh
+python tools/species/expand_month_maps.py /pad/naar/download-cache
+python tools/species/expand_month_maps.py /pad/naar/download-cache --write-only
+node tests/test_month_map_cells.mjs
+python tests/test_aviandra_month_map.py
+python tests/test_species_catalog_baseline.py
+```
+
+Gebruik voor een nieuwe bronpeiling een lege cache. `--retry-taxonomy` controleert bestaande open taxonomische koppelingen opnieuw. De catalogusproef vergelijkt de getoonde kaartstippen met de vak-ID's en classificatie van de actieve laag en maand. De beeldreferenties staan bij [het besluit per scherm](../design/AVIANDRA_MAANDKAART_REFERENTIES_2026-12-05.md).

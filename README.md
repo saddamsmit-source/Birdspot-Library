@@ -5,6 +5,12 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.164 · Soorten en de maandkaart
+
+Op **Waar** staat de gouden maandschuif direct boven de kaart. **Seizoen** kiest met één tik een representatieve maand. Via **Bron en kaartdekking** zijn de meting, legenda, rechten en beperkingen te zien. Alleen beschikbare lagen krijgen bediening. Lege maandkaarten behouden de ondergrond en de soortstatus. Wanneer een soort uitsluitend jaarrondgegevens heeft, opent die kaart direct.
+
+Bij **Foto-instellingen** opent hetzelfde fotografieoverzicht als op Home. Terug herstelt de kaartlaag, maand, zoom, positie en focus. Bij **Herkenning** blijft de foto-uitleg bij de geselecteerde opname staan. **Naar foto** vanuit Verenkleed en vlucht kiest en focust de bedoelde gidsfoto. De afspraken en broncontrole staan bij [de soortkaartdata](docs/data/SPECIES_DISTRIBUTION.md) en [concept-PR #475](https://github.com/saddamsmit-source/Birdspot-Library/pull/475).
+
 ## Aviandra 1.27.163 · Vogelfotografie in zeven schermtoestanden
 
 **Fototip** op Home en **Waar → Foto-instellingen** op de soortkaart tonen het actuele lichtadvies. Ze openen hetzelfde fotografieoverzicht op **Tips & tricks**. Kies een niveau en een thema, of open Camera-instellingen voor het advies bij **Nu** en de beschikbare uurverwachting. Terug herstelt het niveau en daarna de oorspronkelijke ingang, kaartstand en focus.

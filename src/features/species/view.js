@@ -1010,12 +1010,12 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       mountGuideAudio(sheet,primaryVoice,voiceJump);
     }
     const months = [...monthSet(life.breeding?.months)];
-    if (months.length || life.breeding?.period) {
+    if (months.length) {
       const labels = months.map(month => MONTH_NAMES[month].slice(0,3));
       const continuous = months.every((month,index) => !index || month === months[index-1]+1);
       const short = continuous && labels.length > 1 ? labels[0] + ' – ' + labels.at(-1) : labels.join(', ');
       const breeding = facts.querySelector('.guide-breeding');
-      breeding.querySelector('strong').textContent = short || life.breeding.period;
+      breeding.querySelector('strong').textContent = short;
       breeding.hidden = false;
       facts.hidden = false;
     }
