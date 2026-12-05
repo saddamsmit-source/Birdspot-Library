@@ -197,7 +197,8 @@ def menu_workflow(browser, origin, width, height, theme):
         page.evaluate('document.fonts.ready')
         photo.scroll_into_view_if_needed()
         photo.evaluate("""el => el.addEventListener('click', () => {
-          window.qaPhotoReturnTop = el.closest('.sheet').scrollTop;
+          const sheet = el.closest('.sheet');
+          window.qaPhotoReturn = {top:sheet.scrollTop, offset:el.getBoundingClientRect().top - sheet.getBoundingClientRect().top};
         }, {capture:true,once:true})""")
         photo.click()
         expect_overview(page)
@@ -208,8 +209,16 @@ def menu_workflow(browser, origin, width, height, theme):
         expect(month.locator('.guide-month-svg')).to_have_attribute('viewBox',box)
         expect(photo).to_be_focused()
         expect(tip).to_have_text('Bewolkt · Stel scherp op het oog.')
-        delta = swallow.evaluate('el => el.scrollTop - window.qaPhotoReturnTop')
-        assert abs(delta)<=2, f'Scrollverschil na terugkeer: {delta} CSS-px'
+        # A rebuilt guide can wrap differently above the tip. Check where it
+        # reappears inside the scrollable viewport below the sticky header.
+        returned = photo.evaluate("""el => {
+          const sheet = el.closest('.sheet');
+          const rect = el.getBoundingClientRect(), panel = sheet.getBoundingClientRect();
+          const header = sheet.querySelector('.guide-detail-header').getBoundingClientRect();
+          return {offsetDelta:rect.top - panel.top - window.qaPhotoReturn.offset,
+            scrollDelta:sheet.scrollTop - window.qaPhotoReturn.top, clear:rect.top>=header.bottom && rect.bottom<=panel.bottom};
+        }""")
+        assert abs(returned['offsetDelta'])<=2 and returned['clear'], returned
         assert len(requests)==1,requests
         assert not failures,failures
         print(f'PASS zeven toestanden {width}×{height} {theme} · beide ingangen, focus, camera, quiz, contrast en tikvlak',flush=True)
