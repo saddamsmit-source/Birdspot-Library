@@ -532,8 +532,7 @@ async function loadWeather(el, ctx, located) {
   } catch (_) {
     if (!isCurrent()) return;
     if (loader) loader.outerHTML = `<div class="weather-card">${WEATHER_TITLE}
-      <p class="dash-section__error sr-only" role="status">Weer niet beschikbaar</p>
-      ${photoConditionsMarkup()}${location?.state === 'gps' ? '' : LOCATION_ACTIONS}</div>`;
+      ${photoConditionsMarkup({weatherError:true})}${location?.state === 'gps' ? '' : LOCATION_ACTIONS}</div>`;
   }
 }
 

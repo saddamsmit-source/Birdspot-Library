@@ -164,6 +164,7 @@
   font-size: .87rem;
 }
 .photo-conditions h3, .photo-conditions p { margin: 0; }
+.photo-conditions .dash-section__error { padding: 0; color: inherit; }
 .photo-conditions h3, .photo-conditions__place, .photo-conditions__status {
   display: flex;
   align-items: flex-start;

@@ -49,11 +49,13 @@ def main():
           const notes = document.querySelector('.field-featured-notes summary').getBoundingClientRect();
           const gap = box('slideshow').top - header.bottom;
           const more = box('homeMoreFeatures');
+          const photo = document.querySelector('.home-phototip').getBoundingClientRect();
           const weather = document.querySelector('.home-weather').getBoundingClientRect();
           return gap >= 10 && gap <= 24 &&
                  box('slideshow').bottom <= box('statsRow').top + 1 &&
                  box('statsRow').bottom <= more.top + 1 &&
-                 Math.abs(weather.top - more.bottom - 12) <= 1 &&
+                 Math.abs(photo.top - more.bottom - 12) <= 1 &&
+                 Math.abs(weather.top - photo.bottom - 11) <= 1 &&
                  notes.bottom <= box('slideshow').bottom;
         }""")
 

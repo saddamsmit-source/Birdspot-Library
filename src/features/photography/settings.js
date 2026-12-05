@@ -52,8 +52,8 @@ const TIPS = {
 export function photoWeatherTip(conditions, {speciesId, family} = {}) {
   const code = conditions?.weather_code;
   const warning = photoWarning(code);
-  if (warning === 'Onweer') return { title: warning, text: 'Stel foto’s uit bij onweer.', detail: 'Schuil in een gebouw of gesloten auto.' };
-  if (warning) return { title: warning, text: 'Stel foto’s uit bij gladheid.' };
+  if (warning === 'Onweer') return { title: warning, text: 'Stel fotograferen uit bij onweer.', detail: 'Schuil in een gebouw of gesloten auto.' };
+  if (warning) return { title: warning, text: 'Stel fotograferen uit bij gladheid.' };
   if (conditions?.is_day === 0) return { title: 'Donker', text: 'Wacht op daglicht.', detail: 'Laat flitslicht uit bij wilde vogels.' };
   const light = weatherLight(conditions);
   if (!light) return { title: 'Weer niet beschikbaar', text: 'Kies het licht zelf.' };

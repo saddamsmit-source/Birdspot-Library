@@ -18,13 +18,14 @@ export function currentPhotoTip(weather, profile) {
   return photoWeatherTip(weather, profile);
 }
 
-export function photoConditionsMarkup({ weather, location, profile } = {}) {
+export function photoConditionsMarkup({ weather, location, profile, weatherError = false } = {}) {
   const onSpecies = Boolean(profile);
   const { title, text, detail } = currentPhotoTip(weather, profile);
   return `<div class="photo-conditions${onSpecies ? ' photo-conditions--species' : ' weather-tip'}">
     <h3>${appIcon('camera')}Fotograferen bij dit weer</h3>
     ${onSpecies ? `<p class="photo-conditions__place">${appIcon('pin')}<span>${escHtml(photoWeatherLocation(location))}</span></p>` : ''}
-    ${onSpecies || !detail ? `<p class="photo-conditions__status">${onSpecies ? appIcon('cloud') : ''}<strong>${escHtml(title)}</strong></p>` : ''}
+    ${onSpecies || !detail ? `<p class="photo-conditions__status${weatherError ? ' dash-section__error' : ''}"${weatherError ? ' role="status"' : ''}>
+      ${onSpecies ? appIcon('cloud') : ''}<strong>${escHtml(title)}</strong></p>` : ''}
     <ul>${detail && !onSpecies ? `<li>${escHtml(detail)}</li>` : ''}<li ${onSpecies ? '' : 'id="homePhotoTip"'}>${escHtml(text)}</li></ul>
   </div>`;
 }

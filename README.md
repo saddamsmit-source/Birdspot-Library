@@ -5,7 +5,7 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
-## Aviandra 1.27.166 · Vogelfotografie volgens de drie A3-ontwerpen
+## Aviandra 1.27.167 · Vogelfotografie volgens de drie A3-ontwerpen
 
 Open **Vogelfotografie** direct na **Meer ontdekken** op Home of via **Waar** op een soortkaart.
 **Fotograferen bij dit weer** geeft advies voor nu. Bij ontbrekend of verouderd weer blijven

@@ -132,7 +132,8 @@ def main():
    page.reload(wait_until="domcontentloaded")
    page.locator('#birdspotSplashSkip').click()
    page.get_by_text('Weer niet beschikbaar', exact=True).wait_for()
-   assert weather_tip.count()==0
+   assert weather_tip.get_by_role('heading',name='Fotograferen bij dit weer').count()==1
+   assert weather_tip.get_by_text('Kies het licht zelf.',exact=True).is_visible()
    page.locator('.nav-item[data-route="species"]').click()
    page.get_by_role('heading',name='Soortengids').wait_for()
    assert not errors,errors
