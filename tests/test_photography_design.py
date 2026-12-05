@@ -115,6 +115,16 @@ def menu_workflow(browser, origin, width, height, theme):
         expect(page.get_by_role('region',name='Foto-instellingen',exact=True)).to_be_visible()
         expect(page.get_by_role('button',name='Weerlocatie',exact=True)).to_be_visible()
         assert page.locator('.photography__hero').evaluate('image => image.decode().then(() => image.naturalWidth>0)')
+        assert page.locator('.photography__theme-image').evaluate_all("""async nodes => {
+          const sources = nodes.map(node => node.getAttribute('src'));
+          if (sources.length !== 6 || new Set(sources).size !== 6 || !sources.every(Boolean)) return false;
+          return (await Promise.all(sources.map(async src => {
+            const image = new Image();
+            image.src = src;
+            await image.decode();
+            return image.naturalWidth === 1120;
+          }))).every(Boolean);
+        }""")
         accessible(page)
         capture(page,'03-tips',shots)
         tips_tab = page.get_by_role('tab',name='Tips & tricks')
@@ -131,7 +141,11 @@ def menu_workflow(browser, origin, width, height, theme):
         composition = page.get_by_role('button',name='Compositie & omgeving',exact=True)
         composition.click()
         expect(page.get_by_role('heading',name='Geef de vogel kijkruimte',exact=True)).to_be_visible()
-        assert page.locator('.photography__frames .photography__frame').count()==2
+        assert page.locator('.photography__frames img').evaluate_all("""async frames => {
+          await Promise.all(frames.map(frame => frame.decode()));
+          return frames.length === 2 && frames[0].src !== frames[1].src
+            && frames.every(frame => frame.naturalWidth === 770);
+        }""")
         expect(page.locator('.photography__frames figcaption')).to_have_text(['Vogelportret','Vogel in zijn omgeving'])
         accessible(page)
         capture(page,'04-compositie',shots)
@@ -166,7 +180,11 @@ def menu_workflow(browser, origin, width, height, theme):
         page.get_by_role('tab',name='Instellingenquiz',exact=True).click()
         quiz = page.locator('#photoQuizPanel')
         expect(quiz.locator('.photography__step')).to_have_text('Vraag 1 van 4')
-        assert quiz.locator('.photography__answer-image').count()==2
+        assert quiz.locator('img.photography__answer-image').evaluate_all("""async images => {
+          await Promise.all(images.map(image => image.decode()));
+          return images.length === 2 && images[0].src !== images[1].src
+            && images.every(image => image.naturalWidth === 1040);
+        }""")
         answer(page,'In vlucht',None)
         expect(quiz.get_by_role('radio',name='In vlucht')).to_be_checked()
         accessible(page)
@@ -178,6 +196,8 @@ def menu_workflow(browser, origin, width, height, theme):
         answer(page,'Kortere sluitertijd',None)
         expect(quiz.get_by_role('radio',name='Kortere sluitertijd')).to_be_checked()
         expect(quiz.locator('.photography__situation-image')).to_be_visible()
+        flight_image = quiz.locator('.photography__situation-image').get_attribute('src')
+        assert flight_image.endswith('/quiz-in-vlucht.webp')
         accessible(page)
         capture(page,'07-vraag-4',shots)
         page.get_by_role('button',name='Vorige vraag',exact=True).click()
@@ -189,6 +209,7 @@ def menu_workflow(browser, origin, width, height, theme):
         expect(quiz.locator('.photography__values dd')).to_have_text(['1/2000 s','f/4–5,6','Auto'])
         accessible(page)
         expect(quiz.locator('.photography__situation-image')).to_be_visible()
+        expect(quiz.locator('.photography__situation-image')).to_have_attribute('src',flight_image)
         expect(quiz.get_by_role('heading',name='Probeer in het veld',exact=True)).to_be_visible()
         capture(page,'08-startadvies',shots)
         page.get_by_role('button',name='Bekijk Vlucht & actie',exact=True).click()
@@ -205,6 +226,7 @@ def menu_workflow(browser, origin, width, height, theme):
         answer(page,'Dichtbij')
         answer(page,'Kleiner diafragma','Bekijk advies')
         expect(quiz.locator('[data-photo-shutter]')).to_have_text('1/640 s')
+        assert quiz.locator('.photography__situation-image').get_attribute('src').endswith('/quiz-stilzittend.webp')
         page.get_by_role('button',name='Bekijk Camera-instellingen',exact=True).click()
         expect(panel).to_be_visible()
 

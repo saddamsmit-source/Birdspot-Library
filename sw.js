@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.167';
+const APP_VERSION = '1.27.168';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -68,6 +68,16 @@ const PRECACHE_PATHS = [
   'assets/aviandra-intro-still.avif',
   'assets/photography/ijsvogel-home.webp',
   'assets/photography/ijsvogel-gids.webp',
+  'assets/photography/licht-weer.webp',
+  'assets/photography/camera-instellingen.webp',
+  'assets/photography/scherpstellen.webp',
+  'assets/photography/vlucht-actie.webp',
+  'assets/photography/compositie-omgeving.webp',
+  'assets/photography/compositie-portret.webp',
+  'assets/photography/compositie-leefgebied.webp',
+  'assets/photography/in-het-veld.webp',
+  'assets/photography/quiz-stilzittend.webp',
+  'assets/photography/quiz-in-vlucht.webp',
 
   // JS — app root
   'src/app.js',
