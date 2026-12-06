@@ -157,7 +157,7 @@ def main():
                     declared == decoded for declared, decoded in decoded_icons
                 ), decoded_icons
                 print("PILOT-01 PASS — all three manifest icons decode offline at their declared sizes")
-                assert page.locator(".aviandra-wordmark").evaluate("""async el => {
+                assert page.locator("#screen-home .aviandra-wordmark").evaluate("""async el => {
                     const faces = await document.fonts.load('650 32px "Aviandra Wordmark"', el.textContent);
                     return faces.length === 1 && faces[0].status === "loaded";
                 }""")

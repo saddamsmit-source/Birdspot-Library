@@ -176,6 +176,7 @@ def mobile_workflow(browser, url):
         expect(detail.locator('#sdPanel-'+tab)).to_be_visible()
         detail.locator('#sdPanel-'+tab).evaluate('el => el.scrollIntoView()')
         clip(page,'06-detail-'+tab+'-mobile')
+    detail.get_by_role('tab',name='Herkenning',exact=True).click()
     detail.locator('[data-guide-anchor=guideHabitat]').click()
     expect(detail.locator('#guideHabitat')).to_be_focused()
     detail.get_by_role('tab',name='Herkenning',exact=True).click()
@@ -187,8 +188,8 @@ def mobile_workflow(browser, url):
     primary = detail.locator('#sdVoice audio').first
     expect(primary).to_be_visible()
     expect(primary).to_have_attribute('controls', '')
-    expect(detail.locator('.guide-bird-facts')).to_contain_text('Lengte')
-    expect(detail.locator('#sdPanel-herkenning .sd-tile__label').get_by_text('Lengte',exact=True)).to_have_count(0)
+    expect(detail.locator('.guide-bird-facts').get_by_text('Lengte',exact=True)).to_be_visible()
+    expect(detail.locator('#sdPanel-herkenning .sd-tile__label').get_by_text('Lengte',exact=True)).to_have_count(1)
     detail.locator('#sdTab-herkenning').focus()
     page.keyboard.press('ArrowRight')
     expect(detail.locator('#sdTab-status')).to_be_focused()
@@ -200,11 +201,13 @@ def mobile_workflow(browser, url):
     expect(detail.locator('#sdTab-status')).to_have_attribute('aria-selected','true')
     expect(second).to_have_attribute('aria-pressed','true')
     detail.get_by_role('button',name='Voeg toe aan favorieten: Pimpelmees').click()
+    detail.get_by_role('tab',name='Herkenning',exact=True).click()
     detail.locator('[data-open-species-model]').click()
     expect(page.locator('.m3d-overlay')).to_have_attribute('data-m3d-state','ready',timeout=35000)
     page.go_back()
     expect(page.locator('.m3d-overlay')).to_have_count(0)
-    expect(detail.locator('#sdTab-status')).to_have_attribute('aria-selected','true')
+    expect(detail.locator('#sdTab-herkenning')).to_have_attribute('aria-selected','true')
+    expect(second).to_have_attribute('aria-pressed','true')
     close_species(page)
     page.locator('#speciesFilterPanelToggle').click()
     page.locator('#speciesOnlyFavorites').click()
@@ -415,6 +418,23 @@ def three_species_views(browser, url):
             if width == 320:
                 page.set_viewport_size({'width':width,'height':height})
 
+        def tap_visible_card(card):
+            position = card.evaluate("""card => {
+                card.scrollIntoView({ block: 'center', behavior: 'instant' });
+                const main = document.querySelector('#main-view');
+                const box = card.getBoundingClientRect();
+                const top = Math.max(box.top, main.getBoundingClientRect().top);
+                const bottom = Math.min(box.bottom, document.querySelector('#app-nav').getBoundingClientRect().top);
+                const x = box.left + box.width / 2;
+                const y = (top + bottom) / 2;
+                if (bottom <= top || !card.contains(document.elementFromPoint(x, y))) {
+                    throw new Error('De soortkaart heeft geen zichtbaar tikpunt boven de navigatie.');
+                }
+                return { x, y, scrollTop: main.scrollTop };
+            }""")
+            page.touchscreen.tap(position['x'], position['y'])
+            return position['scrollTop']
+
         page.goto(url, wait_until='domcontentloaded')
         page.locator('#birdspotSplash').wait_for(state='detached', timeout=20000)
         page.evaluate(FIXTURES)
@@ -453,9 +473,7 @@ def three_species_views(browser, url):
         layout(page, '.guide-page')
         capture('Groepen', '#speciesList [data-guide-bird="sp030"] img')
         bird = page.locator('#speciesList [data-guide-bird="sp030"]')
-        bird.scroll_into_view_if_needed()
-        before = page.locator('#main-view').evaluate('el => el.scrollTop')
-        bird.tap()
+        before = tap_visible_card(bird)
         expect(page.get_by_role('dialog', name='Pimpelmees', exact=True)).to_be_visible()
         page.go_back()
         expect(page.locator('.guide-detail')).to_have_count(0)
@@ -470,9 +488,7 @@ def three_species_views(browser, url):
         expect(page.locator('[data-guide-bird="sp029"]')).to_contain_text('Gidsbeeld')
         layout(page, '.guide-page')
         capture('Mijn-soorten', '[data-guide-bird="sp030"] img')
-        bird.scroll_into_view_if_needed()
-        before = page.locator('#main-view').evaluate('el => el.scrollTop')
-        bird.tap()
+        before = tap_visible_card(bird)
         expect(page.locator('#sightingsChips')).to_contain_text('Pimpelmees')
         expect(page.locator('[data-collection-group="sp030"]')).to_have_attribute('data-registration-count', '2')
         page.go_back()
