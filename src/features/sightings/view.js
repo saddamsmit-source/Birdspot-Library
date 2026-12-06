@@ -371,16 +371,14 @@ function groupTile(key, rows, media, placesById) {
     const key = observationMethodKey(row);
     methods.set(key, (methods.get(key) || 0) + 1);
   }
-  const counts = [];
   for (const [method, icon] of [['seen', 'eye'], ['heard', 'heard'], ['both', 'both']]) {
-    if (!methods.has(method)) continue;
-    icons.set(icon, OBSERVATION_METHODS[method]);
-    counts.push(`${methods.get(method)}× ${OBSERVATION_METHODS[method].toLowerCase()}`);
+    if (methods.has(method)) icons.set(icon, `${methods.get(method)}× ${OBSERVATION_METHODS[method].toLowerCase()}`);
   }
   if (rows.some(sighting => media?.get(sighting.id)?.some(item => isObservationPhoto(item, sighting)))) icons.set('camera', 'Foto');
   if (kinds.has('video')) icons.set('film', 'Video');
   if (kinds.has('audio')) icons.set('mic', 'Geluidsopname');
-  const count = counts.join(' · ') || `${rows.length}× vastgelegd`;
+  const displayMethod = ['both', 'seen', 'heard'].find(method => methods.has(method));
+  const count = displayMethod ? `${methods.get(displayMethod)}× ${OBSERVATION_METHODS[displayMethod].toLowerCase()}` : `${rows.length}× vastgelegd`;
   return `<button type="button" class="observation-tile" data-collection-group="${escHtml(key)}"
     data-registration-count="${rows.length}" data-registration-ids="${escHtml(JSON.stringify(rows.map(row => row.id)))}">
     ${observationCoverMarkup(bird?.id)}

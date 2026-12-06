@@ -332,12 +332,12 @@ def restore_flow(browser, url, download):
     print('BI-04 PASS · ZIP-herstel en terugzetten in een schoon profiel', flush=True)
 
 
-def seed_review(page):
+def seed_review(page, extra=0):
     audio = io.BytesIO()
     with wave.open(audio, 'wb') as wav:
         wav.setparams((1, 2, 44100, 0, 'NONE', 'not compressed'))
         wav.writeframes(struct.pack('<200h', *([700] * 100 + [-700] * 100)) * 1323)
-    return page.evaluate("""async ({ names, wav, photo }) => {
+    return page.evaluate("""async ({ names, extra, wav, photo }) => {
       const { SPECIES } = await import('/src/data/species.js');
       const { saveBirdIdRecording } = await import('/src/data/birdId.js');
       const { getSightings, updateSighting, attachSightingMedia } = await import('/src/data/sightings.js');
@@ -345,6 +345,7 @@ def seed_review(page):
       const bytes = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
       const blob = new Blob([bytes(wav)], { type:'audio/wav' });
       const birds = names.map(name => SPECIES.find(bird => bird.nameNL === name));
+      birds.push(...SPECIES.filter(bird => !names.includes(bird.nameNL) && bird.nameNL.length >= 18).slice(0, extra));
       const detections = birds.map((bird, index) => ({ speciesId:bird.id, speciesName:bird.nameNL,
         moments: index === 0 ? [{start:0,end:2,score:.93},{start:3,end:6,score:.92}] : [{start:0,end:3,score:.91}] }));
       const location = { status:'gps', lat:51.92, lon:4.47, accuracyM:12 };
@@ -360,7 +361,7 @@ def seed_review(page):
         lon:place.lon, pinAccuracyM:18, locationName:place.name, futureField:{ keep:true } });
       await attachSightingMedia(first, { blob:new Blob([bytes(photo)], {type:'image/png'}), filename:'test-bird-id.png' });
       return { current, older, species:birds.map(bird => bird.id) };
-    }""", dict(names=REVIEW_BIRDS, wav=base64.b64encode(audio.getvalue()).decode(),
+    }""", dict(names=REVIEW_BIRDS, extra=extra, wav=base64.b64encode(audio.getvalue()).decode(),
                  photo=base64.b64encode(png((67, 87, 74))).decode()))
 
 
@@ -385,6 +386,29 @@ def open_review(page, recording):
     expect(page.locator('#birdIdRecent > [data-recording]')).to_have_attribute('data-recording', recording)
     page.locator('#birdIdRecent [data-review-recording]').click()
     expect(page.locator('#birdIdReviewTitle')).to_have_text('Welke heb je ook gezien?')
+
+
+def assert_review_sizes(page, expected_rows):
+    rows = page.locator('.bird-id-review-row')
+    save = page.locator('#birdIdReviewSave')
+    expect(rows).to_have_count(expected_rows)
+    for width, height in SIZES:
+        page.set_viewport_size(dict(width=width, height=height))
+        assert page.locator('input[data-bird-id-review]').evaluate_all('boxes => boxes.every(b => b.offsetHeight >= 44 && b.offsetWidth >= 44)')
+        assert rows.evaluate_all('rows => rows.every(b => b.offsetHeight >= 44 && b.offsetWidth >= 44 && b.scrollWidth <= b.clientWidth + 1)')
+        rows.last.scroll_into_view_if_needed()
+        assert rows.last.evaluate("""row => {
+          const box = row.getBoundingClientRect();
+          const save = document.querySelector('#birdIdReviewSave').getBoundingClientRect();
+          const scroll = document.querySelector('.bird-id-review-scroll');
+          return box.bottom <= save.top && box.top >= 0 && scroll.scrollWidth <= scroll.clientWidth &&
+            document.elementFromPoint(box.x + box.width/2, box.y + box.height/2).closest('label') === row;
+        }""")
+        assert save.evaluate("""button => {
+          const box = button.getBoundingClientRect();
+          return box.height >= 44 && box.bottom <= innerHeight && document.elementFromPoint(box.x + box.width/2, box.y + box.height/2) === button;
+        }""")
+    page.set_viewport_size(dict(width=390, height=844))
 
 
 def review_flow(browser, url, output, download):
@@ -428,23 +452,7 @@ def review_flow(browser, url, output, download):
     expect(page.locator('#birdIdReviewSummary')).to_have_text('8 gehoord · 2 gezien en gehoord')
     assert review_inventory(page) == before
     screenshot(page, output, 'ook-gezien-390')
-    for width, height in SIZES:
-        page.set_viewport_size(dict(width=width, height=height))
-        assert page.locator('input[data-bird-id-review]').evaluate_all('boxes => boxes.every(b => b.offsetHeight >= 44 && b.offsetWidth >= 44)')
-        assert rows.evaluate_all('rows => rows.every(b => b.offsetHeight >= 44 && b.offsetWidth >= 44 && b.scrollWidth <= b.clientWidth + 1)')
-        rows.last.scroll_into_view_if_needed()
-        assert rows.last.evaluate("""row => {
-          const box = row.getBoundingClientRect();
-          const save = document.querySelector('#birdIdReviewSave').getBoundingClientRect();
-          const scroll = document.querySelector('.bird-id-review-scroll');
-          return box.bottom <= save.top && box.top >= 0 && scroll.scrollWidth <= scroll.clientWidth &&
-            document.elementFromPoint(box.x + box.width/2, box.y + box.height/2).closest('label') === row;
-        }""")
-        assert save.evaluate("""button => {
-          const box = button.getBoundingClientRect();
-          return box.height >= 44 && box.bottom <= innerHeight && document.elementFromPoint(box.x + box.width/2, box.y + box.height/2) === button;
-        }""")
-    page.set_viewport_size(dict(width=390, height=844))
+    assert_review_sizes(page, 10)
     page.evaluate('__birdFixture.failWrite = true')
     save.click()
     expect(page.locator('#birdIdReviewMessage')).to_contain_text('Nog niet bewaard voor Ekster, Merel')
@@ -533,7 +541,7 @@ def review_flow(browser, url, output, download):
 def review_partial_flow(browser, url, output):
     context = make_context(browser, workers='block')
     page = start_page(context, url)
-    setup = seed_review(page)
+    setup = seed_review(page, extra=16)
     photo_path = page.evaluate("""async id => {
       const { guideImageSource } = await import('/src/features/species/guideViews.js');
       const { GUIDE_PHOTOS } = await import('/src/features/species/guidePhotos.js');
@@ -552,6 +560,7 @@ def review_partial_flow(browser, url, output):
     expect(first_row.locator('.bird-id-picture img')).to_have_count(0)
     expect(first_row.locator('.bird-id-picture [data-icon="bird"]')).to_be_visible()
     assert image_requests
+    assert_review_sizes(page, 26)
     first = page.get_by_role('checkbox', name='Ekster ook gezien', exact=True)
     second = page.get_by_role('checkbox', name='Merel ook gezien', exact=True)
     first.click()
@@ -581,7 +590,7 @@ def review_partial_flow(browser, url, output):
     first_id = next(row['id'] for row in snapshot['sightings'] if row['observationMethod'] == 'both')
     assert next(row for row in after['sightings'] if row['id'] == first_id) == next(row for row in snapshot['sightings'] if row['id'] == first_id)
     context.close()
-    print('BI-09 PASS · gidsfoto-uitval, gedeeltelijke opslag per soort, Opslaan bij Terug en veilige retry', flush=True)
+    print('BI-09 PASS · 26 rijen op vier breedtes, gidsfoto-uitval, gedeeltelijke opslag, Opslaan bij Terug en veilige retry', flush=True)
 
 
 def failure_flow(browser, url):
