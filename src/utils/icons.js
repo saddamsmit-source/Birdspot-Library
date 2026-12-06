@@ -72,6 +72,7 @@ const P = {
   filter: '<path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="var(--icon-bg,var(--surface))"/><circle cx="16" cy="12" r="2" fill="var(--icon-bg,var(--surface))"/><circle cx="10" cy="18" r="2" fill="var(--icon-bg,var(--surface))"/>',
   grid: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
   chevronRight: '<path d="m9 6 6 6-6 6"/>',
+  audioBars: '<path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/>',
   chevronDown: '<path d="m6 9 6 6 6-6"/>',
   back: '<path d="m14 6-6 6 6 6"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',

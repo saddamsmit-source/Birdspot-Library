@@ -22,6 +22,7 @@ export function openQuickAdd({onChoose,onSoundSaved,onBirdIdSaved}={}) {
  let closed=false,disposeSound;
  const title=()=>overlay.querySelector('#quickAddTitle');
  const options=overlay.querySelector('#quickAddOptions');
+ const closeButton=overlay.querySelector('#addSheetCancel');
  const sheet=options.closest('.quick-add-sheet');
  const close=(restoreFocus=true,confirmed=false)=>{
   if(closed)return;
@@ -35,6 +36,7 @@ export function openQuickAdd({onChoose,onSoundSaved,onBirdIdSaved}={}) {
   disposeSound?.();
   sheet.classList.remove('bird-id-workspace');
   sheet.classList.add('sound-workspace');
+  closeButton.textContent='Sluiten';
   title().textContent='Geluid herkennen';
   disposeSound=mountSoundSession(options,sightings=>{close();onSoundSaved?.(sightings);});
   options.insertAdjacentHTML('beforeend','<button type="button" class="quick-add-back" data-quick-action="back">Terug naar keuzes</button>');
@@ -43,6 +45,7 @@ export function openQuickAdd({onChoose,onSoundSaved,onBirdIdSaved}={}) {
  };
  const soundPage=()=>{
   sheet.classList.add('bird-id-workspace');
+  closeButton.innerHTML=`${appIcon('chevronRight')}<span class="sr-only">Sluiten</span>`;
   title().textContent='Bird ID';
   disposeSound=mountBirdIdCapture(options,{
    onSaved: id=>{close();onBirdIdSaved?.(id);},

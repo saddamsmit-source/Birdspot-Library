@@ -161,9 +161,10 @@ def capture_states(page, output, prefix, width, height, check=False):
     if check:
         expect(page.locator('#birdIdElapsed')).to_have_text('00:00')
         expect(page.locator('#birdIdElapsed')).to_be_visible()
-        expect(page.locator('#birdIdWaveform')).to_have_attribute('data-has-sound', 'false')
+        expect(page.locator('#birdIdSpectrogram')).to_have_attribute('data-has-sound', 'false')
         expect(page.locator('#birdIdPrivacy')).to_be_visible()
-        assert page.locator('.bird-id-workspace .sheet__header').evaluate('e => getComputedStyle(e).backgroundImage').endswith('bird-id-leaves.svg")')
+        expect(page.locator('.bird-id-workspace .sheet__header')).to_have_css('background-color', 'rgb(243, 237, 226)')
+        assert page.locator('#addSheetCancel').bounding_box()['width'] >= 44
     screenshot(page, output, f'{prefix}-bird-id-start-{width}')
     record.click()
     expect(record).to_have_text('Stop opname')
@@ -174,11 +175,14 @@ def capture_states(page, output, prefix, width, height, check=False):
         assert rows.evaluate_all('els => els.map(e => e.dataset.species)') == ['sp050', 'sp045', 'sp055']
         expect(page.locator('.bird-id-heard:visible')).to_have_count(2)
         expect(page.locator('.bird-id-previous:visible')).to_have_text('Eerder gehoord')
-        expect(page.locator('#birdIdWaveform')).to_have_attribute('data-has-sound', 'true')
+        expect(page.locator('#birdIdSpectrogram')).to_have_attribute('data-has-sound', 'true')
+        expect(page.locator('#birdIdSignal')).to_have_text('Soort herkend')
+        expect(page.locator('#birdIdMarkers span').first).to_be_visible()
         assert min(page.locator('#birdIdRecord, #birdIdElapsed, .bird-id-heard:visible, .bird-id-previous:visible').evaluate_all(CONTRAST)) >= 4.5
         dock = record.bounding_box()
         assert dock['height'] >= 44 and dock['y'] + dock['height'] <= height + 1
-        assert page.locator('.bird-id-workspace').evaluate('e => getComputedStyle(e).backgroundColor') == 'rgb(255, 255, 255)'
+        assert page.locator('.bird-id-workspace').evaluate('e => getComputedStyle(e).backgroundColor') == 'rgb(243, 237, 226)'
+        assert record.evaluate('e => getComputedStyle(e).backgroundColor') == 'rgb(14, 59, 40)'
     screenshot(page, output, f'{prefix}-bird-id-actief-{width}')
     stop_and_open(page)
     expect(page.locator('#birdIdRecent')).to_be_visible()

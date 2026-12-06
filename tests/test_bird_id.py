@@ -37,12 +37,13 @@ FIXTURE = """
         return;
       }
       const mode = __birdFixture.mode;
+      const evidence = mode === 'unknown' || mode === 'possible' ? mode : 'quiet';
       const script = mode === 'unavailable' ? "postMessage({type:'unavailable'})" :
         "postMessage({type:'ready'}); onmessage=({data})=>{" +
         "const merel={id:'sp045',score:.86}, rood={id:'sp050',score:.91}, winter={id:'sp055',score:.84};" +
-        "const results=" + (mode === 'zero' ? "[]" : mode === 'single' ? "[merel]"
+        "const results=" + (['zero','unknown','possible'].includes(mode) ? "[]" : mode === 'single' ? "[merel]"
           : mode === 'three' ? "data.second<3?[rood,merel,winter]:[rood,merel]" : "data.second<3?[merel]:[merel,rood]") +
-        ";postMessage({type:'results',results,second:data.second})}";
+        ";postMessage({type:'results',results,second:data.second,evidence:" + JSON.stringify(evidence) + "})}";
       const fixtureUrl = URL.createObjectURL(new Blob([script], {type:'text/javascript'}));
       super(fixtureUrl, options);
       setTimeout(() => URL.revokeObjectURL(fixtureUrl), 1000);
@@ -181,7 +182,15 @@ def main_flow(browser, url, output, download):
     expect(page.locator('[data-species="sp045"]')).to_have_count(1, timeout=16000)
     page.wait_for_function("document.querySelectorAll('.bird-id-detections .is-heard').length === 2", timeout=14000)
     assert page.locator('.bird-id-detections li').evaluate_all('(rows) => rows.map(row => row.dataset.species)') == ['sp045', 'sp050']
-    expect(page.locator('#birdIdWaveform')).to_have_attribute('data-has-sound', 'true')
+    spectrum = page.locator('#birdIdSpectrogram')
+    expect(spectrum).to_have_attribute('data-has-sound', 'true')
+    expect(spectrum).to_have_attribute('data-source', 'live')
+    assert spectrum.evaluate("""c => {
+        const pixels = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+        return pixels.some((channel, index) => index % 4 === 0 && channel < 195);
+    }""")
+    expect(page.locator('#birdIdSignal')).to_have_text('Soort herkend')
+    assert page.locator('#birdIdMarkers span').evaluate_all("m => m.map(e => Number(e.dataset.second))") == [1.5, 4.5]
     screenshot(page, output, 'na-03-live')
     page.locator('#birdIdRecord').evaluate('(button) => { button.click(); button.click(); }')
     expect(page.locator('#birdIdStatus')).to_contain_text('Detecties opgeslagen', timeout=25000)
@@ -194,7 +203,7 @@ def main_flow(browser, url, output, download):
     merel = next(s for s in one['sightings'] if s['speciesId'] == 'sp045')
     assert len(merel['birdId']['moments']) >= 2 and merel['count'] is None
     assert merel['birdnetVerification'] == 'suggested'
-    print('BI-01 PASS · live rijen tegelijk, golfvorm, herhaalde momenten, microfoon vrij, één opslag', flush=True)
+    print('BI-01 PASS · monochroom microfoonspectrum, herkenningsmarkeringen, gelijktijdige soorten en één opslag', flush=True)
 
     for offset in (.00070, .00195):
         context.set_geolocation({'latitude': 51.9200 + offset, 'longitude': 4.4700, 'accuracy': 12})
@@ -339,6 +348,52 @@ def failure_flow(browser, url):
     print('BI-05 PASS · geweigerde microfoon, nul detecties, opslagfout en retry, GPS-grens en offline onderbreking', flush=True)
 
 
+def signal_flow(browser, url):
+    context = make_context(browser, workers='block')
+    page = start_page(context, url)
+    projected = page.evaluate("""async () => {
+        const {soundLabelIndex, soundPredictions} = await import('/src/features/sightings/soundLabelIndex.js');
+        const ekster = soundLabelIndex.find(([, id]) => id === 'sp021')[0];
+        const merel = soundLabelIndex.find(([, id]) => id === 'sp045')[0];
+        const scores = new Float32Array(10064);
+        const check = overrides => {
+            scores.fill(0);
+            for (const [index, score] of overrides) scores[index] = score;
+            const {evidence, results} = soundPredictions(scores);
+            return [evidence, results.map(row => row.id)];
+        };
+        return [
+            check([]),
+            check([[ekster, .65]]),
+            check([[0, .85]]),
+            check([[ekster, .65], [10053, .9]]),
+            check([[10053, .9]]),
+            check([[ekster, .91], [merel, .83]]),
+        ];
+    }""")
+    assert projected == [
+        ['quiet', []], ['possible', []], ['unknown', []],
+        ['quiet', []], ['quiet', []], ['recognized', ['sp021', 'sp045']],
+    ]
+    for mode, label, markers in [
+        ('zero', 'Luistert naar vogels…', 0),
+        ('possible', 'Mogelijk vogelgeluid', 0),
+        ('unknown', 'Vogelgeluid · soort onbekend', 1),
+    ]:
+        page.evaluate("mode => { __birdFixture.mode = mode; }", mode)
+        start_capture(page)
+        expect(page.locator('#birdIdElapsed')).to_have_text('00:04', timeout=9000)
+        expect(page.locator('#birdIdSpectrogram')).to_have_attribute('data-has-sound', 'true')
+        expect(page.locator('#birdIdSignal')).to_have_text(label)
+        expect(page.locator('#birdIdMarkers span')).to_have_count(markers)
+        expect(page.locator('.bird-id-detections li')).to_have_count(0)
+        page.locator('#birdIdRecord').click()
+        expect(page.locator('#birdIdStatus')).to_contain_text('Geen soorten gedetecteerd', timeout=20000)
+        page.locator('#addSheetCancel').click()
+    context.close()
+    print('BI-07 PASS · duidelijk spectrum zonder vogelmatch, mogelijke roep en onbekende vogelklasse', flush=True)
+
+
 def viewport_flow(browser, url, output):
     contrast = r"""elements => elements.map(element => {
       const rgb = color => color.match(/[\d.]+/g).slice(0,3).map(v => {
@@ -420,6 +475,7 @@ def main():
         main_flow(browser, url, options.evidence, download)
         restore_flow(browser, url, download)
         failure_flow(browser, url)
+        signal_flow(browser, url)
         viewport_flow(browser, url, options.evidence)
         if options.before and options.evidence:
             with serve(options.before) as before_url:

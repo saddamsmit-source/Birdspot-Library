@@ -7,7 +7,8 @@ import { GUIDE_PHOTOS } from '../species/guidePhotos.js';
 import { guideHeroPhoto } from '../species/detailSections.js';
 import { createSoundResampler, SOUND_WINDOW_SECONDS, startSoundRecognition } from './soundRecognition.js';
 import { clipToWav, SOUND_WAV_RATE } from './soundShare.js';
-import { createSoundMonitor, drawBirdIdWave, elapsedLabel } from './soundTimeline.js';
+import { createBirdIdSpectrogram } from './soundSpectrogram.js';
+import { createSoundMonitor, elapsedLabel } from './soundTimeline.js';
 
 const LIVE_MS = 3600;
 const STOP_TIMEOUT_MS = 5000;
@@ -25,15 +26,28 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
   root.innerHTML = `
     <div class="bird-id-capture">
       <div class="bird-id-meter">
-        <p class="bird-id-meter-label"><span class="bird-id-dot" aria-hidden="true"></span><span id="birdIdMeterState">Klaar om op te nemen</span></p>
-        <time class="bird-id-timer" id="birdIdElapsed" aria-label="Opnameduur">00:00</time>
-        <canvas id="birdIdWaveform" width="640" height="168" role="img" aria-label="Golfvorm van het opgenomen geluid"></canvas>
+        <div class="bird-id-meter-header">
+          <p class="bird-id-meter-label"><span class="bird-id-dot" aria-hidden="true"></span><span id="birdIdMeterState">Klaar om op te nemen</span></p>
+          <time class="bird-id-timer" id="birdIdElapsed" aria-label="Opnameduur">00:00</time>
+        </div>
+        <div class="bird-id-spectrum">
+          <div class="bird-id-frequencies" aria-hidden="true"><span>8 kHz</span><span>4</span><span>0</span></div>
+          <div class="bird-id-markers" id="birdIdMarkers" aria-hidden="true"></div>
+          <canvas id="birdIdSpectrogram" width="200" height="160" role="img"
+            aria-label="Live spectrogram. Tijd van links naar rechts, frequentie van 0 tot 8 kilohertz. Oranje streepjes markeren herkende geluidsfragmenten."></canvas>
+          <div class="bird-id-times" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
       </div>
       <p class="bird-id-privacy" id="birdIdPrivacy">Je opname blijft privé op dit toestel.</p>
+      <p class="bird-id-signal" id="birdIdSignal" role="status" hidden>
+        <span class="bird-id-signal-icon" aria-hidden="true">${appIcon('bird')}${appIcon('audioBars')}</span>
+        <span id="birdIdSignalLabel"></span>
+      </p>
       <p class="bird-id-status" id="birdIdStatus" role="status"></p>
       <p class="bird-id-model" id="birdIdModel" role="status"></p>
-      <section id="birdIdResults" aria-labelledby="birdIdCount" hidden>
-        <h3 id="birdIdCount" role="status"></h3>
+      <section id="birdIdResults" aria-labelledby="birdIdSpeciesHeading" hidden>
+        <h3 id="birdIdSpeciesHeading">Herkende soorten</h3>
+        <p id="birdIdCount" class="sr-only" role="status"></p>
         <ul class="bird-id-detections"></ul>
       </section>
       <button class="bird-id-secondary" id="birdIdLegacy" type="button">${appIcon('soundwave')} Handmatige geluidsinvoer en eerdere concepten ${appIcon('chevronRight')}</button>
@@ -57,7 +71,10 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
   const meter = root.querySelector('.bird-id-meter');
   const timer = find('birdIdElapsed');
   const meterState = find('birdIdMeterState');
-  const waveform = find('birdIdWaveform');
+  const spectrogram = createBirdIdSpectrogram(find('birdIdSpectrogram'), find('birdIdMarkers'),
+    root.querySelectorAll('.bird-id-times span'), second => elapsedLabel(Math.floor(second)));
+  const signal = find('birdIdSignal');
+  const signalLabel = find('birdIdSignalLabel');
   const privacy = find('birdIdPrivacy');
   const prompt = root.querySelector('.bird-id-exit');
   const legacy = find('birdIdLegacy');
@@ -65,8 +82,9 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
   const stopHere = prompt.querySelector('[data-exit-stop]');
   const drop = prompt.querySelector('[data-exit-drop]');
   let exit;
-  const levels = [];
   const hits = new Map();
+  let modelCondition = 'loading';
+  let audioEvidence;
   let state = 'ready';
   let closed = false;
   let active;
@@ -76,6 +94,7 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
   let interrupted = false;
 
   function showModel(message, condition) {
+    modelCondition = condition;
     modelStatus.textContent = {
       complete: '',
       ready: '',
@@ -83,6 +102,7 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
         'Herkenningsmodel niet beschikbaar. Je kunt de opname wel bewaren.' :
         'Herkenningsmodel is offline niet beschikbaar. Je kunt de opname wel bewaren.',
     }[condition] ?? message;
+    paintRows();
   }
 
   function prepareModel() {
@@ -94,31 +114,51 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
   function setCount() {
     find('birdIdCount').textContent = plural(hits.size, 'soort gedetecteerd', 'soorten gedetecteerd');
     root.dataset.birdIdSpecies = String(hits.size);
+    results.hidden = hits.size === 0;
   }
 
   function paintRows() {
+    let recognized = false;
+    const now = performance.now();
     for (const { row, current, previous, heardUntil } of hits.values()) {
-      const audible = state === 'recording' && heardUntil > performance.now();
+      const audible = state === 'recording' && heardUntil > now;
       row.classList.toggle('is-heard', audible);
       current.hidden = !audible;
       previous.hidden = audible || state !== 'recording';
+      recognized ||= audible;
     }
+    signal.hidden = state !== 'recording';
+    const mode = recognized ? 'recognized' : audioEvidence?.until > now ? audioEvidence.kind : modelCondition;
+    if (signal.dataset.mode === mode) return;
+    signal.dataset.mode = mode;
+    signalLabel.textContent = {
+      recognized: 'Soort herkend',
+      unknown: 'Vogelgeluid · soort onbekend',
+      possible: 'Mogelijk vogelgeluid',
+      loading: 'Herkenning laden…',
+      unavailable: 'Opname loopt',
+    }[mode] ?? 'Luistert naar vogels…';
   }
 
-  function receive(suggestions, second) {
+  function receive(suggestions, second, evidence) {
     if (closed || !['recording', 'finishing'].includes(state)) return;
+    let recognized = false;
     for (const { id, score } of suggestions) {
       const species = speciesById.get(id);
       if (!species) continue;
+      recognized = true;
       let hit = hits.get(id);
       if (!hit) {
         const row = document.createElement('li');
         row.dataset.species = id;
-        row.innerHTML = `${birdIdPicture(id)}<div><strong>${escHtml(species.nameNL)}</strong>
-          <span class="bird-id-heard" hidden>${appIcon('soundwave')} Nu hoorbaar</span>
-          <span class="bird-id-previous" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5h4"/></svg>Eerder gehoord</span></div>`;
+        row.innerHTML = `${birdIdPicture(id)}<div class="bird-id-species"><strong>${escHtml(species.nameNL)}</strong>
+          <time class="bird-id-last-heard" aria-label="Laatst gedetecteerd"></time></div>
+          <div class="bird-id-row-status">
+            <span class="bird-id-heard" hidden>Nu hoorbaar ${appIcon('audioBars')}</span>
+            <span class="bird-id-previous" hidden>Eerder gehoord ${appIcon('audioBars')}</span>
+          </div>`;
         hit = { speciesId: id, speciesName: species.nameNL, row, current: row.querySelector('.bird-id-heard'),
-          previous: row.querySelector('.bird-id-previous'), moments: [] };
+          previous: row.querySelector('.bird-id-previous'), time: row.querySelector('.bird-id-last-heard'), lastAt: 0, moments: [] };
         hits.set(id, hit);
         list.append(row);
         setCount();
@@ -126,7 +166,15 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
         hit.row.animate?.([{ opacity: .76 }, { opacity: 1 }], 230);
       }
       hit.moments = mergeBirdIdMoment(hit.moments, { start: second, end: second + SOUND_WINDOW_SECONDS, score });
+      hit.lastAt = Math.max(hit.lastAt, Math.min(second + SOUND_WINDOW_SECONDS, (performance.now() - active.clock) / 1000));
+      hit.time.textContent = elapsedLabel(Math.floor(hit.lastAt));
       hit.heardUntil = performance.now() + LIVE_MS;
+    }
+    if (state === 'recording') {
+      if (evidence === 'unknown' || evidence === 'possible') {
+        audioEvidence = { kind: evidence, until: performance.now() + LIVE_MS };
+      }
+      if (recognized || evidence === 'unknown') spectrogram.mark(second + SOUND_WINDOW_SECONDS / 2);
     }
     paintRows();
   }
@@ -135,7 +183,6 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
     if (!active) return;
     const seconds = Math.floor((performance.now() - active.clock) / 1000);
     timer.textContent = elapsedLabel(seconds);
-    drawBirdIdWave(waveform, levels, seconds);
     paintRows();
   }
 
@@ -154,7 +201,8 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
     meter.classList.remove('is-recording');
     meterState.textContent = 'Klaar om op te nemen';
     timer.textContent = '00:00';
-    drawBirdIdWave(waveform, [], 0);
+    spectrogram.reset();
+    signal.hidden = true;
     privacy.hidden = false;
     results.hidden = true;
     status.textContent = message;
@@ -281,7 +329,8 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
       }
       hits.clear();
       list.replaceChildren();
-      levels.length = 0;
+      spectrogram.reset();
+      audioEvidence = undefined;
       interrupted = false;
       const recorder = new MediaRecorder(stream);
       const session = { recorder, stream, chunks: [], id: crypto.randomUUID(), clock: performance.now(),
@@ -301,7 +350,6 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
       meterState.textContent = 'Opname loopt';
       privacy.hidden = true;
       paintMeter();
-      results.hidden = false;
       setCount();
       recordButton.innerHTML = '<span class="bird-id-stop" aria-hidden="true"></span> Stop opname';
       recordButton.disabled = false;
@@ -311,11 +359,7 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
         .then(position => { if (active === session) session.location = recordingLocation(position); }).catch(() => {});
       try {
         session.monitor = createSoundMonitor(stream, {
-          onWaveform: frame => {
-            levels.push(...frame);
-            if (levels.length > 96) levels.splice(0, levels.length - 96);
-            paintMeter();
-          },
+          onSpectrum: (bins, rate) => spectrogram.live(bins, rate, (performance.now() - session.clock) / 1000),
           onFrame: frame => recognition?.push(frame),
           onPcmReady: available => { if (!available) modelStatus.textContent = 'Live-analyse is beperkt. Bird ID analyseert het geluid na stoppen.'; },
         });
@@ -349,7 +393,6 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
     exit?.();
   });
   prompt.querySelector('[data-exit-stay]').addEventListener('click', () => { prompt.hidden = true; recordButton.focus(); });
-  drawBirdIdWave(waveform, levels, 0);
   prepareModel();
 
   const dispose = () => {

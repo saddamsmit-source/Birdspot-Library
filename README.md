@@ -5,6 +5,21 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.176 · Bird ID met live spectrogram
+
+Bird ID toont tijdens de opname de laatste acht seconden van het microfoonsignaal als grijs
+spectrogram tot 8 kHz. De frequentie staat verticaal en de tijd horizontaal. Een oranje streepje
+markeert het midden van een vogelgeluidfragment dat BirdNET heeft herkend. Het model analyseert
+vensters van drie seconden. De balk toont **Mogelijk vogelgeluid** bij een voorlopige modelscore
+vanaf 0,60. **Vogelgeluid · soort onbekend** gebruikt de bestaande drempel van 0,72 voor een
+vogelklasse zonder gekoppelde gidssoort. Een sterkere niet-vogelklasse onderdrukt die twee
+meldingen. Bij een gekoppelde soort begint de bestaande soortmatch op 0,72.
+
+Het opnamescherm gebruikt warm ivoor, een smalle herkenningsbalk en een vaste bosgroene knop
+**Stop opname**. De soortregels tonen een kleine gidsfoto, het laatste detectietijdstip en
+**Nu hoorbaar** of **Eerder gehoord**. Automatisch bewaren en terugluisteren via Sound ID
+gebruiken de bestaande lokale opslag.
+
 ## Aviandra 1.27.174 · Handmatige waarneming
 
 Open de gouden **+** en kies **Waarneming toevoegen**. Kies de vogel en hoe je die waarnam. Pas de datum en optionele tijd aan. Kies daarna een locatie via GPS, de kaart of een bestaande plek. Opslaan zonder pin blijft mogelijk. Na opslaan opent die registratie in **Mijn waarnemingen**. De bestaande uitgebreide invoer op de kaart en de Bird ID-route blijven beschikbaar.
