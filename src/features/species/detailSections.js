@@ -88,6 +88,8 @@ export function guideHeroPhoto(id) {
     .find(photo => photo.image === image) || GUIDE_PHOTOS[id];
 }
 
+export const guideThumbnail = id => GUIDE_PHOTOS[id] || guideHeroPhoto(id);
+
 /** FOT-02: hoofdfoto plus optionele extra hoofdfoto's (max. MAX_HERO_PHOTOS), alleen uit de eigen,
  * gecrediteerde gidsfoto's van deze soort; geen dubbele opnames. Label alleen uit vastgelegde rol. */
 export function guideHeroPhotos(id, sets = GUIDE_HERO_SETS) {
@@ -582,7 +584,13 @@ export function recognitionPanel(s, life = null, personal = false, mediaMarkup) 
   if (mediaMarkup !== undefined) {
     return `${mediaMarkup}${guideFieldNotes(s)}
       <details class="guide-recognition-voice"${voice ? '' : ' hidden'}><summary>${icon('play')}<span>Zang en roep</span>${icon('chevronRight')}</summary>${sound}</details>
-      ${descriptionPending}`;
+      ${descriptionPending}
+      <div data-species-photo-conditions>${photoConditionsMarkup({ profile:{ speciesId:s.id, family:s.family } })}</div>
+      <button type="button" class="sd-action species-photo-entry" data-photography-entry
+        aria-labelledby="guidePhotoEntryLabel" aria-describedby="guidePhotoEntryHint">
+        ${icon('camera')}<span><strong id="guidePhotoEntryLabel">Vogelfotografie</strong>
+        <small id="guidePhotoEntryHint">Leer vogels fotograferen</small></span>${icon('chevronRight')}
+      </button>`;
   }
 
   const out = [];
@@ -715,13 +723,7 @@ export function wherePanel(s) {
   const habitat = habitats.length ? '<div class="sd-habitats">' + habitats.map(r =>
     `<span class="sd-habitat">${icon(HABITAT[r][0])}${esc(HABITAT[r][1])}</span>`).join('') + '</div>' :
     '<p class="sd-note">Leefgebied volgt nog.</p>';
-  return `<div data-species-photo-conditions>${photoConditionsMarkup({ profile:{ speciesId:s.id, family:s.family } })}</div>
-    <button type="button" class="sd-action species-photo-entry" data-photography-entry
-      aria-labelledby="guidePhotoEntryLabel" aria-describedby="guidePhotoEntryHint">
-      ${icon('camera')}<span><strong id="guidePhotoEntryLabel">Vogelfotografie</strong>
-      <small id="guidePhotoEntryHint">Leer vogels fotograferen</small></span>${icon('chevronRight')}
-    </button>
-    ${monthMapMarkup(s)}
+  return `${monthMapMarkup(s)}
     <details class="guide-habitat"><summary id="guideHabitat">${icon('tree')}<span>Leefgebied</span>${icon('chevronRight')}</summary>
       ${habitat}${s.distribution ? `<div class="sd-callout">${icon('map')}<p>${esc(s.distribution)}</p></div>` : ''}
       ${whereDetails(s)}

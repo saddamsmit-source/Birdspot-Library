@@ -129,14 +129,19 @@ def main():
         page.locator('#fab').click()
         page.locator('[data-quick-action="seen"]').click()
         page.locator('#addSightingSheet.open').wait_for(timeout=8000)
-        page.wait_for_timeout(500)
-        form = page.evaluate("""() => { const vis = sel => { const e = document.querySelector(sel); if (!e) return false; const r = e.getBoundingClientRect();
-            return r.top >= 0 && r.bottom <= innerHeight && r.height > 0; };
-          return { soort: vis('#speciesPickerBtn'), methode: vis('#sightMethodGroup'), datum: vis('#sightDate'), locatie: vis('#sightLocation'),
-                   opslaan: vis('#addSheetSubmit'), meer: document.querySelector('#sightingMore')?.open === false }; }""")
+        form = {'soort': page.locator('#spPickerSearch').is_visible()}
+        page.locator('#spPickerSearch').fill('merel')
+        page.locator('#spPickerList [data-id="sp045"]').click()
+        form['methode'] = page.locator('#sightMethodGroup').is_visible()
+        page.locator('#sightMethodGroup [data-observation-method="seen"]').click()
+        form['datum'] = page.locator('#sightDate').is_visible()
+        page.locator('#manualNext').click()
+        form['locatie'] = page.locator('#sightPinBtn').is_visible()
+        form['opslaan'] = page.locator('#addSheetSubmit').is_visible()
         page.locator('#addSheetCancel').click()
+        page.get_by_role('button', name='Wijzigingen verwerpen').click()
         page.locator('#addSightingSheet').wait_for(state='detached', timeout=8000)
-        check('N5', 'formulier: kernvelden en Opslaan zonder scrollen; Meer details ingeklapt', all(form.values()), form)
+        check('N5', 'vier stappen: soort, methode, datum, locatie en opslaan', all(form.values()), form)
 
         # ── N6 kaart ─────────────────────────────────────────────────
         nav(page, 'map')
@@ -170,12 +175,10 @@ def main():
         page.locator('#fab').click()
         page.locator('[data-quick-action="seen"]').click()
         page.locator('#addSightingSheet.open').wait_for(timeout=8000)
-        page.locator('#speciesPickerBtn').click()
         page.locator('#spPickerList .species-row').first.wait_for(timeout=8000)
         emoji['kiezer'] = page.evaluate(f"() => {EMOJI}.test(document.querySelector('#spPickerList').innerText)")
         page.locator('#spPickerList .species-row[data-id="sp045"]').click()
-        page.locator('#speciesPickerOverlay').wait_for(state='detached', timeout=8000)
-        emoji['formulier'] = page.evaluate(f"() => {EMOJI}.test(document.querySelector('#speciesPickerBtn').innerText)")
+        emoji['formulier'] = page.evaluate(f"() => {EMOJI}.test(document.querySelector('[data-manual-step="1"] [data-manual-summary]').innerText)")
         icons = page.evaluate("""() => ({ quick: null, nav: [...document.querySelectorAll('#app-nav .nav-item')].map(b => b.innerText.trim()) })""")
         page.locator('#addSheetCancel').click()
         if page.locator('#sightingLeaveDialog').count():

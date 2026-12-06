@@ -29,6 +29,7 @@
  *   weather:      string | null  (bijv. 'sunny', 'cloudy', …)
  *   notes:        string | null
  *   photoIds:     string[]       (refs naar IndexedDB photos store)
+ *   coverPhotoId: string | null  (optionele voorkeur voor een gekoppelde foto)
  *   createdAt:    string  (ISO 8601)
  *   updatedAt:    string  (ISO 8601)
  * }
@@ -142,17 +143,21 @@ export async function commitSightingsAndMedia(sightings, { add, remove, relatedK
 }
 
 export async function attachSightingMedia(sightingId, { blob, filename }) {
-  if (!blob?.size || !/^(image|video)\//.test(blob.type)) throw new Error('Ongeldig mediabestand');
+  if (!blob?.size || !/^(image|video|audio)\//.test(blob.type)) throw new Error('Ongeldig mediabestand');
+  const isAudio = blob.type.startsWith('audio/');
+  const { SIGHTING_AUDIO_KIND } = await import('./db.js');
+  const field = isAudio ? 'audioIds' : 'photoIds';
   return dataWrite(async () => {
     const all = getSightingsSnapshot();
     const sighting = all.find(item => item.id === sightingId);
     if (!sighting) throw new Error('De waarneming is intussen verwijderd');
     const now = new Date().toISOString();
-    const id = crypto.randomUUID();
-    sighting.photoIds = [...(sighting.photoIds || []), id];
+    const id = (isAudio ? 'au_' : '') + crypto.randomUUID();
+    sighting[field] = [...(sighting[field] || []), id];
     sighting.updatedAt = now;
     await commitSightingsAndMedia(all, { add: {
-      id, blob, type: blob.type, filename, sightingId, speciesId: sighting.speciesId, addedAt: now,
+      id, blob, type: blob.type, filename, sightingId, speciesId: isAudio ? null : sighting.speciesId, addedAt: now,
+      ...(isAudio ? { kind: SIGHTING_AUDIO_KIND, size: blob.size } : {}),
     } }, 'sighting-media');
     return sighting;
   });

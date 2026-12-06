@@ -24,6 +24,7 @@ import { renderInsights }   from './features/insights/view.js';
 import { renderFilmStudio } from './features/film/view.js';
 import { renderPhotography } from './features/photography/view.js';
 import { openAddSheet }     from './features/sightings/addSheet.js';
+import { observationBrand } from './features/sightings/manualObservation.js';
 import { openQuickAdd }      from './features/sightings/quickAdd.js';
 import { holdTabPresence, withDataLock } from './data/dataLock.js';
 import { recoverOperations, hasPendingMarker } from './data/opJournal.js';
@@ -112,6 +113,9 @@ export function navigate(route, { force = false, history: addHistory = true, tar
   backBar.hidden = route !== 'sightings' && (currentDepth <= 0 || route === 'home' || route === 'photography');
   document.getElementById('appBack').hidden = currentDepth <= 0 && !example;
   if (observationTitle) observationTitle.hidden = route !== 'sightings';
+  const observationHeader = document.getElementById('appObservationBrand');
+  observationHeader.hidden = route !== 'sightings' || target.viewTab === 'sound';
+  observationHeader.innerHTML = observationHeader.hidden ? '' : observationBrand();
   accountButton.hidden = route === 'profile';
   const saved = routeViews.get(currentEntry);
   if (saved?.mapView && route === 'map' && !direct) target = { ...target, mapView: saved.mapView };
@@ -226,10 +230,15 @@ document.getElementById('app-nav').addEventListener('click', e => {
 });
 
 // ── Centrale formule: een opslagroute, ongeacht gekozen ingang ─────
-function openObservationForm(initial = {}) {
+function openObservationForm(initial = {}, wizard = false) {
   openAddSheet({
     initial,
-    onSaved: () => {
+    wizard,
+    onSaved: saved => {
+      if (wizard) {
+        navigate('sightings', { target: { viewTab: 'all', sightingId: saved.id } });
+        return;
+      }
       if (currentRoute === 'home') navigate('home', { force: true });
       else if (currentTarget.viewTab === 'sound') navigate('sightings', { target: { viewTab: 'all' } });
       else navigate('sightings', { force: true });
@@ -241,7 +250,7 @@ function openObservationForm(initial = {}) {
 document.getElementById('fab').addEventListener('click', () => {
   if (example) { navigate('home'); return; }
   openQuickAdd({
-    onChoose: openObservationForm,
+    onChoose: initial => openObservationForm(initial, true),
     onBirdIdSaved: recordingId => navigate('sightings', { target: { viewTab: 'sound', recordingId } }),
     onSoundSaved: sightings => {
       if (!sightings.length) {

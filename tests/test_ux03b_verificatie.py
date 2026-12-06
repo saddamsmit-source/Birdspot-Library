@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ux02_fixtures import start_server, seed, go_sightings, boot, rows, SIGHTINGS, PLACES, rec  # noqa: E402
 from test_ux02a_zoeken import CONTRAST  # noqa: E402
 from test_explorer_species_cluster import LEAFLET_STUB  # noqa: E402
-from observation_test_controls import open_species_registrations, registration_card
+from observation_test_controls import click_detail_action, open_species_registrations, registration_card
 
 RESULTS = []
 EXTRA = [rec('m2', 'sp050', 'Roodborst', '2026-06-20', observationMethod='heard', identificationSource='merlin',
@@ -157,7 +157,7 @@ def main():
         go_sightings(page)
         registration_card(page, 's06').click()
         page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
-        page.locator('#detailEdit').click()
+        click_detail_action(page, '#detailEdit')
         page.locator('#addSightingSheet.open').wait_for(timeout=8000)
         page.wait_for_timeout(300)
         if page.locator('#sightSourceGroup').is_hidden():

@@ -20,7 +20,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from observation_test_controls import back_to_grid, registration_card
+from observation_test_controls import open_legacy_observation_form, click_detail_action, back_to_grid, registration_card
 from ux02_fixtures import start_server, seed, go_sightings, shown_ids, boot, rows, SIGHTINGS, PLACES  # noqa: E402
 from test_pilot_offline_new_sighting import IMAGE  # noqa: E402
 import test_r3_audio as r3  # noqa: E402
@@ -80,7 +80,7 @@ def close_detail(page):
 
 
 def edit(page):
-    page.locator('#detailEdit').click()
+    click_detail_action(page, '#detailEdit')
     page.locator('#addSightingSheet.open').wait_for(timeout=10000)
     page.wait_for_timeout(400)
 
@@ -107,8 +107,7 @@ def main():
 
         ctx, page, errors = context()
         # echte waarneming met foto en geluid via het formulier
-        page.locator('#fab').click()
-        page.locator('[data-quick-action="seen"]').click()
+        open_legacy_observation_form(page)
         page.locator('#addSightingSheet.open').wait_for(timeout=9000)
         page.locator('#speciesPickerBtn').click()
         page.locator('#spPickerSearch').fill('tjiftjaf')
@@ -130,29 +129,33 @@ def main():
         media_text = card.inner_text()
         merel = registration_card(page, 's01')
         info = {'merel': merel.inner_text(),
-                'merelPlaceholder': bool(merel.locator('.sight-card__placeholder svg').count()),
+                'merelGuide': merel.locator('.observation-tile__source').inner_text() == 'Gidsfoto',
                 'emoji': False, 'gps': registration_card(page, 's04').inner_text(),
                 'koolmees': registration_card(page, 's02').inner_text(),
                 'boom': registration_card(page, 's08').inner_text()}
         info['emoji'] = any(any(0x1F300 <= ord(char) <= 0x1FAFF for char in text)
                             for text in [media_text, info['merel'], info['gps'], info['koolmees'], info['boom']])
-        check('W1', 'kaartje: soort, datum, plek, methode, zekerheid/suggestie, media; neutraal icoon; echte thumbnail',
-              all(x in info['merel'] for x in ('Merel', 'Amstelpark', 'Gezien', 'Zeker', '2')) and 'Plek 2' in info['koolmees']
-              and 'Waarschijnlijk' in info['koolmees'] and 'Gehoord' in info['koolmees'] and info['merelPlaceholder'] and not info['emoji']
+        check('W1', 'kaartje: soort, datum, plek, methode, zekerheid, media en bronlabel',
+              all(x in info['merel'] for x in ('Merel', 'Amstelpark', 'Gezien', 'Zeker')) and 'Plek 2' in info['koolmees']
+              and 'Waarschijnlijk' in info['koolmees'] and 'Gehoord' in info['koolmees'] and info['merelGuide'] and not info['emoji']
               and 'BirdNET · suggestie' in info['boom'] and 'Zeker' not in info['boom'] and 'Alleen GPS' in info['gps']
               and 'Tjiftjaf' in media_text and 'Bosrand' in media_text, info)
 
         # ── W2 detail ────────────────────────────────────────────────
         open_card(page, media_rec['id'])
         summary = page.locator('#detailSightingSheet .detail-summary').inner_text()
+        has_attachments = page.locator('.detail-media__item').count() == 1 and page.locator('.detail-audio audio').count() == 1
+        page.locator('.observation-detail__extra > summary').click()
+        extra = page.locator('.observation-detail__extra').inner_text()
         close_box = page.locator('#detailClose').bounding_box()
+        page.locator('.observation-detail__menu > summary').click()
         edit_box = page.locator('#detailEdit').bounding_box()
         close_detail(page)
         open_card(page, 's08')
         summary_boom = page.locator('#detailSightingSheet .detail-summary').inner_text()
         close_detail(page)
         check('W2', 'detail: wanneer, waar, hoe zeker, bewijs; sluitknop ≥ 44×44, Bewerken zichtbaar',
-              'Bosrand' in summary and '1 foto of video' in summary and '1 geluidsopname' in summary and 'Zeker' in summary
+              'Bosrand' in summary and 'Foto' in summary and has_attachments and 'Zeker' in extra
               and 'BirdNET · suggestie' in summary_boom and 'Zeker' not in summary_boom and 'Plek 3' in summary_boom and 'automatische naam' in summary_boom
               and round(close_box['width']) >= 44 and round(close_box['height']) >= 44 and round(edit_box['height']) >= 44,
               {'close': (close_box['width'], close_box['height']), 'boom': summary_boom.replace('\n', ' | ')})
@@ -227,10 +230,10 @@ def main():
         scroll = scroll_to(page, target)
         n = len(rows(page))
         tap_visible_card(page, target)
-        page.locator('#detailDelete').click()
+        click_detail_action(page, '#detailDelete')
         page.locator('.confirm-overlay .confirm-cancel').click()
         still = by_id(page, target) is not None and page.locator('#detailSightingSheet.open').count() == 1
-        page.locator('#detailDelete').click()
+        click_detail_action(page, '#detailDelete')
         page.locator('.confirm-overlay .confirm-ok').click()
         page.locator('#detailSightingSheet').wait_for(state='detached', timeout=8000)
         page.wait_for_timeout(400)

@@ -151,6 +151,8 @@ def main():
 
             p.locator("#fab").click();p.locator('[data-quick-action="seen"]').click()
             p.locator("#addSightingSheet").wait_for(timeout=8000)
+            p.locator("#spPickerSearch").fill("pimpel");p.locator('#spPickerList [data-id="sp030"]').click()
+            p.locator('#sightMethodGroup [data-observation-method="seen"]').click();p.locator("#manualNext").click()
             p.locator("#sightPinBtn").click()
             p.locator("#pinCenterPin").wait_for(state="visible", timeout=8000)
             assert p.locator("#pinConfirm").is_disabled()

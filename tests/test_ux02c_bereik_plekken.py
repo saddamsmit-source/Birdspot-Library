@@ -21,7 +21,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from observation_test_controls import back_to_grid, registration_card
+from observation_test_controls import open_legacy_observation_form, back_to_grid, registration_card
 from ux02_fixtures import start_server, seed, go_sightings, shown_ids, boot, rows, stored_places  # noqa: E402
 from test_ux01c_vervolg import gps_script  # noqa: E402
 
@@ -52,8 +52,7 @@ def summary_where(page):
 
 
 def open_form(page):
-    page.locator('#fab').click()
-    page.locator('[data-quick-action="seen"]').click()
+    open_legacy_observation_form(page)
     page.locator('#addSightingSheet.open').wait_for(timeout=9000)
     page.locator('#speciesPickerBtn').click()
     page.locator('#spPickerSearch').fill('huismus')
@@ -162,7 +161,7 @@ def main():
         page.locator('#detailPlaceRename').click()
         page.locator('#detailPlaceInput').fill('Vijverrand')
         page.locator('#detailPlaceForm button[type="submit"]').click()
-        page.wait_for_function("() => document.querySelector('#detailSightingSheet .detail-summary__row--where dd').textContent.trim() === 'Vijverrand'", timeout=8000)
+        page.wait_for_function("() => document.querySelector('#detailSightingSheet .detail-place-value').textContent.trim() === 'Vijverrand'", timeout=8000)
         close_detail(page)
         renamed = place(page, 'pl_auto')
         others_same = all(place(page, pid) == places_before[pid] for pid in ('pl_named', 'pl_auto_new'))
@@ -219,7 +218,7 @@ def main():
         page.locator('#detailPlaceRename').click()
         page.locator('#detailPlaceInput').fill('Zandpad')
         page.locator('#detailPlaceForm button[type="submit"]').click()
-        page.wait_for_function("() => document.querySelector('#detailSightingSheet .detail-summary__row--where dd').textContent.trim() === 'Zandpad'", timeout=8000)
+        page.wait_for_function("() => document.querySelector('#detailSightingSheet .detail-place-value').textContent.trim() === 'Zandpad'", timeout=8000)
         close_detail(page)
         check('P10', 'offline benoemen', place(page, auto_place['id'])['name'] == 'Zandpad' and not errors)
         ctx.set_offline(False)

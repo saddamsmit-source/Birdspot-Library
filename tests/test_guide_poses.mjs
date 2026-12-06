@@ -107,7 +107,9 @@ assert.ok(photosFor('sp050', 'juv').includes('/assets/species/plumage/sp050-juv-
 for (const id of ['sp008', 'sp009']) {
   const s = species.get(id);
   const where = wherePanel(s);
-  assert.ok(s.photoTip && where.includes('data-photography-entry'));
+  const recognition = recognitionPanel(s, null, true, '');
+  assert.ok(s.photoTip && recognition.includes('data-photography-entry'));
+  assert.ok(!where.includes('data-photography-entry'));
   assert.ok(!where.includes(s.photoTip)); // The original advice now sits on the photography page.
   assert.ok(GUIDE_PLUMAGE[id].juv && GUIDE_AUDIO[id].length);
 }

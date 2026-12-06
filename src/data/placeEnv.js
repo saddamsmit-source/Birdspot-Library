@@ -74,7 +74,7 @@ export async function addEnvPhotos(placeId, files, now = new Date().toISOString(
   if (records.length) {
     // Definitieve opslag: binnen dezelfde lock als import/Terugzetten de plek opnieuw controleren.
     // Plek (IndexedDB, leidend) en grafsteen controleren en de foto's opslaan: één transactie.
-    await withDataLock(() => putIfPlaceExists(placeId, records));
+    await savePlaceMedia(placeId, records);
   }
   return { added: records, rejected };
 }
@@ -84,6 +84,10 @@ export async function addEnvPhotos(placeId, files, now = new Date().toISOString(
  * samen met 'photos'. Een gelijktijdig Terugzetten of import (zelfde stores, ook in een ander
  * tabblad) loopt strikt ervoor of erna; nooit een foto bij een plek die niet (meer) bestaat.
  */
+export function savePlaceMedia(placeId, records) {
+  return withDataLock(() => putIfPlaceExists(placeId, records));
+}
+
 async function putIfPlaceExists(placeId, records) {
   await ensurePlaceMigrations();
   await withPlacesTx(({ places, tombstones, meta, tx }) => {
