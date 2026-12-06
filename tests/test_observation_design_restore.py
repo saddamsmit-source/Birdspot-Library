@@ -163,7 +163,7 @@ def capture_states(page, output, prefix, width, height, check=False):
         expect(page.locator('#birdIdElapsed')).to_be_visible()
         expect(page.locator('#birdIdSpectrogram')).to_have_attribute('data-has-sound', 'false')
         expect(page.locator('#birdIdPrivacy')).to_be_visible()
-        assert page.locator('.bird-id-workspace .sheet__header').evaluate('e => getComputedStyle(e).backgroundColor') == 'rgb(243, 237, 226)'
+        expect(page.locator('.bird-id-workspace .sheet__header')).to_have_css('background-color', 'rgb(243, 237, 226)')
         assert page.locator('#addSheetCancel').bounding_box()['width'] >= 44
     screenshot(page, output, f'{prefix}-bird-id-start-{width}')
     record.click()
