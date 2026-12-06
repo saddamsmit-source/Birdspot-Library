@@ -375,7 +375,7 @@ def main():
             legend_line = p.locator('#sdPanel-status .sd-month-legend [data-month-kind="broed"] span')
             for theme in ("light", "dark"):
                 p.evaluate("(theme) => document.documentElement.dataset.theme = theme", theme)
-                expect(p.locator('.guide-detail .sheet')).to_have_css("background-color", "rgb(13, 35, 26)")
+                expect(p.locator('.guide-detail .sheet')).to_have_css("background-color", "rgb(17, 18, 16)")
                 expect(first).to_have_css("background-color", "rgb(255, 85, 72)")
                 expect(legend_line).to_have_css("background-color", "rgb(255, 85, 72)")
             p.evaluate("delete document.documentElement.dataset.theme")

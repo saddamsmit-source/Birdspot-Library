@@ -167,7 +167,8 @@ def verify_maps(page):
     own = detail.locator('#sdAllSightings')
     own.click()
     expect(page.locator('#screen-sightings.active')).to_be_visible()
-    assert page.locator('#main-view').evaluate("el => getComputedStyle(el).backgroundColor") == 'rgb(13, 35, 26)'
+    expect(page.locator('#appBackBar')).to_have_attribute('data-active-route', 'sightings')
+    expect(page.locator('#main-view')).to_have_css('background-color', 'rgb(13, 35, 26)')
     page.go_back()
     expect(own).to_be_focused()
     close_species(page)

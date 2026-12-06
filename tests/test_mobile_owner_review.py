@@ -258,17 +258,20 @@ def main():
         expect(names.locator('em')).to_have_text('Phylloscopus sibilatrix')
         expect(names.locator('[lang="en"]')).to_have_text('Wood Warbler')
         flute.get_by_role('tab', name='Mijn waarnemingen', exact=True).click()
+        compact = flute.locator('#sdPanel-mijn .guide-compact-head')
+        expect(compact.get_by_role('heading', name='Fluiter')).to_be_visible()
+        expect(compact.locator('[lang="la"]')).to_have_text('Phylloscopus sibilatrix')
         gallery = flute.get_by_role('region', name='Eigen vogelfoto’s')
         media = gallery.get_by_role('button', name='Open Media Studio')
         expect(gallery.get_by_text('Nog geen foto bij een waarneming.')).to_be_visible()
         for width in (320, 390, 430):
             page.set_viewport_size({'width': width, 'height': 844})
-            assert intro.bounding_box()['height'] < 120
+            assert compact.bounding_box()['height'] < 120
             assert gallery.bounding_box()['height'] < 95
             assert media.bounding_box()['height'] >= 44
-            assert intro.evaluate("el => getComputedStyle(el).boxShadow === 'none'")
+            assert compact.evaluate("el => getComputedStyle(el).boxShadow === 'none'")
         page.set_viewport_size({'width': 390, 'height': 844})
-        intro.screenshot(path=str(SHOTS / 'mobile_owner_species_intro_390.png'))
+        compact.screenshot(path=str(SHOTS / 'mobile_owner_species_intro_390.png'))
         gallery.screenshot(path=str(SHOTS / 'mobile_owner_species_photos_390.png'))
         media.click()
         expect(page.get_by_role('heading', name='Wildlife Media Studio')).to_be_visible()
@@ -342,11 +345,13 @@ def main():
             card = open_species(page, name, sid)
             card.get_by_role('tab', name='Mijn waarnemingen', exact=True).click()
             expect(card.locator('#speciesDetailPhotos img')).to_have_count(1)
+            card.get_by_role('tab', name='Herkenning', exact=True).click()
             expect(card.locator('[data-guide-slot="hero"] .sd-guide-stock img')).to_be_visible()
             card.locator('[data-guide-slot="hero"] .sd-guide-action').click()
             editor = page.locator('.sd-guide-editor[open]')
             expect(editor.get_by_role('button', name='Gebruik in mijn gids')).to_be_visible()
             editor.get_by_role('button', name='Sluit fotovenster').click()
+            card.get_by_role('tab', name='Mijn waarnemingen', exact=True).click()
             gallery_photo = card.get_by_role('button', name=f'Bekijk foto 1 van {name}')
             gallery_photo.click()
             viewer = page.get_by_role('dialog', name='Vogelfoto bekijken')

@@ -74,14 +74,16 @@ CATALOGUE_CHECK = r"""async ({start,amount}) => {
     const recognition = expected(recognitionPanel(species,LIFE[id],true,
       guideRecognitionRows(guideRecognition(species,images))));
     const life = expected(statusPanel(species,LIFE[id]));
-    const where = expected(wherePanel(species));
+    const where = expected(wherePanel(species,images[0] || hero));
+    const recognitionContent = sheet.querySelector('#guideRecognition');
+    const lifeContent = sheet.querySelector('[data-species-life]');
     const until = performance.now() + 1500;
-    while ((signature(sheet.querySelector('#sdPanel-status')) !== life ||
-      signature(sheet.querySelector('#sdPanel-herkenning')) !== recognition) && performance.now() < until) {
+    while ((signature(lifeContent) !== life ||
+      signature(recognitionContent) !== recognition) && performance.now() < until) {
       await new Promise(resolve => setTimeout(resolve,0));
     }
-    assert(signature(sheet.querySelector('#sdPanel-herkenning')) === recognition,id,'recognition, comparisons, audio and credits');
-    assert(signature(sheet.querySelector('#sdPanel-status')) === life,id,'life and seasonal facts');
+    assert(signature(recognitionContent) === recognition,id,'recognition, comparisons, audio and credits');
+    assert(signature(lifeContent) === life,id,'life and seasonal facts');
     assert(signature(sheet.querySelector('#sdPanel-waar')) === where,id,'distribution and habitat facts');
     assert(sheet.querySelector('#sdPanel-mijn #sdAllSightings'),id,'personal sightings outlet');
     const localAudio = Boolean(sheet.querySelector('#sdVoice audio'));
@@ -171,7 +173,7 @@ def browser_review(browser, url):
             page.locator(f'.species-row[data-id="{sid}"] .species-row__name').click()
             expect(detail).to_have_attribute('data-species-id', sid)
             expect(detail.locator('h2').first).to_have_text(species)
-            assert detail.locator('.sheet').evaluate('el => getComputedStyle(el).backgroundColor') == 'rgb(13, 35, 26)'
+            expect(detail.locator('.sheet')).to_have_css('background-color', 'rgb(17, 18, 16)')
             layout(page,'.guide-detail .sheet')
             if width == 390 and index < 3:
                 clip(page, 'Soortdetail-' + species.replace(' ', '-'), '.sd-hero-photo img')
