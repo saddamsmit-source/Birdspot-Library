@@ -319,7 +319,10 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
     open ||= sessionStorage.getItem('birdspot-open-species');
     sessionStorage.removeItem('birdspot-open-species');
   } catch (_) {}
-  if (open) openDetail(open, el, document.activeElement, linkedDetail===true, detailTab, detailReturn?.previous, detailReturn);
+  if (open) openDetail(open, el, {
+    linkedDetail: linkedDetail === true, detailTab, previous: detailReturn?.previous,
+    restoreView: detailReturn, browse: detailReturn?.browse,
+  });
 
   ctx.cleanup = () => {
     if (ctx.destroyed) return;
@@ -506,6 +509,11 @@ function renderGuideRecent(el, ctx) {
   setRecentExpanded(section, !ctx.recentCollapsed);
 }
 
+function resultButton(el, speciesId) {
+  const id = CSS.escape(speciesId);
+  return el.querySelector(`#speciesList [data-guide-bird="${id}"],#speciesList [data-id="${id}"] .species-row__name`);
+}
+
 function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
   if (!ctx || ctx.destroyed) return;
   syncGuideControls(el, ctx);
@@ -661,6 +669,14 @@ function bindEvents(el, ctx) {
     syncGuideLayout(el, layout);
     if (anchor) scroll.scrollTop += anchor.getBoundingClientRect().top - offset;
   }
+  function openResult(speciesId, returnFocus) {
+    const browse = {
+      ids: ctx.results.map(bird => bird.id),
+      origin: speciesId,
+      scrollTop: el.closest('#main-view')?.scrollTop ?? 0,
+    };
+    openDetail(speciesId, el, {returnFocus, browse});
+  }
   function selectMainTab(tab) {
     const personal = tab === 'personal';
     if (personal === Boolean(ctx.collection)) return;
@@ -740,7 +756,7 @@ function bindEvents(el, ctx) {
     const button = event.target.closest('button');
     if (!button) {
       const row = event.target.closest('.species-row');
-      if (row) openDetail(row.dataset.id,el,row.querySelector('.species-row__name'));
+      if (row) openResult(row.dataset.id, row.querySelector('.species-row__name'));
       return;
     }
     const {quickFilter, guideView, guideLayout, guideTab, collection, guideClear, guideGroup,
@@ -748,7 +764,7 @@ function bindEvents(el, ctx) {
     if (guideTab) { selectMainTab(guideTab); return; }
     if (quickFilter) { showFilters(ctx.filterMode === quickFilter ? '' : quickFilter,button); return; }
     if (guideLayout) { changeLayout(guideLayout); return; }
-    if (guideRecentBird) { openDetail(guideRecentBird, el, button); return; }
+    if (guideRecentBird) { openDetail(guideRecentBird, el, {returnFocus: button}); return; }
     if (guideView) {
       if (guideView !== ctx.view && guideView === 'Groepen' && !ctx.group) ctx.group = '10';
       ctx.view = guideView;
@@ -791,7 +807,7 @@ function bindEvents(el, ctx) {
       return;
     }
     const row = button.closest('.species-row');
-    if (guideBird || row) { openDetail(guideBird || row.dataset.id,el,button); return; }
+    if (guideBird || row) { openResult(guideBird || row.dataset.id, button); return; }
     switch (button.id) {
       case 'speciesFilterPanelToggle': showFilters(ctx.filterMode ? '' : 'all',button); break;
       case 'guideFilterClose': showFilters(''); returnFilterFocus?.focus({preventScroll:true}); break;
@@ -829,7 +845,7 @@ function bindEvents(el, ctx) {
         const firstNew = ctx.results[ctx.pageLimit];
         ctx.pageLimit = Infinity;
         change({keepPage:true});
-        if (firstNew) el.querySelector(`[data-guide-bird="${firstNew.id}"],[data-id="${firstNew.id}"] .species-row__name`)?.focus();
+        if (firstNew) resultButton(el, firstNew.id)?.focus();
         break;
       }
       case 'speciesOpenSightings': ctx.onSearchSelect?.({route:'sightings'}); break;
@@ -882,7 +898,10 @@ function shareGuideUrl(speciesId) {
 }
 
 // ── Detail sheet ───────────────────────────────────────────────
-function openDetail(speciesId, screenEl, returnFocus = document.activeElement, linkedDetail = false, detailTab, previous = null, restoreView = null) {
+function openDetail(speciesId, screenEl, {
+  returnFocus = document.activeElement, linkedDetail = false, detailTab,
+  previous = null, restoreView = null, browse, direction,
+} = {}) {
   const s = speciesById.get(speciesId);
   if (!s) return;
   const ctx = _speciesCtx;
@@ -893,11 +912,18 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   const trialPhotos = blueTitTrialPhotos(speciesId);
   const guidePhotos = trialPhotos.length ? trialPhotos : guideOverviewPhotos(s);
   const guidePhoto = guidePhotos[0] || guideHeroPhoto(speciesId);
+  const browseIndex = Array.isArray(browse?.ids) ? browse.ids.indexOf(speciesId) : -1;
+  const neighbors = browseIndex < 0 ? null : {
+    previous: browse.ids[browseIndex - 1], next: browse.ids[browseIndex + 1],
+  };
+  if (browse?.origin && !returnFocus?.closest('#speciesList')) {
+    returnFocus = resultButton(screenEl, browse.origin) || returnFocus;
+  }
   const recentTrigger = returnFocus?.dataset.guideRecentBird;
   const resultTrigger = returnFocus?.closest('.species-row')?.dataset.id;
   const triggerId = recentTrigger || returnFocus?.dataset.guideBird || resultTrigger;
   const guideScroll = screenEl.closest('#main-view');
-  const guideTop = guideScroll?.scrollTop;
+  const guideTop = Number.isFinite(browse?.scrollTop) ? browse.scrollTop : guideScroll?.scrollTop;
   const screenWasInert = screenEl.inert;
   const photoTrial = trialPhotos.length > 0;
   const recognition = guideRecognition(s,guidePhotos,photoTrial);
@@ -910,7 +936,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   let closeViewer;
   let closeComparison;
   let stopPhotoPositionRestore;
-  const sheet = createSpeciesDetail(s,{guidePhoto,recognition,linkedDetail,photoTrial});
+  const sheet = createSpeciesDetail(s,{guidePhoto,recognition,linkedDetail,photoTrial,neighbors});
   const mapSnapshot = mountMonthMap(sheet,s,restoreView?.map);
   document.body.appendChild(sheet);
   const selection = mountGuidePhotoGallery(sheet,s,recognition.entries,openViewer,() => selectTab('herkenning'));
@@ -1111,8 +1137,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
         renderGuideRecent(screenEl, ctx);
         const replacement = recentTrigger
           ? screenEl.querySelector(`[data-guide-recent-bird="${CSS.escape(recentTrigger)}"]`)
-          : triggerId && screenEl.querySelector(
-            `[data-guide-bird="${CSS.escape(triggerId)}"],[data-id="${CSS.escape(triggerId)}"] .species-row__name`);
+          : triggerId && resultButton(screenEl, triggerId);
         const focus = returnFocus?.isConnected ? returnFocus : replacement || screenEl.querySelector('h1');
         focus?.focus({preventScroll:true});
         if (guideScroll) {
@@ -1129,7 +1154,10 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   function back() {
     if (!previous) { close(); return; }
     close(false);
-    openDetail(previous.id,screenEl,returnFocus,previous.linked,previous.tab,previous.previous,previous);
+    openDetail(previous.id, screenEl, {
+      returnFocus, linkedDetail: previous.linked, detailTab: previous.tab,
+      previous: previous.previous, restoreView: previous, browse: previous.browse,
+    });
   }
   function keyHandler(event) {
     if (event.defaultPrevented || closeViewer || closeComparison ||
@@ -1144,6 +1172,15 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   document.addEventListener('keydown',keyHandler);
   sheet.addEventListener('click',event => {
     if (event.target === sheet || event.target.closest('.signature-species-detail-close')) { back(); return; }
+    const step = event.target.closest('[data-guide-browse]');
+    if (step) {
+      const direction = step.dataset.guideBrowse;
+      const next = neighbors?.[direction];
+      if (!next || step.disabled || closed) return;
+      close(false);
+      openDetail(next, screenEl, {returnFocus, detailTab: selectedTab, browse, direction});
+      return;
+    }
     const shortcut = event.target.closest('[data-guide-jump]');
     if (shortcut) { jump(shortcut.dataset.guideJump,shortcut.dataset.guideAnchor); return; }
     const newComparison = event.target.closest('[data-open-comparison]');
@@ -1160,11 +1197,11 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
         sheet.inert = true;
         const openPartner = partner => {
           const snapshot = {
-            id: speciesId, tab: selectedTab, linked: linkedDetail, previous,
+            id: speciesId, tab: selectedTab, linked: linkedDetail, previous, browse,
             top: returnTop, galleryIndex: selection.index(), map: mapSnapshot(), focusComparison: true,
           };
           close(false);
-          openDetail(partner.id,screenEl,returnFocus,false,undefined,snapshot);
+          openDetail(partner.id, screenEl, {returnFocus, previous: snapshot});
         };
         closeComparison = openGuideComparison({left:s,right:bird,trigger:newComparison,openViewer,
           onClose:restoreDetail,onOpenSpecies:openPartner});
@@ -1207,6 +1244,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   }, true);
 
   function leaveFor(target, detailReturn = null) {
+    if (browse) detailReturn = { ...detailReturn, browse, top: panel.scrollTop, previous };
     ctx?.rememberTarget?.({ speciesId, detailTab: selectedTab, linkedDetail, detailReturn });
     close(false);
     ctx?.onSearchSelect?.(target);
@@ -1385,7 +1423,13 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   });
   const restorePhotography = Number.isFinite(restoreView?.photographyOffset);
   selectTab(!restorePhotography && tabs.some(tab => tab.dataset.sdTab === detailTab) ? detailTab : 'herkenning');
-  if (restoreView) {
+  if (direction) {
+    const scope = selectedTab === 'waar' ? '#sdPanel-waar' : '.signature-species-detail-intro';
+    const selector = scope + ' [data-guide-browse]';
+    const controls = [...sheet.querySelectorAll(selector)].filter(button => !button.disabled);
+    const focus = controls.find(button => button.dataset.guideBrowse === direction) || controls[0];
+    (focus || sheet.querySelector('.signature-species-detail-close')).focus({preventScroll:true});
+  } else if (restoreView) {
     if (Number.isInteger(restoreView.galleryIndex)) selection.select(restoreView.galleryIndex);
     if (restoreView.habitatOpen) sheet.querySelector('.guide-habitat').open = true;
     panel.scrollTop = restoreView.top;

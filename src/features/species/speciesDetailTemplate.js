@@ -68,8 +68,23 @@ function detailIntro(bird,entries) {
   };
 }
 
+function addBrowseControls(sheet, neighbors) {
+  const directions = [['previous','Vorige soort','arrowLeft'], ['next','Volgende soort','arrowRight']];
+  for (const id of ['guideDetailSpeciesName', 'guideDistribution']) {
+    const title = sheet.querySelector('#' + id);
+    const heading = document.createElement('div');
+    heading.className = 'guide-browse-heading';
+    title.before(heading);
+    heading.append(title);
+    heading.insertAdjacentHTML('beforeend', `<div class="guide-browse-controls" role="group" aria-label="Bladeren door soorten">
+      ${directions.map(([key,label,icon]) =>
+        `<button type="button" aria-label="${label}" aria-describedby="${id}" data-guide-browse="${key}"${neighbors[key] ? '' : ' disabled'}>${appIcon(icon)}</button>`).join('')}
+    </div>`);
+  }
+}
+
 /** Shared detail markup. The guide owns route history, media loading and interaction state. */
-export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, photoTrial}) {
+export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, photoTrial, neighbors}) {
   const {entries} = recognition;
   const intro = detailIntro(s,entries);
   const heroLabel = entries[0]?.label || 'Gidsfoto';
@@ -102,7 +117,7 @@ export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, p
           '<div id="detailThumb-' + escHtml(s.id) + '" class="signature-species-detail-image">' +
             personalGuideSlot('hero', 'Hoofdfoto', stockHero) + '</div>' +
           '<div class="signature-species-detail-intro">' +
-            '<h2>' + escHtml(s.nameNL) + '</h2>' +
+            '<h2 id="guideDetailSpeciesName">' + escHtml(s.nameNL) + '</h2>' +
             '<p class="signature-species-detail-names"><em lang="la">' + escHtml(s.nameSci) + '</em>' +
             (s.nameEN ? '<span><span aria-hidden="true">· </span><span lang="en">' + escHtml(s.nameEN) + '</span></span>' : '') +
             '</p><div class="guide-hero-meta">' + intro.badges +
@@ -145,5 +160,6 @@ export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, p
         '</div>' +
       '</div></div>';
 
+  if (neighbors) addBrowseControls(sheet, neighbors);
   return sheet;
 }

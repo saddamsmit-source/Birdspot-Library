@@ -178,6 +178,73 @@ def test_recent(browser, url):
         print('PASS QW02 · eerste, vierde en herhaalde opening, inklappen, filter, wissen, offline openen en eigen media.')
 
 
+def test_browsing(browser, url):
+    with browser.new_context(viewport={'width': 390, 'height': 844},
+                             reduced_motion='reduce', service_workers='block') as context:
+        page = context.new_page()
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        open_guide(page, url)
+        page.locator('#speciesSearch').fill('mees')
+        page.locator('[data-quick-filter=group]').click()
+        page.locator('#guideGroupFilter').select_option('10')
+        page.locator('#guideFilterClose').click()
+        select_layout(page, 'grid')
+        ids = [row[0] for row in guide_rows(page)]
+        sheet = page.locator('.guide-detail.open')
+        previous = sheet.get_by_role('button', name='Vorige soort', exact=True)
+        following = sheet.get_by_role('button', name='Volgende soort', exact=True)
+        origin = page.locator(f'#speciesList [data-id="{ids[0]}"] .species-row__name')
+        origin.click()
+        expect(previous).to_be_disabled()
+        rapid = page.evaluate("""length => Array.from({length}, () => {
+          document.querySelector('.guide-detail.open .signature-species-detail-intro [data-guide-browse="next"]').click();
+          return document.querySelector('.guide-detail.open').dataset.speciesId;
+        })""", len(ids) - 1)
+        assert rapid == ids[1:], rapid
+        expect(following).to_be_disabled()
+        close_detail(page)
+        expect(origin).to_be_focused()
+        assert recent_ids(page) == ids[-3:][::-1]
+
+        for tab in ['herkenning', 'status', 'waar', 'mijn']:
+            start = page.locator('#speciesList [data-id="sp030"] .species-row__name')
+            start.click()
+            sheet.locator('#sdTab-' + tab).click()
+            previous.click()
+            expect(sheet).to_have_attribute('data-species-id', 'sp033')
+            expect(sheet.locator('#sdTab-' + tab)).to_have_attribute('aria-selected', 'true')
+            if tab == 'waar':
+                expect(sheet.locator('#guideDistribution')).to_have_text('Kuifmees')
+                expect(sheet.locator('[data-guide-month-map]')).to_have_attribute('data-guide-month-map', 'sp033')
+            else:
+                expect(sheet.locator('#guideDetailSpeciesName')).to_have_text('Kuifmees')
+            following.click()
+            expect(sheet).to_have_attribute('data-species-id', 'sp030')
+            expect(sheet.locator('#sdTab-' + tab)).to_have_attribute('aria-selected', 'true')
+            close_detail(page)
+            expect(start).to_be_focused()
+            expect(page.locator('#speciesSearch')).to_have_value('mees')
+            expect(page.locator('#guideGroupFilter')).to_have_value('10')
+            expect(page.locator('[data-guide-layout=grid]')).to_have_attribute('aria-pressed', 'true')
+
+        select_layout(page, 'list')
+        assert [row[0] for row in guide_rows(page)] == ids
+        expect(open_from_results(page, 'Pimpelmees', 'sp030')).to_be_visible()
+        expect(previous).to_be_disabled()
+        expect(following).to_be_disabled()
+        close_detail(page)
+        page.locator('[data-guide-recent-bird="sp033"]').click()
+        expect(sheet).to_have_attribute('data-species-id', 'sp033')
+        expect(sheet.locator('[data-guide-browse]')).to_have_count(0)
+        close_detail(page)
+        page.goto(url + '?soort=sp030', wait_until='domcontentloaded')
+        expect(sheet).to_have_attribute('data-species-id', 'sp030', timeout=20000)
+        expect(sheet.locator('[data-guide-browse]')).to_have_count(0)
+        assert not errors, errors
+        print('PASS QW03 · grenzen, één resultaat, snel bladeren, vier tabs, terugfocus, Recent en directe link.')
+
+
 def main():
     with Server(('127.0.0.1', 0), Quiet) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -186,6 +253,7 @@ def main():
             browser = playwright.chromium.launch()
             test_layout(browser, url)
             test_recent(browser, url)
+            test_browsing(browser, url)
 
 
 if __name__ == '__main__':

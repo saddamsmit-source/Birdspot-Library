@@ -598,6 +598,26 @@
   font-size:clamp(31px,8vw,50px);
   letter-spacing:-.03em;
 }
+.guide-browse-heading {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:start;
+  gap:6px;
+}
+.guide-browse-heading :is(h2,h3) { min-width:0;overflow-wrap:anywhere; }
+.guide-browse-controls { display:flex;gap:4px;pointer-events:auto; }
+.guide-browse-controls button {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border:1px solid var(--guide-line);
+  border-radius:50%;
+  background:var(--guide-ground);
+  color:var(--guide-gold);
+}
+.guide-browse-controls button:disabled { color:var(--guide-muted);opacity:.55;cursor:default; }
+.guide-browse-controls svg { width:21px;height:21px; }
 .guide-detail .signature-species-detail-intro .signature-eyebrow { display:block;margin-top:5px;color:var(--guide-muted);font-size:.64rem; }
 .guide-detail-badges { display:flex;flex-wrap:wrap;gap:6px;margin-top:8px; }
 .guide-detail-badges span {
