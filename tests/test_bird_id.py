@@ -498,8 +498,10 @@ def review_flow(browser, url, output, download):
     page.locator('#sightingsFilterBtn').click()
     page.locator('#sightingsFilterPanel [data-observation-method="both"]').click()
     expect(page.locator('.observation-tile')).to_have_count(2)
-    for card in page.locator('.observation-tile').all():
-        expect(card.locator('.observation-tile__facts > span > span')).to_have_text(['1', '1', '1', '0'])
+    for row in changed:
+        card = page.locator(f'[data-collection-group="{row["speciesId"]}"]')
+        expect(card.locator('.observation-tile__facts > span > span')).to_have_text(
+            ['1', '1', '1', str(len(row['photoIds']))])
     page.get_by_role('button', name='Lijst', exact=True).click()
     expect(page.locator('.observation-grid--list .observation-tile')).to_have_count(2)
     registration_card(page, changed[0]['id']).click()
