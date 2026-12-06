@@ -71,6 +71,14 @@ export function audioBytesProblem(bytes, type, { totalLength } = {}) {
   }
 }
 
+export async function checkSightingAudio(file, type) {
+  if (!type) throw new Error('Geen ondersteund geluidsformaat');
+  const header = new Uint8Array(await file.slice(0, 1 << 20).arrayBuffer());
+  const problem = audioBytesProblem(header, type, { totalLength: file.size });
+  if (problem) throw new Error(problem);
+  return file.type === type ? file : new Blob([file], { type });
+}
+
 /** audioIds van alle waarnemingen in een opgeslagen waarnemingenlijst (ruwe localStorage-waarde). */
 export function audioRefsFromSightingsRaw(raw) {
   try {

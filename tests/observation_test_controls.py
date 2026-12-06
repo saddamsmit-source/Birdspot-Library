@@ -2,6 +2,26 @@
 from playwright.sync_api import expect
 
 
+def open_legacy_observation_form(page):
+    """Exercise the full form that remains available from Kaart and Media."""
+    page.evaluate("""async () => {
+      const {openAddSheet} = await import('/src/features/sightings/addSheet.js');
+      const {navigate} = await import('/src/app.js');
+      openAddSheet({onSaved: () => navigate(document.getElementById('screen-home') ? 'home' : 'sightings', {force: true})});
+    }""")
+
+
+def click_detail_action(page, selector):
+    sheet = page.locator('#detailSightingSheet:not([data-closing])')
+    sheet.wait_for(state='visible', timeout=12000)
+    action = sheet.locator(selector)
+    if not action.is_visible():
+        menu = sheet.locator('.observation-detail__menu > summary')
+        if menu.count():
+            menu.click()
+    action.click()
+
+
 def registration_ids(page):
     return page.locator('#sightingCards [data-id], #sightingCards [data-registration-ids]').evaluate_all(
         'nodes => nodes.flatMap(node => node.dataset.registrationIds ? JSON.parse(node.dataset.registrationIds) : [node.dataset.id])')

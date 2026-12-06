@@ -19,7 +19,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
-from observation_test_controls import registration_card
+from observation_test_controls import open_legacy_observation_form, click_detail_action, registration_card
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_pilot_offline_new_sighting import Quiet, Server  # noqa: E402
@@ -41,8 +41,7 @@ def drafts(page):
 
 
 def open_new(page):
-    page.locator('#fab').click()
-    page.locator('[data-quick-action="seen"]').click()
+    open_legacy_observation_form(page)
     page.locator('#addSightingSheet.open').wait_for(timeout=9000)
 
 
@@ -219,7 +218,7 @@ def main():
         def open_edit():
             go_sightings(page)
             registration_card(page, original["id"]).click()
-            page.locator('#detailEdit').click()
+            click_detail_action(page, '#detailEdit')
 
         open_edit()
         page.locator('#addSightingSheet.open').wait_for(timeout=8000)

@@ -344,8 +344,8 @@ def check_gps_retry_after_startup(browser, url):
 
 def open_photography(page, from_species=False):
     if from_species:
-        page.locator('#sdTab-waar').click()
-        page.locator('#sdPanel-waar [data-photography-entry]').click()
+        page.locator('#sdTab-herkenning').click()
+        page.locator('#sdPanel-herkenning [data-photography-entry]').click()
     else:
         page.locator('.home-phototip').click()
     expect(page.get_by_role('heading', name='Vogelfotografie')).to_be_visible()
@@ -391,7 +391,7 @@ def check_photo_settings(browser, url):
         expect(panel.locator('[data-photo-aperture]')).to_have_text('Grootste lensopening')
         expect(panel.locator('[data-photo-iso]')).to_have_text('Auto')
         leave_photo_settings(page)
-        expect(page.locator('#sdTab-waar')).to_have_attribute('aria-selected', 'true')
+        expect(page.locator('#sdTab-herkenning')).to_have_attribute('aria-selected', 'true')
         expect(page.locator('[data-photography-entry]')).to_be_focused()
         check('F1', 'Home en IJsvogel delen afgerond weer; beweging, afstand en licht wijzigen het advies',
               requests == [(51.92, 4.47)], requests)

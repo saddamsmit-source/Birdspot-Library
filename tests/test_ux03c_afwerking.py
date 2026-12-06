@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
-from observation_test_controls import registration_card
+from observation_test_controls import open_legacy_observation_form, click_detail_action, registration_card
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ux02_fixtures import start_server, seed, go_sightings, boot, SIGHTINGS, PLACES  # noqa: E402
@@ -80,8 +80,7 @@ def nav(page, route, wait=1300):
 
 def open_form(page):
     go_sightings(page)
-    page.locator('#fab').click()
-    page.locator('[data-quick-action="seen"]').click()
+    open_legacy_observation_form(page)
     page.locator('#addSightingSheet.open').wait_for(timeout=9000)
     page.wait_for_timeout(300)
 
@@ -205,7 +204,7 @@ def main():
         page.locator('#addSightingSheet').wait_for(state='detached', timeout=8000)
         go_sightings(page)
         registration_card(page, 's01').click()
-        page.locator('#detailEdit').click()
+        click_detail_action(page, '#detailEdit')
         page.locator('#addSightingSheet.open').wait_for(timeout=8000)
         page.locator('#sightNotes').fill('UX-03C bewerking')
         page.locator('#addSheetSubmit').click()

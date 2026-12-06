@@ -6,6 +6,7 @@ from __future__ import annotations
 import http.server,socketserver,threading
 from datetime import datetime
 from pathlib import Path
+from observation_test_controls import open_legacy_observation_form
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -105,7 +106,7 @@ def main():
       capture(p,'mobile_cinematic_wetland_390.png')
 
       # New sheet: navigation and actions must remain within the viewport.
-      p.locator('#fab').click();p.locator('[data-quick-action="seen"]').click()
+      open_legacy_observation_form(p)
       p.locator('#addSightingSheet.open').wait_for(timeout=9000)
       for width in (320,360,390,430):
         p.set_viewport_size({"width":width,"height":844})
@@ -152,7 +153,7 @@ def main():
       assert p.locator('.signature-species-detail-actions').count()==0
       capture(p,'mobile_species_information_390.png')
       p.locator('.signature-species-detail-close').click()
-      p.locator('#fab').click();p.locator('[data-quick-action="seen"]').click()
+      open_legacy_observation_form(p)
       p.locator('#addSightingSheet.open').wait_for(timeout=9000)
       p.locator('#speciesPickerBtn').click()
       p.locator('#spPickerList .species-row[data-id="sp002"]').click()
@@ -188,11 +189,14 @@ def main():
       p.locator('#detailClose').click()
       p.locator('#detailSightingSheet').wait_for(state='detached')
 
-      # FAB plus explicit Seen choice still opens a normal observation (regression).
+      # The central plus opens the manual steps with the same observation methods.
       p.locator('#fab').click();p.locator('[data-quick-action="seen"]').click()
-      p.locator('#addSightingSheet.open').wait_for(timeout=9000)
-      assert p.locator('#sightMethodGroup input[value="seen"]').is_checked()
+      p.locator('#spPickerSearch').fill('houtduif')
+      p.locator('#spPickerList [data-id="sp002"]').click()
+      p.locator('#sightMethodGroup [data-observation-method="seen"]').click()
+      assert p.locator('#sightDate').is_visible()
       p.locator('#addSheetCancel').click()
+      p.get_by_role('button', name='Wijzigingen verwerpen').click()
 
       p.evaluate("""async date => {
         const { addSightings } = await import('/src/data/sightings.js');

@@ -57,13 +57,23 @@ def saved_form(page):
 def manual(page, species, name, pin=None):
     page.locator('#fab').click()
     page.locator('[data-quick-action="seen"]').click()
-    pick_species(page, species, name)
+    if page.locator('#manualStepLabel').count():
+        page.locator('#spPickerSearch').fill(name)
+        page.locator(f'#spPickerList [data-id="{species}"]').click()
+        page.locator('#sightMethodGroup [data-observation-method="seen"]').click()
+        page.locator('#manualNext').click()
+    else:
+        pick_species(page, species, name)
     if pin:
         page.locator('#sightPinBtn').click()
         page.locator('#pinLat').fill(pin[0])
         page.locator('#pinLon').fill(pin[1])
         page.locator('#pinConfirm').click()
     saved_form(page)
+    detail = page.locator('#detailSightingSheet')
+    if detail.count():
+        detail.locator('#detailClose').click()
+        expect(detail).to_have_count(0)
 
 
 def sound(page, mode, species):
@@ -247,7 +257,7 @@ def core(browser, url, output, directory):
     }"""
     page.evaluate(await_own_cover, guide_photo)
     grid(page)
-    expect(tile(page, 'sp045').locator('.observation-tile__source')).to_have_text('Eigen foto')
+    expect(tile(page, 'sp045').locator('.observation-tile__source')).to_have_text('Eigen soortfoto')
     tile(page, 'sp045').click()
     page.locator('#observationGuide').click()
     expect(page.locator('.signature-species-detail-overlay')).to_be_visible()
@@ -273,7 +283,7 @@ def core(browser, url, output, directory):
     page.locator('#detailPhotoInput').set_input_files(file_payload((30, 60, 110)))
     expect(page.locator('#detailMediaStatus')).to_have_text('Foto toegevoegd.')
     page.locator('#detailVideoInput').set_input_files(video_payload(page))
-    expect(page.locator('#detailMediaStatus')).to_have_text('Video toegevoegd.')
+    expect(page.locator('#detailMediaStatus')).to_have_text('Film toegevoegd.')
     expect(page.get_by_role('button', name='Bekijk video', exact=True)).to_be_visible()
     page.get_by_role('button', name='Bekijk video', exact=True).click()
     expect(page.locator('.lightbox video, .video-lightbox video').first).to_be_visible()
@@ -401,14 +411,19 @@ def visual(browser, url, output, before=False):
             prefix = 'voor' if before else 'na'
             if not before:
                 expect(tile(page, 'sp075')).to_contain_text('IJsvogel')
-                expect(tile(page, 'sp075').locator('.observation-tile__source')).to_have_text('Eigen foto')
+                expect(tile(page, 'sp075').locator('.observation-tile__source')).to_have_text('Eigen soortfoto')
                 expect(tile(page, 'sp063').locator('.observation-tile__source')).to_have_text('Gidsfoto')
                 page.locator('#sightingCards').evaluate("""grid => {
                   const n = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
                   if (n !== 2) throw Error('Verwacht twee kolommen, gevonden '+n);
                 }""")
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-                assert page.locator('.observation-cover img').evaluate_all("imgs => imgs.every(i => getComputedStyle(i).objectFit === (i.classList.contains('is-personal') ? 'contain' : 'cover'))")
+                # Read rendered covers in one browser task. Decoding can replace a guide image
+                # with a personal image between Playwright's locator resolution and evaluation.
+                cover_styles = page.evaluate("""() => [...document.querySelectorAll('#sightingCards .observation-cover img')]
+                  .map(img => [img.closest('[data-collection-group]').dataset.collectionGroup,
+                    getComputedStyle(img).objectFit, img.classList.contains('is-personal') ? 'contain' : 'cover'])""")
+                assert cover_styles and all(actual == expected for _, actual, expected in cover_styles), cover_styles
                 assert page.locator('#sightingsSearch, #sightingsFilter-place, #sightingsFilterBtn').evaluate_all(
                     'buttons => buttons.every(b => b.offsetHeight >= 44 && b.offsetWidth >= 44)')
                 assert min(page.locator('#appObservationTitle, .observation-stats dt, .observation-tile__body strong, .observation-tile__body i, #sightingsFilterBtn').evaluate_all(CONTRAST)) >= 4.5

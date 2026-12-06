@@ -12,8 +12,7 @@ import { appIcon, observationIcon } from '../../utils/icons.js';
 import { getSightings }     from '../../data/sightings.js';
 import { SPECIES }          from '../../data/species.js';
 import { loadPlaces }       from '../../data/places.js';
-import { getPhoto }         from '../../data/db.js';
-import { getPhotoUrl, revokePhotoUrl } from '../../utils/photoUrl.js';
+import { revokePhotoUrl } from '../../utils/photoUrl.js';
 import { openDetailSheet }  from './detailSheet.js';
 import { methodLabel, observationMethodKey, verificationStatus, observedVisually, observedBySound, validPin } from './evidence.js';
 import { escHtml }          from '../../utils/html.js';
@@ -21,9 +20,7 @@ import { SIGHTING_PERIODS, SEASONS, SEASON_ORDER } from '../../data/seasons.js';
 import { bindObservationTabs, observationsTabs, renderBirdIdView } from './birdIdView.js';
 import { observationMedia, observationStatsMarkup, observationTotals } from './collection.js';
 import { labelBirdIdLocation, listBirdIdRecordings } from '../../data/birdId.js';
-import { getPreferredGuideCover } from '../species/personalGuide.js';
-import { guideHeroPhoto } from '../species/detailSections.js';
-import { guideDisplaySource } from '../species/guideViews.js';
+import { handleGuideCoverError, isObservationPhoto, observationCoverMarkup, paintObservationCover } from './observationCover.js';
 import {
   FILTER_GROUPS, filterSightings, cleanFilters, emptyFilters, activeFilterCount, placeOf, periodFromQuery,
   sightingPlaceChoice, sightingSpeciesKey,
@@ -37,7 +34,7 @@ const PRIMARY_FILTERS = [
   { key: 'period', label: 'Periode', options: [['', 'Alles'], ...SIGHTING_PERIODS.slice(1)] },
   { key: 'season', label: 'Seizoen', options: [['', 'Alle seizoenen'], ...SEASON_ORDER.map(key => [key, SEASONS[key].label])] },
 ];
-const emptyView = () => ({ query: '', filters: emptyFilters(), place: '', speciesId: '', period: '', season: '', panelOpen: false });
+const emptyView = () => ({ query: '', filters: emptyFilters(), place: '', speciesId: '', period: '', season: '', panelOpen: false, layout: 'grid' });
 
 // ── Weergavestand (alleen deze sessie; geen waarnemingsdata) ──────────
 function loadView() {
@@ -51,6 +48,7 @@ function loadView() {
       period: SIGHTING_PERIODS.some(([key]) => key === raw.period && key !== 'all') ? raw.period : '',
       season: SEASON_ORDER.includes(raw.season) ? raw.season : '',
       panelOpen: raw.panelOpen === true,
+      layout: raw.layout === 'list' ? 'list' : 'grid',
     };
   } catch (_) {
     return emptyView();
@@ -63,15 +61,15 @@ function saveView(view) {
 // ── Entry point ────────────────────────────────────────────
 export function renderSightings(el, options = {}) {
   if (!options.example && options.viewTab === 'sound' && !options.sightingId && !options.speciesId) return renderBirdIdView(el, options);
-  const pictureUrls = new Set();
+  const covers = { urls: new Set(), observer: null, generation: 0 };
   return {
-    ready: renderAllSightings(el, options, pictureUrls),
-    cleanup() { for (const url of pictureUrls) revokePhotoUrl(url); pictureUrls.clear(); },
+    ready: renderAllSightings(el, options, covers),
+    cleanup() { clearCovers(covers); },
   };
 }
 
-async function renderAllSightings(el, { sightingId, speciesId, collectionGroup, observationView, linkedDetail, rememberTarget, onSearchSelect, focusTab, example, viewTab }, pictureUrls) {
-  const view = observationView ? { ...observationView, filters: cleanFilters(observationView.filters) } :
+async function renderAllSightings(el, { sightingId, speciesId, collectionGroup, observationView, linkedDetail, rememberTarget, onSearchSelect, focusTab, example, viewTab }, covers) {
+  const view = observationView ? { ...emptyView(), ...observationView, filters: cleanFilters(observationView.filters) } :
     (speciesId && SPECIES_BY_ID.has(speciesId) ? { ...emptyView(), speciesId } : example ? emptyView() : loadView());
   const sightings = (example?.sightings ?? await getSightings()).filter(s => s && typeof s.id === 'string');
   const [media, recordings] = example ? [new Map(), []] : await Promise.all([
@@ -80,13 +78,17 @@ async function renderAllSightings(el, { sightingId, speciesId, collectionGroup, 
   ]);
   if (!el.isConnected) return;
   const activeTab = example && viewTab === 'sound' ? 'sound' : 'all';
-  const ctx = { el, view, sightings, media, rememberTarget, onSearchSelect, generation: 0, timer: 0, pictureUrls, example, activeTab };
+  el.dataset.observationList = '';
+  const ctx = { el, view, sightings, media, rememberTarget, onSearchSelect, timer: 0, covers, example, activeTab };
   if (!collectionGroup) rememberTarget?.({ observationView: view });
   if (collectionGroup) {
     Object.assign(ctx, { collectionGroup, recordings: new Map(recordings.map(record => [record.id, record.birdId])) });
     renderGroup(ctx);
     const selected = sightings.find(s => s.id === sightingId);
-    if (selected) await openSighting(ctx, selected, linkedDetail === true);
+    if (selected) {
+      focusObservation(ctx, selected);
+      await openSighting(ctx, selected, linkedDetail === true);
+    }
     else el.querySelector('.observation-group__header h2').focus({ preventScroll: true });
     return;
   }
@@ -94,7 +96,13 @@ async function renderAllSightings(el, { sightingId, speciesId, collectionGroup, 
   el.innerHTML = `
     <div class="visually-hidden" id="sightingsCount"></div>
     <div id="observationStats">${observationStatsMarkup(observationTotals(sightings, media))}</div>
-    ${observationsTabs(activeTab)}
+    <div class="observation-view-switch">
+      ${observationsTabs(activeTab)}
+      <div class="observation-layout" role="group" aria-label="Weergave">
+        <button type="button" data-observation-layout="list" aria-pressed="false" aria-label="Lijst" title="Lijst">${appIcon('count')}</button>
+        <button type="button" data-observation-layout="grid" aria-pressed="true" aria-label="Raster" title="Raster">${appIcon('grid')}</button>
+      </div>
+    </div>
     <div id="observationPanel" role="tabpanel" aria-labelledby="observationTab-${activeTab}">
     <div class="sightings-tools" id="sightingsTools">
       <div class="observation-toolbar">
@@ -147,7 +155,10 @@ async function renderAllSightings(el, { sightingId, speciesId, collectionGroup, 
   await renderList(ctx);
   if (focusTab && el.isConnected) el.querySelector(`#observationTab-${activeTab}`).focus({ preventScroll: true });
   const selected = sightings.find(sighting => sighting?.id === sightingId);
-  if (selected && el.isConnected) await openSighting(ctx, selected, linkedDetail===true);
+  if (selected && el.isConnected) {
+    focusObservation(ctx, selected);
+    await openSighting(ctx, selected, linkedDetail === true);
+  }
 }
 
 // ── Zoekbalk, filterknop en chips ──────────────────────────
@@ -163,6 +174,12 @@ function bindTools(ctx) {
   };
 
   el.querySelector('#sightingsSearchForm').addEventListener('submit', e => { e.preventDefault(); input.blur(); });
+  el.querySelector('.observation-layout').addEventListener('click', event => {
+    const layout = event.target.closest('button')?.dataset.observationLayout;
+    if (!layout || layout === view.layout) return;
+    view.layout = layout;
+    apply();
+  });
   input.addEventListener('input', () => {
     view.query = input.value;
     clearTimeout(ctx.timer);
@@ -202,7 +219,7 @@ function bindTools(ctx) {
   });
   el.addEventListener('click', e => {
     if (!e.target.closest('#sightingsClearAll')) return;
-    Object.assign(view, emptyView(), { panelOpen: view.panelOpen });
+    Object.assign(view, emptyView(), { panelOpen: view.panelOpen, layout: view.layout });
     input.value = '';
     apply();
     input.focus({ preventScroll: true });
@@ -278,9 +295,13 @@ async function renderList(ctx, { keepScroll = true } = {}) {
   if (!wrap) return;
   const main = document.getElementById('main-view');
   const scrollTop = main?.scrollTop || 0;
-  const generation = ++ctx.generation;
-  for (const url of ctx.pictureUrls) revokePhotoUrl(url);
-  ctx.pictureUrls.clear();
+  clearCovers(ctx.covers);
+  const flat = view.layout === 'list';
+  el.dataset.activeLayout = view.layout;
+  el.querySelector('#observationStats').hidden = flat;
+  for (const button of el.querySelectorAll('[data-observation-layout]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.observationLayout === view.layout));
+  }
 
   const all = ctx.activeTab === 'sound' ? ctx.sightings.filter(s => s.birdId || s.birdIdHistory) : ctx.sightings;
   const placesById = new Map((ctx.example?.places ?? loadPlaces()).filter(p => p?.id).map(p => [p.id, p]));
@@ -308,42 +329,46 @@ async function renderList(ctx, { keepScroll = true } = {}) {
     return;
   }
 
-  wrap.innerHTML = '<div class="observation-grid" id="sightingCards"></div>';
+  wrap.innerHTML = flat
+    ? '<h2 class="observation-recent">Recent</h2><div class="sight-list" id="sightingCards"></div>'
+    : '<div class="observation-grid" id="sightingCards"></div>';
   const list = wrap.querySelector('#sightingCards');
+  list.addEventListener('error', handleGuideCoverError, true);
+  if (flat) {
+    for (const row of shown) list.append(buildCard(ctx, row, placesById));
+    bindCovers(ctx, shown.map((row, i) => [list.children[i], row]));
+    if (keepScroll && main) main.scrollTo({ top: scrollTop, behavior: 'instant' });
+    return;
+  }
+
   const groups = new Map();
   for (const row of shown) {
     const key = groupKey(row);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(row);
   }
-  list.innerHTML = [...groups].map(([key, rows]) => groupTile(key, rows, ctx.media)).join('');
-  list.addEventListener('error', event => {
-    if (!event.target.matches?.('img')) return;
-    const tile = event.target.closest('.observation-tile');
-    event.target.remove();
-    tile.querySelector('.observation-tile__source').textContent = 'Foto ontbreekt';
-  }, true);
+  const tiles = [...groups];
+  list.innerHTML = tiles.map(([key, rows]) => groupTile(key, rows, ctx.media, placesById)).join('');
   list.addEventListener('click', event => {
     const tile = event.target.closest('[data-collection-group]');
     if (tile) ctx.onSearchSelect?.({ route: 'sightings', collectionGroup: tile.dataset.collectionGroup });
   });
   if (keepScroll && main) main.scrollTo({ top: scrollTop, behavior: 'instant' });
-  for (const tile of list.querySelectorAll('.observation-tile')) {
-    if (!ctx.example && SPECIES_BY_ID.has(tile.dataset.collectionGroup)) paintCover(tile, ctx, generation);
-  }
+  bindCovers(ctx, tiles.map(([, rows], i) => [list.children[i], rows[0]]));
 }
 
 const groupKey = record => SPECIES_BY_ID.has(record.speciesId) ? record.speciesId : 'legacy:' + record.id;
 
-function groupTile(key, rows, media) {
+function groupTile(key, rows, media, placesById) {
   const bird = SPECIES_BY_ID.get(key);
   const name = bird?.nameNL || rows[0].speciesName || 'Onbekende soort';
-  const photo = bird && guideHeroPhoto(bird.id);
+  const recent = rows[0];
+  const where = placeOf(recent, placesById);
   const icons = new Map();
   const kinds = new Set(rows.flatMap(sighting => (media?.get(sighting.id) || []).map(item => item.type.split('/')[0])));
   if (rows.some(observedVisually)) icons.set('eye', 'Gezien');
   if (rows.some(observedBySound)) icons.set('heard', 'Gehoord');
-  if (kinds.has('image')) icons.set('camera', 'Foto');
+  if (rows.some(sighting => media?.get(sighting.id)?.some(item => isObservationPhoto(item, sighting)))) icons.set('camera', 'Foto');
   if (kinds.has('video')) icons.set('film', 'Video');
   if (kinds.has('audio')) icons.set('mic', 'Geluidsopname');
   const seen = rows.filter(observedVisually).length;
@@ -351,35 +376,43 @@ function groupTile(key, rows, media) {
   const count = seen ? `${seen}× gezien` : heard ? `${heard}× gehoord` : `${rows.length}× vastgelegd`;
   return `<button type="button" class="observation-tile" data-collection-group="${escHtml(key)}"
     data-registration-count="${rows.length}" data-registration-ids="${escHtml(JSON.stringify(rows.map(row => row.id)))}">
-    <span class="observation-cover"><span class="observation-cover-fallback">${appIcon('bird')} Foto ontbreekt</span>
-      ${photo ? `<img alt="" src="${escHtml(guideDisplaySource(photo))}" loading="lazy" decoding="async">` : ''}</span>
+    ${observationCoverMarkup(bird?.id)}
     <span class="observation-tile__body">
-      <span class="observation-tile__source">${photo ? 'Gidsfoto' : 'Foto ontbreekt'}</span>
       <strong>${escHtml(name)}</strong><i>${escHtml(bird?.nameSci || '')}</i>
+      <span class="observation-tile__date">${escHtml([fmtDate(recent.date), recent.time].filter(Boolean).join(' · '))}</span>
       <span class="observation-tile__facts"><span aria-label="${[...icons.values()].join(', ')}">${[...icons.keys()].map(icon => appIcon(icon)).join('')}</span>
         <span>${count}</span></span>
+      ${where.name ? `<span class="observation-tile__place">${appIcon('pin')} <span>${escHtml(where.kind === 'gps' ? 'Alleen GPS' : where.name)}</span></span>` : ''}
     </span></button>`;
 }
 
-async function paintCover(tile, ctx, generation) {
-  const preferred = await getPreferredGuideCover(tile.dataset.collectionGroup);
-  if (!preferred || ctx.generation !== generation || !tile.isConnected) return;
-  const url = getPhotoUrl(preferred);
-  if (!url) return;
-  ctx.pictureUrls.add(url);
-  const img = document.createElement('img');
-  img.src = url;
-  img.alt = '';
-  try { await img.decode(); } catch (_) { ctx.pictureUrls.delete(url); revokePhotoUrl(url); return; }
-  if (ctx.generation !== generation || !tile.isConnected) return;
-  const ratio = img.naturalWidth / img.naturalHeight;
-  if (ratio < 1.16 || ratio > 1.85) img.classList.add('is-personal');
-  tile.querySelector('.observation-cover img')?.remove();
-  tile.querySelector('.observation-cover').append(img);
-  tile.querySelector('.observation-tile__source').textContent = 'Eigen foto';
+function clearCovers(covers) {
+  covers.generation++;
+  covers.observer?.disconnect();
+  for (const url of covers.urls) revokePhotoUrl(url);
+  covers.urls.clear();
+}
+
+function bindCovers(ctx, entries) {
+  if (ctx.example) return;
+  const { covers } = ctx;
+  const generation = covers.generation;
+  const records = new Map(entries);
+  covers.observer = new IntersectionObserver((items, observer) => {
+    for (const item of items) {
+      const card = item.target;
+      if (!item.isIntersecting) continue;
+      observer.unobserve(card);
+      const sighting = records.get(card);
+      paintObservationCover(card.querySelector('[data-observation-cover]'), sighting, ctx.media?.get(sighting.id) || [],
+        covers.urls, () => card.isConnected && covers.generation === generation);
+    }
+  }, { rootMargin: '260px' });
+  for (const card of records.keys()) covers.observer.observe(card);
 }
 
 function renderGroup(ctx, restoreTop) {
+  clearCovers(ctx.covers);
   const { el, collectionGroup, onSearchSelect } = ctx;
   const scroller = document.getElementById('main-view');
   const scrollTop = restoreTop ?? scroller?.scrollTop ?? 0;
@@ -393,18 +426,15 @@ function renderGroup(ctx, restoreTop) {
     </header><div class="sight-list" id="sightingCards"></div>`;
   el.querySelector('#observationGuide')?.addEventListener('click', () => onSearchSelect?.({ route: 'species', speciesId: bird.id }));
   const list = el.querySelector('#sightingCards');
+  list.addEventListener('error', handleGuideCoverError, true);
   const placesById = new Map((ctx.example?.places ?? loadPlaces()).map(place => [place.id, place]));
+  const entries = [];
   for (const row of rows) {
     const entry = document.createElement('section');
     entry.className = 'observation-entry';
-    const card = buildCard(row, placesById);
+    const card = buildCard(ctx, row, placesById);
     entry.append(card);
-    card.addEventListener('click', () => openSighting(ctx, row));
-    card.addEventListener('keydown', event => {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      event.preventDefault();
-      openSighting(ctx, row);
-    });
+    entries.push([card, row]);
     const recordingId = row.birdId?.recordingId;
     const recording = ctx.recordings.get(recordingId) || row.birdIdHistory?.recording;
     const actions = document.createElement('div');
@@ -434,7 +464,14 @@ function renderGroup(ctx, restoreTop) {
   }
   if (!rows.length) list.innerHTML = '<p class="empty-state">Deze waarneming is verwijderd.</p>';
   scroller?.scrollTo({ top: scrollTop, behavior: 'instant' });
-  if (!ctx.example) loadThumbnails(list, rows, () => list.isConnected);
+  bindCovers(ctx, entries);
+}
+
+function focusObservation(ctx, sighting) {
+  const card = ctx.el.querySelector(`.sight-card[data-id="${CSS.escape(sighting.id)}"]`) ||
+    ctx.el.querySelector(`[data-collection-group="${CSS.escape(groupKey(sighting))}"]`) ||
+    ctx.el.querySelector('[data-observation-layout][aria-pressed="true"]');
+  card?.focus({ preventScroll: true });
 }
 
 function openSighting(ctx, sighting, linkedDetail = false) {
@@ -443,12 +480,12 @@ function openSighting(ctx, sighting, linkedDetail = false) {
   const refresh = async () => {
     if (!ctx.el.isConnected) return;
     ctx.sightings = await getSightings();
+    ctx.media = await observationMedia(ctx.sightings).catch(() => null);
     if (ctx.collectionGroup) {
       ctx.recordings = new Map((await listBirdIdRecordings().catch(() => [])).map(record => [record.id, record.birdId]));
       if (ctx.el.isConnected) renderGroup(ctx, groupScroll);
       return;
     }
-    ctx.media = await observationMedia(ctx.sightings).catch(() => null);
     const stats = ctx.el.querySelector('#observationStats');
     if (stats) stats.innerHTML = observationStatsMarkup(observationTotals(ctx.sightings, ctx.media));
     await renderList(ctx, { keepScroll: true });
@@ -458,7 +495,7 @@ function openSighting(ctx, sighting, linkedDetail = false) {
     onUpdated: async () => {
       await refresh();
       // Terug op dezelfde plek in de lijst: focus op het bewerkte kaartje (als het nog in de selectie zit).
-      ctx.el.querySelector(`.sight-card[data-id="${CSS.escape(sighting.id)}"]`)?.focus({ preventScroll: true });
+      focusObservation(ctx, sighting);
     },
     onPlaceRenamed: refresh,
     isActive: () => ctx.el.isConnected,
@@ -472,8 +509,10 @@ function openSighting(ctx, sighting, linkedDetail = false) {
 }
 
 // ── Kaart bouwen ───────────────────────────────────────────
-function buildCard(s, placesById) {
-  const photos = Array.isArray(s.photoIds) ? s.photoIds.length : 0;
+function buildCard(ctx, s, placesById) {
+  const media = ctx.media?.get(s.id) || [];
+  const photos = media.filter(item => isObservationPhoto(item, s)).length;
+  const films = media.filter(item => item.type.startsWith('video/')).length;
   const audio = (Array.isArray(s.audioIds) ? s.audioIds.length : 0) + Number(Boolean(s.birdId?.recordingId));
   const method = s.observationMethod ? methodLabel(s) : null;
   // UX-03B: één statusbron. Kaartje toont een statuslabel alleen als er iets te melden is
@@ -485,16 +524,13 @@ function buildCard(s, placesById) {
   const certainty = CERTAINTY_NL[s.certainty] || null;
   const name = SPECIES_BY_ID.get(s.speciesId)?.nameNL || s.speciesName || 'Onbekende soort';
 
-  const card = document.createElement('div');
+  const card = document.createElement('button');
+  card.type = 'button';
   card.className = 'sight-card';
   card.dataset.id = s.id;
-  card.tabIndex = 0;
-  card.setAttribute('role', 'button');
   card.setAttribute('aria-label', [name, fmtDate(s.date), where.name].filter(Boolean).join(', '));
   card.innerHTML = `
-    <div class="sight-card__thumb" data-thumb="${escHtml(s.id)}">
-      <span class="sight-card__placeholder" aria-hidden="true" title="Geen foto">${appIcon('bird')}</span>
-    </div>
+    <span class="sight-card__thumb">${observationCoverMarkup(s.speciesId)}</span>
     <div class="sight-card__body">
       <div class="sight-card__name">${escHtml(name)}${Number(s.count) > 1 ? ` <span class="sight-card__count">×${Number(s.count)}</span>` : ''}</div>
       <div class="sight-card__meta">
@@ -505,36 +541,13 @@ function buildCard(s, placesById) {
         ${method ? `<span class="sighting-observed-pill" data-observation-method="${observationMethodKey(s)}">${observationIcon(s.observationMethod)} ${escHtml(method)}</span>` : ''}
         ${showStatus ? `<span class="sighting-status-pill sighting-merlin-pill${status.key.startsWith('birdnet') || status.key === 'check-unknown' ? ' sighting-birdnet-pill' : ''}${unchecked ? ' is-unchecked' : ''}" data-status="${status.key}">${appIcon('shield')} ${escHtml(status.label)}</span>` : ''}
         ${certainty && !unchecked ? `<span class="sight-certainty sight-certainty--${escHtml(s.certainty)}">${escHtml(certainty)}</span>` : ''}
-        ${photos ? `<span class="sight-media" aria-label="${photos} ${photos === 1 ? 'foto of video' : 'foto’s of video’s'}">${appIcon('camera')} ${photos}</span>` : ''}
+        ${photos ? `<span class="sight-media" aria-label="${photos} ${photos === 1 ? 'eigen foto' : 'eigen foto’s'}">${appIcon('camera')} ${photos}</span>` : ''}
+        ${films ? `<span class="sight-media" aria-label="${films} ${films === 1 ? 'film' : 'films'}">${appIcon('film')} ${films}</span>` : ''}
         ${audio ? `<span class="sight-media" aria-label="${audio} ${audio === 1 ? 'geluidsopname' : 'geluidsopnamen'}">${appIcon('note')} ${audio}</span>` : ''}
       </div>
-    </div>`;
+    </div>${appIcon('chevronRight')}`;
+  card.addEventListener('click', () => openSighting(ctx, s));
   return card;
-}
-
-// ── Thumbnails async inladen (alleen de huidige selectie) ──
-async function loadThumbnails(listEl, sightings, current) {
-  for (const s of sightings) {
-    if (!current() || !listEl.isConnected) return;
-    if (!s.photoIds?.length) continue;
-    try {
-      const photo = await getPhoto(s.photoIds[0]);
-      if (!photo?.blob || photo.type?.startsWith('video/')) continue;
-      const url = getPhotoUrl(photo);
-      if (!url) continue;
-      const thumbEl = current() && listEl.isConnected
-        ? listEl.querySelector(`.sight-card__thumb[data-thumb="${CSS.escape(s.id)}"]`)
-        : null;
-      if (!thumbEl) { revokePhotoUrl(url); continue; }
-      const img = document.createElement('img');
-      img.alt = '';
-      const release = () => revokePhotoUrl(url);
-      img.addEventListener('load', release, { once: true });
-      img.addEventListener('error', release, { once: true });
-      img.src = url;
-      thumbEl.replaceChildren(img);
-    } catch (_) {}
-  }
 }
 
 // ── Helpers ────────────────────────────────────────────────
@@ -545,7 +558,8 @@ function countLabel(n) {
 function fmtDate(iso) {
   if (!iso) return '';
   const d = new Date(iso + 'T12:00:00');
-  return Number.isNaN(d.getTime()) ? String(iso) : d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' });
+  return Number.isNaN(d.getTime()) ? String(iso) : d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long',
+    ...(d.getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}) });
 }
 
 function fmtRange([from, to]) {

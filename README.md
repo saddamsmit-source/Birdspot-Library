@@ -5,7 +5,7 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
-## Aviandra 1.27.175 · Bird ID met live spectrogram
+## Aviandra 1.27.176 · Bird ID met live spectrogram
 
 Bird ID toont tijdens de opname de laatste acht seconden van het microfoonsignaal als grijs
 spectrogram tot 8 kHz. De frequentie staat verticaal en de tijd horizontaal. Een oranje streepje
@@ -19,6 +19,14 @@ Het opnamescherm gebruikt warm ivoor, een smalle herkenningsbalk en een vaste bo
 **Stop opname**. De soortregels tonen een kleine gidsfoto, het laatste detectietijdstip en
 **Nu hoorbaar** of **Eerder gehoord**. Automatisch bewaren en terugluisteren via Sound ID
 gebruiken de bestaande lokale opslag.
+
+## Aviandra 1.27.174 · Handmatige waarneming
+
+Open de gouden **+** en kies **Waarneming toevoegen**. Kies de vogel en hoe je die waarnam. Pas de datum en optionele tijd aan. Kies daarna een locatie via GPS, de kaart of een bestaande plek. Opslaan zonder pin blijft mogelijk. Na opslaan opent die registratie in **Mijn waarnemingen**. De bestaande uitgebreide invoer op de kaart en de Bird ID-route blijven beschikbaar.
+
+In **Mijn waarnemingen** toont **Lijst** recente registraties en **Raster** de bestaande groepen per soort. De omslag volgt een gekozen eigen foto, de eerste bruikbare gekoppelde foto, de eigen soortfoto en de gidsfoto. Het bronlabel toont waar de omslag vandaan komt. De fotobadge geeft een gekoppelde foto aan. **Media toevoegen** koppelt film, foto of geluid aan de open registratie of plek. De optionele omslagvoorkeur gebruikt een bestaande foto-ID en gaat mee in de ZIP.
+
+Deze kandidaat bevat ook de fotografie uit #480 en #482. [Concept-PR #484](https://github.com/saddamsmit-source/Birdspot-Library/pull/484).
 
 ## Aviandra 1.27.173 · Bird ID en Mijn waarnemingen volgens de akkoordbeelden
 
@@ -63,6 +71,16 @@ Open **Mijn waarnemingen → Sound ID** voor je soorten, detecties en opnamen pe
 Bird ID gebruikt het bestaande model en kan audio opnemen wanneer dat model niet beschikbaar is. Er worden geen opnamen naar de herkenner gestuurd. Eerder handmatig bewaarde concepten blijven via Bird ID te openen. **Nu bijwerken** staat bovenaan Accountinstellingen.
 
 [Concept-PR #479](https://github.com/saddamsmit-source/Birdspot-Library/pull/479).
+
+## Aviandra 1.27.171 · Vogelfotografie onderaan Herkenning
+
+Bij elke soort staat **Fotograferen bij dit weer**, gevolgd door **Vogelfotografie** met het onderschrift **Leer vogels fotograferen**, onderaan **Herkenning**. Het weeradvies wordt ook opgehaald als je de soortkaart rechtstreeks opent. Zonder beschikbare locatie of weergegevens kies je het licht zelf in de gids.
+
+**Terug** vanuit Vogelfotografie herstelt de soort, fotokeuze, scrollpositie en focus op de ingang. **Waar** opent met de compacte soortkop en de verspreidingskaart. De ingangen voor fotografie en weer op Home blijven beschikbaar. [Concept-PR #482](https://github.com/saddamsmit-source/Birdspot-Library/pull/482).
+
+## Aviandra 1.27.170 · IJsvogel en omgeving boven Tips & tricks
+
+Boven **Niveau** zie je de IJsvogel bij water en riet. De brede uitsnede uit de 4K-compositiemaster is onderdeel van de offline appcache. [Fotolijst en herkomst](docs/design/AVIANDRA_VOGELFOTOGRAFIE_A3_BEELDEN_2026-12-05.md).
 
 ## Aviandra 1.27.168 · Vogelfotografie volgens de drie A3-ontwerpen
 

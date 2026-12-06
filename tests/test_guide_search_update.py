@@ -35,8 +35,7 @@ def guide(browser, url, width):
             selected = rows.nth(index).locator('.species-row__name')
             selected.click()
             if index == 0:
-                page.locator('#sdTab-waar').click()
-                expect(page.locator('#sdPanel-waar [data-photography-entry]')).to_be_visible()
+                expect(page.locator('#sdPanel-herkenning [data-photography-entry]')).to_be_visible()
             if index == 1:
                 page.go_back()
             else:

@@ -18,6 +18,7 @@ import time
 
 import pytest
 from playwright.sync_api import sync_playwright
+from observation_test_controls import open_legacy_observation_form
 
 from test_pilot_offline_new_sighting import IMAGE, NOTE, check_real_photo, stored
 
@@ -259,8 +260,7 @@ def test_g04_update_toast_visible(server):
             assert page.locator('#appUpdateMessage').inner_text() == 'Nieuwe versie beschikbaar'
             assert update.inner_text() == 'Nu bijwerken'
 
-            page.locator('#fab').click()
-            page.locator('[data-quick-action="seen"]').click()
+            open_legacy_observation_form(page)
             page.locator("#speciesPickerBtn").click()
             page.locator("#spPickerSearch").fill("Koolmees")
             page.locator('#spPickerList .species-row').filter(has_text="Koolmees").first.click()

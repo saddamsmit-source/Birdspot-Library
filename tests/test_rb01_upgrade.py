@@ -196,7 +196,13 @@ def main():
             resume.click()
             p.locator('#addSightingSheet.open').wait_for(timeout=10000)
             p.wait_for_timeout(500)
-            drafts_ui = p.locator('#speciesPickerBtn').inner_text() + ' | ' + p.locator('#sightLocation').input_value()
+            if p.locator('#manualStepLabel').count():
+                picked = p.locator('[data-manual-step="1"] [data-manual-summary]').inner_text()
+                p.locator('#sightMethodGroup [aria-pressed="true"]').click()
+                p.locator('#manualNext').click()
+            else:
+                picked = p.locator('#speciesPickerBtn').inner_text()
+            drafts_ui = picked + ' | ' + p.locator('#sightLocation').input_value()
             p.locator('#addSheetCancel').click()
             p.wait_for_timeout(500)
             if p.locator('#sightingLeaveDialog').count():

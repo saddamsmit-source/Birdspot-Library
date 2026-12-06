@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ux02_fixtures import start_server, seed, go_sightings, boot, rows, SIGHTINGS, PLACES, rec  # noqa: E402
 from test_ux02a_zoeken import CONTRAST  # noqa: E402
 from test_explorer_species_cluster import LEAFLET_STUB  # noqa: E402
-from observation_test_controls import open_species_registrations, registration_card
+from observation_test_controls import click_detail_action, open_species_registrations, registration_card
 
 RESULTS = []
 EXTRA = [rec('m2', 'sp050', 'Roodborst', '2026-06-20', observationMethod='heard', identificationSource='merlin',
@@ -78,6 +78,9 @@ def main():
         for sid in EXPECT:
             registration_card(page, sid).click()
             page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
+            more = page.locator('.observation-detail__extra:not([open]) > summary')
+            if more.is_visible():
+                more.click()
             details[sid] = {'status': page.locator('#detailSightingSheet .detail-field--status .detail-status').inner_text().strip(),
                             'summary': page.locator('#detailSightingSheet .detail-summary').inner_text(),
                             'text': page.locator('#detailSightingSheet').inner_text()}
@@ -109,6 +112,7 @@ def main():
         sp_rows = page.locator('#sightingCards .sight-card').all_inner_texts()
         sp = ' | '.join(r.replace('\n', ' ') for r in sp_rows)
         registration_card(page, 's01').click()
+        page.locator('.observation-detail__extra > summary').click()
         own_source = page.locator('#detailSightingSheet .detail-field--status .detail-status').inner_text()
         page.locator('#detailClose').click()
         check('V4', 'soortkaart opent de persoonlijke registraties met dezelfde herkenningslabels',
@@ -157,7 +161,7 @@ def main():
         go_sightings(page)
         registration_card(page, 's06').click()
         page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
-        page.locator('#detailEdit').click()
+        click_detail_action(page, '#detailEdit')
         page.locator('#addSightingSheet.open').wait_for(timeout=8000)
         page.wait_for_timeout(300)
         if page.locator('#sightSourceGroup').is_hidden():

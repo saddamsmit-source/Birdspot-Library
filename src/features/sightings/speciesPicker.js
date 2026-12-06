@@ -122,14 +122,18 @@ export function openSpeciesPicker(onSelect, { recentIds = [], suggestedIds = [],
   return close;
 }
 
-function renderOpts(ov, query, excludeSpeciesId, suggestedIds) {
+export function searchPickerSpecies(query, excludeSpeciesId) {
   const q = query.toLowerCase().trim();
-  const hits = SPECIES.filter(s => s.id !== excludeSpeciesId && (
+  return SPECIES.filter(s => s.id !== excludeSpeciesId && (
     !q ||
     s.nameNL.toLowerCase().includes(q) ||
     s.nameSci.toLowerCase().includes(q) ||
     (s.nameEN || '').toLowerCase().includes(q)
   ));
+}
+
+function renderOpts(ov, query, excludeSpeciesId, suggestedIds) {
+  const hits = searchPickerSpecies(query, excludeSpeciesId);
   const list = ov.querySelector('#spPickerList');
   if (!hits.length) {
     list.innerHTML = `<div class="empty-state" style="padding-top:32px">

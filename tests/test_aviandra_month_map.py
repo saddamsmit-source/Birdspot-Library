@@ -94,6 +94,7 @@ def verify_month_and_return(page, origin, width):
     month.get_by_role('button',name='Toon vakdekking op de kaart').click()
     expect(chart.locator('.guide-month-grid')).to_have_css('visibility','visible')
     source.click()
+    bird.get_by_role('tab',name='Herkenning',exact=True).click()
     photo = bird.get_by_role('button',name='Vogelfotografie',exact=True)
     photo.scroll_into_view_if_needed()
     offset = photo.evaluate('el => el.getBoundingClientRect().top')
@@ -101,11 +102,12 @@ def verify_month_and_return(page, origin, width):
     expect(page.get_by_role('tab',name='Tips & tricks')).to_be_visible()
     page.locator('.photography__back').click()
     expect(photo).to_be_focused()
-    expect(bird.get_by_role('tab',name='Waar',exact=True)).to_have_attribute('aria-selected','true')
+    expect(bird.get_by_role('tab',name='Herkenning',exact=True)).to_have_attribute('aria-selected','true')
+    assert abs(photo.evaluate('el => el.getBoundingClientRect().top') - offset) <= 2
+    bird.get_by_role('tab',name='Waar',exact=True).click()
     expect(slider).to_have_attribute('aria-valuetext','februari')
     expect(chart).to_have_attribute('viewBox', panned)
     expect(chart.locator('.guide-month-grid')).to_have_css('visibility','visible')
-    assert abs(photo.evaluate('el => el.getBoundingClientRect().top') - offset) <= 2
     close_species(page)
 
 

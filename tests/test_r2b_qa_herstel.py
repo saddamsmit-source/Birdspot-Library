@@ -24,6 +24,7 @@ import zipfile
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from observation_test_controls import click_detail_action
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_feature_reconciliation import boot  # noqa: E402
@@ -229,7 +230,7 @@ def reopen_name(page, sighting_id):
       const { openDetailSheet } = await import('/src/features/sightings/detailSheet.js');
       await openDetailSheet(row);
     }""", sighting_id)
-    page.get_by_role('button', name='Bewerken').first.click()
+    click_detail_action(page, '#detailEdit')
     page.locator('#addSightingSheet').wait_for(state='visible', timeout=10000)
     value = page.locator('#sightLocation').input_value()
     page.locator('#addSheetCancel').click()

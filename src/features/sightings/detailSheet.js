@@ -20,12 +20,14 @@ import { loadPlaces, renamePlace }         from '../../data/places.js';
 import { placeOf }                          from './sightingQuery.js';
 import { SPECIES } from '../../data/species.js';
 import { appIcon, observationIcon }                          from '../../utils/icons.js';
-import { createMediaPicker } from '../../utils/validateMedia.js';
+import { createMediaPicker, MEDIA_CHOICES } from '../../utils/validateMedia.js';
 import { saveObservationAttachment } from './collection.js';
 import { deleteBirdIdRecording, labelBirdIdLocation } from '../../data/birdId.js';
-import { confirmRecordingRemoval } from './choiceDialog.js';
+import { choiceDialog, confirmRecordingRemoval } from './choiceDialog.js';
 import { openPinPicker } from './pinPicker.js';
 import { elapsedLabel } from './soundTimeline.js';
+import { observationBrand } from './manualObservation.js';
+import { handleGuideCoverError, isObservationPhoto, observationCoverMarkup, paintObservationCover } from './observationCover.js';
 
 const CERTAINTY_NL = {
   certain:  'Zeker',
@@ -56,83 +58,102 @@ export async function openDetailSheet(sighting, options = {}) {
 
   if (!isActive() || document.querySelector('#detailSightingSheet:not([data-closing])')) return;
   document.querySelector('#detailSightingSheet[data-closing]')?.remove();
-  const urls = [];
+  const urls = new Set();
   const ov = document.createElement('div');
   ov.className = 'sheet-overlay';
   ov.id = 'detailSightingSheet';
   ov.toggleAttribute('data-route-detail', linkedDetail);
-  const species = onNavigate && SPECIES.find(item => item.id === sighting.speciesId);
+  const species = SPECIES.find(item => item.id === sighting.speciesId);
   const places = (example?.places ?? loadPlaces()).filter(place => place?.id);
   const place = onNavigate && places.find(item => item.id === sighting.placeId);
   const recordingId = sighting.birdId?.recordingId;
   const recording = audio.find(item => item.id === recordingId)?.record?.birdId || sighting.birdIdHistory?.recording;
   const position = recording?.location;
-  const speciesName = SPECIES.find(item => item.id === sighting.speciesId)?.nameNL || sighting.speciesName || 'Onbekende soort';
-  const mapTarget = validPin(sighting.lat, sighting.lon)
+  const speciesName = species?.nameNL || sighting.speciesName || 'Onbekende soort';
+  const mapTarget = !onNavigate ? null : validPin(sighting.lat, sighting.lon)
     ? { route: 'map', sightingId: sighting.id }
     : place && validPin(place.lat, place.lon) ? { route: 'map', placeId: place.id } : null;
 
   ov.innerHTML = `
-    <div class="sheet" role="dialog" aria-modal="true"
+    <div class="sheet observation-detail" role="dialog" aria-modal="true"
       aria-label="${escHtml(speciesName)}">
-      <div class="sheet__handle"></div>
+      ${observationBrand()}
       <div class="sheet__header detail-header">
-        <span class="sheet__title">${escHtml(speciesName)}</span>
-        <div class="detail-header-actions">
-          ${example ? '' : `<button class="btn-secondary detail-edit-btn" id="detailEdit" type="button">
-            Bewerken
-          </button>`}
-          <button class="btn-close detail-close-btn" id="detailClose" type="button" aria-label="Sluiten en terug naar de lijst">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-            <span>Sluiten</span>
-          </button>
-        </div>
+        <button class="btn-close detail-close-btn" id="detailClose" type="button" aria-label="Sluiten en terug naar de lijst">
+          ${appIcon('back')}
+        </button>
+        <h2 class="sheet__title">${escHtml(speciesName)}</h2>
+        ${example ? '' : `<details class="observation-detail__menu">
+          <summary aria-label="Acties voor deze waarneming">⋮</summary>
+          <div><button id="detailEdit" type="button">Bewerken</button>
+          <button id="detailDelete" type="button">Waarneming verwijderen</button></div>
+        </details>`}
       </div>
       <div class="sheet__content" id="detailSheetContent">
         ${example ? '<p class="observation-example-note">Voorbeeldgegevens</p>' : ''}
-        ${onNavigate && (species || mapTarget || position?.status === 'gps') ? `<nav class="detail-links" aria-label="Verder bij deze waarneming">
-          ${species ? '<button type="button" id="detailOpenSpecies">Bekijk soort in de gids <span aria-hidden="true">›</span></button>' : ''}
-          ${mapTarget ? '<button type="button" id="detailOpenMap">Bekijk op de kaart <span aria-hidden="true">›</span></button>' : ''}
-          ${position?.status === 'gps' ? '<button type="button" id="detailOpenRecordingMap">Opnamepositie op de kaart <span aria-hidden="true">›</span></button>' : ''}
-        </nav>` : ''}
+        ${species?.nameSci ? `<p class="observation-detail__scientific">${escHtml(species.nameSci)}</p>` : ''}
+        ${observationCoverMarkup(sighting.speciesId, { detail: true })}
+        ${_renderSummary(sighting, photos, new Map(places.map(item => [item.id, item])), mapTarget)}
+        ${onNavigate && position?.status === 'gps' ? '<button type="button" class="btn-secondary" id="detailOpenRecordingMap">Opnamepositie op de kaart</button>' : ''}
         ${recording ? `<p class="detail-recording-location">${escHtml(labelBirdIdLocation(recording))}${example ? ' · Voorbeeld zonder audio' : sighting.birdIdHistory ? ' · Audio verwijderd' : ''}</p>
         ${example ? '' : `<button type="button" class="btn-secondary detail-edit-btn" id="detailRecordingPin">${mapTarget ? 'Pin wijzigen' : 'Pin toevoegen'}</button>`}` : ''}
-        ${example ? '' : `<div class="detail-attachments">
-          <button type="button" class="btn-secondary detail-edit-btn" id="detailAddPhoto">${appIcon('camera')} Foto toevoegen</button>
-          <button type="button" class="btn-secondary detail-edit-btn" id="detailAddVideo">${appIcon('film')} Video toevoegen</button>
-          <p id="detailMediaStatus" role="status"></p>
-        </div>`}
-        ${_renderDetailBody(sighting, photos, audio, urls, new Map(places.map(item => [item.id, item])), Boolean(example))}
+        ${example ? '' : `<details class="observation-detail__add">
+          <summary class="observation-gold">${appIcon('camera')} Media toevoegen</summary>
+          <p>Bij deze waarneming van ${escHtml(speciesName)}</p>
+          <div>${MEDIA_CHOICES.map(({ label, id, icon }) =>
+            `<button type="button" id="detailAdd${id}">${appIcon(icon)} ${label}</button>`).join('')}</div>
+        </details>
+        <button type="button" id="detailChangeCover">Omslag wijzigen</button>
+        <p id="detailMediaStatus" role="status"></p>`}
+        ${onNavigate && species ? '<button type="button" id="detailOpenSpecies">Bekijk soort in de gids</button>' : ''}
+        ${_renderDetailBody(sighting, photos, audio, urls, Boolean(example))}
       </div>
-      ${example ? '' : `<div class="sheet__footer detail-footer">
-        <button class="btn-danger" id="detailDelete" type="button">
-          Waarneming verwijderen
-        </button>
-      </div>`}
     </div>`;
 
   const previousFocus = document.activeElement;
+  const app = document.getElementById('app');
+  const appWasInert = app.inert;
   let closed = false;
   let closePhoto;
   document.body.appendChild(ov);
+  app.inert = true;
+  ov.addEventListener('error', handleGuideCoverError, true);
+  if (!example) paintObservationCover(ov.querySelector('[data-observation-cover]'), sighting, photos, urls, () => !closed && isActive());
   requestAnimationFrame(() => { if (!closed) ov.classList.add('open'); });
 
   const onKey = e => {
-    if (e.key === 'Escape' && !document.querySelector('.confirm-overlay, .lightbox')) close();
+    if (!ov.contains(document.activeElement)) return;
+    if (e.key === 'Escape' && !document.querySelector('.confirm-overlay, .lightbox')) {
+      const disclosure = ov.querySelector('.observation-detail__menu[open], .observation-detail__add[open]');
+      if (disclosure) {
+        disclosure.open = false;
+        disclosure.querySelector('summary').focus();
+      } else close();
+    }
+    if (e.key !== 'Tab') return;
+    const controls = [...ov.querySelectorAll('button:not(:disabled), input, summary, audio[controls], a[href]')]
+      .filter(control => control.checkVisibility?.() ?? control.getClientRects().length);
+    if (document.activeElement === (e.shiftKey ? controls[0] : controls.at(-1))) {
+      e.preventDefault();
+      (e.shiftKey ? controls.at(-1) : controls[0])?.focus();
+    }
   };
   const close = (immediate = false, keepTarget = false) => {
     if (closed) return;
     closed = true;
+    const restoreFocus = ov.contains(document.activeElement);
     closePhoto?.(false);
     ov.removeAttribute('data-route-detail');
     if (!keepTarget) onClose?.();
     ov.classList.remove('open');
     ov.dataset.closing = '';
+    ov.inert = true;
+    app.inert = appWasInert;
     document.removeEventListener('keydown',onKey);
     const finish = () => {
-      const restoreFocus = ov.contains(document.activeElement);
       ov.remove();
-      urls.splice(0).forEach(url => URL.revokeObjectURL(url));
+      urls.forEach(url => URL.revokeObjectURL(url));
+      urls.clear();
       if (restoreFocus && previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
     };
     if (immediate === true || linkedDetail) finish();
@@ -142,12 +163,11 @@ export async function openDetailSheet(sighting, options = {}) {
   ov.querySelector('#detailClose')?.focus({ preventScroll: true });
 
   ov.addEventListener('click', e => { if (e.target === ov) close(); });
-  ov.querySelector('.sheet__handle').addEventListener('click', close);
   ov.querySelector('#detailClose').addEventListener('click', close);
   if (example) return;
 
   const leaveFor = target => {
-    close(true);
+    close(true, true);
     onNavigate?.(target);
   };
   ov.querySelector('#detailOpenSpecies')?.addEventListener('click', () => leaveFor({ route: 'species', speciesId: species.id }));
@@ -159,35 +179,75 @@ export async function openDetailSheet(sighting, options = {}) {
     if (closed || !isActive()) return;
     const saved = (await getSightings()).find(item => item.id === sighting.id);
     if (!saved || closed || !isActive()) return;
+    const top = ov.querySelector('#detailSheetContent').scrollTop;
+    const focusId = document.activeElement?.id;
     close(true, true);
     await onUpdated?.(saved);
     if (isActive()) await openDetailSheet(saved, options);
-    const notice = document.querySelector('#detailMediaStatus');
-    if (notice) notice.textContent = message;
+    const content = document.querySelector('#detailSheetContent');
+    if (!content) return;
+    content.scrollTop = top;
+    content.querySelector('#detailMediaStatus').textContent = message;
+    const focus = focusId && content.querySelector('#' + CSS.escape(focusId));
+    if (focus?.getClientRects().length) focus.focus({ preventScroll: true });
   };
-  const addPhoto = ov.querySelector('#detailAddPhoto');
-  const addVideo = ov.querySelector('#detailAddVideo');
   const mediaStatus = ov.querySelector('#detailMediaStatus');
-  for (const [kind, button] of [['image', addPhoto], ['video', addVideo]]) {
-    const picker = createMediaPicker({ id: kind === 'image' ? 'detailPhotoInput' : 'detailVideoInput', accept: kind + '/*' });
+  const addMediaButtons = MEDIA_CHOICES.map(({ id }) => ov.querySelector('#detailAdd' + id));
+  for (const { id, kind, accept, label } of MEDIA_CHOICES) {
+    const button = ov.querySelector('#detailAdd' + id);
+    const picker = createMediaPicker({ id: 'detail' + id + 'Input', accept });
     ov.append(picker);
     button.addEventListener('click', () => { picker.value = ''; picker.click(); });
     picker.addEventListener('change', async () => {
       const selected = picker.files[0];
-      if (!selected) return;
-      addPhoto.disabled = addVideo.disabled = true;
+      if (!selected || closed || button.disabled) return;
+      addMediaButtons.forEach(control => { control.disabled = true; });
       mediaStatus.textContent = 'Bestand controleren…';
       try {
         await saveObservationAttachment(sighting.id, selected, kind);
-        await redraw(kind === 'image' ? 'Foto toegevoegd.' : 'Video toegevoegd.');
+        await redraw(label + ' toegevoegd.');
       } catch (error) {
         mediaStatus.textContent = error?.name === 'QuotaExceededError' ? 'Onvoldoende opslagruimte. Media is niet toegevoegd.'
           : 'Bestand kon niet worden toegevoegd. Probeer een ander bestand of probeer opnieuw.';
       } finally {
-        addPhoto.disabled = addVideo.disabled = false;
+        addMediaButtons.forEach(control => { control.disabled = false; });
       }
     });
   }
+  ov.querySelector('#detailChangeCover').addEventListener('click', async () => {
+    const own = photos.filter(photo => photo.blob instanceof Blob && isObservationPhoto(photo, sighting));
+    const thumbnails = new Set();
+    const choices = (await Promise.all(own.map(async (photo, index) => {
+      const thumbnail = URL.createObjectURL(photo.blob);
+      const picture = new Image();
+      picture.src = thumbnail;
+      try { await picture.decode(); } catch (_) { URL.revokeObjectURL(thumbnail); return null; }
+      thumbnails.add(thumbnail);
+      return { value: photo.id, label: `Foto ${index + 1}`, kind: 'secondary', thumbnail };
+    }))).filter(Boolean);
+    if (closed) { thumbnails.forEach(url => URL.revokeObjectURL(url)); return; }
+    const choice = await choiceDialog({
+      id: 'detailCoverDialog',
+      title: 'Omslag wijzigen',
+      body: choices.length ? 'Kies een eigen foto bij deze waarneming.' : 'Voeg een foto toe om zelf een omslag te kiezen.',
+      choices: [
+        ...choices,
+        { value: 'automatic', label: 'Automatische omslag', kind: 'primary' },
+        { value: 'cancel', label: 'Annuleer', kind: 'secondary', cancel: true },
+      ],
+    });
+    thumbnails.forEach(url => URL.revokeObjectURL(url));
+    if (closed || !choice || choice === 'cancel') return;
+    try {
+      await updateSighting(sighting.id, {}, { resolve: async current => {
+        if (choice === 'automatic') return { coverPhotoId: null };
+        const photo = await getPhoto(choice);
+        if (!isObservationPhoto(photo, current)) throw new Error('Foto niet meer beschikbaar');
+        return { coverPhotoId: choice };
+      } });
+      await redraw('Omslag bijgewerkt.');
+    } catch (_) { mediaStatus.textContent = 'Omslag kon niet worden gewijzigd.'; }
+  });
   ov.querySelector('#detailRecordingPin')?.addEventListener('click', () => {
     const point = validPin(sighting.lat, sighting.lon) ? sighting : position?.status === 'gps' ? position : {};
     openPinPicker({ lat: point.lat ?? null, lon: point.lon ?? null, title: 'Kaartpin kiezen', showClear: false,
@@ -310,11 +370,11 @@ export async function openDetailSheet(sighting, options = {}) {
 }
 
 // ── Detail body HTML ───────────────────────────────────────
-function _renderDetailBody(s, photos, audio, urls, places, readOnly) {
-  const dateStr = fmtDate(s.date) + (s.time ? ` · ${s.time}` : '');
-
+function _renderDetailBody(s, photos, audio, urls, readOnly) {
+  const status = verificationStatus(s);
   return `
-    ${_renderSummary(s, dateStr, photos, audio, places)}
+    <details class="observation-detail__extra"${status.key !== 'self' && status.key !== 'unrecorded' ? ' open' : ''}>
+    <summary>Meer details ${appIcon('chevronDown')}</summary>
     <div class="detail-field-group">
 
       <!-- Aantal (zekerheid staat in de samenvatting bovenaan) -->
@@ -322,12 +382,11 @@ function _renderDetailBody(s, photos, audio, urls, places, readOnly) {
         <div class="detail-field__label">Aantal</div>
         <div class="detail-field__value">${s.count ?? (isBirdIdObservation(s) ? 'Onbekend' : 1)}</div>
       </div>
+      ${status.tone !== 'warn' ? `<div class="detail-field">
+        <div class="detail-field__label">Zekerheid</div>
+        <div class="detail-field__value">${escHtml(CERTAINTY_NL[s.certainty] || 'Zeker')}</div>
+      </div>` : ''}
 
-      <!-- Waarnemingswijze en identificatiebron -->
-      <div class="detail-field">
-        <div class="detail-field__label">Waargenomen via</div>
-        <div class="detail-field__value"><span class="sighting-evidence-detail" data-observation-method="${observationMethodKey(s)}">${observationIcon(observationMethodKey(s))} ${escHtml(methodLabel(s))}</span></div>
-      </div>
       ${(() => {
         // UX-03B: één statusbron; dezelfde tekst als lijst, kaart, soortkaart en filter.
         const st = verificationStatus(s);
@@ -369,6 +428,7 @@ function _renderDetailBody(s, photos, audio, urls, places, readOnly) {
       </div>` : ''}
 
     </div>
+    </details>
 
     ${photos.length ? `
     <div class="detail-field__label" style="margin-top:var(--space-16)">
@@ -411,7 +471,8 @@ function _renderDetailBody(s, photos, audio, urls, places, readOnly) {
 /**
  * UX-02B: in één oogopslag wat, wanneer, waar, hoe zeker en welk bewijs. Kleur is nooit de enige aanwijzing.
  */
-function _renderSummary(s, dateStr, photos, audio, places) {
+function _renderSummary(s, photos, places, mapTarget) {
+  const dateStr = [fmtDate(s.date), s.time].filter(Boolean).join(' · ');
   const where = placeOf(s, places);
   const whereText = {
     named: escHtml(where.name),
@@ -437,21 +498,18 @@ function _renderSummary(s, dateStr, photos, audio, places) {
     ? `<span class="detail-sure detail-sure--unchecked">${escHtml(st.label)}</span>`   // UX-03C: uitleg alleen bij Herkenning, niet dubbel
     : `<span class="detail-sure detail-sure--${escHtml(s.certainty || 'certain')}">${escHtml(CERTAINTY_NL[s.certainty] || 'Zeker')}</span>
        ${st.key !== 'self' ? `<span class="detail-summary__hint">${escHtml(st.label)}</span>` : ''}`;
-  const evidence = [
-    photos.length ? `${photos.length} ${photos.length === 1 ? 'foto of video' : 'foto’s of video’s'}` : '',
-    audio.length ? `${audio.length} ${audio.length === 1 ? 'geluidsopname' : 'geluidsopnamen'}` : '',
-    s.soundSuggestion ? 'BirdNET-suggestie bewaard' : '',
-  ].filter(Boolean);
+  const hasOwnPhoto = photos.some(photo => isObservationPhoto(photo, s));
   return `
     <dl class="detail-summary" aria-label="Samenvatting">
+      <div class="detail-summary__row"><dt>${observationIcon(observationMethodKey(s))}<span class="visually-hidden">Waargenomen via</span></dt>
+        <dd><span class="sighting-evidence-detail" data-observation-method="${observationMethodKey(s)}">${escHtml(methodLabel(s))}</span>
+          ${hasOwnPhoto ? `<span class="observation-detail__photo-badge">${appIcon('camera')} Foto</span>` : ''}</dd></div>
       <div class="detail-summary__row"><dt>${appIcon('calendar')}<span class="visually-hidden">Wanneer</span></dt>
         <dd>${escHtml(dateStr || 'Geen datum')}</dd></div>
       <div class="detail-summary__row detail-summary__row--where" data-place-kind="${where.kind}"><dt>${appIcon('pin')}<span class="visually-hidden">Waar</span></dt>
-        <dd>${whereText}</dd></div>
-      <div class="detail-summary__row"><dt>${appIcon('shield')}<span class="visually-hidden">Hoe zeker</span></dt>
-        <dd>${sure}</dd></div>
-      <div class="detail-summary__row"><dt>${appIcon('camera')}<span class="visually-hidden">Bewijs</span></dt>
-        <dd>${evidence.length ? escHtml(evidence.join(' · ')) : 'Geen foto’s of geluid'}</dd></div>
+        <dd><div class="detail-place-value">${whereText}</div>${mapTarget ? '<button type="button" id="detailOpenMap">Bekijk op de kaart</button>' : ''}</dd></div>
+      ${st.key !== 'self' && st.key !== 'unrecorded' ? `<div class="detail-summary__row"><dt>${appIcon('shield')}<span class="visually-hidden">Hoe zeker</span></dt>
+        <dd>${sure}</dd></div>` : ''}
     </dl>`;
 }
 
@@ -477,8 +535,8 @@ function _bindPlaceRename(ov, sighting, onPlaceRenamed) {
       // Alleen de naam van precies deze gekoppelde plek; geen andere koppeling of coördinaat verandert.
       const place = await renamePlace(btn.dataset.placeId, name);
       if (!place) throw new Error('plek niet gevonden');
-      const row = ov.querySelector('.detail-summary__row--where dd');
-      row.innerHTML = `${escHtml(place.name)}`;
+      const row = ov.querySelector('.detail-place-value');
+      row.textContent = place.name;
       row.closest('.detail-summary__row').dataset.placeKind = 'named';
       showToast(`Plek heet nu ${place.name}`, 'success');
       onPlaceRenamed?.(place, sighting);
@@ -597,14 +655,15 @@ function _blobToUrl(photo, urls) {
   const blob = photo.blob instanceof Blob ? photo.blob
              : new Blob([photo.blob], { type: photo.type });
   const url = URL.createObjectURL(blob);
-  urls.push(url);
+  urls.add(url);
   return url;
 }
 // ── Helpers ────────────────────────────────────────────────
 function fmtDate(iso) {
   if (!iso) return '';
   const d = new Date(iso + 'T12:00:00');
-  return d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+  return d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long',
+    ...(d.getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}) });
 }
 
 function _capFirst(str) {

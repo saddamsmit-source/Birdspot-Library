@@ -33,7 +33,7 @@ import zipfile
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
-from observation_test_controls import registration_card
+from observation_test_controls import open_legacy_observation_form, click_detail_action, registration_card
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_feature_reconciliation import boot  # noqa: E402
@@ -110,8 +110,7 @@ PLAY = """async () => {
 
 
 def open_new_form(page):
-    page.locator('#fab').click()
-    page.locator('[data-quick-action="seen"]').click()
+    open_legacy_observation_form(page)
     page.locator('#addSightingSheet.open').wait_for(timeout=9000)
     page.locator('#speciesPickerBtn').click()
     page.locator('#spPickerList .species-row[data-id="sp001"]').click()
@@ -144,7 +143,7 @@ def close_detail(page):
 
 def edit_from_detail(page, sid):
     open_detail(page, sid)
-    page.locator('#detailEdit').click()
+    click_detail_action(page, '#detailEdit')
     page.locator('#addSightingSheet.open').wait_for(timeout=10000)
     page.wait_for_function("() => !document.querySelector('#audioAttachList [data-lazy-audio]') || "
                            "[...document.querySelectorAll('#audioAttachList [data-lazy-audio]')].every(e => e.textContent !== 'Opname laden…')", timeout=8000)

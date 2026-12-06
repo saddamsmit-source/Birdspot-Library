@@ -6,7 +6,7 @@ import http.server, socketserver, threading, tempfile, zipfile, json, base64
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 from guide_filter_controls import click_guide_filter
-from observation_test_controls import registration_card
+from observation_test_controls import open_legacy_observation_form, registration_card
 
 ROOT=Path(__file__).resolve().parents[1]
 SHOTS=ROOT/"tests"/"screenshots"
@@ -75,7 +75,7 @@ def main():
             page=context.new_page();errors=[]
             page.on("pageerror",lambda e:errors.append(str(e)))
             page.goto("http://127.0.0.1:"+str(server.server_address[1])+"/",wait_until="domcontentloaded")
-            page.locator("#fab").click();page.locator('[data-quick-action="seen"]').click()
+            open_legacy_observation_form(page)
             page.locator("#addSightingSheet.open").wait_for(timeout=9000)
             select_species(page)
             page.locator('#sightingMore summary').click()
@@ -125,7 +125,7 @@ def main():
             assert all(f["sightingId"]==heard["id"] for f in files),files
 
             # Another observation of the very same species, now seen in Limburg.
-            page.locator("#fab").click();page.locator('[data-quick-action="seen"]').click()
+            open_legacy_observation_form(page)
             select_species(page)
             page.locator("#sightLocation").fill("Limburg testbos")
             page.locator('#sightingMore summary').click()
@@ -143,7 +143,7 @@ def main():
             assert page.evaluate("""() => JSON.parse(localStorage.getItem('birdspot-sightings')).sightings.some(s=>s.speciesId==='sp001' && ['seen','both'].includes(s.observationMethod))""")
 
             # Third sighting preserves the earlier visual evidence.
-            page.locator("#fab").click();page.locator('[data-quick-action="seen"]').click()
+            open_legacy_observation_form(page)
             select_species(page)
             third=save(page)
             assert len(third)==3

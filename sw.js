@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.175';
+const APP_VERSION = '1.27.176';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -54,6 +54,7 @@ const PRECACHE_PATHS = [
   'styles/profile.css',
   'styles/bird-id.css',
   'styles/observation-grid.css',
+  'styles/manual-observation.css',
   'styles/signature.css',
   'styles/signature-phase2.css',
   'styles/signature-phase3.css',
@@ -69,7 +70,7 @@ const PRECACHE_PATHS = [
   'styles/photography.css',
   'assets/aviandra-intro-still.avif',
   'assets/photography/ijsvogel-home.webp',
-  'assets/photography/ijsvogel-gids.webp',
+  'assets/photography/ijsvogel-gids-rietwater.webp',
   'assets/photography/licht-weer.webp',
   'assets/photography/camera-instellingen.webp',
   'assets/photography/scherpstellen.webp',
@@ -127,8 +128,10 @@ const PRECACHE_PATHS = [
   'src/features/species/knowledgeSections.js',
   'src/features/sightings/view.js',
   'src/features/sightings/collection.js',
+  'src/features/sightings/observationCover.js',
   'src/features/sightings/observationExample.js',
   'src/features/sightings/addSheet.js',
+  'src/features/sightings/manualObservation.js',
   'src/features/sightings/sightingDraft.js',
   'src/features/sightings/choiceDialog.js',
   'src/features/sightings/sightingQuery.js',

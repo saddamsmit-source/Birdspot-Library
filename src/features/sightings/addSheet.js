@@ -39,12 +39,13 @@ import { choiceDialog } from './choiceDialog.js';
 import { loadPlaces, placeDecision, reuseRadiusM, resolvePlaceForSave, removeCreatedPlace } from '../../data/places.js';
 import { changePhotos, getPhoto, SIGHTING_AUDIO_KIND, sightingAudioType } from '../../data/db.js';
 import { createMediaPicker, openMediaPreview } from '../../utils/validateMedia.js';
-import { audioBytesProblem, releaseSightingAudio, resolveSightingAudio } from '../../data/sightingAudio.js';
+import { checkSightingAudio, releaseSightingAudio, resolveSightingAudio } from '../../data/sightingAudio.js';
 import { openSpeciesPicker }     from './speciesPicker.js';
 import { placeNameKind }         from './sightingQuery.js';
 import { escHtml }               from '../../utils/html.js';
 import { showToast }             from '../../app.js';
 import { requestPosition }      from '../../services/location.js';
+import { bindManualObservation, manualObservationMarkup } from './manualObservation.js';
 
 // ── Constants ──────────────────────────────────────────────
 const HABITATS  = ['bos', 'water', 'wei', 'stad', 'kust', 'anders'];
@@ -105,7 +106,7 @@ const ctx_audioInputs = new WeakMap();   // fileInput → audioInput (ronde 3)
 /**
  * @param {{ onSaved?: function(sighting): void }} options
  */
-export function openAddSheet({ onSaved, initial = {} } = {}) {
+export function openAddSheet({ onSaved, initial = {}, wizard = false } = {}) {
   const hasPin = validPin(initial.lat,initial.lon);
   // UX-01C: datum van de vorige waarneming mag mee (vervolgwaarneming), alleen als geldige ISO-datum.
   const reuseDate = initial.reuse && /^\d{4}-\d{2}-\d{2}$/.test(initial.date || '') ? initial.date : null;
@@ -118,7 +119,7 @@ export function openAddSheet({ onSaved, initial = {} } = {}) {
   _openSightingForm('add', freshState({
     speciesId: species?.id ?? null,
     speciesName: species?.nameNL ?? '',
-    observationMethod:selectedMethod,
+    observationMethod: wizard ? null : selectedMethod,
     identificationSource:source,
     merlinVerification:source==='merlin'?'suggested':null,
     certainty:source==='merlin'?'possible':'certain',
@@ -129,7 +130,7 @@ export function openAddSheet({ onSaved, initial = {} } = {}) {
     locationName: typeof initial.locationName === 'string' ? initial.locationName : '',
     ...(reuseDate ? { date: reuseDate } : {}),
     reuse: initial.reuse ? { date: Boolean(reuseDate), place: (hasPin || initial.locationName) ? (initial.locationName || 'vorige pin') : null } : null,
-  }), { onSaved });
+  }), { onSaved, wizard });
 }
 
 /**
@@ -165,7 +166,7 @@ export function openEditSheet(sighting, { onSaved } = {}) {
 }
 
 // ── Interne implementatie ─────────────────────────────────
-function _openSightingForm(mode, initialState, { onSaved, editId, baseUpdatedAt = null } = {}) {
+function _openSightingForm(mode, initialState, { onSaved, editId, baseUpdatedAt = null, wizard = false } = {}) {
   // An already closed sheet lingers for 300ms for its exit animation.
   // Allow immediate reopening; never let a stale overlay silently drop the new route.
   const previous = document.getElementById('addSightingSheet');
@@ -184,8 +185,9 @@ function _openSightingForm(mode, initialState, { onSaved, editId, baseUpdatedAt 
   const ov = document.createElement('div');
   ov.className = 'sheet-overlay';
   ov.id = 'addSightingSheet';
+  ov.classList.toggle('manual-observation-overlay', wizard);
 
-  ov.innerHTML = `
+  ov.innerHTML = wizard ? manualObservationMarkup(title) : `
     <div class="sheet" role="dialog" aria-modal="true" aria-label="${escHtml(title)}">
       <div class="sheet__handle"></div>
       <div class="sheet__header">
@@ -215,9 +217,12 @@ function _openSightingForm(mode, initialState, { onSaved, editId, baseUpdatedAt 
   ctx_audioInputs.set(fileInput, audioInput);
 
   document.body.appendChild(ov);
+  const app = document.getElementById('app');
+  const appWasInert = app.inert;
+  if (wizard) app.inert = true;
   requestAnimationFrame(() => { if (ov.isConnected) ov.classList.add('open'); });
 
-  const ctx = { destroyed: false, cancelPinPicker: null, locationRevision: 0, mediaChecking: false, detailsOpen: isEdit,
+  const ctx = { wizard, destroyed: false, cancelPinPicker: null, locationRevision: 0, mediaChecking: false, detailsOpen: isEdit,
     // Vervolgcorrectie R08: de opnamen zoals ze waren toen het formulier opende (conflictdetectie).
     loadedAudioIds: [...(initialState.existingAudioIds || [])],
     // UX-01A: concept. Wijzigingen tellen pas na een handeling van de gebruiker (automatische GPS niet).
@@ -236,6 +241,8 @@ function _openSightingForm(mode, initialState, { onSaved, editId, baseUpdatedAt 
     window.removeEventListener('pagehide', onPageHide);
     document.getElementById('sightingLeaveDialog')?.remove();
     ctx.cancelPinPicker?.();
+    ctx.manual?.dispose();
+    if (wizard) app.inert = appWasInert;
     ov.classList.remove('open');
     ov.inert = true;
     if (trigger?.isConnected) trigger.focus({ preventScroll: true });
@@ -327,17 +334,28 @@ function _openSightingForm(mode, initialState, { onSaved, editId, baseUpdatedAt 
   audioInput.addEventListener('change', () => ctx.markTouched());
 
   const onEscape = event => {
-    if (event.key !== 'Escape' || ov.inert || !ov.contains(document.activeElement)) return;
-    event.preventDefault();
-    requestClose();
+    if (ov.inert || !ov.contains(document.activeElement)) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      requestClose();
+    }
+    if (!wizard || event.key !== 'Tab') return;
+    const controls = [...ov.querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled)')]
+      .filter(control => control.checkVisibility?.() ?? control.getClientRects().length);
+    const from = event.shiftKey ? controls[0] : controls.at(-1);
+    if (from && document.activeElement === from) {
+      event.preventDefault();
+      (event.shiftKey ? controls.at(-1) : controls[0]).focus();
+    }
   };
   document.addEventListener('keydown', onEscape);
   submit.addEventListener('click', () => _submitForm(ov, close, onSaved, { isEdit, editId, ctx }));
   ov.addEventListener('click', e => { if (e.target === ov) requestClose(); });
-  ov.querySelector('.sheet__handle').addEventListener('click', requestClose);
+  ov.querySelector('.sheet__handle')?.addEventListener('click', requestClose);
   ov.querySelector('#addSheetCancel').addEventListener('click', requestClose);
 
-  _bindFormEvents(ov, fileInput, close, onSaved, { isEdit, editId, ctx });
+  if (wizard) _bindManualForm(ov, ctx);
+  else _bindFormEvents(ov, fileInput, close, onSaved, { isEdit, editId, ctx });
   if (!isEdit) _decidePlace(ov);
   _offerDraft(ov, ctx, isEdit, close);
 }
@@ -766,12 +784,15 @@ function _linkPlace(ov, id) {
 
 function _renderHint(ov) {
   const hint = ov.querySelector('#coordsHint');
-  if (hint) hint.innerHTML = _coordsHintText();
+  if (hint) {
+    hint.innerHTML = ov.classList.contains('manual-observation-overlay') && !validPin(_state.lat, _state.lon)
+      ? 'Je kunt ook zonder locatie opslaan.' : _coordsHintText();
+  }
   const clearPin = ov.querySelector('#sightClearPin');
   if (clearPin) clearPin.hidden = !validPin(_state.lat, _state.lon);
 }
 
-function _bindPlaceHint(ov) {
+function _bindPlaceHint(ov, onChanged) {
   const hint = ov.querySelector('#coordsHint');
   if (!hint) return;
   hint.addEventListener('click', event => {
@@ -787,7 +808,69 @@ function _bindPlaceHint(ov) {
       _clearAutoName(ov);
       _state.placeId = null; offer.separate = false; _renderHint(ov);
     }
+    onChanged?.();
   });
+}
+
+function _bindManualForm(ov, ctx) {
+  const places = () => loadPlaces().filter(place => validPin(place.lat, place.lon))
+    .sort((a, b) => a.name.localeCompare(b.name, 'nl'));
+  const applyPosition = (lat, lon, accuracyM) => {
+    ctx.locationRevision++;
+    Object.assign(_state, {
+      lat, lon, placeId: null, pinAccuracyExactM: accuracyM,
+      pinAccuracyM: Number.isFinite(accuracyM) ? Math.round(accuracyM) : null,
+    });
+    _decidePlace(ov);
+    ctx.manual.renderLocation();
+    ctx.markTouched();
+  };
+  ctx.manual = bindManualObservation(ov, {
+    getState: () => _state, today: isoToday, getPlaces: places,
+    onName: () => _renderHint(ov),
+    onPlace: id => {
+      const place = places().find(item => item.id === id);
+      if (!place) return;
+      ctx.locationRevision++;
+      Object.assign(_state, {
+        placeId: place.id, lat: place.lat, lon: place.lon, pinAccuracyM: null, pinAccuracyExactM: null,
+        locationName: place.name, autoLocationName: place.name, placeOffer: null,
+      });
+      _renderHint(ov);
+      ctx.manual.renderLocation();
+      ctx.markTouched();
+    },
+    onPin: () => {
+      ctx.locationRevision++;
+      ctx.cancelPinPicker?.();
+      ctx.cancelPinPicker = openPinPicker({
+        lat: _state.lat, lon: _state.lon, zoomControl: true,
+        onClose: () => { ctx.cancelPinPicker = null; },
+        onConfirm: coords => applyPosition(coords.lat, coords.lon, coords.accuracyM),
+      });
+    },
+    onClear: () => {
+      ctx.locationRevision++;
+      Object.assign(_state, { lat: null, lon: null, placeId: null, pinAccuracyM: null, pinAccuracyExactM: null, placeOffer: null });
+      _clearAutoName(ov);
+      _renderHint(ov);
+      ctx.manual.renderLocation();
+      ctx.markTouched();
+    },
+    onGps: async () => {
+      const revision = ++ctx.locationRevision;
+      const { coords } = await requestPosition({ timeout: 10000, maximumAge: 60000 }, { ask: true });
+      if (ctx.destroyed || ctx.saving || revision !== ctx.locationRevision) return 'ignored';
+      if (!coords) return 'unavailable';
+      applyPosition(coords.latitude, coords.longitude, coords.accuracy);
+      return 'ok';
+    },
+  });
+  _bindPlaceHint(ov, () => ctx.manual.renderLocation());
+  ctx.refresh = () => {
+    _decidePlace(ov);
+    ctx.manual.restoreDraft();
+  };
 }
 
 // ── Events ─────────────────────────────────────────────────
@@ -1060,12 +1143,7 @@ function _bindFormEvents(ov, fileInput, close, onSaved, { isEdit, editId, ctx })
     for (const file of files) {
       try {
         const type = sightingAudioType(file);
-        if (!type) throw new Error('Geen ondersteund geluidsformaat');
-        // Zelfde inhoudscontrole als de ZIP-voorcontrole en import (correctie R08, P2).
-        const problem = audioBytesProblem(new Uint8Array(await file.slice(0, 1 << 20).arrayBuffer()), type, { totalLength: file.size });
-        if (problem) throw new Error(problem);
-        // Originele bytes ongewijzigd; alleen het type wordt vastgelegd als de kiezer het niet gaf.
-        const blob = file.type === type ? file : new Blob([file], { type });
+        const blob = await checkSightingAudio(file, type);
         const objectUrl = await openMediaPreview(blob, 'audio');   // moet hier echt afspeelbaar zijn
         if (ctx.destroyed) { URL.revokeObjectURL(objectUrl); return; }
         _state.audioFiles.push({ tempId: 'au_' + _uid(), file, blob, type, objectUrl });
@@ -1152,6 +1230,7 @@ async function _submitForm(ov, close, onSaved, { isEdit, editId, ctx }) {
   if (!_state.speciesId) { showToast('Kies eerst een soort', 'warn'); return; }
   const dateInput = ov.querySelector('#sightDate');
   if (!dateInput.validity.valid) {
+    ctx.manual?.showDate();
     dateInput.reportValidity();
     dateInput.focus();
     return;
@@ -1181,6 +1260,7 @@ async function _submitForm(ov, close, onSaved, { isEdit, editId, ctx }) {
   const btn = ov.querySelector('#addSheetSubmit');
   if (!btn || btn.disabled || ctx.mediaChecking || ctx.saving) return;   // guard: voorkomt dubbele submit
   btn.disabled = true;
+  if (ctx.wizard) ov.querySelector('#manualPrevious').disabled = true;
   btn.textContent = 'Opslaan…';
 
   ctx.saving = true;
@@ -1255,7 +1335,10 @@ async function _submitForm(ov, close, onSaved, { isEdit, editId, ctx }) {
             loaded: ctx.loadedAudioIds, removed: _state.deletedAudioIds, added: newAudio.map(audio => audio.id),
           });
           if (dropped.length) console.warn('[sightingForm] koppeling naar ontbrekende opname niet opnieuw opgeslagen', dropped);
-          return { audioIds };
+          return {
+            audioIds,
+            ...(_state.deletedPhotoIds.includes(current.coverPhotoId) ? { coverPhotoId: null } : {}),
+          };
         },
       })
       : await addSighting({ id: sightingId, ...sightingData, createdAt: now, updatedAt: now });
@@ -1273,7 +1356,8 @@ async function _submitForm(ov, close, onSaved, { isEdit, editId, ctx }) {
     content.inert = false;
     cancel.disabled = false;
     btn.disabled = false;
-    btn.textContent = 'Opslaan';
+    btn.textContent = ctx.wizard ? 'Waarneming opslaan' : 'Opslaan';
+    if (ctx.wizard) ov.querySelector('#manualPrevious').disabled = false;
     ctx.touched = true;
     ctx.persistDraft?.();   // UX-01A: na een opslagfout staat de invoer ook na herladen nog klaar
     if (error?.name === 'AudioChangedError') {
@@ -1318,7 +1402,7 @@ async function _submitForm(ov, close, onSaved, { isEdit, editId, ctx }) {
   deleteDraft(ctx.draftKey);   // UX-01A: opgeslagen = geen concept meer
   ctx.draftWritten = false;
   close();
-  if (isEdit) showToast('Waarneming bijgewerkt', 'success');
+  if (isEdit || ctx.wizard) showToast(isEdit ? 'Waarneming bijgewerkt' : 'Waarneming opgeslagen', 'success');
   else _showSavedActions(savedSighting, onSaved);
   onSaved?.(savedSighting);
 }

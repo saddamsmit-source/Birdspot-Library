@@ -43,6 +43,7 @@ from datetime import date
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from observation_test_controls import open_legacy_observation_form
 
 # ── Pad + server ────────────────────────────────────────────────────────────────
 REPO     = Path(__file__).resolve().parent.parent
@@ -122,7 +123,7 @@ def _go_home(page):
     page.wait_for_timeout(500)
 
 def _open_fab(page):
-    page.locator('#fab').click(force=True);page.locator('[data-quick-action="seen"]').click()
+    open_legacy_observation_form(page)
     page.wait_for_timeout(600)
 
 def _sheet_click(sheet_locator, selector):
@@ -733,7 +734,7 @@ with sync_playwright() as pw:
             sp.screenshot(path=str(SHOTS / f"phase_d_sightings_{width}px.png"))
 
             # Screenshot: add-form open
-            sp.locator('#fab').click(force=True);sp.locator('[data-quick-action="seen"]').click()
+            open_legacy_observation_form(sp)
             sp.wait_for_timeout(600)
             sp.screenshot(path=str(SHOTS / f"phase_d_addform_{width}px.png"))
 

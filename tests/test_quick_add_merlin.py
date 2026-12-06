@@ -35,14 +35,17 @@ def add_species(sheet, birds):
 
 
 def check(page, width):
-    page.locator('#birdspotSplashSkip').click()
+    page.locator('#birdspotSplash').wait_for(state='detached', timeout=20000)
     page.locator('#fab').click()
     page.get_by_role('dialog').get_by_role('button', name='Waarneming toevoegen').click()
     expect(page.locator('#quickAddSheet')).to_have_count(0)
     expect(page.locator('#addSightingSheet')).to_be_visible()
-    expect(page.locator('input[name="observationMethod"]:checked')).to_have_value('seen')
-    expect(page.locator('input[name="observationMethod"][value="heard"]')).to_be_visible()
+    page.locator('#spPickerSearch').fill('pimpelmees')
+    page.locator('#spPickerList [data-id="sp030"]').click()
+    expect(page.locator('#sightMethodGroup [data-observation-method="seen"]')).to_be_visible()
+    expect(page.locator('#sightMethodGroup [data-observation-method="heard"]')).to_be_visible()
     page.locator('#addSheetCancel').click()
+    page.get_by_role('button', name='Wijzigingen verwerpen').click()
 
     sheet = open_sound(page)
     expect(sheet.locator('#soundSave')).to_be_disabled()

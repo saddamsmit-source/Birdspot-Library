@@ -45,6 +45,7 @@
   <link rel="stylesheet" href="styles/species-guide.css">
   <link rel="stylesheet" href="styles/bird-id.css">
   <link rel="stylesheet" href="styles/observation-grid.css">
+  <link rel="stylesheet" href="styles/manual-observation.css">
   <link rel="preload" as="image" type="image/avif" href="assets/aviandra-intro-still.avif" fetchpriority="low">
 
   <link rel="preload" as="font" type="font/woff" href="assets/fonts/aviandra-wordmark.woff" crossorigin>
@@ -82,6 +83,7 @@
   <!-- ══ APP ROOT ════════════════════════════════════════ -->
   <div id="app" data-starting>
     <div class="app-backbar" id="appBackBar" hidden>
+      <div id="appObservationBrand" hidden></div>
       <button type="button" id="appBack"><span aria-hidden="true">‹</span> Terug</button>
       <h1 id="appObservationTitle" hidden>Mijn waarnemingen</h1>
       <button type="button" id="appAccountButton" class="app-header__avatar" data-route="profile" aria-label="Accountinstellingen">

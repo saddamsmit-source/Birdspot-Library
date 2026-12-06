@@ -1,7 +1,7 @@
 /**
  * UX-01A — kleine keuzedialoog (geen browser confirm), in de bestaande .confirm-overlay-stijl.
  *
- * choices: [{ value, label, kind: 'primary'|'secondary'|'danger', cancel?: true }]
+ * choices: [{ value, label, kind: 'primary'|'secondary'|'danger', cancel?: true, thumbnail?: string }]
  * - De keuze met cancel:true is de veilige keuze: Escape, browser-terug (navigation.js klikt
  *   .confirm-cancel) en een tik naast de dialoog kiezen die.
  * - Focus start op de eerste keuze en blijft in de dialoog.
@@ -35,7 +35,7 @@ export function choiceDialog({ title, body, note = '', choices, id = 'choiceDial
         <div class="confirm-dialog__body" id="${id}Body">${escHtml(body)}${note ? `<p class="choice-dialog__note">${escHtml(note)}</p>` : ''}</div>
         <div class="choice-dialog__actions">
           ${choices.map(choice => `<button type="button" data-choice="${escHtml(choice.value)}"
-            class="${choice.kind === 'danger' ? 'btn-danger' : choice.kind === 'primary' ? 'btn-primary' : 'btn-secondary'}${choice === safe ? ' confirm-cancel' : ''}">${escHtml(choice.label)}</button>`).join('')}
+            class="${choice.kind === 'danger' ? 'btn-danger' : choice.kind === 'primary' ? 'btn-primary' : 'btn-secondary'}${choice === safe ? ' confirm-cancel' : ''}">${choice.thumbnail ? `<img alt="" src="${escHtml(choice.thumbnail)}">` : ''}${escHtml(choice.label)}</button>`).join('')}
         </div>
       </div>`;
     const previous = document.activeElement;
