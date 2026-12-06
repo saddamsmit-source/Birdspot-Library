@@ -5,6 +5,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from playwright.sync_api import expect, sync_playwright
+from observation_test_controls import close_observation_detail
 from test_bird_id import make_context, open_capture, screenshot, serve, start_page, stop_and_open
 from test_observation_grid import CONTRAST, SIZES, grid, manual, nav, tile
 
@@ -54,19 +55,18 @@ def assert_example(page):
 def sample_routes(page, output=None):
     tile(page, 'sp030').click()
     expect(page.get_by_role('heading', name='Pimpelmees')).to_be_visible()
-    expect(page.locator('#sightingCards .sight-card')).to_have_count(2)
+    expect(page.locator('#sightingCards [data-id]')).to_have_count(2)
     for row_id, text in [('example-pimpelmees-pin', 'GPS-pin'), ('example-pimpelmees-sound', 'via Bird ID')]:
         page.locator(f'[data-id="{row_id}"]').click()
-        sheet = page.get_by_role('dialog', name='Pimpelmees')
+        sheet = page.locator('#detailSightingSheet[data-collection-detail]')
         expect(sheet).to_contain_text(text)
         expect(sheet.get_by_text('Voorbeeldgegevens', exact=True)).to_be_visible()
         expect(sheet.locator('#detailEdit, #detailDelete, #detailAddPhoto, #detailSelfCheck')).to_have_count(0)
         screenshot(page, output, f'na-voorbeeld-{row_id.rsplit("-", 1)[1]}')
-        sheet.locator('#detailClose').click()
+        close_observation_detail(page)
         expect(sheet).to_have_count(0)
-    expect(page.locator('.observation-entry__locations')).to_have_count(2)
-    expect(page.locator('#sightingCards')).to_contain_text('Kaartpin')
-    expect(page.locator('#sightingCards')).to_contain_text('Opnamepositie')
+    expect(page.locator('#sightingCards')).to_contain_text('Voorbeeldplek · Waterkant')
+    expect(page.locator('#sightingCards')).to_contain_text('Gehoord')
     page.locator('#appBack').click()
     assert_example(page)
 
@@ -127,7 +127,7 @@ def visual(browser, url, output, reference=None):
         if width == 390:
             assert example.locator('.observation-tile').last.evaluate('tile => tile.getBoundingClientRect().bottom <= document.querySelector("#app-nav").getBoundingClientRect().top')
             tile(example, 'sp030').click()
-            expect(example.locator('#sightingCards .sight-card')).to_have_count(2)
+            expect(example.locator('#sightingCards [data-id]')).to_have_count(2)
             screenshot(example, output, 'na-voorbeeld-pimpelmees')
         example.close()
 

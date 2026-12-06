@@ -27,6 +27,7 @@ import tempfile
 import threading
 from pathlib import Path
 
+from observation_test_controls import close_observation_detail, registration_status
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -183,12 +184,7 @@ def main():
 
             # ── U6 nieuwe UI met bestaande gegevens ───────────────────
             p.evaluate("async () => { const a = await import('/src/app.js'); a.navigate('sightings', { force: true }); }")
-            pills = {}
-            for kind in ('sp045', 'sp046'):
-                p.locator(f'[data-collection-group="{kind}"]').click(timeout=10000)
-                p.locator('#sightingCards .sight-card').first.wait_for(timeout=10000)
-                pills.update(p.evaluate("() => Object.fromEntries([...document.querySelectorAll('.sight-card')].map(c => [c.dataset.id, c.querySelector('.sighting-status-pill')?.textContent.trim() || null]))"))
-                p.locator('#appBack').click()
+            pills = {sid: registration_status(p, sid) for sid in ('s04', 's05', 's06')}
             p.locator('#fab').click()
             p.locator('[data-quick-action="seen"]').click()
             resume = p.get_by_role('button', name='Concept hervatten')
@@ -225,10 +221,10 @@ def main():
             n_cards = p.locator('#sightingCards .observation-tile').evaluate_all(
                 'tiles => tiles.reduce((total,tile) => total + Number(tile.dataset.registrationCount), 0)')
             p.locator('[data-collection-group="sp045"]').click()
-            p.locator('.sight-card[data-id="s06"]').click()
+            p.locator('[data-id="s06"]').click()
             p.locator('#detailSightingSheet.open').wait_for(timeout=8000)
             detail_ok = 'Controle onbekend' in p.locator('#detailSightingSheet').inner_text()
-            p.locator('#detailClose').click()
+            close_observation_detail(p)
             p.evaluate("async () => { sessionStorage.setItem('birdspot-open-species', 'sp094'); const a = await import('/src/app.js'); a.navigate('species', { force: true }); }")
             img_ok = True
             try:

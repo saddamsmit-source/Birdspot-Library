@@ -16,6 +16,7 @@ import wave
 import zipfile
 import zlib
 
+from observation_test_controls import close_observation_detail, registration_card
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, expect, sync_playwright
 
 
@@ -497,13 +498,15 @@ def review_flow(browser, url, output, download):
     page.locator('#sightingsFilterBtn').click()
     page.locator('#sightingsFilterPanel [data-observation-method="both"]').click()
     expect(page.locator('.observation-tile')).to_have_count(2)
-    expect(page.locator('.observation-tile').first).to_contain_text('1× gezien en gehoord')
-    expect(page.locator('.observation-tile [data-icon="both"]')).to_have_count(2)
+    for row in changed:
+        card = page.locator(f'[data-collection-group="{row["speciesId"]}"]')
+        expect(card.locator('.observation-tile__facts > span > span')).to_have_text(
+            ['1', '1', '1', str(len(row['photoIds']))])
     page.get_by_role('button', name='Lijst', exact=True).click()
-    expect(page.locator('.sight-card .sighting-observed-pill[data-observation-method="both"]')).to_have_count(2)
-    page.locator(f'.sight-card[data-id="{changed[0]["id"]}"]').click()
+    expect(page.locator('.observation-grid--list .observation-tile')).to_have_count(2)
+    registration_card(page, changed[0]['id']).click()
     expect(page.locator('#detailSightingSheet')).to_contain_text('Gezien en gehoord')
-    page.locator('#detailClose').click()
+    close_observation_detail(page)
     page.locator('#appAccountButton').click()
     with page.expect_download() as downloaded:
         page.locator('#btnExport').click()

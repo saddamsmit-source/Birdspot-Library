@@ -1,11 +1,13 @@
 """One species tile, distinct linked observations, and independent screen themes."""
 import argparse
 import json
+import re
 import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
 from playwright.sync_api import expect, sync_playwright
+from observation_test_controls import close_observation_detail
 from test_bird_id import INVENTORY, make_context, screenshot, serve, start_capture, start_page, stop_and_open, file_payload
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -97,15 +99,14 @@ def stop_audio(page):
 
 def choose_group_and_record(page, species, observation_id):
     tile(page, species).click()
-    row = page.locator(f'.observation-entry .sight-card[data-id="{observation_id}"]')
+    row = page.locator(f'.observation-entry__row[data-id="{observation_id}"]')
     expect(row).to_be_visible()
     row.click()
     expect(page.locator('#detailSightingSheet.open')).to_have_count(1)
 
 
 def close_detail(page):
-    page.locator('#detailClose').click()
-    expect(page.locator('#detailSightingSheet')).to_have_count(0)
+    close_observation_detail(page)
 
 
 def video_payload(page):
@@ -180,7 +181,7 @@ def core(browser, url, output, directory):
     grid(page)
     equal_dashboard(page, (0, 1, 0))
     expect(tile(page, 'sp045')).to_have_count(1)
-    expect(tile(page, 'sp045')).to_contain_text('1× gehoord')
+    expect(tile(page, 'sp045')).to_have_accessible_name(re.compile(r'1 waarneming, 0 gezien, 1 gehoord'))
     choose_group_and_record(page, 'sp045', merel_id)
     page.locator('#detailSelfCheck').click()
     page.locator('#selfCheckConfirm').check()
@@ -193,7 +194,7 @@ def core(browser, url, output, directory):
     manual(page, 'sp045', 'Merel', MANUAL_PIN)
     grid(page)
     expect(tile(page, 'sp045')).to_have_attribute('data-registration-count', '2')
-    expect(tile(page, 'sp045')).to_contain_text('1× gezien')
+    expect(tile(page, 'sp045')).to_have_accessible_name(re.compile(r'2 waarnemingen, 1 gezien, 1 gehoord'))
     equal_dashboard(page, (1, 2, 0))
     manual(page, 'sp050', 'Roodborst')
     sound(page, 'multi', ['sp045', 'sp050'])
@@ -212,7 +213,8 @@ def core(browser, url, output, directory):
     expect(page.locator('.observation-entry')).to_have_count(3)
     screenshot(page, output, 'route-02-merel-met-beide-bronnen')
     entry = page.locator('.observation-entry').filter(has=page.locator(f'[data-id="{merel_id}"]'))
-    entry.get_by_role('button', name='Opnamepositie', exact=False).click()
+    entry.locator('button').click()
+    page.locator('#detailOpenRecordingMap').click()
     expect(page.locator('#mapRecordingFocus')).to_contain_text('Opnamepositie')
     expect(page.locator('.map-recording-position')).to_have_count(1)
     expect(page.locator('.bird-pin')).to_have_count(1)
@@ -223,8 +225,8 @@ def core(browser, url, output, directory):
     close_detail(page)
     grid(page)
     manual_id = next(row['id'] for row in mixed['sightings'] if row['speciesId'] == 'sp045' and not row.get('birdId'))
-    tile(page, 'sp045').click()
-    page.get_by_role('button', name='Kaartpin', exact=False).click()
+    choose_group_and_record(page, 'sp045', manual_id)
+    page.get_by_role('button', name='Bekijk op kaart', exact=True).click()
     expect(page.locator(f'#mapSheetBody [data-sighting="{manual_id}"]')).to_have_attribute('aria-current', 'true')
     screenshot(page, output, 'route-04-handmatige-kaartpin')
     page.locator('#mapSheetClose').click()
@@ -411,7 +413,7 @@ def visual(browser, url, output, before=False):
             prefix = 'voor' if before else 'na'
             if not before:
                 expect(tile(page, 'sp075')).to_contain_text('IJsvogel')
-                expect(tile(page, 'sp075').locator('.observation-tile__source')).to_have_text('Eigen soortfoto')
+                expect(tile(page, 'sp075').locator('.observation-tile__source')).to_have_text('Eigen foto')
                 expect(tile(page, 'sp063').locator('.observation-tile__source')).to_have_text('Gidsfoto')
                 page.locator('#sightingCards').evaluate("""grid => {
                   const n = getComputedStyle(grid).gridTemplateColumns.split(' ').length;

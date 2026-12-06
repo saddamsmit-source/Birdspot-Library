@@ -103,17 +103,22 @@ def main():
             expect(p.locator('#sdShowOnMap')).to_be_visible()
             p.locator('[data-sd-tab="mijn"]').click()
             open_species_registrations(p, 'sp243')
-            pins = p.locator('.observation-entry__locations button')
-            expect(pins).to_have_count(2)
-            assert sorted(pins.all_inner_texts()) == ['Kaartpin · Kijkhut Lauwersmeer', 'Kaartpin · Oostvaardersplassen']
+            expect(p.locator('.observation-entry__row')).to_have_count(2)
+            assert sorted(p.locator('.observation-entry__place').all_inner_texts()) == ['Kijkhut Lauwersmeer', 'Oostvaardersplassen']
             p.screenshot(path=str(SHOTS / "map_k5_species_where_390.png"))
-            p.get_by_role('button', name='Kaartpin · Kijkhut Lauwersmeer', exact=True).click()
+            p.locator('.observation-entry__row[data-id="a1"]').click()
+            p.get_by_role('button', name='Bekijk op kaart', exact=True).click()
             p.locator("#mapDetailSheet.open").wait_for(timeout=10000)
             p.locator(".place-stats").wait_for(timeout=5000)
             assert p.locator("#mapSheetName").inner_text() == "Kijkhut Lauwersmeer"
             expect(p.locator('#mapSheetBody [data-sighting="a1"]')).to_have_attribute('aria-current', 'true')
+            assert p.evaluate("() => window.__birdspotMapTest.map.getCenter()") == {"lat": 53.371, "lng": 6.201}
+            assert p.evaluate("() => window.__birdspotMapTest.map.items.find(layer => layer.opts.className === 'map-focused-sighting')?.ll") == [53.371, 6.201]
             p.go_back()
-            expect(pins).to_have_count(2)
+            expect(p.locator('#detailOpenMap')).to_be_focused()
+            p.go_back()
+            expect(p.locator('.observation-entry__row')).to_have_count(2)
+            expect(p.locator('.observation-entry__row[data-id="a1"]')).to_be_focused()
             print("K5-04 OK — van soort naar plek op de kaart")
 
             assert not errors, errors

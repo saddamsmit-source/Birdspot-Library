@@ -214,15 +214,12 @@ def main():
                 }""")
                 card = registration_card(page, sighting_id)
                 card.wait_for(state="visible", timeout=15000)
-                assert "Koolmees" in card.inner_text()
-                page.wait_for_function("""id => {
-                  const card = document.querySelector('.sight-card[data-id="' + id + '"]');
-                  const images = card ? [...card.querySelectorAll('img')] : [];
-                  return images.some(i => i.complete && i.naturalWidth === 24);
-                }""", arg=sighting_id, timeout=15000)
                 card.click()
                 page.locator("#detailSightingSheet").wait_for(state="visible", timeout=12000)
+                page.wait_for_function("""() => [...document.querySelectorAll('#detailSightingSheet img')]
+                  .some(img => img.complete && img.naturalWidth === 24)""", timeout=15000)
                 page.locator(".observation-detail__extra > summary").click()
+                assert "Koolmees" in page.locator("#detailSightingSheet").inner_text()
                 assert NOTE in page.locator("#detailSightingSheet").inner_text()
                 page.screenshot(path=str(SHOTS / "offline_new_sighting_390.png"), full_page=True)
                 print("PILOT-03 PASS — offline new tab, sighting + decoded thumbnail + detail")

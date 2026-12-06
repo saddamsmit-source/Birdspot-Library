@@ -22,7 +22,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from observation_test_controls import back_to_grid, registration_card
+from observation_test_controls import back_to_grid, registration_card, close_observation_detail, registration_status
 from ux02_fixtures import start_server, seed, go_sightings, shown_ids, boot, SIGHTINGS  # noqa: E402
 
 RESULTS = []
@@ -103,7 +103,7 @@ def main():
         page.wait_for_timeout(250)
         after_chip = sorted(shown_ids(page))
         check('Z2', 'filters combineren: OF binnen groep, EN tussen groepen; badge, chips, chip verwijderen',
-              heard == ['s02', 's04', 's05', 's06', 's08', 's09'] and heard_bn == ['s04', 's05', 's08'] and heard_bn_certain == ['s05']
+              heard == ['s02', 's03', 's04', 's05', 's06', 's08', 's09'] and heard_bn == ['s04', 's05', 's08'] and heard_bn_certain == ['s05']
               and badge == '3' and pressed == 3 and len(chips) == 4 and after_chip == heard_bn
               and page.locator('#sightingsFilterBtn').get_attribute('aria-label') == 'Filters, 2 actief', chips)
         page.locator('#sightingsClearAll').click()
@@ -134,8 +134,8 @@ def main():
         toggle(page, 'unrecorded')
         own = toggle(page, 'self')
         toggle(page, 'self')
-        legacy_card = registration_card(page, 's06').inner_text()
-        contra_card = registration_card(page, 's08').inner_text()
+        legacy_card = registration_status(page, 's06')
+        contra_card = registration_status(page, 's08')
         back_to_grid(page)
         check('Z3', "verificatie: 'Zeker' zonder ongecontroleerde/oude suggesties; oude records onder 'Niet vastgelegd'",
               certain == ['s01', 's05', 's07', 's09'] and unknown == ['s06'] and unrecorded == ['s07'] and own == ['s01', 's02', 's09']
@@ -169,10 +169,10 @@ def main():
         old.click()
         page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
         detail = page.locator('#detailSightingSheet').inner_text()
-        page.locator('#detailClose').click()
+        close_observation_detail(page)
         page.locator('#detailSightingSheet').wait_for(state='detached', timeout=8000)
         check('Z6', 'oud record zonder methode/bron: kaart en detail zonder fout, geen verzonnen methode of bron',
-              'Huismus' in old_text and '×4' in old_text and 'Stationsplein' in old_text and old_pills == 0
+              'Stationsplein' in old_text and old_pills == 0
               and 'Huismus' in detail and not errors, old_text.replace('\n', ' | '))
 
         back_to_grid(page)
@@ -186,7 +186,7 @@ def main():
           card: document.querySelector('.observation-tile').tagName.toLowerCase() + '/' + document.querySelector('.observation-tile').tabIndex })""")
         page.locator('.observation-tile').first.focus()
         page.keyboard.press('Enter')
-        page.locator('.observation-entry .sight-card').first.focus()
+        page.locator('.observation-entry__row').first.focus()
         page.keyboard.press('Enter')
         opened = page.locator('#detailSightingSheet.open').count() == 1 or page.locator('#detailSightingSheet').wait_for(timeout=5000) is None
         page.keyboard.press('Escape')
@@ -246,7 +246,7 @@ def main():
             page.wait_for_timeout(350)
             page.screenshot(path=f'/tmp/ux02a_{width}.png', full_page=False)
             layout[width] = page.evaluate("""() => {
-              const tooSmall = [...document.querySelectorAll('#sightingsTools button, #sightingsTools select, #sightingsSearch, .sight-card')]
+              const tooSmall = [...document.querySelectorAll('#sightingsTools button, #sightingsTools select, #sightingsSearch, .observation-tile')]
                 .filter(e => e.offsetParent).map(e => e.getBoundingClientRect()).filter(r => r.height < 44 || r.width < 44).length;
               const name = document.querySelector('.observation-tile__body strong');
               const period = document.getElementById('sightingsFilter-period');

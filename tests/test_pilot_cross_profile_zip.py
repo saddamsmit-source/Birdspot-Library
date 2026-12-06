@@ -16,7 +16,7 @@ import zipfile
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
-from observation_test_controls import open_legacy_observation_form, registration_card
+from observation_test_controls import open_legacy_observation_form, registration_card, close_observation_detail
 from guide_recognition_controls import disconnect
 from test_pilot_offline_new_sighting import IMAGE, check_real_photo
 
@@ -225,21 +225,17 @@ def main():
                 }""")
                 card = registration_card(destination, row["id"])
                 card.wait_for(state="visible", timeout=12000)
-                destination.wait_for_function("""id => {
-                  const c = document.querySelector('.sight-card[data-id="' + id + '"]');
-                  return !!c && [...c.querySelectorAll('img')].some(
-                    img => img.complete && img.naturalWidth === 24
-                  );
-                }""", arg=row["id"], timeout=12000)
                 card.click()
                 destination.locator("#detailSightingSheet").wait_for(state="visible")
+                destination.wait_for_function("""() => [...document.querySelectorAll('#detailSightingSheet img')]
+                  .some(img => img.complete && img.naturalWidth === 24)""", timeout=15000)
                 destination.locator(".observation-detail__extra > summary").click()
                 assert MARKER in destination.locator("#detailSightingSheet").inner_text()
                 print("CROSS-06 PASS — second isolated profile reopened offline and decoded restored image")
 
                 # CROSS-07 — reimport must not duplicate sighting or binary.
                 dest_context.set_offline(False)
-                destination.locator("#detailClose").click()
+                close_observation_detail(destination)
                 profile(destination)
                 import_archive(destination, dest_zip)
                 assert len(current(destination)) == 1 and count_photos(destination) == 1

@@ -1,9 +1,20 @@
 import { getMediaMetadata, sightingAudioType } from '../../data/db.js';
-import { speciesTally } from './evidence.js';
+import { observedBySound, observedVisually, speciesTally } from './evidence.js';
 import { attachSightingMedia } from '../../data/sightings.js';
 import { privatePhoto } from '../../data/placeEnv.js';
 import { openMediaPreview } from '../../utils/validateMedia.js';
 import { checkSightingAudio } from '../../data/sightingAudio.js';
+import { appIcon } from '../../utils/icons.js';
+import { isObservationPhoto } from './observationCover.js';
+
+export function uniqueObservations(sightings) {
+  const seen = new Set();
+  return sightings.filter(sighting => {
+    if (typeof sighting?.id !== 'string' || seen.has(sighting.id)) return false;
+    seen.add(sighting.id);
+    return true;
+  });
+}
 
 /** Match both current links and older records that store the link on the media itself. */
 export async function observationMedia(sightings) {
@@ -23,20 +34,35 @@ export async function observationMedia(sightings) {
   }));
 }
 
-export function observationTotals(sightings, media) {
+export function observationCounts(sightings, media) {
   const photos = new Set();
-  for (const items of media?.values() || []) {
-    for (const item of items) if (item.type.startsWith('image/')) photos.add(item.id);
+  let seen = 0;
+  let heard = 0;
+  for (const sighting of sightings) {
+    if (observedVisually(sighting)) seen++;
+    if (observedBySound(sighting)) heard++;
+    for (const item of media?.get(sighting.id) ?? []) {
+      if (isObservationPhoto(item, sighting)) photos.add(item.id);
+    }
   }
-  return { species: speciesTally(sightings).counting.size, sightings: sightings.length, photos: media ? photos.size : '—' };
+  return { sightings: sightings.length, seen, heard, photos: photos.size };
+}
+
+export function observationTotals(sightings, media) {
+  const rows = uniqueObservations(sightings);
+  return {
+    species: speciesTally(rows).counting.size,
+    sightings: rows.length,
+    photos: media ? observationCounts(rows, media).photos : '—',
+  };
 }
 
 export function observationStatsMarkup(totals) {
   return `<section class="observation-stats" aria-label="Mijn verzameling">
-    <dl><div><dt>Soorten</dt><dd id="observedSpeciesTotal">${totals.species}</dd></div>
-    <div><dt>Waarnemingen</dt><dd id="observationTotal">${totals.sightings}</dd></div>
-    <div><dt>Foto’s</dt><dd id="observationPhotoTotal">${totals.photos}</dd></div></dl>
-    <button type="button" class="observation-insights">Mijn Inzichten <span aria-hidden="true">→</span></button>
+    <dl><div><dt>${appIcon('bird')}<span class="visually-hidden">Unieke soorten</span></dt><dd id="observedSpeciesTotal">${totals.species}</dd></div>
+    <div><dt>${appIcon('calendarCheck')}<span class="visually-hidden">Waarnemingen</span></dt><dd id="observationTotal">${totals.sightings}</dd></div>
+    <div><dt>${appIcon('camera')}<span class="visually-hidden">Eigen foto’s</span></dt><dd id="observationPhotoTotal">${totals.photos}</dd></div></dl>
+    <button type="button" class="observation-insights">Mijn inzichten ${appIcon('arrowRight')}</button>
     </section>`;
 }
 

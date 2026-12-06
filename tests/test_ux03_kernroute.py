@@ -20,7 +20,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ux02_fixtures import start_server, boot, go_sightings, rows  # noqa: E402
-from observation_test_controls import click_detail_action, open_species_registrations, registration_card, registration_ids
+from observation_test_controls import click_detail_action, open_species_registrations, registration_card, registration_ids, close_observation_detail
 
 RESULTS = []
 NOTE = 'Kernroute UX-03 zang op de schoorsteen'
@@ -140,7 +140,7 @@ def main():
         page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
         page.locator('.observation-detail__extra > summary').click()
         detail = page.locator('#detailSightingSheet').inner_text()
-        page.locator('#detailClose').click()
+        close_observation_detail(page)
         page.wait_for_timeout(300)
         page.evaluate("async () => { sessionStorage.setItem('birdspot-open-species', 'sp045'); const a = await import('/src/app.js'); a.navigate('species', { force: true }); }")
         page.locator('#sdTab-mijn').click(timeout=15000)

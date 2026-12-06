@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
-from observation_test_controls import open_legacy_observation_form, click_detail_action, registration_card
+from observation_test_controls import open_legacy_observation_form, click_detail_action, registration_card, close_observation_detail
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ux02_fixtures import start_server, seed, go_sightings, boot, SIGHTINGS, PLACES  # noqa: E402
@@ -176,11 +176,11 @@ def main():
         for sid in ('s04', 's06', 's08'):
             registration_card(page, sid).click()
             page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
-            texts[sid] = (page.locator('#detailSightingSheet').inner_text(), page.locator('#detailSightingSheet .detail-summary').inner_text())
+            texts[sid] = (page.locator('#detailSightingSheet').inner_text(), page.locator('#detailSightingSheet :is(.detail-summary, .observation-record)').inner_text())
             if sid == 's06':
                 small['detail'], noname['detail'], contrast['detail'] = (page.evaluate(SMALL, '#detailSightingSheet'), page.evaluate(NONAME, '#detailSightingSheet'),
                                                                          page.evaluate(SWEEP, '#detailSightingSheet'))
-            page.locator('#detailClose').click()
+            close_observation_detail(page)
             page.locator('#detailSightingSheet').wait_for(state='detached', timeout=8000)
         # formulier + kiezer + echte meldingen
         open_form(page)
@@ -239,7 +239,7 @@ def main():
                 registration_card(page, 's06').click()
                 page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
                 contrast['donker-detail'] = page.evaluate(SWEEP, '#detailSightingSheet')
-                page.locator('#detailClose').click()
+                close_observation_detail(page)
                 page.wait_for_timeout(300)
                 page.evaluate("async () => { sessionStorage.setItem('birdspot-open-species', 'sp045'); const a = await import('/src/app.js'); a.navigate('species', { force: true }); }")
                 page.locator('#sdTab-mijn').wait_for(timeout=15000)

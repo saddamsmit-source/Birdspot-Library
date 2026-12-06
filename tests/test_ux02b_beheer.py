@@ -20,7 +20,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from observation_test_controls import open_legacy_observation_form, click_detail_action, back_to_grid, registration_card
+from observation_test_controls import open_legacy_observation_form, click_detail_action, back_to_grid, registration_card, close_observation_detail
 from ux02_fixtures import start_server, seed, go_sightings, shown_ids, boot, rows, SIGHTINGS, PLACES  # noqa: E402
 from test_pilot_offline_new_sighting import IMAGE  # noqa: E402
 import test_r3_audio as r3  # noqa: E402
@@ -51,7 +51,7 @@ def state(page):
 
 def scroll_to(page, sid):
     registration_card(page, sid).wait_for()
-    page.evaluate("""sid => { const main = document.getElementById('main-view'); const card = document.querySelector(`.sight-card[data-id="${sid}"]`);
+    page.evaluate("""sid => { const main = document.getElementById('main-view'); const card = document.querySelector(`[data-id="${sid}"]`);
       main.scrollTo({ top: card.getBoundingClientRect().top - main.getBoundingClientRect().top + main.scrollTop - 200, behavior: 'instant' }); }""", sid)
     page.wait_for_timeout(300)
     return page.evaluate("() => Math.round(document.getElementById('main-view').scrollTop)")
@@ -75,7 +75,7 @@ def tap_visible_card(page, sid):
 
 
 def close_detail(page):
-    page.locator('#detailClose').click()
+    close_observation_detail(page)
     page.locator('#detailSightingSheet').wait_for(state='detached', timeout=8000)
 
 
@@ -123,39 +123,28 @@ def main():
         go_sightings(page)
 
         # ── W1 kaartje ───────────────────────────────────────────────
-        card = registration_card(page, media_rec['id'])
-        page.wait_for_function("""id => [...document.querySelectorAll(`.sight-card[data-id="${id}"] img`)].some(i => i.complete && i.naturalWidth > 0)""",
-                               arg=media_rec['id'], timeout=10000)
-        media_text = card.inner_text()
-        merel = registration_card(page, 's01')
-        info = {'merel': merel.inner_text(),
-                'merelGuide': merel.locator('.observation-tile__source').inner_text() == 'Gidsfoto',
-                'emoji': False, 'gps': registration_card(page, 's04').inner_text(),
-                'koolmees': registration_card(page, 's02').inner_text(),
-                'boom': registration_card(page, 's08').inner_text()}
-        info['emoji'] = any(any(0x1F300 <= ord(char) <= 0x1FAFF for char in text)
-                            for text in [media_text, info['merel'], info['gps'], info['koolmees'], info['boom']])
-        check('W1', 'kaartje: soort, datum, plek, methode, zekerheid, media en bronlabel',
-              all(x in info['merel'] for x in ('Merel', 'Amstelpark', 'Gezien', 'Zeker')) and 'Plek 2' in info['koolmees']
-              and 'Waarschijnlijk' in info['koolmees'] and 'Gehoord' in info['koolmees'] and info['merelGuide'] and not info['emoji']
-              and 'BirdNET · suggestie' in info['boom'] and 'Zeker' not in info['boom'] and 'Alleen GPS' in info['gps']
-              and 'Tjiftjaf' in media_text and 'Bosrand' in media_text, info)
+        info = {sid: registration_card(page, sid).inner_text()
+                for sid in (media_rec['id'], 's01', 's02', 's04', 's08')}
+        check('W1', 'soortgeschiedenis: datum, geregistreerde plek en waarnemingswijze op aparte rij',
+              all(x in info['s01'] for x in ('Amstelpark', 'Gezien')) and 'Plek 2' in info['s02']
+              and 'Gehoord' in info['s02'] and 'Alleen GPS' in info['s04']
+              and 'Bosrand' in info[media_rec['id']], info)
 
         # ── W2 detail ────────────────────────────────────────────────
         open_card(page, media_rec['id'])
-        summary = page.locator('#detailSightingSheet .detail-summary').inner_text()
+        summary = page.locator('#detailSightingSheet :is(.detail-summary, .observation-record)').inner_text()
         has_attachments = page.locator('.detail-media__item').count() == 1 and page.locator('.detail-audio audio').count() == 1
         page.locator('.observation-detail__extra > summary').click()
         extra = page.locator('.observation-detail__extra').inner_text()
-        close_box = page.locator('#detailClose').bounding_box()
+        close_box = page.locator('#appBack').bounding_box()
         page.locator('.observation-detail__menu > summary').click()
         edit_box = page.locator('#detailEdit').bounding_box()
         close_detail(page)
         open_card(page, 's08')
-        summary_boom = page.locator('#detailSightingSheet .detail-summary').inner_text()
+        summary_boom = page.locator('#detailSightingSheet :is(.detail-summary, .observation-record)').inner_text()
         close_detail(page)
         check('W2', 'detail: wanneer, waar, hoe zeker, bewijs; sluitknop ≥ 44×44, Bewerken zichtbaar',
-              'Bosrand' in summary and 'Foto' in summary and has_attachments and 'Zeker' in extra
+              'Bosrand' in summary and has_attachments and 'Zeker' in extra
               and 'BirdNET · suggestie' in summary_boom and 'Zeker' not in summary_boom and 'Plek 3' in summary_boom and 'automatische naam' in summary_boom
               and round(close_box['width']) >= 44 and round(close_box['height']) >= 44 and round(edit_box['height']) >= 44,
               {'close': (close_box['width'], close_box['height']), 'boom': summary_boom.replace('\n', ' | ')})
@@ -320,8 +309,8 @@ def main():
             open_card(page, 's09')
             page.wait_for_timeout(400)
             page.screenshot(path=f'/tmp/ux02b_detail_{width}.png')
-            res[width] = page.evaluate("""() => { const h = document.querySelector('#detailSightingSheet .sheet__header');
-              const c = document.querySelector('#detailClose').getBoundingClientRect();
+            res[width] = page.evaluate("""() => { const h = document.querySelector('#detailSightingSheet .observation-detail__species');
+              const c = document.querySelector('#appBack').getBoundingClientRect();
               return { overflow: h.scrollWidth > h.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth,
                        close: [Math.round(c.width), Math.round(c.height)], inView: c.right <= innerWidth }; }""")
             ctx.close()

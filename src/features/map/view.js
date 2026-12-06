@@ -460,9 +460,12 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
     }
     return [...groups.values()];
   }
-  const selectedSighting = geoSightings.find(s => s.id === sightingId);
-  const wanted = placeId || (selectedSighting && (placeById.has(selectedSighting.placeId)
-    ? selectedSighting.placeId : 's:' + selectedSighting.id));
+  const selectedSighting = sightingId && sightings.find(s => s?.id === sightingId);
+  const selectedPin = selectedSighting && validPin(selectedSighting.lat, selectedSighting.lon) ? selectedSighting : null;
+  const selectedSavedPlace = selectedSighting && placeById.get(selectedSighting.placeId);
+  const wanted = selectedSighting
+    ? selectedSavedPlace?.id ?? (selectedPin ? 's:' + selectedSighting.id : null)
+    : placeId;
   const selectedPlace = wanted && (groupByPlace(geoSightings).find(group => group.place.id === wanted) ||
     (placeById.has(wanted) ? { place: placeById.get(wanted), records: [] } : null));
   const point = recording?.location;
@@ -501,7 +504,7 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
   const sheetActions = { onSearchSelect, rememberTarget };
   const linkedSheetActions = { ...sheetActions, linkedDetail, selectedSightingId: sightingId };
   const focusPlace=(place,records,mediaId,options=sheetActions)=>{
-    const point = selectedSighting && options.selectedSightingId === selectedSighting.id ? selectedSighting : place;
+    const point = selectedPin && options.selectedSightingId === selectedPin.id ? selectedPin : place;
     map?.setView([Number(point.lat),Number(point.lon)],Math.max(map.getZoom(),16));
     openPlaceSheet(screenEl,place,records,map,mediaId,options);
   };
@@ -607,9 +610,9 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
     attributionControl: false,
   });
   _mapInstance = map;
-  if (selectedSighting && selectedPlace && window.L.circleMarker &&
-    (Number(selectedSighting.lat) !== Number(selectedPlace.place.lat) || Number(selectedSighting.lon) !== Number(selectedPlace.place.lon))) {
-    window.L.circleMarker([Number(selectedSighting.lat), Number(selectedSighting.lon)], {
+  if (selectedPlace && selectedSighting && window.L.circleMarker) {
+    const point = selectedPin ?? selectedPlace.place;
+    window.L.circleMarker([Number(point.lat), Number(point.lon)], {
       radius: 9, color: '#17140d', fillColor: '#efcb7a', fillOpacity: 1, weight: 3,
       interactive: false, className: 'map-focused-sighting',
     }).addTo(map);
@@ -769,8 +772,10 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
     const st=place.loose?null:placeStats(place,all);
     screenEl.querySelector('#mapSheetIcon').innerHTML='<svg viewBox="0 0 24 24" class="place-sheet__pin"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
     screenEl.querySelector('#mapSheetName').textContent=place.name;
+    const selected = rows.find(row => row.id === selectedSightingId);
+    const position = selected && validPin(selected.lat, selected.lon) ? selected : place;
     screenEl.querySelector('#mapSheetMeta').textContent=
-      Number(place.lat).toFixed(6)+', '+Number(place.lon).toFixed(6)+(st?.last?' · laatst '+fmtDate(st.last):'');
+      Number(position.lat).toFixed(6)+', '+Number(position.lon).toFixed(6)+(st?.last?' · laatst '+fmtDate(st.last):'');
 
     // UX-03R: plekstatistiek is ruwe locatiegegevens (alle registraties, ook suggesties); daarom 'geregistreerd'
     const tile=(n,l)=>'<div class="place-stat"><strong>'+n+'</strong><span>'+l+'</span></div>';
@@ -829,8 +834,9 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
       leaveFor({ route: 'sightings', sightingId: btn.dataset.sighting });
     }));
     if (selectedSightingId) {
-      const selected = [...body.querySelectorAll('[data-sighting]')].find(btn => btn.dataset.sighting === selectedSightingId);
-      selected?.setAttribute('aria-current', 'true');
+      const active = body.querySelector(`[data-sighting="${CSS.escape(selectedSightingId)}"]`);
+      active?.setAttribute('aria-current', 'true');
+      active?.scrollIntoView({ block: 'nearest' });
     }
     if(place.loose)return;
     const favoriteButton = body.querySelector('#placeFavorite');

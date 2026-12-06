@@ -33,7 +33,7 @@ import zipfile
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
-from observation_test_controls import open_legacy_observation_form, click_detail_action, registration_card
+from observation_test_controls import open_legacy_observation_form, click_detail_action, registration_card, close_observation_detail
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_feature_reconciliation import boot  # noqa: E402
@@ -137,7 +137,7 @@ def open_detail(page, sid):
 
 
 def close_detail(page):
-    page.locator('#detailClose').click()
+    close_observation_detail(page)
     page.locator('#detailSightingSheet').wait_for(state='detached', timeout=8000)
 
 

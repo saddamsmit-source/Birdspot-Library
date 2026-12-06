@@ -150,13 +150,10 @@ def main():
                 }""")
                 card = registration_card(page, sighting_id)
                 card.wait_for(state="visible", timeout=12000)
-                page.wait_for_function("""id => {
-                    const card = document.querySelector('.sight-card[data-id="' + id + '"]');
-                    return !!card && [...card.querySelectorAll('img')].some(
-                        img => img.complete && img.naturalWidth > 0);
-                }""", arg=sighting_id, timeout=18000)
                 card.click()
                 page.locator("#detailSightingSheet").wait_for(state="visible", timeout=12000)
+                page.wait_for_function("""() => [...document.querySelectorAll('#detailSightingSheet img')]
+                  .some(img => img.complete && img.naturalWidth > 0)""", timeout=15000)
                 page.locator(".observation-detail__extra > summary").click()
                 assert MARKER in page.locator("#detailSightingSheet").inner_text()
                 print("CAM-05 PASS — after close and offline reopen, record and JPEG decode in real UI")
