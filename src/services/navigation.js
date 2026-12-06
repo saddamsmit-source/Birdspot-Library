@@ -18,7 +18,7 @@ function closeTopLayer(leavingEntry) {
   if (favorites) { favorites.close(); return true; }
   // Reverse DOM order breaks equal-z-index ties in the same way as painting.
   // Een waarneming kan al in de DOM staan voordat de openingsanimatie begint.
-  const selectors = '.sheet-overlay.open,.sheet-overlay[data-route-detail],#detailSightingSheet:not([data-closing]),.signature-lightbox,.lightbox,.confirm-overlay,.manual-pin-dialog,#mapDetailSheet.open,#mapPinPanel';
+  const selectors = '.sheet-overlay.open,.sheet-overlay[data-route-detail],.sheet-overlay#detailSightingSheet:not([data-closing]),.signature-lightbox,.lightbox,.confirm-overlay,.manual-pin-dialog,#mapDetailSheet.open,#mapPinPanel';
   const layers = [...document.querySelectorAll(selectors)].filter(visible)
     .map((el,index)=>({el,index,z:Number(getComputedStyle(el).zIndex)||0}))
     .sort((a,b)=>b.z-a.z||b.index-a.index);
@@ -39,6 +39,8 @@ function closeTopLayer(leavingEntry) {
   }
   const home = document.querySelector('#screen-home');
   if (visible(home) && closePhotoInfo(home)) return true;
+  const observations = document.querySelector('#screen-sightings');
+  if (visible(observations) && closePhotoInfo(observations)) return true;
   const filter = document.querySelector('.species-filter[open] > summary');
   if (visible(filter)) { filter.click(); filter.focus({preventScroll:true}); return true; }
   const filters = document.querySelector('#speciesFilterPanelToggle[aria-expanded="true"]');

@@ -83,9 +83,8 @@
   <!-- ══ APP ROOT ════════════════════════════════════════ -->
   <div id="app" data-starting>
     <div class="app-backbar" id="appBackBar" hidden>
-      <div id="appObservationBrand" hidden></div>
-      <button type="button" id="appBack"><span aria-hidden="true">‹</span> Terug</button>
-      <h1 id="appObservationTitle" hidden>Mijn waarnemingen</h1>
+      <button type="button" id="appBack" aria-label="Terug"><span class="app-backbar__icon" aria-hidden="true">‹</span> Terug</button>
+      <h1 id="appObservationTitle" tabindex="-1" hidden><span id="appObservationTitleText">Mijn waarnemingen</span></h1>
       <button type="button" id="appAccountButton" class="app-header__avatar" data-route="profile" aria-label="Accountinstellingen">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <circle cx="12" cy="8" r="3"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>

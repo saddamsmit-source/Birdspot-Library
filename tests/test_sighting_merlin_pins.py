@@ -6,7 +6,7 @@ import http.server, socketserver, threading, tempfile, zipfile, json, base64
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 from guide_filter_controls import click_guide_filter
-from observation_test_controls import open_legacy_observation_form, registration_card
+from observation_test_controls import open_legacy_observation_form, registration_card, close_observation_detail
 
 ROOT=Path(__file__).resolve().parents[1]
 SHOTS=ROOT/"tests"/"screenshots"
@@ -161,8 +161,8 @@ def main():
             page.locator("#sightingCards").wait_for(timeout=11000)
             heard_card = registration_card(page, heard['id'])
             expect(heard_card.locator('.sighting-merlin-pill')).to_have_count(1)
-            expect(heard_card.locator('.sighting-observed-pill')).to_have_count(1)
-            expect(registration_card(page, 'legacy').locator('.sighting-observed-pill')).to_have_count(0)
+            expect(heard_card.locator('.observation-entry__method[data-observation-method]')).to_have_count(1)
+            expect(registration_card(page, 'legacy').locator('.observation-entry__method[data-observation-method]')).to_have_count(0)
 
             # Separate geolocated pins on Explorer Map, no publicly shared data.
             page.locator('.nav-item[data-route="map"]').click()
@@ -212,7 +212,7 @@ def main():
             group = page.locator('[data-collection-group="sp001"]')
             expect(group).to_have_attribute('data-registration-count', '4')
             group.click()
-            expect(page.locator('#sightingCards .sight-card')).to_have_count(4)
+            expect(page.locator('#sightingCards [data-id]')).to_have_count(4)
             methods = page.locator('#sightingCards [data-observation-method]').evaluate_all(
                 'nodes => nodes.map(node => node.dataset.observationMethod).sort()')
             assert methods == ['heard', 'seen', 'seen'], methods
@@ -220,7 +220,7 @@ def main():
             expect(registration_card(page, heard['id'])).to_contain_text('Gehoord')
             registration_card(page, seen['id']).click()
             expect(page.locator('#detailSightingSheet')).to_contain_text('nestmateriaal dragen', ignore_case=True)
-            page.locator('#detailClose').click()
+            close_observation_detail(page)
 
             # Existing ZIP backup must retain evidence and separate media links.
             with tempfile.TemporaryDirectory() as folder:

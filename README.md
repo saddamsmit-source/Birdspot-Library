@@ -5,6 +5,16 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.179 · Mijn waarnemingen
+
+Mijn waarnemingen groepeert de gefilterde registraties per soort, standaard in twee kolommen.
+De kaart telt registraties, gezien, gehoord en unieke eigen fotobijlagen. De soortgeschiedenis
+gebruikt dezelfde selectie. Open een afzonderlijke registratie om die te bewerken, media te
+bekijken of via het waarnemings-ID naar de opgeslagen pin op Kaarten te gaan.
+
+De bestaande opslag, Bird ID-bevestiging en privé-ZIP blijven de bron voor deze schermen.
+De kandidaat en het testbewijs staan bij [concept-PR #487](https://github.com/saddamsmit-source/Birdspot-Library/pull/487).
+
 ## Aviandra 1.27.178 · Ook gezien na Bird ID
 
 Na **Stop opname** rondt Bird ID de bestaande opslag af en opent **Welke heb je ook gezien?**.

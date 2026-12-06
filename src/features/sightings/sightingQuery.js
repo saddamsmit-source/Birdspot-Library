@@ -5,7 +5,7 @@
  * dezelfde normalisatie en dezelfde zoektermen per waarneming gebruiken.
  * Pure functies (geen DOM, geen opslag): direct te testen in node.
  */
-import { verificationStatus, validPin } from './evidence.js';
+import { verificationStatus, validPin, observedBySound, observedVisually } from './evidence.js';
 import { dateInRange, seasonOf, sightingDateRange } from '../../data/seasons.js';
 
 export const normalizeSearch = value => String(value ?? '').toLocaleLowerCase('nl').normalize('NFD')
@@ -106,6 +106,12 @@ const FILTER_TEST = {
   source: (s, v) => sourceCategory(s) === v,
 };
 
+function collectionMethod(sighting, value) {
+  if (value === 'seen') return observedVisually(sighting);
+  if (value === 'heard') return observedBySound(sighting);
+  return sighting.observationMethod === 'both';
+}
+
 export function emptyFilters() {
   return { method: [], media: [], certainty: [], source: [] };
 }
@@ -171,10 +177,10 @@ export function periodFromQuery(query, today = new Date()) {
  * zijn OF, tussen groepen EN.
  * @param {object[]} sightings
  * @param {{ query?: string, filters?: object, speciesId?: string|null, place?: string, period?: string, season?: string }} state
- * @param {{ speciesById?: Map, placesById?: Map, today?: Date }} ctx
+ * @param {{ speciesById?: Map, placesById?: Map, today?: Date, mediaBySighting?: Map, includeCombinedMethods?: boolean }} ctx
  */
 export function filterSightings(sightings, state = {}, ctx = {}) {
-  const { speciesById = new Map(), placesById = new Map(), today = new Date(), mediaBySighting } = ctx;
+  const { speciesById = new Map(), placesById = new Map(), today = new Date(), mediaBySighting, includeCombinedMethods = false } = ctx;
   const filters = cleanFilters(state.filters);
   const period = periodFromQuery(state.query || '', today);
   const selectedRange = sightingDateRange(state.period, today);
@@ -187,13 +193,16 @@ export function filterSightings(sightings, state = {}, ctx = {}) {
     if (state.season && seasonOf(s.date) !== state.season) return false;
     if (!dateInRange(s.date, selectedRange)) return false;
     for (const group of groups) {
-      if (!filters[group.key].some(value => FILTER_TEST[group.key](s, value, mediaBySighting))) return false;
+      const matches = group.key === 'method' && includeCombinedMethods ? collectionMethod : FILTER_TEST[group.key];
+      if (!filters[group.key].some(value => matches(s, value, mediaBySighting))) return false;
     }
     if (period.range && !(s.date >= period.range[0] && s.date <= period.range[1])) return false;
     if (!words.length) return true;
     const species = speciesById.get(s.speciesId) || null;
     const placeName = s.placeId ? placesById.get(s.placeId)?.name || '' : '';
-    const hay = ' ' + normalizeSearch(sightingTerms(s, { species, placeName }).filter(Boolean).join(' ')) + ' ';
+    const terms = sightingTerms(s, { species, placeName });
+    if (includeCombinedMethods) terms.push(species?.nameNL);
+    const hay = ' ' + normalizeSearch(terms.filter(Boolean).join(' ')) + ' ';
     return words.every(word => wordMatches(hay, word));
   });
 }

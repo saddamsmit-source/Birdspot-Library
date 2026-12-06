@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ux02_fixtures import start_server, seed, go_sightings, boot, rows, SIGHTINGS, PLACES, rec  # noqa: E402
 from test_ux02a_zoeken import CONTRAST  # noqa: E402
 from test_explorer_species_cluster import LEAFLET_STUB  # noqa: E402
-from observation_test_controls import click_detail_action, open_species_registrations, registration_card
+from observation_test_controls import click_detail_action, open_species_registrations, registration_card, close_observation_detail, registration_status
 
 RESULTS = []
 EXTRA = [rec('m2', 'sp050', 'Roodborst', '2026-06-20', observationMethod='heard', identificationSource='merlin',
@@ -64,14 +64,9 @@ def main():
         go_sightings(page)
 
         # ── V1 lijst ─────────────────────────────────────────────────
-        cards = {sid: registration_card(page, sid).evaluate("""c => {
-          const p = c.querySelector('.sighting-status-pill'); return { pill: p ? p.innerText.trim() : null,
-          warn: p ? p.classList.contains('is-unchecked') : null, icon: p?.querySelector('svg')?.dataset.icon || null,
-          zeker: !!c.querySelector('.sight-certainty--certain'), text: c.innerText }; }""") for sid in EXPECT}
-        v1 = {k: (v['pill'], v['warn']) for k, v in cards.items()}
-        check('V1', 'lijst: één label per status, amber bij suggestie/onbekend, geen Zeker bij ongecontroleerd, schildicoon',
-              all(cards[k]['pill'] == EXPECT[k] for k in EXPECT) and all(cards[k]['warn'] == (k in WARN) for k in EXPECT if EXPECT[k])
-              and not any(cards[k]['zeker'] for k in WARN) and all(cards[k]['icon'] == 'shield' for k in EXPECT if EXPECT[k]), v1)
+        check('V1', 'gegroepeerd overzicht toont de telling zonder status van een losse registratie',
+              page.locator('.observation-tile__facts').count() > 0 and
+              page.locator('.observation-tile .sighting-status-pill').count() == 0)
 
         # ── V2 detail ────────────────────────────────────────────────
         details = {}
@@ -82,9 +77,10 @@ def main():
             if more.is_visible():
                 more.click()
             details[sid] = {'status': page.locator('#detailSightingSheet .detail-field--status .detail-status').inner_text().strip(),
-                            'summary': page.locator('#detailSightingSheet .detail-summary').inner_text(),
-                            'text': page.locator('#detailSightingSheet').inner_text()}
-            page.locator('#detailClose').click()
+                            'summary': page.locator('#detailSightingSheet :is(.detail-summary, .observation-record)').inner_text(),
+                            'text': page.locator('#detailSightingSheet').inner_text(),
+                            'warn': page.locator('#detailSightingSheet .detail-status--warn').count() == 1}
+            close_observation_detail(page)
             page.locator('#detailSightingSheet').wait_for(state='detached', timeout=8000)
         label_of = lambda k: EXPECT[k] or ('Eigen herkenning' if k == 's01' else 'Bron niet vastgelegd')
         check('V2', 'detail: zelfde label + toelichting; eigen controle ≠ wetenschappelijke verificatie; tegenstrijdig gemeld',
@@ -92,7 +88,7 @@ def main():
               and 'geen onafhankelijke wetenschappelijke verificatie' in details['s05']['text'] and 'geen onafhankelijke wetenschappelijke verificatie' in details['m2']['text']
               and 'Of je die zelf controleerde, is niet vastgelegd' in details['s06']['text'] and details['s06']['text'].count('niet vastgelegd') == 2
               and details['s04']['text'].count('eigen controle is nog niet vastgelegd') == 1
-              and 'telt daarom niet mee' in details['s08']['text'] and all('Zeker' not in details[k]['summary'] for k in WARN),
+              and 'telt daarom niet mee' in details['s08']['text'] and all('Zeker' not in details[k]['summary'] and details[k]['warn'] for k in WARN),
               {k: v['status'] for k, v in details.items()})
 
         # ── V3 kaart (plekkaartje) ───────────────────────────────────
@@ -109,14 +105,11 @@ def main():
         page.locator('#sdTab-mijn').click(timeout=15000)
         private_list_in_guide = page.locator('#speciesDetailSightings .signature-species-sighting').count()
         open_species_registrations(page, 'sp045')
-        sp_rows = page.locator('#sightingCards .sight-card').all_inner_texts()
-        sp = ' | '.join(r.replace('\n', ' ') for r in sp_rows)
-        registration_card(page, 's01').click()
-        page.locator('.observation-detail__extra > summary').click()
-        own_source = page.locator('#detailSightingSheet .detail-field--status .detail-status').inner_text()
-        page.locator('#detailClose').click()
-        check('V4', 'soortkaart opent de persoonlijke registraties met dezelfde herkenningslabels',
-              private_list_in_guide == 0 and 'Eigen herkenning' in own_source and 'BirdNET · suggestie' in sp and 'Controle onbekend' in sp, sp)
+        history = page.locator('#sightingCards [data-id]').count()
+        statuses = [registration_status(page, key) for key in ('s01', 's04', 's06')]
+        sp = ' | '.join(statuses)
+        check('V4', 'soortkaart opent persoonlijke registraties met de oorspronkelijke herkenningsbron in het detail',
+              private_list_in_guide == 0 and history >= 3 and statuses == ['Eigen herkenning', 'BirdNET · suggestie', 'Controle onbekend'], sp)
 
         # ── V5 profiel en statistiek ─────────────────────────────────
         page.evaluate("async () => { const a = await import('/src/app.js'); a.navigate('profile', { force: true }); }")
@@ -143,7 +136,7 @@ def main():
         ticks = page.evaluate("""() => [...document.querySelectorAll('#sightingCards, .sighting-status-pill')].some(e => /[✓✔☑]/.test(e.innerText))""")
         all_text = ' '.join(d['text'] for d in details.values()) + joined + sp
         check('V7', "geen ✓/✔ bij een status; nergens 'Zeker' bij een ongecontroleerde suggestie",
-              not ticks and not any(ch in all_text for ch in '✓✔☑') and not any(cards[k]['zeker'] for k in WARN))
+              not ticks and not any(ch in all_text for ch in '✓✔☑') and all('Zeker' not in details[k]['summary'] for k in WARN))
 
         # ── V8 historische records ongewijzigd ───────────────────────
         after = storage(page)
@@ -173,7 +166,7 @@ def main():
         page.locator('#addSightingSheet').wait_for(state='detached', timeout=15000)
         page.wait_for_timeout(400)
         rec6 = next(r for r in rows(page) if r['id'] == 's06')
-        pill = registration_card(page, 's06').locator('.sighting-status-pill').inner_text().strip()
+        pill = registration_status(page, 's06')
         counted = page.evaluate("""async () => { const s = await import('/src/features/profile/stats.js');
           return s.countsForList(JSON.parse(localStorage.getItem('birdspot-sightings')).sightings.find(x => x.id === 's06')); }""")
         others = {r['id']: r for r in json.loads(after['s'])['sightings'] if r['id'] != 's06'}
@@ -188,12 +181,13 @@ def main():
         go_sightings(page)
         ratios = []
         for sid in EXPECT:
-            registration_card(page, sid).wait_for()
-            ratios += page.evaluate(CONTRAST, f'.sight-card[data-id="{sid}"] :is(.sighting-status-pill, .sight-certainty)')
-        registration_card(page, 's05').click()
-        page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
-        ratios += page.evaluate(CONTRAST, '.detail-status, .detail-sure')
-        page.screenshot(path='/tmp/ux03b_dark_detail.png')
+            registration_card(page, sid).click()
+            page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
+            page.locator('.observation-detail__extra > summary').click()
+            ratios += page.evaluate(CONTRAST, '.detail-status, .observation-record__badges > span')
+            if sid == 's05':
+                page.screenshot(path='/tmp/ux03b_dark_detail.png')
+            close_observation_detail(page)
         low = [r for r in ratios if r[1] < 4.5]
         check('V10', 'donker thema: statuslabels contrast ≥ 4,5:1', not low and len(ratios) >= 8, low or f'{len(ratios)} labels, min {min(r[1] for r in ratios)}')
         ctx.close()

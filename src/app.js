@@ -24,7 +24,6 @@ import { renderInsights }   from './features/insights/view.js';
 import { renderFilmStudio } from './features/film/view.js';
 import { renderPhotography } from './features/photography/view.js';
 import { openAddSheet }     from './features/sightings/addSheet.js';
-import { observationBrand } from './features/sightings/manualObservation.js';
 import { openQuickAdd }      from './features/sightings/quickAdd.js';
 import { holdTabPresence, withDataLock } from './data/dataLock.js';
 import { recoverOperations, hasPendingMarker } from './data/opJournal.js';
@@ -33,6 +32,7 @@ import { startLocation }     from './services/location.js';
 import { OBSERVATION_METHOD_COLORS } from './features/sightings/evidence.js';
 import { drawAccountButton } from './features/profile/avatar.js';
 import { isObservationExample, observationExample } from './features/sightings/observationExample.js';
+import { appIcon } from './utils/icons.js';
 
 const startupUrl = new URL(location.href);
 const example = isObservationExample(startupUrl) ? observationExample : null;
@@ -65,7 +65,9 @@ let currentTarget = {};
 const routeViews = new Map();
 let currentCleanup = null; // cleanup-functie van het huidige scherm (bijv. renderHome)
 const backBar = document.getElementById('appBackBar');
+const backButton = document.getElementById('appBack');
 const observationTitle = document.getElementById('appObservationTitle');
+const observationTitleText = document.getElementById('appObservationTitleText');
 const accountButton = document.getElementById('appAccountButton');
 const refreshTargets = {
   species: ['speciesId', 'detailReturn'],
@@ -111,11 +113,10 @@ export function navigate(route, { force = false, history: addHistory = true, tar
   backBar.append(accountButton);
   backBar.dataset.activeRoute = route;
   backBar.hidden = route !== 'sightings' && (currentDepth <= 0 || route === 'home' || route === 'photography');
-  document.getElementById('appBack').hidden = currentDepth <= 0 && !example;
-  if (observationTitle) observationTitle.hidden = route !== 'sightings';
-  const observationHeader = document.getElementById('appObservationBrand');
-  observationHeader.hidden = route !== 'sightings' || target.viewTab === 'sound';
-  observationHeader.innerHTML = observationHeader.hidden ? '' : observationBrand();
+  backButton.hidden = route !== 'sightings' && currentDepth <= 0 && !example;
+  backButton.querySelector('.app-backbar__icon').innerHTML = route === 'sightings' ? appIcon('arrowLeft') : '‹';
+  observationTitle.hidden = route !== 'sightings';
+  observationTitleText.textContent = 'Mijn waarnemingen';
   accountButton.hidden = route === 'profile';
   const saved = routeViews.get(currentEntry);
   if (saved?.mapView && route === 'map' && !direct) target = { ...target, mapView: saved.mapView };
@@ -142,7 +143,12 @@ export function navigate(route, { force = false, history: addHistory = true, tar
     currentTarget = { ...currentTarget, ...next };
     recordRoute(route, true, currentEntry, currentTarget);
   };
-  try { result = ROUTES[route].render(screen, { ...target, example, rememberTarget, onSearchSelect: selectSearchResult }); }
+  const setObservationTitle = (title, focus = false) => {
+    if (!screen.isConnected) return;
+    observationTitleText.textContent = title;
+    if (focus) observationTitle.focus({ preventScroll: true });
+  };
+  try { result = ROUTES[route].render(screen, { ...target, example, rememberTarget, setObservationTitle, onSearchSelect: selectSearchResult }); }
   catch (error) {
     console.error('[Aviandra] Scherm openen mislukt:', route, error);
     screen.innerHTML = '<section class="route-recovery"><h1>Dit scherm kon niet worden geopend</h1><p>Je gegevens zijn niet verwijderd. Probeer het scherm opnieuw te openen.</p><button type="button">Opnieuw proberen</button></section>';
@@ -215,8 +221,8 @@ function selectSearchResult({ route, ...target }) {
 }
 
 // ── Navigatie-klikken ─────────────────────────────────────
-document.getElementById('appBack').addEventListener('click', () => {
-  if (example && !currentDepth) navigate('home');
+backButton.addEventListener('click', () => {
+  if (currentRoute === 'sightings' && !currentDepth) navigate('home');
   else history.back();
 });
 accountButton.addEventListener('click', () => navigate('profile'));

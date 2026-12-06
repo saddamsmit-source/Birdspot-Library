@@ -36,7 +36,8 @@ const CERTAINTY_NL = {
 };
 
 export async function openDetailSheet(sighting, options = {}) {
-  const { onDeleted, onUpdated, onPlaceRenamed, isActive = () => true, onClose, onNavigate, linkedDetail = false, example } = options;
+  const { onDeleted, onUpdated, onPlaceRenamed, isActive = () => true, onClose, onNavigate,
+    linkedDetail = false, example, mount, signal } = options;
   // Laad media uit IndexedDB
   // Ronde 3: eigen geluidsopnamen apart houden (nooit in de foto-/videogalerij).
   const photos = example ? [] : (await getPhotosBySighting(sighting.id).catch(() => [])).filter(p => !isSightingAudio(p));
@@ -60,9 +61,10 @@ export async function openDetailSheet(sighting, options = {}) {
   document.querySelector('#detailSightingSheet[data-closing]')?.remove();
   const urls = new Set();
   const ov = document.createElement('div');
-  ov.className = 'sheet-overlay';
+  ov.className = mount ? 'observation-detail-page open' : 'sheet-overlay';
   ov.id = 'detailSightingSheet';
-  ov.toggleAttribute('data-route-detail', linkedDetail);
+  ov.toggleAttribute('data-route-detail', !mount && linkedDetail);
+  ov.toggleAttribute('data-collection-detail', Boolean(mount));
   const species = SPECIES.find(item => item.id === sighting.speciesId);
   const places = (example?.places ?? loadPlaces()).filter(place => place?.id);
   const place = onNavigate && places.find(item => item.id === sighting.placeId);
@@ -70,33 +72,37 @@ export async function openDetailSheet(sighting, options = {}) {
   const recording = audio.find(item => item.id === recordingId)?.record?.birdId || sighting.birdIdHistory?.recording;
   const position = recording?.location;
   const speciesName = species?.nameNL || sighting.speciesName || 'Onbekende soort';
-  const mapTarget = !onNavigate ? null : validPin(sighting.lat, sighting.lon)
+  const hasPin = validPin(sighting.lat, sighting.lon);
+  const mapTarget = !onNavigate || example ? null : hasPin
     ? { route: 'map', sightingId: sighting.id }
-    : place && validPin(place.lat, place.lon) ? { route: 'map', placeId: place.id } : null;
+    : place && validPin(place.lat, place.lon) ? { route: 'map', placeId: place.id, sightingId: sighting.id } : null;
+  const menu = example ? '' : `<details class="observation-detail__menu">
+    <summary aria-label="Acties voor deze waarneming">${mount ? 'Acties' : '⋮'}</summary>
+    <div><button id="detailEdit" type="button">Bewerken</button>
+    <button id="detailDelete" type="button">Waarneming verwijderen</button></div>
+  </details>`;
+  const cover = observationCoverMarkup(sighting.speciesId, { detail: true });
+  const scientificName = species?.nameSci ? `<p class="observation-detail__scientific">${escHtml(species.nameSci)}</p>` : '';
 
   ov.innerHTML = `
-    <div class="sheet observation-detail" role="dialog" aria-modal="true"
-      aria-label="${escHtml(speciesName)}">
+    <div class="observation-detail${mount ? '' : ' sheet'}"${mount ? '' : ` role="dialog" aria-modal="true" aria-label="${escHtml(speciesName)}"`}>
+      ${mount ? '' : `
       ${observationBrand()}
       <div class="sheet__header detail-header">
         <button class="btn-close detail-close-btn" id="detailClose" type="button" aria-label="Sluiten en terug naar de lijst">
           ${appIcon('back')}
         </button>
         <h2 class="sheet__title">${escHtml(speciesName)}</h2>
-        ${example ? '' : `<details class="observation-detail__menu">
-          <summary aria-label="Acties voor deze waarneming">⋮</summary>
-          <div><button id="detailEdit" type="button">Bewerken</button>
-          <button id="detailDelete" type="button">Waarneming verwijderen</button></div>
-        </details>`}
-      </div>
+        ${menu}
+      </div>`}
       <div class="sheet__content" id="detailSheetContent">
         ${example ? '<p class="observation-example-note">Voorbeeldgegevens</p>' : ''}
-        ${species?.nameSci ? `<p class="observation-detail__scientific">${escHtml(species.nameSci)}</p>` : ''}
-        ${observationCoverMarkup(sighting.speciesId, { detail: true })}
-        ${_renderSummary(sighting, photos, new Map(places.map(item => [item.id, item])), mapTarget)}
+        ${mount ? `${cover}<div class="observation-detail__species"><h2>${escHtml(speciesName)}</h2>${scientificName}</div>` : scientificName + cover}
+        ${_renderSummary(sighting, photos, new Map(places.map(item => [item.id, item])), mapTarget, Boolean(mount))}
         ${onNavigate && position?.status === 'gps' ? '<button type="button" class="btn-secondary" id="detailOpenRecordingMap">Opnamepositie op de kaart</button>' : ''}
         ${recording ? `<p class="detail-recording-location">${escHtml(labelBirdIdLocation(recording))}${example ? ' · Voorbeeld zonder audio' : sighting.birdIdHistory ? ' · Audio verwijderd' : ''}</p>
         ${example ? '' : `<button type="button" class="btn-secondary detail-edit-btn" id="detailRecordingPin">${mapTarget ? 'Pin wijzigen' : 'Pin toevoegen'}</button>`}` : ''}
+        ${mount ? menu : ''}
         ${example ? '' : `<details class="observation-detail__add">
           <summary class="observation-gold">${appIcon('camera')} Media toevoegen</summary>
           <p>Bij deze waarneming van ${escHtml(speciesName)}</p>
@@ -115,14 +121,15 @@ export async function openDetailSheet(sighting, options = {}) {
   const appWasInert = app.inert;
   let closed = false;
   let closePhoto;
-  document.body.appendChild(ov);
-  app.inert = true;
+  (mount ?? document.body).appendChild(ov);
+  if (!mount) app.inert = true;
   ov.addEventListener('error', handleGuideCoverError, true);
-  if (!example) paintObservationCover(ov.querySelector('[data-observation-cover]'), sighting, photos, urls, () => !closed && isActive());
+  if (!example) paintObservationCover(ov.querySelector('[data-observation-cover]'), [{ sighting, photos }], urls, () => !closed && isActive());
   requestAnimationFrame(() => { if (!closed) ov.classList.add('open'); });
 
   const onKey = e => {
-    if (!ov.contains(document.activeElement)) return;
+    if (!ov.contains(document.activeElement) &&
+      !(mount && document.activeElement?.id === 'appObservationTitle')) return;
     if (e.key === 'Escape' && !document.querySelector('.confirm-overlay, .lightbox')) {
       const disclosure = ov.querySelector('.observation-detail__menu[open], .observation-detail__add[open]');
       if (disclosure) {
@@ -130,7 +137,7 @@ export async function openDetailSheet(sighting, options = {}) {
         disclosure.querySelector('summary').focus();
       } else close();
     }
-    if (e.key !== 'Tab') return;
+    if (mount || e.key !== 'Tab') return;
     const controls = [...ov.querySelectorAll('button:not(:disabled), input, summary, audio[controls], a[href]')]
       .filter(control => control.checkVisibility?.() ?? control.getClientRects().length);
     if (document.activeElement === (e.shiftKey ? controls[0] : controls.at(-1))) {
@@ -141,33 +148,36 @@ export async function openDetailSheet(sighting, options = {}) {
   const close = (immediate = false, keepTarget = false) => {
     if (closed) return;
     closed = true;
-    const restoreFocus = ov.contains(document.activeElement);
+    const restoreFocus = !mount && ov.contains(document.activeElement);
     closePhoto?.(false);
     ov.removeAttribute('data-route-detail');
     if (!keepTarget) onClose?.();
     ov.classList.remove('open');
     ov.dataset.closing = '';
     ov.inert = true;
-    app.inert = appWasInert;
+    if (!mount) app.inert = appWasInert;
     document.removeEventListener('keydown',onKey);
+    signal?.removeEventListener('abort', dispose);
     const finish = () => {
       ov.remove();
       urls.forEach(url => URL.revokeObjectURL(url));
       urls.clear();
       if (restoreFocus && previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
     };
-    if (immediate === true || linkedDetail) finish();
+    if (immediate === true || linkedDetail || mount) finish();
     else setTimeout(finish, 300);
   };
+  const dispose = () => close(true, true);
+  signal?.addEventListener('abort', dispose, { once: true });
   document.addEventListener('keydown',onKey);
   ov.querySelector('#detailClose')?.focus({ preventScroll: true });
 
   ov.addEventListener('click', e => { if (e.target === ov) close(); });
-  ov.querySelector('#detailClose').addEventListener('click', close);
+  ov.querySelector('#detailClose')?.addEventListener('click', close);
   if (example) return;
 
   const leaveFor = target => {
-    close(true, true);
+    if (!mount) close(true, true);
     onNavigate?.(target);
   };
   ov.querySelector('#detailOpenSpecies')?.addEventListener('click', () => leaveFor({ route: 'species', speciesId: species.id }));
@@ -179,14 +189,14 @@ export async function openDetailSheet(sighting, options = {}) {
     if (closed || !isActive()) return;
     const saved = (await getSightings()).find(item => item.id === sighting.id);
     if (!saved || closed || !isActive()) return;
-    const top = ov.querySelector('#detailSheetContent').scrollTop;
+    const top = (mount?.parentElement ?? ov.querySelector('#detailSheetContent')).scrollTop;
     const focusId = document.activeElement?.id;
     close(true, true);
     await onUpdated?.(saved);
     if (isActive()) await openDetailSheet(saved, options);
     const content = document.querySelector('#detailSheetContent');
     if (!content) return;
-    content.scrollTop = top;
+    (mount?.parentElement ?? content).scrollTop = top;
     content.querySelector('#detailMediaStatus').textContent = message;
     const focus = focusId && content.querySelector('#' + CSS.escape(focusId));
     if (focus?.getClientRects().length) focus.focus({ preventScroll: true });
@@ -270,15 +280,16 @@ export async function openDetailSheet(sighting, options = {}) {
   });
 
   // ── Bewerken ─────────────────────────────────────────────
-  ov.querySelector('#detailEdit').addEventListener('click', () => {
-    // Sluit dit detail-sheet, open editSheet
-    close();
+  const edit = () => {
+    if (!mount) close();
     openEditSheet(sighting, {
       onSaved: updated => {
-        onUpdated?.(updated);
+        if (mount) close();
+        else onUpdated?.(updated);
       },
     });
-  });
+  };
+  ov.querySelector('#detailEdit').addEventListener('click', edit);
 
   // ── UX-03R (M1): oude BirdNET-waarneming bewust zelf controleren ──────────
   // Alleen deze expliciete handeling (knop + aangevinkte bevestiging) legt eigen controle vast.
@@ -471,7 +482,7 @@ function _renderDetailBody(s, photos, audio, urls, readOnly) {
 /**
  * UX-02B: in één oogopslag wat, wanneer, waar, hoe zeker en welk bewijs. Kleur is nooit de enige aanwijzing.
  */
-function _renderSummary(s, photos, places, mapTarget) {
+function _renderSummary(s, photos, places, mapTarget, collectionDetail) {
   const dateStr = [fmtDate(s.date), s.time].filter(Boolean).join(' · ');
   const where = placeOf(s, places);
   const whereText = {
@@ -498,6 +509,23 @@ function _renderSummary(s, photos, places, mapTarget) {
     ? `<span class="detail-sure detail-sure--unchecked">${escHtml(st.label)}</span>`   // UX-03C: uitleg alleen bij Herkenning, niet dubbel
     : `<span class="detail-sure detail-sure--${escHtml(s.certainty || 'certain')}">${escHtml(CERTAINTY_NL[s.certainty] || 'Zeker')}</span>
        ${st.key !== 'self' ? `<span class="detail-summary__hint">${escHtml(st.label)}</span>` : ''}`;
+  if (collectionDetail) {
+    const certainty = st.tone === 'warn' ? st.label : CERTAINTY_NL[s.certainty] || 'Zekerheid onbekend';
+    const pinLabel = validPin(s.lat, s.lon) ? 'Bekijk op kaart' : 'Bekijk plek op kaart';
+    return `<section class="observation-record" aria-label="Samenvatting">
+      <div class="observation-record__date">${appIcon('calendar')}
+        <div><strong>${escHtml(fmtDate(s.date) || 'Geen datum')}</strong>${s.time ? `<small>${escHtml(s.time)}</small>` : ''}</div>
+      </div>
+      <div class="observation-record__badges">
+        <span data-observation-method="${observationMethodKey(s)}">${escHtml(methodLabel(s))}</span>
+        <span>${escHtml(certainty)}</span>
+      </div>
+      <div class="observation-record__place" data-place-kind="${where.kind}">
+        ${appIcon('pin')}<div class="detail-place-value">${whereText}</div>
+      </div>
+      ${mapTarget ? `<button type="button" id="detailOpenMap">${pinLabel}${appIcon('chevronRight')}</button>` : ''}
+    </section>`;
+  }
   const hasOwnPhoto = photos.some(photo => isObservationPhoto(photo, s));
   return `
     <dl class="detail-summary" aria-label="Samenvatting">
@@ -537,7 +565,7 @@ function _bindPlaceRename(ov, sighting, onPlaceRenamed) {
       if (!place) throw new Error('plek niet gevonden');
       const row = ov.querySelector('.detail-place-value');
       row.textContent = place.name;
-      row.closest('.detail-summary__row').dataset.placeKind = 'named';
+      row.closest('[data-place-kind]').dataset.placeKind = 'named';
       showToast(`Plek heet nu ${place.name}`, 'success');
       onPlaceRenamed?.(place, sighting);
     } catch (_) {
@@ -662,7 +690,7 @@ function _blobToUrl(photo, urls) {
 function fmtDate(iso) {
   if (!iso) return '';
   const d = new Date(iso + 'T12:00:00');
-  return d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long',
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long',
     ...(d.getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}) });
 }
 

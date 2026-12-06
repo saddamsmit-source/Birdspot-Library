@@ -185,10 +185,9 @@ def species_checks(p, width):
     group = p.locator('[data-collection-group="sp001"]')
     expect(group).to_have_attribute('data-registration-count', '3')
     group.click()
-    methods = p.locator('.sight-card .sighting-observed-pill')
+    methods = p.locator('.observation-entry__method')
     expect(methods).to_have_count(3)
-    icon_by_method = methods.evaluate_all('els => els.map(e => [e.dataset.observationMethod, e.querySelector("[data-icon]").dataset.icon]).sort()')
-    assert icon_by_method == [['both', 'both'], ['seen', 'eye'], ['seen', 'eye']], icon_by_method
+    assert sorted(methods.all_inner_texts()) == ['Gezien', 'Gezien', 'Gezien en gehoord']
     p.go_back()
     expect(group).to_be_visible()
     expect(p.locator('#sightingsChips')).to_contain_text('Stadsduif')
@@ -199,14 +198,15 @@ def species_checks(p, width):
     assert registration_ids(p) == ['ux-c']
     method('both').click()
     method('heard').click()
-    expect(p.locator('.sightings-noresult')).to_be_visible()
+    expect(group).to_have_attribute('data-registration-count', '1')
+    assert registration_ids(p) == ['ux-c']
     method('heard').click()
     method('seen').click()
-    expect(group).to_have_attribute('data-registration-count', '2')
-    assert sorted(registration_ids(p)) == ['ux-a', 'ux-d']
+    expect(group).to_have_attribute('data-registration-count', '3')
+    assert sorted(registration_ids(p)) == ['ux-a', 'ux-c', 'ux-d']
     p.go_back()
     expect(shortcut).to_be_visible()
-    print(f'U4 OK {width}px — soortkaart opent met Enter de eigen soort. Gezien 2, Gehoord 0, Beide 1, plus iconen en Terug.', flush=True)
+    print(f'U4 OK {width}px — soortkaart opent met Enter de eigen soort. Gezien 3, Gehoord 1, Beide 1, oorspronkelijke methoden en Terug.', flush=True)
 
 
 def contrast_checks(browser, url):

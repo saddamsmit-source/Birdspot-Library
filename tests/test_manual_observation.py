@@ -10,6 +10,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from playwright.sync_api import TimeoutError, expect, sync_playwright
+from observation_test_controls import close_observation_detail
 from test_bird_id import INVENTORY, file_payload, make_context, screenshot, serve, start_page, open_capture
 from test_observation_grid import SIZES, nav
 
@@ -159,18 +160,22 @@ def core(browser, url, evidence):
     page.go_back()
     expect(page.locator('#detailSightingSheet .sheet__title')).to_have_text('Pimpelmees')
     page.locator('#detailClose').click()
+    page.locator('#sightingsFilterBtn').click()
     page.locator('[data-observation-layout="list"]').click()
-    card = page.locator(f'.sight-card[data-id="{record["id"]}"]')
+    page.locator('#sightingsFilterBtn').click()
+    tile = page.locator('[data-collection-group="sp030"]')
+    assert_photo(page, '[data-collection-group="sp030"] [data-observation-cover]', 'Gidsfoto')
+    screenshot(page, evidence, '05-mijn-waarnemingen')
+    tile.click()
+    card = page.locator(f'.observation-entry__row[data-id="{record["id"]}"]')
     expect(card).to_contain_text('Gehoord')
     expect(card).to_contain_text(PLACE)
-    assert_photo(page, '.sight-card [data-observation-cover]', 'Gidsfoto')
-    screenshot(page, evidence, '05-mijn-waarnemingen')
     card.click()
     upload(page, 'Photo', file_payload((220, 55, 25)))
     upload(page, 'Photo', file_payload((25, 115, 220)))
     upload(page, 'Audio', audio_payload())
     assert_photo(page, '#detailSightingSheet [data-observation-cover]', 'Eigen foto')
-    expect(page.locator('.observation-detail__photo-badge')).to_have_text('Foto')
+    expect(page.get_by_role('button', name='Vergroot foto', exact=True)).to_have_count(2)
     expect(page.locator('#detailSightingSheet [data-observation-method="heard"]')).to_have_text('Gehoord')
     ids = stored(page)[0]['photoIds']
     page.locator('#detailChangeCover').click()
@@ -182,7 +187,7 @@ def core(browser, url, evidence):
     page.wait_for_function("() => JSON.parse(localStorage.getItem('birdspot-sightings')).sightings[0].coverPhotoId === null")
     expect(page.locator('#detailMediaStatus')).to_have_text('Omslag bijgewerkt.')
     assert stored(page)[0]['coverPhotoId'] is None
-    page.locator('#detailClose').click()
+    close_observation_detail(page)
     expect(card).to_be_focused()
     start_manual(page)
     select(page, 'koolmees', 'sp029')

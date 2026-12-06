@@ -13,6 +13,7 @@ on:
       - 'sw.js'
       - 'index.html'
       - 'tests/test_observation_grid.py'
+      - 'tests/test_observation_collection.py'
       - 'tests/test_observation_design_restore.py'
       - 'tests/test_manual_observation.py'
       - '.github/workflows/observation-grid-qa.yml'
@@ -31,6 +32,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python -u tests/test_manual_observation.py --evidence /tmp/aviandra-observation-grid/handmatig
       - run: python -u tests/test_observation_grid.py --evidence /tmp/aviandra-observation-grid
+      - run: python -u tests/test_observation_collection.py --evidence /tmp/aviandra-observation-grid/collectie
       - run: python -u tests/test_observation_design_restore.py --evidence /tmp/aviandra-observation-grid/herstel
       - uses: actions/upload-artifact@v4
         if: always()

@@ -21,7 +21,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from observation_test_controls import open_legacy_observation_form, back_to_grid, registration_card
+from observation_test_controls import open_legacy_observation_form, back_to_grid, registration_card, close_observation_detail
 from ux02_fixtures import start_server, seed, go_sightings, shown_ids, boot, rows, stored_places  # noqa: E402
 from test_ux01c_vervolg import gps_script  # noqa: E402
 
@@ -43,7 +43,7 @@ def open_card(page, sid):
 
 
 def close_detail(page):
-    page.locator('#detailClose').click()
+    close_observation_detail(page)
     page.locator('#detailSightingSheet').wait_for(state='detached', timeout=8000)
 
 
@@ -86,7 +86,7 @@ def main():
 
         # ── P6 herkenbare plekken (vóór het eerste kaartbezoek: daarna krijgt elke pin een plek, migratie 2B) ──
         go_sightings(page)
-        cards = {sid: registration_card(page, sid).locator('.sight-card__place').evaluate('e => [e.className, e.innerText]')
+        cards = {sid: registration_card(page, sid).locator('.observation-entry__place').evaluate('e => [e.dataset.placeKind, e.innerText]')
                  for sid in ('s01', 's02', 's04', 's03')}
         back_to_grid(page)
         details = {}
@@ -165,7 +165,7 @@ def main():
         close_detail(page)
         renamed = place(page, 'pl_auto')
         others_same = all(place(page, pid) == places_before[pid] for pid in ('pl_named', 'pl_auto_new'))
-        card_text = page.locator('.sight-card[data-id="s02"]').inner_text()
+        card_text = page.locator('[data-id="s02"]').inner_text()
         check('P7', 'automatische plek benoemen: leeg geweigerd, annuleren, bewaren; alleen naam en herkomst van die plek gewijzigd',
               empty_refused and cancelled and renamed['name'] == 'Vijverrand' and renamed['nameOrigin'] == 'user'
               and (renamed['lat'], renamed['lon']) == (places_before['pl_auto']['lat'], places_before['pl_auto']['lon'])
