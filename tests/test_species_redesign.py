@@ -418,6 +418,23 @@ def three_species_views(browser, url):
             if width == 320:
                 page.set_viewport_size({'width':width,'height':height})
 
+        def tap_visible_card(card):
+            position = card.evaluate("""card => {
+                card.scrollIntoView({ block: 'center', behavior: 'instant' });
+                const main = document.querySelector('#main-view');
+                const box = card.getBoundingClientRect();
+                const top = Math.max(box.top, main.getBoundingClientRect().top);
+                const bottom = Math.min(box.bottom, document.querySelector('#app-nav').getBoundingClientRect().top);
+                const x = box.left + box.width / 2;
+                const y = (top + bottom) / 2;
+                if (bottom <= top || !card.contains(document.elementFromPoint(x, y))) {
+                    throw new Error('De soortkaart heeft geen zichtbaar tikpunt boven de navigatie.');
+                }
+                return { x, y, scrollTop: main.scrollTop };
+            }""")
+            page.touchscreen.tap(position['x'], position['y'])
+            return position['scrollTop']
+
         page.goto(url, wait_until='domcontentloaded')
         page.locator('#birdspotSplash').wait_for(state='detached', timeout=20000)
         page.evaluate(FIXTURES)
@@ -456,9 +473,7 @@ def three_species_views(browser, url):
         layout(page, '.guide-page')
         capture('Groepen', '#speciesList [data-guide-bird="sp030"] img')
         bird = page.locator('#speciesList [data-guide-bird="sp030"]')
-        bird.scroll_into_view_if_needed()
-        before = page.locator('#main-view').evaluate('el => el.scrollTop')
-        bird.tap()
+        before = tap_visible_card(bird)
         expect(page.get_by_role('dialog', name='Pimpelmees', exact=True)).to_be_visible()
         page.go_back()
         expect(page.locator('.guide-detail')).to_have_count(0)
@@ -473,9 +488,7 @@ def three_species_views(browser, url):
         expect(page.locator('[data-guide-bird="sp029"]')).to_contain_text('Gidsbeeld')
         layout(page, '.guide-page')
         capture('Mijn-soorten', '[data-guide-bird="sp030"] img')
-        bird.scroll_into_view_if_needed()
-        before = page.locator('#main-view').evaluate('el => el.scrollTop')
-        bird.tap()
+        before = tap_visible_card(bird)
         expect(page.locator('#sightingsChips')).to_contain_text('Pimpelmees')
         expect(page.locator('[data-collection-group="sp030"]')).to_have_attribute('data-registration-count', '2')
         page.go_back()
