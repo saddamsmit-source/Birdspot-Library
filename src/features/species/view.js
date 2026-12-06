@@ -1095,17 +1095,22 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
     }
   }, true);
 
-  function leaveFor(target, detailReturn = null) {
+  function leaveFor(target, focus) {
+    const detailReturn = {
+      top: panel.scrollTop, galleryIndex: selection.index(), map: mapSnapshot(), previous,
+      habitatOpen: sheet.querySelector('.guide-habitat').open,
+      ...focus,
+    };
     ctx?.rememberTarget?.({ speciesId, detailTab: selectedTab, linkedDetail, detailReturn });
     close(false);
     ctx?.onSearchSelect?.(target);
   }
-  sheet.querySelector('#speciesDetailMedia').addEventListener('click', () => leaveFor({ route: 'media' }));
+  sheet.querySelector('#speciesDetailMedia').addEventListener('click', event => {
+    leaveFor({ route: 'media' }, { focusId: event.currentTarget.id });
+  });
   photoEntry.addEventListener('click', () => {
     leaveFor({ route: 'photography', speciesId }, {
       photographyOffset: photoEntry.getBoundingClientRect().top - panel.getBoundingClientRect().top,
-      top: panel.scrollTop, galleryIndex: selection.index(), map: mapSnapshot(), previous,
-      habitatOpen: sheet.querySelector('.guide-habitat').open,
     });
   });
 
@@ -1266,11 +1271,11 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       if(gallery) gallery.innerHTML='<div class="signature-species-empty-photo">De eigen foto’s konden niet worden geladen.</div>';
     }
   })();
-  sheet.querySelector('#sdAllSightings').addEventListener('click', () => {
-    leaveFor({ route: 'sightings', speciesId: s.id });
+  sheet.querySelector('#sdAllSightings').addEventListener('click', event => {
+    leaveFor({ route: 'sightings', speciesId: s.id }, { focusId: event.currentTarget.id });
   });
-  sheet.querySelector('#sdShowOnMap')?.addEventListener('click', () => {
-    leaveFor({ route: 'map', speciesSearch: s.nameNL });
+  sheet.querySelector('#sdShowOnMap')?.addEventListener('click', event => {
+    leaveFor({ route: 'map', speciesSearch: s.nameNL }, { focusId: event.currentTarget.id });
   });
   const restorePhotography = Number.isFinite(restoreView?.photographyOffset);
   selectTab(!restorePhotography && tabs.some(tab => tab.dataset.sdTab === detailTab) ? detailTab : 'herkenning');
@@ -1299,7 +1304,9 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
         panel.addEventListener(type,stopPhotoPositionRestore,{signal:input.signal,capture:true,passive:true});
       }
     } else {
-      sheet.querySelector(restoreView.focusComparison ? '.guide-compare-entry' : '.signature-species-detail-close').focus({preventScroll:true});
+      const savedFocus = restoreView.focusId && sheet.querySelector('#' + CSS.escape(restoreView.focusId));
+      (savedFocus || sheet.querySelector(restoreView.focusComparison ? '.guide-compare-entry' : '.signature-species-detail-close'))
+        .focus({preventScroll:true});
     }
   } else sheet.querySelector('.signature-species-detail-close').focus({preventScroll:true});
 }
