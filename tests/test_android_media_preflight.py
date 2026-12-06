@@ -157,6 +157,7 @@ def main():
                 }""", arg=sighting_id, timeout=18000)
                 card.click()
                 page.locator("#detailSightingSheet").wait_for(state="visible", timeout=12000)
+                page.locator(".observation-detail__extra > summary").click()
                 assert MARKER in page.locator("#detailSightingSheet").inner_text()
                 print("CAM-05 PASS — after close and offline reopen, record and JPEG decode in real UI")
                 assert not errors, errors

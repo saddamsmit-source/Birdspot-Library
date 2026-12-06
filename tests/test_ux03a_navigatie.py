@@ -178,7 +178,7 @@ def main():
         page.locator('#spPickerList .species-row').first.wait_for(timeout=8000)
         emoji['kiezer'] = page.evaluate(f"() => {EMOJI}.test(document.querySelector('#spPickerList').innerText)")
         page.locator('#spPickerList .species-row[data-id="sp045"]').click()
-        emoji['formulier'] = page.evaluate(f"() => {EMOJI}.test(document.querySelector('[data-manual-step="1"] [data-manual-summary]').innerText)")
+        emoji['formulier'] = page.evaluate(f"""() => {EMOJI}.test(document.querySelector('[data-manual-step="1"] [data-manual-summary]').innerText)""")
         icons = page.evaluate("""() => ({ quick: null, nav: [...document.querySelectorAll('#app-nav .nav-item')].map(b => b.innerText.trim()) })""")
         page.locator('#addSheetCancel').click()
         if page.locator('#sightingLeaveDialog').count():

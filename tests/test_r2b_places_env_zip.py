@@ -31,6 +31,7 @@ from pathlib import Path
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
+from observation_test_controls import open_legacy_observation_form
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_pilot_offline_new_sighting import Quiet, Server  # noqa: E402
@@ -93,8 +94,7 @@ def stored(page):
 
 
 def open_add(page):
-    page.locator('#fab').click()
-    page.get_by_role('dialog').get_by_role('button', name='Waarneming toevoegen').click()
+    open_legacy_observation_form(page)
     page.locator('#addSightingSheet').wait_for(state='visible', timeout=12000)
 
 
@@ -141,6 +141,8 @@ def reset_profile(page, url, places, gps):
     page.reload(wait_until='domcontentloaded')
     boot(page, url)
     seed_places(page, places, gps)
+    if gps:
+        page.evaluate("import('/src/services/location.js').then(location => location.resolveLocation({fresh: true}))")
 
 
 # ── Consolidatie ─────────────────────────────────────────────────────────────

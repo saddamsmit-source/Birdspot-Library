@@ -143,36 +143,50 @@ def main():
             page.locator('#fab').click()
             page.get_by_role('dialog').get_by_role('button', name='Waarneming toevoegen').click()
             expect(page.locator('#addSightingSheet')).to_be_visible()
-            date = page.locator('#sightDate').input_value() if page.locator('#sightDate').count() else ''
-            page.locator('#speciesPickerBtn').click()
-            page.locator('#spPickerList .species-row[data-id="sp001"]').click()
-            page.locator('#speciesPickerBtn .species-picker-btn__name').wait_for(timeout=8000)
-            page.locator('#sightLocation').fill('Reconciliatietest (fictief)')
-            # R05: met gegeven locatietoestemming vult GPS zich zelf in; niet op de GPS-knop drukken.
+            wizard = page.locator('#manualStepLabel').count()
+            if wizard:
+                page.locator('#spPickerSearch').fill('stadsduif')
+                page.locator('#spPickerList [data-id="sp001"]').click()
+                page.locator('#sightMethodGroup [data-observation-method="seen"]').click()
+                date = page.locator('#sightDate').input_value()
+                page.locator('#manualNext').click()
+                page.locator('#manualUseGps').click()
+            else:
+                date = page.locator('#sightDate').input_value() if page.locator('#sightDate').count() else ''
+                page.locator('#speciesPickerBtn').click()
+                page.locator('#spPickerList .species-row[data-id="sp001"]').click()
+                page.locator('#speciesPickerBtn .species-picker-btn__name').wait_for(timeout=8000)
             page.wait_for_function("document.querySelector('#coordsHint')?.textContent.includes('51.9')", timeout=15000)
-            auto = page.locator('#coordsHint').inner_text().strip()
+            page.locator('#sightLocation').fill('Reconciliatietest (fictief)')
+            coordinates = page.locator('#coordsHint').inner_text().strip()
             page.locator('#addSheetSubmit').click()
             page.locator('#addSightingSheet').wait_for(state='detached', timeout=15000)
+            if wizard:
+                page.locator('#detailClose').click()
+                expect(page.locator('#detailSightingSheet')).to_have_count(0)
             new = [r for r in rows(page)][before:]
             assert len(new) == 1, f'{len(new)} nieuwe records'
             r = new[0]
             assert r.get('date') or r.get('datetime') or r.get('createdAt'), r
             assert r.get('lat') and r.get('lon'), r
-            return f"1 record: soort {r.get('speciesId')}, datum automatisch {date!r}, GPS automatisch zonder knop ({auto[:60]!r}), lat/lon {r.get('lat')}/{r.get('lon')}, methode {r.get('observationMethod')}"
+            return f"1 record: soort {r.get('speciesId')}, datum {date!r}, GPS ({coordinates[:60]!r}), methode {r.get('observationMethod')}"
         run('F03', 'Waarneming toevoegen (soort, datum, GPS, opslaan)', seen_route)
 
         def cancel_route():
             n = len(rows(page))
             page.locator('#fab').click()
             page.get_by_role('dialog').get_by_role('button', name='Waarneming toevoegen').click()
-            page.wait_for_function("document.querySelector('#coordsHint')?.textContent.includes('51.9')", timeout=15000)
-            # Ronde 2B: plekstatus staat inline in de hint (oude live-versie: #sightUseNearPlace).
-            offer = page.locator('#coordsHint [data-place-state], #sightUseNearPlace')
-            offered = offer.first.inner_text() if offer.count() else 'geen'
-            page.locator('#addSheetCancel').click()
+            if page.locator('#manualStepLabel').count():
+                page.locator('#spPickerSearch').fill('stadsduif')
+                page.locator('#spPickerList [data-id="sp001"]').click()
+                page.locator('#addSheetCancel').click()
+                page.get_by_role('button', name='Wijzigingen verwerpen').click()
+            else:
+                page.wait_for_function("document.querySelector('#coordsHint')?.textContent.includes('51.9')", timeout=15000)
+                page.locator('#addSheetCancel').click()
             expect(page.locator('#addSightingSheet')).to_have_count(0)
             assert len(rows(page)) == n
-            return f'Auto-GPS zonder blokkerend venster; inline plekvoorstel: {offered!r}; annuleren sluit zonder record'
+            return 'Annuleren sluit zonder record'
         run('F04', 'Annuleren zonder opslaan', cancel_route)
 
         def sound_route():

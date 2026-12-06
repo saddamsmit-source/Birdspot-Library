@@ -222,6 +222,7 @@ def main():
                 }""", arg=sighting_id, timeout=15000)
                 card.click()
                 page.locator("#detailSightingSheet").wait_for(state="visible", timeout=12000)
+                page.locator(".observation-detail__extra > summary").click()
                 assert NOTE in page.locator("#detailSightingSheet").inner_text()
                 page.screenshot(path=str(SHOTS / "offline_new_sighting_390.png"), full_page=True)
                 print("PILOT-03 PASS — offline new tab, sighting + decoded thumbnail + detail")

@@ -96,7 +96,13 @@ async function renderAllSightings(el, { sightingId, speciesId, collectionGroup, 
   el.innerHTML = `
     <div class="visually-hidden" id="sightingsCount"></div>
     <div id="observationStats">${observationStatsMarkup(observationTotals(sightings, media))}</div>
-    ${observationsTabs(activeTab)}
+    <div class="observation-view-switch">
+      ${observationsTabs(activeTab)}
+      <div class="observation-layout" role="group" aria-label="Weergave">
+        <button type="button" data-observation-layout="list" aria-pressed="false" aria-label="Lijst" title="Lijst">${appIcon('count')}</button>
+        <button type="button" data-observation-layout="grid" aria-pressed="true" aria-label="Raster" title="Raster">${appIcon('grid')}</button>
+      </div>
+    </div>
     <div id="observationPanel" role="tabpanel" aria-labelledby="observationTab-${activeTab}">
     <div class="sightings-tools" id="sightingsTools">
       <div class="observation-toolbar">
@@ -115,10 +121,6 @@ async function renderAllSightings(el, { sightingId, speciesId, collectionGroup, 
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
           Filters <span class="sightings-filter-btn__count" id="sightingsFilterCount" hidden></span>
         </button>
-      </div>
-      <div class="observation-layout" role="group" aria-label="Weergave">
-        <button type="button" data-observation-layout="list" aria-pressed="false">${appIcon('count')} Lijst</button>
-        <button type="button" data-observation-layout="grid" aria-pressed="true">${appIcon('grid')} Raster</button>
       </div>
       <div class="sightings-chips" id="sightingsChips"></div>
       <p class="sightings-result" id="sightingsResult" role="status" aria-live="polite"></p>
@@ -295,6 +297,7 @@ async function renderList(ctx, { keepScroll = true } = {}) {
   const scrollTop = main?.scrollTop || 0;
   clearCovers(ctx.covers);
   const flat = view.layout === 'list';
+  el.dataset.activeLayout = view.layout;
   el.querySelector('#observationStats').hidden = flat;
   for (const button of el.querySelectorAll('[data-observation-layout]')) {
     button.setAttribute('aria-pressed', String(button.dataset.observationLayout === view.layout));
@@ -379,7 +382,7 @@ function groupTile(key, rows, media, placesById) {
       <span class="observation-tile__date">${escHtml([fmtDate(recent.date), recent.time].filter(Boolean).join(' · '))}</span>
       <span class="observation-tile__facts"><span aria-label="${[...icons.values()].join(', ')}">${[...icons.keys()].map(icon => appIcon(icon)).join('')}</span>
         <span>${count}</span></span>
-      ${where.name ? `<span class="observation-tile__place">${appIcon('pin')} ${escHtml(where.kind === 'gps' ? 'Alleen GPS' : where.name)}</span>` : ''}
+      ${where.name ? `<span class="observation-tile__place">${appIcon('pin')} <span>${escHtml(where.kind === 'gps' ? 'Alleen GPS' : where.name)}</span></span>` : ''}
     </span></button>`;
 }
 

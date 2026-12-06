@@ -101,6 +101,7 @@ export function bindManualObservation(overlay, { getState, today, getPlaces, onP
   const name = at('sightLocation');
   const place = at('manualPlace');
   const gps = at('manualUseGps');
+  const gpsStatus = at('manualGpsStatus');
   const preview = at('manualMap');
   const mapStatus = at('manualMapStatus');
   const steps = [...content.querySelectorAll('[data-manual-step]')];
@@ -246,18 +247,22 @@ export function bindManualObservation(overlay, { getState, today, getPlaces, onP
     onName();
   });
   place.addEventListener('change', () => { if (place.value) onPlace(place.value); else renderLocation(); });
-  at('sightPinBtn').addEventListener('click', onPin);
-  at('sightClearPin').addEventListener('click', onClear);
+  for (const [control, action] of [[at('sightPinBtn'), onPin], [at('sightClearPin'), onClear]]) {
+    control.addEventListener('click', () => {
+      gpsStatus.hidden = true;
+      action();
+    });
+  }
+  place.addEventListener('change', () => { gpsStatus.hidden = true; });
   gps.addEventListener('click', async () => {
-    const status = at('manualGpsStatus');
-    status.hidden = false;
-    status.textContent = 'Locatie zoeken…';
+    gpsStatus.hidden = false;
+    gpsStatus.textContent = 'Locatie zoeken…';
     gps.disabled = true;
     try {
       const result = await onGps();
-      status.textContent = result === 'ok' ? 'Huidige locatie gekozen.' :
+      gpsStatus.textContent = result === 'ok' ? 'Huidige locatie gekozen.' :
         result === 'ignored' ? '' : 'Locatie niet beschikbaar. Kies handmatig een pin.';
-      status.hidden = !status.textContent;
+      gpsStatus.hidden = !gpsStatus.textContent;
     } finally { gps.disabled = false; }
   });
 

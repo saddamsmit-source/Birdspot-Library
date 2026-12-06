@@ -233,6 +233,7 @@ def main():
                 }""", arg=row["id"], timeout=12000)
                 card.click()
                 destination.locator("#detailSightingSheet").wait_for(state="visible")
+                destination.locator(".observation-detail__extra > summary").click()
                 assert MARKER in destination.locator("#detailSightingSheet").inner_text()
                 print("CROSS-06 PASS — second isolated profile reopened offline and decoded restored image")
 

@@ -48,7 +48,7 @@ def close_detail(page):
 
 
 def summary_where(page):
-    return page.locator('#detailSightingSheet .detail-summary__row--where').inner_text().replace('\n', ' ')
+    return page.locator('#detailSightingSheet .detail-place-value').inner_text().replace('\n', ' ')
 
 
 def open_form(page):
@@ -97,7 +97,7 @@ def main():
         back_to_grid(page)
         check('P6', 'plekken herkenbaar: benoemd, automatisch, alleen GPS, alleen plaatsnaam (kaartje en detail)',
               'named' in cards['s01'][0] and 'auto' in cards['s02'][0] and cards['s04'][1].strip() == 'Alleen GPS' and 'text' in cards['s03'][0]
-              and details['s01'] == 'Waar Amstelpark' and 'automatische naam' in details['s02'] and 'Geef een naam' in details['s02']
+              and details['s01'] == 'Amstelpark' and 'automatische naam' in details['s02'] and 'Geef een naam' in details['s02']
               and 'Alleen GPS-coördinaten' in details['s04'] and 'zonder pin' in details['s03']
               and 'Geef een naam' not in details['s01'] + details['s04'] + details['s03'], details)
 

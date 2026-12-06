@@ -16,6 +16,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from observation_test_controls import open_legacy_observation_form
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_pilot_offline_new_sighting import Quiet, Server  # noqa: E402
@@ -61,8 +62,7 @@ def init_script(permission, perm_delay, gps_delay):
 
 
 def open_sheet(page):
-    page.locator('#fab').click()
-    page.get_by_role('dialog').get_by_role('button', name='Waarneming toevoegen').click()
+    open_legacy_observation_form(page)
     expect(page.locator('#addSightingSheet')).to_be_visible()
 
 

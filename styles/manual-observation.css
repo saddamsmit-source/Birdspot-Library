@@ -231,34 +231,42 @@
   padding-inline: 14px;
   border-bottom: 1px solid #39342a;
 }
-#appObservationBrand[hidden] { display: none; }
+#appObservationBrand { display: none; }
+#app:has(#screen-sightings[data-active-layout="list"]) #appObservationBrand:not([hidden]) { display: block; }
 #appObservationBrand { grid-area: 1 / 1 / 2 / 3; }
-#appBackBar:has(#appObservationBrand:not([hidden])) #appAccountButton { grid-row: 1; }
-#appBackBar:has(#appObservationBrand:not([hidden])) #appBack { grid-row: 2; min-height: 44px; }
-#appBackBar:has(#appObservationBrand:not([hidden])) #appObservationTitle {
+#app:has(#screen-sightings[data-active-layout="list"]) #appBackBar #appAccountButton { grid-row: 1; }
+#app:has(#screen-sightings[data-active-layout="list"]) #appBackBar #appBack { grid-row: 2; min-height: 44px; }
+#app:has(#screen-sightings[data-active-layout="list"]) #appBackBar #appObservationTitle {
   grid-area: 2 / 2 / 3 / 4;
   padding-block: 9px;
   font-family: var(--font-display);
   text-align: start;
 }
-#appBackBar:has(#appObservationBrand:not([hidden])) #appBack[hidden] + #appObservationTitle { grid-column-start: 1; }
+#app:has(#screen-sightings[data-active-layout="list"]) #appBack[hidden] + #appObservationTitle { grid-column-start: 1; }
 #screen-sightings[data-observation-list] .observation-stats {
   background: var(--observation-card);
   border-color: var(--observation-border);
 }
 #screen-sightings[data-observation-list] .observation-stats dl div + div,
 #screen-sightings[data-observation-list] .observation-insights { border-color: var(--observation-border); }
-#screen-sightings[data-observation-list] .observation-layout {
-  display: flex;
+#screen-sightings[data-observation-list] .observation-view-switch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 7px;
-  margin-block: 8px 0;
+  padding-inline: 10px;
+}
+#screen-sightings[data-observation-list] .observation-view-switch .observation-tabs { margin: 0; }
+.observation-layout {
+  display: flex;
+  gap: 5px;
 }
 .observation-layout button {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  min-height: 44px;
-  padding: 5px 12px;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 5px;
   border: 1px solid var(--observation-border);
   border-radius: 9px;
   background: var(--observation-card);
@@ -267,6 +275,8 @@
 .observation-layout button[aria-pressed="true"] { border-color: var(--observation-gold); color: var(--observation-gold); background: #3b2f1e; }
 .observation-recent { margin: 10px 12px 0; font-size: 19px; }
 #screen-sightings[data-observation-list] .observation-tile { background: var(--observation-card); border-color: var(--observation-border); }
+#screen-sightings .observation-tile .observation-cover { aspect-ratio: 1.65; }
+#screen-sightings .observation-tile__body { padding-block: 4px; }
 [data-observation-cover] .observation-tile__source {
   position: absolute;
   inset: auto auto 5px 5px;
@@ -287,6 +297,7 @@
 }
 .observation-tile__place { display: flex; align-items: center; gap: 5px; }
 .observation-tile__place .ui-icon { width: 14px; flex: 0 0 auto; }
+.observation-tile__place > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #screen-sightings[data-observation-list] .sight-card {
   display: grid;
   grid-template-columns: clamp(72px, 23vw, 102px) minmax(0, 1fr) 18px;

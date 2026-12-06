@@ -12,9 +12,11 @@ def open_legacy_observation_form(page):
 
 
 def click_detail_action(page, selector):
-    action = page.locator(selector)
+    sheet = page.locator('#detailSightingSheet:not([data-closing])')
+    sheet.wait_for(state='visible', timeout=12000)
+    action = sheet.locator(selector)
     if not action.is_visible():
-        menu = page.locator('.observation-detail__menu > summary')
+        menu = sheet.locator('.observation-detail__menu > summary')
         if menu.count():
             menu.click()
     action.click()
