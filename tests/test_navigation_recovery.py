@@ -2,6 +2,7 @@
 import threading,json,io,zipfile
 from playwright.sync_api import sync_playwright,expect
 from guide_filter_controls import click_guide_filter
+from observation_test_controls import open_species_registrations, registration_card
 from test_cinematic_wetland import Server,Quiet,ROOT
 from test_explorer_species_cluster import LEAFLET_STUB
 
@@ -23,9 +24,11 @@ def main():
    p.locator('#speciesFilters [data-cat="standvogel"]').click()
    p.locator('.species-row[data-id="sp055"] .species-row__body').click()
    p.locator('[data-sd-tab="mijn"]').click()
-   p.locator('.signature-species-sighting').wait_for()
-   assert 'Gehoord' in p.locator('.signature-species-sighting').inner_text()
+   open_species_registrations(p, 'sp055')
+   expect(registration_card(p, 'test-existing')).to_contain_text('Gehoord')
    assert p.evaluate('localStorage.getItem("birdspot-sightings")')==raw
+   p.go_back();expect(p.locator('[data-collection-group="sp055"]')).to_be_visible()
+   p.go_back();expect(p.locator('#sdTab-mijn')).to_have_attribute('aria-selected', 'true')
    p.go_back();p.locator('.signature-species-detail-overlay').wait_for(state='detached')
    assert p.locator('#screen-species').is_visible()
    click_guide_filter(p.locator('#seizoenFiltersToggle'))

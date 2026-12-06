@@ -5,6 +5,19 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.173 · Bird ID en Mijn waarnemingen volgens de akkoordbeelden
+
+Bird ID toont meteen de witte opnamekaart met 00:00. De microfoon start via **Start opname**.
+De signaallijn gebruikt het opgenomen geluid. Saliegroen toont rustiger delen en goud de pieken.
+De volgorde van de soorten blijft staan terwijl de indicator **Nu hoorbaar** wisselt. De herkenning,
+automatische opslag en doorklik naar **Sound ID** gebruiken de bestaande route.
+
+**Mijn waarnemingen** gebruikt een donker, tweekoloms raster met de goedgekeurde gidsfoto’s.
+Persoonlijke hoofdfoto’s met een afwijkende verhouding blijven volledig in beeld. In de beschermde
+reviewdeployment opent `?voorbeeld=waarnemingen` een leesbaar raster met vier soorten en twee
+voorbeeldregistraties voor Pimpelmees. Het voorbeeld gebruikt alleen gegevens uit het geheugen.
+Het vaste appadres opent de eigen verzameling. [Concept-PR #483](https://github.com/saddamsmit-source/Birdspot-Library/pull/483).
+
 ## Aviandra 1.27.172 · Waarnemingenraster en lichte Bird ID
 
 **Mijn waarnemingen** toont één kaart per canoniek soort-ID. Open een kaart en kies de registratie

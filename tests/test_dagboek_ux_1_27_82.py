@@ -17,6 +17,7 @@ import threading
 from playwright.sync_api import expect, sync_playwright
 
 from test_pilot_offline_new_sighting import Quiet, Server, boot
+from observation_test_controls import registration_ids
 
 SEED = """async () => {
   const {getDB}=await import(new URL('src/data/db.js', document.baseURI).href);
@@ -176,28 +177,36 @@ def insights_checks(p, url, width):
 
 def species_checks(p, width):
     p.evaluate("import(new URL('src/app.js', document.baseURI).href).then(m => m.navigate('species', {target:{speciesId:'sp001', linkedDetail:true, detailTab:'mijn'}}))")
-    p.locator('#sdMineStats .sd-tiles--methods').wait_for(timeout=15000)
-    tiles = p.locator('#sdMineStats .sd-tiles--methods > *')
-    texts = tiles.evaluate_all('els => els.map(e => [e.tagName, e.dataset.observationMethod, e.innerText.replace(/\\s+/g," ").trim()])')
-    assert texts == [['BUTTON', 'seen', 'Alleen gezien 2'], ['DIV', 'heard', 'Alleen gehoord 0'], ['BUTTON', 'both', 'Gezien en gehoord 1']], texts
-    icons = tiles.evaluate_all('els => els.map(e => e.querySelector("[data-icon]").dataset.icon)')
-    assert icons == ['eye', 'heard', 'both'], icons
-    colors = tiles.evaluate_all("els => els.map(e => getComputedStyle(e).getPropertyValue('--observation-color').trim().toLowerCase())")
-    expected = p.evaluate("""() => ['seen','heard','both'].map(k => getComputedStyle(document.documentElement).getPropertyValue('--method-'+k).trim().toLowerCase())""")
-    assert colors == expected, (colors, expected)
+    shortcut = p.locator('#sdAllSightings')
+    expect(shortcut).to_be_visible(timeout=15000)
+    expect(p.locator('#sdMineStats')).to_have_count(0)
     no_overflow(p, f'{width}px soortkaart')
-    btn = p.locator('#sdMineStats [data-mine-method="both"]')
-    btn.focus(); p.keyboard.press('Enter')
-    p.locator('#screen-journal #journalTimeline [data-journal-id]').first.wait_for(timeout=15000)
-    assert entries(p) == ['ux-c']
-    label = p.locator('#journalSelectionLabel').inner_text()
-    assert 'Stadsduif' in label and 'Gezien en gehoord' in label, label
+    shortcut.press('Enter')
+    group = p.locator('[data-collection-group="sp001"]')
+    expect(group).to_have_attribute('data-registration-count', '3')
+    group.click()
+    methods = p.locator('.sight-card .sighting-observed-pill')
+    expect(methods).to_have_count(3)
+    icon_by_method = methods.evaluate_all('els => els.map(e => [e.dataset.observationMethod, e.querySelector("[data-icon]").dataset.icon]).sort()')
+    assert icon_by_method == [['both', 'both'], ['seen', 'eye'], ['seen', 'eye']], icon_by_method
     p.go_back()
-    p.locator('#sdMineStats .sd-tiles--methods').wait_for(timeout=15000)
-    p.locator('#sdMineStats [data-mine-method="seen"]').click()
-    p.locator('#screen-journal #journalTimeline [data-journal-id]').first.wait_for(timeout=15000)
-    assert sorted(entries(p)) == ['ux-a', 'ux-d']
-    print(f'U4 OK {width}px — soortkaart: blauw oog 2, geel oor 0 (geen link), oranje oog+oor 1; Enter en klik openen Dagboek met soort én wijze; terug', flush=True)
+    expect(group).to_be_visible()
+    expect(p.locator('#sightingsChips')).to_contain_text('Stadsduif')
+    p.locator('#sightingsFilterBtn').click()
+    method = lambda key: p.locator(f'.sightings-filter-option[data-observation-method="{key}"]')
+    method('both').press('Enter')
+    expect(group).to_have_attribute('data-registration-count', '1')
+    assert registration_ids(p) == ['ux-c']
+    method('both').click()
+    method('heard').click()
+    expect(p.locator('.sightings-noresult')).to_be_visible()
+    method('heard').click()
+    method('seen').click()
+    expect(group).to_have_attribute('data-registration-count', '2')
+    assert sorted(registration_ids(p)) == ['ux-a', 'ux-d']
+    p.go_back()
+    expect(shortcut).to_be_visible()
+    print(f'U4 OK {width}px — soortkaart opent met Enter de eigen soort. Gezien 2, Gehoord 0, Beide 1, plus iconen en Terug.', flush=True)
 
 
 def contrast_checks(browser, url):
@@ -215,8 +224,11 @@ def contrast_checks(browser, url):
         values += [contrast(p, '[data-journal-method="seen"] span:nth-child(2)', '[data-journal-method="seen"]'),
                    contrast(p, '#journalClearMethod span:nth-child(2)', '.phase3-journal-selection'),
                    contrast(p, '.phase3-media-icon .ui-icon', '.phase3-journal-entry')]
-        nav('species', "{speciesId:'sp001',linkedDetail:true,detailTab:'mijn'}"); p.locator('#sdMineStats .sd-tiles--methods').wait_for()
-        values += [contrast(p, f'#sdMineStats [data-observation-method="{k}"] .sd-tile__label', f'#sdMineStats [data-observation-method="{k}"]') for k in ('seen', 'heard', 'both')]
+        nav('species', "{speciesId:'sp001',linkedDetail:true,detailTab:'mijn'}"); p.locator('#sdAllSightings').click()
+        p.locator('#sightingsFilterBtn').click()
+        for method in ('seen', 'heard', 'both'):
+            target = f'.sightings-filter-option[data-observation-method="{method}"]'
+            values.append(contrast(p, target, target))
         assert min(values) >= 4.5, (theme, [round(v, 2) for v in values])
         print(f'CONTRAST OK {theme} — maand-en-wijzeknoppen, wijzeknop, filterchip, media-icoon, soortkaarttegels ≥ 4,5 (min {min(values):.2f})', flush=True)
         ctx.close()
@@ -245,8 +257,9 @@ def main():
                 p.locator('.phase3-insights-empty').wait_for(timeout=15000)
                 assert p.locator('.phase3-chart-segment').count() == 0
                 p.evaluate("import(new URL('src/app.js', document.baseURI).href).then(m => m.navigate('species', {target:{speciesId:'sp001', linkedDetail:true, detailTab:'mijn'}}))")
-                p.locator('#speciesDetailSightings .signature-species-empty-photo').wait_for(timeout=15000)
-                assert p.locator('#sdMineStats [data-mine-method]').count() == 0
+                p.locator('#sdAllSightings').click()
+                expect(p.locator('.sightings-empty')).to_be_visible(timeout=15000)
+                expect(p.locator('#observationTotal')).to_have_text('0')
                 no_overflow(p, 'leeg 320px')
                 assert not errors, errors
                 print('LEEG OK 320px — geen wijzepaneel, tegels veilig, Inzichten-leegstaat zonder vlakken, soortkaart zonder methodetegels', flush=True)

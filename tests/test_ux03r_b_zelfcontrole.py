@@ -28,6 +28,7 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ux02_fixtures import start_server, seed, boot, go_sightings, rows, SIGHTINGS, PLACES, rec  # noqa: E402
 from test_explorer_species_cluster import LEAFLET_STUB  # noqa: E402
+from observation_test_controls import open_species_registrations, registration_card
 
 RESULTS = []
 CLEAN = [dict(x, photoIds=[], audioIds=[]) for x in SIGHTINGS]   # zonder losse mediaverwijzingen, zodat een ZIP kan
@@ -51,7 +52,7 @@ def counts(page, sid):
 
 def open_detail(page, sid):
     go_sightings(page)
-    page.locator(f'.sight-card[data-id="{sid}"]').click()
+    registration_card(page, sid).click()
     page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
 
 
@@ -128,7 +129,7 @@ def main():
         diff = [k for k in diff if not (k != 'updatedAt' and not after_save.get(k) and not start['s06'].get(k))]
         evid = all(after_save.get(k) == start['s06'].get(k) for k in ('identificationSource', 'birdnetVerification', 'merlinVerification', 'soundSuggestion', 'certainty'))
         go_sightings(page)
-        pill = page.locator('.sight-card[data-id="s06"] .sighting-status-pill').inner_text().strip()
+        pill = registration_card(page, 's06').locator('.sighting-status-pill').inner_text().strip()
         check('B2', "openen / annuleren / opslaan met 'Eigen herkenning' bevestigt niets; formulier zegt dat",
               same_open and same_cancel and preselected and evid and set(diff) <= {'updatedAt'} and pill == 'Controle onbekend' and not counts(page, 's06')
               and 'Alleen opslaan verandert dat niet' in legacy_note, (diff, pill, legacy_note))
@@ -169,15 +170,15 @@ def main():
 
         # ── B5 heropenen ─────────────────────────────────────────────
         go_sightings(page)
-        pill = page.locator('.sight-card[data-id="s06"] .sighting-status-pill').inner_text().strip()
+        pill = registration_card(page, 's06').locator('.sighting-status-pill').inner_text().strip()
         open_detail(page, 's06')
         field = page.locator('#detailSightingSheet .detail-field--status').inner_text()
         no_btn = page.locator('#detailSelfCheck').count() == 0
         close_detail(page)
         page.evaluate("async () => { sessionStorage.setItem('birdspot-open-species', 'sp045'); const a = await import('/src/app.js'); a.navigate('species', { force: true }); }")
         page.locator('#sdTab-mijn').click(timeout=15000)
-        mine = ' | '.join(page.locator('#speciesDetailSightings .signature-species-sighting').all_inner_texts())
-        page.keyboard.press('Escape'); page.wait_for_timeout(300)
+        open_species_registrations(page, 'sp045')
+        mine = registration_card(page, 's06').inner_text()
         check('B5', "heropenen: lijst, detail en soortkaart 'BirdNET · zelf gecontroleerd', uitleg eigen controle, knop weg",
               pill == 'BirdNET · zelf gecontroleerd' and 'BirdNET · zelf gecontroleerd' in field and 'geen onafhankelijke wetenschappelijke verificatie' in field
               and no_btn and mine.count('BirdNET · zelf gecontroleerd') >= 1, (pill, field.replace('\n', ' | ')))

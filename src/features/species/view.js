@@ -1238,6 +1238,20 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
           gallery.appendChild(button);
         });
         gallery.querySelector('.detail-photos-loading')?.remove();
+        const stock = sheet.querySelector('[data-guide-slot="hero"] .sd-guide-stock');
+        if (stock && photoList[0] && !guidePhoto) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'sd-hero-photo';
+          button.dataset.guideImage = photoList[0].url;
+          button.setAttribute('aria-label', 'Vergroot hoofdfoto');
+          const image = document.createElement('img');
+          image.alt = s.nameNL;
+          image.src = photoList[0].url;
+          button.append(image);
+          stock.closest('.signature-species-detail-hero').classList.add('has-guide-photo');
+          stock.replaceChildren(button);
+        }
       }
     } catch (_) {
       if(closed) return;

@@ -408,7 +408,7 @@ def visual(browser, url, output, before=False):
                   if (n !== 2) throw Error('Verwacht twee kolommen, gevonden '+n);
                 }""")
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-                assert page.locator('.observation-cover img').evaluate_all("imgs => imgs.every(i => getComputedStyle(i).objectFit==='contain')")
+                assert page.locator('.observation-cover img').evaluate_all("imgs => imgs.every(i => getComputedStyle(i).objectFit === (i.classList.contains('is-personal') ? 'contain' : 'cover'))")
                 assert page.locator('#sightingsSearch, #sightingsFilter-place, #sightingsFilterBtn').evaluate_all(
                     'buttons => buttons.every(b => b.offsetHeight >= 44 && b.offsetWidth >= 44)')
                 assert min(page.locator('#appObservationTitle, .observation-stats dt, .observation-tile__body strong, .observation-tile__body i, #sightingsFilterBtn').evaluate_all(CONTRAST)) >= 4.5

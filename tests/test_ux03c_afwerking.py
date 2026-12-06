@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from observation_test_controls import registration_card
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ux02_fixtures import start_server, seed, go_sightings, boot, SIGHTINGS, PLACES  # noqa: E402
@@ -174,7 +175,7 @@ def main():
         go_sightings(page)
         texts = {}
         for sid in ('s04', 's06', 's08'):
-            page.locator(f'.sight-card[data-id="{sid}"]').click()
+            registration_card(page, sid).click()
             page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
             texts[sid] = (page.locator('#detailSightingSheet').inner_text(), page.locator('#detailSightingSheet .detail-summary').inner_text())
             if sid == 's06':
@@ -203,7 +204,7 @@ def main():
             page.locator('#sightingLeaveDialog').get_by_role('button', name='Wijzigingen verwerpen').click()
         page.locator('#addSightingSheet').wait_for(state='detached', timeout=8000)
         go_sightings(page)
-        page.locator('.sight-card[data-id="s01"]').click()
+        registration_card(page, 's01').click()
         page.locator('#detailEdit').click()
         page.locator('#addSightingSheet.open').wait_for(timeout=8000)
         page.locator('#sightNotes').fill('UX-03C bewerking')
@@ -236,7 +237,7 @@ def main():
                         page.locator('#weatherSection .weather-main').wait_for(timeout=8000)
                         contrast['donker-weerkaart'] = page.evaluate(SWEEP, '#weatherSection')
                 go_sightings(page)
-                page.locator('.sight-card[data-id="s06"]').click()
+                registration_card(page, 's06').click()
                 page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
                 contrast['donker-detail'] = page.evaluate(SWEEP, '#detailSightingSheet')
                 page.locator('#detailClose').click()

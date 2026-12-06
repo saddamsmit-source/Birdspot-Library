@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ux02_fixtures import start_server, seed, go_sightings, boot, rows, SIGHTINGS, PLACES, rec  # noqa: E402
 from test_ux02a_zoeken import CONTRAST  # noqa: E402
 from test_explorer_species_cluster import LEAFLET_STUB  # noqa: E402
+from observation_test_controls import open_species_registrations, registration_card
 
 RESULTS = []
 EXTRA = [rec('m2', 'sp050', 'Roodborst', '2026-06-20', observationMethod='heard', identificationSource='merlin',
@@ -63,10 +64,10 @@ def main():
         go_sightings(page)
 
         # ── V1 lijst ─────────────────────────────────────────────────
-        cards = page.evaluate("""ids => Object.fromEntries(ids.map(id => { const c = document.querySelector(`.sight-card[data-id="${id}"]`);
-          const p = c.querySelector('.sighting-status-pill'); return [id, { pill: p ? p.innerText.trim() : null,
+        cards = {sid: registration_card(page, sid).evaluate("""c => {
+          const p = c.querySelector('.sighting-status-pill'); return { pill: p ? p.innerText.trim() : null,
           warn: p ? p.classList.contains('is-unchecked') : null, icon: p?.querySelector('svg')?.dataset.icon || null,
-          zeker: !!c.querySelector('.sight-certainty--certain'), text: c.innerText }]; }))""", list(EXPECT))
+          zeker: !!c.querySelector('.sight-certainty--certain'), text: c.innerText }; }""") for sid in EXPECT}
         v1 = {k: (v['pill'], v['warn']) for k, v in cards.items()}
         check('V1', 'lijst: één label per status, amber bij suggestie/onbekend, geen Zeker bij ongecontroleerd, schildicoon',
               all(cards[k]['pill'] == EXPECT[k] for k in EXPECT) and all(cards[k]['warn'] == (k in WARN) for k in EXPECT if EXPECT[k])
@@ -75,7 +76,7 @@ def main():
         # ── V2 detail ────────────────────────────────────────────────
         details = {}
         for sid in EXPECT:
-            page.locator(f'.sight-card[data-id="{sid}"]').click()
+            registration_card(page, sid).click()
             page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
             details[sid] = {'status': page.locator('#detailSightingSheet .detail-field--status .detail-status').inner_text().strip(),
                             'summary': page.locator('#detailSightingSheet .detail-summary').inner_text(),
@@ -103,14 +104,15 @@ def main():
         # ── V4 soortkaart ────────────────────────────────────────────
         page.evaluate("""async () => { sessionStorage.setItem('birdspot-open-species', 'sp045'); const a = await import('/src/app.js'); a.navigate('species', { force: true }); }""")
         page.locator('#sdTab-mijn').click(timeout=15000)
-        page.locator('#speciesDetailSightings .signature-species-sighting').first.wait_for(timeout=8000)
-        sp_rows = page.locator('#speciesDetailSightings .signature-species-sighting').all_inner_texts()
-        note = page.locator('.sd-mine-note').inner_text()
+        private_list_in_guide = page.locator('#speciesDetailSightings .signature-species-sighting').count()
+        open_species_registrations(page, 'sp045')
+        sp_rows = page.locator('#sightingCards .sight-card').all_inner_texts()
         sp = ' | '.join(r.replace('\n', ' ') for r in sp_rows)
-        check('V4', 'soortkaart: dezelfde labels (Eigen herkenning, BirdNET · suggestie, Controle onbekend) + scheiding van gidsinformatie',
-              'Eigen herkenning' in sp and 'BirdNET · suggestie' in sp and 'Controle onbekend' in sp and 'staat los van de gidsinformatie' in note, sp)
-        page.keyboard.press('Escape')
-        page.wait_for_timeout(300)
+        registration_card(page, 's01').click()
+        own_source = page.locator('#detailSightingSheet .detail-field--status .detail-status').inner_text()
+        page.locator('#detailClose').click()
+        check('V4', 'soortkaart opent de persoonlijke registraties met dezelfde herkenningslabels',
+              private_list_in_guide == 0 and 'Eigen herkenning' in own_source and 'BirdNET · suggestie' in sp and 'Controle onbekend' in sp, sp)
 
         # ── V5 profiel en statistiek ─────────────────────────────────
         page.evaluate("async () => { const a = await import('/src/app.js'); a.navigate('profile', { force: true }); }")
@@ -153,7 +155,7 @@ def main():
 
         # ── V9 bewust bewerken ───────────────────────────────────────
         go_sightings(page)
-        page.locator('.sight-card[data-id="s06"]').click()
+        registration_card(page, 's06').click()
         page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
         page.locator('#detailEdit').click()
         page.locator('#addSightingSheet.open').wait_for(timeout=8000)
@@ -167,7 +169,7 @@ def main():
         page.locator('#addSightingSheet').wait_for(state='detached', timeout=15000)
         page.wait_for_timeout(400)
         rec6 = next(r for r in rows(page) if r['id'] == 's06')
-        pill = page.locator('.sight-card[data-id="s06"] .sighting-status-pill').inner_text().strip()
+        pill = registration_card(page, 's06').locator('.sighting-status-pill').inner_text().strip()
         counted = page.evaluate("""async () => { const s = await import('/src/features/profile/stats.js');
           return s.countsForList(JSON.parse(localStorage.getItem('birdspot-sightings')).sightings.find(x => x.id === 's06')); }""")
         others = {r['id']: r for r in json.loads(after['s'])['sightings'] if r['id'] != 's06'}
@@ -180,8 +182,11 @@ def main():
         # ── V10 donker thema ─────────────────────────────────────────
         ctx, page, errors = context(dark=True)
         go_sightings(page)
-        ratios = page.evaluate(CONTRAST, '.sighting-status-pill, .sight-certainty')
-        page.locator('.sight-card[data-id="s05"]').click()
+        ratios = []
+        for sid in EXPECT:
+            registration_card(page, sid).wait_for()
+            ratios += page.evaluate(CONTRAST, f'.sight-card[data-id="{sid}"] :is(.sighting-status-pill, .sight-certainty)')
+        registration_card(page, 's05').click()
         page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
         ratios += page.evaluate(CONTRAST, '.detail-status, .detail-sure')
         page.screenshot(path='/tmp/ux03b_dark_detail.png')

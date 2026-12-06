@@ -41,7 +41,7 @@ FIXTURE = """
         "postMessage({type:'ready'}); onmessage=({data})=>{" +
         "const merel={id:'sp045',score:.86}, rood={id:'sp050',score:.91}, winter={id:'sp055',score:.84};" +
         "const results=" + (mode === 'zero' ? "[]" : mode === 'single' ? "[merel]"
-          : mode === 'three' ? "data.second<3?[winter]:[merel,rood]" : "data.second<3?[merel]:[merel,rood]") +
+          : mode === 'three' ? "data.second<3?[rood,merel,winter]:[rood,merel]" : "data.second<3?[merel]:[merel,rood]") +
         ";postMessage({type:'results',results,second:data.second})}";
       const fixtureUrl = URL.createObjectURL(new Blob([script], {type:'text/javascript'}));
       super(fixtureUrl, options);

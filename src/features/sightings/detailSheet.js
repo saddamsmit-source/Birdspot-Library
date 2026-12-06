@@ -34,21 +34,21 @@ const CERTAINTY_NL = {
 };
 
 export async function openDetailSheet(sighting, options = {}) {
-  const { onDeleted, onUpdated, onPlaceRenamed, isActive = () => true, onClose, onNavigate, linkedDetail = false } = options;
+  const { onDeleted, onUpdated, onPlaceRenamed, isActive = () => true, onClose, onNavigate, linkedDetail = false, example } = options;
   // Laad media uit IndexedDB
   // Ronde 3: eigen geluidsopnamen apart houden (nooit in de foto-/videogalerij).
-  const photos = (await getPhotosBySighting(sighting.id).catch(() => [])).filter(p => !isSightingAudio(p));
-  const audioIds = Array.isArray(sighting.audioIds) ? sighting.audioIds : [];
+  const photos = example ? [] : (await getPhotosBySighting(sighting.id).catch(() => [])).filter(p => !isSightingAudio(p));
+  const audioIds = !example && Array.isArray(sighting.audioIds) ? sighting.audioIds : [];
   const audio = [];
   for (const id of audioIds) audio.push({ id, record: await getPhoto(id).catch(() => null) });
-  if (sighting.birdId?.recordingId) {
+  if (!example && sighting.birdId?.recordingId) {
     const id = sighting.birdId.recordingId;
     const recording = await getPhoto(id).catch(() => null);
     audio.push({ id, record: recording?.birdId ? recording : null });
   }
   // Fallback for legacy photos linked through sighting.photoIds only.
   const ids = new Set(photos.map(p=>p.id));
-  for (const id of (sighting.photoIds || [])) {
+  for (const id of (example ? [] : sighting.photoIds || [])) {
     if(ids.has(id))continue;
     const photo = await getPhoto(id).catch(()=>null);
     if(photo){photos.push(photo);ids.add(id);}
@@ -62,7 +62,8 @@ export async function openDetailSheet(sighting, options = {}) {
   ov.id = 'detailSightingSheet';
   ov.toggleAttribute('data-route-detail', linkedDetail);
   const species = onNavigate && SPECIES.find(item => item.id === sighting.speciesId);
-  const place = onNavigate && loadPlaces().find(item => item.id === sighting.placeId);
+  const places = (example?.places ?? loadPlaces()).filter(place => place?.id);
+  const place = onNavigate && places.find(item => item.id === sighting.placeId);
   const recordingId = sighting.birdId?.recordingId;
   const recording = audio.find(item => item.id === recordingId)?.record?.birdId || sighting.birdIdHistory?.recording;
   const position = recording?.location;
@@ -78,9 +79,9 @@ export async function openDetailSheet(sighting, options = {}) {
       <div class="sheet__header detail-header">
         <span class="sheet__title">${escHtml(speciesName)}</span>
         <div class="detail-header-actions">
-          <button class="btn-secondary detail-edit-btn" id="detailEdit" type="button">
+          ${example ? '' : `<button class="btn-secondary detail-edit-btn" id="detailEdit" type="button">
             Bewerken
-          </button>
+          </button>`}
           <button class="btn-close detail-close-btn" id="detailClose" type="button" aria-label="Sluiten en terug naar de lijst">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
             <span>Sluiten</span>
@@ -88,25 +89,26 @@ export async function openDetailSheet(sighting, options = {}) {
         </div>
       </div>
       <div class="sheet__content" id="detailSheetContent">
+        ${example ? '<p class="observation-example-note">Voorbeeldgegevens</p>' : ''}
         ${onNavigate && (species || mapTarget || position?.status === 'gps') ? `<nav class="detail-links" aria-label="Verder bij deze waarneming">
           ${species ? '<button type="button" id="detailOpenSpecies">Bekijk soort in de gids <span aria-hidden="true">›</span></button>' : ''}
           ${mapTarget ? '<button type="button" id="detailOpenMap">Bekijk op de kaart <span aria-hidden="true">›</span></button>' : ''}
           ${position?.status === 'gps' ? '<button type="button" id="detailOpenRecordingMap">Opnamepositie op de kaart <span aria-hidden="true">›</span></button>' : ''}
         </nav>` : ''}
-        ${recording ? `<p class="detail-recording-location">${escHtml(labelBirdIdLocation(recording))}${sighting.birdIdHistory ? ' · Audio verwijderd' : ''}</p>
-        <button type="button" class="btn-secondary detail-edit-btn" id="detailRecordingPin">${mapTarget ? 'Pin wijzigen' : 'Pin toevoegen'}</button>` : ''}
-        <div class="detail-attachments">
+        ${recording ? `<p class="detail-recording-location">${escHtml(labelBirdIdLocation(recording))}${example ? ' · Voorbeeld zonder audio' : sighting.birdIdHistory ? ' · Audio verwijderd' : ''}</p>
+        ${example ? '' : `<button type="button" class="btn-secondary detail-edit-btn" id="detailRecordingPin">${mapTarget ? 'Pin wijzigen' : 'Pin toevoegen'}</button>`}` : ''}
+        ${example ? '' : `<div class="detail-attachments">
           <button type="button" class="btn-secondary detail-edit-btn" id="detailAddPhoto">${appIcon('camera')} Foto toevoegen</button>
           <button type="button" class="btn-secondary detail-edit-btn" id="detailAddVideo">${appIcon('film')} Video toevoegen</button>
           <p id="detailMediaStatus" role="status"></p>
-        </div>
-        ${_renderDetailBody(sighting, photos, audio, urls)}
+        </div>`}
+        ${_renderDetailBody(sighting, photos, audio, urls, new Map(places.map(item => [item.id, item])), Boolean(example))}
       </div>
-      <div class="sheet__footer detail-footer">
+      ${example ? '' : `<div class="sheet__footer detail-footer">
         <button class="btn-danger" id="detailDelete" type="button">
           Waarneming verwijderen
         </button>
-      </div>
+      </div>`}
     </div>`;
 
   const previousFocus = document.activeElement;
@@ -142,6 +144,7 @@ export async function openDetailSheet(sighting, options = {}) {
   ov.addEventListener('click', e => { if (e.target === ov) close(); });
   ov.querySelector('.sheet__handle').addEventListener('click', close);
   ov.querySelector('#detailClose').addEventListener('click', close);
+  if (example) return;
 
   const leaveFor = target => {
     close(true);
@@ -307,11 +310,11 @@ export async function openDetailSheet(sighting, options = {}) {
 }
 
 // ── Detail body HTML ───────────────────────────────────────
-function _renderDetailBody(s, photos, audio, urls) {
+function _renderDetailBody(s, photos, audio, urls, places, readOnly) {
   const dateStr = fmtDate(s.date) + (s.time ? ` · ${s.time}` : '');
 
   return `
-    ${_renderSummary(s, dateStr, photos, audio)}
+    ${_renderSummary(s, dateStr, photos, audio, places)}
     <div class="detail-field-group">
 
       <!-- Aantal (zekerheid staat in de samenvatting bovenaan) -->
@@ -332,7 +335,7 @@ function _renderDetailBody(s, photos, audio, urls) {
         <div class="detail-field detail-field--status" data-status="${st.key}"><div class="detail-field__label">Herkenning</div>
           <div class="detail-field__value"><span class="detail-status detail-status--${st.tone}">${appIcon('shield')} ${escHtml(st.label)}</span></div>
           ${st.hint ? `<p class="detail-field__hint">${escHtml(st.hint)}</p>` : ''}
-          ${st.key === 'check-unknown' || isBirdIdObservation(s) && st.key === 'birdnet-suggested' ? `<button type="button" class="btn-secondary detail-selfcheck-btn" id="detailSelfCheck">${appIcon('shield')} Identificatie zelf controleren</button>` : ''}
+          ${!readOnly && (st.key === 'check-unknown' || isBirdIdObservation(s) && st.key === 'birdnet-suggested') ? `<button type="button" class="btn-secondary detail-selfcheck-btn" id="detailSelfCheck">${appIcon('shield')} Identificatie zelf controleren</button>` : ''}
         </div>
         ${st.tone === 'warn' && s.certainty === 'certain' ? `
         <p class="detail-field__hint sighting-evidence-conflict" role="note">Zekerheid staat op ‘zeker’, maar eigen controle is niet vastgelegd. Deze waarneming telt daarom niet mee in je lijsten.</p>` : ''}`;
@@ -408,8 +411,7 @@ function _renderDetailBody(s, photos, audio, urls) {
 /**
  * UX-02B: in één oogopslag wat, wanneer, waar, hoe zeker en welk bewijs. Kleur is nooit de enige aanwijzing.
  */
-function _renderSummary(s, dateStr, photos, audio) {
-  const places = new Map(loadPlaces().filter(place => place?.id).map(place => [place.id, place]));
+function _renderSummary(s, dateStr, photos, audio, places) {
   const where = placeOf(s, places);
   const whereText = {
     named: escHtml(where.name),
