@@ -62,6 +62,18 @@ def open_card(page, sid):
     page.locator('#detailSightingSheet.open').wait_for(timeout=10000)
 
 
+def tap_visible_card(page, sid):
+    # A locator click can recenter the card before dispatching the pointer event.
+    # These scroll probes tap the actual visible row at its measured position.
+    card = registration_card(page, sid)
+    bounds = card.bounding_box()
+    assert bounds is not None, sid
+    point = {'x': bounds['x'] + bounds['width'] / 2, 'y': bounds['y'] + bounds['height'] / 2}
+    assert card.evaluate('(card, p) => card.contains(document.elementFromPoint(p.x, p.y))', point), (sid, point)
+    page.touchscreen.tap(point['x'], point['y'])
+    page.locator('#detailSightingSheet.open').wait_for(timeout=10000)
+
+
 def close_detail(page):
     page.locator('#detailClose').click()
     page.locator('#detailSightingSheet').wait_for(state='detached', timeout=8000)
@@ -156,7 +168,7 @@ def main():
         target = shown_ids(page)[10]
         before = state(page)
         before_scroll = scroll_to(page, target)
-        open_card(page, target)
+        tap_visible_card(page, target)
         edit(page)
         notes(page, 'Bewerkt via zoeken')
         page.locator('#addSheetSubmit').click()
@@ -214,7 +226,7 @@ def main():
         target = shown_ids(page)[14]
         scroll = scroll_to(page, target)
         n = len(rows(page))
-        open_card(page, target)
+        tap_visible_card(page, target)
         page.locator('#detailDelete').click()
         page.locator('.confirm-overlay .confirm-cancel').click()
         still = by_id(page, target) is not None and page.locator('#detailSightingSheet.open').count() == 1

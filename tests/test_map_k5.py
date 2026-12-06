@@ -4,7 +4,7 @@ Birdspot Library — Kaart K5: zoeken op plek en alles aan elkaar koppelen
   K5-02  zoeken op vogel ('roerdomp') toont alle plekken waar hij gepind is (2), kaart zoomt naar beide;
          tik op een plek opent het plekkaartje
   K5-03  plekkaartje: 'Soorten hier'; tik op een soort opent de soortpagina
-  K5-04  soortpagina, tab Waar: plekken uit de vaste plekken (naam van de plek); tik opent de kaart op die plek
+  K5-04  soortpagina → Mijn waarnemingen: beide gekozen plekken zichtbaar; tik opent de kaart op de gekoppelde registratie
   K5-05  geen paginafouten; screenshots 390 px
 
 Starten (vanuit repo-root):  python tests/test_map_k5.py
@@ -13,9 +13,10 @@ import http.server
 import threading
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from test_explorer_species_cluster import LEAFLET_STUB
+from observation_test_controls import open_species_registrations
 
 ROOT = Path(__file__).resolve().parent.parent
 SHOTS = ROOT / "tests" / "screenshots"
@@ -99,14 +100,20 @@ def main():
             print("K5-03 OK — van plek naar soort")
 
             p.locator('[data-sd-tab="waar"]').click()
-            p.locator("#sdPanel-waar .sd-place-link").first.wait_for(timeout=8000)
-            names = p.eval_on_selector_all("#sdPanel-waar .sd-place-link span", "els => els.map(e => e.innerText)")
-            assert sorted(names) == ["Kijkhut Lauwersmeer", "Oostvaardersplassen"], names
+            expect(p.locator('#sdShowOnMap')).to_be_visible()
+            p.locator('[data-sd-tab="mijn"]').click()
+            open_species_registrations(p, 'sp243')
+            pins = p.locator('.observation-entry__locations button')
+            expect(pins).to_have_count(2)
+            assert sorted(pins.all_inner_texts()) == ['Kaartpin · Kijkhut Lauwersmeer', 'Kaartpin · Oostvaardersplassen']
             p.screenshot(path=str(SHOTS / "map_k5_species_where_390.png"))
-            p.locator('#sdPanel-waar [data-place-id="pl_hut"]').click()
+            p.get_by_role('button', name='Kaartpin · Kijkhut Lauwersmeer', exact=True).click()
             p.locator("#mapDetailSheet.open").wait_for(timeout=10000)
             p.locator(".place-stats").wait_for(timeout=5000)
             assert p.locator("#mapSheetName").inner_text() == "Kijkhut Lauwersmeer"
+            expect(p.locator('#mapSheetBody [data-sighting="a1"]')).to_have_attribute('aria-current', 'true')
+            p.go_back()
+            expect(pins).to_have_count(2)
             print("K5-04 OK — van soort naar plek op de kaart")
 
             assert not errors, errors
