@@ -78,6 +78,9 @@ def main():
         for sid in EXPECT:
             registration_card(page, sid).click()
             page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
+            more = page.locator('.observation-detail__extra:not([open]) > summary')
+            if more.is_visible():
+                more.click()
             details[sid] = {'status': page.locator('#detailSightingSheet .detail-field--status .detail-status').inner_text().strip(),
                             'summary': page.locator('#detailSightingSheet .detail-summary').inner_text(),
                             'text': page.locator('#detailSightingSheet').inner_text()}
@@ -109,6 +112,7 @@ def main():
         sp_rows = page.locator('#sightingCards .sight-card').all_inner_texts()
         sp = ' | '.join(r.replace('\n', ' ') for r in sp_rows)
         registration_card(page, 's01').click()
+        page.locator('.observation-detail__extra > summary').click()
         own_source = page.locator('#detailSightingSheet .detail-field--status .detail-status').inner_text()
         page.locator('#detailClose').click()
         check('V4', 'soortkaart opent de persoonlijke registraties met dezelfde herkenningslabels',
