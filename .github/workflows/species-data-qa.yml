@@ -13,6 +13,7 @@ on:
       - "tests/test_species_redesign.py"
       - "tests/test_shared_species_detail.py"
       - "tests/test_species_approved_designs.py"
+      - "tests/test_guide_quick_wins.py"
       - "tests/test_aviandra_month_map.py"
       - "src/data/speciesMonthMaps.js"
       - "src/data/speciesExtraMonthMaps.js"
@@ -59,6 +60,8 @@ jobs:
           git diff --exit-code src/data/speciesLife.js
       - name: Aviandra guide, detail and personal collection QA
         run: python tests/test_species_redesign.py
+      - name: Guide layout, recent history and species browsing
+        run: python tests/test_guide_quick_wins.py
       - name: Species detail tabs QA
         run: python tests/test_species_detail.py
       - name: Shared species detail catalogue and mobile review

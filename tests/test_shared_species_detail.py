@@ -20,6 +20,9 @@ CATALOGUE_CHECK = r"""async ({start,amount}) => {
   const names = ['Herkenning', 'Leefwijze', 'Waar', 'Mijn waarnemingen'];
   const signature = element => {
     const snapshot = element.cloneNode(true);
+    // The browse controls depend on how the card was opened. The catalogue
+    // comparison covers the species content supplied by the detail sections.
+    for (const controls of snapshot.querySelectorAll('.guide-browse-controls')) controls.remove();
     // The live weather content has its own assertions in test_photography_design.py.
     for (const field of snapshot.querySelectorAll(
       '[data-species-photo-conditions] :is(.photo-conditions__place span, .photo-conditions__status strong, li)'

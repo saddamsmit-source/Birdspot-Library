@@ -5,6 +5,20 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.181 · Weergave en navigatie in de Soortengids
+
+De Soortengids heeft **Lijst** en **Raster** naast de A–Z- en Groepenbediening. Beide standen
+gebruiken dezelfde zoekresultaten, filters, tellingen, soortinformatie en fotobronnen. Aviandra
+bewaart de weergavekeuze lokaal.
+
+**Recent bekeken** toont de laatste drie unieke soortkaarten. **Wissen** verwijdert de lokale
+kijkvolgorde. De rij werkt ook bij gecachete offline heropening. Waarnemingen, eigen media en
+de privé-ZIP gebruiken hun bestaande gegevensformaat.
+
+Bij openen vanuit gidsresultaten bladert **Vorige soort** of **Volgende soort** door die
+selectie. Het actieve tabblad loopt mee. Met **Terug** keert de gids terug naar de invoer,
+het oorspronkelijke resultaat en de positie. [Concept-PR #489](https://github.com/saddamsmit-source/Birdspot-Library/pull/489).
+
 ## Aviandra 1.27.179 · Mijn waarnemingen
 
 Mijn waarnemingen groepeert de gefilterde registraties per soort, standaard in twee kolommen.
