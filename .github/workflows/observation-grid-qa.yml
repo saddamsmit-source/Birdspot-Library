@@ -12,6 +12,7 @@ on:
       - 'sw.js'
       - 'index.html'
       - 'tests/test_observation_grid.py'
+      - 'tests/test_observation_design_restore.py'
       - '.github/workflows/observation-grid-qa.yml'
 permissions:
   contents: read
@@ -27,6 +28,7 @@ jobs:
       - run: python -m pip install -r tests/requirements.txt
       - run: python -m playwright install --with-deps chromium
       - run: python -u tests/test_observation_grid.py --evidence /tmp/aviandra-observation-grid
+      - run: python -u tests/test_observation_design_restore.py --evidence /tmp/aviandra-observation-grid/herstel
       - uses: actions/upload-artifact@v4
         if: always()
         with:

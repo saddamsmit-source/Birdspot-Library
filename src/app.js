@@ -31,13 +31,17 @@ import { initPlaces }        from './data/places.js';
 import { startLocation }     from './services/location.js';
 import { OBSERVATION_METHOD_COLORS } from './features/sightings/evidence.js';
 import { drawAccountButton } from './features/profile/avatar.js';
+import { isObservationExample, observationExample } from './features/sightings/observationExample.js';
+
+const startupUrl = new URL(location.href);
+const example = isObservationExample(startupUrl) ? observationExample : null;
 
 for (const [method, color] of Object.entries(OBSERVATION_METHOD_COLORS)) {
   document.documentElement.style.setProperty('--method-' + method, color);
 }
 
 // Herstel 2B (import met oude tabbladstand): elk open Aviandra-tabblad meldt zich aan.
-holdTabPresence();
+if (!example) holdTabPresence();
 
 // ── Routes ────────────────────────────────────────────────
 const ROUTES = {
@@ -72,6 +76,14 @@ const refreshTargets = {
 // ── Navigeer naar een route (force=true herlaadt ook het huidige scherm) ──────
 export function navigate(route, { force = false, history: addHistory = true, target } = {}) {
   if (!ROUTES[route]) return;
+  if (example && route !== 'sightings') {
+    const url = new URL(location.href);
+    url.searchParams.delete('voorbeeld');
+    recordRoute(route, false, undefined, target);
+    history.replaceState(history.state, '', url);
+    location.reload();
+    return;
+  }
   const direct = Boolean(target && Object.keys(target).length);
   if (route === currentRoute && !force && !direct) return;
   const main = document.getElementById('main-view');
@@ -96,9 +108,9 @@ export function navigate(route, { force = false, history: addHistory = true, tar
   currentTarget = target ?? history.state?.birdspotTarget ?? {};
   target = currentTarget;
   backBar.append(accountButton);
-  backBar.dataset.route = route;
+  backBar.dataset.activeRoute = route;
   backBar.hidden = route !== 'sightings' && (currentDepth <= 0 || route === 'home' || route === 'photography');
-  document.getElementById('appBack').hidden = currentDepth <= 0;
+  document.getElementById('appBack').hidden = currentDepth <= 0 && !example;
   if (observationTitle) observationTitle.hidden = route !== 'sightings';
   accountButton.hidden = route === 'profile';
   const saved = routeViews.get(currentEntry);
@@ -126,7 +138,7 @@ export function navigate(route, { force = false, history: addHistory = true, tar
     currentTarget = { ...currentTarget, ...next };
     recordRoute(route, true, currentEntry, currentTarget);
   };
-  try { result = ROUTES[route].render(screen, { ...target, rememberTarget, onSearchSelect: selectSearchResult }); }
+  try { result = ROUTES[route].render(screen, { ...target, example, rememberTarget, onSearchSelect: selectSearchResult }); }
   catch (error) {
     console.error('[Aviandra] Scherm openen mislukt:', route, error);
     screen.innerHTML = '<section class="route-recovery"><h1>Dit scherm kon niet worden geopend</h1><p>Je gegevens zijn niet verwijderd. Probeer het scherm opnieuw te openen.</p><button type="button">Opnieuw proberen</button></section>';
@@ -137,7 +149,7 @@ export function navigate(route, { force = false, history: addHistory = true, tar
   else if (typeof result?.cleanup === 'function') currentCleanup = result.cleanup;
 
   screen.querySelector('[data-account-slot]')?.replaceWith(accountButton);
-  drawAccountButton();
+  if (!example) drawAccountButton();
 
   // Navigatie-state
   document.querySelectorAll('.nav-item').forEach(btn => {
@@ -199,7 +211,10 @@ function selectSearchResult({ route, ...target }) {
 }
 
 // ── Navigatie-klikken ─────────────────────────────────────
-document.getElementById('appBack').addEventListener('click', () => history.back());
+document.getElementById('appBack').addEventListener('click', () => {
+  if (example && !currentDepth) navigate('home');
+  else history.back();
+});
 accountButton.addEventListener('click', () => navigate('profile'));
 document.getElementById('app-nav').addEventListener('click', e => {
   const btn = e.target.closest('.nav-item');
@@ -224,6 +239,7 @@ function openObservationForm(initial = {}) {
 
 // ── De centrale + biedt de twee herkenbare keuzes ──────────
 document.getElementById('fab').addEventListener('click', () => {
+  if (example) { navigate('home'); return; }
   openQuickAdd({
     onChoose: openObservationForm,
     onBirdIdSaved: recordingId => navigate('sightings', { target: { viewTab: 'sound', recordingId } }),
@@ -269,46 +285,54 @@ window.__birdspot = Object.assign(window.__birdspot || {}, { toast: showToast })
 
 // ── Start ─────────────────────────────────────────────────
 const initialRoute = installNavigation({navigate,current:()=>currentRoute,currentEntry:()=>currentEntry,currentTarget:()=>currentTarget,currentDepth:()=>currentDepth,toast:showToast});
-// Ronde 2B-afronding: plekken uit IndexedDB laden (en migreren) vóór de eerste weergave.
-// Hangt de database (bijv. een oudere versie in een ander tabblad blokkeert de upgrade), dan na
-// 1,5 s toch starten; schrijven wacht dan op IndexedDB en verliest niets.
-addEventListener('birdspot-db-blocked', () => showToast('Sluit andere Aviandra-tabbladen om de update af te ronden', 'warn', 6000));
-// Herstelronde 2B (P1): een import of Terugzetten die door een weggevallen tabblad niet afkwam, eerst
-// afronden (terug- of doorrollen) onder de datalock — dus na een lopende bewerking in een ander tabblad.
-// Staat de markering, dan wacht de app daar volledig op vóór hij gegevens gebruikt of wijzigt.
-const recovery = withDataLock(() => recoverOperations()).catch(error => {
-  console.error('[journaal] herstel', error);
-  showToast('Een onderbroken herstelactie kon niet worden afgerond. Herlaad Aviandra.', 'error', 8000);
-});
-// Een schrijver die op een halve herstelstand stuitte (favorieten e.d.): melden en het herstel afronden.
-let recoveryNotice = null;
-addEventListener('birdspot-recovery-pending', () => {
-  showToast('Een onderbroken herstelactie wordt eerst afgerond. Er is niets gewijzigd; probeer het zo opnieuw.', 'warn', 6000);
-  recoveryNotice ??= withDataLock(() => recoverOperations()).catch(error => console.error('[journaal] herstel', error)).finally(() => { recoveryNotice = null; });
-});
-if (hasPendingMarker()) await recovery;
-else await Promise.race([recovery, new Promise(resolve => setTimeout(resolve, 1500))]);
-await Promise.race([initPlaces().catch(error => console.error('[places] init', error)), new Promise(resolve => setTimeout(resolve, 1500))]);
-startLocation();
-const startupUrl = new URL(location.href);
-const sharedSpecies = startupUrl.searchParams.get('soort');
-if (speciesById.has(sharedSpecies)) {
-  startupUrl.searchParams.delete('soort');
-  history.replaceState(history.state,'',startupUrl);
-  const target = { speciesId: sharedSpecies, linkedDetail: true };
-  recordRoute('species',initialRoute === 'species',undefined,target);
-  navigate('species',{history:false,target});
-} else if (startupUrl.searchParams.get('proef') === 'ijsvogel-3d') {
-  startupUrl.searchParams.delete('proef');
-  history.replaceState(history.state, '', startupUrl);
-  const target = { speciesId: 'sp075', linkedDetail: true };
-  recordRoute('species', initialRoute === 'species', undefined, target);
-  navigate('species', { history: false, target });
-} else {
-  navigate(ROUTES[initialRoute] ? initialRoute : 'home',{history:false});
-}
+if (example) {
+  document.getElementById('birdspotSplashSkip')?.click();
+  document.getElementById('birdspotSplash')?.remove();
+  document.getElementById('main-view').blur();
+  observationTitle.insertAdjacentHTML('beforeend', '<small class="observation-example-note">Voorbeeldgegevens</small>');
+  if (initialRoute !== 'sightings') recordRoute('sightings', true);
+  navigate('sightings', { history: false });
+} else await startApp(initialRoute);
 document.getElementById('app').removeAttribute('data-starting');
 document.getElementById('main-view').removeAttribute('aria-busy');
-// Signal that the first route has been initialized.
 window.dispatchEvent(new Event('birdspot:ready'));
 
+async function startApp(initialRoute) {
+  // Ronde 2B-afronding: plekken uit IndexedDB laden (en migreren) vóór de eerste weergave.
+  // Hangt de database (bijv. een oudere versie in een ander tabblad blokkeert de upgrade), dan na
+  // 1,5 s toch starten; schrijven wacht dan op IndexedDB en verliest niets.
+  addEventListener('birdspot-db-blocked', () => showToast('Sluit andere Aviandra-tabbladen om de update af te ronden', 'warn', 6000));
+  // Herstelronde 2B (P1): een import of Terugzetten die door een weggevallen tabblad niet afkwam, eerst
+  // afronden (terug- of doorrollen) onder de datalock — dus na een lopende bewerking in een ander tabblad.
+  // Staat de markering, dan wacht de app daar volledig op vóór hij gegevens gebruikt of wijzigt.
+  const recovery = withDataLock(() => recoverOperations()).catch(error => {
+    console.error('[journaal] herstel', error);
+    showToast('Een onderbroken herstelactie kon niet worden afgerond. Herlaad Aviandra.', 'error', 8000);
+  });
+  // Een schrijver die op een halve herstelstand stuitte (favorieten e.d.): melden en het herstel afronden.
+  let recoveryNotice = null;
+  addEventListener('birdspot-recovery-pending', () => {
+    showToast('Een onderbroken herstelactie wordt eerst afgerond. Er is niets gewijzigd; probeer het zo opnieuw.', 'warn', 6000);
+    recoveryNotice ??= withDataLock(() => recoverOperations()).catch(error => console.error('[journaal] herstel', error)).finally(() => { recoveryNotice = null; });
+  });
+  if (hasPendingMarker()) await recovery;
+  else await Promise.race([recovery, new Promise(resolve => setTimeout(resolve, 1500))]);
+  await Promise.race([initPlaces().catch(error => console.error('[places] init', error)), new Promise(resolve => setTimeout(resolve, 1500))]);
+  startLocation();
+  const sharedSpecies = startupUrl.searchParams.get('soort');
+  if (speciesById.has(sharedSpecies)) {
+    startupUrl.searchParams.delete('soort');
+    history.replaceState(history.state,'',startupUrl);
+    const target = { speciesId: sharedSpecies, linkedDetail: true };
+    recordRoute('species',initialRoute === 'species',undefined,target);
+    navigate('species',{history:false,target});
+  } else if (startupUrl.searchParams.get('proef') === 'ijsvogel-3d') {
+    startupUrl.searchParams.delete('proef');
+    history.replaceState(history.state, '', startupUrl);
+    const target = { speciesId: 'sp075', linkedDetail: true };
+    recordRoute('species', initialRoute === 'species', undefined, target);
+    navigate('species', { history: false, target });
+  } else {
+    navigate(ROUTES[initialRoute] ? initialRoute : 'home',{history:false});
+  }
+}

@@ -20,6 +20,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ux02_fixtures import start_server, boot, go_sightings, rows  # noqa: E402
+from observation_test_controls import open_species_registrations, registration_card, registration_ids
 
 RESULTS = []
 NOTE = 'Kernroute UX-03 zang op de schoorsteen'
@@ -62,7 +63,11 @@ def main():
         guide = page.locator('.signature-species-detail-sheet').inner_text()
         page.locator('#sdTab-mijn').click()
         page.wait_for_timeout(300)
-        empty_mine = page.locator('#speciesDetailSightings .signature-species-sighting').count() == 0
+        page.locator('#sdAllSightings').click()
+        page.locator('.sightings-empty').wait_for()
+        empty_mine = page.locator('#observationTotal').inner_text() == '0'
+        page.go_back()
+        page.locator('#sdAllSightings').wait_for()
         page.keyboard.press('Escape')
         page.wait_for_timeout(500)
         check('K3', 'herkennen: gidsinformatie zichtbaar, eigen waarnemingen nog leeg, terug naar de gids',
@@ -92,7 +97,8 @@ def main():
         stored = rows(page)
         rec = stored[0] if len(stored) == 1 else {}
         go_sightings(page)
-        card = page.locator(f'.sight-card[data-id="{rec.get("id")}"]')
+        card = registration_card(page, rec.get('id'))
+        card.wait_for()
         check('K5', 'opslaan: één record, kaart in Mijn waarnemingen, eigen herkenning zonder extra label, niet als suggestie',
               len(stored) == 1 and rec.get('speciesId') == 'sp045' and rec.get('certainty') == 'certain' and rec.get('notes') == NOTE
               and card.count() == 1 and card.locator('.sighting-status-pill').count() == 0, {k: rec.get(k) for k in ('speciesId', 'certainty', 'identificationSource')})
@@ -102,14 +108,14 @@ def main():
         page.locator('#fab').wait_for(state='visible', timeout=20000)
         after = json.dumps(rows(page), sort_keys=True)
         go_sightings(page)
-        check('K6', 'heropenen: na herladen staat de waarneming er nog, ongewijzigd', before == after and page.locator('.sight-card').count() == 1)
+        check('K6', 'heropenen: na herladen staat de waarneming er nog, ongewijzigd', before == after and registration_ids(page) == [rec.get('id')])
 
         page.locator('#sightingsSearch').fill('schoorsteen')
         page.wait_for_timeout(400)
-        found = page.locator('.sight-card').evaluate_all("cs => cs.map(c => c.dataset.id)")
+        found = registration_ids(page)
         check('K7', 'terugvinden: zoeken op notitie geeft precies deze kaart', found == [rec.get('id')], found)
 
-        page.locator(f'.sight-card[data-id="{rec.get("id")}"]').click()
+        registration_card(page, rec.get('id')).click()
         page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
         page.locator('#detailEdit').click()
         page.locator('#addSightingSheet.open').wait_for(timeout=8000)
@@ -127,15 +133,18 @@ def main():
         go_sightings(page)
         page.locator('#sightingsSearch').fill('')
         page.wait_for_timeout(300)
-        page.locator(f'.sight-card[data-id="{rec.get("id")}"]').click()
+        registration_card(page, rec.get('id')).click()
         page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
         detail = page.locator('#detailSightingSheet').inner_text()
         page.locator('#detailClose').click()
         page.wait_for_timeout(300)
         page.evaluate("async () => { sessionStorage.setItem('birdspot-open-species', 'sp045'); const a = await import('/src/app.js'); a.navigate('species', { force: true }); }")
         page.locator('#sdTab-mijn').click(timeout=15000)
-        mine = page.locator('#speciesDetailSightings .signature-species-sighting').all_inner_texts()
-        page.keyboard.press('Escape')
+        open_species_registrations(page, 'sp045')
+        registration_card(page, rec.get('id')).click()
+        status = page.locator('#detailSightingSheet .detail-field--status .detail-status')
+        status.wait_for()
+        mine = status.all_inner_texts()
         counted = page.evaluate("""async () => { const s = await import('/src/features/profile/stats.js'); const sp = await import('/src/data/species.js');
           const list = JSON.parse(localStorage.getItem('birdspot-sightings')).sightings;
           return s.profileLists(list, { speciesById: new Map(sp.SPECIES.map(x => [x.id, x])) }).list.map(r => r.name); }""")

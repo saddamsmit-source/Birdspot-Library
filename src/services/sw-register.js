@@ -1,4 +1,5 @@
 /** Controleer automatisch op updates. De gebruiker kiest wanneer de app herlaadt. */
+import { isObservationExample } from '../features/sightings/observationExample.js';
 
 const UPDATE_INTERVAL_MS = 60_000;
 const UPDATE_COOLDOWN_MS = 30_000;
@@ -41,7 +42,7 @@ function waitForInstallation(worker) {
 }
 
 const ready = (async () => {
-  if (!('serviceWorker' in navigator)) return null;
+  if (!('serviceWorker' in navigator) || isObservationExample(new URL(location.href))) return null;
   const serviceWorker = navigator.serviceWorker;
   // Relatief (i.p.v. vast "/sw.js") zodat registratie en scope ook onder een
   // subpad kloppen (bv. een GitHub Pages-projectpagina) — zie sw.js SCOPE_PATH.

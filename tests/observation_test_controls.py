@@ -24,3 +24,13 @@ def registration_card(page, observation_id):
     if group:
         page.locator(f'[data-collection-group="{group}"]').click()
     return card
+
+
+def open_species_registrations(page, species_id, *, open_group=True):
+    page.locator('#sdAllSightings').click()
+    group = page.locator(f'[data-collection-group="{species_id}"]')
+    expect(group).to_be_visible(timeout=12000)
+    if open_group:
+        group.click()
+        expect(page.locator('.observation-group__header')).to_be_visible(timeout=12000)
+    return group

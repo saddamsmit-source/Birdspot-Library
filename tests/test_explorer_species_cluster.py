@@ -61,9 +61,10 @@ LEAFLET_STUB=r"""(() => {
     map:(el,opts)=>{
       const c=opts.center||[52,5];
       const map={el,zoom:opts.zoom,options:opts,events:{},layer:null,center:{lat:c[0],lng:c[1]},
-        remove(){for(const node of el.querySelectorAll('.mock-bird-marker'))node.remove();runtime.map=null},
+        remove(){this.fire('unload');for(const node of el.querySelectorAll('.mock-bird-marker'))node.remove();runtime.map=null},
         addLayer(layer){this.layer=layer;layer._map=this;redraw(layer);return this},
         on(type,cb){(this.events[type]=this.events[type]||[]).push(cb);return this},
+        once(type,cb){const call=event=>{this.off(type,call);cb(event)};return this.on(type,call)},
         off(type,cb){this.events[type]=(this.events[type]||[]).filter(f=>f!==cb);return this},
         fire(type){for(const f of (this.events[type]||[]))f({});return this},
         getCenter(){return {...this.center}},getZoom(){return this.zoom},
@@ -76,7 +77,11 @@ LEAFLET_STUB=r"""(() => {
       runtime.map=map;
       return map;
     },
-    tileLayer:(url)=>({url,addTo(){(runtime.tiles=runtime.tiles||[]).push(url);return this},remove(){runtime.tiles=(runtime.tiles||[]).filter(u=>u!==url);return this}}),
+    tileLayer:(url)=>({url,events:{},
+      on(type,cb){(this.events[type]=this.events[type]||[]).push(cb);return this},
+      fire(type){for(const callback of (this.events[type]||[]))callback({target:this});return this},
+      addTo(){(runtime.tileLayers=runtime.tileLayers||[]).push(this);(runtime.tiles=runtime.tiles||[]).push(url);return this},
+      remove(){runtime.tiles=(runtime.tiles||[]).filter(u=>u!==url);return this}}),
     control:{
       attribution:()=>({addTo(){return this}}),
       zoom:()=>({addTo(){return this}})
