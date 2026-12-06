@@ -3,6 +3,7 @@ import threading
 
 from playwright.sync_api import expect, sync_playwright
 from test_species_detail import Quiet, Server
+from test_species_redesign import layout
 
 
 def open_guide(page, url):
@@ -245,6 +246,54 @@ def test_browsing(browser, url):
         print('PASS QW03 · grenzen, één resultaat, snel bladeren, vier tabs, terugfocus, Recent en directe link.')
 
 
+def test_screens(browser, url):
+    sizes = [(320, 568), (360, 800), (390, 844), (430, 932), (1280, 900)]
+    for theme in ['light', 'dark']:
+        for width, height in sizes:
+            with browser.new_context(viewport={'width': width, 'height': height},
+                                     is_mobile=width < 700, has_touch=width < 700, color_scheme=theme,
+                                     reduced_motion='reduce', service_workers='block') as context:
+                page = context.new_page()
+                open_guide(page, url)
+                page.evaluate("theme => { document.documentElement.dataset.theme = theme; }", theme)
+                longest = page.evaluate("""async () => {
+                    const {SPECIES} = await import('/src/data/species.js');
+                    return SPECIES.reduce((a,b) => a.nameNL.length >= b.nameNL.length ? a : b);
+                }""")
+                button = page.get_by_role('button', name='Raster', exact=True)
+                page.keyboard.press('Tab')
+                button.focus()
+                button.press('Enter')
+                expect(button).to_be_focused()
+                expect(button).to_have_attribute('aria-pressed', 'true')
+                assert button.evaluate("node => getComputedStyle(node).outlineStyle") != 'none'
+                detail = open_from_results(page, longest['nameSci'], longest['id'])
+                expect(detail.locator('#guideDetailSpeciesName')).to_have_text(longest['nameNL'])
+                for tab in ['herkenning', 'waar']:
+                    detail.locator('#sdTab-' + tab).click()
+                    heading = detail.locator('.guide-browse-heading:visible')
+                    assert heading.locator('button').count() == 2
+                    layout(page, '.guide-detail .sheet')
+                    dimensions = heading.evaluate("""heading => {
+                      const title = heading.firstElementChild.getBoundingClientRect();
+                      const group = heading.lastElementChild.getBoundingClientRect();
+                      return {
+                        separate: title.right <= group.left + 1,
+                        fits: group.right <= innerWidth && group.left >= 0,
+                        buttons: [...heading.querySelectorAll('button')].map(button => [button.offsetWidth, button.offsetHeight]),
+                      };
+                    }""")
+                    assert dimensions['separate'] and dimensions['fits'], dimensions
+                    assert all(min(size) >= 44 for size in dimensions['buttons']), dimensions
+                close_detail(page)
+                layout(page, '.guide-page')
+                cards = page.locator('#guideRecentCards button')
+                expect(cards).to_have_count(1)
+                assert cards.first.bounding_box()['height'] >= 44
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    print('PASS UX-T09 · 320×568, 360/390/430 px en 1280 px in licht en donker. Contrast, focus, 44 px en lange namen.')
+
+
 def main():
     with Server(('127.0.0.1', 0), Quiet) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -254,6 +303,7 @@ def main():
             test_layout(browser, url)
             test_recent(browser, url)
             test_browsing(browser, url)
+            test_screens(browser, url)
 
 
 if __name__ == '__main__':

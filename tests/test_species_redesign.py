@@ -455,13 +455,18 @@ def three_species_views(browser, url):
         group_bird = page.locator('#speciesList [data-id="sp030"] .species-row__name')
         group_bird.scroll_into_view_if_needed()
         before = page.locator('#main-view').evaluate('el => el.scrollTop')
+        list_offset = page.locator('#speciesList').evaluate('el => el.offsetTop')
+        before_y = group_bird.bounding_box()['y']
         group_bird.tap()
         expect(page.get_by_role('dialog', name='Pimpelmees', exact=True)).to_be_visible()
         page.go_back()
         expect(page.locator('.guide-detail')).to_have_count(0)
         expect(page.locator('#speciesSearch')).to_have_value('Pimpelmees')
         expect(page.locator('[data-guide-group="10"]')).to_have_attribute('aria-pressed', 'true')
-        expect(page.locator('#main-view')).to_have_js_property('scrollTop', before)
+        recent_height = page.locator('#speciesList').evaluate('el => el.offsetTop') - list_offset
+        expect(page.locator('#main-view')).to_have_js_property('scrollTop', before + recent_height)
+        assert abs(group_bird.bounding_box()['y'] - before_y) <= 1
+        expect(group_bird).to_be_focused()
         page.locator('#speciesCollection').tap()
         expect(page.get_by_role('tab', name='Mijn soorten')).to_have_attribute('aria-selected', 'true')
         page.locator('#speciesSearch').fill('mees')
