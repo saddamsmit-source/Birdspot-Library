@@ -18,7 +18,8 @@ import { getPreferredGuideCover, mountPersonalGuide } from './personalGuide.js';
 import { closePhotoInfo } from '../../utils/photoInfo.js';
 import {
   collectionStats, cycleGuideFocus, groupByFamily, guideGroups, guidePicture, guideViews, nl,
-  preferredGuideLayout, preferredView, saveGuideLayout, saveGuideView, speciesById,
+  preferredGuideLayout, preferredView, readRecentGuideIds, recentGuideKey,
+  saveGuideLayout, saveGuideView, saveRecentGuideIds, speciesById,
 } from './guideViews.js';
 import { mountGuideAudio } from './guideAudio.js';
 import { openPhotoViewer } from '../../utils/photoViewer.js';
@@ -201,6 +202,7 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
     pageLimit: state.pageLimit === -1 ? Infinity : state.pageLimit || LIST_PAGE,
     collection: state.collection === 'mine' || state.collection === 'discover' ? state.collection : '',
     collectionQuery: state.collectionQuery || '', groupScroll: state.groupScroll,
+    recentIds: readRecentGuideIds(), recentCollapsed: Boolean(state.recentCollapsed),
     filterMode: '',
   });
   const seenIds = getObservedIds();
@@ -290,6 +292,8 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
       </div>
       <p class="sr-only" id="guideResultCount" role="status"></p>
       <section id="guideSecondary"></section>
+      <section id="guideRecent" class="guide-recent" aria-labelledby="guideRecentTitle" hidden></section>
+      <p class="sr-only" id="guideRecentStatus" role="status"></p>
       <div id="speciesList" class="species-list"></div>
       <p class="species-save-status" id="speciesFavoriteStatus" role="status" hidden></p>
       <div class="guide-other-routes">
@@ -299,6 +303,7 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
       </div>
     </div>`;
   renderList(el, seenIds, ctx);
+  renderGuideRecent(el, ctx);
   bindEvents(el, ctx);
   el.querySelector('#speciesClearYear')?.addEventListener('click', () => {
     ctx.yearList=null;
@@ -351,7 +356,8 @@ function rememberGuide(ctx) {
   ctx.rememberTarget?.({ guideQuery: _searchQuery, guideState: {
     view: ctx.view, collection: ctx.collection, group: ctx.group, collectionQuery: ctx.collectionQuery,
     groupScroll: ctx.groupScroll, pageLimit: Number.isFinite(ctx.pageLimit) ? ctx.pageLimit : -1,
-    category: _currentCategory, regions: _currentRegions, seasons: _seasons, favorites: _onlyFavorites, hideYearRound: _hideYearRound,
+    category: _currentCategory, regions: _currentRegions, seasons: _seasons, favorites: _onlyFavorites,
+    hideYearRound: _hideYearRound, recentCollapsed: ctx.recentCollapsed,
   } });
 }
 
@@ -472,6 +478,33 @@ function groupBy(rows, keyOf) {
   return groups;
 }
 const alphabet = results => groupBy(results, initial);
+
+function setRecentExpanded(section, expanded) {
+  const toggle = section.querySelector('#guideRecentToggle');
+  toggle.setAttribute('aria-expanded', String(expanded));
+  toggle.setAttribute('aria-label', expanded ? 'Recent bekeken inklappen' : 'Recent bekeken uitklappen');
+  section.querySelector('#guideRecentCards').hidden = !expanded;
+}
+
+function renderGuideRecent(el, ctx) {
+  const section = el.querySelector('#guideRecent');
+  section.hidden = Boolean(ctx.collection || !ctx.recentIds.length);
+  if (section.hidden) { section.replaceChildren(); return; }
+  section.innerHTML = `
+    <header class="guide-recent-header">
+      <h2 id="guideRecentTitle">${appIcon('history')}<span>Recent bekeken</span></h2>
+      <button type="button" class="guide-button" id="guideRecentClear" aria-label="Kijkgeschiedenis wissen">Wissen</button>
+      <button type="button" class="guide-button" id="guideRecentToggle" aria-controls="guideRecentCards">${appIcon('chevronDown')}</button>
+    </header>
+    <div id="guideRecentCards" class="guide-recent-cards">
+      ${ctx.recentIds.map(id => {
+        const bird = speciesById.get(id);
+        return `<button type="button" class="guide-recent-card" data-guide-recent-bird="${id}">
+          ${guidePicture(guideImage(bird))}<strong>${escHtml(bird.nameNL)}</strong></button>`;
+      }).join('')}
+    </div>`;
+  setRecentExpanded(section, !ctx.recentCollapsed);
+}
 
 function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
   if (!ctx || ctx.destroyed) return;
@@ -637,6 +670,7 @@ function bindEvents(el, ctx) {
     input.value = personal ? ctx.collectionQuery : _searchQuery;
     showFilters('');
     change({keepPage:true});
+    renderGuideRecent(el, ctx);
   }
   el.querySelector('.guide-main-tabs').addEventListener('keydown', event => {
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
@@ -658,6 +692,11 @@ function bindEvents(el, ctx) {
   }
   input.addEventListener('focus', () => { if (!menus.hidden) showFilters(''); });
   input.form.addEventListener('submit', event => { event.preventDefault(); input.blur(); });
+  window.addEventListener('storage', event => {
+    if (event.key !== recentGuideKey && event.key !== null) return;
+    ctx.recentIds = readRecentGuideIds();
+    if (!ctx.detailCleanup) renderGuideRecent(el, ctx);
+  }, {signal});
   document.addEventListener('click', event => {
     if (!menus.hidden && !menus.contains(event.target) && !event.target.closest('.guide-quick, #speciesFilterPanelToggle, #guideActiveFilters')) showFilters('');
   },{signal});
@@ -704,10 +743,12 @@ function bindEvents(el, ctx) {
       if (row) openDetail(row.dataset.id,el,row.querySelector('.species-row__name'));
       return;
     }
-    const {quickFilter, guideView, guideLayout, guideTab, collection, guideClear, guideGroup, cat, region, season, guideBird} = button.dataset;
+    const {quickFilter, guideView, guideLayout, guideTab, collection, guideClear, guideGroup,
+      cat, region, season, guideBird, guideRecentBird} = button.dataset;
     if (guideTab) { selectMainTab(guideTab); return; }
     if (quickFilter) { showFilters(ctx.filterMode === quickFilter ? '' : quickFilter,button); return; }
     if (guideLayout) { changeLayout(guideLayout); return; }
+    if (guideRecentBird) { openDetail(guideRecentBird, el, button); return; }
     if (guideView) {
       if (guideView !== ctx.view && guideView === 'Groepen' && !ctx.group) ctx.group = '10';
       ctx.view = guideView;
@@ -767,6 +808,23 @@ function bindEvents(el, ctx) {
         el.querySelector('[data-region]')?.focus({preventScroll:true}); break;
       case 'seasonHideYearRound': _hideYearRound = !_hideYearRound; change(); break;
       case 'speciesOnlyFavorites': _onlyFavorites = !_onlyFavorites; change(); break;
+      case 'guideRecentToggle':
+        ctx.recentCollapsed = !ctx.recentCollapsed;
+        setRecentExpanded(el.querySelector('#guideRecent'), !ctx.recentCollapsed);
+        rememberGuide(ctx);
+        break;
+      case 'guideRecentClear':
+        if (!saveRecentGuideIds([])) {
+          el.querySelector('#guideRecentStatus').textContent = 'Kijkgeschiedenis wissen mislukt.';
+          break;
+        }
+        ctx.recentIds = [];
+        ctx.recentCollapsed = false;
+        renderGuideRecent(el, ctx);
+        rememberGuide(ctx);
+        el.querySelector('#guideRecentStatus').textContent = 'Kijkgeschiedenis gewist.';
+        input.focus({preventScroll:true});
+        break;
       case 'speciesShowAll': {
         const firstNew = ctx.results[ctx.pageLimit];
         ctx.pageLimit = Infinity;
@@ -835,7 +893,9 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   const trialPhotos = blueTitTrialPhotos(speciesId);
   const guidePhotos = trialPhotos.length ? trialPhotos : guideOverviewPhotos(s);
   const guidePhoto = guidePhotos[0] || guideHeroPhoto(speciesId);
-  const triggerId = returnFocus?.dataset.guideBird || returnFocus?.closest('.species-row')?.dataset.id;
+  const recentTrigger = returnFocus?.dataset.guideRecentBird;
+  const resultTrigger = returnFocus?.closest('.species-row')?.dataset.id;
+  const triggerId = recentTrigger || returnFocus?.dataset.guideBird || resultTrigger;
   const guideScroll = screenEl.closest('#main-view');
   const guideTop = guideScroll?.scrollTop;
   const screenWasInert = screenEl.inert;
@@ -891,6 +951,10 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   const headerObserver = new ResizeObserver(measureHeader);
   headerObserver.observe(header);
   sheet.classList.add('open'); // Immediately interactive, also before the first animation frame.
+  if (ctx && ctx.recentIds[0] !== speciesId) {
+    ctx.recentIds = [speciesId, ...ctx.recentIds.filter(id => id !== speciesId)].slice(0, 3);
+    saveRecentGuideIds(ctx.recentIds);
+  }
   measureHeader();
   const tabs = [...sheet.querySelectorAll('[data-sd-tab]')];
   const photoEntry = sheet.querySelector('[data-photography-entry]');
@@ -1041,12 +1105,20 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       for (const url of personalAudioUrls.values()) URL.revokeObjectURL(url);
       personalAudioUrls.clear();
       if (ctx?.detailCleanup === close) ctx.detailCleanup = null;
-      if (animate && !ctx?.destroyed && !ctx?.detailCleanup) {
-        const replacement = triggerId && screenEl.querySelector(
-          `[data-guide-bird="${CSS.escape(triggerId)}"],[data-id="${CSS.escape(triggerId)}"] .species-row__name`);
+      if (animate && ctx && !ctx.destroyed && !ctx.detailCleanup) {
+        const list = screenEl.querySelector('#speciesList');
+        const listTop = list.offsetTop;
+        renderGuideRecent(screenEl, ctx);
+        const replacement = recentTrigger
+          ? screenEl.querySelector(`[data-guide-recent-bird="${CSS.escape(recentTrigger)}"]`)
+          : triggerId && screenEl.querySelector(
+            `[data-guide-bird="${CSS.escape(triggerId)}"],[data-id="${CSS.escape(triggerId)}"] .species-row__name`);
         const focus = returnFocus?.isConnected ? returnFocus : replacement || screenEl.querySelector('h1');
         focus?.focus({preventScroll:true});
-        if (guideScroll) guideScroll.scrollTop = guideTop;
+        if (guideScroll) {
+          const shift = guideTop > 0 && resultTrigger ? list.offsetTop - listTop : 0;
+          guideScroll.scrollTop = guideTop + shift;
+        }
       }
     };
     if (animate && sheet.isConnected && !matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(cleanup,250);

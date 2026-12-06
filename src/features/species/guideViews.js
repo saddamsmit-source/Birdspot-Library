@@ -8,6 +8,7 @@ export const guideViews = ['A–Z', 'Groepen'];
 export const speciesById = new Map(SPECIES.map(bird => [bird.id, bird]));
 const preferences = 'birdspot-guide-view';
 const layoutPreference = 'birdspot-guide-layout';
+export const recentGuideKey = 'birdspot-guide-recent';
 export const nl = new Intl.Collator('nl');
 
 export function cycleGuideFocus(event, panel) {
@@ -40,6 +41,24 @@ export function preferredGuideLayout() {
 
 export function saveGuideLayout(layout) {
   try { localStorage.setItem(layoutPreference, layout); } catch {}
+}
+
+export function readRecentGuideIds() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(recentGuideKey));
+    if (Array.isArray(ids)) return [...new Set(ids.filter(id => speciesById.has(id)))].slice(0, 3);
+  } catch {}
+  return [];
+}
+
+export function saveRecentGuideIds(ids) {
+  try {
+    if (ids.length) localStorage.setItem(recentGuideKey, JSON.stringify(ids));
+    else localStorage.removeItem(recentGuideKey);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function collectionStats(sightings) {

@@ -25,6 +25,21 @@ def guide_rows(page):
     ])""")
 
 
+def recent_ids(page):
+    return page.locator('[data-guide-recent-bird]').evaluate_all('cards => cards.map(card => card.dataset.guideRecentBird)')
+
+
+def open_from_results(page, query, species_id):
+    page.locator('#speciesSearch').fill(query)
+    page.locator(f'#speciesList [data-id="{species_id}"] .species-row__name').click()
+    return page.locator(f'.guide-detail.open[data-species-id="{species_id}"]')
+
+
+def close_detail(page):
+    page.locator('.guide-detail.open .signature-species-detail-close').click()
+    expect(page.locator('.guide-detail')).to_have_count(0)
+
+
 def test_layout(browser, url):
     with browser.new_context(viewport={'width': 390, 'height': 844},
                              reduced_motion='reduce', service_workers='block') as context:
@@ -90,6 +105,79 @@ def test_layout(browser, url):
         print(f'PASS QW01 · {len(expected)} soort-ID’s, volgorde en status gelijk. Groepen, letters, terug en voorkeur.')
 
 
+def test_recent(browser, url):
+    with browser.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce') as context:
+        page = context.new_page()
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        open_guide(page, url)
+        expect(page.locator('#guideRecent')).to_be_hidden()
+        fixture = page.evaluate("""async () => {
+          const {addSightings} = await import('/src/data/sightings.js');
+          const {savePhoto} = await import('/src/data/db.js');
+          const blob = await (await fetch('/assets/species/sp030.webp')).blob();
+          await addSightings([{id:'qw-sighting',speciesId:'sp030',date:'2026-12-06',
+            observationMethod:'seen',certainty:'certain',identificationSource:'self',photoIds:['qw-photo']}]);
+          await savePhoto({id:'qw-photo',speciesId:'sp030',sightingId:'qw-sighting',type:blob.type,blob});
+          return blob.size;
+        }""")
+        for i, (name, species_id) in enumerate([
+            ('Buidelmees', 'sp265'), ('Goudhaantje', 'sp063'), ('IJsvogel', 'sp075'), ('Pimpelmees', 'sp030'),
+        ]):
+            expect(open_from_results(page, name, species_id)).to_be_visible()
+            close_detail(page)
+            assert recent_ids(page)[0] == species_id
+            assert len(recent_ids(page)) == min(i + 1, 3)
+            if i == 0:
+                expect(page.locator('#guideRecentCards')).to_contain_text('Foto ontbreekt')
+        assert recent_ids(page) == ['sp030', 'sp075', 'sp063']
+
+        page.get_by_role('button', name='Recent bekeken inklappen').click()
+        expect(page.locator('#guideRecentCards')).to_be_hidden()
+        page.get_by_role('button', name='Recent bekeken uitklappen').click()
+        expect(page.locator('#guideRecentCards')).to_be_visible()
+        page.locator('#speciesSearch').fill('Pimpelmees')
+        page.locator('[data-quick-filter=group]').click()
+        page.locator('#guideGroupFilter').select_option('10')
+        page.locator('#guideFilterClose').click()
+        select_layout(page, 'grid')
+        expect(page.locator('#guideResultCount')).to_have_text('1 soort')
+        recent = page.locator('[data-guide-recent-bird="sp063"]')
+        recent.click()
+        expect(page.locator('.guide-detail.open[data-species-id="sp063"]')).to_be_visible()
+        close_detail(page)
+        expect(recent).to_be_focused()
+        expect(page.locator('#speciesSearch')).to_have_value('Pimpelmees')
+        expect(page.locator('#guideGroupFilter')).to_have_value('10')
+        expect(page.locator('[data-guide-layout=grid]')).to_have_attribute('aria-pressed', 'true')
+        assert recent_ids(page) == ['sp063', 'sp030', 'sp075']
+
+        page.wait_for_function('() => !!navigator.serviceWorker.controller', timeout=25000)
+        context.set_offline(True)
+        page.close()
+        page = context.new_page()
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        open_guide(page, url)
+        assert recent_ids(page) == ['sp063', 'sp030', 'sp075']
+        expect(page.locator('[data-guide-layout=grid]')).to_have_attribute('aria-pressed', 'true')
+        page.get_by_role('button', name='Kijkgeschiedenis wissen').click()
+        expect(page.locator('#guideRecent')).to_be_hidden()
+        page.close()
+        page = context.new_page()
+        open_guide(page, url)
+        expect(page.locator('#guideRecent')).to_be_hidden()
+        retained = page.evaluate("""async () => {
+          const {getSightings} = await import('/src/data/sightings.js');
+          const {getPhoto} = await import('/src/data/db.js');
+          const record = (await getSightings()).find(item => item.id === 'qw-sighting');
+          return [record?.photoIds?.[0], (await getPhoto('qw-photo'))?.blob?.size,
+            localStorage.getItem('birdspot-guide-recent')];
+        }""")
+        assert retained == ['qw-photo', fixture, None], retained
+        assert not errors, errors
+        print('PASS QW02 · eerste, vierde en herhaalde opening, inklappen, filter, wissen, offline openen en eigen media.')
+
+
 def main():
     with Server(('127.0.0.1', 0), Quiet) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -97,6 +185,7 @@ def main():
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch()
             test_layout(browser, url)
+            test_recent(browser, url)
 
 
 if __name__ == '__main__':
