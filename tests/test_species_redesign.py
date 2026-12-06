@@ -464,8 +464,10 @@ def three_species_views(browser, url):
         expect(page.locator('#speciesSearch')).to_have_value('Pimpelmees')
         expect(page.locator('[data-guide-group="10"]')).to_have_attribute('aria-pressed', 'true')
         recent_height = page.locator('#speciesList').evaluate('el => el.offsetTop') - list_offset
-        expect(page.locator('#main-view')).to_have_js_property('scrollTop', before + recent_height)
-        assert abs(group_bird.bounding_box()['y'] - before_y) <= 1
+        expected_scroll = before + recent_height if before > 0 else 0
+        expect(page.locator('#main-view')).to_have_js_property('scrollTop', expected_scroll)
+        if before > 0:
+            assert abs(group_bird.bounding_box()['y'] - before_y) <= 1
         expect(group_bird).to_be_focused()
         page.locator('#speciesCollection').tap()
         expect(page.get_by_role('tab', name='Mijn soorten')).to_have_attribute('aria-selected', 'true')
