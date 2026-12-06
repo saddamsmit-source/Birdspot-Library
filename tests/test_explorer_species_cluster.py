@@ -60,7 +60,7 @@ LEAFLET_STUB=r"""(() => {
   window.L={
     map:(el,opts)=>{
       const c=opts.center||[52,5];
-      const map={el,zoom:opts.zoom,options:opts,events:{},layer:null,center:{lat:c[0],lng:c[1]},
+      const map={el,zoom:opts.zoom,options:opts,events:{},layer:null,items:[],center:{lat:c[0],lng:c[1]},
         remove(){this.fire('unload');for(const node of el.querySelectorAll('.mock-bird-marker'))node.remove();runtime.map=null},
         addLayer(layer){this.layer=layer;layer._map=this;redraw(layer);return this},
         on(type,cb){(this.events[type]=this.events[type]||[]).push(cb);return this},
@@ -89,7 +89,11 @@ LEAFLET_STUB=r"""(() => {
     marker:(coords,options)=>({coords,options,events:{},on(type,cb){this.events[type]=cb;return this},addTo(){return this},remove(){return this}}),
     divIcon:options=>options,
     layerGroup:()=>{const g={items:[],addTo(){runtime.cloudLayer=g;return g},clearLayers(){g.items=[];runtime.clouds=[];return g}};runtime.clouds=[];return g},
-    circleMarker:(ll,opts)=>({ll,opts,addTo(g){g.items.push(this);(runtime.clouds=runtime.clouds||[]).push({ll,...opts});return this}}),
+    circleMarker:(ll,opts)=>({ll,opts,addTo(target){
+      target.items.push(this);
+      if(target===runtime.cloudLayer)(runtime.clouds=runtime.clouds||[]).push({ll,...opts});
+      return this;
+    }}),
     markerClusterGroup:options=>({
       options,markers:[],_map:null,
       clearLayers(){this.markers=[];redraw(this);return this},

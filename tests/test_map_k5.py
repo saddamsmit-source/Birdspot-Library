@@ -112,8 +112,13 @@ def main():
             p.locator(".place-stats").wait_for(timeout=5000)
             assert p.locator("#mapSheetName").inner_text() == "Kijkhut Lauwersmeer"
             expect(p.locator('#mapSheetBody [data-sighting="a1"]')).to_have_attribute('aria-current', 'true')
+            assert p.evaluate("() => window.__birdspotMapTest.map.getCenter()") == {"lat": 53.371, "lng": 6.201}
+            assert p.evaluate("() => window.__birdspotMapTest.map.items.find(layer => layer.opts.className === 'map-focused-sighting')?.ll") == [53.371, 6.201]
             p.go_back()
-            expect(pins).to_have_count(2)
+            expect(p.locator('#detailOpenMap')).to_be_focused()
+            p.go_back()
+            expect(p.locator('.observation-entry__row')).to_have_count(2)
+            expect(p.locator('.observation-entry__row[data-id="a1"]')).to_be_focused()
             print("K5-04 OK — van soort naar plek op de kaart")
 
             assert not errors, errors
