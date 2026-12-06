@@ -65,10 +65,103 @@ const palette = Array.from({ length: 256 }, (_, i) => {
   return from.map((value, channel) => value + (to[channel] - value) * amount);
 });
 
+function makeColumnPainter(pen, frequencyLimit, colors) {
+  const image = pen.createImageData(1, ROWS);
+  return (x, bins, rate) => {
+    const binsPerRow = frequencyLimit * SPECTRUM_SIZE / (rate * ROWS);
+    for (let row = 0; row < ROWS; row++) {
+      const low = ROWS - 1 - row;
+      const first = Math.floor(low * binsPerRow);
+      const end = Math.min(bins.length, Math.ceil((low + 1) * binsPerRow));
+      let peak = 0;
+      for (let bin = first; bin < end; bin++) peak = Math.max(peak, bins[bin]);
+      const color = colors[peak], pixel = row * 4;
+      image.data[pixel] = color[0];
+      image.data[pixel + 1] = color[1];
+      image.data[pixel + 2] = color[2];
+      image.data[pixel + 3] = 255;
+    }
+    pen.putImageData(image, x, 0);
+  };
+}
+
+const birdIdPalette = Array.from({ length: 256 }, (_, i) => {
+  const density = (i / 255) ** 1.65;
+  return [250, 248, 243].map((paper, channel) => paper + ([48, 47, 42][channel] - paper) * density);
+});
+
+export function createBirdIdSpectrogram(canvas, markers, ticks, label) {
+  const pen = canvas.getContext('2d', { alpha: false });
+  const drawColumn = pen && makeColumnPainter(pen, 8000, birdIdPalette);
+  const marks = new Map();
+  let lastColumn = -1;
+  let cursor = 0;
+
+  function moveMarkers() {
+    const from = Math.max(0, cursor - TIME_WINDOW);
+    for (const [second, mark] of marks) {
+      if (second < from) {
+        mark.remove();
+        marks.delete(second);
+      } else {
+        mark.style.left = `${100 * (second - from) / TIME_WINDOW}%`;
+      }
+    }
+    ticks.forEach((tick, index) => {
+      const value = label(from + index * TIME_WINDOW / 2);
+      if (tick.textContent !== value) tick.textContent = value;
+    });
+  }
+
+  function reset() {
+    lastColumn = -1;
+    cursor = 0;
+    marks.clear();
+    markers.replaceChildren();
+    canvas.dataset.source = 'empty';
+    canvas.dataset.hasSound = 'false';
+    if (pen) {
+      pen.fillStyle = '#faf8f3';
+      pen.fillRect(0, 0, COLUMNS, ROWS);
+    }
+    moveMarkers();
+  }
+
+  reset();
+  return {
+    reset,
+    live(bins, rate, second) {
+      const column = Math.floor(second / columnSeconds);
+      if (column <= lastColumn) return;
+      if (pen) {
+        const shift = Math.min(COLUMNS, Math.max(0, column - Math.max(COLUMNS - 1, lastColumn)));
+        if (shift && shift < COLUMNS) pen.drawImage(canvas, shift, 0, COLUMNS - shift, ROWS, 0, 0, COLUMNS - shift, ROWS);
+        const x = Math.min(COLUMNS - 1, column);
+        const cleared = Math.min(x + 1, column - lastColumn);
+        pen.fillRect(x - cleared + 1, 0, cleared, ROWS);
+        drawColumn(x, bins, rate);
+      }
+      canvas.dataset.source = 'live';
+      if (canvas.dataset.hasSound === 'false' && bins.some(bin => bin > 8)) canvas.dataset.hasSound = 'true';
+      cursor = second;
+      lastColumn = column;
+      moveMarkers();
+    },
+    mark(second) {
+      if (marks.has(second) || second < cursor - TIME_WINDOW) return;
+      const marker = document.createElement('span');
+      marker.dataset.second = String(second);
+      marks.set(second, marker);
+      markers.append(marker);
+      moveMarkers();
+    },
+  };
+}
+
 export function createSpectrogram(canvas, player, controls) {
   const pen = canvas.getContext('2d', { alpha: false });
   if (!pen) return { reset() {}, live() {}, review() {} };
-  const image = pen.createImageData(1, ROWS);
+  const drawColumn = makeColumnPainter(pen, FREQUENCY_LIMIT, palette);
   const read = spectrumReader();
   const label = value => {
     const time = Math.floor(Math.max(0, value));
@@ -79,23 +172,6 @@ export function createSpectrogram(canvas, player, controls) {
   function background() {
     pen.fillStyle = '#0e1b27';
     pen.fillRect(0, 0, COLUMNS, ROWS);
-  }
-
-  function drawColumn(x, bins, rate) {
-    const binsPerRow = FREQUENCY_LIMIT * SPECTRUM_SIZE / (rate * ROWS);
-    for (let row = 0; row < ROWS; row++) {
-      const low = ROWS - 1 - row;
-      const first = Math.floor(low * binsPerRow);
-      const end = Math.min(bins.length, Math.ceil((low + 1) * binsPerRow));
-      let peak = 0;
-      for (let bin = first; bin < end; bin++) peak = Math.max(peak, bins[bin]);
-      const color = palette[peak], pixel = row * 4;
-      image.data[pixel] = color[0];
-      image.data[pixel + 1] = color[1];
-      image.data[pixel + 2] = color[2];
-      image.data[pixel + 3] = 255;
-    }
-    pen.putImageData(image, x, 0);
   }
 
   function updateControls(from, to) {

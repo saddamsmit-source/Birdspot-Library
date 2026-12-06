@@ -427,7 +427,7 @@ def visual(browser, url, output, before=False):
             if not before:
                 expect(page.locator('.bird-id-detections .is-heard')).to_have_count(2)
                 expect(page.locator('.bird-id-previous:visible')).to_have_text('Eerder gehoord')
-                assert page.locator('.bird-id-workspace').evaluate("e => getComputedStyle(e).backgroundColor") == 'rgb(255, 255, 255)'
+                assert page.locator('.bird-id-workspace').evaluate("e => getComputedStyle(e).backgroundColor") == 'rgb(243, 237, 226)'
                 stop = page.locator('#birdIdRecord').bounding_box()
                 assert stop['height'] >= 44 and stop['y'] + stop['height'] <= height
                 assert min(page.locator('#birdIdRecord, #birdIdElapsed, .bird-id-heard:visible, .bird-id-previous:visible').evaluate_all(CONTRAST)) >= 4.5

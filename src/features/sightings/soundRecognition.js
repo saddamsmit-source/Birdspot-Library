@@ -92,7 +92,7 @@ export function startSoundRecognition(onStatus, onResults) {
       inFlight = undefined;
       if (completed?.generation === generation) {
         analyzed.add(completed.second);
-        onResults(data.results, completed.second);
+        onResults(data.results, completed.second, data.evidence);
       }
       reviewNext();
     }
