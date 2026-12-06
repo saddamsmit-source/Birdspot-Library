@@ -22,7 +22,7 @@ export function birdIdPicture(id, large = false) {
     ${source ? `<img alt="" src="${escHtml(source)}" decoding="async">` : ''}</span>`;
 }
 
-export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
+export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
   root.innerHTML = `
     <div class="bird-id-capture">
       <div class="bird-id-meter">
@@ -60,7 +60,6 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
     </div>
     <div class="bird-id-dock">
       <button class="btn-primary bird-id-primary" id="birdIdRecord" type="button">${appIcon('mic')} Start opname</button>
-      <button class="btn-primary bird-id-primary" id="birdIdView" type="button" hidden>${appIcon('book')} Bekijk mijn waarnemingen</button>
     </div>`;
   const find = id => root.querySelector('#' + id);
   const recordButton = find('birdIdRecord');
@@ -78,7 +77,6 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
   const privacy = find('birdIdPrivacy');
   const prompt = root.querySelector('.bird-id-exit');
   const legacy = find('birdIdLegacy');
-  const view = find('birdIdView');
   const stopHere = prompt.querySelector('[data-exit-stop]');
   const drop = prompt.querySelector('[data-exit-drop]');
   let exit;
@@ -90,7 +88,6 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
   let active;
   let recognition;
   let readyAudio;
-  let recordingId;
   let interrupted = false;
 
   function showModel(message, condition) {
@@ -215,24 +212,9 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
     state = 'saving';
     recordButton.disabled = true;
     status.textContent = 'Opname wordt opgeslagen…';
+    let recordingId;
     try {
-      const location = readyAudio.location;
       recordingId = await saveBirdIdRecording(readyAudio);
-      readyAudio = null;
-      if (closed) return;
-      state = 'saved';
-      status.innerHTML = `<strong>Opname afgerond</strong><span>${appIcon('shield')}
-        ${hits.size ? 'Detecties opgeslagen' : 'Opname opgeslagen · Geen soorten gedetecteerd'}</span>`;
-      const position = {
-        gps: `Opnamepositie van je toestel · ±${Math.round(location.accuracyM)} m`,
-        imprecise: 'GPS te onnauwkeurig voor gebiedsgroepering',
-        denied: 'Geen locatietoestemming',
-        unknown: 'Locatie onbekend',
-      }[location.status];
-      status.insertAdjacentHTML('beforeend', `<small>${position}${interrupted ? ' · Onderbroken opname bewaard' : ''}</small>`);
-      recordButton.hidden = true;
-      view.hidden = false;
-      view.focus();
     } catch (error) {
       if (closed) return;
       state = 'retry';
@@ -242,7 +224,12 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
       recordButton.textContent = 'Opnieuw opslaan';
       recordButton.disabled = false;
       recordButton.focus();
+      return;
     }
+    readyAudio = null;
+    if (closed) return;
+    state = 'saved';
+    onStopped(recordingId, { interrupted });
   }
 
   async function finalize(session) {
@@ -380,7 +367,6 @@ export function mountBirdIdCapture(root, { onSaved, onLegacy }) {
     else if (state === 'retry') persist();
     else if (state === 'ready') start();
   });
-  view.addEventListener('click', () => { if (recordingId) onSaved(recordingId); });
   legacy.addEventListener('click', onLegacy);
   const visibility = () => { if (document.hidden) stop(true); };
   const pageHide = () => stop(true);

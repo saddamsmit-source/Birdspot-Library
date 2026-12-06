@@ -74,6 +74,7 @@ const P = {
   chevronRight: '<path d="m9 6 6 6-6 6"/>',
   audioBars: '<path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/>',
   chevronDown: '<path d="m6 9 6 6 6-6"/>',
+  check: '<path d="m5 12 4.5 4.5L19 7"/>',
   back: '<path d="m14 6-6 6 6 6"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   heart: '<path d="M12 20 4 12C-1 6 7 1 12 7c5-6 13-1 8 5Z"/>',

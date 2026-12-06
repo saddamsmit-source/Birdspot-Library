@@ -1,9 +1,10 @@
 import { mountSoundSession } from './soundSession.js';
 import { mountBirdIdCapture } from './birdIdCapture.js';
+import { mountBirdIdReview } from './birdIdReview.js';
 import { appIcon } from '../../utils/icons.js';
 const binoculars = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 6-2 3-2 8h7l1-8-2-3H7Zm10 0 2 3 2 8h-7l-1-8 2-3h2Z"/><path d="M10 12h4M7 6V4m10 2V4"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="17.5" cy="17" r="2.5"/></svg>';
 const sound = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9v6M6 5v14M10 10v4M14 3v18M18 7v10M22 10v4"/></svg>';
-export function openQuickAdd({onChoose,onSoundSaved,onBirdIdSaved}={}) {
+export function openQuickAdd({onChoose,onSoundSaved,onBirdIdSaved,birdIdReviewId}={}) {
  if(document.getElementById('quickAddSheet'))return;
  const trigger=document.activeElement, overlay=document.createElement('div');
  const appNav=document.getElementById('app-nav');
@@ -19,17 +20,19 @@ export function openQuickAdd({onChoose,onSoundSaved,onBirdIdSaved}={}) {
   '<div class="sheet__header"><h2 class="sheet__title" id="quickAddTitle" tabindex="-1">Toevoegen</h2><button type="button" class="btn-close" id="addSheetCancel">Sluiten</button></div>',
   '<div class="quick-add-options" id="quickAddOptions">',start(),'</div></div>'
  ].join('');
- let closed=false,disposeSound;
+ let closed=false,disposeSound,changedRecordingId;
  const title=()=>overlay.querySelector('#quickAddTitle');
  const options=overlay.querySelector('#quickAddOptions');
  const closeButton=overlay.querySelector('#addSheetCancel');
  const sheet=options.closest('.quick-add-sheet');
- const close=(restoreFocus=true,confirmed=false)=>{
+ const close=(restoreFocus=true,confirmed=false,recordingToOpen)=>{
   if(closed)return;
   if(!confirmed&&disposeSound?.requestExit?.(()=>close(restoreFocus,true)))return;
   closed=true;disposeSound?.();document.removeEventListener('keydown',onKey);overlay.remove();
   appNav.inert=navWasInert;
-  if(restoreFocus&&trigger?.isConnected)trigger.focus({preventScroll:true});
+  const recordingId=recordingToOpen || changedRecordingId;
+  if(recordingId)queueMicrotask(()=>onBirdIdSaved?.(recordingId));
+  else if(restoreFocus&&trigger?.isConnected)trigger.focus({preventScroll:true});
  };
  const go=initial=>{close(true);onChoose?.(initial);};
  const legacyPage=()=>{
@@ -43,12 +46,27 @@ export function openQuickAdd({onChoose,onSoundSaved,onBirdIdSaved}={}) {
   options.scrollTop=0;
   title().focus({preventScroll:true});
  };
- const soundPage=()=>{
+ const birdIdHeader=()=>{
   sheet.classList.add('bird-id-workspace');
   closeButton.innerHTML=`${appIcon('chevronRight')}<span class="sr-only">Sluiten</span>`;
   title().textContent='Bird ID';
+ };
+ const reviewPage=(recordingId, {interrupted}={})=>{
+  disposeSound?.();
+  birdIdHeader();
+  sheet.classList.add('bird-id-review-workspace');
+  closeButton.querySelector('.sr-only').textContent='Terug';
+  disposeSound=mountBirdIdReview(options,{
+   recordingId, interrupted,
+   onClose:()=>close(),
+   onView:()=>close(false,true,recordingId),
+   onChanged:()=>{changedRecordingId=recordingId;},
+  });
+ };
+ const soundPage=()=>{
+  birdIdHeader();
   disposeSound=mountBirdIdCapture(options,{
-   onSaved: id=>{close();onBirdIdSaved?.(id);},
+   onStopped: reviewPage,
    onLegacy: legacyPage,
   });
   options.scrollTop=0;
@@ -79,5 +97,7 @@ export function openQuickAdd({onChoose,onSoundSaved,onBirdIdSaved}={}) {
    }
   }
  });
- document.body.appendChild(overlay);document.addEventListener('keydown',onKey);title().focus({preventScroll:true});
+ document.body.appendChild(overlay);document.addEventListener('keydown',onKey);
+ if(birdIdReviewId)reviewPage(birdIdReviewId);
+ else title().focus({preventScroll:true});
 }

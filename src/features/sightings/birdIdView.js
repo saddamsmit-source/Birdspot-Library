@@ -1,12 +1,13 @@
 import { getSightings, updateSighting } from '../../data/sightings.js';
-import { BIRD_ID_AREA_METERS, deleteBirdIdRecording, groupBirdIdRecordings, isBirdIdRecording, labelBirdIdLocation, listBirdIdRecordings } from '../../data/birdId.js';
+import { BIRD_ID_AREA_METERS, birdIdReviewRows, deleteBirdIdRecording, groupBirdIdRecordings, isBirdIdRecording, labelBirdIdLocation, listBirdIdRecordings } from '../../data/birdId.js';
 import { getPhoto } from '../../data/db.js';
 import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
 import { createMediaPicker } from '../../utils/validateMedia.js';
 import { speciesById } from '../species/guideViews.js';
 import { birdIdPicture } from './birdIdCapture.js';
-import { countsForList, validPin } from './evidence.js';
+import { countsForList, methodLabel, OBSERVATION_METHODS, validPin } from './evidence.js';
+import { openQuickAdd } from './quickAdd.js';
 import { openPinPicker } from './pinPicker.js';
 import { elapsedLabel } from './soundTimeline.js';
 import { confirmRecordingRemoval } from './choiceDialog.js';
@@ -69,6 +70,8 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
   let clipLimit;
   let mediaGeneration = 0;
   let selectedRegion = region;
+  const openReview = id => openQuickAdd({ birdIdReviewId: id,
+    onBirdIdSaved: recordingId => onSearchSelect?.({ route: 'sightings', viewTab: 'sound', recordingId }) });
   const load = async () => {
     el.innerHTML = '<p class="bird-id-loading" role="status">Opnamen laden…</p>';
     let sightings, saved;
@@ -96,7 +99,7 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
     const groups = rowGroups(groupBirdIdRecordings(saved), byRecording);
     const selectedGroup = groups.find(group => group.id === soundAreaId);
     if (selectedGroup?.species.has(soundSpeciesId)) {
-      renderDetail(selectedGroup, soundSpeciesId, attachments);
+      renderDetail(selectedGroup, soundSpeciesId, attachments, byRecording);
       return;
     }
     const recent = groups.find(group => group.recordings.some(recording => recording.id === recordingId));
@@ -125,18 +128,22 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
       const moments = rows.reduce((sum, sighting) => sum + sighting.birdId.moments.length, 0);
       const panel = el.querySelector('#observationPanel');
       const recentRecording = records.find(recording => recording.id === recordingId);
+      const recentRows = byRecording.get(recordingId) || [];
       panel.innerHTML = `<div class="bird-id-summary">${appIcon('soundwave')}<div>
         <h2>${tally(species.size, 'soort', 'soorten')} via Sound ID</h2>
         <p>${confirmed.size} zelf bevestigd</p><p>${detected(moments)} · ${recordings(records.length)}</p>
         </div></div>
         ${recentRecording ? `<section class="bird-id-recent" id="birdIdRecent" tabindex="-1"><h2>Zojuist opgeslagen</h2>
-          ${playerMarkup({ recording: recentRecording, detectionTotal: (byRecording.get(recentRecording.id) || [])
-            .reduce((sum, sighting) => sum + sighting.birdId.moments.length, 0) }, true)}</section>` : ''}
+          ${playerMarkup({ recording: recentRecording, detectionTotal: recentRows
+            .reduce((sum, sighting) => sum + sighting.birdId.moments.length, 0) }, true)}
+          ${recentRows.length ? recentSightingsMarkup(recentRows, recordingId, recent.id) : ''}</section>` : ''}
         <h2>Per gebied</h2>${shown.length ? shown.map(groupMarkup).join('') :
           '<p class="bird-id-empty">Je hebt nog geen Bird ID-opnamen. Tik op + en kies Bird ID om een opname te maken.</p>'}`;
       panel.querySelectorAll('[data-bird-id-species]').forEach(button => button.addEventListener('click', () =>
         onSearchSelect?.({ route: 'sightings', viewTab: 'sound', region: value,
-          soundAreaId: button.dataset.birdIdGroup, soundSpeciesId: button.dataset.birdIdSpecies })));
+          soundAreaId: button.dataset.birdIdGroup, soundSpeciesId: button.dataset.birdIdSpecies,
+          recordingId: button.closest('#birdIdRecent') ? recordingId : undefined })));
+      panel.querySelector('#birdIdRecent [data-review-recording]')?.addEventListener('click', () => openReview(recordingId));
       bindPlayers(panel);
     };
     regionSelect.addEventListener('change', () => {
@@ -175,7 +182,19 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
 
   function recordingLabel({ birdId }) { return stamp.format(new Date(birdId.startedAt)); }
 
-  function playerMarkup({ sighting, recording, detectionTotal, attachments }, open = false) {
+  function recentSightingsMarkup(rows, id, group) {
+    return `<section class="bird-id-group" aria-label="Waarnemingen in deze opname">
+      <header><h3>Waarnemingen in deze opname</h3></header>
+      <ul>${rows.map(row => `<li><button type="button" class="bird-id-list-row"
+        data-bird-id-species="${escHtml(row.speciesId)}" data-bird-id-group="${escHtml(group)}">${birdIdPicture(row.speciesId)}
+        <span><strong>${escHtml(speciesById.get(row.speciesId)?.nameNL ?? row.speciesName)}</strong>
+        <small>${countsForList(row) ? escHtml(OBSERVATION_METHODS[row.observationMethod] || methodLabel(row)) : 'Onbevestigde suggestie'}</small></span>
+        ${appIcon('chevronRight')}</button></li>`).join('')}</ul>
+      ${birdIdReviewRows(rows, id).length ? '<button type="button" class="bird-id-secondary bird-id-review-entry" data-review-recording>Welke heb je ook gezien?</button>' : ''}
+    </section>`;
+  }
+
+  function playerMarkup({ sighting, recording, detectionTotal, attachments, reviewable }, open = false) {
     const moments = sighting?.birdId?.moments ?? [];
     const audio = recording.birdId;
     const fragmentButtons = moments.map(({ start, end }) =>
@@ -194,8 +213,9 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
         <audio controls preload="none" aria-label="Bird ID-opname" hidden></audio>
         ${sighting ? `
           <div class="bird-id-recording__actions" data-observation-id="${escHtml(sighting.id)}">
-            <p data-confirmed>${countsForList(sighting) ? 'Zelf bevestigd' : 'Onbevestigd'}</p>
+            <p>${escHtml(methodLabel(sighting))} · <span data-confirmed>${countsForList(sighting) ? 'Zelf bevestigd' : 'Onbevestigd'}</span></p>
             <button type="button" class="bird-id-secondary" data-confirm-sound ${countsForList(sighting) ? 'hidden' : ''}>Bevestig soort</button>
+            <button type="button" class="bird-id-secondary" data-review-recording ${reviewable ? '' : 'hidden'}>Welke heb je ook gezien?</button>
             <button type="button" class="bird-id-secondary" data-add-sound-photo>${appIcon('camera')} Foto toevoegen</button>
             <p data-photo-count ${mediaLabel(attachments) ? '' : 'hidden'}>${mediaLabel(attachments)}</p>
             <button type="button" class="bird-id-secondary" data-add-sound-video>${appIcon('film')} Video toevoegen</button>
@@ -278,20 +298,24 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
     }
   }
 
-  function renderDetail(group, id, attachments) {
+  function renderDetail(group, id, attachments, byRecording) {
     const entries = group.species.get(id);
     const name = speciesById.get(id)?.nameNL ?? entries[0].sighting.speciesName;
     const total = entries.reduce((sum, { sighting }) => sum + sighting.birdId.moments.length, 0);
+    const methods = new Set(entries.map(({ sighting }) => methodLabel(sighting)));
+    const firstRecording = entries.find(({ recording }) => recording.id === recordingId)?.recording.id || entries[0].recording.id;
     el.innerHTML = `
       <header class="page-header"><h1 class="page-header__title" id="birdIdSpeciesHeading" tabindex="-1">${escHtml(name)}</h1></header>
       <div class="bird-id-detail">
         <figure>${birdIdPicture(id, true)}<figcaption>
-          <strong>Gehoord · via Bird ID</strong>
+          <strong>${methods.size === 1 ? escHtml([...methods][0]) : 'Via Bird ID'}</strong>
           <span>${appIcon('pin')} ${escHtml(group.label)}${group.status === 'gps' ? ` · circa ${BIRD_ID_AREA_METERS} m` : ''}</span>
           ${group.status === 'gps' ? '<small>Gebaseerd op de opnamepositie van je toestel.</small>' : ''}
         </figcaption></figure>
         <h2>${detected(total)} · ${recordings(entries.length)}</h2>
-        ${entries.map((entry, index) => playerMarkup({ ...entry, attachments: attachments?.get(entry.sighting.id) }, index === 0)).join('')}
+        ${entries.map(entry => playerMarkup({ ...entry, attachments: attachments?.get(entry.sighting.id),
+          reviewable: birdIdReviewRows(byRecording.get(entry.recording.id), entry.recording.id).length > 0 },
+          entry.recording.id === firstRecording)).join('')}
       </div>`;
     el.querySelector('#birdIdSpeciesHeading').focus({ preventScroll: true });
     bindPlayers(el);
@@ -303,6 +327,7 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
       const actions = [...el.querySelectorAll('[data-observation-id]')].find(node => node.dataset.observationId === sighting.id);
       const notice = actions.parentElement.querySelector('.bird-id-play-status');
       const confirm = actions.querySelector('[data-confirm-sound]');
+      const review = actions.querySelector('[data-review-recording]');
       const addPhoto = actions.querySelector('[data-add-sound-photo]');
       const addVideo = actions.querySelector('[data-add-sound-video]');
       const pin = actions.querySelector('[data-add-sound-pin]');
@@ -317,8 +342,11 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
         updateSighting(sighting.id, { certainty: 'certain', identificationSource: 'birdnet', birdnetVerification: 'checked' }), () => {
         actions.querySelector('[data-confirmed]').textContent = 'Zelf bevestigd';
         confirm.hidden = true;
+        review.hidden = false;
+        review.focus({ preventScroll: true });
         notice.textContent = 'Soort bevestigd.';
       }));
+      review.addEventListener('click', () => openReview(recording.id));
       for (const [kind, button, picker] of [['image', addPhoto, input], ['video', addVideo, videoInput]]) {
         button.addEventListener('click', () => {
           targetMedia = file => change(button, async () => {

@@ -5,6 +5,18 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.177 · Ook gezien na Bird ID
+
+Na **Stop opname** rondt Bird ID de bestaande opslag af en opent **Welke heb je ook gezien?**.
+Het scherm toont één rij per zelf gecontroleerde soort in die opname. Een onbevestigde suggestie
+blijft bereikbaar via **Bekijk opname en suggesties**. Na **Bevestig soort** kun je vanuit de opname
+terug naar de selectie. De herkenningsbron en de eigen controle blijven aan de waarneming gekoppeld.
+
+**Wijzigingen opslaan** zet de geselecteerde bestaande registraties op **Gezien en gehoord**.
+Opname, detectiefragmenten, GPS, eigen kaartpin en bijlagen blijven gekoppeld aan dezelfde ID’s.
+De waarnemingswijze is zichtbaar in Lijst, Raster en het opnamedetail. De privé-ZIP gebruikt het
+bestaande gegevensformaat. [Concept-PR #486](https://github.com/saddamsmit-source/Birdspot-Library/pull/486).
+
 ## Aviandra 1.27.176 · Bird ID met live spectrogram
 
 Bird ID toont tijdens de opname de laatste acht seconden van het microfoonsignaal als grijs

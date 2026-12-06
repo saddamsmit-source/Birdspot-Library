@@ -73,12 +73,12 @@ export function migrateSighting(s) {
  * Voert automatisch schema-migratie uit (additief, safe).
  * @returns {Object[]}
  */
-export function getSightingsSnapshot() {
+export function getSightingsSnapshot({ strict = false } = {}) {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const store = JSON.parse(raw);
-    if (!store || !Array.isArray(store.sightings)) return [];
+    if (!store || !Array.isArray(store.sightings)) throw new Error('Waarnemingen konden niet worden gelezen');
 
     // Migreer naar huidig schema als nodig
     const version = store.schemaVersion ?? 1;
@@ -98,7 +98,8 @@ export function getSightingsSnapshot() {
     }
 
     return store.sightings;
-  } catch (_) {
+  } catch (error) {
+    if (strict) throw error;
     return [];
   }
 }

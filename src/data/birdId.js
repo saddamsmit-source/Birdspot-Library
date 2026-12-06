@@ -2,7 +2,7 @@ import { getDB, getPhoto, deletePhoto, isSightingAudio, SIGHTING_AUDIO_KIND } fr
 import { commitSightingsAndMedia, getSightingsSnapshot, migrateSighting } from './sightings.js';
 import { withDataWrite } from './opJournal.js';
 import { distanceM } from './places.js';
-import { validPin } from '../features/sightings/evidence.js';
+import { countsForList, observedBySound, validPin, verificationStatus } from '../features/sightings/evidence.js';
 import { SOUND_WAV_NAME } from '../features/sightings/soundShare.js';
 
 export const BIRD_ID_AREA_METERS = 150;
@@ -149,6 +149,40 @@ export function saveBirdIdRecording({ sessionId, blob, startedAt, duration, loca
       sightingId: null, size: blob.size, birdId, addedAt: stamp,
     } }, 'bird-id');
     return id;
+  });
+}
+
+export function birdIdReviewRows(sightings, recordingId) {
+  if (!recordingId) return [];
+  const species = new Map();
+  for (const row of sightings) {
+    if (!row?.id || row.birdId?.recordingId !== recordingId || !observedBySound(row) ||
+        verificationStatus(row).key !== 'birdnet-checked' || !countsForList(row)) continue;
+    // Older imports may have two rows for one species. Keep the existing visual confirmation.
+    if (!species.has(row.speciesId) || row.observationMethod === 'both') species.set(row.speciesId, row);
+  }
+  return [...species.values()];
+}
+
+export function markBirdIdSightingsSeen(recordingId, selected) {
+  return withDataWrite(async () => {
+    if (!isBirdIdRecording(await getPhoto(recordingId))) throw new Error('Opname ontbreekt');
+    const all = getSightingsSnapshot({ strict: true });
+    const eligible = new Map(birdIdReviewRows(all, recordingId).map(row => [row.id, row]));
+    const saved = new Set();
+    const changes = new Set();
+    for (const { id, speciesId } of selected) {
+      const current = eligible.get(id);
+      if (!current || current.speciesId !== speciesId) continue;
+      if (current.observationMethod === 'heard') changes.add(current);
+      saved.add(id);
+    }
+    if (changes.size) {
+      const now = new Date().toISOString();
+      await commitSightingsAndMedia(all.map(row => changes.has(row)
+        ? { ...row, observationMethod: 'both', updatedAt: now } : row), {}, 'bird-id-seen');
+    }
+    return saved;
   });
 }
 

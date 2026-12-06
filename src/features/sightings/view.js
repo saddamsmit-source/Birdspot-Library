@@ -14,7 +14,7 @@ import { SPECIES }          from '../../data/species.js';
 import { loadPlaces }       from '../../data/places.js';
 import { revokePhotoUrl } from '../../utils/photoUrl.js';
 import { openDetailSheet }  from './detailSheet.js';
-import { methodLabel, observationMethodKey, verificationStatus, observedVisually, observedBySound, validPin } from './evidence.js';
+import { methodLabel, observationMethodKey, OBSERVATION_METHODS, verificationStatus, validPin } from './evidence.js';
 import { escHtml }          from '../../utils/html.js';
 import { SIGHTING_PERIODS, SEASONS, SEASON_ORDER } from '../../data/seasons.js';
 import { bindObservationTabs, observationsTabs, renderBirdIdView } from './birdIdView.js';
@@ -366,14 +366,21 @@ function groupTile(key, rows, media, placesById) {
   const where = placeOf(recent, placesById);
   const icons = new Map();
   const kinds = new Set(rows.flatMap(sighting => (media?.get(sighting.id) || []).map(item => item.type.split('/')[0])));
-  if (rows.some(observedVisually)) icons.set('eye', 'Gezien');
-  if (rows.some(observedBySound)) icons.set('heard', 'Gehoord');
+  const methods = new Map();
+  for (const row of rows) {
+    const key = observationMethodKey(row);
+    methods.set(key, (methods.get(key) || 0) + 1);
+  }
+  const counts = [];
+  for (const [method, icon] of [['seen', 'eye'], ['heard', 'heard'], ['both', 'both']]) {
+    if (!methods.has(method)) continue;
+    icons.set(icon, OBSERVATION_METHODS[method]);
+    counts.push(`${methods.get(method)}× ${OBSERVATION_METHODS[method].toLowerCase()}`);
+  }
   if (rows.some(sighting => media?.get(sighting.id)?.some(item => isObservationPhoto(item, sighting)))) icons.set('camera', 'Foto');
   if (kinds.has('video')) icons.set('film', 'Video');
   if (kinds.has('audio')) icons.set('mic', 'Geluidsopname');
-  const seen = rows.filter(observedVisually).length;
-  const heard = rows.filter(observedBySound).length;
-  const count = seen ? `${seen}× gezien` : heard ? `${heard}× gehoord` : `${rows.length}× vastgelegd`;
+  const count = counts.join(' · ') || `${rows.length}× vastgelegd`;
   return `<button type="button" class="observation-tile" data-collection-group="${escHtml(key)}"
     data-registration-count="${rows.length}" data-registration-ids="${escHtml(JSON.stringify(rows.map(row => row.id)))}">
     ${observationCoverMarkup(bird?.id)}
