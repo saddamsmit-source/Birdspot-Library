@@ -6,7 +6,7 @@ import http.server, socketserver, threading, tempfile, zipfile, json, base64
 from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 from guide_filter_controls import click_guide_filter
-from observation_test_controls import open_legacy_observation_form, registration_card, close_observation_detail
+from observation_test_controls import open_legacy_observation_form, registration_card, close_observation_detail, registration_status
 
 ROOT=Path(__file__).resolve().parents[1]
 SHOTS=ROOT/"tests"/"screenshots"
@@ -160,8 +160,8 @@ def main():
             page.locator("#explorerSightingsBtn").click()
             page.locator("#sightingCards").wait_for(timeout=11000)
             heard_card = registration_card(page, heard['id'])
-            expect(heard_card.locator('.sighting-merlin-pill')).to_have_count(1)
             expect(heard_card.locator('.observation-entry__method[data-observation-method]')).to_have_count(1)
+            assert registration_status(page, heard['id']) == 'Merlin · suggestie'
             expect(registration_card(page, 'legacy').locator('.observation-entry__method[data-observation-method]')).to_have_count(0)
 
             # Separate geolocated pins on Explorer Map, no publicly shared data.
