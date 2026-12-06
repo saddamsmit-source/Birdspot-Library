@@ -22,6 +22,7 @@ Starten (vanuit repo-root):  python tests/test_r2b_places_env_zip.py
 import hashlib
 import io
 import json
+import os
 import re
 import sys
 import tempfile
@@ -38,6 +39,7 @@ from test_pilot_offline_new_sighting import Quiet, Server  # noqa: E402
 from test_feature_reconciliation import boot  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+APP_ROOT = Path(os.environ.get('BIRDSPOT_APP_ROOT') or ROOT)
 SHOTS = ROOT / "tests/screenshots/r2b"
 OLD_ZIP = ROOT / "tests/fixtures/backup_pre_r2b_1.27.31_fb59085.zip"
 M_LAT = 111194.93  # meter per graad breedte (zelfde aardstraal als places.js)
@@ -141,7 +143,7 @@ def reset_profile(page, url, places, gps):
     page.reload(wait_until='domcontentloaded')
     boot(page, url)
     seed_places(page, places, gps)
-    if gps:
+    if gps and (APP_ROOT / 'src/services/location.js').is_file():
         page.evaluate("import('/src/services/location.js').then(location => location.resolveLocation({fresh: true}))")
 
 
