@@ -140,6 +140,7 @@ async function personalMedia(speciesId, sightings) {
 
 const photoBlob = item => item.blob instanceof Blob && (item.blob.type || item.type || '').startsWith('image/');
 const guideImage = bird => guideHeroPhoto(bird.id);
+let speciesLife;
 
 async function loadSpeciesThumb(speciesId) {
   const preferred = await getPreferredGuideCover(speciesId).catch(() => null);
@@ -801,7 +802,8 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   let closeViewer;
   let closeComparison;
   let stopPhotoPositionRestore;
-  const sheet = createSpeciesDetail(s,{guidePhoto,recognition,linkedDetail,photoTrial});
+  const lifeAtOpen = speciesLife?.[speciesId];
+  const sheet = createSpeciesDetail(s,{guidePhoto,recognition,linkedDetail,photoTrial,life:lifeAtOpen});
   const mapSnapshot = mountMonthMap(sheet,s,restoreView?.map);
   document.body.appendChild(sheet);
   const selection = mountGuidePhotoGallery(sheet,s,recognition.entries,openViewer,() => selectTab('herkenning'));
@@ -949,8 +951,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       input.select();
     }
   });
-  import('../../data/speciesLife.js').then(({ LIFE }) => {
-    const life = LIFE[speciesId];
+  function showLife(life) {
     if (!life || closed) return;
     const description = primaryVoice.querySelector('.sd-voice-text');
     if (description) {
@@ -972,7 +973,12 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       breeding.hidden = false;
       facts.hidden = false;
     }
-    sheet.querySelector('[data-species-life]').innerHTML = statusPanel(s, life);
+    if (!lifeAtOpen) sheet.querySelector('[data-species-life]').innerHTML = statusPanel(s, life);
+  }
+  if (speciesLife) showLife(lifeAtOpen);
+  else import('../../data/speciesLife.js').then(({ LIFE }) => {
+    speciesLife = LIFE;
+    showLife(LIFE[speciesId]);
   }).catch(() => {});
   function close(animate = true) {
     if (closed) return;

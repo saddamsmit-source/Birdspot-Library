@@ -69,7 +69,7 @@ function detailIntro(bird,entries) {
 }
 
 /** Shared detail markup. The guide owns route history, media loading and interaction state. */
-export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, photoTrial}) {
+export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, photoTrial, life}) {
   const {entries} = recognition;
   const intro = detailIntro(s,entries);
   const heroLabel = entries[0]?.label || 'Gidsfoto';
@@ -129,7 +129,7 @@ export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, p
         '</div>' +
         '<div id="guideRecognition">' + recognitionPanel(s,null,true,guideRecognitionRows(recognition)) + '</div></div>' +
         '<div class="sd-panel" id="sdPanel-status" role="tabpanel" aria-labelledby="sdTab-status" hidden>' +
-          compactSpeciesHead(s,guidePhoto,'guideLifeTitle') + '<div data-species-life>' + statusPanel(s) + '</div>' +
+          compactSpeciesHead(s,guidePhoto,'guideLifeTitle') + '<div data-species-life>' + statusPanel(s,life) + '</div>' +
           '<div data-guide-compare-slot="status"></div></div>' +
         '<div class="sd-panel" id="sdPanel-waar" role="tabpanel" aria-labelledby="sdTab-waar" hidden>' +
           wherePanel(s,guidePhoto) + '<div data-guide-compare-slot="waar"></div></div>' +
