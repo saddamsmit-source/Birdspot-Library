@@ -7,6 +7,7 @@ import { countsForList, observedBySound, observedVisually } from '../sightings/e
 export const guideViews = ['A–Z', 'Groepen'];
 export const speciesById = new Map(SPECIES.map(bird => [bird.id, bird]));
 const preferences = 'birdspot-guide-view';
+const layoutPreference = 'birdspot-guide-layout';
 export const nl = new Intl.Collator('nl');
 
 export function cycleGuideFocus(event, panel) {
@@ -30,6 +31,15 @@ export function preferredView() {
 
 export function saveGuideView(view) {
   try { localStorage.setItem(preferences, view); } catch {}
+}
+
+export function preferredGuideLayout() {
+  try { if (localStorage.getItem(layoutPreference) === 'grid') return 'grid'; } catch {}
+  return 'list';
+}
+
+export function saveGuideLayout(layout) {
+  try { localStorage.setItem(layoutPreference, layout); } catch {}
 }
 
 export function collectionStats(sightings) {
