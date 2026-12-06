@@ -86,6 +86,19 @@ async ({ action, birds = [] }) => {
         panel.scrollTop = 0;
         const initial = measure(panel);
         errors.push(...frameErrors(initial, 'bovenaan'));
+        if (key !== 'herkenning') {
+            const heading = panel.querySelector(`#sdPanel-${key} .guide-compact-head h3`);
+            const head = heading?.closest('.guide-compact-head');
+            if (!head || heading.textContent !== bird.name || !head.querySelector('p[lang="la"]')?.textContent) {
+                errors.push('gedeelde compacte soortkop ontbreekt');
+            } else {
+                const title = bounds(heading);
+                initial.compact = { top: rounded(bounds(head).top), titleTop: rounded(title.top), titleLeft: rounded(title.left) };
+                if (initial.compact.top < initial.headerBottom - 1 || initial.compact.top > initial.headerBottom + 18) {
+                    errors.push('compacte soortkop sluit niet aan op de tabs');
+                }
+            }
+        }
         if (key === 'herkenning') {
             const missing = panel.querySelector('.guide-hero-missing');
             const upload = panel.querySelector('[data-guide-slot="hero"] > .sd-guide-action');
@@ -190,6 +203,15 @@ async ({ action, birds = [] }) => {
             if (action === 'link' && !overlay.hasAttribute('data-route-detail')) throw new Error('soortlink niet bijgehouden als directe route');
             await settle(panel);
             for (const key of tabs) states.push(checkTab(panel, key, bird));
+            const compactReference = states.find(state => state.state === 'status')?.initial.compact;
+            if (compactReference) {
+                for (const state of states.filter(row => row.state === 'waar' || row.state === 'mijn')) {
+                    const actual = state.initial.compact;
+                    if (actual && Object.keys(compactReference).some(key => !closeEnough(actual[key], compactReference[key]))) {
+                        state.errors.push('compacte soortkop verschuift tussen de tabs');
+                    }
+                }
+            }
             states.push(await checkPhotography(panel, bird));
         } catch (error) {
             for (const state of [...tabs, 'fotografie-terug'].filter(state => !states.some(row => row.state === state))) {

@@ -4,6 +4,7 @@ import { BREEDING_MAPS, MONTH_COVERAGE, MONTH_MAPS, WINTER_MAPS } from '../../da
 import { MONTH_KEYS, MONTH_NAMES, SEASONS } from '../../data/seasons.js';
 import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
+import { compactSpeciesHead } from './guideViews.js';
 
 const SEASON_JUMPS = [['lente', 4], ['zomer', 7], ['herfst', 10], ['winter', 1]];
 const SOURCES = {
@@ -187,25 +188,24 @@ function monthControls(month, initialLayer) {
   </div>`;
 }
 
-export function monthMapMarkup(bird) {
+export function monthMapMarkup(bird, guidePhoto) {
   const month = DEFAULT_MONTH[bird.id] ?? new Date().getMonth() + 1;
   const status = CATEGORY_BADGES[bird.category];
   const layers = mapLayers(bird.id);
   const initialLayer = layers[0]?.[0];
   const section = `<section class="guide-month-map" aria-labelledby="guideDistribution" data-guide-month-map="${bird.id}">
-    <h3 id="guideDistribution">${escHtml(bird.nameNL)}</h3><p class="guide-map-latin" lang="la">${escHtml(bird.nameSci)}</p>
-    <div class="guide-map-context">${status ? `<span class="guide-map-status" data-month-kind="${escHtml(bird.category)}">${appIcon('leaf')}${escHtml(status)}</span>` : ''}
-      ${initialLayer && initialLayer !== 'annual' ? '<span>Verspreiding</span>' : ''}</div>`;
-  if (!initialLayer) return `${section}<h4 class="sd-h">Verspreiding</h4>
+    ${compactSpeciesHead(bird,guidePhoto,'guideDistribution')}`;
+  if (!initialLayer) return `${section}
     <p class="guide-map-unavailable">${appIcon('map')}Kaartgegevens zijn nog niet beschikbaar.</p></section>`;
   const initial = renderLayer(bird, initialLayer, month);
   const card = `<div class="guide-map-card" data-active-map-layer="${initialLayer}">
     ${layers.some(([key]) => isTemporal(key)) ? monthControls(month, initialLayer) : ''}
     <div class="guide-month-layer${initialLayer === 'annual' ? ' guide-month-annual' : ''}">${initial.content}</div></div>`;
-  return `${section}${layers.length > 1 ? `<div class="guide-map-layers" role="group" aria-label="Kaartlaag">
+  return `${section}${status ? `<div class="guide-map-context"><span class="guide-map-status" data-month-kind="${escHtml(bird.category)}">${appIcon('leaf')}${escHtml(status)}</span></div>` : ''}
+    ${layers.length > 1 ? `<div class="guide-map-layers" role="group" aria-label="Kaartlaag">
     ${layers.map(([key, label], index) => `<button type="button" data-month-layer="${key}" aria-pressed="${index === 0}">${label}</button>`).join('')}</div>` :
     (initialLayer === 'records' ? '<div class="guide-map-single">Waarnemingen</div>' : '')}
-    ${card}<details class="guide-month-source"${initial.details ? '' : ' hidden'}><summary>Bron en kaartdekking${appIcon('chevronRight')}</summary>
+    ${card}<details class="guide-month-source"${initial.details ? '' : ' hidden'}><summary>${appIcon('info')}Bron en kaartdekking${appIcon('chevronRight')}</summary>
     <div data-month-source>${initial.details}</div></details></section>`;
 }
 

@@ -5,6 +5,17 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.180 · Doorlopende Soorten-vormgeving
+
+De Soortengids, Mijn soorten, soortkaart en Vergelijk soorten delen een warm
+antraciet uiterlijk met gouden besturing. In Leefwijze, Waar en Mijn waarnemingen
+staat dezelfde compacte soortkop boven de gekozen inhoud. Groep 8 en 9 tonen een
+neutraal vogelicoon. Groep 10 gebruikt de bestaande gidsfoto van de Pimpelmees.
+
+De catalogus, kaartlagen, vergelijkingsmodi en eigen gegevens gebruiken de
+bestaande bronnen. De kandidaat en het beeld- en testbewijs horen bij
+[concept-PR #488](https://github.com/saddamsmit-source/Birdspot-Library/pull/488).
+
 ## Aviandra 1.27.179 · Mijn waarnemingen
 
 Mijn waarnemingen groepeert de gefilterde registraties per soort, standaard in twee kolommen.

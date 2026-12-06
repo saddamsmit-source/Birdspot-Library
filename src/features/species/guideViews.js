@@ -54,8 +54,8 @@ export const guideGroups = [
   ['Roofvogels en uilen', 'Buizerd', ['Echte uilen', 'Haviken', 'Kerkuilen', 'Valken']],
   ['Hoenders, duiven en papegaaien', 'Houtduif', ['Amerikaanse papegaaien', 'Duiven', 'Fazanten', 'Kaketoes', 'Papegaaien', 'Parelhoenders', 'Tandkwartels', 'Trappen', 'Zandhoenders']],
   ['Spechten, ijsvogels en meer', 'IJsvogel', ['Bijeneters', 'Hoppen', 'IJsvogels', 'Koekoeken', 'Scharrelaars', 'Spechten']],
-  ['Lijsters, vliegenvangers en kwikstaarten', 'Roodborsttapuit', ['Heggenmus', 'Heggenmussen', 'Kwikstaarten', 'Lijsters', 'Piepers', 'Vliegenvangers', 'Waterspreeuwen']],
-  ['Zangers, rietvogels en zwaluwen', 'Braamsluiper', ['Amerikaanse zangers', 'Baardmannetjes', 'Boszangers', 'Gierzwaluwen', 'Nachtzwaluwen', 'Rietvogels', "Vireo's", 'Zangers', 'Zwaluwen']],
+  ['Lijsters, vliegenvangers en kwikstaarten', null, ['Heggenmus', 'Heggenmussen', 'Kwikstaarten', 'Lijsters', 'Piepers', 'Vliegenvangers', 'Waterspreeuwen']],
+  ['Zangers, rietvogels en zwaluwen', null, ['Amerikaanse zangers', 'Baardmannetjes', 'Boszangers', 'Gierzwaluwen', 'Nachtzwaluwen', 'Rietvogels', "Vireo's", 'Zangers', 'Zwaluwen']],
   ['Mezen, goudhaantjes en boomvogels', 'Pimpelmees', ['Boomklevers', 'Boomkruipers', 'Buidelmezen', 'Goudhaantjes', 'Mezen', 'Rotskruipers', 'Staartmezen', 'Winterkoningen']],
   ['Vinken, gorzen en mussen', 'Putter', ['Amerikaanse gorzen', 'Gorzen', 'Kardinaalachtigen', 'Mussen', 'Vinken']],
   ['Kraaien, spreeuwen en overige zangvogels', 'Spreeuw', ['Klauwieren', 'Kraaien', 'Leeuweriken', 'Lijstergaaien', 'Pestvogels', 'Spotlijsters', 'Spreeuwen', 'Troepialen', 'Wielewalen']],
@@ -65,6 +65,13 @@ export const groupByFamily = new Map(guideGroups.flatMap(group => group.families
 
 export const guideImageSource = photo => assetUrl(photo.thumb || photo.thumbnail || photo.preview || photo.image);
 export const guideDisplaySource = photo => assetUrl(photo.preview || photo.image);
+
+export function compactSpeciesHead(bird, photo, titleId) {
+  return `<div class="guide-compact-head">
+    ${photo ? `<span class="guide-compact-photo">${guidePicture(photo)}</span>` : ''}
+    <div><h3 id="${escHtml(titleId)}">${escHtml(bird.nameNL)}</h3><p lang="la">${escHtml(bird.nameSci)}</p></div>
+  </div>`;
+}
 
 export function guidePicture(photo) {
   return `<span class="guide-picture">

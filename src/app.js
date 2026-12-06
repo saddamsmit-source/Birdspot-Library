@@ -68,6 +68,7 @@ const backBar = document.getElementById('appBackBar');
 const backButton = document.getElementById('appBack');
 const observationTitle = document.getElementById('appObservationTitle');
 const observationTitleText = document.getElementById('appObservationTitleText');
+const speciesBrand = document.getElementById('appSpeciesBrand');
 const accountButton = document.getElementById('appAccountButton');
 const refreshTargets = {
   species: ['speciesId', 'detailReturn'],
@@ -112,10 +113,11 @@ export function navigate(route, { force = false, history: addHistory = true, tar
   target = currentTarget;
   backBar.append(accountButton);
   backBar.dataset.activeRoute = route;
-  backBar.hidden = route !== 'sightings' && (currentDepth <= 0 || route === 'home' || route === 'photography');
+  backBar.hidden = route !== 'sightings' && route !== 'species' && (currentDepth <= 0 || route === 'home' || route === 'photography');
   backButton.hidden = route !== 'sightings' && currentDepth <= 0 && !example;
-  backButton.querySelector('.app-backbar__icon').innerHTML = route === 'sightings' ? appIcon('arrowLeft') : '‹';
+  backButton.querySelector('.app-backbar__icon').innerHTML = route === 'sightings' || route === 'species' ? appIcon('arrowLeft') : '‹';
   observationTitle.hidden = route !== 'sightings';
+  speciesBrand.hidden = route !== 'species';
   observationTitleText.textContent = 'Mijn waarnemingen';
   accountButton.hidden = route === 'profile';
   const saved = routeViews.get(currentEntry);

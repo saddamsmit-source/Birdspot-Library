@@ -9,7 +9,7 @@ import { GUIDE_AUDIO } from './guideMedia.js';
 import { canCompareSpeciesModels, speciesModelControl } from './model3dEntry.js';
 import { personalGuideSlot } from './personalGuide.js';
 
-import { guideDisplaySource, guideImageSource, guidePicture } from './guideViews.js';
+import { compactSpeciesHead, guideDisplaySource, guideImageSource, guidePicture } from './guideViews.js';
 
 function detailIntro(bird,entries) {
   const snapshot = bird.fieldmarks || '';
@@ -49,7 +49,7 @@ function detailIntro(bird,entries) {
         </button>
       </div>
       ${guideRecognitionNote()}
-      ${comparisonLink}
+      <div data-guide-compare-slot="herkenning">${comparisonLink}</div>
     </div>`,
     content: `
       <section class="guide-quick-recognition" aria-labelledby="guideQuickTitle">
@@ -97,6 +97,7 @@ export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, p
         '<button type="button" id="guideDetailShare" aria-label="Deel deze soort">' + appIcon('share') + '</button>' +
       '</div>' + tabBar('herkenning') + '</header>' +
       '<div class="sheet__content">' +
+        '<div class="sd-panel" id="sdPanel-herkenning" role="tabpanel" aria-labelledby="sdTab-herkenning">' +
         '<div class="guide-detail-overview"><div class="guide-detail-media">' +
         '<div class="signature-species-detail-hero' + (guidePhoto ? ' has-guide-photo' : '') + '">' +
           '<div id="detailThumb-' + escHtml(s.id) + '" class="signature-species-detail-image">' +
@@ -126,10 +127,14 @@ export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, p
           '</div><p class="sd-guide-cover-hint">Kies welke foto je als eerste ziet in Soorten.</p>' +
           '<p class="sd-guide-status" role="status"></p>' +
         '</div>' +
-        '<div class="sd-panel" id="sdPanel-herkenning" role="tabpanel" aria-labelledby="sdTab-herkenning"><div id="guideRecognition">' + recognitionPanel(s,null,true,guideRecognitionRows(recognition)) + '</div></div>' +
-        '<div class="sd-panel" id="sdPanel-status" role="tabpanel" aria-labelledby="sdTab-status" hidden>' + statusPanel(s) + '</div>' +
-        '<div class="sd-panel" id="sdPanel-waar" role="tabpanel" aria-labelledby="sdTab-waar" hidden>' + wherePanel(s) + '</div>' +
+        '<div id="guideRecognition">' + recognitionPanel(s,null,true,guideRecognitionRows(recognition)) + '</div></div>' +
+        '<div class="sd-panel" id="sdPanel-status" role="tabpanel" aria-labelledby="sdTab-status" hidden>' +
+          compactSpeciesHead(s,guidePhoto,'guideLifeTitle') + '<div data-species-life>' + statusPanel(s) + '</div>' +
+          '<div data-guide-compare-slot="status"></div></div>' +
+        '<div class="sd-panel" id="sdPanel-waar" role="tabpanel" aria-labelledby="sdTab-waar" hidden>' +
+          wherePanel(s,guidePhoto) + '<div data-guide-compare-slot="waar"></div></div>' +
         '<div class="sd-panel" id="sdPanel-mijn" role="tabpanel" aria-labelledby="sdTab-mijn" hidden>' +
+        compactSpeciesHead(s,guidePhoto,'guideMySpeciesTitle') +
         '<section class="detail-section sd-photos" aria-labelledby="speciesPhotosTitle">' +
           '<div class="sd-photos-head"><h3 class="detail-section__label" id="speciesPhotosTitle">Eigen vogelfoto’s</h3>' +
           '<button type="button" class="signature-species-media-link" id="speciesDetailMedia" aria-label="Open Media Studio">Media Studio <span aria-hidden="true">↗</span></button></div>' +
@@ -142,6 +147,7 @@ export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, p
           '<div id="speciesOwnAudioList" class="sd-own-audio-list"></div>' +
         '</section>' +
           '<button type="button" class="sd-all-sightings" id="sdAllSightings">Bekijk mijn waarnemingen</button>' +
+        '<div data-guide-compare-slot="mijn"></div>' +
         '</div>' +
       '</div></div>';
 

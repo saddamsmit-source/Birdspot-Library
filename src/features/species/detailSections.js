@@ -679,7 +679,8 @@ export function monthBar({months, category, breeding: breedingStatus}, breedingM
 
 /** Tab 2 — Leefwijze: seizoen, status, broeden, voedsel, gedrag en trek. `life` uit speciesLife.js (of null). */
 export function statusPanel(s, life = null) {
-  const out = ['<h3 class="sd-h" id="guideSeason">Wanneer in Nederland</h3>', monthBar(s, life?.breeding?.months)];
+  const out = ['<h3 class="sd-h" id="guideSeason">Wanneer in Nederland</h3>',
+    '<div class="guide-life-calendar">' + monthBar(s, life?.breeding?.months) + '</div>'];
   const tiles = [];
   // statusLabel (canonieke status_tekst) beschrijft soorten die meer dan één extra rol hebben,
   // bijvoorbeeld "Broedvogel, doortrekker en wintergast"; de filtercategorie blijft ongewijzigd.
@@ -700,12 +701,12 @@ export function statusPanel(s, life = null) {
   }
   const b = life.breeding;
   if (b) {
-    out.push(`<h3 class="sd-h">Broeden</h3><p class="sd-breeding-period">${esc(b.period)}</p><div class="sd-tiles sd-tiles--2 sd-breed">` +
+    out.push(`<section class="guide-life-breeding"><h3 class="sd-h">Broeden</h3><p class="sd-breeding-period">${esc(b.period)}</p><div class="sd-tiles sd-tiles--2 sd-breed">` +
       tile('egg', 'Eieren', esc(b.eggs)) +
       tile('timer', 'Broedduur', esc(b.incubation)) +
       tile('chick', b.fledgingLabel || 'Jongen in nest', esc(b.fledging)) +
       tile('repeat', 'Broedsels per jaar', esc(b.broods)) + '</div>' +
-      `<div class="sd-callout">${icon('nest')}<p>${esc(b.nest)}</p></div>`);
+      `<div class="sd-callout">${icon('nest')}<p>${esc(b.nest)}</p></div></section>`);
   }
   const rows = [['food', 'Voedsel', life.diet], ['lifestyle', 'Gedrag', life.behaviour], ['migrate', 'Trek', life.migration]]
     .filter(r => r[2]);
@@ -718,12 +719,12 @@ export function statusPanel(s, life = null) {
 }
 
 /** Tab 3 — vaste gidsinhoud, onafhankelijk van het laden van eigen waarnemingen. */
-export function wherePanel(s) {
+export function wherePanel(s, guidePhoto) {
   const habitats = (s.regions || []).filter(r => HABITAT[r]);
   const habitat = habitats.length ? '<div class="sd-habitats">' + habitats.map(r =>
     `<span class="sd-habitat">${icon(HABITAT[r][0])}${esc(HABITAT[r][1])}</span>`).join('') + '</div>' :
     '<p class="sd-note">Leefgebied volgt nog.</p>';
-  return `${monthMapMarkup(s)}
+  return `${monthMapMarkup(s, guidePhoto)}
     <details class="guide-habitat"><summary id="guideHabitat">${icon('tree')}<span>Leefgebied</span>${icon('chevronRight')}</summary>
       ${habitat}${s.distribution ? `<div class="sd-callout">${icon('map')}<p>${esc(s.distribution)}</p></div>` : ''}
       ${whereDetails(s)}
