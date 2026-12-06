@@ -20,7 +20,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ux02_fixtures import start_server, boot, go_sightings, rows  # noqa: E402
-from observation_test_controls import open_species_registrations, registration_card, registration_ids
+from observation_test_controls import click_detail_action, open_species_registrations, registration_card, registration_ids
 
 RESULTS = []
 NOTE = 'Kernroute UX-03 zang op de schoorsteen'
@@ -78,22 +78,25 @@ def main():
         page.locator('#homeCoreObserve').click()
         page.locator('[data-quick-action="seen"]').click()
         page.locator('#addSightingSheet.open').wait_for(timeout=9000)
-        page.locator('#speciesPickerBtn').click()
         page.locator('#spPickerSearch').fill('merel')
-        page.wait_for_timeout(300)
         page.locator('#spPickerList .species-row[data-id="sp045"]').click()
-        page.locator('#speciesPickerOverlay').wait_for(state='detached', timeout=8000)
+        picked = page.locator('[data-manual-step="1"] [data-manual-summary]').inner_text()
+        page.locator('#sightMethodGroup [data-observation-method="seen"]').click()
+        page.locator('#manualNext').click()
+        page.locator('#sightPinBtn').click()
+        page.locator('#pinLat').fill('52.09320')
+        page.locator('#pinLon').fill('5.12231')
+        page.locator('#pinConfirm').click()
         page.locator('#sightLocation').fill('Tuin Kernroute')
-        page.locator('#certaintyGroup input[value="certain"]').check(force=True)
-        if page.locator('#sightNotes').is_hidden():
-            page.locator('#sightingMore summary').click()
-        page.locator('#sightNotes').fill(NOTE)
-        picked = page.locator('#speciesPickerBtn').inner_text()
-        check('K4', 'waarneming toevoegen: via Waarnemen → Gezien, soort gekozen, plek/zekerheid/notitie ingevuld', 'Merel' in picked, picked.replace('\n', ' '))
+        check('K4', 'waarneming toevoegen: via Waarnemen, soort, Gezien en plek gekozen', 'Merel' in picked, picked.replace('\n', ' '))
 
         page.locator('#addSheetSubmit').click()
         page.locator('#addSightingSheet').wait_for(state='detached', timeout=15000)
-        page.wait_for_timeout(500)
+        page.locator('#detailSightingSheet.open').wait_for(timeout=9000)
+        click_detail_action(page, '#detailEdit')
+        page.locator('#sightNotes').fill(NOTE)
+        page.locator('#addSheetSubmit').click()
+        page.locator('#addSightingSheet').wait_for(state='detached', timeout=15000)
         stored = rows(page)
         rec = stored[0] if len(stored) == 1 else {}
         go_sightings(page)
@@ -117,7 +120,7 @@ def main():
 
         registration_card(page, rec.get('id')).click()
         page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
-        page.locator('#detailEdit').click()
+        click_detail_action(page, '#detailEdit')
         page.locator('#addSightingSheet.open').wait_for(timeout=8000)
         page.locator('#certaintyGroup input[value="probable"]').check(force=True)
         if page.locator('#sightNotes').is_hidden():
@@ -135,6 +138,7 @@ def main():
         page.wait_for_timeout(300)
         registration_card(page, rec.get('id')).click()
         page.locator('#detailSightingSheet.open').wait_for(timeout=8000)
+        page.locator('.observation-detail__extra > summary').click()
         detail = page.locator('#detailSightingSheet').inner_text()
         page.locator('#detailClose').click()
         page.wait_for_timeout(300)
@@ -142,6 +146,7 @@ def main():
         page.locator('#sdTab-mijn').click(timeout=15000)
         open_species_registrations(page, 'sp045')
         registration_card(page, rec.get('id')).click()
+        page.locator('.observation-detail__extra > summary').click()
         status = page.locator('#detailSightingSheet .detail-field--status .detail-status')
         status.wait_for()
         mine = status.all_inner_texts()

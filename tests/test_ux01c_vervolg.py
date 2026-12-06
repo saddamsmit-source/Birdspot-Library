@@ -20,6 +20,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from observation_test_controls import open_legacy_observation_form
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_pilot_offline_new_sighting import Quiet, Server  # noqa: E402
@@ -60,8 +61,7 @@ def check(code, name, ok, detail=''):
 
 
 def open_new(page):
-    page.locator('#fab').click()
-    page.locator('[data-quick-action="seen"]').click()
+    open_legacy_observation_form(page)
     page.locator('#addSightingSheet.open').wait_for(timeout=9000)
 
 

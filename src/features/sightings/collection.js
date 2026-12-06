@@ -1,8 +1,9 @@
-import { getMediaMetadata } from '../../data/db.js';
+import { getMediaMetadata, sightingAudioType } from '../../data/db.js';
 import { speciesTally } from './evidence.js';
 import { attachSightingMedia } from '../../data/sightings.js';
 import { privatePhoto } from '../../data/placeEnv.js';
 import { openMediaPreview } from '../../utils/validateMedia.js';
+import { checkSightingAudio } from '../../data/sightingAudio.js';
 
 /** Match both current links and older records that store the link on the media itself. */
 export async function observationMedia(sightings) {
@@ -40,11 +41,12 @@ export function observationStatsMarkup(totals) {
 }
 
 export async function saveObservationAttachment(sightingId, file, kind) {
-  if (!file.type.startsWith(kind + '/')) throw new Error('Bestandstype komt niet overeen');
-  const preview = await openMediaPreview(file, kind);
+  if (kind !== 'audio' && !file.type.startsWith(kind + '/')) throw new Error('Bestandstype komt niet overeen');
+  const blob = kind === 'audio' ? await checkSightingAudio(file, sightingAudioType(file)) : file;
+  const preview = await openMediaPreview(blob, kind);
   URL.revokeObjectURL(preview);
   if (kind === 'image') {
     return attachSightingMedia(sightingId, { blob: await privatePhoto(file, 2400), filename: 'aviandra-waarneming.jpg' });
   }
-  return attachSightingMedia(sightingId, { blob: file, filename: file.name });
+  return attachSightingMedia(sightingId, { blob, filename: file.name });
 }

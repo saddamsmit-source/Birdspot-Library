@@ -12,12 +12,13 @@ const valid=(a,b)=>Number.isFinite(a)&&a>=-90&&a<=90&&Number.isFinite(b)&&b>=-18
 export function openPinPicker({lat=null,lon=null,onConfirm=()=>{},onClose=()=>{},title='Pin je waarneming',ariaLabel='Pin een vogelwaarneming',
   intro='Schuif en zoom de kaart tot de pin goed staat, of vul coördinaten in.',
   tip='Persoonlijke pin, geen publiek gedeelde locatie. Plaats de pin waar je de vogel zag of hoorde.',
-  confirmLabel='Gebruik deze plek',showClear=true}={}) {
+  confirmLabel='Gebruik deze plek',showClear=true,zoomControl=false}={}) {
   let destroyed=false,map=null,accuracyM=null,typed=false;
   let chosenLat=lat===null?null:Number(lat),chosenLon=lon===null?null:Number(lon);
   const previousFocus=document.activeElement;
   const host=document.createElement('div');
   host.className='manual-pin-dialog';
+  host.classList.toggle('manual-pin-with-controls', zoomControl);
   host.innerHTML=
     '<div class="manual-pin-backdrop"></div>'+
     '<div class="manual-pin-sheet" role="dialog" aria-modal="true" aria-label="'+escAttr(ariaLabel)+'">'+
@@ -109,7 +110,7 @@ export function openPinPicker({lat=null,lon=null,onConfirm=()=>{},onClose=()=>{}
       if(destroyed)return;
       const hasCenter=valid(chosenLat,chosenLon);
       const center=hasCenter?[chosenLat,chosenLon]:[51.85,5.25];
-      map=window.L.map(host.querySelector('#pinLocationMap'),{center,zoom:hasCenter?17:8,maxZoom:21,zoomControl:false});
+      map=window.L.map(host.querySelector('#pinLocationMap'),{center,zoom:hasCenter?17:8,maxZoom:21,zoomControl});
       const layerBtn=host.querySelector('#pinLayerBtn');
       const toggle=attachBaseLayers(map,window.L,current=>{
         layerBtn.setAttribute('aria-pressed',String(current==='luchtfoto'));

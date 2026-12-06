@@ -357,6 +357,8 @@ def main():
 
         page.locator('#fab').click()
         page.locator('[data-quick-action="seen"]').click()
+        page.locator('#spPickerSearch').fill('Pimpelmees')
+        page.locator('#spPickerList [data-id="sp030"]').click()
         methods = page.locator('#sightMethodGroup')
         expect(methods.locator('[data-icon="eye"]')).to_have_count(1)
         expect(methods.locator('[data-icon="heard"]')).to_have_count(1)

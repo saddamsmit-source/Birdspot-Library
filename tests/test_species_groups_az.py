@@ -25,6 +25,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from observation_test_controls import open_legacy_observation_form
 from guide_filter_controls import click_guide_filter
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -155,7 +156,7 @@ def main():
             # ── SG-02: soortkiezer bij waarneming loggen ────────────────
             page.locator('.nav-item[data-route="home"]').click()
             page.locator("#screen-home").wait_for(timeout=10000)
-            page.locator("#fab").click();page.locator('[data-quick-action="seen"]').click()
+            open_legacy_observation_form(page)
             page.locator("#speciesPickerBtn").wait_for(timeout=8000)
             page.locator("#speciesPickerBtn").click()
             page.locator("#spPickerList .species-group").first.wait_for(timeout=8000)

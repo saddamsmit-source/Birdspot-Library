@@ -16,7 +16,7 @@ import zipfile
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
-from observation_test_controls import registration_card
+from observation_test_controls import open_legacy_observation_form, registration_card
 from guide_recognition_controls import disconnect
 from test_pilot_offline_new_sighting import IMAGE, check_real_photo
 
@@ -115,7 +115,7 @@ def main():
                 source = source_context.new_page()
                 source.on("pageerror", lambda error: errors.append("source: " + str(error)))
                 start(source, url)
-                source.locator("#fab").click();source.locator('[data-quick-action="seen"]').click()
+                open_legacy_observation_form(source)
                 source.locator("#addSightingSheet").wait_for(state="visible")
                 select_species(source)
                 source.locator("#sightLocation").fill(PLACE)
@@ -233,6 +233,7 @@ def main():
                 }""", arg=row["id"], timeout=12000)
                 card.click()
                 destination.locator("#detailSightingSheet").wait_for(state="visible")
+                destination.locator(".observation-detail__extra > summary").click()
                 assert MARKER in destination.locator("#detailSightingSheet").inner_text()
                 print("CROSS-06 PASS — second isolated profile reopened offline and decoded restored image")
 

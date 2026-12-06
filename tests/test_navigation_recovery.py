@@ -44,11 +44,16 @@ def main():
    assert p.locator('#speciesSearch').input_value()=='Winterkoning'
    p.locator('#speciesSearch').fill('Winterkoning')
    # Nested picker Back closes only the top layer; form values survive.
-   p.locator('#fab').click();p.locator('[data-quick-action="seen"]').click();p.locator('#sightLocation').fill('Terugtest')
-   p.locator('#speciesPickerBtn').click();p.go_back()
-   p.locator('#speciesPickerOverlay').wait_for(state='detached')
+   p.locator('#fab').click();p.locator('[data-quick-action="seen"]').click()
+   p.locator('#spPickerSearch').fill('pimpel')
+   p.locator('#spPickerList [data-id="sp030"]').click()
+   p.locator('#sightMethodGroup [data-observation-method="seen"]').click()
+   p.locator('#sightTime').fill('07:18')
+   p.locator('#manualNext').click()
+   p.locator('#sightPinBtn').click();p.go_back()
+   p.locator('.manual-pin-dialog').wait_for(state='detached')
    assert p.locator('#addSightingSheet').is_visible()
-   assert p.locator('#sightLocation').input_value()=='Terugtest'
+   assert p.locator('#sightTime').input_value()=='07:18'
    # UX-01A: Terug op een gewijzigd formulier opent eerst de keuzedialoog; hier bewust verwerpen.
    p.go_back();p.locator('#sightingLeaveDialog').wait_for()
    p.locator('#sightingLeaveDialog').get_by_role('button',name='Wijzigingen verwerpen').click()

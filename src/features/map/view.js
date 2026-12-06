@@ -20,10 +20,10 @@ import { placeStatus, MAP_STATUS, MAP_ORDER, statusForSighting, filteredSighting
 import { escHtml } from '../../utils/html.js';
 import { openPhotoViewer } from '../../utils/photoViewer.js';
 import { ensurePlaces, loadPlaces, placeStats, renamePlace, setPlaceFavorite } from '../../data/places.js';
-import { changePhotos, savePhoto, getMediaByPlace, getPhoto } from '../../data/db.js';
+import { savePhoto, getMediaByPlace, getPhoto } from '../../data/db.js';
 import { birdIdRecordingInfo, isBirdIdRecording, labelBirdIdLocation } from '../../data/birdId.js';
-import { openMediaPreview } from '../../utils/validateMedia.js';
-import { addEnvPhotos, getEnvPhotos, updateEnvCaption, deleteEnvPhoto, ensureEnvThumb, ENV_CAPTION_MAX } from '../../data/placeEnv.js';
+import { MEDIA_CHOICES, openMediaPreview } from '../../utils/validateMedia.js';
+import { addEnvPhotos, getEnvPhotos, updateEnvCaption, deleteEnvPhoto, ensureEnvThumb, ENV_CAPTION_MAX, savePlaceMedia } from '../../data/placeEnv.js';
 import { showToast } from '../../app.js';
 import { requestPosition } from '../../services/location.js';
 import { SEASON_COLORS, SEASON_ORDER, seasonCounts, monthHistogram, bestMonths, monthLabel, isNotable, cloudRadiusPx, applyLegendFilters } from './insights.js';
@@ -501,7 +501,8 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
   const sheetActions = { onSearchSelect, rememberTarget };
   const linkedSheetActions = { ...sheetActions, linkedDetail, selectedSightingId: sightingId };
   const focusPlace=(place,records,mediaId,options=sheetActions)=>{
-    map?.setView([Number(place.lat),Number(place.lon)],Math.max(map.getZoom(),16));
+    const point = selectedSighting && options.selectedSightingId === selectedSighting.id ? selectedSighting : place;
+    map?.setView([Number(point.lat),Number(point.lon)],Math.max(map.getZoom(),16));
     openPlaceSheet(screenEl,place,records,map,mediaId,options);
   };
   const favoritesButton = screenEl.querySelector('#mapFavoritesBtn');
@@ -606,6 +607,13 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
     attributionControl: false,
   });
   _mapInstance = map;
+  if (selectedSighting && selectedPlace && window.L.circleMarker &&
+    (Number(selectedSighting.lat) !== Number(selectedPlace.place.lat) || Number(selectedSighting.lon) !== Number(selectedPlace.place.lon))) {
+    window.L.circleMarker([Number(selectedSighting.lat), Number(selectedSighting.lon)], {
+      radius: 9, color: '#17140d', fillColor: '#efcb7a', fillOpacity: 1, weight: 3,
+      interactive: false, className: 'map-focused-sighting',
+    }).addTo(map);
+  }
   if (recordingPoint) {
     window.L.circleMarker([recordingPoint.lat, recordingPoint.lon], {
       radius: 11, color: '#794d95', fillColor: '#f1daff', fillOpacity: .8, weight: 3,
@@ -774,9 +782,11 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
         '<button type="button" class="place-action place-favorite" id="placeFavorite" aria-pressed="false">'+
         appIcon('star')+'Favoriete plek</button>'+
         '<button type="button" class="place-action place-action--primary" id="placeAddSighting">+ Waarneming hier</button>'+
-        '<button type="button" class="place-action" id="placeMediaAdd">+ Foto, video of geluid</button>'+
         '<input type="file" id="placeMediaInput" accept="'+MEDIA_ACCEPT+'" multiple hidden>'+
         '<button type="button" class="place-action place-action--quiet" id="placeRename">Naam wijzigen</button></div>'+
+        '<details class="place-media-choices"><summary class="place-action" id="placeMediaAdd">'+appIcon('camera')+' Media toevoegen</summary>'+
+        '<p>Bij deze plek · '+escHtml(place.name)+'</p><div>'+MEDIA_CHOICES.map(({ label, id, icon }) =>
+          '<button type="button" class="place-action" data-place-media-kind="'+id+'">'+appIcon(icon)+' '+label+'</button>').join('')+'</div></details>'+
         '<div class="place-rename" id="placeRenameRow" hidden><input type="text" id="placeRenameInput" maxlength="80" value="'+escHtml(place.name)+'" aria-label="Naam van de plek">'+
         '<button type="button" id="placeRenameSave">Bewaar</button></div>')+
       (st&&st.species.length?'<h4 class="place-h">Geregistreerde soorten hier</h4><div class="place-species">'+st.species.map(sp=>
@@ -853,13 +863,16 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
       }catch(_){window.__birdspot?.toast?.('Naam opslaan mislukt','error');}
     });
     const input = body.querySelector('#placeMediaInput');
-    const addMedia = body.querySelector('#placeMediaAdd');
-    addMedia.addEventListener('click', () => input.click());
+    const mediaChoices = [...body.querySelectorAll('[data-place-media-kind]')];
+    for (const button of mediaChoices) {
+      const option = MEDIA_CHOICES.find(item => item.id === button.dataset.placeMediaKind);
+      button.addEventListener('click', () => { input.accept = option.accept; input.click(); });
+    }
     input.addEventListener('change', async () => {
       const files = [...input.files];
       input.value = '';
       if (!files.length) return;
-      addMedia.disabled = true;
+      mediaChoices.forEach(button => { button.disabled = true; });
       const accepted = [];
       const rejected = [];
       try {
@@ -877,14 +890,14 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
           } catch (_) { rejected.push(file.name); }
         }
         if (closed) return;
-        await changePhotos({ put: accepted });
+        if (accepted.length) await savePlaceMedia(place.id, accepted);
         if (rejected.length) showToast('Kan niet worden geopend: ' + rejected.join(', '), 'error');
         else if (accepted.length) showToast('Media bij de plek opgeslagen', 'success');
         drawMedia();
       } catch (_) {
         showToast('Media bij de plek opslaan mislukt', 'error');
       } finally {
-        addMedia.disabled = false;
+        mediaChoices.forEach(button => { button.disabled = false; });
       }
     });
     drawMedia();

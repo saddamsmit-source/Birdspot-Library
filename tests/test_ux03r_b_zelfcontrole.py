@@ -28,7 +28,7 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ux02_fixtures import start_server, seed, boot, go_sightings, rows, SIGHTINGS, PLACES, rec  # noqa: E402
 from test_explorer_species_cluster import LEAFLET_STUB  # noqa: E402
-from observation_test_controls import open_species_registrations, registration_card
+from observation_test_controls import click_detail_action, open_species_registrations, registration_card
 
 RESULTS = []
 CLEAN = [dict(x, photoIds=[], audioIds=[]) for x in SIGHTINGS]   # zonder losse mediaverwijzingen, zodat een ZIP kan
@@ -107,14 +107,14 @@ def main():
         open_detail(page, 's06'); close_detail(page)
         same_open = by_id(page)['s06'] == start['s06']
         open_detail(page, 's06')
-        page.locator('#detailEdit').click(); page.locator('#addSightingSheet.open').wait_for(timeout=8000)
+        click_detail_action(page, '#detailEdit'); page.locator('#addSightingSheet.open').wait_for(timeout=8000)
         page.locator('#addSheetCancel').click(); page.wait_for_timeout(500)
         if page.locator('#sightingLeaveDialog').count():
             page.locator('#sightingLeaveDialog').get_by_role('button', name='Wijzigingen verwerpen').click()
         page.locator('#addSightingSheet').wait_for(state='detached', timeout=8000)
         same_cancel = by_id(page)['s06'] == start['s06']
         open_detail(page, 's06')
-        page.locator('#detailEdit').click(); page.locator('#addSightingSheet.open').wait_for(timeout=8000); page.wait_for_timeout(300)
+        click_detail_action(page, '#detailEdit'); page.locator('#addSightingSheet.open').wait_for(timeout=8000); page.wait_for_timeout(300)
         if page.locator('#sightSourceGroup').is_hidden():
             page.locator('#sightingMore summary').click()
         legacy_note = page.locator('.sighting-birdnet-legacy').inner_text()

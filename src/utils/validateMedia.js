@@ -1,3 +1,9 @@
+export const MEDIA_CHOICES = [
+  { id: 'Video', kind: 'video', label: 'Film', icon: 'film', accept: 'video/*' },
+  { id: 'Photo', kind: 'image', label: 'Foto', icon: 'camera', accept: 'image/*' },
+  { id: 'Audio', kind: 'audio', label: 'Geluidsopname', icon: 'mic', accept: 'audio/*,.wav,.mp3,.m4a,.aac,.ogg,.oga' },
+];
+
 export function createMediaPicker({ id, accept = 'image/*', multiple = false } = {}) {
   const input = document.createElement('input');
   input.type = 'file';

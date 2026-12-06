@@ -10,7 +10,7 @@ import io
 import threading
 from PIL import Image
 from playwright.sync_api import sync_playwright
-from observation_test_controls import registration_card
+from observation_test_controls import open_legacy_observation_form, registration_card
 
 from test_pilot_offline_new_sighting import Quiet, Server, boot, check_real_photo
 
@@ -73,7 +73,7 @@ def main():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 boot(page, url)
                 assert page.evaluate("!navigator.onLine")
-                page.locator("#fab").click();page.locator('[data-quick-action="seen"]').click()
+                open_legacy_observation_form(page)
                 page.locator("#addSightingSheet").wait_for(state="visible", timeout=15000)
                 page.locator("#speciesPickerBtn").click()
                 page.locator("#spPickerSearch").fill("Koolmees")
@@ -157,6 +157,7 @@ def main():
                 }""", arg=sighting_id, timeout=18000)
                 card.click()
                 page.locator("#detailSightingSheet").wait_for(state="visible", timeout=12000)
+                page.locator(".observation-detail__extra > summary").click()
                 assert MARKER in page.locator("#detailSightingSheet").inner_text()
                 print("CAM-05 PASS — after close and offline reopen, record and JPEG decode in real UI")
                 assert not errors, errors

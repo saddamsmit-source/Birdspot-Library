@@ -1,7 +1,7 @@
 /** Soortengids, persoonlijke collectie en gedeelde soortdetailroute. */
 import { SPECIES, CATEGORY_LABELS, REGIONS, searchSpecies, activeCategories, CATEGORY_BADGES } from '../../data/species.js';
 import { blueTitTrialPhotos } from './blueTitPhotoTrial.js';
-import { guideHeroPhoto, guideOverviewPhotos, voicePanel, voiceText, statusPanel } from './detailSections.js';
+import { guideHeroPhoto, guideThumbnail, guideOverviewPhotos, voicePanel, voiceText, statusPanel } from './detailSections.js';
 import { SEASONS, SEASON_ORDER, toggleSeason, seasonPeriod, presentIn, periodMonthsText, isYearRound, monthSet, MONTH_NAMES } from '../../data/seasons.js';
 import { getPhotosBySpecies, getPhoto, changePhotos, isSightingAudio, isPersonalGuidePhoto } from '../../data/db.js';
 import { withDataLock } from '../../data/dataLock.js';
@@ -140,7 +140,6 @@ async function personalMedia(speciesId, sightings) {
 
 const photoBlob = item => item.blob instanceof Blob && (item.blob.type || item.type || '').startsWith('image/');
 const guideImage = bird => guideHeroPhoto(bird.id);
-const guideThumbnail = id => GUIDE_PHOTOS[id] || guideHeroPhoto(id);
 
 async function loadSpeciesThumb(speciesId) {
   const preferred = await getPreferredGuideCover(speciesId).catch(() => null);
@@ -854,8 +853,8 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   async function refreshPhotoTip() {
     if (Date.now() - photoCheckedAt < FIELD_REFRESH_MS) return;
     photoCheckedAt = Date.now();
-    const location = await resolveLocation().catch(() => null);
-    const weather = location && location.state !== 'none' ? await loadFieldWeather(location).catch(() => null) : null;
+    const location = await resolveLocation().catch(() => ({state:'none',reason:'unavailable'}));
+    const weather = location.state !== 'none' ? await loadFieldWeather(location).catch(() => null) : null;
     if (!closed) photoConditions.innerHTML = photoConditionsMarkup({weather, location, profile:photoProfile});
   }
   let selectedTab = 'herkenning';
@@ -870,7 +869,7 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
       tab.tabIndex = active ? 0 : -1;
       sheet.querySelector('#sdPanel-' + tab.dataset.sdTab).hidden = !active;
     });
-    if (key === 'waar') refreshPhotoTip();
+    if (key === 'herkenning') refreshPhotoTip();
   }
   const jump = (tab,anchor) => {
     selectTab(tab);
@@ -1265,12 +1264,13 @@ function openDetail(speciesId, screenEl, returnFocus = document.activeElement, l
   sheet.querySelector('#sdShowOnMap')?.addEventListener('click', () => {
     leaveFor({ route: 'map', speciesSearch: s.nameNL });
   });
-  selectTab(tabs.some(tab => tab.dataset.sdTab === detailTab) ? detailTab : 'herkenning');
+  const restorePhotography = Number.isFinite(restoreView?.photographyOffset);
+  selectTab(!restorePhotography && tabs.some(tab => tab.dataset.sdTab === detailTab) ? detailTab : 'herkenning');
   if (restoreView) {
     if (Number.isInteger(restoreView.galleryIndex)) selection.select(restoreView.galleryIndex);
     if (restoreView.habitatOpen) sheet.querySelector('.guide-habitat').open = true;
     panel.scrollTop = restoreView.top;
-    if (Number.isFinite(restoreView.photographyOffset)) {
+    if (restorePhotography) {
       const restorePhotoPosition = () => {
         const offset = photoEntry.getBoundingClientRect().top - panel.getBoundingClientRect().top;
         panel.scrollTop += offset - restoreView.photographyOffset;

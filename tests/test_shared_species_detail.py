@@ -5,7 +5,7 @@ import threading
 from playwright.sync_api import expect, sync_playwright
 from test_species_redesign import Server, Quiet, clip, close_species, guide, layout
 
-CATALOGUE_CHECK = r"""async () => {
+CATALOGUE_CHECK = r"""async ({start,amount}) => {
   const {SPECIES} = await import('/src/data/species.js');
   const {LIFE} = await import('/src/data/speciesLife.js');
   const {guideHeroPhoto,guideOverviewPhotos,recognitionPanel,statusPanel,wherePanel} =
@@ -19,9 +19,14 @@ CATALOGUE_CHECK = r"""async () => {
   };
   const names = ['Herkenning', 'Leefwijze', 'Waar', 'Mijn waarnemingen'];
   const signature = element => {
-    const references = [...element.querySelectorAll('[href],[src],[data-guide-image]')]
+    const snapshot = element.cloneNode(true);
+    // The live weather content has its own assertions in test_photography_design.py.
+    for (const field of snapshot.querySelectorAll(
+      '[data-species-photo-conditions] :is(.photo-conditions__place span, .photo-conditions__status strong, li)'
+    )) field.textContent = '';
+    const references = [...snapshot.querySelectorAll('[href],[src],[data-guide-image]')]
       .flatMap(node => ['href','src','data-guide-image'].map(attr => node.getAttribute(attr)).filter(Boolean));
-    return JSON.stringify([element.textContent.replace(/\s+/g,' ').trim(),references]);
+    return JSON.stringify([snapshot.textContent.replace(/\s+/g,' ').trim(),references]);
   };
   const expectedMarkup = document.createElement('template');
   const expected = html => {
@@ -30,7 +35,7 @@ CATALOGUE_CHECK = r"""async () => {
   };
   const counts = {species:0,tabs:0,hero:0,fallback:0,galleries:0,audio:0,models:0};
   assert(rows.size === SPECIES.length,'catalogue','row count differs from source catalogue');
-  for (const species of SPECIES) {
+  for (const species of SPECIES.slice(start,start+amount)) {
     const id = species.id;
     const row = rows.get(id);
     assert(row,'catalogue','missing row for ' + id);
@@ -97,25 +102,37 @@ CATALOGUE_CHECK = r"""async () => {
     assert(!document.querySelector('.guide-detail.open'),id,'return to guide');
     counts.species++;
   }
-  return counts;
+  return {counts,total:SPECIES.length};
 }"""
 
 
 def catalogue(browser, url):
-    context = browser.new_context(viewport={'width': 390, 'height': 844},
-                                  reduced_motion='reduce', service_workers='block')
-    context.route(re.compile(r'^https://'), lambda route: route.abort())
-    page = context.new_page()
-    errors = []
-    page.on('pageerror', lambda error: errors.append(str(error)))
-    page.goto(url, wait_until='domcontentloaded')
-    page.locator('#birdspotSplash').wait_for(state='detached', timeout=20000)
-    guide(page)
-    page.locator('#speciesShowAll').click()
-    results = page.evaluate(CATALOGUE_CHECK)
-    assert not errors, errors
-    context.close()
-    print('PASS catalogue:', results)
+    checked = 0
+    total = None
+    counts = {}
+    while total is None or checked < total:
+        # A fresh page keeps the browser from retaining media for the whole catalogue.
+        with browser.new_context(viewport={'width': 390, 'height': 844},
+                                 reduced_motion='reduce', service_workers='block') as context:
+            context.route(re.compile(r'^https://'), lambda route: route.abort())
+            page = context.new_page()
+            errors = []
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            page.goto(url, wait_until='domcontentloaded')
+            page.locator('#birdspotSplash').wait_for(state='detached', timeout=20000)
+            guide(page)
+            page.locator('#speciesShowAll').click()
+            result = page.evaluate(CATALOGUE_CHECK, {'start': checked, 'amount': 60})
+            assert not errors, errors
+        batch = result['counts']
+        assert batch['species'] > 0
+        total = result['total']
+        checked += batch['species']
+        for key, value in batch.items():
+            counts[key] = counts.get(key, 0) + value
+        print(f'Catalogue {checked}/{total}', flush=True)
+    assert checked == total
+    print('PASS catalogue:', counts)
 
 
 CASES = (

@@ -12,7 +12,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
-from observation_test_controls import registration_card
+from observation_test_controls import open_legacy_observation_form, registration_card
 
 ROOT = Path(__file__).resolve().parents[1]
 # Actual decoded 24x16 RGB PNG; checked independently with Pillow.
@@ -162,7 +162,7 @@ def main():
                     return faces.length === 1 && faces[0].status === "loaded";
                 }""")
                 print("PILOT-01 PASS — the Aviandra wordmark font loads offline")
-                page.locator("#fab").click();page.locator('[data-quick-action="seen"]').click()
+                open_legacy_observation_form(page)
                 page.locator("#addSightingSheet").wait_for(state="visible", timeout=12000)
                 page.locator("#speciesPickerBtn").click()
                 page.locator("#spPickerSearch").fill("Koolmees")
@@ -222,6 +222,7 @@ def main():
                 }""", arg=sighting_id, timeout=15000)
                 card.click()
                 page.locator("#detailSightingSheet").wait_for(state="visible", timeout=12000)
+                page.locator(".observation-detail__extra > summary").click()
                 assert NOTE in page.locator("#detailSightingSheet").inner_text()
                 page.screenshot(path=str(SHOTS / "offline_new_sighting_390.png"), full_page=True)
                 print("PILOT-03 PASS — offline new tab, sighting + decoded thumbnail + detail")
