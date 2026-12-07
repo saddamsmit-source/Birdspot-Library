@@ -225,10 +225,10 @@
       "register": "NL07",
       "label": "Vogelbescherming — Houtduif",
       "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/houtduif",
-      "edition": "online soortpagina, geraadpleegd 10-11-2026",
+      "edition": "online soortpagina, opnieuw gelezen 07-12-2026",
       "scope": "Nederland",
-      "confirms": "maten, witte halsvlek (niet bij juvenielen), witte vleugelband, geluid, leefgebied, voedsel, broedgegevens, trek, aantallen en trend (Sovon), bescherming en bejaagbaarheid",
-      "checked": "2026-11-10",
+      "confirms": "lengte 40–42 cm, spanwijdte 68–77 cm, witte halsvlek (niet bij juvenielen), witte vleugelstreep in vlucht, laag zwaar gekoer, luid vleugelklappen bij opvliegen, leefgebied, voedsel, broedgegevens (tot 3 legsels, 16–17 dagen broeden, 28–29 dagen in nest, vliegvlug na 35 dagen), aantallen broed/winter/doortrek (Sovon), trend, bescherming en jacht, trek, verwarringssoorten",
+      "checked": "2026-12-07",
       "certainty": "hoog",
       "publisher": "Vogelbescherming Nederland"
     },
@@ -236,10 +236,10 @@
       "register": "NL07",
       "label": "Vogelbescherming — Holenduif",
       "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/holenduif",
-      "edition": "online soortpagina, geraadpleegd 10-11-2026",
+      "edition": "online soortpagina, opnieuw gelezen 07-12-2026 (bewaarde kopie 31-10-2026)",
       "scope": "Nederland",
-      "confirms": "maten, geen witte vleugelband, groene halsglans, twee zwarte vleugelstrepen, brede zwarte staartband, compacte vlucht, geluid, leefgebied, voedsel, broedgegevens, trek, aantallen en trend",
-      "checked": "2026-11-10",
+      "confirms": "lengte 28–32 cm, spanwijdte 60–66 cm, geen witte banen op bovenvleugel, groenglanzende halsvlek, grijze ondervleugel, twee zwarte strepen en donkere achterrand op lichte bovenvleugel, brede zwarte eindband op staart, compacte directe vlucht, gekoer, leefgebied, voedsel, broedgegevens, aantallen, trend, bescherming, trek, verwarringssoorten",
+      "checked": "2026-12-07",
       "certainty": "hoog",
       "publisher": "Vogelbescherming Nederland"
     },
@@ -247,10 +247,10 @@
       "register": "NL07",
       "label": "Vogelbescherming — Turkse tortel",
       "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/turkse-tortel",
-      "edition": "online soortpagina, geraadpleegd 10-11-2026",
+      "edition": "online soortpagina, opnieuw gelezen 07-12-2026 (bewaarde kopie 01-12-2026)",
       "scope": "Nederland",
-      "confirms": "lengte, beigegrijs kleed, zwart-witte halsband, donkerrode iris, lichte vleugelvelden en staartranden in vlucht, geluid, leefgebied, voedsel, broedgegevens, standvogel, aantallen en trend",
-      "checked": "2026-11-10",
+      "confirms": "lengte 31–33 cm, licht beigegrijs kleed, zwart-witte halsband, donkerrode iris, lichte vleugelvelden en lichte buitenste staartpennen in vlucht, meestal in paren, driedelig gekoer (vrouwtje hoger en zachter), onzuivere roep bij opwinding, leefgebied, voedsel, broedperiode half februari–november, 2–5 legsels, aantallen en trend (Sovon), standvogel, verwarringssoorten Houtduif, Holenduif, Zomertortel",
+      "checked": "2026-12-07",
       "certainty": "hoog",
       "publisher": "Vogelbescherming Nederland"
     },
@@ -291,10 +291,10 @@
       "register": "nieuw (buiten register v1.2)",
       "label": "Cornell Lab, All About Birds — Common Wood-Pigeon Identification",
       "url": "https://www.allaboutbirds.org/guide/Common_Wood-Pigeon/id",
-      "edition": "online identificatiepagina, geraadpleegd 10-11-2026",
+      "edition": "online identificatiepagina, opnieuw gelezen 07-12-2026",
       "scope": "wereldwijd",
-      "confirms": "halsvlek bij volwassenen, ontbreekt bij juvenielen in nazomer en herfst; brede witte vleugelband in vlucht; staart breed zwart afgezet; lengte 41–45 cm",
-      "checked": "2026-11-10",
+      "confirms": "halsvlek bij volwassenen, ontbreekt bij juvenielen in nazomer en herfst; brede witte vleugelband in vlucht; staart breed zwart afgezet (lezing 10-11-2026); lengte 41–45 cm; gewicht 284–690 g; spanwijdte niet vermeld",
+      "checked": "2026-12-07",
       "certainty": "middel-hoog",
       "publisher": "Cornell Lab of Ornithology"
     },
@@ -324,10 +324,10 @@
       "register": "nieuw (buiten register v1.2)",
       "label": "Blasco-Zumeta & Heinze — Eurasian Collared Dove (ageing and sexing)",
       "url": "https://www.blascozumeta.com/specie_files/06840_ENG_Streptopelia_decaocto_aranzadi.pdf",
-      "edition": "online determinatieblad, geen datum vermeld, geraadpleegd 10-11-2026",
+      "edition": "online ageing-and-sexing-fiche (PDF), opnieuw gelezen 07-12-2026",
       "scope": "leeftijds- en geslachtsbepaling",
-      "confirms": "juvenielen zonder of met vage halsband en bruine iris; volwassenen scherpe zwarte halsband en robijnrode iris; geslacht vaak niet op kleed te bepalen",
-      "checked": "2026-11-10",
+      "confirms": "juveniel: bovendelen en vleugeldekveren met lichte crèmekleurige randen, geen of vage zwarte halsband, bruine iris, grijze of roze poten; volwassen: zonder die randen, scherpe zwarte halsband, robijnrode iris, rode poten; geslachten deels via kop- en nekkleur, veel vogels niet te sexen; rui volwassenen maart–oktober",
+      "checked": "2026-12-07",
       "certainty": "middel-hoog",
       "publisher": "Blasco-Zumeta & Heinze"
     },
@@ -3820,13 +3820,13 @@
       "publisher": "onderzoekers Jenni e.a. / wetenschappelijke publicatie"
     },
     "VB_STADSDUIF": {
-      "register": "F2 · duiven",
+      "register": "NL07",
       "label": "Vogelbescherming — Stadsduif",
       "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/stadsduif",
-      "edition": "Online bron",
+      "edition": "online soortpagina, opnieuw gelezen 07-12-2026",
       "scope": "Nederland",
-      "confirms": "Sterke kleurvariatie bij Stadsduif",
-      "checked": "2026-11-14",
+      "confirms": "lengte 30–35 cm, sterk variabel kleed (wild type tot geheel wit of glanzend grijsgroen), groepen, zeer laag ritmisch gekoer, leefgebied en nestplaats op gebouwen, voedsel, broedgegevens (2–4 legsels, tot 7; 17 dagen broeden; 35–37 dagen tot uitvliegen), standvogel, aantallen (Sovon), juridische status en verwarringssoorten Houtduif, Holenduif, Turkse tortel",
+      "checked": "2026-12-07",
       "certainty": "hoog",
       "publisher": "Vogelbescherming Nederland"
     },
@@ -3867,10 +3867,10 @@
       "register": "F2 · duiven",
       "label": "Cornell Lab — Eurasian Collared-Dove Identification",
       "url": "https://www.allaboutbirds.org/guide/Eurasian_Collared-Dove/id",
-      "edition": "Online bron",
+      "edition": "online identificatiepagina, opnieuw gelezen 07-12-2026",
       "scope": "Noord-Amerika, geïntroduceerde populatie",
-      "confirms": "Donkere handpennen, grijze onderstaartdekveren en drielettergrepig gekoer",
-      "checked": "2026-11-14",
+      "confirms": "Donkere handpennen, grijze onderstaartdekveren en drielettergrepig gekoer (F2-lezing); maten Noord-Amerikaanse populatie: lengte 29–30 cm, gewicht 140–180 g, spanwijdte 35 cm; recht afgesneden staart",
+      "checked": "2026-12-07",
       "certainty": "hoog",
       "publisher": "Cornell Lab of Ornithology"
     },
@@ -3878,10 +3878,10 @@
       "register": "nieuw (biometrie Turkse Tortel)",
       "label": "Oiseaux.net — Turkse Tortel",
       "url": "https://www.oiseaux.net/en/oiseaux/eurasian.collared.dove.html",
-      "edition": "online soortfiche, rubriek Morphology, geraadpleegd 14-11-2026",
+      "edition": "online soortfiche, rubriek Morphology, opnieuw gelezen 07-12-2026",
       "scope": "Europese soortbeschrijving; meetpopulatie niet gespecificeerd",
-      "confirms": "Spanwijdte 47–55 cm, gewicht 150–225 g",
-      "checked": "2026-11-14",
+      "confirms": "Lengte 30–32 cm, spanwijdte 47–55 cm, gewicht 150–225 g; juveniel met duidelijk lichtbruin geranden bovendelen en dekveren, zonder halve halsband, bruine iris; staartpennen behalve het middelste paar onderaan zwart aan de basis en wit aan het einde; lichte ondervleugel in vlucht",
+      "checked": "2026-12-07",
       "certainty": "voldoende voor veldgidsband",
       "publisher": "Oiseaux.net"
     },
@@ -5072,6 +5072,160 @@
       "label": "Vogelbescherming — Engelse kwikstaart",
       "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/engelse-kwikstaart",
       "confirms": "mannetje groengele kop, gele onderdelen; vrouwtjes en jongen van de drie vormen valer en lastiger; uiterst schaarse broedvogel, vooral Bollenstreek"
+    },
+    "CL_RP": {
+      "register": "nieuw (catalogus B01)",
+      "label": "Cornell Lab, All About Birds — Rock Pigeon Identification",
+      "url": "https://www.allaboutbirds.org/guide/Rock_Pigeon/id",
+      "edition": "online identificatiepagina, geraadpleegd 07-12-2026",
+      "scope": "wereldwijd, vooral verwilderde populaties in Noord-Amerika",
+      "checked": "2026-12-07",
+      "certainty": "middel-hoog",
+      "publisher": "Cornell Lab of Ornithology",
+      "confirms": "lengte 30–36 cm, gewicht 265–380 g, spanwijdte 50–67 cm; kleine kop, korte poten, brede puntige vleugels en brede, afgeronde staart"
+    },
+    "ON_RD": {
+      "register": "nieuw (catalogus B01)",
+      "label": "Oiseaux.net — Rock Dove",
+      "url": "https://www.oiseaux.net/birds/rock.dove.html",
+      "edition": "online soortfiche, rubriek Morphology, geraadpleegd 07-12-2026",
+      "scope": "Europese soortbeschrijving; meetpopulatie niet gespecificeerd",
+      "checked": "2026-12-07",
+      "certainty": "voldoende voor veldgidsband",
+      "publisher": "Oiseaux.net",
+      "confirms": "lengte 31–34 cm, spanwijdte 63–70 cm, gewicht genoteerd als \"354.2 à 300 g\" (grenzen in omgekeerde volgorde)"
+    },
+    "ON_SD": {
+      "register": "nieuw (catalogus B01)",
+      "label": "Oiseaux.net — Stock Dove",
+      "url": "https://www.oiseaux.net/birds/stock.dove.html",
+      "edition": "online soortfiche, rubriek Morphology, geraadpleegd 07-12-2026",
+      "scope": "Europese soortbeschrijving; meetpopulatie niet gespecificeerd",
+      "checked": "2026-12-07",
+      "certainty": "voldoende voor veldgidsband",
+      "publisher": "Oiseaux.net",
+      "confirms": "lengte 32–34 cm, spanwijdte 63–69 cm, gewicht één waarde (290,8 g); juveniel doffer en egaler, zonder halsglans en roze borst, snavel en poten bleker; korte zwarte vleugelstreep op grote dekveren; in vlucht lichtgrijze dekveren en handpenbasis met zwarte handpenpunten"
+    },
+    "ON_WP": {
+      "register": "nieuw (catalogus B01)",
+      "label": "Oiseaux.net — Common Wood Pigeon",
+      "url": "https://www.oiseaux.net/birds/common.wood.pigeon.html",
+      "edition": "online soortfiche, rubriek Morphology, geraadpleegd 07-12-2026",
+      "scope": "Europese soortbeschrijving; meetpopulatie niet gespecificeerd",
+      "checked": "2026-12-07",
+      "certainty": "voldoende voor veldgidsband",
+      "publisher": "Oiseaux.net",
+      "confirms": "lengte 41–45 cm, spanwijdte 75–80 cm, gewicht 450–520 g; juveniel zonder witte halsvlek en halsglans, iris en snavel grijs; geslachten vrijwel gelijk, mannetje gemiddeld grotere witte halsvlek en fellere borst"
+    },
+    "BTO_RD": {
+      "register": "nieuw (catalogus B01)",
+      "label": "BTO BirdFacts — Rock Dove (Feral Pigeon)",
+      "url": "https://www.bto.org/understanding-birds/birdfacts/rock-dove",
+      "edition": "online BirdFacts-pagina, geraadpleegd 07-12-2026",
+      "scope": "Verenigd Koninkrijk; biometrie uit Britse ringgegevens",
+      "checked": "2026-12-07",
+      "certainty": "hoog",
+      "publisher": "British Trust for Ornithology",
+      "confirms": "wild type: dieprood oog, lichtgrijs kleed, twee zwarte vleugelstrepen en witte stuit; Rotsduif is de voorouder van de Stadsduif; vleugellengte 218–241 mm en gewicht 299–441 g (5e–95e percentiel, volwassen vogels); 2 eieren, broedduur 16–19 dagen, uitvliegen na 35–37 dagen, 5 of meer broedsels; BOU-categorie A en C4"
+    },
+    "RSPB_RD": {
+      "register": "nieuw (catalogus B01)",
+      "label": "RSPB — Rock Dove / Feral Pigeon",
+      "url": "https://www.rspb.org.uk/birds-and-wildlife/rock-dove-feral-pigeon",
+      "edition": "online soortpagina, geraadpleegd 07-12-2026",
+      "scope": "Groot-Brittannië",
+      "checked": "2026-12-07",
+      "certainty": "middel-hoog",
+      "publisher": "RSPB",
+      "confirms": "kleiner dan Houtduif; lichtgrijs lichaam, brede zwarte vleugelstrepen, roze borst en metaalglanzende halsvlek bij het wilde type; Stadsduiven in alle tinten, van blauwer tot zwarter; een geheel witte duif is een Stadsduif"
+    },
+    "BTO_WP": {
+      "register": "nieuw (catalogus B01)",
+      "label": "BTO BirdFacts — Woodpigeon",
+      "url": "https://www.bto.org/understanding-birds/birdfacts/woodpigeon",
+      "edition": "online BirdFacts-pagina, geraadpleegd 07-12-2026",
+      "scope": "Verenigd Koninkrijk; biometrie en broedgegevens uit Britse ring- en nestkaartgegevens",
+      "checked": "2026-12-07",
+      "certainty": "hoog",
+      "publisher": "British Trust for Ornithology",
+      "confirms": "gewicht 400–612,5 g (5e–95e percentiel volwassen vogels); 2 eieren, broedduur 17 dagen, uitvliegen 33–34 dagen, 1–2 broedsels; kan het hele jaar nestelen, piek in de zomer; gemiddelde eerste legdatum 30 april (22 februari–20 augustus)"
+    },
+    "BTO_SD": {
+      "register": "nieuw (catalogus B01)",
+      "label": "BTO BirdFacts — Stock Dove",
+      "url": "https://www.bto.org/understanding-birds/birdfacts/stock-dove",
+      "edition": "online BirdFacts-pagina, geraadpleegd 07-12-2026 (bewaarde kopie 06-12-2026)",
+      "scope": "Verenigd Koninkrijk; biometrie en broedgegevens uit Britse ring- en nestkaartgegevens",
+      "checked": "2026-12-07",
+      "certainty": "hoog",
+      "publisher": "British Trust for Ornithology",
+      "confirms": "kleiner dan Houtduif zonder wit in de vleugel; twee nette zwarte lijnen op de gesloten vleugel en donkere vleugelranden in vlucht; gewicht 245–387 g (5e–95e percentiel); broedduur typisch 21–22 dagen en uitvliegen 28–29 dagen volgens nestkaartgegevens; gemiddelde eerste legdatum 4 juni (6 april–24 augustus)"
+    },
+    "BTO_CD": {
+      "register": "nieuw (catalogus B01)",
+      "label": "BTO BirdFacts — Collared Dove",
+      "url": "https://www.bto.org/understanding-birds/birdfacts/collared-dove",
+      "edition": "online BirdFacts-pagina, geraadpleegd 07-12-2026",
+      "scope": "Verenigd Koninkrijk; biometrie en broedgegevens uit Britse ring- en nestkaartgegevens",
+      "checked": "2026-12-07",
+      "certainty": "hoog",
+      "publisher": "British Trust for Ornithology",
+      "confirms": "gewicht 172–236 g (5e–95e percentiel volwassen vogels); 2 eieren, broedduur typisch 16–17 dagen (14–18,5), uitvliegen typisch 17–19 dagen (14–21,5); kan bij gunstig weer in elke maand nestelen"
+    },
+    "SOV_STADSDUIF": {
+      "register": "NL Sovon",
+      "label": "Sovon — Stadsduif (soortpagina en trends)",
+      "url": "https://stats.sovon.nl/stats/soort/6658",
+      "edition": "online soortpagina, geraadpleegd 07-12-2026",
+      "scope": "Nederland",
+      "checked": "2026-12-07",
+      "certainty": "hoog",
+      "publisher": "Sovon Vogelonderzoek Nederland",
+      "confirms": "Columba livia forma domestica; 9.000–18.000 broedparen (2018–2020); max. 25.000–75.000 in de winter (2012/13–2014/15); broedvogel significant afgenomen (<5% per jaar) vanaf 2007 en over de laatste 12 jaar; geen Rode Lijst-status; nestelt in oude binnenstadswijken, bij grote bedrijfsgebouwen, in intensieve veehouderij en bij veevoederbedrijven; blijft buiten de broedtijd meestal nabij de broedplaats"
+    },
+    "SOV_HOUTDUIF": {
+      "register": "NL Sovon",
+      "label": "Sovon — Houtduif (soortpagina en trends)",
+      "url": "https://stats.sovon.nl/stats/soort/6700",
+      "edition": "online soortpagina, geraadpleegd 07-12-2026 (bewaarde kopie 18-10-2026)",
+      "scope": "Nederland",
+      "checked": "2026-12-07",
+      "certainty": "hoog",
+      "publisher": "Sovon Vogelonderzoek Nederland",
+      "confirms": "290.000–580.000 broedparen (2018–2020); max. 1–2 miljoen in de winter; max. 200.000–1.000.000 doortrekkers (2007/08–2011/12); broedvogel afgenomen vanaf 1990 maar toegenomen over de laatste 12 jaar; winter: sterke afname (>5% per jaar) over de laatste 12 jaar; geen Rode Lijst-status; najaarstrek half oktober–half november vooral ten zuidoosten van de lijn Enschede–Eindhoven, voorjaarstrek kleiner en vooral in maart; hoogste broeddichtheid in kleinschalig agrarisch gebied en steden"
+    },
+    "SOV_HOLENDUIF": {
+      "register": "NL Sovon",
+      "label": "Sovon — Holenduif (soortpagina en trends)",
+      "url": "https://stats.sovon.nl/stats/soort/6680",
+      "edition": "online soortpagina, geraadpleegd 07-12-2026",
+      "scope": "Nederland",
+      "checked": "2026-12-07",
+      "certainty": "hoog",
+      "publisher": "Sovon Vogelonderzoek Nederland",
+      "confirms": "broedvogel significant toegenomen (<5% per jaar) vanaf 1990 en over de laatste 12 jaar (grafiek; de begeleidende tekst noemt de stand stabiel); winteraantallen toegenomen sinds 1980; staat van instandhouding gunstig; hoogste dichtheid op zandgronden in kleinschalig akkerbouwlandschap, laag in grote kleipolders en open veenweidegebied; buiten de broedtijd korte zwerfbewegingen, doortrek half oktober–half november en vooral maart, in de winter op graan- en maisstoppels"
+    },
+    "SOV_TT": {
+      "register": "NL Sovon",
+      "label": "Sovon — Turkse Tortel (soortpagina en trends)",
+      "url": "https://stats.sovon.nl/stats/soort/6840",
+      "edition": "online soortpagina, geraadpleegd 07-12-2026",
+      "scope": "Nederland",
+      "checked": "2026-12-07",
+      "certainty": "hoog",
+      "publisher": "Sovon Vogelonderzoek Nederland",
+      "confirms": "broedvogel significant afgenomen (<5% per jaar) vanaf 1990 en over de laatste 12 jaar; winter eveneens significant afgenomen; staat van instandhouding als broedvogel ongunstig; eerste broedgevallen 1950 op de Noord-Veluwe; hoogste dichtheden in groene stadswijken en dorpen; zwaartepunt verschoven van de hoge zandgronden naar het westen; trek vooral maart–april en half september–begin november"
+    },
+    "CDNA_CATC": {
+      "register": "NL formele lijst (CDNA)",
+      "label": "Dutch Avifauna (CDNA) — Lijst van soorten in categorie C",
+      "url": "https://www.dutchavifauna.nl/news/2142/lijst_van_soorten_in_categorie_c",
+      "edition": "nieuwsbericht 20-10-2026 (E.B. Ebels), geraadpleegd 07-12-2026",
+      "scope": "Nederlandse lijst",
+      "checked": "2026-12-07",
+      "certainty": "hoog",
+      "publisher": "Commissie Dwaalgasten Nederlandse Avifauna",
+      "confirms": "Rotsduif / Rock Dove Columba livia ('Stadsduif') wordt vanaf 1 januari 2027 opgenomen in categorie C (gevestigde broedpopulatie van niet-wilde oorsprong); CDNA beheert de Nederlandse lijst in opdracht van DBA en NOU"
     }
   },
   "sp021": {
@@ -7396,8 +7550,13 @@
       },
       {
         "id": "sp004",
-        "why": "Bestaande vluchtvergelijking in Aviandra",
-        "sources": []
+        "why": "Turkse Tortel is veel kleiner en slanker, licht beigegrijs met een smalle zwarte halsband en zonder wit in de vleugel. In vlucht toont de Turkse Tortel lichte vleugelvelden en een staart die van onderen zwart is aan de basis en wit aan het einde; de Houtduif heeft een brede witte vleugelband.",
+        "sources": [
+          "VB_TT",
+          "VB_HOUT",
+          "ON_CD",
+          "CL_WP"
+        ]
       }
     ],
     "detail": [
@@ -7410,17 +7569,20 @@
       },
       {
         "topic": "leeftijd",
-        "text": "Juvenielen zonder witte halsvlek en zonder lichte iris; de witte vleugelband hebben ze al wel.",
+        "text": "Juvenielen missen de witte halsvlek en de halsglans; hun iris is grijs en oogt op afstand donker. De witte vleugelband hebben ze al wel.",
         "sources": [
           "VB_HVH",
-          "CL_WP"
+          "CL_WP",
+          "ON_WP",
+          "BTO_DUIVEN"
         ]
       },
       {
         "topic": "geslacht",
-        "text": "Mannetje en vrouwtje zijn in de geraadpleegde bronnen niet op kleed te onderscheiden; Aviandra toont daarom geen geslachtsfoto's.",
+        "text": "Mannetje en vrouwtje zijn in het veld vrijwel niet te onderscheiden. Mannetjes hebben gemiddeld een grotere witte halsvlek en een fellere borst, maar dat verschil overlapt; Aviandra toont daarom geen geslachtsfoto’s.",
         "sources": [
-          "VB_HOUT"
+          "VB_HOUT",
+          "ON_WP"
         ]
       },
       {
@@ -7439,14 +7601,22 @@
           "VB_HVH"
         ],
         "kind": "zang"
+      },
+      {
+        "text": "Bij het opvliegen luid vleugelgeklapper doordat de vleugels boven en onder het lichaam tegen elkaar slaan.",
+        "sources": [
+          "VB_HOUT"
+        ],
+        "kind": "vleugelgeluid"
       }
     ],
     "basis": {
       "size": {
-        "text": "Lengte ca. 40–45 cm (afgeronde middenband uit twee bronnen), spanwijdte 68–77 cm.",
+        "text": "Lengte ca. 40–45 cm, spanwijdte ca. 70–80 cm en gewicht ca. 370–610 g: afgeronde veldgidsbanden uit twee bronnen.",
         "sources": [
           "VB_HOUT",
-          "CL_WP"
+          "CL_WP",
+          "ON_WP"
         ]
       },
       "biometrics": [
@@ -7467,6 +7637,42 @@
             }
           ],
           "note": "Afgeronde middenband, niet de volledige variatie."
+        },
+        {
+          "field": "wingspan",
+          "unit": "cm",
+          "display": "ca. 70–80 cm",
+          "values": [
+            {
+              "source": "VB_HOUT",
+              "min": 68,
+              "max": 77
+            },
+            {
+              "source": "ON_WP",
+              "min": 75,
+              "max": 80
+            }
+          ],
+          "note": "Twee veldgidsbanden van verschillende uitgevers. Afgeronde middenband, niet de volledige variatie."
+        },
+        {
+          "field": "weight",
+          "unit": "g",
+          "display": "ca. 370–610 g",
+          "values": [
+            {
+              "source": "CL_WP",
+              "min": 284,
+              "max": 690
+            },
+            {
+              "source": "ON_WP",
+              "min": 450,
+              "max": 520
+            }
+          ],
+          "note": "Twee veldgidsbanden. De BTO-ringgegevens (5e–95e percentiel) staan als afwijkende meetmethode onder discrepancies."
         }
       ]
     },
@@ -7481,23 +7687,26 @@
     ],
     "status": [
       {
-        "text": "Talrijke broedvogel en standvogel; in de winter aangevuld met vogels uit Duitsland en Scandinavië.",
+        "text": "Zeer talrijke broedvogel en standvogel; in de winter en op doortrek aangevuld met vogels uit Duitsland en Scandinavië.",
         "sources": [
-          "VB_HOUT"
+          "VB_HOUT",
+          "SOV_HOUTDUIF"
         ],
         "kind": "voorkomen"
       },
       {
-        "text": "290.000–580.000 broedparen (2018–2020); maximaal 1–2 miljoen vogels in de winter (2012/13–2014/15).",
+        "text": "290.000–580.000 broedparen (2018–2020); maximaal 1–2 miljoen vogels in de winter (2012/13–2014/15) en 200.000–1.000.000 doortrekkers (2007/08–2011/12).",
         "sources": [
+          "SOV_HOUTDUIF",
           "VB_HOUT"
         ],
         "kind": "aantal"
       },
       {
-        "text": "Sinds de jaren zeventig minstens een derde afgenomen, vooral door veranderingen in de landbouw.",
+        "text": "Sinds de jaren zeventig minstens een derde afgenomen, vooral door veranderingen in de landbouw. Als broedvogel sinds 1990 afgenomen, maar de laatste 12 jaar weer toegenomen; de winteraantallen namen de laatste 12 jaar sterk af.",
         "sources": [
-          "VB_HOUT"
+          "VB_HOUT",
+          "SOV_HOUTDUIF"
         ],
         "kind": "trend"
       },
@@ -7511,28 +7720,53 @@
     ],
     "life": [
       {
-        "text": "Vooral plantaardig: zaden, knoppen, bladeren en achtergebleven graan.",
+        "text": "Vooral plantaardig: zaden, knoppen, bladeren en achtergebleven graan; in herfst en winter soms massaal eikels.",
         "sources": [
           "VB_HOUT"
         ],
         "kind": "voedsel"
       },
       {
-        "text": "Kan bijna het hele jaar broeden, tot drie legsels van meestal twee eieren; broedduur 16–17 dagen, jongen 28–29 dagen in het nest.",
+        "text": "Kan bijna het hele jaar broeden, vooral in voorjaar en zomer; tot drie legsels van meestal twee eieren, broedduur 16–17 dagen, jongen 28–29 dagen in het nest en na ca. 35 dagen volledig vliegvlug.",
         "sources": [
-          "VB_HOUT"
+          "VB_HOUT",
+          "BTO_WP"
         ],
         "kind": "broeden"
       },
       {
-        "text": "Grotendeels standvogel; een klein deel trekt naar Frankrijk en Spanje.",
+        "text": "Grotendeels standvogel; een klein deel trekt naar Frankrijk en Spanje. De najaarstrek van noordelijke vogels piekt van half oktober tot half november, vooral in het zuidoosten van het land.",
         "sources": [
-          "VB_HOUT"
+          "VB_HOUT",
+          "SOV_HOUTDUIF"
         ],
         "kind": "trek"
       }
     ],
-    "open": []
+    "open": [
+      "ANWB Vogelgids van Europa: soortpassage niet ingezien (NOT TESTED)."
+    ],
+    "discrepancies": [
+      {
+        "sources": [
+          "BTO_WP",
+          "CL_WP",
+          "ON_WP"
+        ],
+        "field": "Gewicht volwassen vogels",
+        "source": "BTO-ringgegevens: 400–612,5 g (5e–95e percentiel). Veldgidsbanden: Cornell 284–690 g, Oiseaux.net 450–520 g.",
+        "app": "Ca. 370–610 g uit de twee veldgidsbanden; de vorige waarde 300–615 g had geen vastgelegde bron."
+      },
+      {
+        "sources": [
+          "VB_HOUT",
+          "BTO_WP"
+        ],
+        "field": "Broedduur en nestjongperiode",
+        "source": "Vogelbescherming: broedduur 16–17 dagen, 28–29 dagen in het nest, vliegvlug na 35 dagen. BTO: broedduur 17 dagen, uitvliegen 33–34 dagen.",
+        "app": "Vogelbeschermingwaarden; BTO meet het uitvliegen in Britse nestkaarten en valt tussen beide Vogelbeschermingmomenten."
+      }
+    ]
   },
   "sp003": {
     "summary": {
@@ -7646,8 +7880,13 @@
       },
       {
         "id": "sp004",
-        "why": "Bestaande vluchtvergelijking in Aviandra",
-        "sources": []
+        "why": "Turkse Tortel is slanker en licht beigegrijs, met een smalle zwarte halsband, een donkerrood oog en een lange staart die van onderen zwart is aan de basis en wit aan het einde. Holenduif is blauwgrijs met een groen glanzende halsvlek, donker oog en een korte staart met brede zwarte eindband.",
+        "sources": [
+          "VB_TT",
+          "ON_CD",
+          "VB_HOLEN",
+          "VB_5D"
+        ]
       }
     ],
     "detail": [
@@ -7673,6 +7912,14 @@
           "VB_HOLEN",
           "VB_5D"
         ]
+      },
+      {
+        "topic": "leeftijd",
+        "text": "Juvenielen zijn doffer en egaler: zonder groene halsglans en roze borst, met blekere snavel en poten. Het ontbreken van wit in de vleugel geldt ook voor jonge vogels.",
+        "sources": [
+          "ON_SD",
+          "VB_HOLEN"
+        ]
       }
     ],
     "voice": [
@@ -7687,11 +7934,50 @@
     ],
     "basis": {
       "size": {
-        "text": "Lengte 28–32 cm, spanwijdte 60–66 cm; ongeveer zo groot als een stadsduif.",
+        "text": "Lengte ca. 30–35 cm en spanwijdte ca. 60–70 cm: afgeronde veldgidsbanden uit twee bronnen; ongeveer zo groot als een stadsduif.",
         "sources": [
-          "VB_HOLEN"
+          "VB_HOLEN",
+          "ON_SD"
         ]
-      }
+      },
+      "biometrics": [
+        {
+          "field": "length",
+          "unit": "cm",
+          "display": "ca. 30–35 cm",
+          "values": [
+            {
+              "source": "VB_HOLEN",
+              "min": 28,
+              "max": 32
+            },
+            {
+              "source": "ON_SD",
+              "min": 32,
+              "max": 34
+            }
+          ],
+          "note": "Twee veldgidsbanden van verschillende uitgevers. Afgeronde middenband, niet de volledige variatie."
+        },
+        {
+          "field": "wingspan",
+          "unit": "cm",
+          "display": "ca. 60–70 cm",
+          "values": [
+            {
+              "source": "VB_HOLEN",
+              "min": 60,
+              "max": 66
+            },
+            {
+              "source": "ON_SD",
+              "min": 63,
+              "max": 69
+            }
+          ],
+          "note": "Twee veldgidsbanden van verschillende uitgevers. Afgeronde middenband, niet de volledige variatie."
+        }
+      ]
     },
     "habitat": [
       {
@@ -7702,18 +7988,20 @@
         "kind": "voorkeur"
       },
       {
-        "text": "Grootste aantallen in Noord-Brabant, Gelderland, Overijssel en Drenthe.",
+        "text": "Hoogste dichtheden op de zandgronden in kleinschalig akkerbouwlandschap, vooral Noord-Brabant, Gelderland, Overijssel en Drenthe; schaars in grote kleipolders en open veenweidegebied. In de winter vaak op graan- en maisstoppels.",
         "sources": [
-          "VB_HOLEN"
+          "VB_HOLEN",
+          "SOV_HOLENDUIF"
         ],
         "kind": "nederland"
       }
     ],
     "status": [
       {
-        "text": "Algemene broedvogel, het hele jaar aanwezig; in de winter vogels uit het noorden.",
+        "text": "Talrijke broedvogel, het hele jaar aanwezig; in de winter en op doortrek vogels uit Scandinavië en Duitsland.",
         "sources": [
-          "VB_HOLEN"
+          "VB_HOLEN",
+          "SOV_HOLENDUIF"
         ],
         "kind": "voorkomen"
       },
@@ -7725,9 +8013,10 @@
         "kind": "aantal"
       },
       {
-        "text": "Sinds de jaren zeventig sterk toegenomen na het verdwijnen van giftige zaaizaadontsmetting; de groei vlakt af.",
+        "text": "Sinds de jaren zeventig sterk toegenomen na het verdwijnen van giftige zaaizaadontsmetting; ook sinds 1990 en de laatste 12 jaar nog significant toegenomen, al vlakt de groei af.",
         "sources": [
-          "VB_HOLEN"
+          "VB_HOLEN",
+          "SOV_HOLENDUIF"
         ],
         "kind": "trend"
       }
@@ -7741,7 +8030,7 @@
         "kind": "voedsel"
       },
       {
-        "text": "Twee tot drie legsels van meestal twee eieren; broedduur 16–17 dagen, jongen ongeveer 24 dagen in het nest.",
+        "text": "Twee of drie legsels per jaar, soms vier of vijf, van meestal twee eieren; broedduur 16–17 dagen, jongen ongeveer 24 dagen in het nest en na 37–40 dagen zelfstandig.",
         "sources": [
           "VB_HOLEN"
         ],
@@ -7755,15 +8044,37 @@
         "kind": "nest"
       },
       {
-        "text": "Grotendeels standvogel; zwerft in de winter in groepen.",
+        "text": "Standvogel en zwerver; noordelijke vogels trekken door van half oktober tot half november en vooral in maart.",
         "sources": [
-          "VB_HOLEN"
+          "VB_HOLEN",
+          "SOV_HOLENDUIF"
         ],
         "kind": "trek"
       }
     ],
-    "discrepancies": [],
-    "open": []
+    "discrepancies": [
+      {
+        "sources": [
+          "VB_HOLEN",
+          "BTO_SD"
+        ],
+        "field": "Broedduur en nestjongperiode",
+        "source": "Vogelbescherming: broedduur 16–17 dagen, ca. 24 dagen in het nest. BTO-nestkaarten: broedduur typisch 21–22 dagen (17,5–26,5), uitvliegen 28–29 dagen.",
+        "app": "Vogelbeschermingwaarden behouden; de BTO-meetdefinitie is niet op de pagina uitgelegd. Verschil open voor nadere bron (bijv. handboek)."
+      },
+      {
+        "sources": [
+          "SOV_HOLENDUIF"
+        ],
+        "field": "Trend broedvogel",
+        "source": "Sovon-grafiek: significante toename sinds 1990; de begeleidende Sovon-tekst noemt de stand sinds 1990 stabiel.",
+        "app": "Toename volgens de trendberekening, met de afvlakking die Vogelbescherming noemt."
+      }
+    ],
+    "open": [
+      "Gewicht: Oiseaux.net geeft één waarde en BTO alleen ringgegevens; geen tweede veldgidsband.",
+      "ANWB Vogelgids van Europa: soortpassage niet ingezien (NOT TESTED)."
+    ]
   },
   "sp004": {
     "summary": {
@@ -7782,11 +8093,12 @@
         ]
       },
       {
-        "text": "Egaal licht beigegrijs, zonder geschubde rug.",
+        "text": "Volwassen: egaal licht beigegrijs, zonder geschubde rug.",
         "reliability": "ondersteunend",
         "sources": [
           "VB_TT",
-          "VB_ZT"
+          "VB_ZT",
+          "BZ_CD"
         ]
       },
       {
@@ -7811,9 +8123,10 @@
       3
     ],
     "caution": {
-      "text": "Jonge vogels hebben geen of een vage halsband en een bruin oog; let dan op de egale, ongeschubde bovendelen.",
+      "text": "Jonge vogels hebben geen of een vage halsband, een bruin oog en lichte crèmekleurige randjes op rug en vleugeldekveren. Hun bovendelen zijn dus niet egaal; vergelijk bij twijfel met Zomertortel de staart van onderen, het formaat en het geluid.",
       "sources": [
         "BZ_CD",
+        "ON_CD",
         "VB_ZT"
       ]
     },
@@ -7828,33 +8141,35 @@
         ],
         "reliability": "doorslaggevend",
         "conditions": "Volwassen vogels, hals en rug goed zichtbaar",
-        "exceptions": "Juvenielen van beide soorten missen de halstekening (Turkse Tortel geen of vage halsband, Zomertortel geen gestreepte vlek); gebruik dan de bovendelen: egaal beigegrijs tegen roodbruin geschubd",
+        "exceptions": "Juvenielen missen de halstekening en hebben lichte randjes op de dekveren, waardoor ze minder egaal ogen. Vergelijk dan staart, formaat en geluid; blijft het onduidelijk, laat de determinatie open.",
         "supporting": "Grootte (Zomertortel is de kleinste duif), geluid, leefgebied",
         "sources": [
           "VB_TT",
           "VB_ZT",
           "BZ_CD",
           "EB_ETD",
-          "BS_TD"
+          "BS_TD",
+          "ON_CD"
         ],
-        "diagnostic": "Volwassen: zwarte halsband (VB, Blasco-Zumeta) tegen gestreepte halsvlek met geschubde roodbruine rug (VB, eBird, birdspot.co.uk); juvenielen alleen via de bovendelen."
+        "diagnostic": "Volwassen: zwarte halsband en egale bovendelen (VB, Blasco-Zumeta) tegen gestreepte halsvlek met geschubde roodbruine rug (VB, eBird, birdspot.co.uk). Juvenielen niet via dit kenmerk: Blasco-Zumeta en Oiseaux.net beschrijven lichte randen op de dekveren bij jonge Turkse Tortels."
       },
       {
         "feature": "Staart in vlucht",
         "where": "Staart van onderen of bij landen",
-        "this": "Lichte buitenste staartpennen; staart grijs met witte randen",
+        "this": "Staart van onderen zwart aan de basis en wit aan het einde (behalve het middelste paar); lichte buitenste staartpennen.",
         "other": "Zomertortel: wigvormige staart met witte eindband",
         "vs": [
           "sp197"
         ],
         "reliability": "ondersteunend",
         "conditions": "Vogel in vlucht of landend",
-        "exceptions": "Uitgewerkte vergelijking van beide staartpatronen ontbreekt in één bron",
+        "exceptions": "Het staartpatroon van Zomertortel is in de geraadpleegde bronnen minder gedetailleerd beschreven; gebruik dit als aanvulling.",
         "supporting": "Lichte vleugelvelden in vlucht",
         "sources": [
           "VB_TT",
           "VB_ZT",
-          "BZ_CD"
+          "BZ_CD",
+          "ON_CD"
         ]
       },
       {
@@ -7898,25 +8213,48 @@
       },
       {
         "id": "sp002",
-        "why": "Door de bron genoemd; Houtduif is veel groter en grijzer",
+        "why": "Houtduif is veel groter en blauwgrijs, met een brede witte band over de vleugel en bij volwassenen een witte halsvlek. Turkse Tortel is slank en licht beigegrijs, met een smalle zwarte halsband en zonder wit in de vleugel.",
         "sources": [
-          "VB_TT"
+          "VB_TT",
+          "VB_HOUT",
+          "CL_WP"
+        ]
+      },
+      {
+        "id": "sp003",
+        "why": "Holenduif is blauwgrijs met een groen glanzende halsvlek, donker oog en een korte staart met brede zwarte eindband. Turkse Tortel is licht beigegrijs met een zwarte halsband, donkerrood oog en een lange staart die van onderen wit eindigt.",
+        "sources": [
+          "VB_TT",
+          "VB_HOLEN",
+          "ON_CD"
+        ]
+      },
+      {
+        "id": "sp001",
+        "why": "Een stadsduif is gedrongener met een brede afgeronde staart; het wilde type is grijs met twee zwarte vleugelstrepen en een witte stuit. Turkse Tortel is slank, licht beigegrijs, met een smalle zwarte halsband en een lange staart.",
+        "sources": [
+          "VB_TT",
+          "CL_RP",
+          "RSPB_RD",
+          "BTO_RD"
         ]
       }
     ],
     "detail": [
       {
         "topic": "leeftijd",
-        "text": "Juveniel: geen of vage halsband en bruine iris; volwassen: scherpe zwarte halsband en robijnrode iris.",
+        "text": "Juveniel: geen of een vage halsband, bruine iris, grijze of roze poten en lichte crèmekleurige randen op rug en vleugeldekveren. Volwassen: scherpe zwarte halsband, robijnrode iris en rode poten. In de herfst geboren vogels zien er vroeg in hun tweede kalenderjaar al volwassen uit.",
         "sources": [
-          "BZ_CD"
+          "BZ_CD",
+          "ON_CD"
         ]
       },
       {
         "topic": "geslacht",
-        "text": "Kleine verschillen in kop- en nekkleur, maar veel vogels zijn op kleed niet te sexen; Aviandra toont geen geslachtsfoto's.",
+        "text": "Mannetjes hebben gemiddeld een grijsrozere kruin en nek, vrouwtjes een grijsbruinere; veel vogels zijn op kleed niet te sexen. Het vrouwtje koert hoger en zachter. Aviandra toont geen geslachtsfoto’s.",
         "sources": [
-          "BZ_CD"
+          "BZ_CD",
+          "VB_TT"
         ]
       },
       {
@@ -7946,7 +8284,7 @@
     ],
     "basis": {
       "size": {
-        "text": "Lengte 31–33 cm. Spanwijdte ca. 45–55 cm en gewicht ca. 150–220 g zijn afgeronde veldgidsbanden.",
+        "text": "Lengte ca. 30–35 cm, spanwijdte ca. 45–55 cm en gewicht ca. 150–220 g zijn afgeronde veldgidsbanden.",
         "sources": [
           "VB_TT",
           "ON_CD",
@@ -7954,6 +8292,32 @@
         ]
       },
       "biometrics": [
+        {
+          "field": "length",
+          "unit": "cm",
+          "display": "ca. 30–35 cm",
+          "values": [
+            {
+              "source": "VB_TT",
+              "min": 31,
+              "max": 33
+            },
+            {
+              "source": "ON_CD",
+              "min": 30,
+              "max": 32
+            }
+          ],
+          "excluded": [
+            {
+              "source": "CL_TURKSETORTEL",
+              "min": 29,
+              "max": 30,
+              "reason": "Maat van de geïntroduceerde Noord-Amerikaanse populatie; andere populatie dan de Europese bronnen (Kwaliteitsnorm §1.1 punt 7)."
+            }
+          ],
+          "note": "Twee Europese veldgidsbanden van verschillende uitgevers. Afgeronde middenband, niet de volledige variatie."
+        },
         {
           "field": "wingspan",
           "unit": "cm",
@@ -8017,8 +8381,9 @@
         "kind": "aantal"
       },
       {
-        "text": "Landelijk stabiel; toename in steden in Laag-Nederland, afname in Hoog-Nederland.",
+        "text": "Als broedvogel en in de winter significant afgenomen sinds 1990 (minder dan 5% per jaar), ook de laatste 12 jaar. In steden in Laag-Nederland nam de soort in 2006–2012 nog toe; het zwaartepunt is verschoven van de zandgronden naar het westen.",
         "sources": [
+          "SOV_TT",
           "VB_TT"
         ],
         "kind": "trend"
@@ -8033,9 +8398,10 @@
         "kind": "voedsel"
       },
       {
-        "text": "Broedt van half februari tot november, 2–5 legsels per jaar van meestal twee eieren.",
+        "text": "Broedt van half februari tot november, 2–5 legsels per jaar van meestal twee eieren; broedduur ca. 16–17 dagen, jongen vliegen na ca. 17–19 dagen uit.",
         "sources": [
-          "VB_TT"
+          "VB_TT",
+          "BTO_CD"
         ],
         "kind": "broeden"
       },
@@ -8045,10 +8411,42 @@
           "VB_TT"
         ],
         "kind": "nest"
+      },
+      {
+        "text": "Standvogel; trek is vooral te zien in maart–april en van half september tot begin november.",
+        "sources": [
+          "VB_TT",
+          "SOV_TT"
+        ],
+        "kind": "trek"
       }
     ],
-    "discrepancies": [],
-    "open": []
+    "discrepancies": [
+      {
+        "sources": [
+          "VB_TT",
+          "SOV_TT"
+        ],
+        "field": "Trend broedvogel",
+        "source": "Vogelbescherming: landelijk stabiel, toename in steden in Laag-Nederland en afname in Hoog-Nederland. Sovon-trendberekening: significante afname sinds 1990 en over de laatste 12 jaar.",
+        "app": "Sovon is leidend voor trends (Kwaliteitsnorm §2.1); de stedelijke toename staat erbij met periode."
+      },
+      {
+        "sources": [
+          "BTO_CD",
+          "ON_CD",
+          "ELO_CD",
+          "CL_TURKSETORTEL"
+        ],
+        "field": "Gewicht en spanwijdte",
+        "source": "BTO-ringgegevens: 172–236 g (5e–95e percentiel). Cornell (Noord-Amerika): 140–180 g en spanwijdte 35 cm.",
+        "app": "Europese veldgidsbanden ca. 150–220 g en ca. 45–55 cm; BTO en Cornell niet meegerekend (andere meetmethode of populatie)."
+      }
+    ],
+    "open": [
+      "Staartpatroon van Zomertortel van onderen nog niet uit een gelezen bron uitgewerkt (afhankelijkheid sp197).",
+      "ANWB Vogelgids van Europa: soortpassage niet ingezien (NOT TESTED)."
+    ]
   },
   "sp007": {
     "summary": {

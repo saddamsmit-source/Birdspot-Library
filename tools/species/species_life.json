@@ -9,8 +9,8 @@
   "broods": "2–3",
   "diet": "Zaden, graan, bladeren, knoppen, eikels en bessen",
   "behaviour": "Vaak in grote groepen op akkers; klapt luid met de vleugels bij opvliegen en in de baltsvlucht",
-  "migration": "Grotendeels standvogel; in oktober–november trekken grote aantallen Scandinavische Houtduiven door",
-  "voice": "Zacht vijfdelig koeren \"roe-koe-koe, roe-koe\""
+  "migration": "Grotendeels standvogel; de najaarstrek van noordelijke vogels piekt van half oktober tot half november, vooral in het zuidoosten van het land",
+  "voice": "Laag, zwaar vijfdelig koeren \"roe-koe-koe, roe-koe\""
  },
  "sp003": {
   "period": "mrt–sep",
@@ -18,22 +18,22 @@
   "eggs": "2",
   "incubation": "16–17 dagen",
   "fledging": "ca. 24 dagen",
-  "broods": "2–3",
+  "broods": "2–3, soms 4–5",
   "diet": "Zaden, graan en groene plantendelen van akkers en graslanden",
   "behaviour": "Vaak in paren of kleine groepen; zit in oude lanen en bosranden",
-  "migration": "Standvogel met enige doortrek in het najaar",
+  "migration": "Standvogel en zwerver; doortrek van half oktober tot half november en vooral in maart",
   "voice": "Eentonige reeks tweelettergrepige koerroepen, wat lijkend op stadsduif"
  },
  "sp004": {
-  "period": "feb–okt",
+  "period": "feb–nov",
   "nest": "Slordig takjesnest in boom, struik of tegen een gebouw",
   "eggs": "2",
-  "incubation": "14–16 dagen",
-  "fledging": "15–19 dagen",
+  "incubation": "16–17 dagen",
+  "fledging": "17–19 dagen",
   "broods": "2–5",
-  "diet": "Zaden, graan en voer bij boerderijen en tuinen",
+  "diet": "Graan, onkruidzaden en fruit, soms rupsen; bezoekt voerplekken",
   "behaviour": "Leeft vaak dicht bij mensen; zit graag op antennes en daken",
-  "migration": "Standvogel",
+  "migration": "Standvogel; trek vooral in maart–april en van half september tot begin november",
   "voice": "Driedelig koeren \"koe-KOE-koe\" en een nasaal \"krèh\" bij het landen"
  },
  "sp005": {

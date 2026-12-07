@@ -1,0 +1,112 @@
+{
+ "spoor": "Cataloguscontrole 597 (eigenaaropdracht 07-12-2026); los van F3-R01…R47 en F3-REV2",
+ "basis": {
+  "versie": "1.27.179",
+  "sha": "9a9019143dd6a8fc8082ab2020f9196051b8f8f7",
+  "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
+ },
+ "tellers": {
+  "behandeld": 4,
+  "totaal": 597,
+  "inhoudelijk_geverifieerd": 0,
+  "behandeld_met_open_inhoudspunten": 4,
+  "technisch_getoetst": 4,
+  "eigenaar_geaccepteerd": 0,
+  "volgende_id": "sp005"
+ },
+ "batches": [
+  {
+   "id": "B01",
+   "bereik": "sp001–sp004",
+   "datum": "2026-12-07",
+   "dossier": "docs/catalogus/CATALOGUS_B01_SP001-SP004_2026-12-07_DRAFT.md",
+   "status": "WACHT OP AKKOORD"
+  }
+ ],
+ "soorten": {
+  "sp001": {
+   "uitkomst": {
+    "identiteit": "VERIFIED",
+    "herkenning": "GECORRIGEERD",
+    "maten": "GECORRIGEERD (3 bronnen)",
+    "kleden": "AANGEVULD",
+    "leefgebied": "AANGEVULD (regio agrarisch)",
+    "status": "VERIFIED (CDNA cat. C per 2027)",
+    "vergelijkingen": "AANGEVULD (↔ sp004)",
+    "kaart": "PARTIALLY TESTED (aggregaat 12/12)",
+    "kennisprofiel": "VOORSTEL GEBLOKKEERD (KB-01)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B01-1",
+    "B01-2",
+    "B01-3",
+    "B01-4",
+    "B01-7",
+    "B01-10"
+   ],
+   "fotoDossier": "§5 sp001"
+  },
+  "sp002": {
+   "uitkomst": {
+    "identiteit": "VERIFIED",
+    "herkenning": "AANGESCHERPT",
+    "maten": "GECORRIGEERD (spanwijdte, gewicht)",
+    "kleden": "AANGESCHERPT",
+    "status": "AANGEVULD (Sovon)",
+    "vergelijkingen": "CONCREET GEMAAKT (↔ sp004)",
+    "kaart": "PARTIALLY TESTED (aggregaat 12/12; vak 718)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B01-1",
+    "B01-8",
+    "B01-10"
+   ],
+   "fotoDossier": "§5 sp002"
+  },
+  "sp003": {
+   "uitkomst": {
+    "identiteit": "VERIFIED",
+    "herkenning": "AANGEVULD",
+    "maten": "GECORRIGEERD (lengte, spanwijdte)",
+    "kleden": "AANGEVULD (juveniel)",
+    "status": "AANGEVULD (Sovon)",
+    "vergelijkingen": "CONCREET GEMAAKT (↔ sp004)",
+    "kaart": "PARTIALLY TESTED (aggregaat 12/12)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B01-1",
+    "B01-5",
+    "B01-6",
+    "B01-7",
+    "B01-10"
+   ],
+   "fotoDossier": "§5 sp003"
+  },
+  "sp004": {
+   "uitkomst": {
+    "identiteit": "VERIFIED",
+    "herkenning": "DETERMINATIEFOUT GECORRIGEERD (juveniel niet egaal)",
+    "maten": "GECORRIGEERD (lengte)",
+    "kleden": "AANGEVULD",
+    "status": "TREND GECORRIGEERD (Sovon afname)",
+    "leefwijze": "GECORRIGEERD (broedperiode, broedduur, uitvliegen, trek)",
+    "vergelijkingen": "AANGEVULD (↔ sp003, sp001; sp002 concreet)",
+    "kaart": "PARTIALLY TESTED (aggregaat 12/12)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B01-1",
+    "B01-7",
+    "B01-9",
+    "B01-10"
+   ],
+   "afhankelijkheid": [
+    "sp197"
+   ],
+   "fotoDossier": "§5 sp004"
+  }
+ }
+}

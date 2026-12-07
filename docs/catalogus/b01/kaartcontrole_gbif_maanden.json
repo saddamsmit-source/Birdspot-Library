@@ -1,0 +1,457 @@
+{
+ "_uitleg": "Aggregaatcontrole van de maandkaart (speciesExtraMonthMaps.js) tegen de GBIF-zoekopdracht met dezelfde dataset (EOD 4fa7b334-ce0d-4e88-aaae-2e0c138d049e), soort-ID, land NL, jaren 2020–2025 en hasGeospatialIssue=false, raadpleging 07-12-2026 via api.gbif.org (WebFetch). Een maand klopt als GBIF ≥ zichtbare meldingen + 1 per afgeschermd vak en ≤ zichtbare meldingen + 4 per afgeschermd vak. Licentie- en coördinaatfilter konden door de URL-lengtegrens van de leesroute niet mee; EOD is volledig CC BY 4.0. Geen controle op recordniveau of per vak.",
+ "gbifKeys": {
+  "sp001": 2495414,
+  "sp002": 2495455,
+  "sp003": 2495471,
+  "sp004": 2495696
+ },
+ "totaal2020_2025": {
+  "sp001": 12791,
+  "sp002": 67452,
+  "sp003": 17104,
+  "sp004": 17184
+ },
+ "maanden": {
+  "sp001": [
+   {
+    "maand": 1,
+    "gbif": 835,
+    "zichtbaar": 768,
+    "afgeschermdeVakken": 34,
+    "ondergrens": 802,
+    "bovengrens": 904,
+    "binnenBand": true
+   },
+   {
+    "maand": 2,
+    "gbif": 791,
+    "zichtbaar": 719,
+    "afgeschermdeVakken": 37,
+    "ondergrens": 756,
+    "bovengrens": 867,
+    "binnenBand": true
+   },
+   {
+    "maand": 3,
+    "gbif": 1026,
+    "zichtbaar": 938,
+    "afgeschermdeVakken": 42,
+    "ondergrens": 980,
+    "bovengrens": 1106,
+    "binnenBand": true
+   },
+   {
+    "maand": 4,
+    "gbif": 1469,
+    "zichtbaar": 1384,
+    "afgeschermdeVakken": 41,
+    "ondergrens": 1425,
+    "bovengrens": 1548,
+    "binnenBand": true
+   },
+   {
+    "maand": 5,
+    "gbif": 1437,
+    "zichtbaar": 1350,
+    "afgeschermdeVakken": 38,
+    "ondergrens": 1388,
+    "bovengrens": 1502,
+    "binnenBand": true
+   },
+   {
+    "maand": 6,
+    "gbif": 1244,
+    "zichtbaar": 1151,
+    "afgeschermdeVakken": 40,
+    "ondergrens": 1191,
+    "bovengrens": 1311,
+    "binnenBand": true
+   },
+   {
+    "maand": 7,
+    "gbif": 1380,
+    "zichtbaar": 1304,
+    "afgeschermdeVakken": 34,
+    "ondergrens": 1338,
+    "bovengrens": 1440,
+    "binnenBand": true
+   },
+   {
+    "maand": 8,
+    "gbif": 1112,
+    "zichtbaar": 1024,
+    "afgeschermdeVakken": 38,
+    "ondergrens": 1062,
+    "bovengrens": 1176,
+    "binnenBand": true
+   },
+   {
+    "maand": 9,
+    "gbif": 1035,
+    "zichtbaar": 961,
+    "afgeschermdeVakken": 38,
+    "ondergrens": 999,
+    "bovengrens": 1113,
+    "binnenBand": true
+   },
+   {
+    "maand": 10,
+    "gbif": 941,
+    "zichtbaar": 871,
+    "afgeschermdeVakken": 36,
+    "ondergrens": 907,
+    "bovengrens": 1015,
+    "binnenBand": true
+   },
+   {
+    "maand": 11,
+    "gbif": 717,
+    "zichtbaar": 649,
+    "afgeschermdeVakken": 34,
+    "ondergrens": 683,
+    "bovengrens": 785,
+    "binnenBand": true
+   },
+   {
+    "maand": 12,
+    "gbif": 804,
+    "zichtbaar": 740,
+    "afgeschermdeVakken": 33,
+    "ondergrens": 773,
+    "bovengrens": 872,
+    "binnenBand": true
+   }
+  ],
+  "sp002": [
+   {
+    "maand": 1,
+    "gbif": 4809,
+    "zichtbaar": 4766,
+    "afgeschermdeVakken": 18,
+    "ondergrens": 4784,
+    "bovengrens": 4838,
+    "binnenBand": true
+   },
+   {
+    "maand": 2,
+    "gbif": 4904,
+    "zichtbaar": 4868,
+    "afgeschermdeVakken": 16,
+    "ondergrens": 4884,
+    "bovengrens": 4932,
+    "binnenBand": true
+   },
+   {
+    "maand": 3,
+    "gbif": 6886,
+    "zichtbaar": 6864,
+    "afgeschermdeVakken": 10,
+    "ondergrens": 6874,
+    "bovengrens": 6904,
+    "binnenBand": true
+   },
+   {
+    "maand": 4,
+    "gbif": 8632,
+    "zichtbaar": 8614,
+    "afgeschermdeVakken": 8,
+    "ondergrens": 8622,
+    "bovengrens": 8646,
+    "binnenBand": true
+   },
+   {
+    "maand": 5,
+    "gbif": 8586,
+    "zichtbaar": 8570,
+    "afgeschermdeVakken": 5,
+    "ondergrens": 8575,
+    "bovengrens": 8590,
+    "binnenBand": true
+   },
+   {
+    "maand": 6,
+    "gbif": 6101,
+    "zichtbaar": 6071,
+    "afgeschermdeVakken": 10,
+    "ondergrens": 6081,
+    "bovengrens": 6111,
+    "binnenBand": true
+   },
+   {
+    "maand": 7,
+    "gbif": 5666,
+    "zichtbaar": 5648,
+    "afgeschermdeVakken": 8,
+    "ondergrens": 5656,
+    "bovengrens": 5680,
+    "binnenBand": true
+   },
+   {
+    "maand": 8,
+    "gbif": 5239,
+    "zichtbaar": 5225,
+    "afgeschermdeVakken": 7,
+    "ondergrens": 5232,
+    "bovengrens": 5253,
+    "binnenBand": true
+   },
+   {
+    "maand": 9,
+    "gbif": 4983,
+    "zichtbaar": 4957,
+    "afgeschermdeVakken": 11,
+    "ondergrens": 4968,
+    "bovengrens": 5001,
+    "binnenBand": true
+   },
+   {
+    "maand": 10,
+    "gbif": 4502,
+    "zichtbaar": 4468,
+    "afgeschermdeVakken": 15,
+    "ondergrens": 4483,
+    "bovengrens": 4528,
+    "binnenBand": true
+   },
+   {
+    "maand": 11,
+    "gbif": 3252,
+    "zichtbaar": 3209,
+    "afgeschermdeVakken": 18,
+    "ondergrens": 3227,
+    "bovengrens": 3281,
+    "binnenBand": true
+   },
+   {
+    "maand": 12,
+    "gbif": 3892,
+    "zichtbaar": 3845,
+    "afgeschermdeVakken": 19,
+    "ondergrens": 3864,
+    "bovengrens": 3921,
+    "binnenBand": true
+   }
+  ],
+  "sp003": [
+   {
+    "maand": 1,
+    "gbif": 1126,
+    "zichtbaar": 1062,
+    "afgeschermdeVakken": 29,
+    "ondergrens": 1091,
+    "bovengrens": 1178,
+    "binnenBand": true
+   },
+   {
+    "maand": 2,
+    "gbif": 1295,
+    "zichtbaar": 1251,
+    "afgeschermdeVakken": 20,
+    "ondergrens": 1271,
+    "bovengrens": 1331,
+    "binnenBand": true
+   },
+   {
+    "maand": 3,
+    "gbif": 1864,
+    "zichtbaar": 1829,
+    "afgeschermdeVakken": 18,
+    "ondergrens": 1847,
+    "bovengrens": 1901,
+    "binnenBand": true
+   },
+   {
+    "maand": 4,
+    "gbif": 2293,
+    "zichtbaar": 2244,
+    "afgeschermdeVakken": 21,
+    "ondergrens": 2265,
+    "bovengrens": 2328,
+    "binnenBand": true
+   },
+   {
+    "maand": 5,
+    "gbif": 2353,
+    "zichtbaar": 2310,
+    "afgeschermdeVakken": 16,
+    "ondergrens": 2326,
+    "bovengrens": 2374,
+    "binnenBand": true
+   },
+   {
+    "maand": 6,
+    "gbif": 1530,
+    "zichtbaar": 1483,
+    "afgeschermdeVakken": 21,
+    "ondergrens": 1504,
+    "bovengrens": 1567,
+    "binnenBand": true
+   },
+   {
+    "maand": 7,
+    "gbif": 1542,
+    "zichtbaar": 1498,
+    "afgeschermdeVakken": 21,
+    "ondergrens": 1519,
+    "bovengrens": 1582,
+    "binnenBand": true
+   },
+   {
+    "maand": 8,
+    "gbif": 1487,
+    "zichtbaar": 1426,
+    "afgeschermdeVakken": 25,
+    "ondergrens": 1451,
+    "bovengrens": 1526,
+    "binnenBand": true
+   },
+   {
+    "maand": 9,
+    "gbif": 1171,
+    "zichtbaar": 1124,
+    "afgeschermdeVakken": 22,
+    "ondergrens": 1146,
+    "bovengrens": 1212,
+    "binnenBand": true
+   },
+   {
+    "maand": 10,
+    "gbif": 1005,
+    "zichtbaar": 963,
+    "afgeschermdeVakken": 21,
+    "ondergrens": 984,
+    "bovengrens": 1047,
+    "binnenBand": true
+   },
+   {
+    "maand": 11,
+    "gbif": 656,
+    "zichtbaar": 593,
+    "afgeschermdeVakken": 29,
+    "ondergrens": 622,
+    "bovengrens": 709,
+    "binnenBand": true
+   },
+   {
+    "maand": 12,
+    "gbif": 782,
+    "zichtbaar": 710,
+    "afgeschermdeVakken": 34,
+    "ondergrens": 744,
+    "bovengrens": 846,
+    "binnenBand": true
+   }
+  ],
+  "sp004": [
+   {
+    "maand": 1,
+    "gbif": 1506,
+    "zichtbaar": 1458,
+    "afgeschermdeVakken": 25,
+    "ondergrens": 1483,
+    "bovengrens": 1558,
+    "binnenBand": true
+   },
+   {
+    "maand": 2,
+    "gbif": 1491,
+    "zichtbaar": 1429,
+    "afgeschermdeVakken": 34,
+    "ondergrens": 1463,
+    "bovengrens": 1565,
+    "binnenBand": true
+   },
+   {
+    "maand": 3,
+    "gbif": 1735,
+    "zichtbaar": 1684,
+    "afgeschermdeVakken": 24,
+    "ondergrens": 1708,
+    "bovengrens": 1780,
+    "binnenBand": true
+   },
+   {
+    "maand": 4,
+    "gbif": 2164,
+    "zichtbaar": 2133,
+    "afgeschermdeVakken": 16,
+    "ondergrens": 2149,
+    "bovengrens": 2197,
+    "binnenBand": true
+   },
+   {
+    "maand": 5,
+    "gbif": 2205,
+    "zichtbaar": 2163,
+    "afgeschermdeVakken": 19,
+    "ondergrens": 2182,
+    "bovengrens": 2239,
+    "binnenBand": true
+   },
+   {
+    "maand": 6,
+    "gbif": 1562,
+    "zichtbaar": 1501,
+    "afgeschermdeVakken": 24,
+    "ondergrens": 1525,
+    "bovengrens": 1597,
+    "binnenBand": true
+   },
+   {
+    "maand": 7,
+    "gbif": 1375,
+    "zichtbaar": 1296,
+    "afgeschermdeVakken": 30,
+    "ondergrens": 1326,
+    "bovengrens": 1416,
+    "binnenBand": true
+   },
+   {
+    "maand": 8,
+    "gbif": 1180,
+    "zichtbaar": 1129,
+    "afgeschermdeVakken": 25,
+    "ondergrens": 1154,
+    "bovengrens": 1229,
+    "binnenBand": true
+   },
+   {
+    "maand": 9,
+    "gbif": 1120,
+    "zichtbaar": 1052,
+    "afgeschermdeVakken": 30,
+    "ondergrens": 1082,
+    "bovengrens": 1172,
+    "binnenBand": true
+   },
+   {
+    "maand": 10,
+    "gbif": 948,
+    "zichtbaar": 895,
+    "afgeschermdeVakken": 26,
+    "ondergrens": 921,
+    "bovengrens": 999,
+    "binnenBand": true
+   },
+   {
+    "maand": 11,
+    "gbif": 809,
+    "zichtbaar": 756,
+    "afgeschermdeVakken": 26,
+    "ondergrens": 782,
+    "bovengrens": 860,
+    "binnenBand": true
+   },
+   {
+    "maand": 12,
+    "gbif": 1089,
+    "zichtbaar": 1041,
+    "afgeschermdeVakken": 27,
+    "ondergrens": 1068,
+    "bovengrens": 1149,
+    "binnenBand": true
+   }
+  ]
+ }
+}

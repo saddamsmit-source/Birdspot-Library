@@ -1,0 +1,405 @@
+{
+  "_status": "VOORSTEL — niet actief. Geblokkeerd door KB-01 (tests/test_kennisbaseline.mjs: geen kennisprofiel zonder gidsfoto, eigenaarsbesluit 10-11-2026) en de quickPrimary-batchlijst in tests/test_f3_rev2_r01.mjs. Na eigenaarbesluit ongewijzigd invoegen als knowledge.json[\"sp001\"] (vóór \"sp002\") en build_knowledge.py draaien.",
+  "sp001": {
+    "summary": {
+      "text": "Duif van steden en dorpen met een zeer variabel kleed, meestal in groepen bij gebouwen. Het wilde type is lichtgrijs met twee brede zwarte vleugelstrepen, een witte stuit en een metaalglanzende halsvlek. Andere vogels zijn geheel wit, zwartachtig, glanzend grijsgroen of gevlekt.",
+      "sources": [
+        "VB_STADSDUIF",
+        "BTO_RD",
+        "RSPB_RD"
+      ]
+    },
+    "keyMarks": [
+      {
+        "text": "Kleed zeer variabel: van het lichtgrijze wilde type tot geheel wit, zwartachtig of gevlekt.",
+        "reliability": "ondersteunend",
+        "sources": [
+          "VB_STADSDUIF",
+          "RSPB_RD"
+        ]
+      },
+      {
+        "text": "Wild type: twee brede zwarte strepen over de gevouwen vleugel.",
+        "reliability": "ondersteunend",
+        "sources": [
+          "BTO_RD",
+          "RSPB_RD"
+        ]
+      },
+      {
+        "text": "Wild type: witte stuit, het best te zien in vlucht van boven.",
+        "reliability": "ondersteunend",
+        "sources": [
+          "BTO_RD",
+          "RSPB_SD"
+        ]
+      },
+      {
+        "text": "Rood oog bij het wilde type.",
+        "reliability": "ondersteunend",
+        "sources": [
+          "BTO_RD"
+        ]
+      },
+      {
+        "text": "Meestal in groepen rond gebouwen, bruggen en pleinen.",
+        "reliability": "ondersteunend",
+        "sources": [
+          "VB_STADSDUIF",
+          "SOV_STADSDUIF"
+        ]
+      }
+    ],
+    "caution": {
+      "text": "Een stadsduif met wild-type kleed lijkt sterk op Holenduif. Vergelijk de vleugelstrepen, de stuit en het oog samen; door de grote kleurvariatie is geen van deze kenmerken alleen voldoende.",
+      "sources": [
+        "VB_STADSDUIF",
+        "BTO_RD",
+        "RSPB_SD",
+        "GB_SD"
+      ]
+    },
+    "critical": [
+      {
+        "feature": "Vleugelstrepen",
+        "where": "Gevouwen vleugel van opzij, of de bovenvleugel in vlucht",
+        "this": "Wild type: twee brede zwarte strepen dwars over de vleugel; geen wit vlak in de vleugel.",
+        "other": "Holenduif: twee korte, smalle zwarte streepjes en een donkere vleugelrand; Houtduif: brede witte band over de vleugel in elk kleed.",
+        "vs": [
+          "sp003",
+          "sp002"
+        ],
+        "reliability": "ondersteunend",
+        "conditions": "Volwassen vogel met wild-type kleed; vleugel goed zichtbaar",
+        "exceptions": "Bonte of witte stadsduiven kunnen wit in de vleugel hebben en donkere of afwijkende vogels missen de strepen. Gebruik bij die kleurvormen bouw, groepsgedrag en plaats.",
+        "supporting": "Witte stuit en rood oog bij het wilde type",
+        "sources": [
+          "BTO_RD",
+          "RSPB_RD",
+          "GB_SD",
+          "VB_HOLEN",
+          "BTO_SD",
+          "VB_HOUT",
+          "VB_STADSDUIF"
+        ]
+      },
+      {
+        "feature": "Stuit",
+        "where": "Onderrug boven de staart, in vlucht van boven of bij hangende vleugels",
+        "this": "Wild type: wit of opvallend licht.",
+        "other": "Holenduif: grijs, zonder lichte stuit.",
+        "vs": [
+          "sp003"
+        ],
+        "reliability": "ondersteunend",
+        "conditions": "Vogel van boven of van achteren gezien",
+        "exceptions": "Veel stadsduiven wijken af van het wilde type. Gebruik de stuit alleen samen met vleugelstrepen en oog.",
+        "supporting": "Brede zwarte vleugelstrepen",
+        "sources": [
+          "BTO_RD",
+          "RSPB_SD",
+          "VB_STADSDUIF"
+        ]
+      },
+      {
+        "feature": "Oog",
+        "where": "Kop van opzij, van dichtbij of met verrekijker",
+        "this": "Rood bij het wilde type.",
+        "other": "Holenduif: donker oog.",
+        "vs": [
+          "sp003"
+        ],
+        "reliability": "ondersteunend",
+        "conditions": "Goed licht en de kop van opzij",
+        "exceptions": "Op afstand of in schaduw is de iriskleur moeilijk te zien. De bronnen beschrijven de iris alleen voor het wilde type.",
+        "supporting": "Vleugelstrepen en stuit",
+        "sources": [
+          "BTO_RD",
+          "GB_SD",
+          "VB_5D",
+          "VB_HVH"
+        ]
+      }
+    ],
+    "similar": [
+      {
+        "id": "sp003",
+        "why": "Kijk eerst naar de vleugel: een stadsduif van het wilde type heeft twee brede zwarte strepen, een Holenduif twee korte smalle streepjes. Controleer daarna de stuit (wit bij het wilde type, grijs bij Holenduif) en het oog (rood tegen donker). Kloppen die kenmerken niet samen, laat de determinatie dan open.",
+        "sources": [
+          "BTO_RD",
+          "RSPB_SD",
+          "GB_SD",
+          "BTO_SD",
+          "VB_HOLEN",
+          "VB_STADSDUIF"
+        ]
+      },
+      {
+        "id": "sp002",
+        "why": "Houtduif is groter en heeft in elk kleed een brede witte band over de vleugel; volwassen vogels hebben ook een witte halsvlek. Een stadsduif van het wilde type heeft daar twee zwarte vleugelstrepen. Bonte stadsduiven kunnen wit in de vleugel hebben: let dan op halsvlek en bouw.",
+        "sources": [
+          "VB_HOUT",
+          "VB_HVH",
+          "CL_WP",
+          "RSPB_RD",
+          "VB_STADSDUIF"
+        ]
+      },
+      {
+        "id": "sp004",
+        "why": "Turkse Tortel is kleiner en slanker, egaal licht beigegrijs met een smalle zwarte halsband en een lange staart. Van onderen is die staart zwart aan de basis en wit aan het einde. Een stadsduif is gedrongener, met een brede afgeronde staart en bij het wilde type twee zwarte vleugelstrepen.",
+        "sources": [
+          "VB_TT",
+          "ON_CD",
+          "CL_RP",
+          "RSPB_RD",
+          "VB_STADSDUIF"
+        ]
+      }
+    ],
+    "detail": [
+      {
+        "topic": "variatie",
+        "text": "Stadsduiven zijn verwilderde nakomelingen van gedomesticeerde Rotsduiven. Daardoor loopt het kleed uiteen van het wilde grijze type tot wit, zwartachtig, glanzend grijsgroen en gevlekt. Wilde Rotsduiven komen in Nederland niet voor.",
+        "sources": [
+          "VB_STADSDUIF",
+          "VB_5D",
+          "RSPB_RD",
+          "BTO_RD"
+        ]
+      },
+      {
+        "topic": "bouw",
+        "text": "Kleine kop, korte poten, brede puntige vleugels en een brede, afgeronde staart; kleiner dan Houtduif.",
+        "sources": [
+          "CL_RP",
+          "RSPB_RD"
+        ]
+      },
+      {
+        "topic": "leeftijd",
+        "text": "Jonge vogels zijn doffer, met weinig of geen halsglans; de vleugelstrepen kunnen minder scherp zijn.",
+        "sources": [
+          "BTO_DUIVEN"
+        ]
+      },
+      {
+        "topic": "geslacht",
+        "text": "De geraadpleegde bronnen beschrijven geen betrouwbaar kleedverschil tussen mannetje en vrouwtje.",
+        "sources": [
+          "VB_STADSDUIF",
+          "BTO_RD"
+        ]
+      }
+    ],
+    "voice": [
+      {
+        "text": "Zeer laag, ritmisch koeren; lijkt op het koeren van Holenduif.",
+        "sources": [
+          "VB_STADSDUIF",
+          "VB_HOLEN"
+        ],
+        "kind": "zang"
+      }
+    ],
+    "basis": {
+      "size": {
+        "text": "Lengte ca. 30–35 cm, spanwijdte ca. 55–70 cm, gewicht ca. 280–370 g: afgeronde veldgidsbanden uit twee of drie bronnen.",
+        "sources": [
+          "VB_STADSDUIF",
+          "CL_RP",
+          "ON_RD"
+        ]
+      },
+      "biometrics": [
+        {
+          "field": "length",
+          "unit": "cm",
+          "display": "ca. 30–35 cm",
+          "values": [
+            {
+              "source": "VB_STADSDUIF",
+              "min": 30,
+              "max": 35
+            },
+            {
+              "source": "CL_RP",
+              "min": 30,
+              "max": 36
+            },
+            {
+              "source": "ON_RD",
+              "min": 31,
+              "max": 34
+            }
+          ],
+          "note": "Drie veldgidsbanden van verschillende uitgevers voor lichaamslengte. Afgeronde middenband, niet de volledige variatie."
+        },
+        {
+          "field": "wingspan",
+          "unit": "cm",
+          "display": "ca. 55–70 cm",
+          "values": [
+            {
+              "source": "CL_RP",
+              "min": 50,
+              "max": 67
+            },
+            {
+              "source": "ON_RD",
+              "min": 63,
+              "max": 70
+            }
+          ],
+          "note": "Twee veldgidsbanden van verschillende uitgevers. De ondergrens van Cornell is opvallend laag; Vogelbescherming noemt geen spanwijdte."
+        },
+        {
+          "field": "weight",
+          "unit": "g",
+          "display": "ca. 280–370 g",
+          "values": [
+            {
+              "source": "CL_RP",
+              "min": 265,
+              "max": 380
+            },
+            {
+              "source": "ON_RD",
+              "min": 300,
+              "max": 354.2
+            }
+          ],
+          "note": "Twee veldgidsbanden. Oiseaux.net noteert de grenzen in omgekeerde volgorde (\"354.2 à 300 g\"); gelezen als 300–354,2 g. De BTO-ringgegevens (5e–95e percentiel) staan als afwijkende meetmethode onder discrepancies."
+        }
+      ]
+    },
+    "habitat": [
+      {
+        "text": "Steden en dorpen; broedt op richels en in nissen van gebouwen en bruggen, ook bij grote bedrijfsgebouwen, veehouderijen en veevoederbedrijven. Zoekt tot enkele kilometers buiten de bebouwing voedsel op graanakkers.",
+        "sources": [
+          "VB_STADSDUIF",
+          "SOV_STADSDUIF"
+        ],
+        "kind": "voorkeur"
+      },
+      {
+        "text": "Vooral in oudere binnenstadswijken; de grote steden hebben de meeste broedparen.",
+        "sources": [
+          "SOV_STADSDUIF"
+        ],
+        "kind": "nederland"
+      }
+    ],
+    "status": [
+      {
+        "text": "Jaarrond aanwezige broedvogel; blijft buiten de broedtijd meestal dicht bij de broedplaats.",
+        "sources": [
+          "VB_STADSDUIF",
+          "SOV_STADSDUIF"
+        ],
+        "kind": "voorkomen"
+      },
+      {
+        "text": "Op de Nederlandse lijst gaat de Rotsduif (‘Stadsduif’) per 1 januari 2027 naar categorie C: een gevestigde broedpopulatie van niet-wilde oorsprong.",
+        "sources": [
+          "CDNA_CATC"
+        ],
+        "kind": "voorkomen"
+      },
+      {
+        "text": "9.000–18.000 broedparen (2018–2020); maximaal 25.000–75.000 vogels in de winter (2012/13–2014/15).",
+        "sources": [
+          "SOV_STADSDUIF",
+          "VB_STADSDUIF"
+        ],
+        "kind": "aantal"
+      },
+      {
+        "text": "Als broedvogel significant afgenomen sinds 2007, met minder dan 5% per jaar.",
+        "sources": [
+          "SOV_STADSDUIF"
+        ],
+        "kind": "trend"
+      },
+      {
+        "text": "Geen inheemse soort en daarom niet beschermd onder de Vogelrichtlijn en de Omgevingswet; de algemene zorgplicht en het verbod op dierenmishandeling blijven gelden.",
+        "sources": [
+          "VB_STADSDUIF"
+        ],
+        "kind": "bescherming"
+      }
+    ],
+    "life": [
+      {
+        "text": "Vooral zaden; in steden ook etensresten zoals brood en patat. Profiteert sterk van bijvoeren.",
+        "sources": [
+          "VB_STADSDUIF"
+        ],
+        "kind": "voedsel"
+      },
+      {
+        "text": "Broedt bijna het hele jaar, meestal 2–4 legsels van twee eieren en soms meer; broedduur ca. 17 dagen, jongen vliegen na 35–37 dagen uit.",
+        "sources": [
+          "VB_STADSDUIF",
+          "BTO_RD"
+        ],
+        "kind": "broeden"
+      },
+      {
+        "text": "Los, slordig nest op een harde ondergrond, bij voorkeur op een donkere plek: richels, zolders, balkons en vensterbanken.",
+        "sources": [
+          "VB_STADSDUIF"
+        ],
+        "kind": "nest"
+      },
+      {
+        "text": "Standvogel.",
+        "sources": [
+          "VB_STADSDUIF",
+          "SOV_STADSDUIF"
+        ],
+        "kind": "trek"
+      }
+    ],
+    "discrepancies": [
+      {
+        "sources": [
+          "BTO_RD",
+          "CL_RP",
+          "ON_RD"
+        ],
+        "field": "Gewicht volwassen vogels",
+        "source": "BTO-ringgegevens: 299–441 g (5e–95e percentiel, Verenigd Koninkrijk). Veldgidsbanden: Cornell 265–380 g, Oiseaux.net 300–354,2 g.",
+        "app": "Ca. 280–370 g uit de twee veldgidsbanden; de BTO-waarden gebruiken een andere meetmethode en zijn niet meegerekend."
+      },
+      {
+        "sources": [
+          "VB_STADSDUIF",
+          "BTO_RD"
+        ],
+        "field": "Broedduur",
+        "source": "Vogelbescherming: 17 dagen. BTO: typisch 16–19 dagen.",
+        "app": "Ca. 17 dagen; valt binnen beide opgaven."
+      }
+    ],
+    "open": [
+      "Pootkleur is in de gelezen bronnen niet beschreven; de oude veldtekst ‘rode poten’ is daarom niet overgenomen.",
+      "Geslachtsverschillen (gedrag, grootte, halsglans) zijn niet uit een gelezen bron onderbouwd.",
+      "Er is geen synoniemveld: de lijstnaam ‘Rotsduif’ is niet doorzoekbaar in de app (voorstel, geen datawijziging).",
+      "ANWB Vogelgids van Europa: soortpassage niet ingezien (NOT TESTED)."
+    ]
+  },
+  "_status_leefwijze": "VOORSTEL — niet actief. tools/species/species_life.json bevat volgens test H3-01 (tests/test_species_detail.py) alleen inheemse categorieën; Stadsduif heeft categorie exoot. Opname vraagt een eigenaarbesluit over de scope van Leefwijze.",
+  "sp001_leefwijze": {
+    "period": "jan–dec",
+    "nest": "Los, slordig nest op een richel of in een nis van een gebouw, bij voorkeur op een donkere plek",
+    "eggs": "2",
+    "incubation": "ca. 17 dagen",
+    "fledging": "35–37 dagen",
+    "broods": "meestal 2–4, soms tot 7",
+    "diet": "Vooral zaden; in steden ook etensresten zoals brood",
+    "behaviour": "Leeft in groepen rond gebouwen; zoekt soms tot enkele kilometers buiten de stad voedsel op graanakkers",
+    "migration": "Standvogel; blijft buiten de broedtijd meestal dicht bij de broedplaats",
+    "voice": "Zeer laag, ritmisch koeren"
+  }
+}
