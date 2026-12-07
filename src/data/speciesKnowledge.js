@@ -85,10 +85,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Torenvalk",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/torenvalk",
-   "edition": "online soortpagina, geraadpleegd 10-11-2026",
+   "edition": "online soortpagina, opnieuw gelezen 07-12-2026 (eerder 10-11-2026)",
    "scope": "Nederland",
    "confirms": "man/vrouw-kleed, bidden, silhouet, gelijkende soorten, roep, aantallen 2018–2020, Rode Lijst, trend en oorzaak, broeden",
-   "checked": "2026-11-10",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -371,10 +371,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Slechtvalk",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/slechtvalk",
-   "edition": "online soortpagina, geraadpleegd 10-11-2026",
+   "edition": "online soortpagina, opnieuw gelezen 07-12-2026 (eerder 10-11-2026)",
    "scope": "Nederland",
    "confirms": "maten, kopkap en baardstreep, jongen bruin en gestreept, gelijkende soorten, geluid, broedplaatsen, jacht, broedgegevens, trek, aantallen 2025, trend, Rode Lijst-status",
-   "checked": "2026-11-10",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -4057,11 +4057,11 @@ const DATA = {
    "register": "F2 · roofvogels",
    "label": "Blasco-Zumeta & Heinze — Torenvalk",
    "publisher": "Sociedad de Ciencias Aranzadi",
-   "url": "https://blascozumeta.wimbitek.com/specie_files/03040_ENG_Falco_tinnunculus_aranzadi.pdf",
+   "url": "https://www.blascozumeta.com/specie_files/03040_ENG_Falco_tinnunculus_aranzadi.pdf",
    "scope": "Europa; veld- en ringkenmerken",
-   "confirms": "kleedvariatie, geslacht en leeftijd, waaronder veertoppen in juveniel kleed",
-   "edition": "Online gecontroleerd 14-11-2026",
-   "checked": "2026-11-14",
+   "confirms": "volwassen mannetje: grijze kop met fijne donkere strepen, stuit en bovenstaartdekveren egaal grijs, staart meestal zonder banden; volwassen vrouwtje: bruine kop met zwarte strepen, staart, bovenstaartdekveren en stuit gebandeerd, vaak met grijze zweem; juveniel lijkt op vrouwtje, zeer vers kleed zonder ruigrenzen, lichte toppen van de handpendekveren vormen een lijn, armpennen met brede lichte toppen, buitenste staartpennen met halvemaanvormige zwarte band voor de punt (volwassen vrouwtje: recht afgesneden); eerste winter/tweede voorjaar: nieuwe volwassen veren naast versleten jeugdveren, bij mannetjes stuit met blauwe nieuwe en roodbruine jeugdveren; volwassen: handpendekveren zonder lichte toppen, armpennen met smalle lichte toppen; volledige rui na de broedtijd meestal klaar in oktober, postjuveniele rui (lichaam, schouders, soms kleine en middelste dekveren) klaar in november; gelijkende soorten: Sperwer (grijze bovendelen, gele of oranje iris) en Kleine Torenvalk",
+   "edition": "online ageing-and-sexing-fiche (PDF), opnieuw gelezen 07-12-2026; het eerdere wimbitek-adres was niet bereikbaar",
+   "checked": "2026-12-07",
    "certainty": "hoog"
   },
   "VB_BOOMVALK": {
@@ -4398,10 +4398,10 @@ const DATA = {
    "register": "NL01",
    "label": "Sovon — Slechtvalk",
    "url": "https://stats.sovon.nl/stats/soort/3200",
-   "edition": "Online soortpagina",
+   "edition": "online soortpagina, opnieuw gelezen 07-12-2026",
    "scope": "Nederland",
-   "confirms": "Broedparen in 2025, winteraantallen, landelijke broed- en niet-broedtrend",
-   "checked": "2026-11-15",
+   "confirms": "150–180 broedparen (2025); max. 500–650 in de winter (2016/17–2020/21); broedvogel vanaf 1980 significante toename >5% per jaar (minimaal verdubbeling in 15 jaar), laatste 12 jaar geen significante verandering; niet-broedvogel vanaf 1989 significante toename <5% per jaar, laatste 12 jaar significante afname <5% per jaar; geen Rode Lijst-categorie; staat van instandhouding broed- en niet-broedvogel gunstig; voorjaarstrek eind februari–mei, najaarstrek eind augustus–november; broedt in het hele land, meeste paren in nestkasten op hoge gebouwen in of nabij stedelijk gebied, de rest op oude kraaiennesten in hoogspanningsmasten, in bomen of op de grond uitzonderlijk; sinds 2012 meer dan 100 paren; bedelende jongen blijven soms maandenlang bij de nestplaats; broedbiologie niet in de paginatekst",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -5284,6 +5284,83 @@ const DATA = {
    "url": "https://stats.sovon.nl/stats/soort/2670",
    "edition": "online soortpagina, geraadpleegd 07-12-2026 (bewaarde kopie 20-10-2026)",
    "confirms": "1.950–2.400 broedparen (2018–2020); max. 5.000–7.500 in de winter; broedvogel significant toegenomen vanaf 1990, laatste 12 jaar significant afgenomen; winter vanaf 1980 geen significante verandering, laatste 12 jaar significant afgenomen; staat van instandhouding gunstig; geen Rode Lijst-status; broedt in alle bosrijke streken en grote stadsparken; rond 1970 hooguit 100 paren op de hoge zandgronden, sinds ca. 1995 toename in West- en Noord-Nederland en afname op de hoge zandgronden; blijft in de omgeving van de broedplaats, gerichte doortrek niet of nauwelijks; broedbiologie: eileg half maart–eind april, meestal 2–4 eieren, broedduur 37–39 dagen, nestjongenperiode rond 44 dagen, één broedsel; soortkop: \"Astur gentilis - Eurasian Goshawk\""
+  },
+  "SOV_TOREN": {
+   "register": "NL Sovon",
+   "publisher": "Sovon Vogelonderzoek Nederland",
+   "scope": "Nederland",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "label": "Sovon — Torenvalk (soortpagina en trends)",
+   "url": "https://stats.sovon.nl/stats/soort/3040",
+   "edition": "online soortpagina; WebFetch toonde een bewaarde kopie van 08-09-2026, geraadpleegd 07-12-2026",
+   "confirms": "3.800–7.700 broedparen (2018–2020); max. 10.000–20.000 in de winter (2012/13–2014/15); max. 2.000–10.000 doortrekkers (2007/08–2011/12); broedvogel vanaf 1990 significante afname <5% per jaar, laatste 12 jaar geen significante verandering; niet-broedvogel vanaf 1980 significante afname <5% per jaar, laatste 12 jaar geen significante verandering; Rode Lijst: Kwetsbaar (2017); staat van instandhouding broedvogel zeer ongunstig, niet-broedvogel matig ongunstig; wintervogels: eigen broedvogels plus vogels uit omringende landen en Noord-Europa; voorjaarstrek vooral half maart–half april, najaarstrek augustus–oktober; winteraantallen schommelen met sneeuw en muizenstand; broedbiologie: eileg begin april–half mei, 4–6 eieren, broedduur 27–32 dagen, nestjongenperiode 27–32 dagen, jongen na uitvliegen nog 2–4 weken gevoerd, één broedsel; broedt in heel Nederland in open landschap, vaak in nestkasten; daling rond 1960 door bestrijdingsmiddelen, daarna herstel; sinds ca. 1990 gestage afname met korte pieken in muizenrijke jaren"
+  },
+  "BZ_SLECHT": {
+   "register": "nieuw (catalogus B03)",
+   "label": "Blasco-Zumeta & Heinze — Slechtvalk (Fauna de Pina de Ebro, nr. 150)",
+   "publisher": "Sociedad de Ciencias Aranzadi",
+   "url": "https://monteriza.aranzadi.eus/wp-content/uploads/aves/150.falco-peregrinus.pdf",
+   "scope": "Europa (Spanje); determinatie- en ringkenmerken; Spaanstalig",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "edition": "online soortfiche (PDF), geraadpleegd 07-12-2026",
+   "confirms": "determinatiesleutel (alle leeftijden): grote valk >38 cm, donkere kop met goed getekende baardstreep; geslacht: mannetjes meestal minder donker dan vrouwtjes, maar op zichzelf geen bruikbaar kenmerk; vleugel man <300 mm, vrouw >320 mm; juveniel: bruine rugveren met smalle lichte rand, okerkleurige borst met donkerbruine vlekken, snavelwas, oogring en poten blauwgrijs; volwassen: blauwgrijze rugveren, borst fijn dwars gestreept, snavelwas, oogring en poten geel; tweede herfst/derde voorjaar: bruine jeugdveren op rug of vleugeldekveren tussen nieuwe grijze volwassen veren; gelijkende soort Boomvalk (kleiner, roodbruine broek)"
+  },
+  "ON_PER": {
+   "register": "nieuw (catalogus B03)",
+   "label": "Oiseaux.net — Peregrine Falcon",
+   "publisher": "Oiseaux.net",
+   "url": "https://www.oiseaux.net/birds/peregrine.falcon.html",
+   "scope": "Europese soortbeschrijving; meetpopulatie niet gespecificeerd",
+   "checked": "2026-12-07",
+   "certainty": "voldoende voor veldgidsband",
+   "edition": "online soortfiche, rubriek Morphology; WebFetch toonde een bewaarde kopie van 27-11-2026, geraadpleegd 07-12-2026",
+   "confirms": "vogels jonger dan een jaar: kop min of meer donkerbruin of roodachtig, rug vrij egaal bruin (pas uitgevlogen jongen met bleekgele randen aan de dekveren), onderzijde bleekgeel met bruine druppelvlekken; snavelwas en oogring bij jongen blauwig, bij volwassen vogels maïsgeel; poten blauwig of groengeel, in de maanden na het uitvliegen doffer geel; brede zwarte bakkebaardvormige vlek (soort algemeen); lengte 34–50 cm, spanwijdte 95–115 cm"
+  },
+  "ON_HAVIK": {
+   "register": "nieuw (catalogus B03)",
+   "label": "Oiseaux.net — Eurasian Goshawk",
+   "publisher": "Oiseaux.net",
+   "url": "https://www.oiseaux.net/birds/eurasian.goshawk.html",
+   "scope": "Europese soortbeschrijving",
+   "checked": "2026-12-07",
+   "certainty": "voldoende voor veldgidsband",
+   "edition": "online soortfiche, rubriek Morphology, geraadpleegd 07-12-2026",
+   "confirms": "juveniel: duidelijke roomkleurige wenkbrauw op bruine kop, talrijke donkerbruine strepen over de borst, lichtgele iris, citroengele snavelwas; in rust reiken de vleugelpunten hooguit tot halverwege de staart; staart naar verhouding iets korter dan bij Sperwer en licht afgerond"
+  },
+  "MDC_PER": {
+   "register": "nieuw (catalogus B03)",
+   "label": "Missouri Department of Conservation — Peregrine Falcon",
+   "publisher": "Missouri Department of Conservation",
+   "url": "https://mdc.mo.gov/discover-nature/field-guide/peregrine-falcon",
+   "scope": "Noord-Amerika (Missouri)",
+   "checked": "2026-12-07",
+   "certainty": "middel-hoog (andere populatie)",
+   "edition": "online veldgids; WebFetch toonde een bewaarde kopie van 04-12-2026, geraadpleegd 07-12-2026",
+   "confirms": "juveniel: sterk in de lengte gestreepte onderzijde, bruinig van boven met lichtere veerranden (geschubd), donkere baardstreep onder de ogen; volwassen: blauwgrijs van boven, wit met smalle dwarsbanden van onderen"
+  },
+  "AAB_PER": {
+   "register": "nieuw (catalogus B03)",
+   "label": "Cornell Lab, All About Birds — Peregrine Falcon (soortvergelijking)",
+   "publisher": "Cornell Lab of Ornithology",
+   "url": "https://www.allaboutbirds.org/guide/Peregrine_Falcon/species-compare/70585521",
+   "scope": "Noord-Amerika",
+   "checked": "2026-12-07",
+   "certainty": "middel (alleen zoekfragment)",
+   "edition": "zoekfragment van 07-12-2026; de pagina zelf gaf bij openen een fout en is niet volledig gelezen",
+   "confirms": "fotobijschrift juveniel: lichtgele onderzijde dicht donkerbruin gestreept; bruin masker en baardstreep en een lichtere wenkbrauw"
+  },
+  "RSPB_PER": {
+   "register": "nieuw (catalogus B03)",
+   "label": "RSPB — Peregrine Falcon",
+   "publisher": "RSPB",
+   "url": "https://www.rspb.org.uk/birds-and-wildlife/peregrine-falcon",
+   "scope": "Verenigd Koninkrijk",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "edition": "online soortpagina, geraadpleegd 07-12-2026",
+   "confirms": "brede driehoekige vleugels die scherp in een punt uitlopen; korte, recht afgesneden staart, soms gespreid bij zweven; witte keel en wangen met donker masker en baardstreep; zwarte ogen met gele oogring; gele poten en snavelbasis; vrouwtjes groter, verder gelijk; juvenielen lichtgele onderzijde met donkere strepen in plaats van banden"
   }
  },
  "profiles": {
@@ -6313,7 +6390,7 @@ const DATA = {
     1
    ],
    "caution": {
-    "text": "Een bruine kop en gebandeerde staart wijzen niet automatisch op een vrouwtje: jonge vogels lijken sterk op volwassen vrouwtjes. Bij goed zicht helpen vers ogende veren en brede lichte toppen aan de binnenste slagpennen; kop of staart alleen geeft op afstand weinig zekerheid.",
+    "text": "Een bruine kop en gebandeerde staart wijzen niet automatisch op een vrouwtje: jonge vogels lijken sterk op volwassen vrouwtjes. Bij goed zicht helpen vers ogende veren, een lijn van lichte toppen op de handpendekveren en brede lichte toppen aan de armpennen; kop of staart alleen geeft op afstand weinig zekerheid.",
     "sources": [
      "VB_TOREN",
      "BZ_TOREN"
@@ -6328,7 +6405,7 @@ const DATA = {
      "vs": [],
      "reliability": "doorslaggevend",
      "conditions": "Volwassen vogels, goed zicht op kop of staart",
-     "exceptions": "Jonge vogels lijken op vrouwtjes. Ook volwassen vrouwtjes kunnen grijs tonen. Beoordeel het patroon van kop, rug en staart samen.",
+     "exceptions": "Jonge vogels lijken op vrouwtjes. Ook volwassen vrouwtjes kunnen grijs tonen op stuit en staart. Een jong mannetje heeft in de eerste winter en het tweede voorjaar vaak een stuit met grijsblauwe nieuwe en roodbruine jeugdveren. Beoordeel het patroon van kop, rug en staart samen.",
      "supporting": "Rugkleur",
      "sources": [
       "VB_TOREN",
@@ -6378,7 +6455,7 @@ const DATA = {
      "feature": "Bouw, kop en staart",
      "where": "Silhouet en kop",
      "this": "Slank gebouwd met lange staart; mannetje met grijze kop, vrouwtje en jonge vogels met bruine kop",
-     "other": "Slechtvalk: zware borst, zwarte kopkap met brede baardstreep, spitse vleugels met brede basis en een vrij korte staart",
+     "other": "Slechtvalk: zware borst, spitse vleugels met brede basis en een vrij korte staart; volwassen met zwarte kopkap en brede baardstreep, jonge vogels met een donkere baardstreep onder het oog",
      "vs": [
       "sp009"
      ],
@@ -6388,7 +6465,9 @@ const DATA = {
      "supporting": "Jachtwijze: Torenvalk bidt, Slechtvalk jaagt met een stootduik of achtervolging",
      "sources": [
       "VB_TOREN",
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "MDC_PER",
+      "BZ_SLECHT"
      ]
     }
    ],
@@ -6404,10 +6483,12 @@ const DATA = {
     },
     {
      "id": "sp009",
-     "why": "Slechtvalk is zwaarder gebouwd, met brede donkere baardstreep, spitse vleugels met brede basis en een vrij korte staart.",
+     "why": "Slechtvalk is zwaarder gebouwd, met spitse vleugels met brede basis en een vrij korte staart; volwassen met brede donkere baardstreep, jong met een donkere baardstreep onder het oog.",
      "sources": [
       "VB_TOREN",
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "MDC_PER",
+      "BZ_SLECHT"
      ]
     },
     {
@@ -6436,7 +6517,16 @@ const DATA = {
      ]
     },
     {
-     "text": "Een juveniel lijkt op een volwassen vrouwtje. Let op vers ogende veren en brede lichte toppen aan de binnenste slagpennen als die scherp zichtbaar zijn. Staart of kop alleen geeft op afstand vaak te weinig zekerheid.",
+     "topic": "geslacht",
+     "text": "Volwassen mannetje: grijze kop met fijne donkere strepen, egaal grijze stuit en bovenstaart en een grijze staart, meestal zonder banden, met brede zwarte eindband. Volwassen vrouwtje: bruine kop met zwarte strepen; stuit, bovenstaartdekveren en staart gebandeerd, vaak met een grijze zweem.",
+     "sources": [
+      "BZ_TOREN",
+      "VB_TOREN",
+      "EB_KES"
+     ]
+    },
+    {
+     "text": "Een juveniel lijkt op een volwassen vrouwtje. Bij scherp zicht: een lijn van lichte toppen op de handpendekveren, brede lichte toppen aan de armpennen en een halvemaanvormige zwarte band vlak voor de punt van de buitenste staartpennen (bij het volwassen vrouwtje recht afgesneden). In de eerste winter en het tweede voorjaar staan nieuwe volwassen veren naast versleten jeugdveren. Staart of kop alleen geeft op afstand vaak te weinig zekerheid.",
      "sources": [
       "BZ_TOREN"
      ],
@@ -6519,32 +6609,36 @@ const DATA = {
     },
     {
      "kind": "rodelijst",
-     "text": "Staat sinds 2017 op de Nederlandse Rode Lijst.",
+     "text": "Kwetsbaar op de Nederlandse Rode Lijst (2017).",
      "sources": [
-      "VB_TOREN"
+      "VB_TOREN",
+      "SOV_TOREN"
      ]
     },
     {
      "kind": "aantal",
-     "text": "3.800–7.700 broedparen (2018–2020); maximaal 10.000–20.000 overwinteraars (2012/13–2014/15).",
+     "text": "3.800–7.700 broedparen (2018–2020); maximaal 10.000–20.000 vogels in de winter (2012/13–2014/15) en 2.000–10.000 doortrekkers (2007/08–2011/12).",
      "sources": [
-      "VB_TOREN"
+      "VB_TOREN",
+      "SOV_TOREN"
      ]
     },
     {
      "kind": "trend",
-     "text": "Afname sinds 1990, de laatste jaren versneld; genoemde oorzaak is intensiever graslandgebruik met minder veldmuizen.",
+     "text": "Als broedvogel sinds 1990 significant afgenomen; de laatste 12 jaar geen significante verandering. In de winter sinds 1980 afgenomen, de laatste 12 jaar evenmin een significante verandering. Genoemde oorzaak: intensiever graslandgebruik met minder veldmuizen. Staat van instandhouding broedvogel zeer ongunstig.",
      "sources": [
-      "VB_TOREN"
+      "VB_TOREN",
+      "SOV_TOREN"
      ]
     }
    ],
    "life": [
     {
      "kind": "broeden",
-     "text": "April–juli, meestal 4–6 eieren, zelden twee legsels; broedduur 27–31 dagen, vooral door het vrouwtje. Jongen vliegen na 27–35 dagen uit en worden daarna nog weken gevoerd.",
+     "text": "Eileg begin april–half mei; meestal 4–6 eieren, zelden twee legsels; broedduur ca. 27–32 dagen, vooral door het vrouwtje. Jongen vliegen na ca. 27–35 dagen uit en worden daarna nog 2–4 weken gevoerd.",
      "sources": [
-      "VB_TOREN"
+      "VB_TOREN",
+      "SOV_TOREN"
      ]
     },
     {
@@ -6555,9 +6649,29 @@ const DATA = {
      ]
     }
    ],
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "sources": [
+      "VB_TOREN",
+      "SOV_TOREN"
+     ],
+     "field": "Trend broedvogel",
+     "source": "Vogelbescherming: afname sinds 1990, de laatste jaren versneld. Sovon: vanaf 1990 significante afname, laatste 12 jaar geen significante verandering.",
+     "app": "Sovon-trendcijfers; de versnelling van Vogelbescherming wordt niet overgenomen."
+    },
+    {
+     "sources": [
+      "VB_TOREN",
+      "SOV_TOREN"
+     ],
+     "field": "Broedbiologie",
+     "source": "Vogelbescherming: broedduur 27–31 dagen, uitvliegen na 27–35 dagen, zelden twee legsels. Sovon: broedduur 27–32 dagen, nestjongenperiode 27–32 dagen, één broedsel.",
+     "app": "Buitengrenzen van beide bereiken (ca. 27–32 en ca. 27–35 dagen); legselaantal van Vogelbescherming."
+    }
+   ],
    "open": [
-    "Voor Boomvalk en Smelleken is er nu een tekstvergelijking. Fotovergelijking wacht op passende gidsbeelden van deze soorten."
+    "Voor Boomvalk en Smelleken is er nu een tekstvergelijking. Fotovergelijking wacht op passende gidsbeelden van deze soorten.",
+    "ANWB Vogelgids van Europa: soortpassage Torenvalk (geslachten, leeftijden, vlucht, verschil met Boomvalk, Smelleken en Sperwer) niet ingezien (NOT TESTED)."
    ]
   },
   "sp094": {
@@ -7010,7 +7124,7 @@ const DATA = {
     },
     {
      "id": "sp008",
-     "why": "Door de bron genoemd; Torenvalk bidt vaak boven open terrein en heeft spitse vleugels. Sperwer heeft korte, brede vleugels en jaagt laag met een paar snelle slagen en een glijvlucht.",
+     "why": "Torenvalk bidt vaak boven open terrein, heeft relatief puntige vleugels en jonge vogels hebben lengtestrepen op de borst. Sperwer heeft korte, brede vleugels, jaagt laag met een paar snelle slagen en een glijvlucht en is ook als jonge vogel dwars gebandeerd.",
      "sources": [
       "VB_SPERWER",
       "VB_TOREN",
@@ -8903,18 +9017,23 @@ const DATA = {
      "reliability": "ondersteunend",
      "feature": "Kop, vleugels en staart (jonge vogels)",
      "where": "Kop en silhouet",
-     "this": "Zwakke lichte wenkbrauw; kop steekt ver uit; afgeronde staartpunt.",
-     "other": "Jonge Slechtvalk: brede donkere baardstreep, spitse vleugels met brede basis en een vrij korte staart",
+     "this": "Zwakke lichte wenkbrauw en citroengele snavelwas; kop steekt ver uit; afgeronde staartpunt.",
+     "other": "Jonge Slechtvalk: donkere baardstreep onder het oog en blauwgrijze snavelwas; spitse vleugels met brede basis en een vrij korte staart",
      "vs": [
       "sp009"
      ],
      "conditions": "Jonge vogels, kop of silhouet goed zichtbaar",
-     "exceptions": "Jonge vogels van beide soorten zijn bruin en in de lengte gestreept; de streping onderscheidt ze niet. De wenkbrauw is bij jonge haviken maar zwak en dus geen sterk kenmerk.",
+     "exceptions": "Jonge vogels van beide soorten zijn bruin en in de lengte gestreept; de streping onderscheidt ze niet. De wenkbrauw is bij jonge haviken maar zwak en dus geen sterk kenmerk; ook jonge Slechtvalken kunnen een lichtere wenkbrauw tonen.",
      "supporting": "Silhouet en jachtwijze",
      "sources": [
       "VB_HAVIK",
       "VB_SLECHT",
-      "BZ_HAVIK"
+      "BZ_HAVIK",
+      "ON_HAVIK",
+      "BZ_SLECHT",
+      "ON_PER",
+      "MDC_PER",
+      "AAB_PER"
      ]
     },
     {
@@ -9134,6 +9253,15 @@ const DATA = {
      "field": "Broedbiologie",
      "source": "Vogelbescherming: meestal 3–4 eieren, broedduur 32–38 dagen, uitvliegen na 34–41 dagen. Sovon (telrichtlijnen): meestal 2–4 eieren, broedduur 37–39 dagen, nestjongenperiode rond 44 dagen.",
      "app": "Vogelbeschermingwaarden; Sovon-broedduur valt deels binnen het bereik, de nestjongenperiode niet."
+    },
+    {
+     "sources": [
+      "BZ_HAVIK",
+      "ON_HAVIK"
+     ],
+     "field": "Wenkbrauw jonge Havik",
+     "source": "Blasco-Zumeta: juveniel met slechts een zwakke wenkbrauw (volwassen duidelijk wit). Oiseaux.net: juveniel met een duidelijke roomkleurige wenkbrauw.",
+     "app": "Zwakke lichte wenkbrauw (eigenaarakkoord B02-R1); verschil open (B03-4)."
     }
    ],
    "open": [
@@ -9153,10 +9281,13 @@ const DATA = {
    },
    "keyMarks": [
     {
-     "text": "Zwarte kopkap en brede baardstreep.",
+     "text": "Volwassen: zwarte kopkap en brede baardstreep. Jong: bruine kop met een donkere baardstreep en blauwgrijze snavelwas.",
      "reliability": "ondersteunend",
      "sources": [
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "MDC_PER",
+      "BZ_SLECHT",
+      "ON_PER"
      ]
     },
     {
@@ -9206,25 +9337,30 @@ const DATA = {
     {
      "feature": "Kop, vleugels en staart (tegenover Havik)",
      "where": "Kop en silhouet",
-     "this": "Zwarte kopkap met brede donkere baardstreep; spitse vleugels met brede basis en een vrij korte staart",
-     "other": "Havik: duidelijke lichte wenkbrauwstreep, kop steekt ver uit, brede 'heupen' en een langere staart met afgeronde punt",
+     "this": "Volwassen: zwarte kopkap met brede donkere baardstreep. Jong: donkere baardstreep onder het oog en blauwgrijze snavelwas. Spitse vleugels met brede basis en een vrij korte staart",
+     "other": "Havik: volwassen een duidelijke witte wenkbrauw, jong een zwakkere lichte wenkbrauw en citroengele snavelwas; kop steekt ver uit, brede 'heupen' en een langere staart met afgeronde punt",
      "vs": [
       "sp007"
      ],
      "reliability": "ondersteunend",
-     "conditions": "Kop of silhouet goed zichtbaar",
-     "exceptions": "Jonge vogels van beide soorten zijn bruin en in de lengte gestreept; de streping onderscheidt ze niet. Formaat zonder referentie is lastig.",
+     "conditions": "Kop of silhouet goed zichtbaar; leeftijd meewegen",
+     "exceptions": "Jonge vogels van beide soorten zijn bruin en in de lengte gestreept; de streping onderscheidt ze niet. Ook jonge Slechtvalken kunnen een lichtere wenkbrauw tonen. Formaat zonder referentie is lastig.",
      "supporting": "Jachtwijze: stootduik of volhardende achtervolging; Havik vliegt langzamer en krachtiger, behalve tijdens een achtervolging",
      "sources": [
       "VB_SLECHT",
       "VB_HAVIK",
-      "VB_HVS"
+      "VB_HVS",
+      "BZ_HAVIK",
+      "ON_HAVIK",
+      "BZ_SLECHT",
+      "MDC_PER",
+      "AAB_PER"
      ]
     },
     {
      "feature": "Bouw en staart (tegenover Torenvalk)",
      "where": "Silhouet en kop",
-     "this": "Zware borst, brede baardstreep met kopkap, vrij korte staart",
+     "this": "Zware borst en vrij korte staart; volwassen met kopkap en brede baardstreep",
      "other": "Torenvalk: slanker, lange staart; bidt veel boven open terrein",
      "vs": [
       "sp008"
@@ -9267,7 +9403,7 @@ const DATA = {
     },
     {
      "id": "sp008",
-     "why": "Torenvalk is slanker, met lange staart, en bidt veel; Slechtvalk heeft een zware borst, brede baardstreep en een vrij korte staart.",
+     "why": "Torenvalk is slanker, met lange staart, en bidt veel; Slechtvalk heeft een zware borst, een vrij korte staart en als volwassen vogel een brede baardstreep.",
      "sources": [
       "VB_SLECHT",
       "VB_TOREN"
@@ -9283,27 +9419,33 @@ const DATA = {
     },
     {
      "id": "sp007",
-     "why": "Havik heeft een lichte wenkbrauwstreep, een kop die ver uitsteekt en een langere, afgeronde staart.",
+     "why": "Havik heeft als volwassen vogel een duidelijke witte wenkbrauw, als jonge vogel een zwakkere; verder een kop die ver uitsteekt en een langere, afgeronde staart.",
      "sources": [
       "VB_SLECHT",
       "VB_HAVIK",
-      "VB_HVS"
+      "VB_HVS",
+      "BZ_HAVIK"
      ]
     }
    ],
    "detail": [
     {
      "topic": "geslacht",
-     "text": "Het vrouwtje is forser dan het mannetje; geen kleurverschil beschreven. Aviandra toont geen geslachtslabels.",
+     "text": "Het vrouwtje is duidelijk forser dan het mannetje. Mannetjes zijn gemiddeld iets minder donker, maar dat is op zichzelf geen bruikbaar kenmerk. Aviandra toont geen geslachtslabels.",
      "sources": [
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "RSPB_PER",
+      "BZ_SLECHT"
      ]
     },
     {
      "topic": "leeftijd",
-     "text": "Jonge vogels bruin van boven en bruin gestreept van onderen.",
+     "text": "Jonge vogels zijn bruin van boven met smalle lichte veerranden en hebben een okerkleurige onderzijde met donkere lengtestrepen of druppelvlekken. Snavelwas en oogring zijn blauwgrijs, bij volwassen vogels geel. In de tweede herfst zitten soms nog bruine jeugdveren tussen de grijze volwassen veren op rug of vleugeldekveren.",
      "sources": [
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "BZ_SLECHT",
+      "ON_PER",
+      "RSPB_PER"
      ]
     },
     {
@@ -9373,9 +9515,10 @@ const DATA = {
    "habitat": [
     {
      "kind": "nederland",
-     "text": "Broedt in steden (gebouwen, torens) en op hoogspanningsmasten; buiten de broedtijd in open landschap.",
+     "text": "Broedt in steden, vooral in nestkasten op hoge gebouwen, en op oude kraaiennesten in hoogspanningsmasten; broeden in bomen of op de grond is uitzonderlijk. Buiten de broedtijd ook in open landschap.",
      "sources": [
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "SOV_SLECHTVALK"
      ]
     }
    ],
@@ -9390,7 +9533,7 @@ const DATA = {
     },
     {
      "kind": "trend",
-     "text": "Het aantal broedvogels is sinds 1990 sterk toegenomen. In de laatste twaalf meetjaren was er geen duidelijke verandering in de broedtrend en namen de aantallen buiten het broedseizoen af. Vogelgriep is een waarschijnlijke oorzaak van de afname in recente winters.",
+     "text": "Het aantal broedvogels is sinds 1980 sterk toegenomen (minimaal een verdubbeling in 15 jaar). In de laatste twaalf meetjaren was er geen significante verandering in de broedtrend. Buiten het broedseizoen namen de aantallen vanaf 1989 toe, maar de laatste twaalf jaar af; vogelgriep is een waarschijnlijke oorzaak van de afname in recente winters. Staat van instandhouding gunstig.",
      "sources": [
       "VB_SLECHT",
       "SOV_SLECHTVALK"
@@ -9398,9 +9541,10 @@ const DATA = {
     },
     {
      "kind": "rodelijst",
-     "text": "Sinds 2017 niet meer op de Rode Lijst van broedvogels.",
+     "text": "Sinds 2017 niet meer op de Rode Lijst van broedvogels; Sovon vermeldt geen Rode Lijst-categorie.",
      "sources": [
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "SOV_SLECHTVALK"
      ]
     }
    ],
@@ -9414,14 +9558,18 @@ const DATA = {
     },
     {
      "kind": "broeden",
-     "text": "Bouwt geen eigen nest; één legsel van 2–4 eieren, broedduur 29–32 dagen, jongen vliegvlug na 35–42 dagen.",
+     "text": "Bouwt geen eigen nest; één legsel van 2–4 eieren, broedduur 29–32 dagen, jongen vliegvlug na 35–42 dagen. Bedelende jongen blijven soms maandenlang bij de nestplaats.",
      "sources": [
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "SOV_SLECHTVALK"
      ]
     }
    ],
    "discrepancies": [],
-   "open": []
+   "open": [
+    "ANWB Vogelgids van Europa: soortpassage Slechtvalk (leeftijden, vlucht, verschil met Havik, Boomvalk en Torenvalk) niet ingezien (NOT TESTED).",
+    "Juveniele baardstreep: de expliciet juveniele beschrijving komt uit Noord-Amerikaanse bronnen (MDC, Cornell-zoekfragment); de Europese bron (Blasco-Zumeta) noemt de baardstreep in de soortsleutel voor alle leeftijden. Een Europese bron met juveniele beschrijving ontbreekt nog."
+   ]
   },
   "sp016": {
    "summary": {
