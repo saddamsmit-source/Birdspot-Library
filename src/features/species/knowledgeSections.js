@@ -1,3 +1,4 @@
+import { th } from '../../services/locale.js';
 /**
  * Birdspot Library — weergave van kennisprofielen (contract v0.1, proef 10-11-2026).
  * Niveau 1 "Snel herkennen": samenvatting, het belangrijkste kritische kenmerk, 3–5 veldkenmerken met
@@ -45,7 +46,7 @@ export function similarExtra(s, covered = new Set(), fallback = []) {
   const marker = profile ? 'data-kb-similar' : 'data-text-similar';
   return `<div class="${cls}" ${marker}>${list.map(x => `<div class="${cls}__item">
       <div><strong>${esc(name(x.id))}</strong><p>${esc(x.why)}</p></div>
-      <button type="button" class="sd-compare-open" data-compare-species="${esc(x.id)}">Open ${esc(name(x.id))}<span aria-hidden="true"> →</span></button>
+      <button type="button" class="sd-compare-open" data-compare-species="${esc(x.id)}">${th("Open")} ${esc(name(x.id))}<span aria-hidden="true"> →</span></button>
     </div>`).join('')}</div>`;
 }
 
@@ -82,7 +83,7 @@ export function quickPanel(s) {
   const primary = Array.isArray(k.quickPrimary) ? k.quickPrimary.map(i => all[i]).filter(Boolean) : all;
   const rest = Array.isArray(k.quickPrimary) ? all.filter((_, i) => !k.quickPrimary.includes(i)) : [];
   const marks = primary.map(mark).join('');
-  const more = rest.length ? `<details class="kb-more-marks" data-kb-more-marks><summary>Meer kenmerken <span class="kb-count">${rest.length}</span></summary><ul class="kb-marks">${rest.map(mark).join('')}</ul></details>` : '';
+  const more = rest.length ? `<details class="kb-more-marks" data-kb-more-marks><summary>${th("Meer kenmerken")} <span class="kb-count">${rest.length}</span></summary><ul class="kb-marks">${rest.map(mark).join('')}</ul></details>` : '';
   const critical = crit ? `<div class="kb-critical" data-kb-critical>
       <strong>Kritisch kenmerk · ${esc(crit.feature)}</strong>
       <p>${esc(crit.this)}</p>
@@ -90,8 +91,8 @@ export function quickPanel(s) {
       ${relPill(crit.reliability)}
     </div>` : '';
   const caution = k.caution ? `<p class="kb-caution"><strong>Let op</strong> ${esc(k.caution.text)}</p>` : '';
-  return `<section class="kb-quick" aria-label="Snel herkennen" data-kb="${esc(s.id)}">
-    <h3 class="sd-h">Snel herkennen</h3>
+  return `<section class="kb-quick" aria-label="${th("Snel herkennen")}" data-kb="${esc(s.id)}">
+    <h3 class="sd-h">${th("Snel herkennen")}</h3>
     <p class="kb-summary">${esc(k.summary.text)}</p>
     ${critical}
     <ul class="kb-marks">${marks}</ul>
@@ -160,7 +161,7 @@ export function guideFieldNotes(s) {
   const summary = k.summary.text === s.fieldmarks ? '' : `<p>${esc(k.summary.text)}</p>`;
   const caution = k.caution ? `<p class="kb-caution"><strong>Let op</strong> ${esc(k.caution.text)}</p>` : '';
   return `<details class="guide-field-notes" id="guideFieldNotes">
-    <summary>Meer kenmerken</summary><div>${summary}${items(k.keyMarks)}${caution}${criticalDetails(s)}${recognitionDetails(s)}</div>
+    <summary>${th("Meer kenmerken")}</summary><div>${summary}${items(k.keyMarks)}${caution}${criticalDetails(s)}${recognitionDetails(s)}</div>
   </details>`;
 }
 

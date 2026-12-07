@@ -1,3 +1,4 @@
+import { t, th } from '../../services/locale.js';
 /**
  * Mijn waarnemingen — lijst met zoeken en filters (UX-02, 25-11-2026)
  *
@@ -104,28 +105,28 @@ async function renderAllSightings(el, options, covers, signal) {
       <form class="sightings-search" role="search" id="sightingsSearchForm">
         <label class="visually-hidden" for="sightingsSearch">Zoek in je waarnemingen</label>
         ${appIcon('search', 'sightings-search__icon')}
-        <input type="search" id="sightingsSearch" placeholder="Zoeken" autocomplete="off"
+        <input type="search" id="sightingsSearch" placeholder="${th("Zoeken")}" autocomplete="off"
           enterkeyhint="search" maxlength="120" value="${escHtml(view.query)}">
       </form>
       <div class="observation-places">
         ${appIcon('pin')}<label class="visually-hidden" for="sightingsFilter-place">Plek</label>
-        <select id="sightingsFilter-place" data-primary-filter="place"><option value="">Alle plekken</option></select>
+        <select id="sightingsFilter-place" data-primary-filter="place"><option value="">${th("Alle plekken")}</option></select>
         ${appIcon('chevronDown', 'observation-place-chevron')}
       </div>
         <button type="button" class="sightings-filter-btn" id="sightingsFilterBtn"
           aria-expanded="${view.panelOpen}" aria-controls="sightingsFilterPanel">
           ${appIcon('filter')}
-          Filters <span class="sightings-filter-btn__count" id="sightingsFilterCount" hidden></span>
+          ${th("Filters")} <span class="sightings-filter-btn__count" id="sightingsFilterCount" hidden></span>
         </button>
       </div>
       <div class="sightings-chips" id="sightingsChips"></div>
       <p class="sightings-result" id="sightingsResult" role="status" aria-live="polite"></p>
       <div class="sightings-filter-panel" id="sightingsFilterPanel" ${view.panelOpen ? '' : 'hidden'}>
         <fieldset class="sightings-filter-group">
-          <legend>Weergave</legend>
+          <legend>${th("Weergave")}</legend>
           <div class="observation-layout">
-            <button type="button" data-observation-layout="grid" aria-pressed="true">${appIcon('grid')} Raster</button>
-            <button type="button" data-observation-layout="list" aria-pressed="false">${appIcon('count')} Lijst</button>
+            <button type="button" data-observation-layout="grid" aria-pressed="true">${appIcon('grid')} ${th("Raster")}</button>
+            <button type="button" data-observation-layout="list" aria-pressed="false">${appIcon('count')} ${th("Lijst")}</button>
           </div>
         </fieldset>
         <div class="sightings-primary-filters">
@@ -265,7 +266,7 @@ function renderToolsState(ctx, shown, sightings, placesById) {
   const active = activeFilterCount(view.filters) + Number(Boolean(view.place)) + PRIMARY_FILTERS.filter(({ key }) => view[key]).length;
   countEl.hidden = !active;
   countEl.textContent = active ? String(active) : '';
-  el.querySelector('#sightingsFilterBtn').setAttribute('aria-label', active ? `Filters, ${active} actief` : 'Filters');
+  el.querySelector('#sightingsFilterBtn').setAttribute('aria-label', active ? `Filters, ${active} actief` : t("Filters"));
   el.querySelectorAll('.sightings-filter-option').forEach(btn => {
     btn.setAttribute('aria-pressed', String(view.filters[btn.dataset.group].includes(btn.dataset.value)));
   });
@@ -289,7 +290,7 @@ function renderToolsState(ctx, shown, sightings, placesById) {
   el.querySelector('#sightingsChips').innerHTML = chips.map(([key, label, method]) =>
     `<button type="button" class="sightings-chip" data-chip="${escHtml(key)}"${method ? ` data-observation-method="${method}"` : ''} aria-label="${escHtml(label)} verwijderen">
       <span>${escHtml(label)}</span><span aria-hidden="true">×</span></button>`).join('')
-    + (chips.length > 1 && (shown || !total) ? '<button type="button" class="sightings-chip sightings-chip--clear" id="sightingsClearAll">Wis filters</button>' : '');
+    + (chips.length > 1 && (shown || !total) ? ("<button type=\"button\" class=\"sightings-chip sightings-chip--clear\" id=\"sightingsClearAll\">" + th("Wis filters") + "</button>") : '');
   el.querySelector('#sightingsResult').textContent = !total ? ''
     : (query || active) ? `${shown} van ${total} ${total === 1 ? 'waarneming' : 'waarnemingen'}`
       : `${total} ${total === 1 ? 'waarneming' : 'waarnemingen'}`;
@@ -333,16 +334,16 @@ function renderList(ctx, { keepScroll = true } = {}) {
     wrap.innerHTML = `
       <div class="empty-state sightings-empty">
         ${appIcon('observations', 'ui-icon sightings-empty__icon')}
-        <p>Nog geen waarnemingen.<br>Tik <strong>+</strong> om te beginnen.</p>
+        <p>${th("Nog geen waarnemingen.")}<br>Tik <strong>+</strong> om te beginnen.</p>
       </div>`;
     return;
   }
   if (!shown.length) {
     wrap.innerHTML = `
       <div class="empty-state sightings-noresult" role="status">
-        <p class="sightings-noresult__title">Geen waarnemingen gevonden</p>
+        <p class="sightings-noresult__title">${th("Geen waarnemingen gevonden")}</p>
         <p>Pas je zoekwoord of filters aan.</p>
-        <button type="button" class="btn-secondary" id="sightingsClearAll">Wis filters</button>
+        <button type="button" class="btn-secondary" id="sightingsClearAll">${th("Wis filters")}</button>
       </div>`;
     return;
   }
@@ -427,7 +428,7 @@ function renderGroup(ctx, focusSightingId) {
   const name = bird?.nameNL || rows[0]?.speciesName || 'Onbekende soort';
   if (!rows.length) {
     setObservationTitle?.(name, true);
-    el.innerHTML = `<p class="empty-state">Geen waarnemingen in deze selectie.</p>`;
+    el.innerHTML = `<p class="empty-state">${th("Geen waarnemingen in deze selectie.")}</p>`;
     return;
   }
   const counts = observationCounts(rows, ctx.media);
@@ -442,7 +443,7 @@ function renderGroup(ctx, focusSightingId) {
         <span class="visually-hidden">${countDescription(counts)}</span>
       </div>
     </div>
-    <h2>Waarnemingen</h2>
+    <h2>${th("Waarnemingen")}</h2>
     <ul class="observation-history__rows" id="sightingCards">
       ${rows.map(row => {
         const place = placeOf(row, placesById);
@@ -458,7 +459,7 @@ function renderGroup(ctx, focusSightingId) {
         </button></li>`;
       }).join('')}
     </ul>
-    ${bird && !ctx.example ? '<button class="bird-id-secondary" type="button" id="observationGuide">Bekijk soort in de gids</button>' : ''}
+    ${bird && !ctx.example ? ("<button class=\"bird-id-secondary\" type=\"button\" id=\"observationGuide\">" + th("Bekijk soort in de gids") + "</button>") : ''}
   </section>`;
   const header = el.querySelector('.observation-group__header');
   bindCovers(ctx, [[header, rows]]);

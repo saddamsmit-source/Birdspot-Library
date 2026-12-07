@@ -52,21 +52,25 @@ def main():
       def check_home_spacing():
         assert p.locator('#screen-home [data-signature-route="add"]').count() == 0
         assert p.locator('#fab').is_visible()
-        # 1.27.183 (akkoordbeeld 01): kop · Meer ontdekken · dagfoto in één kader · Vogelfotografie · Weer.
+        # Header · complete photo card · bird finder · discovery · photography · weather.
         assert p.evaluate("""() => {
           const box = id => document.getElementById(id).getBoundingClientRect();
           const header = document.querySelector('#screen-home .app-header').getBoundingClientRect();
           const notes = document.querySelector('.field-featured-notes summary').getBoundingClientRect();
           const more = box('homeMoreFeatures');
-          const gap = more.top - header.bottom;
+          const finder = document.querySelector('.home-identify').getBoundingClientRect();
+          const frame = box('slideshow');
           const photo = document.querySelector('.home-phototip').getBoundingClientRect();
           const weather = document.querySelector('.home-weather').getBoundingClientRect();
-          return gap >= 10 && gap <= 24 &&
+          const gap = (above, below) => below.top - above.bottom;
+          return gap(header, frame) >= 0 && gap(header, frame) <= 24 &&
                  !document.getElementById('statsRow') &&
-                 more.bottom <= box('slideshow').top + 1 &&
-                 Math.abs(photo.top - box('slideshow').bottom - 14) <= 1 &&
+                 gap(frame, finder) >= 4 && gap(frame, finder) <= 18 &&
+                 gap(finder, more) >= 4 && gap(finder, more) <= 18 &&
+                 gap(more, photo) >= 4 && gap(more, photo) <= 26 &&
                  Math.abs(weather.top - photo.bottom - 11) <= 1 &&
-                 notes.bottom <= box('slideshow').bottom;
+                 notes.bottom <= frame.bottom &&
+                 getComputedStyle(document.getElementById('featuredBirdImage')).objectFit === 'contain';
         }""")
 
       p.locator('#recentList .empty-state').wait_for()

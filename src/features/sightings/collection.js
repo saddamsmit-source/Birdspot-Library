@@ -1,3 +1,4 @@
+import { th } from '../../services/locale.js';
 import { getMediaMetadata, sightingAudioType } from '../../data/db.js';
 import { observedBySound, observedVisually, speciesTally } from './evidence.js';
 import { attachSightingMedia } from '../../data/sightings.js';
@@ -60,9 +61,9 @@ export function observationTotals(sightings, media) {
 export function observationStatsMarkup(totals) {
   return `<section class="observation-stats" aria-label="Mijn verzameling">
     <dl><div><dt>${appIcon('bird')}<span class="visually-hidden">Unieke soorten</span></dt><dd id="observedSpeciesTotal">${totals.species}</dd></div>
-    <div><dt>${appIcon('calendarCheck')}<span class="visually-hidden">Waarnemingen</span></dt><dd id="observationTotal">${totals.sightings}</dd></div>
+    <div><dt>${appIcon('calendarCheck')}<span class="visually-hidden">${th("Waarnemingen")}</span></dt><dd id="observationTotal">${totals.sightings}</dd></div>
     <div><dt>${appIcon('camera')}<span class="visually-hidden">Eigen foto’s</span></dt><dd id="observationPhotoTotal">${totals.photos}</dd></div></dl>
-    <button type="button" class="observation-insights">Mijn inzichten ${appIcon('arrowRight')}</button>
+    <button type="button" class="observation-insights">${th("Mijn inzichten")} ${appIcon('arrowRight')}</button>
     </section>`;
 }
 

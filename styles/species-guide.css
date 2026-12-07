@@ -7,13 +7,30 @@
   --guide-muted:#c6c1b6;
   --guide-line:#6e6a60;
   --guide-gold:#ebc777;
-  --guide-selected:var(--guide-gold);
+  --guide-selected:var(--aviandra-gold);
   --guide-selected-ink:#211b0e;
+  --guide-scheme:dark;
   --guide-gutter:clamp(12px,4vw,25px);
 }
 .guide-page, .guide-detail, .guide-comparison-picker {
   color:var(--guide-ink);
-  color-scheme:dark;
+  color-scheme:var(--guide-scheme);
+}
+:root[data-theme="medium"] :is(body:has(#appBackBar[data-active-route="species"]), .guide-page, .guide-detail, .guide-comparison-picker) {
+  --guide-ground:#292e2b;
+  --guide-card:#353e38;
+  --guide-soft:#404b44;
+  --guide-line:#869189;
+}
+:root[data-theme="light"] :is(body:has(#appBackBar[data-active-route="species"]), .guide-page, .guide-detail, .guide-comparison-picker) {
+  --guide-ground:#f8f4e8;
+  --guide-card:#fffcf4;
+  --guide-soft:#eaf0e6;
+  --guide-ink:#172820;
+  --guide-muted:#425d4d;
+  --guide-line:#7b8b81;
+  --guide-gold:#765322;
+  --guide-scheme:light;
 }
 #appBackBar[data-active-route="species"]:not([hidden]) {
   display:grid;
@@ -312,7 +329,8 @@ body:has(#appBackBar[data-active-route="species"])::before { background:var(--gu
   border-radius:4px;
   background:var(--guide-gold);
 }
-#guideCollectionTabs { display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); }
+#guideCollectionTabs { display:grid;grid-template-columns:repeat(3,minmax(0,1fr)); }
+#guideCollectionTabs button { padding-inline:4px; overflow-wrap:anywhere; }
 #guideAlphabet:empty { display:none; }
 #guideAlphabet select { min-height:44px;font-size:.81rem; }
 .guide-page .species-list { display:block;margin:0;padding:0; }
@@ -1515,7 +1533,7 @@ body:has(.guide-detail.open) .signature-lightbox.sd-photo-viewer { background:va
 [data-species-life] .sd-fact strong { font:700 1.15rem/1.16 var(--font-display); }
 
 /* Verspreiding per soort */
-.guide-month-map { margin:0 0 10px;width:100%; }
+.guide-month-map { display:flow-root;margin:0 0 10px;width:100%; }
 .guide-map-context {
   display:flex;justify-content:space-between;align-items:center;gap:6px;
   min-height:28px;margin-bottom:8px;color:var(--guide-muted);font-size:.83rem;

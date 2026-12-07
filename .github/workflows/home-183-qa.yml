@@ -10,6 +10,11 @@ on:
       - "src/data/identificationTraits.js"
       - "styles/aviandra-review.css"
       - "tests/test_aviandra_review.py"
+      - "tests/test_aviandra_vervolg.py"
+      - "src/i18n/**"
+      - "src/services/appearance.js"
+      - "src/services/locale.js"
+      - "src/data/vagrants.js"
       - "tests/test_identification_traits.mjs"
       - "styles/aviandra-home.css"
       - "index.html"
@@ -36,6 +41,7 @@ jobs:
           node --test tests/test_identification_traits.mjs
           python tests/test_app_search.py
           python tests/test_aviandra_review.py --proof-dir tests/screenshots/review184
+          python tests/test_aviandra_vervolg.py --proof-dir tests/screenshots/vervolg185
       - name: Upload screenshot evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -44,4 +50,5 @@ jobs:
           path: |
             tests/screenshots/home183_*.png
             tests/screenshots/review184/*.png
+            tests/screenshots/vervolg185/*.png
           if-no-files-found: ignore

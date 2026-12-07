@@ -1,3 +1,4 @@
+import { t, th } from '../../services/locale.js';
 import { birdIdReviewRows, saveBirdIdReview } from '../../data/birdId.js';
 import { getSightingsSnapshot } from '../../data/sightings.js';
 import { escHtml } from '../../utils/html.js';
@@ -52,10 +53,10 @@ export function mountBirdIdReview(root, { recordingId, interrupted, onClose, onV
     <div class="bird-id-review-scroll">
       ${rows.length ? `<p class="bird-id-review-saved" id="birdIdReviewSaved"><span>${appIcon('check')}</span>
         ${rows.length} ${rows.length === 1 ? 'soort' : 'soorten'} opgeslagen</p>` : ''}
-      <h3 id="birdIdReviewTitle" tabindex="-1">Welke heb je ook gezien?</h3>
+      <h3 id="birdIdReviewTitle" tabindex="-1">${th("Welke heb je ook gezien?")}</h3>
       ${rows.length ? `<p id="birdIdReviewSummary" role="status" aria-atomic="true"></p>
         <p class="bird-id-review-label${confirmColumn ? ' has-confirm' : ''}" aria-hidden="true">${confirmColumn
-          ? '<span>Bevestig soort</span><span>Ook gezien</span>' : 'Ook gezien'}</p>
+          ? ("<span>" + th("Bevestig soort") + "</span><span>" + th("Ook gezien") + "</span>") : 'Ook gezien'}</p>
         <ul class="bird-id-review-rows" aria-labelledby="birdIdReviewTitle">${rows.map(rowMarkup).join('')}</ul>` :
         `<p class="bird-id-review-empty" id="birdIdReviewEmpty">${readFailed ? 'De waarnemingen konden niet worden gelezen.' :
           'Geen geverifieerde soorten in deze opname'}</p>`}
@@ -100,8 +101,8 @@ export function mountBirdIdReview(root, { recordingId, interrupted, onClose, onV
       summary.textContent = `${confirmed - seen} gehoord · ${seen} gezien en gehoord${open ? ` · ${open} onbevestigd` : ''}`;
     }
     if (rows.length) view.querySelector('span').textContent = rows.some(row => !storedConfirmed.has(row.id))
-      ? 'Bekijk opname en suggesties' : 'Bekijk opname en waarnemingen';
-    button.textContent = busy ? 'Wijzigingen opslaan…' : changed() ? 'Wijzigingen opslaan' : 'Klaar';
+      ? t("Bekijk opname en suggesties") : t("Bekijk opname en waarnemingen");
+    button.textContent = busy ? 'Wijzigingen opslaan…' : changed() ? t("Wijzigingen opslaan") : 'Klaar';
     button.disabled = busy;
     view.hidden = changed() > 0;
   }

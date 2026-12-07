@@ -138,9 +138,17 @@ def main():
    if annual.count():
      annual.click()
    p.locator('.sd-distribution-map').wait_for()
-   p.locator('.guide-month-source summary').click()
+   source = p.locator('.guide-month-source > summary')
+   source.wait_for()
+   if source.evaluate('el => el.parentElement.open'):
+     source.click()
+   source.click()
+   expect(p.locator('.guide-source-facts')).to_be_visible()
+   p.get_by_text('Legenda', exact=True).click()
    assert p.locator('.sd-distribution-marks circle').count() >= 3
    assert p.get_by_role('columnheader', name='Openbare meldingen per vak').is_visible()
+   p.get_by_text('Bronlinks', exact=True).click()
+   expect(p.get_by_role('link', name='CC BY 4.0')).to_be_visible()
    print('PASS offline reload, species search, guide photo, playback and distribution',sid,flush=True)
    browser.close()
 if __name__=='__main__':main()

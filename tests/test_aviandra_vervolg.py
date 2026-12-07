@@ -1,0 +1,240 @@
+"""Verify the integrated Aviandra follow-up through its real entry points."""
+import argparse
+import threading
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+from test_aviandra_review import ROOT, VERSION, contrast, home, no_overflow, open_app
+from test_cinematic_wetland import Quiet, Server
+
+
+SIZES = ((320, 568), (360, 780), (390, 844), (430, 932), (1366, 1024))
+LANGUAGES = {
+    'nl': ('Nederlands', 'Profiel & instellingen', 'Instellingen', 'Vogel vinden', 'Visdief', 'Waar', 'Pimpelmees'),
+    'en': ('English', 'Profile & settings', 'Settings', 'Find a bird', 'Common Tern', 'Distribution', 'Eurasian Blue Tit'),
+    'de': ('Deutsch', 'Profil & Einstellungen', 'Einstellungen', 'Vogel bestimmen', 'Flussseeschwalbe', 'Verbreitung', 'Blaumeise'),
+}
+THEMES = ('dark', 'medium', 'light')
+
+
+def settings(page):
+    page.locator('#appAccountButton').click()
+    expect(page.locator('#profileAvatarHeading')).to_be_visible()
+
+
+def select_language(page, language):
+    toggle = page.locator('#profileLanguageToggle')
+    if not toggle.evaluate('el => el.parentElement.open'):
+        toggle.click()
+    target = page.locator(f'.profile-language label:has(input[value="{language}"])')
+    target.click()
+    expect(page.locator('html')).to_have_attribute('lang', language)
+    expect(page.locator('#profileLanguage input:checked')).to_have_value(language)
+    expect(page.locator('#profileLanguageToggle .profile-language__value')).to_have_text(LANGUAGES[language][0])
+    expect(page.locator('#profileAvatarHeading')).to_have_text(LANGUAGES[language][1])
+    assert page.locator('#profileLanguage').evaluate('el => el.open')
+
+
+def select_theme(page, theme):
+    page.locator('#profileOpenSettings').click()
+    expect(page.locator('#settingsHeading')).to_be_visible()
+    page.locator(f'.profile-appearance label:has(input[value="{theme}"])').click()
+    expect(page.locator('html')).to_have_attribute('data-theme', theme)
+    expect(page.locator('.profile-appearance input:checked')).to_have_value(theme)
+    contrast(page, '#settingsHeading', '.profile-review__preferences')
+    page.locator('#screen-profile .profile-back').click()
+    expect(page.locator('#profileAvatarHeading')).to_be_visible()
+
+
+def home_frame(page):
+    expect(page.locator('#featuredBirdImage')).to_be_visible()
+    expect(page.locator('#slideshow')).to_have_attribute('data-bird-id', 'sp165')
+    page.locator('#featuredBirdImage').evaluate('img => img.decode()')
+    geometry = page.evaluate("""() => {
+      const rect = selector => document.querySelector(selector).getBoundingClientRect();
+      const p = rect('#slideshow'), i = rect('#featuredBirdImage'), nav = rect('#app-nav');
+      const f = rect('.home-identify'), m = rect('#homeMoreFeatures'), a = rect('.home-phototip');
+      return {order: p.bottom <= f.top && f.bottom <= m.top && m.bottom <= a.top,
+        full: i.top >= p.top && i.bottom <= p.bottom && i.left >= p.left && i.right <= p.right
+          && getComputedStyle(document.getElementById('featuredBirdImage')).objectFit === 'contain',
+        reachable: f.top < nav.top, plus: rect('#fab').width >= 44};
+    }""")
+    assert all(geometry.values()), geometry
+    contrast(page, '.home-identify strong', '.home-identify')
+    no_overflow(page)
+
+
+def dual_vagrant_route(page, outfile):
+    page.locator('#app-nav [data-route="species"]').click()
+    page.locator('#speciesCollection').click()
+    page.locator('#guideCollectionTabs [data-collection="vagrants"]').click()
+    expect(page.locator('[data-vagrant-section=historic]')).not_to_have_attribute('open', '')
+    assert page.locator('[data-vagrant-section=historic] [data-guide-bird]').evaluate_all('xs => xs.map(x => x.dataset.guideBird).sort()') == ['sp376', 'sp479']
+    page.screenshot(path=str(outfile / '03-Dwaalgasten-Mijn-soorten.png'))
+    search = page.locator('#speciesSearch')
+    search.fill('Ringsnaveleend')
+    page.locator('[data-guide-bird=sp362]').click()
+    expect(page.locator('.guide-detail.open')).to_have_attribute('data-species-id', 'sp362')
+    page.go_back()
+    expect(search).to_have_value('Ringsnaveleend')
+    expect(page.locator('[data-guide-bird=sp362]')).to_be_focused()
+    page.locator('#guideCatalogue').click()
+    page.locator('[data-guide-view="Groepen"]').click()
+    tile = page.locator('[data-guide-group=vagrants]')
+    tile.click()
+    expect(tile).to_have_attribute('aria-pressed', 'true')
+    page.screenshot(path=str(outfile / '04-Dwaalgasten-Groepen.png'))
+    search.fill('Aythya collaris')
+    page.locator('[data-guide-bird=sp362]').click()
+    expect(page.locator('.guide-detail.open')).to_have_attribute('data-species-id', 'sp362')
+    page.go_back()
+    expect(search).to_have_value('Aythya collaris')
+    expect(tile).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('[data-guide-bird=sp362]')).to_be_focused()
+    search.fill('Siberische Lijster')
+    expect(page.locator('[data-vagrant-section=rare] [data-guide-bird=sp537]')).to_be_visible()
+    search.fill('Bandijsvogel')
+    history = page.locator('[data-vagrant-section=historic]')
+    history.locator('summary').click()
+    history.locator('[data-guide-bird=sp479]').click()
+    expect(page.locator('.guide-detail.open')).to_have_attribute('data-species-id', 'sp479')
+    page.go_back()
+    expect(history).to_have_attribute('open', '')
+    print('PASS 1.27.185 Dwaalgasten · beide routes, stabiele ID’s, zoeken, focus, selectie en aanvaarde historische gevallen', flush=True)
+
+
+def finder(page, language, outfile=None):
+    page.locator('.home-identify').click()
+    expect(page.locator('.identify-heading h1')).to_have_text(LANGUAGES[language][3])
+    expect(page.locator('.identify-grid--size small')).to_have_text(['6–20 cm', '21–40 cm', '41–80 cm', '81–170 cm'])
+    expect(page.locator('.identify-grid--legs small')).to_have_text(['1–3 cm', '3–6 cm', '7–15 cm', '16–40 cm'])
+    shapes = page.locator('.identify-grid--bill button svg').evaluate_all("""icons => icons.map(svg => {
+      const view = svg.viewBox.baseVal;
+      return [...svg.querySelectorAll('path,circle')].every(part => {
+        const b = part.getBBox();
+        return b.x > view.x && b.y > view.y && b.x+b.width < view.x+view.width && b.y+b.height < view.y+view.height;
+      });
+    })""")
+    assert shapes == [True] * 4
+    contrast(page, '.identify-heading p', '.identify-screen')
+    contrast(page, '.identify-submit', '.identify-submit')
+    for key in ('blue','yellow','white'):
+        swatch = page.locator(f'[data-field=colors][data-key={key}]')
+        swatch.click()
+    assert page.locator('.identify-grid--colors [aria-pressed=true]').count() == 2
+    expect(page.locator('.identify-notice')).not_to_have_text('')
+    page.locator('.identify-submit').click()
+    result = page.locator('[data-result-bird=sp030]')
+    expect(result).to_contain_text(LANGUAGES[language][6])
+    assert page.locator('[data-result-bird]').count() <= 4
+    result.click()
+    expect(page.locator('.guide-detail.open')).to_have_attribute('data-species-id', 'sp030')
+    expect(page.locator('#guideDetailSpeciesName')).to_have_text(LANGUAGES[language][6])
+    page.go_back()
+    expect(result).to_be_focused()
+    expect(page.locator('[data-field=colors][data-key=yellow]')).to_have_attribute('aria-pressed', 'true')
+    no_overflow(page)
+    if outfile:
+        page.locator('.identify-body').evaluate('el => el.scrollTop=0')
+        page.screenshot(path=str(outfile / '02-Vogel-vinden.png'))
+
+
+def map_route(page, language):
+    page.locator('#homeSearchTrigger').click()
+    page.locator('#homeSearch').fill(LANGUAGES[language][6])
+    page.locator('#appSearchDialog').get_by_role('button', name=LANGUAGES[language][6]).first.click()
+    page.get_by_role('tab', name=LANGUAGES[language][5], exact=True).click()
+    for layer in ('records', 'annual', 'breed'):
+        page.locator(f'[data-month-layer={layer}]').click()
+        expect(page.locator('.guide-map-card')).to_have_attribute('data-active-map-layer', layer)
+        expect(page.locator('.guide-month-svg')).to_be_visible()
+    page.locator('[data-month-layer=records]').click()
+    selector = page.locator('#guideMonthSelect')
+    selector.select_option('7')
+    expect(page.locator('#guideMonthInput')).to_have_attribute('aria-valuetext', {'nl':'juli', 'en':'July', 'de':'Juli'}[language])
+    contrast(page, '.guide-source-facts dt', '.guide-month-source')
+    page.go_back()
+    page.locator('#app-nav [data-route=map]').click()
+    expect(page.locator('#screen-map')).to_be_visible()
+
+
+def weather(page, language, width):
+    pick = page.locator('.home-weather__pick')
+    expect(pick).to_be_visible()
+    title = page.locator('#homeWeatherToggle .home-disclosure__label')
+    for enlarge in (False, True, False):
+        title.evaluate("""(node, large) => { node.style.fontSize = large ? '1.8rem' : '';
+            node.style.letterSpacing = large ? '.08em' : ''; }""", enlarge)
+        a,b = title.bounding_box(), pick.bounding_box()
+        assert a['x']+a['width'] <= b['x']+1 or a['y']+a['height'] <= b['y']+1, (language, width, enlarge, a, b)
+    pick.click()
+    expect(page.get_by_role('dialog')).to_be_visible()
+    page.keyboard.press('Escape')
+    expect(page.get_by_role('dialog')).to_have_count(0)
+
+
+def verify(browser, origin, folder):
+    context = browser.new_context(viewport={'width':390, 'height':844}, is_mobile=True, has_touch=True,
+                                  color_scheme='dark', reduced_motion='reduce')
+    context.add_init_script("""localStorage.setItem('aviandra-location-requested','1');
+      Object.defineProperty(navigator,'geolocation',{value:{getCurrentPosition(_, reject){reject({code:1})},watchPosition(){return 1},clearWatch(){}}});""")
+    page = context.new_page()
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    open_app(page, origin)
+    settings(page)
+    select_theme(page, 'dark')
+    home(page)
+    home_frame(page)
+    page.screenshot(path=str(folder / '01-Home.png'))
+    dual_vagrant_route(page, folder)
+    home(page)
+    finder(page, 'nl', folder)
+    for language in LANGUAGES:
+        home(page)
+        settings(page)
+        select_language(page, language)
+        if language == 'nl':
+            page.screenshot(path=str(folder / '05-Taalkeuze.png'))
+        for theme in THEMES:
+            select_theme(page, theme)
+            if language == 'nl':
+                page.locator('#profileLanguageToggle').evaluate('el => el.parentElement.open = true')
+                page.locator('#main-view').evaluate('el => el.scrollTop=0')
+                page.screenshot(path=str(folder / f'06-Weergave-{theme}.png'))
+            home(page)
+            expect(page.locator('#featuredBirdName')).to_have_text(LANGUAGES[language][4])
+            for width,height in SIZES:
+                page.set_viewport_size({'width':width,'height':height})
+                home_frame(page)
+            page.set_viewport_size({'width':320,'height':568})
+            weather(page, language, 320)
+            finder(page, language)
+            home(page)
+            map_route(page, language)
+            home(page)
+            settings(page)
+            print(f'PASS 1.27.185 {language}/{theme} · 320/360/390/430/1366 Home, 320 weer, zoeken, gids, kaart, profiel en contrast', flush=True)
+    expect(page.locator('#appVersion')).to_have_attribute('data-version', VERSION, timeout=60000)
+    expect(page.locator('#appVersion')).to_have_attribute('data-offline', 'true', timeout=60000)
+    context.set_offline(True)
+    page.reload(wait_until='domcontentloaded')
+    expect(page.locator('html')).to_have_attribute('lang', 'de')
+    expect(page.locator('html')).to_have_attribute('data-theme', 'light')
+    expect(page.locator('#profileAvatarHeading')).to_have_text(LANGUAGES['de'][1])
+    home(page)
+    finder(page, 'de')
+    assert not errors, errors
+    print('PASS 1.27.185 herstart offline · taal, weergave en Vogel vinden blijven beschikbaar', flush=True)
+    context.close()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--proof-dir', type=Path, default=Path('tests/screenshots'))
+    args = parser.parse_args()
+    args.proof_dir.mkdir(parents=True, exist_ok=True)
+    with Server(('127.0.0.1', 0), Quiet) as server, sync_playwright() as pw:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        with pw.chromium.launch() as browser:
+            verify(browser, f'http://127.0.0.1:{server.server_address[1]}/', args.proof_dir)

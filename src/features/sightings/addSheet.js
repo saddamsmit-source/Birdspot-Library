@@ -1,3 +1,4 @@
+import { t, th } from '../../services/locale.js';
 /**
  * Waarneming toevoegen / bewerken — bottom sheet (Fase D)
  *
@@ -192,14 +193,14 @@ function _openSightingForm(mode, initialState, { onSaved, editId, baseUpdatedAt 
       <div class="sheet__handle"></div>
       <div class="sheet__header">
         <span class="sheet__title" id="addSightingTitle" tabindex="-1">${escHtml(title)}</span>
-        <button class="btn-close" id="addSheetCancel" type="button">Annuleer</button>
+        <button class="btn-close" id="addSheetCancel" type="button">${th("Annuleer")}</button>
       </div>
       <div class="sheet__content" id="addSheetContent">
         ${_renderFormBody()}
       </div>
       <div class="sheet__footer">
         <p class="sighting-local-note">Bewaart op dit apparaat</p>
-        <button class="btn-primary" id="addSheetSubmit" type="button">Opslaan</button>
+        <button class="btn-primary" id="addSheetSubmit" type="button">${th("Opslaan")}</button>
       </div>
     </div>`;
 
@@ -440,7 +441,7 @@ function _renderFormBody() {
   return `${reuse}
     <!-- Soort -->
     <div class="form-field">
-      <label class="form-label" for="speciesPickerBtn">Soort <span class="form-required">*</span></label>
+      <label class="form-label" for="speciesPickerBtn">${th("Soort")} <span class="form-required">*</span></label>
       <button class="species-picker-btn" id="speciesPickerBtn" type="button">
         <div class="species-picker-btn__icon" aria-hidden="true">${_svgBird()}</div>
         <div class="species-picker-btn__text">
@@ -472,7 +473,7 @@ function _renderFormBody() {
       <div class="form-row">
         <input type="date" id="sightDate" class="form-input"
           value="${escHtml(_state.date)}" max="${isoToday()}" required>
-        <button class="form-btn-secondary" id="sightDateToday" type="button">Vandaag</button>
+        <button class="form-btn-secondary" id="sightDateToday" type="button">${th("Vandaag")}</button>
       </div>
       <div class="form-row sighting-time-row">
         <input type="time" id="sightTime" class="form-input form-input--time" aria-label="Tijd (optioneel)"
@@ -483,7 +484,7 @@ function _renderFormBody() {
 
     <!-- Locatie -->
     <div class="form-field sighting-form-section">
-      <label class="form-label" for="sightLocation">${appIcon('pin')} Locatie</label>
+      <label class="form-label" for="sightLocation">${appIcon('pin')} ${th("Locatie")}</label>
       <div class="form-row">
         <input type="text" id="sightLocation" class="form-input"
           placeholder="bijv. Nationaal Park De Hoge Veluwe"
@@ -519,11 +520,11 @@ function _renderFormBody() {
       <summary>Meer details</summary>
     <!-- Bron van herkenning -->
     <section class="form-field sighting-source-field" aria-label="Hoe heb je de soort herkend?">
-      <div class="form-label">Herkenning</div>
+      <div class="form-label">${th("Herkenning")}</div>
       <div class="sighting-source-options" id="sightSourceGroup" role="group" aria-label="Herkenningsbron">
         <label class="sighting-source-choice${_state.identificationSource === 'self' ? ' is-selected' : ''}">
           <input type="radio" name="identificationSource" value="self" ${_state.identificationSource === 'self' ? 'checked' : ''}>
-          Eigen herkenning</label>
+          ${th("Eigen herkenning")}</label>
         <label class="sighting-source-choice${_state.identificationSource === 'merlin' ? ' is-selected' : ''}">
           <input type="radio" name="identificationSource" value="merlin" ${_state.identificationSource === 'merlin' ? 'checked' : ''}>
           Merlin Sound ID</label>
@@ -587,7 +588,7 @@ function _renderFormBody() {
 
     <!-- Gedrag -->
     <div class="form-field">
-      <label class="form-label">Gedrag <small>optioneel</small></label>
+      <label class="form-label">${th("Gedrag")} <small>optioneel</small></label>
       <div class="chip-row" id="behaviorChips">
         ${BEHAVIORS.map(b => `
           <button type="button" class="chip${_state.behavior === b ? ' chip--active' : ''}"
@@ -1356,7 +1357,7 @@ async function _submitForm(ov, close, onSaved, { isEdit, editId, ctx }) {
     content.inert = false;
     cancel.disabled = false;
     btn.disabled = false;
-    btn.textContent = ctx.wizard ? 'Waarneming opslaan' : 'Opslaan';
+    btn.textContent = ctx.wizard ? 'Waarneming opslaan' : t("Opslaan");
     if (ctx.wizard) ov.querySelector('#manualPrevious').disabled = false;
     ctx.touched = true;
     ctx.persistDraft?.();   // UX-01A: na een opslagfout staat de invoer ook na herladen nog klaar
@@ -1425,7 +1426,7 @@ function _showSavedActions(saved, onSaved) {
   bar.innerHTML = `
     <span class="saved-actions__text">${escHtml(saved.speciesName)} opgeslagen</span>
     <span class="saved-actions__buttons">
-      <button type="button" class="btn-secondary saved-actions__btn" data-saved-action="view">Bekijk waarneming</button>
+      <button type="button" class="btn-secondary saved-actions__btn" data-saved-action="view">${th("Bekijk waarneming")}</button>
       <button type="button" class="btn-primary saved-actions__btn" data-saved-action="again">Nog één toevoegen</button>
       <button type="button" class="saved-actions__close" data-saved-action="close" aria-label="Melding sluiten">×</button>
     </span>`;

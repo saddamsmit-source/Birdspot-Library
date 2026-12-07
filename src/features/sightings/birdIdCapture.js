@@ -1,3 +1,4 @@
+import { th } from '../../services/locale.js';
 import { mergeBirdIdMoment, recordingLocation, saveBirdIdRecording } from '../../data/birdId.js';
 import { requestPosition } from '../../services/location.js';
 import { escHtml } from '../../utils/html.js';
@@ -46,20 +47,20 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
       <p class="bird-id-status" id="birdIdStatus" role="status"></p>
       <p class="bird-id-model" id="birdIdModel" role="status"></p>
       <section id="birdIdResults" aria-labelledby="birdIdSpeciesHeading" hidden>
-        <h3 id="birdIdSpeciesHeading">Herkende soorten</h3>
+        <h3 id="birdIdSpeciesHeading">${th("Herkende soorten")}</h3>
         <p id="birdIdCount" class="sr-only" role="status"></p>
         <ul class="bird-id-detections"></ul>
       </section>
       <button class="bird-id-secondary" id="birdIdLegacy" type="button">${appIcon('soundwave')} Handmatige geluidsinvoer en eerdere concepten ${appIcon('chevronRight')}</button>
       <div class="bird-id-exit" role="alertdialog" aria-label="Opname stoppen" hidden>
         <p data-exit-text>Stop de opname om haar op te slaan. Je kunt ook doorgaan met opnemen.</p>
-        <button type="button" class="bird-id-secondary" data-exit-stop>Stop opname</button>
+        <button type="button" class="bird-id-secondary" data-exit-stop>${th("Stop opname")}</button>
         <button type="button" class="bird-id-secondary" data-exit-drop hidden>Opname verwijderen</button>
         <button type="button" class="bird-id-secondary" data-exit-stay>Doorgaan</button>
       </div>
     </div>
     <div class="bird-id-dock">
-      <button class="btn-primary bird-id-primary" id="birdIdRecord" type="button">${appIcon('mic')} Start opname</button>
+      <button class="btn-primary bird-id-primary" id="birdIdRecord" type="button">${appIcon('mic')} ${th("Start opname")}</button>
     </div>`;
   const find = id => root.querySelector('#' + id);
   const recordButton = find('birdIdRecord');
@@ -162,8 +163,8 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
         row.innerHTML = `${birdIdPicture(id)}<div class="bird-id-species"><strong>${escHtml(species.nameNL)}</strong>
           <time class="bird-id-last-heard" aria-label="Laatst gedetecteerd"></time></div>
           <div class="bird-id-row-status">
-            <span class="bird-id-heard" hidden>Nu hoorbaar ${appIcon('audioBars')}</span>
-            <span class="bird-id-previous" hidden>Eerder gehoord ${appIcon('audioBars')}</span>
+            <span class="bird-id-heard" hidden>${th("Nu hoorbaar")} ${appIcon('audioBars')}</span>
+            <span class="bird-id-previous" hidden>${th("Eerder gehoord")} ${appIcon('audioBars')}</span>
           </div>`;
         hit = { speciesId: id, speciesName: species.nameNL, row, current: row.querySelector('.bird-id-heard'),
           previous: row.querySelector('.bird-id-previous'), time: row.querySelector('.bird-id-last-heard'), lastAt: 0, moments: [] };
@@ -349,7 +350,7 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
       privacy.hidden = true;
       paintMeter();
       setCount();
-      recordButton.innerHTML = '<span class="bird-id-stop" aria-hidden="true"></span> Stop opname';
+      recordButton.innerHTML = ("<span class=\"bird-id-stop\" aria-hidden=\"true\"></span> " + th("Stop opname"));
       recordButton.disabled = false;
       recordButton.focus();
       session.timer = setInterval(paintMeter, 250);

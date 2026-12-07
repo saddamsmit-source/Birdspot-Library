@@ -10,7 +10,6 @@
  */
 
 import { installNavigation, recordRoute } from './services/navigation.js';
-import './services/gestures.js';
 
 import { renderHome }       from './features/home/view.js';
 import { renderSpecies }    from './features/species/view.js';
@@ -34,6 +33,7 @@ import { OBSERVATION_METHOD_COLORS } from './features/sightings/evidence.js';
 import { drawAccountButton } from './features/profile/avatar.js';
 import { isObservationExample, observationExample } from './features/sightings/observationExample.js';
 import { appIcon } from './utils/icons.js';
+import { t, th } from './services/locale.js';
 
 const startupUrl = new URL(location.href);
 const example = isObservationExample(startupUrl) ? observationExample : null;
@@ -122,7 +122,7 @@ export function navigate(route, { force = false, history: addHistory = true, tar
   backButton.querySelector('.app-backbar__icon').innerHTML = route === 'sightings' || route === 'species' ? appIcon('arrowLeft') : '‹';
   observationTitle.hidden = route !== 'sightings';
   speciesBrand.hidden = route !== 'species';
-  observationTitleText.textContent = 'Mijn waarnemingen';
+  observationTitleText.textContent = t('Mijn waarnemingen');
   accountButton.hidden = route === 'profile';
   const saved = routeViews.get(currentEntry);
   if (saved?.mapView && route === 'map' && !direct) target = { ...target, mapView: saved.mapView };
@@ -154,10 +154,15 @@ export function navigate(route, { force = false, history: addHistory = true, tar
     observationTitleText.textContent = title;
     if (focus) observationTitle.focus({ preventScroll: true });
   };
-  try { result = ROUTES[route].render(screen, { ...target, example, rememberTarget, setObservationTitle, onSearchSelect: selectSearchResult }); }
+  const onLanguageChange = () => {
+    rememberTarget({ profileLanguageOpen: true });
+    navigate(route, { force: true, history: false });
+  };
+  try { result = ROUTES[route].render(screen, { ...target, example, rememberTarget, setObservationTitle,
+    onSearchSelect: selectSearchResult, onLanguageChange }); }
   catch (error) {
     console.error('[Aviandra] Scherm openen mislukt:', route, error);
-    screen.innerHTML = '<section class="route-recovery"><h1>Dit scherm kon niet worden geopend</h1><p>Je gegevens zijn niet verwijderd. Probeer het scherm opnieuw te openen.</p><button type="button">Opnieuw proberen</button></section>';
+    screen.innerHTML = ("<section class=\"route-recovery\"><h1>" + th("Dit scherm kon niet worden geopend") + "</h1><p>" + th("Je gegevens zijn niet verwijderd. Probeer het scherm opnieuw te openen.") + "</p><button type=\"button\">" + th("Opnieuw proberen") + "</button></section>");
     screen.querySelector('button').addEventListener('click',()=>navigate(route,{force:true,history:false}));
   }
   // Sla cleanup-functie op als de render er één retourneert (bijv. renderHome)
@@ -192,7 +197,7 @@ export function navigate(route, { force = false, history: addHistory = true, tar
   if (target.section && route !== 'map' && (direct || !saved)) {
     Promise.resolve(ready).then(() => {
       if (screen.isConnected) focusSection(screen, target.section);
-    }).catch(() => showToast('Dit onderdeel kon niet worden geopend.', 'error'));
+    }).catch(() => showToast(t("Dit onderdeel kon niet worden geopend."), 'error'));
   }
   if (!addHistory && saved?.insightAction && route === 'insights') {
     Promise.resolve(ready).then(() => {

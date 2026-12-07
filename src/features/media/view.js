@@ -1,3 +1,4 @@
+import { th } from '../../services/locale.js';
 /**
  * Birdspot Signature — Media Studio Phase 2
  *
@@ -55,21 +56,21 @@ export function renderMedia(el, { mediaId, onSearchSelect } = {}) {
       '<div class="signature-orbit" aria-hidden="true"></div></header>' +
     '<div class="signature-content">' +
       '<div class="signature-media-summary" aria-label="Jouw mediacollectie">' +
-        '<div><strong id="mediaTotal">—</strong><span>Media</span></div>' +
-        '<div><strong id="mediaFavoritesCount">—</strong><span>Favorieten</span></div>' +
+        ("<div><strong id=\"mediaTotal\">—</strong><span>" + th("Media") + "</span></div>") +
+        ("<div><strong id=\"mediaFavoritesCount\">—</strong><span>" + th("Favorieten") + "</span></div>") +
         '<div><strong id="mediaFilmCount">—</strong><span>Filmselectie</span></div>' +
       '</div>' +
       '<div class="signature-section-head"><div><span class="signature-eyebrow">FOTO’S &amp; VIDEO’S</span>' +
         '<h2>Eigen beelden</h2></div><span id="mediaCount" class="signature-count">Laden…</span></div>' +
       '<div class="signature-media-tools">' +
-        '<label class="signature-media-search-label"><span>Zoeken</span>' +
+        ("<label class=\"signature-media-search-label\"><span>" + th("Zoeken") + "</span>") +
           '<input id="mediaSearch" type="search" placeholder="Soort of locatie…" autocomplete="off"></label>' +
-        '<label class="signature-media-species-label"><span>Soort</span>' +
+        ("<label class=\"signature-media-species-label\"><span>" + th("Soort") + "</span>") +
           '<select id="mediaSpecies" aria-label="Filter op soort"><option value="all">Alle vogelsoorten</option></select></label>' +
       '</div>' +
       '<div class="signature-filterbar" role="group" aria-label="Filter media">' +
         '<button class="signature-filter is-selected" data-media-filter="all" aria-pressed="true">Alles</button>' +
-        '<button class="signature-filter" data-media-filter="photo" aria-pressed="false">Foto’s</button>' +
+        ("<button class=\"signature-filter\" data-media-filter=\"photo\" aria-pressed=\"false\">" + th("Foto’s") + "</button>") +
         '<button class="signature-filter" data-media-filter="video" aria-pressed="false">Video’s</button>' +
         '<button class="signature-filter" data-media-filter="favorites" aria-pressed="false">★ Favorieten</button>' +
         '<button class="signature-filter" data-media-filter="film" aria-pressed="false">'+appIcon('film')+' Mijn film</button>' +
@@ -152,7 +153,7 @@ export function renderMedia(el, { mediaId, onSearchSelect } = {}) {
     if (!shown.length) {
       const message = state.items.length
         ? '<h3>Geen beelden bij deze filters</h3><p>Probeer een andere soort of zoekterm.</p>' +
-          '<button class="field-action" id="mediaReset" type="button">Wis filters</button>'
+          ("<button class=\"field-action\" id=\"mediaReset\" type=\"button\">" + th("Wis filters") + "</button>")
         : '<h3>Begin met je eerste vogelmoment</h3><p>Voeg bij een waarneming een foto of video toe. Die vind je hier terug.</p>' +
           '<button class="field-action field-action--primary" id="mediaFirstSighting" type="button">+ Waarneming toevoegen</button>';
       gallery.innerHTML = '<div class="signature-empty field-media-empty"><span aria-hidden="true">◇</span>' +
@@ -176,7 +177,7 @@ export function renderMedia(el, { mediaId, onSearchSelect } = {}) {
           (item.possibleDuplicate?'<span class="signature-possible-duplicate" title="Metadata komt overeen; geen bevestigde dubbele foto">Mogelijk dubbel</span>':'')+
           '</div><div class="signature-media-meta"><strong>'+name+'</strong><span>'+where+(date?' · '+date:'')+'</span></div>' +
           '<div class="signature-media-actions">' +
-          '<button type="button" data-media-fav="'+id+'" aria-pressed="'+loved+'" aria-label="'+(loved?'Verwijder favoriet':'Markeer als favoriet')+': '+name+'" class="'+(loved?'is-on':'')+'"><span aria-hidden="true">'+(loved?'★':'☆')+'</span> Favoriet</button>' +
+          '<button type="button" data-media-fav="'+id+'" aria-pressed="'+loved+'" aria-label="'+(loved?'Verwijder favoriet':'Markeer als favoriet')+': '+name+'" class="'+(loved?'is-on':'')+'"><span aria-hidden="true">'+(loved?'★':'☆')+("</span> " + th("Favoriet") + "</button>") +
           '<button type="button" data-media-film="'+id+'" aria-pressed="'+selected+'" aria-label="'+(selected?'Haal uit filmselectie':'Voeg toe aan filmselectie')+': '+name+'" class="'+(selected?'is-on':'')+'"><span aria-hidden="true">'+(selected?'✓':appIcon('film'))+'</span> Film</button>' +
           '</div></article>';
       }).join('');

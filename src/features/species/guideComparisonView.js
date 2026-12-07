@@ -1,3 +1,4 @@
+import { speciesName, th } from '../../services/locale.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
@@ -55,12 +56,12 @@ const samePair = (pair, own, other) => Boolean(own && other &&
 function comparisonCard(bird, photo, label, index, separateLabel = false) {
   const framing = photo && JUVENILE_FRAMING[photo.image];
   const content = photo
-    ? `<button type="button" class="guide-compare-photo" data-compare-zoom="${index}" data-compare-image="${escHtml(assetUrl(photo.image))}" aria-label="Vergroot ${escHtml(bird.nameNL)}">
+    ? `<button type="button" class="guide-compare-photo" data-compare-zoom="${index}" data-compare-image="${escHtml(assetUrl(photo.image))}" aria-label="Vergroot ${escHtml(speciesName(bird))}">
         <img src="${escHtml(guideDisplaySource(photo))}" alt="${escHtml(photo.alt || bird.nameNL)}"${framing ? ` data-compare-framing="${framing}"` : ''}>
         ${appIcon('search')}</button>${photoInfoMarkup(photo)}`
     : `<div class="guide-compare-missing">${appIcon('bird')}<span>Geen foto voor ${escHtml(label.toLowerCase())}</span></div>`;
   return `<article><div class="guide-compare-image photo-info-frame">${content}</div>
-    <div class="guide-compare-name"><h3>${escHtml(bird.nameNL)}</h3><p lang="la">${escHtml(bird.nameSci)}</p>
+    <div class="guide-compare-name"><h3>${escHtml(speciesName(bird))}</h3><p lang="la">${escHtml(bird.nameSci)}</p>
       ${separateLabel ? `<span class="guide-compare-photo-label">${escHtml(label)}</span>` : ''}</div>
   </article>`;
 }
@@ -77,7 +78,7 @@ function featuresMarkup(set) {
 
 function differenceTable(left, right, role, rows = alignedComparisonRows(left.id, right.id, role)) {
   if (!rows.length) return '<p class="guide-compare-note">Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.</p>';
-  return `<table><thead class="sr-only"><tr><th>Kenmerk</th><th>${escHtml(left.nameNL)}</th><th>${escHtml(right.nameNL)}</th></tr></thead>
+  return `<table><thead class="sr-only"><tr><th>${th("Kenmerk")}</th><th>${escHtml(speciesName(left))}</th><th>${escHtml(speciesName(right))}</th></tr></thead>
     <tbody>${rows.map(({label,own,other}) => `<tr>
       <th scope="row">${escHtml(label || 'Kenmerk')}</th><td>${escHtml(own || '—')}</td><td>${escHtml(other || '—')}</td>
       </tr>`).join('')}</tbody></table>`;
@@ -87,7 +88,7 @@ function modelPane(left, right) {
   const titPair = [left.id,right.id].every(id => id === 'sp029' || id === 'sp030');
   return `<div class="guide-model-stage" data-m3d-stage hidden>
     ${[[left,'a'],[right,'b']].map(([bird,key]) => `<article class="guide-model-card">
-      <header><h3>${escHtml(bird.nameNL)}</h3><p data-vp="${key}"></p></header>
+      <header><h3>${escHtml(speciesName(bird))}</h3><p data-vp="${key}"></p></header>
       <div class="guide-model-frame" data-m3d-viewport="${key}"></div></article>`).join('')}
     <canvas class="m3d-canvas" tabindex="0" aria-label="3D-modellen. Sleep of gebruik de pijltjestoetsen om te draaien. Gebruik plus en min om te zoomen."></canvas>
   </div>
@@ -102,8 +103,8 @@ function modelPane(left, right) {
       <button type="button" data-view="top" aria-pressed="false">Boven</button>
     </div>
     <div class="guide-model-targets" data-m3d-targets role="group" aria-label="Welk model wil je bedienen?" hidden>
-      <button type="button" data-m3d-target="a" aria-pressed="true">${escHtml(left.nameNL)}</button>
-      <button type="button" data-m3d-target="b" aria-pressed="false">${escHtml(right.nameNL)}</button>
+      <button type="button" data-m3d-target="a" aria-pressed="true">${escHtml(speciesName(left))}</button>
+      <button type="button" data-m3d-target="b" aria-pressed="false">${escHtml(speciesName(right))}</button>
     </div>
     <div class="guide-model-meta">
       <div>
@@ -122,7 +123,7 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose, 
   overlay.innerHTML = `<div class="sheet guide-compare-panel" role="dialog" aria-labelledby="guideCompareTitle">
     <div class="guide-compare-top"><button type="button" class="guide-compare-back" aria-label="Terug naar soortdetail">${appIcon('back')}</button>
       <div class="guide-brand"><img src="${assetUrl('icons/aviandra-emblem.svg')}" alt="" width="34" height="34"><span class="aviandra-wordmark">Aviandra</span></div></div>
-    <div class="guide-compare-body"><h2 id="guideCompareTitle">Vergelijk soorten</h2>
+    <div class="guide-compare-body"><h2 id="guideCompareTitle">${th("Vergelijk soorten")}</h2>
       <div class="guide-compare-modes" role="group" aria-label="Vergelijkingsmodus">
         ${MODES.map(([id,label,icon]) => `<button type="button" data-compare-mode="${id}" aria-pressed="false">${appIcon(icon)}<span>${label}</span></button>`).join('')}
       </div>
@@ -229,7 +230,7 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose, 
       if (!photoButton) status = 'Foto niet beschikbaar.';
       else if (photo.image !== checkedPortrait(bird.id)?.image) status = 'Voor deze variant is geen markering gecontroleerd.';
       else if (!point) status = 'Kenmerk op deze foto niet goed zichtbaar.';
-      return `<div><dt>${escHtml(bird.nameNL)}</dt><dd>${escHtml(text)}
+      return `<div><dt>${escHtml(speciesName(bird))}</dt><dd>${escHtml(text)}
         ${status ? `<small>${status}</small>` : ''}</dd></div>`;
     });
     pane.querySelector('[data-compare-feature-explanation]').innerHTML =
@@ -345,8 +346,8 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose, 
         ${featureSet ? featuresMarkup(featureSet) : ''}`;
       renderRole();
     } else if (mode === 'audio') {
-      pane.innerHTML = `<div class="guide-compare-sound">${[left,right].map(bird => `<section aria-label="Geluid van ${escHtml(bird.nameNL)}">
-        <h3>${escHtml(bird.nameNL)}</h3>${GUIDE_AUDIO[bird.id]?.length ? '' : '<p>Geen afspeelbare bronopname.</p>'}${voicePanel(bird,null,voiceDetails(bird))}
+      pane.innerHTML = `<div class="guide-compare-sound">${[left,right].map(bird => `<section aria-label="Geluid van ${escHtml(speciesName(bird))}">
+        <h3>${escHtml(speciesName(bird))}</h3>${GUIDE_AUDIO[bird.id]?.length ? '' : '<p>Geen afspeelbare bronopname.</p>'}${voicePanel(bird,null,voiceDetails(bird))}
         </section>`).join('')}</div><div class="guide-compare-picker-row">${CHOOSE}</div>`;
     } else {
       void renderModels();

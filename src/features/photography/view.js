@@ -1,3 +1,4 @@
+import { th, t } from '../../services/locale.js';
 import { fieldWeatherIsStale, loadFieldWeather } from '../../services/fieldWeather.js';
 import { FIELD_REFRESH_MS, resolveLocation, setManualLocation } from '../../services/location.js';
 import { escHtml } from '../../utils/html.js';
@@ -31,8 +32,8 @@ function choices(group, options, selected) {
 
 function lightMarkup(cameraPage) {
   return `<section class="${cameraPage ? 'photography__card' : 'photography__light-overview'}" aria-labelledby="photoTodayTitle">
-    <h2 id="photoTodayTitle" tabindex="-1">Licht vandaag</h2>
-    <div class="photography__choices photography__hours" role="group" aria-label="Tijd" data-photo-hours>
+    <h2 id="photoTodayTitle" tabindex="-1">${th("Licht vandaag")}</h2>
+    <div class="photography__choices photography__hours" role="group" aria-label="${th("Tijd")}" data-photo-hours>
       <button type="button" data-photo-hour="now" aria-pressed="true">Nu</button>
     </div>
     <div class="photography__weather-tip" role="status">
@@ -47,7 +48,7 @@ function cameraMarkup(camera, species, cameraPage) {
   return `${lightMarkup(cameraPage)}
     <section aria-labelledby="photoCameraTitle" data-photo-settings>
       <div class="photography__card">
-        <h2 id="photoCameraTitle">Foto-instellingen</h2>
+        <h2 id="photoCameraTitle">${th("Foto-instellingen")}</h2>
         <div class="photography__choices" role="group" aria-label="Vogel">${choices('motion', MOTIONS, camera.motion)}</div>
         <div class="photography__settings" role="status">
           ${adviceValues(EMPTY_ADVICE)}
@@ -55,19 +56,19 @@ function cameraMarkup(camera, species, cameraPage) {
         </div>
       </div>
       <details class="photography__card photography__options photography__adjust" open>
-        <summary>Licht en afstand aanpassen ${appIcon('chevronDown')}</summary>
+        <summary>${th("Licht en afstand aanpassen")} ${appIcon('chevronDown')}</summary>
         <fieldset>
-          <legend>Licht</legend>
+          <legend>${th("Licht")}</legend>
           <div class="photography__choices--light">${choices('light', LIGHT_CHOICES, camera.light)}</div>
         </fieldset>
         <fieldset>
-          <legend>Afstand</legend>
+          <legend>${th("Afstand")}</legend>
           <div class="photography__choices--light">${choices('distance', DISTANCES, camera.distance)}</div>
         </fieldset>
       </details>
     </section>
-    <button type="button" class="photography__location" data-photo-location-pick aria-label="Weerlocatie" aria-describedby="photoWeatherPlace">
-      ${appIcon('pin')}<span><strong>Weerlocatie</strong><small id="photoWeatherPlace" data-photo-location>Locatie bepalen…</small></span>${appIcon('chevronRight')}
+    <button type="button" class="photography__location" data-photo-location-pick aria-label="${th("Weerlocatie")}" aria-describedby="photoWeatherPlace">
+      ${appIcon('pin')}<span><strong>${th("Weerlocatie")}</strong><small id="photoWeatherPlace" data-photo-location>${th("Locatie bepalen…")}</small></span>${appIcon('chevronRight')}
     </button>
     ${species?.photoTip ? `<section class="photography__card"><h2>Fotografeer ${escHtml(species.nameNL)}</h2><p>${escHtml(species.photoTip)}</p></section>` : ''}`;
 }
@@ -84,13 +85,13 @@ export function renderPhotography(el, { speciesId, photoKey, photoTheme, photoTa
 
   el.innerHTML = `<article class="photography">
     <header class="photography__header">
-      <button type="button" class="photography__back" aria-label="Terug">${appIcon('chevronRight')}</button>
-      <h1 tabindex="-1"${species ? ' aria-describedby="photoSpecies"' : ''}>Vogelfotografie</h1>
+      <button type="button" class="photography__back" aria-label="${th("Terug")}">${appIcon('chevronRight')}</button>
+      <h1 tabindex="-1"${species ? ' aria-describedby="photoSpecies"' : ''}>${th("Vogelfotografie")}</h1>
       ${species ? `<span class="photography__species sr-only" id="photoSpecies">${escHtml(species.nameNL)}</span>` : ''}
     </header>
-    <div class="photography__tabs" role="tablist" aria-label="Vogelfotografie">
-      <button type="button" role="tab" id="photoTipsTab" aria-controls="photoTipsPanel" aria-selected="true">Tips &amp; tricks</button>
-      <button type="button" role="tab" id="photoQuizTab" aria-controls="photoQuizPanel" aria-selected="false" tabindex="-1">Instellingenquiz</button>
+    <div class="photography__tabs" role="tablist" aria-label="${th("Vogelfotografie")}">
+      <button type="button" role="tab" id="photoTipsTab" aria-controls="photoTipsPanel" aria-selected="true">${th("Tips & tricks")}</button>
+      <button type="button" role="tab" id="photoQuizTab" aria-controls="photoQuizPanel" aria-selected="false" tabindex="-1">${th("Instellingenquiz")}</button>
     </div>
     <div id="photoTipsPanel" role="tabpanel" aria-labelledby="photoTipsTab">${tipsMarkup}</div>
     <div id="photoQuizPanel" role="tabpanel" aria-labelledby="photoQuizTab" hidden></div>
@@ -154,7 +155,7 @@ export function renderPhotography(el, { speciesId, photoKey, photoTheme, photoTa
     source.hidden = Boolean(warning);
     source.classList.toggle('sr-only',camera.light === 'auto' && Boolean(observedLight));
     source.textContent = camera.light !== 'auto' ? `${photoLightLabel(light)} · zelf gekozen`
-      : observedLight ? `${photoLightLabel(light)} · automatisch` : 'Startadvies bij bewolking';
+      : observedLight ? `${photoLightLabel(light)} · automatisch` : t("Startadvies bij bewolking");
     const note = by('[data-photo-tip]');
     note.hidden = !warning;
     note.textContent = warning ? tip.text : advice.tip;

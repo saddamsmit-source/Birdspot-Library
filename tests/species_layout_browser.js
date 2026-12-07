@@ -101,10 +101,14 @@ async ({ action, birds = [] }) => {
         }
         if (key === 'herkenning') {
             const missing = panel.querySelector('.guide-hero-missing');
-            const upload = panel.querySelector('[data-guide-slot="hero"] > .sd-guide-action');
+            const upload = panel.querySelector('.sd-guide-action,.sd-guide-cover-choices');
             if (bird.photos ? missing || !panel.querySelector('.sd-guide-stock img') :
                 !missing?.getClientRects().length || missing.textContent.trim() !== 'Gidsfoto ontbreekt') errors.push('gidsfototoestand wijkt af');
-            if (!upload?.getClientRects().length || upload.disabled) errors.push('+ Eigen foto is niet beschikbaar');
+            if (upload || panel.querySelector('.sd-guide-stock img[src^="blob:"]')) errors.push('persoonlijk beeld of uploadactie in de gids');
+        }
+        if (key === 'mijn' && (!panel.querySelector('#speciesDetailPhotos')?.getClientRects().length ||
+            !panel.querySelector('#sdAllSightings')?.getClientRects().length)) {
+            errors.push('persoonlijke media of waarnemingen niet bereikbaar');
         }
         if (key === 'waar' && !bird.layers.length) {
             const notice = panel.querySelector('.guide-map-unavailable');

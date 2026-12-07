@@ -113,6 +113,7 @@ def main():
 
         # ── V5 profiel en statistiek ─────────────────────────────────
         page.evaluate("async () => { const a = await import('/src/app.js'); a.navigate('profile', { force: true }); }")
+        page.locator('#profileOpenLists').click()
         page.locator('#profileSkippedNote').wait_for(timeout=10000)
         skipped = page.locator('#profileSkippedNote').inner_text()
         counts = page.evaluate("""async () => { const s = await import('/src/features/profile/stats.js'); const sp = await import('/src/data/species.js');

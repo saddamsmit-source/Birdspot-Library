@@ -1,3 +1,4 @@
+import { th } from '../../services/locale.js';
 /**
  * Pinkiezer (K2): vaste pin in het midden; schuif en zoom de kaart eronder.
  * Coördinaten handmatig invullen blijft mogelijk (ook offline, zonder Leaflet).
@@ -28,7 +29,7 @@ export function openPinPicker({lat=null,lon=null,onConfirm=()=>{},onClose=()=>{}
         '<button id="pinCancel" type="button" aria-label="Sluit kaartkiezer">×</button></header>'+
       '<div class="manual-pin-mapwrap"><div id="pinLocationMap" class="manual-pin-map" aria-label="Kaart; de pin in het midden is de gekozen plek"></div>'+
         centerPinMarkup('pinCenterPin')+
-        '<button type="button" class="map-icon-btn map-layer-btn manual-pin-layer" id="pinLayerBtn" aria-pressed="false"><span id="pinLayerLabel">Luchtfoto</span></button></div>'+
+        ("<button type=\"button\" class=\"map-icon-btn map-layer-btn manual-pin-layer\" id=\"pinLayerBtn\" aria-pressed=\"false\"><span id=\"pinLayerLabel\">" + th("Luchtfoto") + "</span></button></div>")+
       '<p id="pinMapStatus" class="manual-pin-status" role="status">Kaart wordt geladen…</p>'+
       '<div class="manual-pin-coords">'+
         '<label>Breedtegraad<input id="pinLat" type="number" step="any" min="-90" max="90" inputmode="decimal" placeholder="bijv. 51.59"></label>'+

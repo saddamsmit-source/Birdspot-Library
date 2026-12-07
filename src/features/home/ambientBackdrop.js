@@ -1,3 +1,4 @@
+import { t } from '../../services/locale.js';
 /**
  * Birdspot Signature · smooth cinematic marsh ambience
  *
@@ -106,7 +107,7 @@ export function initAmbientBackdrop(el,ctx){
     if(toggle){
       toggle.textContent=manualPause?'▶':'Ⅱ';
       toggle.setAttribute('aria-label',manualPause?
-        'Hervat bewegende natuurachtergrond':'Pauzeer bewegende natuurachtergrond');
+        t("Hervat bewegende natuurachtergrond"):t("Pauzeer bewegende natuurachtergrond"));
     }
     if(paused){video.pause();return;}
     if(!loaded&&!failed){

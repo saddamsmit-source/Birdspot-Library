@@ -1,3 +1,4 @@
+import { th } from '../../services/locale.js';
 import { getSightings, updateSighting } from '../../data/sightings.js';
 import { BIRD_ID_AREA_METERS, birdIdReviewRows, deleteBirdIdRecording, groupBirdIdRecordings, isBirdIdRecording, labelBirdIdLocation, listBirdIdRecordings } from '../../data/birdId.js';
 import { getPhoto } from '../../data/db.js';
@@ -109,7 +110,7 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
       ${observationsTabs('sound')}
       <div class="observation-area">
         <label for="birdIdArea">Gebied</label>
-        <select id="birdIdArea"><option value="">Alle gebieden</option>${groups.map(group =>
+        <select id="birdIdArea"><option value="">${th("Alle gebieden")}</option>${groups.map(group =>
           `<option value="${escHtml(group.id)}">${escHtml(group.label)}</option>`).join('')}</select>
       </div>
       <section id="observationPanel" class="bird-id-journal" role="tabpanel" aria-labelledby="observationTab-sound"></section>`;
@@ -190,7 +191,7 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
         <span><strong>${escHtml(speciesById.get(row.speciesId)?.nameNL ?? row.speciesName)}</strong>
         <small>${countsForList(row) ? escHtml(OBSERVATION_METHODS[row.observationMethod] || methodLabel(row)) : 'Onbevestigde suggestie'}</small></span>
         ${appIcon('chevronRight')}</button></li>`).join('')}</ul>
-      ${birdIdReviewRows(rows, id).length ? '<button type="button" class="bird-id-secondary bird-id-review-entry" data-review-recording>Welke heb je ook gezien?</button>' : ''}
+      ${birdIdReviewRows(rows, id).length ? ("<button type=\"button\" class=\"bird-id-secondary bird-id-review-entry\" data-review-recording>" + th("Welke heb je ook gezien?") + "</button>") : ''}
     </section>`;
   }
 
@@ -214,11 +215,11 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
         ${sighting ? `
           <div class="bird-id-recording__actions" data-observation-id="${escHtml(sighting.id)}">
             <p>${escHtml(methodLabel(sighting))} · <span data-confirmed>${countsForList(sighting) ? 'Zelf bevestigd' : 'Onbevestigd'}</span></p>
-            <button type="button" class="bird-id-secondary" data-confirm-sound ${countsForList(sighting) ? 'hidden' : ''}>Bevestig soort</button>
-            <button type="button" class="bird-id-secondary" data-review-recording ${reviewable ? '' : 'hidden'}>Welke heb je ook gezien?</button>
-            <button type="button" class="bird-id-secondary" data-add-sound-photo>${appIcon('camera')} Foto toevoegen</button>
+            <button type="button" class="bird-id-secondary" data-confirm-sound ${countsForList(sighting) ? 'hidden' : ''}>${th("Bevestig soort")}</button>
+            <button type="button" class="bird-id-secondary" data-review-recording ${reviewable ? '' : 'hidden'}>${th("Welke heb je ook gezien?")}</button>
+            <button type="button" class="bird-id-secondary" data-add-sound-photo>${appIcon('camera')} ${th("Foto toevoegen")}</button>
             <p data-photo-count ${mediaLabel(attachments) ? '' : 'hidden'}>${mediaLabel(attachments)}</p>
-            <button type="button" class="bird-id-secondary" data-add-sound-video>${appIcon('film')} Video toevoegen</button>
+            <button type="button" class="bird-id-secondary" data-add-sound-video>${appIcon('film')} ${th("Video toevoegen")}</button>
             <button type="button" class="bird-id-secondary" data-add-sound-pin>${appIcon('pin')} ${coords ? 'Pin wijzigen' : 'Pin toevoegen'}</button>
           </div>` : ''}
         <button type="button" class="bird-id-secondary" data-remove-recording>Opname verwijderen</button>

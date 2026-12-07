@@ -1,3 +1,4 @@
+import { speciesName, t } from '../../services/locale.js';
 /**
  * Dagfoto op Home. De foto wisselt bij lokale middernacht of bij hervatten.
  * Herkenning en aanwezigheid komen uit Birdspot's eigen soortendatabase.
@@ -77,14 +78,15 @@ export function initFeaturedBird(el, ctx) {
     const info = birdInfo(bird);
     stage.dataset.birdId = bird.id;
     const hasSpeciesCard = byId.has(bird.id);
+    const displayName = speciesName(byId.get(bird.id)) || bird.nl;
     speciesButton.dataset.featuredSpecies = hasSpeciesCard ? bird.id : '';
-    speciesButton.querySelector('[data-featured-label]').textContent = hasSpeciesCard ? 'Bekijk soortkaart' : 'Open soortengids';
+    speciesButton.querySelector('[data-featured-label]').textContent = hasSpeciesCard ? t("Bekijk soortkaart") : t("Open soortengids");
     stage.classList.remove('has-photo');
-    photo.alt = bird.nl + (bird.pose === 'vlucht' ? ' in vlucht' : '');
+    photo.alt = bird.pose === 'vlucht' ? displayName + ' · ' + t('In vlucht') : displayName;
     photo.style.objectPosition = `${bird.focusX ?? 50}% center`;
     photo.src = assetUrl(bird.image);
-    if (group) group.textContent = bird.groupLabel;
-    name.textContent = bird.nl;
+    if (group) group.textContent = t(bird.groupLabel);
+    name.textContent = displayName;
     latin.textContent = bird.latin;
     for (const [element, key] of quickRows) {
       if (!element) continue;

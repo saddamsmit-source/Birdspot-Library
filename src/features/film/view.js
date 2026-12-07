@@ -1,3 +1,4 @@
+import { th } from '../../services/locale.js';
 /**
  * Aviandra Film Studio — premium client-only movie editor.
  * Uses existing Phase 2 film selection; exports a silent movie locally where
@@ -27,7 +28,7 @@ export function renderFilmStudio(el) {
   el.innerHTML =
     '<header class="film-studio-hero"><span class="signature-kicker">AVIANDRA / THE CREATIVE STUDIO</span>' +
       '<div class="film-studio-orbit" aria-hidden="true"></div>' +
-      '<h1>Wildlife Film Studio</h1>' +
+      ("<h1>" + th("Wildlife Film Studio") + "</h1>") +
       '<p>Van jouw vogelmomenten naar een persoonlijk, filmisch verhaal.</p>' +
       '<button type="button" class="film-studio-return" id="filmBackToMedia">← Mijn Media Studio</button>' +
     '</header>' +

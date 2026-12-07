@@ -65,9 +65,11 @@ def main():
                       wait_until="domcontentloaded")
             page.locator("#featuredBirdName").wait_for(timeout=12000)
             assert page.locator("#featuredBirdName").inner_text().strip() != ""
-            # 1.27.183 (akkoordbeeld 01): geen snelvakken op Home; Meer ontdekken staat direct onder zoeken.
+            # The entire daily photo card comes before the discovery actions.
             assert page.locator("#statsRow").count() == 0
-            assert page.locator("#screen-home .app-header + #homeMoreFeatures").count() == 1
+            assert page.locator("#screen-home .app-header + #appSearchDialog + #slideshow + .home-identify + #homeMoreFeatures + .home-phototip").count() == 1
+            assert page.locator("#slideshow .field-featured-actions").is_visible()
+            assert page.locator("#fab").is_visible()
             page.screenshot(path=str(SHOTS / "signature_home_390.png"), full_page=True)
 
             page.locator("#stat-photos").click()

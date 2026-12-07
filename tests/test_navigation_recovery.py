@@ -77,14 +77,24 @@ def main():
    assert p.locator('#speciesSearch').input_value()=='Winterkoning'
    p.go_back();p.locator('#screen-home').wait_for()
    p.go_forward();p.locator('#screen-species').wait_for()
-   # Native page pinch is blocked outside Leaflet, while events reach map handling.
+   # The browser can zoom both on the form and outside the app's map controls.
+   p.locator('#speciesSearch').focus()
+   expect(p.locator('#speciesSearch')).to_be_focused()
+   session=ctx.new_cdp_session(p)
+   session.send('Emulation.setPageScaleFactor', {'pageScaleFactor': 2})
+   assert p.evaluate('visualViewport.scale') >= 1.99
+   expect(p.locator('#speciesSearch')).to_be_focused()
+   session.send('Emulation.setPageScaleFactor', {'pageScaleFactor': 1})
+   viewport = p.locator('meta[name="viewport"]').get_attribute('content').lower().replace(' ', '')
+   assert 'user-scalable=no' not in viewport
+   maxima = [float(part.split('=')[1]) for part in viewport.split(',') if part.startswith('maximum-scale=')]
+   assert not maxima or maxima[0] >= 2
    p.locator('[data-route="map"]').click();p.locator('.leaflet-container').wait_for()
    result=p.evaluate('''()=>{
     const dispatch=target=>{const e=new Event('touchmove',{bubbles:true,cancelable:true});Object.defineProperty(e,'touches',{value:[{},{}]});target.dispatchEvent(e);return e.defaultPrevented;};
     return {page:dispatch(document.body),map:dispatch(document.querySelector('.leaflet-container'))};
    }''')
-   assert result=={'page':True,'map':False},result
-   assert 'maximum-scale=1' in p.locator('meta[name="viewport"]').get_attribute('content')
+   assert result=={'page':False,'map':False},result
    p.locator('#mapAddPinBtn').click();p.locator('#mapPinPanel').wait_for();p.go_back()
    assert p.locator('#mapPinPanel').is_hidden() and p.locator('#screen-map').is_visible()
    assert not errors,errors

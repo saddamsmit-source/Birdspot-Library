@@ -1,3 +1,4 @@
+import { t, th } from '../../services/locale.js';
 /**
  * Aviandra Signature — Personal Birding Journal Phase 3
  * The user's existing sightings are the one source of truth.
@@ -52,7 +53,7 @@ export function renderJournal(el, {
       '<ul class="phase3-method-list" aria-describedby="journalMethodsHint"></ul></section>'+
     '<div class="phase3-journal-feature" id="journalFeature" hidden></div>';
   const results='<section class="phase3-journal-search-panel" aria-labelledby="journalResultsTitle">' +
-    '<div class="signature-section-head"><h2 id="journalResultsTitle" tabindex="-1">Mijn waarnemingen</h2>'+
+    ("<div class=\"signature-section-head\"><h2 id=\"journalResultsTitle\" tabindex=\"-1\">" + th("Mijn waarnemingen") + "</h2>")+
       '<span id="journalResultsCount" class="signature-count" role="status"></span></div>' +
     '<div class="phase3-journal-selection" id="journalSelection" hidden>'+
       '<div><span id="journalSelectionKind" class="phase3-journal-selection-kind"></span>'+
@@ -61,7 +62,7 @@ export function renderJournal(el, {
         '<button type="button" id="journalClearMethod" class="phase3-filter-chip" hidden></button>'+
         '<button type="button" id="journalClearSelection">Wis extra filters</button></div></div>'+
     '<div class="phase3-journal-filters">' +
-      '<label>Zoeken<input id="journalSearch" type="search" placeholder="Vogel, locatie of notitie…" autocomplete="off"></label>' +
+      ("<label>" + th("Zoeken") + "<input id=\"journalSearch\" type=\"search\" placeholder=\"Vogel, locatie of notitie…\" autocomplete=\"off\"></label>") +
       '<label>Jaar<select id="journalYear" aria-label="Filter dagboek op jaar"><option value="all">Alle jaren</option></select></label>' +
       '<label>Groeperen<select id="journalGrouping"><option value="day">Per dag</option><option value="month">Per maand</option></select></label>'+
       '<label>Volgorde<select id="journalSort" aria-label="Sorteer dagboek">' +
@@ -225,7 +226,7 @@ export function renderJournal(el, {
       selectedSpecies&&items.find(s=>s.speciesId===selectedSpecies)?.speciesName,
       FIELD_FILTERS[selectedFilter]?.label,query&&`Zoekterm ‘${query}’`].filter(Boolean);
     selection.hidden=!labels.length && !(resultsFirst && year!=='all');
-    selection.querySelector('#journalSelectionKind').textContent=labels.length?'Actieve filters':'Geselecteerd jaar';
+    selection.querySelector('#journalSelectionKind').textContent=labels.length?t("Actieve filters"):'Geselecteerd jaar';
     selection.querySelector('#journalSelectionLabel').textContent=
       [...(year==='all'?[]:[year]),...labels].join(' · ');
     selection.querySelector('#journalClearSelection').hidden=!labels.length;
@@ -243,7 +244,7 @@ export function renderJournal(el, {
     more.hidden=filtered.length<=shown.length;
     if(!shown.length){
       timeline.innerHTML='<div class="signature-empty"><span aria-hidden="true">✦</span>'+
-        '<h3>Geen waarnemingen gevonden</h3>'+
+        ("<h3>" + th("Geen waarnemingen gevonden") + "</h3>")+
         '<p>'+(items.length?'Pas je filters aan om je eerdere vogelmomenten terug te vinden.':
           'Leg je eerste vogelwaarneming vast. Zo begint jouw persoonlijke veldboek.')+'</p></div>';
       return;

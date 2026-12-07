@@ -1,3 +1,4 @@
+import { th } from '../../services/locale.js';
 import { loadPlaces } from '../../data/places.js';
 import { fieldWeatherIsStale } from '../../services/fieldWeather.js';
 import { escHtml } from '../../utils/html.js';
@@ -22,7 +23,7 @@ export function photoConditionsMarkup({ weather, location, profile, weatherError
   const onSpecies = Boolean(profile);
   const { title, text, detail } = currentPhotoTip(weather, profile);
   return `<div class="photo-conditions${onSpecies ? ' photo-conditions--species' : ' weather-tip'}">
-    <h3>${appIcon('camera')}Fotograferen bij dit weer</h3>
+    <h3>${appIcon('camera')}${th("Fotograferen bij dit weer")}</h3>
     ${onSpecies ? `<p class="photo-conditions__place">${appIcon('pin')}<span>${escHtml(photoWeatherLocation(location))}</span></p>` : ''}
     ${onSpecies || !detail ? `<p class="photo-conditions__status${weatherError ? ' dash-section__error' : ''}"${weatherError ? ' role="status"' : ''}>
       ${onSpecies ? appIcon('cloud') : ''}<strong>${escHtml(title)}</strong></p>` : ''}

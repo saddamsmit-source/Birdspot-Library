@@ -137,9 +137,7 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
             ...(Object.values(WINTER_MAPS[bird.id] ?? {}).some(cells => cells?.length) ? ['winter'] : []),
         ];
         require(layerButtons.map(button => button.dataset.monthLayer).join('|') ===
-            (layers.length > 1 ? layers.join('|') : ''), 'onjuiste laagbediening');
-        require(Boolean(map.querySelector('#guideMonthInput')) === layers.some(layer => ['records','winter'].includes(layer)),
-            'maandkiezer zonder tijdlaag');
+            ['records','annual','breed',...(layers.includes('winter') ? ['winter'] : [])].join('|'), 'onjuiste laagbediening');
         require(Boolean(map.querySelector('.guide-map-unavailable')) === !layers.length, 'onjuiste toestand zonder kaart');
         tabs[2].click();
         const mapChecks = {};
@@ -158,12 +156,15 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
             require(map.querySelector('.guide-map-card').dataset.activeMapLayer === layer, 'laag opent niet ' + layer);
             require(map.querySelectorAll('.guide-month-source').length === 1, 'meer dan één bronrij');
             if (layer === 'annual') {
+                require(map.querySelector('.guide-month-controls').hidden, 'maandkiezer op jaarrondkaart');
                 checkMarks(DISTRIBUTION[bird.id][1], '.sd-distribution-marks circle', 'jaarrondvakken wijken af');
                 mapChecks.annual = DISTRIBUTION[bird.id][1].length;
             } else if (layer === 'breed') {
+                require(map.querySelector('.guide-month-controls').hidden, 'maandkiezer op broedkaart');
                 checkMarks(BREEDING_MAPS[bird.id], '.guide-month-marks circle', 'broedvakken wijken af');
                 mapChecks.breed = BREEDING_MAPS[bird.id].length;
             } else {
+                require(!map.querySelector('.guide-month-controls').hidden, 'maandkiezer ontbreekt op tijdlaag');
                 const input = map.querySelector('#guideMonthInput');
                 const chosen = Number(input.value);
                 const checked = [];
@@ -180,6 +181,12 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
                 input.dispatchEvent(new Event('input',{bubbles:true}));
                 mapChecks[layer] = checked;
             }
+        }
+        for (const button of layerButtons.filter(button => !layers.includes(button.dataset.monthLayer))) {
+            button.click();
+            require(button.getAttribute('aria-pressed') === 'true' && Boolean(map.querySelector('.guide-map-unavailable')) &&
+                map.querySelector('.guide-month-controls').hidden && map.querySelector('.guide-month-source').hidden,
+                'lege laag toont geen expliciete terugval');
         }
         tabs[0].click();
         const photoChecks = photos.map((photo,index) => {

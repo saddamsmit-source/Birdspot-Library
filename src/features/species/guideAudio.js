@@ -1,3 +1,4 @@
+import { th } from '../../services/locale.js';
 import { appIcon } from '../../utils/icons.js';
 
 const clock = seconds => Number.isFinite(seconds)
@@ -16,7 +17,7 @@ export function mountGuideAudio(sheet, voice, voiceJump) {
   player.innerHTML = `
     <button class="guide-audio-toggle" type="button" aria-label="Speel opname af">${appIcon('play')}</button>
     <button class="guide-audio-more" type="button" aria-label="Alle opnamen en credits">
-      <span class="guide-audio-caption"><strong>Zang en roep</strong><span></span></span>${appIcon('chevronRight')}
+      <span class="guide-audio-caption"><strong>${th("Zang en roep")}</strong><span></span></span>${appIcon('chevronRight')}
     </button>
     <label class="sr-only" for="guideAudioPosition">Positie in opname</label>
     <input id="guideAudioPosition" type="range" min="0" max="1" value="0" step="any" disabled>

@@ -5,6 +5,21 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.185 · Vervolgupdate voor eigenaarreview
+
+Home begint met het volledige dagfotokader en daarna Vogel vinden, Meer ontdekken
+en Vogelfotografie. Vogel vinden toont geschatte maatklassen, vergelijkt maximaal
+twee kleuren binnen één gedocumenteerd kleed en behoudt de selectie bij teruggaan.
+
+Dwaalgasten is bereikbaar via Mijn soorten en Soorten → Groepen. Beide routes
+gebruiken dezelfde soort-ID’s en de gepubliceerde CDNA-gevallen. De taalkeuze onder
+de profielkop en Weergave onder Instellingen worden lokaal onthouden.
+
+Basis en herstelpunt voor deze bouw: [#493](https://github.com/saddamsmit-source/Birdspot-Library/pull/493)
+· 1.27.184 · `0b4c1695db25ce63b9dfa5cf3ad05e6c253d0482`.
+B01-8 blijft open op [#490](https://github.com/saddamsmit-source/Birdspot-Library/pull/490).
+Vast appadres en publieke vrijgave: **HOLD**.
+
 ## Aviandra 1.27.184 · Vijf schermen in één kandidaat
 
 Home opent Zoeken, Vogel vinden en Profiel elk direct. Zoeken gebruikt de lokale

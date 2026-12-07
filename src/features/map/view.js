@@ -1,3 +1,4 @@
+import { th } from '../../services/locale.js';
 /**
  * Kaart — Stap 6
  *
@@ -57,13 +58,13 @@ export function renderMap(el, target = {}) {
             aria-controls="mapSearchResults">
         </label>
         <datalist id="mapSpeciesSuggestions"></datalist>
-        <button type="button" class="map-icon-btn" id="mapFilterBtn" aria-label="Filters" aria-expanded="false" aria-controls="mapFilterPanel">
+        <button type="button" class="map-icon-btn" id="mapFilterBtn" aria-label="${th("Filters")}" aria-expanded="false" aria-controls="mapFilterPanel">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
           <span class="map-filter-dot" id="mapFilterDot" hidden></span>
         </button>
         <button type="button" class="map-icon-btn map-icon-btn--labeled" id="explorerSightingsBtn" data-action-tone="sightings" aria-label="Mijn waarnemingen als lijst">
           ${appIcon('observations')}
-          <span class="map-icon-btn__label" aria-hidden="true">Lijst</span>
+          <span class="map-icon-btn__label" aria-hidden="true">${th("Lijst")}</span>
         </button>
         <button type="button" class="map-icon-btn" id="mapFavoritesBtn" data-action-tone="favorites" aria-label="Favoriete plekken"
           aria-haspopup="dialog" aria-controls="mapFavoritesDialog" title="Favoriete plekken" disabled>
@@ -73,8 +74,8 @@ export function renderMap(el, target = {}) {
       <div class="map-meta">
           <span class="map-toolbar__count" id="mapCount">laden…</span>
         <div class="map-legend" role="group" aria-label="Legenda en filter: kleur per waarneming">
-          <button type="button" data-legend="seen" aria-pressed="false"><i class="map-legend__dot map-legend__dot--seen"></i>Gezien</button>
-          <button type="button" data-legend="heard" aria-pressed="false"><i class="map-legend__dot map-legend__dot--heard"></i>Gehoord</button>
+          <button type="button" data-legend="seen" aria-pressed="false"><i class="map-legend__dot map-legend__dot--seen"></i>${th("Gezien")}</button>
+          <button type="button" data-legend="heard" aria-pressed="false"><i class="map-legend__dot map-legend__dot--heard"></i>${th("Gehoord")}</button>
           <button type="button" data-legend="both" aria-pressed="false"><i class="map-legend__dot map-legend__dot--both"></i>Beide</button>
         </div>
         <div class="map-legend map-legend--seasons" role="group" aria-label="Legenda en filter: seizoen (wolken)">
@@ -87,7 +88,7 @@ export function renderMap(el, target = {}) {
       <section class="bird-map-filters" id="mapFilterPanel" aria-label="Filter vogelwaarnemingen" hidden>
         <div class="bird-map-filter-head">
           <label class="bird-map-dropdown-label" for="mapStatusSelect">Gezien of gehoord</label>
-          <button type="button" id="mapClearFilters" hidden>Wis filters</button>
+          <button type="button" id="mapClearFilters" hidden>${th("Wis filters")}</button>
         </div>
         <div class="bird-map-dropdown-wrap">
           <span id="mapStatusIndicator" class="bird-map-dropdown-dot bird-map-dot--all" aria-hidden="true"></span>
@@ -101,13 +102,13 @@ export function renderMap(el, target = {}) {
         </div>
         <div class="map-extra-filters">
           <div class="map-period">
-            <label for="mapPeriodSelect">Periode</label>
+            <label for="mapPeriodSelect">${th("Periode")}</label>
             <select id="mapPeriodSelect">${SIGHTING_PERIODS.map(([value, label]) =>
               `<option value="${value}">${label}</option>`).join('')}
               ${year?`<option value="${year}">${year}</option>`:''}</select>
           </div>
           <fieldset class="map-season-filter">
-            <legend>Seizoen</legend>
+            <legend>${th("Seizoen")}</legend>
             <div class="map-season-options">${SEASON_ORDER.map(key =>
               `<button type="button" data-season-filter="${key}" aria-pressed="false">${SEASONS[key].label}</button>`).join('')}</div>
           </fieldset>
@@ -120,7 +121,7 @@ export function renderMap(el, target = {}) {
       <div class="map-side-controls">
         <button type="button" class="map-icon-btn map-layer-btn" id="mapLayerBtn" aria-label="Wissel kaart en luchtfoto" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
-          <span id="mapLayerLabel">Luchtfoto</span>
+          <span id="mapLayerLabel">${th("Luchtfoto")}</span>
         </button>
         <button type="button" class="map-icon-btn map-locate-btn" id="mapLocateBtn" aria-label="Centreer op mijn locatie">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
@@ -133,7 +134,7 @@ export function renderMap(el, target = {}) {
       <dialog class="map-favorites" id="mapFavoritesDialog" aria-labelledby="mapFavoritesTitle">
         <header class="map-favorites__header">
           <h2 id="mapFavoritesTitle">Favoriete plekken</h2>
-          <form method="dialog"><button type="submit" class="place-action" autofocus>Sluiten</button></form>
+          <form method="dialog"><button type="submit" class="place-action" autofocus>${th("Sluiten")}</button></form>
         </header>
         <div id="mapFavoritesBody"></div>
       </dialog>
@@ -144,7 +145,7 @@ export function renderMap(el, target = {}) {
         <p class="map-pin-panel__hint" id="mapPinHint">Schuif en zoom de kaart tot de pin op de juiste plek staat.</p>
         <p class="map-pin-panel__coords"><span id="mapPinCoords">—</span> <b id="mapPinAccuracy"></b></p>
         <div class="map-pin-panel__actions">
-          <button type="button" class="map-pin-cancel" id="mapPinCancel">Annuleer</button>
+          <button type="button" class="map-pin-cancel" id="mapPinCancel">${th("Annuleer")}</button>
           <button type="button" class="map-pin-confirm" id="mapPinConfirm" disabled>Plaats hier</button>
         </div>
       </div>
@@ -165,7 +166,7 @@ export function renderMap(el, target = {}) {
         </div>
         <div class="sheet-body" id="mapSheetBody"></div>
         <div class="sheet-footer">
-          <button class="sheet-close-btn" id="mapSheetClose">Sluiten</button>
+          <button class="sheet-close-btn" id="mapSheetClose">${th("Sluiten")}</button>
         </div>
       </div>
     </div>`;
@@ -789,7 +790,7 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
         '<button type="button" class="place-action place-action--primary" id="placeAddSighting">+ Waarneming hier</button>'+
         '<input type="file" id="placeMediaInput" accept="'+MEDIA_ACCEPT+'" multiple hidden>'+
         '<button type="button" class="place-action place-action--quiet" id="placeRename">Naam wijzigen</button></div>'+
-        '<details class="place-media-choices"><summary class="place-action" id="placeMediaAdd">'+appIcon('camera')+' Media toevoegen</summary>'+
+        '<details class="place-media-choices"><summary class="place-action" id="placeMediaAdd">'+appIcon('camera')+(" " + th("Media toevoegen") + "</summary>")+
         '<p>Bij deze plek · '+escHtml(place.name)+'</p><div>'+MEDIA_CHOICES.map(({ label, id, icon }) =>
           '<button type="button" class="place-action" data-place-media-kind="'+id+'">'+appIcon(icon)+' '+label+'</button>').join('')+'</div></details>'+
         '<div class="place-rename" id="placeRenameRow" hidden><input type="text" id="placeRenameInput" maxlength="80" value="'+escHtml(place.name)+'" aria-label="Naam van de plek">'+
@@ -803,7 +804,7 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
           hist.map((n,i)=>'<span class="place-month'+(best.includes(i)?' is-best':'')+'" title="'+monthLabel(i)+': '+n+'"><i style="height:'+Math.round(8+40*n/max)+'px"></i><b>'+monthLabel(i)[0].toUpperCase()+'</b></span>').join('')+
           '</div><p class="place-months__caption">Beste maanden: '+best.map(monthLabel).join(', ')+'</p>';
       })()+
-      '<h4 class="place-h">Waarnemingen</h4><ul class="place-sightings">'+sorted.map(s=>{
+      ("<h4 class=\"place-h\">" + th("Waarnemingen") + "</h4><ul class=\"place-sightings\">")+sorted.map(s=>{
         const status=statusForSighting(s);
         return '<li><button type="button" data-sighting="'+escHtml(s.id)+'">'+
           '<i class="map-legend__dot map-legend__dot--'+(status==='merlin'?'heard':status)+'"></i>'+
@@ -985,11 +986,11 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
       '<textarea id="placeEnvCaption" rows="3" maxlength="'+ENV_CAPTION_MAX+'" placeholder="Bijv. rietkraag links van het bankje">'+escHtml(m.caption||'')+'</textarea>'+
       '<div class="place-env-detail__actions">'+
         '<button type="button" class="place-action place-action--primary" id="placeEnvCaptionSave">Bewaar toelichting</button>'+
-        '<button type="button" class="place-action place-action--danger" id="placeEnvDelete">Verwijderen</button>'+
+        ("<button type=\"button\" class=\"place-action place-action--danger\" id=\"placeEnvDelete\">" + th("Verwijderen") + "</button>")+
       '</div>'+
       '<div class="place-env-confirm" id="placeEnvConfirm" role="group" aria-label="Verwijderen bevestigen" hidden>'+
         '<p>Deze omgevingsfoto verwijderen? Dit kan niet ongedaan worden gemaakt.</p>'+
-        '<button type="button" class="place-action" id="placeEnvDeleteCancel">Annuleren</button>'+
+        ("<button type=\"button\" class=\"place-action\" id=\"placeEnvDeleteCancel\">" + th("Annuleren") + "</button>")+
         '<button type="button" class="place-action place-action--danger" id="placeEnvDeleteYes">Ja, verwijderen</button>'+
       '</div>';
     body.querySelector('#placeEnvGrid').hidden=true;

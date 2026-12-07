@@ -1,3 +1,4 @@
+import { th } from '../../services/locale.js';
 import { SPECIES } from '../../data/species.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { escHtml } from '../../utils/html.js';
@@ -24,7 +25,7 @@ export function manualObservationMarkup(title) {
       ${observationBrand()}
       <div class="manual-observation__title">
         <h2 id="addSightingTitle" tabindex="-1">${escHtml(title)}</h2>
-        <button id="addSheetCancel" type="button">Annuleer</button>
+        <button id="addSheetCancel" type="button">${th("Annuleer")}</button>
       </div>
       <div class="manual-observation__progress" aria-hidden="true">${'<span></span>'.repeat(titles.length)}</div>
       <p class="manual-observation__step" id="manualStepLabel" aria-live="polite"></p>
@@ -33,7 +34,7 @@ export function manualObservationMarkup(title) {
       <section data-manual-step="0">
         <h3 tabindex="-1">${titles[0]}</h3>
         <label class="manual-observation__search">
-          ${appIcon('search')}<span class="visually-hidden">Zoek soort</span>
+          ${appIcon('search')}<span class="visually-hidden">${th("Zoek soort")}</span>
           <input type="search" id="spPickerSearch" placeholder="Zoek op vogelnaam" autocomplete="off" enterkeyhint="search">
         </label>
         <div id="spPickerList" class="manual-observation__birds"></div>
@@ -51,11 +52,11 @@ export function manualObservationMarkup(title) {
         <button type="button" class="manual-observation__summary" data-manual-go="1" data-manual-summary></button>
         <div class="manual-observation__fields">
           <label class="manual-observation__field">${appIcon('calendar')}
-            <span>Datum <input id="sightDate" type="date" required></span>
+            <span>${th("Datum")} <input id="sightDate" type="date" required></span>
           </label>
-          <button type="button" class="manual-observation__today" id="sightDateToday">Vandaag</button>
+          <button type="button" class="manual-observation__today" id="sightDateToday">${th("Vandaag")}</button>
           <label class="manual-observation__field">${appIcon('status')}
-            <span>Tijd <small>(optioneel)</small><input id="sightTime" type="time"></span>
+            <span>${th("Tijd")} <small>(optioneel)</small><input id="sightTime" type="time"></span>
           </label>
         </div>
       </section>
@@ -64,16 +65,16 @@ export function manualObservationMarkup(title) {
         <button type="button" class="manual-observation__summary" data-manual-go="1" data-manual-summary></button>
         <button type="button" class="manual-observation__date-summary" data-manual-go="2">${appIcon('calendar')}<span></span>${appIcon('chevronRight')}</button>
         <div class="manual-observation__fields">
-          <button type="button" class="manual-observation__location-action" id="manualUseGps">${appIcon('compass')} Gebruik mijn locatie ${appIcon('chevronRight')}</button>
+          <button type="button" class="manual-observation__location-action" id="manualUseGps">${appIcon('compass')} ${th("Gebruik mijn locatie")} ${appIcon('chevronRight')}</button>
           <p id="manualGpsStatus" role="status" hidden></p>
           <div class="manual-observation__map">
             <div id="manualMap" aria-hidden="true"></div>
             ${centerPinMarkup('manualMapPin')}
-            <p id="manualMapStatus" hidden>Kaarttegels niet beschikbaar</p>
+            <p id="manualMapStatus" hidden>${th("Kaarttegels niet beschikbaar")}</p>
           </div>
           <button type="button" class="manual-observation__location-action" id="sightPinBtn">${appIcon('pin')}<span>Kies pin op de kaart</span></button>
           <label class="manual-observation__field" id="manualPlacePicker" hidden>${appIcon('map')}
-            <span>Bestaande plek <select id="manualPlace"><option value="">Kies een plek</option></select></span>
+            <span>Bestaande plek <select id="manualPlace"><option value="">${th("Kies een plek")}</option></select></span>
           </label>
           <label class="manual-observation__field" id="manualPlaceName" hidden>${appIcon('pin')}
             <span>Pleknaam <input id="sightLocation" type="text" maxlength="80" autocomplete="off" placeholder="Geef de plek een naam"></span>
@@ -84,7 +85,7 @@ export function manualObservationMarkup(title) {
       </section>
     </div>
     <footer class="manual-observation__footer" hidden>
-      <button type="button" id="manualPrevious" class="manual-observation__text-button">Vorige</button>
+      <button type="button" id="manualPrevious" class="manual-observation__text-button">${th("Vorige")}</button>
       <button type="button" id="manualNext" class="observation-gold" hidden>Verder</button>
       <button type="button" id="addSheetSubmit" class="observation-gold" hidden>Waarneming opslaan</button>
     </footer>
@@ -127,7 +128,7 @@ export function bindManualObservation(overlay, { getState, today, getPlaces, onP
           ${guidePicture(guideThumbnail(bird.id))}
           <span><strong class="species-row__name">${escHtml(bird.nameNL)}</strong><i class="species-row__sci">${escHtml(bird.nameSci)}</i></span>${appIcon('chevronRight')}
         </button>`).join('')
-      : '<p role="status">Geen soort gevonden.</p>';
+      : ("<p role=\"status\">" + th("Geen soort gevonden.") + "</p>");
   }
 
   async function renderMap() {
@@ -168,7 +169,7 @@ export function bindManualObservation(overlay, { getState, today, getPlaces, onP
     const state = getState();
     const places = getPlaces();
     const selected = places.find(item => item.id === state.placeId);
-    place.innerHTML = '<option value="">Kies een plek</option>' +
+    place.innerHTML = ("<option value=\"\">" + th("Kies een plek") + "</option>") +
       places.map(item => `<option value="${escHtml(item.id)}">${escHtml(item.name)}</option>`).join('');
     place.value = selected?.id || '';
     at('manualPlacePicker').hidden = !places.length;

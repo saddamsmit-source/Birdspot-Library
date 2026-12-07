@@ -1,3 +1,4 @@
+import { th } from '../../services/locale.js';
 /**
  * Home / Dashboard — view
  * Home: zoeken en kernacties, uitgelichte vogel, je tellingen,
@@ -31,7 +32,7 @@ import { availableYears, validDay } from '../insights/analytics.js';
 
 // ── Constanten ─────────────────────────────────────────────
 const MONTHLY_METHODS = Object.entries(OBSERVATION_BREAKDOWN);
-const WEATHER_TITLE = '<h3 class="home-weather__conditions-title">Weercondities</h3>';
+const weatherTitle = () => `<h3 class="home-weather__conditions-title">${th('Weercondities')}</h3>`;
 // GPS-01: geen standaardstad meer (was Amsterdam). Weer en zon gebruiken één gedeelde locatiebepaling.
 
 // ── Hoofd-render ───────────────────────────────────────────
@@ -151,7 +152,6 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
 
   function cleanup() {
     ctx.destroyed = true;
-    ctx.weatherFit?.disconnect();
     el.removeEventListener('click', onSignatureClick);
     el.removeEventListener('click', onLocationAction);
     document.removeEventListener('visibilitychange', onResume);
@@ -174,16 +174,16 @@ function moreFeaturesMarkup() {
       <summary class="signature-quick-access__summary" aria-labelledby="homeMoreFeaturesTitle" aria-describedby="homeMoreFeaturesHint">
         <span class="signature-quick-access__icon" aria-hidden="true">${appIcon('binoculars')}</span>
         <span class="signature-quick-access__label">
-          <span id="homeMoreFeaturesTitle">Meer ontdekken</span>
-          <span id="homeMoreFeaturesHint">Dagboek · Inzichten · Filmstudio · Kaart</span>
+          <span id="homeMoreFeaturesTitle">${th("Meer ontdekken")}</span>
+          <span id="homeMoreFeaturesHint">${th("Dagboek · Inzichten · Filmstudio · Kaart")}</span>
         </span>
         <span class="signature-quick-access__chevron" aria-hidden="true"></span>
       </summary>
       <div class="signature-home-links signature-quick-access__links">
-        <button data-signature-route="journal" class="signature-home-link" type="button">${appIcon('book')} Birding Journal <span aria-hidden="true">↗</span></button>
-        <button data-signature-route="insights" class="signature-home-link" type="button">${appIcon('freq')} Mijn Inzichten <span aria-hidden="true">↗</span></button>
-        <button data-signature-route="film" class="signature-home-link signature-home-link--film" type="button">${appIcon('film')} Wildlife Film Studio <span aria-hidden="true">↗</span></button>
-        <button data-signature-route="map" class="signature-home-link" type="button">${appIcon('map')} Explorer Map <span aria-hidden="true">↗</span></button>
+        <button data-signature-route="journal" class="signature-home-link" type="button">${appIcon('book')} ${th("Birding Journal")} <span aria-hidden="true">↗</span></button>
+        <button data-signature-route="insights" class="signature-home-link" type="button">${appIcon('freq')} ${th("Mijn Inzichten")} <span aria-hidden="true">↗</span></button>
+        <button data-signature-route="film" class="signature-home-link signature-home-link--film" type="button">${appIcon('film')} ${th("Wildlife Film Studio")} <span aria-hidden="true">↗</span></button>
+        <button data-signature-route="map" class="signature-home-link" type="button">${appIcon('map')} ${th("Explorer Map")} <span aria-hidden="true">↗</span></button>
       </div>
     </details>`;
 }
@@ -200,27 +200,17 @@ function buildSkeleton() {
     </header>
     ${searchMarkup()}
 
-    <button class="home-identify" type="button" data-signature-route="identify">
-      ${appIcon('binoculars')}
-      <span><strong>Vogel vinden</strong><small>Zoek op kenmerken</small></span>
-      ${appIcon('chevronRight')}
-    </button>
-
-    <!-- Meer ontdekken en de dagfoto volgen beide zoekroutes.
-         Soorten, Waarnemen en Mijn waarnemingen blijven bereikbaar via de vaste ondernavigatie. -->
-    ${moreFeaturesMarkup()}
-
-    <section class="slideshow featured-birds home-photo-card" id="slideshow" aria-label="Foto van de dag">
+    <section class="slideshow featured-birds home-photo-card" id="slideshow" aria-label="${th("Foto van de dag")}">
       <div class="featured-birds__visual">
         <div class="featured-birds__media">
           <div class="featured-birds__fallback" id="featuredBirdFallback" aria-hidden="true"><span>✦</span></div>
           <img id="featuredBirdImage" class="featured-birds__photo" alt="" decoding="async">
         </div>
-        <button type="button" id="featuredBirdZoom" aria-label="Vergroot foto"></button>
-        <span class="field-photo-label">Gidsfoto</span>
+        <button type="button" id="featuredBirdZoom" aria-label="${th("Vergroot foto")}"></button>
+        <span class="field-photo-label">${th("Gidsfoto")}</span>
         <div id="featuredBirdCredit" class="featured-photo-info"></div>
         <div class="featured-birds__identification">
-          <p class="field-eyebrow">Foto van de dag</p>
+          <p class="field-eyebrow">${th("Foto van de dag")}</p>
           <span class="featured-birds__group" id="featuredBirdGroup"></span>
           <h2 id="featuredBirdName"></h2>
           <em id="featuredBirdLatin"></em>
@@ -228,9 +218,9 @@ function buildSkeleton() {
       </div>
       <div class="featured-birds__caption">
         <div class="field-featured-actions">
-          <button type="button" class="field-action" data-featured-species><span data-featured-label>Bekijk soortkaart</span> <span aria-hidden="true">›</span></button>
+          <button type="button" class="field-action" data-featured-species><span data-featured-label>${th("Bekijk soortkaart")}</span> <span aria-hidden="true">›</span></button>
           <details class="field-featured-notes">
-            <summary><span class="field-featured-notes__marker" aria-hidden="true"></span>Veldkenmerken</summary>
+            <summary><span class="field-featured-notes__marker" aria-hidden="true"></span>${th("Veldkenmerken")}</summary>
             <div class="field-featured-notes__body">
               <div class="field-featured-fact">
                 ${appIcon('eye', 'ui-icon field-featured-fact__icon')}
@@ -238,15 +228,15 @@ function buildSkeleton() {
               </div>
               <div class="field-featured-fact" hidden>
                 ${appIcon('male', 'ui-icon field-featured-fact__icon')}
-                <div><strong>Man en vrouw</strong><p id="featuredBirdSexes"></p></div>
+                <div><strong>${th("Man en vrouw")}</strong><p id="featuredBirdSexes"></p></div>
               </div>
               <div class="field-featured-fact" hidden>
                 ${appIcon('reed', 'ui-icon field-featured-fact__icon')}
-                <div><strong>Waar zoeken?</strong><p id="featuredBirdHabitat"></p></div>
+                <div><strong>${th("Waar zoeken?")}</strong><p id="featuredBirdHabitat"></p></div>
               </div>
               <div class="field-featured-fact" hidden>
                 ${appIcon('map', 'ui-icon field-featured-fact__icon')}
-                <div><strong>Waar in Nederland?</strong><p id="featuredBirdDistribution"></p></div>
+                <div><strong>${th("Waar in Nederland?")}</strong><p id="featuredBirdDistribution"></p></div>
               </div>
               <div class="field-featured-fact">
                 ${appIcon('calendar', 'ui-icon field-featured-fact__icon')}
@@ -258,11 +248,19 @@ function buildSkeleton() {
       </div>
     </section>
 
+    <button class="home-identify" type="button" data-signature-route="identify">
+      ${appIcon('binoculars')}
+      <span><strong>${th("Vogel vinden")}</strong><small>${th("Zoek op kenmerken")}</small></span>
+      ${appIcon('chevronRight')}
+    </button>
+
+    ${moreFeaturesMarkup()}
+
     <button type="button" class="home-phototip" data-signature-route="photography"
       aria-labelledby="homePhotographyLabel" aria-describedby="homePhotographyHint">
       ${appIcon('camera')}
-      <span class="home-phototip__copy"><strong id="homePhotographyLabel">Vogelfotografie</strong>
-        <span id="homePhotographyHint">Leer vogels fotograferen</span>
+      <span class="home-phototip__copy"><strong id="homePhotographyLabel">${th("Vogelfotografie")}</strong>
+        <span id="homePhotographyHint">${th("Leer vogels fotograferen")}</span>
       </span>
       ${photographyImage('home','home-phototip__image',{ decorative:true, lazy:true })}
       ${appIcon('chevronRight')}
@@ -273,20 +271,20 @@ function buildSkeleton() {
           <button class="home-weather__toggle home-disclosure" type="button" id="homeWeatherToggle"
             aria-expanded="false" aria-controls="homeWeatherPanel">
             ${appIcon('cloud')}
-            <span class="home-disclosure__label">Weer &amp; gouden uur</span>
+            <span class="home-disclosure__label">${th("Weer & gouden uur")}</span>
             <span class="home-disclosure__chevron" aria-hidden="true">${appIcon('chevronRight')}</span>
           </button>
         </h2>
-        <button type="button" class="location-action home-weather__pick" data-location-action="pick" hidden>Kies zelf een plek</button>
+        <button type="button" class="location-action home-weather__pick" data-location-action="pick" hidden>${th("Kies zelf een plek")}</button>
       </div>
       <div class="home-weather__panel" id="homeWeatherPanel" hidden>
-      <section class="dash-section" id="weatherSection" tabindex="-1" aria-label="Weercondities">
-        <div class="section-head home-weather__location" id="homeWeatherLocation">${appIcon('pin')}<span>Locatie bepalen…</span></div>
+      <section class="dash-section" id="weatherSection" tabindex="-1" aria-label="${th("Weercondities")}">
+        <div class="section-head home-weather__location" id="homeWeatherLocation">${appIcon('pin')}<span>${th("Locatie bepalen…")}</span></div>
         ${weatherLoadingMarkup()}
       </section>
       <section class="dash-section" id="sunSection">
         <div class="section-head">
-          <span class="section-head__title">Gouden uur</span>
+          <span class="section-head__title">${th("Gouden uur")}</span>
         </div>
         <div class="dash-section__loading">
           <span class="spinner" aria-hidden="true"></span> Zonsinformatie laden…
@@ -298,9 +296,9 @@ function buildSkeleton() {
     <!-- Recente waarnemingen -->
     <section class="dash-section home-panel" id="recentSection" aria-labelledby="homeRecentTitle">
       <div class="section-head">
-        <h2 class="section-head__title" id="homeRecentTitle">Mijn waarnemingen</h2>
-        <button class="section-head__link" id="allSightingsBtn" aria-label="Alle waarnemingen: zoeken en filteren" data-signature-route="sightings" data-action-tone="sightings">
-          Alle waarnemingen
+        <h2 class="section-head__title" id="homeRecentTitle">${th("Mijn waarnemingen")}</h2>
+        <button class="section-head__link" id="allSightingsBtn" aria-label="${th("Alle waarnemingen: zoeken en filteren")}" data-signature-route="sightings" data-action-tone="sightings">
+          ${th("Alle waarnemingen")}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
             <polyline points="9 18 15 12 9 6"/>
           </svg>
@@ -314,7 +312,7 @@ function buildSkeleton() {
     </section>
 
     <button class="home-media-link" id="stat-photos" type="button" data-signature-route="media" data-action-tone="media" aria-label="Open Media">
-      ${appIcon('media')} <span>Media</span> <span class="stat-tile__value">—</span><span aria-hidden="true">›</span>
+      ${appIcon('media')} <span>${th("Media")}</span> <span class="stat-tile__value">—</span><span aria-hidden="true">›</span>
     </button>
 
     <!-- 9:16 cinematic marsh, full lower dashboard background -->
@@ -326,7 +324,7 @@ function buildSkeleton() {
       <h2 class="home-panel__heading" id="homeMonthlyTitle">
         <button type="button" class="home-disclosure" id="homeMonthlyToggle" aria-expanded="false" aria-controls="homeMonthlyPanel">
           ${appIcon('freq')}
-          <span class="home-disclosure__label">Waarnemingen per maand</span>
+          <span class="home-disclosure__label">${th("Waarnemingen per maand")}</span>
           <span class="home-disclosure__chevron" aria-hidden="true">${appIcon('chevronRight')}</span>
         </button>
       </h2>
@@ -340,7 +338,7 @@ function buildSkeleton() {
     <!-- Hotspots minimap -->
     <section class="dash-section home-panel" id="hotspotsSection" tabindex="-1" aria-labelledby="homeHotspotsTitle">
       <div class="section-head">
-        <h2 class="section-head__title" id="homeHotspotsTitle">Mijn hotspots</h2>
+        <h2 class="section-head__title" id="homeHotspotsTitle">${th("Mijn hotspots")}</h2>
       </div>
       <div class="dash-section__loading">
         <span class="spinner" aria-hidden="true"></span>
@@ -349,7 +347,7 @@ function buildSkeleton() {
       </div>
       <button class="ambient-wetland__motion-toggle" id="ambientWetlandToggle"
         type="button" aria-pressed="false"
-        aria-label="Pauzeer bewegende natuurachtergrond">Ⅱ</button>
+        aria-label="${th("Pauzeer bewegende natuurachtergrond")}">Ⅱ</button>
     </section>
   `;
 }
@@ -458,12 +456,12 @@ async function loadSunInfo(el, ctx, located) {
           <div class="sun-divider"></div>
           <div class="sun-item">
             ${appIcon('sunrise', 'sun-icon')}
-            <div class="sun-label">Zonsondergang</div>
+            <div class="sun-label">${th("Zonsondergang")}</div>
             <div class="sun-time">${fmtTime(sunset)}</div>
             ${Number.isFinite(ghEveStart?.getTime()) ? `<div class="sun-sub golden">Vanaf ${fmtTime(ghEveStart)}</div>` : ''}
           </div>
         </div>
-        ${isGoldenNow ? '<div class="golden-now">Gouden uur nu actief</div>' : ''}
+        ${isGoldenNow ? ("<div class=\"golden-now\">" + th("Gouden uur nu actief") + "</div>") : ''}
         <div class="sun-location sr-only" data-location-kind="${escHtml(place.kind)}">${escHtml(place.text)}${place.kind === 'gps' ? '' : ` · ${escHtml(place.hint)}`}</div>
       </div>
     `;
@@ -501,7 +499,7 @@ const WMO_ICON = {
 const LOCATION_ACTIONS = '';
 
 function weatherLoadingMarkup() {
-  return `<div class="dash-section__loading home-weather__loading">${WEATHER_TITLE}
+  return `<div class="dash-section__loading home-weather__loading">${weatherTitle()}
     <span><span class="spinner" aria-hidden="true"></span> Weer laden…</span></div>`;
 }
 
@@ -519,7 +517,7 @@ async function loadWeather(el, ctx, located) {
     if (!isCurrent()) return;
     if (location.state === 'none') {
       // GPS-01: geen weer voor een verzonnen plek; eerlijke reden en een handmatige keuze.
-      if (loader) loader.outerHTML = `<div class="weather-card weather-card--nolocation">${WEATHER_TITLE}
+      if (loader) loader.outerHTML = `<div class="weather-card weather-card--nolocation">${weatherTitle()}
         <p class="weather-nolocation" data-location-reason="${escHtml(location.reason || 'unavailable')}">${escHtml(noLocationText(location.reason))}</p>
         ${photoConditionsMarkup()}
         ${LOCATION_ACTIONS}</div>`;
@@ -538,8 +536,8 @@ async function loadWeather(el, ctx, located) {
     if (loader) {
       loader.outerHTML = `
         <div class="weather-card">
-          ${WEATHER_TITLE}
-          ${stale ? '<p class="weather-nolocation" role="status">Laatst geladen weer</p>' : ''}
+          ${weatherTitle()}
+          ${stale ? ("<p class=\"weather-nolocation\" role=\"status\">" + th("Laatst geladen weer") + "</p>") : ''}
           <div class="weather-main">
             <span class="weather-icon" aria-hidden="true">${icon}</span>
             <div>
@@ -559,7 +557,7 @@ async function loadWeather(el, ctx, located) {
     }
   } catch (_) {
     if (!isCurrent()) return;
-    if (loader) loader.outerHTML = `<div class="weather-card">${WEATHER_TITLE}
+    if (loader) loader.outerHTML = `<div class="weather-card">${weatherTitle()}
       ${photoConditionsMarkup({weatherError:true})}${location?.state === 'gps' ? '' : LOCATION_ACTIONS}</div>`;
   }
 }
@@ -587,7 +585,7 @@ async function loadRecentSightings(el, ctx) {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
             <path d="M3 12 Q6 6 12 8 Q16 5 21 3 Q19 11 13 12 Q9 13 7 18Z"/>
           </svg>
-          <p>Hier komen de vogels die je zelf hebt gezien of gehoord.</p>
+          <p>${th("Hier komen de vogels die je zelf hebt gezien of gehoord.")}</p>
         </div>
       `;
       return;
@@ -798,7 +796,7 @@ async function loadMonthlyChart(el, ctx) {
 
     const svg = `
       <svg class="monthly-chart" viewBox="0 0 ${W} ${H}"
-           role="img" aria-label="Waarnemingen per maand">
+           role="img" aria-label="${th("Waarnemingen per maand")}">
         ${gridSvg}
         <line x1="${PAD_L}" y1="${PAD_T}" x2="${PAD_L}" y2="${PAD_T + chartH}" class="chart-axis-line"/>
         <line x1="${PAD_L}" y1="${PAD_T + chartH}" x2="${W - PAD_R}" y2="${PAD_T + chartH}" class="chart-axis-line"/>
@@ -816,9 +814,9 @@ async function loadMonthlyChart(el, ctx) {
       `<li><span class="chart-key__swatch chart-method--${method}" aria-hidden="true"></span>${label}</li>`
     ).join('')}</ul>`;
     const counts = `<details class="chart-counts">
-      <summary>Bekijk aantallen per maand</summary>
+      <summary>${th("Bekijk aantallen per maand")}</summary>
       <table aria-label="Aantallen per waarnemingswijze en maand">
-        <thead><tr><th scope="col">Maand</th>${methods.map(([, label]) =>
+        <thead><tr><th scope="col">${th("Maand")}</th>${methods.map(([, label]) =>
           `<th scope="col">${label}</th>`).join('')}</tr></thead>
         <tbody>${[...months].reverse().map(month =>
           `<tr><th scope="row">${month.count
@@ -843,7 +841,7 @@ async function loadMonthlyChart(el, ctx) {
 
   } catch (_) {
     if (ctx.destroyed) return;
-    if (loader) loader.outerHTML = `<div class="dash-section__error">Grafiek niet beschikbaar</div>`;
+    if (loader) loader.outerHTML = `<div class="dash-section__error">${th("Grafiek niet beschikbaar")}</div>`;
   }
 }
 
@@ -917,7 +915,7 @@ async function loadHotspotsMap(el, ctx) {
           : `<p class="hotspot-meta" aria-live="polite">${hasFavorites
             ? 'Geen bezoeken aan je favoriete plekken in dit jaar.'
             : 'Geen waarnemingen met GPS in dit jaar.'}</p>`}
-        <button type="button" class="hotspot-open" data-signature-route="map">Bekijk volledige kaart</button>
+        <button type="button" class="hotspot-open" data-signature-route="map">${th("Bekijk volledige kaart")}</button>
       `;
     };
     select.addEventListener('change', () => {
@@ -941,46 +939,19 @@ function loadLocationCards(el, ctx, { fresh = false } = {}) {
   const status = el.querySelector('#homeWeatherLocation');
   const pickWhileLoading = el.querySelector('.home-weather__pick');
   if (pickWhileLoading && fresh) pickWhileLoading.hidden = true;
-  status.innerHTML = `${appIcon('pin')}<span>Locatie bepalen…</span>`;
+  status.innerHTML = `${appIcon('pin')}<span>${th("Locatie bepalen…")}</span>`;
   const located = resolveLocation({ fresh }).then(location => {
     if (ctx.destroyed) return location;
     ctx.location = location;
     let places = [];
     try { places = loadPlaces(); } catch (_) { /* De algemene plaatsaanduiding blijft bruikbaar. */ }
     const place = weatherPlace({ ...location, places });
-    status.innerHTML = place ? weatherPlaceMarkup(place) : `${appIcon('pin')}<span>Locatie niet beschikbaar</span>`;
+    status.innerHTML = place ? weatherPlaceMarkup(place) : `${appIcon('pin')}<span>${th("Locatie niet beschikbaar")}</span>`;
     const pick = el.querySelector('.home-weather__pick');
-    if (pick) {
-      pick.hidden = location.state === 'gps';
-      fitWeatherPick(el, ctx);
-    }
+    if (pick) pick.hidden = location.state === 'gps';
     return location;
   });
   return Promise.allSettled([loadSunInfo(el, ctx, located), loadWeather(el, ctx, located)]);
-}
-
-/**
- * 1.27.183: de plekkeuze staat naast de titel als die past, anders eronder. Gemeten in plaats van een vaste
- * breedtegrens, omdat lettertype en tekstgrootte per toestel verschillen.
- */
-function fitWeatherPick(el, ctx) {
-  const bar = el.querySelector('.home-weather__bar');
-  const pick = bar?.querySelector('.home-weather__pick');
-  const label = bar?.querySelector('.home-disclosure__label');
-  if (!pick || !label) return;
-  const fit = () => {
-    if (ctx.destroyed || pick.hidden) return;
-    bar.classList.remove('is-stacked');
-    const title = label.getBoundingClientRect(), chip = pick.getBoundingClientRect();
-    bar.classList.toggle('is-stacked', title.right + 4 > chip.left);
-  };
-  fit();
-  if (!ctx.weatherFit && typeof ResizeObserver === 'function') {
-    ctx.weatherFit = new ResizeObserver(() => fit());
-    ctx.weatherFit.observe(bar);
-    ctx.weatherFit.observe(label);
-    document.fonts?.ready.then(fit).catch(() => {});
-  }
 }
 
 function refreshLocationCards(el, ctx, options) {
