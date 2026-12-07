@@ -20,7 +20,8 @@
    "bereik": "sp001–sp004",
    "datum": "2026-12-07",
    "dossier": "docs/catalogus/CATALOGUS_B01_SP001-SP004_2026-12-07_DRAFT.md",
-   "status": "WACHT OP AKKOORD"
+   "status": "WACHT OP AKKOORD",
+   "revisie": "R1 · 07-12-2026"
   }
  ],
  "soorten": {
@@ -33,7 +34,7 @@
     "leefgebied": "AANGEVULD (regio agrarisch)",
     "status": "VERIFIED (CDNA cat. C per 2027)",
     "vergelijkingen": "AANGEVULD (↔ sp004)",
-    "kaart": "PARTIALLY TESTED (aggregaat 12/12)",
+    "kaart": "PARTIALLY TESTED (bandbreedte maandtotalen 12/12; vakniveau afwijkingen door tegelbinning, B01-8)",
     "kennisprofiel": "VOORSTEL GEBLOKKEERD (KB-01)",
     "anwb": "NOT TESTED"
    },
@@ -43,7 +44,8 @@
     "B01-3",
     "B01-4",
     "B01-7",
-    "B01-10"
+    "B01-10",
+    "B01-8"
    ],
    "fotoDossier": "§5 sp001"
   },
@@ -55,7 +57,7 @@
     "kleden": "AANGESCHERPT",
     "status": "AANGEVULD (Sovon)",
     "vergelijkingen": "CONCREET GEMAAKT (↔ sp004)",
-    "kaart": "PARTIALLY TESTED (aggregaat 12/12; vak 718)",
+    "kaart": "PARTIALLY TESTED (bandbreedte maandtotalen 12/12; vakniveau afwijkingen door tegelbinning, B01-8)",
     "anwb": "NOT TESTED"
    },
    "open": [
@@ -73,15 +75,16 @@
     "kleden": "AANGEVULD (juveniel)",
     "status": "AANGEVULD (Sovon)",
     "vergelijkingen": "CONCREET GEMAAKT (↔ sp004)",
-    "kaart": "PARTIALLY TESTED (aggregaat 12/12)",
-    "anwb": "NOT TESTED"
+    "kaart": "PARTIALLY TESTED (bandbreedte maandtotalen 12/12; vakniveau afwijkingen door tegelbinning, B01-8)",
+    "anwb": "NOT TESTED",
+    "leefwijze": "VERIFIED broedduur/nestjongen (VB + Sovon); BTO als context"
    },
    "open": [
     "B01-1",
-    "B01-5",
     "B01-6",
     "B01-7",
-    "B01-10"
+    "B01-10",
+    "B01-8"
    ],
    "fotoDossier": "§5 sp003"
   },
@@ -91,22 +94,27 @@
     "herkenning": "DETERMINATIEFOUT GECORRIGEERD (juveniel niet egaal)",
     "maten": "GECORRIGEERD (lengte)",
     "kleden": "AANGEVULD",
-    "status": "TREND GECORRIGEERD (Sovon afname)",
-    "leefwijze": "GECORRIGEERD (broedperiode, broedduur, uitvliegen, trek)",
-    "vergelijkingen": "AANGEVULD (↔ sp003, sp001; sp002 concreet)",
-    "kaart": "PARTIALLY TESTED (aggregaat 12/12)",
+    "status": "TREND GECORRIGEERD (Sovon broedvogel vanaf 1990, winter vanaf 1980); overwegend standvogel",
+    "leefwijze": "Broedduur 13–15 en nestjongen 16–19 dagen (Sovon NL); BTO-verschil open",
+    "vergelijkingen": "Halsband als volwassen kenmerk; staart tegen Zomertortel voor volwassen vogels van onderen (helpt); juvenielen open",
+    "kaart": "PARTIALLY TESTED (bandbreedte maandtotalen 12/12; vakniveau afwijkingen door tegelbinning, B01-8)",
     "anwb": "NOT TESTED"
    },
    "open": [
     "B01-1",
     "B01-7",
+    "B01-8",
     "B01-9",
-    "B01-10"
+    "B01-10",
+    "B01-11"
    ],
    "afhankelijkheid": [
     "sp197"
    ],
    "fotoDossier": "§5 sp004"
   }
- }
+ },
+ "opgeloste_punten": [
+  "B01-5 (R1)"
+ ]
 }

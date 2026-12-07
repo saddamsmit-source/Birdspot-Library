@@ -39,14 +39,14 @@ export const LIFE = Object.freeze({
    "period": "feb–nov",
    "nest": "Slordig takjesnest in boom, struik of tegen een gebouw",
    "eggs": "2",
-   "incubation": "16–17 dagen",
-   "fledging": "17–19 dagen",
+   "incubation": "13–15 dagen",
+   "fledging": "16–19 dagen",
    "broods": "2–5",
    "months": "feb-nov"
   },
   "diet": "Graan, onkruidzaden en fruit, soms rupsen; bezoekt voerplekken",
   "behaviour": "Leeft vaak dicht bij mensen; zit graag op antennes en daken",
-  "migration": "Standvogel; trek vooral in maart–april en van half september tot begin november",
+  "migration": "Overwegend standvogel; mogelijke trekbewegingen vooral in maart–april en van half september tot begin november",
   "voice": "Driedelig koeren \"koe-KOE-koe\" en een nasaal \"krèh\" bij het landen"
  },
  "sp005": {

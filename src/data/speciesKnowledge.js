@@ -261,10 +261,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Zomertortel",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/zomertortel",
-   "edition": "online soortpagina, geraadpleegd 10-11-2026",
+   "edition": "online soortpagina, opnieuw gelezen 07-12-2026",
    "scope": "Nederland",
-   "confirms": "zwart-wit gestreepte halsvlek, roodbruine bovendelen met zwarte vlekken, wigvormige staart met witte eindband, rode oogring",
-   "checked": "2026-11-10",
+   "confirms": "zwart-wit gestreepte halsvlek (\"meerdere zwart-witte strepen op de hals\"), roodbruine bovendelen met zwarte vlekken, getrapte ruitvormige staart met witte eindband, rode oogring; lengte 25–27 cm; broedduur 13–16 dagen, 18–23 dagen op het nest, vliegvlug na 25–30 dagen; staart niet apart van boven en onder beschreven; juveniel niet beschreven",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -349,10 +349,10 @@ const DATA = {
    "register": "nieuw (buiten register v1.2)",
    "label": "birdspot.co.uk — Turtle Dove Identification Guide",
    "url": "https://www.birdspot.co.uk/bird-identification/turtle-dove",
-   "edition": "online determinatiepagina, 7 april 2024 (bijgewerkt 19 april 2025), geraadpleegd 10-11-2026",
+   "edition": "online determinatiepagina, 7 april 2024 (bijgewerkt 19 april 2025), geraadpleegd 10-11-2026; opnieuw gelezen 07-12-2026",
    "scope": "Groot-Brittannië",
-   "confirms": "zwart-wit gestreepte halsvlek; juvenielen doffer en zonder halsvlek; kastanjebruine bovenvleugel met geschubd patroon",
-   "checked": "2026-11-10",
+   "confirms": "zwart-wit gestreepte halsvlek; juvenielen doffer en zonder halsvlek; kastanjebruine bovenvleugel met geschubd patroon; onderstaart zwart en wit; juvenielen doffer en bruiner, zonder gestreepte halsvlek",
+   "checked": "2026-12-07",
    "certainty": "middel",
    "publisher": "birdspot.co.uk (los van Aviandra)"
   },
@@ -5206,7 +5206,7 @@ const DATA = {
    "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland",
-   "confirms": "broedvogel significant toegenomen (<5% per jaar) vanaf 1990 en over de laatste 12 jaar (grafiek; de begeleidende tekst noemt de stand stabiel); winteraantallen toegenomen sinds 1980; staat van instandhouding gunstig; hoogste dichtheid op zandgronden in kleinschalig akkerbouwlandschap, laag in grote kleipolders en open veenweidegebied; buiten de broedtijd korte zwerfbewegingen, doortrek half oktober–half november en vooral maart, in de winter op graan- en maisstoppels"
+   "confirms": "broedvogel significant toegenomen (<5% per jaar) vanaf 1990 en over de laatste 12 jaar (grafiek; de begeleidende tekst noemt de stand stabiel); winteraantallen toegenomen sinds 1980; staat van instandhouding gunstig; hoogste dichtheid op zandgronden in kleinschalig akkerbouwlandschap, laag in grote kleipolders en open veenweidegebied; buiten de broedtijd korte zwerfbewegingen, doortrek half oktober–half november en vooral maart, in de winter op graan- en maisstoppels; broedbiologie (Telrichtlijnen): vrijwel altijd 2 eieren, drie soms vier of vijf broedsels, eileg vooral eind maart–augustus, broedduur 16–17 dagen, nestjongenperiode rond 24 dagen, jongen met 37–40 dagen zelfstandig"
   },
   "SOV_TT": {
    "register": "NL Sovon",
@@ -5217,7 +5217,7 @@ const DATA = {
    "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland",
-   "confirms": "broedvogel significant afgenomen (<5% per jaar) vanaf 1990 en over de laatste 12 jaar; winter eveneens significant afgenomen; staat van instandhouding als broedvogel ongunstig; eerste broedgevallen 1950 op de Noord-Veluwe; hoogste dichtheden in groene stadswijken en dorpen; zwaartepunt verschoven van de hoge zandgronden naar het westen; trek vooral maart–april en half september–begin november"
+   "confirms": "broedvogel significant afgenomen (<5% per jaar) vanaf 1990 en over de laatste 12 jaar; niet-broedvogel (PTT) significant afgenomen vanaf 1980 en over de laatste 12 jaar; staat van instandhouding als broedvogel ongunstig; eerste broedgevallen 1950 op de Noord-Veluwe; hoogste dichtheden in groene stadswijken en dorpen; zwaartepunt verschoven naar het westen; buiten de broedtijd merendeels echte standvogels, doortrek nauwelijks te verwachten (Breskens enkele honderden per jaar), mogelijke trekbewegingen maart–april en half september–begin november; broedbiologie (Telrichtlijnen): vrijwel altijd 2 eieren, twee tot vier broedsels, eileg eind februari–half oktober met piek eind maart–half mei, broedduur 13–15 dagen, nestjongenperiode 16–19 dagen, jongen daarna nog 5–7 dagen bij het nest"
   },
   "CDNA_CATC": {
    "register": "NL formele lijst (CDNA)",
@@ -5229,6 +5229,28 @@ const DATA = {
    "certainty": "hoog",
    "publisher": "Commissie Dwaalgasten Nederlandse Avifauna",
    "confirms": "Rotsduif / Rock Dove Columba livia ('Stadsduif') wordt vanaf 1 januari 2027 opgenomen in categorie C (gevestigde broedpopulatie van niet-wilde oorsprong); CDNA beheert de Nederlandse lijst in opdracht van DBA en NOU"
+  },
+  "ON_ETD": {
+   "register": "nieuw (catalogus B01-R1)",
+   "label": "Oiseaux.net — European Turtle Dove",
+   "url": "https://www.oiseaux.net/birds/european.turtle.dove.html",
+   "edition": "online soortfiche, geraadpleegd 07-12-2026",
+   "scope": "Europese soortbeschrijving",
+   "checked": "2026-12-07",
+   "certainty": "middel-hoog",
+   "publisher": "Oiseaux.net",
+   "confirms": "staart wit gerand, goed zichtbaar als die gespreid is in vlucht (patroon van onderen en breedte van het wit niet beschreven); juveniel donkerder en bruiner, dekveren fijn lichtbruin gerand, zonder de twee halsvlekken; lengte 27–29 cm; kleiner en slanker dan Turkse Tortel"
+  },
+  "RSPB_ETD": {
+   "register": "nieuw (catalogus B01-R1)",
+   "label": "RSPB — Turtle dove",
+   "url": "https://www.rspb.org.uk/birds-and-wildlife/turtle-dove",
+   "edition": "online soortpagina, geraadpleegd 07-12-2026",
+   "scope": "Groot-Brittannië",
+   "checked": "2026-12-07",
+   "certainty": "middel-hoog",
+   "publisher": "RSPB",
+   "confirms": "zwarte staart met witte rand; kleiner en donkerder dan Turkse Tortel; zwart-witte halstekening, rode oogring, zwart en oranjebruin geschubde rug en vleugels; juvenielen niet beschreven"
   }
  },
  "profiles": {
@@ -7554,7 +7576,7 @@ const DATA = {
     },
     {
      "id": "sp004",
-     "why": "Turkse Tortel is veel kleiner en slanker, licht beigegrijs met een smalle zwarte halsband en zonder wit in de vleugel. In vlucht toont de Turkse Tortel lichte vleugelvelden en een staart die van onderen zwart is aan de basis en wit aan het einde; de Houtduif heeft een brede witte vleugelband.",
+     "why": "Turkse Tortel is veel kleiner en slanker, licht beigegrijs en zonder wit in de vleugel; volwassen vogels hebben een smalle zwarte halsband. In vlucht toont de Turkse Tortel lichte vleugelvelden en een staart die van onderen zwart is aan de basis en wit aan het einde; de Houtduif heeft een brede witte vleugelband.",
      "sources": [
       "VB_TT",
       "VB_HOUT",
@@ -7884,7 +7906,7 @@ const DATA = {
     },
     {
      "id": "sp004",
-     "why": "Turkse Tortel is slanker en licht beigegrijs, met een smalle zwarte halsband, een donkerrood oog en een lange staart die van onderen zwart is aan de basis en wit aan het einde. Holenduif is blauwgrijs met een groen glanzende halsvlek, donker oog en een korte staart met brede zwarte eindband.",
+     "why": "Turkse Tortel is slanker en licht beigegrijs, met een donkerrood oog en een lange staart die van onderen zwart is aan de basis en wit aan het einde; volwassen vogels hebben een smalle zwarte halsband. Holenduif is blauwgrijs met een groen glanzende halsvlek, donker oog en een korte staart met brede zwarte eindband.",
      "sources": [
       "VB_TT",
       "ON_CD",
@@ -8034,9 +8056,10 @@ const DATA = {
      "kind": "voedsel"
     },
     {
-     "text": "Twee of drie legsels per jaar, soms vier of vijf, van meestal twee eieren; broedduur 16–17 dagen, jongen ongeveer 24 dagen in het nest en na 37–40 dagen zelfstandig.",
+     "text": "Twee of drie legsels per jaar, soms vier of vijf, van vrijwel altijd twee eieren; eileg vooral van eind maart tot in augustus. Broedduur 16–17 dagen, jongen ongeveer 24 dagen in het nest en na 37–40 dagen zelfstandig.",
      "sources": [
-      "VB_HOLEN"
+      "VB_HOLEN",
+      "SOV_HOLENDUIF"
      ],
      "kind": "broeden"
     },
@@ -8060,11 +8083,12 @@ const DATA = {
     {
      "sources": [
       "VB_HOLEN",
+      "SOV_HOLENDUIF",
       "BTO_SD"
      ],
-     "field": "Broedduur en nestjongperiode",
-     "source": "Vogelbescherming: broedduur 16–17 dagen, ca. 24 dagen in het nest. BTO-nestkaarten: broedduur typisch 21–22 dagen (17,5–26,5), uitvliegen 28–29 dagen.",
-     "app": "Vogelbeschermingwaarden behouden; de BTO-meetdefinitie is niet op de pagina uitgelegd. Verschil open voor nadere bron (bijv. handboek)."
+     "field": "Broedduur en nestjongenperiode",
+     "source": "Vogelbescherming en Sovon (Nederland): broedduur 16–17 dagen, nestjongenperiode rond 24 dagen. BTO (Verenigd Koninkrijk, nestkaarten): broedduur typisch 21–22 dagen (17,5–26,5), uitvliegen 28–29 dagen (21–33).",
+     "app": "Nederlandse waarden van Vogelbescherming en Sovon. De BTO-waarden gelden voor Britse nestkaarten met een op de pagina niet uitgelegde meetdefinitie en blijven alleen als context in het dossier."
     },
     {
      "sources": [
@@ -8073,6 +8097,15 @@ const DATA = {
      "field": "Trend broedvogel",
      "source": "Sovon-grafiek: significante toename sinds 1990; de begeleidende Sovon-tekst noemt de stand sinds 1990 stabiel.",
      "app": "Toename volgens de trendberekening, met de afvlakking die Vogelbescherming noemt."
+    },
+    {
+     "sources": [
+      "VB_HOLEN",
+      "SOV_HOLENDUIF"
+     ],
+     "field": "Aantal legsels",
+     "source": "Vogelbescherming: twee of drie, soms vier of vijf. Sovon: drie, soms vier of vijf.",
+     "app": "Vogelbeschermingformulering; klein verschil in de ondergrens."
     }
    ],
    "open": [
@@ -8082,9 +8115,10 @@ const DATA = {
   },
   "sp004": {
    "summary": {
-    "text": "Slanke, licht beigegrijze duif met een smalle zwarte halsband en donkerrood oog. Leeft dicht bij mensen.",
+    "text": "Slanke, licht beigegrijze duif met een donkerrood oog; volwassen vogels hebben een smalle zwarte halsband. Leeft dicht bij mensen.",
     "sources": [
-     "VB_TT"
+     "VB_TT",
+     "BZ_CD"
     ]
    },
    "keyMarks": [
@@ -8127,25 +8161,26 @@ const DATA = {
     3
    ],
    "caution": {
-    "text": "Jonge vogels hebben geen of een vage halsband, een bruin oog en lichte crèmekleurige randjes op rug en vleugeldekveren. Hun bovendelen zijn dus niet egaal; vergelijk bij twijfel met Zomertortel de staart van onderen, het formaat en het geluid.",
+    "text": "Jonge vogels hebben geen of een vage halsband, een bruin oog en lichte crèmekleurige randjes op rug en vleugeldekveren. Jonge Zomertortels missen ook hun halstekening en hebben eveneens lichte randjes; bij jonge vogels is het onderscheid op kleed onzeker.",
     "sources": [
      "BZ_CD",
      "ON_CD",
-     "VB_ZT"
+     "ON_ETD",
+     "BS_TD"
     ]
    },
    "critical": [
     {
      "feature": "Hals en bovendelen",
      "where": "Halszijde en vleugeldekveren, zittende vogel",
-     "this": "Eén smalle zwarte halsband; bovendelen egaal beigegrijs",
-     "other": "Zomertortel: zwart-wit gestreepte halsvlek en roodbruine, geschubde bovendelen; kleiner en slanker",
+     "this": "Volwassen: één smalle zwarte halsband; bovendelen egaal beigegrijs.",
+     "other": "Volwassen Zomertortel: zwart-wit gestreepte halsvlek en roodbruine bovendelen met zwarte vlekken; kleiner en slanker.",
      "vs": [
       "sp197"
      ],
      "reliability": "doorslaggevend",
      "conditions": "Volwassen vogels, hals en rug goed zichtbaar",
-     "exceptions": "Juvenielen missen de halstekening en hebben lichte randjes op de dekveren, waardoor ze minder egaal ogen. Vergelijk dan staart, formaat en geluid; blijft het onduidelijk, laat de determinatie open.",
+     "exceptions": "Jonge vogels van beide soorten missen de halstekening en hebben lichte randjes op de dekveren. De geraadpleegde bronnen geven voor juvenielen geen betrouwbaar kleedverschil: laat de determinatie dan open.",
      "supporting": "Grootte (Zomertortel is de kleinste duif), geluid, leefgebied",
      "sources": [
       "VB_TT",
@@ -8153,27 +8188,30 @@ const DATA = {
       "BZ_CD",
       "EB_ETD",
       "BS_TD",
-      "ON_CD"
+      "ON_CD",
+      "ON_ETD"
      ],
-     "diagnostic": "Volwassen: zwarte halsband en egale bovendelen (VB, Blasco-Zumeta) tegen gestreepte halsvlek met geschubde roodbruine rug (VB, eBird, birdspot.co.uk). Juvenielen niet via dit kenmerk: Blasco-Zumeta en Oiseaux.net beschrijven lichte randen op de dekveren bij jonge Turkse Tortels."
+     "diagnostic": "Volwassen: zwarte halsband en egale bovendelen (VB, Blasco-Zumeta) tegen gestreepte halsvlek met roodbruine, zwart gevlekte rug (VB, eBird, birdspot.co.uk). Juvenielen niet via dit kenmerk: Blasco-Zumeta en Oiseaux.net beschrijven lichte randen bij jonge Turkse Tortels, Oiseaux.net en birdspot.co.uk het ontbreken van de halsvlek bij jonge Zomertortels."
     },
     {
      "feature": "Staart in vlucht",
-     "where": "Staart van onderen of bij landen",
-     "this": "Staart van onderen zwart aan de basis en wit aan het einde (behalve het middelste paar); lichte buitenste staartpennen.",
-     "other": "Zomertortel: wigvormige staart met witte eindband",
+     "where": "Gespreide staart van onderen, in vlucht of bij het landen",
+     "this": "Volwassen: recht afgesneden staart; van onderen zwart aan de basis en wit aan het einde (behalve het middelste paar).",
+     "other": "Volwassen Zomertortel: getrapte, ruitvormige staart; donker met een witte rand of eindband.",
      "vs": [
       "sp197"
      ],
      "reliability": "ondersteunend",
-     "conditions": "Vogel in vlucht of landend",
-     "exceptions": "Het staartpatroon van Zomertortel is in de geraadpleegde bronnen minder gedetailleerd beschreven; gebruik dit als aanvulling.",
-     "supporting": "Lichte vleugelvelden in vlucht",
+     "conditions": "Volwassen vogels; staart gespreid en van onderen te zien",
+     "exceptions": "De bronnen kwantificeren de breedte van het wit bij Zomertortel niet en beschrijven de staart van jonge vogels niet. Gebruik het staartbeeld alleen samen met hals, rug en formaat; bij twijfel open laten.",
+     "supporting": "Zomertortel is kleiner en slanker",
      "sources": [
-      "VB_TT",
+      "ON_CD",
+      "CL_TURKSETORTEL",
       "VB_ZT",
-      "BZ_CD",
-      "ON_CD"
+      "RSPB_ETD",
+      "ON_ETD",
+      "BS_TD"
      ]
     },
     {
@@ -8199,11 +8237,15 @@ const DATA = {
    "similar": [
     {
      "id": "sp197",
-     "why": "Zomertortel is kleiner, met gestreepte halsvlek en geschubde roodbruine rug",
+     "why": "Bij volwassen vogels: Zomertortel is kleiner en slanker, met een zwart-wit gestreepte halsvlek, roodbruine bovendelen met zwarte vlekken en een getrapte staart met witte rand. Turkse Tortel heeft een smalle zwarte halsband, egale beigegrijze bovendelen en een recht afgesneden staart. Jonge vogels van beide soorten missen de halstekening en zijn op kleed niet zeker te scheiden.",
      "sources": [
       "VB_TT",
       "VB_ZT",
-      "EB_ETD"
+      "EB_ETD",
+      "ON_ETD",
+      "ON_CD",
+      "CL_TURKSETORTEL",
+      "BS_TD"
      ]
     },
     {
@@ -8217,7 +8259,7 @@ const DATA = {
     },
     {
      "id": "sp002",
-     "why": "Houtduif is veel groter en blauwgrijs, met een brede witte band over de vleugel en bij volwassenen een witte halsvlek. Turkse Tortel is slank en licht beigegrijs, met een smalle zwarte halsband en zonder wit in de vleugel.",
+     "why": "Houtduif is veel groter en blauwgrijs, met een brede witte band over de vleugel en bij volwassenen een witte halsvlek. Turkse Tortel is slank en licht beigegrijs, zonder wit in de vleugel; volwassen vogels hebben een smalle zwarte halsband.",
      "sources": [
       "VB_TT",
       "VB_HOUT",
@@ -8226,7 +8268,7 @@ const DATA = {
     },
     {
      "id": "sp003",
-     "why": "Holenduif is blauwgrijs met een groen glanzende halsvlek, donker oog en een korte staart met brede zwarte eindband. Turkse Tortel is licht beigegrijs met een zwarte halsband, donkerrood oog en een lange staart die van onderen wit eindigt.",
+     "why": "Holenduif is blauwgrijs met een groen glanzende halsvlek, donker oog en een korte staart met brede zwarte eindband. Turkse Tortel is licht beigegrijs met een donkerrood oog en een lange staart die van onderen wit eindigt; volwassen vogels hebben een zwarte halsband.",
      "sources": [
       "VB_TT",
       "VB_HOLEN",
@@ -8235,7 +8277,7 @@ const DATA = {
     },
     {
      "id": "sp001",
-     "why": "Een stadsduif is gedrongener met een brede afgeronde staart; het wilde type is grijs met twee zwarte vleugelstrepen en een witte stuit. Turkse Tortel is slank, licht beigegrijs, met een smalle zwarte halsband en een lange staart.",
+     "why": "Een stadsduif is gedrongener met een brede afgeronde staart; het wilde type is grijs met twee zwarte vleugelstrepen en een witte stuit. Turkse Tortel is slank en licht beigegrijs met een lange staart; volwassen vogels hebben een smalle zwarte halsband.",
      "sources": [
       "VB_TT",
       "CL_RP",
@@ -8371,9 +8413,10 @@ const DATA = {
    ],
    "status": [
     {
-     "text": "Standvogel; sinds het eerste broedgeval in 1950 over heel Nederland verspreid.",
+     "text": "Overwegend standvogel; sinds het eerste broedgeval in 1950 over heel Nederland verspreid.",
      "sources": [
-      "VB_TT"
+      "VB_TT",
+      "SOV_TT"
      ],
      "kind": "voorkomen"
     },
@@ -8385,10 +8428,9 @@ const DATA = {
      "kind": "aantal"
     },
     {
-     "text": "Als broedvogel en in de winter significant afgenomen sinds 1990 (minder dan 5% per jaar), ook de laatste 12 jaar. In steden in Laag-Nederland nam de soort in 2006–2012 nog toe; het zwaartepunt is verschoven van de zandgronden naar het westen.",
+     "text": "Als broedvogel significant afgenomen sinds 1990 en buiten de broedtijd sinds 1980, beide met minder dan 5% per jaar en ook over de laatste 12 jaar. Het zwaartepunt is verschoven van de zandgronden naar het westen.",
      "sources": [
-      "SOV_TT",
-      "VB_TT"
+      "SOV_TT"
      ],
      "kind": "trend"
     }
@@ -8402,10 +8444,10 @@ const DATA = {
      "kind": "voedsel"
     },
     {
-     "text": "Broedt van half februari tot november, 2–5 legsels per jaar van meestal twee eieren; broedduur ca. 16–17 dagen, jongen vliegen na ca. 17–19 dagen uit.",
+     "text": "Broedt van half februari tot november; eieren worden vooral van eind februari tot half oktober gelegd. Twee tot vijf legsels per jaar van vrijwel altijd twee eieren; broedduur 13–15 dagen, jongen 16–19 dagen in het nest.",
      "sources": [
       "VB_TT",
-      "BTO_CD"
+      "SOV_TT"
      ],
      "kind": "broeden"
     },
@@ -8417,9 +8459,8 @@ const DATA = {
      "kind": "nest"
     },
     {
-     "text": "Standvogel; trek is vooral te zien in maart–april en van half september tot begin november.",
+     "text": "Overwegend standvogel. Doortrek is volgens Sovon nauwelijks te verwachten; mogelijke trekbewegingen vallen vooral in maart–april en van half september tot begin november.",
      "sources": [
-      "VB_TT",
       "SOV_TT"
      ],
      "kind": "trek"
@@ -8432,8 +8473,26 @@ const DATA = {
       "SOV_TT"
      ],
      "field": "Trend broedvogel",
-     "source": "Vogelbescherming: landelijk stabiel, toename in steden in Laag-Nederland en afname in Hoog-Nederland. Sovon-trendberekening: significante afname sinds 1990 en over de laatste 12 jaar.",
-     "app": "Sovon is leidend voor trends (Kwaliteitsnorm §2.1); de stedelijke toename staat erbij met periode."
+     "source": "Vogelbescherming: landelijk stabiel, toename in steden in Laag-Nederland en afname in Hoog-Nederland (Meetnet Urbane Soorten 2006–2012). Sovon-trendberekening: significante afname vanaf 1990 en over de laatste 12 jaar.",
+     "app": "Sovon is leidend voor trends (Kwaliteitsnorm §2.1); de oudere stedelijke toename staat alleen in dit dossier."
+    },
+    {
+     "sources": [
+      "SOV_TT",
+      "BTO_CD"
+     ],
+     "field": "Broedduur en nestjongenperiode",
+     "source": "Sovon (Nederland, telrichtlijnen): broedduur 13–15 dagen, nestjongenperiode 16–19 dagen. BTO (Verenigd Koninkrijk, nestkaarten): broedduur typisch 16–17 dagen (14–18,5), uitvliegen typisch 17–19 dagen (14–21,5).",
+     "app": "Sovon-waarden voor Nederland. Het verschil in broedduur met BTO blijft open; meetmethode Sovon niet op de pagina vermeld."
+    },
+    {
+     "sources": [
+      "VB_TT",
+      "SOV_TT"
+     ],
+     "field": "Aantal legsels en broedperiode",
+     "source": "Vogelbescherming: 2–5 legsels, broedseizoen half februari–november. Sovon: twee tot vier broedsels, eileg eind februari–half oktober.",
+     "app": "Broedperiode tot november: eileg tot half oktober plus broedduur en nestjongenperiode loopt door in november. Legsels 2–5 volgens Vogelbescherming; Sovon noemt maximaal vier."
     },
     {
      "sources": [
@@ -8448,7 +8507,8 @@ const DATA = {
     }
    ],
    "open": [
-    "Staartpatroon van Zomertortel van onderen nog niet uit een gelezen bron uitgewerkt (afhankelijkheid sp197).",
+    "Breedte van de witte staartrand bij Zomertortel en een kleedverschil tussen jonge Turkse Tortels en jonge Zomertortels zijn in de gelezen bronnen niet beschreven (afhankelijkheid sp197).",
+    "Broedduur Sovon 13–15 tegen BTO 16–17 dagen: bronverschil open.",
     "ANWB Vogelgids van Europa: soortpassage niet ingezien (NOT TESTED)."
    ]
   },
