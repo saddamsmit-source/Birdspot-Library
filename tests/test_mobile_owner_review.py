@@ -300,8 +300,8 @@ def main():
         expect(warning).to_be_visible()
         for theme in themes:
             page.locator('html').evaluate('(html, theme) => html.dataset.theme = theme', theme)
-            assert contrast(fieldmarks) >= 4.5
-            assert contrast(warning) >= 4.5
+            assert contrast(fieldmarks, '.sheet') >= 4.5, theme
+            assert contrast(warning) >= 4.5, theme
         notes.screenshot(path=str(SHOTS / 'mobile_owner_knowledge_390.png'))
         harrier.get_by_role('tab', name='Waar', exact=True).click()
         harrier.locator('#guideHabitat').click()

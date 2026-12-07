@@ -38,6 +38,7 @@ De laatste stand van #493 was 52 van 64 workflows geslaagd en 12 mislukt.
 | De voorbeeldmodus las taal en weergave uit persoonlijke opslag. | Beide instellingen gebruiken in de voorbeeldmodus hun beginwaarde zonder toegang tot de persoonlijke opslag. De proef instrumenteert lezen en schrijven en vergelijkt de ZIP-inhoud van het testprofiel. |
 | De gidsfotofout was afhankelijk van de browsercache. | De herproef gebruikt een leeg browserprofiel, blokkeert aantoonbaar de werkelijke foto-URL en controleert de foutmelding én het verborgen defecte beeld. |
 | De kaartkop werd gemeten nadat Waar was gesloten. De broedkalenderproef verwachtte in alle weergaven een donker vlak. | De meting loopt met de kaart geopend. De kalender controleert de juiste broedmaanden en de contrasterende lijn en legenda per weergave. |
+| UX-03 verwachtte Nu bijwerken binnen de bovenste 315 px van Profiel. | De proef opent de knop bij Appstatus onder Mijn gegevens. Ze controleert het aanraakdoel en doorloopt geen update beschikbaar, offline, bijwerken, gegevensbehoud en offline heropenen. |
 
 [CI op de basis](https://github.com/saddamsmit-source/Birdspot-Library/pull/493/checks) · [CI op de kandidaat](https://github.com/saddamsmit-source/Birdspot-Library/pull/494/checks)
 
