@@ -35,7 +35,7 @@ export function identifyBirds(choices, records = IDENTIFICATION_TRAITS) {
       colors.every(color => item.colors?.includes(color)));
     if (colors.length && traits.plumages?.some(item => item.colors?.length) && !plumage) continue;
     if (plumage) matches.push('colors');
-    if (matches.length) results.push({ bird, matches, plumage: plumage?.label, sources: traits.sources });
+    if (matches.length) results.push({ bird, matches, plumage: plumage?.label });
   }
 
   return results.sort((a, b) => b.matches.length - a.matches.length || nl.compare(a.bird.nameNL, b.bird.nameNL)).slice(0, 4);

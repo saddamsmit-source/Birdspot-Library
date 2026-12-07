@@ -190,7 +190,7 @@ export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpe
     versionEl.dataset.version = info.version;
     versionEl.dataset.offline = String(info.offlineReady ?? 'pending');
   };
-  show(await askVersion());
+  askVersion().then(info => { if (versionEl.isConnected) show(info); });
   // Eerste bezoek: zodra de service worker de pagina overneemt, de offline-status opnieuw bevragen.
   if (versionEl.isConnected && !navigator.serviceWorker?.controller) navigator.serviceWorker?.addEventListener?.('controllerchange', async () => {
     if (versionEl.isConnected) show(await askVersion());

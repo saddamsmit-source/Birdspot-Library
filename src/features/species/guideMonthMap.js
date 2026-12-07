@@ -1,3 +1,4 @@
+import { CATEGORY_BADGES } from '../../data/species.js';
 import { DISTRIBUTION, GBIF_YEARS, MAP_CELL, MAP_COLUMNS, MAP_MIN_RECORDS, MAP_PATHS, MAP_VIEW_BOX } from '../../data/speciesDistribution.js';
 import { BREEDING_MAPS, MONTH_COVERAGE, MONTH_MAPS, WINTER_MAPS } from '../../data/speciesMonthMaps.js';
 import { MONTH_KEYS, MONTH_NAMES, SEASONS } from '../../data/seasons.js';
@@ -217,6 +218,7 @@ function monthControls(month, initialLayer) {
 
 export function monthMapMarkup(bird, guidePhoto) {
   const month = DEFAULT_MONTH[bird.id] ?? new Date().getMonth() + 1;
+  const status = CATEGORY_BADGES[bird.category];
   const layers = available(bird.id, 'winter') ? [...GUIDED_LAYERS, ['winter', 'Overwintering', 'wave']] : GUIDED_LAYERS;
   const initialLayer = layers.find(([layer]) => available(bird.id, layer))?.[0] ?? 'records';
   const section = `<section class="guide-month-map" aria-labelledby="guideDistribution" data-guide-month-map="${bird.id}">
@@ -229,7 +231,7 @@ export function monthMapMarkup(bird, guidePhoto) {
     <div class="guide-map-layers" role="group" aria-label="Kaartlaag">
     ${layers.map(([key, label, icon]) => `<button type="button" data-month-layer="${key}" aria-pressed="${key === initialLayer}">${appIcon(icon)}${label}</button>`).join('')}</div>
     ${card}<details class="guide-month-source" open${initial.details ? '' : ' hidden'}><summary>${appIcon('info')}Bron en kaartdekking${appIcon('chevronDown')}</summary>
-    <div data-month-source>${initial.details}</div></details></section>`;
+    <div data-month-source>${initial.details}</div></details>${status ? `<p class="guide-map-status" data-month-kind="${escHtml(bird.category)}">${appIcon('leaf')}${escHtml(status)}</p>` : ''}</section>`;
 }
 
 export function mountMonthMap(sheet, bird, restore) {

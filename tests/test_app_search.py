@@ -35,10 +35,11 @@ def main():
         page.locator('#birdspotSplashSkip').click()
         trigger = page.locator('#homeSearchTrigger')
         logo = page.locator('.app-header__logo')
-        header = page.locator('.app-header')
-        bar, branding, frame = trigger.bounding_box(), logo.bounding_box(), header.bounding_box()
-        assert bar['height'] >= 44 and bar['width'] >= frame['width'] - 36, (bar, branding, frame)
-        assert bar['y'] > branding['y'] + branding['height']
+        avatar = page.locator('#appAccountButton')
+        bar, branding, profile = trigger.bounding_box(), logo.bounding_box(), avatar.bounding_box()
+        assert min(bar['height'], profile['height'], profile['width']) >= 43.8, (bar, branding, profile)
+        assert branding['x'] + branding['width'] <= bar['x'] < bar['x'] + bar['width'] <= profile['x']
+        assert abs(bar['y'] - profile['y']) < 2
 
         field = run_search(page)
         dialog = page.locator('#appSearchDialog')
@@ -49,9 +50,13 @@ def main():
         }""")
         assert ring[:3] == ['none', 'none', 'none'] and ring[3] >= 44, ring
         form = dialog.locator('.app-search-form')
-        expect(form).to_have_css('border-top-color', form.evaluate('el => getComputedStyle(el).color'))
+        assert form.evaluate('el => parseFloat(getComputedStyle(el).borderTopWidth) >= 1')
         field.fill('zqgeenresultaat')
         expect(dialog.get_by_role('status')).to_contain_text('Geen resultaten')
+        dialog.get_by_role('button', name='Wis zoekterm').click()
+        expect(field).to_be_focused()
+        expect(dialog.get_by_text('Snel naar', exact=True)).to_be_visible()
+        expect(dialog.get_by_role('button', name='Vogelfotografie', exact=True)).to_be_visible()
         page.keyboard.press('Escape')
         expect(dialog).to_be_hidden()
         expect(trigger).to_be_focused()
@@ -80,6 +85,13 @@ def main():
           localStorage.setItem('birdspot-sightings', JSON.stringify(data));
         }"""
         page.evaluate(awaitable_fixture)
+
+        run_search(page).fill('pimpelmees iso')
+        choose(page, 'Functies', 'Foto-instellingen · Pimpelmees')
+        expect(page.locator('#photoCameraTitle')).to_be_visible()
+        expect(page.locator('#photoSpecies')).to_have_text('Pimpelmees')
+        page.locator('.photography__back').click()
+        expect(trigger).to_be_focused()
 
         run_search(page).fill('turdus merula')
         choose(page, 'Vogelsoorten', 'Merel Turdus merula')

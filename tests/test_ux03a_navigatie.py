@@ -159,15 +159,15 @@ def main():
 
         # ── N7 profiel ───────────────────────────────────────────────
         nav(page, 'profile')
-        jumps = page.locator('[data-profile-jump]').all_inner_texts()
-        page.locator('[data-profile-jump="backupHeading"]').click()
-        page.wait_for_timeout(400)
-        f1 = page.evaluate("() => document.activeElement?.id")
-        page.locator('[data-profile-jump="settingsHeading"]').click() if page.locator('[data-profile-jump="settingsHeading"]').is_visible() else page.evaluate("() => document.querySelector('[data-profile-jump=\"settingsHeading\"]').click()")
-        page.wait_for_timeout(400)
+        jumps = page.locator('.profile-review__links button').all_inner_texts()
+        backup = page.locator('#btnExport').is_visible() and page.locator('#btnImport').is_visible()
+        page.locator('#profileOpenSettings').click()
+        page.locator('#settingsHeading').wait_for()
+        page.wait_for_function("document.activeElement?.id === 'settingsHeading'")
         f2 = page.evaluate("() => document.activeElement?.id")
-        check('N7', 'profiel: snelkoppelingen naar Back-up & herstel en Instellingen verplaatsen focus', jumps == ['Back-up & herstel', 'Instellingen']
-              and f1 == 'backupHeading' and f2 == 'settingsHeading', (jumps, f1, f2))
+        check('N7', 'profiel: vier herkenbare snelkoppelingen, back-up direct zichtbaar en instellingen met focus',
+              jumps == ['Mijn waarnemingen', 'Mijn lijsten', 'Mijn inzichten', 'Favorieten']
+              and backup and f2 == 'settingsHeading', (jumps, backup, f2))
 
         # ── N8 iconen ────────────────────────────────────────────────
         emoji = {}

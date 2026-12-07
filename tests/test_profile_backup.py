@@ -78,10 +78,12 @@ def main():
             assert top == "page", "B-01 overlay ligt over de pagina"
             print("B-01 OK — geen dialoog bij openen")
 
+            p.locator('#profileOpenLists').click()
             stats = p.eval_on_selector_all("#overviewHeading + .profile-stats .profile-stat", "els => els.map(e => e.innerText.replace(/\\s+/g,' ').trim())")
             assert stats == ["3 waarnemingen", "2 soorten geregistreerd", "2 plekken", "3 foto's"], stats   # UX-03R: ruw aantal met label
             print("B-02 OK — overzicht:", stats)
 
+            p.locator(".profile-back").click()
             warn = p.locator("#backupStatus .backup-status__warn")
             assert warn.count() == 1 and "3 waarnemingen" in warn.inner_text(), "B-03 herinnering zonder back-up"
             p.screenshot(path=str(SHOTS / "profile_b_390.png"), full_page=True)
@@ -103,7 +105,7 @@ def main():
             p.wait_for_function("() => !document.querySelector('#appVersion').textContent.includes('ophalen')")
             app_version = re.search(r"APP_VERSION = '([^']+)'", (ROOT / 'sw.js').read_text(encoding='utf-8')).group(1)
             label = p.locator("#appVersion").inner_text()
-            assert label.startswith(f"Versie {app_version} · "), label  # R18: nooit meer 'Versie onbekend'
+            assert label.startswith(f"Versie {app_version}\n"), label  # R18: nooit meer 'Versie onbekend'
             assert "onbekend" not in label.lower(), label
             assert not errors, f"B-06 paginafouten: {errors}"
             ctx.close()
@@ -114,9 +116,9 @@ def main():
             open_profile(p2)
             p2.wait_for_function("() => !document.querySelector('#appVersion').textContent.includes('ophalen')")
             txt = p2.locator("#appVersion").inner_text()
-            assert txt == f"Versie {APP_VERSION} · basis offline beschikbaar", txt
-            assert p2.locator(".profile-stat").count() == 0 and p2.locator(".profile-empty").count() == 1
-            assert "Nog geen back-up nodig" in p2.locator("#backupStatus").inner_text()
+            assert txt == f"Versie {APP_VERSION}\nbasis offline beschikbaar", txt
+            assert p2.locator(".profile-stat").count() == 0 and p2.locator(".profile-empty").count() == 2
+            assert "Nog geen back-up gemaakt" in p2.locator("#backupStatus").inner_text()
             print("B-05 OK —", txt)
             assert not errors2, f"B-06 paginafouten: {errors2}"
             print("B-06 OK — geen paginafouten")

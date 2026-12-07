@@ -32,6 +32,8 @@
   background: var(--review-ground);
 }
 #app:has(#appBackBar[data-active-route="identify"]) { background: #111210; }
+#main-view:has(#screen-identify) { display: flex; overflow: hidden; }
+#screen-identify { display: flex; flex: 1; min-height: 0; min-width: 0; }
 #appBackBar[data-active-route="identify"] ~ #app-nav {
   background: #111210;
   border-top: 1px solid #6e6a60;
@@ -204,16 +206,23 @@
   --identify-line: #79756a;
   --identify-gold: var(--aviandra-gold);
   --focus-ring: var(--identify-gold);
-  min-height: calc(100dvh - var(--nav-h) - 16px);
-  max-width: 46rem;
+  min-height: 0;
+  width: min(100%, 46rem);
   margin-inline: auto;
   display: flex;
   flex-direction: column;
   background: var(--identify-ground);
   color: var(--identify-ink);
 }
-.identify-screen .review-brand { border-bottom: 1px solid #756343; gap: 9px; }
-.identify-body { flex: 1; padding: 11px 12px 12px; }
+.identify-screen .review-brand { flex: none; border-bottom: 1px solid #756343; gap: 9px; }
+.identify-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 8px;
+  padding: 11px 12px 12px;
+}
 .identify-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -314,9 +323,7 @@
 .identify-folds summary::-webkit-details-marker { display: none; }
 .identify-folds details[open] summary svg { transform: rotate(180deg); }
 .identify-footer {
-  position: sticky;
-  bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
-  z-index: 3;
+  flex: none;
   padding: 6px 12px 8px;
   background: var(--identify-ground);
   border-top: 1px solid #554a32;

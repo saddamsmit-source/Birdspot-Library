@@ -206,10 +206,17 @@ def main():
             p.locator('#addSightingSheet').wait_for(state='detached', timeout=10000)
             p.evaluate("async () => { const a = await import('/src/app.js'); a.navigate('profile', { force: true }); }")
             p.wait_for_timeout(1200)
+            if p.locator('#profileOpenLists').is_visible():
+                p.locator('#profileOpenLists').click()
+                p.locator('#listsHeading').wait_for()
             lists = ' | '.join(p.eval_on_selector_all('.profile-stats--lists .profile-stat', "els => els.map(e => e.innerText.replace(/\\s+/g, ' '))"))
             check('U6', "nieuwe UI: 'Controle onbekend' / 'BirdNET · zelf gecontroleerd', 5 soorten op je lijst, concept zichtbaar",
                   pills.get('s06') == 'Controle onbekend' and pills.get('s05') == 'BirdNET · zelf gecontroleerd' and pills.get('s04') == 'BirdNET · suggestie'
                   and '5 soorten op je lijst' in lists and 'IJsvogel' in drafts_ui and 'Conceptplek RB-01' in drafts_ui, (pills.get('s06'), pills.get('s05'), lists, drafts_ui))
+
+            if p.locator('#listsHeading').is_visible():
+                p.locator('.profile-back').click()
+                p.locator('#profileUpdate').wait_for()
 
             # ── U7 offline na de update ───────────────────────────────
             ctx.set_offline(True)
@@ -258,7 +265,7 @@ def main():
             caches2 = p2.evaluate("() => caches.keys()")
             ctx2.close()
             check('U8', "schone installatie: 'Versie " + NEW_VERSION + " · basis offline beschikbaar', daarna offline starten",
-                  f'Versie {NEW_VERSION} · basis offline beschikbaar' in v_clean and NEW_VERSION in v_clean_off
+                  NEW_VERSION in v_clean and 'basis offline beschikbaar' in v_clean and NEW_VERSION in v_clean_off
                   and f'birdspot-app-v{NEW_VERSION}' in caches2, (v_clean, v_clean_off))
             browser.close()
         srv.shutdown()

@@ -1,8 +1,16 @@
-name: Aviandra Home 1.27.183 QA
+name: Aviandra Home en vijf schermen QA
 on:
   pull_request:
     paths:
       - "src/features/home/**"
+      - "src/features/search/**"
+      - "src/features/identify/**"
+      - "src/features/profile/**"
+      - "src/features/species/guideMonthMap.js"
+      - "src/data/identificationTraits.js"
+      - "styles/aviandra-review.css"
+      - "tests/test_aviandra_review.py"
+      - "tests/test_identification_traits.mjs"
       - "styles/aviandra-home.css"
       - "index.html"
       - "sw.js"
@@ -23,10 +31,17 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Home volgens akkoordbeelden 01-02 (structuur, kader, routes, recent, weer, hotspots, breedtes)
         run: python tests/test_home_183.py
+      - name: Geïntegreerde routes, weergave en determinatie
+        run: |
+          node --test tests/test_identification_traits.mjs
+          python tests/test_app_search.py
+          python tests/test_aviandra_review.py --proof-dir tests/screenshots/review184
       - name: Upload screenshot evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: aviandra-home-183-screenshots
-          path: tests/screenshots/home183_*.png
+          path: |
+            tests/screenshots/home183_*.png
+            tests/screenshots/review184/*.png
           if-no-files-found: ignore

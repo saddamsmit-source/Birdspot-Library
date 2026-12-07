@@ -102,7 +102,7 @@ def check_structure_and_photo(browser, url):
     order = screen.evaluate("""(el, ids) => ids.map(id => el.querySelector('#' + id) || el.querySelector('.' + id))
       .map(node => node ? node.getBoundingClientRect().top + node.closest('#main-view').scrollTop : null)""", ORDER)
     assert None not in order and order == sorted(order), ('volgorde', order)
-    assert screen.evaluate("el => el.querySelector('.app-header').nextElementSibling.id") == 'homeMoreFeatures'
+    assert screen.evaluate("el => el.querySelector('.home-identify').nextElementSibling.id") == 'homeMoreFeatures'
     assert screen.locator('#statsRow, .home-core-actions, .stat-tile').count() == 0, 'oude snelvakken staan nog op Home'
     # Eén gouden kader rond foto en acties.
     card = screen.locator('#slideshow')

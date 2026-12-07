@@ -87,7 +87,7 @@ function resultMarkup({ bird, matches, plumage }, choices) {
   </button></li>`;
 }
 
-export function renderIdentify(el, { identifyChoices, identifyOpen, identifyResults, identifyReturn, rememberTarget, onSearchSelect } = {}) {
+export function renderIdentify(el, { identifyChoices, identifyOpen, identifyResults, identifyReturn, identifyScroll, rememberTarget, onSearchSelect } = {}) {
   let choices = normalizeChoices(identifyChoices);
   let showing = Boolean(identifyResults);
   el.innerHTML = `<article class="identify-screen">
@@ -107,13 +107,14 @@ export function renderIdentify(el, { identifyChoices, identifyOpen, identifyResu
     <div class="identify-footer"><button type="button" class="identify-submit">Toon mogelijke soorten</button></div>
   </article>`;
 
+  const body = el.querySelector('.identify-body');
   const responses = el.querySelector('.identify-results');
   const notice = el.querySelector('.identify-notice');
   const folds = [...el.querySelectorAll('details')];
   for (const fold of folds) fold.open = identifyOpen?.includes?.(fold.dataset.collapse) ?? false;
   const persist = (returnBird = null) => rememberTarget?.({
     identifyChoices: choices, identifyResults: showing, identifyOpen: folds.filter(fold => fold.open).map(fold => fold.dataset.collapse),
-    identifyReturn: returnBird,
+    identifyReturn: returnBird, identifyScroll: body.scrollTop,
   });
 
   function draw(focus = false) {
@@ -176,6 +177,7 @@ export function renderIdentify(el, { identifyChoices, identifyOpen, identifyResu
   });
   for (const fold of folds) fold.addEventListener('toggle', () => persist(identifyReturn));
   draw();
+  if (Number.isFinite(identifyScroll)) body.scrollTop = identifyScroll;
   const returnTarget = identifyReturn && el.querySelector(`[data-result-bird="${CSS.escape(identifyReturn)}"]`);
   if (returnTarget) returnTarget.focus({ preventScroll: true });
   else if (!identifyResults) el.querySelector('h1').focus({ preventScroll: true });

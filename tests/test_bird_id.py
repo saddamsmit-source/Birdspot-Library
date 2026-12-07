@@ -160,7 +160,7 @@ def make_context(browser, *, width=390, height=844, theme='dark', gps=True, work
 
 def profile_photo(page, output):
     page.locator('#appAccountButton').click()
-    expect(page.get_by_role('heading', name='Accountinstellingen')).to_be_visible()
+    expect(page.get_by_role('heading', name='Profiel & instellingen')).to_be_visible()
     expect(page.locator('#profileUpdate')).to_be_visible()
     screenshot(page, output, 'na-07-account-standaard')
     page.locator('#profileAvatarFile').set_input_files(file_payload((190, 130, 45)))

@@ -212,13 +212,16 @@ export function bindAppSearch(root, onSelect) {
     const fragment = document.createDocumentFragment();
     let count = 0;
     let nextFocus;
-    for (const [index, entries] of list.entries()) {
-      const matches = query ? entries.filter(item => tokens.every(token => item.haystack.includes(token))) : entries;
-      if (query) {
-        matches.sort((a, b) => rank(a, query) - rank(b, query));
-        if (matches[0] && (!firstMatch || rank(matches[0], query) < rank(firstMatch, query))) firstMatch = matches[0];
-      }
-      if (!matches.length) continue;
+    const matchedGroups = list.map((entries, index) => {
+      const matches = query ? entries.filter(item => tokens.every(token => item.haystack.includes(token)))
+        .sort((a, b) => rank(a, query) - rank(b, query)) : entries;
+      return { index, matches };
+    }).filter(({ matches }) => matches.length > 0);
+    if (query) {
+      matchedGroups.sort((a, b) => rank(a.matches[0], query) - rank(b.matches[0], query));
+      firstMatch = matchedGroups[0]?.matches[0];
+    }
+    for (const { index, matches } of matchedGroups) {
       count += matches.length;
       const section = document.createElement('section');
       const heading = document.createElement('h2');
