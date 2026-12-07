@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 9,
+  "behandeld": 10,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 9,
-  "technisch_getoetst": 9,
+  "behandeld_met_open_inhoudspunten": 10,
+  "technisch_getoetst": 10,
   "eigenaar_geaccepteerd": 9,
-  "volgende_id": "sp010"
+  "volgende_id": "sp011"
  },
  "batches": [
   {
@@ -52,6 +52,14 @@
    "akkoord": "eigenaar 07-12-2026 18:28 op dca9065bb5feb934bfcf67f0f9e76dc593a2d151",
    "ci": "64/64 GitHub-checks geslaagd op dca9065bb5feb934bfcf67f0f9e76dc593a2d151",
    "na_akkoord": "B03-5 gesloten (LfU Bayern, LBV)"
+  },
+  {
+   "id": "B04",
+   "bereik": "sp010",
+   "datum": "2026-12-07",
+   "dossier": "docs/catalogus/CATALOGUS_B04_SP010_2026-12-07_DRAFT.md",
+   "status": "CONCEPT · WACHT OP AKKOORD",
+   "release": "HOLD"
   }
  ],
  "soorten": {
@@ -251,6 +259,32 @@
    ],
    "fotoDossier": "B03 §4 sp009",
    "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026 18:28"
+  },
+  "sp010": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 5229168)",
+    "herkenning": "HERSCHREVEN (species.js; geen kennisprofiel, KB-01)",
+    "maten": "GECORRIGEERD (spanwijdte); gewicht open (B04-5)",
+    "kleden": "AANGEVULD (volwassen, jong; geslachten gelijk)",
+    "leefgebied": "GECORRIGEERD (regio heide i.p.v. rivierengebied, B04-6)",
+    "leefwijze": "AANGEVULD (VB, BTO)",
+    "status": "Sovon BLOCKED (B04-2); lijstmaanden open (B04-4)",
+    "vergelijkingen": "Zwarte Wouw: drie tekstparen per leeftijd en kijkhoek; nieuwe suggestie (B04-7)",
+    "kaart": "PARTIALLY TESTED (maandtotalen 12/12; steekproef vier vakken, B01-8)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B04-1",
+    "B04-2",
+    "B04-3",
+    "B04-4",
+    "B04-5",
+    "B04-6",
+    "B04-7",
+    "B04-9",
+    "B01-8"
+   ],
+   "fotoDossier": "B04 §4"
   }
  },
  "opgeloste_punten": [

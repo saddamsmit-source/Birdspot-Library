@@ -1055,6 +1055,50 @@ export const GUIDE_COMPARISONS = [
     tip: 'Kijk eerst of de lichte flanktekening in de lengte of dwars loopt. Jonge Waterhoentjes hebben een bruiner kleed en missen de opvallend rode snavel.',
   },
   {
+    // Catalogus B04 (07-12-2026): tekstparen zonder gidsfoto's, per leeftijd en kijkhoek (max. drie rijen per paar).
+    // Bronnen: BG_KITES (Forsman, BirdGuides 2019), BZ_ROWOUW, BZ_ZWWOUW (Blasco-Zumeta), VB_ROWOUW, VB_ZWWOUW (Vogelbescherming).
+    label: 'Rode Wouw en Zwarte Wouw · volwassen van onderen',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp010', source: 'rode-wouw', textOnly: true, marks: 'Lange, smalle, geknikte vleugels en een lange, diep gevorkte roestrode staart. Scherp begrensd wit handpenvenster en een bijna witte kop.'},
+      {id: 'sp011', source: 'zwarte-wouw', textOnly: true, marks: 'Iets bredere vleugels en een kortere, ondiep gevorkte staart die gespreid bijna recht is. Ondervleugel zonder sterk contrast; donkerbruin zonder fel roestrood.'},
+    ],
+    rows: [
+      {label: 'Staart', values: ['Lang en diep gevorkt', 'Korter en ondiep gevorkt; gespreid bijna recht, vaak geen vork zichtbaar']},
+      {label: 'Ondervleugel', values: ['Scherp begrensd wit handpenvenster tot aan de achterrand', 'Geen sterk contrast; op afstand egaal donker']},
+      {label: 'Kop', values: ['Bijna wit, met lichte iris', 'Grijs bij oudere vogels, met lichte iris']},
+    ],
+    tip: 'Een gespreide staart van Zwarte Wouw kan recht lijken. Combineer de staart met de vleugelvorm en de ondervleugel.',
+  },
+  {
+    label: 'Rode Wouw en Zwarte Wouw · volwassen van boven en in zit',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp010', source: 'rode-wouw', textOnly: true, marks: 'Van boven bovenvleugeldekveren met zwarte centra en een heldere kaneelrode staart. In zit steekt de staart ver voorbij de vleugelpunten.'},
+      {id: 'sp011', source: 'zwarte-wouw', textOnly: true, marks: 'Van boven vrij egale dekveren en een staart zonder roestrood. In zit liggen staart- en vleugelpunten vrijwel gelijk.'},
+    ],
+    rows: [
+      {label: 'Bovenvleugel', values: ['Dekveren met zwarte centra', 'Vrij egale dekveren']},
+      {label: 'Staart van boven', values: ['Heldere kaneelrode, diep gevorkte staart', 'Geen roestrood in de staart']},
+      {label: 'In zit', values: ['Staart steekt ver voorbij de vleugelpunten', 'Staart- en vleugelpunten vrijwel gelijk']},
+    ],
+    tip: 'In zit is de verhouding tussen staart en vleugelpunten het snelste verschil.',
+  },
+  {
+    label: 'Rode Wouw en Zwarte Wouw · jong',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp010', source: 'rode-wouw', textOnly: true, marks: 'Minder extreem van vorm dan volwassen: kortere staart met ondiepere vork, maar nog langer gevleugeld en gestaart dan elke Zwarte Wouw. Bleke lengtestrepen en zeer lichte onderstaart.'},
+      {id: 'sp011', source: 'zwarte-wouw', textOnly: true, marks: 'Roomkleurige kop met donker oogmasker en altijd een donker oog. In vers kleed overal lichte vlekjes.'},
+    ],
+    rows: [
+      {label: 'Vorm', values: ['Kortere staart met ondiepere vork dan volwassen; toch langer gevleugeld en gestaart dan Zwarte Wouw; in zit steekt de staart voorbij de vleugels', 'Kort, ondiep gevorkt; in zit staart- en vleugelpunten vrijwel gelijk']},
+      {label: 'Onderzijde', values: ['Bleke lengtestrepen; zeer lichte onderstaartdekveren', 'Overal lichte vlekjes; handpenvenster grijzig en grof gebandeerd']},
+      {label: 'Kop en oog', values: ['Iris bruin tot bruingrijs', 'Roomkleurige kop met donker oogmasker; oog altijd donker']},
+    ],
+    tip: 'Valkuil: bij een jonge Rode Wouw is de staartvork ondieper. Let dan op de langere vleugels en staart, de staart voorbij de vleugelpunten in zit en het kleed.',
+  },
+  {
     label: 'Grote Zilverreiger en Lepelaar · veldkenmerken',
     reciprocalText: true,
     birds: [

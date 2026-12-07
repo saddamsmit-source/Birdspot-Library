@@ -127,17 +127,17 @@ export const LIFE = Object.freeze({
  "sp010": {
   "breeding": {
    "period": "apr–jul",
-   "nest": "Takkennest hoog in een boom, aangekleed met plastic en lappen",
-   "eggs": "1–3",
+   "nest": "Takkennest in de kroon van een hoge boom, vaak aangekleed met plastic en lappen",
+   "eggs": "meestal 2 (1–3)",
    "incubation": "31–32 dagen",
-   "fledging": "48–60 dagen",
+   "fledging": "50–60 dagen; pas 2–3 weken later zelfstandig",
    "broods": "1",
    "months": "apr-jul"
   },
-  "diet": "Aas, muizen, jonge vogels en regenwormen",
+  "diet": "Zeer gevarieerd: vooral aas en kleine tot middelgrote vogels en zoogdieren; opportunistisch, ook op vuilnisbelten",
   "behaviour": "Zweeft laag en stuurt voortdurend met de diep gevorkte staart",
-  "migration": "Doortrekker (mrt–apr, sep–okt); kleine maar groeiende broedpopulatie in het oosten",
-  "voice": "Hoog, jammerend \"wie-oe-ie-oe-ie\""
+  "migration": "Zweedse en Oost- en Midden-Europese vogels trekken vooral. Doortrek door de zuidoostelijke helft van het land: voorjaar maart–mei (talrijker), najaar september–november.",
+  "voice": "Schril en hoog, bijna meeuwachtig"
  },
  "sp011": {
   "breeding": {
