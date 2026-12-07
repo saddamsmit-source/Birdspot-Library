@@ -42,12 +42,13 @@
    "bereik": "sp008–sp009",
    "datum": "2026-12-07",
    "dossier": "docs/catalogus/CATALOGUS_B03_SP008-SP009_2026-12-07_DRAFT.md",
-   "status": "CONCEPT · WACHT OP AKKOORD",
+   "status": "B03-R1 · CONCEPT · WACHT OP AKKOORD",
    "release": "HOLD",
    "behandelt": [
     "B02-7",
     "B02-9"
-   ]
+   ],
+   "revisie": "R1 · 07-12-2026"
   }
  ],
  "soorten": {
@@ -214,8 +215,8 @@
     "identiteit": "VERIFIED (GBIF 9616058)",
     "herkenning": "AANGEVULD (geslacht, leeftijd per veergroep)",
     "kleden": "AANGEVULD",
-    "status": "TREND NAAR SOVON; Rode Lijst Kwetsbaar (2017)",
-    "leefwijze": "Buitengrenzen VB/Sovon; discrepanties open",
+    "status": "TREND NAAR SOVON (live 07-12-2026: winter laatste 12 jaar afname); Rode Lijst Kwetsbaar (2017)",
+    "leefwijze": "Sovon NL: broedduur 27–32, nestjongenperiode 27–32 dagen; VB-waarden in dossier",
     "vergelijkingen": "Slechtvalk per leeftijd; Sperwer concreet (B02-7)",
     "kaart": "PARTIALLY TESTED (bandbreedte maandtotalen 12/12; vakniveau B01-8)",
     "anwb": "NOT TESTED"
@@ -233,16 +234,16 @@
     "identiteit": "VERIFIED (GBIF 2481047)",
     "herkenning": "AANGEVULD (juveniel snavelwas/oogring, baardstreep per leeftijd)",
     "kleden": "AANGEVULD",
-    "leefgebied": "AANGEVULD (regio agrarisch; broedplaatsen Sovon)",
+    "leefgebied": "VERIFIED regio agrarisch (VB Leefgebied: open boerenland); B03-6 gesloten",
     "status": "TREND GECORRIGEERD (Sovon vanaf 1980)",
-    "vergelijkingen": "Havik per leeftijd gecorrigeerd (B02-9); juveniel paar alleen zitkenmerken",
+    "vergelijkingen": "Havik per leeftijd (B02-9); juveniel paar: snavelwas, oog, kop als aanvulling; alleen volledig gelezen Europese bronnen",
     "kaart": "PARTIALLY TESTED (bandbreedte maandtotalen 12/12; vakniveau B01-8)",
     "anwb": "NOT TESTED"
    },
    "open": [
     "B03-1",
     "B03-5",
-    "B03-6",
+    "B03-7",
     "B01-8"
    ],
    "fotoDossier": "B03 §4 sp009"

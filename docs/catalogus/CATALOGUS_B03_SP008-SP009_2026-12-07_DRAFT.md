@@ -7,7 +7,8 @@
 | Branch | `claude/aviandra-catalogus-b01-20261207` · PR #490 (concept) |
 | Eigenaarbesluiten | ANWB NOT TESTED, verder met daadwerkelijk geraadpleegde bronnen; bestaande frequentieklassen; KB-01/H3-01 intact; B01-8 en B02-5 open |
 | Beoordelaar | Claude (Opus 5.5) — eigen beoordeling, geen onafhankelijke review |
-| Status | **CONCEPT · WACHT OP AKKOORD** · 0 volledig geverifieerd · release HOLD |
+| Status | **B03-R1 · CONCEPT · WACHT OP AKKOORD** · 0 volledig geverifieerd · release HOLD |
+| Revisie | R1 (07-12-2026 16:50, eigenaaropdracht): Sovon-winter Torenvalk live, broedbiologie Sovon, jonge Slechtvalk–Havik alleen uit volledig gelezen Europese bronnen, agrarisch onderbouwd |
 
 ## 1. Bronnen gelezen (07-12-2026)
 
@@ -19,8 +20,9 @@
 | BZ_SLECHT (nieuw) | Blasco-Zumeta [Slechtvalk, Spaanstalig](https://monteriza.aranzadi.eus/wp-content/uploads/aves/150.falco-peregrinus.pdf) | soortsleutel, geslacht, juveniel (snavelwas, oogring, poten), tweede herfst |
 | ON_PER, ON_HAVIK (nieuw) | Oiseaux.net [Peregrine](https://www.oiseaux.net/birds/peregrine.falcon.html), [Goshawk](https://www.oiseaux.net/birds/eurasian.goshawk.html) | juveniel Slechtvalk (snavelwas, onderzijde), juveniel Havik (wenkbrauw, iris, snavelwas) |
 | RSPB_PER (nieuw) | [RSPB Peregrine](https://www.rspb.org.uk/birds-and-wildlife/peregrine-falcon) | silhouet, geslacht, juveniele onderzijde |
-| MDC_PER (nieuw) | [Missouri Dept. of Conservation](https://mdc.mo.gov/discover-nature/field-guide/peregrine-falcon) | juveniele baardstreep (Noord-Amerika) |
-| AAB_PER (nieuw) | [Cornell All About Birds, soortvergelijking](https://www.allaboutbirds.org/guide/Peregrine_Falcon/species-compare/70585521) | **alleen zoekfragment**; pagina gaf een fout. Gebruikt als voorbehoud: jonge Slechtvalk kan een lichtere wenkbrauw tonen |
+| ~~MDC_PER~~ (R1 verwijderd) | [Missouri Dept. of Conservation](https://mdc.mo.gov/discover-nature/field-guide/peregrine-falcon) | Volledig gelezen, maar Noord-Amerikaanse populatie; alleen context voor B03-5, niet in actieve teksten |
+| ~~AAB_PER~~ (R1 verwijderd) | [Cornell All About Birds, soortvergelijking](https://www.allaboutbirds.org/guide/Peregrine_Falcon/species-compare/70585521) | Alleen zoekfragment, pagina gaf een fout; niet in actieve teksten, punt open (B03-7) |
+| (context R1) | [De Takkeling 15(1) 2007, Huitzing: juveniele Slechtvalk](https://natuurtijdschriften.nl/pub/547086/DTKL2007015001011.pdf) | Juveniel vrouwtje Oudewater 12-11-2006: grijsbruine indruk, verticaal gestreepte borst, lichte keel, geen geel aan de snavel, fletsgele poten; **geen baardstreep genoemd** |
 | GBIF | soorten 9616058 (*Falco tinnunculus*, ACCEPTED) en 2481047; maand- en coördinatenqueries | kaartcontrole |
 
 **ANWB Vogelgids van Europa: NOT TESTED.** Ontbrekende passages: Torenvalk (geslachten, leeftijden, vlucht, verschil met Boomvalk, Smelleken en Sperwer); Slechtvalk (leeftijden, vlucht, verschil met Havik, Boomvalk en Torenvalk).
@@ -35,35 +37,35 @@
 | Geslacht | **Aangevuld** (BZ_TOREN): man grijze kop met fijne strepen, egaal grijze stuit en bovenstaart, staart meestal zonder banden; vrouw bruine kop met zwarte strepen, stuit en staart gebandeerd, vaak grijze zweem. Jong mannetje: stuit met grijsblauwe nieuwe en roodbruine jeugdveren. |
 | Leeftijd | **Gecorrigeerd en aangevuld.** Juveniel: lijn van lichte toppen op de handpendekveren, brede lichte toppen aan de armpennen (was 'binnenste slagpennen'), halvemaanvormige zwarte band voor de punt van de buitenste staartpennen (vrouwtje recht afgesneden); eerste winter gemengd nieuw en versleten. |
 | Vergelijkingen | Slechtvalk: baardstreep nu per leeftijd (volwassen breed, jong 'donkere baardstreep onder het oog'). Sperwer: zie B02-7. |
-| Status | **Trend naar Sovon:** broedvogel sinds 1990 afgenomen, laatste 12 jaar geen significante verandering; winter sinds 1980 afgenomen, laatste 12 jaar idem. VB 'de laatste jaren versneld' niet overgenomen (discrepantie). Rode Lijst: Kwetsbaar (2017). Staat van instandhouding broedvogel zeer ongunstig. Doortrek 2.000–10.000 toegevoegd. |
-| Broedbiologie | Eileg begin april–half mei (Sovon); broedduur ca. 27–32 en uitvliegen ca. 27–35 dagen (buitengrenzen VB en Sovon); daarna 2–4 weken gevoerd. Legselaantal VB ('zelden twee') tegen Sovon (één broedsel) als discrepantie. |
+| Status | **Trend naar Sovon (R1 live):** broedvogel sinds 1990 afgenomen, laatste 12 jaar geen significante verandering; winter sinds 1980 én laatste 12 jaar significant afgenomen. VB 'de laatste jaren versneld' niet overgenomen (discrepantie). Rode Lijst: Kwetsbaar (2017). Staat van instandhouding broedvogel zeer ongunstig. Doortrek 2.000–10.000 toegevoegd. |
+| Broedbiologie | R1: Sovon voor Nederland — broedduur 27–32 dagen, nestjongenperiode 27–32 dagen, daarna nog minstens 2–4 weken gevoerd. VB (27–31, uitvliegen 27–35, zelden twee legsels) bewaard in §8. |
 | Trek | Naar Sovon: deel overwintert, winter aangevuld uit omringende landen en Noord-Europa; doortrek half maart–half april en augustus–oktober. |
-| Kaart | 90 jaarrondvakken; bandbreedte maandtotalen **12/12**. Vakniveau intern: 40 van 95 vakken buiten de band. Vak 718/782 op coördinaten 32/42 tegen jaarrond 0/74 (maanden 30–33 / 41–50). |
+| Kaart | Maandtotalen 12/12 binnen de bandbreedte; steekproef van twee vakken (718/782): coördinaten 32/42, maandlaag 30–33 / 41–50, jaarrond 0/74. Interne vergelijking jaarrond–maanden: 40 van 95 vakken buiten de band. |
 
 ### sp009 · Slechtvalk · *Falco peregrinus*
 
 | Groep | Uitkomst |
 |---|---|
 | Identiteit | VERIFIED (GBIF 2481047). |
-| Leeftijd | **Aangevuld.** Juveniel: bruin met smalle lichte veerranden, okerkleurige onderzijde met lengtestrepen of druppelvlekken, **blauwgrijze snavelwas en oogring** (volwassen geel) (BZ_SLECHT, ON_PER, RSPB_PER); tweede herfst soms bruine jeugdveren tussen grijze. Baardstreep: volwassen breed met kopkap; jong 'donkere baardstreep onder het oog' (MDC_PER; BZ_SLECHT-sleutel voor alle leeftijden). |
+| Leeftijd | **Aangevuld.** Juveniel: bruin met smalle lichte veerranden, okerkleurige onderzijde met lengtestrepen of druppelvlekken, **blauwgrijze snavelwas en oogring** (volwassen geel) (BZ_SLECHT, ON_PER, RSPB_PER); tweede herfst soms bruine jeugdveren tussen grijze. Baardstreep: volwassen breed met kopkap; jong 'donkere baardstreep onder het oog' (R1: alleen soortbrede beschrijving BZ_SLECHT en ON_PER; juveniele Europese passage ontbreekt, B03-5). |
 | Geslacht | Vrouw duidelijk forser; mannetjes gemiddeld minder donker, op zichzelf niet bruikbaar (BZ_SLECHT, RSPB_PER). Geen geslachtslabels. |
-| B02-9 Havik | **Gecorrigeerd.** Kritisch kenmerk en vergelijkingstekst noemen nu: Havik volwassen duidelijke witte wenkbrauw, jong zwakkere lichte wenkbrauw en citroengele snavelwas. Voorbehoud: ook jonge Slechtvalken kunnen een lichtere wenkbrauw tonen (AAB_PER, zoekfragment). |
-| Leefgebied | Broedplaatsen naar Sovon (nestkasten op hoge gebouwen, oude kraaiennesten in hoogspanningsmasten; boom/grond uitzonderlijk). Regio **agrarisch** toegevoegd (masten in boerenland, buiten de broedtijd open landschap). |
+| B02-9 Havik | **Gecorrigeerd.** Kritisch kenmerk en vergelijkingstekst noemen nu: Havik volwassen duidelijke witte wenkbrauw, jong zwakkere lichte wenkbrauw en citroengele snavelwas. R1: wenkbrauw jonge Havik 'zwak tot duidelijk (bronnen verschillen)' en alleen aanvulling; lichtere wenkbrauw jonge Slechtvalk uit de actieve tekst (B03-7). |
+| Leefgebied | Broedplaatsen naar Sovon (nestkasten op hoge gebouwen, oude kraaiennesten in hoogspanningsmasten; boom/grond uitzonderlijk). Regio **agrarisch** toegevoegd; R1 onderbouwd met Vogelbescherming Leefgebied 'open boerenland' (B03-6 gesloten). |
 | Status | **Trend gecorrigeerd:** broedvogel sinds **1980** sterk toegenomen (was 'sinds 1990'), laatste 12 jaar geen significante verandering; buiten het broedseizoen vanaf 1989 toegenomen, laatste 12 jaar afgenomen. Staat van instandhouding gunstig. |
 | Trek | Doortrek eind augustus–november en eind februari–mei (Sovon). Bedelende jongen soms maandenlang bij de nestplaats. |
-| Kaart | 68 jaarrondvakken; bandbreedte maandtotalen **12/12**. Vakniveau intern: 23 van 90 vakken buiten de band. Vak 718/782 op coördinaten 14/21 tegen jaarrond 30/5 (maanden 11–20 / 21–33). |
+| Kaart | Maandtotalen 12/12 binnen de bandbreedte; steekproef van twee vakken (718/782): coördinaten 14/21, maandlaag 11–20 / 21–33, jaarrond 30/5. Interne vergelijking jaarrond–maanden: 23 van 90 vakken buiten de band. |
 
 ### Gedeelde vergelijkingen
 
 | Paar | Wijziging |
 |---|---|
 | **B02-7 Sperwer–Torenvalk** | 'Door de bron genoemd' vervangen door: Torenvalk bidt, relatief puntige vleugels, jong met lengtestrepen; Sperwer korte brede vleugels, laag jagend met snelle slagen en glijvlucht, ook jong dwars gebandeerd (VB_SPERWER, VB_TOREN, VB_HVS). Beide richtingen uitgelezen. **Eerste suggestie ongewijzigd** (Sperwer → Havik; Torenvalk → Sperwer); alle 597 suggestielijsten gelijk aan `545e8bb`. |
-| **B02-9 Slechtvalk–Havik · juveniel** | Gedeeld paar alleen met juveniele kenmerken in zit (beide foto's zittend): Kop 'Donkere baardstreep onder het oog' / 'Zwakke lichte wenkbrauw'; nieuwe rij **Snavelwas en oog** 'Blauwgrijze snavelwas en oogring' / 'Citroengele snavelwas en lichtgele iris'; Valkuil met lichte wenkbrauw bij beide. De rij 'Vleugels en staart' (vluchtstructuur, niet leeftijdsgebonden onderbouwd) is uit dit zitpaar gehaald; die staat in het volwassen vluchtpaar. Havik-richting (sp007 kritisch kenmerk) gespiegeld. F3-register `SOORTVERWARRING_REGISTER_V0.1_DRAFT.json` ongewijzigd als historisch bewijs. |
+| **B02-9 Slechtvalk–Havik · juveniel** | Gedeeld paar alleen met juveniele kenmerken in zit (beide foto's zittend): R1-rijen: **Snavelwas** 'Blauwgrijs' / 'Citroengeel'; **Oog** 'Blauwgrijze oogring' / 'Lichtgele iris'; **Kop (aanvulling)** 'Donkere baardstreep' / 'Lichte wenkbrauw, zwak tot duidelijk (bronnen verschillen)'. De rij 'Vleugels en staart' (vluchtstructuur, niet leeftijdsgebonden onderbouwd) is uit dit zitpaar gehaald; die staat in het volwassen vluchtpaar. Havik-richting (sp007 kritisch kenmerk) gespiegeld. F3-register `SOORTVERWARRING_REGISTER_V0.1_DRAFT.json` ongewijzigd als historisch bewijs. |
 | Torenvalk–Slechtvalk · juveniel | 'Brede donkere baardstreep' → 'Donkere baardstreep onder het oog' (kenmerkregel en rij Kop). |
 
 ## 3. Kaartcontrole
 
-`docs/catalogus/b03/kaartcontrole_gbif_maanden.json`. Maandtotalen 24/24 binnen de band. Op de vier onderzochte vakken valt de maandlaag binnen de coördinatentelling en wijkt de jaarrondlaag af; de som van de buurvakken klopt (74/74 en 35/35). Conclusie beperkt tot die vier vakken; B01-8 open. Geen kaartdata gewijzigd.
+`docs/catalogus/b03/kaartcontrole_gbif_maanden.json`. Maandtotalen 24/24 binnen de bandbreedte en een steekproef van vier vakken (718 en 782, beide soorten). In die steekproef valt de maandlaag binnen de coördinatentelling en wijkt de jaarrondlaag af; de som van de buurvakken klopt (74/74 en 35/35). Conclusie beperkt tot die vier vakken; B01-8 open. Geen kaartdata gewijzigd.
 
 ## 4. Soortdossier voor eigen foto's en 3D
 
@@ -81,7 +83,7 @@
 - E · volwassen zittend: zwarte kopkap, brede baardstreep, witte wangen, gele snavelwas, oogring en poten (RSPB_PER, BZ_SLECHT).
 - E · volwassen van onderen in vlucht: fijn gebandeerde onderzijde, driehoekige spitse vleugels, korte staart; paar met volwassen Havik in dezelfde hoek (RSPB_PER, VB_HVS).
 - E · juveniel zittend: bruin met smalle lichte randen, okerkleurige gestreepte onderzijde, donkere baardstreep onder het oog, **blauwgrijze snavelwas en oogring**; paar met jonge Havik (citroengele snavelwas, lichtgele iris) (BZ_SLECHT, ON_PER, ON_HAVIK).
-- B · baardstreepbreedte juveniel volgens Europese bron; lichtere wenkbrauw jong (alleen zoekfragment).
+- B · baardstreep juveniel volgens Europese bron (B03-5); lichtere wenkbrauw jong niet bevestigd (B03-7).
 - O · tweede herfst met gemengd bruin en grijs. Geen man/vrouw-variant in kleur; alleen formaat.
 
 ## 5. Open punten B03
@@ -89,11 +91,12 @@
 | ID | Soort | Punt | Kleinste vervolgactie |
 |---|---|---|---|
 | B03-1 | sp008/009 | ANWB-soortpassages NOT TESTED (§1) | Rechtmatig exemplaar |
-| B03-2 | sp008 | Trend VB 'de laatste jaren versneld' tegen Sovon 'laatste 12 jaar geen significante verandering' | Eigenaar: Sovon leidend bevestigen |
-| B03-3 | sp008 | Broedbiologie VB (27–31 / 27–35 dagen, zelden twee legsels) tegen Sovon (27–32 / 27–32, één broedsel) | Oorspronkelijke bron |
+| B03-2 | sp008 | Trend VB 'de laatste jaren versneld' tegen Sovon (broed laatste 12 jaar stabiel, winter afname) | Eigenaar: Sovon leidend bevestigen |
+| B03-3 | sp008 | Broedbiologie: app volgt Sovon (R1); VB-waarden en legselaantal (zelden twee tegen één broedsel) bewaard | Oorspronkelijke bron voor legselaantal |
 | B03-4 | sp007 | Wenkbrauw jonge Havik: Blasco-Zumeta 'slechts zwak' tegen Oiseaux.net 'duidelijk roomkleurig'. App houdt 'zwak' (akkoord B02-R1) | Eigenaarbesluit of derde bron |
-| B03-5 | sp009 | Juveniele baardstreep en lichtere wenkbrauw jong alleen uit Noord-Amerikaanse bronnen (MDC; Cornell als zoekfragment) | Europese bron met juveniele beschrijving |
-| B03-6 | sp009 | Regio 'agrarisch' toegevoegd op basis van broedplaatsen in hoogspanningsmasten en open landschap buiten de broedtijd | Eigenaar: bevestigen |
+| B03-5 | sp009 | Juveniele baardstreep: geen Europese passage voor jongen; actieve tekst steunt op soortbrede beschrijving (R1) | Europese bron met juveniele beschrijving |
+| B03-7 | sp009 | Lichtere wenkbrauw jonge Slechtvalk: alleen zoekfragment, niet in actieve tekst (R1) | Volledig leesbare bron |
+| ~~B03-6~~ | sp009 | Regio agrarisch: **gesloten in R1**, onderbouwd met Vogelbescherming Leefgebied (open boerenland) | — |
 | B01-8 | sp008/009 | Kaart op vakniveau (§3) | Apart besluit herbouwvoorstel |
 | B02-5 | sp007 | Naam Havik | Apart besluit |
 | B01-10 | — | `APP_VERSION` niet verhoogd | Bij release |
@@ -124,4 +127,21 @@ Beschermd door F3-test: het snelle kenmerk 'Volwassen licht van onderen en blauw
 | `src/features/species/guideComparisons.js` | alleen datablokken van de paren 'Torenvalk en Slechtvalk · juveniel' en 'Slechtvalk en Havik · juveniel' |
 | `docs/catalogus/b03/kaartcontrole_gbif_maanden.json` | kaartbewijs |
 
-Einde dossier · B03 · sp008–sp009
+## 8. B03-R1 · gerichte correctie (07-12-2026)
+
+| Punt | Uitkomst | Bronpassage |
+|---|---|---|
+| 1 · Torenvalk trend | **Gecorrigeerd.** Winter laatste 12 jaar: significante afname (was 'geen significante verandering'). Broedvogel ongewijzigd: vanaf 1990 afname, laatste 12 jaar geen significante verandering. | Sovon 3040 live 07-12-2026: winter (PTT, december) "vanaf 1980" en "laatste 12 jaar" beide "significante afname, <5% per jaar (-)". Pagina zonder bijwerkdatum; nieuwsbericht 27-07-2026 meldt broedvogeltrends t/m 2025. **Verschil:** de in B03 gebruikte bewaarde kopie (08-09-2026) gaf voor de winter laatste 12 jaar "geen significante verandering". |
+| 1 · Torenvalk broedbiologie | **Sovon overgenomen:** broedduur 27–32 dagen, nestjongenperiode 27–32 dagen (tegel 'Jongen in nest'), daarna nog minstens 2–4 weken gevoerd. | Sovon: "broedduur 27-32 dagen, nestjongenperiode 27-32 dagen, jongen worden na uitvliegen nog minstens 2-4 weken gevoerd". **Vogelbescherming afwijkend, bewaard:** broedduur 27–31 dagen, uitvliegen na 27–35 dagen, zelden twee legsels. |
+| 2 · Lichtere wenkbrauw jonge Slechtvalk | **Uit alle actieve teksten** (vergelijkingspaar, kritisch kenmerk sp009 en sp007). AAB_PER en MDC_PER uit het bronregister. Open als B03-7. | Alleen Cornell-zoekfragment; pagina niet te openen. |
+| 2 · Juveniele baardstreep | **Ontbrekend bewijs geregistreerd (B03-5).** Geen Europese passage gevonden die de baardstreep van jongen expliciet beschrijft. Actieve tekst 'donkere baardstreep' steunt op de soortbrede beschrijving; in het paar staat hij alleen in de aanvullende rij. | BZ_SLECHT-sleutel: "Cabeza oscura, con bigotera bien marcada" (soort). Oiseaux.net: wangen met een brede zwarte bakkebaardvlek (soort). Vogelbescherming en De Takkeling 2007 noemen bij jongen geen baardstreep. Ook gezocht: BTO BirdFacts (geen kleedtekst), Oiseaux.net FR (geen juveniele baardstreep). |
+| 2 · Snavelwas, oogring, iris | **Eigen rijen per kenmerk:** Snavelwas 'Blauwgrijs' / 'Citroengeel'; Oog 'Blauwgrijze oogring' (Slechtvalk) / 'Lichtgele iris' (Havik). | Slechtvalk: BZ_SLECHT "cera, anillo ocular y patas gris-azulado"; Oiseaux.net "chez les jeunes, les deux premiers sont bleutés" (snavelwas, oogring). Havik: Oiseaux.net "iris is pale yellow", "cere is lemon-yellow"; BZ_HAVIK lichtgele iris. |
+| 2 · Wenkbrauw jonge Havik | **Bronverschil zichtbaar, alleen aanvulling:** rij 'Kop (aanvulling)' 'Lichte wenkbrauw, zwak tot duidelijk (bronnen verschillen)'; zelfde formulering in kritisch kenmerk en vergelijkingstekst; discrepantie sp007 blijft (B03-4). | BZ_HAVIK "only a slight supercilium"; Oiseaux.net "distinct cream supercilium". |
+| 2 · Beide richtingen | Slechtvalk→Havik, Havik→Slechtvalk, Slechtvalk→Torenvalk, Torenvalk→Slechtvalk uitgelezen; 0 paginafouten; nergens 'lichtere wenkbrauw' in de weergave. Suggesties 597/597 gelijk aan `ee3facf`. | — |
+| 3 · Slechtvalk agrarisch | **VERIFIED (B03-6 gesloten).** Leefgebiedtekst aangevuld met open boerenland. | Vogelbescherming, Leefgebied: "In Nederland in steden (kantoorgebouwen, torens) en in open boerenland in hoogspanningsmasten"; "Buiten de broedtijd meestal in open landschappen, in boerenland, uiterwaarden op kwelders". |
+
+Controles R1 (lokaal): node 76/76; KV-01..14 en `--check` (485 bronnen); soortdata, soortdetail; browser F3-REV2-R01, kennisbaseline, soortaudit (101) PASS. Render 597: alleen sp007–sp009 gewijzigd, suggesties gelijk.
+
+Ongewijzigd: beschermde F3-tekst en drie veldkenmerken Slechtvalk, kaartdata, B01-8, B02-5, ANWB NOT TESTED, release HOLD.
+
+Einde dossier · B03-R1 · sp008–sp009

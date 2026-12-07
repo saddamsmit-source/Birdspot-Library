@@ -100,7 +100,7 @@ export const LIFE = Object.freeze({
    "nest": "Geen eigen nest: nestkast, oud kraaiennest of gebouw",
    "eggs": "4–6",
    "incubation": "27–32 dagen",
-   "fledging": "27–35 dagen; daarna nog 2–4 weken gevoerd",
+   "fledging": "27–32 dagen; daarna nog minstens 2–4 weken gevoerd",
    "broods": "1; zeer zelden 2",
    "months": "apr-jul"
   },
