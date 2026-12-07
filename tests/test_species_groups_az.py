@@ -129,11 +129,11 @@ def main():
             page.locator('#guideFilterClose').click()
             assert page.locator('[data-guide-group="10"]').get_attribute('aria-pressed') == 'true'
             assert 'Mezen' in page.locator('.guide-group-controls').inner_text()
-            rows = page.locator('#speciesList [data-guide-bird]')
-            ids = rows.evaluate_all("rows => rows.map(row => row.dataset.guideBird)")
+            rows = page.locator('#speciesList .species-row')
+            ids = rows.evaluate_all("rows => rows.map(row => row.dataset.id)")
             families = page.evaluate("async () => (await import('/src/features/species/guideViews.js')).guideGroups.find(group => group.id === '10').families")
             assert 'sp030' in ids and all(families_by_id[sid] in families for sid in ids)
-            names = rows.locator('.guide-card-body > strong').all_inner_texts()
+            names = rows.locator('.species-row__name').all_inner_texts()
             assert names == nl_sorted(names)
             page.screenshot(path=str(SHOTS / "species_groups_az_alle_390.png"))
 

@@ -63,3 +63,23 @@ Nieuwe test `tests/test_home_183.py` (HOME183-01 t/m 04): structuur en volgorde,
 Aangepaste regressietests (bedoeling behouden, selectors naar de nieuwe Home): `test_ux03_kernroute.py` (9/9), `test_ux03a_navigatie.py` (11/11), `test_home_hotspots.py`, `test_gps01_weerlocatie.py` (24/24), `test_photography_design.py`, `test_fot_wee_ux.py` (35/35), `test_ux03c_afwerking.py` (8/8), `test_cinematic_wetland.py`, `test_mobile_editorial.py`, `test_mobile_owner_review.py`, `test_signature.py`, `test_ux03r_a_tellingen.py`, `test_bird_id.py` (route naar Mijn waarnemingen via ondernavigatie), `test_feature_reconciliation.py` (F07: lijstpad bij afwezige minikaart; livepad 1.27.31 ongewijzigd). Lokaal alle genoemde PASS behalve `test_bird_id.py` (CDN-blokkade, zie nulmeting) en `test_feature_reconciliation.py` (vereist internet en BirdNET; CI leidend). Node 76/76 PASS.
 
 Beelden: `ronde2/home183_light_390.png`, `ronde2/home183_dark_390.png`, `ronde2/home183_visdief_390.png`, `ronde2/home183_geen_locatie_390.png`.
+
+## Ronde 3 — QW01–QW03 volgens 03–05 op de zwart-gouden componenten van #488
+
+Bron: #489 (`7d78ae1`, 1.27.181) driewegs ingepast op deze branch; geen samenvoeging van de #489-branch zelf. Groene gidsstijl van 1.27.179 niet overgenomen; alle nieuwe onderdelen gebruiken de #488-tokens (`--guide-ground`, `--guide-card`, `--guide-line`, `--guide-gold`).
+
+| Onderdeel | Uitvoering |
+|---|---|
+| QW01 Lijst of raster | Schakelaar Lijst/Raster naast *Ga naar letter*; voorkeur bewaard (`birdspot-guide-layout`), ongeldige waarde → Lijst. Zelfde soort-ID's, volgorde en status in beide weergaven; scrollanker blijft staan bij wisselen |
+| QW02 Recent bekeken | Max. drie soorten (`birdspot-guide-recent`), in- en uitklappen, Wissen met statusmelding, verborgen in Mijn soorten; ontbrekende foto → *Foto ontbreekt* |
+| QW03 Vorige/volgende soort | Pijlen naast de soortnaam binnen de gekozen resultaten; tabblad blijft behouden; grenzen uitgeschakeld; terugfocus op het oorspronkelijke resultaat |
+
+Inpassingsbesluiten (afwijking t.o.v. #489 of #488):
+
+1. **Bladerknoppen op alle vier tabs.** In #488 staat de soortnaam alleen in Herkenning; Leefwijze en Mijn waarnemingen hebben een compacte kop (`guideLifeTitle`, `guideMySpeciesTitle`). De pijlen staan daarom bij de naam in Herkenning en bij de compacte kop in Leefwijze, Waar en Mijn waarnemingen.
+2. **Groepen volgt de Lijst/Raster-keuze** (logica #489). Daarmee vervallen de grote fotokaarten van #488 in Groepen; Mijn soorten houdt de #488-collectiekaarten. Eigenaarbesluit gevraagd als Groepen de grote kaarten moet houden.
+3. **Terugkeerstatus samengevoegd:** de #488-terugkeer (scroll, galerij, kaart, leefgebied, focus) plus de #489-bladercontext (`browse`).
+
+Tests: `test_guide_quick_wins.py` (QW01, QW02, QW03, UX-T09: 320×568, 360/390/430, 1280 px, licht/donker) PASS; `test_species_redesign.py`, `test_shared_species_detail.py`, `test_species_groups_az.py`, `test_species_detail.py`, `test_species_approved_designs.py` PASS; Node 76/76 PASS. Workflow `species-data-qa.yml` draait `test_guide_quick_wins.py` mee.
+
+Beelden (390 px): `ronde3/qw01_list.png`, `ronde3/qw01_grid.png`, `ronde3/qw02_recent.png`, `ronde3/qw03_detail.png`.
