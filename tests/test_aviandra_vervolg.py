@@ -50,16 +50,24 @@ def home_frame(page):
     expect(page.locator('#featuredBirdImage')).to_be_visible()
     expect(page.locator('#slideshow')).to_have_attribute('data-bird-id', 'sp165')
     page.locator('#featuredBirdImage').evaluate('img => img.decode()')
+    page.locator('#main-view').evaluate('el => el.scrollTop=0')
     geometry = page.evaluate("""() => {
       const rect = selector => document.querySelector(selector).getBoundingClientRect();
-      const p = rect('#slideshow'), i = rect('#featuredBirdImage'), nav = rect('#app-nav');
+      const p = rect('#slideshow'), i = rect('#featuredBirdImage');
       const f = rect('.home-identify'), m = rect('#homeMoreFeatures'), a = rect('.home-phototip');
       return {order: p.bottom <= f.top && f.bottom <= m.top && m.bottom <= a.top,
         full: i.top >= p.top && i.bottom <= p.bottom && i.left >= p.left && i.right <= p.right
           && getComputedStyle(document.getElementById('featuredBirdImage')).objectFit === 'contain',
-        reachable: f.top < nav.top, plus: rect('#fab').width >= 44};
+        touchTarget: f.height >= 44, plus: rect('#fab').width >= 44};
     }""")
     assert all(geometry.values()), geometry
+    finder = page.locator('.home-identify')
+    finder.scroll_into_view_if_needed()
+    assert finder.evaluate("""button => {
+      const {left, top, width, height, bottom} = button.getBoundingClientRect();
+      const nav = document.querySelector('#app-nav').getBoundingClientRect();
+      return top >= 0 && bottom <= nav.top + 1 && button.contains(document.elementFromPoint(left+width/2, top+height/2));
+    }""")
     contrast(page, '.home-identify strong', '.home-identify')
     no_overflow(page)
 
@@ -197,6 +205,7 @@ def verify(browser, origin, folder):
     select_theme(page, 'dark')
     home(page)
     home_frame(page)
+    page.locator('#main-view').evaluate('el => el.scrollTop=0')
     page.screenshot(path=str(folder / '01-Home.png'))
     dual_vagrant_route(page, folder)
     home(page)

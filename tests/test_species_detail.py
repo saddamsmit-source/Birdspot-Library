@@ -186,7 +186,7 @@ def main():
             annual = p.get_by_role('button',name='Jaarrondkaart',exact=True)
             if annual.count():
                 annual.click()
-            p.locator('.guide-source-more > summary').click()
+            p.locator('[data-source-disclosure="legend"] > summary').click()
             distribution = p.locator('#sdPanel-waar .guide-month-map')
             marks = distribution.locator('.sd-distribution-marks circle')
             actual = marks.evaluate_all("els => els.map(e => Number(e.dataset.band))")
@@ -213,7 +213,10 @@ def main():
             assert_distribution_palette('Standvogel')
             assert "Rietgors" in distribution.locator('.sd-distribution-map').get_attribute('aria-label')
             assert "2020–2025" in distribution.inner_text()
-            assert distribution.get_by_role('link', name='EOD – eBird Observation Dataset via GBIF').get_attribute('href') == "https://doi.org/10.15468/aomfnb"
+            distribution.locator('[data-source-disclosure="links"] > summary').click()
+            source = distribution.get_by_role('link', name='EOD – eBird Observation Dataset via GBIF')
+            expect(source).to_be_visible()
+            expect(source).to_have_attribute('href', "https://doi.org/10.15468/aomfnb")
             assert distribution.locator('.sd-distribution-map').bounding_box()["width"] <= 390
             p.screenshot(path=str(SHOTS / "species_h2_waar_390.png"))
 
@@ -350,7 +353,7 @@ def main():
             assert bar.locator('.sd-month[title="november"]').get_attribute('class') == 'sd-month'
             tab("waar")
             p.get_by_role('button',name='Jaarrondkaart',exact=True).click()
-            p.locator('.guide-source-more > summary').click()
+            p.locator('[data-source-disclosure="legend"] > summary').click()
             assert_distribution_palette('Zomergast')
             close_detail()
 
