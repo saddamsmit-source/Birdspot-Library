@@ -1245,5 +1245,5 @@
    "maanden": "50–62"
   }
  ],
- "conclusie": "Per paar verticale buurvakken is de som gelijk in GBIF-coördinaten, jaarrondlaag en maandlaag (bijv. Houtduif 718+782: 200 / 200 / ca. 200; 1289+1353: 3529 / 3529 / ca. 3529). De meldingen ontbreken dus niet, maar worden over een vakgrens anders verdeeld. De GBIF-tegelbinning (bin=square) volgt de appgrens niet exact; de maandlaag gebruikt per maand tegel of directe coördinaten en wijkt daardoor anders af. Houtduif-vak 718 (Vlieland/Terschelling) hoort volgens de coördinaten 75 meldingen te tonen; in de jaarrondlaag zitten ze in vak 782. Herstel vraagt een coördinaatgebaseerde herbouw; de bestaande generator doet dat alleen bij ≤1.000 meldingen en heeft netwerk naar GBIF nodig. Geen kaartdata gewijzigd."
+ "conclusie": "Beperkt tot de acht onderzochte vakken: de vaktoewijzing wijkt overal af van de coördinaten. Som van de buurvakken coördinaten/jaarrond: Houtduif 718+782 200/200, 1289+1353 3529/3529, Turkse Tortel 718+782 92/92, Holenduif 718+782 63/60 (jaarrondvak 782 zonder telling). GBIF-tegelbinning is een mogelijke verklaring, niet aangetoond voor andere vakken. Geen ontbrekende bronwaarnemingen bevestigd; geen kaartdata gewijzigd; B01-8 open; herbouw als apart voorstel."
 }

@@ -9,7 +9,7 @@
 | Basis | 1.27.179 · `9a9019143dd6a8fc8082ab2020f9196051b8f8f7` (PR #487, vast appadres). Soortdata identiek aan referentie PR #478 · 1.27.168 · `b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c` en aan de nieuwste kandidaat #489 · `7d78ae1ff4c4` (geen diff in `src/data`, `tools/kennisbaseline`, `docs/data`). |
 | Branch | `claude/aviandra-catalogus-b01-20261207` (concept) |
 | Beoordelaar | Claude (Opus 5.5) — eigen beoordeling, geen onafhankelijke review |
-| Status | **B01-R1 · BEHANDELD · OPEN INHOUDSPUNTEN · WACHT OP AKKOORD** · geen merge, geen deploy |
+| Status | **B01-R1 · DOOR EIGENAAR GEACCEPTEERD ALS WERKCHECKPOINT (07-12-2026 12:10)** · 4 geaccepteerd, 0 volledig geverifieerd · open punten geregistreerd · release HOLD |
 | Revisie | R1 (07-12-2026, eigenaaropdracht): kaart op vakniveau, Turkse Tortel (halsband volwassen, staart tegen Zomertortel, trend, standvogel, broedbiologie), Holenduif-broedbiologie, frequentieklassen, fotobeoordelingen uit dit dossier verwijderd. |
 
 ## 1. Werkbasis (G0)
@@ -96,9 +96,19 @@ Bewijs: `docs/catalogus/b01/kaartcontrole_gbif_maanden.json`.
 - **Filters en bronmomenten.** Generatorfilters: EOD-dataset `4fa7b334-…`, NL, 2020–2025, `hasCoordinate`, `hasGeospatialIssue=false`, `occurrenceStatus=PRESENT`, `CC_BY_4_0`. Jaarrondlaag geraadpleegd 08-11-2026, maandlaag 03-12-2026, controle 07-12-2026. Het datasettotaal is met en zonder coördinaat-, aanwezigheids- en licentiefilter gelijk (2.658.947); de vakqueries zonder die drie filters zijn dus exact gelijkwaardig.
 - **Bandbreedtecontrole maandtotalen: 48/48.** Per soort en maand ligt het GBIF-totaal tussen zichtbare meldingen + 1 en + 4 per afgeschermd vak. Dit toetst landelijke maandtotalen, geen vakken.
 - **Vakniveau, jaarrond tegen maanden.** Afwijkende vakken: Stadsduif 15/94, Houtduif 29/96, Holenduif 33/92, Turkse Tortel 37/95.
-- **Vakniveau, GBIF-coördinaten (8 vakken).** Steeds is de som van twee verticale buurvakken gelijk in coördinaten, jaarrondlaag en maandlaag. Houtduif 718/782: coördinaten 75/125, jaarrond 0/200, maanden ca. 102/102. Houtduif 1289/1353: 126/3.403 tegen 685/2.844 en ca. 230/3.299. Holenduif en Turkse Tortel tonen hetzelfde patroon op 718/782.
-- **Conclusie.** Er ontbreken geen bronwaarnemingen. De GBIF-tegelbinning verdeelt meldingen bij vakgrenzen anders dan de appgrid. De maandlaag gebruikt per maand tegel of coördinaten en wijkt daardoor anders af. Houtduif-vak 718 hoort 75 meldingen (klasse 25–99) te tonen.
-- **Niet hersteld.** De bestaande generator rekent alleen bij ≤1.000 meldingen op coördinaten en vraagt netwerk naar GBIF. Daarom is geen kaartdata gewijzigd (open punt B01-8).
+- **Vakniveau, GBIF-coördinaten (8 vakken, 07-12-2026).**
+
+  | Soort | Vakken | Coördinaten | Jaarrondlaag | Maandlaag (band) |
+  |---|---|---|---|---|
+  | Houtduif | 718 / 782 | 75 / 125 (som 200) | geen vak / 200 (som 200) | 99–105 / 96–108 |
+  | Houtduif | 1289 / 1353 | 126 / 3.403 (som 3.529) | 685 / 2.844 (som 3.529) | 225–234 / 3.299 |
+  | Holenduif | 718 / 782 | 41 / 22 (som 63) | 60 / geen vak (som 60) | 47–53 / 11–26 |
+  | Turkse Tortel | 718 / 782 | 32 / 60 (som 92) | 87 / 5 (som 92) | 38–44 / 50–62 |
+
+- **Conclusie, beperkt tot deze acht vakken.** In alle acht wijkt de toewijzing van meldingen aan het vak af van de coördinaten. Bij Houtduif en Turkse Tortel is de som van de twee buurvakken in coördinaten en jaarrondlaag gelijk; bij Holenduif telt de coördinatencontrole 63 en toont de jaarrondlaag 60, en één jaarrondvak (782) toont geen telling. Een mogelijke verklaring is de GBIF-tegelbinning bij vakgrenzen; voor de overige vakken is dat niet aangetoond. Houtduif-vak 718 hoort volgens de coördinaten 75 meldingen te tonen. Geen bronwaarnemingen als ontbrekend bevestigd; geen kaartdata gewijzigd. B01-8 blijft open.
+- **Voorstel, apart besluit.** Coördinaatgebaseerde herbouw: zie `docs/catalogus/b01/VOORSTEL_KAARTHERBOUW_COORDINATEN.md`. Niet uitgevoerd.
+- **Lokale maandkaartproef.** `tests/test_aviandra_month_map.py` lokaal op `9a6e6e7` en op `28b9323`: FAIL op dezelfde scrollpositie-assertie (regel 106, terugkeer na Vogelfotografie bij niet-batchsoorten); maandkaartdata niet gewijzigd. In CI (`species-data`) PASS op `9a6e6e7`.
+- **CI.** 50/50 checks geslaagd op `9a6e6e70a00f8ddc9f41971afd5be56a13a86e8a`.
 
 ## 5. Soortdossier voor eigen foto's en 3D
 
@@ -136,14 +146,14 @@ Status per variant: **E** essentieel, **O** optioneel, **B** vraagt aanvullend b
 
 | ID | Soort | Punt | Kleinste vervolgactie |
 |---|---|---|---|
-| B01-1 | sp001–004 | ANWB-soortpassage NOT TESTED | Eigenaar levert rechtmatig exemplaar |
-| B01-2 | sp001 | Kennisprofiel en Leefwijze klaar als voorstel; KB-01 en H3-01 blijven intact | Eigenaarbesluit |
+| B01-1 | sp001–004 | ANWB-soortpassage NOT TESTED. Eigenaarbesluit 07-12: voorlopig verder met daadwerkelijk geraadpleegde bronnen; ontbrekende passages per soort geregistreerd | Rechtmatig exemplaar |
+| B01-2 | sp001 | Kennisprofiel en Leefwijze blijven voorstel; KB-01 en H3-01 blijven gelden (eigenaarbesluit 07-12) | — |
 | B01-3 | sp001 | Geen synoniemveld; 'Rotsduif' niet doorzoekbaar | Voorstel nieuw veld (app-uitbreiding) |
 | B01-4 | sp001 | Pootkleur en geslachtsverschil zonder gelezen bron | Tweede bron of handboekpassage |
 | B01-5 | sp003 | Gesloten in R1: VB en Sovon dragen 16–17 / ~24 dagen; BTO als context | — |
 | B01-6 | sp003 | Gewicht 250–345 g zonder twee veldgidsbanden | Tweede veldgidsbron |
-| B01-7 | sp001–004 | Frequentieklassen hebben geen getalsgrens (§6) | Eigenaarbesluit over klassedefinitie |
-| B01-8 | sp001–004 | Jaarrond- en maandlaag wijken op vakniveau af door tegelbinning; Houtduif 718 toont 75 meldingen niet | Coördinaatgebaseerde herbouw (vraagt generatorbesluit en netwerk) |
+| B01-7 | sp001–004 | Bestaande frequentieklassen gevolgd (eigenaarbesluit 07-12); nieuwe klassedefinitie vraagt apart besluit | Apart besluit |
+| B01-8 | sp001–004 | Vaktoewijzing wijkt in de 8 onderzochte vakken af van de coördinaten; Houtduif 718 toont 75 meldingen niet; overige vakken niet op coördinaten getoetst | Apart besluit over voorstel kaartherbouw |
 | B01-9 | sp004 | Breedte witte staartrand Zomertortel en kleedverschil juvenielen niet beschreven | Bij sp197 of handboekpassage |
 | B01-10 | sp001–004 | `APP_VERSION` niet verhoogd; offline-/updatebehoud NOT TESTED | Bij opname in een release |
 | B01-11 | sp004 | Broedduur Sovon 13–15 tegen BTO 16–17 dagen | Oorspronkelijke meetbron achterhalen |

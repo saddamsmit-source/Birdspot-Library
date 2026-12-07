@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 4,
   "technisch_getoetst": 4,
-  "eigenaar_geaccepteerd": 0,
+  "eigenaar_geaccepteerd": 4,
   "volgende_id": "sp005"
  },
  "batches": [
@@ -20,8 +20,10 @@
    "bereik": "sp001–sp004",
    "datum": "2026-12-07",
    "dossier": "docs/catalogus/CATALOGUS_B01_SP001-SP004_2026-12-07_DRAFT.md",
-   "status": "WACHT OP AKKOORD",
-   "revisie": "R1 · 07-12-2026"
+   "status": "GEACCEPTEERD ALS WERKCHECKPOINT",
+   "revisie": "R1 · 07-12-2026",
+   "akkoord": "eigenaar 07-12-2026 12:10 op 9a6e6e70a00f8ddc9f41971afd5be56a13a86e8a",
+   "release": "HOLD"
   }
  ],
  "soorten": {
@@ -47,7 +49,8 @@
     "B01-10",
     "B01-8"
    ],
-   "fotoDossier": "§5 sp001"
+   "fotoDossier": "§5 sp001",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026"
   },
   "sp002": {
    "uitkomst": {
@@ -65,7 +68,8 @@
     "B01-8",
     "B01-10"
    ],
-   "fotoDossier": "§5 sp002"
+   "fotoDossier": "§5 sp002",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026"
   },
   "sp003": {
    "uitkomst": {
@@ -86,7 +90,8 @@
     "B01-10",
     "B01-8"
    ],
-   "fotoDossier": "§5 sp003"
+   "fotoDossier": "§5 sp003",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026"
   },
   "sp004": {
    "uitkomst": {
@@ -111,10 +116,33 @@
    "afhankelijkheid": [
     "sp197"
    ],
-   "fotoDossier": "§5 sp004"
+   "fotoDossier": "§5 sp004",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026"
   }
  },
  "opgeloste_punten": [
   "B01-5 (R1)"
+ ],
+ "eigenaarbesluiten": [
+  {
+   "datum": "2026-12-07",
+   "punt": "B01-1",
+   "besluit": "ANWB blijft NOT TESTED; voorlopig verder met daadwerkelijk geraadpleegde bronnen; ontbrekende passages per soort registreren"
+  },
+  {
+   "datum": "2026-12-07",
+   "punt": "B01-2",
+   "besluit": "Stadsduif-profiel blijft voorstel; KB-01 en H3-01 blijven gelden"
+  },
+  {
+   "datum": "2026-12-07",
+   "punt": "B01-7",
+   "besluit": "Bestaande frequentieklassen volgen; nieuwe klassedefinitie vraagt apart besluit"
+  },
+  {
+   "datum": "2026-12-07",
+   "punt": "B01-8",
+   "besluit": "Open; coördinaatgebaseerde herbouw apart voorleggen"
+  }
  ]
 }
