@@ -214,7 +214,11 @@ def main_flow(browser, url, output, download):
     expect(page.locator('#birdIdStatus')).to_have_text('Opname wordt opgeslagen…', timeout=25000)
     expect(page.locator('#birdIdReviewTitle')).to_have_count(0)
     page.evaluate('releaseBirdFixtureLock()')
-    expect(page.locator('#birdIdReviewEmpty')).to_have_text('Geen geverifieerde soorten in deze opname', timeout=25000)
+    # 1.27.183 (akkoordbeeld 06): het afrondscherm toont de onbevestigde soorten met Bevestig soort en Ook gezien.
+    expect(page.locator('#birdIdReviewSaved')).to_have_text('2 soorten opgeslagen', timeout=25000)
+    expect(page.locator('#birdIdReviewSummary')).to_have_text('0 gehoord · 0 gezien en gehoord · 2 onbevestigd')
+    expect(page.get_by_role('checkbox', name='Merel bevestigen', exact=True)).not_to_be_checked()
+    expect(page.locator('#birdIdView')).to_contain_text('Bekijk opname en suggesties')
     assert page.evaluate('__birdFixture.streams.every(s=>s.getTracks().every(t=>t.readyState==="ended"))')
     screenshot(page, output, 'na-04-opgeslagen')
     page.locator('#birdIdView').click()
@@ -265,9 +269,14 @@ def main_flow(browser, url, output, download):
     detail.locator('[data-confirm-sound]').click()
     expect(detail.locator('[data-confirmed]')).to_have_text('Zelf bevestigd')
     detail.locator('[data-review-recording]').click()
-    expect(page.locator('#birdIdReviewSaved')).to_contain_text('1 soort opgeslagen')
+    # 1.27.183: de opname met Merel en Roodborst toont beide soorten; Merel is bevestigd, Roodborst nog niet.
+    expect(page.locator('#birdIdReviewSaved')).to_contain_text('2 soorten opgeslagen')
     expect(page.get_by_role('checkbox', name='Merel ook gezien')).to_be_visible()
-    expect(page.locator('input[data-bird-id-review]')).to_have_count(1)
+    expect(page.get_by_role('checkbox', name='Merel bevestigen')).to_be_checked()
+    expect(page.get_by_role('checkbox', name='Merel bevestigen')).to_be_disabled()
+    expect(page.get_by_role('checkbox', name='Roodborst bevestigen')).not_to_be_checked()
+    expect(page.locator('#birdIdReviewSummary')).to_have_text('1 gehoord · 0 gezien en gehoord · 1 onbevestigd')
+    expect(page.locator('input[data-bird-id-review]')).to_have_count(2)
     page.get_by_role('button', name='Klaar', exact=True).click()
     page.locator('#appBack').click()
     expect(page.locator('#observationTab-sound')).to_have_attribute('aria-selected', 'true')
@@ -310,6 +319,85 @@ def main_flow(browser, url, output, download):
     assert not errors, errors
     context.close()
     print('BI-03 PASS · avatar kiezen/vervangen/annuleren/ongeldig/verwijderen, ZIP en offline afspelen', flush=True)
+
+
+
+def finish_flow(browser, url, output):
+    """BI-10 (1.27.183, akkoordbeeld 06): Bevestig soort en Ook gezien in één rij, één opslagactie,
+    opname en registratie-ID's ongewijzigd; terug met openstaande keuze vraagt om opslaan."""
+    context = make_context(browser)
+    page = start_page(context, url)
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    start_capture(page)
+    expect(page.locator('[data-species="sp045"]')).to_have_count(1, timeout=16000)
+    page.wait_for_function("document.querySelectorAll('.bird-id-detections .is-heard').length === 2", timeout=14000)
+    page.locator('#birdIdRecord').click()
+    expect(page.locator('#birdIdReviewSaved')).to_have_text('2 soorten opgeslagen', timeout=25000)
+    before = page.evaluate(INVENTORY)
+    assert len(before['recordings']) == 1 and len(before['sightings']) == 2
+    assert {row['birdnetVerification'] for row in before['sightings']} == {'suggested'}
+    expect(page.locator('.bird-id-review-label')).to_have_text('Bevestig soortOok gezien')
+    rows = page.locator('.bird-id-review-row')
+    expect(rows).to_have_count(2)
+    for name in ('Merel', 'Roodborst'):
+        row = rows.filter(has_text=name)
+        expect(row.get_by_role('checkbox', name=f'{name} bevestigen', exact=True)).to_have_count(1)
+        expect(row.get_by_role('checkbox', name=f'{name} ook gezien', exact=True)).to_have_count(1)
+        expect(row.locator('small')).to_have_text('Onbevestigd')
+        same_row = row.evaluate("""row => { const boxes = [...row.querySelectorAll('.bird-id-review-choice')].map(b => b.getBoundingClientRect());
+          return boxes.length === 2 && Math.abs(boxes[0].top - boxes[1].top) < 2 && boxes[0].right <= boxes[1].left; }""")
+        assert same_row, name
+    merel_seen = page.get_by_role('checkbox', name='Merel ook gezien', exact=True)
+    merel_confirm = page.get_by_role('checkbox', name='Merel bevestigen', exact=True)
+    robin_confirm = page.get_by_role('checkbox', name='Roodborst bevestigen', exact=True)
+    save = page.locator('#birdIdReviewSave')
+    expect(save).to_have_text('Klaar')
+    merel_seen.check()
+    expect(merel_confirm).to_be_checked()
+    expect(rows.filter(has_text='Merel').locator('small')).to_have_text('Gezien en gehoord')
+    merel_confirm.uncheck()
+    expect(merel_seen).not_to_be_checked()
+    merel_seen.check()
+    robin_confirm.check()
+    expect(page.locator('#birdIdReviewSummary')).to_have_text('1 gehoord · 1 gezien en gehoord')
+    expect(save).to_have_text('Wijzigingen opslaan')
+    expect(page.locator('#birdIdView')).to_be_hidden()
+    assert page.evaluate(INVENTORY) == before
+    for width, height in SIZES:
+        page.set_viewport_size(dict(width=width, height=height))
+        assert page.locator('.bird-id-review-choice').evaluate_all(
+            'boxes => boxes.every(b => b.getBoundingClientRect().height >= 44 && b.getBoundingClientRect().width >= 44)')
+        assert page.locator('.bird-id-review-scroll').evaluate('el => el.scrollWidth <= el.clientWidth')
+        assert save.evaluate("""button => { const box = button.getBoundingClientRect();
+          return box.height >= 44 && box.bottom <= innerHeight && document.elementFromPoint(box.x + box.width/2, box.y + box.height/2) === button; }""")
+    page.set_viewport_size(dict(width=390, height=844))
+    screenshot(page, output, 'afronden-bevestig-en-ook-gezien-390')
+    page.locator('#addSheetCancel').click()
+    page.get_by_role('button', name='Verder bewerken').click()
+    expect(robin_confirm).to_be_checked()
+    hold_write_lock(page)
+    save.evaluate('button => { button.click(); button.click(); }')
+    expect(save).to_be_disabled()
+    assert page.evaluate(INVENTORY) == before
+    page.evaluate('releaseBirdFixtureLock()')
+    expect(page.locator('#birdIdReviewMessage')).to_have_text('2 waarnemingen bijgewerkt.')
+    expect(merel_confirm).to_be_disabled()
+    expect(merel_seen).to_be_disabled()
+    expect(save).to_have_text('Klaar')
+    after = page.evaluate(INVENTORY)
+    assert after['recordings'] == before['recordings']
+    assert [row['id'] for row in after['sightings']] == [row['id'] for row in before['sightings']]
+    for old, new in zip(before['sightings'], after['sightings'], strict=True):
+        assert new['birdId'] == old['birdId'] and new['soundSessionId'] == old['soundSessionId']
+        method = 'both' if old['speciesId'] == 'sp045' else 'heard'
+        assert new == {**old, 'certainty': 'certain', 'birdnetVerification': 'checked',
+                       'observationMethod': method, 'updatedAt': new['updatedAt']}, new
+    save.click()
+    expect(page.locator('#quickAddSheet')).to_have_count(0)
+    assert not errors, errors
+    context.close()
+    print('BI-10 PASS · afrondscherm: Bevestig soort en Ook gezien in één rij, één opslag, ID\u2019s en opname behouden, vier breedtes', flush=True)
 
 
 def restore_flow(browser, url, download):
@@ -768,6 +856,7 @@ def main():
             failure_flow(browser, url)
             signal_flow(browser, url)
             viewport_flow(browser, url, options.evidence)
+            finish_flow(browser, url, options.evidence)
         review_flow(browser, url, options.evidence, Path(temporary) / 'aviandra-ook-gezien.zip')
         review_partial_flow(browser, url, options.evidence)
         if options.before and options.evidence:

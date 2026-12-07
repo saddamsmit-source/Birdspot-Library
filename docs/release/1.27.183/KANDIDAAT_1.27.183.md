@@ -83,3 +83,17 @@ Inpassingsbesluiten (afwijking t.o.v. #489 of #488):
 Tests: `test_guide_quick_wins.py` (QW01, QW02, QW03, UX-T09: 320×568, 360/390/430, 1280 px, licht/donker) PASS; `test_species_redesign.py`, `test_shared_species_detail.py`, `test_species_groups_az.py`, `test_species_detail.py`, `test_species_approved_designs.py` PASS; Node 76/76 PASS. Workflow `species-data-qa.yml` draait `test_guide_quick_wins.py` mee.
 
 Beelden (390 px): `ronde3/qw01_list.png`, `ronde3/qw01_grid.png`, `ronde3/qw02_recent.png`, `ronde3/qw03_detail.png`.
+
+## Ronde 4 — Bird ID-afrondscherm volgens 06
+
+| Onderdeel | Uitvoering |
+|---|---|
+| Rijen | Eén rij per soort uit de opname: eigen bevestigde soorten én onbevestigde Bird ID-suggesties (voorheen alleen bevestigde; een verse opname gaf daardoor *Geen geverifieerde soorten*) |
+| Bevestig soort + Ook gezien | Bij onbevestigde soorten staan beide keuzes in dezelfde rij onder de koppen *Bevestig soort* en *Ook gezien*. Ook gezien aanvinken bevestigt de soort mee; Bevestig uitvinken haalt Ook gezien weg. Zonder onbevestigde soorten is het scherm gelijk aan het akkoordbeeld (alleen *Ook gezien*) |
+| Eén opslagactie | *Wijzigingen opslaan* schrijft bevestiging en Ook gezien in één transactie (`saveBirdIdReview`, journaal `bird-id-review`); dubbeltik en schrijfslot getoetst; terug met openstaande keuze → Opslaan / Verder bewerken / Verwerpen |
+| Behoud | Registratie-ID's, `birdId.recordingId`, momenten, `soundSessionId` en de opname zelf blijven ongewijzigd; alleen `certainty`, `birdnetVerification`, `observationMethod` en `updatedAt` wijzigen |
+| Samenvatting | `x gehoord · y gezien en gehoord · z onbevestigd` (laatste deel alleen bij onbevestigde soorten) |
+
+Tests: `test_bird_id.py` BI-01 (afrondscherm direct na opname), BI-02 (gemengde opname), nieuwe **BI-10** (één rij, één opslag, ID's en opname behouden, 320/360/390/430, terugdialoog, dubbeltik) en BI-03 t/m BI-09 PASS. Lokaal gedraaid met Leaflet 1.9.4 en markercluster 1.5.3 uit npm in plaats van cdnjs (alleen de testomgeving; app ongewijzigd). Node 76/76 PASS.
+
+Beelden: `ronde4/afronden-direct-na-opname-390.png`, `ronde4/afronden-bevestig-en-ook-gezien-390.png`, `ronde4/afronden-tien-soorten-390.png`.

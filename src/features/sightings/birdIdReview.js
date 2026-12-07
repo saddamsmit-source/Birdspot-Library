@@ -1,4 +1,4 @@
-import { birdIdReviewRows, markBirdIdSightingsSeen } from '../../data/birdId.js';
+import { birdIdReviewRows, saveBirdIdReview } from '../../data/birdId.js';
 import { getSightingsSnapshot } from '../../data/sightings.js';
 import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
@@ -9,20 +9,44 @@ import { countsForList, OBSERVATION_METHODS } from './evidence.js';
 
 const speciesName = row => speciesById.get(row.speciesId)?.nameNL || row.speciesName || 'Onbekende soort';
 
+/**
+ * 1.27.183 (akkoordbeeld 06): afrondscherm na Bird ID. Per soort staan Bevestig soort en Ook gezien in dezelfde
+ * rij; één opslagactie legt beide vast op de bestaande waarnemingen. Opname en registratie-ID's blijven gelijk.
+ * Zonder onbevestigde soorten is het scherm gelijk aan het akkoordbeeld: alleen de kolom Ook gezien.
+ */
 export function mountBirdIdReview(root, { recordingId, interrupted, onClose, onView, onChanged }) {
   let rows = [];
-  let hasSuggestions = false;
   let readFailed = false;
   try {
-    const stored = getSightingsSnapshot({ strict: true });
-    rows = birdIdReviewRows(stored, recordingId);
-    hasSuggestions = stored.some(row => row?.birdId?.recordingId === recordingId && !countsForList(row));
+    rows = birdIdReviewRows(getSightingsSnapshot({ strict: true }), recordingId);
   } catch (_) { readFailed = true; }
+  const storedConfirmed = new Set(rows.filter(countsForList).map(row => row.id));
+  const storedSeen = new Set(rows.filter(row => countsForList(row) && row.observationMethod === 'both').map(row => row.id));
+  const confirmColumn = rows.some(row => !storedConfirmed.has(row.id));
+  const pendingConfirm = new Set();
   const pending = new Set();
-  const storedSeen = new Set(rows.filter(row => row.observationMethod === 'both').map(row => row.id));
   const savedHere = new Set();
   let busy = false;
   let prompting = false;
+  const changed = () => pending.size + pendingConfirm.size;
+  const choice = (kind, row, label) => `<span class="bird-id-review-choice" data-choice="${kind}">
+              <input type="checkbox" aria-label="${escHtml(speciesName(row))} ${label}"
+                data-bird-id-${kind}="${escHtml(row.id)}">
+              <span class="bird-id-review-box" aria-hidden="true">${appIcon('check')}</span>
+            </span>`;
+  const rowMarkup = row => confirmColumn
+    ? `<li><div class="bird-id-review-row has-confirm" data-review-row="${escHtml(row.id)}">
+            ${birdIdPicture(row.speciesId)}
+            <span class="bird-id-review-species"><strong>${escHtml(speciesName(row))}</strong><small hidden></small></span>
+            <label>${choice('confirm', row, 'bevestigen')}</label>
+            <label>${choice('review', row, 'ook gezien')}</label>
+          </div></li>`
+    : `<li>
+          <label class="bird-id-review-row" data-review-row="${escHtml(row.id)}">
+            ${birdIdPicture(row.speciesId)}
+            <span class="bird-id-review-species"><strong>${escHtml(speciesName(row))}</strong><small hidden></small></span>
+            ${choice('review', row, 'ook gezien')}
+          </label></li>`;
 
   root.innerHTML = `
     <div class="bird-id-review-scroll">
@@ -30,23 +54,14 @@ export function mountBirdIdReview(root, { recordingId, interrupted, onClose, onV
         ${rows.length} ${rows.length === 1 ? 'soort' : 'soorten'} opgeslagen</p>` : ''}
       <h3 id="birdIdReviewTitle" tabindex="-1">Welke heb je ook gezien?</h3>
       ${rows.length ? `<p id="birdIdReviewSummary" role="status" aria-atomic="true"></p>
-        <p class="bird-id-review-label" aria-hidden="true">Ook gezien</p>
-        <ul class="bird-id-review-rows" aria-labelledby="birdIdReviewTitle">${rows.map(row => `<li>
-          <label class="bird-id-review-row">
-            ${birdIdPicture(row.speciesId)}
-            <span class="bird-id-review-species"><strong>${escHtml(speciesName(row))}</strong>
-              <small hidden>${OBSERVATION_METHODS.both}</small></span>
-            <span class="bird-id-review-choice">
-              <input type="checkbox" aria-label="${escHtml(speciesName(row))} ook gezien"
-                data-bird-id-review="${escHtml(row.id)}">
-              <span class="bird-id-review-box" aria-hidden="true">${appIcon('check')}</span>
-            </span>
-          </label></li>`).join('')}</ul>` :
+        <p class="bird-id-review-label${confirmColumn ? ' has-confirm' : ''}" aria-hidden="true">${confirmColumn
+          ? '<span>Bevestig soort</span><span>Ook gezien</span>' : 'Ook gezien'}</p>
+        <ul class="bird-id-review-rows" aria-labelledby="birdIdReviewTitle">${rows.map(rowMarkup).join('')}</ul>` :
         `<p class="bird-id-review-empty" id="birdIdReviewEmpty">${readFailed ? 'De waarnemingen konden niet worden gelezen.' :
           'Geen geverifieerde soorten in deze opname'}</p>`}
       ${interrupted ? '<p class="bird-id-review-empty">Onderbroken opname bewaard</p>' : ''}
       <button class="bird-id-secondary bird-id-review-view" id="birdIdView" type="button">${appIcon('book')}
-        ${hasSuggestions ? 'Bekijk opname en suggesties' : rows.length ? 'Bekijk opname en waarnemingen' : 'Bekijk opname'}</button>
+        ${confirmColumn ? 'Bekijk opname en suggesties' : rows.length ? 'Bekijk opname en waarnemingen' : 'Bekijk opname'}</button>
     </div>
     <div class="bird-id-dock bird-id-review-dock">
       <p class="bird-id-review-message" id="birdIdReviewMessage" role="status" aria-atomic="true"></p>
@@ -58,57 +73,73 @@ export function mountBirdIdReview(root, { recordingId, interrupted, onClose, onV
   const message = root.querySelector('#birdIdReviewMessage');
   const button = root.querySelector('#birdIdReviewSave');
   const view = root.querySelector('#birdIdView');
-  const controls = [...root.querySelectorAll('input[data-bird-id-review]')];
+  const seenInputs = new Map([...root.querySelectorAll('input[data-bird-id-review]')].map(input => [input.dataset.birdIdReview, input]));
+  const confirmInputs = new Map([...root.querySelectorAll('input[data-bird-id-confirm]')].map(input => [input.dataset.birdIdConfirm, input]));
+  const isConfirmed = id => storedConfirmed.has(id) || pendingConfirm.has(id);
+  const isSeen = id => storedSeen.has(id) || pending.has(id);
 
   function paint() {
-    for (const input of controls) {
-      const id = input.dataset.birdIdReview;
-      input.checked = pending.has(id) || storedSeen.has(id);
-      input.disabled = busy || storedSeen.has(id);
-      input.closest('label').querySelector('small').hidden = !input.checked;
+    for (const row of rows) {
+      const { id } = row;
+      const seen = seenInputs.get(id);
+      const confirm = confirmInputs.get(id);
+      seen.checked = isSeen(id);
+      seen.disabled = busy || storedSeen.has(id);
+      if (confirm) {
+        confirm.checked = isConfirmed(id);
+        confirm.disabled = busy || storedConfirmed.has(id);
+      }
+      const status = root.querySelector(`[data-review-row="${CSS.escape(id)}"] small`);
+      status.textContent = !isConfirmed(id) ? 'Onbevestigd' : isSeen(id) ? OBSERVATION_METHODS.both : '';
+      status.hidden = !status.textContent;
     }
     if (summary) {
-      const seen = storedSeen.size + pending.size;
-      summary.textContent = `${rows.length - seen} gehoord · ${seen} gezien en gehoord`;
+      const confirmed = rows.filter(row => isConfirmed(row.id)).length;
+      const seen = rows.filter(row => isSeen(row.id)).length;
+      const open = rows.length - confirmed;
+      summary.textContent = `${confirmed - seen} gehoord · ${seen} gezien en gehoord${open ? ` · ${open} onbevestigd` : ''}`;
     }
-    button.textContent = busy ? 'Wijzigingen opslaan…' : pending.size ? 'Wijzigingen opslaan' : 'Klaar';
+    button.textContent = busy ? 'Wijzigingen opslaan…' : changed() ? 'Wijzigingen opslaan' : 'Klaar';
     button.disabled = busy;
-    view.hidden = pending.size > 0;
+    view.hidden = changed() > 0;
   }
 
   async function save() {
     if (busy) return false;
-    if (!pending.size) return true;
+    if (!changed()) return true;
     busy = true;
     paint();
     message.textContent = 'Wijzigingen worden opgeslagen…';
-    const selected = rows.filter(row => pending.has(row.id));
+    const selected = rows.filter(row => pending.has(row.id) || pendingConfirm.has(row.id))
+      .map(({ id, speciesId }) => ({ id, speciesId, confirm: pendingConfirm.has(id), seen: pending.has(id) }));
+    const attempted = new Set(selected.map(row => row.id));
     let saved;
-    try { saved = await markBirdIdSightingsSeen(recordingId, selected); }
+    try { saved = await saveBirdIdReview(recordingId, selected); }
     catch (_) { saved = new Set(); }
     for (const id of saved) {
-      pending.delete(id);
-      storedSeen.add(id);
+      if (pendingConfirm.delete(id)) storedConfirmed.add(id);
+      if (pending.delete(id)) storedSeen.add(id);
       savedHere.add(id);
     }
     busy = false;
     paint();
     if (saved.size) onChanged();
-    message.classList.toggle('is-error', pending.size > 0);
-    if (pending.size) {
+    const open = new Set([...attempted].filter(id => !saved.has(id)));
+    message.classList.toggle('is-error', open.size > 0);
+    if (open.size) {
       const names = ids => rows.filter(row => ids.has(row.id)).map(speciesName).join(', ');
       const done = savedHere.size ? `Bewaard voor ${names(savedHere)}. ` : 'Opslaan lukt niet. ';
-      message.textContent = `${done}Nog niet bewaard voor ${names(pending)}. Probeer opnieuw.`;
+      message.textContent = `${done}Nog niet bewaard voor ${names(open)}. Probeer opnieuw.`;
     } else {
       message.textContent = savedHere.size === 1 ? '1 waarneming bijgewerkt.' : `${savedHere.size} waarnemingen bijgewerkt.`;
     }
     button.focus({ preventScroll: true });
-    return pending.size === 0;
+    return open.size === 0;
   }
 
   function requestExit(exit) {
     if (busy || prompting) return true;
-    if (!pending.size) return false;
+    if (!changed()) return false;
     prompting = true;
     choiceDialog({
       id: 'birdIdReviewExit',
@@ -127,9 +158,17 @@ export function mountBirdIdReview(root, { recordingId, interrupted, onClose, onV
   }
 
   function onChange(event) {
-    const id = event.target.dataset.birdIdReview;
-    if (!id) return;
-    if (event.target.checked) pending.add(id); else pending.delete(id);
+    const { birdIdReview: seenId, birdIdConfirm: confirmId } = event.target.dataset;
+    if (seenId) {
+      if (event.target.checked) {
+        pending.add(seenId);
+        // Ook gezien legt ook de soort vast: zonder eigen bevestiging telt de waarneming niet mee.
+        if (!storedConfirmed.has(seenId)) pendingConfirm.add(seenId);
+      } else pending.delete(seenId);
+    } else if (confirmId) {
+      if (event.target.checked) pendingConfirm.add(confirmId);
+      else { pendingConfirm.delete(confirmId); pending.delete(confirmId); }
+    } else return;
     paint();
   }
   root.addEventListener('change', onChange);
@@ -137,7 +176,7 @@ export function mountBirdIdReview(root, { recordingId, interrupted, onClose, onV
     if (event.target.matches('.bird-id-picture img')) event.target.remove();
   }
   root.addEventListener('error', fallback, true);
-  button.addEventListener('click', () => { if (pending.size) save(); else onClose(); });
+  button.addEventListener('click', () => { if (changed()) save(); else onClose(); });
   view.addEventListener('click', onView);
   paint();
   header.focus({ preventScroll: true });
