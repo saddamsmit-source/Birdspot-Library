@@ -226,6 +226,14 @@ def check_weather(browser, url):
     assert page.locator('[data-location-action="pick"]').count() == 1
     title, chip = page.locator('#homeWeatherToggle .home-disclosure__label').bounding_box(), pick.bounding_box()
     assert title['x'] + title['width'] <= chip['x'] + 1 or title['y'] + title['height'] <= chip['y'] + 1, 'titel en plekkeuze overlappen'
+    # Bredere letters (ander toestel-/CI-lettertype): de plekkeuze schuift gemeten onder de titel.
+    label = page.locator('#homeWeatherToggle .home-disclosure__label')
+    label.evaluate("el => { el.style.fontSize = '1.7rem'; }")
+    page.wait_for_function("() => document.querySelector('.home-weather__bar').classList.contains('is-stacked')", timeout=3000)
+    title, chip = label.bounding_box(), pick.bounding_box()
+    assert title['y'] + title['height'] <= chip['y'] + 1, 'brede titel en plekkeuze overlappen'
+    label.evaluate("el => { el.style.fontSize = ''; }")
+    page.wait_for_function("() => !document.querySelector('.home-weather__bar').classList.contains('is-stacked')", timeout=3000)
     page.locator('#homeWeatherToggle .home-disclosure__label').click()
     expect(page.locator('#weatherSection .weather-nolocation')).to_be_visible()
     page.screenshot(path=str(OUT / 'home183_geen_locatie_390.png'))

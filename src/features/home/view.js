@@ -151,6 +151,7 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
 
   function cleanup() {
     ctx.destroyed = true;
+    ctx.weatherFit?.disconnect();
     el.removeEventListener('click', onSignatureClick);
     el.removeEventListener('click', onLocationAction);
     document.removeEventListener('visibilitychange', onResume);
@@ -944,10 +945,37 @@ function loadLocationCards(el, ctx, { fresh = false } = {}) {
     const place = weatherPlace({ ...location, places });
     status.innerHTML = place ? weatherPlaceMarkup(place) : `${appIcon('pin')}<span>Locatie niet beschikbaar</span>`;
     const pick = el.querySelector('.home-weather__pick');
-    if (pick) pick.hidden = location.state === 'gps';
+    if (pick) {
+      pick.hidden = location.state === 'gps';
+      fitWeatherPick(el, ctx);
+    }
     return location;
   });
   return Promise.allSettled([loadSunInfo(el, ctx, located), loadWeather(el, ctx, located)]);
+}
+
+/**
+ * 1.27.183: de plekkeuze staat naast de titel als die past, anders eronder. Gemeten in plaats van een vaste
+ * breedtegrens, omdat lettertype en tekstgrootte per toestel verschillen.
+ */
+function fitWeatherPick(el, ctx) {
+  const bar = el.querySelector('.home-weather__bar');
+  const pick = bar?.querySelector('.home-weather__pick');
+  const label = bar?.querySelector('.home-disclosure__label');
+  if (!pick || !label) return;
+  const fit = () => {
+    if (ctx.destroyed || pick.hidden) return;
+    bar.classList.remove('is-stacked');
+    const title = label.getBoundingClientRect(), chip = pick.getBoundingClientRect();
+    bar.classList.toggle('is-stacked', title.right + 4 > chip.left);
+  };
+  fit();
+  if (!ctx.weatherFit && typeof ResizeObserver === 'function') {
+    ctx.weatherFit = new ResizeObserver(() => fit());
+    ctx.weatherFit.observe(bar);
+    ctx.weatherFit.observe(label);
+    document.fonts?.ready.then(fit).catch(() => {});
+  }
 }
 
 function refreshLocationCards(el, ctx, options) {

@@ -97,9 +97,9 @@ def home(browser, url, *, geo=None, mode='real', storage=None, width=390, places
 
 def open_weather(page):
     """1.27.183 (akkoordbeeld 02): Weer & gouden uur is standaard ingeklapt; de locatiekeuze staat in de kop."""
+    page.locator('#weatherSection').wait_for(state='attached', timeout=25000)
     toggle = page.locator('#homeWeatherToggle')
-    toggle.wait_for(timeout=25000)
-    if toggle.get_attribute('aria-expanded') != 'true':
+    if toggle.count() and toggle.get_attribute('aria-expanded') != 'true':  # oudere versies (tegenproef) hebben geen inklapknop
         toggle.locator('.home-disclosure__label').click()
 
 

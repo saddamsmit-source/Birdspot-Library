@@ -38,8 +38,13 @@ def counts(page):
 def equal_dashboard(page, expected):
     assert counts(page) == expected
     nav(page, 'home')
-    for key, value in zip(['species', 'total', 'photos'], expected):
-        expect(page.locator(f'#stat-{key} .stat-tile__value')).to_have_text(str(value))
+    # 1.27.183 (akkoordbeeld 01): Home toont geen teltegels meer; alleen Media noemt een aantal, en pas vanaf 1.
+    expect(page.locator('#screen-home #stat-species, #screen-home #stat-total')).to_have_count(0)
+    photos = page.locator('#stat-photos .stat-tile__value')
+    if expected[2]:
+        expect(photos).to_have_text(str(expected[2]))
+    else:
+        expect(photos).to_be_hidden()
     nav(page, 'sightings')
     assert counts(page) == expected
 
