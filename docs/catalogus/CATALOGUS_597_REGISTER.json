@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 9,
   "technisch_getoetst": 9,
-  "eigenaar_geaccepteerd": 7,
+  "eigenaar_geaccepteerd": 9,
   "volgende_id": "sp010"
  },
  "batches": [
@@ -42,13 +42,16 @@
    "bereik": "sp008–sp009",
    "datum": "2026-12-07",
    "dossier": "docs/catalogus/CATALOGUS_B03_SP008-SP009_2026-12-07_DRAFT.md",
-   "status": "B03-R1 · CONCEPT · WACHT OP AKKOORD",
+   "status": "GEACCEPTEERD ALS WERKCHECKPOINT",
    "release": "HOLD",
    "behandelt": [
     "B02-7",
     "B02-9"
    ],
-   "revisie": "R1 · 07-12-2026"
+   "revisie": "R1 · 07-12-2026",
+   "akkoord": "eigenaar 07-12-2026 18:28 op dca9065bb5feb934bfcf67f0f9e76dc593a2d151",
+   "ci": "64/64 GitHub-checks geslaagd op dca9065bb5feb934bfcf67f0f9e76dc593a2d151",
+   "na_akkoord": "B03-5 gesloten (LfU Bayern, LBV)"
   }
  ],
  "soorten": {
@@ -227,7 +230,8 @@
     "B03-3",
     "B01-8"
    ],
-   "fotoDossier": "B03 §4 sp008"
+   "fotoDossier": "B03 §4 sp008",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026 18:28"
   },
   "sp009": {
    "uitkomst": {
@@ -242,11 +246,11 @@
    },
    "open": [
     "B03-1",
-    "B03-5",
     "B03-7",
     "B01-8"
    ],
-   "fotoDossier": "B03 §4 sp009"
+   "fotoDossier": "B03 §4 sp009",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026 18:28"
   }
  },
  "opgeloste_punten": [

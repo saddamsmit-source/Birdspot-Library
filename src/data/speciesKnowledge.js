@@ -5339,6 +5339,28 @@ const DATA = {
    "certainty": "hoog",
    "edition": "online soortpagina, geraadpleegd 07-12-2026",
    "confirms": "brede driehoekige vleugels die scherp in een punt uitlopen; korte, recht afgesneden staart, soms gespreid bij zweven; witte keel en wangen met donker masker en baardstreep; zwarte ogen met gele oogring; gele poten en snavelbasis; vrouwtjes groter, verder gelijk; juvenielen lichtgele onderzijde met donkere strepen in plaats van banden"
+  },
+  "LFU_WF": {
+   "register": "nieuw (catalogus B03-5)",
+   "label": "LfU Bayern — Wanderfalke (Steckbrief)",
+   "publisher": "Bayerisches Landesamt für Umwelt",
+   "url": "https://www.lfu.bayern.de/natur/artenhilfsprogramme_voegel/wanderfalke/steckbrief/index.htm",
+   "scope": "Duitsland (Beieren); Europese populatie",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "edition": "online soortprofiel (Artenhilfsprogramm); WebFetch toonde een bewaarde kopie zonder datum, geraadpleegd 07-12-2026",
+   "confirms": "volwassen: van boven leigrijs tot grijsbruin, van onderen fijn dwars gebandeerd op lichte grond, opvallende baardstreep; jong: van boven bruin, van onderen donker gedruppeld, baardstreep herkenbaar maar vervaagd (\"Bartstreif erkennbar, aber verwaschen\")"
+  },
+  "LBV_WF": {
+   "register": "nieuw (catalogus B03-5)",
+   "label": "LBV — Wanderfalke (Artenporträt)",
+   "publisher": "Landesbund für Vogel- und Naturschutz in Bayern",
+   "url": "https://www.lbv.de/ratgeber/naturwissen/artenportraits/detail/wanderfalke/",
+   "scope": "Duitsland (Beieren); Europese populatie",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "edition": "online soortportret, geraadpleegd 07-12-2026",
+   "confirms": "volwassen leigrijs met licht gebandeerde onderzijde en kenmerkende baardstreep op de wangen, kin, hals en borst wit; jong donkerder en bruiner, baardstreep minder duidelijk afgetekend (\"weniger deutlich abgesetzt\"), borst duidelijk gedruppeld in plaats van dwars gebandeerd; man 38–45 cm, vrouw 46–51 cm, vrouwtje bijna buizerdgroot"
   }
  },
  "profiles": {
@@ -6433,7 +6455,7 @@ const DATA = {
      "feature": "Bouw, kop en staart",
      "where": "Silhouet en kop",
      "this": "Slank gebouwd met lange staart; mannetje met grijze kop, vrouwtje en jonge vogels met bruine kop",
-     "other": "Slechtvalk: zware borst, spitse vleugels met brede basis en een vrij korte staart; volwassen met zwarte kopkap en brede baardstreep, jonge vogels met een donkere baardstreep onder het oog",
+     "other": "Slechtvalk: zware borst, spitse vleugels met brede basis en een vrij korte staart; volwassen met zwarte kopkap en brede baardstreep, jonge vogels met een herkenbare, maar minder scherp afgetekende baardstreep",
      "vs": [
       "sp009"
      ],
@@ -6444,8 +6466,8 @@ const DATA = {
      "sources": [
       "VB_TOREN",
       "VB_SLECHT",
-      "BZ_SLECHT",
-      "ON_PER"
+      "LFU_WF",
+      "LBV_WF"
      ]
     }
    ],
@@ -6461,12 +6483,12 @@ const DATA = {
     },
     {
      "id": "sp009",
-     "why": "Slechtvalk is zwaarder gebouwd, met spitse vleugels met brede basis en een vrij korte staart; volwassen met brede donkere baardstreep, jong met een donkere baardstreep onder het oog.",
+     "why": "Slechtvalk is zwaarder gebouwd, met spitse vleugels met brede basis en een vrij korte staart; volwassen met brede donkere baardstreep, jong met een herkenbare, maar minder scherp afgetekende baardstreep.",
      "sources": [
       "VB_TOREN",
       "VB_SLECHT",
-      "BZ_SLECHT",
-      "ON_PER"
+      "LFU_WF",
+      "LBV_WF"
      ]
     },
     {
@@ -8996,7 +9018,7 @@ const DATA = {
      "feature": "Kop, vleugels en staart (jonge vogels)",
      "where": "Kop en silhouet",
      "this": "Citroengele snavelwas en lichtgele iris; lichte wenkbrauw, bij jonge vogels zwak tot duidelijk (bronnen verschillen); kop steekt ver uit; afgeronde staartpunt.",
-     "other": "Jonge Slechtvalk: blauwgrijze snavelwas en oogring en een donkere baardstreep; spitse vleugels met brede basis en een vrij korte staart",
+     "other": "Jonge Slechtvalk: blauwgrijze snavelwas en oogring en een herkenbare, maar minder scherp afgetekende baardstreep; spitse vleugels met brede basis en een vrij korte staart",
      "vs": [
       "sp009"
      ],
@@ -9009,7 +9031,9 @@ const DATA = {
       "BZ_HAVIK",
       "ON_HAVIK",
       "BZ_SLECHT",
-      "ON_PER"
+      "ON_PER",
+      "LFU_WF",
+      "LBV_WF"
      ]
     },
     {
@@ -9257,10 +9281,12 @@ const DATA = {
    },
    "keyMarks": [
     {
-     "text": "Volwassen: zwarte kopkap en brede baardstreep. Jong: bruine kop met een donkere baardstreep en blauwgrijze snavelwas.",
+     "text": "Volwassen: zwarte kopkap en brede baardstreep. Jong: bruine kop met een herkenbare, maar minder scherp afgetekende baardstreep en blauwgrijze snavelwas.",
      "reliability": "ondersteunend",
      "sources": [
       "VB_SLECHT",
+      "LFU_WF",
+      "LBV_WF",
       "BZ_SLECHT",
       "ON_PER"
      ]
@@ -9312,7 +9338,7 @@ const DATA = {
     {
      "feature": "Kop, vleugels en staart (tegenover Havik)",
      "where": "Kop en silhouet",
-     "this": "Volwassen: zwarte kopkap met brede donkere baardstreep. Jong: blauwgrijze snavelwas en oogring en een donkere baardstreep. Spitse vleugels met brede basis en een vrij korte staart",
+     "this": "Volwassen: zwarte kopkap met brede donkere baardstreep. Jong: blauwgrijze snavelwas en oogring en een herkenbare, maar minder scherp afgetekende baardstreep. Spitse vleugels met brede basis en een vrij korte staart",
      "other": "Havik: jong citroengele snavelwas en lichtgele iris; de wenkbrauw is volwassen duidelijk wit en bij jonge vogels zwak tot duidelijk (bronnen verschillen). Kop steekt ver uit, brede 'heupen' en een langere staart met afgeronde punt",
      "vs": [
       "sp007"
@@ -9328,7 +9354,9 @@ const DATA = {
       "BZ_HAVIK",
       "ON_HAVIK",
       "BZ_SLECHT",
-      "ON_PER"
+      "ON_PER",
+      "LFU_WF",
+      "LBV_WF"
      ]
     },
     {
@@ -9415,12 +9443,14 @@ const DATA = {
     },
     {
      "topic": "leeftijd",
-     "text": "Jonge vogels zijn bruin van boven met smalle lichte veerranden en hebben een okerkleurige onderzijde met donkere lengtestrepen of druppelvlekken. Snavelwas en oogring zijn blauwgrijs, bij volwassen vogels geel. In de tweede herfst zitten soms nog bruine jeugdveren tussen de grijze volwassen veren op rug of vleugeldekveren.",
+     "text": "Jonge vogels zijn bruin van boven met smalle lichte veerranden en hebben een okerkleurige onderzijde met donkere lengtestrepen of druppelvlekken. De baardstreep is herkenbaar, maar minder scherp afgetekend dan bij volwassen vogels. Snavelwas en oogring zijn blauwgrijs, bij volwassen vogels geel. In de tweede herfst zitten soms nog bruine jeugdveren tussen de grijze volwassen veren op rug of vleugeldekveren.",
      "sources": [
       "VB_SLECHT",
       "BZ_SLECHT",
       "ON_PER",
-      "RSPB_PER"
+      "RSPB_PER",
+      "LFU_WF",
+      "LBV_WF"
      ]
     },
     {
@@ -9543,7 +9573,6 @@ const DATA = {
    "discrepancies": [],
    "open": [
     "ANWB Vogelgids van Europa: soortpassage Slechtvalk (leeftijden, vlucht, verschil met Havik, Boomvalk en Torenvalk) niet ingezien (NOT TESTED).",
-    "Juveniele baardstreep: geen Europese soortpassage gevonden die de baardstreep van jonge vogels expliciet beschrijft. De actieve tekst steunt op de soortbrede beschrijving (Blasco-Zumeta-sleutel, Oiseaux.net). Vogelbescherming en De Takkeling (2007, juveniel vrouwtje Oudewater) noemen bij jongen geen baardstreep.",
     "Lichtere wenkbrauw bij jonge Slechtvalk: alleen gezien in een zoekfragment van Cornell (All About Birds), pagina niet volledig gelezen. Niet in de actieve uitleg."
    ]
   },

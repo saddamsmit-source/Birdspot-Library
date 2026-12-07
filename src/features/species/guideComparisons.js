@@ -707,12 +707,12 @@ export const GUIDE_COMPARISONS = [
     label: 'Torenvalk en Slechtvalk · juveniel',
     birds: [
       {id: 'sp008', source: 'torenvalk', plumage: 'juv', marks: 'Warmer bruine, gebandeerde rug en lange staart. Lijkt sterk op een volwassen vrouwtje Torenvalk.'},
-      {id: 'sp009', source: 'slechtvalk', plumage: 'juv', marks: 'Donkerder bruine bovenzijde met lichte veerranden, zware bouw en een donkere baardstreep onder het oog.'},
+      {id: 'sp009', source: 'slechtvalk', plumage: 'juv', marks: 'Donkerder bruine bovenzijde met lichte veerranden, zware bouw en een herkenbare, maar minder scherp afgetekende baardstreep.'},
     ],
     // F3-REV2-R03b (eigenaarbesluit B, 24-11-2026): gelabelde rijen (volgorde vogels: Torenvalk, Slechtvalk) uit VB_TOREN, BZ_TOREN en VB_SLECHT.
-    // Catalogus B03 (07-12-2026): baardstreep jonge Slechtvalk zonder 'brede' (soortbrede beschrijving BZ_SLECHT, ON_PER; juveniele Europese passage ontbreekt, B03-5).
+    // Catalogus B03-5 (07-12-2026): baardstreep jonge Slechtvalk herkenbaar maar minder scherp afgetekend (LFU_WF, LBV_WF).
     rows: [
-      {label: 'Kop', values: ['Bruine kop; lijkt sterk op een volwassen vrouwtje Torenvalk', 'Donkere baardstreep onder het oog']},
+      {label: 'Kop', values: ['Bruine kop; lijkt sterk op een volwassen vrouwtje Torenvalk', 'Baardstreep herkenbaar, minder scherp afgetekend']},
       {label: 'Bovenzijde', values: ['Warmer bruin met dwarsbanden op de rug', 'Donkerder bruin met lichte veerranden']},
       {label: 'Bouw en staart', values: ['Slanker; lange staart', 'Zware bouw; vrij korte staart']},
     ],
@@ -735,16 +735,16 @@ export const GUIDE_COMPARISONS = [
   {
     label: 'Slechtvalk en Havik · juveniel',
     birds: [
-      {id: 'sp009', source: 'slechtvalk', plumage: 'juv', marks: 'Blauwgrijze snavelwas en oogring; donkere baardstreep. Bruin met lengtestrepen.'},
+      {id: 'sp009', source: 'slechtvalk', plumage: 'juv', marks: 'Blauwgrijze snavelwas en oogring; baardstreep herkenbaar, minder scherp afgetekend. Bruin met lengtestrepen.'},
       {id: 'sp007', source: 'havik', plumage: 'juv', marks: 'Citroengele snavelwas en lichtgele iris. Lichte wenkbrauw, zwak tot duidelijk (bronnen verschillen). Eveneens lengtestrepen.'},
     ],
     // F3-REV2-R02b: gelabelde rijen (volgorde vogels: Slechtvalk, Havik).
     // Catalogus B03-R1 (07-12-2026): alleen juveniele kenmerken in zit, uit volledig gelezen Europese bronnen;
-    // BZ_SLECHT, ON_PER (Slechtvalk); BZ_HAVIK, ON_HAVIK (Havik). Wenkbrauw jonge Havik alleen als aanvulling (B03-4).
+    // BZ_SLECHT, ON_PER, LFU_WF, LBV_WF (Slechtvalk); BZ_HAVIK, ON_HAVIK (Havik). Wenkbrauw jonge Havik alleen als aanvulling (B03-4).
     rows: [
       {label: 'Snavelwas', values: ['Blauwgrijs', 'Citroengeel']},
       {label: 'Oog', values: ['Blauwgrijze oogring', 'Lichtgele iris']},
-      {label: 'Kop (aanvulling)', values: ['Donkere baardstreep', 'Lichte wenkbrauw, zwak tot duidelijk (bronnen verschillen)']},
+      {label: 'Kop (aanvulling)', values: ['Baardstreep herkenbaar, minder scherp afgetekend', 'Lichte wenkbrauw, zwak tot duidelijk (bronnen verschillen)']},
     ],
     tip: 'Begin bij de kleur van snavelwas en oog. Lengtestrepen komen bij beide jonge vogels voor; de wenkbrauw van een jonge Havik is alleen een aanvulling. Formaat zonder referentie is lastig.',
   },

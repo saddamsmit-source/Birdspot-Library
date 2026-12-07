@@ -7,7 +7,7 @@
 | Branch | `claude/aviandra-catalogus-b01-20261207` · PR #490 (concept) |
 | Eigenaarbesluiten | ANWB NOT TESTED, verder met daadwerkelijk geraadpleegde bronnen; bestaande frequentieklassen; KB-01/H3-01 intact; B01-8 en B02-5 open |
 | Beoordelaar | Claude (Opus 5.5) — eigen beoordeling, geen onafhankelijke review |
-| Status | **B03-R1 · CONCEPT · WACHT OP AKKOORD** · 0 volledig geverifieerd · release HOLD |
+| Status | **B03-R1 · DOOR EIGENAAR GEACCEPTEERD ALS WERKCHECKPOINT (07-12-2026 18:28)** op `dca9065bb5feb934bfcf67f0f9e76dc593a2d151` · 64/64 GitHub-checks geslaagd op die SHA · 9/597 behandeld en geaccepteerd · 0 volledig geverifieerd · release HOLD |
 | Revisie | R1 (07-12-2026 16:50, eigenaaropdracht): Sovon-winter Torenvalk live, broedbiologie Sovon, jonge Slechtvalk–Havik alleen uit volledig gelezen Europese bronnen, agrarisch onderbouwd |
 
 ## 1. Bronnen gelezen (07-12-2026)
@@ -94,7 +94,7 @@
 | B03-2 | sp008 | Trend VB 'de laatste jaren versneld' tegen Sovon (broed laatste 12 jaar stabiel, winter afname) | Eigenaar: Sovon leidend bevestigen |
 | B03-3 | sp008 | Broedbiologie: app volgt Sovon (R1); VB-waarden en legselaantal (zelden twee tegen één broedsel) bewaard | Oorspronkelijke bron voor legselaantal |
 | B03-4 | sp007 | Wenkbrauw jonge Havik: Blasco-Zumeta 'slechts zwak' tegen Oiseaux.net 'duidelijk roomkleurig'. App houdt 'zwak' (akkoord B02-R1) | Eigenaarbesluit of derde bron |
-| B03-5 | sp009 | Juveniele baardstreep: geen Europese passage voor jongen; actieve tekst steunt op soortbrede beschrijving (R1) | Europese bron met juveniele beschrijving |
+| ~~B03-5~~ | sp009 | Juveniele baardstreep: **gesloten na akkoord B03-R1** met LfU Bayern en LBV (§9) | — |
 | B03-7 | sp009 | Lichtere wenkbrauw jonge Slechtvalk: alleen zoekfragment, niet in actieve tekst (R1) | Volledig leesbare bron |
 | ~~B03-6~~ | sp009 | Regio agrarisch: **gesloten in R1**, onderbouwd met Vogelbescherming Leefgebied (open boerenland) | — |
 | B01-8 | sp008/009 | Kaart op vakniveau (§3) | Apart besluit herbouwvoorstel |
@@ -144,4 +144,13 @@ Controles R1 (lokaal): node 76/76; KV-01..14 en `--check` (485 bronnen); soortda
 
 Ongewijzigd: beschermde F3-tekst en drie veldkenmerken Slechtvalk, kaartdata, B01-8, B02-5, ANWB NOT TESTED, release HOLD.
 
-Einde dossier · B03-R1 · sp008–sp009
+## 9. B03-5 · afronding na akkoord (07-12-2026)
+
+| Bron | Passage (letterlijk) | Verwerking |
+|---|---|---|
+| LFU_WF · [LfU Bayern, Wanderfalke Steckbrief](https://www.lfu.bayern.de/natur/artenhilfsprogramme_voegel/wanderfalke/steckbrief/index.htm) (bewaarde kopie zonder datum) | "Jungvögel oberseits braun, unterseits dunkel getropft, Bartstreif erkennbar, aber verwaschen"; volwassen "auffälliger Bartstreif" | jong: baardstreep herkenbaar, minder scherp afgetekend |
+| LBV_WF · [LBV, Artenporträt Wanderfalke](https://www.lbv.de/ratgeber/naturwissen/artenportraits/detail/wanderfalke/) | "Die Jungvögel sind dunkler und bräunlicher, ihre Bartstreifen sind weniger deutlich abgesetzt"; volwassen "charakteristische Bartstreif" | idem; borst jong gedruppeld |
+
+Formulering overal gelijk: **'herkenbare, maar minder scherp afgetekende baardstreep'** (jong) tegenover **'brede baardstreep'** (volwassen). Verwerkt in sp009 veldkenmerk 1 (niet beschermd), kritisch kenmerk tegen Havik, leeftijdstekst, `species.js` (veldtekst en jeugdkleed); sp008 kritisch kenmerk en vergelijkingstekst; sp007 kritisch kenmerk; paren 'Torenvalk en Slechtvalk · juveniel' (kenmerkregel, rij Kop) en 'Slechtvalk en Havik · juveniel' (kenmerkregel, rij Kop (aanvulling)). Beschermde F3-tekst en drie veldkenmerken ongewijzigd. Controle in beide richtingen: zie PR-samenvatting B04-commit. **B03-5 gesloten.** Overige open punten ongewijzigd.
+
+Einde dossier · B03-R1 + B03-5 · sp008–sp009
