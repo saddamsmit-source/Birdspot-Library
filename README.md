@@ -5,6 +5,25 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.184 · Vijf schermen in één kandidaat
+
+Home opent Zoeken, Vogel vinden en Profiel elk direct. Zoeken gebruikt de lokale
+appindex, inclusief Nederlandse, wetenschappelijke en Engelse soortnamen en
+routes naar Vogelfotografie. Vogel vinden rangschikt maximaal vier bestaande
+soorten op gecontroleerde kenmerken uit `src/data/identificationTraits.js`.
+Toevoegingen aan deze deelset volgen het catalogusspoor en krijgen een
+controleerbare bron per soort en, indien relevant, per kleed.
+
+De soortengids en zoekresultaten voor kenmerken tonen redactionele gidsmedia.
+Persoonlijke bestanden blijven vindbaar via Mijn waarnemingen en Media Studio,
+ook na herstel van een oudere back-up. Waar toont de beschikbare lokale
+waarnemings-, jaarrond- en broedlagen met hun bron en peildatum.
+
+Basis: [#492](https://github.com/saddamsmit-source/Birdspot-Library/pull/492) ·
+1.27.183 · `01195f169fc7d26d9d29a3e66871b69977d5e12e`.
+Vrijgave en vast appadres: **HOLD**.
+[Kandidaatdossier](docs/release/1.27.184/KANDIDAAT_1.27.184.md).
+
 ## Aviandra 1.27.183 · Home, Soortengids en Bird ID samengebracht
 
 Kandidaat op basis van 1.27.180 (#488). Eén preview met vier onderdelen; vrijgave **HOLD**.

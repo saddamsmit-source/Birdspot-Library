@@ -119,21 +119,16 @@ def main():
           const invalid = [];
           const missing = [];
           for (const species of SPECIES) {
-            const markup = recognitionPanel(species, null, true);
-            const slots = [...markup.matchAll(/data-guide-slot="([^"]+)"/g)].map(match => match[1]);
-            if (!slots.some(slot => slot.startsWith('flight-')) || slots.length !== new Set(slots).size) {
-              invalid.push(species.id);
-            }
-            if (!guideHeroPhoto(species.id)) missing.push([species.nameNL, species.id, slots.includes('flight-neutral')]);
+            const markup = recognitionPanel(species);
+            if (/data-guide-slot=|sd-guide-action/.test(markup)) invalid.push(species.id);
+            if (!guideHeroPhoto(species.id)) missing.push([species.nameNL, species.id]);
             for (const [, icon, label] of wherePanel(species).matchAll(/class="sd-habitat"><svg[^>]*data-icon="([^"]+)"[^>]*>.*?<\/svg>([^<]+)<\/span>/g)) {
               known.set(label, icon);
             }
           }
           const preferred = ['sp182', 'sp459'];
-          const empty = missing.filter(([, , neutral]) => neutral);
-          const sample = [...empty.filter(([, id]) => preferred.includes(id)),
-                          ...empty.filter(([, id]) => !preferred.includes(id))]
-            .slice(0, 2).map(([name, id]) => [name, id]);
+          const sample = [...missing.filter(([, id]) => preferred.includes(id)),
+                          ...missing.filter(([, id]) => !preferred.includes(id))].slice(0, 2);
           return { species: SPECIES.length, missing: missing.length, sample, habitats: [...known], invalid };
         }""")
         assert catalogue['species'] > 0, catalogue
@@ -207,7 +202,7 @@ def main():
             assert contrast(cta) >= 4.5
             assert hero.locator('.featured-birds__identification').evaluate("""el => {
               const style = getComputedStyle(el);
-              return style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.backgroundImage === 'none' &&
+              return style.backgroundImage.startsWith('linear-gradient(') &&
                 getComputedStyle(el.querySelector('h2')).textShadow !== 'none';
             }""")
             if width == 390:
@@ -320,17 +315,8 @@ def main():
 
         for name, sid in catalogue['sample']:
             card = open_species(page, name, sid)
-            expect(card.locator('[data-guide-slot="hero"] .species-guide-photo')).to_have_count(0)
-            for slot in ('hero', 'flight-neutral'):
-                control = card.locator(f'[data-guide-slot="{slot}"] .sd-guide-action')
-                if slot == 'flight-neutral':
-                    control.locator('xpath=ancestor::details[1]/summary').click()
-                control.click()
-                editor = page.locator('.sd-guide-editor[open]')
-                expect(editor.get_by_role('button', name='Gebruik in mijn gids')).to_be_visible()
-                expect(editor.get_by_text('Foto voorstellen aan de beheerder', exact=True)).to_be_visible()
-                editor.get_by_role('button', name='Sluit fotovenster').click()
-                expect(editor).to_have_count(0)
+            expect(card.locator('.guide-hero-missing')).to_be_visible()
+            expect(card.locator('.sd-guide-action,.sd-guide-cover-choices')).to_have_count(0)
             close_species(card)
 
         if catalogue['sample']:
@@ -349,11 +335,8 @@ def main():
             card.get_by_role('tab', name='Mijn waarnemingen', exact=True).click()
             expect(card.locator('#speciesDetailPhotos img')).to_have_count(1)
             card.get_by_role('tab', name='Herkenning', exact=True).click()
-            expect(card.locator('[data-guide-slot="hero"] .sd-guide-stock img')).to_be_visible()
-            card.locator('[data-guide-slot="hero"] .sd-guide-action').click()
-            editor = page.locator('.sd-guide-editor[open]')
-            expect(editor.get_by_role('button', name='Gebruik in mijn gids')).to_be_visible()
-            editor.get_by_role('button', name='Sluit fotovenster').click()
+            expect(card.locator('.guide-hero-missing')).to_be_visible()
+            expect(card.locator('.signature-species-detail-image img')).to_have_count(0)
             card.get_by_role('tab', name='Mijn waarnemingen', exact=True).click()
             gallery_photo = card.get_by_role('button', name=f'Bekijk foto 1 van {name}')
             gallery_photo.click()

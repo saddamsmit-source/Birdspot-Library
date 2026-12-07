@@ -22,6 +22,7 @@ import { renderMedia }      from './features/media/view.js';
 import { renderJournal }    from './features/journal/view.js';
 import { renderInsights }   from './features/insights/view.js';
 import { renderFilmStudio } from './features/film/view.js';
+import { renderIdentify } from './features/identify/view.js';
 import { renderPhotography } from './features/photography/view.js';
 import { openAddSheet }     from './features/sightings/addSheet.js';
 import { openQuickAdd }      from './features/sightings/quickAdd.js';
@@ -56,6 +57,7 @@ const ROUTES = {
   insights:  { render: renderInsights,  fab: true  },
   film:      { render: renderFilmStudio, fab: true  },
   photography: { render: renderPhotography, fab: true },
+  identify:  { render: renderIdentify,  fab: true  },
 };
 
 let currentRoute  = null;
@@ -97,6 +99,8 @@ export function navigate(route, { force = false, history: addHistory = true, tar
       scrollTop: main.scrollTop,
       mapView: previousRoute === 'map' ? getMapView(main) : undefined,
       insightAction: previousRoute === 'insights' ? document.activeElement?.dataset.insightsAction : undefined,
+      profileFocus: previousRoute === 'profile' && document.activeElement?.id,
+      searchFocus: previousRoute === 'home' && document.activeElement?.id === 'homeSearchTrigger',
       returningFromPhotography: previousRoute === 'home' && route === 'photography',
     });
   }
@@ -113,7 +117,7 @@ export function navigate(route, { force = false, history: addHistory = true, tar
   target = currentTarget;
   backBar.append(accountButton);
   backBar.dataset.activeRoute = route;
-  backBar.hidden = route !== 'sightings' && route !== 'species' && (currentDepth <= 0 || route === 'home' || route === 'photography');
+  backBar.hidden = route !== 'sightings' && route !== 'species' && (currentDepth <= 0 || route === 'home' || route === 'photography' || route === 'profile' || route === 'identify');
   backButton.hidden = route !== 'sightings' && currentDepth <= 0 && !example;
   backButton.querySelector('.app-backbar__icon').innerHTML = route === 'sightings' || route === 'species' ? appIcon('arrowLeft') : '‹';
   observationTitle.hidden = route !== 'sightings';
@@ -165,7 +169,7 @@ export function navigate(route, { force = false, history: addHistory = true, tar
 
   // Navigatie-state
   document.querySelectorAll('.nav-item').forEach(btn => {
-    const active = btn.dataset.route === route;
+    const active = btn.dataset.route === route || (route === 'identify' && btn.dataset.route === 'home');
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-current', active ? 'page' : 'false');
   });
@@ -197,7 +201,14 @@ export function navigate(route, { force = false, history: addHistory = true, tar
       }
     }).catch(() => {});
   }
-  if (!addHistory && saved?.returningFromPhotography && route === 'home') {
+  if (!addHistory && saved?.profileFocus && route === 'profile') {
+    Promise.resolve(ready).then(() => {
+      if (screen.isConnected) screen.querySelector('#' + CSS.escape(saved.profileFocus))?.focus({ preventScroll: true });
+    }).catch(() => {});
+  }
+  if (!addHistory && saved?.searchFocus && route === 'home') {
+    screen.querySelector('#homeSearchTrigger')?.focus({ preventScroll: true });
+  } else if (!addHistory && saved?.returningFromPhotography && route === 'home') {
     screen.querySelector('.home-phototip')?.focus({ preventScroll: true });
   }
 }
@@ -205,6 +216,9 @@ export function navigate(route, { force = false, history: addHistory = true, tar
 function focusSection(screen, id) {
   const section = screen.querySelector('#' + id);
   if (!section) return;
+  for (let ancestor = section.parentElement; ancestor && ancestor !== screen; ancestor = ancestor.parentElement) {
+    if (ancestor.matches('details')) ancestor.open = true;
+  }
   if (!section.matches('button, input, a[href], select')) section.tabIndex = -1;
   section.scrollIntoView({ block: 'center' });
   section.focus({ preventScroll: true });

@@ -157,11 +157,13 @@ def main():
                     declared == decoded for declared, decoded in decoded_icons
                 ), decoded_icons
                 print("PILOT-01 PASS — all three manifest icons decode offline at their declared sizes")
-                assert page.locator("#screen-home .aviandra-wordmark").evaluate("""async el => {
+                page.locator("#appAccountButton").click()
+                assert page.locator("#screen-profile .aviandra-wordmark").evaluate("""async el => {
                     const faces = await document.fonts.load('650 32px "Aviandra Wordmark"', el.textContent);
                     return faces.length === 1 && faces[0].status === "loaded";
                 }""")
                 print("PILOT-01 PASS — the Aviandra wordmark font loads offline")
+                page.locator("#app-nav [data-route=\"home\"]").click()
                 open_legacy_observation_form(page)
                 page.locator("#addSightingSheet").wait_for(state="visible", timeout=12000)
                 page.locator("#speciesPickerBtn").click()

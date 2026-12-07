@@ -11,16 +11,13 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
   const stock = camera.querySelector('.sd-guide-stock');
   const stockButton = stock.querySelector('.sd-hero-photo');
   const image = stockButton?.querySelector('img');
-  const own = camera.querySelector('.sd-guide-own');
   const strip = sheet.querySelector('.guide-gallery-strip');
   const thumbs = [...strip.querySelectorAll('[data-gallery-index]')];
-  const ownThumb = thumbs.at(-1);
   const counter = sheet.querySelector('#guideGalleryCount');
   const note = sheet.querySelector('.guide-photo-note');
   const more = note.querySelector('[data-guide-photo-more]');
   const status = stock.querySelector('.guide-photo-status');
   const indices = () => thumbs.filter(thumb => !thumb.hidden).map(thumb => Number(thumb.dataset.galleryIndex));
-  const ownButton = () => own.querySelector('[data-guide-image]');
   const thumbAt = index => thumbs.find(thumb => Number(thumb.dataset.galleryIndex) === index);
   let index = 0;
   let start, suppressClick = false;
@@ -41,9 +38,9 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
     stockButton.setAttribute('aria-label',`Vergroot hoofdfoto · ${label}${count > 1 ? ` · ${entry.index + 1} van ${count}` : ''}`);
   }
 
-  function showNote(entry, personal) {
-    note.hidden = !entry && !personal;
-    const info = personal ? {title:'Mijn foto',icon:'camera',text:'Eigen gidsfoto op dit toestel.'} : entry && recognitionNote(entry);
+  function showNote(entry) {
+    note.hidden = !entry;
+    const info = entry && recognitionNote(entry);
     if (!info) return;
     note.querySelector('#guideGalleryLabel').textContent = info.title;
     note.querySelector('.guide-photo-note-icon').innerHTML = appIcon(info.icon);
@@ -59,17 +56,13 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
   }
 
   function select(next) {
-    const personal = next === -1 && Boolean(ownButton());
     const entry = entries[next];
-    if (!entry && !personal && entries.length) return;
+    if (!entry) return;
     index = next;
-    const count = indices().length;
-    stock.hidden = personal;
-    own.hidden = !personal;
-    hero.classList.toggle('has-personal-cover',personal);
+    const count = entries.length;
     if (entry && image) updateImage(entry,count);
     counter.hidden = count < 2;
-    counter.querySelector('span').textContent = `${personal ? count : next + 1} / ${count}`;
+    counter.querySelector('span').textContent = `${next + 1} / ${count}`;
     for (const thumb of thumbs) thumb.setAttribute('aria-pressed',String(Number(thumb.dataset.galleryIndex) === next));
     const active = thumbAt(next);
     if (active && !strip.hidden) {
@@ -79,19 +72,7 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
         strip.scrollLeft += box.left < visible.left ? box.left - visible.left - 2 : box.right - visible.right + 2;
       }
     }
-    showNote(entry,personal);
-  }
-
-  function syncCover() {
-    const personal = ownButton();
-    ownThumb.hidden = !personal;
-    const thumb = ownThumb.querySelector('img');
-    if (personal) thumb.src = personal.dataset.guideImage;
-    else thumb.removeAttribute('src');
-    const count = indices().length;
-    strip.dataset.gallerySize = String(count);
-    strip.hidden = count < 2;
-    select(hero.classList.contains('has-personal-cover') && personal ? -1 : Math.max(0,index));
+    showNote(entry);
   }
 
   function step(direction, focusThumb = false) {
@@ -106,7 +87,7 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
     image.addEventListener('load',() => { image.hidden = false;status.hidden = true; });
     image.addEventListener('error',() => { image.hidden = true;status.hidden = false; });
   }
-  syncCover();
+  select(0);
 
   camera.addEventListener('pointerdown',event => {
     suppressClick = false;
@@ -123,7 +104,7 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
     if (!event.target.matches('.sd-hero-photo') || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     step(event.key === 'ArrowRight' ? 1 : -1);
-    (index === -1 ? ownButton() : stockButton)?.focus({preventScroll:true});
+    stockButton?.focus({preventScroll:true});
   });
 
   strip.addEventListener('keydown',event => {
@@ -164,7 +145,7 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
   });
 
   function zoom(trigger, clickDetail) {
-    if (trigger !== stockButton && trigger !== ownButton()) return false;
+    if (trigger !== stockButton) return false;
     if (suppressClick && clickDetail > 0) return true;
     const items = entries.map(({photo,label}) => {
       const template = document.createElement('template');
@@ -172,15 +153,11 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
       return {url:assetUrl(photo.image),preview:photo.preview && guideDisplaySource(photo),
         alt:photo.alt || bird.nameNL,label,photoInfo:template.content.firstElementChild,trigger:stockButton};
     });
-    const personal = ownButton();
-    if (personal) items.push({url:personal.dataset.guideImage,alt:bird.nameNL,label:'Mijn foto',trigger:personal});
-    const selected = index === -1 ? items.length - 1 : index;
-    const item = items[selected];
+    const item = items[index];
     if (!item) return false;
-    openViewer(item.url,item.alt,trigger,items,selected,
-      next => select(next === entries.length ? -1 : next));
+    openViewer(item.url, item.alt, trigger, items, index, select);
     return true;
   }
 
-  return {syncCover,select,zoom,index:() => index};
+  return {select,zoom,index:() => index};
 }

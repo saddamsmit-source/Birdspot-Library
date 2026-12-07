@@ -47,7 +47,7 @@ def verify_month_and_return(page, origin, width):
     if width == 390:
         month.locator('.guide-map-card').evaluate("el => el.scrollIntoView({block:'start'})")
         assert shown_between_bars(slider) and shown_between_bars(chart)
-        assert shown_between_bars(month.locator('.guide-month-source summary'))
+        assert shown_between_bars(month.locator('.guide-month-source > summary'))
     layout(page, '.signature-species-detail-sheet')
     assert_accessibility(page, '.guide-month-map')
     assert slider.bounding_box()['height'] >= 44
@@ -87,9 +87,11 @@ def verify_month_and_return(page, origin, width):
     expect(slider).to_have_attribute('aria-valuetext','februari')
     expect(chart).to_have_attribute('viewBox', panned)
     source = month.get_by_text('Bron en kaartdekking', exact=True)
-    source.click()
+    source.scroll_into_view_if_needed()
     assert shown_between_bars(source)
-    expect(month.get_by_text('Openbare meldingen per vak · Nederland · 2020–2025 · vakken van circa 24 km',exact=True)).to_be_visible()
+    month.get_by_text('Legenda en bronlinks', exact=True).click()
+    expect(month.locator('.guide-source-facts')).to_contain_text('2020–2025')
+    expect(month.locator('.guide-month-metric')).to_contain_text('Openbare meldingen per vak · Nederland')
     expect(month.get_by_role('link', name='CC BY 4.0')).to_be_visible()
     month.get_by_role('button',name='Toon vakdekking op de kaart').click()
     expect(chart.locator('.guide-month-grid')).to_have_css('visibility','visible')
@@ -119,7 +121,6 @@ def verified_fallbacks(page, origin):
         bird.get_by_role('tab',name='Waar',exact=True).click()
         month = bird.locator('.guide-month-map')
         if sid == 'sp026':
-            expect(month.locator('.guide-map-status')).to_have_text('Standvogel')
             expect(month.locator('.guide-map-badge')).to_have_text('Nederland · 2020–2025')
             expect(month.get_by_text('Maandgegevens zijn nog niet beschikbaar.')).to_be_visible()
             expect(month.get_by_role('slider')).to_have_count(0)
@@ -130,7 +131,6 @@ def verified_fallbacks(page, origin):
             habitat.click()
             expect(bird.locator('.sd-habitats')).to_be_visible()
         elif sid in ('sp029','sp030'):
-            expect(month.locator('.guide-map-status')).to_have_text('Standvogel')
             month.get_by_role('button',name='Broedkaart').click()
             expect(month.locator('.guide-map-badge')).to_have_text('Nederland · broedseizoen 2023')
             expect(month.get_by_role('slider')).to_have_count(0)

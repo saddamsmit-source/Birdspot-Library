@@ -124,11 +124,20 @@ def main():
             print("K7-09 OK — groepering op soortgroep A-Z, naam A-Z binnen de groep")
 
             def open_profile():
-                if not p.locator('#screen-profile').is_visible():
+                if p.locator('#profileOpenLists').is_visible():
+                    return
+                if p.locator('#screen-profile').is_visible():
+                    p.locator('.profile-back').click()
+                else:
                     p.locator('[data-route="profile"]').click()
                 p.locator("#backupStatus").wait_for(timeout=8000)
 
-            open_profile()
+            def open_lists():
+                open_profile()
+                p.locator('#profileOpenLists').click()
+                p.locator('#listsHeading').wait_for()
+
+            open_lists()
             overview = p.eval_on_selector_all("#overviewHeading + .profile-stats .profile-stat", "els => els.map(e => e.innerText.replace(/\\s+/g,' ').trim())")
             assert "3 plekken" in overview, overview  # zelfde telling als Topplekken
             tiles = p.locator(".profile-stats--lists .profile-stat").all_inner_texts()
@@ -184,7 +193,7 @@ def main():
             p.locator(".signature-species-detail-overlay").wait_for(state="detached", timeout=5000)
             print("K7-03 OK — soortenlijst lui opgebouwd, gegroepeerd op soortgroep A-Z; tik opent soort")
 
-            open_profile()
+            open_lists()
             p.locator('.profile-list--places [data-open-place="pl_hut"]').click()
             p.locator("#mapDetailSheet.open").wait_for(timeout=10000)
             assert p.locator("#mapSheetName").inner_text() == "Kijkhut Lauwersmeer"
@@ -215,6 +224,7 @@ def main():
             assert rows[1][0] == f"{Y - 1}-06-01"  # oudste eerst
             print("K7-05 OK — CSV-export")
 
+            p.locator("#profileOpenSettings").click()
             assert p.locator('[data-layer="kaart"]').get_attribute("aria-checked") == "true"
             p.locator('[data-layer="luchtfoto"]').click()
             assert p.evaluate("localStorage.getItem('birdspot-map-layer')") == "luchtfoto"
@@ -229,14 +239,16 @@ def main():
             p.evaluate("(d) => localStorage.setItem('birdspot-backup-status', JSON.stringify({lastBackup: d, sightingCount: %d}))" % len(ROWS), ten_days)
             open_profile()
             warn = p.locator("#backupStatus .backup-status__warn")
+            p.locator("#profileOpenSettings").click()
             assert p.locator('[data-reminder="30"]').get_attribute("aria-checked") == "true" and warn.count() == 0
             p.locator('[data-reminder="7"]').click()
-            assert warn.count() == 1 and "10 dagen oud" in warn.inner_text()
+            assert warn.count() == 1 and "10 dagen oud" in warn.text_content()
             p.locator('[data-reminder="0"]').click()
             assert warn.count() == 0
             p.reload(wait_until="domcontentloaded")
             p.locator("#birdspotSplash").wait_for(state="detached", timeout=15000)
             open_profile()
+            p.locator('#profileOpenSettings').click()
             assert p.locator('[data-reminder="0"]').get_attribute("aria-checked") == "true"
             assert p.locator('[data-layer="luchtfoto"]').get_attribute("aria-checked") == "true"
             p.locator("#settingsHeading").scroll_into_view_if_needed()

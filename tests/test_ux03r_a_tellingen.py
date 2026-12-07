@@ -93,6 +93,8 @@ def main():
               not home['tile'] and not re.search(r'(^|\n)\s*\d+\s*\n\s*Soorten', home['text']), home['tile'])
 
         nav(page, 'profile', 1600)
+        page.locator('#profileOpenLists').click()
+        page.locator('#listsHeading').wait_for()
         prof = page.evaluate("""() => ({ overview: [...document.querySelectorAll('#overviewHeading ~ .profile-stats .profile-stat')].map(e => e.innerText.replace(/\\s+/g, ' ')),
           lists: [...document.querySelectorAll('.profile-stats--lists .profile-stat')].map(e => e.innerText.replace(/\\s+/g, ' ')),
           places: [...document.querySelectorAll('.profile-list--places .profile-row')].map(e => e.innerText.replace(/\\s+/g, ' ')) })""")

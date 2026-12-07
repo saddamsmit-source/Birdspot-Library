@@ -27,6 +27,7 @@ import { profileLists, groupSpeciesByFamily, newSpeciesInYear, topPlaces } from 
 import { availableYears, calculateInsights, validDay } from '../insights/analytics.js';
 import { downloadCsv } from './exportCsv.js';
 import { hasWebLocks } from '../../data/dataLock.js';
+import { assetUrl } from '../../utils/assetUrl.js';
 import { appIcon } from '../../utils/icons.js';
 import { mountProfileAvatar } from './avatar.js';
 
@@ -37,7 +38,16 @@ const dayLabel = d => {
   return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
 };
 
-export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpeciesOpen, profileYear } = {}) {
+const profileShortcuts = [
+  ['profileOpenSightings', 'Mijn waarnemingen', 'book', { route: 'sightings' }],
+  ['profileOpenLists', 'Mijn lijsten', 'checklist', { route: 'profile', profilePane: 'lists', section: 'listsHeading' }],
+  ['profileOpenInsights', 'Mijn inzichten', 'freq', { route: 'insights' }],
+  ['profileOpenFavorites', 'Favorieten', 'heart', { route: 'species', guideState: { favorites: true } }],
+];
+
+const exportLabel = () => `${appIcon('repeat')} Back-up maken`;
+
+export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpeciesOpen, profileYear, profilePane } = {}) {
   const sightings   = (await getSightings()).filter(Boolean);
   const backupStatus = getBackupStatus();
   const safetyCopy  = hasSafetyCopy();
@@ -49,120 +59,77 @@ export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpe
     : years.includes(lists.year) ? lists.year : (years[0] ?? lists.year);
 
   el.innerHTML = `
-    <div class="profile-screen">
-      <div class="profile-header">
-        <div class="profile-header__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <circle cx="12" cy="8" r="3"/>
-            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
-          </svg>
-        </div>
-        <div>
-          <h1 class="profile-header__title">Accountinstellingen</h1>
-          <p class="profile-header__sub">Jouw waarnemingen, foto's en back-up</p>
-        </div>
+    <div class="profile-screen profile-review">
+      <header class="review-brand">
+        <button type="button" class="profile-back" aria-label="Terug">${appIcon('back')}</button>
+        <img alt="" src="${assetUrl('icons/aviandra-emblem.svg')}" width="34" height="34">
+        <span class="aviandra-wordmark">Aviandra</span>
+      </header>
+
+      <div class="profile-review__main"${profilePane ? ' hidden' : ''}>
+        <section class="profile-review__intro profile-photo" aria-labelledby="profileAvatarHeading">
+          <h1 id="profileAvatarHeading">Profiel &amp; instellingen</h1>
+          <div class="profile-review__avatar">
+            <div class="profile-photo__preview" aria-hidden="true"></div>
+            <button type="button" id="profileAvatarChoose" aria-label="Afbeelding kiezen">${appIcon('edit')}</button>
+          </div>
+          <button type="button" class="btn btn--secondary profile-review__remove" id="profileAvatarRemove" hidden>Afbeelding verwijderen</button>
+          <p id="profileAvatarStatus" role="status"></p>
+        </section>
+
+        <nav class="profile-review__links" aria-label="Snelkoppelingen">
+          ${profileShortcuts.map(([id, label, icon]) => `<button type="button" class="profile-review__link" id="${id}">
+            ${appIcon(icon)}<span>${label}</span>${appIcon('chevronRight')}</button>`).join('')}
+        </nav>
+
+        <section class="profile-section profile-review__card" aria-labelledby="backupHeading">
+          <h2 class="profile-section__title" id="backupHeading">Mijn gegevens</h2>
+          <div class="backup-status" id="backupStatus" aria-live="polite">
+            ${renderBackupStatus(backupStatus, sightings.length, settings.backupReminderDays)}
+          </div>
+          <div class="profile-review__backup-actions">
+            <button type="button" class="btn btn--primary" id="btnExport">${exportLabel()}</button>
+            <button type="button" class="btn btn--secondary" id="btnImport" aria-label="Back-up herstellen">${appIcon('download')} Herstellen</button>
+          </div>
+          <p class="profile-review__note">ZIP voor volledig herstel van je gegevens en media.</p>
+          <input type="file" id="importFile" accept=".zip" class="visually-hidden" tabindex="-1" aria-label="Kies een back-upbestand">
+
+          <div class="profile-card profile-card--warn ${safetyCopy ? '' : 'profile-card--hidden'}" id="restoreCard">
+            <div class="profile-card__info">
+              <div class="profile-card__label">Terugzetten</div>
+              <div class="profile-card__desc">Herstel de toestand van vóór de laatste import</div>
+              ${hasWebLocks() ? '' : '<div class="profile-card__desc" id="restoreUnsupported">Deze browser ondersteunt veilig terugzetten niet (Web Locks ontbreken). Je gegevens en veiligheidskopie blijven bewaard.</div>'}
+            </div>
+            <button type="button" class="btn btn--danger" id="btnRestore" aria-label="Terug naar vorige toestand">${appIcon('repeat')} Terugzetten</button>
+          </div>
+
+          <button type="button" class="profile-review__link profile-review__csv" id="btnCsv" ${sightings.length ? '' : 'disabled'}>
+            ${appIcon('archive')}<span>CSV exporteren <small>Waarnemingen als tabel</small></span>${appIcon('chevronRight')}
+          </button>
+        </section>
+
+        <section class="profile-section profile-review__card" aria-labelledby="profileStatusHeading">
+          <h2 class="profile-section__title" id="profileStatusHeading">Appstatus</h2>
+          <div class="profile-review__status">
+            ${appIcon('phone')}<div><p id="appVersion" class="profile-card__desc">Versie ophalen…</p>
+              <p id="profileUpdateStatus" class="profile-update__status" role="status"></p></div>
+            <button type="button" class="btn btn--secondary" id="profileUpdate"
+              aria-describedby="appVersion profileUpdateStatus">${appIcon('repeat')} Nu bijwerken</button>
+          </div>
+        </section>
+
+        <button type="button" class="profile-review__link profile-review__settings" id="profileOpenSettings">
+          ${appIcon('settings')}<span>Instellingen</span>${appIcon('chevronRight')}
+        </button>
       </div>
 
-      <section class="profile-update" aria-label="App bijwerken">
-        <button type="button" class="btn btn--secondary" id="profileUpdate" aria-describedby="appVersion profileUpdateStatus">
-          ${appIcon('repeat')} Nu bijwerken
-        </button>
-        <p id="appVersion" class="profile-card__desc">versie ophalen…</p>
-        <p id="profileUpdateStatus" class="profile-update__status" role="status"></p>
-      </section>
+      <div class="profile-review__main"${profilePane === 'lists' ? '' : ' hidden'}>
+        ${renderLists(lists, years, year, renderListYear(lists, sightings, places, year))}
+        ${renderOverview(sightings)}
+      </div>
 
-      <section class="profile-section profile-photo" aria-labelledby="profileAvatarHeading">
-        <h2 class="profile-section__title" id="profileAvatarHeading">Profielfoto</h2>
-        <div class="profile-photo__preview" aria-hidden="true"></div>
-        <div class="profile-photo__actions">
-          <button type="button" class="btn btn--secondary" id="profileAvatarChoose">Afbeelding kiezen</button>
-          <button type="button" class="btn btn--secondary" id="profileAvatarRemove" hidden>Afbeelding verwijderen</button>
-        </div>
-        <p id="profileAvatarStatus" role="status"></p>
-      </section>
-
-      <!-- UX-03A: back-up, herstel en instellingen direct bereikbaar (geen zoeken door het hele profiel) -->
-      <nav class="profile-jump" aria-label="Snel naar">
-        <button type="button" data-profile-jump="backupHeading">Back-up &amp; herstel</button>
-        <button type="button" data-profile-jump="settingsHeading">Instellingen</button>
-      </nav>
-
-      ${renderOverview(sightings)}
-
-      ${renderLists(lists, years, year, renderListYear(lists, sightings, places, year))}
-
-      <!-- Back-up sectie -->
-      <section class="profile-section" aria-labelledby="backupHeading">
-        <h2 class="profile-section__title" id="backupHeading">Back-up & herstel</h2>
-
-        <!-- Status -->
-        <div class="backup-status" id="backupStatus" aria-live="polite">
-          ${renderBackupStatus(backupStatus, sightings.length, settings.backupReminderDays)}
-        </div>
-
-        <!-- Alles bewaren -->
-        <div class="profile-card">
-          <div class="profile-card__info">
-            <div class="profile-card__label">Alles bewaren</div>
-            <div class="profile-card__desc">ZIP met alle waarnemingen en foto's</div>
-          </div>
-          <button class="btn btn--primary" id="btnExport" aria-label="Back-up maken">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M12 3v13M8 12l4 4 4-4"/>
-              <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
-            </svg>
-            Bewaren
-          </button>
-        </div>
-
-        <!-- Herstellen -->
-        <div class="profile-card">
-          <div class="profile-card__info">
-            <div class="profile-card__label">Herstellen</div>
-            <div class="profile-card__desc">Samenvoegen met een eerder gemaakte back-up</div>
-          </div>
-          <button class="btn btn--secondary" id="btnImport" aria-label="Back-up herstellen">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M12 21V8M8 12l4-4 4 4"/>
-              <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
-            </svg>
-            Herstellen
-          </button>
-          <input type="file" id="importFile" accept=".zip" class="visually-hidden" aria-label="Kies een back-upbestand">
-        </div>
-
-        <!-- Terugzetten (alleen zichtbaar als er een veiligheidskopie is) -->
-        <div class="profile-card profile-card--warn ${safetyCopy ? '' : 'profile-card--hidden'}" id="restoreCard">
-          <div class="profile-card__info">
-            <div class="profile-card__label">Terugzetten</div>
-            <div class="profile-card__desc">Herstel de toestand van vóór de laatste import</div>
-            ${hasWebLocks() ? '' : '<div class="profile-card__desc" id="restoreUnsupported">Deze browser ondersteunt veilig terugzetten niet (Web Locks ontbreken). Je gegevens en veiligheidskopie blijven bewaard.</div>'}
-          </div>
-          <button class="btn btn--danger" id="btnRestore" aria-label="Terug naar vorige toestand">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M3 12a9 9 0 019-9 9 9 0 016.36 2.64L21 9"/>
-              <path d="M21 3v6h-6"/>
-            </svg>
-            Terugzetten
-          </button>
-        </div>
-      </section>
-
-      <!-- Exporteren (K7) -->
-      <section class="profile-section" aria-labelledby="exportHeading">
-        <h2 class="profile-section__title" id="exportHeading">Exporteren</h2>
-        <div class="profile-card">
-          <div class="profile-card__info">
-            <div class="profile-card__label">Waarnemingen als CSV</div>
-            <div class="profile-card__desc">Alle waarnemingen met datum, soort, aantal, coördinaten en plek. Voor waarneming.nl of een spreadsheet.</div>
-          </div>
-          <button class="btn btn--secondary" id="btnCsv" ${sightings.length ? '' : 'disabled'}>CSV</button>
-        </div>
-      </section>
-
-      <!-- Instellingen (K7) -->
-      <section class="profile-section" aria-labelledby="settingsHeading">
-        <h2 class="profile-section__title" id="settingsHeading">Instellingen</h2>
+      <section class="profile-section profile-review__card profile-review__preferences" aria-labelledby="settingsHeading"${profilePane === 'settings' ? '' : ' hidden'}>
+        <h1 class="profile-section__title" id="settingsHeading">Instellingen</h1>
         <div class="profile-setting">
           <div class="profile-card__label" id="layerLabel">Standaard kaartlaag</div>
           <div class="profile-segment" role="radiogroup" aria-labelledby="layerLabel">
@@ -200,6 +167,7 @@ export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpe
     </div>
   `;
 
+  if (!el.isConnected) return;
   mountProfileAvatar(el.querySelector('.profile-photo'));
   attachEvents(el, sightings, places, lists, { onSearchSelect, rememberTarget, allSpeciesOpen });
 
@@ -214,13 +182,17 @@ export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpe
     const offlineStatus = info.offlineReady === true ? 'basis offline beschikbaar'
       : info.offlineReady === false ? 'offlinebasis onvolledig'
       : 'offline-modus wordt nog ingesteld';
-    versionEl.textContent = `Versie ${info.version} · ${offlineStatus}`;
+    const version = document.createElement('strong');
+    version.textContent = `Versie ${info.version}`;
+    const detail = document.createElement('span');
+    detail.textContent = offlineStatus;
+    versionEl.replaceChildren(version, detail);
     versionEl.dataset.version = info.version;
     versionEl.dataset.offline = String(info.offlineReady ?? 'pending');
   };
-  show(await askVersion());
+  askVersion().then(info => { if (versionEl.isConnected) show(info); });
   // Eerste bezoek: zodra de service worker de pagina overneemt, de offline-status opnieuw bevragen.
-  navigator.serviceWorker?.addEventListener?.('controllerchange', async () => {
+  if (versionEl.isConnected && !navigator.serviceWorker?.controller) navigator.serviceWorker?.addEventListener?.('controllerchange', async () => {
     if (versionEl.isConnected) show(await askVersion());
   }, { once: true });
 }
@@ -277,17 +249,15 @@ function attachEvents(el, sightings, places, lists, { onSearchSelect, rememberTa
     el.querySelector('#profileYearDetails').innerHTML = renderListYear(lists, sightings, places, profileYear);
   });
 
-  el.querySelectorAll('[data-profile-jump]').forEach(btn => btn.addEventListener('click', () => {
-    const target = el.querySelector('#' + btn.dataset.profileJump);
-    if (!target) return;
-    target.tabIndex = -1;
-    target.scrollIntoView({ block: 'start' });
-    target.focus({ preventScroll: true });
-  }));
-
-  // UX-02C: duidelijke ingang naar Mijn waarnemingen
-  el.querySelector('#profileOpenSightings')?.addEventListener('click', () =>
-    onSearchSelect?.({ route: 'sightings' }));
+  el.querySelector('.profile-back').addEventListener('click', () => {
+    if (history.state?.birdspotDepth > 0) history.back();
+    else onSearchSelect?.({ route: 'home' });
+  });
+  for (const [id, , , target] of profileShortcuts) {
+    el.querySelector('#' + id).addEventListener('click', () => onSearchSelect?.(target));
+  }
+  el.querySelector('#profileOpenSettings').addEventListener('click', () =>
+    onSearchSelect?.({ route: 'profile', profilePane: 'settings', section: 'settingsHeading' }));
 
   // K7: van lijst naar soort of plek
   el.addEventListener('click', e => {
@@ -334,12 +304,7 @@ async function handleExport(el) {
     showToast(`Back-up mislukt: ${e.message}`, 'error');
   } finally {
     btn.disabled = false;
-    btn.innerHTML = `
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M12 3v13M8 12l4 4 4-4"/>
-        <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
-      </svg>
-      Bewaren`;
+    btn.innerHTML = exportLabel();
   }
 }
 
@@ -387,6 +352,7 @@ async function handleImport(el, file) {
     // Reset file input zodat hetzelfde bestand opnieuw gekozen kan worden
     const input = el.querySelector('#importFile');
     if (input) input.value = '';
+    if (btn.isConnected && !el.contains(document.activeElement)) btn.focus({ preventScroll: true });
   }
 }
 
@@ -424,6 +390,7 @@ function showConfirm(el, html) {
     const okBtn   = el.querySelector('#confirmOk');
     const cancelBtn = el.querySelector('#confirmCancel');
 
+    const trigger = document.activeElement;
     body.innerHTML = html;
     overlay.hidden = false;
     okBtn.focus();
@@ -432,11 +399,21 @@ function showConfirm(el, html) {
       overlay.hidden = true;
       okBtn.removeEventListener('click', onOk);
       cancelBtn.removeEventListener('click', onCancel);
+      overlay.removeEventListener('keydown', onKey);
+      if (trigger?.isConnected && !trigger.disabled) trigger.focus({ preventScroll: true });
       resolve(result);
     }
 
     const onOk     = () => cleanup(true);
     const onCancel = () => cleanup(false);
+    const onKey = event => {
+      if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); onCancel(); }
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        (document.activeElement === cancelBtn ? okBtn : cancelBtn).focus();
+      }
+    };
+    overlay.addEventListener('keydown', onKey);
 
     okBtn.addEventListener('click', onOk);
     cancelBtn.addEventListener('click', onCancel);
@@ -504,10 +481,6 @@ function renderOverview(sightings) {
       ${st.places ? tile(st.places, st.places === 1 ? 'plek' : 'plekken') : ''}
       ${st.photos ? tile(st.photos, st.photos === 1 ? 'foto' : "foto's") : ''}
     </div>
-    <button type="button" class="profile-row profile-row--sightings" id="profileOpenSightings" data-action-tone="sightings">
-      <span class="profile-row__name">${appIcon('observations')} Mijn waarnemingen</span>
-      <span class="profile-row__meta">Zoeken, filteren en beheren ›</span>
-    </button>
   </section>`;
 }
 
@@ -561,10 +534,12 @@ function renderListYear(l, sightings, places, year) {
 }
 
 function renderLists(l, years, year, yearDetails) {
-  if (!l.list.length && !years.length && !l.skipped) return '';
+  if (!l.list.length && !years.length && !l.skipped) return `<section class="profile-section" aria-labelledby="listsHeading">
+    <h1 class="profile-section__title" id="listsHeading">Mijn lijsten</h1>
+    <p class="profile-empty">Je hebt nog geen soorten op je lijsten.</p></section>`;
   return `<section class="profile-section" aria-labelledby="listsHeading">
     <div class="profile-lists-head">
-      <h2 class="profile-section__title" id="listsHeading">Mijn lijsten</h2>
+      <h1 class="profile-section__title" id="listsHeading">Mijn lijsten</h1>
       ${years.length > 1 ? `<label>Jaar<select id="profileYear" aria-label="Jaar voor Mijn lijsten" aria-controls="profileYearDetails">
         ${years.map(value => `<option value="${value}"${value === year ? ' selected' : ''}>${value}</option>`).join('')}
       </select></label>` : ''}
@@ -591,27 +566,26 @@ function updateStatus(el, status, currentCount = status?.sightingCount ?? 0) {
 function renderBackupStatus(status, currentCount = 0, reminderDays = 30) {
   if (!status?.lastBackup) {
     return currentCount
-      ? `<p class="backup-status__warn">Nog geen back-up. Bewaar je ${currentCount} ${currentCount === 1 ? 'waarneming' : 'waarnemingen'} met "Bewaren".</p>`
-      : `<p class="backup-status__none">Nog geen back-up nodig: er zijn nog geen waarnemingen.</p>`;
+      ? `<p class="backup-status__warn">Nog geen back-up. Bewaar je ${currentCount} ${currentCount === 1 ? 'waarneming' : 'waarnemingen'} met "Back-up maken".</p>`
+      : `<p class="backup-status__none">Nog geen back-up gemaakt.</p>`;
   }
-  const ageDays = Math.floor((Date.now() - new Date(status.lastBackup).getTime()) / 86400000);
+  const backupDate = new Date(status.lastBackup);
+  if (!Number.isFinite(backupDate.getTime())) return '<p>Datum van laatste back-up onbekend.</p>';
+  const ageDays = Math.floor((Date.now() - backupDate.getTime()) / 86400000);
   const newSince = Math.max(0, currentCount - (status.sightingCount ?? currentCount));
   const reminder = newSince
     ? `<p class="backup-status__warn">${newSince} ${newSince === 1 ? 'nieuwe waarneming' : 'nieuwe waarnemingen'} sinds de laatste back-up.</p>`
     : reminderDays && ageDays > reminderDays
       ? `<p class="backup-status__warn">Laatste back-up is ${ageDays} dagen oud.</p>` : '';
 
-  const date = new Date(status.lastBackup).toLocaleString('nl-NL', {
+  const date = backupDate.toLocaleString('nl-NL', {
     day: 'numeric', month: 'short', year: 'numeric',
     hour: '2-digit', minute: '2-digit',
   });
 
   return `
     <div class="backup-status__row">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"
-           class="backup-status__icon backup-status__icon--ok">
-        <path d="M20 6L9 17l-5-5"/>
-      </svg>
+${appIcon('archive')}
       <div>
         <div class="backup-status__label">Laatste back-up</div>
         <div class="backup-status__value">${date} · ${status.sightingCount ?? '?'} waarnemingen</div>

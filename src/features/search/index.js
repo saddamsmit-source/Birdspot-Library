@@ -3,41 +3,82 @@ import { getSightingsSnapshot } from '../../data/sightings.js';
 import { loadPlaces } from '../../data/places.js';
 import { getMediaMetadata } from '../../data/db.js';
 import { getCollectionIds } from '../../storage/collections.js';
+import { appIcon } from '../../utils/icons.js';
+import { CAMERA_THEME } from '../photography/learning.js';
 import { validPin } from '../sightings/evidence.js';
 // UX-02A: dezelfde normalisatie en zoektermen als de lijst Mijn waarnemingen (één zoeklogica).
 import { normalizeSearch, sightingTerms } from '../sightings/sightingQuery.js';
 
 const shortcuts = [
-  ['Home', 'Dashboard en recente waarnemingen', 'home', 'start overzicht dashboard'],
-  ['Soorten', 'Vogelgids en soortenfilters', 'species', 'vogel herkennen vogelgids bibliotheek soort familie seizoen gebied'],
-  ['Kaart', 'Explorer Map met je plekken en pins', 'map', 'explorer map locatie gps hotspots kaart'],
-  ['Waarneming toevoegen', 'Open het invoerformulier', 'add', 'nieuw registreren gezien gehoord gps merlin geluid'],
-  ['Waarnemingen', 'Bekijk je geregistreerde vogels', 'sightings', 'waarneming observatie meldingen lijst bewerken'],
-  ['Media Studio', 'Bekijk je foto’s en video’s', 'media', 'wildlife media foto fotos fotografie video collectie'],
-  ['Birding Journal', 'Je waarnemingen in een tijdlijn', 'journal', 'dagboek logboek tijdlijn notities'],
-  ['Mijn Inzichten', 'Statistieken over je waarnemingen', 'insights', 'inzichten analyse statistieken grafieken soorten mijlpalen'],
-  ['Wildlife Film Studio', 'Maak een film met je beelden', 'film', 'film video montage storyboard export'],
-  ['Profiel', 'Jouw bibliotheek en instellingen', 'profile', 'profiel account instellingen bibliotheek'],
-  ['Back-up en herstel', 'Open het onderdeel in je profiel', 'profile', 'backup back-up export import zip herstellen terugzetten bewaren', 'backupHeading'],
-  ['Kaartfilters', 'Filter op gezien, gehoord en Merlin Sound ID', 'map', 'kaart filter filters merlin sound id gezien gehoord', 'mapFilterBtn'],
-  ['Kaartlaag en luchtfoto', 'Wissel tussen kaart en luchtfoto', 'map', 'kaartlaag luchtfoto satelliet kaartlaag kaart lagen', 'mapLayerBtn'],
-  ['Mijn locatie op de kaart', 'Centreer de kaart op je locatie', 'map', 'gps mijn locatie positie locatie bepalen centreren', 'mapLocateBtn'],
-  ['Pin waarneming', 'Open de kaart bij de knop voor een pin', 'map', 'pin plaatsen vaste plek kaart coördinaten gps', 'mapAddPinBtn'],
-  ['Bewaarde vogels', 'Open de favorietenfilter van de vogelgids', 'species', 'favorieten sterren opgeslagen soorten bewaart bewaarde vogels', 'speciesOnlyFavorites'],
-  ['Gouden uur', 'Bekijk zonsopkomst en zonsondergang', 'home', 'zon gouden uur golden hour zonsopkomst zonsondergang', 'sunSection'],
-  ['Weercondities', 'Bekijk het weer op het dashboard', 'home', 'weer wind temperatuur neerslag', 'weatherSection'],
-  ['Waarnemingen per maand', 'Bekijk de maandgrafiek op Home', 'home', 'maand grafiek trend waarnemingen', 'monthlySection'],
+  ['Home', 'Dashboard en recente waarnemingen', { route: 'home' }, 'start overzicht dashboard', 'home'],
+  ['Soorten', 'Vogelgids en soortenfilters', { route: 'species' }, 'vogel herkennen vogelgids bibliotheek soort familie seizoen gebied', 'bird'],
+  ['Kaart', 'Je plekken en waarnemingen op de kaart', { route: 'map' }, 'kaarten explorer map locatie gps hotspots', 'map'],
+  ['Waarneming toevoegen', 'Open het invoerformulier', { route: 'add' }, 'nieuw registreren gezien gehoord gps merlin geluid', 'plus'],
+  ['Waarnemingen', 'Bekijk je geregistreerde vogels', { route: 'sightings' }, 'mijn waarnemingen observatie meldingen lijst bewerken', 'book'],
+  ['Media Studio', 'Bekijk je foto’s en video’s', { route: 'media' }, 'wildlife media foto fotos video collectie', 'film'],
+  ['Vogelfotografie', 'Leer vogels fotograferen', { route: 'photography' }, 'fotografie vogelfotografie bird photography fotograferen fototips', 'camera'],
+  ['Tips & tricks', 'Lessen voor vogelfotografie', { route: 'photography', photoTab: 'tips' }, 'tips tricks fotografie technieken tips en tricks', 'camera'],
+  ['Camera-instellingen', 'Startadvies voor je camera', { route: 'photography', photoTheme: CAMERA_THEME, section: 'photoCameraTitle' }, 'camera instellingen foto foto-instellingen sluitertijd iso diafragma belichting lens exposure shutter aperture', 'camera'],
+  ['Instellingenquiz', 'Oefen met camera-instellingen', { route: 'photography', photoTab: 'quiz' }, 'quiz instellingen quiz fotografie', 'checklist'],
+  ['Meer ontdekken', 'Open het snelmenu op Home', { route: 'home', section: 'homeMoreFeatures', moreOpen: true }, 'meer ontdekken snelmenu', 'binoculars'],
+  ['Vogel vinden', 'Zoek op zichtbare kenmerken', { route: 'identify' }, 'determinatie kleur snavel gedrag kenmerken', 'binoculars'],
+  ['Dagboek', 'Je waarnemingen in een tijdlijn', { route: 'journal' }, 'birding journal logboek tijdlijn notities', 'book'],
+  ['Mijn inzichten', 'Statistieken over je waarnemingen', { route: 'insights' }, 'inzichten analyse statistieken grafieken soorten mijlpalen', 'freq'],
+  ['Filmstudio', 'Maak een film met je beelden', { route: 'film' }, 'wildlife film studio video montage storyboard export', 'film'],
+  ['Profiel', 'Jouw bibliotheek en instellingen', { route: 'profile' }, 'account profiel instellingen bibliotheek', 'profile'],
+  ['Instellingen', 'Open je appvoorkeuren', { route: 'profile', section: 'settingsHeading', profilePane: 'settings' }, 'appvoorkeuren standaard kaartlaag back-upherinnering bekende plekken', 'filter'],
+  ['Back-up & herstel', 'Open Mijn gegevens in Profiel', { route: 'profile', section: 'backupHeading' }, 'backup back-up back-up en herstel export import zip herstellen terugzetten bewaren', 'repeat'],
+  ['Kaartfilters', 'Filter op gezien, gehoord en Merlin Sound ID', { route: 'map', section: 'mapFilterBtn' }, 'kaart filter filters merlin sound id gezien gehoord', 'filter'],
+  ['Kaartlaag en luchtfoto', 'Wissel tussen kaart en luchtfoto', { route: 'map', section: 'mapLayerBtn' }, 'kaartlaag luchtfoto satelliet kaartlaag kaart lagen', 'map'],
+  ['Mijn locatie op de kaart', 'Centreer de kaart op je locatie', { route: 'map', section: 'mapLocateBtn' }, 'gps mijn locatie positie locatie bepalen centreren', 'pin'],
+  ['Pin waarneming', 'Open de kaart bij de knop voor een pin', { route: 'map', section: 'mapAddPinBtn' }, 'pin plaatsen vaste plek kaart coördinaten gps', 'pin'],
+  ['Favorieten', 'Open de bewaarde soorten in de vogelgids', { route: 'species', guideState: { favorites: true } }, 'sterren opgeslagen soorten bewaart bewaarde vogels', 'heart'],
+  ['Gouden uur', 'Bekijk licht rond zonsopkomst en zonsondergang', { route: 'home', section: 'sunSection', weatherOpen: true }, 'zon gouden uur golden hour zonsopkomst zonsondergang fotografie', 'sun'],
+  ['Weercondities', 'Bekijk het weer op het dashboard', { route: 'home', section: 'weatherSection', weatherOpen: true }, 'weer wind temperatuur neerslag', 'cloud'],
+  ['Waarnemingen per maand', 'Bekijk de maandgrafiek op Home', { route: 'home', section: 'monthlySection', monthsOpen: true }, 'maand grafiek trend waarnemingen', 'calendar'],
 ];
 const speciesById = new Map(SPECIES.map(species => [species.id, species]));
 const normalize = normalizeSearch;
 
 function entry(title, detail, target, ...terms) {
-  return { title, detail, target, name: normalize(title), haystack: normalize([title, detail, ...terms].join(' ')) };
+  return { title, detail, target, names: [normalize(title)], haystack: normalize([title, detail, ...terms].join(' ')) };
 }
 
-const functions = shortcuts.map(([title, detail, route, terms, section]) => entry(title, detail, { route, section }, terms));
-const birds = SPECIES.map(species => entry(species.nameNL, species.nameSci,
-  { route: 'species', speciesId: species.id }, species.nameEN, species.family, ...(species.regions ?? [])));
+const functions = shortcuts.map(([title, detail, target, terms, icon]) => ({ ...entry(title, detail, target, terms), icon }));
+const birds = SPECIES.map(species => ({
+  ...entry(species.nameNL, species.nameSci, { route: 'species', speciesId: species.id },
+    species.nameEN, species.family, ...(species.regions ?? [])),
+  names: [species.nameNL, species.nameSci, species.nameEN].filter(Boolean).map(normalize),
+}));
+
+const cameraTerms = new Set(['foto', 'fotografie', 'vogelfotografie', 'camera', 'instellingen', 'sluitertijd',
+  'iso', 'diafragma', 'belichting', 'lens', 'photography', 'settings', 'shutter', 'aperture']);
+const connectingWords = new Set(['van', 'voor', 'de', 'het', 'met', 'for', 'the']);
+
+function speciesCameraEntry(query) {
+  if (!query.split(' ').some(word => cameraTerms.has(word))) return null;
+  let match;
+  for (const item of birds) {
+    for (const name of item.names) {
+      if (!name || name.length <= (match?.name.length || 0) || !(` ${query} `).includes(` ${name} `)) continue;
+      const remainder = (` ${query} `).replace(` ${name} `, ' ').trim().split(' ');
+      if (remainder.some(word => cameraTerms.has(word)) &&
+          remainder.every(word => cameraTerms.has(word) || connectingWords.has(word))) match = { item, name };
+    }
+  }
+  if (!match) return null;
+  const { item } = match;
+  return { ...entry(`Foto-instellingen · ${item.title}`, 'Vogelfotografie', {
+    route: 'photography', speciesId: item.target.speciesId, photoTheme: CAMERA_THEME, section: 'photoCameraTitle',
+  }), icon: 'camera', names: [query], haystack: query };
+}
+
+function rank(entry, query) {
+  if (entry.names.includes(query)) return 0;
+  if (entry.names.some(name => name.startsWith(query))) return 1;
+  if (entry.names.some(name => name.includes(query))) return 2;
+  return 3;
+}
 
 function localEntries(sightings, places) {
   const placesById = new Map(places.filter(place => typeof place?.id === 'string').map(place => [place.id, place]));
@@ -48,7 +89,7 @@ function localEntries(sightings, places) {
   }
   const observations = [];
   const observationsById = new Map();
-  const observationsByPhoto = new Map();
+  const observationsByMedia = new Map();
   for (const sighting of sightings) {
     if (typeof sighting?.id !== 'string') continue;
     const { id, speciesId, speciesName, locationName, date, notes, lat, lon, placeId } = sighting;
@@ -59,9 +100,11 @@ function localEntries(sightings, places) {
     if (!sighting.speciesName && !species) terms[0] = name;
     const detail = [placeName, date].filter(Boolean).join(' · ');
     observations.push(entry(name, detail || 'Mijn waarneming', { route: 'sightings', sightingId: id }, ...terms));
-    const related = { name, placeName, terms };
+    const related = { id, name, placeName, terms };
     observationsById.set(id, related);
-    for (const photoId of Array.isArray(sighting.photoIds) ? sighting.photoIds : []) observationsByPhoto.set(photoId, related);
+    for (const mediaId of [...(sighting.photoIds ?? []), ...(sighting.audioIds ?? []), sighting.birdId?.recordingId]) {
+      if (mediaId) observationsByMedia.set(mediaId, related);
+    }
     if (!validPin(lat, lon)) continue;
     const key = mapEntries.has(placeId) ? placeId : `s:${id}`;
     if (!mapEntries.has(key)) mapEntries.set(key, {
@@ -73,7 +116,7 @@ function localEntries(sightings, places) {
     places: [...mapEntries.values()].map(({ title, target, terms }) => entry(title, 'Open op de kaart', target, ...terms)),
     observations,
     observationsById,
-    observationsByPhoto,
+    observationsByMedia,
     placesById,
   };
 }
@@ -83,11 +126,17 @@ function mediaEntries(files, local) {
   const film = getCollectionIds('film');
   return files.flatMap(file => {
     const place = local.placesById.get(file.placeId);
-    const sighting = local.observationsById.get(file.sightingId) || local.observationsByPhoto.get(file.id);
+    const sighting = local.observationsById.get(file.sightingId) || local.observationsByMedia.get(file.id);
     const species = speciesById.get(file.speciesId);
     const kind = file.type.startsWith('audio/') ? 'Geluid' : file.type.startsWith('video/') ? 'Video' : 'Foto';
-    if (kind === 'Geluid' && !place) return [];
-    const target = place ? { route: 'map', placeId: place.id, placeMediaId: file.id } : { route: 'media', mediaId: file.id };
+    let target = { route: 'media', mediaId: file.id };
+    if (file.birdId) target = { route: 'sightings', viewTab: 'sound', recordingId: file.id, section: 'birdIdRecent' };
+    else if (place) target = { route: 'map', placeId: place.id, placeMediaId: file.id };
+    else if (kind === 'Geluid') {
+      if (!sighting && !species) return [];
+      if (sighting) target = { route: 'sightings', sightingId: sighting.id };
+      else target = { route: 'species', speciesId: species.id, detailTab: 'mijn' };
+    }
     return [entry(file.filename || `${kind} van ${sighting?.name || species?.nameNL || place?.name || 'mijn collectie'}`,
       [kind, sighting?.name || species?.nameNL, place?.name || sighting?.placeName].filter(Boolean).join(' · '),
       target, file.addedAt, species?.nameSci, ...(sighting?.terms ?? []),
@@ -96,24 +145,27 @@ function mediaEntries(files, local) {
 }
 
 const GROUP_LIMIT = 6;
+const QUICK_COUNT = 7;
 const groupLabels = ['Functies', 'Vogelsoorten', 'Kaart en plekken', 'Waarnemingen', 'Media'];
-const icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>';
+
+export function searchTriggerMarkup() {
+  return `<button class="app-header__search app-search-trigger" id="homeSearchTrigger" type="button" aria-haspopup="dialog">
+      ${appIcon('search')}<span>Zoeken</span>
+    </button>`;
+}
 
 export function searchMarkup() {
-  return `
-    <button class="app-header__search app-search-trigger" id="homeSearchTrigger" type="button" aria-haspopup="dialog">
-      ${icon}<span>Zoek een vogel, geluid of plek…</span>
-    </button>
-    <dialog class="app-search-dialog" id="appSearchDialog" aria-labelledby="appSearchTitle">
+  return `<dialog class="app-search-dialog" id="appSearchDialog" aria-labelledby="appSearchTitle">
       <div class="app-search-head">
-        <div class="app-search-heading"><h1 id="appSearchTitle">Zoek in Aviandra</h1>
-          <button class="app-search-close" type="button" aria-label="Zoeken sluiten">×</button>
+        <div class="app-search-heading"><h1 id="appSearchTitle">Zoeken</h1>
+          <button class="app-search-close" type="button" aria-label="Zoeken sluiten">${appIcon('close')}</button>
         </div>
         <form class="app-search-form" role="search">
+          ${appIcon('search')}
           <label class="visually-hidden" for="homeSearch">Zoek in Aviandra</label>
           <input type="search" id="homeSearch" placeholder="Soort, plek, functie…" autocomplete="off"
             enterkeyhint="search" maxlength="160" autofocus>
-          <button type="submit" aria-label="Zoeken">${icon}</button>
+          <button class="app-search-clear" type="button" aria-label="Wis zoekterm" hidden>${appIcon('close')}</button>
         </form>
       </div>
       <div class="app-search-content">
@@ -128,9 +180,11 @@ export function bindAppSearch(root, onSelect) {
   const trigger = root.querySelector('#homeSearchTrigger');
   const input = dialog.querySelector('#homeSearch');
   const form = dialog.querySelector('form');
+  const clear = dialog.querySelector('.app-search-clear');
   const status = dialog.querySelector('[role="status"]');
   const results = dialog.querySelector('.app-search-results');
   let groups = [];
+  let firstMatch;
   let session = 0;
   let mediaStatus = '';
   const expanded = new Set();
@@ -148,22 +202,35 @@ export function bindAppSearch(root, onSelect) {
   function draw(focusGroup) {
     const query = normalize(input.value);
     const tokens = query.split(' ');
-    const list = query ? groups : [functions.slice(0, GROUP_LIMIT)];
+    const specific = query ? speciesCameraEntry(query) : null;
+    const list = query ? [specific ? [specific, ...groups[0]] : groups[0], ...groups.slice(1)]
+      : [functions.slice(0, QUICK_COUNT)];
+    firstMatch = undefined;
+    clear.hidden = input.value.length === 0;
+    status.classList.toggle('visually-hidden', !query);
     const focusKey = document.activeElement?.dataset?.searchFocus;
     const fragment = document.createDocumentFragment();
     let count = 0;
     let nextFocus;
-    for (const [index, entries] of list.entries()) {
-      const matches = query ? entries.filter(item => tokens.every(token => item.haystack.includes(token))) : entries;
-      const rank = item => item.name === query ? 0 : item.name.startsWith(query) ? 1 : item.name.includes(query) ? 2 : 3;
-      if (query) matches.sort((a, b) => rank(a) - rank(b));
-      if (!matches.length) continue;
+    const matchedGroups = list.map((entries, index) => {
+      const matches = query ? entries.filter(item => tokens.every(token => item.haystack.includes(token)))
+        .sort((a, b) => rank(a, query) - rank(b, query)) : entries;
+      return { index, matches };
+    }).filter(({ matches }) => matches.length > 0);
+    if (query) {
+      matchedGroups.sort((a, b) => rank(a.matches[0], query) - rank(b.matches[0], query));
+      firstMatch = matchedGroups[0]?.matches[0];
+    }
+    for (const { index, matches } of matchedGroups) {
       count += matches.length;
       const section = document.createElement('section');
       const heading = document.createElement('h2');
       heading.textContent = query ? groupLabels[index] : 'Snel naar';
       section.append(heading);
-      const shown = expanded.has(index) ? matches : matches.slice(0, GROUP_LIMIT);
+      const stack = document.createElement('div');
+      stack.className = 'app-search-stack';
+      section.append(stack);
+      const shown = !query || expanded.has(index) ? matches : matches.slice(0, GROUP_LIMIT);
       for (const [position, item] of shown.entries()) {
         const button = document.createElement('button');
         button.type = 'button';
@@ -171,16 +238,20 @@ export function bindAppSearch(root, onSelect) {
         button.dataset.searchFocus = index + ':' + position;
         const title = document.createElement('strong');
         title.textContent = item.title;
-        const detail = document.createElement('span');
-        detail.textContent = item.detail;
-        button.append(title, detail);
-        button.addEventListener('click', () => {
-          dismiss();
-          onSelect(item.target);
-        });
+        const copy = document.createElement('span');
+        copy.append(title);
+        if (query) {
+          const detail = document.createElement('small');
+          detail.textContent = item.detail;
+          copy.append(detail);
+        }
+        button.innerHTML = appIcon(item.icon || ['search', 'bird', 'pin', 'book', 'media'][index]);
+        button.append(copy);
+        button.insertAdjacentHTML('beforeend', appIcon('chevronRight'));
+        button.addEventListener('click', () => select(item));
         if (focusGroup === undefined ? focusKey === button.dataset.searchFocus :
           index === focusGroup && position === GROUP_LIMIT) nextFocus = button;
-        section.append(button);
+        stack.append(button);
       }
       if (shown.length < matches.length) {
         const more = document.createElement('button');
@@ -196,8 +267,7 @@ export function bindAppSearch(root, onSelect) {
     }
     results.replaceChildren(fragment);
     nextFocus?.focus();
-    const summary = query ? (count ? `${count} ${count === 1 ? 'resultaat' : 'resultaten'}` : 'Geen resultaten. Probeer een andere zoekterm.')
-      : 'Zoek op een functie, soort, eigen plek, waarneming of bestandsnaam.';
+    const summary = query ? (count ? `${count} ${count === 1 ? 'resultaat' : 'resultaten'}` : 'Geen resultaten. Probeer een andere zoekterm.') : '';
     status.textContent = [summary, query && mediaStatus].filter(Boolean).join(' ');
   }
 
@@ -215,7 +285,7 @@ export function bindAppSearch(root, onSelect) {
     input.focus();
     draw();
     try {
-      const files = await getMediaMetadata();
+      const files = await getMediaMetadata({ sightingAudio: true });
       if (id !== session || !dialog.open) return;
       groups[4] = mediaEntries(files, local);
       mediaStatus = '';
@@ -230,6 +300,17 @@ export function bindAppSearch(root, onSelect) {
     dialog.close();
     trigger.focus({ preventScroll: true });
   }
+  function select(item) {
+    dismiss();
+    onSelect?.(item.target.speciesId && item.target.route === 'species' ? { ...item.target, returnToEntry: true } : item.target);
+  }
+
+  clear.addEventListener('click', () => {
+    input.value = '';
+    expanded.clear();
+    draw();
+    input.focus();
+  });
   dialog.querySelector('.app-search-close').addEventListener('click', dismiss);
   dialog.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
   dialog.addEventListener('keydown', event => {
@@ -238,7 +319,7 @@ export function bindAppSearch(root, onSelect) {
   input.addEventListener('input', () => { expanded.clear(); draw(); });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (normalize(input.value)) results.querySelector('.app-search-result')?.click();
+    if (firstMatch) select(firstMatch);
   });
 
   return () => {

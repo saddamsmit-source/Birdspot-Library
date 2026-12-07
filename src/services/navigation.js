@@ -31,6 +31,7 @@ function closeTopLayer(leavingEntry) {
     if (button && visible(button)) {
       if (!el.querySelector('#addSheetSubmit:disabled')) {
         const linkedDetail = el.hasAttribute('data-route-detail');
+        if (leavingEntry && linkedDetail && el.matches('.guide-detail')) return false;
         button.click();
         if (leavingEntry && linkedDetail) return false;
       }

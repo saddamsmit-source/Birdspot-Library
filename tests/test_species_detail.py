@@ -186,7 +186,7 @@ def main():
             annual = p.get_by_role('button',name='Jaarrondkaart',exact=True)
             if annual.count():
                 annual.click()
-            p.locator('.guide-month-source summary').click()
+            p.locator('.guide-source-more > summary').click()
             distribution = p.locator('#sdPanel-waar .guide-month-map')
             marks = distribution.locator('.sd-distribution-marks circle')
             actual = marks.evaluate_all("els => els.map(e => Number(e.dataset.band))")
@@ -350,7 +350,7 @@ def main():
             assert bar.locator('.sd-month[title="november"]').get_attribute('class') == 'sd-month'
             tab("waar")
             p.get_by_role('button',name='Jaarrondkaart',exact=True).click()
-            p.locator('.guide-month-source summary').click()
+            p.locator('.guide-source-more > summary').click()
             assert_distribution_palette('Zomergast')
             close_detail()
 

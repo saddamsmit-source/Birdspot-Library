@@ -27,8 +27,8 @@ export function isPersonalGuidePhoto(photo) {
 /**
  * Ronde 3 (R08): eigen geluidsopname bij een waarneming (bv. geëxporteerde Merlin-WAV).
  * Record: { id, kind: 'sighting-audio', blob (originele bytes), type, filename, size, sightingId, addedAt }.
- * Bewust zonder speciesId/placeId: nooit in soortkaarten, mediabibliotheek, zoekindex, plekmedia,
- * gidsaudio of BirdNET. Gekoppeld via sighting.audioIds (los van photoIds).
+ * Bewust zonder speciesId/placeId. Privé geluidszoekresultaten verwijzen terug naar de registratie.
+ * Gekoppeld via sighting.audioIds (los van photoIds).
  * Een door gebruiker geverifieerde persoonlijke soortopname heeft bovendien
  * personalSpecies:true en speciesId. Eén mediarecord mag beide privérelaties dragen;
  * een soortenopname zonder waarneming heeft sightingId:null.
@@ -206,14 +206,14 @@ export async function getMediaMetadata({ sightingAudio = false } = {}) {
         resolve(results);
         return;
       }
-      if (isPersonalGuidePhoto(cursor.value) || isPlaceEnvPhoto(cursor.value) || (!sightingAudio && isSightingAudio(cursor.value))) {
+      if (isPlaceEnvPhoto(cursor.value) || (!sightingAudio && isSightingAudio(cursor.value))) {
         cursor.continue();
         return;
       }
-      const { id, filename, speciesId, sightingId, placeId, addedAt, blob, type } = cursor.value;
+      const { id, filename, speciesId, sightingId, placeId, addedAt, blob, type, birdId } = cursor.value;
       const mime = blob?.type || type || '';
       if (blob instanceof Blob && /^(image|video|audio)\//.test(mime)) {
-        results.push({ id, filename, speciesId, sightingId, placeId, addedAt, type: mime });
+        results.push({ id, filename, speciesId, sightingId, placeId, addedAt, type: mime, ...(birdId ? { birdId: true } : {}) });
       }
       cursor.continue();
     };
