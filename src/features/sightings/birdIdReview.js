@@ -61,7 +61,7 @@ export function mountBirdIdReview(root, { recordingId, interrupted, onClose, onV
           'Geen geverifieerde soorten in deze opname'}</p>`}
       ${interrupted ? '<p class="bird-id-review-empty">Onderbroken opname bewaard</p>' : ''}
       <button class="bird-id-secondary bird-id-review-view" id="birdIdView" type="button">${appIcon('book')}
-        ${confirmColumn ? 'Bekijk opname en suggesties' : rows.length ? 'Bekijk opname en waarnemingen' : 'Bekijk opname'}</button>
+        <span>${rows.length ? 'Bekijk opname en waarnemingen' : 'Bekijk opname'}</span></button>
     </div>
     <div class="bird-id-dock bird-id-review-dock">
       <p class="bird-id-review-message" id="birdIdReviewMessage" role="status" aria-atomic="true"></p>
@@ -99,6 +99,8 @@ export function mountBirdIdReview(root, { recordingId, interrupted, onClose, onV
       const open = rows.length - confirmed;
       summary.textContent = `${confirmed - seen} gehoord · ${seen} gezien en gehoord${open ? ` · ${open} onbevestigd` : ''}`;
     }
+    if (rows.length) view.querySelector('span').textContent = rows.some(row => !storedConfirmed.has(row.id))
+      ? 'Bekijk opname en suggesties' : 'Bekijk opname en waarnemingen';
     button.textContent = busy ? 'Wijzigingen opslaan…' : changed() ? 'Wijzigingen opslaan' : 'Klaar';
     button.disabled = busy;
     view.hidden = changed() > 0;

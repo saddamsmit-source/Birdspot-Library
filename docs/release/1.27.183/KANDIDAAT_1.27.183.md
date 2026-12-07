@@ -94,6 +94,33 @@ Beelden (390 px): `ronde3/qw01_list.png`, `ronde3/qw01_grid.png`, `ronde3/qw02_r
 | Behoud | Registratie-ID's, `birdId.recordingId`, momenten, `soundSessionId` en de opname zelf blijven ongewijzigd; alleen `certainty`, `birdnetVerification`, `observationMethod` en `updatedAt` wijzigen |
 | Samenvatting | `x gehoord · y gezien en gehoord · z onbevestigd` (laatste deel alleen bij onbevestigde soorten) |
 
-Tests: `test_bird_id.py` BI-01 (afrondscherm direct na opname), BI-02 (gemengde opname), nieuwe **BI-10** (één rij, één opslag, ID's en opname behouden, 320/360/390/430, terugdialoog, dubbeltik) en BI-03 t/m BI-09 PASS. Lokaal gedraaid met Leaflet 1.9.4 en markercluster 1.5.3 uit npm in plaats van cdnjs (alleen de testomgeving; app ongewijzigd). Node 76/76 PASS.
+Tests: `test_bird_id.py` BI-01 (afrondscherm direct na opname), BI-02 (gemengde opname), nieuwe **BI-11** (één rij, één opslag, ID's en opname behouden, 320/360/390/430, terugdialoog, dubbeltik) en BI-03 t/m BI-09 PASS. Lokaal gedraaid met Leaflet 1.9.4 en markercluster 1.5.3 uit npm in plaats van cdnjs (alleen de testomgeving; app ongewijzigd). Node 76/76 PASS.
 
 Beelden: `ronde4/afronden-direct-na-opname-390.png`, `ronde4/afronden-bevestig-en-ook-gezien-390.png`, `ronde4/afronden-tien-soorten-390.png`.
+
+## Ronde 5 — #491 als laatste; echte BirdNET-proeven en volledige route
+
+Bron: #491 (`f7cabb1`, 1.27.182) driewegs ingepast; vier bestanden zonder conflict (`birdIdCapture.js`, `soundRecognition.js`, `soundLabelIndex.js`, `tests/test_bird_id.py`). Versienummer en README volgen in ronde 6. #491-test BI-10 (wachtrij) behouden; de afrondtest uit ronde 4 heet nu **BI-11**.
+
+Gevonden en hersteld: `tests/test_hotspots_and_recognition.mjs` toetste nog het oude gedrag (vensters tijdens laden/bezet overslaan) en faalt op #491-code; in #491 zelf draaide die workflow niet. Bijgewerkt naar de wachtrij-semantiek (op volgorde, niets overgeslagen, niets dubbel).
+
+### Echte modelproeven (Chromium, BirdNET+ V3.0, SHA-256 `dbf8d450…bafe` door de worker gecontroleerd)
+
+Meetinstrument `ronde5/real_birdnet_probe.py`; WAV als nepmicrofoon; onnxruntime-web 1.31.1 en Leaflet uit npm omdat de werkomgeving jsdelivr/cdnjs blokkeert; het model van dezelfde URL vooraf gedownload. Ruwe uitkomst: `ronde5/echte_birdnet_resultaten.json`.
+
+| Proef | Audio | Uitkomst |
+|---|---|---|
+| Koud (model laadt tijdens opname, +6 s netwerkvertraging) | Ekster (`sp021-call-app.mp3`) | Ekster **tijdens de opname** herkend, 0,96 s nadat het model gereed was; wachtende vensters verwerkt. Laadtijd in deze werkomgeving ±46 s (CPU-gebonden, niet representatief voor een toestel) |
+| Warm (model vooraf gereed) | Ekster | Ekster op 6,4 s tijdens de opname |
+| Bezet (CPU 4× vertraagd) | Ekster | Ekster op 6,5 s tijdens de opname |
+| Meerdere soorten | Ekster + Merel | Ekster 6,4 s, Merel 15,4 s, beide tijdens de opname |
+| Omgevingsgeluid | bruine ruis 24 s | Geen soort; afrondscherm *Geen geverifieerde soorten* |
+| Winterkoning (`sp055`) | — | **NIET GETEST met echt model**: geen winterkoningclip in de repo of bereikbaar. Koppeling BirdNET-klasse 9564 → sp055 getoetst in BI-07 (signaalproef) |
+
+Bijzonderheid: in de koude en bezette Ekster-proef stelde BirdNET ook Roodborst voor (achtergrond in de gidsclip, rond de drempel). Die blijft een onbevestigde suggestie tot de gebruiker hem bevestigt — precies wat het afrondscherm afdwingt.
+
+### Volledige opname- en afrondroute op deze kandidaat
+
+Ekster + Merel opnemen → Stop → afrondscherm met beide onbevestigd → Ekster *Ook gezien* (bevestigt mee), Merel *Bevestig soort* → één opslag → Ekster `both/checked/certain`, Merel `heard/checked/certain`; registratie-ID's, opname-ID en momenten ongewijzigd → Mijn waarnemingen → opname terugluisteren PASS. Beelden: `ronde5/ekster-en-merel-afronden.png`, `-na-opslaan.png`, `-terugluisteren.png`, `ekster-koud-afronden.png`, `omgevingsgeluid-afronden.png`.
+
+Tests: `test_bird_id.py` 18/18 PASS (BI-01 t/m BI-11, BI-06 op 8 combinaties), Node 76/76 PASS.

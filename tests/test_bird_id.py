@@ -323,7 +323,7 @@ def main_flow(browser, url, output, download):
 
 
 def finish_flow(browser, url, output):
-    """BI-10 (1.27.183, akkoordbeeld 06): Bevestig soort en Ook gezien in één rij, één opslagactie,
+    """BI-11 (1.27.183, akkoordbeeld 06): Bevestig soort en Ook gezien in één rij, één opslagactie,
     opname en registratie-ID's ongewijzigd; terug met openstaande keuze vraagt om opslaan."""
     context = make_context(browser)
     page = start_page(context, url)
@@ -385,6 +385,7 @@ def finish_flow(browser, url, output):
     expect(merel_confirm).to_be_disabled()
     expect(merel_seen).to_be_disabled()
     expect(save).to_have_text('Klaar')
+    expect(page.locator('#birdIdView')).to_contain_text('Bekijk opname en waarnemingen')
     after = page.evaluate(INVENTORY)
     assert after['recordings'] == before['recordings']
     assert [row['id'] for row in after['sightings']] == [row['id'] for row in before['sightings']]
@@ -397,7 +398,7 @@ def finish_flow(browser, url, output):
     expect(page.locator('#quickAddSheet')).to_have_count(0)
     assert not errors, errors
     context.close()
-    print('BI-10 PASS · afrondscherm: Bevestig soort en Ook gezien in één rij, één opslag, ID\u2019s en opname behouden, vier breedtes', flush=True)
+    print('BI-11 PASS · afrondscherm: Bevestig soort en Ook gezien in één rij, één opslag, ID\u2019s en opname behouden, vier breedtes', flush=True)
 
 
 def restore_flow(browser, url, download):
@@ -746,11 +747,13 @@ def signal_flow(browser, url):
             check([[ekster, .65], [10053, .9]]),
             check([[10053, .9]]),
             check([[ekster, .91], [merel, .83]]),
+            check([[9564, .94]]),
         ];
     }""")
     assert projected == [
         ['quiet', []], ['possible', []], ['unknown', []],
         ['quiet', []], ['quiet', []], ['recognized', ['sp021', 'sp045']],
+        ['recognized', ['sp055']],
     ]
     for mode, label, markers in [
         ('zero', 'Luistert naar vogels…', 0),
@@ -813,6 +816,51 @@ def viewport_flow(browser, url, output):
             print(f'BI-06 PASS · {width}×{height}, {theme}, tikdoelen, contrast en Stop opname', flush=True)
 
 
+def recognition_queue_flow(browser, url):
+    context = make_context(browser, workers='block')
+    page = start_page(context, url)
+    evidence = page.evaluate("""async () => {
+        const {startSoundRecognition,SOUND_RATE,SOUND_WINDOW_SECONDS} =
+          await import('/src/features/sightings/soundRecognition.js');
+        const BaseWorker = globalThis.Worker;
+        const windows = [], callbacks = [];
+        let worker;
+        globalThis.Worker = class extends EventTarget {
+          constructor() { super(); worker = this; }
+          postMessage({second,samples}) { windows.push([second,samples.length]); }
+          emit(data) { this.dispatchEvent(new MessageEvent('message',{data})); }
+          terminate() {}
+        };
+        try {
+          const unit = SOUND_RATE * SOUND_WINDOW_SECONDS;
+          const input = new Float32Array(unit);
+          const recognition = startSoundRecognition(() => {}, (_,second) => callbacks.push(second));
+          const finishWindow = () => worker.emit({type:'results',results:[]});
+          recognition.begin();
+          recognition.push(input);
+          recognition.push(input);
+          const whileLoading = windows.length;
+          worker.emit({type:'ready'});
+          recognition.push(input);
+          const whileBusy = windows.length;
+          finishWindow();
+          finishWindow();
+          const finished = recognition.finish(() => new Float32Array(3 * unit + 120));
+          finishWindow();
+          finishWindow();
+          recognition.stop();
+          return {whileLoading,whileBusy,windows,callbacks,outcome:await finished};
+        } finally { globalThis.Worker = BaseWorker; }
+    }""")
+    assert evidence == {
+        'whileLoading': 0, 'whileBusy': 1,
+        'windows': [[0, 96000], [3, 96000], [6, 96000], [9, 96000]],
+        'callbacks': [0, 3, 6, 9], 'outcome': 'complete',
+    }, evidence
+    context.close()
+    print('BI-10 PASS · vensters bij laden en bezet, op volgorde en zonder dubbele eindanalyse', flush=True)
+
+
 def before_flow(browser, url, output):
     context = make_context(browser, workers='block')
     page = start_page(context, url)
@@ -855,6 +903,7 @@ def main():
             restore_flow(browser, url, download)
             failure_flow(browser, url)
             signal_flow(browser, url)
+            recognition_queue_flow(browser, url)
             viewport_flow(browser, url, options.evidence)
             finish_flow(browser, url, options.evidence)
         review_flow(browser, url, options.evidence, Path(temporary) / 'aviandra-ook-gezien.zip')
