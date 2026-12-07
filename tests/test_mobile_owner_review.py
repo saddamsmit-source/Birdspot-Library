@@ -21,6 +21,13 @@ def contrast(node, background=None):
     }""", background)
 
 
+def set_theme(page, theme):
+    page.locator('html').evaluate("""async (html, theme) => {
+      html.dataset.theme = theme;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }""", theme)
+
+
 def open_species(page, name, sid):
     page.locator('.nav-item[data-route="species"]').click()
     page.locator('#speciesSearch').fill(name)
@@ -285,7 +292,7 @@ def main():
         expect(tip).to_be_visible()
         themes = ['dark', 'medium', 'light', '']
         for theme in themes:
-            page.locator('html').evaluate('(html, theme) => html.dataset.theme = theme', theme)
+            set_theme(page, theme)
             assert contrast(tip, '.guide-compare-differences > div') >= 4.5, theme
         tip.screenshot(path=str(SHOTS / 'mobile_owner_comparison_390.png'))
         comparison.get_by_role('button',name='Terug naar soortdetail').click()
@@ -299,7 +306,7 @@ def main():
         expect(fieldmarks).to_be_visible()
         expect(warning).to_be_visible()
         for theme in themes:
-            page.locator('html').evaluate('(html, theme) => html.dataset.theme = theme', theme)
+            set_theme(page, theme)
             assert contrast(fieldmarks, '.sheet') >= 4.5, theme
             assert contrast(warning) >= 4.5, theme
         notes.screenshot(path=str(SHOTS / 'mobile_owner_knowledge_390.png'))
