@@ -185,7 +185,7 @@ export function renderInsights(el, { year: initialYear, chartMode, detailsOpen: 
     '<button type="button" id="insightsToJournal" class="phase3-hero-link">Open mijn Birding Journal ↗</button></header>'+
     '<div class="signature-content phase3-insights-content">' +
       '<div class="phase3-insights-controls"><h2>In vogelvlucht</h2>'+
-      '<label>Jaar <select id="insightsYear" aria-label="Selecteer statistiekjaar"></select></label></div>'+
+      ("<label>" + th("Jaar") + " <select id=\"insightsYear\" aria-label=\"Selecteer statistiekjaar\"></select></label></div>")+
       '<div id="insightsBody" aria-live="polite"><div class="signature-empty">Inzichten worden berekend…</div></div>'+
     '</div>';
   const select=el.querySelector('#insightsYear'),body=el.querySelector('#insightsBody');

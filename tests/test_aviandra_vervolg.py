@@ -40,8 +40,12 @@ def select_theme(page, theme):
     expect(page.locator('#settingsHeading')).to_be_visible()
     page.locator(f'.profile-appearance label:has(input[value="{theme}"])').click()
     expect(page.locator('html')).to_have_attribute('data-theme', theme)
+    page.emulate_media(color_scheme='light' if theme == 'dark' else 'dark')
+    expect(page.locator('html')).to_have_attribute('data-theme', theme)
     expect(page.locator('.profile-appearance input:checked')).to_have_value(theme)
     contrast(page, '#settingsHeading', '.profile-review__preferences')
+    contrast(page, '.profile-appearance label:has(:checked)', '.profile-appearance label:has(:checked)')
+    expect(page.locator('.profile-appearance label').filter(has=page.locator('input:checked'))).to_be_visible()
     page.locator('#screen-profile .profile-back').click()
     expect(page.locator('#profileAvatarHeading')).to_be_visible()
 
@@ -124,6 +128,26 @@ def finder(page, language, outfile=None):
       });
     })""")
     assert shapes == [True] * 4
+    initial_size = page.viewport_size
+    bill_buttons = page.locator('.identify-grid--bill button')
+    for width, height in SIZES:
+        page.set_viewport_size({'width':width, 'height':height})
+        metrics = bill_buttons.evaluate_all("""buttons => buttons.map(button => {
+          const target = button.getBoundingClientRect();
+          const svg = button.querySelector('svg').getBoundingClientRect();
+          return { y: target.y, width: target.width, height: target.height,
+            within: svg.left >= target.left && svg.right <= target.right };
+        })""")
+        assert len(metrics) == 4 and len({target['y'] for target in metrics}) == 1
+        assert all(target['within'] and min(target['width'], target['height']) >= 44 for target in metrics), (language, width, metrics)
+        no_overflow(page)
+    page.set_viewport_size(initial_size)
+    for fold in page.locator('.identify-folds details').all():
+        summary = fold.locator('summary')
+        summary.press('Enter')
+        expect(fold).to_have_attribute('open', '')
+        summary.press('Enter')
+        expect(fold).not_to_have_attribute('open', '')
     contrast(page, '.identify-heading p', '.identify-screen')
     contrast(page, '.identify-submit', '.identify-submit')
     for key in ('blue','yellow','white'):
@@ -131,6 +155,7 @@ def finder(page, language, outfile=None):
         swatch.click()
     assert page.locator('.identify-grid--colors [aria-pressed=true]').count() == 2
     expect(page.locator('.identify-notice')).not_to_have_text('')
+    contrast(page, '.identify-notice', '.identify-screen')
     page.locator('.identify-submit').click()
     result = page.locator('[data-result-bird=sp030]')
     expect(result).to_contain_text(LANGUAGES[language][6])

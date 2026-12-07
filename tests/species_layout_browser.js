@@ -110,6 +110,12 @@ async ({ action, birds = [] }) => {
             !panel.querySelector('#sdAllSightings')?.getClientRects().length)) {
             errors.push('persoonlijke media of waarnemingen niet bereikbaar');
         }
+        if (key === 'waar' && initial.compact) {
+            const map = panel.querySelector('.guide-month-map');
+            if (!map?.getClientRects().length || !closeEnough(initial.compact.titleLeft, bounds(map).left)) {
+                errors.push('kaarttitel sluit niet aan op het kaartkader');
+            }
+        }
         if (key === 'waar' && !bird.layers.length) {
             const notice = panel.querySelector('.guide-map-unavailable');
             if (!notice || notice.textContent.trim() !== 'Kaartgegevens zijn nog niet beschikbaar.' || !notice.querySelector('svg') ||
@@ -217,10 +223,6 @@ async ({ action, birds = [] }) => {
                     const keys = state.state === 'waar' ? ['top'] : Object.keys(compactReference);
                     if (actual && keys.some(key => !closeEnough(actual[key], compactReference[key]))) {
                         state.errors.push('compacte soortkop verschuift tussen de tabs');
-                    }
-                    if (state.state === 'waar' && actual &&
-                        !closeEnough(actual.titleLeft, bounds(panel.querySelector('.guide-month-map')).left)) {
-                        state.errors.push('kaarttitel sluit niet aan op het kaartkader');
                     }
                 }
             }

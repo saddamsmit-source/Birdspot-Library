@@ -47,7 +47,7 @@ const profileShortcuts = [
   ['profileOpenFavorites', 'Favorieten', 'heart', { route: 'species', guideState: { favorites: true } }],
 ];
 
-const exportLabel = () => `${appIcon('repeat')} Back-up maken`;
+const exportLabel = () => `${appIcon('repeat')} ${th('Back-up maken')}`;
 
 export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpeciesOpen, profileYear, profilePane,
   profileLanguageOpen, onLanguageChange } = {}) {
@@ -103,7 +103,7 @@ export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpe
             <div class="profile-card__info">
               <div class="profile-card__label">${th("Terugzetten")}</div>
               <div class="profile-card__desc">${th("Herstel de toestand van vóór de laatste import")}</div>
-              ${hasWebLocks() ? '' : '<div class="profile-card__desc" id="restoreUnsupported">Deze browser ondersteunt veilig terugzetten niet (Web Locks ontbreken). Je gegevens en veiligheidskopie blijven bewaard.</div>'}
+              ${hasWebLocks() ? '' : ("<div class=\"profile-card__desc\" id=\"restoreUnsupported\">" + th("Deze browser ondersteunt veilig terugzetten niet (Web Locks ontbreken). Je gegevens en veiligheidskopie blijven bewaard.") + "</div>")}
             </div>
             <button type="button" class="btn btn--danger" id="btnRestore" aria-label="${th("Terug naar vorige toestand")}">${appIcon('repeat')} ${th("Terugzetten")}</button>
           </div>
@@ -332,7 +332,7 @@ async function handleImport(el, file) {
     // Vraag bevestiging
     const confirmed = await showConfirm(el,
       `<strong>${check.sightingCount}</strong> waarnemingen${check.photoCount ? ` en <strong>${check.photoCount}</strong> bestanden` : ''}${check.placeCount ? `, <strong>${check.placeCount}</strong> plekken` : ''}${check.envPhotoCount ? ` (waarvan <strong>${check.envPhotoCount}</strong> omgevingsfoto's)` : ''} worden samengevoegd met je huidige data.<br><br>
-      Bestaande waarnemingen worden bijgewerkt waar de back-up nieuwer is. Je huidige data blijft bewaard.`
+      ${th("Bestaande waarnemingen worden bijgewerkt waar de back-up nieuwer is. Je huidige data blijft bewaard.")}`
     );
     if (!confirmed) return;
 
@@ -373,7 +373,7 @@ async function handleRestore(el) {
 
   try {
     await restoreFromSafetyCopy();
-    showToast('Teruggezet naar vorige toestand', 'success');
+    showToast(t("Teruggezet naar vorige toestand"), 'success');
 
     // Terugzetten-knop verbergen
     const restoreCard = el.querySelector('#restoreCard');
@@ -475,13 +475,13 @@ function renderOverview(sightings) {
   const st = overviewStats(sightings);
   if (!st.sightings) {
     return `<section class="profile-section" aria-labelledby="overviewHeading">
-      <h2 class="profile-section__title" id="overviewHeading">Overzicht</h2>
-      <p class="profile-empty">Nog geen waarnemingen. Tik op <b>+ Waarnemen</b> om je eerste vogel vast te leggen.</p>
+      <h2 class="profile-section__title" id="overviewHeading">${th("Overzicht")}</h2>
+      <p class="profile-empty">${th('Nog geen waarnemingen. Tik op + Waarnemen om je eerste vogel vast te leggen.')}</p>
     </section>`;
   }
-  const tile = (n, label) => `<div class="profile-stat"><strong>${n}</strong><span>${label}</span></div>`;
+  const tile = (n, label) => `<div class="profile-stat"><strong>${n}</strong><span>${th(label)}</span></div>`;
   return `<section class="profile-section" aria-labelledby="overviewHeading">
-    <h2 class="profile-section__title" id="overviewHeading">Overzicht</h2>
+    <h2 class="profile-section__title" id="overviewHeading">${th("Overzicht")}</h2>
     <div class="profile-stats">
       ${tile(st.sightings, st.sightings === 1 ? 'waarneming' : 'waarnemingen')}
       ${tile(st.species, st.species === 1 ? 'soort geregistreerd' : 'soorten geregistreerd')}
@@ -494,8 +494,8 @@ function renderOverview(sightings) {
 // ── K7: lijsten ─────────────────────────────────────────────────────────────
 function speciesRows(rows) {
   return rows.map(r => `<li><button type="button" class="profile-row" data-open-species="${esc(r.speciesId)}">
-      <span class="profile-row__name">${esc(r.name)}</span>
-      <span class="profile-row__meta">${r.count}× · sinds ${esc(dayLabel(r.first))}</span>
+      <span class="profile-row__name">${esc(speciesName(SPECIES_BY_ID.get(r.speciesId)) || r.name)}</span>
+      <span class="profile-row__meta">${r.count}× · ${th('sinds {date}', { date: dayLabel(r.first) })}</span>
     </button></li>`).join('');
 }
 
@@ -503,7 +503,7 @@ function speciesRows(rows) {
 // gegroepeerd op soortgroep (familie) A-Z met de naam A-Z binnen de groep.
 function speciesRowsGrouped(list, speciesById) {
   return groupSpeciesByFamily(list, speciesById).map(({ family, rows }) =>
-    `<li class="profile-group-label" role="presentation">${esc(family)}</li>${speciesRows(rows)}`
+    `<li class="profile-group-label" role="presentation">${th(family)}</li>${speciesRows(rows)}`
   ).join('');
 }
 
@@ -515,51 +515,51 @@ function renderListYear(l, sightings, places, year) {
   const tile = (n, label) => `<strong>${n}</strong><span>${label}</span>`;
   return `
     <div class="profile-stats profile-stats--lists">
-      <button type="button" class="profile-stat profile-stat--link" data-profile-all-species>${tile(l.list.length, l.list.length === 1 ? 'soort op je lijst' : 'soorten op je lijst')}</button>
-      <button type="button" class="profile-stat profile-stat--link" data-open-year="${year}">${tile(speciesCount, `jaarlijst ${year}`)}</button>
-      <div class="profile-stat">${tile(newSpecies.length, `nieuw in ${year}`)}</div>
+      <button type="button" class="profile-stat profile-stat--link" data-profile-all-species>${tile(l.list.length, th(l.list.length === 1 ? 'soort op je lijst' : 'soorten op je lijst'))}</button>
+      <button type="button" class="profile-stat profile-stat--link" data-open-year="${year}">${tile(speciesCount, th('jaarlijst {year}', { year }))}</button>
+      <div class="profile-stat">${tile(newSpecies.length, th('nieuw in {year}', { year }))}</div>
     </div>
-    <h3 class="profile-subtitle" id="profileYearStatsHeading">Statistieken ${year}</h3>
+    <h3 class="profile-subtitle" id="profileYearStatsHeading">${th("Statistieken")} ${year}</h3>
     <div class="profile-stats profile-year-stats" role="group" aria-labelledby="profileYearStatsHeading">
       ${[
         ['', total, 'Waarnemingen'],
         ['location', locationsCount, 'Locaties'],
         ['media', fieldwork.mediaCount, 'Met beeld of geluid'],
       ].map(([filter, count, label]) => `<button type="button" class="profile-stat profile-stat--link"
-        data-profile-stat="${filter}" data-year="${year}">${tile(count, label)}</button>`).join('')}
+        data-profile-stat="${filter}" data-year="${year}">${tile(count, th(label))}</button>`).join('')}
     </div>
-    ${newRows.length ? `<h3 class="profile-subtitle">Nieuwe soorten in ${year}</h3>
+    ${newRows.length ? `<h3 class="profile-subtitle">${th("Nieuwe soorten in")} ${year}</h3>
       <ul class="profile-list">${speciesRows(newRows)}</ul>` : ''}
-    ${top.length ? `<h3 class="profile-subtitle">Topplekken in ${year}</h3>
+    ${top.length ? `<h3 class="profile-subtitle">${th("Topplekken in")} ${year}</h3>
       <ol class="profile-list profile-list--places">${top.map(t => {
         const meta = `${t.sightings} ${t.sightings === 1 ? 'waarneming' : 'waarnemingen'} · ${t.species} ${t.species === 1 ? 'soort' : 'soorten'} geregistreerd`;
         return t.placeId
           ? `<li><button type="button" class="profile-row" data-open-place="${esc(t.placeId)}"><span class="profile-row__name">${esc(t.name)}</span><span class="profile-row__meta">${meta}</span></button></li>`
           : `<li><div class="profile-row"><span class="profile-row__name">${esc(t.name)}</span><span class="profile-row__meta">${meta}</span></div></li>`;
       }).join('')}</ol>` : ''}
-    <button type="button" class="profile-link" data-insights="${year}">Meer per jaar in Mijn Inzichten ↗</button>`;
+    <button type="button" class="profile-link" data-insights="${year}">${th("Meer per jaar in Mijn Inzichten ↗")}</button>`;
 }
 
 function renderLists(l, years, year, yearDetails) {
   if (!l.list.length && !years.length && !l.skipped) return `<section class="profile-section" aria-labelledby="listsHeading">
     <h1 class="profile-section__title" id="listsHeading">${th("Mijn lijsten")}</h1>
-    <p class="profile-empty">Je hebt nog geen soorten op je lijsten.</p></section>`;
+    <p class="profile-empty">${th("Je hebt nog geen soorten op je lijsten.")}</p></section>`;
   return `<section class="profile-section" aria-labelledby="listsHeading">
     <div class="profile-lists-head">
       <h1 class="profile-section__title" id="listsHeading">${th("Mijn lijsten")}</h1>
-      ${years.length > 1 ? `<label>Jaar<select id="profileYear" aria-label="Jaar voor Mijn lijsten" aria-controls="profileYearDetails">
+      ${years.length > 1 ? `<label>${th("Jaar")}<select id="profileYear" aria-label="${th("Jaar voor Mijn lijsten")}" aria-controls="profileYearDetails">
         ${years.map(value => `<option value="${value}"${value === year ? ' selected' : ''}>${value}</option>`).join('')}
       </select></label>` : ''}
     </div>
     <div id="profileYearDetails" aria-live="polite">${yearDetails}</div>
-    ${l.years.length > 1 ? `<h3 class="profile-subtitle">Jaarlijsten</h3>
-      <table class="profile-years"><thead><tr><th scope="col">Jaar</th><th scope="col">${th("Soorten")}</th></tr></thead>
-        <tbody>${l.years.map(y => `<tr><td><button class="profile-year-link" type="button" data-open-year="${y.year}" aria-label="Open jaarlijst ${y.year}">${y.year} <span aria-hidden="true">›</span></button></td><td>${y.species}</td></tr>`).join('')}</tbody></table>` : ''}
+    ${l.years.length > 1 ? `<h3 class="profile-subtitle">${th("Jaarlijsten")}</h3>
+      <table class="profile-years"><thead><tr><th scope="col">${th("Jaar")}</th><th scope="col">${th("Soorten")}</th></tr></thead>
+        <tbody>${l.years.map(y => `<tr><td><button class="profile-year-link" type="button" data-open-year="${y.year}" aria-label="${th('Open jaarlijst {year}', { year: y.year })}">${y.year} <span aria-hidden="true">›</span></button></td><td>${y.species}</td></tr>`).join('')}</tbody></table>` : ''}
     <details class="profile-all" id="profileAllSpecies">
       <summary>${th("Alle soorten")} <span>(${l.list.length})</span></summary>
       <ul class="profile-list"></ul>
     </details>
-    ${l.skipped ? `<p class="profile-note" id="profileSkippedNote">${l.skipped} onzekere ${l.skipped === 1 ? 'waarneming telt' : 'waarnemingen tellen'} niet mee: ${SKIP_REASON}. De waarnemingen zelf blijven bewaard.</p>` : ''}
+    ${l.skipped ? `<p class="profile-note" id="profileSkippedNote">${th(l.skipped === 1 ? '{count} onzekere waarneming telt niet mee: {reason}. De waarnemingen zelf blijven bewaard.' : '{count} onzekere waarnemingen tellen niet mee: {reason}. De waarnemingen zelf blijven bewaard.', { count: l.skipped, reason: t(SKIP_REASON) })}</p>` : ''}
   </section>`;
 }
 
@@ -573,19 +573,19 @@ function updateStatus(el, status, currentCount = status?.sightingCount ?? 0) {
 function renderBackupStatus(status, currentCount = 0, reminderDays = 30) {
   if (!status?.lastBackup) {
     return currentCount
-      ? `<p class="backup-status__warn">Nog geen back-up. Bewaar je ${currentCount} ${currentCount === 1 ? 'waarneming' : 'waarnemingen'} met "Back-up maken".</p>`
+      ? `<p class="backup-status__warn">${th('Nog geen back-up. Bewaar je {count} {records} met "Back-up maken".', { count: currentCount, records: t(currentCount === 1 ? 'waarneming' : 'waarnemingen') })}</p>`
       : `<p class="backup-status__none">${th("Nog geen back-up gemaakt.")}</p>`;
   }
   const backupDate = new Date(status.lastBackup);
-  if (!Number.isFinite(backupDate.getTime())) return '<p>Datum van laatste back-up onbekend.</p>';
+  if (!Number.isFinite(backupDate.getTime())) return ("<p>" + th("Datum van laatste back-up onbekend.") + "</p>");
   const ageDays = Math.floor((Date.now() - backupDate.getTime()) / 86400000);
   const newSince = Math.max(0, currentCount - (status.sightingCount ?? currentCount));
   const reminder = newSince
-    ? `<p class="backup-status__warn">${newSince} ${newSince === 1 ? 'nieuwe waarneming' : 'nieuwe waarnemingen'} sinds de laatste back-up.</p>`
+    ? `<p class="backup-status__warn">${th('{count} {records} sinds de laatste back-up.', { count: newSince, records: t(newSince === 1 ? 'nieuwe waarneming' : 'nieuwe waarnemingen') })}</p>`
     : reminderDays && ageDays > reminderDays
-      ? `<p class="backup-status__warn">Laatste back-up is ${ageDays} dagen oud.</p>` : '';
+      ? `<p class="backup-status__warn">${th('Laatste back-up is {days} dagen oud.', { days: ageDays })}</p>` : '';
 
-  const date = backupDate.toLocaleString('nl-NL', {
+  const date = backupDate.toLocaleString(localeId(), {
     day: 'numeric', month: 'short', year: 'numeric',
     hour: '2-digit', minute: '2-digit',
   });
@@ -594,8 +594,8 @@ function renderBackupStatus(status, currentCount = 0, reminderDays = 30) {
     <div class="backup-status__row">
 ${appIcon('archive')}
       <div>
-        <div class="backup-status__label">Laatste back-up</div>
-        <div class="backup-status__value">${date} · ${status.sightingCount ?? '?'} waarnemingen</div>
+        <div class="backup-status__label">${th("Laatste back-up")}</div>
+        <div class="backup-status__value">${date} · ${status.sightingCount ?? '?'} ${th('waarnemingen')}</div>
       </div>
     </div>${reminder}`;
 }

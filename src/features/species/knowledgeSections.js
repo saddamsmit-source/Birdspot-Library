@@ -90,7 +90,7 @@ export function quickPanel(s) {
       ${crit.vs?.length && crit.other !== '—' ? `<p class="kb-vs">${esc(otherLine(crit))}</p>` : ''}
       ${relPill(crit.reliability)}
     </div>` : '';
-  const caution = k.caution ? `<p class="kb-caution"><strong>Let op</strong> ${esc(k.caution.text)}</p>` : '';
+  const caution = k.caution ? `<p class="kb-caution"><strong>${th("Let op")}</strong> ${esc(k.caution.text)}</p>` : '';
   return `<section class="kb-quick" aria-label="${th("Snel herkennen")}" data-kb="${esc(s.id)}">
     <h3 class="sd-h">${th("Snel herkennen")}</h3>
     <p class="kb-summary">${esc(k.summary.text)}</p>
@@ -117,12 +117,12 @@ function criticalCards(k, filter = () => true) {
   return list.map(c => `<article class="kb-crit-card">
     <header><strong>${esc(c.feature)}</strong>${relPill(c.reliability)}</header>
     <dl>
-      <dt>Waar kijken</dt><dd>${esc(c.where)}</dd>
-      <dt>Deze soort</dt><dd>${esc(c.this)}</dd>
+      <dt>${th("Waar kijken")}</dt><dd>${esc(c.where)}</dd>
+      <dt>${th("Deze soort")}</dt><dd>${esc(c.this)}</dd>
       ${c.other !== '—' ? `<dt>${c.vs?.length ? esc(c.vs.map(name).join(', ')) : 'Andere soorten'}</dt><dd>${esc(dropName(c))}</dd>` : ''}
-      <dt>Bruikbaar als</dt><dd>${esc(c.conditions)}</dd>
-      <dt>Uitzonderingen</dt><dd>${esc(c.exceptions)}</dd>
-      <dt>Maakt sterker</dt><dd>${esc(c.supporting)}</dd>
+      <dt>${th("Bruikbaar als")}</dt><dd>${esc(c.conditions)}</dd>
+      <dt>${th("Uitzonderingen")}</dt><dd>${esc(c.exceptions)}</dd>
+      <dt>${th("Maakt sterker")}</dt><dd>${esc(c.supporting)}</dd>
     </dl>
     
   </article>`).join('');
@@ -144,7 +144,7 @@ export function recognitionDetails(s) {
     acc('vlucht', 'Vluchtkenmerken', items(pick(k.detail, ['vlucht']))),
   ].join('');
   if (!parts) return '';
-  return `<section class="kb-more" aria-label="Determinatie in detail"><h3 class="sd-h">Determinatie in detail</h3>${parts}</section>`;
+  return `<section class="kb-more" aria-label="${th("Determinatie in detail")}"><h3 class="sd-h">${th("Determinatie in detail")}</h3>${parts}</section>`;
 }
 
 /** FQA-03 (10-11-2026): kritische determinatieverschillen met een vergelijkingssoort, binnen de ene sectie "Lijkt op". */
@@ -159,7 +159,7 @@ export function guideFieldNotes(s) {
   const k = knowledgeFor(s.id);
   if (!k) return '';
   const summary = k.summary.text === s.fieldmarks ? '' : `<p>${esc(k.summary.text)}</p>`;
-  const caution = k.caution ? `<p class="kb-caution"><strong>Let op</strong> ${esc(k.caution.text)}</p>` : '';
+  const caution = k.caution ? `<p class="kb-caution"><strong>${th("Let op")}</strong> ${esc(k.caution.text)}</p>` : '';
   return `<details class="guide-field-notes" id="guideFieldNotes">
     <summary>${th("Meer kenmerken")}</summary><div>${summary}${items(k.keyMarks)}${caution}${criticalDetails(s)}${recognitionDetails(s)}</div>
   </details>`;
@@ -184,13 +184,13 @@ export function lifeDetails(s) {
     acc('leefwijze', 'Voedsel, broeden en trek', items(k.life, { voedsel: 'Voedsel', broeden: 'Broeden', nest: 'Nest', trek: 'Trek' })),
   ].join('');
   if (!parts) return '';
-  return `<section class="kb-more" aria-label="Kennisprofiel"><h3 class="sd-h">Kennisprofiel</h3>${parts}</section>`;
+  return `<section class="kb-more" aria-label="${th("Kennisprofiel")}"><h3 class="sd-h">${th("Kennisprofiel")}</h3>${parts}</section>`;
 }
 
 /** Niveau 2, tab Waar — leefgebied uit het profiel, indien onderbouwd aanwezig. */
 export function whereDetails(s) {
   const k = knowledgeFor(s.id);
   if (!k?.habitat?.length) return '';
-  return `<section class="kb-more" aria-label="Leefgebied in detail">${acc('leefgebied', 'Leefgebied in detail',
+  return `<section class="kb-more" aria-label="${th("Leefgebied in detail")}">${acc('leefgebied', 'Leefgebied in detail',
     items(k.habitat, { voorkeur: 'Voorkeur', nederland: 'In Nederland', jacht: 'Jacht' }))}</section>`;
 }

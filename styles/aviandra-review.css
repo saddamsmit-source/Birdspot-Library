@@ -126,7 +126,7 @@
 #screen-home #homeMoreFeatures { margin-block: 9px; }
 #screen-home #slideshow.home-photo-card .featured-birds__visual {
   min-height: 0;
-  height: clamp(230px, min(93vw, 53svh), 525px);
+  height: clamp(230px, min(100vw, 53svh), 525px);
   background: #283834;
 }
 #screen-home .home-photo-card .featured-birds__media { background: #283834; }

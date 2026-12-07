@@ -103,13 +103,13 @@ async function renderAllSightings(el, options, covers, signal) {
     <div class="sightings-tools" id="sightingsTools">
       <div class="observation-toolbar">
       <form class="sightings-search" role="search" id="sightingsSearchForm">
-        <label class="visually-hidden" for="sightingsSearch">Zoek in je waarnemingen</label>
+        <label class="visually-hidden" for="sightingsSearch">${th("Zoek in je waarnemingen")}</label>
         ${appIcon('search', 'sightings-search__icon')}
         <input type="search" id="sightingsSearch" placeholder="${th("Zoeken")}" autocomplete="off"
           enterkeyhint="search" maxlength="120" value="${escHtml(view.query)}">
       </form>
       <div class="observation-places">
-        ${appIcon('pin')}<label class="visually-hidden" for="sightingsFilter-place">Plek</label>
+        ${appIcon('pin')}<label class="visually-hidden" for="sightingsFilter-place">${th("Plek")}</label>
         <select id="sightingsFilter-place" data-primary-filter="place"><option value="">${th("Alle plekken")}</option></select>
         ${appIcon('chevronDown', 'observation-place-chevron')}
       </div>
@@ -146,7 +146,7 @@ async function renderAllSightings(el, options, covers, signal) {
                   aria-pressed="false">${escHtml(label)}</button>`).join('')}
             </div>
           </fieldset>`).join('')}
-        <p class="sightings-filter-note">‘Zeker’ toont geen ongecontroleerde suggesties van BirdNET of Merlin.</p>
+        <p class="sightings-filter-note">${th("‘Zeker’ toont geen ongecontroleerde suggesties van BirdNET of Merlin.")}</p>
       </div>
     </div>
     <div id="sightingsList"></div></div>`;
@@ -342,7 +342,7 @@ function renderList(ctx, { keepScroll = true } = {}) {
     wrap.innerHTML = `
       <div class="empty-state sightings-noresult" role="status">
         <p class="sightings-noresult__title">${th("Geen waarnemingen gevonden")}</p>
-        <p>Pas je zoekwoord of filters aan.</p>
+        <p>${th("Pas je zoekwoord of filters aan.")}</p>
         <button type="button" class="btn-secondary" id="sightingsClearAll">${th("Wis filters")}</button>
       </div>`;
     return;

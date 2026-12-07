@@ -14,7 +14,7 @@ Birdspot Library — H2–H4: soortdetail met tabbladen
   H3-02  tab heet 'Leefwijze'; broedtegels, nest, voedsel/gedrag/trek en zang en roep staan gelijk aan de bron (Merel)
   H3-03  soort zonder leefwijze (exoot/ontsnapt) toont 'volgen nog'; niet-broedende wintergast (Rotgans) toont
          voedsel/gedrag/trek en zang maar geen broedblok
-  H3-04  kalender neemt ook de broedtekst over (Pimpelmees); lijn onder de juiste maanden in beide thema's
+  H3-04  kalender neemt ook de broedtekst over (Pimpelmees); lijn onder de juiste maanden in drie weergaven
   H4-01  soortvergelijking en lokale opnamen, inclusief openen foto en wisselen naar verwante soort
   H4-02  vergelijking toont het juiste kleed en Verenkleed heeft lokale winter-, broed- en ruifoto's
   H4-03  kiekendieven vergelijken bevestigde vluchtkleden; incidenteel broeden houdt eigen status
@@ -376,14 +376,19 @@ def main():
             assert abs(end["x"] + end["width"] - july["x"] - july["width"]) < 1
             assert start["y"] - (march["y"] + march["height"]) == 2
             legend_line = p.locator('#sdPanel-status .sd-month-legend [data-month-kind="broed"] span')
-            for theme in ("light", "dark"):
+            guide_colors = {
+                "light": ("rgb(248, 244, 232)", "rgb(184, 50, 41)"),
+                "medium": ("rgb(41, 46, 43)", "rgb(255, 85, 72)"),
+                "dark": ("rgb(17, 18, 16)", "rgb(255, 85, 72)"),
+            }
+            for theme, (expected_surface, expected_line) in guide_colors.items():
                 p.evaluate("(theme) => document.documentElement.dataset.theme = theme", theme)
-                expect(p.locator('.guide-detail .sheet')).to_have_css("background-color", "rgb(17, 18, 16)")
-                expect(first).to_have_css("background-color", "rgb(255, 85, 72)")
-                expect(legend_line).to_have_css("background-color", "rgb(255, 85, 72)")
+                expect(p.locator('.guide-detail .sheet')).to_have_css("background-color", expected_surface)
+                expect(first).to_have_css("background-color", expected_line)
+                expect(legend_line).to_have_css("background-color", expected_line)
             p.evaluate("delete document.documentElement.dataset.theme")
             close_detail()
-            print("H3-04 OK — Pimpelmees maart–juli, rode lijn en legenda in beide thema's")
+            print("H3-04 OK — Pimpelmees maart–juli, rode lijn en legenda in alle drie weergaven")
 
             ex = next(s for s in species if s["category"] in ("exoot", "ontsnapt") and s["id"] not in life and not s.get("compact"))
             open_species(ex["nameNL"], ex["id"])

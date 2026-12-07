@@ -44,6 +44,7 @@
 }
 #appBackBar[data-active-route="species"] #appBack { grid-column:1;padding:0;justify-content:center;font-size:0; }
 #appBackBar[data-active-route="species"] #appBack span { color:inherit; }
+#appBackBar[data-active-route="species"] #appBack [data-ui-text] { display:none; }
 #appBackBar[data-active-route="species"] #appBack svg { width:24px;height:24px; }
 #appSpeciesBrand { grid-column:2;justify-content:center;font:700 clamp(1.3rem,6.8vw,2.1rem)/1 var(--font-display); }
 #appBackBar[data-active-route="species"] #appAccountButton { grid-column:3;margin:0;padding:0;min-width:44px;min-height:44px;background:transparent;border:0; }
@@ -60,7 +61,7 @@ body:has(#appBackBar[data-active-route="species"])::before { background:var(--gu
 #appBackBar[data-active-route="species"] ~ #app-nav .nav-item.active { color:var(--guide-gold); }
 #appBackBar[data-active-route="species"] ~ #app-nav .nav-item span { text-decoration:none; }
 #appBackBar[data-active-route="species"] ~ #app-nav .nav-fab-label { color:inherit; }
-#appBackBar[data-active-route="species"] ~ #app-nav .fab-nav { background:var(--guide-gold);color:var(--guide-selected-ink); }
+#appBackBar[data-active-route="species"] ~ #app-nav .fab-nav { background:var(--guide-selected);color:var(--guide-selected-ink); }
 .guide-detail,.guide-comparison-picker,body:has(.guide-detail.open) .m3d-overlay {
   --bg:var(--guide-ground);
   --surface:var(--guide-card);
@@ -79,6 +80,12 @@ body:has(#appBackBar[data-active-route="species"])::before { background:var(--gu
   --danger-ink:#f4a08a;
   --accent-soft:#1a3560;
   --guide-month-breed:#ff5548;
+}
+:root[data-theme="light"] :is(.guide-detail, .guide-comparison-picker) {
+  --warn-soft:#f7ead2;
+  --warn-ink:#684315;
+  --danger-ink:#8d2922;
+  --guide-month-breed:#b83229;
 }
 :where(.guide-page,.guide-detail) :is(button,input,select,a,summary,[tabindex]):focus-visible {
   outline:2px solid var(--guide-gold);

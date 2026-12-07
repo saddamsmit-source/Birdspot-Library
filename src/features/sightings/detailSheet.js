@@ -1,4 +1,4 @@
-import { th } from '../../services/locale.js';
+import { th, t } from '../../services/locale.js';
 /**
  * Waarneming detail — bottom sheet (Fase D)
  * Toont alle velden van een opgeslagen waarneming (v2 schema).
@@ -97,7 +97,7 @@ export async function openDetailSheet(sighting, options = {}) {
         ${menu}
       </div>`}
       <div class="sheet__content" id="detailSheetContent">
-        ${example ? '<p class="observation-example-note">Voorbeeldgegevens</p>' : ''}
+        ${example ? ("<p class=\"observation-example-note\">" + th("Voorbeeldgegevens") + "</p>") : ''}
         ${mount ? `${cover}<div class="observation-detail__species"><h2>${escHtml(speciesName)}</h2>${scientificName}</div>` : scientificName + cover}
         ${_renderSummary(sighting, photos, new Map(places.map(item => [item.id, item])), mapTarget, Boolean(mount))}
         ${onNavigate && position?.status === 'gps' ? '<button type="button" class="btn-secondary" id="detailOpenRecordingMap">Opnamepositie op de kaart</button>' : ''}
@@ -276,7 +276,7 @@ export async function openDetailSheet(sighting, options = {}) {
     if (!await confirmRecordingRemoval() || closed) return;
     button.disabled = true;
     try { await deleteBirdIdRecording(recordingId); await redraw('Opname verwijderd. Detecties zijn behouden.'); }
-    catch (_) { mediaStatus.textContent = 'Opname kon niet worden verwijderd.'; }
+    catch (_) { mediaStatus.textContent = t("Opname kon niet worden verwijderd."); }
     finally { button.disabled = false; }
   });
 
@@ -474,7 +474,7 @@ function _renderDetailBody(s, photos, audio, urls, readOnly) {
           ${birdId && url ? `<div class="detail-fragments">${s.birdId.moments.map(({ start, end }) =>
             `<button type="button" class="btn-secondary detail-edit-btn" data-clip-start="${start}" data-clip-end="${end}">
               ${appIcon('play')} ${elapsedLabel(Math.floor(start))}–${elapsedLabel(Math.ceil(end))}</button>`).join('')}</div>
-            <button type="button" class="btn-secondary detail-edit-btn" id="detailRemoveBirdIdAudio">Opname verwijderen</button>` : ''}
+            <button type="button" class="btn-secondary detail-edit-btn" id="detailRemoveBirdIdAudio">${th("Opname verwijderen")}</button>` : ''}
         </div>`;
       }).join('')}
     </div>` : ''}`;

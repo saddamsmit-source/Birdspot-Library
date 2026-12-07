@@ -63,7 +63,7 @@ export function renderJournal(el, {
         '<button type="button" id="journalClearSelection">Wis extra filters</button></div></div>'+
     '<div class="phase3-journal-filters">' +
       ("<label>" + th("Zoeken") + "<input id=\"journalSearch\" type=\"search\" placeholder=\"Vogel, locatie of notitie…\" autocomplete=\"off\"></label>") +
-      '<label>Jaar<select id="journalYear" aria-label="Filter dagboek op jaar"><option value="all">Alle jaren</option></select></label>' +
+      ("<label>" + th("Jaar") + "<select id=\"journalYear\" aria-label=\"Filter dagboek op jaar\"><option value=\"all\">Alle jaren</option></select></label>") +
       '<label>Groeperen<select id="journalGrouping"><option value="day">Per dag</option><option value="month">Per maand</option></select></label>'+
       '<label>Volgorde<select id="journalSort" aria-label="Sorteer dagboek">' +
         '<option value="newest">Nieuwste eerst</option><option value="oldest">Oudste eerst</option></select></label>' +

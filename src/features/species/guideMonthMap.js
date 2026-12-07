@@ -128,7 +128,7 @@ function availableLayer(bird, options) {
   const unit = annual || source === SOURCES.records ? 'Minder meldingen' : 'Lagere telling';
   const upper = annual || source === SOURCES.records ? 'Meer meldingen' : 'Hogere telling';
   return {
-    content: `${annual ? `<h4 class="sr-only">Verspreiding in Nederland · jaarrond</h4>
+    content: `${annual ? `<h4 class="sr-only">${th("Verspreiding in Nederland · jaarrond")}</h4>
       ${noMonths ? `<span class="guide-map-layer-label">${th("Jaarrondkaart")}</span><p class="guide-map-no-months">${th(NO_MONTHS)}</p>` : ''}` : ''}
       ${mapMarkup(bird, options)}
       ${empty ? `<p class="guide-map-empty-month">${escHtml(empty)}</p>` : `<div class="guide-map-scale" aria-hidden="true">${th(unit)}

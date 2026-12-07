@@ -264,7 +264,7 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
       <p class="species-save-status" id="speciesFavoriteStatus" role="status" hidden></p>
       <div class="guide-other-routes">
         <button id="speciesOpenSightings" class="guide-button" type="button" aria-label="${th("Mijn waarnemingen")}">${appIcon('observations')} ${th("Waarnemingen")}</button>
-        <button id="speciesOpenMedia" class="guide-button" type="button" aria-label="Mijn fotocollectie">${appIcon('media')} ${th("Foto’s")}</button>
+        <button id="speciesOpenMedia" class="guide-button" type="button" aria-label="${th("Mijn fotocollectie")}">${appIcon('media')} ${th("Foto’s")}</button>
       </div>
       </div>
     </div>`;
@@ -456,7 +456,7 @@ const alphabet = results => groupBy(results, initial);
 function setRecentExpanded(section, expanded) {
   const toggle = section.querySelector('#guideRecentToggle');
   toggle.setAttribute('aria-expanded', String(expanded));
-  toggle.setAttribute('aria-label', expanded ? 'Recent bekeken inklappen' : 'Recent bekeken uitklappen');
+  toggle.setAttribute('aria-label', expanded ? t("Recent bekeken inklappen") : t("Recent bekeken uitklappen"));
   section.querySelector('#guideRecentCards').hidden = !expanded;
 }
 
@@ -467,7 +467,7 @@ function renderGuideRecent(el, ctx) {
   section.innerHTML = `
     <header class="guide-recent-header">
       <h2 id="guideRecentTitle">${appIcon('history')}<span>${th("Recent bekeken")}</span></h2>
-      <button type="button" class="guide-button" id="guideRecentClear" aria-label="${th("Kijkgeschiedenis wissen")}">Wissen</button>
+      <button type="button" class="guide-button" id="guideRecentClear" aria-label="${th("Kijkgeschiedenis wissen")}">${th("Wissen")}</button>
       <button type="button" class="guide-button" id="guideRecentToggle" aria-controls="guideRecentCards">${appIcon('chevronDown')}</button>
     </header>
     <div id="guideRecentCards" class="guide-recent-cards">
@@ -1051,7 +1051,7 @@ function openDetail(speciesId, screenEl, {
       if (error.name === 'AbortError') return;
       report('');
       const label = document.createElement('label');
-      label.textContent = 'Kopieer de gidslink';
+      label.textContent = t("Kopieer de gidslink");
       const input = document.createElement('input');
       input.readOnly = true;
       input.value = url;
@@ -1279,7 +1279,7 @@ function openDetail(speciesId, screenEl, {
       if (!sheet.querySelector('#speciesOwnAudioList').children.length) sheet.querySelector('#speciesOwnAudioSection').hidden = true;
     } catch (_) {
       button.disabled = false;
-      button.textContent = 'Verwijderen mislukt, probeer opnieuw';
+      button.textContent = t("Verwijderen mislukt, probeer opnieuw");
       button.dataset.confirm = '';
     }
   });
@@ -1343,7 +1343,7 @@ function openDetail(speciesId, screenEl, {
           const remove = document.createElement('button');
           remove.type = 'button';
           remove.dataset.privateAudioRemove = item.id;
-          remove.textContent = 'Verwijder uit mijn soortgeluiden';
+          remove.textContent = t("Verwijder uit mijn soortgeluiden");
           card.append(heading, player, remove);
           ownList.append(card);
         }

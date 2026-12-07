@@ -57,7 +57,7 @@ const ready = (async () => {
     const popup = document.createElement('aside');
     popup.id = 'appUpdatePopup';
     popup.className = 'toast show app-update';
-    popup.setAttribute('aria-label', 'App-update');
+    popup.setAttribute('aria-label', t("App-update"));
     popup.hidden = true;
     const message = document.createElement('strong');
     message.id = 'appUpdateMessage';

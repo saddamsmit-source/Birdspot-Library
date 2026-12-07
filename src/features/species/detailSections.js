@@ -201,13 +201,13 @@ function plumageCard({key, icon: iconName, title, text, badge, photos, heroRef, 
     notes.push(`<p><b>${esc(label)}:</b> ${esc(photo.note)}</p>`);
   }
   const description = compact
-    ? (notes.length ? `<details class="sd-plumage-more"><summary>Kenmerken</summary><div>${notes.join('')}</div></details>` : '')
+    ? (notes.length ? `<details class="sd-plumage-more"><summary>${th("Kenmerken")}</summary><div>${notes.join('')}</div></details>` : '')
     : (text ? `<p class="sd-plumage-description">${esc(text)}</p>` : '');
   // Only the visual two-role mode collapses long prose. All other cards and
   // flight cards retain their original readable notes and source information.
   const stock = (gallery.length ? `<div class="sd-plumage-gallery">${gallery.join('')}</div>` : '') +
-    (heroRef ? '<p class="sd-hero-ref">Foto: de hoofdfoto bovenaan deze kaart.</p>' : '') +
-    (flightRef ? '<p class="sd-hero-ref" data-flight-ref>Foto: zie In vlucht hieronder.</p>' : '');
+    (heroRef ? ("<p class=\"sd-hero-ref\">" + th("Foto: de hoofdfoto bovenaan deze kaart.") + "</p>") : '') +
+    (flightRef ? ("<p class=\"sd-hero-ref\" data-flight-ref>" + th("Foto: zie In vlucht hieronder.") + "</p>") : '');
   return `<div class="sd-plumage" data-plumage="${key}">${icon(iconName)}<div><strong>${esc(title)}${badge ? `<span class="sd-badge">${esc(badge)}</span>` : ''}</strong>${stock}${description}</div></div>`;
 }
 
@@ -222,7 +222,7 @@ function neutralPhotos(id, takePhoto) {
 
 function posesPanel(photos) {
   if (!photos.length) return '';
-  return `<section class="sd-poses" aria-label="Overige herkenningsfoto’s"><h3 class="sd-h">Overige herkenningsfoto’s</h3>` +
+  return `<section class="sd-poses" aria-label="${th("Overige herkenningsfoto’s")}"><h3 class="sd-h">${th("Overige herkenningsfoto’s")}</h3>` +
     '<div class="sd-compare-grid">' + photos.map(photo =>
       `<div class="sd-compare-card"><strong>${esc(photo.label || 'Soortportret')}</strong>${fieldPhoto(photo)}${photo.note ? `<p>${esc(photo.note)}</p>` : ''}</div>`
     ).join('') + '</div></section>';
@@ -482,7 +482,7 @@ export function voicePanel(s, voice, sourced = '') {
   const players = clips.map(clip => `<div class="sd-audio">
     <strong>${esc(clip.label)}</strong>
     <audio controls preload="none" src="${esc(assetUrl(clip.audio))}" aria-label="${esc(clip.label)} van ${esc(s.nameNL)}"></audio>
-    <p class="sd-audio-error" hidden role="status">Deze opname is nu niet beschikbaar.</p>
+    <p class="sd-audio-error" hidden role="status">${th("Deze opname is nu niet beschikbaar.")}</p>
   </div>`);
   // The visible player contains only the useful voice type. Original filenames,
   // author, license, source and editing notes remain in the canonical media registry.
@@ -495,13 +495,13 @@ export function voicePanel(s, voice, sourced = '') {
       ? 'Gedeeltelijk gecontroleerd: bron en geluidsanalyse passen; niet beluisterd of onafhankelijk bevestigd'
       : 'Niet gecontroleerd: soort en geluidstype volgen de bronvermelding';
   const status = clips.every(checked) ? ''
-    : '<p class="sd-audio-status">Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd.</p>';
+    : ("<p class=\"sd-audio-status\">" + th("Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd.") + "</p>");
   const credits = clips.map(clip => `<li><strong>${esc(clip.label)}</strong><span class="sd-audio-state">Status: ${esc(state(clip))}</span>${mediaCredit(clip)}</li>`);
   return `${title}${status}${players.join('')}<details class="sd-audio-credits">
-    <summary aria-label="Informatie en bronvermelding bij deze geluidsopnamen"
-      title="Informatie over de opnamen"><span class="sd-audio-info-symbol" aria-hidden="true">i</span></summary>
+    <summary aria-label="${th("Informatie en bronvermelding bij deze geluidsopnamen")}"
+      title="${th("Informatie over de opnamen")}"><span class="sd-audio-info-symbol" aria-hidden="true">i</span></summary>
     <div class="sd-audio-credits-content">
-      <strong class="sd-audio-credits-title">Opname-informatie en credits</strong>
+      <strong class="sd-audio-credits-title">${th("Opname-informatie en credits")}</strong>
       ${description}<ul>${credits.join('')}</ul>
     </div>
   </details>`;
@@ -581,7 +581,7 @@ export function recognitionPanel(s, life = null, _personal = false, mediaMarkup)
   const voice = voicePanel(s, sourcedVoice ? null : life?.voice, sourcedVoice);
   const sound = `<div id="sdVoice" class="sd-voice-section">${voice}</div>`;
   const descriptionPending = s.compact
-    ? `<p class="sd-note">${icon('info')}Zeldzame dwaalgast: een uitgebreide beschrijving volgt nog.</p>` : '';
+    ? `<p class="sd-note">${icon('info')}${th("Zeldzame dwaalgast: een uitgebreide beschrijving volgt nog.")}</p>` : '';
   if (mediaMarkup !== undefined) {
     return `${mediaMarkup}${guideFieldNotes(s)}
       <details class="guide-recognition-voice"${voice ? '' : ' hidden'}><summary>${icon('play')}<span>${th("Zang en roep")}</span>${icon('chevronRight')}</summary>${sound}</details>
@@ -621,7 +621,7 @@ export function recognitionPanel(s, life = null, _personal = false, mediaMarkup)
   const critical = criticalDetails(s);
   const recognition = recognitionDetails(s);
   if (cardsHtml || extra || critical) {
-    out.push(`<section class="sd-similar" aria-label="Lijkt op"><h3 class="sd-h">Lijkt op</h3>${cardsHtml}${extra}${critical}</section>`);
+    out.push(`<section class="sd-similar" aria-label="${th("Lijkt op")}"><h3 class="sd-h">${th("Lijkt op")}</h3>${cardsHtml}${extra}${critical}</section>`);
   }
 
   out.push(recognition,sound,descriptionPending);
@@ -735,26 +735,26 @@ export function wherePanel(s, guidePhoto) {
   const habitats = (s.regions || []).filter(r => HABITAT[r]);
   const habitat = habitats.length ? '<div class="sd-habitats">' + habitats.map(r =>
     `<span class="sd-habitat">${icon(HABITAT[r][0])}${th(HABITAT[r][1])}</span>`).join('') + '</div>' :
-    '<p class="sd-note">Leefgebied volgt nog.</p>';
+    ("<p class=\"sd-note\">" + th("Leefgebied volgt nog.") + "</p>");
   return `${monthMapMarkup(s, guidePhoto)}
     <details class="guide-habitat"><summary id="guideHabitat">${icon('tree')}<span>${th("Leefgebied")}</span>${icon('chevronRight')}</summary>
       ${habitat}${s.distribution ? `<div class="sd-callout">${icon('map')}<p>${evidence ? th('Dwaalgast in Nederland') : guideCopy(s.distribution)}</p></div>` : ''}
       ${cases}
       ${whereDetails(s)}
     </details>
-    <button type="button" class="sd-action" id="sdShowOnMap">${icon('pin')}<span>Toon op de kaart</span>${icon('chevronRight')}</button>`;
+    <button type="button" class="sd-action" id="sdShowOnMap">${icon('pin')}<span>${th("Toon op de kaart")}</span>${icon('chevronRight')}</button>`;
 }
 
 export function wherePlaces(places) {
   const out = [];
-  out.push('<h3 class="sd-h">Jouw plekken</h3>');
+  out.push(("<h3 class=\"sd-h\">" + th("Jouw plekken") + "</h3>"));
   if (places.length) {
     out.push('<ul class="sd-places">' + places.map(p => p.placeId
       ? `<li><button type="button" class="sd-place-link" data-place-id="${esc(p.placeId)}">${icon('pin')}<span>${esc(p.name)}</span><b>${p.count}×</b></button></li>`
       : `<li>${icon('pin')}<span>${esc(p.name)}</span><b>${p.count}×</b></li>`).join('') + '</ul>');
-    out.push(`<button type="button" class="sd-action" id="sdShowOnMap">${icon('map')}Toon op de kaart</button>`);
+    out.push(`<button type="button" class="sd-action" id="sdShowOnMap">${icon('map')}${th("Toon op de kaart")}</button>`);
   } else {
-    out.push('<p class="sd-empty">Nog geen eigen waarnemingen met een plek.</p>');
+    out.push(("<p class=\"sd-empty\">" + th("Nog geen eigen waarnemingen met een plek.") + "</p>"));
   }
   return out.join('');
 }
@@ -805,7 +805,7 @@ export function minePanel(stats, fmtDate) {
     tile('pin', 'Plekken', String(stats.places.length)) +
     (stats.first ? tile('first', 'Eerste', esc(fmtDate(stats.first))) : '') +
     (stats.last ? tile('last', 'Laatste', esc(fmtDate(stats.last))) : '') + '</div>' +
-    '<h4 class="sd-mine-methods-title" id="sdMineMethodsTitle">Per waarnemingswijze</h4>' +
+    ("<h4 class=\"sd-mine-methods-title\" id=\"sdMineMethodsTitle\">" + th("Per waarnemingswijze") + "</h4>") +
     '<div class="sd-tiles sd-tiles--3 sd-tiles--methods" role="group" aria-labelledby="sdMineMethodsTitle">' +
     ['seen', 'heard', 'both'].map(key => methodTile(key, methods[key])).join('') +
     (methods.unrecorded ? methodTile('unrecorded', methods.unrecorded) : '') + '</div>';

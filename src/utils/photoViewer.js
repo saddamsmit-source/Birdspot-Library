@@ -41,9 +41,9 @@ export function openPhotoViewer({
   dialog.setAttribute('aria-label', label);
   dialog.innerHTML = `
     <button type="button" class="signature-lightbox-close" aria-label="${escHtml(closeLabel)}">×</button>
-    <button type="button" class="sd-photo-marking" aria-pressed="false" hidden>Markering</button>
+    <button type="button" class="sd-photo-marking" aria-pressed="false" hidden>${th("Markering")}</button>
     <p class="sd-photo-res-status" role="status" hidden></p>
-    <div class="sd-photo-viewport" tabindex="0" aria-label="Vogelfoto, verschuif na het inzoomen">
+    <div class="sd-photo-viewport" tabindex="0" aria-label="${th("Vogelfoto, verschuif na het inzoomen")}">
       <div class="sd-photo-stage"><div class="sd-photo-frame"><img alt="" draggable="false"></div></div>
     </div>
     ${gallery ? `
@@ -169,8 +169,8 @@ export function openPhotoViewer({
       caption.querySelector('span').textContent = `${i + 1} van ${gallery.length}`;
       stepButtons[0].disabled = i === 0;
       stepButtons[1].disabled = i === gallery.length - 1;
-      stepButtons[0].setAttribute('aria-label', i === 0 ? 'Vorige foto (dit is de eerste)' : `Vorige foto: ${gallery[i - 1].label || 'foto'}`);
-      stepButtons[1].setAttribute('aria-label', i === gallery.length - 1 ? 'Volgende foto (dit is de laatste)' : `Volgende foto: ${gallery[i + 1].label || 'foto'}`);
+      stepButtons[0].setAttribute('aria-label', i === 0 ? t("Vorige foto (dit is de eerste)") : `Vorige foto: ${gallery[i - 1].label || 'foto'}`);
+      stepButtons[1].setAttribute('aria-label', i === gallery.length - 1 ? t("Volgende foto (dit is de laatste)") : `Volgende foto: ${gallery[i + 1].label || 'foto'}`);
       dialog.setAttribute('aria-label', `${label}: ${role}, ${i + 1} van ${gallery.length}`);
     }
   }

@@ -57,8 +57,8 @@ export function mountProfileAvatar(section) {
       status.textContent = avatar ? t("Profielfoto opgeslagen.") : t("Profielfoto verwijderd.");
     } catch (error) {
       status.textContent = error?.name === 'QuotaExceededError' ?
-        'Onvoldoende opslagruimte. Je huidige profielfoto blijft bewaard.' :
-        'Afbeelding kon niet worden opgeslagen. Je huidige profielfoto blijft bewaard.';
+        t("Onvoldoende opslagruimte. Je huidige profielfoto blijft bewaard.") :
+        t("Afbeelding kon niet worden opgeslagen. Je huidige profielfoto blijft bewaard.");
     } finally { choose.disabled = remove.disabled = false; }
   };
   choose.addEventListener('click', () => { input.value = ''; input.click(); });

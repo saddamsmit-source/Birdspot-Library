@@ -1,6 +1,7 @@
 import { loadSettings, saveSetting, APPEARANCES } from '../data/settings.js';
+import { isObservationExample } from '../features/sightings/observationExample.js';
 
-let appearance = loadSettings().appearance;
+let appearance = isObservationExample() ? undefined : loadSettings().appearance;
 
 export function activeAppearance() {
   return appearance || (globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');

@@ -1,4 +1,4 @@
-import { th } from '../../services/locale.js';
+import { th, t } from '../../services/locale.js';
 /**
  * Kaart — Stap 6
  *
@@ -115,7 +115,7 @@ export function renderMap(el, target = {}) {
           <label class="map-switch"><input type="checkbox" id="mapCloudsToggle" checked> Seizoenswolken tonen</label>
           <label class="map-switch"><input type="checkbox" id="mapNotableToggle"> <span>★ Alleen bijzondere waarnemingen</span></label>
         </div>
-        <p class="bird-map-filter-feedback" id="mapFilterFeedback" role="status" aria-live="polite">Alle waarnemingen met een pin</p>
+        <p class="bird-map-filter-feedback" id="mapFilterFeedback" role="status" aria-live="polite">${th("Alle waarnemingen met een pin")}</p>
       </section>
 
       <div class="map-side-controls">
@@ -486,7 +486,7 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
     if (recordingSighting) {
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = 'Open waarneming';
+      button.textContent = t("Open waarneming");
       button.addEventListener('click', () => onSearchSelect?.({ route: 'sightings', sightingId: recordingSighting.id }));
       info.append(button);
     }
@@ -584,7 +584,7 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
     mapEl.classList.add('signature-map-offline');
     const notice = document.createElement('div');
     notice.className = 'map-offline-notice';
-    notice.textContent = 'Kaart niet beschikbaar (offline)';
+    notice.textContent = t("Kaart niet beschikbaar (offline)");
     mapEl.appendChild(notice);
     screenEl.querySelector('#mapAddPinBtn')?.addEventListener('click',()=>{
       openPinPicker({onConfirm:coords=>openAddSheet({initial:coords,
@@ -630,7 +630,7 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
   const tileNotice = document.createElement('p');
   tileNotice.className = 'map-offline-notice';
   tileNotice.id = 'mapTileNotice';
-  tileNotice.textContent = 'Kaartachtergrond offline niet beschikbaar. Je eigen locaties blijven zichtbaar.';
+  tileNotice.textContent = t("Kaartachtergrond offline niet beschikbaar. Je eigen locaties blijven zichtbaar.");
   tileNotice.hidden = true;
   mapEl.after(tileNotice);
   const toggleLayer = attachBaseLayers(map, window.L, current => {

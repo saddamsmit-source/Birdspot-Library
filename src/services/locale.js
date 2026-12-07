@@ -2,8 +2,10 @@ import { DEFAULT_LANGUAGE, LANGUAGES, loadSettings, saveSetting } from '../data/
 import { MESSAGES } from '../i18n/messages.js';
 import { SPECIES_NAMES_DE } from '../i18n/speciesNames.js';
 import { escHtml } from '../utils/html.js';
+import { isObservationExample } from '../features/sightings/observationExample.js';
 
-let language = LANGUAGES.find(item => item.id === loadSettings().language) ?? DEFAULT_LANGUAGE;
+const initialLanguage = isObservationExample() ? DEFAULT_LANGUAGE.id : loadSettings().language;
+let language = LANGUAGES.find(item => item.id === initialLanguage) ?? DEFAULT_LANGUAGE;
 export const activeLanguage = () => language;
 export const localeId = () => language.locale;
 

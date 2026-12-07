@@ -110,7 +110,7 @@ export function mountSoundSession(root, onSaved) {
     </div>
     <div class="sound-record-dock" role="group" aria-label="Opnamebediening">
       <button type="button" id="soundRecord" class="btn-primary">${th("Start opname")}</button>
-      <span id="soundElapsed" aria-label="Opnameduur">00:00</span>
+      <span id="soundElapsed" aria-label="${th("Opnameduur")}">00:00</span>
     </div>`;
   const find = id => root.querySelector('#' + id);
   const record = find('soundRecord'), elapsed = find('soundElapsed');
@@ -203,7 +203,7 @@ export function mountSoundSession(root, onSaved) {
     record.disabled = true;
     save.disabled = true;
     pendingFinalization = completion;
-    captureStatus.textContent = 'Opname wordt afgerond…';
+    captureStatus.textContent = t("Opname wordt afgerond…");
     recorder.stop();
     stopTracks();
     stopMonitoring();
@@ -425,7 +425,7 @@ export function mountSoundSession(root, onSaved) {
     starting = true;
     record.disabled = true;
     updateSelection();
-    captureStatus.textContent = 'Wachten op de microfoon…';
+    captureStatus.textContent = t("Wachten op de microfoon…");
     try {
       const input = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },

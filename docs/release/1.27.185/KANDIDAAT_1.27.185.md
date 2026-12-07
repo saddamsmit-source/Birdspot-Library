@@ -30,6 +30,15 @@ De laatste stand van #493 was 52 van 64 workflows geslaagd en 12 mislukt.
 | Guide Photos controleerde de legenda via een te brede selector. | Bron en kaartdekking, Legenda en Bronlinks krijgen elk een rechtstreeks getoetste bediening. |
 | De catalogusbrede browserproef verwachtte een uploadknop op iedere gidskaart en verborgen laagknoppen bij afwezige data. De Waar-kop heeft bewust ruimte voor de kaart en laat de miniatuurfoto weg. | De proef toetst redactionele media, de eigen mediaroute, drie kaartknoppen, expliciete lege lagen, bronlabels, punten per vak, maandbediening, houvast rond de kop, terugnavigatie en focus. |
 
+## Herproeven van de vervolgupdate
+
+| Controle | Correctie |
+|---|---|
+| Mobile Field & Wildlife Editorial mat de foto onder de bestaande minimumhoogte en las het transparante tekstvlak als achtergrond. | Het fotokader voldoet weer aan de minimumhoogte, met behoud van `contain`. De test meet de nieuwe volgorde, afstand tot Vogel vinden en het contrast tegen de zichtbare achtergrond in alle weergaven. |
+| De voorbeeldmodus las taal en weergave uit persoonlijke opslag. | Beide instellingen gebruiken in de voorbeeldmodus hun beginwaarde zonder toegang tot de persoonlijke opslag. De proef instrumenteert lezen en schrijven en vergelijkt de ZIP-inhoud van het testprofiel. |
+| De gidsfotofout was afhankelijk van de browsercache. | De herproef gebruikt een leeg browserprofiel, blokkeert aantoonbaar de werkelijke foto-URL en controleert de foutmelding én het verborgen defecte beeld. |
+| De kaartkop werd gemeten nadat Waar was gesloten. De broedkalenderproef verwachtte in alle weergaven een donker vlak. | De meting loopt met de kaart geopend. De kalender controleert de juiste broedmaanden en de contrasterende lijn en legenda per weergave. |
+
 [CI op de basis](https://github.com/saddamsmit-source/Birdspot-Library/pull/493/checks) · [CI op de kandidaat](https://github.com/saddamsmit-source/Birdspot-Library/pull/494/checks)
 
 Fysieke Samsung Chrome, geïnstalleerde PWA en TalkBack per route blijven onderdeel van de vrijgaveproef.

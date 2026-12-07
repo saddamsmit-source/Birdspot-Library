@@ -282,12 +282,12 @@ document.getElementById('fab').addEventListener('click', () => {
     onSoundSaved: sightings => {
       if (!sightings.length) {
         navigate('species', { force: true });
-        showToast('Eigen opname bij Mijn soortgeluiden bewaard', 'success');
+        showToast(t("Eigen opname bij Mijn soortgeluiden bewaard"), 'success');
         return;
       }
       navigate('map', { force: true, target: { sightingId: sightings[0].id } });
       const count = sightings.length;
-      showToast(count === 1 ? 'Waarneming gepind' : `${count} waarnemingen gepind`, 'success');
+      showToast(count === 1 ? t("Waarneming gepind") : `${count} waarnemingen gepind`, 'success');
     },
   });
 });
@@ -325,7 +325,7 @@ if (example) {
   document.getElementById('birdspotSplashSkip')?.click();
   document.getElementById('birdspotSplash')?.remove();
   document.getElementById('main-view').blur();
-  observationTitle.insertAdjacentHTML('beforeend', '<small class="observation-example-note">Voorbeeldgegevens</small>');
+  observationTitle.insertAdjacentHTML('beforeend', ("<small class=\"observation-example-note\">" + th("Voorbeeldgegevens") + "</small>"));
   if (initialRoute !== 'sightings') recordRoute('sightings', true);
   navigate('sightings', { history: false });
 } else await startApp(initialRoute);
@@ -337,18 +337,18 @@ async function startApp(initialRoute) {
   // Ronde 2B-afronding: plekken uit IndexedDB laden (en migreren) vóór de eerste weergave.
   // Hangt de database (bijv. een oudere versie in een ander tabblad blokkeert de upgrade), dan na
   // 1,5 s toch starten; schrijven wacht dan op IndexedDB en verliest niets.
-  addEventListener('birdspot-db-blocked', () => showToast('Sluit andere Aviandra-tabbladen om de update af te ronden', 'warn', 6000));
+  addEventListener('birdspot-db-blocked', () => showToast(t("Sluit andere Aviandra-tabbladen om de update af te ronden"), 'warn', 6000));
   // Herstelronde 2B (P1): een import of Terugzetten die door een weggevallen tabblad niet afkwam, eerst
   // afronden (terug- of doorrollen) onder de datalock — dus na een lopende bewerking in een ander tabblad.
   // Staat de markering, dan wacht de app daar volledig op vóór hij gegevens gebruikt of wijzigt.
   const recovery = withDataLock(() => recoverOperations()).catch(error => {
     console.error('[journaal] herstel', error);
-    showToast('Een onderbroken herstelactie kon niet worden afgerond. Herlaad Aviandra.', 'error', 8000);
+    showToast(t("Een onderbroken herstelactie kon niet worden afgerond. Herlaad Aviandra."), 'error', 8000);
   });
   // Een schrijver die op een halve herstelstand stuitte (favorieten e.d.): melden en het herstel afronden.
   let recoveryNotice = null;
   addEventListener('birdspot-recovery-pending', () => {
-    showToast('Een onderbroken herstelactie wordt eerst afgerond. Er is niets gewijzigd; probeer het zo opnieuw.', 'warn', 6000);
+    showToast(t("Een onderbroken herstelactie wordt eerst afgerond. Er is niets gewijzigd; probeer het zo opnieuw."), 'warn', 6000);
     recoveryNotice ??= withDataLock(() => recoverOperations()).catch(error => console.error('[journaal] herstel', error)).finally(() => { recoveryNotice = null; });
   });
   if (hasPendingMarker()) await recovery;

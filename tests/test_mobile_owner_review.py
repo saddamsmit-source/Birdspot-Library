@@ -171,14 +171,15 @@ def main():
               const label = el.querySelector('.featured-birds__identification').getBoundingClientRect();
               const media = photo.parentElement;
               const navTop = document.getElementById('app-nav').getBoundingClientRect().top;
-              // 1.27.183 (akkoordbeeld 01): Meer ontdekken boven de foto; na het kader volgt Vogelfotografie.
-              const statsTop = document.querySelector('.home-phototip').getBoundingClientRect().top;
+              const nextAction = document.querySelector('.home-identify').getBoundingClientRect();
+              const explore = document.querySelector('#homeMoreFeatures').getBoundingClientRect();
+              const photography = document.querySelector('.home-phototip').getBoundingClientRect();
               const frame = el.getBoundingClientRect();
               const visiblePhoto = Math.min(rect.bottom, navTop) - Math.max(0, rect.top);
-              const scrollToStats = Math.max(0, statsTop - navTop);
+              const scrollToAction = Math.max(0, nextAction.bottom - navTop);
               return {
                 visiblePhoto,
-                scrollToStats,
+                scrollToAction,
                 photoTop: rect.top,
                 photoHeight: rect.height,
                 captionHeight: caption.getBoundingClientRect().height,
@@ -191,7 +192,9 @@ def main():
                   identificationOverPhoto: label.left >= rect.left && label.right <= rect.right &&
                     label.top >= rect.top && label.bottom <= rect.bottom,
                   controlsBelowPhoto: caption.getBoundingClientRect().top >= rect.bottom - 1,
-                  statsNearPhoto: statsTop >= rect.bottom && scrollToStats < innerHeight / 4,
+                  actionsNearPhoto: nextAction.top >= frame.bottom && nextAction.top - frame.bottom <= 24 &&
+                    nextAction.bottom <= explore.top && explore.bottom <= photography.top && scrollToAction < innerHeight / 4,
+                  fullPhoto: getComputedStyle(photo).objectFit === 'contain' && rect.left >= frame.left && rect.right <= frame.right,
                   noPhotoFilter: getComputedStyle(photo).filter === 'none' && getComputedStyle(photo).maskImage === 'none',
                   noPhotoShade: ['::before', '::after'].every(part => getComputedStyle(media, part).content === 'none'),
                   noPageOverflow: document.documentElement.scrollWidth <= innerWidth + 1,
@@ -280,10 +283,10 @@ def main():
         comparison = open_live_comparison(page,'sp002')
         tip = comparison.locator('.guide-compare-differences').get_by_text('Beide foto’s tonen een volwassen vogel van opzij.',exact=False)
         expect(tip).to_be_visible()
-        themes = ['dark', 'light', '']
+        themes = ['dark', 'medium', 'light', '']
         for theme in themes:
             page.locator('html').evaluate('(html, theme) => html.dataset.theme = theme', theme)
-            assert contrast(tip) >= 4.5
+            assert contrast(tip, '.guide-compare-differences > div') >= 4.5, theme
         tip.screenshot(path=str(SHOTS / 'mobile_owner_comparison_390.png'))
         comparison.get_by_role('button',name='Terug naar soortdetail').click()
         close_species(dove)

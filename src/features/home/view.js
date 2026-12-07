@@ -287,7 +287,7 @@ function buildSkeleton() {
           <span class="section-head__title">${th("Gouden uur")}</span>
         </div>
         <div class="dash-section__loading">
-          <span class="spinner" aria-hidden="true"></span> Zonsinformatie laden…
+          <span class="spinner" aria-hidden="true"></span> ${th("Zonsinformatie laden…")}
         </div>
       </section>
       </div>
@@ -311,12 +311,12 @@ function buildSkeleton() {
       </div>
     </section>
 
-    <button class="home-media-link" id="stat-photos" type="button" data-signature-route="media" data-action-tone="media" aria-label="Open Media">
+    <button class="home-media-link" id="stat-photos" type="button" data-signature-route="media" data-action-tone="media" aria-label="${th("Open Media")}">
       ${appIcon('media')} <span>${th("Media")}</span> <span class="stat-tile__value">—</span><span aria-hidden="true">›</span>
     </button>
 
     <!-- 9:16 cinematic marsh, full lower dashboard background -->
-    <section class="ambient-wetland" id="ambientWetland" aria-label="Rustige bewegende natuurachtergrond">
+    <section class="ambient-wetland" id="ambientWetland" aria-label="${th("Rustige bewegende natuurachtergrond")}">
       ${buildAmbientBackdrop()}
       <div class="ambient-wetland__content">
     <!-- Maandgrafiek -->
@@ -429,7 +429,7 @@ async function loadSunInfo(el, ctx, located) {
 
   if (!SC) {
     section.querySelector('.dash-section__loading').outerHTML =
-      `<div class="dash-section__error">Zonsinformatie niet beschikbaar</div>`;
+      `<div class="dash-section__error">${th("Zonsinformatie niet beschikbaar")}</div>`;
     return;
   }
 
@@ -449,16 +449,16 @@ async function loadSunInfo(el, ctx, located) {
         <div class="sun-row">
           <div class="sun-item">
             ${appIcon('sunrise', 'sun-icon')}
-            <div class="sun-label">Zonsopgang</div>
+            <div class="sun-label">${th("Zonsopgang")}</div>
             <div class="sun-time">${fmtTime(sunrise)}</div>
-            ${Number.isFinite(ghMornEnd?.getTime()) ? `<div class="sun-sub golden">Tot ${fmtTime(ghMornEnd)}</div>` : ''}
+            ${Number.isFinite(ghMornEnd?.getTime()) ? `<div class="sun-sub golden">${th("Tot")} ${fmtTime(ghMornEnd)}</div>` : ''}
           </div>
           <div class="sun-divider"></div>
           <div class="sun-item">
             ${appIcon('sunrise', 'sun-icon')}
             <div class="sun-label">${th("Zonsondergang")}</div>
             <div class="sun-time">${fmtTime(sunset)}</div>
-            ${Number.isFinite(ghEveStart?.getTime()) ? `<div class="sun-sub golden">Vanaf ${fmtTime(ghEveStart)}</div>` : ''}
+            ${Number.isFinite(ghEveStart?.getTime()) ? `<div class="sun-sub golden">${th("Vanaf")} ${fmtTime(ghEveStart)}</div>` : ''}
           </div>
         </div>
         ${isGoldenNow ? ("<div class=\"golden-now\">" + th("Gouden uur nu actief") + "</div>") : ''}
@@ -500,7 +500,7 @@ const LOCATION_ACTIONS = '';
 
 function weatherLoadingMarkup() {
   return `<div class="dash-section__loading home-weather__loading">${weatherTitle()}
-    <span><span class="spinner" aria-hidden="true"></span> Weer laden…</span></div>`;
+    <span><span class="spinner" aria-hidden="true"></span> ${th("Weer laden…")}</span></div>`;
 }
 
 async function loadWeather(el, ctx, located) {
@@ -544,11 +544,11 @@ async function loadWeather(el, ctx, located) {
               <div class="weather-temp">${degrees(c.temperature_2m)}</div>
               <div class="weather-desc">${desc}</div>
             </div>
-            <div class="weather-feels">Voelt als ${degrees(c.apparent_temperature)}</div>
+            <div class="weather-feels">${th("Voelt als")} ${degrees(c.apparent_temperature)}</div>
           </div>
           <div class="weather-meta">
             ${windMarkup(c.wind_speed_10m, c.wind_direction_10m, {compact:true})}
-            ${Number.isFinite(c.relative_humidity_2m) ? `<span class="weather-humidity">${appIcon('drop')}${Math.round(c.relative_humidity_2m)}% vochtigheid</span>` : ''}
+            ${Number.isFinite(c.relative_humidity_2m) ? `<span class="weather-humidity">${appIcon('drop')}${th('{value}% vochtigheid', { value: Math.round(c.relative_humidity_2m) })}</span>` : ''}
           </div>
           ${photoConditionsMarkup({ weather:c })}
           ${location.state === 'gps' ? '' : LOCATION_ACTIONS}
@@ -625,7 +625,7 @@ async function loadRecentSightings(el, ctx) {
     });
 
   } catch (_) {
-    listEl.innerHTML = `<div class="dash-section__error" style="padding:var(--space-12);background:var(--surface);border-radius:var(--r-card)">Waarnemingen niet beschikbaar</div>`;
+    listEl.innerHTML = `<div class="dash-section__error" style="padding:var(--space-12);background:var(--surface);border-radius:var(--r-card)">${th("Waarnemingen niet beschikbaar")}</div>`;
   }
 }
 
@@ -805,17 +805,17 @@ async function loadMonthlyChart(el, ctx) {
     `;
     const left = PAD_L / W * 100;
     const right = (W - PAD_L - barW * months.length) / W * 100;
-    const monthButtons = `<div class="chart-month-actions" role="group" aria-label="Open een maand in het Dagboek"
+    const monthButtons = `<div class="chart-month-actions" role="group" aria-label="${th("Open een maand in het Dagboek")}"
       style="inset-inline:${left}% ${right}%">${months.map(month => month.count
       ? `<button type="button" data-home-month="${month.key}" aria-label="Open ${month.name} in Dagboek, ${month.count} ${month.count === 1 ? 'waarneming' : 'waarnemingen'}"></button>`
       : '<span aria-hidden="true"></span>').join('')}</div>`;
 
-    const legend = `<ul class="chart-key" aria-label="Waarnemingswijzen">${methods.map(([method, label]) =>
+    const legend = `<ul class="chart-key" aria-label="${th("Waarnemingswijzen")}">${methods.map(([method, label]) =>
       `<li><span class="chart-key__swatch chart-method--${method}" aria-hidden="true"></span>${label}</li>`
     ).join('')}</ul>`;
     const counts = `<details class="chart-counts">
       <summary>${th("Bekijk aantallen per maand")}</summary>
-      <table aria-label="Aantallen per waarnemingswijze en maand">
+      <table aria-label="${th("Aantallen per waarnemingswijze en maand")}">
         <thead><tr><th scope="col">${th("Maand")}</th>${methods.map(([, label]) =>
           `<th scope="col">${label}</th>`).join('')}</tr></thead>
         <tbody>${[...months].reverse().map(month =>
@@ -829,7 +829,7 @@ async function loadMonthlyChart(el, ctx) {
     if (ctx.destroyed) return;
     if (loader) loader.outerHTML = `<div class="chart-wrap">
       <div class="chart-viewport"><div class="chart-plot" style="min-width:${W}px">${svg}${monthButtons}</div></div>${legend}
-      <p class="chart-month-hint">Tik op een balk om die maand in je Dagboek te openen.</p>
+      <p class="chart-month-hint">${th("Tik op een balk om die maand in je Dagboek te openen.")}</p>
       ${counts}
     </div>`;
     placeChartScroll(el, ctx);
@@ -878,7 +878,7 @@ async function loadHotspotsMap(el, ctx) {
     const years = [...new Set([currentYear, ...availableYears(sightings)])].sort((a, b) => b - a);
     const yearSelect = section.querySelector('.section-head');
     yearSelect.insertAdjacentHTML('beforeend', `
-      <label class="hotspot-year"><span class="sr-only">Jaar voor hotspots</span>
+      <label class="hotspot-year"><span class="sr-only">${th("Jaar voor hotspots")}</span>
         <select id="hotspotYear">${years.map(year => `<option value="${year}">${year}</option>`).join('')}</select>
       </label>`);
     const select = yearSelect.querySelector('#hotspotYear');
@@ -926,7 +926,7 @@ async function loadHotspotsMap(el, ctx) {
   } catch (_) {
     if (ctx.destroyed) return;
     setStatVal(el, 'stat-hotspot', '—');
-    if (loader?.isConnected) loader.outerHTML = '<div class="dash-section__error">Je hotspots konden niet worden geladen.</div>';
+    if (loader?.isConnected) loader.outerHTML = ("<div class=\"dash-section__error\">" + th("Je hotspots konden niet worden geladen.") + "</div>");
   }
 }
 
@@ -956,7 +956,7 @@ function loadLocationCards(el, ctx, { fresh = false } = {}) {
 
 function refreshLocationCards(el, ctx, options) {
   const loaders = {
-    sunSection: '<div class="dash-section__loading"><span class="spinner" aria-hidden="true"></span> Zonsinformatie laden…</div>',
+    sunSection: ("<div class=\"dash-section__loading\"><span class=\"spinner\" aria-hidden=\"true\"></span> " + th("Zonsinformatie laden…") + "</div>"),
     weatherSection: weatherLoadingMarkup(),
   };
   for (const [id, markup] of Object.entries(loaders)) {
