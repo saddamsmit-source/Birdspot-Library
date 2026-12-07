@@ -125,7 +125,7 @@ def verified_fallbacks(page, origin):
             expect(month.get_by_text('Maandgegevens zijn nog niet beschikbaar.')).to_be_visible()
             expect(month.get_by_role('slider')).to_have_count(0)
         elif sid == 'sp007':
-            expect(month.get_by_text('Maandgegevens zijn nog niet beschikbaar.')).to_be_visible()
+            expect(month.get_by_text('Kaartgegevens zijn nog niet beschikbaar.')).to_be_visible()
             expect(month.locator('svg.guide-month-svg')).to_have_count(0)
             habitat = bird.get_by_text('Leefgebied',exact=True).locator('visible=true')
             habitat.click()

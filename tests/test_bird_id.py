@@ -175,7 +175,7 @@ def profile_photo(page, output):
     expect(page.locator('#profileAvatarStatus')).to_have_text('Profielfoto opgeslagen.')
     assert page.locator('.profile-photo__preview img').get_attribute('src') != old
     screenshot(page, output, 'na-08-account-afbeelding')
-    page.locator('#appBack').click()
+    page.locator('.profile-back').click()
     expect(page.locator('#appAccountButton img')).to_be_visible()
     screenshot(page, output, 'na-09-persoonsknop-afbeelding')
     page.reload(wait_until='domcontentloaded')
@@ -305,7 +305,7 @@ def main_flow(browser, url, output, download):
                 assert b'private-metadata' not in archive.read(filename)
     page.locator('#profileAvatarRemove').click()
     expect(page.locator('#profileAvatarStatus')).to_have_text('Profielfoto verwijderd.')
-    page.locator('#appBack').click()
+    page.locator('.profile-back').click()
     expect(page.locator('#appAccountButton img')).to_have_count(0)
     page.wait_for_function('navigator.serviceWorker.controller', timeout=45000)
     context.set_offline(True)

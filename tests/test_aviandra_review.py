@@ -6,7 +6,7 @@ import re
 import threading
 from pathlib import Path
 
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, expect, sync_playwright
 
 from test_cinematic_wetland import Quiet, Server
 
@@ -20,7 +20,11 @@ def open_app(page, origin):
     page.goto(origin, wait_until='domcontentloaded')
     skip = page.locator('#birdspotSplashSkip')
     if skip.is_visible():
-        skip.click()
+        try:
+            skip.click(timeout=1500)
+        except PlaywrightTimeoutError:
+            # The intro may have finished while Playwright waited for a stable tap target.
+            pass
     page.locator('#birdspotSplash').wait_for(state='detached')
     expect(page.locator('#homeSearchTrigger')).to_be_visible()
 

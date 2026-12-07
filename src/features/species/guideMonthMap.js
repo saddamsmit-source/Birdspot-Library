@@ -137,7 +137,8 @@ function layerMarkup(bird, layer, month) {
   const label = MONTH_NAMES[month - 1];
   if (!available(bird.id, layer)) {
     const message = {
-      records: NO_MONTHS,
+      records: available(bird.id, 'annual') || available(bird.id, 'breed') || available(bird.id, 'winter')
+        ? NO_MONTHS : 'Kaartgegevens zijn nog niet beschikbaar.',
       annual: 'Voor deze soort zijn geen gegevens voor een jaarrondkaart beschikbaar.',
       breed: 'Voor deze soort zijn geen gegevens voor een broedkaart beschikbaar.',
     }[layer];

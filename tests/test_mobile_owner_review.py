@@ -202,7 +202,7 @@ def main():
             assert contrast(cta) >= 4.5
             assert hero.locator('.featured-birds__identification').evaluate("""el => {
               const style = getComputedStyle(el);
-              return style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.backgroundImage === 'none' &&
+              return style.backgroundImage.startsWith('linear-gradient(') &&
                 getComputedStyle(el.querySelector('h2')).textShadow !== 'none';
             }""")
             if width == 390:
