@@ -8,7 +8,7 @@
 | Norm | `docs/BIRDSPOT_KWALITEITSNORM.md` v1.11 |
 | Eigenaarbesluiten | ANWB NOT TESTED, verder met daadwerkelijk geraadpleegde bronnen; bestaande frequentieklassen; KB-01/H3-01 intact |
 | Beoordelaar | Claude (Opus 5.5) — eigen beoordeling, geen onafhankelijke review |
-| Status | **B02-R1 · BEHANDELD · OPEN INHOUDSPUNTEN · WACHT OP AKKOORD** · release HOLD |
+| Status | **B02-R1 · DOOR EIGENAAR GEACCEPTEERD ALS WERKCHECKPOINT (07-12-2026 15:10)** op `6aa21153795ca3526603eff3f88b3cd8a6813226` · 64/64 GitHub-checks geslaagd op die SHA · 0 volledig geverifieerd · release HOLD |
 | Revisie | R1 (07-12-2026 13:56, eigenaaropdracht): Havik-wenkbrauw juveniel consistent, sexen van jongen, Buizerd-rui gesplitst naar moment en leeftijdsklasse, kaart- en naambewijs Havik. |
 
 Hergebruik: eerdere F3-REV2-R02/R03-bronnen (BG_BUZZ, NAT_*, BTO_RPBUZ, CL_RPB, BZ_WESPD, VS_WESPD) blijven geldig voor hun claims; de leidende pagina's zijn op 07-12-2026 opnieuw gelezen.
@@ -38,7 +38,7 @@ Hergebruik: eerdere F3-REV2-R02/R03-bronnen (BG_BUZZ, NAT_*, BTO_RPBUZ, CL_RPB, 
 |---|---|
 | Identiteit | VERIFIED (GBIF 2480537 ACCEPTED). |
 | Kleurvormen | **Aangevuld.** Meestal middenbruin met donker borstschild boven een lichte halfronde band en kommavormige polsvlekken; lichte vogels bijna wit op kop, onderzijde en ondervleugel met kleinere polsvlekken; de donkerste lijken op Bruine Kiekendief (BirdGuides, VB, Blasco-Zumeta). |
-| Leeftijd en rui | **Aangevuld, R1 gepreciseerd.** Juveniel: lichtbruine iris, gestreepte onderzijde, lichte dekveerranden, smalle staarteindband, vage vleugelachterrand. Volwassen: donkere iris, dwarsbanden, brede eindband en achterrand. **Rui:** lichaamsveren vanaf november; staart- en slagpennen starten in maart–april van het tweede kalenderjaar; die rui is vaak onvolledig, met dan 2–5 oude buitenste handpennen en enkele armpennen. **Leeftijdskenmerken herfst 2e tot voorjaar 3e kalenderjaar:** na volledige rui als volwassen maar met tussenliggende, vaak tweekleurige iris; na onvolledige rui oude jeugdpennen korter, puntiger en verbleekt en jeugdstrepen tussen volwassen dwarsbanden. Zelden nog 1–2 oude buitenste handpennen in het derde jaar. Volwassen rui na de broedtijd, meestal klaar in oktober (BZ_BUZ). |
+| Leeftijd en rui | **Aangevuld, R1 gepreciseerd.** Juveniel: lichtbruine iris, gestreepte onderzijde, lichte dekveerranden, smalle staarteindband, vage vleugelachterrand. Volwassen: donkere iris, dwarsbanden, brede eindband en achterrand. **Rui:** lichaamsveren vanaf november; staart- en slagpennen starten in maart–april van het tweede kalenderjaar; die rui is vaak onvolledig, met dan 2–5 oude buitenste handpennen en enkele armpennen. **Leeftijdskenmerken herfst 2e tot voorjaar 3e kalenderjaar:** na volledige rui als volwassen maar met tussenliggende, vaak tweekleurige iris; na onvolledige rui oude jeugdpennen korter, puntiger en verbleekt; soms blijven jeugdstrepen tussen volwassen dwarsbanden zichtbaar. Zelden nog 1–2 oude buitenste handpennen in het derde jaar. Volwassen rui na de broedtijd, meestal klaar in oktober (BZ_BUZ). |
 | Geslacht | Kleed gelijk; vrouwtjes gemiddeld groter met te veel overlap om te sexen (Blasco-Zumeta). |
 | Silhouet | **Gecorrigeerd.** Veldtekst 'afgeronde staart' vervangen door 'relatief korte staart': VB noemt afgerond, BirdGuides hoekig (bestaande discrepantie). Zweven in ondiepe V toegevoegd. |
 | Ruigpootbuizerd | **Uitgewerkt.** Staart van onderen per leeftijd en geslacht, poten (bevedering tot de tenen), onderzijde/buikschild en polsvlekken, vleugelslag; bidden onderscheidt niet. Alle 'helpt'; pas een combinatie maakt het sterk (VB_BVR). |
@@ -83,7 +83,7 @@ Alleen eisen voor toekomstige eigen beelden en 3D. **E** essentieel, **O** optio
 - E · lichte vogel van onderen: bijna witte kop, onderzijde en ondervleugel, kleinere polsvlekken; paar met Ruigpootbuizerd met staart gespreid (BG_BUZZ, VB_BVR).
 - E · zwevend vooraanzicht: vleugels in ondiepe V; paar met vlak zwevende Wespendief (VB_BW).
 - E · juveniel van onderen: gestreepte onderzijde, smalle eindband, vage achterrand (BZ_BUZ, BG_BUZZ).
-- B · herfst 2e tot voorjaar 3e kalenderjaar na onvolledige rui: 2–5 oude buitenste handpennen, korter, puntiger en verbleekt; jeugdstrepen tussen dwarsbanden; tussenliggende, vaak tweekleurige iris (BZ_BUZ). Na volledige rui alleen de iris als leeftijdskenmerk.
+- B · herfst 2e tot voorjaar 3e kalenderjaar na onvolledige rui: 2–5 oude buitenste handpennen, korter, puntiger en verbleekt; soms zichtbare jeugdstrepen tussen dwarsbanden; tussenliggende, vaak tweekleurige iris (BZ_BUZ). Na volledige rui alleen de iris als leeftijdskenmerk.
 - O · donkere vogel; O · kop met iris per leeftijd. B · poten zittend (bevedering boven de voet) tegenover Ruigpootbuizerd.
 
 **sp006 Sperwer** — ca. 28–40 cm, spanwijdte ca. 60–75 cm; korte rechthoekige vleugels, lange staart met recht afgesneden hoeken, weinig uitstekende kop, lange dunne gele poten.

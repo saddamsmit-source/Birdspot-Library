@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 7,
   "technisch_getoetst": 7,
-  "eigenaar_geaccepteerd": 4,
+  "eigenaar_geaccepteerd": 7,
   "volgende_id": "sp008"
  },
  "batches": [
@@ -23,15 +23,19 @@
    "status": "GEACCEPTEERD ALS WERKCHECKPOINT",
    "revisie": "R1 · 07-12-2026",
    "akkoord": "eigenaar 07-12-2026 12:10 op 9a6e6e70a00f8ddc9f41971afd5be56a13a86e8a",
-   "release": "HOLD"
+   "release": "HOLD",
+   "ci": "50/50 GitHub-checks geslaagd op 9a6e6e70a00f8ddc9f41971afd5be56a13a86e8a"
   },
   {
    "id": "B02",
    "bereik": "sp005–sp007",
    "datum": "2026-12-07",
    "dossier": "docs/catalogus/CATALOGUS_B02_SP005-SP007_2026-12-07_DRAFT.md",
-   "status": "WACHT OP AKKOORD",
-   "revisie": "R1 · 07-12-2026"
+   "status": "GEACCEPTEERD ALS WERKCHECKPOINT",
+   "revisie": "R1 · 07-12-2026",
+   "akkoord": "eigenaar 07-12-2026 15:10 op 6aa21153795ca3526603eff3f88b3cd8a6813226",
+   "ci": "64/64 GitHub-checks geslaagd op 6aa21153795ca3526603eff3f88b3cd8a6813226",
+   "release": "HOLD"
   }
  ],
  "soorten": {
@@ -146,7 +150,8 @@
     "B01-8",
     "B01-10"
    ],
-   "fotoDossier": "B02 §4 sp005"
+   "fotoDossier": "B02 §4 sp005",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026 (B02-R1)"
   },
   "sp006": {
    "uitkomst": {
@@ -166,7 +171,8 @@
     "B01-8",
     "B01-10"
    ],
-   "fotoDossier": "B02 §4 sp006"
+   "fotoDossier": "B02 §4 sp006",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026 (B02-R1)"
   },
   "sp007": {
    "uitkomst": {
@@ -187,7 +193,8 @@
     "B02-8",
     "B01-10"
    ],
-   "fotoDossier": "B02 §4 sp007"
+   "fotoDossier": "B02 §4 sp007",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026 (B02-R1)"
   }
  },
  "opgeloste_punten": [
@@ -213,6 +220,11 @@
    "datum": "2026-12-07",
    "punt": "B01-8",
    "besluit": "Open; coördinaatgebaseerde herbouw apart voorleggen"
+  },
+  {
+   "datum": "2026-12-07",
+   "punt": "B02-R1",
+   "besluit": "Geaccepteerd als werkcheckpoint met open punten; B01-8 en B02-5 blijven afzonderlijke besluiten"
   }
  ]
 }

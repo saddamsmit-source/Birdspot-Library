@@ -7503,7 +7503,7 @@ const DATA = {
     },
     {
      "topic": "leeftijd",
-     "text": "Rui van jonge vogels: lichaamsveren vanaf november; staart- en slagpennen vanaf maart–april van het tweede kalenderjaar. Die rui is vaak onvolledig: dan blijven twee tot vijf buitenste handpennen en enkele armpennen oud. Herfst tweede tot voorjaar derde kalenderjaar: na een volledige rui als volwassen, maar met een tussenliggende, vaak tweekleurige iris; na een onvolledige rui met oude jeugdpennen die korter, puntiger en verbleekt zijn, en op de onderzijde jeugdstrepen tussen volwassen dwarsbanden. Een enkele vogel houdt tot in het derde jaar nog één of twee oude buitenste handpennen. Volwassen vogels ruien na de broedtijd, meestal klaar in oktober.",
+     "text": "Rui van jonge vogels: lichaamsveren vanaf november; staart- en slagpennen vanaf maart–april van het tweede kalenderjaar. Die rui is vaak onvolledig: dan blijven twee tot vijf buitenste handpennen en enkele armpennen oud. Herfst tweede tot voorjaar derde kalenderjaar: na een volledige rui als volwassen, maar met een tussenliggende, vaak tweekleurige iris; na een onvolledige rui met oude jeugdpennen die korter, puntiger en verbleekt zijn; op de onderzijde blijven soms jeugdstrepen tussen volwassen dwarsbanden zichtbaar. Een enkele vogel houdt tot in het derde jaar nog één of twee oude buitenste handpennen. Volwassen vogels ruien na de broedtijd, meestal klaar in oktober.",
      "sources": [
       "BZ_BUZ"
      ]
