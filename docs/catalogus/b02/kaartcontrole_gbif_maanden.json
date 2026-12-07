@@ -1,0 +1,641 @@
+{
+ "_uitleg": "Bandbreedtecontrole van maandtotalen: GBIF-maandfacet tussen zichtbare meldingen + 1 en + 4 per afgeschermd vak (landelijke maandtotalen, geen vakcontrole). Filters en equivalentie als in docs/catalogus/b01/kaartcontrole_gbif_maanden.json.",
+ "bronmomenten": {
+  "jaarrondlaag": "08-11-2026",
+  "maandlaag": "03-12-2026",
+  "controle": "07-12-2026"
+ },
+ "gbifKeys": {
+  "sp005": 2480537,
+  "sp006": 2480637,
+  "sp007": "geen kaart (referentietoestand)"
+ },
+ "totaal2020_2025": {
+  "sp005": 38503,
+  "sp006": 8888
+ },
+ "maanden": {
+  "sp005": [
+   {
+    "maand": 1,
+    "gbif": 3309,
+    "zichtbaar": 3268,
+    "afgeschermdeVakken": 16,
+    "ondergrens": 3284,
+    "bovengrens": 3332,
+    "binnenBand": true
+   },
+   {
+    "maand": 2,
+    "gbif": 3094,
+    "zichtbaar": 3046,
+    "afgeschermdeVakken": 20,
+    "ondergrens": 3066,
+    "bovengrens": 3126,
+    "binnenBand": true
+   },
+   {
+    "maand": 3,
+    "gbif": 4370,
+    "zichtbaar": 4331,
+    "afgeschermdeVakken": 15,
+    "ondergrens": 4346,
+    "bovengrens": 4391,
+    "binnenBand": true
+   },
+   {
+    "maand": 4,
+    "gbif": 4747,
+    "zichtbaar": 4735,
+    "afgeschermdeVakken": 7,
+    "ondergrens": 4742,
+    "bovengrens": 4763,
+    "binnenBand": true
+   },
+   {
+    "maand": 5,
+    "gbif": 4300,
+    "zichtbaar": 4272,
+    "afgeschermdeVakken": 10,
+    "ondergrens": 4282,
+    "bovengrens": 4312,
+    "binnenBand": true
+   },
+   {
+    "maand": 6,
+    "gbif": 2618,
+    "zichtbaar": 2600,
+    "afgeschermdeVakken": 8,
+    "ondergrens": 2608,
+    "bovengrens": 2632,
+    "binnenBand": true
+   },
+   {
+    "maand": 7,
+    "gbif": 2425,
+    "zichtbaar": 2383,
+    "afgeschermdeVakken": 18,
+    "ondergrens": 2401,
+    "bovengrens": 2455,
+    "binnenBand": true
+   },
+   {
+    "maand": 8,
+    "gbif": 2746,
+    "zichtbaar": 2721,
+    "afgeschermdeVakken": 12,
+    "ondergrens": 2733,
+    "bovengrens": 2769,
+    "binnenBand": true
+   },
+   {
+    "maand": 9,
+    "gbif": 3002,
+    "zichtbaar": 2976,
+    "afgeschermdeVakken": 11,
+    "ondergrens": 2987,
+    "bovengrens": 3020,
+    "binnenBand": true
+   },
+   {
+    "maand": 10,
+    "gbif": 3044,
+    "zichtbaar": 3006,
+    "afgeschermdeVakken": 17,
+    "ondergrens": 3023,
+    "bovengrens": 3074,
+    "binnenBand": true
+   },
+   {
+    "maand": 11,
+    "gbif": 2281,
+    "zichtbaar": 2226,
+    "afgeschermdeVakken": 23,
+    "ondergrens": 2249,
+    "bovengrens": 2318,
+    "binnenBand": true
+   },
+   {
+    "maand": 12,
+    "gbif": 2567,
+    "zichtbaar": 2518,
+    "afgeschermdeVakken": 20,
+    "ondergrens": 2538,
+    "bovengrens": 2598,
+    "binnenBand": true
+   }
+  ],
+  "sp006": [
+   {
+    "maand": 1,
+    "gbif": 696,
+    "zichtbaar": 647,
+    "afgeschermdeVakken": 26,
+    "ondergrens": 673,
+    "bovengrens": 751,
+    "binnenBand": true
+   },
+   {
+    "maand": 2,
+    "gbif": 650,
+    "zichtbaar": 562,
+    "afgeschermdeVakken": 38,
+    "ondergrens": 600,
+    "bovengrens": 714,
+    "binnenBand": true
+   },
+   {
+    "maand": 3,
+    "gbif": 849,
+    "zichtbaar": 785,
+    "afgeschermdeVakken": 31,
+    "ondergrens": 816,
+    "bovengrens": 909,
+    "binnenBand": true
+   },
+   {
+    "maand": 4,
+    "gbif": 1074,
+    "zichtbaar": 1015,
+    "afgeschermdeVakken": 29,
+    "ondergrens": 1044,
+    "bovengrens": 1131,
+    "binnenBand": true
+   },
+   {
+    "maand": 5,
+    "gbif": 650,
+    "zichtbaar": 586,
+    "afgeschermdeVakken": 32,
+    "ondergrens": 618,
+    "bovengrens": 714,
+    "binnenBand": true
+   },
+   {
+    "maand": 6,
+    "gbif": 366,
+    "zichtbaar": 288,
+    "afgeschermdeVakken": 40,
+    "ondergrens": 328,
+    "bovengrens": 448,
+    "binnenBand": true
+   },
+   {
+    "maand": 7,
+    "gbif": 457,
+    "zichtbaar": 368,
+    "afgeschermdeVakken": 45,
+    "ondergrens": 413,
+    "bovengrens": 548,
+    "binnenBand": true
+   },
+   {
+    "maand": 8,
+    "gbif": 727,
+    "zichtbaar": 649,
+    "afgeschermdeVakken": 36,
+    "ondergrens": 685,
+    "bovengrens": 793,
+    "binnenBand": true
+   },
+   {
+    "maand": 9,
+    "gbif": 876,
+    "zichtbaar": 812,
+    "afgeschermdeVakken": 31,
+    "ondergrens": 843,
+    "bovengrens": 936,
+    "binnenBand": true
+   },
+   {
+    "maand": 10,
+    "gbif": 1189,
+    "zichtbaar": 1122,
+    "afgeschermdeVakken": 29,
+    "ondergrens": 1151,
+    "bovengrens": 1238,
+    "binnenBand": true
+   },
+   {
+    "maand": 11,
+    "gbif": 692,
+    "zichtbaar": 635,
+    "afgeschermdeVakken": 30,
+    "ondergrens": 665,
+    "bovengrens": 755,
+    "binnenBand": true
+   },
+   {
+    "maand": 12,
+    "gbif": 662,
+    "zichtbaar": 580,
+    "afgeschermdeVakken": 37,
+    "ondergrens": 617,
+    "bovengrens": 728,
+    "binnenBand": true
+   }
+  ]
+ },
+ "vakniveau_intern": {
+  "sp005": {
+   "cellen": 94,
+   "ok": 60,
+   "onderDrempelConsistent": 3,
+   "afwijkend": [
+    {
+     "c": 718,
+     "year": "geen",
+     "lo": 59,
+     "hi": 68
+    },
+    {
+     "c": 720,
+     "year": 280,
+     "lo": 274,
+     "hi": 274
+    },
+    {
+     "c": 722,
+     "year": 158,
+     "lo": 143,
+     "hi": 149
+    },
+    {
+     "c": 782,
+     "year": 122,
+     "lo": 51,
+     "hi": 69
+    },
+    {
+     "c": 784,
+     "year": 208,
+     "lo": 214,
+     "hi": 214
+    },
+    {
+     "c": 786,
+     "year": 840,
+     "lo": 854,
+     "hi": 854
+    },
+    {
+     "c": 787,
+     "year": 269,
+     "lo": 278,
+     "hi": 278
+    },
+    {
+     "c": 914,
+     "year": 250,
+     "lo": 255,
+     "hi": 255
+    },
+    {
+     "c": 915,
+     "year": 37,
+     "lo": 42,
+     "hi": 66
+    },
+    {
+     "c": 976,
+     "year": 336,
+     "lo": 360,
+     "hi": 360
+    },
+    {
+     "c": 977,
+     "year": 150,
+     "lo": 251,
+     "hi": 251
+    },
+    {
+     "c": 979,
+     "year": 50,
+     "lo": 30,
+     "hi": 45
+    },
+    {
+     "c": 1040,
+     "year": 422,
+     "lo": 398,
+     "hi": 398
+    },
+    {
+     "c": 1041,
+     "year": 541,
+     "lo": 440,
+     "hi": 440
+    },
+    {
+     "c": 1043,
+     "year": 314,
+     "lo": 282,
+     "hi": 282
+    },
+    {
+     "c": 1107,
+     "year": 98,
+     "lo": 124,
+     "hi": 130
+    },
+    {
+     "c": 1163,
+     "year": 217,
+     "lo": 215,
+     "hi": 215
+    },
+    {
+     "c": 1169,
+     "year": 565,
+     "lo": 566,
+     "hi": 566
+    },
+    {
+     "c": 1227,
+     "year": 324,
+     "lo": 334,
+     "hi": 334
+    },
+    {
+     "c": 1228,
+     "year": 453,
+     "lo": 458,
+     "hi": 458
+    },
+    {
+     "c": 1289,
+     "year": 267,
+     "lo": 82,
+     "hi": 91
+    },
+    {
+     "c": 1290,
+     "year": 427,
+     "lo": 406,
+     "hi": 406
+    },
+    {
+     "c": 1291,
+     "year": 325,
+     "lo": 277,
+     "hi": 277
+    },
+    {
+     "c": 1292,
+     "year": 297,
+     "lo": 292,
+     "hi": 292
+    },
+    {
+     "c": 1296,
+     "year": 564,
+     "lo": 446,
+     "hi": 446
+    },
+    {
+     "c": 1297,
+     "year": 231,
+     "lo": 222,
+     "hi": 222
+    },
+    {
+     "c": 1353,
+     "year": 1762,
+     "lo": 1945,
+     "hi": 1945
+    },
+    {
+     "c": 1354,
+     "year": 43,
+     "lo": 54,
+     "hi": 78
+    },
+    {
+     "c": 1355,
+     "year": 57,
+     "lo": 87,
+     "hi": 102
+    },
+    {
+     "c": 1360,
+     "year": 206,
+     "lo": 324,
+     "hi": 324
+    },
+    {
+     "c": 1361,
+     "year": 112,
+     "lo": 121,
+     "hi": 124
+    }
+   ]
+  },
+  "sp006": {
+   "cellen": 95,
+   "ok": 60,
+   "onderDrempelConsistent": 7,
+   "afwijkend": [
+    {
+     "c": 718,
+     "year": 64,
+     "lo": 12,
+     "hi": 18
+    },
+    {
+     "c": 782,
+     "year": 13,
+     "lo": 56,
+     "hi": 80
+    },
+    {
+     "c": 784,
+     "year": 19,
+     "lo": 23,
+     "hi": 35
+    },
+    {
+     "c": 786,
+     "year": 150,
+     "lo": 158,
+     "hi": 161
+    },
+    {
+     "c": 977,
+     "year": 17,
+     "lo": 28,
+     "hi": 46
+    },
+    {
+     "c": 978,
+     "year": 6,
+     "lo": 13,
+     "hi": 25
+    },
+    {
+     "c": 1039,
+     "year": 406,
+     "lo": 404,
+     "hi": 404
+    },
+    {
+     "c": 1040,
+     "year": 73,
+     "lo": 41,
+     "hi": 59
+    },
+    {
+     "c": 1041,
+     "year": 168,
+     "lo": 145,
+     "hi": 148
+    },
+    {
+     "c": 1042,
+     "year": 136,
+     "lo": 122,
+     "hi": 125
+    },
+    {
+     "c": 1043,
+     "year": 78,
+     "lo": 51,
+     "hi": 69
+    },
+    {
+     "c": 1104,
+     "year": 108,
+     "lo": 121,
+     "hi": 121
+    },
+    {
+     "c": 1107,
+     "year": 15,
+     "lo": 29,
+     "hi": 53
+    },
+    {
+     "c": 1165,
+     "year": 134,
+     "lo": 135,
+     "hi": 135
+    },
+    {
+     "c": 1227,
+     "year": 95,
+     "lo": 107,
+     "hi": 110
+    },
+    {
+     "c": 1229,
+     "year": 168,
+     "lo": 171,
+     "hi": 171
+    },
+    {
+     "c": 1289,
+     "year": 76,
+     "lo": 33,
+     "hi": 45
+    },
+    {
+     "c": 1290,
+     "year": 117,
+     "lo": 100,
+     "hi": 106
+    },
+    {
+     "c": 1291,
+     "year": 61,
+     "lo": 29,
+     "hi": 47
+    },
+    {
+     "c": 1294,
+     "year": 77,
+     "lo": 52,
+     "hi": 67
+    },
+    {
+     "c": 1295,
+     "year": 210,
+     "lo": 197,
+     "hi": 200
+    },
+    {
+     "c": 1296,
+     "year": 88,
+     "lo": 22,
+     "hi": 46
+    },
+    {
+     "c": 1353,
+     "year": 74,
+     "lo": 109,
+     "hi": 115
+    },
+    {
+     "c": 1354,
+     "year": 7,
+     "lo": 17,
+     "hi": 32
+    },
+    {
+     "c": 1355,
+     "year": "geen",
+     "lo": 7,
+     "hi": 28
+    },
+    {
+     "c": 1358,
+     "year": "geen",
+     "lo": 8,
+     "hi": 32
+    },
+    {
+     "c": 1359,
+     "year": 35,
+     "lo": 40,
+     "hi": 55
+    },
+    {
+     "c": 1360,
+     "year": 36,
+     "lo": 87,
+     "hi": 96
+    }
+   ]
+  }
+ },
+ "vakniveau_gbif_coordinaten": [
+  {
+   "soort": "sp005",
+   "vak": 718,
+   "gbif": 47,
+   "jaarrond": null,
+   "maanden": "59–68"
+  },
+  {
+   "soort": "sp005",
+   "vak": 782,
+   "gbif": 75,
+   "jaarrond": 122,
+   "maanden": "51–69"
+  },
+  {
+   "soort": "sp006",
+   "vak": 718,
+   "gbif": 17,
+   "jaarrond": 64,
+   "maanden": "12–18"
+  },
+  {
+   "soort": "sp006",
+   "vak": 782,
+   "gbif": 60,
+   "jaarrond": 13,
+   "maanden": "56–80"
+  }
+ ],
+ "conclusie": "Beperkt tot de vier onderzochte vakken: Buizerd 718/782 coördinaten 47/75 (som 122), jaarrond 0/122; Sperwer 17/60 (77), jaarrond 64/13 (77), maandlaag ligt dichter bij de coördinaten. Geen ontbrekende bronwaarnemingen bevestigd; geen kaartdata gewijzigd; valt onder B01-8.",
+ "sp007": "Havik heeft bewust geen soortkaart: eigenaarreferentie 'Havik zonder kaart' (docs/design/AVIANDRA_MAANDKAART_REFERENTIES_2026-12-05.md, docs/data/SPECIES_DISTRIBUTION.md). De app toont een kaartmelding met Leefgebied. Niet gewijzigd."
+}

@@ -59,16 +59,16 @@ export const LIFE = Object.freeze({
    "broods": "1",
    "months": "apr-mei"
   },
-  "diet": "Muizen, woelmuizen, regenwormen, jonge konijnen, aas",
+  "diet": "Woelmuizen, jonge konijnen, regenwormen, kevers, amfibieën en aas",
   "behaviour": "Zit vaak langs wegen op palen; cirkelt met vleugels in ondiepe V",
-  "migration": "Standvogel; in de winter extra Buizerds uit het noorden en oosten",
+  "migration": "Grotendeels standvogel; in de winter Buizerds uit Noord-Duitsland en Scandinavië, najaarstrek vooral in oktober",
   "voice": "Miauwend \"pieuw\" in vlucht"
  },
  "sp006": {
   "breeding": {
    "period": "apr–jun",
    "nest": "Meestal dicht tegen de stam in dicht bos, vaak in een jonge naaldboom.",
-   "eggs": "4–5",
+   "eggs": "4–6",
    "incubation": "32–34 dagen",
    "fledging": "26–30 dagen",
    "broods": "1",
@@ -76,7 +76,7 @@ export const LIFE = Object.freeze({
   },
   "diet": "Vooral kleine zangvogels. Vrouwtjes vangen ook grotere vogels, soms tot het formaat van een Turkse tortel.",
   "behaviour": "Verrassingsaanval laag langs heggen en tuinen; vlucht met snelle slagen en korte glijvluchten",
-  "migration": "Standvogel; in najaar en winter ook doortrekkers uit het noorden",
+  "migration": "Grotendeels standvogel; noordelijke vogels trekken door in oktober–begin november en half maart–half april",
   "voice": "Bij het nest een vrij hoog, snel gekekker. Daarnaast is een hoge, schrille roep te horen."
  },
  "sp007": {
@@ -91,7 +91,7 @@ export const LIFE = Object.freeze({
   },
   "diet": "Vooral vogels rond duifgrootte. Ook grotere en kleinere vogels en zoogdieren zoals konijn en eekhoorn.",
   "behaviour": "Jaagt verborgen vanuit bos; balts boven het bos in het vroege voorjaar",
-  "migration": "Standvogel",
+  "migration": "Standvogel; blijft in de omgeving van de broedplaats",
   "voice": "Bij het nest een diep, meestal trager gekekker dan bij de Sperwer. Ook hoge, klagende roepen en bedelroepen van jongen."
  },
  "sp008": {

@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 4,
+  "behandeld": 7,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 4,
-  "technisch_getoetst": 4,
+  "behandeld_met_open_inhoudspunten": 7,
+  "technisch_getoetst": 7,
   "eigenaar_geaccepteerd": 4,
-  "volgende_id": "sp005"
+  "volgende_id": "sp008"
  },
  "batches": [
   {
@@ -24,6 +24,13 @@
    "revisie": "R1 · 07-12-2026",
    "akkoord": "eigenaar 07-12-2026 12:10 op 9a6e6e70a00f8ddc9f41971afd5be56a13a86e8a",
    "release": "HOLD"
+  },
+  {
+   "id": "B02",
+   "bereik": "sp005–sp007",
+   "datum": "2026-12-07",
+   "dossier": "docs/catalogus/CATALOGUS_B02_SP005-SP007_2026-12-07_DRAFT.md",
+   "status": "WACHT OP AKKOORD"
   }
  ],
  "soorten": {
@@ -118,6 +125,67 @@
    ],
    "fotoDossier": "§5 sp004",
    "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026"
+  },
+  "sp005": {
+   "uitkomst": {
+    "identiteit": "VERIFIED",
+    "kleurvormen": "AANGEVULD",
+    "leeftijd_rui": "AANGEVULD",
+    "silhouet": "GECORRIGEERD (staarthoeken neutraal)",
+    "ruigpootbuizerd": "UITGEWERKT (helpt, combinatie)",
+    "wespendief": "UITGEWERKT",
+    "status": "AANGEVULD (Sovon)",
+    "broedbiologie": "VB; Sovon-verschil open",
+    "kaart": "PARTIALLY TESTED (bandbreedte 12/12; vakniveau B01-8)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B02-1",
+    "B02-2",
+    "B01-8",
+    "B01-10"
+   ],
+   "fotoDossier": "B02 §4 sp005"
+  },
+  "sp006": {
+   "uitkomst": {
+    "identiteit": "VERIFIED",
+    "geslacht_leeftijd": "AANGESCHERPT",
+    "sperwer_havik": "CONCREET PER LEEFTIJD/GESLACHT",
+    "status": "TREND AANGEVULD (Sovon)",
+    "broedbiologie": "legsel Sovon 4–6; broedduur-verschil open",
+    "kaart": "PARTIALLY TESTED (bandbreedte 12/12; vakniveau B01-8)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B02-1",
+    "B02-3",
+    "B02-4",
+    "B02-7",
+    "B01-8",
+    "B01-10"
+   ],
+   "fotoDossier": "B02 §4 sp006"
+  },
+  "sp007": {
+   "uitkomst": {
+    "identiteit": "NAAM VOLGENS NL-LIJST; IOC-afwijking open",
+    "leeftijd_geslacht": "AANGEVULD (iris, wenkbrauw, 2e herfst)",
+    "havik_sperwer": "CONCREET PER LEEFTIJD/GESLACHT",
+    "leefgebied": "REGIO STEDELIJK + AGRARISCH",
+    "status": "AANGEVULD (Sovon)",
+    "broedbiologie": "VB; Sovon-verschil open",
+    "kaart": "BEWUST GEEN KAART (eigenaarreferentie)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B02-1",
+    "B02-4",
+    "B02-5",
+    "B02-6",
+    "B01-10"
+   ],
+   "fotoDossier": "B02 §4 sp007"
   }
  },
  "opgeloste_punten": [
