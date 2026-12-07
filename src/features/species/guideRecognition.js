@@ -3,7 +3,6 @@ import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
 import { guideHeroPhoto, guidePlumageGroups } from './detailSections.js';
 import { GUIDE_PLUMAGE } from './guideMedia.js';
-import { personalGuideSlot } from './personalGuide.js';
 
 const ROLES = {
   adult_m: ['Mannetje', 'male'], adult: ['Volwassen', 'bird'], adult_f: ['Vrouwtje', 'female'],
@@ -50,11 +49,11 @@ function photoLabel(photo, index, keys, trial) {
 export function guideRecognition(bird, photos, trial = false) {
   const groups = guidePlumageGroups(bird);
   const hero = guideHeroPhoto(bird.id);
-  const rows = new Map(groups.map(({key, title, icon, text, badge}) => [key, {key,title,icon,text,badge,photos:[],slots:new Map([[key,title]])}]));
+  const rows = new Map(groups.map(({key, title, icon, text, badge}) => [key, {key,title,icon,text,badge,photos:[]}]));
   function rowFor(key) {
     if (!rows.has(key)) {
       const [title, icon] = ROLES[key];
-      rows.set(key, {key,title,icon,photos:[],slots:new Map()});
+      rows.set(key, {key,title,icon,photos:[]});
     }
     return rows.get(key);
   }
@@ -71,18 +70,9 @@ export function guideRecognition(bird, photos, trial = false) {
     const description = photo.note || photo.alt || '';
     const entry = {photo,index,label,key,row,description,roles:[...keys]};
     for (const role of keys) rowFor(role).photos.push(entry);
-    if (key === 'flight') {
-      const flightGroup = groups.find(g => g.photos.some(view => isSamePhoto(view,photo)));
-      const slot = flightGroup ? `flight-${flightGroup.key}` : 'flight-neutral';
-      const title = flightGroup ? `${flightGroup.title} · in vlucht` : 'In vlucht';
-      row.slots.set(slot,title);
-    }
     return entry;
   });
-  const personal = new Map();
-  if (!groups.length) for (const key of ['adult','juv']) personal.set(key,ROLES[key][0]);
-  if (!rows.has('flight')) personal.set('flight-neutral','In vlucht');
-  return {entries, rows:Object.keys(ROLES).filter(key => rows.has(key)).map(key => rows.get(key)), personal};
+  return { entries, rows: Object.keys(ROLES).filter(key => rows.has(key)).map(key => rows.get(key)) };
 }
 
 export function recognitionNote(entry) {
@@ -115,7 +105,7 @@ function photoLinks(row) {
   }).join('');
 }
 
-export function guideRecognitionRows({rows, personal}) {
+export function guideRecognitionRows({rows}) {
   const block = rows.length ? `<section class="guide-recognition" aria-labelledby="guidePlumageHeading">
     <h3 class="sd-h" id="guidePlumageHeading">Verenkleed en vlucht</h3>
     <div class="guide-recognition-rows">${rows.map(row => `<details class="guide-recognition-row" data-recognition-row="${row.key}" id="guidePlumage-${row.key}">
@@ -123,11 +113,9 @@ export function guideRecognitionRows({rows, personal}) {
       <div class="guide-recognition-content">
         ${row.text ? `<p class="guide-recognition-description">${escHtml(row.text)}</p>` : ''}
         ${photoLinks(row)}
-        ${[...row.slots].map(([key,title]) => personalGuideSlot(key,title)).join('')}
+        ${row.photos.length ? '' : '<small>Gidsfoto ontbreekt</small>'}
       </div></details>`).join('')}</div></section>` : '';
-  const privateSlots = personal.size ? `<details class="guide-recognition-personal"><summary>Eigen gidsfoto’s</summary><div>
-    ${[...personal].map(([key,title]) => `<div><strong>${escHtml(title)}</strong>${personalGuideSlot(key,title)}</div>`).join('')}</div></details>` : '';
-  return block + privateSlots;
+  return block;
 }
 
 export function galleryPhotoMarkup({photo, index, label, key, roles}, src) {

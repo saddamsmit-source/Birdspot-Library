@@ -14,7 +14,6 @@ import { getCollectionIds, toggleCollectionItem } from '../../storage/collection
 import { mountSpeciesModel } from './model3dEntry.js';
 
 import { GUIDE_PHOTOS } from './guidePhotos.js';
-import { getPreferredGuideCover, mountPersonalGuide } from './personalGuide.js';
 import { closePhotoInfo } from '../../utils/photoInfo.js';
 import {
   collectionStats, cycleGuideFocus, groupByFamily, guideGroups, guidePicture, guideViews, nl,
@@ -54,6 +53,7 @@ let _searchQuery     = '';
 let _currentRegions  = [];
 let _onlyFavorites = false;
 let _speciesCtx = null;
+const mapPositions = new Map();
 
 function resetGuideFilters() {
   _searchQuery = '';
@@ -123,72 +123,32 @@ function getRarity(species) {
   return species.rarity && RARITY_MAP[species.rarity] ? species.rarity : null;
 }
 
-function speciesMedia(sightings) {
-  const records = new Set(sightings.map(record => record.id));
-  const links = new Set(sightings.flatMap(record => [...(record.photoIds || []), ...(record.audioIds || [])]));
-  return { records, links };
-}
-
-async function personalMedia(speciesId, sightings) {
-  const { records, links } = speciesMedia(sightings);
-  const indexed = await getPhotosBySpecies(speciesId);
-  const media = new Map(indexed.filter(item => records.has(item.sightingId) || links.has(item.id)
-    || item.speciesId === speciesId && (item.personalSpecies === true || isPersonalGuidePhoto(item)))
-    .map(item => [item.id, item]));
-  await Promise.all([...links].filter(id => !media.has(id)).map(async id => {
-    const item = await getPhoto(id);
-    if (item) media.set(id, item);
-  }));
-  return [...media.values()];
-}
-
-const photoBlob = item => item.blob instanceof Blob && (item.blob.type || item.type || '').startsWith('image/');
 const guideImage = bird => guideHeroPhoto(bird.id);
 let speciesLife;
 const emptyThumb = () => '<span class="bird-placeholder">' + appIcon('bird') + '<small>Foto ontbreekt</small></span>';
 const thumbnailPath = photo => photo.thumb || photo.thumbnail || photo.preview || photo.image;
 
-async function loadSpeciesThumb(speciesId) {
-  const preferred = await getPreferredGuideCover(speciesId).catch(() => null);
-  if (preferred) return getPhotoUrl(preferred);
-  const guide = guideThumbnail(speciesId);
-  if (guide) return thumbnailPath(guide);
-  const sightings = guideSightings().filter(record => record.speciesId === speciesId);
-  if (!sightings.length) return null;
-  const media = await personalMedia(speciesId, sightings).catch(() => []);
-  const photo = media.find(photoBlob);
-  return photo ? getPhotoUrl(photo) : null;
-}
-/** Bind listeners before src to avoid the load-event race. */
-function mountSpeciesThumb(container, url, ctx) {
-  if (!url) return;
-  if (!container?.isConnected || ctx?.destroyed) { revokePhotoUrl(url); return; }
+function mountSpeciesThumb(container, url) {
   const img = document.createElement('img');
   img.alt = '';
   img.loading = 'lazy';
-  const guide = url.startsWith('/assets/');
-  container.classList.toggle('species-guide-thumb', guide);
-  img.classList.toggle('species-guide-photo', guide);
-  ctx?.urls?.add(url);
-  const release = () => { revokePhotoUrl(url); ctx?.urls?.delete(url); };
-  img.addEventListener('load',release,{once:true});
-  img.addEventListener('error', () => {
-    release();
-    if (img.parentNode === container) {
-      container.classList.remove('species-guide-thumb');
-      container.innerHTML = emptyThumb();
-    }
-  }, {once:true});
-  img.src = assetUrl(url);
   img.decoding = 'async';
+  img.className = 'species-guide-photo';
+  container.classList.add('species-guide-thumb');
+  img.addEventListener('error', () => {
+    if (img.parentNode !== container) return;
+    container.classList.remove('species-guide-thumb');
+    container.innerHTML = emptyThumb();
+  }, { once: true });
+  img.src = assetUrl(url);
   container.replaceChildren(img);
 }
 
 // ── Render entrypoint ──────────────────────────────────────────
-export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, linkedDetail, detailTab, detailReturn, guideQuery, guideState, rememberTarget, onSearchSelect } = {}) {
+export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, linkedDetail, detailTab, detailReturn, guideQuery, guideState, rememberTarget, onSearchSelect, returnToEntry } = {}) {
   if (_speciesCtx?.cleanup) _speciesCtx.cleanup();
   _searchQuery = guideQuery ?? '';
-  const ctx = { destroyed:false, urls:new Set(), detailCleanup:null, listGeneration:0, cleanup:null, filterEvents:new AbortController(), rememberTarget, onSearchSelect };
+  const ctx = { destroyed:false, detailCleanup:null, returnToEntry, cleanup:null, filterEvents:new AbortController(), rememberTarget, onSearchSelect };
   _speciesCtx = ctx;
   const state = guideState || {};
   _currentCategory = FILTER_CATEGORIES.some(([key]) => key === state.category) ? state.category : ALL;
@@ -329,8 +289,6 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
     ctx.destroyed = true;
     ctx.filterEvents.abort();
     ctx.detailCleanup?.(false);
-    ctx.urls.forEach(revokePhotoUrl);
-    ctx.urls.clear();
     if (_speciesCtx === ctx) {
       resetGuideFilters();
       _speciesCtx = null;
@@ -520,7 +478,6 @@ function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
   const count = el.querySelector('#guideResultCount');
   const secondary = el.querySelector('#guideSecondary');
   const letters = el.querySelector('#guideAlphabet');
-  const generation = ++ctx.listGeneration;
   const source = guideScope(ctx);
   const collection = ctx.collection;
   const grouped = !collection && ctx.view === 'Groepen';
@@ -566,20 +523,13 @@ function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
       <div class="guide-letter-rows">${birds.map(row).join('')}</div>
     </section>`).join('') : shown.map(row).join('')) + (shown.length < results.length ?
       `<button type="button" class="species-show-all guide-button" id="speciesShowAll">Toon alle ${results.length} soorten</button>` : '');
-  const thumbs = list.querySelectorAll('.species-row__thumb');
-  shown.forEach((bird, index) => {
-    if (collection) {
-      updateCollectionCard(el,ctx,bird,generation);
-      return;
-    }
-    const thumb = thumbs[index];
-    const fallback = guideThumbnail(bird.id);
-    if (fallback) mountSpeciesThumb(thumb, thumbnailPath(fallback), ctx);
-    loadSpeciesThumb(bird.id).then(url => {
-      if (ctx.destroyed || generation !== ctx.listGeneration) revokePhotoUrl(url);
-      else if (url && thumb.querySelector('img')?.getAttribute('src') !== assetUrl(url)) mountSpeciesThumb(thumb,url,ctx);
-    }).catch(() => {});
-  });
+  if (!collection) {
+    const thumbs = list.querySelectorAll('.species-row__thumb');
+    shown.forEach((bird, index) => {
+      const photo = guideThumbnail(bird.id);
+      if (photo) mountSpeciesThumb(thumbs[index], thumbnailPath(photo));
+    });
+  }
 }
 
 function speciesBadge(bird) {
@@ -612,18 +562,6 @@ function collectionCard(bird, tally) {
       ${tally ? facts : '<small class="guide-card-status">'+escHtml(speciesBadge(bird))+'</small>'}
     </span>
   </button>`;
-}
-
-async function updateCollectionCard(el,ctx,bird,generation) {
-  const preferred = await getPreferredGuideCover(bird.id);
-  if (!preferred || ctx.destroyed || generation !== ctx.listGeneration) return;
-  const card = el.querySelector(`[data-guide-bird="${bird.id}"]`);
-  if (!card) return;
-  const url = getPhotoUrl(preferred);
-  if (!url) return;
-  card.classList.add('has-own-picture');
-  card.querySelector('.guide-card-source').textContent = 'Eigen foto';
-  mountSpeciesThumb(card.querySelector('.guide-picture'),url,ctx);
 }
 
 function bindEvents(el, ctx) {
@@ -926,7 +864,6 @@ function openDetail(speciesId, screenEl, {
   const screenWasInert = screenEl.inert;
   const photoTrial = trialPhotos.length > 0;
   const recognition = guideRecognition(s,guidePhotos,photoTrial);
-  let restoreSelection = restoreView?.galleryIndex;
 
   const photosUrls = new Set();
   const personalAudioUrls = new Map();
@@ -937,39 +874,13 @@ function openDetail(speciesId, screenEl, {
   let stopPhotoPositionRestore;
   const lifeAtOpen = speciesLife?.[speciesId];
   const sheet = createSpeciesDetail(s,{guidePhoto,recognition,linkedDetail,photoTrial,life:lifeAtOpen,neighbors});
-  const mapSnapshot = mountMonthMap(sheet,s,restoreView?.map);
+  const mapSnapshot = mountMonthMap(sheet,s,restoreView?.map || mapPositions.get(speciesId));
   document.body.appendChild(sheet);
   const selection = mountGuidePhotoGallery(sheet,s,recognition.entries,openViewer,() => selectTab('herkenning'));
   screenEl.inert = true;
   const unmountModel = mountSpeciesModel(sheet, speciesId, () => {
     closeViewer?.(false);
     sheet.querySelectorAll('audio').forEach(audio => audio.pause());
-  });
-  let coverRevision = 0;
-  const unmountPersonalGuide = mountPersonalGuide(sheet, s, () => {
-    selection.syncCover();
-    if (Number.isInteger(restoreSelection)) {
-      selection.select(restoreSelection);
-      restoreSelection = undefined;
-    }
-    if (ctx?.collection) {
-      renderList(screenEl,undefined,ctx);
-    }
-    const revision = ++coverRevision;
-    const generation = ctx?.listGeneration;
-    const thumbs = screenEl.querySelectorAll(`.species-row[data-id="${s.id}"] .species-row__thumb, #rthumb-${s.id}`);
-    for (const thumb of thumbs) {
-      loadSpeciesThumb(s.id).then(url => {
-        if (revision !== coverRevision || generation !== ctx?.listGeneration || ctx?.destroyed) {
-          revokePhotoUrl(url);
-        } else if (url) {
-          mountSpeciesThumb(thumb, url, ctx);
-        } else if (thumb.isConnected) {
-          thumb.classList.remove('species-guide-thumb');
-          thumb.innerHTML = emptyThumb();
-        }
-      });
-    }
   });
   const panel = sheet.querySelector('.sheet');
   const header = sheet.querySelector('.guide-detail-header');
@@ -1125,7 +1036,8 @@ function openDetail(speciesId, screenEl, {
     screenEl.inert = screenWasInert;
     if (animate) ctx?.rememberTarget?.({ speciesId: null, detailTab: null, detailReturn: null, linkedDetail: false });
     unmountModel?.();
-    unmountPersonalGuide();
+    const map = mapSnapshot();
+    if (map) mapPositions.set(speciesId, map);
     sheet.querySelectorAll('audio').forEach(audio => audio.pause());
     closeViewer?.(false);
     closeComparison?.(false);
@@ -1160,7 +1072,11 @@ function openDetail(speciesId, screenEl, {
   if (ctx) ctx.detailCleanup = close;
 
   function back() {
-    if (!previous) { close(); return; }
+    if (!previous) {
+      if (linkedDetail && ctx?.returnToEntry && history.state?.birdspotDepth > 0) history.back();
+      else close();
+      return;
+    }
     close(false);
     openDetail(previous.id, screenEl, {
       returnFocus, linkedDetail: previous.linked, detailTab: previous.tab,
@@ -1374,7 +1290,7 @@ function openDetail(speciesId, screenEl, {
         .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
       const recordIds = new Set(matches.map(item=>item.id));
       const linkedIds = new Set(matches.flatMap(item=>item.photoIds||[]));
-      const photosById = new Map(indexed.filter(p=>recordIds.has(p.sightingId)||linkedIds.has(p.id)).map(p=>[p.id,p]));
+      const photosById = new Map(indexed.filter(p=>recordIds.has(p.sightingId)||linkedIds.has(p.id)||isPersonalGuidePhoto(p)).map(p=>[p.id,p]));
       // Legacy sightings may only contain photoIds, no by_species index.
       const ids = [...new Set(matches.flatMap(item=>item.photoIds||[]))];
       for(const id of ids) {
@@ -1407,20 +1323,7 @@ function openDetail(speciesId, screenEl, {
           gallery.appendChild(button);
         });
         gallery.querySelector('.detail-photos-loading')?.remove();
-        const stock = sheet.querySelector('[data-guide-slot="hero"] .sd-guide-stock');
-        if (stock && photoList[0] && !guidePhoto) {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = 'sd-hero-photo';
-          button.dataset.guideImage = photoList[0].url;
-          button.setAttribute('aria-label', 'Vergroot hoofdfoto');
-          const image = document.createElement('img');
-          image.alt = s.nameNL;
-          image.src = photoList[0].url;
-          button.append(image);
-          stock.closest('.signature-species-detail-hero').classList.add('has-guide-photo');
-          stock.replaceChildren(button);
-        }
+
       }
     } catch (_) {
       if(closed) return;

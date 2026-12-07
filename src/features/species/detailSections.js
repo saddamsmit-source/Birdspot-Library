@@ -17,7 +17,6 @@ import { GUIDE_HERO_SETS, MAX_HERO_PHOTOS, releasedGuidePhotos } from './guideHe
 import { photoInfoMarkup } from '../../utils/photoInfo.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { appIcon } from '../../utils/icons.js';
-import { personalGuideSlot } from './personalGuide.js';
 import { monthMapMarkup } from './guideMonthMap.js';
 import { knowledgeFor, quickPanel, recognitionDetails, criticalDetails, lifeDetails, whereDetails, similarExtra, voiceDetails, guideFieldNotes } from './knowledgeSections.js';
 
@@ -185,7 +184,7 @@ export function guidePlumageGroups(s) {
   return groups;
 }
 
-function plumageCard({key, icon: iconName, title, text, badge, photos, heroRef, flightRef}, compact = false, personalSlot = '') {
+function plumageCard({key, icon: iconName, title, text, badge, photos, heroRef, flightRef}, compact = false) {
   const gallery = photos.map(photo => {
     const label = photo.label || (photo.flight ? 'In vlucht' : '');
     // Source-backed notes remain available in the single explicit details
@@ -207,8 +206,7 @@ function plumageCard({key, icon: iconName, title, text, badge, photos, heroRef, 
   const stock = (gallery.length ? `<div class="sd-plumage-gallery">${gallery.join('')}</div>` : '') +
     (heroRef ? '<p class="sd-hero-ref">Foto: de hoofdfoto bovenaan deze kaart.</p>' : '') +
     (flightRef ? '<p class="sd-hero-ref" data-flight-ref>Foto: zie In vlucht hieronder.</p>' : '');
-  const label = personalSlot.startsWith('flight-') && title !== 'In vlucht' ? `${title} · in vlucht` : title;
-  return `<div class="sd-plumage" data-plumage="${key}">${icon(iconName)}<div><strong>${esc(title)}${badge ? `<span class="sd-badge">${esc(badge)}</span>` : ''}</strong>${personalSlot ? personalGuideSlot(personalSlot, label, stock) : stock}${description}</div></div>`;
+  return `<div class="sd-plumage" data-plumage="${key}">${icon(iconName)}<div><strong>${esc(title)}${badge ? `<span class="sd-badge">${esc(badge)}</span>` : ''}</strong>${stock}${description}</div></div>`;
 }
 
 /** Foto's zonder vastgesteld geslacht/leeftijd (niet in een kleedgroep van guidePlumageGroups).
@@ -232,12 +230,10 @@ function posesPanel(photos) {
  * 10-11-2026). Combineert vluchtfoto's die uit de kleed-/geslachtsgroepen zijn gehaald (met geslacht/
  * leeftijd-label uit die groep) met neutrale vluchtfoto's zonder vastgesteld geslacht (eigen, neutrale
  * kaart — geen geslacht verzinnen). Hergebruikt plumageCard voor dezelfde visuele taal als Verenkleed. */
-function flightSection(entries, personal) {
+function flightSection(entries) {
   const cards = entries.filter(entry => entry.photos.length)
-    .map(entry => plumageCard(entry, false, personal ? `flight-${entry.key}` : ''));
-  if (!cards.length) {
-    return personal ? `<div class="sd-guide-empty"><strong>In vlucht</strong>${personalGuideSlot('flight-neutral', 'In vlucht')}</div>` : '';
-  }
+    .map(entry => plumageCard(entry));
+  if (!cards.length) return '';
   return `<section class="sd-flight" aria-label="In vlucht"><h3 class="sd-h">In vlucht</h3><div class="sd-plumage-list"${cards.length > 1 ? ' data-flight-layout="compare"' : ''}>${cards.join('')}</div></section>`;
 }
 
@@ -507,7 +503,7 @@ export function voicePanel(s, voice, sourced = '') {
 
 
 /** Tab 1 — Herkenning: maten, kenmerken, verenkleed (incl. broed-, winter- en eclipskleed), zang en roep. */
-function legacyRecognitionMedia(s, personal) {
+function legacyRecognitionMedia(s) {
   const out = [];
   const displayed = new Set();
   const takePhoto = photo => {
@@ -539,7 +535,7 @@ function legacyRecognitionMedia(s, personal) {
     return {...group, photos: restPhotos, heroRef, flightRef: !heroRef && !restPhotos.length && flightPhotos.length > 0};
   });
   if (groups.length) {
-    const card = (group, compact = false) => plumageCard(group, compact, personal ? group.key : '');
+    const card = (group, compact = false) => plumageCard(group, compact);
     // A side-by-side comparison is only useful with two different, actual
     // non-flight role photos. A hero reference or text-only placeholder must
     // not be mistaken for a second comparable image (e.g. sp017).
@@ -556,8 +552,7 @@ function legacyRecognitionMedia(s, personal) {
       out.push('<h3 class="sd-h">Verenkleed</h3><div class="sd-plumage-list">' +
         groups.map(group => card(group)).join('') + '</div>');
     }
-  } else if (personal) {
-    out.push(`<details class="sd-plumage-other"><summary>Verenkleed</summary><div class="sd-guide-empty"><strong>Volwassen</strong>${personalGuideSlot('adult', 'Volwassen')}<strong>Juveniel</strong>${personalGuideSlot('juv', 'Juveniel')}</div></details>`);
+
   }
 
   const neutral = neutralPhotos(s.id, takePhoto);
@@ -570,12 +565,12 @@ function legacyRecognitionMedia(s, personal) {
   const FLIGHT_SLOTS = ['adult_m', 'adult', 'adult_f', 'juv', 'breeding', 'winter', 'eclipse', 'jaarling', 'neutral'];
   const slotRank = key => (FLIGHT_SLOTS.includes(key) ? FLIGHT_SLOTS.indexOf(key) : FLIGHT_SLOTS.length - 1);
   flightEntries.sort((a, b) => slotRank(a.key) - slotRank(b.key));
-  out.push(flightSection(flightEntries, personal));
+  out.push(flightSection(flightEntries));
   out.push(posesPanel(neutralRest));
   return out.join('');
 }
 
-export function recognitionPanel(s, life = null, personal = false, mediaMarkup) {
+export function recognitionPanel(s, life = null, _personal = false, mediaMarkup) {
   const sourcedVoice = voiceDetails(s);
   const voice = voicePanel(s, sourcedVoice ? null : life?.voice, sourcedVoice);
   const sound = `<div id="sdVoice" class="sd-voice-section">${voice}</div>`;
@@ -599,7 +594,7 @@ export function recognitionPanel(s, life = null, personal = false, mediaMarkup) 
   if (knowledgeFor(s.id)) out.push(quickPanel(s));
   else if (s.fieldmarks) out.push(`<div class="sd-callout">${icon('eye')}<p>${esc(s.fieldmarks)}</p></div>`);
   // The audit renderer still exposes the historic photo sections to the content checks.
-  out.push(legacyRecognitionMedia(s,personal));
+  out.push(legacyRecognitionMedia(s));
   // pairHidden (F3-REV2-R01b): an unbalanced pair stays recorded without a comparison card.
   const comparisonGroups = speciesComparisonGroups(s.id);
   // FQA-03 (10-11-2026): één sectie "Lijkt op" met één kaart per gelijkende soort. Kleed- en vluchtvergelijking

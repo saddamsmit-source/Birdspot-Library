@@ -7,7 +7,6 @@ import { comparisonEvidence, comparisonSuggestions, dimensionTiles, guideOvervie
 import { galleryPhotoMarkup, guideRecognitionNote, guideRecognitionRows } from './guideRecognition.js';
 import { GUIDE_AUDIO } from './guideMedia.js';
 import { canCompareSpeciesModels, speciesModelControl } from './model3dEntry.js';
-import { personalGuideSlot } from './personalGuide.js';
 
 import { compactSpeciesHead, guideDisplaySource, guideImageSource, guidePicture } from './guideViews.js';
 
@@ -44,9 +43,6 @@ function detailIntro(bird,entries) {
     gallery: `<div class="guide-gallery-bar">
       <div class="guide-gallery-strip" data-gallery-size="${entries.length}" role="group" aria-label="Foto’s van deze soort"${entries.length > 1 ? '' : ' hidden'}>
         ${entries.map(entry => galleryPhotoMarkup(entry,guideImageSource(entry.photo))).join('')}
-        <button type="button" class="guide-gallery-thumb" data-gallery-index="-1" aria-label="Mijn foto" aria-pressed="false" hidden>
-          <span class="guide-gallery-picture"><img alt="" loading="lazy"><span hidden>Foto ontbreekt</span></span><span class="guide-gallery-role">Mijn foto</span>
-        </button>
       </div>
       ${guideRecognitionNote()}
       <div data-guide-compare-slot="herkenning">${comparisonLink}</div>
@@ -117,7 +113,7 @@ export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, p
         '<div class="guide-detail-overview"><div class="guide-detail-media">' +
         '<div class="signature-species-detail-hero' + (guidePhoto ? ' has-guide-photo' : '') + '">' +
           '<div id="detailThumb-' + escHtml(s.id) + '" class="signature-species-detail-image">' +
-            personalGuideSlot('hero', 'Hoofdfoto', stockHero) + '</div>' +
+            '<div class="sd-guide-stock">' + stockHero + '</div>' + '</div>' +
           '<div class="signature-species-detail-intro">' +
             '<h2 id="guideDetailSpeciesName">' + escHtml(s.nameNL) + '</h2>' +
             '<p class="signature-species-detail-names"><em lang="la">' + escHtml(s.nameSci) + '</em>' +
@@ -133,17 +129,7 @@ export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, p
         '<p id="guideAudioWarning" class="guide-audio-warning" hidden></p>' +
         '<p class="guide-detail-feedback" role="status" hidden></p>' +
         intro.content + '</div></div>' +
-        '<div class="sd-guide-cover-choices" hidden>' +
-          '<div class="sd-guide-cover-options" role="group" aria-label="Als eerste tonen">' +
-            '<button type="button" data-cover-first="guide" aria-pressed="true">' +
-              (guidePhoto ? '<img alt="" src="' + escHtml(guideImageSource(guidePhoto)) + '">' : appIcon('bird')) +
-              '<span>' + (guidePhoto ? 'Gidsfoto' : 'Standaard') + '</span></button>' +
-            '<button type="button" data-cover-first="own" aria-pressed="false">' +
-              '<img alt="" data-own-cover-thumb><span>Mijn foto</span></button>' +
-          '</div><p class="sd-guide-cover-hint">Kies welke foto je als eerste ziet in Soorten.</p>' +
-          '<p class="sd-guide-status" role="status"></p>' +
-        '</div>' +
-        '<div id="guideRecognition">' + recognitionPanel(s,null,true,guideRecognitionRows(recognition)) + '</div></div>' +
+        '<div id="guideRecognition">' + recognitionPanel(s,null,false,guideRecognitionRows(recognition)) + '</div></div>' +
         '<div class="sd-panel" id="sdPanel-status" role="tabpanel" aria-labelledby="sdTab-status" hidden>' +
           compactSpeciesHead(s,guidePhoto,'guideLifeTitle') + '<div data-species-life>' + statusPanel(s,life) + '</div>' +
           '<div data-guide-compare-slot="status"></div></div>' +

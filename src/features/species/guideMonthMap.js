@@ -1,4 +1,3 @@
-import { CATEGORY_BADGES } from '../../data/species.js';
 import { DISTRIBUTION, GBIF_YEARS, MAP_CELL, MAP_COLUMNS, MAP_MIN_RECORDS, MAP_PATHS, MAP_VIEW_BOX } from '../../data/speciesDistribution.js';
 import { BREEDING_MAPS, MONTH_COVERAGE, MONTH_MAPS, WINTER_MAPS } from '../../data/speciesMonthMaps.js';
 import { MONTH_KEYS, MONTH_NAMES, SEASONS } from '../../data/seasons.js';
@@ -23,6 +22,10 @@ const RADII = [10, 17, 23, 28];
 const [MIN_X, MIN_Y, WIDTH, HEIGHT] = MAP_VIEW_BOX.split(' ').map(Number);
 const WINTER_MONTHS = [10, 11, 12, 1, 2, 3];
 const DEFAULT_MONTH = { sp030: 4, sp114: 7, sp130: 1 };
+const GUIDED_LAYERS = [
+  ['records', 'Waarnemingen', 'binoculars'], ['annual', 'Jaarrondkaart', 'book'], ['breed', 'Broedkaart', 'nest'],
+];
+const PILOT_MONTHS = new Set(['sp030', 'sp114', 'sp130']);
 const NO_MONTHS = 'Maandgegevens zijn nog niet beschikbaar.';
 const DATA_FAILURE = 'De kaart kon niet worden geladen. Kies een andere kaartlaag of open deze soort opnieuw.';
 
@@ -57,7 +60,7 @@ function mapMarkup(bird, { title, vectors, cells, coverage = '', source, annual 
   return `<div class="guide-month-frame">
     <div class="guide-map-badge">${escHtml(title)}</div>
     <svg class="guide-month-svg${annual ? ' sd-distribution-map' : ''}" viewBox="${MAP_VIEW_BOX}" role="img"
-      aria-label="${escHtml('Verspreiding ' + bird.nameNL + ' · ' + title)}" aria-describedby="guideMonthDescription">
+      aria-label="${escHtml('Verspreiding ' + bird.nameNL + ' · ' + title)}" aria-describedby="guideMonthDescription" tabindex="0">
       <defs><clipPath id="guideMonthNL"><path clip-rule="evenodd" d="${MAP_PATHS.NLD}"/></clipPath>
         <pattern id="guideMonthHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <path d="M0 0v12" fill="none" stroke="#90a5a4" stroke-opacity=".46" stroke-width="2"/>
@@ -93,15 +96,25 @@ function legend(metric, annual) {
     <tbody><tr><td><span class="sd-distribution-blank" aria-hidden="true"></span></td><td>0–${MAP_MIN_RECORDS - 1} · geen stip</td></tr>${rows.join('')}</tbody></table>`;
 }
 
-function sourceDetails(source, { annual = false, limits, coverage = false } = {}) {
-  const explanation = annual ? 'Grotere stippen gaan van geel naar rood bij meer meldingen.' : 'Grotere stippen gaan van licht- naar donkergoud bij een hogere telling.';
-  return `<p class="guide-month-metric">${source.metric} · ${source.region} · ${source.period} · vakken van circa 24 km</p>
-    ${legend(source.metric, annual)}<p>${explanation} Elke stip staat midden in het vak.</p><p>${limits}</p>
-    ${coverage ? `<button type="button" class="guide-coverage-toggle" data-map-coverage aria-pressed="false">Toon vakdekking op de kaart</button>
-      <p class="guide-month-key">Een leeg vak met voldoende bronactiviteit heeft nul meldingen in deze selectie.
-        Arcering toont onvoldoende bronactiviteit. Een gestippelde rand staat voor 1–4 meldingen die zijn afgeschermd.
-        Nul meldingen kunnen voorkomen waar de soort aanwezig was. Voldoende bronactiviteit betekent minstens 30 openbare vogelmeldingen uit dezelfde bron, maand en cel.</p>` : ''}
-    <p class="guide-month-attribution">${sourceLinks(source)}</p>`;
+function sourceDetails(source, { period = source.period, snapshot, cells, annual = false, limits, coverage = false } = {}) {
+  const count = cells?.length;
+  const coverageLabel = Number.isInteger(count) ? `${count} ${count === 1 ? 'kaartvak' : 'kaartvakken'} met getoonde gegevens` : 'Dekking onbekend';
+  return `<dl class="guide-source-facts">
+      <div><dt>Bron</dt><dd>${escHtml(source.short)}</dd></div>
+      <div><dt>Periode</dt><dd>${escHtml(period)}</dd></div>
+      <div><dt>Peildatum</dt><dd>${escHtml(snapshot || 'Onbekend')}</dd></div>
+      <div><dt>Dekking</dt><dd>${coverageLabel}</dd></div>
+    </dl>
+    <p class="guide-source-caution">${limits}</p>
+    <details class="guide-source-more"><summary>Legenda en bronlinks</summary>
+      <p class="guide-month-metric">${source.metric} · ${source.region} · vakken van circa 24 km</p>
+      ${legend(source.metric, annual)}<p>Elke stip staat midden in een kaartvak.</p>
+      ${coverage ? `<p class="guide-month-key">Arcering toont onvoldoende bronactiviteit. Een gestippelde rand staat voor 1–4 afgeschermde
+        meldingen. Voldoende bronactiviteit betekent minstens 30 openbare vogelmeldingen uit dezelfde bron, maand en cel.
+        Ook een leeg vak met voldoende bronactiviteit kan voorkomen waar de soort aanwezig was.</p>` : ''}
+      <p class="guide-month-attribution">${sourceLinks(source)}</p>
+    </details>
+    ${coverage ? '<button type="button" class="guide-coverage-toggle" data-map-coverage aria-pressed="false">Toon vakdekking op de kaart</button>' : ''}`;
 }
 
 function availableLayer(bird, options) {
@@ -115,19 +128,27 @@ function availableLayer(bird, options) {
       ${empty ? `<p class="guide-map-empty-month">${escHtml(empty)}</p>` : `<div class="guide-map-scale" aria-hidden="true">${unit}
         <span>${BANDS.map((_, band) => `<svg viewBox="0 0 ${MAP_CELL} ${MAP_CELL}">${marker(MAP_CELL / 2, MAP_CELL / 2, band, annual, true)}</svg>`).join('')}</span>${upper}</div>`}
       <p class="sr-only" id="guideMonthDescription">${escHtml(limits)}</p>`,
-    details: sourceDetails(source, { annual, limits, coverage: Boolean(coverage) }),
+    details: sourceDetails(source, { ...options, coverage: Boolean(coverage) }),
   };
 }
 
 function layerMarkup(bird, layer, month) {
   const label = MONTH_NAMES[month - 1];
+  if (!available(bird.id, layer)) {
+    const message = {
+      records: NO_MONTHS,
+      annual: 'Voor deze soort zijn geen gegevens voor een jaarrondkaart beschikbaar.',
+      breed: 'Voor deze soort zijn geen gegevens voor een broedkaart beschikbaar.',
+    }[layer];
+    return { content: `<p class="guide-map-unavailable" role="status">${appIcon('map')}${message}</p>`, details: '' };
+  }
   if (layer === 'annual') return availableLayer(bird, {
     title: `Nederland · ${GBIF_YEARS}`, vectors: 'NLD', cells: DISTRIBUTION[bird.id][1], source: SOURCES.records,
-    annual: true, noMonths: !MONTH_MAPS[bird.id], limits: 'Alle seizoenen samen. Ook in een leeg vak kan de soort voorkomen. Vaak bezochte plekken kunnen meer openbare meldingen hebben.',
+    snapshot: '8 november 2026', annual: true, noMonths: !MONTH_MAPS[bird.id], limits: 'Alle seizoenen samen. Ook in een leeg vak kan de soort voorkomen. Vaak bezochte plekken kunnen meer openbare meldingen hebben.',
   });
   if (layer === 'breed') return availableLayer(bird, {
     title: 'Nederland · broedseizoen 2023', vectors: 'NLD', cells: BREEDING_MAPS[bird.id], source: SOURCES.breed,
-    limits: 'Steekproef van nestkastlocaties. Een leeg vak kan buiten het onderzoek of onder de drempel vallen.',
+    snapshot: '3 december 2026', limits: 'Steekproef van nestkastlocaties. Een leeg vak kan buiten het onderzoek of onder de drempel vallen.',
   });
   if (layer === 'winter') {
     const cells = WINTER_MAPS[bird.id][month] ?? [];
@@ -135,16 +156,19 @@ function layerMarkup(bird, layer, month) {
     const active = WINTER_MONTHS.includes(month);
     if (!active) return {
       content: `<p class="guide-month-absence" role="status">Geen wintertellingen voor ${label}. De Vlaamse bron telt van oktober tot en met maart.</p>`,
-      details: sourceDetails(SOURCES.winter, { limits }),
+      details: sourceDetails(SOURCES.winter, { limits, snapshot: '3 december 2026', cells: [] }),
     };
     return availableLayer(bird, {
       title: `Vlaanderen · ${label} · ${SOURCES.winter.period}`, vectors: 'BEL', cells, source: SOURCES.winter,
+      period: `${label} · ${SOURCES.winter.period}`, snapshot: '3 december 2026',
       empty: !cells.length && `Geen getoonde wintertellingen in ${label}.`, limits,
     });
   }
   const [cells, suppressed] = MONTH_MAPS[bird.id][month - 1];
   return availableLayer(bird, {
-    title: `Nederland · ${label}`, vectors: 'NLD', cells, source: SOURCES.records,
+    title: `Nederland · ${label}`,
+    period: `${label} · ${GBIF_YEARS}`, snapshot: PILOT_MONTHS.has(bird.id) ? '3 december 2026' : '5 december 2026',
+    vectors: 'NLD', cells, source: SOURCES.records,
     empty: !cells.length && `Geen getoonde meldingen in ${label}.`, coverage: grid(MONTH_COVERAGE[month - 1], cells, suppressed),
     limits: 'Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans.',
   });
@@ -159,13 +183,14 @@ function renderLayer(bird, layer, month) {
   }
 }
 
-function mapLayers(id) {
-  const layers = [];
-  if (MONTH_MAPS[id]?.some(Boolean)) layers.push(['records', 'Waarnemingen']);
-  if (DISTRIBUTION[id]) layers.push(['annual', 'Jaarrondkaart']);
-  if (BREEDING_MAPS[id]?.length) layers.push(['breed', 'Broedkaart']);
-  if (Object.values(WINTER_MAPS[id] ?? {}).some(cells => cells?.length)) layers.push(['winter', 'Overwintering']);
-  return layers;
+function available(id, layer) {
+  switch (layer) {
+    case 'records': return MONTH_MAPS[id]?.some(Boolean);
+    case 'annual': return Boolean(DISTRIBUTION[id]);
+    case 'breed': return Boolean(BREEDING_MAPS[id]?.length);
+    case 'winter': return Object.values(WINTER_MAPS[id] ?? {}).some(cells => cells?.length);
+  }
+  return false;
 }
 
 function isTemporal(layer) {
@@ -174,15 +199,17 @@ function isTemporal(layer) {
 
 function monthControls(month, initialLayer) {
   return `<div class="guide-month-controls"${isTemporal(initialLayer) ? '' : ' hidden'}>
-    <div class="guide-month-head"><label for="guideMonthInput">Maand selecteren</label>
-      <output for="guideMonthInput" aria-live="off">${MONTH_NAMES[month - 1]}</output>
+    <div class="guide-month-head"><label for="guideMonthSelect">${appIcon('calendar')} Maand</label>
+      <output for="guideMonthInput" class="visually-hidden" aria-live="off">${MONTH_NAMES[month - 1]}</output>
+      <select id="guideMonthSelect" aria-label="Maand kiezen">${MONTH_NAMES.map((name, index) =>
+        `<option value="${index + 1}"${index + 1 === month ? ' selected' : ''}>${name}</option>`).join('')}</select>
       <details class="guide-season-menu"><summary>Seizoen ${appIcon('chevronDown')}</summary>
         <div class="guide-month-seasons" role="group" aria-label="Kies een seizoen">
           ${SEASON_JUMPS.map(([key, representative]) => `<button type="button" data-season-month="${representative}"
             aria-pressed="${SEASONS[key].months.includes(month - 1)}">${SEASONS[key].label}</button>`).join('')}
         </div></details></div>
     <input id="guideMonthInput" type="range" min="1" max="12" step="1" value="${month}"
-      style="--guide-month-progress:${(month - 1) / 11 * 100}%" aria-valuetext="${MONTH_NAMES[month - 1]}">
+      style="--guide-month-progress:${(month - 1) / 11 * 100}%" aria-label="Maand selecteren" aria-valuetext="${MONTH_NAMES[month - 1]}">
     <div class="guide-month-ticks" aria-hidden="true">${MONTH_KEYS.map((name, index) =>
       `<span${index + 1 === month ? ' class="is-current"' : ''}>${name}</span>`).join('')}</div>
   </div>`;
@@ -190,22 +217,18 @@ function monthControls(month, initialLayer) {
 
 export function monthMapMarkup(bird, guidePhoto) {
   const month = DEFAULT_MONTH[bird.id] ?? new Date().getMonth() + 1;
-  const status = CATEGORY_BADGES[bird.category];
-  const layers = mapLayers(bird.id);
-  const initialLayer = layers[0]?.[0];
+  const layers = available(bird.id, 'winter') ? [...GUIDED_LAYERS, ['winter', 'Overwintering', 'wave']] : GUIDED_LAYERS;
+  const initialLayer = layers.find(([layer]) => available(bird.id, layer))?.[0] ?? 'records';
   const section = `<section class="guide-month-map" aria-labelledby="guideDistribution" data-guide-month-map="${bird.id}">
     ${compactSpeciesHead(bird,guidePhoto,'guideDistribution')}`;
-  if (!initialLayer) return `${section}
-    <p class="guide-map-unavailable">${appIcon('map')}Kaartgegevens zijn nog niet beschikbaar.</p></section>`;
   const initial = renderLayer(bird, initialLayer, month);
   const card = `<div class="guide-map-card" data-active-map-layer="${initialLayer}">
-    ${layers.some(([key]) => isTemporal(key)) ? monthControls(month, initialLayer) : ''}
+    ${monthControls(month, initialLayer)}
     <div class="guide-month-layer${initialLayer === 'annual' ? ' guide-month-annual' : ''}">${initial.content}</div></div>`;
-  return `${section}${status ? `<div class="guide-map-context"><span class="guide-map-status" data-month-kind="${escHtml(bird.category)}">${appIcon('leaf')}${escHtml(status)}</span></div>` : ''}
-    ${layers.length > 1 ? `<div class="guide-map-layers" role="group" aria-label="Kaartlaag">
-    ${layers.map(([key, label], index) => `<button type="button" data-month-layer="${key}" aria-pressed="${index === 0}">${label}</button>`).join('')}</div>` :
-    (initialLayer === 'records' ? '<div class="guide-map-single">Waarnemingen</div>' : '')}
-    ${card}<details class="guide-month-source"${initial.details ? '' : ' hidden'}><summary>${appIcon('info')}Bron en kaartdekking${appIcon('chevronRight')}</summary>
+  return `${section}
+    <div class="guide-map-layers" role="group" aria-label="Kaartlaag">
+    ${layers.map(([key, label, icon]) => `<button type="button" data-month-layer="${key}" aria-pressed="${key === initialLayer}">${appIcon(icon)}${label}</button>`).join('')}</div>
+    ${card}<details class="guide-month-source" open${initial.details ? '' : ' hidden'}><summary>${appIcon('info')}Bron en kaartdekking${appIcon('chevronDown')}</summary>
     <div data-month-source>${initial.details}</div></details></section>`;
 }
 
@@ -216,6 +239,7 @@ export function mountMonthMap(sheet, bird, restore) {
   const buttons = [...section.querySelectorAll('[data-month-layer]')];
   const controls = section.querySelector('.guide-month-controls');
   const slider = section.querySelector('input[type="range"]');
+  const monthSelect = section.querySelector('#guideMonthSelect');
   const view = section.querySelector('.guide-month-layer');
   const source = section.querySelector('[data-month-source]');
   const disclosure = source.closest('details');
@@ -237,6 +261,12 @@ export function mountMonthMap(sheet, bird, restore) {
     top = clamp(top, MIN_Y, MIN_Y + HEIGHT - height);
     svg.setAttribute('viewBox', `${left} ${top} ${width} ${height}`);
     svg.classList.toggle('is-pannable', zoom > 1);
+    for (const point of svg.querySelectorAll('.guide-month-mark, .sd-distribution-mark')) {
+      const { cx, cy, r } = point;
+      const x = cx.baseVal.value, y = cy.baseVal.value, radius = r.baseVal.value;
+      point.toggleAttribute('data-outside-view', x + radius < left || x - radius > left + width ||
+        y + radius < top || y - radius > top + height);
+    }
     view.querySelector('[data-map-zoom="in"]').disabled = zoom >= 2.25;
     view.querySelector('[data-map-zoom="out"]').disabled = zoom <= 1;
   }
@@ -252,10 +282,11 @@ export function mountMonthMap(sheet, bird, restore) {
       slider.setAttribute('aria-valuetext', MONTH_NAMES[month - 1]);
       slider.style.setProperty('--guide-month-progress', `${(month - 1) / 11 * 100}%`);
       controls.querySelector('output').textContent = MONTH_NAMES[month - 1];
+      monthSelect.value = month;
       controls.querySelectorAll('.guide-month-ticks span').forEach((tick, index) => tick.classList.toggle('is-current', index + 1 === month));
       controls.querySelectorAll('[data-season-month]').forEach((button, index) =>
         button.setAttribute('aria-pressed', String(SEASONS[SEASON_JUMPS[index][0]].months.includes(month - 1))));
-      controls.hidden = !isTemporal(selected);
+      controls.hidden = !isTemporal(selected) || !available(bird.id, selected);
     }
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.monthLayer === selected)));
     const layer = renderLayer(bird, selected, month);
@@ -271,9 +302,13 @@ export function mountMonthMap(sheet, bird, restore) {
   if (restore) {
     if (slider) slider.value = restore.month;
     disclosure.open = restore.sourceOpen;
-    update();
   }
+  update();
   slider?.addEventListener('input', update);
+  monthSelect.addEventListener('change', () => {
+    slider.value = monthSelect.value;
+    update();
+  });
   menu?.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !menu.open) return;
     event.stopPropagation();
@@ -314,6 +349,15 @@ export function mountMonthMap(sheet, bird, restore) {
       summary.scrollIntoView({ block: 'start' });
     }
   });
+  view.addEventListener('keydown', event => {
+    if (!event.target.matches('.guide-month-svg.is-pannable')) return;
+    const movement = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+    if (!movement) return;
+    event.preventDefault();
+    left += movement[0] * MAP_CELL / zoom;
+    top += movement[1] * MAP_CELL / zoom;
+    applyZoom();
+  });
   view.addEventListener('pointerdown', event => {
     const svg = event.target.closest('svg.guide-month-svg.is-pannable');
     if (!svg || event.button !== 0 || !event.isPrimary) return;
@@ -322,7 +366,7 @@ export function mountMonthMap(sheet, bird, restore) {
   });
   view.addEventListener('pointermove', event => {
     if (pointer?.id !== event.pointerId) return;
-    const scale = event.target.getScreenCTM()?.a;
+    const scale = view.querySelector('.guide-month-svg')?.getScreenCTM()?.a;
     if (!scale) return;
     left += (pointer.x - event.clientX) / scale;
     top += (pointer.y - event.clientY) / scale;

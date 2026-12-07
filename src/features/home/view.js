@@ -16,7 +16,7 @@ import { escHtml } from '../../utils/html.js';
 import { getPhotoUrl, revokePhotoUrl }    from '../../utils/photoUrl.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { initFeaturedBird } from './featuredCarousel.js';
-import { bindAppSearch, searchMarkup } from '../search/index.js';
+import { bindAppSearch, searchMarkup, searchTriggerMarkup } from '../search/index.js';
 import { buildAmbientBackdrop,initAmbientBackdrop } from './ambientBackdrop.js';
 import { windMarkup, weatherPlace, weatherPlaceMarkup, noLocationText } from './weatherFormat.js';
 import { FIELD_REFRESH_MS, resolveLocation, setManualLocation } from '../../services/location.js';
@@ -193,15 +193,20 @@ function buildSkeleton() {
     <!-- App-header: logo + zoekbalk + avatar -->
     <header class="app-header">
       <div class="app-header__logo">
-        <img class="app-header__logo-icon" src="${assetUrl('/icons/aviandra-emblem.svg')}" alt="" width="38" height="38">
-        <span class="app-header__title aviandra-wordmark">Aviandra</span>
+        <img class="app-header__logo-icon" src="${assetUrl('/icons/aviandra-emblem.svg')}" alt="Aviandra" width="38" height="38">
       </div>
-
+      ${searchTriggerMarkup()}
       <span data-account-slot hidden></span>
-      ${searchMarkup()}
     </header>
+    ${searchMarkup()}
 
-    <!-- 1.27.183 (akkoordbeeld 01): Meer ontdekken direct onder zoeken en boven de dagfoto.
+    <button class="home-identify" type="button" data-signature-route="identify">
+      ${appIcon('binoculars')}
+      <span><strong>Vogel vinden</strong><small>Zoek op kenmerken</small></span>
+      ${appIcon('chevronRight')}
+    </button>
+
+    <!-- Meer ontdekken en de dagfoto volgen beide zoekroutes.
          Soorten, Waarnemen en Mijn waarnemingen blijven bereikbaar via de vaste ondernavigatie. -->
     ${moreFeaturesMarkup()}
 
