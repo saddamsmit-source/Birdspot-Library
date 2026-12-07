@@ -523,6 +523,7 @@ export const soundLabelIndex = [
   [9532, 'sp419'],
   [9533, 'sp217'],
   [9534, 'sp102'],
+  [9564, 'sp055'], // Nannus troglodytes in BirdNET, Troglodytes troglodytes in Aviandra.
   [9613, 'sp540'],
   [9621, 'sp541'],
   [9631, 'sp048'],

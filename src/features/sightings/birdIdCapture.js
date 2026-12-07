@@ -82,6 +82,7 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
   let exit;
   const hits = new Map();
   let modelCondition = 'loading';
+  let modelDetail = '';
   let audioEvidence;
   let state = 'ready';
   let closed = false;
@@ -90,16 +91,22 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
   let readyAudio;
   let interrupted = false;
 
+  function paintModel() {
+    modelStatus.textContent = active?.pcmUnavailable && state === 'recording' && modelCondition !== 'unavailable'
+      ? 'Bird ID probeert de opname na Stop opname te analyseren.' : modelDetail;
+    paintRows();
+  }
+
   function showModel(message, condition) {
     modelCondition = condition;
-    modelStatus.textContent = {
+    modelDetail = {
       complete: '',
       ready: '',
       unavailable: navigator.onLine ?
         'Herkenningsmodel niet beschikbaar. Je kunt de opname wel bewaren.' :
         'Herkenningsmodel is offline niet beschikbaar. Je kunt de opname wel bewaren.',
     }[condition] ?? message;
-    paintRows();
+    paintModel();
   }
 
   function prepareModel() {
@@ -125,7 +132,8 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
       recognized ||= audible;
     }
     signal.hidden = state !== 'recording';
-    const mode = recognized ? 'recognized' : audioEvidence?.until > now ? audioEvidence.kind : modelCondition;
+    const detection = recognized ? 'recognized' : audioEvidence?.until > now ? audioEvidence.kind : modelCondition;
+    const mode = active?.pcmUnavailable || modelCondition === 'unavailable' ? 'unavailable' : detection;
     if (signal.dataset.mode === mode) return;
     signal.dataset.mode = mode;
     signalLabel.textContent = {
@@ -133,12 +141,15 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
       unknown: 'Vogelgeluid · soort onbekend',
       possible: 'Mogelijk vogelgeluid',
       loading: 'Herkenning laden…',
-      unavailable: 'Opname loopt',
+      unavailable: 'Live-analyse niet beschikbaar',
     }[mode] ?? 'Luistert naar vogels…';
   }
 
   function receive(suggestions, second, evidence) {
     if (closed || !['recording', 'finishing'].includes(state)) return;
+    const now = performance.now();
+    const lastAt = Math.min(second + SOUND_WINDOW_SECONDS, (now - active.clock) / 1000);
+    const heardUntil = active.clock + lastAt * 1000 + LIVE_MS;
     let recognized = false;
     for (const { id, score } of suggestions) {
       const species = speciesById.get(id);
@@ -159,17 +170,17 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
         hits.set(id, hit);
         list.append(row);
         setCount();
-      } else if (state === 'recording' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      } else if (state === 'recording' && heardUntil > now && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         hit.row.animate?.([{ opacity: .76 }, { opacity: 1 }], 230);
       }
       hit.moments = mergeBirdIdMoment(hit.moments, { start: second, end: second + SOUND_WINDOW_SECONDS, score });
-      hit.lastAt = Math.max(hit.lastAt, Math.min(second + SOUND_WINDOW_SECONDS, (performance.now() - active.clock) / 1000));
+      hit.lastAt = Math.max(hit.lastAt, lastAt);
       hit.time.textContent = elapsedLabel(Math.floor(hit.lastAt));
-      hit.heardUntil = performance.now() + LIVE_MS;
+      hit.heardUntil = Math.max(hit.heardUntil ?? 0, heardUntil);
     }
     if (state === 'recording') {
-      if (evidence === 'unknown' || evidence === 'possible') {
-        audioEvidence = { kind: evidence, until: performance.now() + LIVE_MS };
+      if (recognized || evidence === 'unknown' || evidence === 'possible') {
+        audioEvidence = { kind: recognized ? 'recognized' : evidence, until: now + LIVE_MS };
       }
       if (recognized || evidence === 'unknown') spectrogram.mark(second + SOUND_WINDOW_SECONDS / 2);
     }
@@ -344,13 +355,18 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
       session.timer = setInterval(paintMeter, 250);
       requestPosition({ enableHighAccuracy: true, maximumAge: 0, timeout: 12000 })
         .then(position => { if (active === session) session.location = recordingLocation(position); }).catch(() => {});
+      const pcmReady = available => {
+        if (active !== session || session.released) return;
+        session.pcmUnavailable = !available;
+        paintModel();
+      };
       try {
         session.monitor = createSoundMonitor(stream, {
           onSpectrum: (bins, rate) => spectrogram.live(bins, rate, (performance.now() - session.clock) / 1000),
           onFrame: frame => recognition?.push(frame),
-          onPcmReady: available => { if (!available) modelStatus.textContent = 'Live-analyse is beperkt. Bird ID analyseert het geluid na stoppen.'; },
+          onPcmReady: pcmReady,
         });
-      } catch (_) { modelStatus.textContent = 'Live-analyse is beperkt. Bird ID analyseert het geluid na stoppen.'; }
+      } catch (_) { pcmReady(false); }
       navigator.wakeLock?.request('screen').then(lock => {
         if (state === 'recording' && active === session) session.wakeLock = lock;
         else lock.release().catch(() => {});
