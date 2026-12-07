@@ -8,7 +8,8 @@
 | Norm | `docs/BIRDSPOT_KWALITEITSNORM.md` v1.11 |
 | Eigenaarbesluiten | ANWB NOT TESTED, verder met daadwerkelijk geraadpleegde bronnen; bestaande frequentieklassen; KB-01/H3-01 intact |
 | Beoordelaar | Claude (Opus 5.5) — eigen beoordeling, geen onafhankelijke review |
-| Status | **BEHANDELD · OPEN INHOUDSPUNTEN · WACHT OP AKKOORD** · release HOLD |
+| Status | **B02-R1 · BEHANDELD · OPEN INHOUDSPUNTEN · WACHT OP AKKOORD** · release HOLD |
+| Revisie | R1 (07-12-2026 13:56, eigenaaropdracht): Havik-wenkbrauw juveniel consistent, sexen van jongen, Buizerd-rui gesplitst naar moment en leeftijdsklasse, kaart- en naambewijs Havik. |
 
 Hergebruik: eerdere F3-REV2-R02/R03-bronnen (BG_BUZZ, NAT_*, BTO_RPBUZ, CL_RPB, BZ_WESPD, VS_WESPD) blijven geldig voor hun claims; de leidende pagina's zijn op 07-12-2026 opnieuw gelezen.
 
@@ -37,7 +38,7 @@ Hergebruik: eerdere F3-REV2-R02/R03-bronnen (BG_BUZZ, NAT_*, BTO_RPBUZ, CL_RPB, 
 |---|---|
 | Identiteit | VERIFIED (GBIF 2480537 ACCEPTED). |
 | Kleurvormen | **Aangevuld.** Meestal middenbruin met donker borstschild boven een lichte halfronde band en kommavormige polsvlekken; lichte vogels bijna wit op kop, onderzijde en ondervleugel met kleinere polsvlekken; de donkerste lijken op Bruine Kiekendief (BirdGuides, VB, Blasco-Zumeta). |
-| Leeftijd en rui | **Aangevuld.** Juveniel: lichtbruine iris, gestreepte onderzijde, lichte dekveerranden, smalle staarteindband, vage vleugelachterrand. Volwassen: donkere iris, dwarsbanden, brede eindband en achterrand. Tweede kalenderjaar: vaak tweekleurige iris, 2–5 oude buitenste handpennen. Volwassen rui na de broedtijd, meestal klaar in oktober. |
+| Leeftijd en rui | **Aangevuld, R1 gepreciseerd.** Juveniel: lichtbruine iris, gestreepte onderzijde, lichte dekveerranden, smalle staarteindband, vage vleugelachterrand. Volwassen: donkere iris, dwarsbanden, brede eindband en achterrand. **Rui:** lichaamsveren vanaf november; staart- en slagpennen starten in maart–april van het tweede kalenderjaar; die rui is vaak onvolledig, met dan 2–5 oude buitenste handpennen en enkele armpennen. **Leeftijdskenmerken herfst 2e tot voorjaar 3e kalenderjaar:** na volledige rui als volwassen maar met tussenliggende, vaak tweekleurige iris; na onvolledige rui oude jeugdpennen korter, puntiger en verbleekt en jeugdstrepen tussen volwassen dwarsbanden. Zelden nog 1–2 oude buitenste handpennen in het derde jaar. Volwassen rui na de broedtijd, meestal klaar in oktober (BZ_BUZ). |
 | Geslacht | Kleed gelijk; vrouwtjes gemiddeld groter met te veel overlap om te sexen (Blasco-Zumeta). |
 | Silhouet | **Gecorrigeerd.** Veldtekst 'afgeronde staart' vervangen door 'relatief korte staart': VB noemt afgerond, BirdGuides hoekig (bestaande discrepantie). Zweven in ondiepe V toegevoegd. |
 | Ruigpootbuizerd | **Uitgewerkt.** Staart van onderen per leeftijd en geslacht, poten (bevedering tot de tenen), onderzijde/buikschild en polsvlekken, vleugelslag; bidden onderscheidt niet. Alle 'helpt'; pas een combinatie maakt het sterk (VB_BVR). |
@@ -61,17 +62,17 @@ Hergebruik: eerdere F3-REV2-R02/R03-bronnen (BG_BUZZ, NAT_*, BTO_RPBUZ, CL_RPB, 
 
 | Groep | Uitkomst |
 |---|---|
-| Identiteit | Naam ongewijzigd volgens de Nederlandse lijst. Open: IOC (sinds 2024) *Astur gentilis*, Eurasian Goshawk, na afsplitsing van de Amerikaanse Havik. |
-| Leeftijd en geslacht | **Aangevuld** (Blasco-Zumeta): juveniel lichtgele iris, zwakke wenkbrauw, lichte veerranden; tweede herfst brede bruine dwarsbanden en geel–geeloranje iris; volwassen oranje–rode iris en duidelijke wenkbrauw; man blauwgrijs met donkergrijze oorstreek, vrouw bruiniger met lichtere oorstreek; jongen alleen op grootte te sexen. |
+| Identiteit | Appnaam *Accipiter gentilis* – Northern Goshawk (volgt `vogellijst-nederland.json`). **Sovon** (soortpagina 2670) gebruikt *Astur gentilis* – Eurasian Goshawk, net als IOC sinds 2024. Niet gewijzigd; B02-5 open voor gezamenlijke controle van soortlijst, statussen en kaartkoppelingen. |
+| Leeftijd en geslacht | **Aangevuld, R1 consistent gemaakt** (Blasco-Zumeta: juveniel "only a slight supercilium", volwassen "clear white supercilium"). Juveniel lichtgele iris, zwakke wenkbrauw, lichte veerranden; tweede herfst brede bruine dwarsbanden en geel–geeloranje iris; volwassen oranje–rode iris en duidelijke witte wenkbrauw; man blauwgrijs met donkergrijze oorstreek, vrouw bruiniger met lichtere oorstreek. Jonge mannetjes en vrouwtjes hebben hetzelfde kleed; sexen op grootte alleen bij bekende herkomst (lengte man 48–61, vrouw 58–64 cm, overlap), dus een geschatte grootte in het veld is onvoldoende. Dezelfde 'zwakke wenkbrauw' nu in Herkenning, veldkenmerk en de vergelijking met jonge Slechtvalk. |
 | Havik–Sperwer | Gespiegeld kenmerk 'onderzijde volwassen' toegevoegd; vergelijkingstekst concreet per leeftijd. |
 | Leefgebied | **Regio's aangevuld** met stedelijk en agrarisch: broedt ook in grote stadsparken (Sovon), jaagt in akkers en weilanden en steeds vaker in de stad (VB). Verspreidingstekst naar Sovon (verschuiving naar West- en Noord-Nederland). |
 | Status | Sovon: broedvogel sinds 1990 toegenomen, laatste 12 jaar afgenomen; winter sinds 1980 stabiel, laatste 12 jaar afname. Standvogel zonder gerichte doortrek. |
 | Broedbiologie | VB behouden (3–4 eieren, 32–38 dagen, 34–41 dagen); Sovon 2–4, 37–39, ~44 dagen; verschil nestjongenperiode open. |
-| Kaart | Bewust geen soortkaart: eigenaarreferentie 'Havik zonder kaart'. Niet gewijzigd. |
+| Kaart | Kaartloze referentietoestand behouden (eigenaarreferentie 'Havik zonder kaart'). De GBIF-brondekking van de Havik is in B02 **niet getoetst (NOT TESTED)**. |
 
 ## 3. Kaartcontrole
 
-`docs/catalogus/b02/kaartcontrole_gbif_maanden.json`. Bandbreedtecontrole maandtotalen Buizerd 12/12, Sperwer 12/12 (24/24). Vier vakken op coördinaten (718/782) wijken af van de jaarrondlaag; conclusie beperkt tot die vakken, valt onder B01-8. Geen kaartdata gewijzigd.
+`docs/catalogus/b02/kaartcontrole_gbif_maanden.json`. Bandbreedtecontrole maandtotalen Buizerd 12/12, Sperwer 12/12 (24/24). Vier vakken op coördinaten (718/782) wijken af van de jaarrondlaag; conclusie beperkt tot die vakken, valt onder B01-8 (open). Havik: kaartloze referentietoestand behouden, brondekking NOT TESTED. Geen kaartdata gewijzigd.
 
 ## 4. Soortdossier voor eigen foto's en 3D
 
@@ -82,6 +83,7 @@ Alleen eisen voor toekomstige eigen beelden en 3D. **E** essentieel, **O** optio
 - E · lichte vogel van onderen: bijna witte kop, onderzijde en ondervleugel, kleinere polsvlekken; paar met Ruigpootbuizerd met staart gespreid (BG_BUZZ, VB_BVR).
 - E · zwevend vooraanzicht: vleugels in ondiepe V; paar met vlak zwevende Wespendief (VB_BW).
 - E · juveniel van onderen: gestreepte onderzijde, smalle eindband, vage achterrand (BZ_BUZ, BG_BUZZ).
+- B · herfst 2e tot voorjaar 3e kalenderjaar na onvolledige rui: 2–5 oude buitenste handpennen, korter, puntiger en verbleekt; jeugdstrepen tussen dwarsbanden; tussenliggende, vaak tweekleurige iris (BZ_BUZ). Na volledige rui alleen de iris als leeftijdskenmerk.
 - O · donkere vogel; O · kop met iris per leeftijd. B · poten zittend (bevedering boven de voet) tegenover Ruigpootbuizerd.
 
 **sp006 Sperwer** — ca. 28–40 cm, spanwijdte ca. 60–75 cm; korte rechthoekige vleugels, lange staart met recht afgesneden hoeken, weinig uitstekende kop, lange dunne gele poten.
@@ -94,7 +96,7 @@ Alleen eisen voor toekomstige eigen beelden en 3D. **E** essentieel, **O** optio
 **sp007 Havik** — ca. 45–65 cm, spanwijdte ca. 95–120 cm; ver uitstekende kop, zware borst, brede heupen, afgeronde staart, langere puntiger vleugels.
 - E · volwassen silhouet van onderen: kop, heupen, afgeronde staartpunt; paar met sperwervrouw (VB_HVS).
 - E · volwassen zittend: duidelijke witte wenkbrauw, oranje–rode iris, fijne grijze bandering, stevige poten (BZ_HAVIK, VB_HAVIK).
-- E · juveniel: lengtestrepen, lichtgele iris, zwakke wenkbrauw; paar met jonge Sperwer (BZ_HAVIK, VB_HVS).
+- E · juveniel: lengtestrepen, lichtgele iris, zwakke lichte wenkbrauw; paar met jonge Sperwer en met jonge Slechtvalk (BZ_HAVIK, VB_HVS). Geen aparte man- of vrouwvariant van de juveniel: het kleed is gelijk.
 - O · man tegen vrouw (oorstreek, bovendelen). B · tweede-herfstkleed.
 
 ## 5. Open punten B02
@@ -105,10 +107,19 @@ Alleen eisen voor toekomstige eigen beelden en 3D. **E** essentieel, **O** optio
 | B02-2 | sp005 | Nestjongenperiode VB 50–60 dagen tegen Sovon 6–7 weken | Oorspronkelijke bron |
 | B02-3 | sp006 | Broedduur Sovon 37–40 tegen VB 32–34 en BTO 33 dagen | Oorspronkelijke bron |
 | B02-4 | sp006/sp007 | Onderstaartdekveren en andere zitkenmerken sperwervrouw–havikman niet in gelezen bron | Specialistische bron |
-| B02-5 | sp007 | Taxonomie *Astur gentilis* / Eurasian Goshawk (IOC) tegen Nederlandse lijst | Eigenaarbesluit over taxonomische referentie |
+| B02-5 | sp007 | Appnaam *Accipiter gentilis* tegen Sovon en IOC *Astur gentilis* – Eurasian Goshawk | Gezamenlijke controle van soortlijst, statussen en kaartkoppelingen |
 | B02-6 | sp007 | Nestjongenperiode VB 34–41 tegen Sovon ~44 dagen | Oorspronkelijke bron |
-| B02-7 | sp006 | Vergelijking met Torenvalk staat nog met de bronaanduiding 'Door de bron genoemd'; weghalen verandert de suggestievolgorde | Bij sp008 beoordelen |
+| B02-7 | sp006 | Vergelijking met Torenvalk staat nog met de bronaanduiding 'Door de bron genoemd'; weghalen verandert de suggestievolgorde | Bewaard voor sp008 Torenvalk |
+| B02-8 | sp007 | Kaart: brondekking Havik NOT TESTED; kaartloze referentietoestand behouden | Alleen op eigenaarverzoek |
+| B02-9 | sp009 | Slechtvalk-record noemt bij Havik nog 'duidelijke lichte wenkbrauwstreep' zonder leeftijd; F3-register `SOORTVERWARRING_REGISTER_V0.1_DRAFT.json` bewaart de oude paartekst als historisch F3-bewijs | Bij sp009 Slechtvalk |
 | B01-8 | sp005/006 | Kaart op vakniveau | Apart besluit herbouwvoorstel |
 | B01-10 | sp005–007 | `APP_VERSION` niet verhoogd | Bij release |
 
-Einde dossier · B02 · sp005–sp007
+## 6. R1-wijzigingen (07-12-2026)
+
+| Bestand | Wijziging |
+|---|---|
+| `tools/kennisbaseline/knowledge.json` → `speciesKnowledge.js` | sp007: veldkenmerk wenkbrauw (volwassen duidelijk, jong zwak); kritisch kenmerk jonge Havik–Slechtvalk 'zwakke lichte wenkbrauw' met BZ_HAVIK; geslachtstekst jongen; naam- en kaartnotitie in open. sp005: iris en ruitekst. Bronbevestigingen BZ_HAVIK, BZ_BUZ, SOV_HAVIK. |
+| `src/features/species/guideComparisons.js` | Alleen het Havik-deel van het paar 'Slechtvalk en Havik · juveniel': kenmerkregel en rijwaarde Kop → 'Zwakke lichte wenkbrauw'. |
+
+Einde dossier · B02-R1 · sp005–sp007

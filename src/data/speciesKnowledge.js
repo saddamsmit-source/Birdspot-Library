@@ -3949,7 +3949,7 @@ const DATA = {
    "publisher": "Sociedad de Ciencias Aranzadi",
    "url": "https://www.blascozumeta.com/specie_files/02870_ENG_Buteo_buteo_aranzadi.pdf",
    "scope": "Europa; veld- en ringkenmerken",
-   "confirms": "kleed zeer variabel van donker tot zeer licht; juveniel lichtbruine iris, dekveren bruin met lichte randen, onderzijde in de lengte gestreept, smalle eindband in de staart; volwassen egaal donkerbruine iris en dekveren, dwars gebandeerd, brede eindband; tweede kalenderjaar vaak tweekleurige iris; rui volwassenen na de broedtijd, meestal klaar in oktober; jongen ruien staart en slagpennen vanaf maart–april in het tweede jaar en houden 2–5 buitenste handpennen; geslachten gelijk, te veel grootte-overlap om te sexen",
+   "confirms": "kleed zeer variabel van donker tot zeer licht; juveniel lichtbruine iris, dekveren bruin met lichte randen, onderzijde in de lengte gestreept, smalle eindband; na-juveniele rui: lichaamsveren vanaf november, staart- en slagpennen vanaf maart–april in het tweede jaar, waarbij twee tot vijf buitenste handpennen en enkele armpennen onvervangen blijven; herfst tweede/voorjaar derde jaar: na volledige rui als volwassen maar met tussenliggende, vaak tweekleurige iris; na onvolledige rui oude jeugdpennen korter, puntiger en verbleekt, onderzijde met jeugdstrepen gemengd met volwassen dwarsbanden; herfst derde/voorjaar vierde jaar zeldzaam met nog één of twee oude buitenste handpennen; volwassen egaal donkerbruine iris en dekveren, dwars gebandeerd, brede eindband; rui volwassenen meestal volledig, klaar in oktober; geslachten gelijk, te veel grootte-overlap om te sexen",
    "edition": "online ageing-and-sexing-fiche (PDF), opnieuw gelezen 07-12-2026",
    "checked": "2026-12-07",
    "certainty": "hoog"
@@ -4048,7 +4048,7 @@ const DATA = {
    "publisher": "Sociedad de Ciencias Aranzadi",
    "url": "https://www.blascozumeta.com/specie_files/02670_Accipiter_gentilis_E.pdf",
    "scope": "Europa; veld- en ringkenmerken",
-   "confirms": "juveniel: lichte onderzijde met donkere lengtestrepen, bruine bovendelen met lichte randen, lichtgele iris, slechts zwakke wenkbrauw; tweede herfst/derde voorjaar: grijsbruin met resterende versleten jeugdveren, borst met 3–4 brede bruine dwarslijnen, iris geel tot geeloranje; volwassen: egaal bruingrijs of leibruin, borst met 4–5 smalle grijsbruine lijnen, oranje tot rode iris, duidelijke witte wenkbrauw; mannetje blauwgrijs met donkergrijze oorstreek, vrouwtje bruinig met lichtere oorstreek, vrouwtje groter; jongen alleen op grootte te sexen (afhankelijk van herkomst); rui volwassenen meestal klaar in september",
+   "confirms": "juveniel: lichte onderzijde met donkere lengtestrepen, bruine bovendelen met lichte randen, lichtgele iris, slechts zwakke wenkbrauw; tweede herfst/derde voorjaar: grijsbruin met resterende versleten jeugdveren, borst met 3–4 brede bruine dwarslijnen, iris geel tot geeloranje; volwassen: egaal bruingrijs of leibruin, borst met 4–5 smalle grijsbruine lijnen, oranje tot rode iris, duidelijke witte wenkbrauw; mannetje blauwgrijs met donkergrijze oorstreek, vrouwtje bruinig met lichtere oorstreek, vrouwtje groter; jongen alleen op grootte te sexen (afhankelijk van herkomst); rui volwassenen meestal klaar in september; letterlijk: juveniel \"brown streaked head with only a slight supercilium\", volwassen \"clear white supercilium\"; jongen \"plumage of both sexes alike but can be sexed by size\", met de kanttekening dat de geografische herkomst bekend moet zijn om zonder fouten op grootte te sexen; lengte man 48–61 cm, vrouw 58–64 cm",
    "edition": "online ageing-and-sexing-fiche (PDF), opnieuw gelezen 07-12-2026",
    "checked": "2026-12-07",
    "certainty": "hoog"
@@ -5283,7 +5283,7 @@ const DATA = {
    "label": "Sovon — Havik (soortpagina en trends)",
    "url": "https://stats.sovon.nl/stats/soort/2670",
    "edition": "online soortpagina, geraadpleegd 07-12-2026 (bewaarde kopie 20-10-2026)",
-   "confirms": "1.950–2.400 broedparen (2018–2020); max. 5.000–7.500 in de winter; broedvogel significant toegenomen vanaf 1990, laatste 12 jaar significant afgenomen; winter vanaf 1980 geen significante verandering, laatste 12 jaar significant afgenomen; staat van instandhouding gunstig; geen Rode Lijst-status; broedt in alle bosrijke streken en grote stadsparken; rond 1970 hooguit 100 paren op de hoge zandgronden, sinds ca. 1995 toename in West- en Noord-Nederland en afname op de hoge zandgronden; blijft in de omgeving van de broedplaats, gerichte doortrek niet of nauwelijks; broedbiologie: eileg half maart–eind april, meestal 2–4 eieren, broedduur 37–39 dagen, nestjongenperiode rond 44 dagen, één broedsel"
+   "confirms": "1.950–2.400 broedparen (2018–2020); max. 5.000–7.500 in de winter; broedvogel significant toegenomen vanaf 1990, laatste 12 jaar significant afgenomen; winter vanaf 1980 geen significante verandering, laatste 12 jaar significant afgenomen; staat van instandhouding gunstig; geen Rode Lijst-status; broedt in alle bosrijke streken en grote stadsparken; rond 1970 hooguit 100 paren op de hoge zandgronden, sinds ca. 1995 toename in West- en Noord-Nederland en afname op de hoge zandgronden; blijft in de omgeving van de broedplaats, gerichte doortrek niet of nauwelijks; broedbiologie: eileg half maart–eind april, meestal 2–4 eieren, broedduur 37–39 dagen, nestjongenperiode rond 44 dagen, één broedsel; soortkop: \"Astur gentilis - Eurasian Goshawk\""
   }
  },
  "profiles": {
@@ -7352,7 +7352,7 @@ const DATA = {
     {
      "feature": "Iris",
      "where": "Oog, van dichtbij",
-     "this": "Volwassen: donker; jonge vogels: lichtbruin, in het tweede kalenderjaar vaak tweekleurig.",
+     "this": "Volwassen: donker. Juveniel: lichtbruin. Van de herfst van het tweede tot het voorjaar van het derde kalenderjaar vaak tweekleurig.",
      "other": "Wespendief: volwassen geel oog; jonge vogels een donker oog met gele washuid en gele snavelbasis.",
      "vs": [
       "sp248"
@@ -7503,7 +7503,7 @@ const DATA = {
     },
     {
      "topic": "leeftijd",
-     "text": "Jonge vogels ruien staart- en slagpennen vanaf maart–april van hun tweede kalenderjaar en houden vaak 2–5 buitenste handpennen; de iris is dan vaak tweekleurig. Volwassen vogels ruien na de broedtijd, meestal klaar in oktober.",
+     "text": "Rui van jonge vogels: lichaamsveren vanaf november; staart- en slagpennen vanaf maart–april van het tweede kalenderjaar. Die rui is vaak onvolledig: dan blijven twee tot vijf buitenste handpennen en enkele armpennen oud. Herfst tweede tot voorjaar derde kalenderjaar: na een volledige rui als volwassen, maar met een tussenliggende, vaak tweekleurige iris; na een onvolledige rui met oude jeugdpennen die korter, puntiger en verbleekt zijn, en op de onderzijde jeugdstrepen tussen volwassen dwarsbanden. Een enkele vogel houdt tot in het derde jaar nog één of twee oude buitenste handpennen. Volwassen vogels ruien na de broedtijd, meestal klaar in oktober.",
      "sources": [
       "BZ_BUZ"
      ]
@@ -8737,10 +8737,11 @@ const DATA = {
      ]
     },
     {
-     "text": "Duidelijke lichte wenkbrauwstreep, stevige gele poten.",
+     "text": "Volwassen: duidelijke witte wenkbrauwstreep; stevige gele poten. Bij jonge vogels is de wenkbrauw slechts zwak.",
      "reliability": "ondersteunend",
      "sources": [
-      "VB_HAVIK"
+      "VB_HAVIK",
+      "BZ_HAVIK"
      ]
     },
     {
@@ -8902,17 +8903,18 @@ const DATA = {
      "reliability": "ondersteunend",
      "feature": "Kop, vleugels en staart (jonge vogels)",
      "where": "Kop en silhouet",
-     "this": "Duidelijke lichte wenkbrauwstreep; kop steekt ver uit; afgeronde staartpunt",
+     "this": "Zwakke lichte wenkbrauw; kop steekt ver uit; afgeronde staartpunt.",
      "other": "Jonge Slechtvalk: brede donkere baardstreep, spitse vleugels met brede basis en een vrij korte staart",
      "vs": [
       "sp009"
      ],
      "conditions": "Jonge vogels, kop of silhouet goed zichtbaar",
-     "exceptions": "Jonge vogels van beide soorten zijn bruin en in de lengte gestreept; de streping onderscheidt ze niet",
-     "supporting": "Jachtwijze",
+     "exceptions": "Jonge vogels van beide soorten zijn bruin en in de lengte gestreept; de streping onderscheidt ze niet. De wenkbrauw is bij jonge haviken maar zwak en dus geen sterk kenmerk.",
+     "supporting": "Silhouet en jachtwijze",
      "sources": [
       "VB_HAVIK",
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "BZ_HAVIK"
      ]
     },
     {
@@ -8970,16 +8972,16 @@ const DATA = {
    "detail": [
     {
      "topic": "geslacht",
-     "text": "Volwassen mannetje: blauwgrijze bovendelen en donkergrijze oorstreek. Volwassen vrouwtje: bruiniger bovendelen, lichtere oorstreek en duidelijk groter. Jonge vogels hebben bij beide geslachten hetzelfde kleed en zijn alleen op grootte te sexen.",
+     "text": "Volwassen mannetje: blauwgrijze bovendelen en donkergrijze oorstreek. Volwassen vrouwtje: bruiniger bovendelen, lichtere oorstreek en groter. Jonge mannetjes en vrouwtjes hebben hetzelfde kleed. Volgens Blasco-Zumeta zijn ze op grootte te sexen, maar alleen als de herkomst bekend is; de lengtes overlappen (man 48–61 cm, vrouw 58–64 cm). Een geschatte grootte in het veld is daarom onvoldoende voor een zekere geslachtsbepaling.",
      "sources": [
       "BZ_HAVIK",
       "VB_HAVIK",
-      "NAT_HAVIK"
+      "VB_HVS"
      ]
     },
     {
      "topic": "leeftijd",
-     "text": "Juveniel: bruin van boven met lichte veerranden, licht van onderen met donkere lengtestrepen, zwakke wenkbrauw en lichtgele iris. Volwassen: grijs van boven, fijne grijze dwarsbanden, duidelijke witte wenkbrauw en oranje tot rode iris.",
+     "text": "Juveniel: bruin van boven met lichte veerranden, licht van onderen met donkere lengtestrepen, een zwakke lichte wenkbrauw en lichtgele iris. Volwassen: grijs van boven, fijne grijze dwarsbanden, duidelijke witte wenkbrauw en oranje tot rode iris.",
      "sources": [
       "BZ_HAVIK",
       "VB_HAVIK",
@@ -9135,10 +9137,11 @@ const DATA = {
     }
    ],
    "open": [
+    "Naam: Sovon (soortpagina 2670) en IOC gebruiken Astur gentilis – Eurasian Goshawk; de app en vogellijst-nederland.json gebruiken Accipiter gentilis – Northern Goshawk. Open (B02-5) voor een gezamenlijke controle van soortlijst, statussen en kaartkoppelingen.",
     "Leeftijd en geslacht van de algemene vluchtfoto zijn niet beschreven bij de bron. De kaart toont deze foto met een neutraal label.",
-    "Taxonomie: internationale lijsten (IOC, sinds 2024) plaatsen de soort als Astur gentilis (Eurasian Goshawk) na afsplitsing van de Amerikaanse Havik; de app volgt de Nederlandse lijst met Accipiter gentilis. Geen wijziging, voorgelegd.",
     "Nestjongenperiode Vogelbescherming 34–41 dagen tegen Sovon rond 44 dagen.",
-    "ANWB Vogelgids van Europa: soortpassage Havik (geslachten, leeftijden, vlucht, verschil met Sperwer) niet ingezien (NOT TESTED)."
+    "ANWB Vogelgids van Europa: soortpassage Havik (geslachten, leeftijden, vlucht, verschil met Sperwer) niet ingezien (NOT TESTED).",
+    "Soortkaart: kaartloze referentietoestand behouden; de GBIF-brondekking voor de Havik is in B02 niet getoetst (NOT TESTED)."
    ]
   },
   "sp009": {

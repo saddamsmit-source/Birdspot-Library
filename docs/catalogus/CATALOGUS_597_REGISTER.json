@@ -30,7 +30,8 @@
    "bereik": "sp005–sp007",
    "datum": "2026-12-07",
    "dossier": "docs/catalogus/CATALOGUS_B02_SP005-SP007_2026-12-07_DRAFT.md",
-   "status": "WACHT OP AKKOORD"
+   "status": "WACHT OP AKKOORD",
+   "revisie": "R1 · 07-12-2026"
   }
  ],
  "soorten": {
@@ -130,7 +131,7 @@
    "uitkomst": {
     "identiteit": "VERIFIED",
     "kleurvormen": "AANGEVULD",
-    "leeftijd_rui": "AANGEVULD",
+    "leeftijd_rui": "AANGEVULD; R1 rui-start 2kj gescheiden van leeftijdskenmerken herfst 2kj–voorjaar 3kj",
     "silhouet": "GECORRIGEERD (staarthoeken neutraal)",
     "ruigpootbuizerd": "UITGEWERKT (helpt, combinatie)",
     "wespendief": "UITGEWERKT",
@@ -169,13 +170,13 @@
   },
   "sp007": {
    "uitkomst": {
-    "identiteit": "NAAM VOLGENS NL-LIJST; IOC-afwijking open",
-    "leeftijd_geslacht": "AANGEVULD (iris, wenkbrauw, 2e herfst)",
+    "identiteit": "Appnaam Accipiter gentilis; Sovon/IOC Astur gentilis – Eurasian Goshawk (B02-5 open)",
+    "leeftijd_geslacht": "AANGEVULD; R1 wenkbrauw juveniel zwak, jongen niet in het veld op grootte te sexen",
     "havik_sperwer": "CONCREET PER LEEFTIJD/GESLACHT",
     "leefgebied": "REGIO STEDELIJK + AGRARISCH",
     "status": "AANGEVULD (Sovon)",
     "broedbiologie": "VB; Sovon-verschil open",
-    "kaart": "BEWUST GEEN KAART (eigenaarreferentie)",
+    "kaart": "Kaartloze referentietoestand behouden; brondekking NOT TESTED",
     "anwb": "NOT TESTED"
    },
    "open": [
@@ -183,6 +184,7 @@
     "B02-4",
     "B02-5",
     "B02-6",
+    "B02-8",
     "B01-10"
    ],
    "fotoDossier": "B02 §4 sp007"

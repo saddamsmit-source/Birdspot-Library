@@ -735,11 +735,11 @@ export const GUIDE_COMPARISONS = [
     label: 'Slechtvalk en Havik · juveniel',
     birds: [
       {id: 'sp009', source: 'slechtvalk', plumage: 'juv', marks: 'Brede donkere baardstreep. In vlucht spitser gevleugeld en korter gestaart dan Havik.'},
-      {id: 'sp007', source: 'havik', plumage: 'juv', marks: 'Opvallende lichte wenkbrauw, stevige poten en een langere staart. Jonge vogels hebben eveneens lengtestrepen.'},
+      {id: 'sp007', source: 'havik', plumage: 'juv', marks: 'Zwakke lichte wenkbrauw, stevige poten en een langere staart met afgeronde punt. Jonge vogels hebben eveneens lengtestrepen.'},
     ],
     // F3-REV2-R02b: gelabelde rijen (volgorde vogels: Slechtvalk, Havik).
     rows: [
-      {label: 'Kop', values: ['Brede donkere baardstreep', 'Opvallende lichte wenkbrauw']},
+      {label: 'Kop', values: ['Brede donkere baardstreep', 'Zwakke lichte wenkbrauw']},
       {label: 'Vleugels en staart', values: ['Spitse vleugels met brede basis; vrij korte staart', 'Langere staart met afgeronde punt']},
       {label: 'Valkuil', values: ['Jonge vogels zijn bruin en gestreept', 'Jonge vogels hebben eveneens lengtestrepen']},
     ],
