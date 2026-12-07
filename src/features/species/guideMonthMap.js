@@ -115,9 +115,7 @@ function sourceDetails(source, { period = source.period, snapshot, cells, annual
     <details class="guide-source-more" data-source-disclosure="legend"><summary>${th('Legenda')}</summary>
       <p class="guide-month-metric">${th(source.metric)} · ${th(source.region)} · ${th('vakken van circa 24 km')}</p>
       ${legend(source.metric, annual)}<p>${th('Elke stip staat midden in een kaartvak.')}</p>
-      ${coverage ? `<p class="guide-month-key">Arcering toont onvoldoende bronactiviteit. Een gestippelde rand staat voor 1–4 afgeschermde
-        meldingen. Voldoende bronactiviteit betekent minstens 30 openbare vogelmeldingen uit dezelfde bron, maand en cel.
-        Ook een leeg vak met voldoende bronactiviteit kan voorkomen waar de soort aanwezig was.</p>` : ''}
+      ${coverage ? `<p class="guide-month-key">${th('Arcering toont onvoldoende bronactiviteit. Een gestippelde rand staat voor 1–4 afgeschermde meldingen. Voldoende bronactiviteit betekent minstens 30 openbare vogelmeldingen uit dezelfde bron, maand en cel. Ook een leeg vak met voldoende bronactiviteit kan voorkomen waar de soort aanwezig was.')}</p>` : ''}
     </details>
     <details class="guide-source-more" data-source-disclosure="links"><summary>${th('Bronlinks')}</summary>
       <p class="guide-month-attribution">${sourceLinks(source)}</p>

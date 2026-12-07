@@ -1,4 +1,4 @@
-import { activeLanguage, localeId, speciesName, t, th } from '../../services/locale.js';
+import { activeLanguage, guideCopy, localeId, speciesName, t, th } from '../../services/locale.js';
 import { CATEGORY_BADGES, SPECIES } from '../../data/species.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { escHtml } from '../../utils/html.js';
@@ -50,7 +50,7 @@ function detailIntro(bird,entries) {
     </div>`,
     content: `
       <section class="guide-quick-recognition" aria-labelledby="guideQuickTitle">
-        <h3 id="guideQuickTitle">${th("Snel herkennen")}</h3>${snapshot ? `<p class="guide-fieldmarks">${escHtml(snapshot)}</p>` : ''}
+        <h3 id="guideQuickTitle">${th("Snel herkennen")}</h3>${snapshot ? `<p class="guide-fieldmarks">${guideCopy(snapshot)}</p>` : ''}
         <button type="button" class="guide-photo-link" data-guide-jump="herkenning" data-guide-anchor="guideRecognition">
           ${appIcon('feather')}<span>${th("Herkenningskenmerken")}</span>${appIcon('chevronRight')}
         </button>

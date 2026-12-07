@@ -1,4 +1,4 @@
-import { localeId, t, th } from '../../services/locale.js';
+import { guideCopy, localeId, t, th } from '../../services/locale.js';
 /**
  * Birdspot Library — soortdetail: tabbladen met iconen (H2–H4).
  * Pure render-functies (HTML-strings); geen DOM-toegang, geen opslag.
@@ -12,7 +12,7 @@ import { KNOWLEDGE_SOURCES } from '../../data/speciesKnowledge.js';
 import { photoConditionsMarkup } from '../photography/conditions.js';
 import { monthSet, MONTH_NAMES } from '../../data/seasons.js';
 import { GUIDE_COMPARISONS } from './guideComparisons.js';
-import { isRegularGuideBird } from '../../data/vagrants.js';
+import { isRegularGuideBird, vagrantEvidence } from '../../data/vagrants.js';
 import { GUIDE_PHOTOS } from './guidePhotos.js';
 import { GUIDE_AUDIO, GUIDE_HEROES, GUIDE_PLUMAGE, GUIDE_POSES } from './guideMedia.js';
 import { GUIDE_HERO_SETS, MAX_HERO_PHOTOS, releasedGuidePhotos } from './guideHeroSets.js';
@@ -357,6 +357,8 @@ const reverseLookalikeOrder = {
 // Prefer the species editor's ordered lookalikes, then reviewed field-guide
 // comparisons and the reverse direction of a sourced comparison.
 export function comparisonSuggestions(id) {
+  const focal = speciesById.get(id);
+  if (!focal || !isRegularGuideBird(focal)) return [];
   const ids = new Set(recommendedLookalikes(id).map(other => other.id));
   for (const pair of GUIDE_COMPARISONS) {
     if (pair.pairHidden || !pair.birds.some(bird => bird.id === id)) continue;
@@ -596,7 +598,7 @@ export function recognitionPanel(s, life = null, _personal = false, mediaMarkup)
   const dimensions = dimensionTiles(s);
   if (dimensions) out.push('<div class="sd-tiles">' + dimensions + '</div>');
   if (knowledgeFor(s.id)) out.push(quickPanel(s));
-  else if (s.fieldmarks) out.push(`<div class="sd-callout">${icon('eye')}<p>${esc(s.fieldmarks)}</p></div>`);
+  else if (s.fieldmarks) out.push(`<div class="sd-callout">${icon('eye')}<p>${guideCopy(s.fieldmarks)}</p></div>`);
   // The audit renderer still exposes the historic photo sections to the content checks.
   out.push(legacyRecognitionMedia(s));
   // pairHidden (F3-REV2-R01b): an unbalanced pair stays recorded without a comparison card.
@@ -714,7 +716,7 @@ export function statusPanel(s, life = null) {
     .filter(r => r[2]);
   if (rows.length) {
     out.push('<div class="sd-facts">' + rows.map(([ic, label, text]) =>
-      `<div class="sd-fact">${icon(ic)}<div><strong>${th(label)}</strong><p>${esc(text)}</p></div></div>`).join('') + '</div>');
+      `<div class="sd-fact">${icon(ic)}<div><strong>${th(label)}</strong><p>${guideCopy(text)}</p></div></div>`).join('') + '</div>');
   }
   out.push(lifeDetails(s));
   return out.join('');
@@ -722,13 +724,22 @@ export function statusPanel(s, life = null) {
 
 /** Tab 3 — vaste gidsinhoud, onafhankelijk van het laden van eigen waarnemingen. */
 export function wherePanel(s, guidePhoto) {
+  const evidence = vagrantEvidence(s);
+  const datedRecord = evidence?.lastAccepted && new Intl.DateTimeFormat(localeId(), {
+    dateStyle: 'long', timeZone: 'UTC',
+  }).format(new Date(evidence.lastAccepted));
+  const cases = evidence ? `<p><a href="${esc(evidence.source)}" target="_blank" rel="noopener noreferrer">${th(
+    evidence.count === 1 ? '1 aanvaard geval bij de CDNA' : '{count} aanvaarde gevallen bij de CDNA', { count: evidence.count },
+  )}</a>${datedRecord ? ` · ${th('Laatste aanvaarde waarneming')} <a href="${esc(evidence.acceptedRecord)}"
+    target="_blank" rel="noopener noreferrer">${esc(datedRecord)}</a>` : ''}</p>` : '';
   const habitats = (s.regions || []).filter(r => HABITAT[r]);
   const habitat = habitats.length ? '<div class="sd-habitats">' + habitats.map(r =>
     `<span class="sd-habitat">${icon(HABITAT[r][0])}${th(HABITAT[r][1])}</span>`).join('') + '</div>' :
     '<p class="sd-note">Leefgebied volgt nog.</p>';
   return `${monthMapMarkup(s, guidePhoto)}
     <details class="guide-habitat"><summary id="guideHabitat">${icon('tree')}<span>${th("Leefgebied")}</span>${icon('chevronRight')}</summary>
-      ${habitat}${s.distribution ? `<div class="sd-callout">${icon('map')}<p>${esc(s.distribution)}</p></div>` : ''}
+      ${habitat}${s.distribution ? `<div class="sd-callout">${icon('map')}<p>${evidence ? th('Dwaalgast in Nederland') : guideCopy(s.distribution)}</p></div>` : ''}
+      ${cases}
       ${whereDetails(s)}
     </details>
     <button type="button" class="sd-action" id="sdShowOnMap">${icon('pin')}<span>Toon op de kaart</span>${icon('chevronRight')}</button>`;

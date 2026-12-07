@@ -15,6 +15,11 @@ export function t(source, fields) {
 
 export const th = (source, fields) => escHtml(t(source, fields));
 
+export function guideCopy(source) {
+  const copy = th(source).replaceAll("'", '&#39;');
+  return language.id === 'nl' || MESSAGES.has(source) ? copy : `<span lang="nl">${copy}</span>`;
+}
+
 export function speciesName(bird) {
   if (!bird) return '';
   if (language.id === 'de') return SPECIES_NAMES_DE[bird.id] || bird.nameSci;
@@ -29,7 +34,12 @@ export function speciesNames(bird) {
 function applyLanguage() {
   if (typeof document === 'undefined') return;
   document.documentElement.lang = language.id;
-  for (const element of document.querySelectorAll('[data-ui-text]')) element.textContent = t(element.dataset.uiText);
+  for (const element of document.querySelectorAll('[data-ui-text]')) {
+    const text = t(element.dataset.uiText);
+    const splitAt = element.hasAttribute('data-ui-lines') ? text.indexOf(' ') : -1;
+    if (splitAt < 0) element.textContent = text;
+    else element.replaceChildren(text.slice(0, splitAt), document.createElement('br'), text.slice(splitAt + 1));
+  }
   for (const element of document.querySelectorAll('[data-ui-label]')) element.setAttribute('aria-label', t(element.dataset.uiLabel));
 }
 

@@ -55,7 +55,7 @@ export function identifyBirds(choices, records = IDENTIFICATION_TRAITS) {
     // Two colors must be documented together on one bird in one plumage.
     const plumage = colors.length && traits.plumages?.find(item =>
       colors.every(color => item.colors?.includes(color)));
-    if (colors.length && traits.plumages?.some(item => item.colors?.length) && !plumage) continue;
+    if (colors.length && !plumage && (colors.length === 2 || traits.plumages?.some(item => item.colors?.length))) continue;
     if (plumage) matches.push('colors');
     if (matches.length) results.push({ bird, matches, plumage: plumage?.label });
   }

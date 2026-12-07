@@ -4,7 +4,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
-from test_aviandra_review import ROOT, VERSION, contrast, home, no_overflow, open_app
+from test_aviandra_review import VERSION, contrast, home, no_overflow, open_app
 from test_cinematic_wetland import Quiet, Server
 
 
@@ -165,8 +165,12 @@ def weather(page, language, width):
     for enlarge in (False, True, False):
         title.evaluate("""(node, large) => { node.style.fontSize = large ? '1.8rem' : '';
             node.style.letterSpacing = large ? '.08em' : ''; }""", enlarge)
-        a,b = title.bounding_box(), pick.bounding_box()
-        assert a['x']+a['width'] <= b['x']+1 or a['y']+a['height'] <= b['y']+1, (language, width, enlarge, a, b)
+        bounds = title.evaluate("""node => {
+          const a = node.getBoundingClientRect(), b = document.querySelector('.home-weather__pick').getBoundingClientRect();
+          return { a: a.toJSON(), b: b.toJSON(),
+            intersect: a.left < b.right-1 && a.right > b.left+1 && a.top < b.bottom-1 && a.bottom > b.top+1 };
+        }""")
+        assert not bounds['intersect'], (language, width, enlarge, bounds)
     pick.click()
     expect(page.get_by_role('dialog')).to_be_visible()
     page.keyboard.press('Escape')
@@ -182,6 +186,13 @@ def verify(browser, origin, folder):
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     open_app(page, origin)
+    saved = page.evaluate("""async () => {
+      const { addSightings } = await import('/src/data/sightings.js');
+      await addSightings([{ id:'test-vervolg-opslag', speciesId:'sp050', speciesName:'Roodborst',
+        date:'2026-11-04', count:1, observationMethod:'seen', identificationSource:'self',
+        locationName:'Home', notes:'Eigen notitie – English und Deutsch', photoIds:[] }]);
+      return localStorage.getItem('birdspot-sightings');
+    }""")
     settings(page)
     select_theme(page, 'dark')
     home(page)
@@ -199,6 +210,7 @@ def verify(browser, origin, folder):
         for theme in THEMES:
             select_theme(page, theme)
             if language == 'nl':
+                page.set_viewport_size({'width':390,'height':844})
                 page.locator('#profileLanguageToggle').evaluate('el => el.parentElement.open = true')
                 page.locator('#main-view').evaluate('el => el.scrollTop=0')
                 page.screenshot(path=str(folder / f'06-Weergave-{theme}.png'))
@@ -224,6 +236,7 @@ def verify(browser, origin, folder):
     expect(page.locator('#profileAvatarHeading')).to_have_text(LANGUAGES['de'][1])
     home(page)
     finder(page, 'de')
+    assert page.evaluate("localStorage.getItem('birdspot-sightings')") == saved
     assert not errors, errors
     print('PASS 1.27.185 herstart offline · taal, weergave en Vogel vinden blijven beschikbaar', flush=True)
     context.close()

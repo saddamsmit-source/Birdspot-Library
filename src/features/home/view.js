@@ -1,4 +1,4 @@
-import { th } from '../../services/locale.js';
+import { t, th } from '../../services/locale.js';
 /**
  * Home / Dashboard — view
  * Home: zoeken en kernacties, uitgelichte vogel, je tellingen,
@@ -135,10 +135,10 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
     if (!action || ctx.destroyed) return;
     openPinPicker({
       lat: ctx.location?.lat ?? null, lon: ctx.location?.lon ?? null,
-      title: 'Kies een plek voor weer en zon', ariaLabel: 'Kies een plek voor weer en zon',
-      intro: 'Gebruikt zolang je locatie niet beschikbaar is. Met GPS aan volgt Aviandra weer je actuele positie.',
-      tip: 'Aviandra rondt de gekozen plek af op ongeveer 1 km. Je waarnemingen veranderen niet.',
-      confirmLabel: 'Gebruik deze plek', showClear: false,
+      title: t('Kies een plek voor weer en zon'), ariaLabel: t('Kies een plek voor weer en zon'),
+      intro: t('Gebruikt zolang je locatie niet beschikbaar is. Met GPS aan volgt Aviandra weer je actuele positie.'),
+      tip: t('Aviandra rondt de gekozen plek af op ongeveer 1 km. Je waarnemingen veranderen niet.'),
+      confirmLabel: t('Gebruik deze plek'), showClear: false,
       onConfirm: ({ lat, lon }) => { if (setManualLocation(lat, lon) && !ctx.destroyed) refreshLocationCards(el, ctx); },
     });
   };
@@ -518,7 +518,7 @@ async function loadWeather(el, ctx, located) {
     if (location.state === 'none') {
       // GPS-01: geen weer voor een verzonnen plek; eerlijke reden en een handmatige keuze.
       if (loader) loader.outerHTML = `<div class="weather-card weather-card--nolocation">${weatherTitle()}
-        <p class="weather-nolocation" data-location-reason="${escHtml(location.reason || 'unavailable')}">${escHtml(noLocationText(location.reason))}</p>
+        <p class="weather-nolocation" data-location-reason="${escHtml(location.reason || 'unavailable')}">${th(noLocationText(location.reason))}</p>
         ${photoConditionsMarkup()}
         ${LOCATION_ACTIONS}</div>`;
       return;

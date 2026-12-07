@@ -10,7 +10,17 @@ test('verified traits use existing IDs and one plumage per combined color match'
     assert.ok(traits.sources?.length && traits.sources.every(source => source.startsWith('https://')));
   }
   assert.deepEqual(identifyBirds({ colors: ['black', 'brown'] }, { sp045: IDENTIFICATION_TRAITS.sp045 }), []);
+  assert.deepEqual(identifyBirds({ colors: ['black', 'brown'], size: 'small' }, { sp043: { size: 'small' } }), []);
   assert.deepEqual(identifyBirds({ colors: ['blue', 'yellow'] }).map(result => result.bird.id), ['sp030']);
+});
+
+test('adjacent body lengths, uncertain legs and catalog exclusions follow the field filters', () => {
+  for (const size of ['medium', 'large']) {
+    assert.equal(identifyBirds({ size }, { sp098: IDENTIFICATION_TRAITS.sp098 })[0]?.bird.id, 'sp098');
+  }
+  assert.equal(identifyBirds({ legs: 'veryLong' }, { sp170: IDENTIFICATION_TRAITS.sp170 })[0]?.bird.id, 'sp170');
+  assert.deepEqual(identifyBirds({ legs: 'short', bill: 'long' }, { sp170: IDENTIFICATION_TRAITS.sp170 })[0]?.matches, ['bill']);
+  assert.equal(identifyBirds({ bill: 'long' }, { sp362: { bill: 'long' } }).length, 0);
 });
 
 test('known contradictions exclude and missing fields receive no points', () => {

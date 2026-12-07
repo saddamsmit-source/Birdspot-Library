@@ -566,7 +566,7 @@ function renderVagrants(list, birds, ctx) {
     ${appIcon('bird')}<span><strong>${escHtml(speciesName(bird))}</strong><em lang="la">${escHtml(bird.nameSci)}</em></span>
     ${appIcon('chevronRight')}</button>`;
   const sections = [
-    { key:'frequent', title:'Meer vaker gemelde dwaalgasten', items:rest },
+    { key:'frequent', title:'Meer terugkerende dwaalgasten', items:rest },
     { key:'historic', title:'Historische vermeldingen', items:history },
     { key:'rare', title:'Overige dwaalgasten', items:rare },
   ].filter(section => section.items.length);

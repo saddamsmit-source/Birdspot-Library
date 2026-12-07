@@ -114,7 +114,10 @@ async ({ action, birds = [] }) => {
             const notice = panel.querySelector('.guide-map-unavailable');
             if (!notice || notice.textContent.trim() !== 'Kaartgegevens zijn nog niet beschikbaar.' || !notice.querySelector('svg') ||
                 bounds(notice).height > 64 || bounds(notice).top < initial.headerBottom - 1 ||
-                panel.querySelector('.guide-map-card, #guideMonthInput')) errors.push('kaartloze toestand ontbreekt of is niet compact');
+                panel.querySelector('.guide-month-svg') ||
+                !panel.querySelector('.guide-month-controls')?.hidden ||
+                !panel.querySelector('.guide-month-source')?.hidden ||
+                panel.querySelectorAll('[data-month-layer]').length !== 3) errors.push('kaartloze toestand ontbreekt of is niet compact');
         }
         panel.scrollTop = panel.scrollHeight;
         const scrolled = measure(panel);
@@ -211,8 +214,13 @@ async ({ action, birds = [] }) => {
             if (compactReference) {
                 for (const state of states.filter(row => row.state === 'waar' || row.state === 'mijn')) {
                     const actual = state.initial.compact;
-                    if (actual && Object.keys(compactReference).some(key => !closeEnough(actual[key], compactReference[key]))) {
+                    const keys = state.state === 'waar' ? ['top'] : Object.keys(compactReference);
+                    if (actual && keys.some(key => !closeEnough(actual[key], compactReference[key]))) {
                         state.errors.push('compacte soortkop verschuift tussen de tabs');
+                    }
+                    if (state.state === 'waar' && actual &&
+                        !closeEnough(actual.titleLeft, bounds(panel.querySelector('.guide-month-map')).left)) {
+                        state.errors.push('kaarttitel sluit niet aan op het kaartkader');
                     }
                 }
             }
