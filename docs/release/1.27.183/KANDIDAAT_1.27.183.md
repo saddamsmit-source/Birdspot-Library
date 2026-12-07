@@ -124,3 +124,24 @@ Bijzonderheid: in de koude en bezette Ekster-proef stelde BirdNET ook Roodborst 
 Ekster + Merel opnemen → Stop → afrondscherm met beide onbevestigd → Ekster *Ook gezien* (bevestigt mee), Merel *Bevestig soort* → één opslag → Ekster `both/checked/certain`, Merel `heard/checked/certain`; registratie-ID's, opname-ID en momenten ongewijzigd → Mijn waarnemingen → opname terugluisteren PASS. Beelden: `ronde5/ekster-en-merel-afronden.png`, `-na-opslaan.png`, `-terugluisteren.png`, `ekster-koud-afronden.png`, `omgevingsgeluid-afronden.png`.
 
 Tests: `test_bird_id.py` 18/18 PASS (BI-01 t/m BI-11, BI-06 op 8 combinaties), Node 76/76 PASS.
+
+## Ronde 6 — kandidaat 1.27.183
+
+| Onderdeel | Uitkomst |
+|---|---|
+| Versie | `APP_VERSION` 1.27.183 in `sw.js` (enige versiebron); README-sectie 1.27.183 |
+| Update vanaf 1.27.180 | `test_rb01_upgrade.py --base 05893eb`: U1–U9 PASS — gegevens, foto-/audioblobs, plekken en mediacache behouden; alleen app-cache 1.27.183 over; offline start na update; schone installatie offline |
+| Offline | U7/U8 hierboven, `test_pilot_offline_new_sighting.py` PASS, Bird ID BI-03/BI-08 offline afspelen PASS |
+| ZIP-herstel | `test_release_backup_roundtrip.py` BR-01..07 PASS, `test_profile_backup.py` PASS, Bird ID BI-04 (ZIP in schoon profiel) PASS |
+| Deployset | `.vercelignore` sluit `docs/`, `tests/`, `tools/` uit; nieuwe bewijsbeelden gaan niet mee naar de app |
+| Vergelijkingsbeelden | `vergelijking/home-1`, `home-2`, `home-3`, `gids`, `soortkaart` (`_voor-na.png`): links 1.27.180 (`05893eb`), rechts deze kandidaat, zelfde gegevens, datum 17-03-2027, 390 px donker |
+| Fysieke Samsung Chrome | **NIET GETEST** |
+| Geïnstalleerde PWA (Samsung) | **NIET GETEST** |
+| TalkBack | **NIET GETEST** |
+| Release | **HOLD** — vast appadres en publieke vrijgave alleen met afzonderlijk eigenaarakkoord op de exacte eindversie |
+
+Open punten voor de eigenaar:
+
+1. Groepen volgt nu Lijst/Raster (#489); de grote #488-fotokaarten in Groepen vervallen. Akkoord of terugzetten?
+2. Hotspotlijst toont alleen de plaatsnaam; twee verschillende plekken met dezelfde naam staan als twee gelijke regels (bezoekdagen en soorten alleen in het schermlezerlabel).
+3. Echte Winterkoning-proef ontbreekt (geen clip); koppeling 9564 → sp055 alleen met signaalproef getoetst.
