@@ -5,6 +5,19 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.182 · Live herkenning na het laden van BirdNET
+
+Bird ID bewaart tijdelijk maximaal twintig analysevensters van drie seconden terwijl BirdNET
+laadt of nog bezig is. Bij langere wachttijden bewaart Aviandra de eerste vensters en het nieuwste
+venster. Zodra BirdNET beschikbaar is, verwerkt het deze tijdens de opname. Na **Stop opname**
+analyseert Aviandra ook overgeslagen en onvolledige vensters uit de bewaarde audio, zolang het
+model beschikbaar is. De bestaande herkenningsdrempels blijven gelden. De BirdNET-naam
+*Nannus troglodytes* verwijst naar de bestaande soortkaart van Winterkoning.
+
+Een late herkenning behoudt haar opnametijd en verschijnt als **Eerder gehoord** zodra het
+geluidsmoment voorbij is. Bird ID meldt wanneer het model laadt of live-analyse wegvalt.
+Automatisch opslaan, opnamefragmenten, GPS en **Ook gezien** blijven bij dezelfde opname horen.
+
 ## Aviandra 1.27.180 · Doorlopende Soorten-vormgeving
 
 De Soortengids, Mijn soorten, soortkaart en Vergelijk soorten delen een warm
