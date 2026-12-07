@@ -95,7 +95,16 @@ def home(browser, url, *, geo=None, mode='real', storage=None, width=390, places
     return ctx, page
 
 
+def open_weather(page):
+    """1.27.183 (akkoordbeeld 02): Weer & gouden uur is standaard ingeklapt; de locatiekeuze staat in de kop."""
+    toggle = page.locator('#homeWeatherToggle')
+    toggle.wait_for(timeout=25000)
+    if toggle.get_attribute('aria-expanded') != 'true':
+        toggle.locator('.home-disclosure__label').click()
+
+
 def settle(page):
+    open_weather(page)
     page.locator('#weatherSection').scroll_into_view_if_needed()
     page.wait_for_function("""() => document.querySelector('#weatherSection .weather-card, #weatherSection .dash-section__error')
       && document.querySelector('#sunSection .sun-card, #sunSection .dash-section__error')""", timeout=25000)
@@ -103,7 +112,7 @@ def settle(page):
 
 def info(page):
     return page.evaluate("""() => { const w = document.querySelector('#weatherSection'), s = document.querySelector('#sunSection');
-      const btn = [...w.querySelectorAll('[data-location-action]')].map(b => ({ a: b.dataset.locationAction, h: b.getBoundingClientRect().height,
+      const btn = [...document.querySelectorAll('.home-weather [data-location-action]')].filter(b => !b.hidden && b.getClientRects().length).map(b => ({ a: b.dataset.locationAction, h: b.getBoundingClientRect().height,
         w: b.getBoundingClientRect().width, r: b.getBoundingClientRect().right }));
       const card = w.querySelector('.weather-card');
       return { weather: w.innerText, sun: s.innerText, place: w.querySelector('.weather-place')?.innerText || null,
@@ -588,7 +597,7 @@ def run():
                 i = info(p)
                 sizes[width] = (round(i['overflow'], 1), [round(x['h']) for x in i['buttons']], max([x['r'] for x in i['buttons']] or [0]) <= width)
                 if width == 390:
-                    p.locator('#weatherSection').screenshot(path='tests/screenshots/gps01_geen_locatie_390.png')
+                    p.locator('.home-weather').screenshot(path='tests/screenshots/gps01_geen_locatie_390.png')
                 ctx.close()
             check('G11', '320/390/430 px: geen overloop, knoppen ≥ 44 px binnen beeld',
                   all(o <= 1 and all(h >= 44 for h in hs) and inside for o, hs, inside in sizes.values()), sizes)

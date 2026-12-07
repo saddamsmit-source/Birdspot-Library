@@ -1,5 +1,9 @@
 """Birdspot Home hotspot regression: GPS pins have a geographic preview plus readable offline fallback.
 
+1.27.183 (eigenaar 07-12-2026, akkoordbeeld 02): Home toont geen minikaart meer, maar een compacte lijst
+(pin + plaatsnaam, max. drie) met één knop 'Bekijk volledige kaart'. Selectie, rangorde, jaarfilter en
+favorieten zijn ongewijzigd; bezoekdagen en soorten staan in het toegankelijke label.
+
 This Chromium test intentionally blocks external map/CDN requests. It checks Home never
 returns the previous unlabelled SVG dot and always gives a useful place-card/map route.
 It does NOT claim OpenStreetMap tiles or real-device GPS have been physically verified.
@@ -80,16 +84,10 @@ def check_favorite_places(browser, url):
     section = page.locator('#hotspotsSection')
     cards = section.locator('.hotspot-place')
     expect(cards.locator('strong')).to_have_text(["Rietveld", "Veen", "Bosrand"])
-    section.locator('#homeHotspotMap').scroll_into_view_if_needed()
-    expect(section.locator('.qa-hotspot-pin')).to_have_count(3)
-    assert section.locator('.hotspot-wrap').evaluate("""el => {
-        const style = getComputedStyle(el);
-        return style.backdropFilter === 'none' && style.backgroundColor === 'rgba(8, 26, 21, 0.22)';
-    }""")
-
-    assert page.evaluate("""() => ['dragging', 'scrollWheelZoom', 'doubleClickZoom',
-        'boxZoom', 'touchZoom', 'keyboard'].every(key => window.homeHotspotOptions[key] === false)""")
-    section.get_by_role('button', name='Open volledige kaart', exact=True).tap()
+    cards.first.scroll_into_view_if_needed()
+    assert section.locator('#homeHotspotMap').count() == 0, 'Home-minikaart hoort weg (akkoordbeeld 02)'
+    assert page.evaluate("() => window.homeHotspotOptions === undefined")
+    section.get_by_role('button', name='Bekijk volledige kaart', exact=True).tap()
     expect(page.locator('#screen-map')).to_be_visible()
     expect(page.locator('#mapDetailSheet')).to_have_attribute('inert', '')
     favorites = page.get_by_role('dialog', name='Favoriete plekken')
@@ -111,15 +109,18 @@ def check_favorite_places(browser, url):
     expect(cards.locator('strong')).to_have_text(["Rietveld", "Veen", "Bosrand"])
     expect(section.locator('.hotspot-meta')).to_contain_text('Favorieten met een bezoek')
     expect(section.locator('.hotspot-meta')).to_contain_text('4 locaties')
-    expect(cards.locator('.hotspot-place__count').first).to_have_text('3dagen')
+    expect(cards.first).to_have_attribute('aria-label', 'Open Rietveld op de kaart, 3 bezoekdagen, Merel')
     section.locator('#hotspotYear').select_option(str(YEAR - 1))
     expect(cards.locator('strong')).to_have_text(['Duinen'])
-    section.get_by_role('button', name='Alle favoriete plekken').click()
+    section.get_by_role('button', name='Bekijk volledige kaart', exact=True).click()
+    expect(page.locator('#screen-map')).to_be_visible()
+    page.locator('#mapFavoritesBtn').click()
     expect(favorites.locator('[data-favorite-place]')).to_have_count(5)
     favorites.get_by_role('button', name='Duinen').click()
     expect(page.locator('#mapSheetName')).to_have_text('Duinen')
     expect(page.locator('#placeFavorite')).to_have_attribute('aria-pressed', 'true')
-    page.get_by_role('button', name='Terug', exact=True).first.click()
+    page.locator('#mapSheetClose').click()
+    page.go_back()
     expect(section.locator('#hotspotYear')).to_have_value(str(YEAR - 1))
 
     page.wait_for_function("() => !!navigator.serviceWorker.controller", timeout=45000)
@@ -131,7 +132,8 @@ def check_favorite_places(browser, url):
     expect(cards.locator('strong')).to_have_text(['Duinen'])
     section.locator('#hotspotYear').select_option(str(YEAR))
     expect(cards.locator('strong')).to_have_text(["Rietveld", "Veen", "Bosrand"])
-    section.get_by_role('button', name='Alle favoriete plekken').click()
+    section.get_by_role('button', name='Bekijk volledige kaart', exact=True).click()
+    page.locator('#mapFavoritesBtn').click()
     expect(favorites.locator('[data-favorite-place]')).to_have_count(5)
     favorites.get_by_role('button', name='Duinen').click()
     page.locator('#placeFavorite').click()
@@ -171,17 +173,15 @@ def main():
                 ready(page)
                 seed(page,ONE)
                 section=page.locator('#hotspotsSection')
-                preview=section.locator('#homeHotspotMap')
-                expect(preview).to_be_visible()
                 expect(section.locator('.hotspot-place')).to_have_count(1)
+                assert section.locator('#homeHotspotMap').count() == 0
                 expect(section.locator('.hotspot-meta')).to_contain_text('1 locatie')
                 expect(section.locator('.hotspot-meta')).to_contain_text('1 waarneming')
                 expect(section.locator('.hotspot-place')).to_contain_text('Vijverpad')
-                expect(section.locator('.hotspot-place')).to_contain_text('Merel')
-                assert preview.evaluate("node => node.tagName") == 'DIV'
+                expect(section.locator('.hotspot-place')).to_have_attribute('aria-label', 'Open Vijverpad op de kaart, 1 bezoekdag, Merel')
                 assert section.locator('svg.hotspot-map').count() == 0, 'Old unlabeled SVG-dot map still visible'
-                preview.scroll_into_view_if_needed()
-                expect(section.locator('#hotspotMapStatus')).to_contain_text('je opgeslagen locaties staan hieronder',timeout=16000)
+                section.locator('.hotspot-place').scroll_into_view_if_needed()
+                assert (section.locator('.hotspot-place').bounding_box() or {}).get('height', 0) >= 44
                 assert section.evaluate('el => el.scrollWidth <= el.clientWidth+2')
                 assert json.loads(page.evaluate("localStorage.getItem('birdspot-sightings')"))['sightings']==ONE
                 if width == 390: section.screenshot(path=str(OUT / 'home_hotspots_offline_390.png'))
@@ -189,7 +189,7 @@ def main():
                 expect(page.locator('#screen-map')).to_be_visible()
                 page.locator('.nav-item[data-route="home"]').click()
                 expect(page.locator('#hotspotsSection .hotspot-place')).to_have_count(1)
-                preview.get_by_role('button', name='Open volledige kaart', exact=True).press('Enter')
+                section.get_by_role('button', name='Bekijk volledige kaart', exact=True).press('Enter')
                 expect(page.locator('#screen-map')).to_be_visible()
                 assert not errors,errors
                 ctx.close()
@@ -204,14 +204,14 @@ def main():
             expect(section.locator('.hotspot-place')).to_have_count(2)
             expect(section.locator('.hotspot-meta')).to_contain_text('2 locaties')
             expect(section.locator('.hotspot-meta')).to_contain_text('3 waarnemingen')
-            expect(section.locator('.hotspot-place__count').first).to_have_text('1dag')
+            expect(section.locator('.hotspot-place').first).to_have_attribute('aria-label', 'Open Vijverpad op de kaart, 1 bezoekdag, Koolmees · Merel')
             expect(section.locator('.hotspot-place').nth(1)).to_contain_text('Overkant')
             assert section.evaluate('el => el.scrollWidth <= el.clientWidth+2')
             ctx.close()
             check_favorite_places(browser, url)
             browser.close()
         server.shutdown()
-    print('HOTSPOT-BROWSER PASS: 320/390 px, max. 3 pins, date ranking, calendar filter, favorites, offline reopen and removal',flush=True)
+    print('HOTSPOT-BROWSER PASS: 320/390 px, compacte lijst max. 3, date ranking, calendar filter, favorites, offline reopen and removal',flush=True)
 
 if __name__=='__main__':
     main()

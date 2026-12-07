@@ -741,7 +741,7 @@ def before_flow(browser, url, output):
     page.locator('[data-quick-action="back"]').click()
     page.locator('[data-sound-exit="discard"]').click()
     page.locator('#addSheetCancel').click()
-    page.locator('.home-core-actions [data-signature-route="sightings"]').click()
+    page.locator('#app-nav [data-route="sightings"]').click()
     expect(page.locator('#sightingsSearch')).to_be_visible()
     screenshot(page, output, 'voor-05-mijn-waarnemingen')
     page.locator('[data-route="profile"]').click()

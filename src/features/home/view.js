@@ -12,8 +12,6 @@ import { appIcon } from '../../utils/icons.js';
 import { getDB }                          from '../../data/db.js';
 import { getSightings }                   from '../../data/sightings.js';
 import { groupHotspots } from './hotspots.js';
-import { ensureLeaflet } from '../map/view.js';
-import { LAYERS } from '../map/centerPin.js';
 import { escHtml } from '../../utils/html.js';
 import { getPhotoUrl, revokePhotoUrl }    from '../../utils/photoUrl.js';
 import { assetUrl } from '../../utils/assetUrl.js';
@@ -43,7 +41,7 @@ const WEATHER_TITLE = '<h3 class="home-weather__conditions-title">Weercondities<
  *   1. Alle openstaande blob-URL's worden vrijgegeven.
  *   2. Async-callbacks die nog lopen een stale-flag checken en stil stoppen.
  */
-export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, monthsOpen, hotspotYear, chartScroll } = {}) {
+export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, monthsOpen, hotspotYear, chartScroll, weatherOpen, chartOpen } = {}) {
   // Gedeelde destroyed-vlag: alle async functies checken deze vóór DOM-mutaties.
   const ctx = { destroyed: false, monthsOpen, hotspotYear, chartScroll, rememberTarget };
 
@@ -51,6 +49,28 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
   const more = el.querySelector('#homeMoreFeatures');
   more.open = Boolean(moreOpen);
   more.addEventListener('toggle', () => rememberTarget?.({ moreOpen: more.open }));
+  // 1.27.183: Weer & gouden uur en Waarnemingen per maand klappen binnen hun eigen kaart uit.
+  const disclosures = [
+    ['#homeWeatherToggle', 'weatherOpen', weatherOpen],
+    ['#homeMonthlyToggle', 'chartOpen', chartOpen],
+  ].map(([selector, key, open]) => {
+    const button = el.querySelector(selector);
+    const panel = el.querySelector('#' + button.getAttribute('aria-controls'));
+    const set = next => {
+      button.setAttribute('aria-expanded', String(next));
+      panel.hidden = !next;
+      button.closest('section')?.classList.toggle('is-open', next);
+      if (next && key === 'chartOpen') placeChartScroll(el, ctx);
+    };
+    set(Boolean(open));
+    const onToggle = () => {
+      const next = button.getAttribute('aria-expanded') !== 'true';
+      set(next);
+      rememberTarget?.({ [key]: next });
+    };
+    button.addEventListener('click', onToggle);
+    return () => button.removeEventListener('click', onToggle);
+  });
   // New signature shortcuts use existing router; no parallel navigation state.
   const onSignatureClick = e => {
     const button = e.target.closest('[data-signature-route], [data-home-sighting], [data-home-hotspot-sighting], [data-featured-species], [data-home-month], [data-home-section]');
@@ -89,8 +109,6 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
     });
   };
   el.addEventListener('click', onSignatureClick);
-  // UX-03A: 'Waarnemen' opent dezelfde keuze als de centrale + (één route, geen tweede formulier).
-  el.querySelector('#homeCoreObserve')?.addEventListener('click', () => document.getElementById('fab')?.click());
   const disposeSearch = bindAppSearch(el, onSearchSelect);
   const disposeFeatured = initFeaturedBird(el, ctx);
   const disposeHabitat = initAmbientBackdrop(el,ctx);
@@ -141,6 +159,7 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
     disposeSearch();
     disposeFeatured();
     disposeHabitat();
+    disclosures.forEach(dispose => dispose());
     clearHotspotsMap(ctx);
     // Geef alle openstaande blob-URL's vrij (recent-thumbnails)
     _revokeRecentThumbUrls();
@@ -149,6 +168,25 @@ export function renderHome(el, { onSearchSelect, rememberTarget, moreOpen, month
 }
 
 // ── Skeleton ───────────────────────────────────────────────
+function moreFeaturesMarkup() {
+  return `<details class="signature-home-intro signature-quick-access" id="homeMoreFeatures">
+      <summary class="signature-quick-access__summary" aria-labelledby="homeMoreFeaturesTitle" aria-describedby="homeMoreFeaturesHint">
+        <span class="signature-quick-access__icon" aria-hidden="true">${appIcon('binoculars')}</span>
+        <span class="signature-quick-access__label">
+          <span id="homeMoreFeaturesTitle">Meer ontdekken</span>
+          <span id="homeMoreFeaturesHint">Dagboek · Inzichten · Filmstudio · Kaart</span>
+        </span>
+        <span class="signature-quick-access__chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="signature-home-links signature-quick-access__links">
+        <button data-signature-route="journal" class="signature-home-link" type="button">${appIcon('book')} Birding Journal <span aria-hidden="true">↗</span></button>
+        <button data-signature-route="insights" class="signature-home-link" type="button">${appIcon('freq')} Mijn Inzichten <span aria-hidden="true">↗</span></button>
+        <button data-signature-route="film" class="signature-home-link signature-home-link--film" type="button">${appIcon('film')} Wildlife Film Studio <span aria-hidden="true">↗</span></button>
+        <button data-signature-route="map" class="signature-home-link" type="button">${appIcon('map')} Explorer Map <span aria-hidden="true">↗</span></button>
+      </div>
+    </details>`;
+}
+
 function buildSkeleton() {
   return `
     <!-- App-header: logo + zoekbalk + avatar -->
@@ -160,15 +198,13 @@ function buildSkeleton() {
 
       <span data-account-slot hidden></span>
       ${searchMarkup()}
-      <!-- UX-03A: de drie kernactiviteiten, met icoon én woord, via bestaande routes -->
-      <nav class="home-core-actions" aria-label="Wat wil je doen?">
-        <button type="button" class="home-core-action" data-signature-route="species">${appIcon('binoculars')}<span>Ontdekken</span></button>
-        <button type="button" class="home-core-action home-core-action--primary" id="homeCoreObserve">${appIcon('eye')}<span>Waarnemen</span></button>
-        <button type="button" class="home-core-action" data-signature-route="sightings" data-action-tone="sightings">${appIcon('observations')}<span>Mijn collectie</span></button>
-      </nav>
     </header>
 
-    <section class="slideshow featured-birds" id="slideshow" aria-label="Foto van de dag">
+    <!-- 1.27.183 (akkoordbeeld 01): Meer ontdekken direct onder zoeken en boven de dagfoto.
+         Soorten, Waarnemen en Mijn waarnemingen blijven bereikbaar via de vaste ondernavigatie. -->
+    ${moreFeaturesMarkup()}
+
+    <section class="slideshow featured-birds home-photo-card" id="slideshow" aria-label="Foto van de dag">
       <div class="featured-birds__visual">
         <div class="featured-birds__media">
           <div class="featured-birds__fallback" id="featuredBirdFallback" aria-hidden="true"><span>✦</span></div>
@@ -188,7 +224,7 @@ function buildSkeleton() {
         <div class="field-featured-actions">
           <button type="button" class="field-action" data-featured-species><span data-featured-label>Bekijk soortkaart</span> <span aria-hidden="true">›</span></button>
           <details class="field-featured-notes">
-            <summary>Veldkenmerken</summary>
+            <summary><span class="field-featured-notes__marker" aria-hidden="true"></span>Veldkenmerken</summary>
             <div class="field-featured-notes__body">
               <div class="field-featured-fact">
                 ${appIcon('eye', 'ui-icon field-featured-fact__icon')}
@@ -216,30 +252,6 @@ function buildSkeleton() {
       </div>
     </section>
 
-    <div class="stats-row" id="statsRow">
-      ${statTile('stat-species', 'Soorten', 'Jouw lijst', 'checklist', 'data-signature-route="species"')}
-      ${statTile('stat-total', 'Waarnemingen', 'Jouw dagboek', 'notebook', 'data-signature-route="journal"')}
-      ${statTile('stat-hotspot', 'Hotspots', 'Jouw plekken', 'compass', 'data-home-section="hotspotsSection" aria-controls="hotspotsSection"')}
-    </div>
-
-    <!-- Personal shortcuts between the totals and the weather. -->
-    <details class="signature-home-intro signature-quick-access" id="homeMoreFeatures">
-      <summary class="signature-quick-access__summary" aria-labelledby="homeMoreFeaturesTitle" aria-describedby="homeMoreFeaturesHint">
-        <span class="signature-quick-access__icon" aria-hidden="true">${appIcon('binoculars')}</span>
-        <span class="signature-quick-access__label">
-          <span id="homeMoreFeaturesTitle">Meer ontdekken</span>
-          <span id="homeMoreFeaturesHint">Dagboek · Inzichten · Filmstudio · Kaart</span>
-        </span>
-        <span class="signature-quick-access__chevron" aria-hidden="true"></span>
-      </summary>
-      <div class="signature-home-links signature-quick-access__links">
-        <button data-signature-route="journal" class="signature-home-link" type="button">${appIcon('book')} Birding Journal <span aria-hidden="true">↗</span></button>
-        <button data-signature-route="insights" class="signature-home-link" type="button">${appIcon('freq')} Mijn Inzichten <span aria-hidden="true">↗</span></button>
-        <button data-signature-route="film" class="signature-home-link signature-home-link--film" type="button">${appIcon('film')} Wildlife Film Studio <span aria-hidden="true">↗</span></button>
-        <button data-signature-route="map" class="signature-home-link" type="button">${appIcon('map')} Explorer Map <span aria-hidden="true">↗</span></button>
-      </div>
-    </details>
-
     <button type="button" class="home-phototip" data-signature-route="photography"
       aria-labelledby="homePhotographyLabel" aria-describedby="homePhotographyHint">
       ${appIcon('camera')}
@@ -250,12 +262,18 @@ function buildSkeleton() {
       ${appIcon('chevronRight')}
     </button>
     <section class="home-weather" aria-labelledby="homeWeatherTitle">
-      <h2 id="homeWeatherTitle">
-        <button class="home-weather__jump" type="button" data-home-section="weatherSection" aria-controls="weatherSection">
-          ${appIcon('cloud')}
-          <span>Weer &amp; gouden uur</span><span aria-hidden="true">›</span>
-        </button>
-      </h2>
+      <div class="home-weather__bar">
+        <h2 id="homeWeatherTitle" class="home-weather__heading">
+          <button class="home-weather__toggle home-disclosure" type="button" id="homeWeatherToggle"
+            aria-expanded="false" aria-controls="homeWeatherPanel">
+            ${appIcon('cloud')}
+            <span class="home-disclosure__label">Weer &amp; gouden uur</span>
+            <span class="home-disclosure__chevron" aria-hidden="true">${appIcon('chevronRight')}</span>
+          </button>
+        </h2>
+        <button type="button" class="location-action home-weather__pick" data-location-action="pick" hidden>Kies zelf een plek</button>
+      </div>
+      <div class="home-weather__panel" id="homeWeatherPanel" hidden>
       <section class="dash-section" id="weatherSection" tabindex="-1" aria-label="Weercondities">
         <div class="section-head home-weather__location" id="homeWeatherLocation">${appIcon('pin')}<span>Locatie bepalen…</span></div>
         ${weatherLoadingMarkup()}
@@ -268,12 +286,13 @@ function buildSkeleton() {
           <span class="spinner" aria-hidden="true"></span> Zonsinformatie laden…
         </div>
       </section>
+      </div>
     </section>
 
     <!-- Recente waarnemingen -->
-    <section class="dash-section" id="recentSection">
+    <section class="dash-section home-panel" id="recentSection" aria-labelledby="homeRecentTitle">
       <div class="section-head">
-        <span class="section-head__title">Mijn waarnemingen</span>
+        <h2 class="section-head__title" id="homeRecentTitle">Mijn waarnemingen</h2>
         <button class="section-head__link" id="allSightingsBtn" aria-label="Alle waarnemingen: zoeken en filteren" data-signature-route="sightings" data-action-tone="sightings">
           Alle waarnemingen
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -297,19 +316,25 @@ function buildSkeleton() {
       ${buildAmbientBackdrop()}
       <div class="ambient-wetland__content">
     <!-- Maandgrafiek -->
-    <section class="dash-section" id="monthlySection">
-      <div class="section-head">
-        <span class="section-head__title">Waarnemingen per maand</span>
-      </div>
-      <div class="dash-section__loading">
-        <span class="spinner" aria-hidden="true"></span>
+    <section class="dash-section home-panel home-panel--row" id="monthlySection" aria-labelledby="homeMonthlyTitle">
+      <h2 class="home-panel__heading" id="homeMonthlyTitle">
+        <button type="button" class="home-disclosure" id="homeMonthlyToggle" aria-expanded="false" aria-controls="homeMonthlyPanel">
+          ${appIcon('freq')}
+          <span class="home-disclosure__label">Waarnemingen per maand</span>
+          <span class="home-disclosure__chevron" aria-hidden="true">${appIcon('chevronRight')}</span>
+        </button>
+      </h2>
+      <div class="home-panel__body" id="homeMonthlyPanel" hidden>
+        <div class="dash-section__loading">
+          <span class="spinner" aria-hidden="true"></span>
+        </div>
       </div>
     </section>
 
     <!-- Hotspots minimap -->
-    <section class="dash-section" id="hotspotsSection" tabindex="-1" aria-labelledby="homeHotspotsTitle" style="padding-bottom:var(--space-16)">
+    <section class="dash-section home-panel" id="hotspotsSection" tabindex="-1" aria-labelledby="homeHotspotsTitle">
       <div class="section-head">
-        <span class="section-head__title" id="homeHotspotsTitle">Mijn hotspots</span>
+        <h2 class="section-head__title" id="homeHotspotsTitle">Mijn hotspots</h2>
       </div>
       <div class="dash-section__loading">
         <span class="spinner" aria-hidden="true"></span>
@@ -355,7 +380,10 @@ async function loadStats(el, ctx) {
 
 function setStatVal(el, id, val) {
   const node = el.querySelector(`#${id} .stat-tile__value`);
-  if (node) node.textContent = val;
+  if (!node) return;
+  node.textContent = val;
+  // 1.27.183 (akkoordbeeld 02): Media toont geen losse 0; een telling verschijnt zodra er media zijn.
+  if (id === 'stat-photos') node.hidden = !(Number(val) > 0);
 }
 
 // ══════════════════════════════════════════════════════════
@@ -463,8 +491,8 @@ const WMO_ICON = {
   95:'⛈', 96:'⛈', 99:'⛈',
 };
 
-const LOCATION_ACTIONS = `<div class="location-actions">
-  <button type="button" class="location-action" data-location-action="pick">Kies zelf een plek</button></div>`;
+// 1.27.183: Kies zelf een plek staat als één knop in de kop van Weer & gouden uur (akkoordbeeld 02).
+const LOCATION_ACTIONS = '';
 
 function weatherLoadingMarkup() {
   return `<div class="dash-section__loading home-weather__loading">${WEATHER_TITLE}
@@ -545,7 +573,7 @@ async function loadRecentSightings(el, ctx) {
     if (ctx.destroyed) return;
     const recent = [...all]
       .sort((a, b) => new Date(b.date) - new Date(a.date))
-      .slice(0, 6);
+      .slice(0, 2); // 1.27.183: Home toont maximaal twee recente registraties
 
     if (recent.length === 0) {
       listEl.innerHTML = `
@@ -800,8 +828,7 @@ async function loadMonthlyChart(el, ctx) {
       <p class="chart-month-hint">Tik op een balk om die maand in je Dagboek te openen.</p>
       ${counts}
     </div>`;
-    const viewport = section.querySelector('.chart-viewport');
-    if (viewport) viewport.scrollLeft = ctx.chartScroll ?? viewport.scrollWidth;
+    placeChartScroll(el, ctx);
     const details = section.querySelector('.chart-counts');
     if (details) {
       details.open = Boolean(ctx.monthsOpen);
@@ -814,8 +841,16 @@ async function loadMonthlyChart(el, ctx) {
   }
 }
 
+/** Zet de maandgrafiek op de laatst bekeken of meest recente maand zodra die zichtbaar is. */
+function placeChartScroll(el, ctx) {
+  const viewport = el.querySelector('#monthlySection .chart-viewport');
+  if (!viewport || ctx.chartPlaced || !viewport.offsetParent) return;
+  viewport.scrollLeft = ctx.chartScroll ?? viewport.scrollWidth;
+  ctx.chartPlaced = true;
+}
+
 // ══════════════════════════════════════════════════════════
-// HOTSPOTS MINIMAP
+// HOTSPOTS
 // ══════════════════════════════════════════════════════════
 function clearHotspotsMap(ctx) {
   ctx.hotspotObserver?.disconnect();
@@ -823,74 +858,6 @@ function clearHotspotsMap(ctx) {
   clearTimeout(ctx.hotspotResize);
   ctx.hotspotMap?.remove();
   ctx.hotspotMap = null;
-}
-
-function showHotspotPreview(section, ctx, points) {
-  // The section is below Home's first screen; only fetch tiles once it is on screen.
-  const preview = section.querySelector('#homeHotspotMap');
-  const status = section.querySelector('#hotspotMapStatus');
-  const showMap = async () => {
-    if (ctx.destroyed || !preview?.isConnected) return;
-    ctx.hotspotObserver?.disconnect();
-    if (navigator.onLine === false) {
-      status.textContent = 'Offline: je opgeslagen locaties staan hieronder. Kaarttegels vereisen internet.';
-      return;
-    }
-    try {
-      await Promise.race([
-        ensureLeaflet(),
-        new Promise((_, reject) => setTimeout(() => reject(new Error('CDN timeout')), 6500)),
-      ]);
-      if (ctx.destroyed || !preview.isConnected) return;
-      const L = window.L;
-      const map = L.map(preview, {
-        zoomControl: false, attributionControl: true,
-        dragging: false, scrollWheelZoom: false, doubleClickZoom: false,
-        boxZoom: false, touchZoom: false, keyboard: false, tapHold: false,
-      });
-      ctx.hotspotMap = map;
-      const tiles = L.tileLayer(LAYERS.kaart.url, { ...LAYERS.kaart.options, maxZoom: 18 }).addTo(map);
-      const hideNotice = () => {
-        if (ctx.destroyed || !preview.isConnected) return;
-        clearTimeout(ctx.hotspotTimer);
-        status.hidden = true;
-      };
-      tiles.on('load', hideNotice);
-      tiles.on('tileerror', () => {
-        if (!ctx.destroyed && !status.hidden) {
-          status.textContent = 'Kaarttegels niet bereikbaar; je locaties staan hieronder.';
-        }
-      });
-      ctx.hotspotTimer = setTimeout(() => {
-        if (!ctx.destroyed && !status.hidden) {
-          status.textContent = 'Kaarttegels niet bereikbaar; je locaties staan hieronder.';
-        }
-      }, 7000);
-      for (const point of points) {
-        L.circleMarker([point.lat, point.lon], {
-          radius: Math.min(16, 7 + Math.sqrt(point.count) * 2),
-          color: '#ffffff', weight: 2, fillColor: point.favorite ? '#b17923' : '#078866', fillOpacity: 1,
-          interactive: false,
-        }).addTo(map);
-      }
-      if (points.length === 1) map.setView([points[0].lat, points[0].lon], 15);
-      else map.fitBounds(points.map(point => [point.lat, point.lon]), { padding: [26, 26], maxZoom: 15 });
-      ctx.hotspotResize = setTimeout(() => {
-        if (!ctx.destroyed && preview.isConnected) map.invalidateSize();
-      }, 100);
-    } catch (_) {
-      if (ctx.destroyed || !preview.isConnected) return;
-      ctx.hotspotMap?.remove();
-      ctx.hotspotMap = null;
-      status.textContent = 'De kaart kan nu niet laden; je opgeslagen locaties staan hieronder.';
-    }
-  };
-  if ('IntersectionObserver' in window) {
-    ctx.hotspotObserver = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) showMap();
-    }, { rootMargin: '250px' });
-    ctx.hotspotObserver.observe(preview);
-  } else showMap();
 }
 
 async function loadHotspotsMap(el, ctx) {
@@ -926,35 +893,26 @@ async function loadHotspotsMap(el, ctx) {
       const observations = eligible.reduce((total, point) => total + point.count, 0);
       setStatVal(el, 'stat-hotspot', locations);
       wrap.dataset.hotspotCount = locations;
+      // 1.27.183 (akkoordbeeld 02): compacte lijst van dezelfde selectie (favorieten eerst, max. drie,
+      // op bezoekdagen). Soorten en bezoekdagen blijven voor schermlezers in het label.
       const listing = displayed.map(point => {
         const species = point.speciesNames.slice(0, 2).join(' · ') || 'Vogelwaarneming';
         return `<button type="button" class="hotspot-place" data-home-hotspot-sighting="${escHtml(point.sightingId || '')}"
-          aria-label="Open ${escHtml(point.name)} op de kaart, ${point.visits} ${point.visits === 1 ? 'bezoekdag' : 'bezoekdagen'}">
+          aria-label="Open ${escHtml(point.name)} op de kaart, ${point.visits} ${point.visits === 1 ? 'bezoekdag' : 'bezoekdagen'}, ${escHtml(species)}">
           <span class="hotspot-place__pin" aria-hidden="true">${appIcon(point.favorite ? 'star' : 'pin')}</span>
-          <span class="hotspot-place__details"><strong>${escHtml(point.name)}</strong><small>${escHtml(species)}</small></span>
-          <span class="hotspot-place__count" aria-hidden="true">${point.visits}<small>${point.visits === 1 ? 'dag' : 'dagen'}</small></span>
+          <span class="hotspot-place__details"><strong>${escHtml(point.name)}</strong></span>
         </button>`;
       }).join('');
       const label = hasFavorites ? 'Favorieten met een bezoek' : 'Meest bezochte plekken';
       wrap.innerHTML = `
-        ${displayed.length ? `<div id="homeHotspotMap" class="hotspot-map hotspot-map--live" role="region"
-          aria-label="Overzichtskaart met ${displayed.length} plekken">
-          <button type="button" class="hotspot-map-trigger" data-signature-route="map" aria-label="Open volledige kaart"></button>
-          <p class="hotspot-map-status" id="hotspotMapStatus" role="status">Kaart laden…</p>
-        </div>
-        <div class="hotspot-meta" aria-live="polite">
-          <strong>${label}</strong>
-          <span>${locations} locatie${locations === 1 ? '' : 's'} · ${observations} waarneming${observations === 1 ? '' : 'en'} met GPS</span>
-        </div>
-        <div class="hotspot-location-list" aria-label="${label}, op volgorde van bezoekdagen">${listing}</div>`
+        ${displayed.length ? `<p class="hotspot-meta sr-only" aria-live="polite">${label}:
+          ${locations} locatie${locations === 1 ? '' : 's'} · ${observations} waarneming${observations === 1 ? '' : 'en'} met GPS</p>
+        <div class="hotspot-location-list" role="group" aria-label="${label}, op volgorde van bezoekdagen">${listing}</div>`
           : `<p class="hotspot-meta" aria-live="polite">${hasFavorites
             ? 'Geen bezoeken aan je favoriete plekken in dit jaar.'
             : 'Geen waarnemingen met GPS in dit jaar.'}</p>`}
-        ${!hasFavorites && displayed.length ? '<p class="hotspot-more">Tik op de ster bij een kaartpin om een plek te bewaren.</p>' : ''}
-        <button type="button" class="hotspot-open" data-signature-route="map" data-map-favorites>Alle favoriete plekken</button>
         <button type="button" class="hotspot-open" data-signature-route="map">Bekijk volledige kaart</button>
       `;
-      if (displayed.length) showHotspotPreview(section, ctx, displayed);
     };
     select.addEventListener('change', () => {
       ctx.rememberTarget?.({ hotspotYear: Number(select.value) });
@@ -975,6 +933,8 @@ async function loadHotspotsMap(el, ctx) {
 function loadLocationCards(el, ctx, { fresh = false } = {}) {
   ctx.locationAt = Date.now();
   const status = el.querySelector('#homeWeatherLocation');
+  const pickWhileLoading = el.querySelector('.home-weather__pick');
+  if (pickWhileLoading && fresh) pickWhileLoading.hidden = true;
   status.innerHTML = `${appIcon('pin')}<span>Locatie bepalen…</span>`;
   const located = resolveLocation({ fresh }).then(location => {
     if (ctx.destroyed) return location;
@@ -983,6 +943,8 @@ function loadLocationCards(el, ctx, { fresh = false } = {}) {
     try { places = loadPlaces(); } catch (_) { /* De algemene plaatsaanduiding blijft bruikbaar. */ }
     const place = weatherPlace({ ...location, places });
     status.innerHTML = place ? weatherPlaceMarkup(place) : `${appIcon('pin')}<span>Locatie niet beschikbaar</span>`;
+    const pick = el.querySelector('.home-weather__pick');
+    if (pick) pick.hidden = location.state === 'gps';
     return location;
   });
   return Promise.allSettled([loadSunInfo(el, ctx, located), loadWeather(el, ctx, located)]);
@@ -1020,16 +982,3 @@ function txGet(store, key) {
   });
 }
 
-// ── SVG icon helpers ───────────────────────────────────────
-function statTile(id, label, description, icon, action) {
-  return `
-    <button class="stat-tile" id="${id}" type="button" ${action}>
-      <span class="stat-tile__top">
-        <span class="stat-tile__icon">${appIcon(icon)}</span>
-        <span class="stat-tile__value">—</span>
-      </span>
-      <span class="stat-tile__label">${label}</span>
-      <span class="stat-tile__description">${description}</span>
-    </button>
-  `;
-}

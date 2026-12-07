@@ -11,7 +11,7 @@ zodat dezelfde test op de oude SHA (01e5c2e) aantoonbaar faalt (tegenproef).
   2025       : 1 (Zanglijster) · 2 geregistreerd (Merel alleen 'controle onbekend')
 
 A1  centrale bron: speciesTally/countsForList geven de vaste aantallen
-A2  Home-tegel 'Soorten' = 6
+A2  Home zonder soortentegel (1.27.183, akkoordbeeld 01); geen ongelabeld soortaantal
 A3  Profiel: 'soorten op je lijst' 6 · overzicht '10 soorten geregistreerd' (ruw, gelabeld) · jaarlijst 4 · nieuw in 2026 volgt de lijst
 A4  Inzichten 2026: 'Soorten op jaarlijst' 4, uitleg noemt 4 niet-meetellende en 8 geregistreerde, top 5 alleen lijstsoorten
     (geen Boomkruiper/Roodborst/IJsvogel/Graspieper), cumulatieve soortlijn eindigt op 4; 2025: 1 met uitleg
@@ -85,10 +85,12 @@ def main():
         check('A1', 'centrale telregel: 6/10 alle jaren · 4/8 in 2026 · 1/2 in 2025', ref == {'all': [6, 10], 'y2026': [4, 8], 'y2025': [1, 2]}, ref)
 
         nav(page, 'home', 1800)
-        home = page.evaluate("() => document.querySelector('#stat-species .stat-tile__value')?.textContent")
-        if home is None:
-            home = page.evaluate("() => { const t = [...document.querySelectorAll('.stat-tile, [class*=stat]')].find(e => /Soorten/.test(e.innerText)); return t && t.innerText; }")
-        check('A2', "Home-tegel 'Soorten' = 6 (soorten op je lijst)", num(home) == 6, home)
+        # 1.27.183 (akkoordbeeld 01): de snelvakken zijn van Home af. Home toont dus geen soortaantal meer
+        # (en zeker geen ongelabeld aantal); de 6 soorten op je lijst blijven op Profiel (A3) en in de Soortgids (A5).
+        home = page.evaluate("() => ({ tile: document.querySelector('#screen-home #stat-species, #screen-home #statsRow') !== null,"
+                             " text: document.querySelector('#screen-home').innerText })")
+        check('A2', 'Home zonder soortentegel (1.27.183); geen ongelabeld soortaantal op Home',
+              not home['tile'] and not re.search(r'(^|\n)\s*\d+\s*\n\s*Soorten', home['text']), home['tile'])
 
         nav(page, 'profile', 1600)
         prof = page.evaluate("""() => ({ overview: [...document.querySelectorAll('#overviewHeading ~ .profile-stats .profile-stat')].map(e => e.innerText.replace(/\\s+/g, ' ')),

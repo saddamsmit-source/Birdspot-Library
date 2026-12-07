@@ -20,6 +20,14 @@ class Server(socketserver.TCPServer):allow_reuse_address=True
 def capture(p,name):
     p.screenshot(path=str(SHOTS/name),animations="disabled")
 
+def open_chart(p):
+    """1.27.183: Waarnemingen per maand is standaard ingeklapt (akkoordbeeld 02)."""
+    toggle = p.locator('#homeMonthlyToggle')
+    toggle.wait_for()
+    if toggle.get_attribute('aria-expanded') != 'true':
+        toggle.click()
+
+
 def main():
   with Server(("127.0.0.1",0),ServerHandler) as srv:
     threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -44,18 +52,19 @@ def main():
       def check_home_spacing():
         assert p.locator('#screen-home [data-signature-route="add"]').count() == 0
         assert p.locator('#fab').is_visible()
+        # 1.27.183 (akkoordbeeld 01): kop · Meer ontdekken · dagfoto in één kader · Vogelfotografie · Weer.
         assert p.evaluate("""() => {
           const box = id => document.getElementById(id).getBoundingClientRect();
           const header = document.querySelector('#screen-home .app-header').getBoundingClientRect();
           const notes = document.querySelector('.field-featured-notes summary').getBoundingClientRect();
-          const gap = box('slideshow').top - header.bottom;
           const more = box('homeMoreFeatures');
+          const gap = more.top - header.bottom;
           const photo = document.querySelector('.home-phototip').getBoundingClientRect();
           const weather = document.querySelector('.home-weather').getBoundingClientRect();
           return gap >= 10 && gap <= 24 &&
-                 box('slideshow').bottom <= box('statsRow').top + 1 &&
-                 box('statsRow').bottom <= more.top + 1 &&
-                 Math.abs(photo.top - more.bottom - 12) <= 1 &&
+                 !document.getElementById('statsRow') &&
+                 more.bottom <= box('slideshow').top + 1 &&
+                 Math.abs(photo.top - box('slideshow').bottom - 14) <= 1 &&
                  Math.abs(weather.top - photo.bottom - 11) <= 1 &&
                  notes.bottom <= box('slideshow').bottom;
         }""")
@@ -92,11 +101,13 @@ def main():
       assert p.locator("#ambientWetland").count()==1
       assert p.locator("#ambientWetlandVideo").count()==1
       assert p.locator("#ambientWetland .dash-section").count()==2
-      assert p.locator("#statsRow button.stat-tile").count()==3
+      assert p.locator("#statsRow").count()==0
       assert p.locator("#stat-photos").is_visible()
-      p.locator('.home-weather__jump').focus()
+      # 1.27.183: Weer & gouden uur klapt met het toetsenbord binnen de eigen kaart uit.
+      p.locator('#homeWeatherToggle').focus()
       p.keyboard.press('Enter')
-      assert p.locator('#weatherSection').evaluate('(el) => el === document.activeElement')
+      assert p.locator('#homeWeatherToggle').get_attribute('aria-expanded') == 'true'
+      assert p.locator('#weatherSection').is_visible()
       p.locator("#ambientWetland").scroll_into_view_if_needed()
       assert p.locator("#ambientWetland .ambient-wetland__illustration").count()==1
       p.locator("#ambientWetlandToggle").click()
@@ -176,6 +187,7 @@ def main():
       recent = p.locator('#recentList [data-home-sighting]')
       recent.wait_for()
       chart = p.locator('#monthlySection')
+      open_chart(p)
       chart.locator('.chart-wrap').wait_for()
       assert chart.locator('svg .chart-bar').count() == 1
       heard_bar = chart.locator('svg .chart-bar.chart-method--heard')
@@ -216,6 +228,7 @@ def main():
       }""", rows[0]['date'])
       p.locator('.nav-item[data-route="species"]').click()
       p.locator('.nav-item[data-route="home"]').click()
+      open_chart(p)
       chart.locator('.chart-key').wait_for()
       stack = chart.locator('svg g[clip-path]').last.locator('rect')
       assert stack.count() == 4
@@ -232,18 +245,16 @@ def main():
       chart.locator('summary').click()
       chart.screenshot(path=str(SHOTS/'mobile_monthly_observation_methods_390.png'), animations='disabled')
 
-      assert p.locator('#statsRow .stat-tile__icon svg').evaluate_all(
-          "icons => icons.map(icon => icon.dataset.icon)") == ['checklist', 'notebook', 'compass']
-      assert p.locator('#statsRow .stat-tile__icon').evaluate_all(
-          "icons => new Set(icons.map(icon => getComputedStyle(icon).backgroundColor)).size") == 3
-      p.locator('#stat-species').tap()
-      assert p.locator('#speciesYearScope strong').inner_text() == 'Mijn soortenlijst'
+      # 1.27.183: de drie snelvakken zijn van Home af; hun bestemmingen blijven via bestaande routes bereikbaar.
+      assert p.locator('#statsRow').count() == 0
+      p.locator('.nav-item[data-route="species"]').click()
+      p.get_by_role('heading', name='Soortengids').wait_for()
+      p.locator('.nav-item[data-route="home"]').click()
+      p.locator('#homeMoreFeatures summary').click()
+      p.locator('#homeMoreFeatures [data-signature-route="journal"]').tap()
+      p.locator('#journalTimeline').wait_for()
       p.locator('#appBack').click()
-      p.locator('#stat-total').tap()
-      p.locator('.phase3-journal-results-first #journalTimeline').wait_for()
-      p.locator('#appBack').click()
-      p.locator('#stat-hotspot').tap()
-      assert p.locator('#hotspotsSection').evaluate('section => section === document.activeElement')
+      assert p.locator('#hotspotsSection').is_visible() or p.locator('#hotspotsSection').count() == 1
 
       p.clock.set_fixed_time(datetime(2026, 1, 20, 12))
       p.evaluate("""async () => {
@@ -256,8 +267,9 @@ def main():
       }""")
       p.locator('.nav-item[data-route="species"]').click()
       p.locator('.nav-item[data-route="home"]').click()
+      open_chart(p)
       chart.locator('.chart-month-actions button').first.wait_for()
-      assert p.locator('#stat-hotspot .stat-tile__value').inner_text() == '1'
+      assert p.locator('#hotspotsSection .hotspot-place').count() == 1
       assert chart.locator('.chart-month-actions button').count() == 2
       for key, month, method in (('2025-12', 'december', 'tap'), ('2026-01', 'januari', 'keyboard')):
         button = chart.locator(f'.chart-month-actions [data-home-month="{key}"]')

@@ -37,4 +37,29 @@
 
 ## Nulmeting 1.27.180 (lokaal, `05893eb`)
 
-Zie §Nulmeting hieronder; bijgewerkt na afloop van de lokale runs.
+| Controle | Uitkomst |
+|---|---|
+| Node-tests `tests/*.mjs` | 76/76 PASS |
+| `test_home_hotspots.py` | PASS |
+| `test_species_redesign.py`, `test_shared_species_detail.py`, `test_species_groups_az.py` | PASS |
+| `test_profile_backup.py`, `test_release_backup_roundtrip.py`, `test_pilot_offline_new_sighting.py` | PASS |
+| `test_gps01_weerlocatie.py` (24/24), `test_cinematic_wetland.py` | PASS |
+| `test_bird_id.py` | **FAIL lokaal** op `.bird-pin` (Kaarten laadt Leaflet van cdnjs; de werkomgeving blokkeert die host). Op GitHub geslaagd voor `05893eb` (76/76). Lokaal is deze test daarom alleen tot BI-02-kaartstap bruikbaar; CI is leidend |
+| GitHub-checks `05893eb` | 76/76 geslaagd |
+| Vóórbeelden Home 390 px licht en donker | `tests/screenshots` niet gewijzigd; vóórbeelden in §Beeldbewijs (ronde 6) |
+
+## Ronde 2 — Home volgens 01–02
+
+| Onderdeel | Uitvoering |
+|---|---|
+| Opening | Kop (logo, profiel, zoeken) → **Meer ontdekken** direct onder de kop, boven de dagfoto. Kernknoppen Ontdekken/Waarnemen/Mijn collectie en de teltegels vervallen; dezelfde bestemmingen blijven via de vaste ondernavigatie (Soorten · + Waarnemen · Mijn waarnemingen), Meer ontdekken en Mijn hotspots |
+| Dagfoto | Eén gezamenlijk gouden fotokader om foto, naam en Veldkenmerken; volgt de foto van de dag (Visdief/Steenuil getoetst) |
+| Vervolgsecties | Fotografietip → Weer & gouden uur (standaard ingeklapt; locatiekeuze als knop in de kop) → Mijn waarnemingen (max. 2) → Media → Waarnemingen per maand (ingeklapt) → Mijn hotspots |
+| Hotspots | Minikaart vervalt; compacte lijst (pin + plaatsnaam, max. 3, zelfde selectie en rangorde) met één knop **Bekijk volledige kaart**. Bezoekdagen en soorten staan in het toegankelijke label. Favorietenlijst blijft op Kaarten (`#mapFavoritesBtn`) |
+| Thema | Donker volgt de akkoordbeelden; licht houdt de bestaande tokens |
+
+Nieuwe test `tests/test_home_183.py` (HOME183-01 t/m 04): structuur en volgorde, gouden kader per dagfoto, vier routes van Meer ontdekken, recent 0/1/>2 met detail en Escape, Media zonder 0, maandgrafiek in-/uitklappen en herstel via terug, hotspotlijst en kaartroutes, weer ingeklapt/open/locatie geweigerd/storing, 320/360/390/430 licht en donker zonder overloop met doelen ≥ 44 px.
+
+Aangepaste regressietests (bedoeling behouden, selectors naar de nieuwe Home): `test_ux03_kernroute.py` (9/9), `test_ux03a_navigatie.py` (11/11), `test_home_hotspots.py`, `test_gps01_weerlocatie.py` (24/24), `test_photography_design.py`, `test_fot_wee_ux.py` (35/35), `test_ux03c_afwerking.py` (8/8), `test_cinematic_wetland.py`, `test_mobile_editorial.py`, `test_mobile_owner_review.py`, `test_signature.py`, `test_ux03r_a_tellingen.py`, `test_bird_id.py` (route naar Mijn waarnemingen via ondernavigatie), `test_feature_reconciliation.py` (F07: lijstpad bij afwezige minikaart; livepad 1.27.31 ongewijzigd). Lokaal alle genoemde PASS behalve `test_bird_id.py` (CDN-blokkade, zie nulmeting) en `test_feature_reconciliation.py` (vereist internet en BirdNET; CI leidend). Node 76/76 PASS.
+
+Beelden: `ronde2/home183_light_390.png`, `ronde2/home183_dark_390.png`, `ronde2/home183_visdief_390.png`, `ronde2/home183_geen_locatie_390.png`.
