@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.190';
+const APP_VERSION = '1.27.191';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -84,6 +84,43 @@ const PRECACHE_PATHS = [
   'assets/photography/quiz-stilzittend.webp',
   'assets/photography/quiz-in-vlucht.webp',
 
+  // Vogel vinden
+  'assets/identify/size-small.webp',
+  'assets/identify/size-medium.webp',
+  'assets/identify/size-large.webp',
+  'assets/identify/size-veryLarge.webp',
+  'assets/identify/legs-short.webp',
+  'assets/identify/legs-medium.webp',
+  'assets/identify/legs-long.webp',
+  'assets/identify/legs-veryLong.webp',
+  'assets/identify/bill-fine.webp',
+  'assets/identify/bill-conical.webp',
+  'assets/identify/bill-hooked.webp',
+  'assets/identify/bill-long.webp',
+  'assets/identify/habitat-woods.webp',
+  'assets/identify/habitat-parksGardens.webp',
+  'assets/identify/habitat-towns.webp',
+  'assets/identify/habitat-farmland.webp',
+  'assets/identify/habitat-freshwater.webp',
+  'assets/identify/habitat-reedMarsh.webp',
+  'assets/identify/habitat-coast.webp',
+  'assets/identify/habitat-heathDunes.webp',
+  'assets/identify/tailLength-short.webp',
+  'assets/identify/tailLength-medium.webp',
+  'assets/identify/tailLength-long.webp',
+  'assets/identify/tailShape-straight.webp',
+  'assets/identify/tailShape-rounded.webp',
+  'assets/identify/tailShape-pointed.webp',
+  'assets/identify/tailShape-forked.webp',
+  'assets/identify/behavior-swims.webp',
+  'assets/identify/behavior-wades.webp',
+  'assets/identify/behavior-soars.webp',
+  'assets/identify/behavior-dives.webp',
+  'assets/identify/behavior-climbsTrunk.webp',
+  'assets/identify/behavior-hovers.webp',
+  'assets/identify/behavior-groundFeeds.webp',
+  'assets/identify/behavior-aerialInsects.webp',
+
   // JS — app root
   'src/app.js',
   'src/services/navigation.js',
@@ -102,7 +139,6 @@ const PRECACHE_PATHS = [
   'src/features/home/hotspots.js',
   'src/features/search/index.js',
   'src/features/identify/view.js',
-  'src/features/identify/icons.js',
   'src/features/identify/match.js',
   'src/data/identificationTraits.js',
   'src/features/home/featuredCarousel.js',

@@ -1,5 +1,6 @@
 import { speciesName, speciesNames, t, th } from '../../services/locale.js';
 import { SPECIES } from '../../data/species.js';
+import { VAGRANT_GROUP } from '../../data/vagrants.js';
 import { getSightingsSnapshot } from '../../data/sightings.js';
 import { loadPlaces } from '../../data/places.js';
 import { getMediaMetadata } from '../../data/db.js';
@@ -13,6 +14,7 @@ import { normalizeSearch, sightingTerms } from '../sightings/sightingQuery.js';
 const shortcuts = [
   ['Home', 'Dashboard en recente waarnemingen', { route: 'home' }, 'start overzicht dashboard', 'home'],
   ['Soorten', 'Vogelgids en soortenfilters', { route: 'species' }, 'vogel herkennen vogelgids bibliotheek soort familie seizoen gebied', 'bird'],
+  [VAGRANT_GROUP.label, 'Dwaalgasten in Nederland', { route: 'species', guideState: { view: 'Groepen', group: VAGRANT_GROUP.id } }, 'dwaalgasten vagrants irrgäste', 'bird'],
   ['Kaart', 'Je plekken en waarnemingen op de kaart', { route: 'map' }, 'kaarten explorer map locatie gps hotspots', 'map'],
   ['Waarneming toevoegen', 'Open het invoerformulier', { route: 'add' }, 'nieuw registreren gezien gehoord gps merlin geluid', 'plus'],
   ['Waarnemingen', 'Bekijk je geregistreerde vogels', { route: 'sightings' }, 'mijn waarnemingen observatie meldingen lijst bewerken', 'book'],

@@ -5,6 +5,18 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.191 · Vogel vinden en Bijzondere gasten
+
+[Concept-PR #499](https://github.com/saddamsmit-source/Birdspot-Library/pull/499)
+gebruikt de vrijgegeven #498-build als basis en herstelpunt. Vogel vinden
+gebruikt 35 lokale veldillustraties en tien egale kleurstalen. Dezelfde
+gecontroleerde soortkenmerken blijven de mogelijke soorten bepalen.
+Bijzondere gasten staat naast de bestaande groepen van Mijn soorten en de
+Soortengids. De bestaande Dwaalgasten-ingang opent dezelfde groep.
+
+[Ontwerpreferenties, bronindeling en testmatrix](docs/release/1.27.191/KANDIDAAT_1.27.191.md).
+Het vaste appadres en de publieke vrijgave staan op **HOLD**.
+
 ## Aviandra 1.27.190 · Taal en correcties
 
 [Concept-PR #498](https://github.com/saddamsmit-source/Birdspot-Library/pull/498)
