@@ -149,7 +149,7 @@ export const LIFE = Object.freeze({
    "broods": "1",
    "months": "apr-jul"
   },
-  "diet": "Zeer divers en aangepast aan menselijke aanwezigheid: vis, die hij met de poten van het wateroppervlak plukt; ook insecten en regenwormen, lopend op de grond. Steelt prooien van andere vogels",
+  "diet": "Zeer divers en aangepast aan menselijke aanwezigheid: aas, vaak dode vis, kleine zoogdieren, kleine tot middelgrote (vaak jonge) vogels, reptielen, amfibieën en insecten; ook afval en voedselresten, in het buitenland bij vuilnisbelten en slachthuizen. Plukt vis met de poten van het wateroppervlak, zoekt lopend op de grond naar insecten en regenwormen en steelt prooien van andere vogels",
   "behaviour": "Jaagt vaak boven water en plukt kleine vissen van het oppervlak. Broedt solitair, in het buitenland ook in losse kolonies",
   "migration": "Europese broedvogels vertrekken al vanaf augustus naar Afrika, geconcentreerd over Gibraltar, de Bosporus en via Italië, en keren vanaf januari terug. In Nederland vooral in het voorjaar (april–mei); in het najaar veel zeldzamer",
   "voice": "Schel, vibrerend en meeuwachtig: een hoog, trillend gefluit dat aan het eind daalt (\"piiuuu-u-u-u\"); diverse roepen bij het nest"

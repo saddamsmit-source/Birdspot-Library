@@ -7,7 +7,7 @@
 | Branch | `claude/aviandra-catalogus-b01-20261207` · PR #490 (concept) · writerclaim Claude actief |
 | Eigenaarbesluiten | ANWB NOT TESTED; KB-01 (geen kennisprofiel zonder gidsfoto); B01-8 open; B04-12 naar B05 |
 | Beoordelaar | Claude (Opus 5.5) — eigen beoordeling, geen onafhankelijke review |
-| Status | **CONCEPT · WACHT OP AKKOORD** · 0 volledig geverifieerd · release HOLD |
+| Status | **CONCEPT · R1 · WACHT OP AKKOORD** · 0 volledig geverifieerd · release HOLD |
 
 Sp011 heeft geen gidsfoto en daarom geen kennisprofiel (KB-01). Herkenning, kleed, maten, leefgebied en verspreiding staan in `species.js`; leefwijze in `species_life.json`; de vergelijking met Rode Wouw in drie tekstparen in `guideComparisons.js`.
 
@@ -20,7 +20,7 @@ Sp011 heeft geen gidsfoto en daarom geen kennisprofiel (KB-01). Herkenning, klee
 | BZ_ZWWOUW | [Blasco-Zumeta · Black Kite](https://www.blascozumeta.com/specie_files/02380_ENG_Milvus_migrans_aranzadi.pdf) | lengte, sexen, leeftijdsklassen, rui. Opgeslagen kopie 07-12-2026 17:32 UTC | *M. m. migrans*, Spanje; Europese vogels |
 | BZ_ROWOUW | [Blasco-Zumeta · Red Kite](https://www.blascozumeta.com/specie_files/02390_ENG_Milvus_milvus_aranzadi.pdf) | alleen de lengteregel (B04-10). Opgeslagen kopie 07-12-2026 17:32 UTC | — |
 | BG_KITES | [Forsman · Red and Black Kites photo ID guide](https://www.birdguides.com/articles/identification/red-and-black-kites-photo-id-guide/) | vleugelvorm, venster, bandering, staart, kop, iris per leeftijd, slijtage, zit, valkuilen. Opgeslagen kopie, datum onbekend | Europese vogels; oostelijke mengvormen apart benoemd |
-| NAT_BRIS | [Naturalis · Bird Remains Identification System · *Milvus migrans*](https://bris.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=112237) | "Length 55-60 cm; wingspan 135-155 cm. Weight: male 827 g (630-941) (Dunning, 1993)." | Europese soortkenschets |
+| NAT_BRIS | [Naturalis · Bird Remains Identification System · *Milvus migrans*](https://bris.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=112237); voedsel op het [beschrijvingstabblad](https://bris.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&epi=147&id=112237) (R1) | "Length 55-60 cm; wingspan 135-155 cm. Weight: male 827 g (630-941) (Dunning, 1993)." Voedsel: zie §12 | Europese soortkenschets |
 | ON_ZWWOUW | [Oiseaux.net · Black Kite](https://www.oiseaux.net/birds/black.kite.html) | maten, herkenning, geluid. Gewicht op de pagina "734.1 à 734.1 g" (onbruikbaar) | Europa |
 | GBIF | api.gbif.org, taxonKey 5229167 "Milvus migrans (Boddaert, 1783)", ACCEPTED | kaartcontrole §6 | Nederland |
 | ANWB | — | **NOT TESTED** (passage niet gelezen) | — |
@@ -71,7 +71,8 @@ B04-10: beide Blasco-Zumeta-bestanden geven precies dezelfde regel "59-66 cm." o
 | Jong, iris | Altijd donkerbruin | dichtbij | BG_KITES, BZ_ZWWOUW |
 | Jong, slijtage | Vlekjes en masker slijten in de eerste winter; in het voorjaar egaal dofbruin en meer volwassen ogend | voorjaar: jong niet meer op vlekjes te herkennen | BG_KITES |
 | Jong, in zit | Staart- en vleugelpunten vrijwel gelijk | zittend; sterk tegen Rode Wouw van elke leeftijd | BG_KITES |
-| Tweede kalenderjaar | Versleten jeugdkleed met enkele volwassen lichaamsveren; oog donker; eerste volledige rui in de herfst van het tweede jaar | dichtbij of op foto | BZ_ZWWOUW |
+| Tweede kalenderjaar · voorjaar | Nog jeugdkleed, maar door slijtage minder contrastrijk; enkele volwassen lichaamsveren; iris donkerbruin | dichtbij of op foto | BZ_ZWWOUW |
+| Tweede kalenderjaar · najaar | Twee generaties veren: bruinige, versleten jeugdveren tegen donkerder, vers geruide veren; ogen donker; eerste volledige rui begint | dichtbij of op foto (veercontrast) | BZ_ZWWOUW |
 | Valkuilen | Oostelijke Zwarte Wouwen (mengvormen met Zwartoorwouw) tonen gemengde kenmerken; jonge Geelsnavelwouw lijkt sterk op jonge Zwarte Wouw | buiten Nederland; zeldzaam hier | BG_KITES |
 
 Snavel zwart met gele snavelwas, poten geel in alle leeftijden (BG_KITES); niet in de soorttekst opgenomen omdat Rode Wouw dat deels deelt.
@@ -99,7 +100,7 @@ Leefwijze (`species_life.json` → `speciesLife.js`):
 | Broedduur | **31–32 dagen** (was 31–33) | SOV "broedduur 31-32 dagen"; VB 26–38 dagen als bronverschil |
 | Uitvliegen | **42–45 dagen in het nest; zelfstandig na nog 15–36 dagen** | SOV "nestjongenfase 42-45 dagen"; VB "vliegvlug na 42-50 dagen, zijn zelfstandig na 15-36 dagen" |
 | Legsels | 1 (ongewijzigd) | VB "Eén legsel" |
-| Voedsel | zeer divers en aangepast aan menselijke aanwezigheid: vis van het wateroppervlak, insecten en regenwormen op de grond; steelt prooien | VB. "Dode vis, aas, muizen en afval" had geen gelezen bron |
+| Voedsel | **R1:** zeer divers en aangepast aan menselijke aanwezigheid: aas, vaak dode vis, kleine zoogdieren, kleine tot middelgrote (vaak jonge) vogels, reptielen, amfibieën en insecten; ook afval en voedselresten, in het buitenland bij vuilnisbelten en slachthuizen; plukt vis van het wateroppervlak, zoekt lopend naar insecten en regenwormen, steelt prooien | VB en NAT_BRIS (§12). *Correctie R1:* de B05-opmerking dat aas, dode vis en afval geen bron hadden was onjuist; VB noemt aas, kleine zoogdieren en afval, NAT_BRIS dode vis, aas en slachtafval |
 | Gedrag | jaagt boven water en plukt vissen van het oppervlak; broedt solitair, buitenland ook in losse kolonies | VB |
 | Trek | vertrek vanaf augustus naar Afrika via Gibraltar, Bosporus en Italië; terug vanaf januari; in NL vooral april–mei, najaar veel zeldzamer | VB, SOV |
 | Geluid | schel, vibrerend en meeuwachtig: hoog, trillend gefluit dat aan het eind daalt ("piiuuu-u-u-u"); diverse roepen bij het nest | VB, ON_ZWWOUW |
@@ -163,6 +164,8 @@ Browsercontrole 390 en 320 px (`docs/catalogus/b05/sp010-` en `sp011-verschillen
 | Jong (vers jeugdkleed) · van onderen | lichte vlekjes overal; grijzig, grof gebandeerd venster; donkere gebandeerde staart | — |
 | Jong · zittend | roomkleurige kop met donker oogmasker; lichte lijn over de vleugel; donkerbruine iris; dekveren zonder zwarte centra | staart- en vleugelpunten vrijwel gelijk |
 | Jong · voorjaar | egaal dofbruin, vlekjes versleten | — |
+| Tweede kalenderjaar · voorjaar (R1) | jeugdkleed door slijtage minder contrastrijk; enkele volwassen lichaamsveren; donkerbruine iris | — |
+| Tweede kalenderjaar · najaar (R1) | naast elkaar bruinige, versleten jeugdveren en donkerder, verse veren (twee generaties); donkere ogen | — |
 
 Paar met **Rode Wouw** in dezelfde leeftijd en kijkhoek: zie B04 §4.
 
@@ -173,7 +176,7 @@ Paar met **Rode Wouw** in dezelfde leeftijd en kijkhoek: zie B04 §4.
 | B05-1 | ANWB-passage Zwarte Wouw NOT TESTED | Rechtmatig exemplaar |
 | B05-2 | Geen kennisprofiel: KB-01 vraagt eerst een gidsfoto | Eigenaar: gidsfoto of besluit |
 | B05-3 | `regions` + `bos` (VB): sp011 verschijnt nu ook onder **Bos** | Eigenaar: vindbaarheid bevestigen |
-| B05-4 | Gewicht alleen voor mannetjes onderbouwd (NAT_BRIS); geen gelezen bereik voor vrouwtjes; BTO niet gelezen | Tweede bron met bereik per geslacht |
+| B05-4 | Gewicht vrouwtjes: Sergio et al. 2007 tabel 2 BLOCKED (Wiley en CSIC niet bereikbaar); Brooke 1974 tabel II gelezen maar de OCR koppelt gewichten niet aan geslacht of bron (§12). Geen vrouwtjeswaarde ingevuld | Eigenaar: pdf of paginabeeld van Sergio tabel 2 of Brooke tabel II aanleveren |
 | B05-5 | Jaarrondlaag wijkt in 3 van 4 vakken af (975, 1039, 1290); maandlaag past | Onder B01-8 |
 | B05-6 | Bovenste vergelijkingstabel staat onder de knop *Mannetje* en wordt onder *Meer gecontroleerde kenmerken* herhaald. De context staat nu in de eerste rij; knop en herhaling vragen een weergavewijziging | Eigenaar: weergavewijziging (buiten opdracht) |
 | B04-10 | Blasco-Zumeta-lengte 59–66 cm identiek in beide wouwbestanden; sjabloonfout onbevestigd; niet gebruikt | Gesloten voor de app; bronopmerking blijft |
@@ -203,5 +206,49 @@ Paar met **Rode Wouw** in dezelfde leeftijd en kijkhoek: zie B04 §4.
 | `docs/catalogus/CATALOGUS_597_REGISTER.json` | B05, sp011 |
 
 Ongewijzigd: ontwerp, appfuncties, suggestielogica, kaartdata en -logica, generatoren, tests, media, `APP_VERSION`, statusvelden.
+
+## 12. B05-R1 · 08-12-2026 (gerichte revisie)
+
+Uitgevoerd op `4876fb0` (remote gelijk, PR #490 concept, writerclaim Claude). Raadpleegdatum 08-12-2026. Alleen soortgegevens, afgeleide leefwijze en controlebewijs; vergelijking, kaarten, ontwerp en appwerking ongewijzigd. B04-12 blijft afgehandeld, B05-6 blijft open.
+
+### 12.1 Voedsel
+
+| Bron | Passage |
+|---|---|
+| VB_ZWWOUW (opgeslagen kopie 07-12-2026 15:35 UTC) | "Zeer divers, heeft zich op veel plaatsen aangepast aan menselijke aanwezigheid." "Aas, kleine zoogdieren, vis, kleine tot middelgrote (vaak jonge) vogels, reptielen en amfibieën." "Ook afval." "In het buitenland vaak te vinden in steden, bij vuilnisbelten en abattoirs e.d." "Pakt vis met poten uit het water, steelt prooien van andere vogels." "Ook lopend op de grond (insecten, regenwormen)." |
+| NAT_BRIS, beschrijvingstabblad | "usually animal prey: small mammals and birds, reptiles, fish (frequently dead), insects." "Also takes carrion, scraps and offal from slaughterhouses and fishing boats." "A food-pirate on several other raptors." |
+
+Toepasbaarheid: VB beschrijft de soort in Europa en Nederland ("In het buitenland" voor vuilnisbelten en abattoirs, zo overgenomen); NAT_BRIS is een Europese soortkenschets. In de app: aas, vaak dode vis, kleine zoogdieren, vogels, reptielen, amfibieën en insecten; afval en voedselresten (VB "afval", NAT_BRIS "scraps"); vuilnisbelten en slachthuizen in het buitenland; prooivangst en voedsel stelen behouden.
+
+### 12.2 Tweede kalenderjaar
+
+BZ_ZWWOUW (opgeslagen kopie 07-12-2026 17:32 UTC): voorjaar "with juvenile plumage but less contrasted due to wear; body with some adult-type feathers; dark brown iris"; najaar twee generaties veren, "with brownish and worn juvenile feathers contrasting with darker and fresh moulted ones", "dark eyes"; derde jaar "iris light brown"; de eerste volledige rui valt in de herfst van het tweede jaar. Het jaarlingveld en het foto/3D-dossier (§8) noemen nu voorjaar en najaar apart. Spaanse vogels (*M. m. migrans*); toepasbaar op Europese vogels.
+
+### 12.3 Gewicht vrouwtjes (B05-4)
+
+| Bron | Ondersoort · steekproef · periode | Wat gelezen is | Gebruikt |
+|---|---|---|---|
+| Sergio, Blas, Forero, Donázar & Hiraldo 2007, *Ethology* 113: 1141–1150, doi 10.1111/j.1439-0310.2007.01417.x | broedpopulatie Doñana (Zuidwest-Spanje), *M. m. migrans*; gemeten vóór de eileg; n en jaren in tabel 2 **niet gelezen** | Tabel 2 **BLOCKED**: doi- en Wiley-pagina gaven een fout, CSIC-repository een toegangsblokkade. Latere artikelen citeren Sergio et al. 2007: vrouwtjes gemiddeld circa 15% zwaarder dan mannetjes (secundair; geen tabelwaarde) | nee |
+| Brooke 1974, *The migratory Black Kite Milvus migrans migrans of the Palaearctic in southern Africa*, Vol. X, Part 4 (Durban Museum Novitates) | zuidelijk Afrika ten zuiden van Zambezi en Cunene; *M. m. migrans* (overwinteraars) en *M. m. parasitus*; eigen metingen (R.K.B.) plus literatuurwaarden; meetperiode niet op de pagina; gewichten afgerond op 10 g | Tabel II (mensural data) gelezen via tekstlaag. Gewichtsbereiken voor *migrans*-adulten staan erin (o.a. "660-850 av. (14) 733", "750-1076 av. (7) 884"), maar de tekstlaag koppelt ze niet aan geslacht of bron. Tekst: vrouwtjes "weigh more"; *migrans* "is lighter in its winterquarters than on its breeding grounds" | nee |
+
+Uitkomst: **geen vrouwtjeswaarde ingevuld**. Geen gelezen passage koppelt een bereik of gemiddelde aantoonbaar aan vrouwtjes van een benoemde steekproef. Het veld blijft "ca. 630–940 g (mannetjes)" (NAT_BRIS naar Dunning 1993). Brooke-gewichten komen bovendien van overwinterende vogels, die volgens Brooke lichter zijn dan broedvogels; ze zijn daarom minder geschikt voor een Nederlands broedseizoensbeeld.
+
+### 12.4 Controles R1
+
+| Controle | Uitkomst |
+|---|---|
+| Node `tests/*.mjs` | 76/76 |
+| `build_life.py`; `build_knowledge.py --check` | gelijk aan de bron; 108 profielen ongewijzigd |
+| `test_species_data`, `test_species_detail`, `test_species_redesign`, `test_f3_rev2_r01_browser`, `test_kennisbaseline_browser`, `test_soortaudit_browser`, `test_guide_3d_comparison`, `test_lookalike_r11_browser` | geslaagd |
+| 597 soorten t.o.v. `4876fb0` | suggesties 0 gewijzigd; vergelijkingsinhoud 0 gewijzigd; soortrecord alleen sp011 |
+| Weergave 320 en 390 px (`docs/catalogus/b05/r1/`) | Herkenning: jaarlingtekst zichtbaar, geen overloop; Leefwijze: voedseltekst zichtbaar, geen overloop; pagina zonder horizontale overloop; 0 paginafouten |
+
+### 12.5 Gewijzigde bestanden R1
+
+| Bestand | Wijziging |
+|---|---|
+| `tools/species/species_life.json` → `src/data/speciesLife.js` | sp011 `diet` |
+| `src/data/species.js` | sp011 `plumage.jaarling` |
+| dit dossier, `CATALOGUS_597_REGISTER.json`, `docs/catalogus/b05/r1/` | bronverantwoording, B05-4, browserbewijs |
 
 Einde dossier · B05 · sp011

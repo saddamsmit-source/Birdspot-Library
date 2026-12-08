@@ -76,12 +76,13 @@
    "bereik": "sp011",
    "datum": "2026-12-08",
    "dossier": "docs/catalogus/CATALOGUS_B05_SP011_2026-12-08_DRAFT.md",
-   "status": "CONCEPT · WACHT OP AKKOORD",
+   "status": "CONCEPT · R1 · WACHT OP AKKOORD",
    "release": "HOLD",
    "behandelt": [
     "B04-10",
     "B04-12"
-   ]
+   ],
+   "revisie": "R1 · 08-12-2026"
   }
  ],
  "soorten": {
@@ -309,10 +310,10 @@
    "uitkomst": {
     "identiteit": "VERIFIED (GBIF 5229167)",
     "herkenning": "HERSCHREVEN (species.js; geen kennisprofiel, KB-01): volwassen, jong, tweede kalenderjaar; zit en vlucht",
-    "maten": "GECORRIGEERD (55–60 cm, 135–155 cm NAT_BRIS/ON; gewicht 630–940 g mannetjes; B04-10 niet gebruikt)",
-    "kleden": "AANGEVULD (volwassen, jong, jaarling; geslachten gelijk)",
+    "maten": "GECORRIGEERD (55–60 cm, 135–155 cm NAT_BRIS/ON; gewicht 630–940 g mannetjes; vrouwtjes open B05-4: Sergio tabel 2 BLOCKED, Brooke tabel II niet aan geslacht te koppelen)",
+    "kleden": "AANGEVULD (volwassen, jong; jaarling voorjaar en najaar tweede kalenderjaar, R1; geslachten gelijk)",
     "leefgebied": "AANGEVULD (bos toegevoegd, VB; B05-3)",
-    "leefwijze": "GECORRIGEERD (Sovon broedwaarden, VB zelfstandigheid/voedsel/trek/geluid)",
+    "leefwijze": "GECORRIGEERD (Sovon broedwaarden; VB zelfstandigheid, trek, geluid; voedsel R1 volgens VB en Naturalis BRIS)",
     "status": "Zeldzame standvogel gecorrigeerd naar zeldzame broedvogel en voorjaarsdoortrekker; lijstvelden ongewijzigd, samenhangend",
     "vergelijkingen": "Rode Wouw: drie tekstparen beide richtingen; B04-12 opgelost met rijlabel; weergaveherhaling B05-6",
     "kaart": "PARTIALLY TESTED (maandtotalen 12/12; maandlaag 4/4 vakken; jaarrond 1/4, B05-5)",
