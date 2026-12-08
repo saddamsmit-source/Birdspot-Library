@@ -157,17 +157,17 @@ export const LIFE = Object.freeze({
  "sp012": {
   "breeding": {
    "period": "feb–okt",
-   "nest": "Op de vloer van een schuur, kerktoren of speciale kerkuilenkast",
-   "eggs": "4–7",
+   "nest": "Meestal in een speciale nestkast in een boerderij of schuur, minder vaak op een richel in een kerktoren; heel incidenteel in een boomholte",
+   "eggs": "4–7, in goede muizenjaren tot 12",
    "incubation": "30–34 dagen",
    "fledging": "50–60 dagen",
-   "broods": "1–2",
+   "broods": "1–2 (incidenteel 3)",
    "months": "feb-okt"
   },
-  "diet": "Vooral veldmuizen en spitsmuizen",
-  "behaviour": "Jaagt in de schemering laag over graslanden en bermen",
-  "migration": "Standvogel",
-  "voice": "Langgerekt sissend krijsen; geen hoe-roep"
+  "diet": "Hoofdzakelijk veldmuizen, ook spitsmuizen en woelmuizen; vogels, amfibieën en ongewervelden samen maar ongeveer 2%",
+  "behaviour": "Jaagt in het donker, soms overdag, boven open en halfopen cultuurland; vlucht vleermuisachtig met veel glijvluchten. Plaatstrouw en gevoelig voor winters met langdurige vorst en sneeuw",
+  "migration": "Standvogel: volwassen vogels blijven het hele jaar in de omgeving van de broedplaats; jongen zwerven uit, meestal tot enkele tientallen kilometers",
+  "voice": "Een spookachtige, langgerekte krijs, vaak in vlucht; daarnaast geblaas, op het nest en in vlucht"
  },
  "sp013": {
   "breeding": {

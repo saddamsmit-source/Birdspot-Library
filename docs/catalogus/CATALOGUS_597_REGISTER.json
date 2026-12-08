@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 11,
+  "behandeld": 12,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 11,
-  "technisch_getoetst": 11,
+  "behandeld_met_open_inhoudspunten": 12,
+  "technisch_getoetst": 12,
   "eigenaar_geaccepteerd": 11,
-  "volgende_id": "sp012"
+  "volgende_id": "sp013"
  },
  "batches": [
   {
@@ -86,6 +86,15 @@
    "akkoord": "eigenaar 08-12-2026 op 5aa10c08aaec5c17d19f92ee235e99f68882171f",
    "ci": "64/64 GitHub-checks geslaagd op 5aa10c08aaec5c17d19f92ee235e99f68882171f",
    "na_akkoord": "B05-4 lokale steekproefgemiddelden Doñana (Palomino 2016, tabel 1, naar Sergio et al. 2007); jaarling iris derde kalenderjaar"
+  },
+  {
+   "id": "B06",
+   "bereik": "sp012",
+   "datum": "2026-12-08",
+   "dossier": "docs/catalogus/CATALOGUS_B06_SP012_2026-12-08_DRAFT.md",
+   "status": "DRAFT — wacht op eigenaarakkoord",
+   "release": "HOLD",
+   "basis": "b62b90f"
   }
  ],
  "soorten": {
@@ -332,6 +341,34 @@
     "B01-8"
    ],
    "fotoDossier": "B05 §8"
+  },
+  "sp012": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2497921)",
+    "herkenning": "HERSCHREVEN (species.js; geen kennisprofiel, KB-01): gezichtssluier, zwarte ogen, geen oorpluimen, zit en vlucht, jachttijd; spelfouten bovenside/gezichtsschijf hersteld",
+    "maten": "GECORRIGEERD (ca. 33–39 cm; spanwijdte 82–99 cm volgens VB; gewicht 280–420 g Britse vogels volgens BTO; B06-1 open)",
+    "kleden": "AANGEVULD (man/vrouw met overlap volgens Blasco-Zumeta; ondersoortvariatie apart van leeftijd; jong zonder ruigrens; jaarling tweede kalenderjaar)",
+    "leefgebied": "ONGEWIJZIGD (agrarisch, stedelijk, polder); stedelijk zwak onderbouwd, B06-3",
+    "leefwijze": "GECORRIGEERD (Sovon/VB nest, legsel, broedsels; VB voedsel, gedrag, trek, geluid; uitvliegen 50–60 d behouden, B06-2; broedperiode feb–okt behouden, B06-4)",
+    "status": "Standvogel jaarrond bevestigd; lijstvelden ongewijzigd, samenhangend; distribution volgens Sovon 2025",
+    "vergelijkingen": "Geen bestaande vergelijking of suggestie; niets gewijzigd; B06-8",
+    "kaart": "PARTIALLY TESTED (maandtotalen 12/12; maandlaag 4/4 vakken; jaarrond 0/4, B06-7)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B06-1",
+    "B06-2",
+    "B06-3",
+    "B06-4",
+    "B06-5",
+    "B06-6",
+    "B06-7",
+    "B06-8",
+    "B06-9",
+    "B06-10",
+    "B01-8"
+   ],
+   "fotoDossier": "B06 §7"
   }
  },
  "opgeloste_punten": [
