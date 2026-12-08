@@ -16,6 +16,11 @@ LANGUAGES = {
     'de': ('Deutsch', 'Profil & Einstellungen', 'Einstellungen', 'Vogel bestimmen', 'Flussseeschwalbe', 'Verbreitung', 'Blaumeise'),
 }
 THEMES = ('dark', 'medium', 'light')
+COLLECTION_LABELS = {
+    'nl': ('Geregistreerd', 'Nog ontdekken', 'Groepen', 'Dwaalgasten'),
+    'en': ('Recorded', 'To discover', 'Groups', 'Vagrants'),
+    'de': ('Erfasst', 'Noch zu entdecken', 'Gruppen', 'Irrgäste'),
+}
 FILTER_LABELS = {
     'nl': ('Habitat', 'Staartlengte', 'Staartvorm', 'Zoet water & oever', 'Duikt', 'Zwemt'),
     'en': ('Habitat', 'Tail length', 'Tail shape', 'Fresh water & banks', 'Dives', 'Swims'),
@@ -87,6 +92,105 @@ def home_frame(page):
     no_overflow(page)
 
 
+def collection_label_layout(page, language):
+    tabs = page.locator('#guideCollectionTabs')
+    page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+    expected_labels = COLLECTION_LABELS[language]
+    for label in expected_labels:
+        expect(tabs.get_by_role('button', name=label, exact=True)).to_be_visible()
+    controls = tabs.locator('button').evaluate_all(r"""buttons => buttons.map(button => {
+      const bounds = button.getBoundingClientRect();
+      const label = button.firstChild;
+      const range = document.createRange();
+      const lines = new Map();
+      const words = Array.from(label.data.matchAll(/\S+/g), word => {
+        range.setStart(label, word.index);
+        range.setEnd(label, word.index + word[0].length);
+        const rects = [...range.getClientRects()];
+        return {count:rects.length, width:rects.reduce((sum, rect) => sum + rect.width, 0)};
+      });
+      for (let offset = 0; offset < label.length; offset++) {
+        range.setStart(label, offset);
+        range.setEnd(label, offset + 1);
+        const rect = range.getBoundingClientRect();
+        if (!rect.width) continue;
+        if (!lines.has(rect.top)) lines.set(rect.top, []);
+        lines.get(rect.top).push({text:label.data[offset], left:rect.left, right:rect.right, bottom:rect.bottom});
+      }
+      const rendered = [...lines].sort(([topA], [topB]) => topA - topB);
+      const style = getComputedStyle(button);
+      const inset = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) +
+        parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
+      return {id:button.dataset.collection, text:label.data, x:bounds.x, y:bounds.y,
+        width:bounds.width, height:bounds.height, fragments:words.map(word => word.count),
+        required:Math.max(...words.map(word => word.width)) + inset,
+        lines:rendered.map(([, glyphs]) => glyphs.map(glyph => glyph.text).join('').trim()),
+        inside:rendered.every(([top, words]) => top >= bounds.top &&
+          words.every(word => word.left >= bounds.left - .5 &&
+            word.right <= bounds.right + .5 && word.bottom <= bounds.bottom + .5))};
+    })""")
+    assert tuple(item['text'] for item in controls) == expected_labels
+    assert [item['id'] for item in controls] == ['mine', 'discover', 'groups', 'vagrants']
+    for item in controls:
+        assert item['fragments'] == [1] * len(item['text'].split()), ('word split across rendered lines', item)
+        assert ' '.join(item['lines']) == item['text'] and item['inside'], ('text outside button', item)
+        assert min(item['width'], item['height']) >= 44, item
+        selector = f'#guideCollectionTabs [data-collection="{item["id"]}"]'
+        contrast(page, selector, selector)
+    columns = len({item['x'] for item in controls})
+    assert (columns, len({item['y'] for item in controls})) in ((2, 2), (4, 1)), controls
+    available = tabs.evaluate("el => (el.getBoundingClientRect().width - 3 * parseFloat(getComputedStyle(el).columnGap)) / 4")
+    required = max(44, *(item['required'] for item in controls))
+    if available < required:
+        assert columns == 2, (available, required, controls)
+    if available >= required + 1.5:
+        assert columns == 4, (available, required, controls)
+    assert tabs.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    no_overflow(page)
+    return columns, [item['lines'] for item in controls]
+
+
+def collection_controls(page, language, theme, folder):
+    page.locator('#app-nav [data-route="species"]').click()
+    page.locator('#speciesCollection').click()
+    for width, height in (*SIZES, (389, 844), (391, 844)):
+        page.set_viewport_size({'width':width, 'height':height})
+        page.evaluate('document.fonts.ready')
+        columns, lines = collection_label_layout(page, language)
+        if language == 'nl' and width in (320, 389, 390, 391):
+            assert columns == 2, (language, width, lines)
+        if width >= 1366:
+            assert columns == 4, (language, width, lines)
+        print(f'PASS R1 {language}/{theme} {width}×{height} {columns} columns {lines}', flush=True)
+
+    if language == 'nl' and theme == 'dark':
+        larger_text = page.add_style_tag(content='#guideCollectionTabs button { letter-spacing: 1.5px; }')
+        page.set_viewport_size({'width':430, 'height':932})
+        assert collection_label_layout(page, language)[0] == 2
+        larger_text.evaluate('style => style.remove()')
+        print('PASS R1 430 px: bredere glyphs schakelen om naar twee kolommen', flush=True)
+
+    page.set_viewport_size({'width':390, 'height':844})
+    tabs = page.locator('#guideCollectionTabs')
+    for key in ('mine', 'discover', 'groups', 'vagrants'):
+        selected = tabs.locator(f'[data-collection="{key}"]')
+        selected.press('Space')
+        expect(selected).to_be_focused()
+        expect(selected).to_have_attribute('aria-pressed', 'true')
+        expect(tabs.locator('[aria-pressed="true"]')).to_have_count(1)
+        assert selected.evaluate("""el => {
+          const style = getComputedStyle(el);
+          return el.matches(':focus-visible') && parseFloat(style.outlineWidth) >= 2 && style.outlineStyle !== 'none';
+        }""")
+        collection_label_layout(page, language)
+        if key in ('groups', 'vagrants') and language == 'nl' and folder:
+            if key == 'groups':
+                page.locator('[data-guide-group=vagrants]').click()
+            page.locator('#main-view').evaluate('el => el.scrollTop=0')
+            page.screenshot(path=str(folder / f'Na-390x844-nl-{theme}-{key}.png'))
+    home(page)
+
+
 def dual_vagrant_route(page, outfile):
     page.locator('#app-nav [data-route="species"]').click()
     page.locator('#speciesCollection').click()
@@ -117,6 +221,7 @@ def dual_vagrant_route(page, outfile):
             'rows => rows.map(row => row.dataset.guideBird)'))
         if key == 'historic':
             expect(record).to_contain_text('1899')
+            expect(page.locator('[data-guide-bird=sp376]')).to_contain_text('1850')
             record.click()
             expect(page.locator('.guide-detail.open')).to_have_attribute('data-species-id', 'sp479')
             page.go_back()
@@ -127,6 +232,7 @@ def dual_vagrant_route(page, outfile):
         expect(title).to_have_text('Bijzondere gasten')
         expect(entry).to_be_focused()
     assert group_ids['historic'] == {'sp376', 'sp479'}
+    assert [len(group_ids[key]) for key in ('scarce', 'extreme', 'historic')] == [150, 91, 2]
     assert sum(map(len, group_ids.values())) == len(set.union(*group_ids.values())) == 243
 
     page.locator('#guideCollectionTabs [data-collection="vagrants"]').click()
@@ -162,6 +268,7 @@ def dual_vagrant_route(page, outfile):
         expect(page.locator('#appSearchDialog').get_by_role('button', name=name, exact=False)).to_be_visible()
         page.keyboard.press('Escape')
     page.locator('#homeSearchTrigger').click()
+    expect(page.locator('#appSearchDialog').get_by_role('button', name='Vogelfotografie', exact=False)).to_be_visible()
     page.locator('#homeSearch').fill('Dwaalgasten')
     page.locator('#appSearchDialog').get_by_role('button', name='Bijzondere gasten', exact=False).click()
     expect(title).to_have_text('Bijzondere gasten')
@@ -443,8 +550,14 @@ def weather(page, language, width):
     expect(page.get_by_role('dialog')).to_have_count(0)
 
 
-def verify_translations(page, language, folder):
+def verify_translations(page, language, theme, folder):
     examples = {
+        'nl': (
+            ('sp090', 'Spatula clypeata', 'Slobeend', None, ['Grondeleend', 'beide geslachten', 'alle kleden']),
+            ('sp009', 'Falco peregrinus', 'Slechtvalk', 'adult', ['volwassen kleed', 'geen bevestigd geslacht']),
+            ('sp069', 'Motacilla flava', 'Gele Kwikstaart', 'adult_f', [
+                'valere onderzijde', 'Gele, Noordse en Engelse Kwikstaart', 'niet met zekerheid']),
+        ),
         'en': (
             ('sp090', 'Spatula clypeata', 'Northern Shoveler', None, ['dabbling duck', 'both sexes', 'all plumages']),
             ('sp009', 'Falco peregrinus', 'Peregrine Falcon', 'adult', ['adult plumage', 'sex unconfirmed']),
@@ -458,8 +571,17 @@ def verify_translations(page, language, folder):
                 'mattere Unterseite', 'Thunberg-Schafstelze', 'Gelbkopf-Schafstelze', 'nicht sicher zu unterscheiden']),
         ),
     }
+    photo_media, weight_label, weight_text, adult_label, badge, photo_note = {
+        'nl': ('Foto’s en geluid', 'Gewicht', 'Man ca. 611 g; vrouw ca. 952 g',
+               'Volwassen', 'Man en vrouw lijken op elkaar', 'De fotograaf benoemt het geslacht in de bronbeschrijving.'),
+        'en': ('Photos and sound', 'Weight', 'Male ca. 611 g; female ca. 952 g',
+               'Adult', 'Males and females look alike', 'The photographer states the bird’s sex in the source description.'),
+        'de': ('Fotos und Ton', 'Gewicht', 'Männchen ca. 611 g; Weibchen ca. 952 g',
+               'Altvogel', 'Männchen und Weibchen sehen sich ähnlich', 'Die Geschlechtsangabe stammt aus der Bildbeschreibung des Fotografen.'),
+    }[language]
     for species, query, name, plumage, terms in examples[language]:
         home(page)
+        page.set_viewport_size({'width':390, 'height':844})
         search(page, query, name)
         expect(page.locator('.guide-detail.open')).to_have_attribute('data-species-id', species)
         if plumage:
@@ -468,16 +590,39 @@ def verify_translations(page, language, folder):
             row.locator('summary').click()
             text = row.locator('.guide-recognition-description')
             if plumage == 'adult':
-                expect(row.locator('summary')).to_contain_text('Adult' if language == 'en' else 'Altvogel')
+                expect(row.locator('summary')).to_contain_text(adult_label)
+                expect(row.locator('summary small')).to_have_text(badge)
+                expect(row.get_by_text(photo_note, exact=False)).to_be_visible()
         else:
             text = page.locator('.guide-fieldmarks')
         expect(text).to_be_visible()
         for term in terms:
             expect(text).to_contain_text(term)
-        text.scroll_into_view_if_needed()
-        page.screenshot(path=str(folder / f'Taal-{language}-{species}.png'))
+        if species == 'sp090':
+            expect(page.locator('#guideCompareMedia')).to_have_text(photo_media)
+        if species == 'sp009':
+            weight = page.locator('.sd-tile').filter(has=page.get_by_text(weight_label, exact=True)).locator('.sd-tile__value')
+            expect(weight).to_have_text(weight_text)
+        for width, height in SIZES:
+            page.set_viewport_size({'width':width, 'height':height})
+            no_overflow(page)
+        if folder and theme == 'dark':
+            page.set_viewport_size({'width':390, 'height':844})
+            text.scroll_into_view_if_needed()
+            page.screenshot(path=str(folder / f'Na-390x844-{language}-{species}.png'))
         page.locator('.signature-species-detail-close').click()
-    print(f'PASS {language}: sp090 herkenning, sp009 volwassen kleed, sp069 vrouwtjeskleed', flush=True)
+    home(page)
+    buzzard, expected_weight = {
+        'nl': ('Buizerd', 'Man ca. 780 g, vrouw ca. 970 g'),
+        'en': ('Common Buzzard', 'Male ca. 780 g, female ca. 970 g'),
+        'de': ('Mäusebussard', 'Männchen ca. 780 g, Weibchen ca. 970 g'),
+    }[language]
+    search(page, 'Buteo buteo', buzzard)
+    expect(page.locator('.guide-detail.open')).to_have_attribute('data-species-id', 'sp005')
+    expect(page.locator('.sd-tile').filter(has=page.get_by_text(weight_label, exact=True))
+           .locator('.sd-tile__value')).to_have_text(expected_weight)
+    page.locator('.signature-species-detail-close').click()
+    print(f'PASS R2 {language}/{theme}: sp090 {photo_media}, sp009 {badge} {weight_text}, sp069 vrouwtjeskleed, sp005 {expected_weight}', flush=True)
 
 
 def verify(browser, origin, folder):
@@ -520,6 +665,7 @@ def verify(browser, origin, folder):
                 page.screenshot(path=str(folder / f'06-Weergave-{theme}.png'))
             home(page)
             expect(page.locator('#featuredBirdName')).to_have_text(LANGUAGES[language][4])
+            collection_controls(page, language, theme, folder)
             for width,height in SIZES:
                 page.set_viewport_size({'width':width,'height':height})
                 home_frame(page)
@@ -530,12 +676,10 @@ def verify(browser, origin, folder):
             home(page)
             map_route(page, language)
             home(page)
+            verify_translations(page, language, theme, folder)
+            home(page)
             settings(page)
             print(f'PASS {VERSION} {language}/{theme} · 320/360/390/430/1366 Home en vogelfilters, 320 weer, zoeken, fotografie, quiz, gids, kaart, profiel en contrast', flush=True)
-        if language != 'nl':
-            page.set_viewport_size({'width': 390, 'height': 844})
-            verify_translations(page, language, folder)
-            settings(page)
     expect(page.locator('#appVersion')).to_have_attribute('data-version', VERSION, timeout=60000)
     expect(page.locator('#appVersion')).to_have_attribute('data-offline', 'true', timeout=60000)
     context.set_offline(True)

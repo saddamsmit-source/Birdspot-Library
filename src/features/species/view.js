@@ -57,6 +57,35 @@ let _currentRegions  = [];
 let _onlyFavorites = false;
 let _speciesCtx = null;
 const mapPositions = new Map();
+let collectionLayoutObserver;
+
+function observeCollectionTabs(tabs) {
+  if (typeof ResizeObserver === 'undefined') return;
+  collectionLayoutObserver?.disconnect();
+  const fitTabs = () => {
+    const width = tabs.getBoundingClientRect().width;
+    if (!width) return;
+    const gap = parseFloat(getComputedStyle(tabs).columnGap);
+    const columnWidth = (width - 3 * gap) / 4;
+    const range = document.createRange();
+    const fits = columnWidth >= 44 && [...tabs.children].every(button => {
+      const style = getComputedStyle(button);
+      const inset = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) +
+        parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
+      const label = button.firstChild;
+      for (const word of label.data.matchAll(/\S+/g)) {
+        range.setStart(label, word.index);
+        range.setEnd(label, word.index + word[0].length);
+        if (range.getBoundingClientRect().width + inset > columnWidth - 1) return false;
+      }
+      return true;
+    });
+    tabs.classList.toggle('guide-collection--four-columns', fits);
+  };
+  collectionLayoutObserver = new ResizeObserver(fitTabs);
+  collectionLayoutObserver.observe(tabs);
+  document.fonts.ready.then(fitTabs);
+}
 
 function resetGuideFilters() {
   _searchQuery = '';
@@ -272,6 +301,7 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
       </div>
     </div>`;
   renderList(el, seenIds, ctx);
+  observeCollectionTabs(el.querySelector('#guideCollectionTabs'));
   renderGuideRecent(el, ctx);
   bindEvents(el, ctx);
   if (ctx.vagrantFocus && !ctx.vagrantSection) {
