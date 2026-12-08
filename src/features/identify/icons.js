@@ -49,7 +49,9 @@ export function traitIcon(field, key) {
     const belly = { short: 25, medium: 19, long: 12, veryLong: 7 }[key];
     const hip = belly + 3;
     const hock = (hip + 40) / 2;
-    return svg(`<path class="identify-art__body" d="M19 ${belly - 4}q17-7 40 0-8 10-23 10-11 0-17-10Z"/>
+    const rim = Math.max(6, belly - 4);
+    const depth = belly + 6 - rim;
+    return svg(`<path class="identify-art__body" d="M19 ${rim}q17-7 40 0-8 ${depth} -23 ${depth} -11 0 -17 ${-depth}Z"/>
       <path class="identify-art__line" d="M48 ${hip} 52 ${hock - 1} 49 40l-8 3m8-3 8 2"/>
       <path class="identify-art__accent-line" d="M34 ${hip} 38 ${hock} 31 43m0 0-10 3m10-3 9 3"/>`);
   }
