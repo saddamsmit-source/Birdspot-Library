@@ -11,6 +11,7 @@ media = json.loads((ROOT / 'assets/species/field-guide-media.json').read_text(en
     f'export const GUIDE_AUDIO = Object.freeze({json.dumps(media["audio"], ensure_ascii=False, indent=2)});\n'
     f'export const GUIDE_PLUMAGE = Object.freeze({json.dumps(media["plumage"], ensure_ascii=False, indent=2)});\n'
     f'export const GUIDE_HEROES = Object.freeze({json.dumps(media.get("heroes", {}), ensure_ascii=False, indent=2)});\n'
-    f'export const GUIDE_POSES = Object.freeze({json.dumps(media.get("poses", {}), ensure_ascii=False, indent=2)});\n',
+    f'export const GUIDE_POSES = Object.freeze({json.dumps(media.get("poses", {}), ensure_ascii=False, indent=2)});\n'
+    f'export const GUIDE_ILLUSTRATIONS = Object.freeze({json.dumps(media.get("illustrations", {}), ensure_ascii=False, indent=2)});\n',
     encoding='utf-8',
 )

@@ -70,6 +70,10 @@ export function guideRecognition(bird, photos, trial = false) {
     return rows.get(key);
   }
   const entries = photos.map((photo, index) => {
+    if (photo.aiGenerated) return {
+      photo, index, label: photo.view, key: '', roles: [],
+      row: {icon:'media'}, description: photo.note || photo.alt || '',
+    };
     const keys = verifiedRoles(photo,bird.id,groups);
     const label = photoLabel(photo,index,keys,trial);
     // The existing adult entry can point to the standard photo without assigning it a sex.

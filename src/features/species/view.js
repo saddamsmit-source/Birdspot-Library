@@ -5,6 +5,8 @@ import { localeId, speciesName, speciesNames, t, th } from '../../services/local
 import { normalizeSearch } from '../sightings/sightingQuery.js';
 import { blueTitTrialPhotos } from './blueTitPhotoTrial.js';
 import { guideHeroPhoto, guideThumbnail, guideOverviewPhotos, voicePanel, voiceText, statusPanel } from './detailSections.js';
+import { releasedGuidePhotos } from './guideHeroSets.js';
+import { GUIDE_ILLUSTRATIONS } from './guideMedia.js';
 import { SEASONS, SEASON_ORDER, toggleSeason, seasonPeriod, presentIn, periodMonthsText, isYearRound, monthSet, MONTH_NAMES } from '../../data/seasons.js';
 import { getPhotosBySpecies, getPhoto, changePhotos, isSightingAudio, isPersonalGuidePhoto } from '../../data/db.js';
 import { withDataLock } from '../../data/dataLock.js';
@@ -969,7 +971,8 @@ function openDetail(speciesId, screenEl, {
   ctx?.detailCleanup?.(false);
 
   const trialPhotos = blueTitTrialPhotos(speciesId);
-  const guidePhotos = trialPhotos.length ? trialPhotos : guideOverviewPhotos(s);
+  const illustrations = releasedGuidePhotos(speciesId, GUIDE_ILLUSTRATIONS);
+  const guidePhotos = trialPhotos.length ? trialPhotos : [...guideOverviewPhotos(s), ...illustrations];
   const guidePhoto = guidePhotos[0] || guideHeroPhoto(speciesId);
   const browseIndex = Array.isArray(browse?.ids) ? browse.ids.indexOf(speciesId) : -1;
   const neighbors = browseIndex < 0 ? null : {
