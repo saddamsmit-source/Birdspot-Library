@@ -94,6 +94,7 @@ def home_frame(page):
 
 def collection_label_layout(page, language):
     tabs = page.locator('#guideCollectionTabs')
+    page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
     expected_labels = COLLECTION_LABELS[language]
     for label in expected_labels:
         expect(tabs.get_by_role('button', name=label, exact=True)).to_be_visible()
@@ -102,10 +103,11 @@ def collection_label_layout(page, language):
       const label = button.firstChild;
       const range = document.createRange();
       const lines = new Map();
-      const fragments = Array.from(label.data.matchAll(/\S+/g), word => {
+      const words = Array.from(label.data.matchAll(/\S+/g), word => {
         range.setStart(label, word.index);
         range.setEnd(label, word.index + word[0].length);
-        return range.getClientRects().length;
+        const rects = [...range.getClientRects()];
+        return {count:rects.length, width:rects.reduce((sum, rect) => sum + rect.width, 0)};
       });
       for (let offset = 0; offset < label.length; offset++) {
         range.setStart(label, offset);
@@ -116,8 +118,12 @@ def collection_label_layout(page, language):
         lines.get(rect.top).push({text:label.data[offset], left:rect.left, right:rect.right, bottom:rect.bottom});
       }
       const rendered = [...lines].sort(([topA], [topB]) => topA - topB);
+      const style = getComputedStyle(button);
+      const inset = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) +
+        parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
       return {id:button.dataset.collection, text:label.data, x:bounds.x, y:bounds.y,
-        width:bounds.width, height:bounds.height, fragments,
+        width:bounds.width, height:bounds.height, fragments:words.map(word => word.count),
+        required:Math.max(...words.map(word => word.width)) + inset,
         lines:rendered.map(([, glyphs]) => glyphs.map(glyph => glyph.text).join('').trim()),
         inside:rendered.every(([top, words]) => top >= bounds.top &&
           words.every(word => word.left >= bounds.left - .5 &&
@@ -133,6 +139,12 @@ def collection_label_layout(page, language):
         contrast(page, selector, selector)
     columns = len({item['x'] for item in controls})
     assert (columns, len({item['y'] for item in controls})) in ((2, 2), (4, 1)), controls
+    available = tabs.evaluate("el => (el.getBoundingClientRect().width - 3 * parseFloat(getComputedStyle(el).columnGap)) / 4")
+    required = max(44, *(item['required'] for item in controls))
+    if available < required:
+        assert columns == 2, (available, required, controls)
+    if available >= required + 1.5:
+        assert columns == 4, (available, required, controls)
     assert tabs.evaluate('el => el.scrollWidth <= el.clientWidth + 1')
     no_overflow(page)
     return columns, [item['lines'] for item in controls]
@@ -145,11 +157,18 @@ def collection_controls(page, language, theme, folder):
         page.set_viewport_size({'width':width, 'height':height})
         page.evaluate('document.fonts.ready')
         columns, lines = collection_label_layout(page, language)
-        if width == 320 or (language == 'nl' and width in (389, 390, 391)):
+        if language == 'nl' and width in (320, 389, 390, 391):
             assert columns == 2, (language, width, lines)
-        if width >= 430 or (language != 'nl' and width == 390):
+        if width >= 1366:
             assert columns == 4, (language, width, lines)
         print(f'PASS R1 {language}/{theme} {width}×{height} {columns} columns {lines}', flush=True)
+
+    if language == 'nl' and theme == 'dark':
+        larger_text = page.add_style_tag(content='#guideCollectionTabs button { letter-spacing: 1.5px; }')
+        page.set_viewport_size({'width':430, 'height':932})
+        assert collection_label_layout(page, language)[0] == 2
+        larger_text.evaluate('style => style.remove()')
+        print('PASS R1 430 px: bredere glyphs schakelen om naar twee kolommen', flush=True)
 
     page.set_viewport_size({'width':390, 'height':844})
     tabs = page.locator('#guideCollectionTabs')

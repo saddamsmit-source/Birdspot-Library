@@ -1,4 +1,4 @@
-# Aviandra 1.27.194 · Mijn soorten en soortkaarttaal
+# Aviandra 1.27.195 · Mijn soorten en soortkaarttaal
 
 De [concept-PR #503](https://github.com/saddamsmit-source/Birdspot-Library/pull/503) houdt het exacte eindcommit, de writerclaim, de GitHub-controles en het providerbewijs bij. De eigenaar heeft op 8 december 2026 een afgeschermde preview geautoriseerd. Vaste eigenaar-testuitrol, merge naar main en publieke vrijgave staan op **HOLD**.
 
@@ -9,9 +9,9 @@ De [concept-PR #503](https://github.com/saddamsmit-source/Birdspot-Library/pull/
 | Behoudsreferentie | #499 · 1.27.191 · `bc15212379081598649a69fe6066aec8f2100342` · 62/62 workflows |
 | Uitgeleverde oude versie | #497 · 1.27.189 · `a3b80e0f24dd4cc6971147cfe4ef83815d8176e4` · `dpl_6YdYRusM5WuWqxW1bMipLvDBHcKU` |
 | Startcheckpoint en schrijver | `ebdd39e859bea23eba2152d64eda3ad1c2921c6c` · ChatGPT Work |
-| App- en cacheversie | `APP_VERSION` 1.27.194 in `sw.js` · `birdspot-app-v1.27.194` |
+| App- en cacheversie | `APP_VERSION` 1.27.195 in `sw.js` · `birdspot-app-v1.27.195` |
 
-De keuze voor 1.27.194 volgde op de actieve versieclaims 1.27.193 in #501 en #502. Het akkoordbeeld voor de vijf stappen is in dossier 1.27.192 aangeduid als `38688.png`. Het aangeleverde beeld heet `38688.webp` en is byte-identiek aan de vastgelegde SHA-256 `13629679a1817e759c92e40a5a8df523cfc42f19445f55a2c5b0f8ac3f81b3ff`. De bewijsbundels van 1.27.191 en 1.27.192 vormen de referentie voor de gerenderde toestanden en teksten.
+De conceptversie 1.27.194 gebruikte vaste breedtegrenzen per taal. GitHub Chromium vond bij 430 px een label dat buiten zijn knop viel. De correctie gebruikt 1.27.195 als afzonderlijke versie van de serviceworker en cache. #501 en #502 gebruiken 1.27.193. Het akkoordbeeld voor de vijf stappen is in dossier 1.27.192 aangeduid als `38688.png`. Het aangeleverde beeld heet `38688.webp` en is byte-identiek aan de vastgelegde SHA-256 `13629679a1817e759c92e40a5a8df523cfc42f19445f55a2c5b0f8ac3f81b3ff`. De bewijsbundels van 1.27.191 en 1.27.192 vormen de referentie voor de gerenderde toestanden en teksten.
 
 ## Correcties en regressies
 
@@ -43,4 +43,4 @@ De werkelijke T6-proef van #499 mislukte na het aanbieden van een nieuwe service
 
 Fysieke Samsung Chrome, de geïnstalleerde Samsung-PWA en TalkBack per toestel **NIET GETEST**. Bij een latere uitrol horen apart eigenaarakkoord en een geslaagde readback op de geautoriseerde ingang. Opties, quota en werkelijke platformkosten zijn UNKNOWN.
 
-L-025 en L-027 zijn toegepast met overeenkomende beeldparen en één versiebron. L-078 en L-080 zijn toegepast met de vrijgegeven #500-head, een aparte writerclaim en een gerichte foutproef vóór uitrol. De aanvankelijke tekstproef toonde woordafbreking en de eerste kandidaat hield het bereik voor vier Nederlandse kolommen te ruim. De ingestelde containerbreedte is herijkt op de echte tekst- en knopbreedte. De korte proefvertaling van de Slechtvalk-fotonotitie verplaatste de tekst naar de fotokop. De definitieve formulering houdt de bronzin in de herkenningsrij.
+L-025 en L-027 zijn toegepast met overeenkomende beeldparen en één versiebron. L-078 en L-080 zijn toegepast met de vrijgegeven #500-head, een aparte writerclaim en een gerichte foutproef vóór uitrol. De revisie meet de woorden met het werkelijk gebruikte lettertype. Vier kolommen openen pas als alle woorden inclusief knoprand en padding passen. De korte proefvertaling van de Slechtvalk-fotonotitie verplaatste de tekst naar de fotokop. De definitieve formulering houdt de bronzin in de herkenningsrij.

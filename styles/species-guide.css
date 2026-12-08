@@ -269,11 +269,9 @@ body:has(#appBackBar[data-active-route="species"])::before { background:var(--gu
 .guide-active-filters .guide-button { flex:none; }
 .guide-page .species-season-hint { margin:5px 0 0;padding:0;line-height:1.35;color:var(--guide-muted);font-size:.77rem; }
 .guide-view-tabs { display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 8px; }
-.guide-collection-width { container:guide-collection / inline-size; }
 .guide-page #guideCollectionTabs {
-  --guide-collection-columns:2;
   display:grid;
-  grid-template-columns:repeat(var(--guide-collection-columns),minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:5px;
 }
 .guide-page #guideCollectionTabs .guide-button {
@@ -284,15 +282,8 @@ body:has(#appBackBar[data-active-route="species"])::before { background:var(--gu
   word-break:normal;
   hyphens:none;
 }
-/* Four equal buttons must each fit the longest word, plus their padding and borders. */
-@container guide-collection (min-width:18.875rem) {
-  .guide-page #guideCollectionTabs:lang(en) { --guide-collection-columns:4; }
-}
-@container guide-collection (min-width:20rem) {
-  .guide-page #guideCollectionTabs:lang(de) { --guide-collection-columns:4; }
-}
-@container guide-collection (min-width:24.7rem) {
-  .guide-page #guideCollectionTabs { --guide-collection-columns:4; }
+.guide-page #guideCollectionTabs.guide-collection--four-columns {
+  grid-template-columns:repeat(4,minmax(0,1fr));
 }
 .guide-page #guideViewTabs { flex-wrap:wrap;column-gap:5px; }
 .guide-view-tools { display:flex;align-items:center;gap:6px;margin-inline-start:auto; }
