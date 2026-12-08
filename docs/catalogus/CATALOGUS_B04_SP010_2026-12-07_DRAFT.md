@@ -7,7 +7,7 @@
 | Branch | `claude/aviandra-catalogus-b01-20261207` · PR #490 (concept) · writerclaim Claude actief |
 | Eigenaarbesluiten | ANWB NOT TESTED; KB-01 (geen kennisprofiel zonder gidsfoto, besluit 10-11-2026); B01-8 en B02-5 open |
 | Beoordelaar | Claude (Opus 5.5) — eigen beoordeling, geen onafhankelijke review |
-| Status | **CONCEPT · R1 · WACHT OP AKKOORD** · 0 volledig geverifieerd · release HOLD |
+| Status | **GEACCEPTEERD ALS WERKCHECKPOINT** door de eigenaar (08-12-2026, opdracht B05) op `f259f18663c33fda012e9118cbf36c3fb9f33301` · CI 64/64 (incl. r2b) · 10/597 behandeld en geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 Sp010 heeft geen gidsfoto en daarom geen kennisprofiel (KB-01). Herkenning, kleed, maten, leefgebied en verspreiding staan in `species.js`; leefwijze in `species_life.json`; de vergelijking met Zwarte Wouw als drie tekstparen in `guideComparisons.js` (bestaand patroon `reciprocalText` + `textOnly`).
 
@@ -80,15 +80,15 @@ Paar met **Zwarte Wouw** in dezelfde leeftijd en kijkhoek: jong van onderen tege
 | B04-1 | ANWB-passage Rode Wouw NOT TESTED | Rechtmatig exemplaar |
 | B04-2 | **Gesloten in R1:** Sovon 2390 gelezen op 08-12-2026 (§8.1) | — |
 | B04-3 | Geen kennisprofiel: KB-01 vraagt eerst een gidsfoto | Eigenaar: gidsfoto of besluit |
-| B04-4 | Vogellijst: maanden 'mrt-okt'. Sovon: het hele jaar te zien, voorjaarspiek maart–mei, najaarspiek oktober, overwintering schaars (1–5); VB: najaarstrek september–november; GBIF meldingen nov–feb. Lijstmaanden missen november en de schaarse winteraanwezigheid | Lijstcontrole via `vogellijst-nederland.json` en `apply_status.py`; eigenaarbesluit |
+| B04-4 | **Besluit 08-12-2026:** centrale lijst houdt voorlopig mrt–okt; de soorttekst noemt trek tot november en schaarse winteraanwezigheid. Bredere lijstcontrole blijft open | Lijstcontrole (apart) |
 | B04-5 | **Gesloten in R1:** gewicht ca. 840–1400 g volgens LIFE EUROKITE (§8.4) | — |
-| B04-6 | Regio `rivierengebied` vervangen door `heide`. Gevolg voor vindbaarheid: sp010 verschijnt onder **Heide** en verdwijnt uit **Water & moeras** (`rivierengebied` hoort bij die groep). VB noemt heide als deel van het halfopen landschap; rivierengebied wordt door geen gelezen bron als leefgebied genoemd | Eigenaar: vindbaarheid beslissen |
+| B04-6 | **Besluit 08-12-2026:** Heide akkoord naast Bos en Agrarisch | — gesloten |
 | B04-7 | Nieuwe eerste suggestie Rode Wouw ↔ Zwarte Wouw | Eigenaar: beoordelen |
 | B04-8 | sp173 Bruine Kiekendief: vergelijking met Rode Wouw staat als 'Door de bron genoemd' | Bij sp173 |
 | B04-9 | Kaart: steekproef wijkt af van het B01–B03-patroon (som 144 tegen 154) | Onder B01-8 |
-| B04-10 | Blasco-Zumeta Black Kite noemt 59–66 cm, gelijk aan Red Kite: mogelijk sjabloonfout; niet gebruikt | **Open voor B05** (sp011) |
-| B04-11 | Broedbiologie: app volgt VB + BTO (31–32 dagen per ei, uitvliegen 50–60 dagen); Sovon noemt 2–3 eieren, broedduur 31–38 en nestjongenperiode 45–50 dagen | Eigenaar: bronbasis bevestigen of Sovon kiezen |
-| B04-12 | Vergelijkingsscherm toont bij tekstparen de eerste tabel bovenaan zonder kleed en kijkhoek (rol *Mannetje*) en herhaalt die onder *Meer gecontroleerde kenmerken*. Data kan dat niet oplossen; de labels onder *Meer gecontroleerde kenmerken* kloppen wel | Eigenaar: weergavewijziging (buiten deze opdracht) |
+| B04-10 | Blasco-Zumeta Black Kite noemt 59–66 cm, gelijk aan Red Kite | **Opgepakt in B05** (zie B05-dossier) |
+| B04-11 | **Besluit 08-12-2026:** VB + BTO akkoord als bronbasis voor de broedwaarden. Sovon (2–3 eieren, 31–38 dagen, 45–50 dagen) vastgelegd als bronverschil; de geraadpleegde passages verklaren het verschil in meetwijze niet | — gesloten |
+| B04-12 | **Besluit 08-12-2026:** ontbrekende context in de bovenste vergelijkingstabel meenemen in B05 | **Opgepakt in B05** |
 | B01-8 / B02-5 / B01-10 | Kaartvakherbouw · naam Havik · `APP_VERSION` | Aparte besluiten |
 
 ## 6. Controles (lokaal, vóór push)
@@ -145,7 +145,7 @@ Leefwijze `migration` gelijk getrokken: "Trekt over breed front naar zuidwest" (
 | Uitvliegen | **50–60 dagen** | "Jongen vliegen uit na 50-60 dagen" | "50-60 days" | nestjongenperiode "45-50 dagen" |
 | Zelfstandig | **pas 2–3 weken na het uitvliegen** (aparte zin) | "zijn pas zelfstandig na twee tot drie weken" | — | — |
 
-Keuze: VB en BTO vormen samen één samenhangende basis (zelfde waarden, VB definieert broedduur per ei en geeft de zelfstandigheid). Sovon meet anders: broedduur waarschijnlijk per legsel en *nestjongenperiode* tot het verlaten van het nest, wat korter kan zijn dan tot echt uitvliegen. Die definities staan niet expliciet op de Sovon-pagina; daarom alleen als afwijking vastgelegd.
+Keuze: VB en BTO vormen samen één samenhangende basis (zelfde waarden, VB definieert broedduur per ei en geeft de zelfstandigheid). De afwijkende Sovon-waarden zijn vastgelegd als bronverschil. De geraadpleegde passages verklaren het verschil in meetwijze niet (eigenaarbesluit 08-12-2026); een eerdere aanname over meetwijze is daarom geschrapt.
 
 ### 8.4 Maten en gewicht (B04-5)
 
@@ -193,5 +193,16 @@ Browsercontrole (390 px, `docs/catalogus/b04/vergelijking_r1_browser.json`, beel
 | `docs/catalogus/b04/` | browserbewijs vergelijking |
 
 Ongewijzigd: ontwerp, appfuncties, suggestielogica, kaartlagen en -logica, generatoren, tests, media, `APP_VERSION`, sp011-soortkaart (B05), statusvelden.
+
+## 9. Eigenaarakkoord · 08-12-2026
+
+De eigenaar accepteert B04-R1 als werkcheckpoint op `f259f18663c33fda012e9118cbf36c3fb9f33301` (CI 64/64 geslaagd, inclusief r2b). Stand: **10/597 behandeld, 10 geaccepteerd als werkcheckpoint, 0 volledig geverifieerd.** Release HOLD.
+
+| Punt | Besluit |
+|---|---|
+| B04-4 | Centrale lijst houdt voorlopig mrt–okt; soorttekst noemt trek tot november en schaarse winteraanwezigheid; bredere lijstcontrole blijft open |
+| B04-6 | Heide akkoord naast Bos en Agrarisch |
+| B04-11 | VB en BTO akkoord als bronbasis voor de huidige broedwaarden; Sovon-waarden vastgelegd als bronverschil; de passages verklaren de meetwijze niet |
+| B04-12 | Ontbrekende context in de bovenste vergelijkingstabel meenemen in B05 |
 
 Einde dossier · B04 · sp010

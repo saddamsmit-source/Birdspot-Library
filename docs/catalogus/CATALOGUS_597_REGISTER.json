@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 10,
   "technisch_getoetst": 10,
-  "eigenaar_geaccepteerd": 9,
+  "eigenaar_geaccepteerd": 10,
   "volgende_id": "sp011"
  },
  "batches": [
@@ -58,17 +58,17 @@
    "bereik": "sp010",
    "datum": "2026-12-07",
    "dossier": "docs/catalogus/CATALOGUS_B04_SP010_2026-12-07_DRAFT.md",
-   "status": "CONCEPT · R1 · WACHT OP AKKOORD",
+   "status": "GEACCEPTEERD ALS WERKCHECKPOINT",
    "release": "HOLD",
    "revisie": "R1 · 08-12-2026",
-   "open_besluiten": [
-    "B04-4",
-    "B04-6",
-    "B04-11",
-    "B04-12"
+   "akkoord": "eigenaar 08-12-2026 op f259f18663c33fda012e9118cbf36c3fb9f33301",
+   "ci": "64/64 GitHub-checks geslaagd op f259f18663c33fda012e9118cbf36c3fb9f33301 (incl. r2b)",
+   "open": [
+    "B04-4 (bredere lijstcontrole)"
    ],
-   "open_voor_B05": [
-    "B04-10"
+   "naar_B05": [
+    "B04-10",
+    "B04-12"
    ]
   }
  ],
@@ -287,12 +287,8 @@
     "B04-1",
     "B04-3",
     "B04-4",
-    "B04-6",
     "B04-7",
     "B04-9",
-    "B04-10",
-    "B04-11",
-    "B04-12",
     "B01-8"
    ],
    "fotoDossier": "B04 §4"
@@ -301,7 +297,9 @@
  "opgeloste_punten": [
   "B01-5 (R1)",
   "B04-2 (R1)",
-  "B04-5 (R1)"
+  "B04-5 (R1)",
+  "B04-6 (besluit)",
+  "B04-11 (besluit)"
  ],
  "eigenaarbesluiten": [
   {
@@ -328,6 +326,31 @@
    "datum": "2026-12-07",
    "punt": "B02-R1",
    "besluit": "Geaccepteerd als werkcheckpoint met open punten; B01-8 en B02-5 blijven afzonderlijke besluiten"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B04-R1",
+   "besluit": "Geaccepteerd als werkcheckpoint op f259f18 (CI 64/64)"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B04-4",
+   "besluit": "Lijst houdt voorlopig mrt-okt; soorttekst noemt trek tot november en schaarse winteraanwezigheid; bredere lijstcontrole open"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B04-6",
+   "besluit": "Heide akkoord naast Bos en Agrarisch"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B04-11",
+   "besluit": "VB+BTO bronbasis broedwaarden; Sovon als bronverschil; passages verklaren meetwijze niet"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B04-12",
+   "besluit": "Context bovenste vergelijkingstabel meenemen in B05"
   }
  ]
 }
