@@ -4,7 +4,8 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
-from test_aviandra_review import VERSION, check_targets, choose_trait, contrast, home, no_overflow, open_app
+from test_aviandra_review import (VERSION, check_step, check_targets, choose_trait, contrast, home,
+                                  no_overflow, open_app, open_step, search, show_possible_species, step_button)
 from test_cinematic_wetland import Quiet, Server
 
 
@@ -170,13 +171,9 @@ def dual_vagrant_route(page, outfile):
 
 def finder_filters(page, language, outfile):
     habitat_label, length_label, shape_label, water_label, dives_label, swims_label = FILTER_LABELS[language]
-    folds = page.locator('.identify-folds details')
-    assert folds.evaluate_all('elements => elements.map(el => el.dataset.collapse)') == ['habitat', 'tail', 'behavior']
-    for fold in folds.all():
-        fold.locator('summary').press('Enter')
-        expect(fold).to_have_attribute('open', '')
-    expect(folds.first.locator('summary')).to_have_text(habitat_label)
-    expect(page.locator('.identify-tail-part h3')).to_have_text([length_label, shape_label])
+    expect(page.locator('.identify-step__toggle')).to_have_count(5)
+    expect(step_button(page, 3)).to_contain_text(habitat_label)
+    expect(page.locator('#identify-tailLength,#identify-tailShape')).to_have_text([length_label, shape_label])
     expect(page.locator('.identify-grid--habitat button')).to_have_count(8)
     expect(page.locator('.identify-grid--behavior button')).to_have_count(8)
     expect(page.locator('.identify-grid--tailLength button')).to_have_count(3)
@@ -184,51 +181,57 @@ def finder_filters(page, language, outfile):
     original_size = page.viewport_size
     for width, height in SIZES:
         page.set_viewport_size({'width':width, 'height':height})
-        check_targets(page, '.identify-screen', 'button,summary')
-        layout = page.locator('.identify-choice').evaluate_all(r"""buttons => {
-          const rectangles = element => element.getBoundingClientRect();
-          const within = (inner, outer) => inner.left >= outer.left - .5 && inner.right <= outer.right + .5
-            && inner.top >= outer.top - .5 && inner.bottom <= outer.bottom + .5;
-          function luminance(css) {
-            const channels = css.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => {
-              const s = v / 255;
-              return s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4;
-            });
-            return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2];
-          }
-          const ratio = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
-          return buttons.map(button => {
-            const rect = rectangles(button), style = getComputedStyle(button);
-            const label = button.querySelector('.identify-label');
-            const art = button.querySelector('.identify-art, .identify-swatch');
-            const textRange = document.createRange();
-            textRange.selectNodeContents(label);
-            const bg = luminance(style.backgroundColor);
-            return { field: button.dataset.field, key: button.dataset.key, x: rect.x, y: rect.y,
-              inside: within(rectangles(art), rect) && within(textRange.getBoundingClientRect(), rect),
-              text: ratio(luminance(style.color), bg), border: ratio(luminance(style.borderTopColor), bg) };
-          });
-        }""")
+        layout = []
+        for step in range(5):
+            open_step(page, step)
+            check_targets(page, '.identify-screen', 'button')
+            layout.extend(page.locator('.identify-choice:visible').evaluate_all(r"""buttons => {
+              const rectangles = element => element.getBoundingClientRect();
+              const within = (inner, outer) => inner.left >= outer.left - .5 && inner.right <= outer.right + .5
+                && inner.top >= outer.top - .5 && inner.bottom <= outer.bottom + .5;
+              function luminance(css) {
+                const channels = css.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => {
+                  const s = v / 255;
+                  return s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4;
+                });
+                return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2];
+              }
+              const ratio = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+              return buttons.map(button => {
+                const rect = rectangles(button), style = getComputedStyle(button);
+                const label = button.querySelector('.identify-label');
+                const art = button.querySelector('.identify-art, .identify-swatch');
+                const textRange = document.createRange();
+                textRange.selectNodeContents(label);
+                const bg = luminance(style.backgroundColor);
+                return { field: button.dataset.field, key: button.dataset.key, x: rect.x, y: rect.y,
+                  inside: within(rectangles(art), rect) && within(textRange.getBoundingClientRect(), rect),
+                  text: ratio(luminance(style.color), bg), border: ratio(luminance(style.borderTopColor), bg) };
+              });
+            }"""))
         assert len(layout) == 45
         assert all(item['inside'] and item['text'] >= 4.5 and item['border'] >= 3 for item in layout), (
             language, width, [item for item in layout if not item['inside'] or item['text'] < 4.5 or item['border'] < 3])
         for field, columns, rows in (('colors', 5, 2), ('habitat', 2, 4), ('behavior', 2, 4)):
             cells = [item for item in layout if item['field'] == field]
             assert len({item['x'] for item in cells}) == columns and len({item['y'] for item in cells}) == rows
-        assert page.locator('.identify-submit').evaluate("""button => {
+        page.wait_for_function("""() => {
+          const button = document.querySelector('.identify-submit');
           const c = button.getBoundingClientRect(), body = document.querySelector('.identify-body').getBoundingClientRect();
           return body.bottom <= c.top && button.contains(document.elementFromPoint(c.x + c.width / 2, c.y + c.height / 2));
         }""")
         no_overflow(page)
     page.set_viewport_size(original_size)
+    open_step(page, 3)
     contrast(page, '.identify-grid--habitat button', '.identify-grid--habitat button')
+    open_step(page, 4)
     contrast(page, '.identify-grid--behavior button', '.identify-grid--behavior button')
 
     length = choose_trait(page, 'tailLength', 'long')
     shape = choose_trait(page, 'tailShape', 'forked')
     expect(length).to_have_attribute('aria-pressed', 'true')
     expect(shape).to_have_attribute('aria-pressed', 'true')
-    page.locator('.identify-submit').click()
+    show_possible_species(page)
     swallow = page.locator('[data-result-bird]').first
     expect(swallow).to_have_attribute('data-result-bird', 'sp114')
     expect(swallow).to_contain_text(length_label)
@@ -247,7 +250,7 @@ def finder_filters(page, language, outfile):
         expect(blocked).to_have_attribute('aria-pressed', 'false')
         notice = f'[data-limit-notice={field}]'
         expect(page.locator(notice)).not_to_have_text('')
-        contrast(page, notice, f'details[data-collapse={field}]')
+        contrast(page, notice, '.identify-screen')
         second.click()
         blocked.click()
         expect(blocked).to_have_attribute('aria-pressed', 'true')
@@ -256,12 +259,11 @@ def finder_filters(page, language, outfile):
         expect(page.locator(f'[data-field={field}][aria-pressed=true]')).to_have_count(2)
 
     if outfile:
-        page.locator('.identify-folds').evaluate("""el => {
-          const body = el.closest('.identify-body');
-          body.scrollTop += el.getBoundingClientRect().top - body.getBoundingClientRect().top - 4;
-        }""")
-        page.screenshot(path=str(outfile / '02b-Habitat-Staart-Gedrag.png'))
-    page.locator('.identify-submit').click()
+        open_step(page, 3)
+        page.screenshot(path=str(outfile / '02d-Vogel-vinden-stap-4-Habitat.png'))
+        open_step(page, 4)
+        page.screenshot(path=str(outfile / '02e-Vogel-vinden-stap-5-Gedrag.png'))
+    show_possible_species(page)
     kingfisher = page.locator('[data-result-bird=sp075]')
     expect(kingfisher).to_contain_text(water_label)
     expect(kingfisher).to_contain_text(dives_label)
@@ -273,14 +275,24 @@ def finder_filters(page, language, outfile):
           return image.decode().catch(() => {});
         }))""")
         page.screenshot(path=str(outfile / '02c-Resultaten-met-Habitat-en-Gedrag.png'))
+    before_ids = page.locator('[data-result-bird]').evaluate_all('rows => rows.map(row => row.dataset.resultBird)')
     kingfisher.click()
     expect(page.locator('.guide-detail.open')).to_have_attribute('data-species-id', 'sp075')
     page.go_back()
     expect(kingfisher).to_be_focused()
-    expect(folds.first).to_have_attribute('open', '')
-    expect(page.locator('[data-field=habitat][aria-pressed=true]')).to_have_count(2)
+    expect(page.locator('.identify-chips button')).to_have_count(4)
+    assert page.locator('[data-result-bird]').evaluate_all('rows => rows.map(row => row.dataset.resultBird)') == before_ids
+    page.locator('[data-remove-field=habitat][data-remove-key=freshwater]').click()
+    after_ids = page.locator('[data-result-bird]').evaluate_all('rows => rows.map(row => row.dataset.resultBird)')
+    assert before_ids == ['sp075', 'sp126', 'sp089', 'sp081'], before_ids
+    assert after_ids == ['sp075', 'sp109', 'sp082', 'sp126'], after_ids
+    expect(page.locator('[data-field=habitat][data-key=freshwater]')).to_have_attribute('aria-pressed', 'false')
+    expect(page.locator('[data-remove-field=habitat][data-remove-key=reedMarsh]')).to_be_focused()
+    expect(step_button(page, 4)).to_have_attribute('aria-expanded', 'true')
+    expect(page.locator('[data-field=habitat][aria-pressed=true]')).to_have_count(1)
     expect(page.locator('[data-field=behavior][aria-pressed=true]')).to_have_count(2)
     page.locator('[data-identify-clear]').click()
+    expect(check_step(page, 0)).to_be_focused()
     expect(page.locator('.identify-screen [data-field][aria-pressed=true]')).to_have_count(0)
     expect(page.locator('.identify-results')).to_be_hidden()
 
@@ -300,25 +312,37 @@ def finder(page, language, outfile=None):
     initial_size = page.viewport_size
     for width, height in SIZES:
         page.set_viewport_size({'width':width, 'height':height})
-        metrics = page.locator('.identify-choice:has(> .identify-art):visible').evaluate_all("""buttons => buttons.map(button => {
-          const target = button.getBoundingClientRect();
-          const image = button.querySelector('.identify-art').getBoundingClientRect();
-          const label = button.querySelector('.identify-label').getBoundingClientRect();
-          return { field: button.dataset.field, y: target.y, width: target.width, height: target.height,
-            within: image.left >= target.left && image.right <= target.right && image.top >= target.top
-              && image.bottom <= label.top && label.right <= target.right && label.bottom <= target.bottom };
-        })""")
+        metrics = []
+        for step in (0, 2):
+            open_step(page, step)
+            metrics.extend(page.locator('.identify-choice:is([data-field=size],[data-field=legs],[data-field=bill]):visible').evaluate_all("""buttons => buttons.map(button => {
+              const target = button.getBoundingClientRect();
+              const image = button.querySelector('.identify-art').getBoundingClientRect();
+              const label = button.querySelector('.identify-label').getBoundingClientRect();
+              return { field: button.dataset.field, y: target.y, width: target.width, height: target.height,
+                within: image.left >= target.left && image.right <= target.right && image.top >= target.top
+                  && image.bottom <= label.top && label.right <= target.right && label.bottom <= target.bottom };
+            })"""))
         assert len(metrics) == 12
         assert all(len({target['y'] for target in metrics if target['field'] == field}) == 1 for field in ('size', 'legs', 'bill'))
         assert all(target['within'] and min(target['width'], target['height']) >= 44 for target in metrics), (language, width, metrics)
         no_overflow(page)
     page.set_viewport_size(initial_size)
-    for fold in page.locator('.identify-folds details').all():
-        summary = fold.locator('summary')
-        summary.press('Enter')
-        expect(fold).to_have_attribute('open', '')
-        summary.press('Enter')
-        expect(fold).not_to_have_attribute('open', '')
+    labels = {
+        'nl': ('Stap 1 van 5', 'Volgende', 'Kenmerken aanpassen'),
+        'en': ('Step 1 of 5', 'Next', 'Edit traits'),
+        'de': ('Schritt 1 von 5', 'Weiter', 'Merkmale ändern'),
+    }[language]
+    open_step(page, 0)
+    expect(page.locator('.identify-progress')).to_have_text(labels[0])
+    expect(page.locator('[data-identify-next]')).to_have_text(labels[1])
+    for step in range(1, 5):
+        row = step_button(page, step)
+        row.press('Enter')
+        expect(check_step(page, step)).to_be_focused()
+        row.press('Enter')
+        check_step(page, step)
+    open_step(page, 1)
     contrast(page, '.identify-heading p', '.identify-screen')
     contrast(page, '.identify-submit', '.identify-submit')
     for key in ('blue','yellow','white'):
@@ -327,9 +351,10 @@ def finder(page, language, outfile=None):
     assert page.locator('.identify-grid--colors [aria-pressed=true]').count() == 2
     expect(page.locator('.identify-grid--colors [aria-pressed=true] .identify-check:visible')).to_have_count(2)
     expect(page.locator('.identify-grid--colors').get_by_role('button', pressed=True)).to_have_count(2)
-    expect(page.locator('.identify-notice')).not_to_have_text('')
-    contrast(page, '.identify-notice', '.identify-screen')
-    page.locator('.identify-submit').click()
+    expect(page.locator('[data-limit-notice=colors]')).not_to_have_text('')
+    contrast(page, '[data-limit-notice=colors]', '.identify-screen')
+    show_possible_species(page)
+    expect(page.locator('[data-identify-next]')).to_have_text(labels[2])
     result = page.locator('[data-result-bird=sp030]')
     expect(result).to_contain_text(LANGUAGES[language][6])
     assert page.locator('[data-result-bird]').count() <= 4
@@ -418,6 +443,43 @@ def weather(page, language, width):
     expect(page.get_by_role('dialog')).to_have_count(0)
 
 
+def verify_translations(page, language, folder):
+    examples = {
+        'en': (
+            ('sp090', 'Spatula clypeata', 'Northern Shoveler', None, ['dabbling duck', 'both sexes', 'all plumages']),
+            ('sp009', 'Falco peregrinus', 'Peregrine Falcon', 'adult', ['adult plumage', 'sex unconfirmed']),
+            ('sp069', 'Motacilla flava', 'Western Yellow Wagtail', 'adult_f', [
+                'duller underparts', 'Grey-headed Wagtail', 'British Yellow Wagtail', 'cannot be distinguished reliably']),
+        ),
+        'de': (
+            ('sp090', 'Spatula clypeata', 'Löffelente', None, ['Gründelente', 'beiden Geschlechtern', 'allen Kleidern']),
+            ('sp009', 'Falco peregrinus', 'Wanderfalke', 'adult', ['Gefieder eines Altvogels', 'Geschlecht ist nicht bestätigt']),
+            ('sp069', 'Motacilla flava', 'Schafstelze', 'adult_f', [
+                'mattere Unterseite', 'Thunberg-Schafstelze', 'Gelbkopf-Schafstelze', 'nicht sicher zu unterscheiden']),
+        ),
+    }
+    for species, query, name, plumage, terms in examples[language]:
+        home(page)
+        search(page, query, name)
+        expect(page.locator('.guide-detail.open')).to_have_attribute('data-species-id', species)
+        if plumage:
+            page.locator('#sdTab-herkenning').click()
+            row = page.locator(f'[data-recognition-row={plumage}]')
+            row.locator('summary').click()
+            text = row.locator('.guide-recognition-description')
+            if plumage == 'adult':
+                expect(row.locator('summary')).to_contain_text('Adult' if language == 'en' else 'Altvogel')
+        else:
+            text = page.locator('.guide-fieldmarks')
+        expect(text).to_be_visible()
+        for term in terms:
+            expect(text).to_contain_text(term)
+        text.scroll_into_view_if_needed()
+        page.screenshot(path=str(folder / f'Taal-{language}-{species}.png'))
+        page.locator('.signature-species-detail-close').click()
+    print(f'PASS {language}: sp090 herkenning, sp009 volwassen kleed, sp069 vrouwtjeskleed', flush=True)
+
+
 def verify(browser, origin, folder):
     context = browser.new_context(viewport={'width':390, 'height':844}, is_mobile=True, has_touch=True,
                                   color_scheme='dark', reduced_motion='reduce')
@@ -470,6 +532,10 @@ def verify(browser, origin, folder):
             home(page)
             settings(page)
             print(f'PASS {VERSION} {language}/{theme} · 320/360/390/430/1366 Home en vogelfilters, 320 weer, zoeken, fotografie, quiz, gids, kaart, profiel en contrast', flush=True)
+        if language != 'nl':
+            page.set_viewport_size({'width': 390, 'height': 844})
+            verify_translations(page, language, folder)
+            settings(page)
     expect(page.locator('#appVersion')).to_have_attribute('data-version', VERSION, timeout=60000)
     expect(page.locator('#appVersion')).to_have_attribute('data-offline', 'true', timeout=60000)
     context.set_offline(True)
