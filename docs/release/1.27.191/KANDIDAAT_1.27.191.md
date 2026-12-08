@@ -43,3 +43,5 @@ Het archief bevat twee taxa met één gedateerd aanvaard negentiende-eeuws geval
 | Samsung Chrome, geïnstalleerde PWA, TalkBack | Fysieke toestelproef per route | NIET GETEST |
 
 L-025 en L-027 zijn toegepast via gelijkwaardige browserbeelden en de versiebron van de serviceworker. De eerste visuele controle op 320 px vond woordafbrekingen bij Kegelvormig en Geregistreerd. Beide labels kregen meer bruikbare ruimte. L-078 is toegepast met de vrijgegeven #498-head en een eigen writerclaim voor #499. De bestaande hosting en GitHub-controles worden gebruikt. Werkelijke platformkosten zijn UNKNOWN.
+
+De zoekalias Dwaalgasten staat achter de bestaande snelkeuzes. In de eerste CI-run duwde de nieuwe ingang Vogelfotografie uit het beginscherm van Zoeken. Het herstel wordt getoetst met zowel de bestaande snelkeuze als het opzoeken en openen van Bijzondere gasten.

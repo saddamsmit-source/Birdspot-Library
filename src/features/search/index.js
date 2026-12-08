@@ -14,7 +14,6 @@ import { normalizeSearch, sightingTerms } from '../sightings/sightingQuery.js';
 const shortcuts = [
   ['Home', 'Dashboard en recente waarnemingen', { route: 'home' }, 'start overzicht dashboard', 'home'],
   ['Soorten', 'Vogelgids en soortenfilters', { route: 'species' }, 'vogel herkennen vogelgids bibliotheek soort familie seizoen gebied', 'bird'],
-  [VAGRANT_GROUP.label, 'Dwaalgasten in Nederland', { route: 'species', guideState: { view: 'Groepen', group: VAGRANT_GROUP.id } }, 'dwaalgasten vagrants irrgäste', 'bird'],
   ['Kaart', 'Je plekken en waarnemingen op de kaart', { route: 'map' }, 'kaarten explorer map locatie gps hotspots', 'map'],
   ['Waarneming toevoegen', 'Open het invoerformulier', { route: 'add' }, 'nieuw registreren gezien gehoord gps merlin geluid', 'plus'],
   ['Waarnemingen', 'Bekijk je geregistreerde vogels', { route: 'sightings' }, 'mijn waarnemingen observatie meldingen lijst bewerken', 'book'],
@@ -39,6 +38,7 @@ const shortcuts = [
   ['Gouden uur', 'Bekijk licht rond zonsopkomst en zonsondergang', { route: 'home', section: 'sunSection', weatherOpen: true }, 'zon gouden uur golden hour zonsopkomst zonsondergang fotografie', 'sun'],
   ['Weercondities', 'Bekijk het weer op het dashboard', { route: 'home', section: 'weatherSection', weatherOpen: true }, 'weer wind temperatuur neerslag', 'cloud'],
   ['Waarnemingen per maand', 'Bekijk de maandgrafiek op Home', { route: 'home', section: 'monthlySection', monthsOpen: true }, 'maand grafiek trend waarnemingen', 'calendar'],
+  [VAGRANT_GROUP.label, 'Dwaalgasten in Nederland', { route: 'species', guideState: { view: 'Groepen', group: VAGRANT_GROUP.id } }, 'dwaalgasten vagrants irrgäste', 'bird'],
 ];
 const speciesById = new Map(SPECIES.map(species => [species.id, species]));
 const normalize = normalizeSearch;
