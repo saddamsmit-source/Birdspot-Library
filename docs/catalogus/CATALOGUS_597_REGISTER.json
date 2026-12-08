@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 10,
+  "behandeld": 11,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 10,
-  "technisch_getoetst": 10,
+  "behandeld_met_open_inhoudspunten": 11,
+  "technisch_getoetst": 11,
   "eigenaar_geaccepteerd": 10,
-  "volgende_id": "sp011"
+  "volgende_id": "sp012"
  },
  "batches": [
   {
@@ -67,6 +67,18 @@
     "B04-4 (bredere lijstcontrole)"
    ],
    "naar_B05": [
+    "B04-10",
+    "B04-12"
+   ]
+  },
+  {
+   "id": "B05",
+   "bereik": "sp011",
+   "datum": "2026-12-08",
+   "dossier": "docs/catalogus/CATALOGUS_B05_SP011_2026-12-08_DRAFT.md",
+   "status": "CONCEPT · WACHT OP AKKOORD",
+   "release": "HOLD",
+   "behandelt": [
     "B04-10",
     "B04-12"
    ]
@@ -292,6 +304,30 @@
     "B01-8"
    ],
    "fotoDossier": "B04 §4"
+  },
+  "sp011": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 5229167)",
+    "herkenning": "HERSCHREVEN (species.js; geen kennisprofiel, KB-01): volwassen, jong, tweede kalenderjaar; zit en vlucht",
+    "maten": "GECORRIGEERD (55–60 cm, 135–155 cm NAT_BRIS/ON; gewicht 630–940 g mannetjes; B04-10 niet gebruikt)",
+    "kleden": "AANGEVULD (volwassen, jong, jaarling; geslachten gelijk)",
+    "leefgebied": "AANGEVULD (bos toegevoegd, VB; B05-3)",
+    "leefwijze": "GECORRIGEERD (Sovon broedwaarden, VB zelfstandigheid/voedsel/trek/geluid)",
+    "status": "Zeldzame standvogel gecorrigeerd naar zeldzame broedvogel en voorjaarsdoortrekker; lijstvelden ongewijzigd, samenhangend",
+    "vergelijkingen": "Rode Wouw: drie tekstparen beide richtingen; B04-12 opgelost met rijlabel; weergaveherhaling B05-6",
+    "kaart": "PARTIALLY TESTED (maandtotalen 12/12; maandlaag 4/4 vakken; jaarrond 1/4, B05-5)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B05-1",
+    "B05-2",
+    "B05-3",
+    "B05-4",
+    "B05-5",
+    "B05-6",
+    "B01-8"
+   ],
+   "fotoDossier": "B05 §8"
   }
  },
  "opgeloste_punten": [

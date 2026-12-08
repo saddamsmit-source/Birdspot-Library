@@ -1062,14 +1062,14 @@ export const GUIDE_COMPARISONS = [
     reciprocalText: true,
     birds: [
       {id: 'sp010', source: 'rode-wouw', textOnly: true, marks: 'Lange, smalle, geknikte vleugels en een lange, diep gevorkte roestrode staart. Scherp begrensd wit handpenvenster en een bijna witte kop.'},
-      {id: 'sp011', source: 'zwarte-wouw', textOnly: true, marks: 'Iets bredere vleugels en een kortere, ondiep gevorkte staart die gespreid bijna recht is. Ondervleugel zonder sterk contrast; donkerbruin zonder fel roestrood.'},
+      {id: 'sp011', source: 'zwarte-wouw', textOnly: true, marks: 'Iets bredere vleugels met een vierkanter afgesneden, stomper vleugelpunt (vijf duidelijke vingers) en een kortere, ondiep gevorkte staart die gespreid bijna recht is. Vaag, nauwelijks lichter handpenvenster; donkerbruin zonder fel roestrood.'},
     ],
     rows: [
-      {label: 'Staart', values: ['Lang en diep gevorkt', 'Korter en ondiep gevorkt; gespreid bijna recht, vaak geen vork zichtbaar']},
-      {label: 'Ondervleugel', values: ['Scherp begrensd wit handpenvenster tot aan de achterrand', 'Geen sterk contrast; op afstand egaal donker']},
+      {label: 'Volwassen, van onderen in vlucht: staart', values: ['Lang en diep gevorkt', 'Korter en ondiep gevorkt; gespreid bijna recht, vaak geen vork zichtbaar']},
+      {label: 'Ondervleugel', values: ['Scherp begrensd wit handpenvenster tot aan de achterrand', 'Vaag venster, nauwelijks lichter grijs dan de rest, grof en diffuus gebandeerd; op afstand egaal donker']},
       {label: 'Kop', values: ['Bijna wit, met lichte iris', 'Grijs bij oudere vogels, met lichte iris']},
     ],
-    tip: 'Een gespreide staart van Zwarte Wouw kan recht lijken. Combineer de staart met de vleugelvorm en de ondervleugel.',
+    tip: 'Overlap: de staart van Zwarte Wouw is gesloten ondiep gevorkt, maar gespreid bijna recht. Combineer de staart met de vleugelvorm (Zwarte Wouw bredere vleugels, stomper vleugelpunt) en het handpenvenster. Oostelijke Zwarte Wouwen (mengvormen) kunnen gemengde kenmerken tonen.',
   },
   {
     label: 'Rode Wouw en Zwarte Wouw · volwassen · van boven en in zit',

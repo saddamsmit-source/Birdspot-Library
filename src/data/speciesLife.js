@@ -142,17 +142,17 @@ export const LIFE = Object.freeze({
  "sp011": {
   "breeding": {
    "period": "apr–jul",
-   "nest": "Takkennest in een boom, vaak bij water",
+   "nest": "Takkennest in een boomkruin, vaak dicht bij water; vaak met rommel zoals plastic",
    "eggs": "2–3",
-   "incubation": "31–33 dagen",
-   "fledging": "42–45 dagen",
+   "incubation": "31–32 dagen",
+   "fledging": "42–45 dagen in het nest. Zelfstandig na nog 15–36 dagen",
    "broods": "1",
    "months": "apr-jul"
   },
-  "diet": "Dode vis, aas, muizen en afval",
-  "behaviour": "Zweeft boven rivieren en meren; ondiep gevorkte staart",
-  "migration": "Doortrekker (apr–mei, aug–sep); zeldzame broedvogel; overwintert in Afrika",
-  "voice": "Hinnikend, trillend \"pie-ie-ie-ie\""
+  "diet": "Zeer divers en aangepast aan menselijke aanwezigheid: vis, die hij met de poten van het wateroppervlak plukt; ook insecten en regenwormen, lopend op de grond. Steelt prooien van andere vogels",
+  "behaviour": "Jaagt vaak boven water en plukt kleine vissen van het oppervlak. Broedt solitair, in het buitenland ook in losse kolonies",
+  "migration": "Europese broedvogels vertrekken al vanaf augustus naar Afrika, geconcentreerd over Gibraltar, de Bosporus en via Italië, en keren vanaf januari terug. In Nederland vooral in het voorjaar (april–mei); in het najaar veel zeldzamer",
+  "voice": "Schel, vibrerend en meeuwachtig: een hoog, trillend gefluit dat aan het eind daalt (\"piiuuu-u-u-u\"); diverse roepen bij het nest"
  },
  "sp012": {
   "breeding": {
