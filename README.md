@@ -5,6 +5,17 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.186 · Meer filters in Vogel vinden
+
+Habitat en Gedrag ondersteunen elk twee keuzes. Staartlengte en Staartvorm zijn
+afzonderlijk te kiezen. De resultaten tonen de bevestigde overeenkomsten uit de
+lokale catalogus. Per groep draagt een overeenkomst bij aan de rangschikking.
+Een onbekend habitat of gedrag telt neutraal mee. De keuzes blijven beschikbaar
+bij terugkeer van de soortkaart en de determinatie werkt offline.
+
+[Kandidaatdossier](docs/release/1.27.186/KANDIDAAT_1.27.186.md) · vaste app-URL en
+publieke vrijgave **HOLD**.
+
 ## Aviandra 1.27.185 · Vervolgupdate voor eigenaarreview
 
 Home begint met het volledige dagfotokader en daarna Vogel vinden, Meer ontdekken
