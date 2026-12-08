@@ -1,4 +1,4 @@
-import { localeId, th, t } from '../../services/locale.js';
+import { localeId, recordedSpeciesName, th, t } from '../../services/locale.js';
 /**
  * Waarneming detail — bottom sheet (Fase D)
  * Toont alle velden van een opgeslagen waarneming (v2 schema).
@@ -72,13 +72,13 @@ export async function openDetailSheet(sighting, options = {}) {
   const recordingId = sighting.birdId?.recordingId;
   const recording = audio.find(item => item.id === recordingId)?.record?.birdId || sighting.birdIdHistory?.recording;
   const position = recording?.location;
-  const speciesName = species?.nameNL || sighting.speciesName || 'Onbekende soort';
+  const speciesName = recordedSpeciesName(sighting) || t('Onbekende soort');
   const hasPin = validPin(sighting.lat, sighting.lon);
   const mapTarget = !onNavigate || example ? null : hasPin
     ? { route: 'map', sightingId: sighting.id }
     : place && validPin(place.lat, place.lon) ? { route: 'map', placeId: place.id, sightingId: sighting.id } : null;
   const menu = example ? '' : `<details class="observation-detail__menu">
-    <summary aria-label="${th("Acties voor deze waarneming")}">${mount ? 'Acties' : '⋮'}</summary>
+    <summary aria-label="${th("Acties voor deze waarneming")}">${mount ? th('Acties') : '⋮'}</summary>
     <div><button id="detailEdit" type="button">${th("Bewerken")}</button>
     <button id="detailDelete" type="button">${th("Waarneming verwijderen")}</button></div>
   </details>`;
@@ -392,11 +392,11 @@ function _renderDetailBody(s, photos, audio, urls, readOnly) {
       <!-- Aantal (zekerheid staat in de samenvatting bovenaan) -->
       <div class="detail-field">
         <div class="detail-field__label">${th("Aantal")}</div>
-        <div class="detail-field__value">${s.count ?? (isBirdIdObservation(s) ? 'Onbekend' : 1)}</div>
+        <div class="detail-field__value">${s.count ?? (isBirdIdObservation(s) ? th('Onbekend') : 1)}</div>
       </div>
       ${status.tone !== 'warn' ? `<div class="detail-field">
         <div class="detail-field__label">${th("Zekerheid")}</div>
-        <div class="detail-field__value">${escHtml(CERTAINTY_NL[s.certainty] || 'Zeker')}</div>
+        <div class="detail-field__value">${th(CERTAINTY_NL[s.certainty] || 'Zeker')}</div>
       </div>` : ''}
 
       ${(() => {
@@ -501,37 +501,37 @@ function _renderSummary(s, photos, places, mapTarget, collectionDetail) {
       </form>`,
     'text-pin': `${escHtml(where.name)} <span class="detail-summary__hint">${th("met GPS-pin")}</span>`,
     text: `${escHtml(where.name)} <span class="detail-summary__hint">${th("zonder pin")}</span>`,
-    gps: `Alleen GPS-coördinaten <span class="detail-summary__hint">${escHtml(where.name)}</span>`,
-    none: 'Geen plek vastgelegd',
+    gps: `${th('Alleen GPS-coördinaten')} <span class="detail-summary__hint">${escHtml(where.name)}</span>`,
+    none: th('Geen plek vastgelegd'),
   }[where.kind];
   // UX-03B: een suggestie zonder eigen controle (of met onbekende controle) is nooit 'Zeker'.
   const st = verificationStatus(s);
   const sure = st.tone === 'warn'
     ? `<span class="detail-sure detail-sure--unchecked">${th(st.label)}</span>`   // UX-03C: uitleg alleen bij Herkenning, niet dubbel
-    : `<span class="detail-sure detail-sure--${escHtml(s.certainty || 'certain')}">${escHtml(CERTAINTY_NL[s.certainty] || 'Zeker')}</span>
+    : `<span class="detail-sure detail-sure--${escHtml(s.certainty || 'certain')}">${th(CERTAINTY_NL[s.certainty] || 'Zeker')}</span>
        ${st.key !== 'self' ? `<span class="detail-summary__hint">${th(st.label)}</span>` : ''}`;
   if (collectionDetail) {
     const certainty = st.tone === 'warn' ? st.label : CERTAINTY_NL[s.certainty] || 'Zekerheid onbekend';
     const pinLabel = validPin(s.lat, s.lon) ? 'Bekijk op kaart' : 'Bekijk plek op kaart';
     return `<section class="observation-record" aria-label="${th("Samenvatting")}">
       <div class="observation-record__date">${appIcon('calendar')}
-        <div><strong>${escHtml(fmtDate(s.date) || 'Geen datum')}</strong>${s.time ? `<small>${escHtml(s.time)}</small>` : ''}</div>
+        <div><strong>${escHtml(fmtDate(s.date) || t('Geen datum'))}</strong>${s.time ? `<small>${escHtml(s.time)}</small>` : ''}</div>
       </div>
       <div class="observation-record__badges">
-        <span data-observation-method="${observationMethodKey(s)}">${escHtml(methodLabel(s))}</span>
-        <span>${escHtml(certainty)}</span>
+        <span data-observation-method="${observationMethodKey(s)}">${th(methodLabel(s))}</span>
+        <span>${th(certainty)}</span>
       </div>
       <div class="observation-record__place" data-place-kind="${where.kind}">
         ${appIcon('pin')}<div class="detail-place-value">${whereText}</div>
       </div>
-      ${mapTarget ? `<button type="button" id="detailOpenMap">${pinLabel}${appIcon('chevronRight')}</button>` : ''}
+      ${mapTarget ? `<button type="button" id="detailOpenMap">${th(pinLabel)}${appIcon('chevronRight')}</button>` : ''}
     </section>`;
   }
   const hasOwnPhoto = photos.some(photo => isObservationPhoto(photo, s));
   return `
     <dl class="detail-summary" aria-label="${th("Samenvatting")}">
       <div class="detail-summary__row"><dt>${observationIcon(observationMethodKey(s))}<span class="visually-hidden">${th("Waargenomen via")}</span></dt>
-        <dd><span class="sighting-evidence-detail" data-observation-method="${observationMethodKey(s)}">${escHtml(methodLabel(s))}</span>
+        <dd><span class="sighting-evidence-detail" data-observation-method="${observationMethodKey(s)}">${th(methodLabel(s))}</span>
           ${hasOwnPhoto ? `<span class="observation-detail__photo-badge">${appIcon('camera')} ${th("Foto")}</span>` : ''}</dd></div>
       <div class="detail-summary__row"><dt>${appIcon('calendar')}<span class="visually-hidden">${th("Wanneer")}</span></dt>
         <dd>${escHtml(dateStr || 'Geen datum')}</dd></div>

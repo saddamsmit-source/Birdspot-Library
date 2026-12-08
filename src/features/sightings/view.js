@@ -1,4 +1,4 @@
-import { localeId, t, th } from '../../services/locale.js';
+import { localeId, recordedSpeciesName, t, th } from '../../services/locale.js';
 /**
  * Mijn waarnemingen — lijst met zoeken en filters (UX-02, 25-11-2026)
  *
@@ -254,7 +254,7 @@ function renderToolsState(ctx, shown, sightings, placesById) {
     const [placeKey, placeLabel] = sightingPlaceChoice(sighting, placesById);
     const speciesKey = sightingSpeciesKey(sighting);
     places.set(placeKey, placeLabel || 'Naamloze plek');
-    if (speciesKey) species.set(speciesKey, SPECIES_BY_ID.get(speciesKey)?.nameNL || sighting.speciesName || 'Onbekende vogelsoort');
+    if (speciesKey) species.set(speciesKey, recordedSpeciesName(sighting) || t('Onbekende vogelsoort'));
   }
   refreshChoices(select('place'), places, view.place, 'Onbekende plek');
   select('place').value = view.place;
@@ -382,7 +382,7 @@ function countDescription({ sightings, seen, heard, photos }) {
 
 function groupTile(key, rows, media) {
   const bird = SPECIES_BY_ID.get(key);
-  const name = bird?.nameNL || rows[0].speciesName || 'Onbekende soort';
+  const name = recordedSpeciesName(rows[0]) || t('Onbekende soort');
   const counts = observationCounts(rows, media);
   const metrics = [['calendarCheck', counts.sightings], ['eye', counts.seen], ['heard', counts.heard], ['camera', counts.photos]];
   return `<button type="button" class="observation-tile" data-collection-group="${escHtml(key)}"
@@ -427,7 +427,7 @@ function renderGroup(ctx, focusSightingId) {
   const placesById = observationPlaces(ctx);
   const { shown } = selection(ctx, ctx.view, placesById);
   const rows = shown.filter(s => groupKey(s) === collectionGroup);
-  const name = bird?.nameNL || rows[0]?.speciesName || 'Onbekende soort';
+  const name = recordedSpeciesName(rows[0]) || t('Onbekende soort');
   if (!rows.length) {
     setObservationTitle?.(name, true);
     el.innerHTML = `<p class="empty-state">${th("Geen waarnemingen in deze selectie.")}</p>`;
@@ -450,13 +450,13 @@ function renderGroup(ctx, focusSightingId) {
       ${rows.map(row => {
         const place = placeOf(row, placesById);
         const placeName = place.kind === 'gps' ? 'Alleen GPS' : place.name;
-        const date = fmtDate(row.date) || 'Geen datum';
+        const date = fmtDate(row.date) || t('Geen datum');
         return `<li class="observation-entry"><button class="observation-entry__row" type="button" data-id="${escHtml(row.id)}">
           <span class="observation-entry__when">
             <span>${appIcon('calendar')}<b>${escHtml(date)}</b>${row.time ? `<small>${escHtml(row.time)}</small>` : ''}</span>
             ${placeName ? `<span class="observation-entry__place" data-place-kind="${place.kind}">${appIcon('pin')}${escHtml(placeName)}</span>` : ''}
           </span>
-          <span class="observation-entry__method"${row.observationMethod ? ` data-observation-method="${observationMethodKey(row)}"` : ''}>${escHtml(methodLabel(row))}</span>
+          <span class="observation-entry__method"${row.observationMethod ? ` data-observation-method="${observationMethodKey(row)}"` : ''}>${th(methodLabel(row))}</span>
           ${appIcon('chevronRight')}
         </button></li>`;
       }).join('')}

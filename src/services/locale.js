@@ -1,4 +1,5 @@
 import { DEFAULT_LANGUAGE, LANGUAGES, loadSettings, saveSetting } from '../data/settings.js';
+import { SPECIES } from '../data/species.js';
 import { MESSAGES } from '../i18n/messages.js';
 import { EXTRA_MESSAGES } from '../i18n/extraMessages.js';
 import { GUIDE_MESSAGES } from '../i18n/guideMessages.js';
@@ -39,6 +40,12 @@ export function speciesName(bird) {
 
 export function speciesNames(bird) {
   return [bird.nameNL, bird.nameEN, bird.nameSci, SPECIES_NAMES_DE[bird.id]].filter(Boolean);
+}
+
+const speciesById = new Map(SPECIES.map(bird => [bird.id, bird]));
+
+export function recordedSpeciesName(record) {
+  return speciesName(speciesById.get(record?.speciesId)) || record?.speciesName || '';
 }
 
 function applyLanguage() {

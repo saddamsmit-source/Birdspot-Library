@@ -1075,7 +1075,9 @@ function openDetail(speciesId, screenEl, {
     }
     const months = [...monthSet(life.breeding?.months)];
     if (months.length) {
-      const labels = months.map(month => MONTH_NAMES[month].slice(0,3));
+      const shortMonth = new Intl.DateTimeFormat(localeId(), { month: 'short', timeZone: 'UTC' });
+      const labels = months.map(month => localeId() === 'nl-NL' ? MONTH_NAMES[month].slice(0,3) :
+        shortMonth.format(new Date(Date.UTC(2020, month, 1))));
       const continuous = months.every((month,index) => !index || month === months[index-1]+1);
       const short = continuous && labels.length > 1 ? labels[0] + ' – ' + labels.at(-1) : labels.join(', ');
       const breeding = facts.querySelector('.guide-breeding');

@@ -1,4 +1,4 @@
-import { localeId, t, th } from '../../services/locale.js';
+import { localeId, recordedSpeciesName, t, th } from '../../services/locale.js';
 /**
  * Aviandra Signature — Insights, Phase 3
  * Calculations run locally against canonical sightings; read-only, no API.
@@ -30,7 +30,7 @@ function chartSvg(stats, speciesMode, methods, segmentAction) {
     const x=12+i*26;
     const height=v/max*plot;
     const summary=speciesMode ? `${monthLabel(month.month)}: ${v}` :
-      `${monthLabel(month.month)}: ${v} · ${methods.map(([key,label])=>`${label} ${month.methods[key]}`).join(' · ')}`;
+      `${monthLabel(month.month)}: ${v} · ${methods.map(([key,label])=>`${t(label)} ${month.methods[key]}`).join(' · ')}`;
     const outline=`x="${x}" y="${bottom-height}" width="${bar}" height="${height}" rx="4"`;
     let offset=bottom;
     const stack=speciesMode
@@ -152,7 +152,7 @@ function topSpeciesMarkup(stats, action) {
     const target=GUIDE_IDS.has(speciesId)?{route:'species',speciesId,linkedDetail:true}:{speciesId};
     return `<li>${action(`top-${i}`,`
       <span class="phase3-top-rank" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>
-      <span class="phase3-top-body"><span class="phase3-top-row"><strong>${safe(s.name)}</strong>
+      <span class="phase3-top-body"><span class="phase3-top-row"><strong>${safe(recordedSpeciesName({ speciesId, speciesName:s.name }))}</strong>
         <span>${countLabel(s.count)}</span></span>
         <span class="phase3-top-track" aria-hidden="true"><span style="width:${(s.count/peak*100).toFixed(1)}%"></span></span></span>`,
       target,'phase3-top-link phase3-link-arrow')}</li>`;

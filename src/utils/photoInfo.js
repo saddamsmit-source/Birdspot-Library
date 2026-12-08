@@ -1,4 +1,4 @@
-import { th } from '../services/locale.js';
+import { t, th } from '../services/locale.js';
 import { escHtml } from './html.js';
 
 function licenseHref(photo) {
@@ -26,7 +26,7 @@ export function photoInfoMarkup(photo) {
     (photo.modifications.includes('no crop') ? 'Verkleind en omgezet naar WebP zonder uitsnede' :
       'Verkleind en omgezet naar WebP') : photo.modifications;
   return `<details class="photo-info">
-    <summary title="${th("Foto-informatie")}" aria-label="Foto-informatie${photo.visibleCredit ? ': ' + escHtml(photo.visibleCredit) : ''}">
+    <summary title="${th("Foto-informatie")}" aria-label="${th("Foto-informatie")}${photo.visibleCredit ? ': ' + escHtml(photo.visibleCredit) : ''}">
       <span aria-hidden="true">i</span>${visiblePhotoCredit(photo)}
     </summary>
     <div class="photo-info__panel">
@@ -34,10 +34,10 @@ export function photoInfoMarkup(photo) {
       ${photo.file ? `<span>${escHtml(photo.file)}</span>` : ''}
       <span>${th("Maker:")} ${escHtml(photo.author)}</span>
       <span>${th("Licentie:")} ${link(licenseHref(photo), photo.license)}</span>
-      ${photo.source ? `<span>${link(photo.source, 'Open fotobron')}</span>` : ''}
+      ${photo.source ? `<span>${link(photo.source, t('Open fotobron'))}</span>` : ''}
       ${Number.isInteger(photo.width) && Number.isInteger(photo.height) ? `<span>${th("Appbestand:")} ${photo.width} × ${photo.height} ${th("px")}</span>` : ''}
       ${photo.aiGenerated ? ("<span>" + th("Herkomst: AI-gegenereerd beeld") + "</span>") : ''}
-      ${changes ? `<span>${th("Bewerking:")} ${escHtml(changes)}</span>` : ''}
+      ${changes ? `<span>${th("Bewerking:")} ${th(changes)}</span>` : ''}
     </div>
   </details>`;
 }

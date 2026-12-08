@@ -44,6 +44,9 @@ de vertaalfunctie voor foutmeldingen. De proef onderbreekt het laden van het
 winterkleed van de Koereiger. De foutmelding moet zichtbaar zijn, het broedkleed
 en het gekozen vrouwtje blijven actief, en opnieuw kiezen moet lukken.
 
-De laatste taalproef test ook het wegvallen van het Bird ID-model. De gebruiker
-krijgt in de actieve taal te horen dat de opname beschikbaar blijft. Het
-afrondscherm vertaalt de keuze, samenvatting, meldingen en bevestigingslabels.
+De taalproef test het wegvallen van het Bird ID-model, de stappen van een
+nieuwe waarneming, een onopgeslagen wijziging, het waarnemingsdetail,
+seizoenslabels en de filmselectie. Gidsfoto’s en opnamen behouden makers,
+licenties en bronlinks. Ook de beschrijving van bewerkingen is vertaald.
+Waarnemingen met een bekend soort-ID tonen de actuele taal. Eigen namen
+van oudere registraties zonder een bekend soort-ID blijven leesbaar.

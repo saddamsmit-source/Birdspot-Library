@@ -1,4 +1,4 @@
-import { localeId, speciesName, t, th } from '../../services/locale.js';
+import { localeId, recordedSpeciesName, speciesName, t, th } from '../../services/locale.js';
 /**
  * Waarneming toevoegen / bewerken — bottom sheet (Fase D)
  *
@@ -181,7 +181,7 @@ function _openSightingForm(mode, initialState, { onSaved, editId, baseUpdatedAt 
   _state = initialState;
 
   const isEdit  = mode === 'edit';
-  const title   = isEdit ? 'Waarneming bewerken' : 'Nieuwe waarneming';
+  const title = t(isEdit ? 'Waarneming bewerken' : 'Nieuwe waarneming');
 
   const ov = document.createElement('div');
   ov.className = 'sheet-overlay';
@@ -291,9 +291,11 @@ function _openSightingForm(mode, initialState, { onSaved, editId, baseUpdatedAt 
 
   const pendingNote = () => {
     const parts = [];
-    if (_state.mediaFiles.length) parts.push(`${_state.mediaFiles.length} foto/video`);
-    if (_state.audioFiles.length) parts.push(`${_state.audioFiles.length} opname${_state.audioFiles.length === 1 ? '' : 'n'}`);
-    return parts.length ? `Let op: nieuw gekozen media (${parts.join(' en ')}) gaan niet mee in een concept; die kies je later opnieuw.` : '';
+    if (_state.mediaFiles.length) parts.push(t('{count} foto/video', { count:_state.mediaFiles.length }));
+    if (_state.audioFiles.length) parts.push(t(_state.audioFiles.length === 1 ? '{count} opname' : '{count} opnamen', { count:_state.audioFiles.length }));
+    return parts.length ? t('Let op: nieuw gekozen media ({media}) gaan niet mee in een concept; die kies je later opnieuw.', {
+      media:new Intl.ListFormat(localeId()).format(parts),
+    }) : '';
   };
   /** Alle sluitroutes (Annuleer, tik ernaast, greep, Escape, browser-/Android-terug) komen hier. */
   const requestClose = async () => {
@@ -306,13 +308,13 @@ function _openSightingForm(mode, initialState, { onSaved, editId, baseUpdatedAt 
     ctx.leaving = true;
     const choice = await choiceDialog({
       id: 'sightingLeaveDialog',
-      title: 'Nog niet opgeslagen',
-      body: isEdit ? 'Je wijzigingen aan deze waarneming zijn nog niet opgeslagen.' : 'Deze waarneming is nog niet opgeslagen.',
+      title: t('Nog niet opgeslagen'),
+      body: t(isEdit ? 'Je wijzigingen aan deze waarneming zijn nog niet opgeslagen.' : 'Deze waarneming is nog niet opgeslagen.'),
       note: pendingNote(),
       choices: [
-        { value: 'keep', label: 'Verder bewerken', kind: 'primary', cancel: true },
-        { value: 'draft', label: 'Concept bewaren en sluiten', kind: 'secondary' },
-        { value: 'discard', label: 'Wijzigingen verwerpen', kind: 'danger' },
+        { value: 'keep', label: t('Verder bewerken'), kind: 'primary', cancel: true },
+        { value: 'draft', label: t('Concept bewaren en sluiten'), kind: 'secondary' },
+        { value: 'discard', label: t('Wijzigingen verwerpen'), kind: 'danger' },
       ],
     });
     ctx.leaving = false;
@@ -367,27 +369,27 @@ async function _offerDraft(ov, ctx, isEdit, close) {
   if (!draft) return;
   ctx.draftBlocked = true;
   const when = new Date(draft.savedAt || '');
-  const stamp = Number.isNaN(when.getTime()) ? '' : when.toLocaleString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-  const label = [draft.fields.speciesName || t('Nog geen soort'), draft.fields.date || ''].filter(Boolean).join(' · ');
+  const stamp = Number.isNaN(when.getTime()) ? '' : when.toLocaleString(localeId(), { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const label = [recordedSpeciesName(draft.fields) || t('Nog geen soort'), draft.fields.date || ''].filter(Boolean).join(' · ');
   const stale = isEdit && draftIsStale(draft, { updatedAt: ctx.baseUpdatedAt });
   const choice = stale
     ? await choiceDialog({
-      id: 'sightingDraftDialog', title: 'Verouderd concept',
-      body: `Deze waarneming is gewijzigd nadat het concept${stamp ? ` (${stamp})` : ''} werd bewaard. Het concept wordt daarom niet toegepast.`,
+      id: 'sightingDraftDialog', title: t('Verouderd concept'),
+      body: t('Deze waarneming is gewijzigd nadat het concept{stamp} werd bewaard. Het concept wordt daarom niet toegepast.', { stamp:stamp ? ` (${stamp})` : '' }),
       choices: [
-        { value: 'delete', label: 'Concept verwijderen en bewerken', kind: 'primary' },
-        { value: 'later', label: 'Sluiten, concept bewaren', kind: 'secondary', cancel: true },
+        { value: 'delete', label: t('Concept verwijderen en bewerken'), kind: 'primary' },
+        { value: 'later', label: t('Sluiten, concept bewaren'), kind: 'secondary', cancel: true },
       ],
     })
     : await choiceDialog({
-      id: 'sightingDraftDialog', title: 'Onbewaard concept',
-      body: `${label}${stamp ? ` — bewaard ${stamp}` : ''}.`,
+      id: 'sightingDraftDialog', title: t('Onbewaard concept'),
+      body: stamp ? t('{label} — bewaard {stamp}.', { label, stamp }) : `${label}.`,
       note: draft.pendingPhotos || draft.pendingAudio
-        ? 'Foto’s, video’s en opnamen die je toen koos, zitten niet in het concept.' : '',
+        ? t('Foto’s, video’s en opnamen die je toen koos, zitten niet in het concept.') : '',
       choices: [
-        { value: 'resume', label: 'Concept hervatten', kind: 'primary' },
-        { value: 'delete', label: isEdit ? 'Concept verwijderen' : 'Concept verwijderen, nieuw beginnen', kind: 'danger' },
-        { value: 'later', label: 'Sluiten, concept bewaren', kind: 'secondary', cancel: true },
+        { value: 'resume', label: t('Concept hervatten'), kind: 'primary' },
+        { value: 'delete', label: t(isEdit ? 'Concept verwijderen' : 'Concept verwijderen, nieuw beginnen'), kind: 'danger' },
+        { value: 'later', label: t('Sluiten, concept bewaren'), kind: 'secondary', cancel: true },
       ],
     });
   ctx.draftBlocked = false;
@@ -420,7 +422,7 @@ async function _offerDraft(ov, ctx, isEdit, close) {
   ctx.touched = true;
   ctx.draftWritten = true;
   if (draft.pendingPhotos || draft.pendingAudio) {
-    ctx.mediaMessage = 'Concept hervat. Kies de foto’s, video’s of opnamen van toen opnieuw; die zaten niet in het concept.';
+    ctx.mediaMessage = t('Concept hervat. Kies de foto’s, video’s of opnamen van toen opnieuw; die zaten niet in het concept.');
   }
   ctx.refresh?.();
   ov.querySelector('#addSightingTitle')?.focus({ preventScroll: true });
@@ -432,8 +434,8 @@ function _renderFormBody() {
   const reuse = _state.reuse && (_state.reuse.date || _state.reuse.place) ? `
     <div class="sighting-reuse-note" id="sightReuseNote" role="note">
       <span>${th("Overgenomen van vorige waarneming:")} ${[
-        _state.reuse.date ? 'datum ' + escHtml(_fmtShortDate(_state.date)) : '',
-        _state.reuse.place ? 'plek ' + escHtml(_state.reuse.place) : '',
+        _state.reuse.date ? th('datum {date}', { date:_fmtShortDate(_state.date) }) : '',
+        _state.reuse.place ? th('plek {place}', { place:_state.reuse.place }) : '',
       ].filter(Boolean).join(' · ')}</span>
       ${_state.reuse.place ? ("<button type=\"button\" class=\"btn-text\" id=\"sightReuseClearPlace\">" + th("Wis plek") + "</button>") : ''}
     </div>` : '';
@@ -469,7 +471,7 @@ function _renderFormBody() {
 
     <!-- Datum + Tijd -->
     <div class="form-field sighting-form-section">
-      <label class="form-label" for="sightDate">${appIcon('calendar')} Datum &amp; tijd <span class="form-required">*</span></label>
+      <label class="form-label" for="sightDate">${appIcon('calendar')} ${th('Datum & tijd')} <span class="form-required">*</span></label>
       <div class="form-row">
         <input type="date" id="sightDate" class="form-input"
           value="${escHtml(_state.date)}" max="${isoToday()}" required>
@@ -568,7 +570,7 @@ function _renderFormBody() {
             <label class="certainty-option${_state.certainty === v ? ' certainty-option--active' : ''}">
               <input type="radio" name="certainty" value="${v}"
                 ${_state.certainty === v ? 'checked' : ''}>
-              ${escHtml(CERTAINTY_LABELS[v])}
+              ${th(CERTAINTY_LABELS[v])}
             </label>`).join('')}
         </div>
       </div>
@@ -707,22 +709,26 @@ function _coordsHintText() {
       ? ` <button type="button" class="link-btn" data-place-separate>${th("Aparte spot")}</button>` +
         (offer.mode === 'choose' ? ` <button type="button" class="link-btn" data-place-change>${th("Andere plek")}</button>` : '')
       : '';
-    const auto = placeNameKind(place) === 'auto' ? ' (automatische naam)' : '';
+    const auto = placeNameKind(place) === 'auto' ? ` (${th('automatische naam')})` : '';
     return `${coords} · <span data-place-state="linked">${th("Bekende plek:")} ${escHtml(place.name)}${auto}${dist(place.id)}</span>${undo}`;
   }
   // UX-02C: zonder plaatsnaam maakt de app bij opslaan een plek als "Plek n"; zeg dat vooraf.
-  const autoName = String(_state.locationName || '').trim() ? '' : ' · krijgt een automatische naam; vul Locatie in voor een eigen naam';
+  const autoName = String(_state.locationName || '').trim() ? '' : ' · ' + th('krijgt een automatische naam; vul Locatie in voor een eigen naam');
   if (!offer || offer.mode === 'new') return `${coords} · <span data-place-state="new">${th("Nieuwe plek")}${autoName}</span>`;
   if (offer.separate) {
     return `${coords} · <span data-place-state="separate">${th("Aparte spot (nieuwe plek)")}</span>` +
       ` <button type="button" class="link-btn" data-place-change>${th("Toch bekende plek kiezen")}</button>`;
   }
   const why = offer.accurate ? '' : (Number.isFinite(_exactAccuracy())
-    ? ` Niet automatisch gekoppeld: positie ±${_exactAccuracy().toLocaleString('nl-NL', { maximumFractionDigits: 1 })} m (grens 50 m).`
-    : ' Niet automatisch gekoppeld: nauwkeurigheid onbekend.');
+    ? ' ' + t('Niet automatisch gekoppeld: positie ±{meters} m (grens 50 m).', {
+      meters:_exactAccuracy().toLocaleString(localeId(), { maximumFractionDigits:1 }),
+    })
+    : ' ' + t('Niet automatisch gekoppeld: nauwkeurigheid onbekend.'));
   const title = offer.mode === 'single'
-    ? `Bekende plek binnen ${offer.radiusM} m.${why}`
-    : `${offer.candidates.length} bekende plekken binnen ${offer.radiusM} m. Kies er één of een aparte spot.`;
+    ? t('Bekende plek binnen {radius} m.', { radius:offer.radiusM }) + why
+    : t('{count} bekende plekken binnen {radius} m. Kies er één of een aparte spot.', {
+      count:offer.candidates.length, radius:offer.radiusM,
+    });
   return `${coords} · <span data-place-state="offer">${th("Nieuwe plek")}</span>` +
     `<div class="place-offer" role="group" aria-label="${th("Bekende plekken in de buurt")}"><p class="place-offer__title">${escHtml(title)}</p>` +
     offer.candidates.map(c => `<button type="button" class="place-offer__choice" data-place-choice="${escHtml(c.id)}">${escHtml(c.name)} · ${c.distanceM} m</button>`).join('') +
@@ -787,7 +793,7 @@ function _renderHint(ov) {
   const hint = ov.querySelector('#coordsHint');
   if (hint) {
     hint.innerHTML = ov.classList.contains('manual-observation-overlay') && !validPin(_state.lat, _state.lon)
-      ? 'Je kunt ook zonder locatie opslaan.' : _coordsHintText();
+      ? th('Je kunt ook zonder locatie opslaan.') : _coordsHintText();
   }
   const clearPin = ov.querySelector('#sightClearPin');
   if (clearPin) clearPin.hidden = !validPin(_state.lat, _state.lon);
@@ -1058,7 +1064,7 @@ function _bindFormEvents(ov, fileInput, close, onSaved, { isEdit, editId, ctx })
     if (ctx.destroyed || ctx.saving || ctx.mediaChecking || !fileInput.files.length) return;
     const files = [...fileInput.files];
     ctx.mediaChecking = true;
-    ctx.mediaMessage = 'Bestanden controleren…';
+    ctx.mediaMessage = t('Bestanden controleren…');
     content().querySelector('#sightingMediaStatus').textContent = ctx.mediaMessage;
     const submit = ov.querySelector('#addSheetSubmit');
     submit.disabled = true;
@@ -1080,7 +1086,7 @@ function _bindFormEvents(ov, fileInput, close, onSaved, { isEdit, editId, ctx })
     }
     ctx.mediaChecking = false;
     submit.disabled = false;
-    ctx.mediaMessage = rejected.length ? 'Kan niet worden geopend: ' + rejected.join(', ') : '';
+    ctx.mediaMessage = rejected.length ? t('Kan niet worden geopend: {files}', { files:rejected.join(', ') }) : '';
     // Gebruik de huidige DOM. De gebruiker kan tussentijds een ander veld hebben gewijzigd.
     const current = content();
     const row = current.querySelector('#mediaAttachRow');
@@ -1136,7 +1142,7 @@ function _bindFormEvents(ov, fileInput, close, onSaved, { isEdit, editId, ctx })
     if (ctx.destroyed || ctx.saving || ctx.mediaChecking || !audioInput.files.length) return;
     const files = [...audioInput.files];
     ctx.mediaChecking = true;
-    ctx.audioMessage = 'Geluidsbestand controleren…';
+    ctx.audioMessage = t('Geluidsbestand controleren…');
     content().querySelector('#sightingAudioStatus').textContent = ctx.audioMessage;
     const submit = ov.querySelector('#addSheetSubmit');
     submit.disabled = true;
@@ -1150,15 +1156,15 @@ function _bindFormEvents(ov, fileInput, close, onSaved, { isEdit, editId, ctx })
         _state.audioFiles.push({ tempId: 'au_' + _uid(), file, blob, type, objectUrl });
       } catch (error) {
         // Inhoudsreden (bijv. 'WAV is afgebroken…') tonen; anders de algemene uitleg.
-        const reason = /WAV|MP3|M4A|AAC|OGG|leeg/.test(error?.message || '') ? ` (${error.message})` : '';
-        rejected.push((file.name || 'bestand') + reason);
+        const reason = /WAV|MP3|M4A|AAC|OGG|leeg/.test(error?.message || '') ? ` (${t(error.message)})` : '';
+        rejected.push((file.name || t('bestand')) + reason);
       }
       if (ctx.destroyed) return;
     }
     ctx.mediaChecking = false;
     submit.disabled = false;
     ctx.audioMessage = rejected.length
-      ? 'Niet toegevoegd (geen afspeelbaar WAV-, MP3-, M4A-, AAC- of OGG-bestand): ' + rejected.join(', ')
+      ? t('Niet toegevoegd (geen afspeelbaar WAV-, MP3-, M4A-, AAC- of OGG-bestand): {files}', { files:rejected.join(', ') })
       : '';
     const current = content();
     const list = current.querySelector('#audioAttachList');
@@ -1238,7 +1244,7 @@ async function _submitForm(ov, close, onSaved, { isEdit, editId, ctx }) {
   }
   let evidence;
   try { evidence=normalizeEvidence(_state); }
-  catch(err){ showToast(err.message, 'warn'); return; }
+  catch(err){ showToast(t(err.message), 'warn'); return; }
   if ((_state.lat !== null || _state.lon !== null) && !validPin(_state.lat,_state.lon)) {
     showToast(t("Kies een geldige pin, of verwijder de coördinaten"), 'warn');return;
   }

@@ -73,7 +73,7 @@ function plumagePhoto(id, kind) {
 function mediaCredit(media) {
   const modifications = media.modifications?.startsWith('Resized') ? 'Verkleind zonder uitsnede' : media.modifications;
   const sourceLink = media.showSourceLink === false ? '' : ` · <a href="${esc(media.source)}" target="_blank" rel="noopener noreferrer">${th("Bron")}</a>`;
-  return `<small class="sd-media-credit">${esc(media.author)} · <a href="${esc(media.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(media.license)}</a>${sourceLink}${modifications ? ' · ' + esc(modifications) : ''}</small>`;
+  return `<small class="sd-media-credit">${esc(media.author)} · <a href="${esc(media.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(media.license)}</a>${sourceLink}${modifications ? ' · ' + th(modifications) : ''}</small>`;
 }
 
 function fieldPhoto(photo) {
@@ -224,7 +224,7 @@ function posesPanel(photos) {
   if (!photos.length) return '';
   return `<section class="sd-poses" aria-label="${th("Overige herkenningsfoto’s")}"><h3 class="sd-h">${th("Overige herkenningsfoto’s")}</h3>` +
     '<div class="sd-compare-grid">' + photos.map(photo =>
-      `<div class="sd-compare-card"><strong>${esc(photo.label || 'Soortportret')}</strong>${fieldPhoto(photo)}${photo.note ? `<p>${guideCopy(photo.note)}</p>` : ''}</div>`
+      `<div class="sd-compare-card"><strong>${guideCopy(photo.label || 'Soortportret')}</strong>${fieldPhoto(photo)}${photo.note ? `<p>${guideCopy(photo.note)}</p>` : ''}</div>`
     ).join('') + '</div></section>';
 }
 
@@ -454,7 +454,7 @@ function comparisonCard(id, group) {
   const tabBar = tabs ? `<div class="sd-cmp-tabs" role="tablist">${pairings.map(({entry, focal, ownPhoto, inFlight}, i) => {
     const title = cmpPlumageTitle(entry, focal, ownPhoto, inFlight);
     const label = entry.tabLabel || (inFlight && title !== 'In vlucht' ? `In vlucht · ${title.replace(/ in vlucht$/, '')}` : title);
-    return `<button type="button" class="sd-cmp-tab${i === 0 ? ' is-active' : ''}" data-cmp-tab aria-selected="${i === 0}">${esc(label)}</button>`;
+    return `<button type="button" class="sd-cmp-tab${i === 0 ? ' is-active' : ''}" data-cmp-tab aria-selected="${i === 0}">${guideCopy(label)}</button>`;
   }).join('')}</div>` : '';
   return `<div class="sd-cmp-card">${tabBar}${panels}</div>`;
 }
@@ -705,7 +705,7 @@ export function statusPanel(s, life = null) {
   }
   const b = life.breeding;
   if (b) {
-    out.push(`<section class="guide-life-breeding"><h3 class="sd-h">${th("Broeden")}</h3><p class="sd-breeding-period">${esc(b.period)}</p><div class="sd-tiles sd-tiles--2 sd-breed">` +
+    out.push(`<section class="guide-life-breeding"><h3 class="sd-h">${th("Broeden")}</h3><p class="sd-breeding-period">${guideCopy(b.period)}</p><div class="sd-tiles sd-tiles--2 sd-breed">` +
       tile('egg', 'Eieren', esc(b.eggs)) +
       tile('timer', 'Broedduur', esc(b.incubation)) +
       tile('chick', b.fledgingLabel || 'Jongen in nest', esc(b.fledging)) +
@@ -794,7 +794,7 @@ function methodTile(key, count) {
   const label = OBSERVATION_BREAKDOWN[key];
   const body = `${icon(MINE_METHOD_ICONS[key])}<span class="sd-tile__label">${th(label)}</span><strong class="sd-tile__value">${count}</strong>`;
   return count
-    ? `<button type="button" class="sd-tile sd-tile--method-link" data-observation-method="${key}" data-mine-method="${key}" aria-label="${esc(label)}: ${count}, open in Dagboek">${body}</button>`
+    ? `<button type="button" class="sd-tile sd-tile--method-link" data-observation-method="${key}" data-mine-method="${key}" aria-label="${th('{method}: {count}, open in Dagboek', { method:t(label), count })}">${body}</button>`
     : `<div class="sd-tile sd-tile--method-empty" data-observation-method="${key}">${body}</div>`;
 }
 export function minePanel(stats, fmtDate) {

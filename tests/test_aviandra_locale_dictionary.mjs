@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { EXTRA_MESSAGES } from '../src/i18n/extraMessages.js';
 import { GUIDE_MESSAGES } from '../src/i18n/guideMessages.js';
 import { SPECIES } from '../src/data/species.js';
-import { guideCopy, selectLanguage, speciesName, t } from '../src/services/locale.js';
+import { guideCopy, recordedSpeciesName, selectLanguage, speciesName, t } from '../src/services/locale.js';
+import { periodFromQuery, sightingTerms } from '../src/features/sightings/sightingQuery.js';
 
 function protectedParts(text) {
   return (text.match(/https?:\/\/[^\s]+|\{\w+\}|\bsp\d{3}\b|(?<!\w)\d+(?:(?:[.,:/–—-]\d+)|(?:\s+[–—−-]\s+\d+))*/gu) || []).sort();
@@ -46,4 +47,28 @@ test('English and German dictionaries are available in the offline app shell', (
   const worker = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   assert.match(worker, /'src\/i18n\/extraMessages\.js'/);
   assert.match(worker, /'src\/i18n\/guideMessages\.js'/);
+});
+
+test('stored sightings use the current language by species ID and retain legacy user names', () => {
+  const bird = SPECIES.find(item => item.id === 'sp075');
+  const sighting = { speciesId: bird.id, speciesName: bird.nameNL, date: '2026-03-08' };
+  const today = new Date(2026, 2, 8);
+  const cases = [
+    ['nl', 'IJsvogel', 'vandaag', '8 maart 2026'],
+    ['en', 'Common Kingfisher', 'today', '8 March 2026'],
+    ['de', 'Eisvogel', 'heute', '8 März 2026'],
+  ];
+  try {
+    for (const [locale, name, query, dateLabel] of cases) {
+      selectLanguage(locale);
+      assert.equal(recordedSpeciesName(sighting), name);
+      assert.equal(recordedSpeciesName({ speciesName: 'Mijn eigen oude registratie' }), 'Mijn eigen oude registratie');
+      assert.ok(sightingTerms(sighting, { species: bird }).includes(name));
+      assert.ok(sightingTerms(sighting, { species: bird }).includes(dateLabel));
+      assert.deepEqual(periodFromQuery(query + ' ' + name, today).range, ['2026-03-08', '2026-03-08']);
+    }
+    assert.equal(sighting.speciesName, 'IJsvogel');
+  } finally {
+    selectLanguage('nl');
+  }
 });

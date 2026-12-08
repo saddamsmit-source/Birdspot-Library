@@ -7,6 +7,7 @@
  */
 import { verificationStatus, validPin, observedBySound, observedVisually } from './evidence.js';
 import { dateInRange, seasonOf, sightingDateRange } from '../../data/seasons.js';
+import { localeId, speciesNames, t as tLabel } from '../../services/locale.js';
 
 export const normalizeSearch = value => String(value ?? '').toLocaleLowerCase('nl').normalize('NFD')
   .replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -22,14 +23,20 @@ export function dateTerms(iso) {
   const month = Number(mo) - 1;
   if (month < 0 || month > 11) return [iso];
   const day = String(Number(d));
-  return [iso, `${d}-${mo}-${y}`, `${day} ${MONTHS[month]} ${y}`, `${MONTHS_SHORT[month]} ${y}`];
+  const terms = [iso, `${d}-${mo}-${y}`, `${day} ${MONTHS[month]} ${y}`, `${MONTHS_SHORT[month]} ${y}`];
+  if (localeId() === 'nl-NL') return terms;
+  const date = new Date(Date.UTC(Number(y), month, Number(d)));
+  return [...terms, ...['short', 'long'].map(format => {
+    const label = new Intl.DateTimeFormat(localeId(), { month:format, timeZone:'UTC' }).format(date);
+    return `${day} ${label} ${y}`;
+  })];
 }
 
 /** Zoektermen van één waarneming. `placeName` = naam van de gekoppelde plek, als die er is. */
 export function sightingTerms(sighting, { species = null, placeName = '' } = {}) {
   const s = sighting || {};
   const name = s.speciesName || species?.nameNL || '';
-  return [name, species?.nameSci, species?.nameEN, placeName, s.locationName, ...dateTerms(s.date), s.notes,
+  return [name, ...(species ? speciesNames(species) : []), placeName, s.locationName, ...dateTerms(s.date), s.notes,
     s.habitat, s.behavior, s.weather, s.observationMethod, s.identificationSource];
 }
 
@@ -163,10 +170,13 @@ export function periodFromQuery(query, today = new Date()) {
     ['vorig jaar', () => [`${t.getFullYear() - 1}-01-01`, `${t.getFullYear() - 1}-12-31`]],
   ];
   for (const [phrase, make] of rules) {
-    const re = new RegExp(`(^| )${phrase}( |$)`);
-    if (re.test(rest)) {
-      rest = rest.replace(re, ' ').replace(/\s+/g, ' ').trim();
-      return { range: make(), rest, label: phrase };
+    const terms = new Set([phrase, normalizeSearch(tLabel(phrase))]);
+    for (const term of terms) {
+      const re = new RegExp(`(^| )${term}( |$)`);
+      if (re.test(rest)) {
+        rest = rest.replace(re, ' ').replace(/\s+/g, ' ').trim();
+        return { range: make(), rest, label: term };
+      }
     }
   }
   return { range: null, rest, label: '' };

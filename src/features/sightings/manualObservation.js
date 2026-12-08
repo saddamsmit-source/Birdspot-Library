@@ -1,4 +1,4 @@
-import { th, t } from '../../services/locale.js';
+import { localeId, speciesName, th, t } from '../../services/locale.js';
 import { SPECIES } from '../../data/species.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { escHtml } from '../../utils/html.js';
@@ -12,7 +12,6 @@ import { searchPickerSpecies } from './speciesPicker.js';
 
 const birds = new Map(SPECIES.map(bird => [bird.id, bird]));
 const titles = ['Welke vogel?', 'Hoe waargenomen?', 'Datum en tijd', 'Locatie'];
-const dayFormat = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long' });
 
 export function observationBrand() {
   return `<div class="observation-brand"><img src="${assetUrl('icons/aviandra-emblem.webp')}" alt="" width="44" height="44">
@@ -32,7 +31,7 @@ export function manualObservationMarkup(title) {
     </header>
     <div class="sheet__content manual-observation__content" id="addSheetContent">
       <section data-manual-step="0">
-        <h3 tabindex="-1">${titles[0]}</h3>
+        <h3 tabindex="-1">${th(titles[0])}</h3>
         <label class="manual-observation__search">
           ${appIcon('search')}<span class="visually-hidden">${th("Zoek soort")}</span>
           <input type="search" id="spPickerSearch" placeholder="${th("Zoek op vogelnaam")}" autocomplete="off" enterkeyhint="search">
@@ -41,14 +40,14 @@ export function manualObservationMarkup(title) {
       </section>
       <section data-manual-step="1" hidden>
         <button type="button" class="manual-observation__summary" data-manual-go="0" data-manual-summary></button>
-        <h3 tabindex="-1">${titles[1]}</h3>
+        <h3 tabindex="-1">${th(titles[1])}</h3>
         <div id="sightMethodGroup" class="manual-observation__methods">
           ${Object.entries(OBSERVATION_METHODS).map(([key, text]) => `<button type="button" data-observation-method="${key}" aria-pressed="false">
-            ${observationIcon(key)}<span>${text}</span></button>`).join('')}
+            ${observationIcon(key)}<span>${th(text)}</span></button>`).join('')}
         </div>
       </section>
       <section data-manual-step="2" hidden>
-        <h3 tabindex="-1">${titles[2]}</h3>
+        <h3 tabindex="-1">${th(titles[2])}</h3>
         <button type="button" class="manual-observation__summary" data-manual-go="1" data-manual-summary></button>
         <div class="manual-observation__fields">
           <label class="manual-observation__field">${appIcon('calendar')}
@@ -61,7 +60,7 @@ export function manualObservationMarkup(title) {
         </div>
       </section>
       <section data-manual-step="3" hidden>
-        <h3 tabindex="-1">${titles[3]}</h3>
+        <h3 tabindex="-1">${th(titles[3])}</h3>
         <button type="button" class="manual-observation__summary" data-manual-go="1" data-manual-summary></button>
         <button type="button" class="manual-observation__date-summary" data-manual-go="2">${appIcon('calendar')}<span></span>${appIcon('chevronRight')}</button>
         <div class="manual-observation__fields">
@@ -122,11 +121,11 @@ export function bindManualObservation(overlay, { getState, today, getPlaces, onP
   resize();
 
   function renderSearch() {
-    const hits = searchPickerSpecies(search.value).sort((a, b) => a.nameNL.localeCompare(b.nameNL, 'nl'));
+    const hits = searchPickerSpecies(search.value).sort((a, b) => speciesName(a).localeCompare(speciesName(b), localeId()));
     list.innerHTML = hits.length
       ? hits.map(bird => `<button type="button" class="species-row manual-observation__bird" data-id="${escHtml(bird.id)}">
           ${guidePicture(guideThumbnail(bird.id))}
-          <span><strong class="species-row__name">${escHtml(bird.nameNL)}</strong><i class="species-row__sci">${escHtml(bird.nameSci)}</i></span>${appIcon('chevronRight')}
+          <span><strong class="species-row__name">${escHtml(speciesName(bird))}</strong><i class="species-row__sci">${escHtml(bird.nameSci)}</i></span>${appIcon('chevronRight')}
         </button>`).join('')
       : ("<p role=\"status\">" + th("Geen soort gevonden.") + "</p>");
   }
@@ -193,9 +192,9 @@ export function bindManualObservation(overlay, { getState, today, getPlaces, onP
     const bird = birds.get(state.speciesId);
     const summary = steps[index].querySelector('[data-manual-summary]');
     if (summary && bird) {
-      const method = index > 1 ? OBSERVATION_METHODS[state.observationMethod] : '';
+      const method = index > 1 ? t(OBSERVATION_METHODS[state.observationMethod]) : '';
       summary.innerHTML = `${guidePicture(guideThumbnail(bird.id))}
-        <strong>${escHtml([bird.nameNL, method].filter(Boolean).join(' · '))}</strong>${appIcon('chevronRight')}`;
+        <strong>${escHtml([speciesName(bird), method].filter(Boolean).join(' · '))}</strong>${appIcon('chevronRight')}`;
     }
     for (const button of at('sightMethodGroup').querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(button.dataset.observationMethod === state.observationMethod));
@@ -206,7 +205,8 @@ export function bindManualObservation(overlay, { getState, today, getPlaces, onP
       time.value = state.time || '';
     }
     if (index === 3) {
-      const formatted = dayFormat.format(new Date(date.value + 'T12:00:00'));
+      const formatted = new Intl.DateTimeFormat(localeId(), { day: 'numeric', month: 'long' })
+        .format(new Date(date.value + 'T12:00:00'));
       content.querySelector('.manual-observation__date-summary span').textContent = [formatted, state.time].filter(Boolean).join(' · ');
       renderLocation();
     }

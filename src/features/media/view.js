@@ -100,7 +100,7 @@ export function renderMedia(el, { mediaId, onSearchSelect } = {}) {
 
   function inform(message) {
     if (toastCleanup) clearTimeout(toastCleanup);
-    feedback.textContent = message;
+    feedback.textContent = t(message);
     toastCleanup = setTimeout(() => { if (!state.destroyed) feedback.textContent = ''; }, 5000);
   }
 
@@ -280,7 +280,7 @@ export function renderMedia(el, { mediaId, onSearchSelect } = {}) {
           const s=bySighting.get(photo.sightingId)||byPhoto.get(photo.id);
           const speciesId=s?.speciesId||photo.speciesId||'';
           return {photo,speciesId,kind:videoType(photo.blob.type||photo.type)?'video':'photo',
-            name:s?.speciesName||knownNames.get(speciesId)||photo.speciesName||'Vogelwaarneming',
+            name:knownNames.get(speciesId)||s?.speciesName||photo.speciesName||t('Vogelwaarneming'),
             date:s?.date||'',where:s?.locationName||''};
         }).sort((a,b)=>b.date.localeCompare(a.date));
       const dupIds=findPossibleDuplicateIds(state.items);

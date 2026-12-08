@@ -1,4 +1,4 @@
-import { th, t } from '../../services/locale.js';
+import { recordedSpeciesName, th, t } from '../../services/locale.js';
 /**
  * Aviandra Film Studio — premium client-only movie editor.
  * Uses existing Phase 2 film selection; exports a silent movie locally where
@@ -109,7 +109,7 @@ export function renderFilmStudio(el) {
   const message=byId('filmMessage');
   const notice=byId('filmMissing');
 
-  function inform(text) {message.textContent=text||'';}
+  function inform(text) {message.textContent=text ? t(text) : '';}
   function releaseUrls() {
     for(const url of urls.values())revokePhotoUrl(url);
     urls.clear();
@@ -144,8 +144,8 @@ export function renderFilmStudio(el) {
     const caption='<div class="film-studio-preview-caption"><span>AVIANDRA / MY WILDLIFE</span>' +
       '<strong>'+safe(item.name)+'</strong><small>'+safe(item.where||'')+'</small></div>';
     const media=item.kind==='video'
-      ? '<video controls muted playsinline preload="metadata" src="'+url+'" aria-label="Voorbeeld: '+safe(item.name)+'"></video>'
-      : '<button type="button" class="film-studio-photo" aria-label="Vergroot foto: '+safe(item.name)+'">'+
+      ? '<video controls muted playsinline preload="metadata" src="'+url+'" aria-label="'+th('Voorbeeld: {name}', { name:item.name })+'"></video>'
+      : '<button type="button" class="film-studio-photo" aria-label="'+th('Vergroot foto: {name}', { name:item.name })+'">'+
         '<img alt="'+safe(item.name)+'" src="'+url+'" decoding="async"></button>';
     out.classList.toggle('is-portrait',state.aspect==='portrait');
     out.innerHTML='<div class="film-studio-preview-media">'+media+caption+'</div>';
@@ -154,18 +154,18 @@ export function renderFilmStudio(el) {
   function drawTimeline(){
     timeline.innerHTML=items.map((item,i)=>{
       const url=urls.get(item.id);
-      const mime=item.kind==='video'?'VIDEO':'FOTO';
+      const mime=th(item.kind==='video'?'VIDEO':'FOTO');
       const thumbnail=item.kind==='video'?
         '<span class="film-studio-video-mark">▶</span>':
         (url?'<img src="'+url+'" alt="" loading="lazy">':'');
       return '<article class="film-studio-shot '+(i===selectedIndex?'is-selected':'')+'" data-film-id="'+safe(item.id)+'">' +
-        '<button type="button" class="film-studio-shot-preview" data-film-select="'+i+'" aria-label="Bekijk beeld '+(i+1)+'">'+
+        '<button type="button" class="film-studio-shot-preview" data-film-select="'+i+'" aria-label="'+th('Bekijk beeld {number}', { number:i+1 })+'">'+
           '<span class="film-studio-shot-image">'+thumbnail+'</span>' +
           '<span class="film-studio-shot-text"><strong>'+safe(item.name)+'</strong>'+
-            '<small>'+mime+' · '+safe(item.where||'Eigen waarneming')+'</small></span></button>' +
+            '<small>'+mime+' · '+safe(item.where||t('Eigen waarneming'))+'</small></span></button>' +
         '<div class="film-studio-shot-actions">' +
-          '<button type="button" data-film-move="'+i+'" data-direction="-1" aria-label="Verplaats beeld omhoog" '+(i===0?'disabled':'')+'>↑</button>'+
-          '<button type="button" data-film-move="'+i+'" data-direction="1" aria-label="Verplaats beeld omlaag" '+(i===items.length-1?'disabled':'')+'>↓</button>'+
+          '<button type="button" data-film-move="'+i+'" data-direction="-1" aria-label="'+th('Verplaats beeld omhoog')+'" '+(i===0?'disabled':'')+'>↑</button>'+
+          '<button type="button" data-film-move="'+i+'" data-direction="1" aria-label="'+th('Verplaats beeld omlaag')+'" '+(i===items.length-1?'disabled':'')+'>↓</button>'+
           '<button type="button" data-film-remove="'+safe(item.id)+("\" aria-label=\"" + th("Haal uit filmselectie") + "\">×</button>")+
         '</div></article>';
     }).join('');
@@ -190,7 +190,7 @@ export function renderFilmStudio(el) {
       t(" Je originele filmselectie is niet automatisch aangepast.");
     exportBtn.disabled=busy||!items.length||items.length>FILM_LIMIT||!fmt;
     exportLabel.textContent=busy?t("Film wordt gemaakt…"):t("Film maken op dit apparaat");
-    if(items.length>FILM_LIMIT)inform('Kies maximaal '+FILM_LIMIT+' beelden om een film te maken.');
+    if(items.length>FILM_LIMIT)inform(t('Kies maximaal {limit} beelden om een film te maken.', { limit:FILM_LIMIT }));
     if(!fmt)inform('Je browser ondersteunt geen export via canvas en MediaRecorder. De filmselectie blijft bewaard.');
   }
   function arrange(index,direction){
@@ -277,7 +277,9 @@ export function renderFilmStudio(el) {
     } catch(err) {
       if(!destroyed)inform(abort?.signal?.aborted
         ?'Export geannuleerd. De selectie en originele mediabestanden zijn behouden.'
-        :'Filmexport mislukt ('+String(err?.name||'fout')+'): '+String(err?.message||'Onbekende fout'));
+        :t('Filmexport mislukt ({type}): {message}', {
+          type:err?.name||t('fout'),message:err?.message ? t(err.message) : t('Onbekende fout'),
+        }));
     } finally {
       busy=false;abort=null;
       if(!destroyed){
@@ -342,7 +344,7 @@ export function renderFilmStudio(el) {
         if(!(photo?.blob instanceof Blob)||!(/^(image|video)\//).test(typeOf(photo))){missing++;continue;}
         const sighting=bySighting.get(photo.sightingId)||byPhoto.get(id);
         const kind=typeOf(photo).startsWith('video/')?'video':'photo';
-        items.push({id,photo,kind,name:sighting?.speciesName||photo.speciesName||'Vogelmoment',
+        items.push({id,photo,kind,name:recordedSpeciesName(sighting)||recordedSpeciesName(photo)||t('Vogelmoment'),
           where:sighting?.locationName||'',date:sighting?.date||''});
       }
       refresh();

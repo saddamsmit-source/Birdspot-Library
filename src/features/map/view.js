@@ -1,4 +1,4 @@
-import { localeId, th, t } from '../../services/locale.js';
+import { localeId, recordedSpeciesName, th, t } from '../../services/locale.js';
 /**
  * Kaart — Stap 6
  *
@@ -84,7 +84,7 @@ export function renderMap(el, target = {}) {
           <button type="button" data-legend="both" aria-pressed="false"><i class="map-legend__dot map-legend__dot--both"></i>${th("Beide")}</button>
         </div>
         <div class="map-legend map-legend--seasons" role="group" aria-label="${th("Legenda en filter: seizoen (wolken)")}">
-          ${SEASON_ORDER.map(k=>`<button type="button" data-season="${k}" aria-pressed="false"><i class="map-legend__cloud" style="background:${SEASON_COLORS[k]}"></i>${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}
+          ${SEASON_ORDER.map(k=>`<button type="button" data-season="${k}" aria-pressed="false"><i class="map-legend__cloud" style="background:${SEASON_COLORS[k]}"></i>${th(SEASONS[k].label)}</button>`).join('')}
         </div>
       </div>
 
@@ -369,8 +369,8 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
 
   // Only species with an actual geolocated observation appear as suggestions.
   const suggestions = screenEl.querySelector('#mapSpeciesSuggestions');
-  const names=[...new Set([...geoSightings.map(s=>s.speciesName),...placeNames.values()].filter(n=>typeof n==='string'&&n.trim()))]
-    .sort((a,b)=>a.localeCompare(b,'nl'));
+  const names=[...new Set([...geoSightings.map(recordedSpeciesName),...placeNames.values()].filter(n=>typeof n==='string'&&n.trim()))]
+    .sort((a,b)=>a.localeCompare(b,localeId()));
   for(const name of names) {
     const option=document.createElement('option');option.value=name;suggestions.appendChild(option);
   }
@@ -460,7 +460,7 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
   function groupByPlace(rows){
     const groups=new Map();
     for(const s of rows){
-      const place=placeById.get(s.placeId)||{id:'s:'+s.id,name:s.locationName||s.speciesName||'Waarneming',lat:Number(s.lat),lon:Number(s.lon),loose:true};
+      const place=placeById.get(s.placeId)||{id:'s:'+s.id,name:s.locationName||recordedSpeciesName(s)||t('Waarneming'),lat:Number(s.lat),lon:Number(s.lon),loose:true};
       const g=groups.get(place.id)||{place,records:[]};
       g.records.push(s);groups.set(place.id,g);
     }
@@ -560,7 +560,7 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
       resultsEl.hidden=!screenEl.querySelector('#mapFilterPanel').hidden;return;
     }
     resultsEl.innerHTML='<h3>'+groups.length+' '+(groups.length===1?'plek':'plekken')+'</h3><ul>'+groups.slice(0,8).map(g=>{
-      const species=[...new Set(g.records.map(r=>r.speciesName).filter(Boolean))];
+      const species=[...new Set(g.records.map(recordedSpeciesName).filter(Boolean))];
       return '<li><button type="button" data-place="'+escHtml(g.place.id)+'">'+
         '<i class="map-legend__dot map-legend__dot--'+(placeStatus(g.records)==='merlin'?'heard':placeStatus(g.records))+'"></i>'+
         '<span><b>'+escHtml(g.place.name)+'</b><small>'+escHtml(species.length ? species.slice(0,3).join(', ')+(species.length>3?' +'+(species.length-3):'') : 'Nog geen waarnemingen')+'</small></span>'+
@@ -660,7 +660,7 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
 
   function markerFor({place,records}){
     const status=placeStatus(records);
-    const label=records.length===1?records[0].speciesName:place.name+' · '+records.length+' waarnemingen';
+    const label=records.length===1?recordedSpeciesName(records[0]):place.name+' · '+t('{count} waarnemingen', { count:records.length });
     const marker=window.L.marker([Number(place.lat),Number(place.lon)],{
       icon:makeBirdIcon(null,status,label,records.length,records.some(r=>isNotable(r,speciesById))),
       title:label+' · '+t(MAP_STATUS[status].label),
@@ -814,7 +814,7 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
         return '<li><button type="button" data-sighting="'+escHtml(s.id)+'">'+
           '<i class="map-legend__dot map-legend__dot--'+(status==='merlin'?'heard':status)+'"></i>'+
           // UX-03B: zelfde herkenningsstatus als lijst en detail (alleen als er iets te melden is)
-          '<span><b>'+escHtml(s.speciesName||'Onbekend')+'</b><small>'+escHtml([fmtDate(s.date),t(methodLabel(s)),
+          '<span><b>'+escHtml(recordedSpeciesName(s)||t('Onbekend'))+'</b><small>'+escHtml([fmtDate(s.date),t(methodLabel(s)),
             ...(()=>{const v=verificationStatus(s);return v.key==='self'||v.key==='unrecorded'?[]:[t(v.label)];})()].filter(Boolean).join(' · '))+'</small></span>'+
           '<em aria-hidden="true">›</em></button></li>';
       }).join('')+'</ul>'+
@@ -1180,7 +1180,7 @@ const PIN_GLYPH={
 };
 function makeBirdIcon(_emoji,status,speciesName,count=1,notable=false) {
   const style=MAP_STATUS[status]||MAP_STATUS.unknown;
-  const description=escHtml((speciesName||'Vogelwaarneming')+' · '+style.label+(notable?' · bijzondere waarneming':''));
+  const description=escHtml([speciesName||t('Vogelwaarneming'),t(style.label),notable&&t('bijzondere waarneming')].filter(Boolean).join(' · '));
   return window.L.divIcon({
     html:'<div class="bird-pin bird-pin--status-'+status+(notable?' bird-pin--notable':'')+'" role="img" aria-label="'+description+'">'+
       '<svg class="bird-pin-shape" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 1.5C7.5 1.5 1.5 7.4 1.5 14.7 1.5 24.6 15 38.5 15 38.5S28.5 24.6 28.5 14.7C28.5 7.4 22.5 1.5 15 1.5z"/></svg>'+

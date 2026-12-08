@@ -6,6 +6,7 @@
  * audio tracks, third-party assets or permanent storage writes are performed.
  */
 import { getPhoto } from '../../data/db.js';
+import { t } from '../../services/locale.js';
 
 export const FILM_LIMIT = 20;
 export function chooseMovieFormat() {
@@ -166,7 +167,7 @@ async function mediaVideo(blob,signal) {
  */
 export async function renderFilm({clips,options={},signal,onProgress=()=>{}}) {
   if(!Array.isArray(clips)||!clips.length)throw new Error('Selecteer eerst vogelbeelden');
-  if(clips.length>FILM_LIMIT)throw new Error('Selecteer maximaal '+FILM_LIMIT+' beelden');
+  if(clips.length>FILM_LIMIT)throw new Error(t('Selecteer maximaal {limit} beelden', { limit:FILM_LIMIT }));
   const mime=chooseMovieFormat();
   if(!mime)throw new Error('Deze browser ondersteunt filmexport niet. Je filmselectie blijft bewaard.');
   const aspect=options.aspect==='portrait'?'portrait':'landscape';
@@ -191,17 +192,17 @@ export async function renderFilm({clips,options={},signal,onProgress=()=>{}}) {
       rec.addEventListener('error',()=>reject(new Error('Videocodering mislukt')),{once:true});
     });
     rec.start(250);
-    onProgress({done:0,total:clips.length+2,label:'Filmintro'});
-    await sleepFrame((_,p)=>titleScreen(ctx,w,h,title,'Een persoonlijk vogelverhaal',p),2100,signal);
+    onProgress({done:0,total:clips.length+2,label:t('Filmintro')});
+    await sleepFrame((_,p)=>titleScreen(ctx,w,h,title,t('Een persoonlijk vogelverhaal'),p),2100,signal);
     let completed=0;
     for(const clip of clips) {
       guard(signal);
       const photo=await getPhoto(clip.id);
       if(!photo?.blob || !(photo.blob instanceof Blob)) {
-        throw new Error('Geselecteerd bestand ontbreekt: '+safeWords(clip.name));
+        throw new Error(t('Geselecteerd bestand ontbreekt: {name}', { name:safeWords(clip.name) }));
       }
       const type=photo.blob.type||photo.type||'';
-      onProgress({done:completed+1,total:clips.length+2,label:'Beeld '+(completed+1)+' van '+clips.length});
+      onProgress({done:completed+1,total:clips.length+2,label:t('Beeld {number} van {total}', { number:completed+1,total:clips.length })});
       if(type.startsWith('image/')) {
         const img=await mediaImage(photo.blob,signal);
         await sleepFrame((_,p)=>frame(ctx,w,h,img,clip,p,'photo'),seconds*1000,signal);
@@ -216,7 +217,7 @@ export async function renderFilm({clips,options={},signal,onProgress=()=>{}}) {
       completed++;
     }
     guard(signal);
-    onProgress({done:clips.length+1,total:clips.length+2,label:'Afsluiting'});
+    onProgress({done:clips.length+1,total:clips.length+2,label:t('Afsluiting')});
     await sleepFrame((_,p)=>titleScreen(ctx,w,h,'AVIANDRA','Your wildlife. Your discoveries.',p),1500,signal);
     guard(signal);
     rec.stop();
@@ -228,7 +229,7 @@ export async function renderFilm({clips,options={},signal,onProgress=()=>{}}) {
     const type=rec.mimeType||mime;
     const file=new Blob(parts,{type:type.split(';')[0]});
     if(file.size<1024)throw new Error('De film bevat geen bruikbare videodata');
-    onProgress({done:clips.length+2,total:clips.length+2,label:'Gereed'});
+    onProgress({done:clips.length+2,total:clips.length+2,label:t('Gereed')});
     return {blob:file,extension:file.type==='video/mp4'?'mp4':'webm',mimeType:file.type,width:w,height:h};
   } finally {
     signal?.removeEventListener('abort',abort);
