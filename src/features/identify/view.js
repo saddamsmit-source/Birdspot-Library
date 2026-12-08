@@ -130,7 +130,7 @@ export function renderIdentify(el, { identifyChoices, identifyOpen, identifyResu
   el.innerHTML = `<article class="identify-screen">
     <header class="review-brand">
       <button type="button" aria-label="${th("Terug")}" data-feature-back>${appIcon('back')}</button>
-      <img alt="" src="${assetUrl('icons/aviandra-emblem.svg')}" width="34" height="34">
+      <img alt="" src="${assetUrl('icons/aviandra-emblem.webp')}" width="34" height="34">
       <span class="aviandra-wordmark">Aviandra</span>
     </header>
     <div class="identify-body">

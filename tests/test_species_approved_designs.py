@@ -106,16 +106,21 @@ def verify_maps(page):
     expect(month_map.locator('[data-month-kind=zomergast]')).to_have_text('Zomergast')
     july = month_map.locator('.guide-month-mark').count()
     assert july >= 10
-    expect(month_map.locator('.guide-month-metric')).to_contain_text('2020–2025')
+    period = month_map.locator('.guide-source-facts div:has(dt:text-is("Periode")) dd')
+    expect(period).to_have_text('juli · 2020–2025')
     month_map.get_by_role('button', name='Kaart inzoomen').click()
     view = month_map.locator('.guide-month-svg')
     zoomed = view.get_attribute('viewBox')
     month_map.locator('.guide-season-menu summary').click()
     month_map.get_by_role('button', name='Winter', exact=True).click()
     expect(month_map.locator('output')).to_have_text('januari')
+    expect(period).to_have_text('januari · 2020–2025')
     assert month_map.locator('.guide-month-mark').count() < july
     expect(month_map.locator('.guide-month-ticks .is-current')).to_have_text(re.compile('jan',re.I))
     expect(view).to_have_attribute('viewBox', zoomed)
+    coverage = month_map.get_by_role('button', name='Toon vakdekking op de kaart')
+    coverage.click()
+    expect(coverage).to_have_attribute('aria-pressed', 'true')
     expect(month_map.locator('[data-coverage=empty]').first).to_be_attached()
     expect(month_map.locator('[data-coverage=insufficient]').first).to_be_attached()
     slider = month_map.get_by_role('slider')
@@ -123,11 +128,18 @@ def verify_maps(page):
     page.keyboard.press('End')
     expect(slider).to_have_attribute('aria-valuetext','december')
     assert slider.evaluate("el => getComputedStyle(el).outlineStyle !== 'none'")
-    month_map.locator('.guide-month-source:not(.guide-month-annual) summary').click()
+    month_map.locator('[data-source-disclosure="links"] summary').click()
     expect(month_map.get_by_role('link', name='EOD – eBird Observation Dataset via GBIF')).to_be_visible()
-    expect(month_map.get_by_text(re.compile('nul meldingen kunnen voorkomen',re.I))).to_be_visible()
+    month_map.locator('[data-source-disclosure="legend"] summary').click()
+    expect(month_map.locator('.guide-month-key')).to_contain_text(
+        'Ook een leeg vak met voldoende bronactiviteit kan voorkomen waar de soort aanwezig was.'
+    )
     expect(month_map.get_by_role('button',name='Jaarrondkaart',exact=True)).to_be_visible()
-    expect(month_map.get_by_role('button', name='Broedkaart')).to_have_count(0)
+    month_map.get_by_role('button', name='Broedkaart', exact=True).click()
+    expect(month_map.locator('.guide-map-unavailable')).to_have_text(
+        'Voor deze soort zijn geen gegevens voor een broedkaart beschikbaar.'
+    )
+    expect(month_map.locator('.guide-month-svg')).to_have_count(0)
     close_species(page)
 
     detail = open_bird(page, 'sp130','Smient')
@@ -137,7 +149,7 @@ def verify_maps(page):
     month_map.get_by_role('button', name='Overwintering').click()
     expect(month_map.locator('.guide-map-badge')).to_have_text('Vlaanderen · januari · 2010–2016')
     assert month_map.locator('.guide-month-mark').count() >= 5
-    month_map.locator('.guide-month-source:not(.guide-month-annual) summary').click()
+    month_map.locator('[data-source-disclosure="links"] summary').click()
     expect(month_map.get_by_role('link', name='INBO Watervogels via GBIF')).to_have_attribute('href','https://doi.org/10.15468/lj0udq')
     close_species(page)
 
@@ -147,7 +159,7 @@ def verify_maps(page):
     month_map.get_by_role('button', name='Broedkaart').click()
     expect(month_map.locator('.guide-map-badge')).to_have_text('Nederland · broedseizoen 2023')
     assert month_map.locator('.guide-month-mark').count() == 2
-    month_map.locator('.guide-month-source:not(.guide-month-annual) summary').click()
+    month_map.locator('[data-source-disclosure="links"] summary').click()
     expect(month_map.get_by_role('link', name='NIOO-KNAW / SPI-Birds via GBIF')).to_be_visible()
     month_map.get_by_role('button', name='Waarnemingen',exact=True).click()
     slider = month_map.get_by_role('slider')
@@ -177,7 +189,7 @@ def verify_maps(page):
     detail.locator('[data-guide-anchor=guideDistribution]').click()
     expect(detail.get_by_text('Maandgegevens zijn nog niet beschikbaar.', exact=True)).to_be_visible()
     expect(detail.locator('.guide-month-annual')).to_be_visible()
-    expect(detail.locator('.guide-month-map input[type="range"]')).to_have_count(0)
+    expect(detail.locator('.guide-month-map').get_by_role('slider')).to_have_count(0)
     expect(detail.locator('.guide-month-annual h4')).to_have_text('Verspreiding in Nederland · jaarrond')
     close_species(page)
 
@@ -187,13 +199,20 @@ def verify_maps(page):
     expect(detail.locator('.guide-month-annual .sd-distribution-map')).to_be_visible()
     detail.get_by_role('button', name='Broedkaart', exact=True).click()
     expect(detail.locator('.guide-map-badge')).to_have_text('Nederland · broedseizoen 2023')
-    expect(detail.locator('.guide-month-map input[type="range"]')).to_have_count(0)
+    expect(detail.locator('.guide-month-map').get_by_role('slider')).to_have_count(0)
     close_species(page)
 
     detail = open_bird(page, 'sp007','Havik')
     detail.locator('[data-guide-anchor=guideDistribution]').click()
-    expect(detail.get_by_text('Kaartgegevens zijn nog niet beschikbaar.')).to_be_visible()
-    expect(detail.locator('[data-month-layer], .guide-month-annual svg')).to_have_count(0)
+    month_map = detail.locator('.guide-month-map')
+    expect(month_map.locator('.guide-map-unavailable')).to_have_text('Kaartgegevens zijn nog niet beschikbaar.')
+    month_map.get_by_role('button', name='Jaarrondkaart', exact=True).click()
+    expect(month_map.locator('.guide-map-unavailable')).to_have_text(
+        'Voor deze soort zijn geen gegevens voor een jaarrondkaart beschikbaar.'
+    )
+    expect(month_map.locator('.guide-month-svg')).to_have_count(0)
+    expect(month_map.locator('.guide-month-source')).to_be_hidden()
+    expect(month_map.get_by_role('slider')).to_have_count(0)
     close_species(page)
 
 

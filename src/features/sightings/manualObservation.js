@@ -15,7 +15,7 @@ const titles = ['Welke vogel?', 'Hoe waargenomen?', 'Datum en tijd', 'Locatie'];
 const dayFormat = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long' });
 
 export function observationBrand() {
-  return `<div class="observation-brand"><img src="${assetUrl('icons/aviandra-emblem.svg')}" alt="" width="44" height="44">
+  return `<div class="observation-brand"><img src="${assetUrl('icons/aviandra-emblem.webp')}" alt="" width="44" height="44">
     <span class="aviandra-wordmark">Aviandra</span></div>`;
 }
 

@@ -65,7 +65,7 @@ export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpe
     <div class="profile-screen profile-review">
       <header class="review-brand">
         <button type="button" class="profile-back" aria-label="${th("Terug")}">${appIcon('back')}</button>
-        <img alt="" src="${assetUrl('icons/aviandra-emblem.svg')}" width="34" height="34">
+        <img alt="" src="${assetUrl('icons/aviandra-emblem.webp')}" width="34" height="34">
         <span class="aviandra-wordmark">Aviandra</span>
       </header>
 
