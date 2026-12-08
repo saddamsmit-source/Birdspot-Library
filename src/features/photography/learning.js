@@ -1,3 +1,4 @@
+import { t, th } from '../../services/locale.js';
 import { appIcon } from '../../utils/icons.js';
 import { escHtml } from '../../utils/html.js';
 import { DISTANCES, LIGHT_CHOICES, MOTIONS, displayValue, photoSettings } from './settings.js';
@@ -72,20 +73,20 @@ function applicationQuestion(answers) {
 }
 
 function levelsMarkup(selected) {
-  return `<div class="photography__choices" role="group" aria-label="Niveau">
+  return `<div class="photography__choices" role="group" aria-label="${th("Niveau")}">
     ${LEVELS.map((label, index) => `<button type="button" value="${index}" data-photo-level
-      aria-pressed="${index === selected}">${label}</button>`).join('')}
+      aria-pressed="${index === selected}">${th(label)}</button>`).join('')}
   </div>`;
 }
 
 export function overviewMarkup(level) {
   return `${photographyImage('intro','photography__hero')}
   <section class="photography__learning" aria-labelledby="photoLearningTitle">
-    <h2 id="photoLearningTitle">Niveau</h2>${levelsMarkup(level)}
-    <h2 id="photoThemesTitle">Thema’s</h2>
+    <h2 id="photoLearningTitle">${th("Niveau")}</h2>${levelsMarkup(level)}
+    <h2 id="photoThemesTitle">${th("Thema’s")}</h2>
     <div class="photography__themes" role="group" aria-labelledby="photoThemesTitle">
       ${THEMES.map(({ title, photo }, index) => `<button type="button" value="${index}" data-photo-theme>
-        ${photographyImage(photo,'photography__theme-image',{decorative:true,lazy:true})}<span>${title}</span></button>`).join('')}
+        ${photographyImage(photo,'photography__theme-image',{decorative:true,lazy:true})}<span>${th(title)}</span></button>`).join('')}
     </div>
   </section>`;
 }
@@ -94,39 +95,39 @@ export function themeMarkup(theme, level) {
   const {title, icon, photo, lessons} = THEMES[theme];
   const [lesson, practice, reason] = lessons[level];
   return `<section class="photography__lesson" aria-labelledby="photoLessonTitle">
-    <h2 id="photoLessonTitle" tabindex="-1">${title}</h2>
+    <h2 id="photoLessonTitle" tabindex="-1">${th(title)}</h2>
     ${photographyImage(photo,'photography__hero photography__hero--lesson')}
-    <h3 id="photoLessonLevel">Niveau</h3>
+    <h3 id="photoLessonLevel">${th("Niveau")}</h3>
     ${levelsMarkup(level)}
     ${theme === 4 ? `<div class="photography__frames">
-      <figure>${photographyImage('composition-portrait','photography__frame')}<figcaption>Vogelportret</figcaption></figure>
-      <figure>${photographyImage('composition-habitat','photography__frame')}<figcaption>Vogel in zijn omgeving</figcaption></figure>
+      <figure>${photographyImage('composition-portrait','photography__frame')}<figcaption>${th('Vogelportret')}</figcaption></figure>
+      <figure>${photographyImage('composition-habitat','photography__frame')}<figcaption>${th('Vogel in zijn omgeving')}</figcaption></figure>
     </div>` : ''}
     <section class="photography__card photography__exercise" aria-labelledby="photoExerciseTitle">
       ${appIcon(icon)}
-      <div><p class="photography__exercise-label">Probeer in het veld</p>
-        <h3 id="photoExerciseTitle">${lesson}</h3><p>${practice}</p></div>
+      <div><p class="photography__exercise-label">${th("Probeer in het veld")}</p>
+        <h3 id="photoExerciseTitle">${th(lesson)}</h3><p>${th(practice)}</p></div>
     </section>
     <details class="photography__options photography__card photography__why">
-      <summary>Waarom dit werkt ${appIcon('chevronDown')}</summary><p>${reason}</p>
+      <summary>${th('Waarom dit werkt')} ${appIcon('chevronDown')}</summary><p>${th(reason)}</p>
     </details>
   </section>`;
 }
 
 export function adviceValues(advice) {
   const values = [['shutter','Sluitertijd'],['aperture','Diafragma'],['iso','ISO']];
-  return `<dl class="photography__values" aria-label="Startadvies">${values.map(([key,label]) =>
-    `<div><dt>${label}</dt><dd data-photo-${key}>${escHtml(displayValue(key,advice[key]))}</dd></div>`).join('')}</dl>`;
+  return `<dl class="photography__values" aria-label="${th("Startadvies")}">${values.map(([key,label]) =>
+    `<div><dt>${th(label)}</dt><dd data-photo-${key}>${th(displayValue(key,advice[key]))}</dd></div>`).join('')}</dl>`;
 }
 
 function situation(answers) {
-  return QUESTIONS.map(({ key, options }) => options.find(([value]) => value === answers[key])?.[1]).filter(Boolean).join(' · ');
+  return QUESTIONS.map(({ key, options }) => options.find(([value]) => value === answers[key])?.[1]).filter(Boolean).map(label => t(label)).join(' · ');
 }
 
 function situationMarkup(answers) {
   return `<div class="photography__scene">
     ${photographyImage(answers.motion,'photography__situation-image')}
-    <p class="photography__situation">${situation(answers)}</p>
+    <p class="photography__situation">${escHtml(situation(answers))}</p>
   </div>`;
 }
 
@@ -140,20 +141,20 @@ export function mountQuiz(quiz, { profile, state, openTheme, eventOptions }) {
     const selected = answers[question.key];
     const showPhotos = question.key === 'motion';
     quiz.innerHTML = `<section class="photography__question">
-      <p class="photography__step">Vraag ${state.step + 1} van 4</p>
-      <progress value="${state.step + 1}" max="4" aria-label="Quizvoortgang"></progress>
+      <p class="photography__step">${th('Vraag {step} van 4', { step: state.step + 1 })}</p>
+      <progress value="${state.step + 1}" max="4" aria-label="${th("Quizvoortgang")}"></progress>
       ${state.step === 3 ? situationMarkup(answers) : ''}
-      <h2 tabindex="-1" id="photoQuestion">${question.title}</h2>
+      <h2 tabindex="-1" id="photoQuestion">${th(question.title)}</h2>
       <div class="photography__answers${showPhotos ? ' photography__answers--photos' : ''}" role="radiogroup" aria-labelledby="photoQuestion">
         ${question.options.map(([value, name]) => `<label>
           ${showPhotos ? photographyImage(value,'photography__answer-image',{decorative:true}) : ''}
           <span class="photography__answer-label"><input type="radio" name="aviandra-photo-answer" value="${value}"
-            data-quiz-answer${selected === value ? ' checked' : ''}>${name}</span></label>`).join('')}
+            data-quiz-answer${selected === value ? ' checked' : ''}>${th(name)}</span></label>`).join('')}
       </div>
       <button type="button" class="photography__action photography__primary" data-quiz-next ${selected ? '' : 'disabled'}>
-        ${state.step === 3 ? 'Bekijk advies' : 'Volgende vraag'}
+        ${th(state.step === 3 ? 'Bekijk advies' : 'Volgende vraag')}
       </button>
-      ${state.step > 0 ? '<button type="button" class="photography__action photography__text-action" data-quiz-back>Vorige vraag</button>' : ''}
+      ${state.step > 0 ? `<button type="button" class="photography__action photography__text-action" data-quiz-back>${th('Vorige vraag')}</button>` : ''}
     </section>`;
     if (focus) quiz.querySelector('h2').focus();
   }
@@ -161,17 +162,18 @@ export function mountQuiz(quiz, { profile, state, openTheme, eventOptions }) {
   function showResult(focus = false) {
     const advice = photoSettings({ ...profile, ...answers });
     const question = lastQuestion();
+    const correctAnswer = t(question.options.find(([key]) => key === question.correct)[1]);
     quiz.innerHTML = `<section class="photography__result">
-      <h2 tabindex="-1">Jouw startadvies</h2>${situationMarkup(answers)}
+      <h2 tabindex="-1">${th("Jouw startadvies")}</h2>${situationMarkup(answers)}
       ${adviceValues(advice)}
-      <div class="photography__card photography__reason"><h3>Waarom deze keuze?</h3>
-        <p>${answers.technique === question.correct ? question.explanation : `Het juiste antwoord is ‘${question.options.find(([key]) => key === question.correct)[1]}’. ${question.explanation}`}</p>
+      <div class="photography__card photography__reason"><h3>${th('Waarom deze keuze?')}</h3>
+        <p>${answers.technique === question.correct ? '' : `${th('Het juiste antwoord is ‘{answer}’.', { answer: correctAnswer })} `}${th(question.explanation)}</p>
       </div>
-      <div class="photography__card photography__reason"><h3>Probeer in het veld</h3>
-        <p>${escHtml(advice.tip)}</p>
+      <div class="photography__card photography__reason"><h3>${th("Probeer in het veld")}</h3>
+        <p>${th(advice.tip)}</p>
       </div>
-      <button type="button" class="photography__action photography__primary" data-quiz-lesson>Bekijk ${THEMES[question.theme].title}</button>
-      <button type="button" class="photography__action photography__text-action" data-quiz-reset>Pas situatie aan</button>
+      <button type="button" class="photography__action photography__primary" data-quiz-lesson>${th("Bekijk")} ${th(THEMES[question.theme].title)}</button>
+      <button type="button" class="photography__action photography__text-action" data-quiz-reset>${th("Pas situatie aan")}</button>
     </section>`;
     if (focus) quiz.querySelector('h2').focus();
   }

@@ -1,3 +1,4 @@
+import { speciesName, th, t } from '../../services/locale.js';
 import { mergeBirdIdMoment, recordingLocation, saveBirdIdRecording } from '../../data/birdId.js';
 import { requestPosition } from '../../services/location.js';
 import { escHtml } from '../../utils/html.js';
@@ -27,18 +28,18 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
     <div class="bird-id-capture">
       <div class="bird-id-meter">
         <div class="bird-id-meter-header">
-          <p class="bird-id-meter-label"><span class="bird-id-dot" aria-hidden="true"></span><span id="birdIdMeterState">Klaar om op te nemen</span></p>
-          <time class="bird-id-timer" id="birdIdElapsed" aria-label="Opnameduur">00:00</time>
+          <p class="bird-id-meter-label"><span class="bird-id-dot" aria-hidden="true"></span><span id="birdIdMeterState">${th("Klaar om op te nemen")}</span></p>
+          <time class="bird-id-timer" id="birdIdElapsed" aria-label="${th("Opnameduur")}">00:00</time>
         </div>
         <div class="bird-id-spectrum">
           <div class="bird-id-frequencies" aria-hidden="true"><span>8 kHz</span><span>4</span><span>0</span></div>
           <div class="bird-id-markers" id="birdIdMarkers" aria-hidden="true"></div>
           <canvas id="birdIdSpectrogram" width="200" height="160" role="img"
-            aria-label="Live spectrogram. Tijd van links naar rechts, frequentie van 0 tot 8 kilohertz. Oranje streepjes markeren herkende geluidsfragmenten."></canvas>
+            aria-label="${th("Live spectrogram. Tijd van links naar rechts, frequentie van 0 tot 8 kilohertz. Oranje streepjes markeren herkende geluidsfragmenten.")}"></canvas>
           <div class="bird-id-times" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
       </div>
-      <p class="bird-id-privacy" id="birdIdPrivacy">Je opname blijft privé op dit toestel.</p>
+      <p class="bird-id-privacy" id="birdIdPrivacy">${th("Je opname blijft privé op dit toestel.")}</p>
       <p class="bird-id-signal" id="birdIdSignal" role="status" hidden>
         <span class="bird-id-signal-icon" aria-hidden="true">${appIcon('bird')}${appIcon('audioBars')}</span>
         <span id="birdIdSignalLabel"></span>
@@ -46,20 +47,20 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
       <p class="bird-id-status" id="birdIdStatus" role="status"></p>
       <p class="bird-id-model" id="birdIdModel" role="status"></p>
       <section id="birdIdResults" aria-labelledby="birdIdSpeciesHeading" hidden>
-        <h3 id="birdIdSpeciesHeading">Herkende soorten</h3>
+        <h3 id="birdIdSpeciesHeading">${th("Herkende soorten")}</h3>
         <p id="birdIdCount" class="sr-only" role="status"></p>
         <ul class="bird-id-detections"></ul>
       </section>
-      <button class="bird-id-secondary" id="birdIdLegacy" type="button">${appIcon('soundwave')} Handmatige geluidsinvoer en eerdere concepten ${appIcon('chevronRight')}</button>
-      <div class="bird-id-exit" role="alertdialog" aria-label="Opname stoppen" hidden>
-        <p data-exit-text>Stop de opname om haar op te slaan. Je kunt ook doorgaan met opnemen.</p>
-        <button type="button" class="bird-id-secondary" data-exit-stop>Stop opname</button>
-        <button type="button" class="bird-id-secondary" data-exit-drop hidden>Opname verwijderen</button>
-        <button type="button" class="bird-id-secondary" data-exit-stay>Doorgaan</button>
+      <button class="bird-id-secondary" id="birdIdLegacy" type="button">${appIcon('soundwave')} ${th("Handmatige geluidsinvoer en eerdere concepten")} ${appIcon('chevronRight')}</button>
+      <div class="bird-id-exit" role="alertdialog" aria-label="${th("Opname stoppen")}" hidden>
+        <p data-exit-text>${th("Stop de opname om haar op te slaan. Je kunt ook doorgaan met opnemen.")}</p>
+        <button type="button" class="bird-id-secondary" data-exit-stop>${th("Stop opname")}</button>
+        <button type="button" class="bird-id-secondary" data-exit-drop hidden>${th("Opname verwijderen")}</button>
+        <button type="button" class="bird-id-secondary" data-exit-stay>${th("Doorgaan")}</button>
       </div>
     </div>
     <div class="bird-id-dock">
-      <button class="btn-primary bird-id-primary" id="birdIdRecord" type="button">${appIcon('mic')} Start opname</button>
+      <button class="btn-primary bird-id-primary" id="birdIdRecord" type="button">${appIcon('mic')} ${th("Start opname")}</button>
     </div>`;
   const find = id => root.querySelector('#' + id);
   const recordButton = find('birdIdRecord');
@@ -93,7 +94,7 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
 
   function paintModel() {
     modelStatus.textContent = active?.pcmUnavailable && state === 'recording' && modelCondition !== 'unavailable'
-      ? 'Bird ID probeert de opname na Stop opname te analyseren.' : modelDetail;
+      ? t("Bird ID probeert de opname na Stop opname te analyseren.") : modelDetail;
     paintRows();
   }
 
@@ -159,11 +160,11 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
       if (!hit) {
         const row = document.createElement('li');
         row.dataset.species = id;
-        row.innerHTML = `${birdIdPicture(id)}<div class="bird-id-species"><strong>${escHtml(species.nameNL)}</strong>
-          <time class="bird-id-last-heard" aria-label="Laatst gedetecteerd"></time></div>
+        row.innerHTML = `${birdIdPicture(id)}<div class="bird-id-species"><strong>${escHtml(speciesName(species))}</strong>
+          <time class="bird-id-last-heard" aria-label="${th("Laatst gedetecteerd")}"></time></div>
           <div class="bird-id-row-status">
-            <span class="bird-id-heard" hidden>Nu hoorbaar ${appIcon('audioBars')}</span>
-            <span class="bird-id-previous" hidden>Eerder gehoord ${appIcon('audioBars')}</span>
+            <span class="bird-id-heard" hidden>${th("Nu hoorbaar")} ${appIcon('audioBars')}</span>
+            <span class="bird-id-previous" hidden>${th("Eerder gehoord")} ${appIcon('audioBars')}</span>
           </div>`;
         hit = { speciesId: id, speciesName: species.nameNL, row, current: row.querySelector('.bird-id-heard'),
           previous: row.querySelector('.bird-id-previous'), time: row.querySelector('.bird-id-last-heard'), lastAt: 0, moments: [] };
@@ -207,7 +208,7 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
     state = 'ready';
     meter.hidden = false;
     meter.classList.remove('is-recording');
-    meterState.textContent = 'Klaar om op te nemen';
+    meterState.textContent = t("Klaar om op te nemen");
     timer.textContent = '00:00';
     spectrogram.reset();
     signal.hidden = true;
@@ -222,7 +223,7 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
   async function persist() {
     state = 'saving';
     recordButton.disabled = true;
-    status.textContent = 'Opname wordt opgeslagen…';
+    status.textContent = t("Opname wordt opgeslagen…");
     let recordingId;
     try {
       recordingId = await saveBirdIdRecording(readyAudio);
@@ -230,9 +231,9 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
       if (closed) return;
       state = 'retry';
       status.textContent = error?.name === 'QuotaExceededError' ?
-        'Onvoldoende opslagruimte. Maak ruimte en kies Opnieuw opslaan. Je opname staat nog klaar.' :
-        'Opslaan lukt niet. Je opname staat nog klaar. Kies Opnieuw opslaan.';
-      recordButton.textContent = 'Opnieuw opslaan';
+        t("Onvoldoende opslagruimte. Maak ruimte en kies Opnieuw opslaan. Je opname staat nog klaar.") :
+        t("Opslaan lukt niet. Je opname staat nog klaar. Kies Opnieuw opslaan.");
+      recordButton.textContent = t("Opnieuw opslaan");
       recordButton.disabled = false;
       recordButton.focus();
       return;
@@ -253,7 +254,7 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
       meter.hidden = true;
       prompt.hidden = true;
       recordButton.disabled = true;
-      status.textContent = interrupted ? 'Opname onderbroken. Het opgenomen deel wordt verwerkt…' : 'Opname wordt afgerond…';
+      status.textContent = interrupted ? t("Opname onderbroken. Het opgenomen deel wordt verwerkt…") : t("Opname wordt afgerond…");
       paintRows();
     }
     try {
@@ -300,7 +301,7 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
     interrupted ||= wasInterrupted;
     recordButton.disabled = true;
     prompt.hidden = true;
-    status.textContent = 'Opname wordt afgerond…';
+    status.textContent = t("Opname wordt afgerond…");
     const session = active;
     session.watchdog = setTimeout(() => finalize(session), STOP_TIMEOUT_MS);
     try {
@@ -313,7 +314,7 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
     state = 'starting';
     recordButton.disabled = true;
     legacy.hidden = true;
-    status.textContent = 'Wachten op de microfoon…';
+    status.textContent = t("Wachten op de microfoon…");
     let stream;
     try {
       if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) throw new Error('unsupported');
@@ -345,11 +346,11 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
       status.textContent = '';
       meter.hidden = false;
       meter.classList.add('is-recording');
-      meterState.textContent = 'Opname loopt';
+      meterState.textContent = t("Opname loopt");
       privacy.hidden = true;
       paintMeter();
       setCount();
-      recordButton.innerHTML = '<span class="bird-id-stop" aria-hidden="true"></span> Stop opname';
+      recordButton.innerHTML = ("<span class=\"bird-id-stop\" aria-hidden=\"true\"></span> " + th("Stop opname"));
       recordButton.disabled = false;
       recordButton.focus();
       session.timer = setInterval(paintMeter, 250);
@@ -408,8 +409,8 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
       exit = onExit;
       const retry = state === 'retry';
       prompt.querySelector('[data-exit-text]').textContent = retry
-        ? 'De opname is nog niet opgeslagen. Wil je haar verwijderen of verdergaan?'
-        : 'Stop de opname om haar op te slaan. Je kunt ook doorgaan met opnemen.';
+        ? t("De opname is nog niet opgeslagen. Wil je haar verwijderen of verdergaan?")
+        : t("Stop de opname om haar op te slaan. Je kunt ook doorgaan met opnemen.");
       stopHere.hidden = retry;
       drop.hidden = !retry;
       prompt.hidden = false;

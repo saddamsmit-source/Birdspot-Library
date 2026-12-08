@@ -1,3 +1,4 @@
+import { th, t } from '../services/locale.js';
 import { escHtml } from './html.js';
 import { closePhotoInfo } from './photoInfo.js';
 
@@ -40,21 +41,21 @@ export function openPhotoViewer({
   dialog.setAttribute('aria-label', label);
   dialog.innerHTML = `
     <button type="button" class="signature-lightbox-close" aria-label="${escHtml(closeLabel)}">×</button>
-    <button type="button" class="sd-photo-marking" aria-pressed="false" hidden>Markering</button>
+    <button type="button" class="sd-photo-marking" aria-pressed="false" hidden>${th("Markering")}</button>
     <p class="sd-photo-res-status" role="status" hidden></p>
-    <div class="sd-photo-viewport" tabindex="0" aria-label="Vogelfoto, verschuif na het inzoomen">
+    <div class="sd-photo-viewport" tabindex="0" aria-label="${th("Vogelfoto, verschuif na het inzoomen")}">
       <div class="sd-photo-stage"><div class="sd-photo-frame"><img alt="" draggable="false"></div></div>
     </div>
     ${gallery ? `
-    <button type="button" class="sd-photo-step" data-step="-1" aria-label="Vorige foto">‹</button>
-    <button type="button" class="sd-photo-step" data-step="1" aria-label="Volgende foto">›</button>
+    <button type="button" class="sd-photo-step" data-step="-1" aria-label="${th("Vorige foto")}">‹</button>
+    <button type="button" class="sd-photo-step" data-step="1" aria-label="${th("Volgende foto")}">›</button>
     <p class="sd-photo-caption" aria-live="polite"><strong></strong><span></span></p>` : ''}
-    <div class="sd-photo-zoom" role="group" aria-label="Fotobediening">
-      <button type="button" data-turn="-1" aria-label="Draai linksom">↶</button>
-      <button type="button" data-zoom="out" aria-label="Uitzoomen">−</button>
-      <button type="button" data-zoom="reset" aria-label="Zoom herstellen">1×</button>
-      <button type="button" data-zoom="in" aria-label="Inzoomen">+</button>
-      <button type="button" data-turn="1" aria-label="Draai rechtsom">↷</button>
+    <div class="sd-photo-zoom" role="group" aria-label="${th("Fotobediening")}">
+      <button type="button" data-turn="-1" aria-label="${th("Draai linksom")}">↶</button>
+      <button type="button" data-zoom="out" aria-label="${th("Uitzoomen")}">−</button>
+      <button type="button" data-zoom="reset" aria-label="${th("Zoom herstellen")}">1×</button>
+      <button type="button" data-zoom="in" aria-label="${th("Inzoomen")}">+</button>
+      <button type="button" data-turn="1" aria-label="${th("Draai rechtsom")}">↷</button>
     </div>`;
   document.body.appendChild(dialog);
   const viewport = dialog.querySelector('.sd-photo-viewport');
@@ -150,7 +151,7 @@ export function openPhotoViewer({
       const message = document.createElement('p');
       message.className = 'sd-photo-error';
       message.setAttribute('role', 'status');
-      message.textContent = 'Deze foto is nu niet beschikbaar.';
+      message.textContent = t("Deze foto is nu niet beschikbaar.");
       frame.appendChild(message);
       fresh.hidden = true;
     });
@@ -168,8 +169,8 @@ export function openPhotoViewer({
       caption.querySelector('span').textContent = `${i + 1} van ${gallery.length}`;
       stepButtons[0].disabled = i === 0;
       stepButtons[1].disabled = i === gallery.length - 1;
-      stepButtons[0].setAttribute('aria-label', i === 0 ? 'Vorige foto (dit is de eerste)' : `Vorige foto: ${gallery[i - 1].label || 'foto'}`);
-      stepButtons[1].setAttribute('aria-label', i === gallery.length - 1 ? 'Volgende foto (dit is de laatste)' : `Volgende foto: ${gallery[i + 1].label || 'foto'}`);
+      stepButtons[0].setAttribute('aria-label', i === 0 ? t("Vorige foto (dit is de eerste)") : `Vorige foto: ${gallery[i - 1].label || 'foto'}`);
+      stepButtons[1].setAttribute('aria-label', i === gallery.length - 1 ? t("Volgende foto (dit is de laatste)") : `Volgende foto: ${gallery[i + 1].label || 'foto'}`);
       dialog.setAttribute('aria-label', `${label}: ${role}, ${i + 1} van ${gallery.length}`);
     }
   }

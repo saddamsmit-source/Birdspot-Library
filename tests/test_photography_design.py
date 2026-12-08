@@ -100,18 +100,19 @@ def menu_workflow(browser, origin, width, height, theme):
         shots = width==390 and theme=='dark'
         entry = page.locator('.home-phototip')
         expect(page.locator('#homePhotoTip')).to_have_text('Open het diafragma voor meer licht.')
-        # 1.27.183 (akkoordbeelden 01-02): Meer ontdekken staat boven de dagfoto; Weer & gouden uur is standaard ingeklapt.
+        # Weer & gouden uur opent na de drie acties onder het volledige dagfotokader.
         toggle = page.locator('#homeWeatherToggle')
         if toggle.get_attribute('aria-expanded') != 'true': toggle.locator('.home-disclosure__label').click()
         expect(page.locator('#sunSection .golden-now')).to_be_visible()
-        assert entry.evaluate("el => el.previousElementSibling.id === 'slideshow' && el.nextElementSibling.classList.contains('home-weather')")
+        expect(page.locator('#slideshow + .home-identify + #homeMoreFeatures + .home-phototip + .home-weather')).to_have_count(1)
         assert page.locator('#weatherSection').get_by_role('heading',name='Fotograferen bij dit weer').count()==1
         assert not page.evaluate(SWEEP,'.home-weather')
         assert not page.evaluate(SWEEP,'.home-phototip')
         assert page.locator('#homePhotoTip').evaluate("el => el.getBoundingClientRect().height <= parseFloat(getComputedStyle(el).lineHeight) * 2 + 1")
         assert (entry.bounding_box() or {})['height']>=44
-        entry.evaluate("el => el.previousElementSibling.scrollIntoView({block:'start'})")
+        page.locator('#slideshow').evaluate("el => el.scrollIntoView({block:'start'})")
         capture(page,'01-home',shots)
+        entry.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
         home_position = page.locator('#main-view').evaluate('el => el.scrollTop')
         entry.click()
         expect_overview(page)

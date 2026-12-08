@@ -1,3 +1,4 @@
+import { t } from '../../services/locale.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { appIcon } from '../../utils/icons.js';
 import { photoInfoMarkup } from '../../utils/photoInfo.js';
@@ -52,7 +53,7 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
     detail.textContent = info.text;
     more.hidden = !info.key;
     more.dataset.guidePhotoMore = info.key || '';
-    more.querySelector('span').textContent = info.key === 'flight' ? 'Meer vluchtkenmerken' : 'Meer kenmerken';
+    more.querySelector('span').textContent = info.key === 'flight' ? t("Meer vluchtkenmerken") : t("Meer kenmerken");
   }
 
   function select(next) {

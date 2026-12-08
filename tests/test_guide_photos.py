@@ -42,6 +42,7 @@ def main():
   url=f'http://127.0.0.1:{server.server_address[1]}/'
   with sync_playwright() as pw:
    browser=pw.chromium.launch(headless=True)
+   broken_sid='sp029'
    for width in (390,1365):
     ctx=browser.new_context(viewport={'width':width,'height':844},service_workers='block',reduced_motion='reduce')
     p=ctx.new_page();p.goto(url,wait_until='domcontentloaded');p.locator('#birdspotSplash').wait_for(state='detached',timeout=20000)
@@ -61,6 +62,8 @@ def main():
      hero=p.locator(f'#detailThumb-{sid} img')
      p.wait_for_function('(id)=>{const i=document.querySelector("#detailThumb-"+id+" img");return i&&i.complete&&i.naturalWidth>0}',arg=sid)
      assert hero.get_attribute('src').endswith(hero_paths.get(sid, photo['image'])), (sid, hero.get_attribute('src'), photo['image'])
+     if sid == broken_sid:
+      broken_url=hero.evaluate('image => image.currentSrc')
      assert_clear_hero(p, sid, width)
      credit=p.locator(f'#detailThumb-{sid} .photo-info')
      assert credit.locator('summary').is_visible()
@@ -94,12 +97,22 @@ def main():
       assert flight.count() == 1 and flight.bounding_box()['width'] >= 44
      p.get_by_role('button',name='Sluit soortdetail',exact=True).click()
      p.locator('.signature-species-detail-overlay').wait_for(state='detached')
-    # Explicit broken-photo state, no unrelated external fallback image.
-    broken_sid='sp029'
-    broken_image=hero_paths.get(broken_sid, photos[broken_sid]['image'])
-    ctx.route('**'+broken_image,lambda route:route.abort())
+    ctx.close()
+    # Use a fresh image cache so the browser really requests the same photo again.
+    ctx=browser.new_context(viewport={'width':width,'height':844},service_workers='block',reduced_motion='reduce')
+    blocked=[]
+    def block_photo(route):
+     blocked.append(route.request.url)
+     route.abort()
+    ctx.route(broken_url, block_photo)
+    p=ctx.new_page();p.goto(url,wait_until='domcontentloaded');p.locator('#birdspotSplash').wait_for(state='detached',timeout=20000)
+    p.get_by_role('button',name='Soorten',exact=True).click()
     p.locator('#speciesSearch').fill('Koolmees');p.locator(f'.species-row[data-id="{broken_sid}"]').click()
-    p.get_by_text('Gidsfoto niet beschikbaar',exact=True).wait_for()
+    hero=p.locator(f'#detailThumb-{broken_sid}')
+    expect(hero.get_by_role('status')).to_have_text('Gidsfoto niet beschikbaar')
+    expect(hero.get_by_role('status')).to_be_visible()
+    expect(hero.locator('img')).to_be_hidden()
+    assert broken_url in blocked
     ctx.close();print('PASS guide display and failure',width,flush=True)
    ctx=browser.new_context();p=ctx.new_page();p.goto(url)
    # Wait for actual precached media, not merely SW registration.
@@ -138,9 +151,17 @@ def main():
    if annual.count():
      annual.click()
    p.locator('.sd-distribution-map').wait_for()
-   p.locator('.guide-month-source summary').click()
+   source = p.locator('.guide-month-source > summary')
+   source.wait_for()
+   if source.evaluate('el => el.parentElement.open'):
+     source.click()
+   source.click()
+   expect(p.locator('.guide-source-facts')).to_be_visible()
+   p.get_by_text('Legenda', exact=True).click()
    assert p.locator('.sd-distribution-marks circle').count() >= 3
    assert p.get_by_role('columnheader', name='Openbare meldingen per vak').is_visible()
+   p.get_by_text('Bronlinks', exact=True).click()
+   expect(p.get_by_role('link', name='CC BY 4.0')).to_be_visible()
    print('PASS offline reload, species search, guide photo, playback and distribution',sid,flush=True)
    browser.close()
 if __name__=='__main__':main()

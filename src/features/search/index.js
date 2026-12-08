@@ -1,3 +1,4 @@
+import { speciesName, speciesNames, t, th } from '../../services/locale.js';
 import { SPECIES } from '../../data/species.js';
 import { getSightingsSnapshot } from '../../data/sightings.js';
 import { loadPlaces } from '../../data/places.js';
@@ -44,18 +45,23 @@ function entry(title, detail, target, ...terms) {
   return { title, detail, target, names: [normalize(title)], haystack: normalize([title, detail, ...terms].join(' ')) };
 }
 
-const functions = shortcuts.map(([title, detail, target, terms, icon]) => ({ ...entry(title, detail, target, terms), icon }));
-const birds = SPECIES.map(species => ({
-  ...entry(species.nameNL, species.nameSci, { route: 'species', speciesId: species.id },
-    species.nameEN, species.family, ...(species.regions ?? [])),
-  names: [species.nameNL, species.nameSci, species.nameEN].filter(Boolean).map(normalize),
-}));
+const searchFunctions = () => shortcuts.map(([title, detail, target, terms, icon]) =>
+  ({ ...entry(t(title), t(detail), target, title, detail, terms), icon }));
+const searchBirds = () => SPECIES.map(species => {
+  const names = speciesNames(species);
+  return {
+    ...entry(speciesName(species), species.nameSci, { route: 'species', speciesId: species.id },
+      ...names, species.family, t(species.family), ...(species.regions ?? [])),
+    names: names.map(normalize),
+  };
+});
 
 const cameraTerms = new Set(['foto', 'fotografie', 'vogelfotografie', 'camera', 'instellingen', 'sluitertijd',
-  'iso', 'diafragma', 'belichting', 'lens', 'photography', 'settings', 'shutter', 'aperture']);
-const connectingWords = new Set(['van', 'voor', 'de', 'het', 'met', 'for', 'the']);
+  'iso', 'diafragma', 'belichting', 'lens', 'photography', 'settings', 'shutter', 'aperture', 'exposure',
+  'kamera', 'kameraeinstellungen', 'verschlusszeit', 'verschlusstaste', 'belichtungszeit', 'belichtung', 'blende', 'objektiv']);
+const connectingWords = new Set(['van', 'voor', 'de', 'het', 'met', 'for', 'the', 'speed', 'fur', 'von', 'der', 'den', 'die', 'das']);
 
-function speciesCameraEntry(query) {
+function speciesCameraEntry(query, birds) {
   if (!query.split(' ').some(word => cameraTerms.has(word))) return null;
   let match;
   for (const item of birds) {
@@ -68,7 +74,7 @@ function speciesCameraEntry(query) {
   }
   if (!match) return null;
   const { item } = match;
-  return { ...entry(`Foto-instellingen · ${item.title}`, 'Vogelfotografie', {
+  return { ...entry(t('Foto-instellingen · {name}', { name: item.title }), t('Vogelfotografie'), {
     route: 'photography', speciesId: item.target.speciesId, photoTheme: CAMERA_THEME, section: 'photoCameraTitle',
   }), icon: 'camera', names: [query], haystack: query };
 }
@@ -92,14 +98,15 @@ function localEntries(sightings, places) {
   const observationsByMedia = new Map();
   for (const sighting of sightings) {
     if (typeof sighting?.id !== 'string') continue;
-    const { id, speciesId, speciesName, locationName, date, notes, lat, lon, placeId } = sighting;
+    const { id, speciesId, speciesName: storedName, locationName, date, lat, lon, placeId } = sighting;
     const species = speciesById.get(speciesId);
     const placeName = placesById.get(placeId)?.name || locationName;
-    const name = speciesName || species?.nameNL || 'Onbekende soort';
+    const name = storedName || speciesName(species) || t('Onbekende soort');
     const terms = sightingTerms(sighting, { species, placeName: placesById.get(placeId)?.name || '' });
+    if (species) terms.push(...speciesNames(species));
     if (!sighting.speciesName && !species) terms[0] = name;
     const detail = [placeName, date].filter(Boolean).join(' · ');
-    observations.push(entry(name, detail || 'Mijn waarneming', { route: 'sightings', sightingId: id }, ...terms));
+    observations.push(entry(name, detail || t('Mijn waarneming'), { route: 'sightings', sightingId: id }, ...terms));
     const related = { id, name, placeName, terms };
     observationsById.set(id, related);
     for (const mediaId of [...(sighting.photoIds ?? []), ...(sighting.audioIds ?? []), sighting.birdId?.recordingId]) {
@@ -113,7 +120,7 @@ function localEntries(sightings, places) {
     mapEntries.get(key).terms.push(name, species?.nameSci, locationName);
   }
   return {
-    places: [...mapEntries.values()].map(({ title, target, terms }) => entry(title, 'Open op de kaart', target, ...terms)),
+    places: [...mapEntries.values()].map(({ title, target, terms }) => entry(title, t('Open op de kaart'), target, ...terms)),
     observations,
     observationsById,
     observationsByMedia,
@@ -137,8 +144,9 @@ function mediaEntries(files, local) {
       if (sighting) target = { route: 'sightings', sightingId: sighting.id };
       else target = { route: 'species', speciesId: species.id, detailTab: 'mijn' };
     }
-    return [entry(file.filename || `${kind} van ${sighting?.name || species?.nameNL || place?.name || 'mijn collectie'}`,
-      [kind, sighting?.name || species?.nameNL, place?.name || sighting?.placeName].filter(Boolean).join(' · '),
+    return [entry(file.filename || t('{media} van {owner}', {
+      media: t(kind), owner: sighting?.name || speciesName(species) || place?.name || t('Mijn collectie'),
+    }), [t(kind), sighting?.name || speciesName(species), place?.name || sighting?.placeName].filter(Boolean).join(' · '),
       target, file.addedAt, species?.nameSci, ...(sighting?.terms ?? []),
       favorites.has(file.id) ? 'favoriet' : '', film.has(file.id) ? 'filmselectie' : '')];
   });
@@ -150,22 +158,22 @@ const groupLabels = ['Functies', 'Vogelsoorten', 'Kaart en plekken', 'Waarneming
 
 export function searchTriggerMarkup() {
   return `<button class="app-header__search app-search-trigger" id="homeSearchTrigger" type="button" aria-haspopup="dialog">
-      ${appIcon('search')}<span>Zoeken</span>
+      ${appIcon('search')}<span>${th("Zoeken")}</span>
     </button>`;
 }
 
 export function searchMarkup() {
   return `<dialog class="app-search-dialog" id="appSearchDialog" aria-labelledby="appSearchTitle">
       <div class="app-search-head">
-        <div class="app-search-heading"><h1 id="appSearchTitle">Zoeken</h1>
-          <button class="app-search-close" type="button" aria-label="Zoeken sluiten">${appIcon('close')}</button>
+        <div class="app-search-heading"><h1 id="appSearchTitle">${th("Zoeken")}</h1>
+          <button class="app-search-close" type="button" aria-label="${th("Zoeken sluiten")}">${appIcon('close')}</button>
         </div>
         <form class="app-search-form" role="search">
           ${appIcon('search')}
-          <label class="visually-hidden" for="homeSearch">Zoek in Aviandra</label>
-          <input type="search" id="homeSearch" placeholder="Soort, plek, functie…" autocomplete="off"
+          <label class="visually-hidden" for="homeSearch">${th("Zoek in Aviandra")}</label>
+          <input type="search" id="homeSearch" placeholder="${th("Soort, plek, functie…")}" autocomplete="off"
             enterkeyhint="search" maxlength="160" autofocus>
-          <button class="app-search-clear" type="button" aria-label="Wis zoekterm" hidden>${appIcon('close')}</button>
+          <button class="app-search-clear" type="button" aria-label="${th("Wis zoekterm")}" hidden>${appIcon('close')}</button>
         </form>
       </div>
       <div class="app-search-content">
@@ -202,9 +210,9 @@ export function bindAppSearch(root, onSelect) {
   function draw(focusGroup) {
     const query = normalize(input.value);
     const tokens = query.split(' ');
-    const specific = query ? speciesCameraEntry(query) : null;
+    const specific = query ? speciesCameraEntry(query, groups[1]) : null;
     const list = query ? [specific ? [specific, ...groups[0]] : groups[0], ...groups.slice(1)]
-      : [functions.slice(0, QUICK_COUNT)];
+      : [groups[0].slice(0, QUICK_COUNT)];
     firstMatch = undefined;
     clear.hidden = input.value.length === 0;
     status.classList.toggle('visually-hidden', !query);
@@ -225,7 +233,7 @@ export function bindAppSearch(root, onSelect) {
       count += matches.length;
       const section = document.createElement('section');
       const heading = document.createElement('h2');
-      heading.textContent = query ? groupLabels[index] : 'Snel naar';
+      heading.textContent = query ? t(groupLabels[index]) : t('Snel naar');
       section.append(heading);
       const stack = document.createElement('div');
       stack.className = 'app-search-stack';
@@ -259,7 +267,7 @@ export function bindAppSearch(root, onSelect) {
         more.className = 'app-search-more';
         more.dataset.searchFocus = index + ':more';
         if (focusGroup === undefined && focusKey === more.dataset.searchFocus) nextFocus = more;
-        more.textContent = `Meer ${groupLabels[index].toLowerCase()} (${matches.length - shown.length})`;
+        more.textContent = t('Meer {group} ({count})', { group: t(groupLabels[index]).toLowerCase(), count: matches.length - shown.length });
         more.addEventListener('click', () => { expanded.add(index); draw(index); });
         section.append(more);
       }
@@ -267,17 +275,18 @@ export function bindAppSearch(root, onSelect) {
     }
     results.replaceChildren(fragment);
     nextFocus?.focus();
-    const summary = query ? (count ? `${count} ${count === 1 ? 'resultaat' : 'resultaten'}` : 'Geen resultaten. Probeer een andere zoekterm.') : '';
+    const summary = query ? (count ? t(count === 1 ? '{count} resultaat' : '{count} resultaten', { count })
+      : t('Geen resultaten. Probeer een andere zoekterm.')) : '';
     status.textContent = [summary, query && mediaStatus].filter(Boolean).join(' ');
   }
 
   trigger.addEventListener('click', async () => {
     const id = ++session;
     const local = localEntries(getSightingsSnapshot(), loadPlaces());
-    groups = [functions, birds, local.places, local.observations, []];
+    groups = [searchFunctions(), searchBirds(), local.places, local.observations, []];
     input.value = '';
     expanded.clear();
-    mediaStatus = 'Media worden geladen…';
+    mediaStatus = t('Media worden geladen…');
     dialog.showModal();
     fitViewport();
     viewport?.addEventListener('resize', fitViewport);
@@ -291,7 +300,7 @@ export function bindAppSearch(root, onSelect) {
       mediaStatus = '';
     } catch {
       if (id !== session || !dialog.open) return;
-      mediaStatus = 'Media zoeken is tijdelijk niet beschikbaar.';
+      mediaStatus = t('Media zoeken is tijdelijk niet beschikbaar.');
     }
     draw();
   });

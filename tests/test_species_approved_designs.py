@@ -97,6 +97,18 @@ def verify_comparison(page, detail):
     expect(detail.locator('#guideGalleryLabel')).to_have_text('Juveniel')
 
 
+def open_map_source(month_map):
+    source = month_map.locator('details.guide-month-source')
+    if not source.evaluate('el => el.open'):
+        source.locator(':scope > summary').click()
+    expect(source).to_have_attribute('open', '')
+    return source
+
+
+def map_source_value(source, field, value):
+    expect(source.get_by_text(field, exact=True).locator('..').locator('dd')).to_have_text(value)
+
+
 def verify_maps(page):
     detail = open_bird(page, 'sp114','Boerenzwaluw')
     detail.locator('[data-guide-anchor=guideDistribution]').click()
@@ -106,7 +118,25 @@ def verify_maps(page):
     expect(month_map.locator('[data-month-kind=zomergast]')).to_have_text('Zomergast')
     july = month_map.locator('.guide-month-mark').count()
     assert july >= 10
-    expect(month_map.locator('.guide-month-metric')).to_contain_text('2020–2025')
+    source = open_map_source(month_map)
+    source.locator(':scope > summary').click()
+    expect(source.locator('dl')).to_be_hidden()
+    source = open_map_source(month_map)
+    map_source_value(source, 'Bron', 'eBird via GBIF')
+    map_source_value(source, 'Periode', 'juli · 2020–2025')
+    map_source_value(source, 'Peildatum', '3 december 2026')
+    map_source_value(source, 'Dekking', f'{july} kaartvakken met getoonde gegevens')
+    legend = source.locator('[data-source-disclosure=legend]')
+    links = source.locator('[data-source-disclosure=links]')
+    legend.locator('summary').click()
+    expect(legend.locator('.guide-month-metric')).to_have_text('Openbare meldingen per vak · Nederland · vakken van circa 24 km')
+    expect(links.locator('a').first).to_be_hidden()
+    expect(legend.get_by_text(re.compile('Ook een leeg vak.*waar de soort aanwezig was'))).to_be_visible()
+    links.locator('summary').click()
+    expect(links.get_by_role('link', name='EOD – eBird Observation Dataset via GBIF')).to_have_attribute('href', 'https://doi.org/10.15468/aomfnb')
+    coverage = source.get_by_role('button', name='Toon vakdekking op de kaart')
+    coverage.click()
+    expect(coverage).to_have_attribute('aria-pressed', 'true')
     month_map.get_by_role('button', name='Kaart inzoomen').click()
     view = month_map.locator('.guide-month-svg')
     zoomed = view.get_attribute('viewBox')
@@ -123,11 +153,12 @@ def verify_maps(page):
     page.keyboard.press('End')
     expect(slider).to_have_attribute('aria-valuetext','december')
     assert slider.evaluate("el => getComputedStyle(el).outlineStyle !== 'none'")
-    month_map.locator('.guide-month-source:not(.guide-month-annual) summary').click()
-    expect(month_map.get_by_role('link', name='EOD – eBird Observation Dataset via GBIF')).to_be_visible()
-    expect(month_map.get_by_text(re.compile('nul meldingen kunnen voorkomen',re.I))).to_be_visible()
-    expect(month_map.get_by_role('button',name='Jaarrondkaart',exact=True)).to_be_visible()
-    expect(month_map.get_by_role('button', name='Broedkaart')).to_have_count(0)
+    map_source_value(open_map_source(month_map), 'Periode', 'december · 2020–2025')
+    month_map.get_by_role('button', name='Jaarrondkaart', exact=True).click()
+    map_source_value(open_map_source(month_map), 'Periode', '2020–2025')
+    expect(month_map.locator('.sd-distribution-mark').first).to_be_visible()
+    month_map.get_by_role('button', name='Broedkaart', exact=True).click()
+    expect(month_map.get_by_text('Voor deze soort zijn geen gegevens voor een broedkaart beschikbaar.')).to_be_visible()
     close_species(page)
 
     detail = open_bird(page, 'sp130','Smient')
@@ -137,8 +168,10 @@ def verify_maps(page):
     month_map.get_by_role('button', name='Overwintering').click()
     expect(month_map.locator('.guide-map-badge')).to_have_text('Vlaanderen · januari · 2010–2016')
     assert month_map.locator('.guide-month-mark').count() >= 5
-    month_map.locator('.guide-month-source:not(.guide-month-annual) summary').click()
-    expect(month_map.get_by_role('link', name='INBO Watervogels via GBIF')).to_have_attribute('href','https://doi.org/10.15468/lj0udq')
+    source = open_map_source(month_map)
+    map_source_value(source, 'Periode', 'januari · 2010–2016')
+    source.locator('[data-source-disclosure=links] summary').click()
+    expect(source.get_by_role('link', name='INBO Watervogels via GBIF')).to_have_attribute('href','https://doi.org/10.15468/lj0udq')
     close_species(page)
 
     detail = open_bird(page, 'sp030','Pimpelmees')
@@ -147,8 +180,10 @@ def verify_maps(page):
     month_map.get_by_role('button', name='Broedkaart').click()
     expect(month_map.locator('.guide-map-badge')).to_have_text('Nederland · broedseizoen 2023')
     assert month_map.locator('.guide-month-mark').count() == 2
-    month_map.locator('.guide-month-source:not(.guide-month-annual) summary').click()
-    expect(month_map.get_by_role('link', name='NIOO-KNAW / SPI-Birds via GBIF')).to_be_visible()
+    source = open_map_source(month_map)
+    map_source_value(source, 'Periode', 'broedseizoen 2023')
+    source.locator('[data-source-disclosure=links] summary').click()
+    expect(source.get_by_role('link', name='NIOO-KNAW / SPI-Birds via GBIF')).to_have_attribute('href', 'https://doi.org/10.15468/n3rm4u')
     month_map.get_by_role('button', name='Waarnemingen',exact=True).click()
     slider = month_map.get_by_role('slider')
     slider.fill('4')
@@ -177,7 +212,7 @@ def verify_maps(page):
     detail.locator('[data-guide-anchor=guideDistribution]').click()
     expect(detail.get_by_text('Maandgegevens zijn nog niet beschikbaar.', exact=True)).to_be_visible()
     expect(detail.locator('.guide-month-annual')).to_be_visible()
-    expect(detail.locator('.guide-month-map input[type="range"]')).to_have_count(0)
+    expect(detail.locator('.guide-month-map input[type="range"]')).to_be_hidden()
     expect(detail.locator('.guide-month-annual h4')).to_have_text('Verspreiding in Nederland · jaarrond')
     close_species(page)
 
@@ -187,13 +222,14 @@ def verify_maps(page):
     expect(detail.locator('.guide-month-annual .sd-distribution-map')).to_be_visible()
     detail.get_by_role('button', name='Broedkaart', exact=True).click()
     expect(detail.locator('.guide-map-badge')).to_have_text('Nederland · broedseizoen 2023')
-    expect(detail.locator('.guide-month-map input[type="range"]')).to_have_count(0)
+    expect(detail.locator('.guide-month-map input[type="range"]')).to_be_hidden()
     close_species(page)
 
     detail = open_bird(page, 'sp007','Havik')
     detail.locator('[data-guide-anchor=guideDistribution]').click()
     expect(detail.get_by_text('Kaartgegevens zijn nog niet beschikbaar.')).to_be_visible()
-    expect(detail.locator('[data-month-layer], .guide-month-annual svg')).to_have_count(0)
+    expect(detail.locator('[data-month-layer]')).to_have_count(3)
+    expect(detail.locator('.guide-month-svg')).to_have_count(0)
     close_species(page)
 
 

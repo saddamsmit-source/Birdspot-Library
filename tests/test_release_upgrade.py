@@ -16,6 +16,7 @@ De service worker van de basisversie wordt dus echt vervangen.
 
 Starten (vanuit repo-root, volledige git-historie nodig):
   python3 tests/test_release_upgrade.py [--base <git-ref>]
+  Voeg --preferences toe als beide versies taal en weergave ondersteunen.
 """
 import http.server
 import io
@@ -33,6 +34,7 @@ from guide_filter_controls import click_guide_filter
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE_REF = sys.argv[sys.argv.index("--base") + 1] if "--base" in sys.argv else "5bf6704"
+CHECK_PREFERENCES = "--preferences" in sys.argv
 NEW_VERSION = re.search(r"const APP_VERSION = '([^']+)'", (ROOT / "sw.js").read_text(encoding="utf-8")).group(1)
 SERVE = {"dir": None}
 
@@ -130,6 +132,15 @@ def main():
             p.reload(wait_until="domcontentloaded")
             wait_ready(p)
             p.wait_for_timeout(1500)
+            if CHECK_PREFERENCES:
+                p.locator('#appAccountButton').click()
+                p.locator('#profileLanguageToggle').click()
+                p.locator('.profile-language label:has(input[value="de"])').click()
+                p.locator('#profileOpenSettings').click()
+                p.locator('.profile-appearance label:has(input[value="medium"])').click()
+                p.locator('html[lang=de][data-theme=medium]').wait_for(state='attached')
+                p.locator('#screen-profile .profile-back').click()
+                p.locator('#appVersion:visible').wait_for()
             before = snapshot(p)
             assert set(SEED_LS) <= set(before["ls"]) and before["photos"][0]["id"] == "ruf1", "RU-01 seed niet vastgelegd"
             print(f"RU-01 OK — basisversie {base_version} ({BASE_REF}) met {len(before['ls'])} localStorage-sleutels en {len(before['photos'])} foto")
@@ -256,13 +267,19 @@ def main():
                     )
                 print("RU-08 OK — twee nieuwe gids-WebP's vooraf gecachet en gedecodeerd offline; "
                       "twee veranderde modules byte-identiek aan deze releasekandidaat")
+            if CHECK_PREFERENCES:
+                assert after['ls']['birdspot-settings'] == before['ls']['birdspot-settings']
+                p.locator('html[lang=de][data-theme=medium]').wait_for(state='attached')
+                assert snapshot(p)['ls']['birdspot-settings'] == before['ls']['birdspot-settings']
+                print('RU-09 OK — Duits en Medium vanuit de basis behouden na echte upgrade en offline herstart')
             ctx.set_offline(False)
             browser.close()
         srv.shutdown()
     assert not errors, f"RU-07 paginafouten: {errors}"
     print("RU-07 OK — geen paginafouten")
     print(f"Releasegate upgrade {BASE_REF} → {NEW_VERSION}: RU-01..07 PASS" +
-          (" + RU-08 PASS (new offline images and exact JS)" if NEW_VERSION == "1.27.7" else ""))
+          (" + RU-08 PASS (new offline images and exact JS)" if NEW_VERSION == "1.27.7" else "") +
+          (" + RU-09 PASS (locale and appearance)" if CHECK_PREFERENCES else ""))
 
 
 if __name__ == "__main__":

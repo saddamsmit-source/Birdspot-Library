@@ -7,8 +7,10 @@
 import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
 import { distanceM } from '../../data/places.js';
+import { activeLanguage, localeId, t, th } from '../../services/locale.js';
 
 const POINTS = ['N', 'NNO', 'NO', 'ONO', 'O', 'OZO', 'ZO', 'ZZO', 'Z', 'ZZW', 'ZW', 'WZW', 'W', 'WNW', 'NW', 'NNW'];
+const ENGLISH_POINTS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
 const NAMES = ['noorden', 'noordnoordoosten', 'noordoosten', 'oostnoordoosten', 'oosten', 'oostzuidoosten', 'zuidoosten',
   'zuidzuidoosten', 'zuiden', 'zuidzuidwesten', 'zuidwesten', 'westzuidwesten', 'westen', 'westnoordwesten', 'noordwesten', 'noordnoordwesten'];
 const num = value => (value === null || value === undefined || value === '' ? NaN : Number(value));
@@ -27,15 +29,20 @@ export function compassPoint(degrees) {
 export function windMarkup(speed, direction, { compact = false } = {}) {
   const ms = num(speed);
   const point = compassPoint(direction);
-  if (!Number.isFinite(ms) && !point) return '<span class="weather-wind">💨 Wind onbekend</span>';
-  const speedText = Number.isFinite(ms) ? `${ms} m/s` : 'snelheid onbekend';
-  if (!point) return `<span class="weather-wind" aria-label="Wind ${escHtml(speedText)}, richting onbekend">💨 ${escHtml(speedText)}</span>`;
-  if (compact) return `<span class="weather-wind" aria-label="Wind ${escHtml(speedText)} uit het ${point.name}, ${point.deg} graden">
-    ${appIcon('wind')}${escHtml(speedText)} · ${point.abbr}</span>`;
+  if (!Number.isFinite(ms) && !point) return `<span class="weather-wind">💨 ${th('Wind onbekend')}</span>`;
+  const speedText = Number.isFinite(ms) ? `${ms.toLocaleString(localeId())} m/s` : t('snelheid onbekend');
+  if (!point) return `<span class="weather-wind" aria-label="${th('Wind {speed}, richting onbekend', { speed: speedText })}">💨 ${escHtml(speedText)}</span>`;
+  const directionName = t(point.name);
+  const abbr = activeLanguage().id === 'en' ? ENGLISH_POINTS[POINTS.indexOf(point.abbr)] : point.abbr;
+  const windLabel = th('Wind {speed} uit het {direction}, {degrees} graden', {
+    speed: speedText, direction: directionName, degrees: point.deg,
+  });
+  if (compact) return `<span class="weather-wind" aria-label="${windLabel}">
+    ${appIcon('wind')}${escHtml(speedText)} · ${abbr}</span>`;
   // Pijl wijst waar de wind naartoe waait (uit noordoost → naar zuidwest); de tekst blijft leidend.
-  return `<span class="weather-wind" title="Windrichting: de wind komt uit het ${point.name}" ` +
-    `aria-label="Wind ${escHtml(speedText)} uit het ${point.name}, ${point.deg} graden">` +
-    `💨 ${escHtml(speedText)} · wind uit ${point.abbr} (${point.deg}°)` +
+  return `<span class="weather-wind" title="${th('Windrichting: de wind komt uit het {direction}', { direction: directionName })}" ` +
+    `aria-label="${windLabel}">` +
+    `💨 ${escHtml(speedText)} · ${th('wind uit {point} ({degrees}°)', { point: abbr, degrees: point.deg })}` +
     `<span class="weather-wind-arrow" aria-hidden="true" style="transform:rotate(${(point.deg + 180) % 360}deg)">↑</span></span>`;
 }
 
@@ -55,13 +62,15 @@ export function weatherPlace({state, source, lat, lon, at = null, places = [], t
     const d = distanceM(Number(lat), Number(lon), Number(place.lat), Number(place.lon));
     if (d <= WEATHER_PLACE_RADIUS_M && (!best || d < best.d)) best = {name: String(place.name), d};
   }
-  if (kind === 'gps') return best ? {text: `Bij ${best.name}`, hint: 'eigen plek', kind} : {text: 'Je huidige omgeving', hint: 'GPS', kind};
+  const placeName = best && t('Bij {place}', { place: best.name });
+  if (kind === 'gps') return best ? {text: placeName, hint: t('eigen plek'), kind} : {text: t('Je huidige omgeving'), hint: 'GPS', kind};
   if (kind === 'manual') {
-    const hint = temporary ? 'zelf gekozen · alleen deze sessie' : 'zelf gekozen, geen GPS';
-    return {text: best ? `Bij ${best.name}` : 'Zelf gekozen plek', hint, kind};
+    const hint = t(temporary ? 'zelf gekozen · alleen deze sessie' : 'zelf gekozen, geen GPS');
+    return {text: placeName || t('Zelf gekozen plek'), hint, kind};
   }
-  const when = Number.isFinite(Number(at)) ? new Date(Number(at)).toLocaleTimeString('nl-NL', {hour: '2-digit', minute: '2-digit'}) : null;
-  return {text: best ? `Bij ${best.name}` : 'Laatst bekende locatie', hint: `niet actueel${when ? ` · GPS van ${when}` : ''}`, kind};
+  const when = Number.isFinite(Number(at)) ? new Date(Number(at)).toLocaleTimeString(localeId(), {hour: '2-digit', minute: '2-digit'}) : null;
+  const hint = [t('niet actueel'), when ? t('GPS van {time}', { time: when }) : null].filter(Boolean).join(' · ');
+  return {text: placeName || t('Laatst bekende locatie'), hint, kind};
 }
 
 /** Melding zonder bruikbare positie (GPS-01): eerlijke reden, geen standaardstad. */

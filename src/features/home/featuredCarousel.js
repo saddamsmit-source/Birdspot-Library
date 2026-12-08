@@ -1,3 +1,4 @@
+import { localeId, speciesName, t } from '../../services/locale.js';
 /**
  * Dagfoto op Home. De foto wisselt bij lokale middernacht of bij hervatten.
  * Herkenning en aanwezigheid komen uit Birdspot's eigen soortendatabase.
@@ -5,6 +6,7 @@
  */
 import { featuredBirdForDate } from './specialBirds.js';
 import { SPECIES, CATEGORY_BADGES } from '../../data/species.js';
+import { MONTH_KEYS } from '../../data/seasons.js';
 import { closePhotoInfo, photoInfoMarkup } from '../../utils/photoInfo.js';
 import { openPhotoViewer } from '../../utils/photoViewer.js';
 import { assetUrl } from '../../utils/assetUrl.js';
@@ -22,10 +24,16 @@ export function birdInfo(bird) {
   const s = byId.get(bird.id);
   // eigen tekst voor dwaalgasten waarvan de soortendatabase nog geen beschrijving heeft
   const marks = bird.info || (!s?.compact && s?.fieldmarks) || '';
-  const when = !s?.months || s.months === '-' ? 'onregelmatig'
-    : s.months === 'jan-dec' ? 'het hele jaar' : s.months.replaceAll('-', '–').replaceAll(',', ', ');
+  const dateFormat = localeId() === 'nl-NL' ? null : new Intl.DateTimeFormat(localeId(), { month: 'short', timeZone: 'UTC' });
+  const months = s?.months?.replace(/\b[a-z]{3}\b/g, key => {
+    const index = MONTH_KEYS.indexOf(key);
+    return dateFormat && index >= 0 ? dateFormat.format(new Date(Date.UTC(2020, index, 1))) : key;
+  });
+  const when = !months || months === '-' ? t('onregelmatig')
+    : s.months === 'jan-dec' ? t('het hele jaar') : months.replaceAll('-', '–').replaceAll(',', ', ');
   const badge = c => (c === 'schaarsegast' ? 'Schaarse gast' : CATEGORY_BADGES[c] || c);
-  const status = s ? badge(s.category) + (s.statusExtra ? ', ook ' + badge(s.statusExtra).toLowerCase() : '') : '';
+  const status = s?.statusExtra ? t('{status}, ook {extra}', { status: t(badge(s.category)), extra: t(badge(s.statusExtra)).toLocaleLowerCase(localeId()) })
+    : s ? t(badge(s.category)) : '';
   // Home is een snelle veldcheck: alleen brontekst, afkorten op woordgrens.
   const compact = (text, limit = 145) => {
     const value = String(text || '').trim();
@@ -34,15 +42,15 @@ export function birdInfo(bird) {
   };
   const plumage = s?.plumage || {};
   const sexes = plumage.adult_f && plumage.adult_m
-    ? 'Mannetje: ' + compact(plumage.adult_m, 85) + ' · Vrouwtje: ' + compact(plumage.adult_f, 85)
-    : s?.similarSexes === true ? 'Man en vrouw lijken op elkaar.' : '';
-  const habitat = (s?.regions || []).map(region => HABITAT_LABELS[region]).filter(Boolean).join(' · ');
+    ? `${t('Mannetje')}: ${compact(t(plumage.adult_m), 85)} · ${t('Vrouwtje')}: ${compact(t(plumage.adult_f), 85)}`
+    : s?.similarSexes === true ? t('Man en vrouw lijken op elkaar.') : '';
+  const habitat = (s?.regions || []).map(region => HABITAT_LABELS[region]).filter(Boolean).map(label => t(label)).join(' · ');
   return {
-    recognition: marks ? 'Herkenning: ' + marks : '',
+    recognition: marks ? t('Herkenning: {text}', { text: t(marks) }) : '',
     sexes,
     habitat,
-    distribution: compact(s?.distribution, 170),
-    presence: 'In Nederland: ' + [status, when].filter(Boolean).join(' · '),
+    distribution: compact(t(s?.distribution), 170),
+    presence: t('In Nederland: {status}', { status: [status, when].filter(Boolean).join(' · ') }),
   };
 }
 
@@ -77,14 +85,15 @@ export function initFeaturedBird(el, ctx) {
     const info = birdInfo(bird);
     stage.dataset.birdId = bird.id;
     const hasSpeciesCard = byId.has(bird.id);
+    const displayName = speciesName(byId.get(bird.id)) || bird.nl;
     speciesButton.dataset.featuredSpecies = hasSpeciesCard ? bird.id : '';
-    speciesButton.querySelector('[data-featured-label]').textContent = hasSpeciesCard ? 'Bekijk soortkaart' : 'Open soortengids';
+    speciesButton.querySelector('[data-featured-label]').textContent = hasSpeciesCard ? t("Bekijk soortkaart") : t("Open soortengids");
     stage.classList.remove('has-photo');
-    photo.alt = bird.nl + (bird.pose === 'vlucht' ? ' in vlucht' : '');
+    photo.alt = bird.pose === 'vlucht' ? displayName + ' · ' + t('In vlucht') : displayName;
     photo.style.objectPosition = `${bird.focusX ?? 50}% center`;
     photo.src = assetUrl(bird.image);
-    if (group) group.textContent = bird.groupLabel;
-    name.textContent = bird.nl;
+    if (group) group.textContent = t(bird.groupLabel);
+    name.textContent = displayName;
     latin.textContent = bird.latin;
     for (const [element, key] of quickRows) {
       if (!element) continue;

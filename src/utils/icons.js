@@ -86,6 +86,7 @@ const P = {
   audioBars: '<path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/>',
   chevronDown: '<path d="m6 9 6 6 6-6"/>',
   check: '<path d="m5 12 4.5 4.5L19 7"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4" ry="9"/>',
   back: '<path d="m14 6-6 6 6 6"/>',
   arrowLeft: '<path d="m10 5-7 7 7 7M3 12h18"/>',
   arrowRight: '<path d="m14 5 7 7-7 7M21 12H3"/>',

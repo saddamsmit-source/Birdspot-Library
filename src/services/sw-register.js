@@ -1,3 +1,4 @@
+import { t } from './locale.js';
 /** Controleer automatisch op updates. De gebruiker kiest wanneer de app herlaadt. */
 import { isObservationExample } from '../features/sightings/observationExample.js';
 
@@ -56,7 +57,7 @@ const ready = (async () => {
     const popup = document.createElement('aside');
     popup.id = 'appUpdatePopup';
     popup.className = 'toast show app-update';
-    popup.setAttribute('aria-label', 'App-update');
+    popup.setAttribute('aria-label', t("App-update"));
     popup.hidden = true;
     const message = document.createElement('strong');
     message.id = 'appUpdateMessage';
@@ -64,7 +65,7 @@ const ready = (async () => {
     const button = document.createElement('button');
     button.id = 'appUpdate';
     button.type = 'button';
-    button.textContent = 'Nu bijwerken';
+    button.textContent = t("Nu bijwerken");
     button.setAttribute('aria-describedby', message.id);
     popup.append(message, button);
     const announcement = document.createElement('span');

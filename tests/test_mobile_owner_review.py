@@ -9,16 +9,38 @@ from test_species_detail import LEAFLET_STUB, Quiet, Server, SHOTS
 
 
 def contrast(node, background=None):
-    return node.evaluate(r"""(el, background) => {
-      const luminance = color => {
-        const rgb = color.match(/[\d.]+/g).slice(0, 3).map(n => Number(n) / 255);
-        return rgb.map(n => n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4)
-          .reduce((sum, n, i) => sum + n * [0.2126, 0.7152, 0.0722][i], 0);
+    return node.evaluate("""(el, background) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 1;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const paint = color => {
+        ctx.fillStyle = color;
+        ctx.fillRect(0, 0, 1, 1);
       };
-      const a = luminance(getComputedStyle(el).color);
-      const b = luminance(getComputedStyle(background ? el.closest(background) : el).backgroundColor);
+      const luminance = () => [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3)
+          .map(channel => channel / 255)
+          .map(n => n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4)
+          .reduce((sum, n, i) => sum + n * [0.2126, 0.7152, 0.0722][i], 0);
+      const layers = [];
+      const surface = background ? el.closest(background) : el;
+      if (!surface) throw new Error('Contrast surface is not an ancestor');
+      for (let layer = surface; layer; layer = layer.parentElement) {
+        layers.unshift(getComputedStyle(layer).backgroundColor);
+      }
+      paint(getComputedStyle(document.documentElement).colorScheme === 'dark' ? '#000' : '#fff');
+      for (const layer of layers) paint(layer);
+      const b = luminance();
+      paint(getComputedStyle(el).color);
+      const a = luminance();
       return (Math.max(a,b) + 0.05) / (Math.min(a,b) + 0.05);
     }""", background)
+
+
+def set_theme(page, theme):
+    page.locator('html').evaluate("""async (html, theme) => {
+      html.dataset.theme = theme;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }""", theme)
 
 
 def open_species(page, name, sid):
@@ -171,14 +193,15 @@ def main():
               const label = el.querySelector('.featured-birds__identification').getBoundingClientRect();
               const media = photo.parentElement;
               const navTop = document.getElementById('app-nav').getBoundingClientRect().top;
-              // 1.27.183 (akkoordbeeld 01): Meer ontdekken boven de foto; na het kader volgt Vogelfotografie.
-              const statsTop = document.querySelector('.home-phototip').getBoundingClientRect().top;
+              const nextAction = document.querySelector('.home-identify').getBoundingClientRect();
+              const explore = document.querySelector('#homeMoreFeatures').getBoundingClientRect();
+              const photography = document.querySelector('.home-phototip').getBoundingClientRect();
               const frame = el.getBoundingClientRect();
               const visiblePhoto = Math.min(rect.bottom, navTop) - Math.max(0, rect.top);
-              const scrollToStats = Math.max(0, statsTop - navTop);
+              const scrollToAction = Math.max(0, nextAction.bottom - navTop);
               return {
                 visiblePhoto,
-                scrollToStats,
+                scrollToAction,
                 photoTop: rect.top,
                 photoHeight: rect.height,
                 captionHeight: caption.getBoundingClientRect().height,
@@ -191,7 +214,9 @@ def main():
                   identificationOverPhoto: label.left >= rect.left && label.right <= rect.right &&
                     label.top >= rect.top && label.bottom <= rect.bottom,
                   controlsBelowPhoto: caption.getBoundingClientRect().top >= rect.bottom - 1,
-                  statsNearPhoto: statsTop >= rect.bottom && scrollToStats < innerHeight / 4,
+                  actionsNearPhoto: nextAction.top >= frame.bottom && nextAction.top - frame.bottom <= 24 &&
+                    nextAction.bottom <= explore.top && explore.bottom <= photography.top && scrollToAction < innerHeight / 4,
+                  fullPhoto: getComputedStyle(photo).objectFit === 'contain' && rect.left >= frame.left && rect.right <= frame.right,
                   noPhotoFilter: getComputedStyle(photo).filter === 'none' && getComputedStyle(photo).maskImage === 'none',
                   noPhotoShade: ['::before', '::after'].every(part => getComputedStyle(media, part).content === 'none'),
                   noPageOverflow: document.documentElement.scrollWidth <= innerWidth + 1,
@@ -280,10 +305,10 @@ def main():
         comparison = open_live_comparison(page,'sp002')
         tip = comparison.locator('.guide-compare-differences').get_by_text('Beide foto’s tonen een volwassen vogel van opzij.',exact=False)
         expect(tip).to_be_visible()
-        themes = ['dark', 'light', '']
+        themes = ['dark', 'medium', 'light', '']
         for theme in themes:
-            page.locator('html').evaluate('(html, theme) => html.dataset.theme = theme', theme)
-            assert contrast(tip) >= 4.5
+            set_theme(page, theme)
+            assert contrast(tip, '.guide-compare-differences > div') >= 4.5, theme
         tip.screenshot(path=str(SHOTS / 'mobile_owner_comparison_390.png'))
         comparison.get_by_role('button',name='Terug naar soortdetail').click()
         close_species(dove)
@@ -295,10 +320,13 @@ def main():
         warning = notes.locator('.kb-caution')
         expect(fieldmarks).to_be_visible()
         expect(warning).to_be_visible()
-        for theme in themes:
-            page.locator('html').evaluate('(html, theme) => html.dataset.theme = theme', theme)
-            assert contrast(fieldmarks) >= 4.5
-            assert contrast(warning) >= 4.5
+        for system_theme in ('dark', 'light'):
+            page.emulate_media(color_scheme=system_theme)
+            for theme in themes:
+                set_theme(page, theme)
+                field_ratio, warning_ratio = contrast(fieldmarks), contrast(warning)
+                assert min(field_ratio, warning_ratio) >= 4.5, (theme, system_theme, field_ratio, warning_ratio)
+        page.emulate_media(color_scheme='dark')
         notes.screenshot(path=str(SHOTS / 'mobile_owner_knowledge_390.png'))
         harrier.get_by_role('tab', name='Waar', exact=True).click()
         harrier.locator('#guideHabitat').click()

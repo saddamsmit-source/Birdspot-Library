@@ -1,3 +1,4 @@
+import { t } from '../../services/locale.js';
 import { privatePhoto } from '../../data/placeEnv.js';
 import { withDataWrite } from '../../data/opJournal.js';
 import { loadSettings, SETTINGS_KEY, isProfileAvatar } from '../../data/settings.js';
@@ -53,11 +54,11 @@ export function mountProfileAvatar(section) {
         localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
       });
       paint();
-      status.textContent = avatar ? 'Profielfoto opgeslagen.' : 'Profielfoto verwijderd.';
+      status.textContent = avatar ? t("Profielfoto opgeslagen.") : t("Profielfoto verwijderd.");
     } catch (error) {
       status.textContent = error?.name === 'QuotaExceededError' ?
-        'Onvoldoende opslagruimte. Je huidige profielfoto blijft bewaard.' :
-        'Afbeelding kon niet worden opgeslagen. Je huidige profielfoto blijft bewaard.';
+        t("Onvoldoende opslagruimte. Je huidige profielfoto blijft bewaard.") :
+        t("Afbeelding kon niet worden opgeslagen. Je huidige profielfoto blijft bewaard.");
     } finally { choose.disabled = remove.disabled = false; }
   };
   choose.addEventListener('click', () => { input.value = ''; input.click(); });

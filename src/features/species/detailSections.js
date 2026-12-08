@@ -1,3 +1,4 @@
+import { guideCopy, localeId, speciesName, t, th } from '../../services/locale.js';
 /**
  * Birdspot Library — soortdetail: tabbladen met iconen (H2–H4).
  * Pure render-functies (HTML-strings); geen DOM-toegang, geen opslag.
@@ -11,6 +12,7 @@ import { KNOWLEDGE_SOURCES } from '../../data/speciesKnowledge.js';
 import { photoConditionsMarkup } from '../photography/conditions.js';
 import { monthSet, MONTH_NAMES } from '../../data/seasons.js';
 import { GUIDE_COMPARISONS } from './guideComparisons.js';
+import { isRegularGuideBird, vagrantEvidence } from '../../data/vagrants.js';
 import { GUIDE_PHOTOS } from './guidePhotos.js';
 import { GUIDE_AUDIO, GUIDE_HEROES, GUIDE_PLUMAGE, GUIDE_POSES } from './guideMedia.js';
 import { GUIDE_HERO_SETS, MAX_HERO_PHOTOS, releasedGuidePhotos } from './guideHeroSets.js';
@@ -44,13 +46,13 @@ export const TABS = [
 ];
 
 export function tabBar(active = 'herkenning') {
-  return '<div class="sd-tabs" role="tablist" aria-label="Soortinformatie">' + TABS.map(([key, label, ic]) =>
+  return ("<div class=\"sd-tabs\" role=\"tablist\" aria-label=\"" + th("Soortinformatie") + "\">") + TABS.map(([key, label, ic]) =>
     `<button type="button" role="tab" class="sd-tab${key === active ? ' is-active' : ''}" id="sdTab-${key}" data-sd-tab="${key}"
-      aria-selected="${key === active}" aria-controls="sdPanel-${key}">${icon(ic)}<span>${label}</span></button>`).join('') + '</div>';
+      aria-selected="${key === active}" aria-controls="sdPanel-${key}">${icon(ic)}<span>${th(label)}</span></button>`).join('') + '</div>';
 }
 
 function tile(ic, label, value, extra = '', method = '') {
-  return `<div class="sd-tile"${method ? ` data-observation-method="${method}"` : ''}>${icon(ic)}<span class="sd-tile__label">${esc(label)}</span><strong class="sd-tile__value">${value}</strong>${extra}</div>`;
+  return `<div class="sd-tile"${method ? ` data-observation-method="${method}"` : ''}>${icon(ic)}<span class="sd-tile__label">${th(label)}</span><strong class="sd-tile__value">${value}</strong>${extra}</div>`;
 }
 
 const PLUMAGE = [
@@ -70,7 +72,7 @@ function plumagePhoto(id, kind) {
 
 function mediaCredit(media) {
   const modifications = media.modifications?.startsWith('Resized') ? 'Verkleind zonder uitsnede' : media.modifications;
-  const sourceLink = media.showSourceLink === false ? '' : ` · <a href="${esc(media.source)}" target="_blank" rel="noopener noreferrer">Bron</a>`;
+  const sourceLink = media.showSourceLink === false ? '' : ` · <a href="${esc(media.source)}" target="_blank" rel="noopener noreferrer">${th("Bron")}</a>`;
   return `<small class="sd-media-credit">${esc(media.author)} · <a href="${esc(media.licenseUrl)}" target="_blank" rel="noopener noreferrer">${esc(media.license)}</a>${sourceLink}${modifications ? ' · ' + esc(modifications) : ''}</small>`;
 }
 
@@ -199,13 +201,13 @@ function plumageCard({key, icon: iconName, title, text, badge, photos, heroRef, 
     notes.push(`<p><b>${esc(label)}:</b> ${esc(photo.note)}</p>`);
   }
   const description = compact
-    ? (notes.length ? `<details class="sd-plumage-more"><summary>Kenmerken</summary><div>${notes.join('')}</div></details>` : '')
+    ? (notes.length ? `<details class="sd-plumage-more"><summary>${th("Kenmerken")}</summary><div>${notes.join('')}</div></details>` : '')
     : (text ? `<p class="sd-plumage-description">${esc(text)}</p>` : '');
   // Only the visual two-role mode collapses long prose. All other cards and
   // flight cards retain their original readable notes and source information.
   const stock = (gallery.length ? `<div class="sd-plumage-gallery">${gallery.join('')}</div>` : '') +
-    (heroRef ? '<p class="sd-hero-ref">Foto: de hoofdfoto bovenaan deze kaart.</p>' : '') +
-    (flightRef ? '<p class="sd-hero-ref" data-flight-ref>Foto: zie In vlucht hieronder.</p>' : '');
+    (heroRef ? ("<p class=\"sd-hero-ref\">" + th("Foto: de hoofdfoto bovenaan deze kaart.") + "</p>") : '') +
+    (flightRef ? ("<p class=\"sd-hero-ref\" data-flight-ref>" + th("Foto: zie In vlucht hieronder.") + "</p>") : '');
   return `<div class="sd-plumage" data-plumage="${key}">${icon(iconName)}<div><strong>${esc(title)}${badge ? `<span class="sd-badge">${esc(badge)}</span>` : ''}</strong>${stock}${description}</div></div>`;
 }
 
@@ -220,7 +222,7 @@ function neutralPhotos(id, takePhoto) {
 
 function posesPanel(photos) {
   if (!photos.length) return '';
-  return `<section class="sd-poses" aria-label="Overige herkenningsfoto’s"><h3 class="sd-h">Overige herkenningsfoto’s</h3>` +
+  return `<section class="sd-poses" aria-label="${th("Overige herkenningsfoto’s")}"><h3 class="sd-h">${th("Overige herkenningsfoto’s")}</h3>` +
     '<div class="sd-compare-grid">' + photos.map(photo =>
       `<div class="sd-compare-card"><strong>${esc(photo.label || 'Soortportret')}</strong>${fieldPhoto(photo)}${photo.note ? `<p>${esc(photo.note)}</p>` : ''}</div>`
     ).join('') + '</div></section>';
@@ -234,7 +236,7 @@ function flightSection(entries) {
   const cards = entries.filter(entry => entry.photos.length)
     .map(entry => plumageCard(entry));
   if (!cards.length) return '';
-  return `<section class="sd-flight" aria-label="In vlucht"><h3 class="sd-h">In vlucht</h3><div class="sd-plumage-list"${cards.length > 1 ? ' data-flight-layout="compare"' : ''}>${cards.join('')}</div></section>`;
+  return `<section class="sd-flight" aria-label="${th("In vlucht")}"><h3 class="sd-h">${th("In vlucht")}</h3><div class="sd-plumage-list"${cards.length > 1 ? ' data-flight-layout="compare"' : ''}>${cards.join('')}</div></section>`;
 }
 
 export function comparisonPhoto(bird, inFlight) {
@@ -355,6 +357,8 @@ const reverseLookalikeOrder = {
 // Prefer the species editor's ordered lookalikes, then reviewed field-guide
 // comparisons and the reverse direction of a sourced comparison.
 export function comparisonSuggestions(id) {
+  const focal = speciesById.get(id);
+  if (!focal || !isRegularGuideBird(focal)) return [];
   const ids = new Set(recommendedLookalikes(id).map(other => other.id));
   for (const pair of GUIDE_COMPARISONS) {
     if (pair.pairHidden || !pair.birds.some(bird => bird.id === id)) continue;
@@ -364,6 +368,8 @@ export function comparisonSuggestions(id) {
   for (const other of reverseLookalikeOrder[id] || []) if (reverse.includes(other)) ids.add(other);
   for (const other of reverse) ids.add(other);
   return [...ids].filter(partner => {
+    const candidate = speciesById.get(partner);
+    if (!candidate || !isRegularGuideBird(candidate)) return false;
     const entries = comparisonEntries(id,partner);
     return !entries.length || entries.some(entry => !entry.pairHidden);
   });
@@ -441,7 +447,7 @@ function comparisonCard(id, group) {
       </div>
       ${entry.tip ? `<p class="sd-cmp-tip">Tip: ${esc(entry.tip)}</p>` : ''}
       <div class="sd-cmp-foot">
-        <button type="button" class="sd-compare-open" data-compare-species="${esc(partner.id)}">Open ${esc(partnerSpecies.nameNL)}<span aria-hidden="true"> →</span></button>
+        <button type="button" class="sd-compare-open" data-compare-species="${esc(partner.id)}">${th("Open")} ${esc(partnerSpecies.nameNL)}<span aria-hidden="true"> →</span></button>
       </div>
     </div>`;
   }).join('');
@@ -464,19 +470,19 @@ function comparisonsSection(id, groups) {
 }
 
 export function voiceText(voice) {
-  return `<div class="sd-callout sd-voice">${icon('note')}<p>${esc(voice)}</p></div>`;
+  return `<div class="sd-callout sd-voice">${icon('note')}<p>${guideCopy(voice)}</p></div>`;
 }
 
 export function voicePanel(s, voice, sourced = '') {
   const clips = GUIDE_AUDIO[s.id] || [];
   if (!voice && !clips.length && !sourced) return '';
-  const title = '<h3 class="sd-h">Zang en roep</h3>';
+  const title = ("<h3 class=\"sd-h\">" + th("Zang en roep") + "</h3>");
   const description = `<div class="sd-voice-text">${sourced || (voice ? voiceText(voice) : '')}</div>`;
   if (!clips.length) return title + description;
   const players = clips.map(clip => `<div class="sd-audio">
-    <strong>${esc(clip.label)}</strong>
-    <audio controls preload="none" src="${esc(assetUrl(clip.audio))}" aria-label="${esc(clip.label)} van ${esc(s.nameNL)}"></audio>
-    <p class="sd-audio-error" hidden role="status">Deze opname is nu niet beschikbaar.</p>
+    <strong>${th(clip.label)}</strong>
+    <audio controls preload="none" src="${esc(assetUrl(clip.audio))}" aria-label="${th('{clip} van {species}', { clip:t(clip.label), species:speciesName(s) })}"></audio>
+    <p class="sd-audio-error" hidden role="status">${th("Deze opname is nu niet beschikbaar.")}</p>
   </div>`);
   // The visible player contains only the useful voice type. Original filenames,
   // author, license, source and editing notes remain in the canonical media registry.
@@ -489,13 +495,13 @@ export function voicePanel(s, voice, sourced = '') {
       ? 'Gedeeltelijk gecontroleerd: bron en geluidsanalyse passen; niet beluisterd of onafhankelijk bevestigd'
       : 'Niet gecontroleerd: soort en geluidstype volgen de bronvermelding';
   const status = clips.every(checked) ? ''
-    : '<p class="sd-audio-status">Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd.</p>';
-  const credits = clips.map(clip => `<li><strong>${esc(clip.label)}</strong><span class="sd-audio-state">Status: ${esc(state(clip))}</span>${mediaCredit(clip)}</li>`);
+    : ("<p class=\"sd-audio-status\">" + th("Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd.") + "</p>");
+  const credits = clips.map(clip => `<li><strong>${th(clip.label)}</strong><span class="sd-audio-state">${th('Status')}: ${th(state(clip))}</span>${mediaCredit(clip)}</li>`);
   return `${title}${status}${players.join('')}<details class="sd-audio-credits">
-    <summary aria-label="Informatie en bronvermelding bij deze geluidsopnamen"
-      title="Informatie over de opnamen"><span class="sd-audio-info-symbol" aria-hidden="true">i</span></summary>
+    <summary aria-label="${th("Informatie en bronvermelding bij deze geluidsopnamen")}"
+      title="${th("Informatie over de opnamen")}"><span class="sd-audio-info-symbol" aria-hidden="true">i</span></summary>
     <div class="sd-audio-credits-content">
-      <strong class="sd-audio-credits-title">Opname-informatie en credits</strong>
+      <strong class="sd-audio-credits-title">${th("Opname-informatie en credits")}</strong>
       ${description}<ul>${credits.join('')}</ul>
     </div>
   </details>`;
@@ -543,13 +549,13 @@ function legacyRecognitionMedia(s) {
     const compare = withPhotos.length >= 2;
     if (compare) {
       const withoutPhotos = groups.filter(group => !group.photos.length);
-      out.push('<h3 class="sd-h">Verenkleed</h3><div class="sd-plumage-list" data-layout="compare">' +
+      out.push(("<h3 class=\"sd-h\">" + th("Verenkleed") + "</h3><div class=\"sd-plumage-list\" data-layout=\"compare\">") +
         withPhotos.map(group => card(group, true)).join('') + '</div>');
       // Text-only seasonal/age roles must not take up the same picture grid.
       // Keep every historical fieldmark and hero reference one tap away.
       if (withoutPhotos.length) out.push(`<details class="sd-plumage-other"><summary>Andere kleden (${withoutPhotos.length})</summary><div class="sd-plumage-list">${withoutPhotos.map(group => card(group)).join('')}</div></details>`);
     } else {
-      out.push('<h3 class="sd-h">Verenkleed</h3><div class="sd-plumage-list">' +
+      out.push(("<h3 class=\"sd-h\">" + th("Verenkleed") + "</h3><div class=\"sd-plumage-list\">") +
         groups.map(group => card(group)).join('') + '</div>');
     }
 
@@ -575,16 +581,16 @@ export function recognitionPanel(s, life = null, _personal = false, mediaMarkup)
   const voice = voicePanel(s, sourcedVoice ? null : life?.voice, sourcedVoice);
   const sound = `<div id="sdVoice" class="sd-voice-section">${voice}</div>`;
   const descriptionPending = s.compact
-    ? `<p class="sd-note">${icon('info')}Zeldzame dwaalgast: een uitgebreide beschrijving volgt nog.</p>` : '';
+    ? `<p class="sd-note">${icon('info')}${th("Zeldzame dwaalgast: een uitgebreide beschrijving volgt nog.")}</p>` : '';
   if (mediaMarkup !== undefined) {
     return `${mediaMarkup}${guideFieldNotes(s)}
-      <details class="guide-recognition-voice"${voice ? '' : ' hidden'}><summary>${icon('play')}<span>Zang en roep</span>${icon('chevronRight')}</summary>${sound}</details>
+      <details class="guide-recognition-voice"${voice ? '' : ' hidden'}><summary>${icon('play')}<span>${th("Zang en roep")}</span>${icon('chevronRight')}</summary>${sound}</details>
       ${descriptionPending}
       <div data-species-photo-conditions>${photoConditionsMarkup({ profile:{ speciesId:s.id, family:s.family } })}</div>
       <button type="button" class="sd-action species-photo-entry" data-photography-entry
         aria-labelledby="guidePhotoEntryLabel" aria-describedby="guidePhotoEntryHint">
-        ${icon('camera')}<span><strong id="guidePhotoEntryLabel">Vogelfotografie</strong>
-        <small id="guidePhotoEntryHint">Leer vogels fotograferen</small></span>${icon('chevronRight')}
+        ${icon('camera')}<span><strong id="guidePhotoEntryLabel">${th("Vogelfotografie")}</strong>
+        <small id="guidePhotoEntryHint">${th("Leer vogels fotograferen")}</small></span>${icon('chevronRight')}
       </button>`;
   }
 
@@ -592,7 +598,7 @@ export function recognitionPanel(s, life = null, _personal = false, mediaMarkup)
   const dimensions = dimensionTiles(s);
   if (dimensions) out.push('<div class="sd-tiles">' + dimensions + '</div>');
   if (knowledgeFor(s.id)) out.push(quickPanel(s));
-  else if (s.fieldmarks) out.push(`<div class="sd-callout">${icon('eye')}<p>${esc(s.fieldmarks)}</p></div>`);
+  else if (s.fieldmarks) out.push(`<div class="sd-callout">${icon('eye')}<p>${guideCopy(s.fieldmarks)}</p></div>`);
   // The audit renderer still exposes the historic photo sections to the content checks.
   out.push(legacyRecognitionMedia(s));
   // pairHidden (F3-REV2-R01b): an unbalanced pair stays recorded without a comparison card.
@@ -615,7 +621,7 @@ export function recognitionPanel(s, life = null, _personal = false, mediaMarkup)
   const critical = criticalDetails(s);
   const recognition = recognitionDetails(s);
   if (cardsHtml || extra || critical) {
-    out.push(`<section class="sd-similar" aria-label="Lijkt op"><h3 class="sd-h">Lijkt op</h3>${cardsHtml}${extra}${critical}</section>`);
+    out.push(`<section class="sd-similar" aria-label="${th("Lijkt op")}"><h3 class="sd-h">${th("Lijkt op")}</h3>${cardsHtml}${extra}${critical}</section>`);
   }
 
   out.push(recognition,sound,descriptionPending);
@@ -638,25 +644,28 @@ export function monthBar({months, category, breeding: breedingStatus}, breedingM
   const set = monthSet(months);
   const breeding = monthSet(breedingMonths);
   const kind = presenceColorKind(category);
-  const label = CATEGORY_BADGES[category] || 'Overig';
+  const label = t(CATEGORY_BADGES[category] || 'Overig');
+  const monthName = i => localeId() === 'nl-NL' ? MONTH_NAMES[i]
+    : new Intl.DateTimeFormat(localeId(), { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2020, i, 1)));
   const cells = MONTH_LETTERS.map((letter, i) => {
     const on = set.has(i);
     const breeds = breeding.has(i);
-    const title = [MONTH_NAMES[i], on && 'gebruikelijke aanwezigheid', breeds && 'broedperiode'].filter(Boolean).join(' · ');
+    const title = [monthName(i), on && t('gebruikelijke aanwezigheid'), breeds && t('broedperiode')].filter(Boolean).join(' · ');
     return `<span class="sd-month${on ? ' is-on' : ''}" title="${title}">${letter}</span>`;
   }).join('');
   const breedingStrip = breeding.size ? MONTH_LETTERS.map((_, i) =>
     `<span${breeding.has(i) ? ' class="is-breeding"' : ''}></span>`).join('') : '';
-  const caption = months === 'jan-dec' ? 'Jaarrond in Nederland'
-    : !set.size ? 'Geen vaste periode vastgesteld'
-    : 'Gebruikelijke periode · ' + [...set].sort((a, b) => a - b).map(i => MONTH_NAMES[i]).join(', ');
+  const formatMonths = entries => [...entries].sort((a, b) => a - b).map(monthName).join(', ');
+  const caption = months === 'jan-dec' ? t('Jaarrond in Nederland')
+    : !set.size ? t('Geen vaste periode vastgesteld')
+    : t('Gebruikelijke periode · {months}', { months: formatMonths(set) });
   let breedingLabel = '';
   if (breeding.size) {
-    breedingLabel = 'Gebruikelijke broedperiode · ' + [...breeding].sort((a, b) => a - b).map(i => MONTH_NAMES[i]).join(', ');
+    breedingLabel = t('Gebruikelijke broedperiode · {months}', { months: formatMonths(breeding) });
   } else if (breedingStatus === 'incidenteel') {
-    breedingLabel = 'Incidentele broedgevallen in Nederland.';
+    breedingLabel = t('Incidentele broedgevallen in Nederland.');
   } else if (breedingStatus === 'ja') {
-    breedingLabel = 'Broedmaanden volgen nog.';
+    breedingLabel = t('Broedmaanden volgen nog.');
   }
   const legend = kind === 'overig' ? [...MONTH_LEGEND, [kind, label]] : MONTH_LEGEND;
   return `<div class="sd-month-calendar">
@@ -667,36 +676,36 @@ export function monthBar({months, category, breeding: breedingStatus}, breedingM
       <p class="sd-caption">${esc(caption)}</p>
       ${breedingLabel ? `<p class="sd-caption">${esc(breedingLabel)}</p>` : ''}
     </div>
-    <ul class="sd-month-legend" aria-label="Kleuren maandbalk">
-      ${legend.map(([key, name]) => `<li data-month-kind="${key}"><span aria-hidden="true"></span>${esc(name)}</li>`).join('')}
+    <ul class="sd-month-legend" aria-label="${th("Kleuren maandbalk")}">
+      ${legend.map(([key, name]) => `<li data-month-kind="${key}"><span aria-hidden="true"></span>${th(name)}</li>`).join('')}
     </ul>`;
 }
 
 /** Tab 2 — Leefwijze: seizoen, status, broeden, voedsel, gedrag en trek. `life` uit speciesLife.js (of null). */
 export function statusPanel(s, life = null) {
-  const out = ['<h3 class="sd-h" id="guideSeason">Wanneer in Nederland</h3>',
+  const out = [("<h3 class=\"sd-h\" id=\"guideSeason\">" + th("Wanneer in Nederland") + "</h3>"),
     '<div class="guide-life-calendar">' + monthBar(s, life?.breeding?.months) + '</div>'];
   const tiles = [];
   // statusLabel (canonieke status_tekst) beschrijft soorten die meer dan één extra rol hebben,
   // bijvoorbeeld "Broedvogel, doortrekker en wintergast"; de filtercategorie blijft ongewijzigd.
   const extra = s.statusLabel ? '' : s.statusExtra ? `<small>ook ${esc((CATEGORY_BADGES[s.statusExtra] || s.statusExtra).toLowerCase())}</small>` : '';
-  tiles.push(tile('status', 'Status', esc(s.statusLabel || CATEGORY_BADGES[s.category] || s.category), extra));
+  tiles.push(tile('status', 'Status', th(s.statusLabel || CATEGORY_BADGES[s.category] || s.category), extra));
   const f = FREQ[s.frequency];
   if (f) {
     const meter = '<span class="sd-meter" aria-hidden="true">' + [1, 2, 3, 4, 5].map(n => `<i class="${n <= f[0] ? 'on' : ''}"></i>`).join('') + '</span>';
-    tiles.push(tile('freq', 'Hoe vaak', esc(f[1]), meter));
+    tiles.push(tile('freq', 'Hoe vaak', th(f[1]), meter));
   }
-  if (s.breeding) tiles.push(tile('nest', 'Broeden', esc(BREEDING[s.breeding] || s.breeding)));
+  if (s.breeding) tiles.push(tile('nest', 'Broeden', th(BREEDING[s.breeding] || s.breeding)));
   if (s.redList) tiles.push(tile('shield', 'Rode Lijst', esc(s.redList), '<small>broedvogels 2016</small>'));
   out.push('<div class="sd-tiles sd-tiles--2">' + tiles.join('') + '</div>');
   if (!life) {
-    out.push(`<p class="sd-note">${icon('info')}Broeden, voedsel en trek voor deze soort volgen nog.</p>`);
+    out.push(`<p class="sd-note">${icon('info')}${th("Broeden, voedsel en trek voor deze soort volgen nog.")}</p>`);
     out.push(lifeDetails(s));
     return out.join('');
   }
   const b = life.breeding;
   if (b) {
-    out.push(`<section class="guide-life-breeding"><h3 class="sd-h">Broeden</h3><p class="sd-breeding-period">${esc(b.period)}</p><div class="sd-tiles sd-tiles--2 sd-breed">` +
+    out.push(`<section class="guide-life-breeding"><h3 class="sd-h">${th("Broeden")}</h3><p class="sd-breeding-period">${esc(b.period)}</p><div class="sd-tiles sd-tiles--2 sd-breed">` +
       tile('egg', 'Eieren', esc(b.eggs)) +
       tile('timer', 'Broedduur', esc(b.incubation)) +
       tile('chick', b.fledgingLabel || 'Jongen in nest', esc(b.fledging)) +
@@ -707,7 +716,7 @@ export function statusPanel(s, life = null) {
     .filter(r => r[2]);
   if (rows.length) {
     out.push('<div class="sd-facts">' + rows.map(([ic, label, text]) =>
-      `<div class="sd-fact">${icon(ic)}<div><strong>${label}</strong><p>${esc(text)}</p></div></div>`).join('') + '</div>');
+      `<div class="sd-fact">${icon(ic)}<div><strong>${th(label)}</strong><p>${guideCopy(text)}</p></div></div>`).join('') + '</div>');
   }
   out.push(lifeDetails(s));
   return out.join('');
@@ -715,28 +724,37 @@ export function statusPanel(s, life = null) {
 
 /** Tab 3 — vaste gidsinhoud, onafhankelijk van het laden van eigen waarnemingen. */
 export function wherePanel(s, guidePhoto) {
+  const evidence = vagrantEvidence(s);
+  const datedRecord = evidence?.lastAccepted && new Intl.DateTimeFormat(localeId(), {
+    dateStyle: 'long', timeZone: 'UTC',
+  }).format(new Date(evidence.lastAccepted));
+  const cases = evidence ? `<p><a href="${esc(evidence.source)}" target="_blank" rel="noopener noreferrer">${th(
+    evidence.count === 1 ? '1 aanvaard geval bij de CDNA' : '{count} aanvaarde gevallen bij de CDNA', { count: evidence.count },
+  )}</a>${datedRecord ? ` · ${th('Laatste aanvaarde waarneming')} <a href="${esc(evidence.acceptedRecord)}"
+    target="_blank" rel="noopener noreferrer">${esc(datedRecord)}</a>` : ''}</p>` : '';
   const habitats = (s.regions || []).filter(r => HABITAT[r]);
   const habitat = habitats.length ? '<div class="sd-habitats">' + habitats.map(r =>
-    `<span class="sd-habitat">${icon(HABITAT[r][0])}${esc(HABITAT[r][1])}</span>`).join('') + '</div>' :
-    '<p class="sd-note">Leefgebied volgt nog.</p>';
+    `<span class="sd-habitat">${icon(HABITAT[r][0])}${th(HABITAT[r][1])}</span>`).join('') + '</div>' :
+    ("<p class=\"sd-note\">" + th("Leefgebied volgt nog.") + "</p>");
   return `${monthMapMarkup(s, guidePhoto)}
-    <details class="guide-habitat"><summary id="guideHabitat">${icon('tree')}<span>Leefgebied</span>${icon('chevronRight')}</summary>
-      ${habitat}${s.distribution ? `<div class="sd-callout">${icon('map')}<p>${esc(s.distribution)}</p></div>` : ''}
+    <details class="guide-habitat"><summary id="guideHabitat">${icon('tree')}<span>${th("Leefgebied")}</span>${icon('chevronRight')}</summary>
+      ${habitat}${s.distribution ? `<div class="sd-callout">${icon('map')}<p>${evidence ? th('Dwaalgast in Nederland') : guideCopy(s.distribution)}</p></div>` : ''}
+      ${cases}
       ${whereDetails(s)}
     </details>
-    <button type="button" class="sd-action" id="sdShowOnMap">${icon('pin')}<span>Toon op de kaart</span>${icon('chevronRight')}</button>`;
+    <button type="button" class="sd-action" id="sdShowOnMap">${icon('pin')}<span>${th("Toon op de kaart")}</span>${icon('chevronRight')}</button>`;
 }
 
 export function wherePlaces(places) {
   const out = [];
-  out.push('<h3 class="sd-h">Jouw plekken</h3>');
+  out.push(("<h3 class=\"sd-h\">" + th("Jouw plekken") + "</h3>"));
   if (places.length) {
     out.push('<ul class="sd-places">' + places.map(p => p.placeId
       ? `<li><button type="button" class="sd-place-link" data-place-id="${esc(p.placeId)}">${icon('pin')}<span>${esc(p.name)}</span><b>${p.count}×</b></button></li>`
       : `<li>${icon('pin')}<span>${esc(p.name)}</span><b>${p.count}×</b></li>`).join('') + '</ul>');
-    out.push(`<button type="button" class="sd-action" id="sdShowOnMap">${icon('map')}Toon op de kaart</button>`);
+    out.push(`<button type="button" class="sd-action" id="sdShowOnMap">${icon('map')}${th("Toon op de kaart")}</button>`);
   } else {
-    out.push('<p class="sd-empty">Nog geen eigen waarnemingen met een plek.</p>');
+    out.push(("<p class=\"sd-empty\">" + th("Nog geen eigen waarnemingen met een plek.") + "</p>"));
   }
   return out.join('');
 }
@@ -774,7 +792,7 @@ export function sightingStats(sightings, placeList = []) {
 const MINE_METHOD_ICONS = { seen: 'eye', heard: 'heard', both: 'both', unrecorded: 'info' };
 function methodTile(key, count) {
   const label = OBSERVATION_BREAKDOWN[key];
-  const body = `${icon(MINE_METHOD_ICONS[key])}<span class="sd-tile__label">${esc(label)}</span><strong class="sd-tile__value">${count}</strong>`;
+  const body = `${icon(MINE_METHOD_ICONS[key])}<span class="sd-tile__label">${th(label)}</span><strong class="sd-tile__value">${count}</strong>`;
   return count
     ? `<button type="button" class="sd-tile sd-tile--method-link" data-observation-method="${key}" data-mine-method="${key}" aria-label="${esc(label)}: ${count}, open in Dagboek">${body}</button>`
     : `<div class="sd-tile sd-tile--method-empty" data-observation-method="${key}">${body}</div>`;
@@ -787,7 +805,7 @@ export function minePanel(stats, fmtDate) {
     tile('pin', 'Plekken', String(stats.places.length)) +
     (stats.first ? tile('first', 'Eerste', esc(fmtDate(stats.first))) : '') +
     (stats.last ? tile('last', 'Laatste', esc(fmtDate(stats.last))) : '') + '</div>' +
-    '<h4 class="sd-mine-methods-title" id="sdMineMethodsTitle">Per waarnemingswijze</h4>' +
+    ("<h4 class=\"sd-mine-methods-title\" id=\"sdMineMethodsTitle\">" + th("Per waarnemingswijze") + "</h4>") +
     '<div class="sd-tiles sd-tiles--3 sd-tiles--methods" role="group" aria-labelledby="sdMineMethodsTitle">' +
     ['seen', 'heard', 'both'].map(key => methodTile(key, methods[key])).join('') +
     (methods.unrecorded ? methodTile('unrecorded', methods.unrecorded) : '') + '</div>';

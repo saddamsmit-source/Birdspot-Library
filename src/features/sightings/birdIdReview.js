@@ -1,3 +1,4 @@
+import { speciesName, t, th } from '../../services/locale.js';
 import { birdIdReviewRows, saveBirdIdReview } from '../../data/birdId.js';
 import { getSightingsSnapshot } from '../../data/sightings.js';
 import { escHtml } from '../../utils/html.js';
@@ -7,7 +8,7 @@ import { birdIdPicture } from './birdIdCapture.js';
 import { choiceDialog } from './choiceDialog.js';
 import { countsForList, OBSERVATION_METHODS } from './evidence.js';
 
-const speciesName = row => speciesById.get(row.speciesId)?.nameNL || row.speciesName || 'Onbekende soort';
+const reviewSpeciesName = row => speciesName(speciesById.get(row.speciesId)) || row.speciesName || t('Onbekende soort');
 
 /**
  * 1.27.183 (akkoordbeeld 06): afrondscherm na Bird ID. Per soort staan Bevestig soort en Ook gezien in dezelfde
@@ -30,21 +31,21 @@ export function mountBirdIdReview(root, { recordingId, interrupted, onClose, onV
   let prompting = false;
   const changed = () => pending.size + pendingConfirm.size;
   const choice = (kind, row, label) => `<span class="bird-id-review-choice" data-choice="${kind}">
-              <input type="checkbox" aria-label="${escHtml(speciesName(row))} ${label}"
+              <input type="checkbox" aria-label="${escHtml(reviewSpeciesName(row))} ${label}"
                 data-bird-id-${kind}="${escHtml(row.id)}">
               <span class="bird-id-review-box" aria-hidden="true">${appIcon('check')}</span>
             </span>`;
   const rowMarkup = row => confirmColumn
     ? `<li><div class="bird-id-review-row has-confirm" data-review-row="${escHtml(row.id)}">
             ${birdIdPicture(row.speciesId)}
-            <span class="bird-id-review-species"><strong>${escHtml(speciesName(row))}</strong><small hidden></small></span>
+            <span class="bird-id-review-species"><strong>${escHtml(reviewSpeciesName(row))}</strong><small hidden></small></span>
             <label>${choice('confirm', row, 'bevestigen')}</label>
             <label>${choice('review', row, 'ook gezien')}</label>
           </div></li>`
     : `<li>
           <label class="bird-id-review-row" data-review-row="${escHtml(row.id)}">
             ${birdIdPicture(row.speciesId)}
-            <span class="bird-id-review-species"><strong>${escHtml(speciesName(row))}</strong><small hidden></small></span>
+            <span class="bird-id-review-species"><strong>${escHtml(reviewSpeciesName(row))}</strong><small hidden></small></span>
             ${choice('review', row, 'ook gezien')}
           </label></li>`;
 
@@ -52,20 +53,20 @@ export function mountBirdIdReview(root, { recordingId, interrupted, onClose, onV
     <div class="bird-id-review-scroll">
       ${rows.length ? `<p class="bird-id-review-saved" id="birdIdReviewSaved"><span>${appIcon('check')}</span>
         ${rows.length} ${rows.length === 1 ? 'soort' : 'soorten'} opgeslagen</p>` : ''}
-      <h3 id="birdIdReviewTitle" tabindex="-1">Welke heb je ook gezien?</h3>
+      <h3 id="birdIdReviewTitle" tabindex="-1">${th("Welke heb je ook gezien?")}</h3>
       ${rows.length ? `<p id="birdIdReviewSummary" role="status" aria-atomic="true"></p>
         <p class="bird-id-review-label${confirmColumn ? ' has-confirm' : ''}" aria-hidden="true">${confirmColumn
-          ? '<span>Bevestig soort</span><span>Ook gezien</span>' : 'Ook gezien'}</p>
+          ? ("<span>" + th("Bevestig soort") + "</span><span>" + th("Ook gezien") + "</span>") : 'Ook gezien'}</p>
         <ul class="bird-id-review-rows" aria-labelledby="birdIdReviewTitle">${rows.map(rowMarkup).join('')}</ul>` :
         `<p class="bird-id-review-empty" id="birdIdReviewEmpty">${readFailed ? 'De waarnemingen konden niet worden gelezen.' :
           'Geen geverifieerde soorten in deze opname'}</p>`}
-      ${interrupted ? '<p class="bird-id-review-empty">Onderbroken opname bewaard</p>' : ''}
+      ${interrupted ? ("<p class=\"bird-id-review-empty\">" + th("Onderbroken opname bewaard") + "</p>") : ''}
       <button class="bird-id-secondary bird-id-review-view" id="birdIdView" type="button">${appIcon('book')}
         <span>${rows.length ? 'Bekijk opname en waarnemingen' : 'Bekijk opname'}</span></button>
     </div>
     <div class="bird-id-dock bird-id-review-dock">
       <p class="bird-id-review-message" id="birdIdReviewMessage" role="status" aria-atomic="true"></p>
-      <button class="btn-primary bird-id-primary" id="birdIdReviewSave" type="button">Klaar</button>
+      <button class="btn-primary bird-id-primary" id="birdIdReviewSave" type="button">${th("Klaar")}</button>
     </div>`;
 
   const header = root.querySelector('#birdIdReviewTitle');
@@ -90,7 +91,7 @@ export function mountBirdIdReview(root, { recordingId, interrupted, onClose, onV
         confirm.disabled = busy || storedConfirmed.has(id);
       }
       const status = root.querySelector(`[data-review-row="${CSS.escape(id)}"] small`);
-      status.textContent = !isConfirmed(id) ? 'Onbevestigd' : isSeen(id) ? OBSERVATION_METHODS.both : '';
+      status.textContent = !isConfirmed(id) ? t("Onbevestigd") : isSeen(id) ? OBSERVATION_METHODS.both : '';
       status.hidden = !status.textContent;
     }
     if (summary) {
@@ -100,8 +101,8 @@ export function mountBirdIdReview(root, { recordingId, interrupted, onClose, onV
       summary.textContent = `${confirmed - seen} gehoord · ${seen} gezien en gehoord${open ? ` · ${open} onbevestigd` : ''}`;
     }
     if (rows.length) view.querySelector('span').textContent = rows.some(row => !storedConfirmed.has(row.id))
-      ? 'Bekijk opname en suggesties' : 'Bekijk opname en waarnemingen';
-    button.textContent = busy ? 'Wijzigingen opslaan…' : changed() ? 'Wijzigingen opslaan' : 'Klaar';
+      ? t("Bekijk opname en suggesties") : t("Bekijk opname en waarnemingen");
+    button.textContent = busy ? t("Wijzigingen opslaan…") : changed() ? t("Wijzigingen opslaan") : t("Klaar");
     button.disabled = busy;
     view.hidden = changed() > 0;
   }
@@ -111,7 +112,7 @@ export function mountBirdIdReview(root, { recordingId, interrupted, onClose, onV
     if (!changed()) return true;
     busy = true;
     paint();
-    message.textContent = 'Wijzigingen worden opgeslagen…';
+    message.textContent = t("Wijzigingen worden opgeslagen…");
     const selected = rows.filter(row => pending.has(row.id) || pendingConfirm.has(row.id))
       .map(({ id, speciesId }) => ({ id, speciesId, confirm: pendingConfirm.has(id), seen: pending.has(id) }));
     const attempted = new Set(selected.map(row => row.id));
@@ -129,7 +130,7 @@ export function mountBirdIdReview(root, { recordingId, interrupted, onClose, onV
     const open = new Set([...attempted].filter(id => !saved.has(id)));
     message.classList.toggle('is-error', open.size > 0);
     if (open.size) {
-      const names = ids => rows.filter(row => ids.has(row.id)).map(speciesName).join(', ');
+      const names = ids => rows.filter(row => ids.has(row.id)).map(reviewSpeciesName).join(', ');
       const done = savedHere.size ? `Bewaard voor ${names(savedHere)}. ` : 'Opslaan lukt niet. ';
       message.textContent = `${done}Nog niet bewaard voor ${names(open)}. Probeer opnieuw.`;
     } else {

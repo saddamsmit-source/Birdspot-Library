@@ -1,3 +1,4 @@
+import { th } from '../../services/locale.js';
 /**
  * Aviandra Signature — Insights, Phase 3
  * Calculations run locally against canonical sightings; read-only, no API.
@@ -79,9 +80,9 @@ function segmentButtons(month, methods) {
 function chartDetails(stats, speciesMode, methods, isOpen, action) {
   const keys=speciesMode ? [['uniqueSpecies', 'Soorten op jaarlijst']] : [['count', 'Totaal'], ...methods];
   return `<details class="phase3-month-detail"${isOpen ? ' open' : ''}>
-    <summary>Bekijk aantallen per maand</summary>
+    <summary>${th("Bekijk aantallen per maand")}</summary>
     <table aria-label="${speciesMode ? 'Jaarlijst' : 'Waarnemingen'} per maand">
-      <thead><tr><th scope="col">Maand</th>${keys.map(([,label])=>`<th scope="col">${safe(label)}</th>`).join('')}</tr></thead>
+      <thead><tr><th scope="col">${th("Maand")}</th>${keys.map(([,label])=>`<th scope="col">${safe(label)}</th>`).join('')}</tr></thead>
       <tbody>${stats.months.map(month=>`<tr><th scope="row">${action(
         `month-${month.month}`,month.name,
         speciesMode ? {route:'species',listYear:stats.year,listMonth:month.month} : {month:month.month},
@@ -178,13 +179,13 @@ export function renderInsights(el, { year: initialYear, chartMode, detailsOpen: 
   el.classList.add('signature-screen','phase3-insights-screen');
   el.innerHTML='<header class="signature-page-hero phase3-insights-hero">' +
     '<span class="signature-kicker">AVIANDRA / FIELD INTELLIGENCE</span>' +
-    '<h1>Mijn Inzichten</h1>' +
+    ("<h1>" + th("Mijn Inzichten") + "</h1>") +
     '<p>Jouw ontdekkingstocht, zichtbaar gemaakt in cijfers, leefgebieden en bijzondere momenten.</p>' +
     '<div class="signature-orbit" aria-hidden="true"></div>' +
     '<button type="button" id="insightsToJournal" class="phase3-hero-link">Open mijn Birding Journal ↗</button></header>'+
     '<div class="signature-content phase3-insights-content">' +
       '<div class="phase3-insights-controls"><h2>In vogelvlucht</h2>'+
-      '<label>Jaar <select id="insightsYear" aria-label="Selecteer statistiekjaar"></select></label></div>'+
+      ("<label>" + th("Jaar") + " <select id=\"insightsYear\" aria-label=\"Selecteer statistiekjaar\"></select></label></div>")+
       '<div id="insightsBody" aria-live="polite"><div class="signature-empty">Inzichten worden berekend…</div></div>'+
     '</div>';
   const select=el.querySelector('#insightsYear'),body=el.querySelector('#insightsBody');
@@ -226,8 +227,8 @@ export function renderInsights(el, { year: initialYear, chartMode, detailsOpen: 
       '<section class="phase3-panel phase3-month-panel">'+
         '<div class="phase3-panel-head"><h3>Jaaroverzicht</h3>'+
           '<div class="phase3-segments" role="group" aria-label="Kies grafiektype">'+
-          '<button type="button" data-chart-mode="observations" aria-pressed="'+(mode==='observations')+'">Waarnemingen</button>'+
-          '<button type="button" data-chart-mode="species" aria-pressed="'+(mode==='species')+'">Soorten</button></div></div>'+
+          '<button type="button" data-chart-mode="observations" aria-pressed="'+(mode==='observations')+("\">" + th("Waarnemingen") + "</button>")+
+          '<button type="button" data-chart-mode="species" aria-pressed="'+(mode==='species')+("\">" + th("Soorten") + "</button></div></div>")+
         '<p class="phase3-panel-sub">'+(speciesMode?'Cumulatief aantal soorten op je jaarlijst':'Waarnemingen per maand, uitgesplitst naar waarnemingswijze')+'</p>'+
         '<div class="phase3-chart-wrap">'+chartSvg(stats,speciesMode,methods,
           (month,key)=>(destinations.set(`segment-${month.month}-${key}`,{route:'journal',year,month:month.month,method:key}),`segment-${month.month}-${key}`))+'</div>'+

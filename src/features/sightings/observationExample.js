@@ -1,4 +1,5 @@
-export function isObservationExample(url) {
+export function isObservationExample(url = globalThis.location ? new URL(globalThis.location.href) : null) {
+  if (!url) return false;
   const protectedPreview = /^birdspot-f2-24-private-preview-[a-z0-9]+-smittoe\.vercel\.app$/.test(url.hostname);
   return url.searchParams.get('voorbeeld') === 'waarnemingen' &&
     (protectedPreview || ['localhost', '127.0.0.1'].includes(url.hostname));

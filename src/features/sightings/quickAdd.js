@@ -1,3 +1,4 @@
+import { t, th } from '../../services/locale.js';
 import { mountSoundSession } from './soundSession.js';
 import { mountBirdIdCapture } from './birdIdCapture.js';
 import { mountBirdIdReview } from './birdIdReview.js';
@@ -12,12 +13,12 @@ export function openQuickAdd({onChoose,onSoundSaved,onBirdIdSaved,birdIdReviewId
  appNav.inert=true;
  overlay.id='quickAddSheet';overlay.className='sheet-overlay open';
  const start=()=>[
-  '<button type="button" class="quick-add-option" data-quick-action="seen" data-observation-method="seen"><span class="quick-add-icon">',binoculars,'</span><span><strong>Waarneming toevoegen</strong><small>Zelf een waarneming invoeren</small></span>',appIcon('chevronRight'),'</button>',
-  '<button type="button" class="quick-add-option" data-quick-action="sound" data-observation-method="heard"><span class="quick-add-icon">',sound,'</span><span><strong>Bird ID</strong><small>Herken vogelgeluiden</small></span>',appIcon('chevronRight'),'</button>'
+  '<button type="button" class="quick-add-option" data-quick-action="seen" data-observation-method="seen"><span class="quick-add-icon">',binoculars,("</span><span><strong>" + th("Waarneming toevoegen") + ("</strong><small>" + th("Zelf een waarneming invoeren") + "</small></span>")),appIcon('chevronRight'),'</button>',
+  '<button type="button" class="quick-add-option" data-quick-action="sound" data-observation-method="heard"><span class="quick-add-icon">',sound,("</span><span><strong>Bird ID</strong><small>" + th("Herken vogelgeluiden") + "</small></span>"),appIcon('chevronRight'),'</button>'
  ].join('');
  overlay.innerHTML=[
   '<div class="sheet quick-add-sheet" role="dialog" aria-modal="true" aria-labelledby="quickAddTitle">',
-  '<div class="sheet__header"><h2 class="sheet__title" id="quickAddTitle" tabindex="-1">Toevoegen</h2><button type="button" class="btn-close" id="addSheetCancel">Sluiten</button></div>',
+  (("<div class=\"sheet__header\"><h2 class=\"sheet__title\" id=\"quickAddTitle\" tabindex=\"-1\">" + th("Toevoegen") + "</h2><button type=\"button\" class=\"btn-close\" id=\"addSheetCancel\">") + th("Sluiten") + "</button></div>"),
   '<div class="quick-add-options" id="quickAddOptions">',start(),'</div></div>'
  ].join('');
  let closed=false,disposeSound,changedRecordingId;
@@ -39,23 +40,23 @@ export function openQuickAdd({onChoose,onSoundSaved,onBirdIdSaved,birdIdReviewId
   disposeSound?.();
   sheet.classList.remove('bird-id-workspace');
   sheet.classList.add('sound-workspace');
-  closeButton.textContent='Sluiten';
-  title().textContent='Geluid herkennen';
+  closeButton.textContent=t("Sluiten");
+  title().textContent=t("Geluid herkennen");
   disposeSound=mountSoundSession(options,sightings=>{close();onSoundSaved?.(sightings);});
-  options.insertAdjacentHTML('beforeend','<button type="button" class="quick-add-back" data-quick-action="back">Terug naar keuzes</button>');
+  options.insertAdjacentHTML('beforeend',("<button type=\"button\" class=\"quick-add-back\" data-quick-action=\"back\">" + th("Terug naar keuzes") + "</button>"));
   options.scrollTop=0;
   title().focus({preventScroll:true});
  };
  const birdIdHeader=()=>{
   sheet.classList.add('bird-id-workspace');
-  closeButton.innerHTML=`${appIcon('chevronRight')}<span class="sr-only">Sluiten</span>`;
+  closeButton.innerHTML=`${appIcon('chevronRight')}<span class="sr-only">${th("Sluiten")}</span>`;
   title().textContent='Bird ID';
  };
  const reviewPage=(recordingId, {interrupted}={})=>{
   disposeSound?.();
   birdIdHeader();
   sheet.classList.add('bird-id-review-workspace');
-  closeButton.querySelector('.sr-only').textContent='Terug';
+  closeButton.querySelector('.sr-only').textContent=t("Terug");
   disposeSound=mountBirdIdReview(options,{
    recordingId, interrupted,
    onClose:()=>close(),
@@ -91,7 +92,7 @@ export function openQuickAdd({onChoose,onSoundSaved,onBirdIdSaved,birdIdReviewId
    case 'seen':go({observationMethod:'seen',identificationSource:'self'});break;
    case 'sound':soundPage();break;
    case 'back':{
-    const back=()=>{disposeSound?.();disposeSound=undefined;sheet.classList.remove('sound-workspace','bird-id-workspace');delete options.dataset.soundMode;title().textContent='Toevoegen';options.innerHTML=start();title().focus({preventScroll:true});};
+    const back=()=>{disposeSound?.();disposeSound=undefined;sheet.classList.remove('sound-workspace','bird-id-workspace');delete options.dataset.soundMode;title().textContent=t("Toevoegen");options.innerHTML=start();title().focus({preventScroll:true});};
     if(!disposeSound?.requestExit?.(back))back();
     break;
    }

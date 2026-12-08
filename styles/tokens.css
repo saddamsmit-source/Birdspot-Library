@@ -183,7 +183,7 @@
     color-scheme: dark;
   }
 }
-:root[data-theme="dark"] {
+:root:is([data-theme="dark"], [data-theme="medium"]) {
   --bg:        var(--aviandra-forest);
   --surface:   var(--aviandra-card);
   --surface-2: var(--aviandra-raised);
@@ -207,6 +207,18 @@
   --guide-month-breed: #FF5548;
   --field-border: #8CA998;
   color-scheme: dark;
+}
+
+:root[data-theme="medium"] {
+  --bg: #2a312e;
+  --surface: #343e39;
+  --surface-2: #404c45;
+  --field-bg: #303832;
+  --line: #8c9d93;
+  --field-border: #8c9d93;
+  --nav-bg: #2f3e36;
+  --nav-active-bg: #435448;
+  --gold-ink: #f7d58d;
 }
 
 /* Exacte signaalkleur voor vlakken en diagrammen, leesbare tint voor tekst. */

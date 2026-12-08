@@ -1,3 +1,4 @@
+import { localeId, speciesName, th, t } from '../../services/locale.js';
 import { getSightings, updateSighting } from '../../data/sightings.js';
 import { BIRD_ID_AREA_METERS, birdIdReviewRows, deleteBirdIdRecording, groupBirdIdRecordings, isBirdIdRecording, labelBirdIdLocation, listBirdIdRecordings } from '../../data/birdId.js';
 import { getPhoto } from '../../data/db.js';
@@ -13,14 +14,14 @@ import { elapsedLabel } from './soundTimeline.js';
 import { confirmRecordingRemoval } from './choiceDialog.js';
 import { observationMedia, observationStatsMarkup, observationTotals, saveObservationAttachment } from './collection.js';
 
-const tally = (number, one, many) => `${number} ${number === 1 ? one : many}`;
+const tally = (number, one, many) => `${number} ${t(number === 1 ? one : many)}`;
 const detected = count => tally(count, 'detectie', 'detecties');
 const recordings = count => tally(count, 'opname', 'opnamen');
 const byNewest = (a, b) => b.birdId.startedAt.localeCompare(a.birdId.startedAt);
-const stamp = new Intl.DateTimeFormat('nl-NL', { dateStyle: 'medium', timeStyle: 'short' });
+const stamp = date => new Intl.DateTimeFormat(localeId(), { dateStyle: 'medium', timeStyle: 'short' }).format(date);
 
 export function observationsTabs(active) {
-  return `<div class="observation-tabs" role="tablist" aria-label="Mijn waarnemingen weergeven">
+  return `<div class="observation-tabs" role="tablist" aria-label="${th("Mijn waarnemingen weergeven")}">
     ${[['all', 'Alles'], ['sound', 'Sound ID']].map(([key, name]) =>
       `<button id="observationTab-${key}" type="button" role="tab" data-observation-tab="${key}"
         aria-selected="${active === key}" tabindex="${active === key ? 0 : -1}"${active === key ? ' aria-controls="observationPanel"' : ''}>${name}</button>`).join('')}
@@ -73,12 +74,12 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
   const openReview = id => openQuickAdd({ birdIdReviewId: id,
     onBirdIdSaved: recordingId => onSearchSelect?.({ route: 'sightings', viewTab: 'sound', recordingId }) });
   const load = async () => {
-    el.innerHTML = '<p class="bird-id-loading" role="status">Opnamen laden…</p>';
+    el.innerHTML = ("<p class=\"bird-id-loading\" role=\"status\">" + th("Opnamen laden…") + "</p>");
     let sightings, saved;
     try { [sightings, saved] = await Promise.all([getSightings(), listBirdIdRecordings()]); }
     catch (_) {
       if (!closed) {
-        el.querySelector('.bird-id-loading').textContent = 'De opnamen konden niet worden gelezen.';
+        el.querySelector('.bird-id-loading').textContent = t("De opnamen konden niet worden gelezen.");
         el.insertAdjacentHTML('beforeend', observationsTabs('sound'));
         bindObservationTabs(el, onSearchSelect);
       }
@@ -108,8 +109,8 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
       ${observationStatsMarkup(observationTotals(sightings, attachments))}
       ${observationsTabs('sound')}
       <div class="observation-area">
-        <label for="birdIdArea">Gebied</label>
-        <select id="birdIdArea"><option value="">Alle gebieden</option>${groups.map(group =>
+        <label for="birdIdArea">${th("Gebied")}</label>
+        <select id="birdIdArea"><option value="">${th("Alle gebieden")}</option>${groups.map(group =>
           `<option value="${escHtml(group.id)}">${escHtml(group.label)}</option>`).join('')}</select>
       </div>
       <section id="observationPanel" class="bird-id-journal" role="tabpanel" aria-labelledby="observationTab-sound"></section>`;
@@ -131,14 +132,14 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
       const recentRows = byRecording.get(recordingId) || [];
       panel.innerHTML = `<div class="bird-id-summary">${appIcon('soundwave')}<div>
         <h2>${tally(species.size, 'soort', 'soorten')} via Sound ID</h2>
-        <p>${confirmed.size} zelf bevestigd</p><p>${detected(moments)} · ${recordings(records.length)}</p>
+        <p>${confirmed.size} ${th("zelf bevestigd")}</p><p>${detected(moments)} · ${recordings(records.length)}</p>
         </div></div>
-        ${recentRecording ? `<section class="bird-id-recent" id="birdIdRecent" tabindex="-1"><h2>Zojuist opgeslagen</h2>
+        ${recentRecording ? `<section class="bird-id-recent" id="birdIdRecent" tabindex="-1"><h2>${th("Zojuist opgeslagen")}</h2>
           ${playerMarkup({ recording: recentRecording, detectionTotal: recentRows
             .reduce((sum, sighting) => sum + sighting.birdId.moments.length, 0) }, true)}
           ${recentRows.length ? recentSightingsMarkup(recentRows, recordingId, recent.id) : ''}</section>` : ''}
-        <h2>Per gebied</h2>${shown.length ? shown.map(groupMarkup).join('') :
-          '<p class="bird-id-empty">Je hebt nog geen Bird ID-opnamen. Tik op + en kies Bird ID om een opname te maken.</p>'}`;
+        <h2>${th("Per gebied")}</h2>${shown.length ? shown.map(groupMarkup).join('') :
+          ("<p class=\"bird-id-empty\">" + th("Je hebt nog geen Bird ID-opnamen. Tik op + en kies Bird ID om een opname te maken.") + "</p>")}`;
       panel.querySelectorAll('[data-bird-id-species]').forEach(button => button.addEventListener('click', () =>
         onSearchSelect?.({ route: 'sightings', viewTab: 'sound', region: value,
           soundAreaId: button.dataset.birdIdGroup, soundSpeciesId: button.dataset.birdIdSpecies,
@@ -166,7 +167,7 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
     const number = group.recordings.length;
     const items = [...group.species].map(([id, entries]) => {
       const total = entries.reduce((sum, { sighting }) => sum + sighting.birdId.moments.length, 0);
-      const name = speciesById.get(id)?.nameNL ?? entries[0].sighting.speciesName;
+      const name = speciesName(speciesById.get(id)) || entries[0].sighting.speciesName;
       return `<li><button type="button" class="bird-id-list-row" id="soundRow-${escHtml(group.id)}-${escHtml(id)}"
         data-bird-id-species="${escHtml(id)}" data-bird-id-group="${escHtml(group.id)}">${birdIdPicture(id)}
         <span><strong>${escHtml(name)}</strong><small>${detected(total)}</small></span>${appIcon('chevronRight')}</button></li>`;
@@ -174,23 +175,23 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
     const empty = group.empty.filter(recording => recording.id !== recordingId);
     return `<section class="bird-id-group" data-sound-area="${escHtml(group.id)}" tabindex="-1">
       <header>${appIcon('pin')}<h3>${escHtml(group.label)}</h3><span>${recordings(number)}</span></header>
-      ${group.status === 'gps' ? '' : '<p class="bird-id-location-note">De opname is bewaard zonder bruikbare locatie voor gebiedsgroepering.</p>'}
+      ${group.status === 'gps' ? '' : ("<p class=\"bird-id-location-note\">" + th("De opname is bewaard zonder bruikbare locatie voor gebiedsgroepering.") + "</p>")}
       ${items.length ? `<ul>${items.join('')}</ul>` : ''}
-      ${empty.length ? `<details class="bird-id-empty-recordings"><summary>Opnamen zonder detecties</summary>
+      ${empty.length ? `<details class="bird-id-empty-recordings"><summary>${th("Opnamen zonder detecties")}</summary>
         ${empty.map(recording => playerMarkup({ recording })).join('')}</details>` : ''}</section>`;
   }
 
-  function recordingLabel({ birdId }) { return stamp.format(new Date(birdId.startedAt)); }
+  function recordingLabel({ birdId }) { return stamp(new Date(birdId.startedAt)); }
 
   function recentSightingsMarkup(rows, id, group) {
-    return `<section class="bird-id-group" aria-label="Waarnemingen in deze opname">
-      <header><h3>Waarnemingen in deze opname</h3></header>
+    return `<section class="bird-id-group" aria-label="${th("Waarnemingen in deze opname")}">
+      <header><h3>${th("Waarnemingen in deze opname")}</h3></header>
       <ul>${rows.map(row => `<li><button type="button" class="bird-id-list-row"
         data-bird-id-species="${escHtml(row.speciesId)}" data-bird-id-group="${escHtml(group)}">${birdIdPicture(row.speciesId)}
-        <span><strong>${escHtml(speciesById.get(row.speciesId)?.nameNL ?? row.speciesName)}</strong>
+        <span><strong>${escHtml(speciesName(speciesById.get(row.speciesId)) || row.speciesName)}</strong>
         <small>${countsForList(row) ? escHtml(OBSERVATION_METHODS[row.observationMethod] || methodLabel(row)) : 'Onbevestigde suggestie'}</small></span>
         ${appIcon('chevronRight')}</button></li>`).join('')}</ul>
-      ${birdIdReviewRows(rows, id).length ? '<button type="button" class="bird-id-secondary bird-id-review-entry" data-review-recording>Welke heb je ook gezien?</button>' : ''}
+      ${birdIdReviewRows(rows, id).length ? ("<button type=\"button\" class=\"bird-id-secondary bird-id-review-entry\" data-review-recording>" + th("Welke heb je ook gezien?") + "</button>") : ''}
     </section>`;
   }
 
@@ -207,21 +208,21 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
         ${audio.location.status === 'gps' ? `<button type="button" class="bird-id-secondary" data-recording-map
           data-recording-sighting="${escHtml(sighting?.id || '')}">${appIcon('pin')} ${escHtml(labelBirdIdLocation(audio))}</button>`
           : `<p>${escHtml(labelBirdIdLocation(audio))}</p>`}
-        ${audio.analysis === 'complete' ? '' : '<p>De analyse is onvolledig. De beschikbare resultaten zijn bewaard.</p>'}
-        <button type="button" class="bird-id-secondary" data-play-full>${appIcon('play')} Luister hele opname</button>
-        ${fragmentButtons ? `<div class="bird-id-fragments" aria-label="Detectiefragmenten">${fragmentButtons}</div>` : ''}
-        <audio controls preload="none" aria-label="Bird ID-opname" hidden></audio>
+        ${audio.analysis === 'complete' ? '' : ("<p>" + th("De analyse is onvolledig. De beschikbare resultaten zijn bewaard.") + "</p>")}
+        <button type="button" class="bird-id-secondary" data-play-full>${appIcon('play')} ${th("Luister hele opname")}</button>
+        ${fragmentButtons ? `<div class="bird-id-fragments" aria-label="${th("Detectiefragmenten")}">${fragmentButtons}</div>` : ''}
+        <audio controls preload="none" aria-label="${th("Bird ID-opname")}" hidden></audio>
         ${sighting ? `
           <div class="bird-id-recording__actions" data-observation-id="${escHtml(sighting.id)}">
             <p>${escHtml(methodLabel(sighting))} · <span data-confirmed>${countsForList(sighting) ? 'Zelf bevestigd' : 'Onbevestigd'}</span></p>
-            <button type="button" class="bird-id-secondary" data-confirm-sound ${countsForList(sighting) ? 'hidden' : ''}>Bevestig soort</button>
-            <button type="button" class="bird-id-secondary" data-review-recording ${reviewable ? '' : 'hidden'}>Welke heb je ook gezien?</button>
-            <button type="button" class="bird-id-secondary" data-add-sound-photo>${appIcon('camera')} Foto toevoegen</button>
+            <button type="button" class="bird-id-secondary" data-confirm-sound ${countsForList(sighting) ? 'hidden' : ''}>${th("Bevestig soort")}</button>
+            <button type="button" class="bird-id-secondary" data-review-recording ${reviewable ? '' : 'hidden'}>${th("Welke heb je ook gezien?")}</button>
+            <button type="button" class="bird-id-secondary" data-add-sound-photo>${appIcon('camera')} ${th("Foto toevoegen")}</button>
             <p data-photo-count ${mediaLabel(attachments) ? '' : 'hidden'}>${mediaLabel(attachments)}</p>
-            <button type="button" class="bird-id-secondary" data-add-sound-video>${appIcon('film')} Video toevoegen</button>
+            <button type="button" class="bird-id-secondary" data-add-sound-video>${appIcon('film')} ${th("Video toevoegen")}</button>
             <button type="button" class="bird-id-secondary" data-add-sound-pin>${appIcon('pin')} ${coords ? 'Pin wijzigen' : 'Pin toevoegen'}</button>
           </div>` : ''}
-        <button type="button" class="bird-id-secondary" data-remove-recording>Opname verwijderen</button>
+        <button type="button" class="bird-id-secondary" data-remove-recording>${th("Opname verwijderen")}</button>
         <p class="bird-id-play-status" role="status"></p>
       </div>
     </details>`;
@@ -261,7 +262,7 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
           releaseMedia();
           await deleteBirdIdRecording(element.dataset.recording);
           if (!closed) await load();
-        } catch (_) { notice.textContent = 'Opname kon niet worden verwijderd.'; }
+        } catch (_) { notice.textContent = t("Opname kon niet worden verwijderd."); }
         finally { button.disabled = false; }
       });
       element.addEventListener('toggle', () => {
@@ -273,7 +274,7 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
           clipLimit = undefined;
         }
       });
-      player.addEventListener('error', () => { if (media?.player === player) notice.textContent = 'Deze opname kan niet worden afgespeeld.'; });
+      player.addEventListener('error', () => { if (media?.player === player) notice.textContent = t("Deze opname kan niet worden afgespeeld."); });
       element.addEventListener('click', async event => {
         const button = event.target.closest('[data-play-full],[data-fragment-start]');
         if (!button) return;
@@ -292,7 +293,7 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
           clipLimit = button.dataset.fragmentEnd === undefined ? undefined : Number(button.dataset.fragmentEnd);
           await player.play();
         } catch (_) {
-          if (run === mediaGeneration && !closed) notice.textContent = 'Deze opname kan nu niet worden afgespeeld.';
+          if (run === mediaGeneration && !closed) notice.textContent = t("Deze opname kan nu niet worden afgespeeld.");
         }
       });
     }
@@ -300,7 +301,7 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
 
   function renderDetail(group, id, attachments, byRecording) {
     const entries = group.species.get(id);
-    const name = speciesById.get(id)?.nameNL ?? entries[0].sighting.speciesName;
+    const name = speciesName(speciesById.get(id)) || entries[0].sighting.speciesName;
     const total = entries.reduce((sum, { sighting }) => sum + sighting.birdId.moments.length, 0);
     const methods = new Set(entries.map(({ sighting }) => methodLabel(sighting)));
     const firstRecording = entries.find(({ recording }) => recording.id === recordingId)?.recording.id || entries[0].recording.id;
@@ -310,7 +311,7 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
         <figure>${birdIdPicture(id, true)}<figcaption>
           <strong>${methods.size === 1 ? escHtml([...methods][0]) : 'Via Bird ID'}</strong>
           <span>${appIcon('pin')} ${escHtml(group.label)}${group.status === 'gps' ? ` · circa ${BIRD_ID_AREA_METERS} m` : ''}</span>
-          ${group.status === 'gps' ? '<small>Gebaseerd op de opnamepositie van je toestel.</small>' : ''}
+          ${group.status === 'gps' ? ("<small>" + th("Gebaseerd op de opnamepositie van je toestel.") + "</small>") : ''}
         </figcaption></figure>
         <h2>${detected(total)} · ${recordings(entries.length)}</h2>
         ${entries.map(entry => playerMarkup({ ...entry, attachments: attachments?.get(entry.sighting.id),
@@ -335,16 +336,16 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
         button.disabled = true;
         notice.textContent = '';
         try { success(await apply()); }
-        catch (_) { notice.textContent = 'Opslaan lukt niet. Probeer het opnieuw.'; }
+        catch (_) { notice.textContent = t("Opslaan lukt niet. Probeer het opnieuw."); }
         finally { button.disabled = false; }
       };
       confirm.addEventListener('click', () => change(confirm, () =>
         updateSighting(sighting.id, { certainty: 'certain', identificationSource: 'birdnet', birdnetVerification: 'checked' }), () => {
-        actions.querySelector('[data-confirmed]').textContent = 'Zelf bevestigd';
+        actions.querySelector('[data-confirmed]').textContent = t("Zelf bevestigd");
         confirm.hidden = true;
         review.hidden = false;
         review.focus({ preventScroll: true });
-        notice.textContent = 'Soort bevestigd.';
+        notice.textContent = t("Soort bevestigd.");
       }));
       review.addEventListener('click', () => openReview(recording.id));
       for (const [kind, button, picker] of [['image', addPhoto, input], ['video', addVideo, videoInput]]) {
@@ -356,7 +357,7 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
             const label = actions.querySelector('[data-photo-count]');
             label.hidden = false;
             label.textContent = mediaLabel(items);
-            notice.textContent = kind === 'image' ? 'Foto gekoppeld aan deze waarneming.' : 'Video gekoppeld aan deze waarneming.';
+            notice.textContent = kind === 'image' ? t("Foto gekoppeld aan deze waarneming.") : t("Video gekoppeld aan deze waarneming.");
           });
           picker.value = '';
           picker.click();
@@ -375,7 +376,7 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
             change(pin, () => updateSighting(sighting.id, { lat, lon, pinAccuracyM: accuracyM, placeId: null }), updated => {
               pinned = updated;
               pin.innerHTML = `${appIcon('pin')} Pin wijzigen`;
-              notice.textContent = 'Privépin opgeslagen.';
+              notice.textContent = t("Privépin opgeslagen.");
             });
           },
         });

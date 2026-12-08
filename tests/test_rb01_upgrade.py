@@ -101,6 +101,7 @@ SEED = """async ({ sightings, places, drafts }) => {
   localStorage.setItem('birdspot-places', JSON.stringify({ places }));
   localStorage.setItem('birdspot-sighting-drafts', JSON.stringify(drafts));
   localStorage.setItem('birdspot-seen-species', JSON.stringify(['sp045', 'sp029']));
+  localStorage.setItem('birdspot-settings', JSON.stringify({ schemaVersion: 1, language: 'nl', appearance: 'medium', backupReminderDays: 7 }));
   localStorage.setItem('birdspot-welcome-seen', '1');
   const db = await new Promise((res, rej) => { const r = indexedDB.open('birdspot-library'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
   await new Promise((res, rej) => { const tx = db.transaction(['photos', 'places'], 'readwrite');
@@ -169,11 +170,12 @@ def main():
             p.wait_for_timeout(1500)
             after = p.evaluate(SNAP)
 
-            user_keys = ['birdspot-sightings', 'birdspot-places', 'birdspot-sighting-drafts', 'birdspot-seen-species']
+            user_keys = ['birdspot-sightings', 'birdspot-places', 'birdspot-sighting-drafts', 'birdspot-seen-species', 'birdspot-settings']
             changed = [k for k in user_keys if before['ls'].get(k) != after['ls'].get(k)]
             gone = sorted(set(before['ls']) - set(after['ls']))
-            check('U3', 'localStorage: waarnemingen (alle herkenningssoorten), plekken, concepten en gezien-lijst byte-gelijk; geen sleutel verdwenen',
-                  not changed and not gone, {'gewijzigd': changed, 'verdwenen': gone})
+            preferences = p.locator('html').get_attribute('lang') == 'nl' and p.locator('html').get_attribute('data-theme') == 'medium'
+            check('U3', 'localStorage: waarnemingen, plekken, concepten, gezien-lijst en instellingen byte-gelijk; taal en weergave actief',
+                  not changed and not gone and preferences, {'gewijzigd': changed, 'verdwenen': gone, 'voorkeuren': preferences})
             check('U4', 'IndexedDB: foto- en audioblob en plekkenstore onveranderd',
                   after['media'] == before['media'] and len(after['media']) == 2 and after['places'] == before['places'],
                   [m['id'] for m in after['media']])
@@ -239,9 +241,11 @@ def main():
             except Exception:
                 img_ok = False
             same_off = p.evaluate("() => localStorage.getItem('birdspot-sightings')") == before['ls']['birdspot-sightings']
+            preferences_offline = p.locator('html').get_attribute('lang') == 'nl' and p.locator('html').get_attribute('data-theme') == 'medium'
             ctx.set_offline(False)
-            check('U7', f'offline na update: start op {NEW_VERSION}, {len(DATA)} registraties, detail en gidsfoto, gegevens gelijk',
-                  NEW_VERSION in v_off and n_cards == len(DATA) and detail_ok and img_ok and same_off, (v_off, n_cards, detail_ok, img_ok))
+            check('U7', f'offline na update: start op {NEW_VERSION}, {len(DATA)} registraties, detail en gidsfoto, gegevens en voorkeuren gelijk',
+                  NEW_VERSION in v_off and n_cards == len(DATA) and detail_ok and img_ok and same_off and preferences_offline,
+                  (v_off, n_cards, detail_ok, img_ok, preferences_offline))
             ctx.close()
 
             # ── U8 schone installatie ─────────────────────────────────

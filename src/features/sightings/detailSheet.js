@@ -1,3 +1,4 @@
+import { th, t } from '../../services/locale.js';
 /**
  * Waarneming detail — bottom sheet (Fase D)
  * Toont alle velden van een opgeslagen waarneming (v2 schema).
@@ -96,7 +97,7 @@ export async function openDetailSheet(sighting, options = {}) {
         ${menu}
       </div>`}
       <div class="sheet__content" id="detailSheetContent">
-        ${example ? '<p class="observation-example-note">Voorbeeldgegevens</p>' : ''}
+        ${example ? ("<p class=\"observation-example-note\">" + th("Voorbeeldgegevens") + "</p>") : ''}
         ${mount ? `${cover}<div class="observation-detail__species"><h2>${escHtml(speciesName)}</h2>${scientificName}</div>` : scientificName + cover}
         ${_renderSummary(sighting, photos, new Map(places.map(item => [item.id, item])), mapTarget, Boolean(mount))}
         ${onNavigate && position?.status === 'gps' ? '<button type="button" class="btn-secondary" id="detailOpenRecordingMap">Opnamepositie op de kaart</button>' : ''}
@@ -104,14 +105,14 @@ export async function openDetailSheet(sighting, options = {}) {
         ${example ? '' : `<button type="button" class="btn-secondary detail-edit-btn" id="detailRecordingPin">${mapTarget ? 'Pin wijzigen' : 'Pin toevoegen'}</button>`}` : ''}
         ${mount ? menu : ''}
         ${example ? '' : `<details class="observation-detail__add">
-          <summary class="observation-gold">${appIcon('camera')} Media toevoegen</summary>
+          <summary class="observation-gold">${appIcon('camera')} ${th("Media toevoegen")}</summary>
           <p>Bij deze waarneming van ${escHtml(speciesName)}</p>
           <div>${MEDIA_CHOICES.map(({ label, id, icon }) =>
             `<button type="button" id="detailAdd${id}">${appIcon(icon)} ${label}</button>`).join('')}</div>
         </details>
         <button type="button" id="detailChangeCover">Omslag wijzigen</button>
         <p id="detailMediaStatus" role="status"></p>`}
-        ${onNavigate && species ? '<button type="button" id="detailOpenSpecies">Bekijk soort in de gids</button>' : ''}
+        ${onNavigate && species ? ("<button type=\"button\" id=\"detailOpenSpecies\">" + th("Bekijk soort in de gids") + "</button>") : ''}
         ${_renderDetailBody(sighting, photos, audio, urls, Boolean(example))}
       </div>
     </div>`;
@@ -275,7 +276,7 @@ export async function openDetailSheet(sighting, options = {}) {
     if (!await confirmRecordingRemoval() || closed) return;
     button.disabled = true;
     try { await deleteBirdIdRecording(recordingId); await redraw('Opname verwijderd. Detecties zijn behouden.'); }
-    catch (_) { mediaStatus.textContent = 'Opname kon niet worden verwijderd.'; }
+    catch (_) { mediaStatus.textContent = t("Opname kon niet worden verwijderd."); }
     finally { button.disabled = false; }
   });
 
@@ -402,7 +403,7 @@ function _renderDetailBody(s, photos, audio, urls, readOnly) {
         // UX-03B: één statusbron; dezelfde tekst als lijst, kaart, soortkaart en filter.
         const st = verificationStatus(s);
         return `
-        <div class="detail-field detail-field--status" data-status="${st.key}"><div class="detail-field__label">Herkenning</div>
+        <div class="detail-field detail-field--status" data-status="${st.key}"><div class="detail-field__label">${th("Herkenning")}</div>
           <div class="detail-field__value"><span class="detail-status detail-status--${st.tone}">${appIcon('shield')} ${escHtml(st.label)}</span></div>
           ${st.hint ? `<p class="detail-field__hint">${escHtml(st.hint)}</p>` : ''}
           ${!readOnly && (st.key === 'check-unknown' || isBirdIdObservation(s) && st.key === 'birdnet-suggested') ? `<button type="button" class="btn-secondary detail-selfcheck-btn" id="detailSelfCheck">${appIcon('shield')} Identificatie zelf controleren</button>` : ''}
@@ -473,7 +474,7 @@ function _renderDetailBody(s, photos, audio, urls, readOnly) {
           ${birdId && url ? `<div class="detail-fragments">${s.birdId.moments.map(({ start, end }) =>
             `<button type="button" class="btn-secondary detail-edit-btn" data-clip-start="${start}" data-clip-end="${end}">
               ${appIcon('play')} ${elapsedLabel(Math.floor(start))}–${elapsedLabel(Math.ceil(end))}</button>`).join('')}</div>
-            <button type="button" class="btn-secondary detail-edit-btn" id="detailRemoveBirdIdAudio">Opname verwijderen</button>` : ''}
+            <button type="button" class="btn-secondary detail-edit-btn" id="detailRemoveBirdIdAudio">${th("Opname verwijderen")}</button>` : ''}
         </div>`;
       }).join('')}
     </div>` : ''}`;
@@ -494,7 +495,7 @@ function _renderSummary(s, photos, places, mapTarget, collectionDetail) {
         <input id="detailPlaceInput" maxlength="80" autocomplete="off" placeholder="Bijv. Kijkhut Zuid" enterkeyhint="done">
         <span class="detail-place-form__actions">
           <button type="submit" class="btn-primary">Bewaar</button>
-          <button type="button" class="btn-secondary" id="detailPlaceCancel">Annuleer</button>
+          <button type="button" class="btn-secondary" id="detailPlaceCancel">${th("Annuleer")}</button>
         </span>
         <span class="detail-place-form__hint">Geldt voor alle waarnemingen op deze plek.</span>
       </form>`,
@@ -531,11 +532,11 @@ function _renderSummary(s, photos, places, mapTarget, collectionDetail) {
     <dl class="detail-summary" aria-label="Samenvatting">
       <div class="detail-summary__row"><dt>${observationIcon(observationMethodKey(s))}<span class="visually-hidden">Waargenomen via</span></dt>
         <dd><span class="sighting-evidence-detail" data-observation-method="${observationMethodKey(s)}">${escHtml(methodLabel(s))}</span>
-          ${hasOwnPhoto ? `<span class="observation-detail__photo-badge">${appIcon('camera')} Foto</span>` : ''}</dd></div>
+          ${hasOwnPhoto ? `<span class="observation-detail__photo-badge">${appIcon('camera')} ${th("Foto")}</span>` : ''}</dd></div>
       <div class="detail-summary__row"><dt>${appIcon('calendar')}<span class="visually-hidden">Wanneer</span></dt>
         <dd>${escHtml(dateStr || 'Geen datum')}</dd></div>
-      <div class="detail-summary__row detail-summary__row--where" data-place-kind="${where.kind}"><dt>${appIcon('pin')}<span class="visually-hidden">Waar</span></dt>
-        <dd><div class="detail-place-value">${whereText}</div>${mapTarget ? '<button type="button" id="detailOpenMap">Bekijk op de kaart</button>' : ''}</dd></div>
+      <div class="detail-summary__row detail-summary__row--where" data-place-kind="${where.kind}"><dt>${appIcon('pin')}<span class="visually-hidden">${th("Waar")}</span></dt>
+        <dd><div class="detail-place-value">${whereText}</div>${mapTarget ? ("<button type=\"button\" id=\"detailOpenMap\">" + th("Bekijk op de kaart") + "</button>") : ''}</dd></div>
       ${st.key !== 'self' && st.key !== 'unrecorded' ? `<div class="detail-summary__row"><dt>${appIcon('shield')}<span class="visually-hidden">Hoe zeker</span></dt>
         <dd>${sure}</dd></div>` : ''}
     </dl>`;
@@ -585,7 +586,7 @@ function _openVideoLightbox(url, trigger) {
   lb.innerHTML = `
     <video src="${escHtml(url)}" controls autoplay playsinline
            style="max-width:100%;max-height:90vh;border-radius:8px"></video>
-    <button class="lightbox__close" aria-label="Sluiten">
+    <button class="lightbox__close" aria-label="${th("Sluiten")}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
         style="width:20px;height:20px">
         <line x1="18" y1="6" x2="6" y2="18"/>
@@ -623,8 +624,8 @@ function _confirm(title, message) {
         <div class="confirm-dialog__title" id="confirmTitle">${escHtml(title)}</div>
         <div class="confirm-dialog__body"  id="confirmMsg">${escHtml(message)}</div>
         <div class="confirm-dialog__actions">
-          <button class="btn-secondary confirm-cancel" type="button">Annuleer</button>
-          <button class="btn-danger   confirm-ok"     type="button">Verwijderen</button>
+          <button class="btn-secondary confirm-cancel" type="button">${th("Annuleer")}</button>
+          <button class="btn-danger   confirm-ok"     type="button">${th("Verwijderen")}</button>
         </div>
       </div>`;
     document.body.appendChild(dlg);

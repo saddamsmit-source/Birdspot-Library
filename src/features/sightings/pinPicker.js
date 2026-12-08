@@ -1,3 +1,4 @@
+import { t, th } from '../../services/locale.js';
 /**
  * Pinkiezer (K2): vaste pin in het midden; schuif en zoom de kaart eronder.
  * Coördinaten handmatig invullen blijft mogelijk (ook offline, zonder Leaflet).
@@ -5,7 +6,6 @@
  */
 import { ensureLeaflet } from '../map/view.js';
 import { centerPinMarkup, attachBaseLayers, pinAccuracyM, accuracyLabel, MAX_PIN_ACCURACY_M, LAYERS } from '../map/centerPin.js';
-import { escHtml as escAttr } from '../../utils/html.js';
 
 const valid=(a,b)=>Number.isFinite(a)&&a>=-90&&a<=90&&Number.isFinite(b)&&b>=-180&&b<=180;
 // GPS-01: optionele teksten zodat dezelfde kaartkiezer ook een plek voor weer en zon kan kiezen.
@@ -21,22 +21,22 @@ export function openPinPicker({lat=null,lon=null,onConfirm=()=>{},onClose=()=>{}
   host.classList.toggle('manual-pin-with-controls', zoomControl);
   host.innerHTML=
     '<div class="manual-pin-backdrop"></div>'+
-    '<div class="manual-pin-sheet" role="dialog" aria-modal="true" aria-label="'+escAttr(ariaLabel)+'">'+
+    '<div class="manual-pin-sheet" role="dialog" aria-modal="true" aria-label="'+th(ariaLabel)+'">'+
       '<header class="manual-pin-header"><div><span class="signature-kicker">AVIANDRA / BIRD EXPLORER</span>'+
-        '<h2>'+escAttr(title)+'</h2>'+
-        '<p>'+escAttr(intro)+'</p></div>'+
-        '<button id="pinCancel" type="button" aria-label="Sluit kaartkiezer">×</button></header>'+
-      '<div class="manual-pin-mapwrap"><div id="pinLocationMap" class="manual-pin-map" aria-label="Kaart; de pin in het midden is de gekozen plek"></div>'+
+        '<h2>'+th(title)+'</h2>'+
+        '<p>'+th(intro)+'</p></div>'+
+        '<button id="pinCancel" type="button" aria-label="'+th('Sluit kaartkiezer')+'">×</button></header>'+
+      '<div class="manual-pin-mapwrap"><div id="pinLocationMap" class="manual-pin-map" aria-label="'+th('Kaart; de pin in het midden is de gekozen plek')+'"></div>'+
         centerPinMarkup('pinCenterPin')+
-        '<button type="button" class="map-icon-btn map-layer-btn manual-pin-layer" id="pinLayerBtn" aria-pressed="false"><span id="pinLayerLabel">Luchtfoto</span></button></div>'+
-      '<p id="pinMapStatus" class="manual-pin-status" role="status">Kaart wordt geladen…</p>'+
+        ("<button type=\"button\" class=\"map-icon-btn map-layer-btn manual-pin-layer\" id=\"pinLayerBtn\" aria-pressed=\"false\"><span id=\"pinLayerLabel\">" + th("Luchtfoto") + "</span></button></div>")+
+      '<p id="pinMapStatus" class="manual-pin-status" role="status">'+th('Kaart wordt geladen…')+'</p>'+
       '<div class="manual-pin-coords">'+
-        '<label>Breedtegraad<input id="pinLat" type="number" step="any" min="-90" max="90" inputmode="decimal" placeholder="bijv. 51.59"></label>'+
-        '<label>Lengtegraad<input id="pinLon" type="number" step="any" min="-180" max="180" inputmode="decimal" placeholder="bijv. 5.09"></label>'+
+        '<label>'+th('Breedtegraad')+'<input id="pinLat" type="number" step="any" min="-90" max="90" inputmode="decimal" placeholder="'+th('bijv. {value}', { value:'51.59' })+'"></label>'+
+        '<label>'+th('Lengtegraad')+'<input id="pinLon" type="number" step="any" min="-180" max="180" inputmode="decimal" placeholder="'+th('bijv. {value}', { value:'5.09' })+'"></label>'+
       '</div>'+
-      '<p class="manual-pin-tip">'+escAttr(tip)+'</p>'+
-      '<footer class="manual-pin-actions"><button id="pinClear" type="button"'+(showClear?'':' hidden')+'>Verwijder pin</button>'+
-        '<button id="pinConfirm" type="button" disabled>'+escAttr(confirmLabel)+'</button></footer></div>';
+      '<p class="manual-pin-tip">'+th(tip)+'</p>'+
+      '<footer class="manual-pin-actions"><button id="pinClear" type="button"'+(showClear?'':' hidden')+'>'+th('Verwijder pin')+'</button>'+
+        '<button id="pinConfirm" type="button" disabled>'+th(confirmLabel)+'</button></footer></div>';
   document.body.appendChild(host);
   const inputLat=host.querySelector('#pinLat'),inputLon=host.querySelector('#pinLon');
   const editingCoordinates=()=>document.activeElement===inputLat||document.activeElement===inputLon;
@@ -60,8 +60,8 @@ export function openPinPicker({lat=null,lon=null,onConfirm=()=>{},onClose=()=>{}
       place(c.lat,c.lng,true);
     }
     status.textContent=accuracy<=MAX_PIN_ACCURACY_M
-      ? 'Pin op '+accuracyLabel(accuracy)+'. Schuif tot hij precies goed staat.'
-      : 'Zoom verder in om nauwkeurig te pinnen ('+accuracyLabel(accuracy)+').';
+      ? t('Pin op {accuracy}. Schuif tot hij precies goed staat.', { accuracy:accuracyLabel(accuracy) })
+      : t('Zoom verder in om nauwkeurig te pinnen ({accuracy}).', { accuracy:accuracyLabel(accuracy) });
   }
   const initialValid=valid(chosenLat,chosenLon);
   if(initialValid){inputLat.value=String(chosenLat);inputLon.value=String(chosenLon);}
@@ -77,7 +77,7 @@ export function openPinPicker({lat=null,lon=null,onConfirm=()=>{},onClose=()=>{}
       try{map.setView([a,b],Math.max(map.getZoom(),16),{reset:true});}
       finally{suppress=false;}
     }
-    status.textContent=valid(a,b)?'Pin gereed':'Vul geldige coördinaten in, of schuif de kaart onder de pin.';
+    status.textContent=t(valid(a,b)?'Pin gereed':'Vul geldige coördinaten in, of schuif de kaart onder de pin.');
   };
   inputLat.addEventListener('input',onInputs);inputLon.addEventListener('input',onInputs);
   const onKey=e=>{if(e.key==='Escape')close();};
@@ -94,7 +94,7 @@ export function openPinPicker({lat=null,lon=null,onConfirm=()=>{},onClose=()=>{}
   host.querySelector('#pinCancel').addEventListener('click',close);
   host.querySelector('#pinClear').addEventListener('click',()=>{
     inputLat.value='';inputLon.value='';onInputs();
-    status.textContent='Pin verwijderd. Kies opnieuw op de kaart of vul coördinaten in.';
+    status.textContent=t('Pin verwijderd. Kies opnieuw op de kaart of vul coördinaten in.');
   });
   confirm.addEventListener('click',()=>{
     if(!valid(chosenLat,chosenLon))return;
@@ -114,7 +114,7 @@ export function openPinPicker({lat=null,lon=null,onConfirm=()=>{},onClose=()=>{}
       const layerBtn=host.querySelector('#pinLayerBtn');
       const toggle=attachBaseLayers(map,window.L,current=>{
         layerBtn.setAttribute('aria-pressed',String(current==='luchtfoto'));
-        host.querySelector('#pinLayerLabel').textContent=current==='luchtfoto'?LAYERS.kaart.label:LAYERS.luchtfoto.label;
+        host.querySelector('#pinLayerLabel').textContent=t(current==='luchtfoto'?LAYERS.kaart.label:LAYERS.luchtfoto.label);
       });
       layerBtn.addEventListener('click',()=>toggle());
       host.querySelector('#pinCenterPin').hidden=false;
@@ -128,11 +128,11 @@ export function openPinPicker({lat=null,lon=null,onConfirm=()=>{},onClose=()=>{}
       map.on('move',fromCenter);map.on('zoomend',fromCenter);
       if(typed){
         place(chosenLat,chosenLon);
-      }else if(!hasCenter){accuracyM=pinAccuracyM(center[0],8);place(NaN,NaN);status.textContent='Zoom in en schuif de kaart tot de pin op de plek van de vogel staat.';}
+      }else if(!hasCenter){accuracyM=pinAccuracyM(center[0],8);place(NaN,NaN);status.textContent=t('Zoom in en schuif de kaart tot de pin op de plek van de vogel staat.');}
       else fromCenter();
       setTimeout(()=>{if(!destroyed)map?.invalidateSize();},100);
     }catch(_){
-      if(!destroyed)status.textContent='Kaart niet beschikbaar. Coördinaten handmatig invullen werkt ook offline.';
+      if(!destroyed)status.textContent=t('Kaart niet beschikbaar. Coördinaten handmatig invullen werkt ook offline.');
     }
   })();
   host.querySelector('#pinCancel').focus();

@@ -10,7 +10,6 @@
  */
 
 import { installNavigation, recordRoute } from './services/navigation.js';
-import './services/gestures.js';
 
 import { renderHome }       from './features/home/view.js';
 import { renderSpecies }    from './features/species/view.js';
@@ -34,6 +33,7 @@ import { OBSERVATION_METHOD_COLORS } from './features/sightings/evidence.js';
 import { drawAccountButton } from './features/profile/avatar.js';
 import { isObservationExample, observationExample } from './features/sightings/observationExample.js';
 import { appIcon } from './utils/icons.js';
+import { t, th } from './services/locale.js';
 
 const startupUrl = new URL(location.href);
 const example = isObservationExample(startupUrl) ? observationExample : null;
@@ -122,7 +122,7 @@ export function navigate(route, { force = false, history: addHistory = true, tar
   backButton.querySelector('.app-backbar__icon').innerHTML = route === 'sightings' || route === 'species' ? appIcon('arrowLeft') : '‹';
   observationTitle.hidden = route !== 'sightings';
   speciesBrand.hidden = route !== 'species';
-  observationTitleText.textContent = 'Mijn waarnemingen';
+  observationTitleText.textContent = t('Mijn waarnemingen');
   accountButton.hidden = route === 'profile';
   const saved = routeViews.get(currentEntry);
   if (saved?.mapView && route === 'map' && !direct) target = { ...target, mapView: saved.mapView };
@@ -154,10 +154,15 @@ export function navigate(route, { force = false, history: addHistory = true, tar
     observationTitleText.textContent = title;
     if (focus) observationTitle.focus({ preventScroll: true });
   };
-  try { result = ROUTES[route].render(screen, { ...target, example, rememberTarget, setObservationTitle, onSearchSelect: selectSearchResult }); }
+  const onLanguageChange = () => {
+    rememberTarget({ profileLanguageOpen: true });
+    navigate(route, { force: true, history: false });
+  };
+  try { result = ROUTES[route].render(screen, { ...target, example, rememberTarget, setObservationTitle,
+    onSearchSelect: selectSearchResult, onLanguageChange }); }
   catch (error) {
     console.error('[Aviandra] Scherm openen mislukt:', route, error);
-    screen.innerHTML = '<section class="route-recovery"><h1>Dit scherm kon niet worden geopend</h1><p>Je gegevens zijn niet verwijderd. Probeer het scherm opnieuw te openen.</p><button type="button">Opnieuw proberen</button></section>';
+    screen.innerHTML = ("<section class=\"route-recovery\"><h1>" + th("Dit scherm kon niet worden geopend") + "</h1><p>" + th("Je gegevens zijn niet verwijderd. Probeer het scherm opnieuw te openen.") + "</p><button type=\"button\">" + th("Opnieuw proberen") + "</button></section>");
     screen.querySelector('button').addEventListener('click',()=>navigate(route,{force:true,history:false}));
   }
   // Sla cleanup-functie op als de render er één retourneert (bijv. renderHome)
@@ -192,7 +197,7 @@ export function navigate(route, { force = false, history: addHistory = true, tar
   if (target.section && route !== 'map' && (direct || !saved)) {
     Promise.resolve(ready).then(() => {
       if (screen.isConnected) focusSection(screen, target.section);
-    }).catch(() => showToast('Dit onderdeel kon niet worden geopend.', 'error'));
+    }).catch(() => showToast(t("Dit onderdeel kon niet worden geopend."), 'error'));
   }
   if (!addHistory && saved?.insightAction && route === 'insights') {
     Promise.resolve(ready).then(() => {
@@ -277,12 +282,12 @@ document.getElementById('fab').addEventListener('click', () => {
     onSoundSaved: sightings => {
       if (!sightings.length) {
         navigate('species', { force: true });
-        showToast('Eigen opname bij Mijn soortgeluiden bewaard', 'success');
+        showToast(t("Eigen opname bij Mijn soortgeluiden bewaard"), 'success');
         return;
       }
       navigate('map', { force: true, target: { sightingId: sightings[0].id } });
       const count = sightings.length;
-      showToast(count === 1 ? 'Waarneming gepind' : `${count} waarnemingen gepind`, 'success');
+      showToast(count === 1 ? t("Waarneming gepind") : `${count} waarnemingen gepind`, 'success');
     },
   });
 });
@@ -320,7 +325,7 @@ if (example) {
   document.getElementById('birdspotSplashSkip')?.click();
   document.getElementById('birdspotSplash')?.remove();
   document.getElementById('main-view').blur();
-  observationTitle.insertAdjacentHTML('beforeend', '<small class="observation-example-note">Voorbeeldgegevens</small>');
+  observationTitle.insertAdjacentHTML('beforeend', ("<small class=\"observation-example-note\">" + th("Voorbeeldgegevens") + "</small>"));
   if (initialRoute !== 'sightings') recordRoute('sightings', true);
   navigate('sightings', { history: false });
 } else await startApp(initialRoute);
@@ -332,18 +337,18 @@ async function startApp(initialRoute) {
   // Ronde 2B-afronding: plekken uit IndexedDB laden (en migreren) vóór de eerste weergave.
   // Hangt de database (bijv. een oudere versie in een ander tabblad blokkeert de upgrade), dan na
   // 1,5 s toch starten; schrijven wacht dan op IndexedDB en verliest niets.
-  addEventListener('birdspot-db-blocked', () => showToast('Sluit andere Aviandra-tabbladen om de update af te ronden', 'warn', 6000));
+  addEventListener('birdspot-db-blocked', () => showToast(t("Sluit andere Aviandra-tabbladen om de update af te ronden"), 'warn', 6000));
   // Herstelronde 2B (P1): een import of Terugzetten die door een weggevallen tabblad niet afkwam, eerst
   // afronden (terug- of doorrollen) onder de datalock — dus na een lopende bewerking in een ander tabblad.
   // Staat de markering, dan wacht de app daar volledig op vóór hij gegevens gebruikt of wijzigt.
   const recovery = withDataLock(() => recoverOperations()).catch(error => {
     console.error('[journaal] herstel', error);
-    showToast('Een onderbroken herstelactie kon niet worden afgerond. Herlaad Aviandra.', 'error', 8000);
+    showToast(t("Een onderbroken herstelactie kon niet worden afgerond. Herlaad Aviandra."), 'error', 8000);
   });
   // Een schrijver die op een halve herstelstand stuitte (favorieten e.d.): melden en het herstel afronden.
   let recoveryNotice = null;
   addEventListener('birdspot-recovery-pending', () => {
-    showToast('Een onderbroken herstelactie wordt eerst afgerond. Er is niets gewijzigd; probeer het zo opnieuw.', 'warn', 6000);
+    showToast(t("Een onderbroken herstelactie wordt eerst afgerond. Er is niets gewijzigd; probeer het zo opnieuw."), 'warn', 6000);
     recoveryNotice ??= withDataLock(() => recoverOperations()).catch(error => console.error('[journaal] herstel', error)).finally(() => { recoveryNotice = null; });
   });
   if (hasPendingMarker()) await recovery;

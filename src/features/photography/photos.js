@@ -1,3 +1,4 @@
+import { th } from '../../services/locale.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
@@ -21,7 +22,7 @@ const IMAGES = {
 export function photographyImage(key, className = '', { decorative = false, lazy = false } = {}) {
   const photo = IMAGES[key];
   if (!photo) return `<span class="${className} photo-image--pending"${decorative ? ' aria-hidden="true"' : ''}>
-    ${appIcon('camera')}${decorative ? '' : '<span>Foto volgt</span>'}</span>`;
+    ${appIcon('camera')}${decorative ? '' : ("<span>" + th("Foto volgt") + "</span>")}</span>`;
   return `<img class="${className}" src="${assetUrl(photo.path)}" alt="${decorative ? '' : escHtml(photo.alt)}"
     decoding="async"${lazy ? ' loading="lazy"' : ''}>`;
 }

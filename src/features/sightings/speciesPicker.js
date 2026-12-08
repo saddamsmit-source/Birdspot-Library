@@ -1,3 +1,5 @@
+import { localeId, speciesName, speciesNames, th } from '../../services/locale.js';
+import { normalizeSearch } from './sightingQuery.js';
 /**
  * Soorten-picker sheet — Stap 5
  * Geeft een bottom sheet met zoekbalk en scrollbare lijst.
@@ -27,10 +29,10 @@ export function openSpeciesPicker(onSelect, { recentIds = [], suggestedIds = [],
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="spPickerTitle">
       <div class="sheet__handle"></div>
       <div class="sheet__header">
-        <h2 class="sheet__title" id="spPickerTitle">Kies soort</h2>
-        <button class="btn-close detail-close-btn" id="spPickerClose" type="button" aria-label="Soortkeuze sluiten">
+        <h2 class="sheet__title" id="spPickerTitle">${th("Kies soort")}</h2>
+        <button class="btn-close detail-close-btn" id="spPickerClose" type="button" aria-label="${th("Soortkeuze sluiten")}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-          <span>Sluiten</span>
+          <span>${th("Sluiten")}</span>
         </button>
       </div>
       <div class="sheet__content">
@@ -41,13 +43,13 @@ export function openSpeciesPicker(onSelect, { recentIds = [], suggestedIds = [],
               <circle cx="11" cy="11" r="8"/>
               <line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
-            <input type="search" id="spPickerSearch" class="species-search" aria-label="Zoek soort"
-              placeholder="Zoek soort of wetenschappelijke naam…"
+            <input type="search" id="spPickerSearch" class="species-search" aria-label="${th("Zoek soort")}"
+              placeholder="${th("Zoek soort of wetenschappelijke naam…")}"
               autocomplete="off" inputmode="search">
           </div>
-          ${recent.length ? `<div id="spPickerRecent" class="sp-recent" role="group" aria-label="Recent gekozen soorten">
-            <span class="sp-recent__label">Recent</span>
-            ${recent.map(sp => `<button type="button" class="sp-recent__chip" data-recent-id="${sp.id}">${escHtml(sp.nameNL)}</button>`).join('')}
+          ${recent.length ? `<div id="spPickerRecent" class="sp-recent" role="group" aria-label="${th("Recent gekozen soorten")}">
+            <span class="sp-recent__label">${th("Recent")}</span>
+            ${recent.map(sp => `<button type="button" class="sp-recent__chip" data-recent-id="${sp.id}">${escHtml(speciesName(sp))}</button>`).join('')}
           </div>` : ''}
           <div id="spPickerList" class="species-list"></div>
         </div>
@@ -123,12 +125,10 @@ export function openSpeciesPicker(onSelect, { recentIds = [], suggestedIds = [],
 }
 
 export function searchPickerSpecies(query, excludeSpeciesId) {
-  const q = query.toLowerCase().trim();
+  const q = normalizeSearch(query);
   return SPECIES.filter(s => s.id !== excludeSpeciesId && (
     !q ||
-    s.nameNL.toLowerCase().includes(q) ||
-    s.nameSci.toLowerCase().includes(q) ||
-    (s.nameEN || '').toLowerCase().includes(q)
+    speciesNames(s).some(label => normalizeSearch(label).includes(q))
   ));
 }
 
@@ -137,7 +137,7 @@ function renderOpts(ov, query, excludeSpeciesId, suggestedIds) {
   const list = ov.querySelector('#spPickerList');
   if (!hits.length) {
     list.innerHTML = `<div class="empty-state" style="padding-top:32px">
-      <p>Geen soort gevonden voor "${escHtml(query)}"</p></div>`;
+      <p>${th('Geen soort gevonden voor “{query}”', { query })}</p></div>`;
     return;
   }
   const found = new Map(hits.map(bird => [bird.id,bird]));
@@ -154,16 +154,16 @@ function renderOpts(ov, query, excludeSpeciesId, suggestedIds) {
   // Nederlandse naam, niet op database-volgorde of ID.
   const families = Object.entries(byFamily)
     .sort((a, b) => a[0].localeCompare(b[0], 'nl'))
-    .map(([name, birds]) => [name,[...birds].sort((a, b) => a.nameNL.localeCompare(b.nameNL, 'nl'))]);
+    .map(([name, birds]) => [name,[...birds].sort((a, b) => speciesName(a).localeCompare(speciesName(b), localeId()))]);
   const groups = suggested.length ? [['Gecontroleerde suggesties',suggested], ...families] : families;
   list.innerHTML = groups.map(([fam, birds], index) => `
     <div class="species-group"${index === 0 && suggested.length ? ' data-compare-suggestions' : ''}>
-      <div class="species-group__label">${escHtml(fam)}</div>
+      <div class="species-group__label">${th(fam)}</div>
       ${birds.map(s => `
         <div class="species-row" data-id="${s.id}" role="option" tabindex="0">
           <div class="species-row__icon bird-placeholder" aria-hidden="true">${appIcon('bird')}</div>
           <div class="species-row__body">
-            <div class="species-row__name">${escHtml(s.nameNL)}</div>
+            <div class="species-row__name">${escHtml(speciesName(s))}</div>
             <div class="species-row__sci">${escHtml(s.nameSci)}</div>
           </div>
         </div>`).join('')}

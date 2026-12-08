@@ -78,9 +78,16 @@ def update(browser, url, release):
         page.locator('[data-route="profile"]').click()
         version = page.locator('#appVersion')
         expect(version).to_have_attribute('data-version', release['base'])
-        button = page.locator('#profileUpdate')
+        app_status = page.locator('section[aria-labelledby="profileStatusHeading"]')
+        button = app_status.get_by_role('button', name='Nu bijwerken', exact=True)
         status = page.locator('#profileUpdateStatus')
-        assert button.bounding_box()['y'] < 315
+        expect(app_status.get_by_role('heading', name='Appstatus')).to_be_visible()
+        button.scroll_into_view_if_needed()
+        assert button.evaluate("""el => {
+          const box = el.getBoundingClientRect(), nav = document.querySelector('#app-nav').getBoundingClientRect();
+          return box.top >= 0 && box.bottom <= nav.top + 1 && box.height >= 44 &&
+            el.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2));
+        }""")
         button.click()
         expect(status).to_have_text('Je gebruikt de nieuwste versie.')
         context.set_offline(True)

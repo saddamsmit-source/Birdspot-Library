@@ -7,13 +7,30 @@
   --guide-muted:#c6c1b6;
   --guide-line:#6e6a60;
   --guide-gold:#ebc777;
-  --guide-selected:var(--guide-gold);
+  --guide-selected:var(--aviandra-gold);
   --guide-selected-ink:#211b0e;
+  --guide-scheme:dark;
   --guide-gutter:clamp(12px,4vw,25px);
 }
 .guide-page, .guide-detail, .guide-comparison-picker {
   color:var(--guide-ink);
-  color-scheme:dark;
+  color-scheme:var(--guide-scheme);
+}
+:root[data-theme="medium"] :is(body:has(#appBackBar[data-active-route="species"]), .guide-page, .guide-detail, .guide-comparison-picker) {
+  --guide-ground:#292e2b;
+  --guide-card:#353e38;
+  --guide-soft:#404b44;
+  --guide-line:#869189;
+}
+:root[data-theme="light"] :is(body:has(#appBackBar[data-active-route="species"]), .guide-page, .guide-detail, .guide-comparison-picker) {
+  --guide-ground:#f8f4e8;
+  --guide-card:#fffcf4;
+  --guide-soft:#eaf0e6;
+  --guide-ink:#172820;
+  --guide-muted:#425d4d;
+  --guide-line:#7b8b81;
+  --guide-gold:#765322;
+  --guide-scheme:light;
 }
 #appBackBar[data-active-route="species"]:not([hidden]) {
   display:grid;
@@ -27,6 +44,7 @@
 }
 #appBackBar[data-active-route="species"] #appBack { grid-column:1;padding:0;justify-content:center;font-size:0; }
 #appBackBar[data-active-route="species"] #appBack span { color:inherit; }
+#appBackBar[data-active-route="species"] #appBack [data-ui-text] { display:none; }
 #appBackBar[data-active-route="species"] #appBack svg { width:24px;height:24px; }
 #appSpeciesBrand { grid-column:2;justify-content:center;font:700 clamp(1.3rem,6.8vw,2.1rem)/1 var(--font-display); }
 #appBackBar[data-active-route="species"] #appAccountButton { grid-column:3;margin:0;padding:0;min-width:44px;min-height:44px;background:transparent;border:0; }
@@ -43,7 +61,7 @@ body:has(#appBackBar[data-active-route="species"])::before { background:var(--gu
 #appBackBar[data-active-route="species"] ~ #app-nav .nav-item.active { color:var(--guide-gold); }
 #appBackBar[data-active-route="species"] ~ #app-nav .nav-item span { text-decoration:none; }
 #appBackBar[data-active-route="species"] ~ #app-nav .nav-fab-label { color:inherit; }
-#appBackBar[data-active-route="species"] ~ #app-nav .fab-nav { background:var(--guide-gold);color:var(--guide-selected-ink); }
+#appBackBar[data-active-route="species"] ~ #app-nav .fab-nav { background:var(--guide-selected);color:var(--guide-selected-ink); }
 .guide-detail,.guide-comparison-picker,body:has(.guide-detail.open) .m3d-overlay {
   --bg:var(--guide-ground);
   --surface:var(--guide-card);
@@ -62,6 +80,12 @@ body:has(#appBackBar[data-active-route="species"])::before { background:var(--gu
   --danger-ink:#f4a08a;
   --accent-soft:#1a3560;
   --guide-month-breed:#ff5548;
+}
+:root[data-theme="light"] :is(.guide-detail, .guide-comparison-picker) {
+  --warn-soft:#f7ead2;
+  --warn-ink:#684315;
+  --danger-ink:#8d2922;
+  --guide-month-breed:#b83229;
 }
 :where(.guide-page,.guide-detail) :is(button,input,select,a,summary,[tabindex]):focus-visible {
   outline:2px solid var(--guide-gold);
@@ -312,7 +336,8 @@ body:has(#appBackBar[data-active-route="species"])::before { background:var(--gu
   border-radius:4px;
   background:var(--guide-gold);
 }
-#guideCollectionTabs { display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); }
+#guideCollectionTabs { display:grid;grid-template-columns:repeat(3,minmax(0,1fr)); }
+#guideCollectionTabs button { padding-inline:4px; overflow-wrap:anywhere; }
 #guideAlphabet:empty { display:none; }
 #guideAlphabet select { min-height:44px;font-size:.81rem; }
 .guide-page .species-list { display:block;margin:0;padding:0; }
@@ -1174,13 +1199,17 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
   color:var(--guide-ink);border-color:var(--guide-line);opacity:1;cursor:default;
 }
 .guide-model-control small { grid-column:1 / -1;color:var(--guide-muted);font-size:.68rem; }
-.guide-quick-recognition { margin-block:12px; }
+.guide-quick-recognition {
+  margin-block:12px;
+  background:var(--guide-ground);
+  color:var(--guide-ink);
+}
 .guide-quick-recognition h3 { margin:0 0 4px;color:var(--guide-ink);font:700 clamp(1.22rem,5vw,1.7rem)/1.15 var(--font-display); }
 .guide-quick-recognition h3::after,
 #sdPanel-status .sd-h::after {
   content:"";display:block;width:34px;height:2px;margin-top:5px;border-radius:4px;background:var(--guide-gold);
 }
-.guide-quick-recognition .guide-fieldmarks { margin:0;padding-top:0;font:600 1.05rem/1.45 var(--font-display); }
+.guide-quick-recognition .guide-fieldmarks { margin:0;padding-top:0;color:inherit;font:600 1.05rem/1.45 var(--font-display); }
 .guide-detail-tiles button { min-height:53px; }
 .guide-detail-tiles button > span { min-width:0;display:grid;gap:3px; }
 .guide-detail-tiles button strong { line-height:1.13; }
@@ -1515,7 +1544,7 @@ body:has(.guide-detail.open) .signature-lightbox.sd-photo-viewer { background:va
 [data-species-life] .sd-fact strong { font:700 1.15rem/1.16 var(--font-display); }
 
 /* Verspreiding per soort */
-.guide-month-map { margin:0 0 10px;width:100%; }
+.guide-month-map { display:flow-root;margin:0 0 10px;width:100%; }
 .guide-map-context {
   display:flex;justify-content:space-between;align-items:center;gap:6px;
   min-height:28px;margin-bottom:8px;color:var(--guide-muted);font-size:.83rem;

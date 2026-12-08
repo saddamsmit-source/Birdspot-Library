@@ -49,7 +49,7 @@ ROWS = [
 ]
 WEATHER = dict(temperature_2m=6, apparent_temperature=4, weather_code=3, wind_speed_10m=2.3,
                relative_humidity_2m=88, is_day=1)
-ORDER = ['homeMoreFeatures', 'slideshow', 'home-phototip', 'home-weather', 'recentSection',
+ORDER = ['app-header', 'slideshow', 'home-identify', 'homeMoreFeatures', 'home-phototip', 'home-weather', 'recentSection',
          'stat-photos', 'monthlySection', 'hotspotsSection']
 
 
@@ -228,12 +228,19 @@ def check_weather(browser, url):
     assert title['x'] + title['width'] <= chip['x'] + 1 or title['y'] + title['height'] <= chip['y'] + 1, 'titel en plekkeuze overlappen'
     # Bredere letters (ander toestel-/CI-lettertype): de plekkeuze schuift gemeten onder de titel.
     label = page.locator('#homeWeatherToggle .home-disclosure__label')
-    label.evaluate("el => { el.style.fontSize = '1.7rem'; }")
-    page.wait_for_function("() => document.querySelector('.home-weather__bar').classList.contains('is-stacked')", timeout=3000)
-    title, chip = label.bounding_box(), pick.bounding_box()
-    assert title['y'] + title['height'] <= chip['y'] + 1, 'brede titel en plekkeuze overlappen'
-    label.evaluate("el => { el.style.fontSize = ''; }")
-    page.wait_for_function("() => !document.querySelector('.home-weather__bar').classList.contains('is-stacked')", timeout=3000)
+    widest = """
+      () => {
+        const title = document.querySelector('#homeWeatherToggle .home-disclosure__label').getBoundingClientRect();
+        const pick = document.querySelector('.home-weather__pick').getBoundingClientRect();
+        return { stacked: title.bottom <= pick.top + 1,
+          overlap: title.left < pick.right && title.right > pick.left && title.top < pick.bottom && title.bottom > pick.top };
+      }
+    """
+    initial = page.evaluate(widest)
+    label.evaluate("el => { el.style.fontSize = '1.8rem'; el.style.letterSpacing = '.08em'; }")
+    assert page.evaluate(widest) == {'stacked': True, 'overlap': False}
+    label.evaluate("el => { el.style.fontSize = ''; el.style.letterSpacing = ''; }")
+    assert page.evaluate(widest) == initial
     page.locator('#homeWeatherToggle .home-disclosure__label').click()
     expect(page.locator('#weatherSection .weather-nolocation')).to_be_visible()
     page.screenshot(path=str(OUT / 'home183_geen_locatie_390.png'))

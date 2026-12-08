@@ -1,3 +1,4 @@
+import { th } from '../../services/locale.js';
 // Aviandra 3D-viewer voor vergelijkingen op de soortkaart.
 // - three.js (zelf gehost) en GLB-modellen laden pas na openen; één WebGL-renderer, ook voor het paar.
 // - Wisselen tussen varianten vervangt alleen het model: camera, hoek en zoom blijven gelijk.
@@ -317,10 +318,10 @@ async function createViewer({ THREE, model, body, overlay, signal }) {
           <button type="button" data-view="top">Boven</button>
           <button type="button" data-view="side">Zij</button>
           <button type="button" data-view="quarter">Driekwart</button></div>` : ''}
-      ${flight && pairMode ? `<div class="m3d-seg" role="group" aria-label="Staart" data-tail-group>
+      ${flight && pairMode ? `<div class="m3d-seg" role="group" aria-label="${th("Staart")}" data-tail-group>
           <button type="button" data-tail="fanned" aria-pressed="true">Staart gespreid</button>
           <button type="button" data-tail="closed" aria-pressed="false">Staart gesloten</button></div>` : ''}
-      <div class="m3d-chips" role="group" aria-label="Kenmerken">
+      <div class="m3d-chips" role="group" aria-label="${th("Kenmerken")}">
         ${model.chips.map(c => `<button type="button" class="m3d-chip" data-chip="${esc(c.key)}" aria-pressed="false">${esc(c.label)}</button>`).join('')}
       </div>
       <div class="m3d-chip-panel" data-chip-panel aria-live="polite" hidden></div>

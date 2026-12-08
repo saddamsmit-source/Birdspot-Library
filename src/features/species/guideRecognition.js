@@ -1,3 +1,4 @@
+import { th } from '../../services/locale.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
@@ -88,7 +89,7 @@ export function guideRecognitionNote() {
       <div class="guide-photo-note-copy" aria-live="polite" aria-atomic="true">
         <h3 id="guideGalleryLabel"></h3><span data-guide-photo-scope hidden></span><p data-guide-photo-description hidden></p>
       </div>
-      <button type="button" class="guide-photo-link" data-guide-photo-more hidden><span>Meer kenmerken</span>${appIcon('chevronRight')}</button>
+      <button type="button" class="guide-photo-link" data-guide-photo-more hidden><span>${th("Meer kenmerken")}</span>${appIcon('chevronRight')}</button>
     </div></section>`;
 }
 
@@ -107,13 +108,13 @@ function photoLinks(row) {
 
 export function guideRecognitionRows({rows}) {
   const block = rows.length ? `<section class="guide-recognition" aria-labelledby="guidePlumageHeading">
-    <h3 class="sd-h" id="guidePlumageHeading">Verenkleed en vlucht</h3>
+    <h3 class="sd-h" id="guidePlumageHeading">${th("Verenkleed en vlucht")}</h3>
     <div class="guide-recognition-rows">${rows.map(row => `<details class="guide-recognition-row" data-recognition-row="${row.key}" id="guidePlumage-${row.key}">
       <summary>${appIcon(row.icon)}<span><strong>${escHtml(row.title)}</strong>${row.badge ? `<small>${escHtml(row.badge)}</small>` : ''}</span>${appIcon('chevronRight')}</summary>
       <div class="guide-recognition-content">
         ${row.text ? `<p class="guide-recognition-description">${escHtml(row.text)}</p>` : ''}
         ${photoLinks(row)}
-        ${row.photos.length ? '' : '<small>Gidsfoto ontbreekt</small>'}
+        ${row.photos.length ? '' : ("<small>" + th("Gidsfoto ontbreekt") + "</small>")}
       </div></details>`).join('')}</div></section>` : '';
   return block;
 }
@@ -122,7 +123,7 @@ export function galleryPhotoMarkup({photo, index, label, key, roles}, src) {
   return `<button type="button" class="guide-gallery-thumb" data-gallery-index="${index}" data-recognition-role="${key}"
     data-recognition-roles="${roles.join(' ')}" data-gallery-image="${escHtml(assetUrl(photo.image))}"
     aria-label="Foto ${index + 1} · ${escHtml(label)}" aria-pressed="${index === 0}">
-    <span class="guide-gallery-picture"><img alt="${escHtml(photo.alt || label)}" src="${escHtml(src)}" loading="lazy" decoding="async"><span hidden>Foto ontbreekt</span></span>
+    <span class="guide-gallery-picture"><img alt="${escHtml(photo.alt || label)}" src="${escHtml(src)}" loading="lazy" decoding="async"><span hidden>${th("Foto ontbreekt")}</span></span>
     <span class="guide-gallery-role">${escHtml(label)}</span>
   </button>`;
 }

@@ -1,4 +1,6 @@
+import { speciesName, th } from '../../services/locale.js';
 import { SPECIES } from '../../data/species.js';
+import { VAGRANT_GROUP } from '../../data/vagrants.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
@@ -88,7 +90,7 @@ export const guideGroups = [
   ['Mezen, goudhaantjes en boomvogels', 'Pimpelmees', ['Boomklevers', 'Boomkruipers', 'Buidelmezen', 'Goudhaantjes', 'Mezen', 'Rotskruipers', 'Staartmezen', 'Winterkoningen']],
   ['Vinken, gorzen en mussen', 'Putter', ['Amerikaanse gorzen', 'Gorzen', 'Kardinaalachtigen', 'Mussen', 'Vinken']],
   ['Kraaien, spreeuwen en overige zangvogels', 'Spreeuw', ['Klauwieren', 'Kraaien', 'Leeuweriken', 'Lijstergaaien', 'Pestvogels', 'Spotlijsters', 'Spreeuwen', 'Troepialen', 'Wielewalen']],
-].map(([label, featured, families], index) => ({ id: String(index + 1), label, featured, families }));
+].map(([label, featured, families], index) => ({ id: String(index + 1), label, featured, families })).concat(VAGRANT_GROUP);
 
 export const groupByFamily = new Map(guideGroups.flatMap(group => group.families.map(family => [family, group.id])));
 
@@ -98,13 +100,13 @@ export const guideDisplaySource = photo => assetUrl(photo.preview || photo.image
 export function compactSpeciesHead(bird, photo, titleId) {
   return `<div class="guide-compact-head">
     ${photo ? `<span class="guide-compact-photo">${guidePicture(photo)}</span>` : ''}
-    <div><h3 id="${escHtml(titleId)}">${escHtml(bird.nameNL)}</h3><p lang="la">${escHtml(bird.nameSci)}</p></div>
+    <div><h3 id="${escHtml(titleId)}">${escHtml(speciesName(bird))}</h3><p lang="la">${escHtml(bird.nameSci)}</p></div>
   </div>`;
 }
 
 export function guidePicture(photo) {
   return `<span class="guide-picture">
-    <span class="bird-placeholder">${appIcon('bird')}<span>Foto ontbreekt</span></span>
+    <span class="bird-placeholder">${appIcon('bird')}<span>${th("Foto ontbreekt")}</span></span>
     ${photo ? `<img alt="" src="${escHtml(guideImageSource(photo))}" loading="lazy" decoding="async">` : ''}
   </span>`;
 }

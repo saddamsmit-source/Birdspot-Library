@@ -1,3 +1,4 @@
+import { th } from '../services/locale.js';
 import { escHtml } from './html.js';
 
 function licenseHref(photo) {
@@ -25,18 +26,18 @@ export function photoInfoMarkup(photo) {
     (photo.modifications.includes('no crop') ? 'Verkleind en omgezet naar WebP zonder uitsnede' :
       'Verkleind en omgezet naar WebP') : photo.modifications;
   return `<details class="photo-info">
-    <summary title="Foto-informatie" aria-label="Foto-informatie${photo.visibleCredit ? ': ' + escHtml(photo.visibleCredit) : ''}">
+    <summary title="${th("Foto-informatie")}" aria-label="Foto-informatie${photo.visibleCredit ? ': ' + escHtml(photo.visibleCredit) : ''}">
       <span aria-hidden="true">i</span>${visiblePhotoCredit(photo)}
     </summary>
     <div class="photo-info__panel">
-      <span class="photo-info__title">Foto-informatie</span>
+      <span class="photo-info__title">${th("Foto-informatie")}</span>
       ${photo.file ? `<span>${escHtml(photo.file)}</span>` : ''}
-      <span>Maker: ${escHtml(photo.author)}</span>
-      <span>Licentie: ${link(licenseHref(photo), photo.license)}</span>
+      <span>${th("Maker:")} ${escHtml(photo.author)}</span>
+      <span>${th("Licentie:")} ${link(licenseHref(photo), photo.license)}</span>
       ${photo.source ? `<span>${link(photo.source, 'Open fotobron')}</span>` : ''}
-      ${Number.isInteger(photo.width) && Number.isInteger(photo.height) ? `<span>Appbestand: ${photo.width} × ${photo.height} px</span>` : ''}
-      ${photo.aiGenerated ? '<span>Herkomst: AI-gegenereerd beeld</span>' : ''}
-      ${changes ? `<span>Bewerking: ${escHtml(changes)}</span>` : ''}
+      ${Number.isInteger(photo.width) && Number.isInteger(photo.height) ? `<span>${th("Appbestand:")} ${photo.width} × ${photo.height} px</span>` : ''}
+      ${photo.aiGenerated ? ("<span>" + th("Herkomst: AI-gegenereerd beeld") + "</span>") : ''}
+      ${changes ? `<span>${th("Bewerking:")} ${escHtml(changes)}</span>` : ''}
     </div>
   </details>`;
 }

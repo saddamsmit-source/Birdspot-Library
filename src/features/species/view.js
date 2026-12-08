@@ -1,5 +1,8 @@
 /** Soortengids, persoonlijke collectie en gedeelde soortdetailroute. */
 import { SPECIES, CATEGORY_LABELS, REGIONS, searchSpecies, activeCategories, CATEGORY_BADGES } from '../../data/species.js';
+import { VAGRANT_GROUP, isRegularGuideBird, vagrantEvidence } from '../../data/vagrants.js';
+import { localeId, speciesName, speciesNames, t, th } from '../../services/locale.js';
+import { normalizeSearch } from '../sightings/sightingQuery.js';
 import { blueTitTrialPhotos } from './blueTitPhotoTrial.js';
 import { guideHeroPhoto, guideThumbnail, guideOverviewPhotos, voicePanel, voiceText, statusPanel } from './detailSections.js';
 import { SEASONS, SEASON_ORDER, toggleSeason, seasonPeriod, presentIn, periodMonthsText, isYearRound, monthSet, MONTH_NAMES } from '../../data/seasons.js';
@@ -81,7 +84,7 @@ function filterIsActive(id) {
 
 function refreshFilterSummary(menu) {
   const id = menu.querySelector('.species-filters').id;
-  menu.querySelector('summary strong').textContent = filterLabel(id);
+  menu.querySelector('summary strong').textContent = t(filterLabel(id));
   menu.classList.toggle('has-selection', filterIsActive(id));
 }
 
@@ -96,10 +99,10 @@ function filterMenu(id, label, options, variant = '') {
   return `
     <details data-filter-kind="${({speciesFilters:'status', gebiedFilters:'region', seizoenFilters:'season'})[id]}" class="species-filter${filterIsActive(id) ? ' has-selection' : ''}">
       <summary id="${id}Toggle" class="species-filter__toggle">
-        <span class="species-filter__label">${appIcon(filterIcons[id])}${label}</span>
-        <strong>${escHtml(filterLabel(id))}</strong>
+        <span class="species-filter__label">${appIcon(filterIcons[id])}${th(label)}</span>
+        <strong>${th(filterLabel(id))}</strong>
       </summary>
-      <div class="species-filters ${variant}" id="${id}" role="group" aria-label="${label}">
+      <div class="species-filters ${variant}" id="${id}" role="group" aria-label="${th(label)}">
         ${options}
       </div>
     </details>`;
@@ -125,7 +128,7 @@ function getRarity(species) {
 
 const guideImage = bird => guideHeroPhoto(bird.id);
 let speciesLife;
-const emptyThumb = () => '<span class="bird-placeholder">' + appIcon('bird') + '<small>Foto ontbreekt</small></span>';
+const emptyThumb = () => '<span class="bird-placeholder">' + appIcon('bird') + ("<small>" + th("Foto ontbreekt") + "</small></span>");
 const thumbnailPath = photo => photo.thumb || photo.thumbnail || photo.preview || photo.image;
 
 function mountSpeciesThumb(container, url) {
@@ -161,7 +164,9 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
     layout: preferredGuideLayout(),
     group: guideGroups.some(group => group.id === state.group) ? state.group : groupByFamily.get(state.family || state.group) || '',
     pageLimit: state.pageLimit === -1 ? Infinity : state.pageLimit || LIST_PAGE,
-    collection: state.collection === 'mine' || state.collection === 'discover' ? state.collection : '',
+    collection: ['mine', 'discover', VAGRANT_GROUP.id].includes(state.collection) ? state.collection : '',
+    lastCollection: ['mine', 'discover', VAGRANT_GROUP.id].includes(state.lastCollection) ? state.lastCollection : 'mine',
+    vagrantOpen: Array.isArray(state.vagrantOpen) ? state.vagrantOpen : [],
     collectionQuery: state.collectionQuery || '', groupScroll: state.groupScroll,
     recentIds: readRecentGuideIds(), recentCollapsed: Boolean(state.recentCollapsed),
     filterMode: '',
@@ -186,69 +191,70 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
   el.innerHTML = `
     <div class="guide-page">
       <header class="guide-masthead">
-        <h1 class="sr-only" tabindex="-1">Soortengids</h1>
-        <div class="guide-main-tabs" role="tablist" aria-label="Soorten">
-          <button type="button" role="tab" id="guideCatalogue" data-guide-tab="catalogue" aria-controls="guideContent">Soortengids</button>
-          <button type="button" role="tab" id="speciesCollection" data-guide-tab="personal" aria-controls="guideContent">Mijn soorten</button>
+        <h1 class="sr-only" tabindex="-1">${th("Soortengids")}</h1>
+        <div class="guide-main-tabs" role="tablist" aria-label="${th("Soorten")}">
+          <button type="button" role="tab" id="guideCatalogue" data-guide-tab="catalogue" aria-controls="guideContent">${th("Soortengids")}</button>
+          <button type="button" role="tab" id="speciesCollection" data-guide-tab="personal" aria-controls="guideContent">${th("Mijn soorten")}</button>
         </div>
-        <p id="speciesSub" class="sr-only">Vogels van Nederland</p>
+        <p id="speciesSub" class="sr-only">${th("Vogels van Nederland")}</p>
       </header>
       <div id="guideContent" role="tabpanel">
       <div class="species-toolbar">
-        ${ctx.yearList ? `<div class="phase3-route-scope" id="speciesYearScope" aria-label="Soortenlijstfilter">
-          <strong>${ctx.yearLabel}</strong><button type="button" id="speciesClearYear">Wis lijstbereik</button></div>` : ''}
+        ${ctx.yearList ? `<div class="phase3-route-scope" id="speciesYearScope" aria-label="${th("Soortenlijstfilter")}">
+          <strong>${ctx.yearLabel}</strong><button type="button" id="speciesClearYear">${th("Wis lijstbereik")}</button></div>` : ''}
         <div class="species-search-row">
           <form class="species-search-wrap" role="search">
             ${appIcon('search', 'species-search-icon')}
             <input id="speciesSearch" class="species-search" type="search" enterkeyhint="search"
-              placeholder="Zoek op soort" aria-label="Zoek soort, familie of gebied" autocomplete="off"
+              placeholder="${th("Zoek op soort")}" aria-label="${th("Zoek soort, familie of gebied")}" autocomplete="off"
               value="${escHtml(ctx.collection ? ctx.collectionQuery : _searchQuery)}">
           </form>
-          <button id="speciesFilterPanelToggle" class="species-filter-button" type="button" aria-label="Alle filters" aria-expanded="false" aria-controls="speciesFilterPanel">
-            ${appIcon('filter')} <span>Filters</span> <small id="speciesFilterCount" hidden></small>
+          <button id="speciesFilterPanelToggle" class="species-filter-button" type="button" aria-label="${th("Alle filters")}" aria-expanded="false" aria-controls="speciesFilterPanel">
+            ${appIcon('filter')} <span>${th("Filters")}</span> <small id="speciesFilterCount" hidden></small>
           </button>
         </div>
-        <div class="guide-quick" aria-label="Snelfilters">
-          <button class="guide-button" type="button" id="guideAll">${appIcon('grid')}<span>Alle soorten</span></button>
+        <div class="guide-quick" aria-label="${th("Snelfilters")}">
+          <button class="guide-button" type="button" id="guideAll">${appIcon('grid')}<span>${th("Alle soorten")}</span></button>
           ${[['group','bird','Groep'],['status','shield','Status'],['region','pin','Regio']].map(([key,icon,label]) =>
-            `<button class="guide-button" type="button" data-quick-filter="${key}" aria-controls="speciesFilterPanel" aria-expanded="false">${appIcon(icon)}<span>${label}</span>${appIcon('chevronDown')}</button>`).join('')}
+            `<button class="guide-button" type="button" data-quick-filter="${key}" aria-controls="speciesFilterPanel" aria-expanded="false">${appIcon(icon)}<span>${th(label)}</span>${appIcon('chevronDown')}</button>`).join('')}
         </div>
         <div class="species-filter-menus" id="speciesFilterPanel" hidden>
-          <div class="guide-filter-head"><strong id="guideFilterTitle">Filters</strong><button type="button" class="guide-button" id="guideFilterClose">Gereed</button></div>
+          <div class="guide-filter-head"><strong id="guideFilterTitle">${th("Filters")}</strong><button type="button" class="guide-button" id="guideFilterClose">${th("Gereed")}</button></div>
           <div class="guide-group-filter" data-filter-kind="group">
-            <label for="guideGroupFilter">Groep</label>
-            <select id="guideGroupFilter"><option value="">Alle groepen</option>${guideGroups.map(group => `<option value="${group.id}">${group.id}. ${escHtml(group.label)}</option>`).join('')}</select>
+            <label for="guideGroupFilter">${th("Groep")}</label>
+            <select id="guideGroupFilter"><option value="">${th("Alle groepen")}</option>${guideGroups.map(group => `<option value="${group.id}">${escHtml(groupTitle(group, true))}</option>`).join('')}</select>
           </div>
           ${filterMenu('speciesFilters', 'Status', FILTER_CATEGORIES.map(([key, lbl]) => `
-            <button type="button" class="filter-chip" data-cat="${key}">${lbl}</button>`).join(''))}
+            <button type="button" class="filter-chip" data-cat="${key}">${th(lbl)}</button>`).join(''))}
           ${filterMenu('gebiedFilters', 'Regio', Object.entries(REGIONS).map(([key, region]) =>
-            `<button type="button" class="filter-chip filter-chip--gebied" data-region="${key}">${appIcon(regionIcons[key])}<span>${region.label}</span></button>`).join('') +
-            '<button type="button" class="filter-chip" id="speciesClearRegions">Wis gebieden</button>', 'species-filters--gebied')}
+            `<button type="button" class="filter-chip filter-chip--gebied" data-region="${key}">${appIcon(regionIcons[key])}<span>${th(region.label)}</span></button>`).join('') +
+            ("<button type=\"button\" class=\"filter-chip\" id=\"speciesClearRegions\">" + th("Wis gebieden") + "</button>"), 'species-filters--gebied')}
           ${filterMenu('seizoenFilters', 'Seizoen', SEASON_ORDER.map(key =>
-            `<button type="button" class="filter-chip filter-chip--seizoen" data-season="${key}">${appIcon(seasonIcons[key])}<span>${SEASONS[key].label}</span></button>`).join('') +
-            '<button type="button" class="filter-chip filter-chip--seizoen" id="seasonHideYearRound">Zonder jaarrondvogels</button>', 'species-filters--seizoen')}
-          <button id="speciesOnlyFavorites" class="guide-button" type="button" data-filter-kind="favorites" aria-label="Alleen mijn favorieten">
-            ${appIcon('star')} Favorieten <span id="speciesFavoriteCount">${favoriteCount}</span>
+            `<button type="button" class="filter-chip filter-chip--seizoen" data-season="${key}">${appIcon(seasonIcons[key])}<span>${th(SEASONS[key].label)}</span></button>`).join('') +
+            ("<button type=\"button\" class=\"filter-chip filter-chip--seizoen\" id=\"seasonHideYearRound\">" + th("Zonder jaarrondvogels") + "</button>"), 'species-filters--seizoen')}
+          <button id="speciesOnlyFavorites" class="guide-button" type="button" data-filter-kind="favorites" aria-label="${th("Alleen mijn favorieten")}">
+            ${appIcon('star')} ${th("Favorieten")} <span id="speciesFavoriteCount">${favoriteCount}</span>
           </button>
         </div>
-        <div class="guide-active-filters" id="guideActiveFilters" aria-label="Actieve filters" hidden></div>
+        <div class="guide-active-filters" id="guideActiveFilters" aria-label="${th("Actieve filters")}" hidden></div>
         <p class="species-season-hint" id="seasonHint" aria-live="polite" hidden></p>
       </div>
       <div id="guideViewTabs" class="guide-view-tabs">
-        <div class="guide-view-options" role="group" aria-label="Gidsweergave">
-          ${guideViews.map(view => `<button type="button" class="guide-button" data-guide-view="${view}">${view}</button>`).join('')}
+        <div class="guide-view-options" role="group" aria-label="${th("Gidsweergave")}">
+          ${guideViews.map(view => `<button type="button" class="guide-button" data-guide-view="${view}">${th(view)}</button>`).join('')}
         </div>
         <div class="guide-view-tools">
           <div id="guideAlphabet"></div>
-          <div class="guide-layout-picker" role="group" aria-label="Weergave van soorten">
-            <button type="button" class="guide-button" data-guide-layout="list" aria-label="Lijst" aria-controls="speciesList">${appIcon('list')}</button>
-            <button type="button" class="guide-button" data-guide-layout="grid" aria-label="Raster" aria-controls="speciesList">${appIcon('grid')}</button>
+          <div class="guide-layout-picker" role="group" aria-label="${th("Weergave van soorten")}">
+            <button type="button" class="guide-button" data-guide-layout="list" aria-label="${th("Lijst")}" aria-controls="speciesList">${appIcon('list')}</button>
+            <button type="button" class="guide-button" data-guide-layout="grid" aria-label="${th("Raster")}" aria-controls="speciesList">${appIcon('grid')}</button>
           </div>
         </div>
       </div>
-      <div id="guideCollectionTabs" class="guide-view-tabs" role="group" aria-label="Collectieweergave" hidden>
-        <button type="button" class="guide-button" data-collection="mine">Geregistreerd</button>
-        <button type="button" class="guide-button" data-collection="discover">Nog ontdekken</button>
+      <div id="guideCollectionTabs" class="guide-view-tabs" role="group" aria-label="${th("Collectieweergave")}" hidden>
+        <button type="button" class="guide-button" data-collection="mine">${th("Geregistreerd")}</button>
+        <button type="button" class="guide-button" data-collection="discover">${th("Nog ontdekken")}</button>
+        <button type="button" class="guide-button" data-collection="vagrants">${th("Dwaalgasten")}</button>
       </div>
       <p class="sr-only" id="guideResultCount" role="status"></p>
       <section id="guideSecondary"></section>
@@ -257,8 +263,8 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
       <div id="speciesList" class="species-list"></div>
       <p class="species-save-status" id="speciesFavoriteStatus" role="status" hidden></p>
       <div class="guide-other-routes">
-        <button id="speciesOpenSightings" class="guide-button" type="button" aria-label="Mijn waarnemingen">${appIcon('observations')} Waarnemingen</button>
-        <button id="speciesOpenMedia" class="guide-button" type="button" aria-label="Mijn fotocollectie">${appIcon('media')} Foto’s</button>
+        <button id="speciesOpenSightings" class="guide-button" type="button" aria-label="${th("Mijn waarnemingen")}">${appIcon('observations')} ${th("Waarnemingen")}</button>
+        <button id="speciesOpenMedia" class="guide-button" type="button" aria-label="${th("Mijn fotocollectie")}">${appIcon('media')} ${th("Foto’s")}</button>
       </div>
       </div>
     </div>`;
@@ -299,18 +305,25 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
 
 const LIST_PAGE = 60;
 const groupsById = new Map(guideGroups.map(group => [group.id,group]));
+const isVagrantView = ctx => ctx.collection === VAGRANT_GROUP.id || (!ctx.collection && ctx.group === VAGRANT_GROUP.id);
+const groupTitle = (group, select = false) => group.id === VAGRANT_GROUP.id ? t(group.label)
+  : select ? `${group.id}. ${t(group.label)}` : t('Groep {number}', { number: group.id });
 
 function guideScope(ctx) {
   const favorites = getCollectionIds('species');
   const period = seasonPeriod(_seasons);
   const personal = Boolean(ctx.collection);
-  return searchSpecies(personal ? ctx.collectionQuery : _searchQuery,
-    personal || _currentCategory === ALL ? null : _currentCategory, personal ? [] : _currentRegions)
+  const vagrants = isVagrantView(ctx);
+  const query = normalizeSearch(personal ? ctx.collectionQuery : _searchQuery);
+  return searchSpecies('', personal || _currentCategory === ALL ? null : _currentCategory, personal ? [] : _currentRegions)
+    .filter(bird => !query || [...speciesNames(bird), bird.family, t(bird.family), ...(bird.regions ?? [])]
+      .some(name => normalizeSearch(name).includes(query)))
     .filter(bird => !ctx.yearList || ctx.yearList.has(bird.id))
-    .filter(bird => personal || ((!ctx.group || groupByFamily.get(bird.family) === ctx.group)
+    .filter(bird => !vagrants || vagrantEvidence(bird))
+    .filter(bird => personal || ((!ctx.group || vagrants || (isRegularGuideBird(bird) && groupByFamily.get(bird.family) === ctx.group))
       && (!_onlyFavorites || favorites.has(bird.id)) && presentIn(bird, period)
       && !(_seasons.length && _hideYearRound && isYearRound(bird))))
-    .sort((a,b) => nl.compare(a.nameNL,b.nameNL));
+    .sort((a,b) => speciesName(a).localeCompare(speciesName(b), localeId()));
 }
 
 function rememberGuide(ctx) {
@@ -318,7 +331,8 @@ function rememberGuide(ctx) {
     view: ctx.view, collection: ctx.collection, group: ctx.group, collectionQuery: ctx.collectionQuery,
     groupScroll: ctx.groupScroll, pageLimit: Number.isFinite(ctx.pageLimit) ? ctx.pageLimit : -1,
     category: _currentCategory, regions: _currentRegions, seasons: _seasons, favorites: _onlyFavorites,
-    hideYearRound: _hideYearRound, recentCollapsed: ctx.recentCollapsed,
+    hideYearRound: _hideYearRound, recentCollapsed: ctx.recentCollapsed, vagrantOpen: ctx.vagrantOpen,
+    lastCollection: ctx.lastCollection,
   } });
 }
 
@@ -330,7 +344,7 @@ function syncGuideLayout(el, layout) {
 
 function syncGuideControls(el, ctx) {
   const filter = [
-    ...(ctx.group ? [['group','Groep ' + ctx.group]] : []),
+    ...(ctx.group ? [['group',groupTitle(groupsById.get(ctx.group))]] : []),
     ...(_currentCategory !== ALL ? [['status', CATEGORY_LABELS[_currentCategory]]] : []),
     ..._currentRegions.map(key => ['region-'+key,REGIONS[key].label]),
     ...(_seasons.length ? [['season',seasonPeriod(_seasons)?.label]] : []),
@@ -342,7 +356,7 @@ function syncGuideControls(el, ctx) {
   const focused = document.activeElement?.dataset.guideClear;
   const previous = [...badges.querySelectorAll('button')].map(button => button.dataset.guideClear);
   badges.innerHTML = visibleFilters.map(([key,label]) =>
-    `<button type="button" class="guide-button" data-guide-clear="${key}" aria-label="Wis filter ${escHtml(label)}">${escHtml(label)} ${appIcon('close')}</button>`).join('');
+    `<button type="button" class="guide-button" data-guide-clear="${key}" aria-label="${th('Wis filter {name}', { name: t(label) })}">${th(label)} ${appIcon('close')}</button>`).join('');
   if (focused && previous.includes(focused)) {
     (badges.querySelector(`[data-guide-clear="${focused}"]`) || el.querySelector('#guideAll')).focus({preventScroll:true});
   }
@@ -377,7 +391,7 @@ function syncGuideControls(el, ctx) {
   hint.hidden = !period;
   hint.textContent = period ? period.label + ': ' + periodMonthsText(period) + (_hideYearRound ? ' · zonder jaarrondvogels' : '') : '';
   const isCollection = Boolean(ctx.collection);
-  el.querySelector('h1').textContent = isCollection ? 'Mijn soorten' : 'Soortengids';
+  el.querySelector('h1').textContent = isCollection ? t("Mijn soorten") : t("Soortengids");
   el.querySelector('.guide-quick').hidden = isCollection;
   el.querySelector('#speciesFilterPanelToggle').hidden = isCollection;
   badges.hidden = isCollection || !visibleFilters.length;
@@ -398,15 +412,15 @@ function groupOverview(secondary,ctx) {
   let strip = secondary.querySelector('.guide-family-strip');
   if (!strip) {
     secondary.innerHTML = `
-      <div class="guide-family-strip" aria-label="Blader door vogelgroepen"></div>
+      <div class="guide-family-strip" aria-label="${th("Blader door vogelgroepen")}"></div>
       <div class="guide-group-controls"><h2></h2><p></p></div>`;
     strip = secondary.querySelector('.guide-family-strip');
     strip.innerHTML = guideGroups.map(group => {
       const bird = SPECIES.find(bird => bird.nameNL === group.featured && group.families.includes(bird.family));
       const photo = bird ? guideImage(bird) : null;
       return `<button type="button" data-guide-group="${group.id}">
-        ${guidePicture(photo)}<span class="guide-group-number">Groep ${group.id}</span>
-        <span class="guide-group-name sr-only">${escHtml(group.label)}</span></button>`;
+        ${guidePicture(photo)}<span class="guide-group-number">${escHtml(groupTitle(group))}</span>
+        ${group.id === VAGRANT_GROUP.id ? '' : `<span class="guide-group-name sr-only">${escHtml(t(group.label))}</span>`}</button>`;
     }).join('');
     strip.addEventListener('scroll', () => { ctx.groupScroll = strip.scrollLeft; }, {passive:true});
     if (Number.isFinite(ctx.groupScroll)) strip.scrollLeft = ctx.groupScroll;
@@ -422,12 +436,12 @@ function groupOverview(secondary,ctx) {
   }
   const group = groupsById.get(ctx.group);
   const controls = secondary.querySelector('.guide-group-controls');
-  controls.querySelector('h2').textContent = group ? 'Groep ' + group.id : 'Alle groepen';
-  controls.querySelector('p').textContent = group?.label || '';
+  controls.querySelector('h2').textContent = group ? groupTitle(group) : t('Alle groepen');
+  controls.querySelector('p').textContent = group && group.id !== VAGRANT_GROUP.id ? t(group.label) : '';
 }
 
-function speciesCount(total) { return total + (total === 1 ? ' soort' : ' soorten'); }
-const initial = bird => bird.nameNL.normalize('NFD').replace(/\p{M}/gu,'')[0].toLocaleUpperCase('nl');
+function speciesCount(total) { return t(total === 1 ? '{count} soort' : '{count} soorten', { count: total }); }
+const initial = bird => speciesName(bird).normalize('NFD').replace(/\p{M}/gu,'')[0].toLocaleUpperCase(localeId());
 function groupBy(rows, keyOf) {
   const groups = new Map();
   for (const row of rows) {
@@ -442,7 +456,7 @@ const alphabet = results => groupBy(results, initial);
 function setRecentExpanded(section, expanded) {
   const toggle = section.querySelector('#guideRecentToggle');
   toggle.setAttribute('aria-expanded', String(expanded));
-  toggle.setAttribute('aria-label', expanded ? 'Recent bekeken inklappen' : 'Recent bekeken uitklappen');
+  toggle.setAttribute('aria-label', expanded ? t("Recent bekeken inklappen") : t("Recent bekeken uitklappen"));
   section.querySelector('#guideRecentCards').hidden = !expanded;
 }
 
@@ -452,15 +466,15 @@ function renderGuideRecent(el, ctx) {
   if (section.hidden) { section.replaceChildren(); return; }
   section.innerHTML = `
     <header class="guide-recent-header">
-      <h2 id="guideRecentTitle">${appIcon('history')}<span>Recent bekeken</span></h2>
-      <button type="button" class="guide-button" id="guideRecentClear" aria-label="Kijkgeschiedenis wissen">Wissen</button>
+      <h2 id="guideRecentTitle">${appIcon('history')}<span>${th("Recent bekeken")}</span></h2>
+      <button type="button" class="guide-button" id="guideRecentClear" aria-label="${th("Kijkgeschiedenis wissen")}">${th("Wissen")}</button>
       <button type="button" class="guide-button" id="guideRecentToggle" aria-controls="guideRecentCards">${appIcon('chevronDown')}</button>
     </header>
     <div id="guideRecentCards" class="guide-recent-cards">
       ${ctx.recentIds.map(id => {
         const bird = speciesById.get(id);
         return `<button type="button" class="guide-recent-card" data-guide-recent-bird="${id}">
-          ${guidePicture(guideImage(bird))}<strong>${escHtml(bird.nameNL)}</strong></button>`;
+          ${guidePicture(guideImage(bird))}<strong>${escHtml(speciesName(bird))}</strong></button>`;
       }).join('')}
     </div>`;
   setRecentExpanded(section, !ctx.recentCollapsed);
@@ -481,14 +495,16 @@ function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
   const source = guideScope(ctx);
   const collection = ctx.collection;
   const grouped = !collection && ctx.view === 'Groepen';
-  const isAlphabet = !collection && !grouped;
+  const vagrants = isVagrantView(ctx);
+  const isAlphabet = !collection && !grouped && !vagrants;
   let results = source;
   let tallies;
   if (grouped) groupOverview(secondary,ctx);
   else secondary.replaceChildren();
-  if (collection) {
+  if (collection && !vagrants) {
     tallies = collectionStats(guideSightings());
-    results = source.filter(bird => collection === 'mine' ? tallies.has(bird.id) : !tallies.has(bird.id));
+    results = source.filter(bird => collection === 'mine' ? tallies.has(bird.id) :
+      isRegularGuideBird(bird) && !tallies.has(bird.id));
   }
   if (!collection && !ctx.yearList) {
     const seen = source.filter(bird => seenIds.has(bird.id)).length;
@@ -499,21 +515,25 @@ function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
   const buckets = isAlphabet ? alphabet(results) : new Map();
   ctx.results = results;
   const selectedLetter = letters.querySelector('select')?.value || '';
-  letters.innerHTML = buckets.size ? `<label class="sr-only" for="guideLetter">Ga naar letter</label>
-    <select id="guideLetter"><option value="">Ga naar letter</option>${[...buckets.keys()].map(letter => `<option>${letter}</option>`).join('')}</select>` : '';
+  letters.innerHTML = buckets.size ? `<label class="sr-only" for="guideLetter">${th("Ga naar letter")}</label>
+    <select id="guideLetter"><option value="">${th("Ga naar letter")}</option>${[...buckets.keys()].map(letter => `<option>${letter}</option>`).join('')}</select>` : '';
   if (buckets.has(selectedLetter) && letters.firstElementChild) letters.querySelector('select').value = selectedLetter;
   list.className = 'species-list';
+  if (vagrants && results.length) {
+    ctx.results = renderVagrants(list, results, ctx);
+    return;
+  }
   if (collection) list.classList.add('guide-grid', 'guide-collection-grid');
   else if (ctx.layout === 'grid') list.classList.add('guide-catalogue-grid');
   list.classList.toggle('guide-group-results', grouped);
   const shown = results.slice(0,ctx.pageLimit);
   if (!shown.length) {
-    const message = collection === 'mine' && !tallies.size ? 'Je hebt nog geen soorten geregistreerd.'
+    const message = collection === 'mine' && !tallies?.size ? 'Je hebt nog geen soorten geregistreerd.'
       : 'Geen soorten gevonden binnen deze selectie.';
-    list.innerHTML = `<div class="guide-empty">${appIcon(collection ? 'book' : 'search')}<p>${message}</p>
-      ${(collection ? ctx.collectionQuery : _searchQuery) ? '<button class="guide-button" type="button" id="guideClearSearch">Wis zoekterm</button>' : ''}
-      ${!collection && (ctx.group || _currentCategory !== ALL || _currentRegions.length || _seasons.length || _onlyFavorites) ? '<button class="guide-button" type="button" id="guideClearEmpty">Wis filters</button>' : ''}
-      ${collection === 'mine' && !tallies.size ? '<button class="guide-button" type="button" id="guideDiscoverEmpty">Nog ontdekken</button>' : ''}</div>`;
+    list.innerHTML = `<div class="guide-empty">${appIcon(collection ? 'book' : 'search')}<p>${th(message)}</p>
+      ${(collection ? ctx.collectionQuery : _searchQuery) ? ("<button class=\"guide-button\" type=\"button\" id=\"guideClearSearch\">" + th("Wis zoekterm") + "</button>") : ''}
+      ${!collection && (ctx.group || _currentCategory !== ALL || _currentRegions.length || _seasons.length || _onlyFavorites) ? ("<button class=\"guide-button\" type=\"button\" id=\"guideClearEmpty\">" + th("Wis filters") + "</button>") : ''}
+      ${collection === 'mine' && !tallies?.size ? ("<button class=\"guide-button\" type=\"button\" id=\"guideDiscoverEmpty\">" + th("Nog ontdekken") + "</button>") : ''}</div>`;
     return;
   }
   const row = bird => collection ? collectionCard(bird, tallies.get(bird.id)) : speciesRow(bird, seenIds);
@@ -522,7 +542,7 @@ function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
       <h2 tabindex="-1" class="species-group__label" id="guide-label-${letter}">${letter}<small>${speciesCount(buckets.get(letter).length)}</small></h2>
       <div class="guide-letter-rows">${birds.map(row).join('')}</div>
     </section>`).join('') : shown.map(row).join('')) + (shown.length < results.length ?
-      `<button type="button" class="species-show-all guide-button" id="speciesShowAll">Toon alle ${results.length} soorten</button>` : '');
+      `<button type="button" class="species-show-all guide-button" id="speciesShowAll">${th('Toon alle {count} soorten', { count: results.length })}</button>` : '');
   if (!collection) {
     const thumbs = list.querySelectorAll('.species-row__thumb');
     shown.forEach((bird, index) => {
@@ -530,6 +550,47 @@ function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
       if (photo) mountSpeciesThumb(thumbs[index], thumbnailPath(photo));
     });
   }
+}
+
+function renderVagrants(list, birds, ctx) {
+  const ranked = birds.map(bird => ({ bird, ...vagrantEvidence(bird) }))
+    .sort((a,b) => b.count - a.count || speciesName(a.bird).localeCompare(speciesName(b.bird), localeId()));
+  const history = ranked.filter(record => record.historical);
+  const current = ranked.filter(record => !record.historical);
+  const frequent = current.filter(record => record.count >= 10);
+  const rare = current.filter(record => record.count < 10);
+  const search = (ctx.collection ? ctx.collectionQuery : _searchQuery).trim();
+  const first = search ? frequent : frequent.slice(0, 3);
+  const rest = frequent.slice(first.length);
+  const row = ({bird}) => `<button type="button" class="guide-vagrant-row" data-guide-bird="${bird.id}">
+    ${appIcon('bird')}<span><strong>${escHtml(speciesName(bird))}</strong><em lang="la">${escHtml(bird.nameSci)}</em></span>
+    ${appIcon('chevronRight')}</button>`;
+  const sections = [
+    { key:'frequent', title:'Meer terugkerende dwaalgasten', items:rest },
+    { key:'historic', title:'Historische vermeldingen', items:history },
+    { key:'rare', title:'Overige dwaalgasten', items:rare },
+  ].filter(section => section.items.length);
+  const opened = new Set(ctx.vagrantOpen);
+  if (search && rare.length) opened.add('rare');
+  list.innerHTML = (first.length ? `<section class="guide-vagrant-section">
+      <h2>${th('Vaker gemeld')}</h2>${first.map(row).join('')}</section>` : '') +
+    sections.map(({key,title,items}) => `<details class="guide-vagrant-history" data-vagrant-section="${key}"${opened.has(key) ? ' open' : ''}>
+      <summary>${th(title)}${appIcon('chevronDown')}</summary>${items.map(row).join('')}</details>`).join('');
+  const visible = () => [...first, ...sections.filter(section => opened.has(section.key)).flatMap(section => section.items)]
+    .map(record => record.bird);
+  for (const disclosure of list.querySelectorAll('details')) {
+    disclosure.addEventListener('toggle', () => {
+      if (!disclosure.isConnected) return;
+      const key = disclosure.dataset.vagrantSection;
+      if (opened.has(key) === disclosure.open) return;
+      if (disclosure.open) opened.add(key);
+      else opened.delete(key);
+      ctx.vagrantOpen = [...opened];
+      ctx.results = visible();
+      rememberGuide(ctx);
+    });
+  }
+  return visible();
 }
 
 function speciesBadge(bird) {
@@ -544,22 +605,22 @@ function speciesRow(bird, seenIds) {
   return `<article class="species-row${seen ? ' seen' : ''}${registeredOnly ? ' registered-only' : ''}" data-id="${bird.id}">
     <div class="species-row__thumb" aria-hidden="true">${emptyThumb()}</div>
     <div class="species-row__body">
-      <button type="button" class="species-row__name"><span>${escHtml(bird.nameNL)}</span>${appIcon('chevronRight')}</button>
+      <button type="button" class="species-row__name"><span>${escHtml(speciesName(bird))}</span>${appIcon('chevronRight')}</button>
       <em lang="la" class="species-row__sci">${escHtml(bird.nameSci)}</em>
-      <div class="guide-row-meta"><span>${appIcon('bird')}${escHtml(bird.family)}</span><span class="species-row__rarity">${escHtml(speciesBadge(bird))}</span><span class="species-observation-status">${seen ? 'Waargenomen' : registeredOnly ? 'Geregistreerd, telt niet mee' : ''}</span></div>
+      <div class="guide-row-meta"><span>${appIcon('bird')}${th(bird.family)}</span><span class="species-row__rarity">${th(speciesBadge(bird))}</span><span class="species-observation-status">${seen ? th('Waargenomen') : registeredOnly ? th('Geregistreerd, telt niet mee') : ''}</span></div>
     </div>
   </article>`;
 }
 
 function collectionCard(bird, tally) {
   const photo = guideImage(bird);
-  const facts = tally ? '<span class="guide-observations-action">Bekijk mijn waarnemingen</span>' : '';
+  const facts = tally ? ("<span class=\"guide-observations-action\">" + th("Bekijk mijn waarnemingen") + "</span>") : '';
   return `<button type="button" data-guide-bird="${bird.id}" ${tally ? 'data-own-sightings' : ''} class="guide-photo-card guide-personal-card">
     ${guidePicture(photo)}
     <span class="guide-card-body">
-      <small class="guide-card-source">${photo ? 'Gidsbeeld' : 'Foto ontbreekt'}</small>
-      <strong>${escHtml(bird.nameNL)}</strong><em lang="la">${escHtml(bird.nameSci)}</em>
-      ${tally ? facts : '<small class="guide-card-status">'+escHtml(speciesBadge(bird))+'</small>'}
+      <small class="guide-card-source">${th(photo ? 'Gidsbeeld' : 'Foto ontbreekt')}</small>
+      <strong>${escHtml(speciesName(bird))}</strong><em lang="la">${escHtml(bird.nameSci)}</em>
+      ${tally ? facts : '<small class="guide-card-status">'+th(speciesBadge(bird))+'</small>'}
     </span>
   </button>`;
 }
@@ -618,7 +679,8 @@ function bindEvents(el, ctx) {
     const personal = tab === 'personal';
     if (personal === Boolean(ctx.collection)) return;
     if (personal) ctx.pageBeforeCollection = ctx.pageLimit;
-    ctx.collection = personal ? 'mine' : '';
+    if (!personal) ctx.lastCollection = ctx.collection;
+    ctx.collection = personal ? ctx.lastCollection : '';
     ctx.pageLimit = personal ? LIST_PAGE : ctx.pageBeforeCollection || LIST_PAGE;
     input.value = personal ? ctx.collectionQuery : _searchQuery;
     showFilters('');
@@ -709,7 +771,7 @@ function bindEvents(el, ctx) {
       change();
       return;
     }
-    if (collection) { ctx.collection = collection; change(); return; }
+    if (collection) { ctx.collection = collection; ctx.lastCollection = collection; change(); return; }
     if (guideGroup) { ctx.group = guideGroup; ctx.groupScroll = undefined; change(); return; }
     if (guideClear) {
       if (guideClear === 'group') { ctx.group = ''; ctx.groupScroll = undefined; }
@@ -768,14 +830,14 @@ function bindEvents(el, ctx) {
         break;
       case 'guideRecentClear':
         if (!saveRecentGuideIds([])) {
-          el.querySelector('#guideRecentStatus').textContent = 'Kijkgeschiedenis wissen mislukt.';
+          el.querySelector('#guideRecentStatus').textContent = t("Kijkgeschiedenis wissen mislukt.");
           break;
         }
         ctx.recentIds = [];
         ctx.recentCollapsed = false;
         renderGuideRecent(el, ctx);
         rememberGuide(ctx);
-        el.querySelector('#guideRecentStatus').textContent = 'Kijkgeschiedenis gewist.';
+        el.querySelector('#guideRecentStatus').textContent = t("Kijkgeschiedenis gewist.");
         input.focus({preventScroll:true});
         break;
       case 'speciesShowAll': {
@@ -799,7 +861,7 @@ function toggleGuideFavorite(el,speciesId) {
     return true;
   } catch {
     status.hidden = false;
-    status.textContent = 'Favoriet opslaan mislukt.';
+    status.textContent = t("Favoriet opslaan mislukt.");
     return false;
   }
 }
@@ -808,7 +870,7 @@ function setFavoriteState(button,bird) {
   const on = getCollectionIds('species').has(bird.id);
   button.classList.toggle('is-on',on);
   button.setAttribute('aria-pressed',String(on));
-  button.setAttribute('aria-label',(on ? 'Verwijder uit favorieten' : 'Voeg toe aan favorieten') + ': ' + bird.nameNL);
+  button.setAttribute('aria-label', t(on ? 'Verwijder uit favorieten: {name}' : 'Voeg toe aan favorieten: {name}', { name: speciesName(bird) }));
 }
 
 
@@ -989,7 +1051,7 @@ function openDetail(speciesId, screenEl, {
       if (error.name === 'AbortError') return;
       report('');
       const label = document.createElement('label');
-      label.textContent = 'Kopieer de gidslink';
+      label.textContent = t("Kopieer de gidslink");
       const input = document.createElement('input');
       input.readOnly = true;
       input.value = url;
@@ -1162,7 +1224,7 @@ function openDetail(speciesId, screenEl, {
     if (e.target.matches('.sd-field-photo img')) {
       const fallback = document.createElement('small');
       fallback.className = 'sd-media-credit';
-      fallback.textContent = 'Deze foto is nu niet beschikbaar.';
+      fallback.textContent = t("Deze foto is nu niet beschikbaar.");
       e.target.closest('button').replaceWith(fallback);
     }
   }, true);
@@ -1192,7 +1254,7 @@ function openDetail(speciesId, screenEl, {
     if (!button || button.disabled) return;
     if (button.dataset.confirm !== 'yes') {
       button.dataset.confirm = 'yes';
-      button.textContent = 'Bevestig verwijderen';
+      button.textContent = t("Bevestig verwijderen");
       return;
     }
     button.disabled = true;
@@ -1217,7 +1279,7 @@ function openDetail(speciesId, screenEl, {
       if (!sheet.querySelector('#speciesOwnAudioList').children.length) sheet.querySelector('#speciesOwnAudioSection').hidden = true;
     } catch (_) {
       button.disabled = false;
-      button.textContent = 'Verwijderen mislukt, probeer opnieuw';
+      button.textContent = t("Verwijderen mislukt, probeer opnieuw");
       button.dataset.confirm = '';
     }
   });
@@ -1274,14 +1336,14 @@ function openDetail(speciesId, screenEl, {
           heading.textContent = item.filename || 'Eigen opname';
           const player = document.createElement('audio');
           player.controls = true;
-          player.setAttribute('aria-label', 'Eigen opname van ' + s.nameNL);
+          player.setAttribute('aria-label', t('Eigen opname van {name}', { name: speciesName(s) }));
           const url = URL.createObjectURL(item.blob);
           personalAudioUrls.set(item.id, url);
           player.src = url;
           const remove = document.createElement('button');
           remove.type = 'button';
           remove.dataset.privateAudioRemove = item.id;
-          remove.textContent = 'Verwijder uit mijn soortgeluiden';
+          remove.textContent = t("Verwijder uit mijn soortgeluiden");
           card.append(heading, player, remove);
           ownList.append(card);
         }
@@ -1303,7 +1365,7 @@ function openDetail(speciesId, screenEl, {
         (p.blob.type||p.type||'').startsWith('image/'));
       const gallery=sheet.querySelector('#speciesDetailPhotos');
       if(!imagePhotos.length) {
-        gallery.innerHTML='<p class="signature-species-empty-photo">Nog geen foto bij een waarneming.</p>';
+        gallery.innerHTML=("<p class=\"signature-species-empty-photo\">" + th("Nog geen foto bij een waarneming.") + "</p>");
       } else {
         imagePhotos.forEach(photo=>{
           const url=getPhotoUrl(photo);
@@ -1314,7 +1376,7 @@ function openDetail(speciesId, screenEl, {
           button.type='button';
           button.className='signature-species-photo-tile';
           button.dataset.photoIndex=String(index);
-          button.setAttribute('aria-label','Bekijk foto ' + (index+1) + ' van ' + s.nameNL);
+          button.setAttribute('aria-label', t('Bekijk foto {number} van {name}', { name: speciesName(s), number: index + 1 }));
           const img=document.createElement('img');
           img.alt=s.nameNL;
           img.loading='lazy';
@@ -1328,7 +1390,7 @@ function openDetail(speciesId, screenEl, {
     } catch (_) {
       if(closed) return;
       const gallery=sheet.querySelector('#speciesDetailPhotos');
-      if(gallery) gallery.innerHTML='<div class="signature-species-empty-photo">De eigen foto’s konden niet worden geladen.</div>';
+      if(gallery) gallery.innerHTML=("<div class=\"signature-species-empty-photo\">" + th("De eigen foto’s konden niet worden geladen.") + "</div>");
     }
   })();
   sheet.querySelector('#sdAllSightings').addEventListener('click', event => {

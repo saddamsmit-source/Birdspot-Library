@@ -1,3 +1,4 @@
+import { th } from '../../services/locale.js';
 import { appIcon } from '../../utils/icons.js';
 
 const adult = {pose:'staand', variant:'adult'};
@@ -42,7 +43,7 @@ export function speciesModelControl(speciesId) {
   return `<div class="sd-model3d-entry">
     <button type="button" class="sd-action guide-model-control" ${available ? 'data-open-species-model aria-haspopup="dialog"' :
       'disabled aria-label="3D bekijken" aria-describedby="guideModelUnavailable"'}>
-      ${appIcon('cube')}<span>3D bekijken</span>${available ? '' : '<small id="guideModelUnavailable">Nog geen 3D-model</small>'}
+      ${appIcon('cube')}<span>3D bekijken</span>${available ? '' : ("<small id=\"guideModelUnavailable\">" + th("Nog geen 3D-model") + "</small>")}
     </button>
     ${available ? '<p data-species-model-error role="status" hidden></p>' : ''}
   </div>`;

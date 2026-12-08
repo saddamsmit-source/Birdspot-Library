@@ -1,3 +1,4 @@
+import { t, th } from '../../services/locale.js';
 import { SPECIES } from '../../data/species.js';
 import { addSightings } from '../../data/sightings.js';
 import { changePhotos, SIGHTING_AUDIO_KIND } from '../../data/db.js';
@@ -79,8 +80,8 @@ export function mountSoundSession(root, onSaved) {
         <details class="sound-details">
           <summary>Details aanpassen</summary>
           <div class="sound-date">
-            <label>Datum <input type="date" id="soundDate" required></label>
-            <label>Tijd <input type="time" id="soundTime" required></label>
+            <label>${th("Datum")} <input type="date" id="soundDate" required></label>
+            <label>${th("Tijd")} <input type="time" id="soundTime" required></label>
           </div>
           <div class="sound-row">
             <button type="button" id="soundPin">Kies plek op kaart</button>
@@ -97,7 +98,7 @@ export function mountSoundSession(root, onSaved) {
       <strong id="soundExitTitle">Wat wil je met deze opname doen?</strong>
       <p id="soundExitText">De opname is nog niet definitief opgeslagen.</p>
       <div class="sound-exit-actions" data-sound-exit-mode="recording" hidden>
-        <button type="button" data-sound-exit="stop">Stop opname</button>
+        <button type="button" data-sound-exit="stop">${th("Stop opname")}</button>
         <button type="button" data-sound-exit="resume">Doorgaan met opnemen</button>
       </div>
       <div class="sound-exit-actions" data-sound-exit-mode="choice">
@@ -108,8 +109,8 @@ export function mountSoundSession(root, onSaved) {
       <p id="soundExitState" role="status"></p>
     </div>
     <div class="sound-record-dock" role="group" aria-label="Opnamebediening">
-      <button type="button" id="soundRecord" class="btn-primary">Start opname</button>
-      <span id="soundElapsed" aria-label="Opnameduur">00:00</span>
+      <button type="button" id="soundRecord" class="btn-primary">${th("Start opname")}</button>
+      <span id="soundElapsed" aria-label="${th("Opnameduur")}">00:00</span>
     </div>`;
   const find = id => root.querySelector('#' + id);
   const record = find('soundRecord'), elapsed = find('soundElapsed');
@@ -202,7 +203,7 @@ export function mountSoundSession(root, onSaved) {
     record.disabled = true;
     save.disabled = true;
     pendingFinalization = completion;
-    captureStatus.textContent = 'Opname wordt afgerond…';
+    captureStatus.textContent = t("Opname wordt afgerond…");
     recorder.stop();
     stopTracks();
     stopMonitoring();
@@ -230,7 +231,7 @@ export function mountSoundSession(root, onSaved) {
     selection.insertAdjacentHTML('beforeend', `<li><label class="sound-pick"><input type="checkbox" value="${id}" ${checked ? 'checked' : ''}>
       <span>${name}${suggestion}</span></label>
       <div class="sound-extra">
-        <label data-observation-method="both"><input type="checkbox" data-sound-seen="${id}" aria-label="${name}: ook gezien" ${seen ? 'checked' : ''}> Ook gezien</label>
+        <label data-observation-method="both"><input type="checkbox" data-sound-seen="${id}" aria-label="${name}: ook gezien" ${seen ? 'checked' : ''}> ${th("Ook gezien")}</label>
         ${birdnetCheck}
       </div></li>`);
     selection.hidden = false;
@@ -424,7 +425,7 @@ export function mountSoundSession(root, onSaved) {
     starting = true;
     record.disabled = true;
     updateSelection();
-    captureStatus.textContent = 'Wachten op de microfoon…';
+    captureStatus.textContent = t("Wachten op de microfoon…");
     try {
       const input = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
@@ -465,7 +466,7 @@ export function mountSoundSession(root, onSaved) {
           : 'Er is geen geluid opgenomen. Je kunt opnieuw proberen.';
         finishing = false;
         record.disabled = Boolean(clip);
-        record.textContent = clip ? 'Opname gestopt' : 'Start opname';
+        record.textContent = clip ? 'Opname gestopt' : t("Start opname");
         discarder.hidden = !clip && !candidates.size;
         updateSelection();
         prepareWav(true);
@@ -502,7 +503,7 @@ export function mountSoundSession(root, onSaved) {
       updateElapsed();
       timer = setInterval(updateElapsed, 1000);
       captureStatus.textContent = 'Opname loopt. Houd dit scherm open.';
-      record.textContent = 'Stop opname';
+      record.textContent = t("Stop opname");
       if ((!coordinates || (positionOrigin === 'GPS' && !placeChoice)) && !locationPending) locate();
       try {
         stopMonitor = createSoundMonitor(input, {
@@ -751,7 +752,7 @@ export function mountSoundSession(root, onSaved) {
       search.value = '';
       selection.hidden = matches.hidden = timeline.hidden = discarder.hidden = true;
       record.disabled = false;
-      record.textContent = 'Start opname';
+      record.textContent = t("Start opname");
       captureStatus.textContent = 'Je kiest zelf of je de opname bewaart.';
       pinStatus.textContent = 'Plek bepalen…';
       find('soundSaveState').textContent = latestMatch.textContent = '';

@@ -101,16 +101,29 @@ async ({ action, birds = [] }) => {
         }
         if (key === 'herkenning') {
             const missing = panel.querySelector('.guide-hero-missing');
-            const upload = panel.querySelector('[data-guide-slot="hero"] > .sd-guide-action');
+            const upload = panel.querySelector('.sd-guide-action,.sd-guide-cover-choices');
             if (bird.photos ? missing || !panel.querySelector('.sd-guide-stock img') :
                 !missing?.getClientRects().length || missing.textContent.trim() !== 'Gidsfoto ontbreekt') errors.push('gidsfototoestand wijkt af');
-            if (!upload?.getClientRects().length || upload.disabled) errors.push('+ Eigen foto is niet beschikbaar');
+            if (upload || panel.querySelector('.sd-guide-stock img[src^="blob:"]')) errors.push('persoonlijk beeld of uploadactie in de gids');
+        }
+        if (key === 'mijn' && (!panel.querySelector('#speciesDetailPhotos')?.getClientRects().length ||
+            !panel.querySelector('#sdAllSightings')?.getClientRects().length)) {
+            errors.push('persoonlijke media of waarnemingen niet bereikbaar');
+        }
+        if (key === 'waar' && initial.compact) {
+            const map = panel.querySelector('.guide-month-map');
+            if (!map?.getClientRects().length || !closeEnough(initial.compact.titleLeft, bounds(map).left)) {
+                errors.push('kaarttitel sluit niet aan op het kaartkader');
+            }
         }
         if (key === 'waar' && !bird.layers.length) {
             const notice = panel.querySelector('.guide-map-unavailable');
             if (!notice || notice.textContent.trim() !== 'Kaartgegevens zijn nog niet beschikbaar.' || !notice.querySelector('svg') ||
                 bounds(notice).height > 64 || bounds(notice).top < initial.headerBottom - 1 ||
-                panel.querySelector('.guide-map-card, #guideMonthInput')) errors.push('kaartloze toestand ontbreekt of is niet compact');
+                panel.querySelector('.guide-month-svg') ||
+                !panel.querySelector('.guide-month-controls')?.hidden ||
+                !panel.querySelector('.guide-month-source')?.hidden ||
+                panel.querySelectorAll('[data-month-layer]').length !== 3) errors.push('kaartloze toestand ontbreekt of is niet compact');
         }
         panel.scrollTop = panel.scrollHeight;
         const scrolled = measure(panel);
@@ -207,7 +220,8 @@ async ({ action, birds = [] }) => {
             if (compactReference) {
                 for (const state of states.filter(row => row.state === 'waar' || row.state === 'mijn')) {
                     const actual = state.initial.compact;
-                    if (actual && Object.keys(compactReference).some(key => !closeEnough(actual[key], compactReference[key]))) {
+                    const keys = state.state === 'waar' ? ['top'] : Object.keys(compactReference);
+                    if (actual && keys.some(key => !closeEnough(actual[key], compactReference[key]))) {
                         state.errors.push('compacte soortkop verschuift tussen de tabs');
                     }
                 }
