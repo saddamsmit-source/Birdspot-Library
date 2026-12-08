@@ -176,7 +176,7 @@ export function guidePlumageGroups(s) {
     const photos = adultPoses.filter((photo, index) => photo?.image && photo.image !== heroImage && !photoRole(photo) &&
       adultPoses.findIndex(candidate => candidate?.image === photo.image) === index);
     const similarSexes = s.similarSexes ?? s.guideReview?.similarSexes;
-    const badge = similarSexes ? 'Man en vrouw lijken op elkaar.' : '';
+    const badge = similarSexes ? 'Man en vrouw lijken op elkaar' : '';
     const index = groups.findIndex(group => !['adult_m', 'adult_f'].includes(group.key));
     groups.splice(index < 0 ? groups.length : index, 0, {
       key: 'adult', icon: 'equal', title: 'Volwassen', text: plumage.adult_m, badge, photos,

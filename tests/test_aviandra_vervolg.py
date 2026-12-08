@@ -573,11 +573,11 @@ def verify_translations(page, language, theme, folder):
     }
     photo_media, weight_label, weight_text, adult_label, badge, photo_note = {
         'nl': ('Foto’s en geluid', 'Gewicht', 'Man ca. 611 g; vrouw ca. 952 g',
-               'Volwassen', 'Man en vrouw lijken op elkaar.', 'De fotograaf benoemt het geslacht in de bronbeschrijving.'),
+               'Volwassen', 'Man en vrouw lijken op elkaar', 'De fotograaf benoemt het geslacht in de bronbeschrijving.'),
         'en': ('Photos and sound', 'Weight', 'Male ca. 611 g; female ca. 952 g',
-               'Adult', 'Males and females look alike.', 'The photographer states the bird’s sex in the source description.'),
+               'Adult', 'Males and females look alike', 'The photographer states the bird’s sex in the source description.'),
         'de': ('Fotos und Ton', 'Gewicht', 'Männchen ca. 611 g; Weibchen ca. 952 g',
-               'Altvogel', 'Männchen und Weibchen sehen sich ähnlich.', 'Die Geschlechtsangabe stammt aus der Bildbeschreibung des Fotografen.'),
+               'Altvogel', 'Männchen und Weibchen sehen sich ähnlich', 'Die Geschlechtsangabe stammt aus der Bildbeschreibung des Fotografen.'),
     }[language]
     for species, query, name, plumage, terms in examples[language]:
         home(page)
@@ -591,7 +591,7 @@ def verify_translations(page, language, theme, folder):
             text = row.locator('.guide-recognition-description')
             if plumage == 'adult':
                 expect(row.locator('summary')).to_contain_text(adult_label)
-                expect(row.locator('summary')).to_contain_text(badge)
+                expect(row.locator('summary small')).to_have_text(badge)
                 expect(row.get_by_text(photo_note, exact=False)).to_be_visible()
         else:
             text = page.locator('.guide-fieldmarks')

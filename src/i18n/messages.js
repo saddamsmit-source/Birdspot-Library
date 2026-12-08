@@ -1034,6 +1034,7 @@ export const MESSAGES = new Map([
   ["onregelmatig", "irregularly", "unregelmäßig"],
   ["het hele jaar", "all year", "ganzjährig"],
   ["{status}, ook {extra}", "{status}, also {extra}", "{status}, auch {extra}"],
+  ["Man en vrouw lijken op elkaar", "Males and females look alike", "Männchen und Weibchen sehen sich ähnlich"],
   ["Man en vrouw lijken op elkaar.", "Males and females look alike.", "Männchen und Weibchen sehen sich ähnlich."],
   ["Herkenning: {text}", "Identification: {text}", "Bestimmung: {text}"],
   ["In Nederland: {status}", "In the Netherlands: {status}", "In den Niederlanden: {status}"],
