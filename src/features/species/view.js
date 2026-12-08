@@ -253,11 +253,13 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
           </div>
         </div>
       </div>
-      <div id="guideCollectionTabs" class="guide-view-tabs" role="group" aria-label="${th("Collectieweergave")}" hidden>
-        <button type="button" class="guide-button" data-collection="mine">${th("Geregistreerd")}</button>
-        <button type="button" class="guide-button" data-collection="discover">${th("Nog ontdekken")}</button>
-        <button type="button" class="guide-button" data-collection="groups">${th("Groepen")}</button>
-        <button type="button" class="guide-button" data-collection="vagrants">${th("Dwaalgasten")}</button>
+      <div class="guide-collection-width">
+        <div id="guideCollectionTabs" class="guide-view-tabs" role="group" aria-label="${th("Collectieweergave")}" hidden>
+          <button type="button" class="guide-button" data-collection="mine">${th("Geregistreerd")}</button>
+          <button type="button" class="guide-button" data-collection="discover">${th("Nog ontdekken")}</button>
+          <button type="button" class="guide-button" data-collection="groups">${th("Groepen")}</button>
+          <button type="button" class="guide-button" data-collection="vagrants">${th("Dwaalgasten")}</button>
+        </div>
       </div>
       <p class="sr-only" id="guideResultCount" role="status"></p>
       <section id="guideSecondary"></section>
