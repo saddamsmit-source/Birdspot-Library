@@ -10,8 +10,14 @@ from test_species_detail import LEAFLET_STUB, Quiet, Server, SHOTS
 
 def contrast(node, background=None):
     return node.evaluate(r"""(el, background) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 1;
+      const pixel = canvas.getContext('2d', { willReadFrequently: true });
       const luminance = color => {
-        const rgb = color.match(/[\d.]+/g).slice(0, 3).map(n => Number(n) / 255);
+        pixel.clearRect(0, 0, 1, 1);
+        pixel.fillStyle = color;
+        pixel.fillRect(0, 0, 1, 1);
+        const rgb = Array.from(pixel.getImageData(0, 0, 1, 1).data.slice(0, 3), n => n / 255);
         return rgb.map(n => n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4)
           .reduce((sum, n, i) => sum + n * [0.2126, 0.7152, 0.0722][i], 0);
       };
@@ -307,7 +313,12 @@ def main():
         expect(warning).to_be_visible()
         for theme in themes:
             set_theme(page, theme)
-            assert contrast(fieldmarks, '.sheet') >= 4.5, theme
+            ratio = contrast(fieldmarks, '.sheet')
+            assert ratio >= 4.5, fieldmarks.evaluate("""(element, result) => ({
+                ...result,
+                foreground: getComputedStyle(element).color,
+                background: getComputedStyle(element.closest('.sheet')).backgroundColor
+            })""", {'theme': theme, 'contrast': ratio})
             assert contrast(warning) >= 4.5, theme
         notes.screenshot(path=str(SHOTS / 'mobile_owner_knowledge_390.png'))
         harrier.get_by_role('tab', name='Waar', exact=True).click()
