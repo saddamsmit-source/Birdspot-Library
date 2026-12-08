@@ -92,9 +92,20 @@
    "bereik": "sp012",
    "datum": "2026-12-08",
    "dossier": "docs/catalogus/CATALOGUS_B06_SP012_2026-12-08_DRAFT.md",
-   "status": "DRAFT — wacht op eigenaarakkoord",
+   "status": "DRAFT R1 — wacht op eigenaarakkoord",
    "release": "HOLD",
-   "basis": "b62b90f"
+   "basis": "b62b90f",
+   "revisie": "R1 · 08-12-2026",
+   "ci_b06": "64/64 op a2932c026aac53de24aecc1a983f10b53dbae9a6",
+   "behandelt": [
+    "B06-1",
+    "B06-2",
+    "B06-3",
+    "B06-4",
+    "B06-5",
+    "B06-6",
+    "B06-8"
+   ]
   }
  ],
  "soorten": {
@@ -345,27 +356,22 @@
   "sp012": {
    "uitkomst": {
     "identiteit": "VERIFIED (GBIF 2497921)",
-    "herkenning": "HERSCHREVEN (species.js; geen kennisprofiel, KB-01): gezichtssluier, zwarte ogen, geen oorpluimen, zit en vlucht, jachttijd; spelfouten bovenside/gezichtsschijf hersteld",
-    "maten": "GECORRIGEERD (ca. 33–39 cm; spanwijdte 82–99 cm volgens VB; gewicht 280–420 g Britse vogels volgens BTO; B06-1 open)",
+    "herkenning": "HERSCHREVEN (species.js; geen kennisprofiel, KB-01): gezichtssluier, zwarte ogen, geen oorpluimen, zit en vlucht, jachttijd; spelfouten bovenside/gezichtsschijf hersteld; R1: lange, brede, afgeronde vleugels en korte staart (NHM)",
+    "maten": "GECORRIGEERD (ca. 33–39 cm; spanwijdte 82–99 cm volgens VB; gewicht ca. 300–400 g volgens De Jong/SKWN p. 8, R1; BTO 280–420 g als Britse brongegevens; B06-1 open per geslacht en ondersoort)",
     "kleden": "AANGEVULD (man/vrouw met overlap volgens Blasco-Zumeta; ondersoortvariatie apart van leeftijd; jong zonder ruigrens; jaarling tweede kalenderjaar)",
-    "leefgebied": "ONGEWIJZIGD (agrarisch, stedelijk, polder); stedelijk zwak onderbouwd, B06-3",
-    "leefwijze": "GECORRIGEERD (Sovon/VB nest, legsel, broedsels; VB voedsel, gedrag, trek, geluid; uitvliegen 50–60 d behouden, B06-2; broedperiode feb–okt behouden, B06-4)",
+    "leefgebied": "GECORRIGEERD R1: stedelijk verwijderd (agrarisch, polder); incidenteel in steden blijft in distribution",
+    "leefwijze": "GECORRIGEERD (Sovon/VB nest, legsel, broedsels; VB voedsel, gedrag, trek); R1: nestjongenperiode ≈ 40 d, vliegvlug ≈ 60 d, zelfstandig vanaf week 10 (Sovon, De Jong); eileg en uitloop tot december in broods; geluid volwassen/jongen gesplitst (BTO, De Jong); periode feb–okt behouden",
     "status": "Standvogel jaarrond bevestigd; lijstvelden ongewijzigd, samenhangend; distribution volgens Sovon 2025",
-    "vergelijkingen": "Geen bestaande vergelijking of suggestie; niets gewijzigd; B06-8",
+    "vergelijkingen": "R1: tekstpaar Velduil (sp255), volwassen in vlucht, drie rijen, beide richtingen; eerste suggestie wederzijds",
     "kaart": "PARTIALLY TESTED (maandtotalen 12/12; maandlaag 4/4 vakken; jaarrond 0/4, B06-7)",
     "anwb": "NOT TESTED"
    },
    "open": [
     "B06-1",
-    "B06-2",
-    "B06-3",
-    "B06-4",
-    "B06-5",
-    "B06-6",
     "B06-7",
-    "B06-8",
     "B06-9",
     "B06-10",
+    "B06-11",
     "B01-8"
    ],
    "fotoDossier": "B06 §7"

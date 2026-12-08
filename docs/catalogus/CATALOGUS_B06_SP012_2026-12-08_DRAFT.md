@@ -7,7 +7,7 @@
 | Branch | `claude/aviandra-catalogus-b01-20261207` · PR #490 (concept) · writerclaim Claude actief |
 | Eigenaarbesluiten | ANWB NOT TESTED; KB-01 (geen kennisprofiel zonder gidsfoto); B01-8 open |
 | Beoordelaar | Claude (Opus 5.5) — eigen beoordeling, geen onafhankelijke review |
-| Status | **DRAFT — wacht op eigenaarakkoord** · 12/597 behandeld · 11 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **DRAFT B06-R1 — wacht op eigenaarakkoord** (B06 op `a2932c0`, CI 64/64; revisie R1 in §11) · 12/597 behandeld · 11 geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 Sp012 heeft geen gidsfoto en daarom geen kennisprofiel (KB-01). Herkenning, kleed, maten, leefgebied en verspreiding staan in `species.js`; leefwijze in `species_life.json`. Sp012 heeft geen vergelijkingen en geen suggesties (§6).
 
@@ -111,7 +111,8 @@ Bewijs: `docs/catalogus/b06/kaartcontrole_gbif_maanden.json`. Taxon 2497921 (sle
 |---|---|---|
 | Volwassen · zittend, voorzijde | witte hartvormige gezichtssluier; zwarte ogen; geen oorpluimen; onderzijde wit tot geelbruin | rechtop, lange X-vormige poten, grote kop |
 | Volwassen · van boven | goudbruine bovenzijde met grijze veren | — |
-| Volwassen · in vlucht | vleermuisachtig, veel glijvluchten | — |
+| Volwassen · in vlucht | vleermuisachtig, veel glijvluchten; lange, brede, afgeronde vleugels (R1) | korte staart (R1) |
+| Volwassen · van onderen in vlucht (R1) | lichte ondervleugel zonder donkere vleugelpunten of polsvlek | paar met Velduil §11.5 |
 | Mannetje (duidelijk) | borst en ondervleugeldekveren weinig of niet gestippeld; lichte halsband; lichtere bovenzijde | — |
 | Vrouwtje (duidelijk) | sterk gestippeld; kleine of geen halsband; donkerder bovenzijde | — |
 | Lichte vogel (Zuid- en West-Europa) | zuiver witte tot licht gevlekte onderzijde | los van leeftijd en geslacht |
@@ -126,14 +127,15 @@ Showcasefoto `sp012.webp` op de startpagina bestaat; dat is geen gidsfoto (KB-01
 
 | ID | Punt | Kleinste vervolgactie |
 |---|---|---|
-| B06-1 | Gewicht alleen voor Britse vogels (BTO); geen gelezen bereik voor Nederlandse of *guttata*-vogels, geen bereik per geslacht | Open: Europese of Nederlandse bron |
-| B06-2 | Uitvliegen: BTO 52,5–60,58 d tegen Sovon nestjongenperiode circa 40 d; zelfstandigheid ongelezen | Open: bron die de definities verklaart |
-| B06-3 | `regions` *stedelijk*: Sovon zegt "incidenteel ook in steden" | Eigenaar: label houden of schrappen |
-| B06-4 | Broedperiode feb–okt; nesten tot in december in muizenrijke jaren niet in het veld | Eigenaar: bevestigen |
-| B06-5 | Geluid jongen ongelezen | Open: bron |
-| B06-6 | Vleugel- en staartvorm zonder gelezen passage | Open: bron |
+| B06-1 | App: ca. 300–400 g (De Jong p. 8). Open: gemeten bereiken per geslacht en per ondersoort | Open: bron met metingen |
+| B06-2 | Uitvliegen: BTO 52,5–60,58 d tegen Sovon nestjongenperiode circa 40 d; zelfstandigheid ongelezen | **Gesloten in R1** (§11.1) |
+| B06-3 | `regions` *stedelijk*: Sovon zegt "incidenteel ook in steden" | **Gesloten in R1**: label verwijderd (§11.3) |
+| B06-4 | Broedperiode feb–okt; nesten tot in december in muizenrijke jaren niet in het veld | **Gesloten in R1** (§11.3) |
+| B06-5 | Geluid jongen ongelezen | **Gesloten in R1** (§11.4) |
+| B06-6 | Vleugel- en staartvorm zonder gelezen passage | **Gesloten in R1** (§11.4) |
 | B06-7 | Jaarrondlaag wijkt in 4/4 vakken af; maandlaag past | Onder B01-8 |
-| B06-8 | Geen vergelijkingen; kandidaten Velduil, Ransuil | Eigenaar: besluit + bronnen |
+| B06-8 | Geen vergelijkingen; kandidaten Velduil, Ransuil | **Gesloten in R1**: tekstpaar met Velduil (§11.5); Ransuil niet behandeld |
+| B06-11 | Tekstpaar op 320 px: lange woorden (o.a. "vleugelpunten", "gezichtssluier") breken midden in het woord in de smalle kolommen; geen overloop. Bestaande tabelweergave, ook bij andere paren | Eigenaar: weergavewijziging (buiten opdracht) |
 | B06-9 | Geen gidsfoto; geen kennisprofiel (KB-01) | Eigenaar: gidsfoto of besluit |
 | B06-10 | ANWB-passage NOT TESTED | Rechtmatig exemplaar |
 | B04-4 | Bredere lijstcontrole maanden | Apart |
@@ -162,3 +164,83 @@ Showcasefoto `sp012.webp` op de startpagina bestaat; dat is geen gidsfoto (KB-01
 | `docs/catalogus/CATALOGUS_597_REGISTER.json` | B06, sp012 |
 
 Ongewijzigd: ontwerp, appfuncties, suggestielogica, vergelijkingen, kaartdata en -logica, generatoren, tests, media, `APP_VERSION`, statusvelden.
+
+## 11. B06-R1 · 08-12-2026 (gerichte revisie)
+
+Basis `a2932c0`. Alleen soortdata sp012, afgeleide leefwijze, één tekstpaar en controlebewijs. Aanvullende bronnen (raadpleegdatum 08-12-2026):
+
+| Code | Bron | Gelezen | Toepasbaarheid |
+|---|---|---|---|
+| DJ_SKWN | [De Jong, J. (2022). *De kerkuil: handleiding voor beschermers*, 2e herziene druk. SKWN](https://stats.sovon.nl/static/publicaties/Boek_De_Kerkuil_een_handleiding_voor_vrijwilligers.pdf) | p. 8 gewicht, vleugels, staart; p. 14 eileg; p. 15–16 geluid jongen; p. 19–21 ontwikkeling per week; p. 25 vrouwtjes zwaarder | Nederland |
+| BTO_OWLS | [BTO · Barn Owl (owls)](https://www.bto.org/learn/about-birds/owls/barn-owl) | geluid volwassen en jongen; verwarring met Velduil in vlucht | Groot-Brittannië |
+| NHM | [Natural History Museum · Barn owl](https://www.nhm.ac.uk/discover/barn-owl-tyto-alba.html) | vleugel- en staartvorm, vlucht; maten 33–39 cm, 80–95 cm, 250–350 g | Groot-Brittannië |
+| BOS_ID | [Barn Owl Survey · Identification Guide](https://www.barnowlsurvey.org.uk/portal/p/Identification%20Guide) | Velduil tegen Kerkuil in vlucht | Groot-Brittannië |
+| VB_VELDUIL | [Vogelbescherming · Velduil](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/velduil) | ondervleugel, vleugelpunten, vleugelboeg, onderzijde, iris, jacht | Nederland en Europa |
+
+### 11.1 B06-2 · nestjongen, vliegvlug, zelfstandig
+
+| Bron | Passage | Mijlpaal |
+|---|---|---|
+| SOV_7350 | "nestjongenperiode circa 40 dagen"; "jongen na circa 60 dagen vliegvlug" | nestjongenperiode ≈ 40 d; vliegvlug ≈ 60 d |
+| DJ_SKWN p. 20 | begin achtste week eerste vliegoefeningen; eind negende week vliegt een jong redelijk goed | vliegen leren week 8–9 |
+| DJ_SKWN p. 21 | kop "Tiende week en later": "De jonge kerkuilen worden langzamerhand zelfstandig." | geleidelijk zelfstandig vanaf week 10 |
+| BTO_KERKUIL | uitvliegen 52,5–60,58 d | Britse brongegevens, sluit aan bij ≈ 60 d |
+
+App `fledging`: was "50–60 dagen", nu "Nestjongenperiode circa 40 dagen; vliegvlug na circa 60 dagen; vanaf de tiende week geleidelijk zelfstandig". De drie waarden beschrijven verschillende mijlpalen; het oude enkelvoudige bereik verwarde ze.
+
+### 11.2 B06-1 · gewicht
+
+| Bron | Waarde | Status |
+|---|---|---|
+| DJ_SKWN p. 8 | volwassen "300-400 gram (gem. 330 g)" | **app: ca. 300–400 g** (soortindicatie, Nederland) |
+| DJ_SKWN p. 25 | vrouwtjes over het algemeen zwaarder dan mannetjes, vooral in de broedtijd | geen bereik per geslacht |
+| BTO_KERKUIL | volwassen gemiddeld 337,3 g (280–420 g) | Britse brongegevens; niet meer in de app |
+| NHM | 250–350 g | Britse brongegevens; niet gebruikt |
+
+Open: gemeten bereiken per geslacht en per ondersoort (B06-1).
+
+### 11.3 B06-3 en B06-4 · leefgebied en broedperiode
+
+- `regions`: *stedelijk* verwijderd → `agrarisch`, `polder`. Gevolg: sp012 verschijnt niet meer onder het leefgebiedfilter **Stedelijk**. "Incidenteel in steden" blijft in `distribution` (SOV_7350).
+- `period` blijft `feb–okt` als globale periode. In het bestaande veld `broods`: "Eileg meestal eind maart tot begin mei; tweede broedsels in juli–augustus; in muizenrijke jaren nesten tot in december" (SOV_7350: eileg eind maart–begin mei, vervolg juli–augustus, "zelfs tot in oktober-december (muizenpiekjaren)", "In muizenrijke jaren tot in december nesten"). DJ_SKWN p. 14: meeste paren leggen in april en mei; broeden kan in alle maanden bij optimaal voedselaanbod.
+
+### 11.4 B06-5 en B06-6 · geluid en vorm
+
+- `voice` gesplitst. Volwassen: langgerekte krijs, vaak in vlucht; geblaas op het nest en in vlucht (VB, NAT_BE). Nestjongen: sissend, "snurkend" bedelgeluid, vooral vroeg in de avond (BTO_OWLS); zacht sissend geblaas al op de eerste dag (DJ_SKWN p. 15). DJ_SKWN noemt geen snurken; de term komt uit BTO_OWLS.
+- `fieldmarks` + "Lange, brede, afgeronde vleugels en een korte staart" (NHM "long, broad, rounded wings, a short tail"; DJ_SKWN p. 8 brede vleugels). Foto/3D-dossier §7 bijgewerkt.
+
+### 11.5 B06-8 · tekstpaar Kerkuil ↔ Velduil, volwassen in vlucht
+
+`guideComparisons.js`, `reciprocalText: true`, tab "Volwassen · in vlucht", drie rijen:
+
+| Rij | Kerkuil | Velduil | Bron |
+|---|---|---|---|
+| Volwassen, in vlucht: ondervleugel | licht, zonder donkere vleugelpunten of polsvlek; bij vrouwtjes vaak gestippeld | licht, met zwart gestreepte vleugelpunten en een donkere vlek bij de vleugelboeg (pols) | BOS_ID (donkere onderkant vleugeltop en polsvlek als hoofdverschil); VB_VELDUIL; BZ_KERKUIL (vrouw gestippelde ondervleugeldekveren) |
+| Borst en keel | wit tot geelbruin; hooguit fijne stippen | donkerder, vooral keel en bovenborst; onderzijde witachtig geel met donkere vlekken | BOS_ID (donkerder, vooral keel); VB_VELDUIL; VB_KERKUIL, NAT_BE |
+| Kop en ogen (dichtbij) | witte hartvormige gezichtssluier; zwarte ogen; geen oorpluimen | zwavelgele iris met zwarte omranding; korte oorpluimpjes vaak niet zichtbaar | BOS_ID ("black and yellow eyes", oorpluimen vaak niet zichtbaar); BTO_OWLS; VB_VELDUIL; NAT_BE |
+
+Overlap in de tip: beide jagen langzaam en laag boven open terrein (BOS_ID; VB_VELDUIL "jaagt laag boven de grond"); Velduil ook overdag, Kerkuil soms overdag (NAT_BE); in het donker lijkt een Kerkuil alleen licht als hij aangelicht wordt (BOS_ID). Afgeleid: "zonder donkere vleugelpunten of polsvlek" bij Kerkuil volgt uit BOS_ID, dat die kenmerken als het verschil met Velduil noemt.
+
+Weergave (`b06/r1/`): sp012 → eerste suggestie Velduil; sp255 → eerste suggestie Kerkuil; kolomvolgorde volgt de geopende soort; eerste rij draagt kleed en kijkhoek; tab "Volwassen · in vlucht" onder *Meer gecontroleerde kenmerken* (zelfde herhaling als B05-6). 320 en 390 px: geen paginaoverloop, geen tabeloverloop, 0 paginafouten. "Ondervleugeldekveren" ingekort na de eerste 390-px-opname (brak midden in het woord). Op 320 px breken lange woorden nog in de smalle kolommen (B06-11).
+
+### 11.6 Controles R1
+
+| Controle | Uitkomst |
+|---|---|
+| Node `tests/*.mjs` | 76/76 (ook na de laatste celtekst) |
+| `build_life.py`; `build_knowledge.py --check` | gelijk aan de bron; 108 profielen, ongewijzigd |
+| negen bestaande soort-, vergelijkings- en kaarttests | geslaagd; `test_guide_3d_comparison` en `test_lookalike_r11_browser` opnieuw geslaagd na de laatste celtekst |
+| 597 soorten t.o.v. `a2932c0` | suggesties alleen sp012 ([] → sp255) en sp255 ([] → sp012); vergelijkingsinhoud alleen sp012 en sp255; soortrecord alleen sp012; 0 fouten |
+| Tijdelijke testartefacten | teruggezet vóór commit |
+
+### 11.7 Gewijzigde bestanden R1
+
+| Bestand | Wijziging |
+|---|---|
+| `src/data/species.js` | sp012: regions zonder stedelijk; fieldmarks vleugel/staart; gewicht ca. 300–400 g |
+| `tools/species/species_life.json` → `src/data/speciesLife.js` | sp012: fledging (mijlpalen), broods (eileg en uitloop), voice (volwassen/jongen) |
+| `src/features/species/guideComparisons.js` | nieuw tekstpaar Kerkuil ↔ Velduil, volwassen in vlucht |
+| `docs/catalogus/b06/r1/` | browserbeelden beide richtingen 320/390 |
+| dossier, register | B06-R1 |
+
+Ongewijzigd: ontwerp, appwerking, suggestielogica, kaartdata, generatoren, tests, media, `APP_VERSION`, statusvelden, sp255-soortrecord.

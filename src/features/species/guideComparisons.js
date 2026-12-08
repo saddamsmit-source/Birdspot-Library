@@ -1102,6 +1102,23 @@ export const GUIDE_COMPARISONS = [
     tip: 'Valkuil: bij een jonge Rode Wouw is de staartvork ondieper. Combineer dan het handpenvenster, de langere vleugels en staart en, in zit, de staart voorbij de vleugelpunten.',
   },
   {
+    // Catalogus B06-R1 (08-12-2026): tekstpaar zonder gidsfoto's, volwassen in vlucht (max. drie rijen).
+    // Bronnen: Barn Owl Survey identificatiegids, BTO Barn Owl, Vogelbescherming (Kerkuil, Velduil), Naturalis Birds of Europe, Blasco-Zumeta 07350.
+    label: 'Kerkuil en Velduil · volwassen · in vlucht',
+    tabLabel: 'Volwassen · in vlucht',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp012', source: 'kerkuil', textOnly: true, marks: 'Zeer lichte uil met een witte, hartvormige gezichtssluier en zwarte ogen. Ondervleugel en onderzijde licht, zonder donkere vleugelpunten of polsvlek.'},
+      {id: 'sp255', source: 'velduil', textOnly: true, marks: 'Donkerder en sterker getekend. Lichte ondervleugel met zwart gestreepte vleugelpunten en een donkere vlek bij de vleugelboeg; zwavelgele iris met zwarte omranding.'},
+    ],
+    rows: [
+      {label: 'Volwassen, in vlucht: ondervleugel', values: ['Licht, zonder donkere vleugelpunten of polsvlek; bij vrouwtjes vaak gestippeld', 'Licht, met zwart gestreepte vleugelpunten en een donkere vlek bij de vleugelboeg (pols)']},
+      {label: 'Borst en keel', values: ['Wit tot geelbruin; hooguit fijne stippen', 'Donkerder: vooral keel en bovenborst; onderzijde witachtig geel met donkere vlekken']},
+      {label: 'Kop en ogen (dichtbij)', values: ['Witte, hartvormige gezichtssluier; zwarte ogen; geen oorpluimen', 'Zwavelgele iris met zwarte omranding; korte oorpluimpjes vaak niet zichtbaar']},
+    ],
+    tip: 'Overlap: beide jagen langzaam en laag boven open terrein, de Velduil ook overdag en de Kerkuil soms overdag. In het donker lijkt een Kerkuil alleen licht als hij aangelicht wordt. Let eerst op vleugelpunten en polsvlek van onderen, dan op de ogen.',
+  },
+  {
     label: 'Grote Zilverreiger en Lepelaar · veldkenmerken',
     reciprocalText: true,
     birds: [
