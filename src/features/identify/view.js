@@ -47,6 +47,19 @@ const multiChoiceNotices = {
   behavior: 'Kies maximaal twee gedragingen. Wis eerst een geselecteerd gedrag.',
 };
 
+const steps = [
+  { label: 'Formaat en poten', fields: ['size', 'legs'] },
+  { label: 'Kleur verenkleed', fields: ['colors'] },
+  { label: 'Snavel en staart', fields: ['bill', 'tailLength', 'tailShape'] },
+  { label: 'Habitat', fields: ['habitat'] },
+  { label: 'Gedrag', fields: ['behavior'] },
+];
+const allFields = steps.flatMap(step => step.fields);
+const estimates = {
+  size: 'Geschatte lichaamslengte, van snavelpunt tot staartpunt.',
+  legs: 'Schat de zichtbare poten. Bij twijfel tellen andere kenmerken mee.',
+};
+
 function button(field, [key, label, detail]) {
   const art = field === 'colors'
     ? `<span class="identify-swatch" aria-hidden="true" style="--swatch:${detail}"></span>`
@@ -63,34 +76,43 @@ function choiceGrid(field, items, context = false) {
 
 function group(field) {
   const [label, items] = groups[field];
-  return `<section class="identify-group" aria-labelledby="identify-${field}"><div class="identify-rule">
-    <h2 id="identify-${field}">${th(label)}</h2>${field === 'colors' ? `<small>${th('Max. 2 kleuren')}</small>` : ''}
-    </div>${choiceGrid(field, items)}${field === 'colors' ? '<p class="identify-notice" data-limit-notice="colors" role="status"></p>' : ''}
-    ${field === 'legs' ? ("<p class=\"identify-estimate\">" + th("Schat de zichtbare poten. Bij twijfel tellen andere kenmerken mee.") + "</p>") : ''}
-    ${field === 'size' ? ("<p class=\"identify-estimate\">" + th("Geschatte lichaamslengte, van snavelpunt tot staartpunt.") + "</p>") : ''}</section>`;
-}
-
-function fold(id, label, content) {
-  return `<details data-collapse="${id}"><summary>${th(label)}${appIcon('chevronDown')}</summary>
-    <div>${content}</div></details>`;
-}
-
-function contextGroup(field) {
-  const [label, items] = groups[field];
   if (!items.length) return '';
-  return fold(field, label, `<div role="group" aria-label="${th(label)}">
-    <p class="identify-fold-hint">${th('Max. 2 keuzes')}</p>${choiceGrid(field, items, true)}
-    <p class="identify-limit" data-limit-notice="${field}" role="status"></p></div>`);
+  const isContext = field === 'habitat' || field === 'behavior';
+  const limit = multiChoiceNotices[field];
+  const heading = isContext ? '' : `<div class="identify-rule"><h3 id="identify-${field}">${th(label)}</h3>
+    ${field === 'colors' ? `<small>${th('Max. 2 kleuren')}</small>` : ''}</div>`;
+  const estimate = estimates[field] ? `<p class="identify-estimate">${th(estimates[field])}</p>` : '';
+  return `<div class="identify-group" role="group" ${isContext ? `aria-label="${th(label)}"` : `aria-labelledby="identify-${field}"`}>
+    ${heading}${isContext ? `<p class="identify-fold-hint">${th('Max. 2 keuzes')}</p>` : ''}
+    ${choiceGrid(field, items, isContext)}${estimate}
+    ${limit ? `<p class="identify-notice" data-limit-notice="${field}" role="status"></p>` : ''}</div>`;
 }
 
-function tailGroup() {
-  const sections = ['tailLength', 'tailShape'].map(field => {
-    const [label, items] = groups[field];
-    if (!items.length) return '';
-    return `<section class="identify-tail-part" aria-labelledby="identify-${field}">
-      <h3 id="identify-${field}">${th(label)}</h3>${choiceGrid(field, items)}</section>`;
-  }).join('');
-  return sections ? fold('tail', 'Staart', sections) : '';
+function stepMarkup({ label, fields }, step) {
+  const name = stepName(step);
+  return `<section class="identify-step">
+    <h2><button class="identify-step__toggle" id="identify-step-${step}" type="button" data-identify-step="${step}"
+      aria-label="${th('{progress}: {name}', { progress: name, name: t(label) })}"
+      aria-controls="identify-step-panel-${step}" aria-describedby="identify-step-summary-${step}" aria-expanded="false">
+      <span class="identify-step__number" aria-hidden="true">${step + 1}</span>
+      <span class="identify-step__label">${th(label)}<span class="identify-step__summary" id="identify-step-summary-${step}" hidden></span></span>
+      ${appIcon('chevronDown')}
+    </button></h2>
+    <div class="identify-step__panel" id="identify-step-panel-${step}" role="region" aria-labelledby="identify-step-${step}" hidden>
+      ${fields.map(group).join('')}
+    </div>
+  </section>`;
+}
+
+function stepName(step) {
+  return t('Stap {step} van {total}', { step: step + 1, total: steps.length });
+}
+
+function selectedTraits(choices, fields) {
+  return fields.flatMap(field => {
+    const keys = [].concat(choices[field] ?? []);
+    return keys.map(key => ({ field, key, label: t(options[field].get(key)) }));
+  });
 }
 
 function normalizeChoices(saved) {
@@ -124,54 +146,140 @@ function resultMarkup({ bird, matches, contextMatches, plumage }, choices) {
   </button></li>`;
 }
 
-export function renderIdentify(el, { identifyChoices, identifyOpen, identifyResults, identifyReturn, identifyScroll, rememberTarget, onSearchSelect } = {}) {
+export function renderIdentify(el, { identifyChoices, identifyStep, identifyResults, identifyReturn, identifyScroll, rememberTarget, onSearchSelect } = {}) {
   let choices = normalizeChoices(identifyChoices);
+  let step = Number.isInteger(identifyStep) && steps[identifyStep] ? identifyStep : 0;
   let showing = Boolean(identifyResults);
   el.innerHTML = `<article class="identify-screen">
     <header class="review-brand">
-      <button type="button" aria-label="${th("Terug")}" data-feature-back>${appIcon('back')}</button>
+      <button type="button" aria-label="${th('Terug')}" data-feature-back>${appIcon('back')}</button>
       <img alt="" src="${assetUrl('icons/aviandra-emblem.webp')}" width="34" height="34">
       <span class="aviandra-wordmark">Aviandra</span>
     </header>
-    <div class="identify-body">
-      <div class="identify-heading"><h1 tabindex="-1">${th("Vogel vinden")}</h1><button type="button" data-identify-clear>${th("Wis keuzes")}</button>
-        <p>${th("Kies wat je hebt gezien.")}</p></div>
-      ${['size', 'colors', 'legs', 'bill'].map(group).join('')}
-      <div class="identify-folds">${contextGroup('habitat')}${tailGroup()}${contextGroup('behavior')}</div>
-      <section class="identify-results" aria-labelledby="identifyResultHeading" hidden></section>
+    <div class="identify-heading">
+      <h1 tabindex="-1"></h1><button type="button" data-identify-clear>${th('Wis keuzes')}</button>
+      <p class="identify-progress" aria-live="polite" aria-atomic="true"></p>
     </div>
-    <div class="identify-footer"><button type="button" class="identify-submit">${th("Toon mogelijke soorten")}</button></div>
+    <div class="identify-body">
+      <div class="identify-steps">${steps.map(stepMarkup).join('')}</div>
+      <div class="identify-selection" hidden>
+        <h2 hidden>${th('Jouw kenmerken')}</h2>
+        <ul class="identify-chips" aria-label="${th('Jouw kenmerken')}"></ul>
+      </div>
+      <section class="identify-results" aria-label="${th('Mogelijke soorten')}" hidden></section>
+    </div>
+    <div class="identify-status sr-only" role="status"></div>
+    <div class="identify-footer">
+      <button type="button" class="identify-previous" data-identify-previous>${th('Terug')}</button>
+      <button type="button" class="identify-submit" data-identify-next></button>
+    </div>
   </article>`;
 
   const body = el.querySelector('.identify-body');
+  const heading = el.querySelector('.identify-heading h1');
+  const progress = el.querySelector('.identify-progress');
+  const stepsList = el.querySelector('.identify-steps');
+  const stepRows = [...stepsList.children];
+  const selection = el.querySelector('.identify-selection');
+  const chips = selection.querySelector('.identify-chips');
   const responses = el.querySelector('.identify-results');
+  const status = el.querySelector('.identify-status');
+  const previous = el.querySelector('[data-identify-previous]');
+  const next = el.querySelector('[data-identify-next]');
   const notices = Object.fromEntries([...el.querySelectorAll('[data-limit-notice]')].map(element => [element.dataset.limitNotice, element]));
-  const folds = [...el.querySelectorAll('details')];
-  for (const fold of folds) fold.open = identifyOpen?.includes?.(fold.dataset.collapse) ?? false;
   const persist = (returnBird = null) => rememberTarget?.({
-    identifyChoices: choices, identifyResults: showing, identifyOpen: folds.filter(fold => fold.open).map(fold => fold.dataset.collapse),
+    identifyChoices: choices, identifyResults: showing, identifyStep: step,
     identifyReturn: returnBird, identifyScroll: body.scrollTop,
   });
 
-  function draw(focus = false) {
-    for (const control of el.querySelectorAll('[data-field]')) {
+  function focusInView(target) {
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+
+  function drawChoices() {
+    for (const control of el.querySelectorAll('button[data-field]')) {
       const { field, key } = control.dataset;
       const active = multiChoiceNotices[field] ? choices[field].includes(key) : choices[field] === key;
       control.setAttribute('aria-pressed', String(active));
     }
-    responses.hidden = !showing;
-    if (!showing) return;
-    const matches = identifyBirds(choices);
-    const chosen = Object.values(choices).some(value => Array.isArray(value) ? value.length : Boolean(value));
-    const empty = th(chosen ? 'Geen onderbouwde soort gevonden. Pas je keuzes aan en probeer opnieuw.'
-      : 'Kies minstens één kenmerk om mogelijke soorten te zien.');
-    responses.innerHTML = `<h2 id="identifyResultHeading" tabindex="-1">${th("Mogelijke soorten")}</h2>
-      ${matches.length ? `<p>${th("Op basis van gecontroleerde kenmerken uit de gids.")}</p><ul>${matches.map(m => resultMarkup(m, choices)).join('')}</ul>` : `<p>${empty}</p>`}`;
-    if (focus) {
-      const heading = responses.querySelector('h2');
-      heading.focus({ preventScroll: true });
-      heading.scrollIntoView({ block: 'start' });
+    const selected = selectedTraits(choices, allFields);
+    const listFormat = new Intl.ListFormat(localeId());
+    for (const [index, row] of stepRows.entries()) {
+      const summary = row.querySelector('.identify-step__summary');
+      const labels = selected.filter(item => steps[index].fields.includes(item.field)).map(traitLabel);
+      summary.hidden = index === step || labels.length === 0;
+      summary.textContent = listFormat.format(labels);
     }
+    chips.innerHTML = selected.map(trait => `<li><button type="button" class="identify-chip"
+      data-remove-field="${trait.field}" data-remove-key="${trait.key}"
+      aria-label="${th('Wis kenmerk {field}: {trait}', { field: t(groups[trait.field][0]), trait: trait.label })}">
+      ${escHtml(traitLabel(trait))}<span aria-hidden="true">×</span></button></li>`).join('');
+    selection.hidden = selected.length === 0;
+    if (showing) drawResults(selected.length > 0);
+  }
+
+  function traitLabel({ field, label }) {
+    return ['legs', 'bill', 'tailLength', 'tailShape'].includes(field) ? `${t(groups[field][0])}: ${label}` : label;
+  }
+
+  function drawResults(hasChoices) {
+    const matches = identifyBirds(choices);
+    status.textContent = t(matches.length === 1 ? '{count} mogelijke soort' : '{count} mogelijke soorten', { count: matches.length });
+    if (matches.length) {
+      responses.innerHTML = `<ul>${matches.map(match => resultMarkup(match, choices)).join('')}</ul>`;
+      return;
+    }
+    const empty = hasChoices ? 'Geen onderbouwde soort gevonden. Pas je keuzes aan en probeer opnieuw.'
+      : 'Kies minstens één kenmerk om mogelijke soorten te zien.';
+    responses.innerHTML = `<p class="identify-empty" tabindex="-1">${th(empty)}</p>`;
+  }
+
+  function drawScreen() {
+    heading.textContent = t(showing ? 'Mogelijke soorten' : 'Vogel vinden');
+    progress.hidden = showing;
+    progress.textContent = stepName(step);
+    stepsList.hidden = showing;
+    responses.hidden = !showing;
+    selection.querySelector('h2').hidden = !showing;
+    if (showing) responses.before(selection);
+    else stepRows[step].after(selection);
+    previous.hidden = showing || step === 0;
+    next.textContent = t(showing ? 'Kenmerken aanpassen' : step === steps.length - 1 ? 'Toon mogelijke soorten' : 'Volgende');
+    for (const [index, row] of stepRows.entries()) {
+      const open = index === step;
+      const toggle = row.querySelector('.identify-step__toggle');
+      toggle.setAttribute('aria-expanded', String(open));
+      if (open) toggle.setAttribute('aria-disabled', 'true');
+      else toggle.removeAttribute('aria-disabled');
+      row.querySelector('.identify-step__panel').hidden = !open;
+    }
+    drawChoices();
+  }
+
+  function goToStep(index) {
+    showing = false;
+    step = index;
+    drawScreen();
+    body.scrollTop = 0;
+    const target = stepRows[index].querySelector('.identify-step__toggle');
+    focusInView(target);
+    persist();
+  }
+
+  function updateChoice(field, key, remove = false) {
+    if (multiChoiceNotices[field]) {
+      const selected = choices[field];
+      const picked = selected.includes(key);
+      if (!picked && selected.length === 2) {
+        notices[field].textContent = t(multiChoiceNotices[field]);
+        return;
+      }
+      choices[field] = remove || picked ? selected.filter(value => value !== key) : [...selected, key];
+    } else if (remove || choices[field] === key) delete choices[field];
+    else choices[field] = key;
+    drawChoices();
+    persist();
   }
 
   el.addEventListener('error', event => {
@@ -183,39 +291,52 @@ export function renderIdentify(el, { identifyChoices, identifyOpen, identifyResu
   el.addEventListener('click', event => {
     const control = event.target.closest('button');
     if (!control) return;
-    if (control.hasAttribute('data-feature-back')) { history.back(); return; }
-    const { field, key, resultBird } = control.dataset;
+    const { field, key, resultBird, identifyStep: requestedStep, removeField, removeKey } = control.dataset;
+    if (control.hasAttribute('data-feature-back')) {
+      if (showing) goToStep(step);
+      else history.back();
+      return;
+    }
     if (resultBird) {
       persist(resultBird);
       onSearchSelect?.({ route: 'species', speciesId: resultBird, returnToEntry: true });
       return;
     }
     for (const notice of Object.values(notices)) notice.textContent = '';
-    if (multiChoiceNotices[field]) {
-      const selection = choices[field];
-      const picked = selection.includes(key);
-      if (!picked && selection.length === 2) {
-        notices[field].textContent = t(multiChoiceNotices[field]);
-        return;
-      }
-      choices[field] = picked ? selection.filter(value => value !== key) : [...selection, key];
-      showing = false;
+    status.textContent = '';
+    if (requestedStep !== undefined) {
+      if (Number(requestedStep) !== step) goToStep(Number(requestedStep));
     } else if (field) {
-      if (choices[field] === key) delete choices[field];
-      else choices[field] = key;
-      showing = false;
+      updateChoice(field, key);
+    } else if (removeField) {
+      const position = [...chips.children].indexOf(control.parentElement);
+      updateChoice(removeField, removeKey, true);
+      const replacement = chips.children[Math.min(position, chips.children.length - 1)]?.firstElementChild;
+      focusInView(replacement ?? (showing ? responses.querySelector('.identify-empty') ?? heading
+        : stepRows[step].querySelector('.identify-step__toggle')));
     } else if (control.hasAttribute('data-identify-clear')) {
       choices = normalizeChoices();
-      showing = false;
-      notices.colors.textContent = t("Keuzes gewist.");
-    } else if (control.classList.contains('identify-submit')) showing = true;
-    persist();
-    draw(showing);
+      goToStep(0);
+      status.textContent = t('Keuzes gewist.');
+    } else if (control === previous) {
+      goToStep(step - 1);
+    } else if (control === next) {
+      if (showing) goToStep(step);
+      else if (step < steps.length - 1) goToStep(step + 1);
+      else {
+        showing = true;
+        drawScreen();
+        body.scrollTop = 0;
+        heading.focus({ preventScroll: true });
+        persist();
+      }
+    }
   });
-  for (const fold of folds) fold.addEventListener('toggle', () => persist(identifyReturn));
-  draw();
+
+  drawScreen();
   if (Number.isFinite(identifyScroll)) body.scrollTop = identifyScroll;
   const returnTarget = identifyReturn && el.querySelector(`[data-result-bird="${CSS.escape(identifyReturn)}"]`);
   if (returnTarget) returnTarget.focus({ preventScroll: true });
-  else if (!identifyResults) el.querySelector('h1').focus({ preventScroll: true });
+  else if (showing) heading.focus({ preventScroll: true });
+  else focusInView(stepRows[step].querySelector('.identify-step__toggle'));
 }

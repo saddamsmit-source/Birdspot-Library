@@ -78,10 +78,43 @@ def contrast(page, foreground, background, minimum=4.5):
     assert ratio >= minimum, (foreground, background, ratio)
 
 
+STEP_FOR_FIELD = {
+    'size': 0, 'legs': 0, 'colors': 1, 'bill': 2, 'tailLength': 2, 'tailShape': 2,
+    'habitat': 3, 'behavior': 4,
+}
+
+
+def step_button(page, step):
+    return page.locator(f'[data-identify-step="{step}"]')
+
+
+def check_step(page, step):
+    expect(page.locator('[data-identify-step][aria-expanded=true]')).to_have_count(1)
+    expect(page.locator('.identify-step__panel:visible')).to_have_count(1)
+    button = step_button(page, step)
+    expect(button).to_have_attribute('aria-expanded', 'true')
+    expect(page.locator(f'#identify-step-panel-{step}')).to_be_visible()
+    return button
+
+
+def open_step(page, step):
+    button = step_button(page, step)
+    if button.get_attribute('aria-expanded') != 'true':
+        button.click()
+    return check_step(page, step)
+
+
 def choose_trait(page, field, key):
+    open_step(page, STEP_FOR_FIELD[field])
     choice = page.locator(f'[data-field="{field}"][data-key="{key}"]')
     choice.click()
     return choice
+
+
+def show_possible_species(page):
+    open_step(page, 4)
+    page.locator('[data-identify-next]').click()
+    expect(page.locator('.identify-results')).to_be_visible()
 
 
 def map_display(page, species='Pimpelmees'):
@@ -124,7 +157,7 @@ def layout_check(browser, origin, width, height, theme):
         page.keyboard.press('Escape')
         expect(page.locator('#homeSearchTrigger')).to_be_focused()
         page.locator('.home-identify').click()
-        expect(page.get_by_role('heading', name='Vogel vinden', exact=True)).to_be_focused()
+        expect(check_step(page, 0)).to_be_focused()
         check_targets(page, '#screen-identify', 'button,summary')
         contrast(page, '.identify-heading p', '.identify-screen')
         contrast(page, '.identify-submit', '.identify-submit')
@@ -174,16 +207,39 @@ def integration(browser, origin, folder):
         print('PASS search destinations and back focus', flush=True)
 
         page.locator('.home-identify').click()
+        expect(check_step(page, 0)).to_be_focused()
+        expect(page.locator('.identify-progress')).to_have_text('Stap 1 van 5')
         choose_trait(page, 'size', 'veryLarge')
+        choose_trait(page, 'legs', 'long')
+        page.locator('[data-identify-next]').press('Enter')
+        expect(check_step(page, 1)).to_be_focused()
+        expect(step_button(page, 0)).to_contain_text('Zeer groot')
         choose_trait(page, 'colors', 'white')
         choose_trait(page, 'colors', 'black')
         third = choose_trait(page, 'colors', 'red')
         expect(third).to_have_attribute('aria-pressed', 'false')
-        expect(page.locator('.identify-notice')).to_contain_text('Wis eerst')
+        expect(page.locator('[data-limit-notice=colors]')).to_contain_text('Wis eerst')
         expect(page.locator('[data-field="colors"][aria-pressed="true"]')).to_have_count(2)
-        choose_trait(page, 'legs', 'long')
+        page.locator('[data-identify-next]').click()
+        expect(check_step(page, 2)).to_be_focused()
+        page.locator('[data-identify-previous]').click()
+        expect(check_step(page, 1)).to_be_focused()
+        expect(page.locator('[data-field=colors][aria-pressed=true]')).to_have_count(2)
+        step_button(page, 2).press('Enter')
+        expect(check_step(page, 2)).to_be_focused()
         choose_trait(page, 'bill', 'long')
-        page.locator('.identify-submit').click()
+        for step in (3, 4):  # Leave unknown traits empty and advance.
+            page.locator('[data-identify-next]').click()
+            expect(check_step(page, step)).to_be_focused()
+            assert step_button(page, step).evaluate("""button => {
+              const rect = button.getBoundingClientRect();
+              const body = button.closest('.identify-body').getBoundingClientRect();
+              return rect.top >= body.top - 1 && rect.bottom <= body.bottom + 1;
+            }""")
+        page.locator('[data-identify-next]').click()
+        expect(page.locator('.identify-heading h1')).to_have_text('Mogelijke soorten')
+        expect(page.locator('.identify-heading h1')).to_be_focused()
+        expect(page.locator('.identify-steps')).to_be_hidden()
         matches = page.locator('[data-result-bird]')
         expect(matches.first).to_contain_text('Ooievaar')
         ids = matches.evaluate_all('rows => rows.map(row => row.dataset.resultBird)')
@@ -194,19 +250,33 @@ def integration(browser, origin, folder):
         page.locator('.signature-species-detail-close').click()
         expect(matches.first).to_be_focused()
         expect(page.locator('[data-field="colors"][aria-pressed="true"]')).to_have_count(2)
+        expect(page.locator('.identify-chips button')).to_have_count(5)
+        white = page.get_by_role('button', name='Wis kenmerk Kleur verenkleed: Wit')
+        white.click()
+        expect(white).to_have_count(0)
+        expect(page.locator('[data-field=colors][data-key=white]')).to_have_attribute('aria-pressed', 'false')
+        expect(page.locator('.identify-chips button')).to_have_count(4)
+        assert matches.evaluate_all('rows => rows.map(row => row.dataset.resultBird)') == ['sp081', 'sp170']
+        page.get_by_role('button', name='Kenmerken aanpassen').click()
+        expect(check_step(page, 4)).to_be_focused()
+        expect(page.locator('.identify-chips button')).to_have_count(4)
+        open_step(page, 1)
+        page.get_by_role('button', name='Wis kenmerk Kleur verenkleed: Zwart').click()
+        expect(page.locator('[data-field=colors][data-key=black]')).to_have_attribute('aria-pressed', 'false')
         page.locator('[data-identify-clear]').click()
-        page.locator('[data-collapse="tail"] summary').click()
+        expect(check_step(page, 0)).to_be_focused()
+        expect(page.locator('.identify-chips button')).to_have_count(0)
+        capture(page, folder, '08_Vogel_vinden_keuzes_gewist_390.png')
         choose_trait(page, 'tailLength', 'short')
-        page.locator('[data-collapse="behavior"] summary').click()
         choose_trait(page, 'behavior', 'swims')
         choose_trait(page, 'size', 'veryLarge')
         choose_trait(page, 'bill', 'conical')
         choose_trait(page, 'colors', 'green')
         choose_trait(page, 'colors', 'brown')
-        page.locator('.identify-submit').click()
+        show_possible_species(page)
         expect(page.get_by_text('Geen onderbouwde soort gevonden.', exact=False)).to_be_visible()
         page.locator('[data-identify-clear]').click()
-        page.locator('.identify-submit').click()
+        show_possible_species(page)
         expect(page.get_by_text('Kies minstens één kenmerk', exact=False)).to_be_visible()
         home(page)
         print('PASS identify selections, matching, no result, back and focus', flush=True)
@@ -282,7 +352,7 @@ def integration(browser, origin, folder):
         page.locator('.home-identify').click()
         choose_trait(page, 'colors', 'blue')
         choose_trait(page, 'colors', 'yellow')
-        page.locator('.identify-submit').click()
+        show_possible_species(page)
         expect(page.locator('[data-result-bird="sp030"]')).to_be_visible()
         print('PASS real map layers, month, geographic anchoring, back, offline map, search and identification', flush=True)
 

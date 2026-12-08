@@ -5,6 +5,14 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.192 · Vogel vinden in vijf stappen en taalcorrecties
+
+[Concept-PR #500](https://github.com/saddamsmit-source/Birdspot-Library/pull/500)
+bundelt de vijf uitklapstappen, verwijderbare kenmerken en inhoudelijke correcties
+voor Engels en Duits. De resultaten blijven gebaseerd op de gidsgegevens en
+de bestaande rangschikking. [Kandidaatdossier en toetsdekking](docs/release/1.27.192/KANDIDAAT_1.27.192.md).
+Vast appadres en publieke vrijgave **HOLD**.
+
 ## Aviandra 1.27.191 · Vogel vinden en Bijzondere gasten
 
 [Concept-PR #499](https://github.com/saddamsmit-source/Birdspot-Library/pull/499)
