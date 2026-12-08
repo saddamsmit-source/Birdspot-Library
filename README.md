@@ -5,6 +5,12 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.193 · Goedgekeurde soortinformatie sp001–sp011
+
+De geaccepteerde soortgegevens uit de catalogusrondes B01–B05 staan in de soortkaarten en vergelijkingen: herkenning, maten, kleden, leefwijze, voorkomen, kennisprofielen (KB-01) en de tekstparen Rode Wouw ↔ Zwarte Wouw. Basis en herstelpunt: 1.27.189 · `a3b80e0f24dd4cc6971147cfe4ef83815d8176e4`. Gegevensbron: [#490](https://github.com/saddamsmit-source/Birdspot-Library/pull/490) · `b62b90f52d961863f2cfcbb3fad0dd2e25d65b05`. Kaartdata ongewijzigd (B01-8 open).
+
+[Kandidaatdossier](docs/release/1.27.193/KANDIDAAT_1.27.193.md) · vast appadres en publieke vrijgave **HOLD**.
+
 ## Aviandra 1.27.189 · Holografisch goudlogo
 
 Het goedgekeurde goudlogo staat op Home, in de opstartintro, in de gids, in
