@@ -217,7 +217,15 @@
      21
     ]
    },
-   "oordeel": "beide lagen 9 lager dan GBIF, verspreid over 8 maanden; wijst op later toegevoegde records of randtoewijzing, niet aantoonbaar ontbrekend"
+   "oordeel": "beide lagen 162 tegen 171 in GBIF: verschil in 6 maanden (feb +1, mrt +1, apr +2, jun +3, sep +1, dec +1), samen 9 waarnemingen; oorzaak open onder B01-8",
+   "verschil_per_maand": {
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "6": 3,
+    "9": 1,
+    "12": 1
+   }
   },
   {
    "vak": 1100,
@@ -226,7 +234,7 @@
    "gbif": 150,
    "jaarrond": 151,
    "maanden": "150",
-   "oordeel": "maandlaag exact; jaarrond 1 te hoog"
+   "oordeel": "maandlaag exact; jaarrond 151 tegen 150 (1 te hoog), dus afwijkend"
   },
   {
    "vak": 1038,
@@ -247,5 +255,6 @@
    "oordeel": "maandlaag past; jaarrond 17 te laag"
   }
  ],
- "conclusie": "Maandlaag: 12/12 maandtotalen binnen de band; 3/4 onderzochte vakken passen, vak 1168 mist 9 records in beide lagen (B07-6). Jaarrondlaag: som 1497 tegen 1539; 3/4 onderzochte vakken afwijkend in beide richtingen → vaktoewijzing, onder B01-8. Geen kaartdata gewijzigd."
+ "conclusie": "Maandlaag: 12/12 maandtotalen binnen de band; 3/4 onderzochte vakken passen; vak 1168 telt in beide lagen 162 tegen 171 in GBIF (6 maanden, samen 9). Jaarrondlaag: som 1497 tegen 1539; 4/4 onderzochte vakken wijken af (1168 −9, 1100 +1, 1038 +21, 1360 −17). Oorzaak open onder B01-8. Geen kaartdata gewijzigd.",
+ "bewijsgrenzen": "GBIF-tellingen zijn live opgevraagd op 08-12-2026 met WebFetch; de app-lagen hebben peildata 08-11-2026 (jaarrond) en 03-12-2026 (maand). Vakgrenzen in de query zijn inclusief; records precies op een vakgrens kunnen in twee vakken meetellen. hasCoordinate, occurrenceStatus en license zijn weggelaten wegens URL-lengte (equivalent aangetoond in B01). De controle zegt niets over de oorzaak van verschillen."
 }

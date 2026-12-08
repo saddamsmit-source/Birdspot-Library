@@ -114,9 +114,11 @@
    "bereik": "sp013",
    "datum": "2026-12-08",
    "dossier": "docs/catalogus/CATALOGUS_B07_SP013_2026-12-08_DRAFT.md",
-   "status": "DRAFT — wacht op eigenaarakkoord",
+   "status": "DRAFT R1 — wacht op onafhankelijke controle en eigenaarakkoord",
    "release": "HOLD",
-   "basis": "4c10fda1e68666378c898caebc6c49194650f112"
+   "basis": "4c10fda1e68666378c898caebc6c49194650f112",
+   "revisie": "R1 · 08-12-2026",
+   "ci_b07": "64/64 op 57e673c5312f13a1998eac82174144a5ec409cdf"
   }
  ],
  "soorten": {
@@ -391,22 +393,20 @@
    "uitkomst": {
     "identiteit": "VERIFIED (GBIF 9282206)",
     "herkenning": "HERSCHREVEN (species.js; geen kennisprofiel, KB-01): kop, ogen, kleurvormen, witte druppels, vlucht, rust tegen stam",
-    "maten": "GECORRIGEERD (ca. 37–42 cm; spanwijdte ca. 93–98 cm VB, B07-1; gewicht ca. 385–620 g Dunning via BRIS, 800 g zonder bron)",
-    "kleden": "AANGEVULD (drie kleurvormen; geslacht alleen op grootte met overlap; juveniel/takkeling en handkenmerken; jaarling)",
-    "leefgebied": "AANGEVULD (agrarisch, duinen; B07-5)",
-    "leefwijze": "GECORRIGEERD (periode jan–jun; nest, legsel, uitvliegen, broedsels, voedsel, gedrag, trek, geluid per context)",
-    "status": "Standvogel jaarrond bevestigd; lijstvelden ongewijzigd; trend Sovon (B07-3)",
+    "maten": "GECORRIGEERD R1 (ca. 40–42 cm en ca. 93–98 cm volgens VB; ANWB/Kosmos 37–43 en 81–96 als bronverschil B07-1; gewicht ca. 385–620 g Dunning met overlap per geslacht)",
+    "kleden": "AANGEVULD, R1 gecorrigeerd (donkere smalle onderbroken band vóór de veertop; staartpunten apart; handpendekveren 2–3, meestal 3; jaarling-contrast)",
+    "leefgebied": "AANGEVULD (agrarisch, duinen; context Sovon/VB; B07-5 gesloten)",
+    "leefwijze": "GECORRIGEERD R1 (legsel 3–5, broedduur 28–29 d Sovon; nest 29–35 d, vliegvlug 6–7 w, bedelen vanaf nestverlaten; jongen binnen 10 km; roepdip als waarneming van één paar)",
+    "status": "Standvogel jaarrond; trend Sovon significante toename sinds 1990 en laatste 12 jaar (B07-3 gesloten)",
     "vergelijkingen": "NIEUW tekstpaar Ransuil (sp015), volwassen zit en vlucht; eerste suggestie wederzijds",
-    "kaart": "PARTIALLY TESTED (maand 12/12, 3/4 vakken; vak 1168 B07-6; jaarrond onder B01-8)",
-    "anwb": "NOT TESTED",
+    "kaart": "PARTIALLY TESTED (maand 12/12, 3/4 vakken; vak 1168 −9 over 6 maanden B07-6; jaarrond 4/4 afwijkend, B01-8)",
+    "anwb": "DEELS (Kosmos-inkijkfragment Bosuil gelezen)",
     "taal": "NOT TESTED op catalogustak (B07-9)"
    },
    "open": [
     "B07-1",
     "B07-2",
-    "B07-3",
     "B07-4",
-    "B07-5",
     "B07-6",
     "B07-7",
     "B07-8",
@@ -489,6 +489,11 @@
    "datum": "2026-12-08",
    "punt": "B06-R1",
    "besluit": "Geaccepteerd als werkcheckpoint op 4c10fda (CI 64/64); verder met B07 vanaf sp013"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B07-R1",
+   "besluit": "Gerichte revisie sp013: Sovon voor legsel, broedduur, trend en plaatstrouw; VB-maten; jeugdtekening en jaarling volgens Blasco-Zumeta/BTO; labels Boerenland en Duinen behouden; Velduil alleen bij volledig onderbouwde passages"
   }
  ]
 }

@@ -7,7 +7,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Omvang | Alleen sp013. Sp014 Steenuil is de eerstvolgende soort. |
 | Beoordelaar | Claude (Opus 5.5) — eigen beoordeling, onafhankelijke controle door ChatGPT volgt |
-| Status | **DRAFT — wacht op eigenaarakkoord** · 13/597 behandeld · 12 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **DRAFT B07-R1 — wacht op onafhankelijke controle en eigenaarakkoord** (B07 op `57e673c`, CI 64/64; revisie R1 in §11) · 13/597 behandeld · 12 geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Inventaris vóór de wijziging (app op `4c10fda`, 390 px)
 
@@ -32,7 +32,7 @@ Vóór-bewijs: `b07/sp013-overzicht-voor-390.png`, `b07/sp013-herkenning-voor-39
 | BIJ94 | [Bijlsma 1994, Roepactiviteit van een paartje Bosuil. Drentse Vogels 7: 26–30](https://natuurtijdschriften.nl/pub/551973/DRVO1994007001009.pdf) | roepactiviteit per seizoen en nachtdeel, vrouwtjes-hoeroep, "kwiek" bij beide seksen, bedelgeluid jongen, bedelduur | Drenthe, één paar |
 | IDB23 | [Natuurtijdschriften, IdB 2023](https://natuurtijdschriften.nl/pub/1026444/IdB2023-3HQweb-33.pdf) | "Na 30-35 dagen verlaten de jongen het nest … takkelingen. Ze kunnen nog niet vliegen" | Nederland; populair-wetenschappelijk, tweede bron |
 | GBIF | api.gbif.org, taxonKey 9282206 "Strix aluco Linnaeus, 1758", ACCEPTED | kaartcontrole §6 | Nederland |
-| ANWB | — | **NOT TESTED** (passage niet rechtmatig ingezien) | — |
+| ANWB_KOSMOS | [Dierschke, *ANWB Basis Natuurgidsen: Uilen en roofvogels*, Kosmos, inkijkfragment gedrukte p. 8](https://www.kosmosuitgevers.nl/wp-content/uploads/2024/03/9789043932189_fragm.pdf#page=9) | lengte 37–43 cm, spanwijdte 81–96 cm; kop, ogen; donskleed; takkelingen; geluid (R1) | Nederlandstalige veldgids |
 
 Niet bruikbaar: NHM Tawny owl-pagina (client_error).
 
@@ -42,24 +42,24 @@ Niet bruikbaar: NHM Tawny owl-pagina (client_error).
 |---|---|---|---|---|
 | `regions` | bos, stedelijk | bos, stedelijk, **agrarisch, duinen** | agrarisch: VB "boerenerven", SOV "open land met knotwilgen"; duinen: VB "plaatselijk ook in duingebieden", SOV verspreiding vanuit de Hollandse duinen | Waar → Leefgebied (Boerenland, Duinen) |
 | `fieldmarks` | "Grote ronde kop, bruine streeppatronen, bekende hoeroep." | gedrongen, ronde kop zonder oorpluimen, zwarte ogen; drie kleurvormen met lengtestrepen en witte druppels; korte brede afgeronde vleugels, korte staart; rust tegen stam | VB, NAT_BE, RSPB, BZ | Herkenning → Snel herkennen |
-| Lengte | 37–43 cm | **ca. 37–42 cm** | BZ 37–40; VB 40–42; NAT_BE/BRIS 38. 43 cm zonder bron | Herkenning → overzicht |
-| Spanwijdte | 81–96 cm | **ca. 93–98 cm** | VB 93–98 (enige gelezen bron; B07-1) | Herkenning → overzicht |
+| Lengte | 37–43 cm | **ca. 40–42 cm** (R1) | VB 40–42 (eigenaarkeuze); BZ 37–40; NAT_BE/BRIS 38; ANWB_KOSMOS 37–43 → B07-1 | Herkenning → overzicht |
+| Spanwijdte | 81–96 cm | **ca. 93–98 cm** | VB 93–98; ANWB_KOSMOS 81–96 → B07-1 | Herkenning → overzicht |
 | Gewicht | 385–800 g | **ca. 385–620 g** | BRIS (Dunning 1993): man 385–500, vrouw 415–620; BTO_BF 365–587 (Brits). 800 g zonder bron | Herkenning → overzicht |
 | `adult_m` | "Roodbruin of grijsbruin morfisme; sterk gestreept; zwarte ogen; geen oorpluimen; ronde gezichtsschijf" | drie kleurvormen (grijs, donkerbruin, roestrood) met lengtestrepen; witte druppels; donkere rand om gezichtssluier; zwarte ogen; zelfde kleed bij man en vrouw | VB, BTO_OWL, RSPB, BZ | Herkenning → Mannetje |
 | `adult_f` | "Gemiddeld groter; verder vergelijkbaar" | zelfde kleed; groter en zwaarder met gewichten per geslacht; overlap; roep als veldkenmerk met voorbehoud | BZ (overlap), BRIS, BTO_OWL, BIJ94 | Herkenning → Vrouwtje |
-| `juv` | "Matter; fluffy" | dons; nest na 29–35 d verlaten, vaak nog niet vliegvlug (takkelingen); vliegvlug 6–7 weken; handkenmerken (smalle handpennen, dunne onderbroken eindrand, 3 banden op handpendekveren) | SOV, VB, IDB23, BTO_BF, BTO_RING, BZ | Herkenning → Juveniel |
-| `jaarling` | leeg | 2e kj najaar – 3e kj voorjaar: twee generaties vleugelveren | BZ | Herkenning → Jaarling |
-| `distribution` | "Loofbossen en parken heel Nederland; ook in steden" | beboste delen van het land, hoogste dichtheden oud loofbos; parken, woonwijken, tuinen, erven, knotwilgen, duinen; 5200–6400 paar (2018–2020); lichte toename sinds 1990 | SOV, VB | Waar → Leefgebied |
+| `juv` | "Matter; fluffy" | dons; nest na 29–35 d verlaten, vaak nog niet vliegvlug (takkelingen); vliegvlug 6–7 weken; vleugelkenmerken gecorrigeerd in R1 (§11.1) | SOV, VB, IDB23, BTO_BF, BTO_RING, BZ | Herkenning → Juveniel |
+| `jaarling` | leeg | najaar 2e kj – voorjaar 3e kj: twee generaties; contrast jeugd- en volwassen tekening (R1, §11.1) | BZ | Herkenning → Jaarling |
+| `distribution` | "Loofbossen en parken heel Nederland; ook in steden" | beboste delen, hoogste dichtheden oud loofbos; bebouwde omgeving met oude parken en tuinen; boerenerven; open landschappen met knotwilgen of verspreide plukjes bos; plaatselijk duinen; 5200–6400 paar (2018–2020); significante toename sinds 1990 en over de laatste twaalf jaar (R1) | SOV, VB | Waar → Leefgebied |
 | `period` | feb–jun | **jan–jun** | SOV eileg eind januari – eind maart; BIJ94 bedelen tot half juni | Leefwijze (broedmaanden) en overzicht |
 | `nest` | "In boomholte of uilenkast" | boomholte, grote nestkast; soms gebouw of oud nest, incidenteel grond; duinen konijnenholen | SOV, VB | Leefwijze |
-| `eggs` | 2–4 | "Meestal 2–5 (1–7 mogelijk); eileg eind januari tot eind maart, soms later" | VB 2–4 (1–7); SOV 3–5; BTO_BF 2–3 (Brits) | Leefwijze |
-| `incubation` | 28–30 dagen | ongewijzigd | SOV/VB 28–29; BTO_BF 29,6 gem. (typisch 30) | Leefwijze |
-| `fledging` | 32–37 dagen | nest na 29–35 d, vaak nog niet vliegvlug (takkelingen); vliegvlug na 6–7 weken; daarna ca. drie weken bedelend | SOV, IDB23, BIJ94 | Leefwijze |
+| `eggs` | 2–4 | "Meestal 3–5; eileg eind januari tot eind maart, soms later" (R1) | SOV 3–5; VB 2–4 (1–7) en BTO_BF 2–3 (Brits) als bronverschil | Leefwijze |
+| `incubation` | 28–30 dagen | **28–29 dagen** (R1) | SOV/VB 28–29; BTO_BF 29,6 gem. (typisch 30) als Brits bronverschil | Leefwijze |
+| `fledging` | 32–37 dagen | nest na 29–35 d, vaak nog niet vliegvlug (takkeling); bedelen vanaf dat moment aanhoudend; vliegvlug na 6–7 weken (R1: bedelen niet meer ná vliegvlug) | SOV, IDB23, BIJ94 | Leefwijze |
 | `broods` | 1 | "1; in voedselarme jaren vaak geen broedsel" | SOV, VB | Leefwijze |
 | `diet` | "Muizen, kleine vogels, kikkers en regenwormen" | kleine zoogdieren en vogels tot jonge konijnen en duiven; kikkers, padden, kevers, regenwormen, incidenteel vis | VB; NAT_BE | Leefwijze |
 | `behaviour` | rust tegen stam; jaagt vanaf uitkijkpost | + nachtactief; belaagd door gaaien, mezen en zangvogels; verdedigt nest soms agressief | VB, NAT_BE | Leefwijze |
-| `migration` | Standvogel | uitgesproken standvogel, langdurige paarband; jongen vanaf de herfst weggejaagd, vestigen zich meestal binnen 10–50 km | VB (50 km), SOV (10 km) | Leefwijze |
-| `voice` | man hoe-roep; vrouw "kie-wiek" | man trillende territoriumroep; vrouw "ke-wiek" contactroep, duet, eigen hoeroep; beide "kewik-kewik"; seizoen en nachtdeel; bedelgeluid jongen | VB, BTO_OWL, BIJ94 | Herkenning → Zang en roep |
+| `migration` | Standvogel | uitgesproken standvogel, langdurige paarband; jongen vanaf de herfst weggejaagd en blijven doorgaans binnen 10 km (R1) | SOV; VB 50 km als bronverschil | Leefwijze |
+| `voice` | man hoe-roep; vrouw "kie-wiek" | man trillende territoriumroep; vrouw "ke-wiek" contactroep, duet, eigen hoeroep; beide "kewik-kewik"; nachtdeel; roepdip mei–juli als waarneming van één paar (R1); bedelgeluid jongen | VB, BTO_OWL, BIJ94 | Herkenning → Zang en roep |
 | Status, maanden, frequentie, broedvogel, Rode Lijst | Standvogel · jaarrond · jan-dec · vrij-algemeen · ja · leeg | **ongewijzigd** | SOV (Rode Lijst "-") | — |
 
 Na-bewijs: `b07/sp013-overzicht-na-390.png`, `b07/sp013-herkenning-na-390.png`, `b07/sp013-status-na-390.png`, `b07/sp013-waar-na-390.png`, tekst in `b07/sp013-na.json`. Alle nieuwe teksten zijn in de app teruggevonden op het genoemde tabblad.
@@ -70,8 +70,8 @@ Na-bewijs: `b07/sp013-overzicht-na-390.png`, `b07/sp013-herkenning-na-390.png`, 
 |---|---|---|
 | Kleurvorm | grijs, donkerbruin of roestrood; alle met lengtestrepen | zegt niets over geslacht (BZ: kleed gelijk); geen bron verbindt kleurvorm met leeftijd |
 | Geslacht | kleed gelijk; vrouw gemiddeld groter en zwaarder, met overlap; biometrische formule classificeert ca. 1 op 10 fout | in het veld vooral de roep, met voorbehoud: beide seksen kunnen beide roepen (BIJ94, BTO_OWL) |
-| Leeftijd | jong: dons, takkeling; daarna alleen op de hand (eindband, handpendekveren, rui-generaties) | uitgevlogen jong in het veld alleen herkenbaar in de takkelingfase en aan bedelgeluid |
-| Geluid per context | man: territoriumroep, jaarrond met dip mei–juli; vrouw: "ke-wiek" contact, duet; beide: versnellend "kewik-kewik" bij opwinding; jongen: sjirpend bedelen, ca. drie weken na verlaten nest, steeds meer "ke-wiek" | geluid is het sterkste veldkenmerk 's nachts |
+| Leeftijd | jong: dons, takkeling; daarna alleen bij scherpe vleugelwaarneming of op de hand (donkere subterminale band, staartpunten, handpendekveren, contrast tussen rui-generaties) | uitgevlogen jong in het veld alleen herkenbaar in de takkelingfase en aan bedelgeluid |
+| Geluid per context | man: territoriumroep, jaarrond (bij één gevolgd paar een dip mei–juli); vrouw: "ke-wiek" contact, duet; beide: versnellend "kewik-kewik" bij opwinding; jongen: sjirpend bedelen vanaf het verlaten van de nestholte (bij één paar ca. drie weken), steeds meer "ke-wiek" | geluid is het sterkste veldkenmerk 's nachts |
 
 ## 5. Vergelijken
 
@@ -98,13 +98,14 @@ Bewijs: `b07/kaartcontrole_gbif_maanden.json`. Taxon 9282206 ACCEPTED; filters g
 
 | Laag | Uitkomst |
 |---|---|
-| Maandlaag | 12/12 maandtotalen binnen de band (GBIF 1539 in 2020–2025). Vakken 1100 (150 = 150), 1038 (21 in 13–22), 1360 (28 in 24–36) passen. Vak 1168: 162 tegen 171, verspreid over 8 maanden (1–3 per maand) → B07-6 |
-| Jaarrondlaag | som 1497 tegen 1539; 1100 +1, 1038 42 tegen 21, 1360 11 tegen 28, 1168 162 tegen 171 → vaktoewijzing, onder B01-8 |
-| Wijzigingen | geen; ontbrekende records niet aantoonbaar, kaartherbouw volgt apart besluit |
+| Maandlaag | 12/12 maandtotalen binnen de band (GBIF 1539 in 2020–2025). Vakken 1100 (150 = 150), 1038 (21 in 13–22), 1360 (28 in 24–36) passen. Vak 1168: 162 tegen 171; verschil in 6 maanden (feb +1, mrt +1, apr +2, jun +3, sep +1, dec +1), samen 9 (R1-correctie; eerder ten onrechte "8 maanden") → B07-6 |
+| Jaarrondlaag | som 1497 tegen 1539; 4/4 onderzochte vakken afwijkend: 1168 −9, 1100 +1, 1038 +21, 1360 −17. Oorzaak open onder B01-8 |
+| Peildata en bewijsgrenzen | jaarrond 08-11-2026, maand 03-12-2026, GBIF live 08-12-2026; vakgrenzen in de query inclusief; drie filters weggelaten (equivalent, B01); zegt niets over de oorzaak |
+| Wijzigingen | geen kaartdata; alleen bewijs en samenvatting |
 
 ## 7. Soortdossier voor eigen foto's en 3D
 
-**sp013 Bosuil** — ca. 37–42 cm, spanwijdte ca. 93–98 cm, ca. 385–620 g (vrouw gemiddeld zwaarder). Gedrongen, grote ronde kop, korte staart.
+**sp013 Bosuil** — ca. 40–42 cm, spanwijdte ca. 93–98 cm, ca. 385–620 g (man 385–500, vrouw 415–620; overlap). Gedrongen, grote ronde kop, korte staart.
 
 | Kleed · kijkhoek | Moet zichtbaar zijn | Verhouding |
 |---|---|---|
@@ -114,30 +115,34 @@ Bewijs: `b07/kaartcontrole_gbif_maanden.json`. Taxon 9282206 ACCEPTED; filters g
 | Kleurvormen | grijs, donkerbruin, roestrood, alle met lengtestrepen | los van geslacht |
 | Nestjong | dons | — |
 | Takkeling | jong buiten het nest in de takken, nog niet vliegvlug | — |
-| Jong · vleugel (hand) | smalle handpennen; dunne, onderbroken lichte eindrand; handpendekveren met drie banden | alleen op de hand of scherpe foto |
-| Tweede kalenderjaar · vleugel | twee generaties vleugelveren | alleen op de hand of scherpe foto |
+| Jong · vleugel van boven of onder (hand) | smalle, spitse handpennen; hand- en armpennen met een smalle, vaak onderbroken **donkere** band vlak vóór de veertop; handpendekveren met twee of drie smalle donkere banden (meestal drie) | alleen op de hand of scherpe vleugelfoto |
+| Jong · staart | iets spitse staartpennen; witachtige of vuilgrijze punten zonder of met weinig donkere vlekjes | slijtage en individuele variatie maken dit lastig |
+| Volwassen · vleugel en staart (ter vergelijking) | brede handpentoppen; even brede, meestal doorlopende donkere band; handpendekveren met hoogstens twee brede banden; afgeronde staartpennen met vuilgrijze punten en donkere vlekjes | — |
+| Najaar 2e kj – voorjaar 3e kj · vleugel | contrast: enkele binnenste handpennen en buitenste armpennen met volwassen tekening naast veren met jeugdtekening; staart volledig volwassen | alleen op de hand of scherpe foto |
 
 ## 8. Bronverschillen en keuze
 
 | Punt | Bronnen | Keuze en reden |
 |---|---|---|
-| Trend | SOV: sinds 1990 en laatste 12 jaar "significante toename, <5% per jaar (+)"; VB: sinds 1990 afgenomen, laatste 10 jaar stabiel | SOV: beheerder van de broedvogelmonitoring, tegenstrijdige VB-tekst vermoedelijk verouderd |
-| Vliegvlug | SOV 6–7 weken; VB "Na vier weken zijn de kuikens vliegvlug"; BTO 34,5–38,5 d (uitvliegen) | SOV + IDB23: nest na 29–35 d verlaten, vliegvlug later; VB-tekst haalt vermoedelijk nest verlaten en vliegvlug door elkaar |
-| Legsel | VB 2–4 (1–7); SOV 3–5; BTO 2–3 | bereik 2–5, uitersten 1–7 |
-| Plaatstrouw jongen | SOV binnen 10 km; VB binnen 50 km | beide in de tekst: 10–50 km |
+| Trend | SOV (geraadpleegd 08-12-2026): "vanaf 1990" en "laatste 12 jaar" beide "significante toename, <5% per jaar (+)"; VB (geraadpleegd 08-12-2026): "sinds 1990 afgenomen met minder dan 5% per jaar", "In laatste 10 jaar is de stand stabiel" | R1: SOV (broedvogelmonitoring, eigenaarbesluit B07-3); VB-tekst vermoedelijk verouderd |
+| Vliegvlug | SOV 6–7 weken; VB "Na vier weken zijn de kuikens vliegvlug"; BTO 34,5–38,5 d (uitvliegen); ANWB_KOSMOS: na ca. vier weken takkeling, daarna nog twee maanden gevoerd | SOV + IDB23: nest na 29–35 d verlaten, vliegvlug later; VB-tekst haalt vermoedelijk nest verlaten en vliegvlug door elkaar |
+| Legsel | SOV 3–5; VB 2–4 (1–7); BTO 2–3 (Brits) | R1: SOV 3–5 (Nederlandse waarden) |
+| Broedduur | SOV en VB 28–29 d; BTO typisch 30 d, gem. 29,6 (Brits) | R1: SOV 28–29 d |
+| Maten | VB 40–42 cm, 93–98 cm; ANWB_KOSMOS 37–43 cm, 81–96 cm; BZ 37–40 cm; NAT_BE 38 cm | R1: VB (eigenaarkeuze); verschil onder B07-1 |
+| Plaatstrouw jongen | SOV "doorgaans binnen 10 km"; VB "meestal binnen 50 km" | R1: SOV in de app; VB-straal alleen hier |
 
 ## 9. Open punten B07
 
 | ID | Punt | Kleinste vervolgactie |
 |---|---|---|
-| B07-1 | Spanwijdte alleen uit VB | Tweede bron |
+| B07-1 | Maten: VB 40–42 cm / 93–98 cm (in de app) tegen ANWB_KOSMOS 37–43 cm / 81–96 cm | Bronverschil vastgelegd; open |
 | B07-2 | Gewicht per geslacht uit Dunning 1993 (Europees) en BTO (Brits); geen Nederlandse meting | Open |
-| B07-3 | Trend: VB en Sovon spreken elkaar tegen | Eigenaar: Sovon-keuze bevestigen |
-| B07-4 | Velduil als verwarringssoort (VB) niet uitgewerkt | Eigenaar: tweede paar ja/nee |
-| B07-5 | Leefgebiedlabels agrarisch en duinen toegevoegd (filters) | Eigenaar: bevestigen |
-| B07-6 | Vak 1168: beide lagen 9 onder GBIF | Onder B01-8 |
+| B07-3 | Trend: Sovon gevolgd | **Gesloten in R1** (eigenaarbesluit) |
+| B07-4 | Velduil als verwarringssoort (VB) | Open (§11.4): ontbrekende passage met Bosuil-kenmerken tegenover Velduil |
+| B07-5 | Leefgebiedlabels agrarisch en duinen | **Gesloten in R1**: behouden met context in de verspreidingstekst |
+| B07-6 | Vak 1168: beide lagen 9 onder GBIF (6 maanden) | Onder B01-8 |
 | B07-7 | Gidsfoto ontbreekt; geen kennisprofiel (KB-01) | Eigenaar |
-| B07-8 | ANWB NOT TESTED | Rechtmatig exemplaar |
+| B07-8 | ANWB: inkijkfragment Bosuil gelezen (maten, donskleed, takkelingen, geluid); rest NOT TESTED | Deels gesloten |
 | B07-9 | Taalweergave EN/DE niet toetsbaar op de catalogustak (geen taalkeuze op deze basis) | Toetsen bij appintegratie |
 | B06-11 | Woordafbreking in smalle kolommen op 320 px | Weergavebesluit |
 | B01-8 | Kaartvakherbouw | Apart besluit |
@@ -154,3 +159,48 @@ Zie de overdracht in #490 voor de eind-SHA en CI.
 | 597 t.o.v. `4c10fda` | records alleen sp013; suggesties en vergelijkingsinhoud alleen sp013 en sp015 (nieuw paar); 0 fouten |
 | Weergave sp013 vóór/na 390 px, paar 320/390 beide richtingen | PASS; 0 paginafouten, geen overloop |
 | EN/DE | NOT TESTED (B07-9) |
+
+## 11. B07-R1 · gerichte revisie (08-12-2026)
+
+Startpunt `57e673c5312f13a1998eac82174144a5ec409cdf` (lokaal = remote = PR-kop, CI 64/64, geen nieuwere commits, writerclaim Claude actief). Alleen sp013, het controlebewijs en het dossier; geen vergelijkingsdata gewijzigd.
+
+### 11.1 Jeugdkleed en leeftijd (BZ_07610, BTO_RING)
+
+- Fout in B07: "dunne, onderbroken lichte eindrand". BZ: "primaries and secondaries with dark narrow and usually broken subterminal band"; volwassen "dark subterminal band with similar width than the other ones and usually unbroken". BTO_RING spreekt van een "thin and broken terminal band" (juveniel) tegenover "thick and complete" (volwassen). App nu: smalle, vaak onderbroken donkere band vlak vóór de veertop.
+- Staart apart (BZ): juveniel "slightly pointed, with tips whitish or dirty grey without or with only some dark spots"; volwassen "rounded, with dirty grey tips with dark spots". BZ waarschuwt dat slijtage en variatie dit lastig maken.
+- Handpendekveren: BZ "two or three dark and narrow bands" (volwassen "no more than two broad"); BTO_RING "usually show three". In de app als ondersteunend kenmerk.
+- Jaarling: BZ gebruikt seizoenslabels "2nd year autumn / 3rd year spring" = najaar 2e kalenderjaar tot voorjaar 3e kalenderjaar; enkele binnenste handpennen en buitenste armpennen met volwassen tekening, de rest juveniel, alle staartpennen volwassen. App benoemt het contrast als leeftijdskenmerk.
+
+### 11.2 Broeden, nestverlaten en geluid
+
+- Legsel 3–5 en broedduur 28–29 d volgens SOV_7610. Afwijkend: VB 2–4 (1–7), BTO_BF 2–3 eieren en typisch 30 d (Brits).
+- Nestjongenfase 29–35 d en vliegvlug na 6–7 weken apart (SOV). BIJ94 hoorde bij één paar in West-Drenthe het bedelen van 30 april tot 19 mei 1993 (20 dagen) en van 21 mei tot 14 juni 1994 (25 dagen), vanaf het verlaten van de nestkast. B07 plaatste dit ten onrechte ná het vliegvlug worden; nu: bedelen vanaf het verlaten van het nest, zonder vaste duur in de app.
+- De roepdip mei–juli staat nu in de app als waarneming bij een gevolgd paar (BIJ94).
+
+### 11.3 Verspreiding, trend, leefgebied en maten
+
+- Jongen: SOV "Zelfs de jongen blijven doorgaans binnen 10 km van de geboorteplaats". VB "meestal binnen 50 km" alleen in §8. Samengesteld bereik 10–50 km verwijderd.
+- Trend: SOV "vanaf 1990" en "laatste 12 jaar" beide significante toename; verschil met VB in §8 (B07-3 gesloten).
+- Leefgebied: SOV "bebouwde omgeving met oude parken en tuinen" en "open landschappen met knotwilgen of verspreide plukjes bos"; VB "boerenerven" en "plaatselijk ook in duingebieden". Labels Boerenland en Duinen behouden (B07-5 gesloten).
+- Maten: lengte ca. 40–42 cm en spanwijdte ca. 93–98 cm (VB). ANWB_KOSMOS 37–43 cm en 81–96 cm onder B07-1. Gewicht per geslacht met overlap ongewijzigd.
+
+### 11.4 Vergelijken
+
+Bosuil–Ransuil blijft het eerste en enige paar; eerste suggesties ongewijzigd (sp013 → sp015, sp015 → sp013). Velduil niet toegevoegd: de gelezen Velduil-passages (VB_VELDUIL, Barn Owl Survey, B06) beschrijven alleen de Velduil, en geen gelezen bron zet de Bosuil per kijkhoek tegenover de Velduil (ondervleugel, borst, vlucht); VB_BOSUIL noemt de Velduil alleen als gelijkende soort en ANWB_KOSMOS noemt hem alleen als overdag jagende uil. B07-4 blijft open met die ontbrekende passage.
+
+### 11.5 Kaart
+
+Vak 1168: 162 tegen 171 in de opgeslagen GBIF-controle, verschil in zes maanden, samen negen. Jaarrond: vier van de vier onderzochte vakken wijken af. Maandtotalen 12/12 binnen de band. Peildata en bewijsgrenzen in §6 en in `b07/kaartcontrole_gbif_maanden.json`. Oorzaak open onder B01-8.
+
+### 11.6 Controles R1
+
+| Controle | Uitkomst |
+|---|---|
+| Node `tests/*.mjs` | 76/76 PASS |
+| `build_life.py`; `build_knowledge.py --check` | PASS |
+| `test_species_data`, `_detail`, `_redesign`, `test_f3_rev2_r01_browser`, `test_kennisbaseline_browser`, `test_soortaudit_browser`, `test_guide_3d_comparison`, `test_lookalike_r11_browser` | PASS |
+| `test_aviandra_month_map` | lokaal instabiel: kop 2/5 PASS, B07-basis 2/2 PASS; faalt op de fotopositie na terugkeer uit Vogelfotografie (r. 106, sheet-animatie). De test opent sp007, sp026, sp029–031, sp067 en sp130, niet sp013; de 597-vergelijking toont alleen het sp013-record als wijziging. CI-uitslag op de eind-SHA in #490 |
+| 597 t.o.v. `57e673c` | record alleen sp013; suggesties en vergelijkingsinhoud ongewijzigd; 0 fouten |
+| Weergave R1 (390 px) | alle correcties zichtbaar bij Herkenning, Leefwijze en Waar; "lichte eindrand" en "10 tot 50 km" verdwenen; 0 paginafouten (`b07/sp013-*-r1-390.png`, `b07/sp013-r1.json`) |
+| Paar Bosuil ↔ Ransuil | beide richtingen 320/390 PASS, eerste suggesties ongewijzigd (`b07/paar/`) |
+| EN/DE | NOT TESTED op deze tak (B07-9) |
