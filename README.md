@@ -5,6 +5,33 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.183 · Home, Soortengids en Bird ID samengebracht
+
+Kandidaat op basis van 1.27.180 (#488). Eén preview met vier onderdelen; vrijgave **HOLD**.
+
+**Home (akkoordbeelden 01–02).** Meer ontdekken staat direct onder de kop, boven de foto van de dag.
+Foto, naam en Veldkenmerken delen één gouden kader. Daarna volgen Vogelfotografie, Weer & gouden uur
+(ingeklapt; *Kies zelf een plek* in de kop als er geen GPS-locatie is), Mijn waarnemingen (maximaal twee),
+Media, Waarnemingen per maand (ingeklapt) en Mijn hotspots als compacte lijst met **Bekijk volledige kaart**.
+De kernknoppen en teltegels zijn vervallen; Soorten, Waarnemen en Mijn waarnemingen staan in de ondernavigatie.
+
+**Soortengids (#489, akkoordbeelden 03–05) op de zwart-gouden vormgeving.** **Lijst** of **Raster** naast
+*Ga naar letter*, **Recent bekeken** (drie soorten, inklapbaar, wissen) en **Vorige/volgende soort** binnen de
+gekozen resultaten. Het tabblad loopt mee; de pijlen staan ook in de compacte koppen van Leefwijze, Waar en
+Mijn waarnemingen. Groepen volgt dezelfde Lijst/Raster-keuze.
+
+**Bird ID-afrondscherm (akkoordbeeld 06).** Na **Stop opname** staan alle soorten van de opname in één lijst,
+ook de onbevestigde suggesties. **Bevestig soort** en **Ook gezien** staan in dezelfde rij; Ook gezien bevestigt
+de soort mee. **Wijzigingen opslaan** legt alles in één keer vast op de bestaande waarnemingen. Opname,
+registratie-ID's en detectiemomenten blijven gelijk.
+
+**Live herkenning (#491).** Bird ID bewaart maximaal twintig analysevensters van drie seconden terwijl BirdNET
+laadt of bezig is en verwerkt die tijdens de opname zodra het model gereed is. Na Stop analyseert Aviandra
+overgeslagen vensters uit de bewaarde audio. *Nannus troglodytes* verwijst naar Winterkoning.
+
+Fysieke Samsung Chrome-, PWA- en TalkBack-proeven: **NIET GETEST**. Kandidaatdossier:
+`docs/release/1.27.183/KANDIDAAT_1.27.183.md`.
+
 ## Aviandra 1.27.180 · Doorlopende Soorten-vormgeving
 
 De Soortengids, Mijn soorten, soortkaart en Vergelijk soorten delen een warm

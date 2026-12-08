@@ -319,3 +319,251 @@
   #screen-home #slideshow .featured-birds__caption { padding-block: 6px; }
   #screen-home .field-featured-actions { margin-top: 4px; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   1.27.183 · Home volgens akkoordbeelden 01 en 02 (eigenaar 07-12-2026).
+   Volgorde: kop · Meer ontdekken · Foto van de dag in één gouden kader ·
+   Vogelfotografie · Weer & gouden uur · Mijn waarnemingen · Media ·
+   Waarnemingen per maand · Mijn hotspots. Alleen opbouw en vormgeving;
+   gegevens en routes blijven die van 1.27.180.
+   ══════════════════════════════════════════════════════════════════════ */
+#screen-home { --home-panel-bg: color-mix(in srgb, var(--surface) 90%, transparent); --home-panel-line: color-mix(in srgb, var(--line) 80%, transparent); }
+#screen-home .app-header { padding-block-end: 14px; }
+#screen-home #homeMoreFeatures { margin: 14px var(--home-gutter) 12px; }
+
+/* Foto van de dag: foto en beide acties binnen één fijne, doorlopende gouden rand. */
+#screen-home #slideshow.home-photo-card {
+  margin: 0 var(--home-gutter);
+  border: 1.5px solid var(--aviandra-gold);
+  border-radius: var(--home-hero-radius);
+  background: var(--aviandra-forest);
+  overflow: hidden;
+}
+#screen-home .home-photo-card .featured-birds__visual {
+  border-radius: 0;
+  min-height: clamp(300px, 47vh, 560px);
+  min-height: clamp(300px, 47svh, 560px);
+}
+#screen-home .home-photo-card #featuredBirdGroup { display: none; }
+#screen-home #slideshow.home-photo-card .featured-birds__caption {
+  position: static;
+  padding: 14px 14px 16px;
+  background: var(--aviandra-forest);
+  border-top: 1px solid color-mix(in srgb, var(--aviandra-gold) 55%, transparent);
+}
+#screen-home .home-photo-card .field-featured-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+#screen-home .home-photo-card .field-featured-actions > .field-action,
+#screen-home .home-photo-card .field-featured-notes > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: var(--r-pill);
+  color: #fff5e3;
+  font: 750 clamp(.8rem, 3.6vw, .98rem)/1.15 var(--font-body);
+  text-align: center;
+  white-space: nowrap;
+}
+#screen-home .home-photo-card .field-featured-actions > .field-action {
+  border: 1px solid #8fb6a1;
+  background: #1f4d3b;
+}
+#screen-home .home-photo-card .field-featured-notes {
+  border: 1px solid #c9d8cd;
+  border-radius: var(--r-pill);
+  background: transparent;
+}
+#screen-home .home-photo-card .field-featured-notes > summary { list-style: none; cursor: pointer; }
+#screen-home .home-photo-card .field-featured-notes > summary::-webkit-details-marker { display: none; }
+#screen-home .home-photo-card .field-featured-notes__marker {
+  width: 0; height: 0;
+  border-block: 5px solid transparent;
+  border-inline-start: 8px solid currentColor;
+  transition: transform .15s ease;
+}
+#screen-home .home-photo-card .field-featured-notes[open] {
+  grid-column: 1 / -1;
+  border-radius: var(--r-card);
+}
+#screen-home .home-photo-card .field-featured-notes[open] .field-featured-notes__marker { transform: rotate(90deg); }
+#screen-home .home-photo-card .field-featured-notes__body { color: #f0f3e8; }
+#screen-home .home-photo-card :is(.field-action, .field-featured-notes > summary):focus-visible {
+  outline: 2px solid var(--aviandra-gold);
+  outline-offset: 2px;
+}
+
+#screen-home .home-phototip { margin-top: 14px; }
+
+/* Uitklapbare rij (Weer & gouden uur, Waarnemingen per maand). */
+#screen-home .home-disclosure {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 6px 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+}
+#screen-home .home-disclosure > .ui-icon { flex: 0 0 26px; width: 26px; height: 26px; color: var(--icon-ink); }
+#screen-home .home-disclosure__label { min-width: 0; flex: 0 1 auto; }
+#screen-home .home-disclosure__chevron { display: grid; flex: none; margin-inline-start: auto; color: var(--gold-ink, var(--aviandra-gold)); }
+#screen-home .home-disclosure__chevron .ui-icon { width: 18px; height: 18px; transition: transform .15s ease; }
+#screen-home .home-disclosure[aria-expanded="true"] .home-disclosure__chevron .ui-icon { transform: rotate(90deg); }
+#screen-home .home-disclosure:focus-visible { outline: 2px solid var(--aviandra-gold); outline-offset: -3px; border-radius: inherit; }
+
+/* Weer & gouden uur: één compacte kaart; plekkeuze in de kop. */
+#screen-home .home-weather { margin: 0 var(--home-gutter) 14px; padding: 0; }
+#screen-home .home-weather__bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 30px;
+  align-items: center;
+}
+#screen-home .home-weather__heading { grid-area: 1 / 1 / 2 / -1; margin: 0; }
+#screen-home .home-weather__toggle {
+  min-height: 54px;
+  padding-inline-end: 8px;
+  color: var(--focus-light);
+  font: 750 clamp(1.05rem, 4.6vw, 1.22rem)/1.2 var(--font-display);
+}
+#screen-home .home-weather__toggle > .ui-icon { color: var(--focus-light); }
+#screen-home .home-weather__pick {
+  grid-area: 1 / 2 / 2 / 3;
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid rgb(240 243 232 / .5);
+  border-radius: var(--r-pill);
+  background: rgb(8 30 23 / .55);
+  color: #fff5e3;
+  font: 700 .75rem/1.15 var(--font-body);
+  white-space: nowrap;
+}
+/* Past de plekkeuze niet naast de titel (gemeten in view.js), dan schuift hij eronder. */
+#screen-home .home-weather__bar.is-stacked { grid-template-columns: minmax(0, 1fr) 30px; }
+#screen-home .home-weather__bar.is-stacked .home-weather__pick { grid-area: 2 / 1 / 3 / 2; justify-self: start; margin: 0 0 10px 50px; }
+#screen-home .home-weather__pick[hidden] { display: none; }
+#screen-home .home-weather__pick:focus-visible { outline: 2px solid var(--aviandra-gold); outline-offset: 2px; }
+#screen-home .home-weather__panel { padding: 0 10px 12px; }
+#screen-home .home-weather__panel[hidden] { display: none; }
+
+/* Panelen onder de foto. */
+#screen-home .home-panel {
+  margin: 0 var(--home-gutter) 14px;
+  padding: 6px 12px 12px;
+  border: 1px solid var(--home-panel-line);
+  border-radius: 20px;
+  background: var(--home-panel-bg);
+  color: var(--ink);
+}
+#screen-home .home-panel .section-head {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px 10px;
+}
+#screen-home .home-panel .section-head__title {
+  margin: 0;
+  color: var(--ink);
+  font: 800 clamp(1rem, 4.6vw, 1.2rem)/1.2 var(--font-body);
+  letter-spacing: .01em;
+  text-transform: none;
+  min-width: 0;
+}
+#screen-home #recentSection { margin-inline: var(--home-gutter); }
+#screen-home #recentSection > .section-head { column-gap: 4px; padding-inline: 0; }
+#screen-home #recentSection .section-head__title { font-size: clamp(.95rem, 4.3vw, 1.15rem); }
+#screen-home #recentSection .section-head__link {
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: clamp(.8rem, 3.6vw, .9rem);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+  font-weight: 750;
+  white-space: nowrap;
+  flex: none;
+}
+#screen-home #recentSection .recent-list { border: 1px solid var(--home-panel-line); box-shadow: none; }
+#screen-home .home-panel--row { padding: 0; }
+#screen-home .home-panel__heading { margin: 0; font: 800 clamp(1rem, 4.6vw, 1.2rem)/1.2 var(--font-body); }
+#screen-home .home-panel__body { padding: 0 12px 12px; }
+#screen-home .home-panel__body[hidden] { display: none; }
+#screen-home .home-media-link {
+  min-height: 56px;
+  padding: 8px 16px;
+  border: 1px solid var(--home-panel-line);
+  border-radius: 20px;
+  background: var(--home-panel-bg);
+  font: 750 clamp(1rem, 4.6vw, 1.15rem)/1.2 var(--font-body);
+}
+#screen-home .home-media-link > .ui-icon { width: 26px; height: 26px; color: var(--icon-ink); }
+#screen-home .home-media-link > span[aria-hidden="true"] { margin-inline-start: auto; color: var(--gold-ink, var(--aviandra-gold)); }
+#screen-home .home-media-link .stat-tile__value[hidden] { display: none; }
+#screen-home .home-media-link .stat-tile__value:not([hidden]) + span[aria-hidden="true"] { margin-inline-start: 8px; }
+
+/* Mijn hotspots: compacte lijst uit dezelfde selectie. */
+#screen-home #hotspotsSection .hotspot-wrap { padding: 0; border: 0; background: transparent; }
+#screen-home #hotspotsSection .hotspot-location-list {
+  gap: 0;
+  margin-top: 0;
+  padding: 4px 14px;
+  border: 1px solid var(--home-panel-line);
+  border-radius: 16px;
+}
+#screen-home #hotspotsSection .hotspot-place {
+  min-height: 60px;
+  padding: 8px 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+#screen-home #hotspotsSection .hotspot-place + .hotspot-place { border-top: 1px solid var(--home-panel-line); }
+#screen-home #hotspotsSection .hotspot-place__pin { flex-basis: 40px; height: 40px; background: #cfe9dc; color: #0c4a37; }
+#screen-home #hotspotsSection .hotspot-place__details strong { font-size: clamp(.98rem, 4.5vw, 1.12rem); font-weight: 700; color: inherit; }
+#screen-home #hotspotsSection .hotspot-open {
+  margin-top: 14px;
+  min-height: 48px;
+  border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: inherit;
+  font-size: 1rem;
+}
+#screen-home #hotspotsSection .hotspot-place { color: inherit; }
+#screen-home #hotspotsSection .hotspot-year select { border-radius: 16px; min-width: 96px; font-size: 1rem; font-weight: 700; }
+
+/* Leesbare panelen boven het bewegende water en riet. */
+#screen-home .ambient-wetland .home-panel,
+#screen-home .ambient-wetland #hotspotsSection .hotspot-wrap { -webkit-backdrop-filter: blur(1px); backdrop-filter: blur(1px); }
+#screen-home .ambient-wetland .home-panel { background: rgb(9 30 24 / .78); border-color: rgb(198 214 204 / .32); color: #fff5e3; }
+#screen-home .ambient-wetland .home-panel :is(.section-head__title, .home-disclosure) { color: #fff5e3; }
+#screen-home .ambient-wetland .home-panel .home-disclosure > .ui-icon { color: #b7e4c7; }
+#screen-home .ambient-wetland .home-panel .hotspot-location-list,
+#screen-home .ambient-wetland #hotspotsSection .hotspot-place + .hotspot-place { border-color: rgb(198 214 204 / .32); }
+#screen-home .ambient-wetland #hotspotsSection :is(.hotspot-place, .hotspot-open) { background: transparent; }
+
+/* Donker thema = akkoordbeelden: één doorlopende bosgroene ondergrond. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #screen-home { --home-panel-bg: rgb(16 40 31 / .9); --home-panel-line: rgb(198 214 204 / .34); }
+}
+:root[data-theme="dark"] #screen-home { --home-panel-bg: rgb(16 40 31 / .9); --home-panel-line: rgb(198 214 204 / .34); }
+
+@media (prefers-reduced-motion: reduce) {
+  #screen-home :is(.home-disclosure__chevron .ui-icon, .field-featured-notes__marker) { transition: none; }
+}

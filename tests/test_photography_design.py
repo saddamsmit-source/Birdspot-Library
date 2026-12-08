@@ -100,8 +100,11 @@ def menu_workflow(browser, origin, width, height, theme):
         shots = width==390 and theme=='dark'
         entry = page.locator('.home-phototip')
         expect(page.locator('#homePhotoTip')).to_have_text('Open het diafragma voor meer licht.')
+        # 1.27.183 (akkoordbeelden 01-02): Meer ontdekken staat boven de dagfoto; Weer & gouden uur is standaard ingeklapt.
+        toggle = page.locator('#homeWeatherToggle')
+        if toggle.get_attribute('aria-expanded') != 'true': toggle.locator('.home-disclosure__label').click()
         expect(page.locator('#sunSection .golden-now')).to_be_visible()
-        assert entry.evaluate("el => el.previousElementSibling.id === 'homeMoreFeatures' && el.nextElementSibling.classList.contains('home-weather')")
+        assert entry.evaluate("el => el.previousElementSibling.id === 'slideshow' && el.nextElementSibling.classList.contains('home-weather')")
         assert page.locator('#weatherSection').get_by_role('heading',name='Fotograferen bij dit weer').count()==1
         assert not page.evaluate(SWEEP,'.home-weather')
         assert not page.evaluate(SWEEP,'.home-phototip')

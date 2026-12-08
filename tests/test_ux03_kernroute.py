@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """UX-03 integrale kernroute (25-11-2026), van een lege app tot opnieuw controleren:
 
-K1 app openen: Home toont Ontdekken · Waarnemen · Mijn collectie
+K1 app openen: Soorten · Waarnemen (+) · Mijn waarnemingen in de ondernavigatie (1.27.183)
 K2 vogel zoeken: Ontdekken → soortengids → zoeken op 'merel' → soortkaart open
 K3 herkennen: soortkaart toont gidsinformatie; tab Waarnemingen is nog leeg; terug naar de gids
 K4 waarneming toevoegen: Waarnemen → Gezien → soort kiezen via zoeken → plek, zekerheid, notitie
@@ -46,12 +46,14 @@ def main():
         page.on('pageerror', lambda e: errors.append(str(e)))
         boot(page, base)
         page.evaluate("async () => { const a = await import('/src/app.js'); a.navigate('home', { force: true }); }")
-        page.locator('.home-core-actions').wait_for(timeout=15000)
+        page.locator('#homeMoreFeatures').wait_for(timeout=15000)
 
-        core = page.locator('.home-core-action').all_inner_texts()
-        check('K1', 'app openen: drie kernactiviteiten op Home', [c.strip() for c in core] == ['Ontdekken', 'Waarnemen', 'Mijn collectie'], core)
+        # 1.27.183 (akkoordbeeld 01): kernactiviteiten via de vaste ondernavigatie; Home opent met zoeken en Meer ontdekken.
+        core = [page.locator('#app-nav [data-route="species"]').inner_text(), page.locator('.nav-fab-label').inner_text(),
+                page.locator('#app-nav [data-route="sightings"]').inner_text()]
+        check('K1', 'app openen: drie kernactiviteiten in de ondernavigatie', [' '.join(c.split()) for c in core] == ['Soorten', 'Waarnemen', 'Mijn waarnemingen'], core)
 
-        page.locator('.home-core-action', has_text='Ontdekken').click()
+        page.locator('#app-nav [data-route="species"]').click()
         page.locator('#speciesSearch').wait_for(timeout=10000)
         page.locator('#speciesSearch').fill('merel')
         page.wait_for_timeout(500)
@@ -75,7 +77,7 @@ def main():
               and page.locator('#speciesSearch').is_visible(), len(guide))
 
         page.evaluate("async () => { const a = await import('/src/app.js'); a.navigate('home', { force: true }); }")
-        page.locator('#homeCoreObserve').click()
+        page.locator('#fab').click()
         page.locator('[data-quick-action="seen"]').click()
         page.locator('#addSightingSheet.open').wait_for(timeout=9000)
         page.locator('#spPickerSearch').fill('merel')

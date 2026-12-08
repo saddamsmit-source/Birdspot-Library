@@ -152,35 +152,51 @@ export function saveBirdIdRecording({ sessionId, blob, startedAt, duration, loca
   });
 }
 
+/**
+ * 1.27.183 (akkoordbeeld 06): afrondrijen van één opname. Bevat eigen bevestigde soorten én onbevestigde
+ * Bird ID-suggesties, één rij per soort; registratie-ID en opname-ID blijven ongewijzigd.
+ */
 export function birdIdReviewRows(sightings, recordingId) {
   if (!recordingId) return [];
   const species = new Map();
+  const rank = row => (row.observationMethod === 'both' ? 2 : 0) + (countsForList(row) ? 1 : 0);
   for (const row of sightings) {
-    if (!row?.id || row.birdId?.recordingId !== recordingId || !observedBySound(row) ||
-        verificationStatus(row).key !== 'birdnet-checked' || !countsForList(row)) continue;
-    // Older imports may have two rows for one species. Keep the existing visual confirmation.
-    if (!species.has(row.speciesId) || row.observationMethod === 'both') species.set(row.speciesId, row);
+    if (!row?.id || row.birdId?.recordingId !== recordingId || !observedBySound(row)) continue;
+    if (!['birdnet-checked', 'birdnet-suggested'].includes(verificationStatus(row).key)) continue;
+    // Older imports may have two rows for one species. Keep the strongest own confirmation.
+    const kept = species.get(row.speciesId);
+    if (!kept || rank(row) > rank(kept)) species.set(row.speciesId, row);
   }
   return [...species.values()];
 }
 
-export function markBirdIdSightingsSeen(recordingId, selected) {
+/**
+ * Eén opslagactie voor het afrondscherm: bevestigen en/of ook gezien per bestaande waarneming.
+ * `selected`: [{ id, speciesId, confirm, seen }]. Ook gezien vereist een (gelijktijdige) bevestiging.
+ * Alleen gewijzigde velden plus updatedAt; ID's, opnamekoppeling en momenten blijven gelijk.
+ */
+export function saveBirdIdReview(recordingId, selected) {
   return withDataWrite(async () => {
     if (!isBirdIdRecording(await getPhoto(recordingId))) throw new Error('Opname ontbreekt');
     const all = getSightingsSnapshot({ strict: true });
     const eligible = new Map(birdIdReviewRows(all, recordingId).map(row => [row.id, row]));
     const saved = new Set();
-    const changes = new Set();
-    for (const { id, speciesId } of selected) {
+    const changes = new Map();
+    for (const { id, speciesId, confirm, seen } of selected) {
       const current = eligible.get(id);
       if (!current || current.speciesId !== speciesId) continue;
-      if (current.observationMethod === 'heard') changes.add(current);
+      const confirmed = countsForList(current);
+      if ((seen && !confirmed && !confirm) || (confirm && !confirmed && verificationStatus(current).key !== 'birdnet-suggested')) continue;
+      const patch = {};
+      if (confirm && !confirmed) Object.assign(patch, { certainty: 'certain', birdnetVerification: 'checked' });
+      if (seen && current.observationMethod === 'heard') patch.observationMethod = 'both';
+      if (Object.keys(patch).length) changes.set(current, patch);
       saved.add(id);
     }
     if (changes.size) {
       const now = new Date().toISOString();
       await commitSightingsAndMedia(all.map(row => changes.has(row)
-        ? { ...row, observationMethod: 'both', updatedAt: now } : row), {}, 'bird-id-seen');
+        ? { ...row, ...changes.get(row), updatedAt: now } : row), {}, 'bird-id-review');
     }
     return saved;
   });

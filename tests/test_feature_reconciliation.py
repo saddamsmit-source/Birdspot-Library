@@ -249,6 +249,23 @@ def main():
             sec = page.locator('#hotspotsSection')
             expect(sec).to_be_visible(timeout=15000)
             mapbox = sec.locator('#homeHotspotMap')
+            if not mapbox.count():
+                # 1.27.183 (akkoordbeeld 02): geen minikaart op Home; compacte lijst + 'Bekijk volledige kaart'.
+                place = sec.locator('.hotspot-place').first
+                expect(place).to_be_visible(timeout=25000)
+                places = sec.locator('.hotspot-place').count()
+                sec.screenshot(path=str(OUT / 'F07_hotspotlijst.png'))
+                sec.get_by_role('button', name='Bekijk volledige kaart', exact=True).click()
+                expect(page.locator('#screen-map')).to_be_visible(timeout=15000)
+                expect(page.locator('#mapDetailSheet')).to_have_attribute('inert', '')
+                page.go_back()
+                expect(sec.locator('.hotspot-place')).to_have_count(places)
+                sec.locator('.hotspot-place').first.click()
+                expect(page.locator('#screen-map')).to_be_visible(timeout=15000)
+                page.go_back()
+                page.locator('[data-route="home"]').click()
+                expect(page.locator('#hotspotsSection .hotspot-place')).to_have_count(places)
+                return f'Hotspotlijst in beeld: {places} plek(ken); volledige kaart en plek → kaartscherm → terug'
             mapbox.scroll_into_view_if_needed()
             expect(mapbox).to_be_in_viewport()
             pin_selector = '.leaflet-marker-icon, .leaflet-overlay-pane svg path'

@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """UX-03A (25-11-2026): drie kernactiviteiten zonder uitleg bereikbaar; herkenbare iconen met labels.
 
-N1  Home: Ontdekken · Waarnemen · Mijn collectie boven de vouw (320/390/430), icoon + woord, ≥ 44 px
+1.27.183 (eigenaar 07-12-2026, akkoordbeeld 01): Home opent met logo, profiel, zoeken en Meer ontdekken; de drie
+kernactiviteiten staan in de vaste ondernavigatie (Soorten · centrale + Waarnemen · Mijn waarnemingen).
+
+N1  Kernactiviteiten Soorten · Waarnemen · Mijn waarnemingen altijd zichtbaar in de ondernavigatie (320/390/430), icoon + woord, ≥ 44 px
 N2  Ontdekken → soortengids; Waarnemen → keuze waarneming/geluid (zelfde als centrale +); Mijn collectie → lijst
 N3  browser-terug vanaf elk doel brengt je naar Home; focus en scherm kloppen
 N4  soortengids: zoeken, Mijn waarnemingen en soortdetail met tabbladen (herkenning/vergelijken, mijn waarnemingen) direct zichtbaar
@@ -56,9 +59,12 @@ def main():
         for width in (320, 390, 430):
             ctx, page, errors = context(width)
             nav(page, 'home')
-            core = page.evaluate("""() => [...document.querySelectorAll('.home-core-action')].map(b => { const r = b.getBoundingClientRect();
-              return { text: b.innerText.replace(/\\s+/g, ' ').trim(), icon: b.querySelector('svg')?.dataset.icon, h: Math.round(r.height),
-                       w: Math.round(r.width), bottom: Math.round(r.bottom), clipped: [...b.querySelectorAll('span')].some(s => s.scrollWidth > s.clientWidth + 1) }; })""")
+            core = page.evaluate("""() => ['#app-nav [data-route="species"]', '#fab', '#app-nav [data-route="sightings"]'].map(sel => {
+              const b = document.querySelector(sel), r = b.getBoundingClientRect();
+              const label = sel === '#fab' ? (document.querySelector('.nav-fab-label')?.innerText || b.getAttribute('aria-label') || '') : b.innerText;
+              return { text: label.replace(/\\s+/g, ' ').trim(), icon: !!b.querySelector('svg'), h: Math.round(Math.min(r.height, r.width)),
+                       w: Math.round(r.width), visible: r.bottom <= innerHeight + 1 && r.top >= 0,
+                       clipped: [...b.querySelectorAll('span')].some(s => s.scrollWidth > s.clientWidth + 1) }; })""")
             overflow = {}
             for route in ('home', 'species', 'map', 'profile', 'sightings'):
                 nav(page, route)
@@ -75,10 +81,10 @@ def main():
                 page.screenshot(path='/tmp/ux03a_home_390.png')
             ctx.close()
         c390 = layout[390][0]
-        check('N1', 'Home: Ontdekken · Waarnemen · Mijn collectie boven de vouw, icoon + woord, ≥ 44 px, niet afgekapt',
-              all([c['text'] for c in v[0]] == ['Ontdekken', 'Waarnemen', 'Mijn collectie'] and all(c['h'] >= 44 and c['bottom'] < 300 and not c['clipped'] for c in v[0])
-                  for v in layout.values()) and [c['icon'] for c in c390] == ['binoculars', 'eye', 'observations'],
-              {w: [(c['text'], c['h'], c['bottom'], c['clipped']) for c in v[0]] for w, v in layout.items()})
+        check('N1', 'kernactiviteiten Soorten · Waarnemen · Mijn waarnemingen in de ondernavigatie, icoon + woord, ≥ 44 px, niet afgekapt',
+              all([c['text'] for c in v[0]] == ['Soorten', 'Waarnemen', 'Mijn waarnemingen'] and all(c['h'] >= 44 and c['visible'] and c['icon'] and not c['clipped'] for c in v[0])
+                  for v in layout.values()) and all(c['icon'] for c in c390),
+              {w: [(c['text'], c['h'], c['visible'], c['clipped']) for c in v[0]] for w, v in layout.items()})
         check('N10', '320/390/430: geen horizontale overloop op 5 schermen; navigatie en + ≥ 44 px',
               all(not any(v[1].values()) and min(v[2]) >= 44 for v in layout.values()), {w: (v[1], v[2]) for w, v in layout.items()})
 
@@ -86,26 +92,26 @@ def main():
         ctx, page, errors = context()
         nav(page, 'home')
         res = {}
-        page.locator('.home-core-action', has_text='Ontdekken').click()
+        page.locator('#app-nav [data-route="species"]').click()
         page.locator('#screen-species').wait_for(timeout=8000)
         res['ontdekken'] = page.locator('#screen-species').count() == 1
         page.go_back()
         page.locator('#screen-home').wait_for(timeout=8000)
-        res['terug1'] = page.locator('.home-core-action').count() == 3
-        page.locator('#homeCoreObserve').click()
+        res['terug1'] = page.locator('#screen-home #homeMoreFeatures').count() == 1
+        page.locator('#fab').click()
         dialog = page.locator('[data-quick-action="seen"]')
         dialog.wait_for(timeout=8000)
         res['waarnemen'] = page.locator('[data-quick-action]').count() >= 2
         page.go_back()
         page.wait_for_timeout(500)
         res['terug2'] = page.locator('[data-quick-action="seen"]').count() == 0 and page.locator('#screen-home').count() == 1
-        page.locator('.home-core-action', has_text='Mijn collectie').click()
+        page.locator('#app-nav [data-route="sightings"]').click()
         page.locator('#screen-sightings #sightingCards').wait_for(timeout=8000)
         res['collectie'] = page.locator('#sightingsSearch').is_visible()
         page.go_back()
         page.locator('#screen-home').wait_for(timeout=8000)
-        res['terug3'] = page.locator('.home-core-action').count() == 3
-        check('N2', 'kernroutes: Ontdekken → gids, Waarnemen → keuze, Mijn collectie → lijst met zoeken',
+        res['terug3'] = page.locator('#screen-home #homeMoreFeatures').count() == 1
+        check('N2', 'kernroutes: Soorten → gids, Waarnemen (+) → keuze, Mijn waarnemingen → lijst met zoeken',
               res['ontdekken'] and res['waarnemen'] and res['collectie'] and not errors, res)
         check('N3', 'browser-terug vanaf elk doel naar Home (keuzevenster sluit eerst)', res['terug1'] and res['terug2'] and res['terug3'], res)
 
@@ -194,8 +200,8 @@ def main():
         page.reload(wait_until='domcontentloaded')
         boot(page, base)
         nav(page, 'home')
-        core = page.locator('.home-core-action').count()
-        page.locator('.home-core-action', has_text='Mijn collectie').click()
+        core = page.locator('#app-nav [data-route="species"], #fab, #app-nav [data-route="sightings"]').count()
+        page.locator('#app-nav [data-route="sightings"]').click()
         page.locator('#screen-sightings #sightingsList').wait_for(timeout=8000)
         page.wait_for_timeout(400)
         empty = page.locator('#sightingsList').inner_text()
@@ -210,17 +216,17 @@ def main():
         # ── N11 toetsenbord ──────────────────────────────────────────
         nav(page, 'home')
         reached = None
-        for _ in range(12):
+        for _ in range(40):
             page.keyboard.press('Tab')
-            cls = page.evaluate("() => document.activeElement?.className || ''")
-            if 'home-core-action' in cls:
-                reached = page.evaluate("() => document.activeElement.innerText.trim()")
+            route = page.evaluate("() => document.activeElement?.closest('#app-nav') ? document.activeElement.dataset.route : ''")
+            if route == 'species':
+                reached = 'Soorten'
                 break
         outline = page.evaluate("() => getComputedStyle(document.activeElement).outlineStyle")
         page.keyboard.press('Enter')
         page.wait_for_timeout(700)
-        check('N11', 'toetsenbord: Tab bereikt Ontdekken, focus zichtbaar, Enter navigeert',
-              reached == 'Ontdekken' and outline != 'none' and page.locator('#screen-species').count() == 1, (reached, outline))
+        check('N11', 'toetsenbord: Tab bereikt Soorten in de ondernavigatie, focus zichtbaar, Enter navigeert',
+              reached == 'Soorten' and outline != 'none' and page.locator('#screen-species').count() == 1, (reached, outline))
         ctx.close()
         browser.close()
     server.shutdown()

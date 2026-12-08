@@ -103,6 +103,10 @@ def verify_month_and_return(page, origin, width):
     page.locator('.photography__back').click()
     expect(photo).to_be_focused()
     expect(bird.get_by_role('tab',name='Herkenning',exact=True)).to_have_attribute('aria-selected','true')
+    # Het blad schuift bij openen 8 px omhoog (shell.css, .2 s). Meet pas als die beweging klaar is; anders hangt de
+    # uitkomst af van het meetmoment (ook op 1.27.180 aangetoond).
+    page.wait_for_function("() => ['none', 'matrix(1, 0, 0, 1, 0, 0)'].includes(getComputedStyle(document.querySelector('.guide-detail.open .sheet')).transform)")
+    page.wait_for_timeout(50)
     assert abs(photo.evaluate('el => el.getBoundingClientRect().top') - offset) <= 2
     bird.get_by_role('tab',name='Waar',exact=True).click()
     expect(slider).to_have_attribute('aria-valuetext','februari')

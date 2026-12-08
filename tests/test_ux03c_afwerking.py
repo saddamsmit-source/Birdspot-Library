@@ -149,6 +149,8 @@ def main():
             nav(page, r)
             small[r], noname[r], contrast[r] = page.evaluate(SMALL, 'body'), page.evaluate(NONAME, 'body'), page.evaluate(SWEEP, 'body')
             if r == 'home':
+                toggle = page.locator('#homeWeatherToggle'); toggle.wait_for(timeout=25000)
+                if toggle.get_attribute('aria-expanded') != 'true': toggle.locator('.home-disclosure__label').click()  # 1.27.183: standaard ingeklapt
                 page.locator('#sunSection .sun-location').wait_for(timeout=8000)
                 page.locator('#weatherSection .weather-main').wait_for(timeout=8000)
                 contrast['home-zonkaart'] = page.evaluate(SWEEP, '#sunSection')
@@ -233,6 +235,8 @@ def main():
                     nav(page, r)
                     contrast[f'donker-{r}'] = page.evaluate(SWEEP, 'body')
                     if r == 'home':
+                        toggle = page.locator('#homeWeatherToggle'); toggle.wait_for(timeout=25000)
+                        if toggle.get_attribute('aria-expanded') != 'true': toggle.locator('.home-disclosure__label').click()  # 1.27.183: standaard ingeklapt
                         page.locator('#weatherSection .weather-main').wait_for(timeout=8000)
                         contrast['donker-weerkaart'] = page.evaluate(SWEEP, '#weatherSection')
                 go_sightings(page)

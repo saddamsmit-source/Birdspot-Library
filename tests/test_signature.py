@@ -65,7 +65,9 @@ def main():
                       wait_until="domcontentloaded")
             page.locator("#featuredBirdName").wait_for(timeout=12000)
             assert page.locator("#featuredBirdName").inner_text().strip() != ""
-            assert page.locator("#statsRow .stat-tile__label").all_text_contents() == ['Soorten', 'Waarnemingen', 'Hotspots']
+            # 1.27.183 (akkoordbeeld 01): geen snelvakken op Home; Meer ontdekken staat direct onder zoeken.
+            assert page.locator("#statsRow").count() == 0
+            assert page.locator("#screen-home .app-header + #homeMoreFeatures").count() == 1
             page.screenshot(path=str(SHOTS / "signature_home_390.png"), full_page=True)
 
             page.locator("#stat-photos").click()

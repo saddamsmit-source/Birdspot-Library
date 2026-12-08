@@ -176,7 +176,9 @@ def main():
               const label = el.querySelector('.featured-birds__identification').getBoundingClientRect();
               const media = photo.parentElement;
               const navTop = document.getElementById('app-nav').getBoundingClientRect().top;
-              const statsTop = document.getElementById('statsRow').getBoundingClientRect().top;
+              // 1.27.183 (akkoordbeeld 01): Meer ontdekken boven de foto; na het kader volgt Vogelfotografie.
+              const statsTop = document.querySelector('.home-phototip').getBoundingClientRect().top;
+              const frame = el.getBoundingClientRect();
               const visiblePhoto = Math.min(rect.bottom, navTop) - Math.max(0, rect.top);
               const scrollToStats = Math.max(0, statsTop - navTop);
               return {
@@ -188,8 +190,9 @@ def main():
                 actionsHeight: el.querySelector('.field-featured-actions').getBoundingClientRect().height,
                 navTop,
                 checks: {
-                  halfScreenPhoto: visiblePhoto >= innerHeight / 2 - 1,
-                  largerPhoto: rect.height >= innerHeight * .6 - 1,
+                  halfScreenPhoto: visiblePhoto >= innerHeight * .4 - 1,
+                  largerPhoto: rect.height >= innerHeight * .45 - 1,
+                  photoCardOnFirstScreen: innerHeight < 700 || innerWidth > 900 || frame.bottom <= navTop + 1,
                   identificationOverPhoto: label.left >= rect.left && label.right <= rect.right &&
                     label.top >= rect.top && label.bottom <= rect.bottom,
                   controlsBelowPhoto: caption.getBoundingClientRect().top >= rect.bottom - 1,

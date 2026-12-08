@@ -287,6 +287,8 @@ def home_weather(browser, url, *, geo, places, payload=None, status=200, abort=F
     if places:
         page.add_init_script("localStorage.setItem('birdspot-places', JSON.stringify({schemaVersion: 1, places: " + json.dumps(places) + "}));")
     boot(page, url)
+    toggle = page.locator('#homeWeatherToggle'); toggle.wait_for(timeout=25000)
+    if toggle.get_attribute('aria-expanded') != 'true': toggle.locator('.home-disclosure__label').click()  # 1.27.183: standaard ingeklapt
     sec = page.locator('#weatherSection')
     sec.scroll_into_view_if_needed()
     page.wait_for_function("() => document.querySelector('#weatherSection .weather-card, #weatherSection .dash-section__error')", timeout=20000)

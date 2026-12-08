@@ -395,6 +395,31 @@ body:has(#quickAddSheet:not(:has(.sound-workspace, .bird-id-workspace))) #app-na
 .bird-id-review-box svg { visibility: hidden; }
 .bird-id-review-choice input:checked + .bird-id-review-box { color: var(--field-cta-text); background: var(--field-cta); }
 .bird-id-review-choice input:checked + .bird-id-review-box svg { visibility: visible; }
+/* 1.27.183 (akkoordbeeld 06): Bevestig soort en Ook gezien in dezelfde rij. */
+.bird-id-review-label.has-confirm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 52px 52px;
+  gap: clamp(4px, 1.6vw, 8px);
+  margin-inline-end: 0;
+  padding-inline-end: 5px;
+  font-size: .78rem;
+  line-height: 1.1;
+}
+.bird-id-review-label.has-confirm span { text-align: center; }
+.bird-id-review-label.has-confirm span:first-child { grid-column: 2; }
+.bird-id-review-row.has-confirm {
+  grid-template-columns: auto minmax(0, 1fr) 52px 52px;
+  gap: clamp(4px, 1.6vw, 8px);
+  padding-inline-end: 13px;
+  cursor: default;
+}
+.bird-id-review-row.has-confirm > label { display: grid; min-width: 44px; cursor: pointer; }
+.bird-id-review-row.has-confirm > label:has(input:disabled) { cursor: default; }
+.bird-id-review-row.has-confirm:has(input:focus-visible) { outline: none; }
+.bird-id-review-row.has-confirm > label:has(input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: -2px; border-radius: 8px; }
+.bird-id-review-row.has-confirm:has(input:checked) { background: var(--surface); }
+.bird-id-review-row.has-confirm:has([data-bird-id-review]:checked) { background: var(--surface-2); }
+.bird-id-review-choice input:disabled:checked + .bird-id-review-box { opacity: .72; }
 .bird-id-review-view { margin: 8px 0 0; }
 .bird-id-review-view[hidden] { display: none; }
 .bird-id-review-dock { padding-inline: var(--bird-id-review-padding); }

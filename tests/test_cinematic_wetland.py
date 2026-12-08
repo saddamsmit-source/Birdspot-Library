@@ -15,6 +15,13 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 class Server(socketserver.TCPServer):allow_reuse_address=True
 
+def open_weather(page):
+ """1.27.183: Weer & gouden uur is standaard ingeklapt (akkoordbeeld 02); open het paneel voor de weerproef."""
+ toggle=page.locator('#homeWeatherToggle')
+ toggle.wait_for()
+ if toggle.get_attribute('aria-expanded')!='true':
+  toggle.locator('.home-disclosure__label').click()
+
 def main():
  with Server(("127.0.0.1",0),Quiet) as srv:
   threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -40,9 +47,11 @@ def main():
    assert page.locator('#ambientWetland .ambient-wetland__illustration').count()==1
    assert page.locator('#ambientWetland .dash-section').count()==2
    assert page.locator('#ambientWetland .living-habitat').count()==0
-   assert page.locator('#statsRow button').count()==3
+   # 1.27.183 (akkoordbeelden 01–02): geen snelvakken meer; Weer & gouden uur klapt binnen de eigen kaart uit.
+   assert page.locator('#statsRow').count()==0
    assert page.locator('.home-weather .dash-section').count()==2
    assert page.locator('#stat-photos').is_visible()
+   open_weather(page)
    weather_tip = page.locator('.weather-tip')
    weather_tip.get_by_text('Bewolking dempt het licht.').wait_for()
    assert weather_tip.locator('li').count()==2
@@ -123,6 +132,7 @@ def main():
     weather.update(overrides)
     page.reload(wait_until="domcontentloaded")
     page.locator('#birdspotSplashSkip').click()
+    open_weather(page)
     weather_tip.get_by_text(expected, exact=False).wait_for()
     assert weather_tip.locator('li').count() <= 2
     if weather['weather_code'] == 95:
@@ -131,6 +141,7 @@ def main():
    page.route(weather_url, lambda route: route.abort())
    page.reload(wait_until="domcontentloaded")
    page.locator('#birdspotSplashSkip').click()
+   open_weather(page)
    page.get_by_text('Weer niet beschikbaar', exact=True).wait_for()
    assert weather_tip.get_by_role('heading',name='Fotograferen bij dit weer').count()==1
    assert weather_tip.get_by_text('Kies het licht zelf.',exact=True).is_visible()

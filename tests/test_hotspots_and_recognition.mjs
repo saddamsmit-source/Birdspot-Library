@@ -48,19 +48,23 @@ const worker=FakeWorker.current;
 const frame=(n)=>new Float32Array(4000).fill(n);
 for(let i=0;i<24;i++)scanner.push(frame(1)); // first 3 s before 82MB model loaded
 assert.equal(worker.posts.length,0,'no false inference before the model is ready');
+// 1.27.182 (#491): vensters uit de laadtijd wachten en gaan na 'ready' op volgorde naar het model.
 worker.emit('message',{type:'ready'});
-for(let i=0;i<24;i++)scanner.push(frame(2)); // actual new 3 s
-assert.deepEqual(worker.posts,[{second:3,first:2}]);
-for(let i=0;i<24;i++)scanner.push(frame(3)); // inference busy: skip, never replay
+assert.deepEqual(worker.posts,[{second:0,first:1}]);
+for(let i=0;i<24;i++)scanner.push(frame(2)); // inference busy: window waits, nothing is dropped
+for(let i=0;i<24;i++)scanner.push(frame(3));
 assert.equal(worker.posts.length,1);
-worker.emit('message',{type:'results',results:[{id:'sp045',score:0.83}],second:3});
+worker.emit('message',{type:'results',results:[{id:'sp045',score:0.83}],second:0});
 assert.equal(hits.length,1);
+assert.deepEqual(worker.posts[1],{second:3,first:2},'next waiting window in recording order');
 for(let i=0;i<24;i++)scanner.push(frame(4));
-assert.deepEqual(worker.posts[1],{second:9,first:4},'fresh 9-12 s segment, no stale 6-9 s repeat');
+assert.equal(worker.posts.length,2);
+worker.emit('message',{type:'results',results:[]});
+assert.deepEqual(worker.posts[2],{second:6,first:3},'no stale repeat, no skipped window');
 assert.ok(messages.some(msg=>msg.includes('Live herkenning actief')));
 scanner.stop();assert.equal(worker.stopped,true);
-scanner.push(frame(5));assert.equal(worker.posts.length,2);
-console.log('SOUND-01..06 PASS: start/loading, automatic proposals, fresh 3-s windows, busy drop, stop; no automatic pin');
+scanner.push(frame(5));assert.equal(worker.posts.length,3);
+console.log('SOUND-01..06 PASS: start/loading, automatic proposals, queued 3-s windows during load and busy, stop; no automatic pin');
 
 const lateHits = [];
 const late = startSoundRecognition(() => {}, (results, second) => lateHits.push({ results, second }));
