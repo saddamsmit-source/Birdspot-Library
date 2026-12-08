@@ -1,4 +1,4 @@
-import { t, th } from '../../services/locale.js';
+import { localeId, t, th } from '../../services/locale.js';
 /**
  * Mijn waarnemingen — lijst met zoeken en filters (UX-02, 25-11-2026)
  *
@@ -288,12 +288,12 @@ function renderToolsState(ctx, shown, sightings, placesById) {
     }
   }
   el.querySelector('#sightingsChips').innerHTML = chips.map(([key, label, method]) =>
-    `<button type="button" class="sightings-chip" data-chip="${escHtml(key)}"${method ? ` data-observation-method="${method}"` : ''} aria-label="${escHtml(label)} verwijderen">
-      <span>${escHtml(label)}</span><span aria-hidden="true">×</span></button>`).join('')
+    `<button type="button" class="sightings-chip" data-chip="${escHtml(key)}"${method ? ` data-observation-method="${method}"` : ''} aria-label="${th('{label} verwijderen', { label:t(label) })}">
+      <span>${th(label)}</span><span aria-hidden="true">×</span></button>`).join('')
     + (chips.length > 1 && (shown || !total) ? ("<button type=\"button\" class=\"sightings-chip sightings-chip--clear\" id=\"sightingsClearAll\">" + th("Wis filters") + "</button>") : '');
+  const records = t(total === 1 ? '{count} waarneming' : '{count} waarnemingen', { count:total });
   el.querySelector('#sightingsResult').textContent = !total ? ''
-    : (query || active) ? `${shown} van ${total} ${total === 1 ? 'waarneming' : 'waarnemingen'}`
-      : `${total} ${total === 1 ? 'waarneming' : 'waarnemingen'}`;
+    : (query || active) ? t('{shown} van {records}', { shown, records }) : records;
   el.querySelector('#sightingsResult').classList.toggle('visually-hidden', !query && !active);
 }
 
@@ -334,7 +334,7 @@ function renderList(ctx, { keepScroll = true } = {}) {
     wrap.innerHTML = `
       <div class="empty-state sightings-empty">
         ${appIcon('observations', 'ui-icon sightings-empty__icon')}
-        <p>${th("Nog geen waarnemingen.")}<br>Tik <strong>+</strong> om te beginnen.</p>
+        <p>${th("Nog geen waarnemingen.")}<br>${th("Tik")} <strong>+</strong> ${th("om te beginnen.")}</p>
       </div>`;
     return;
   }
@@ -375,7 +375,9 @@ function renderList(ctx, { keepScroll = true } = {}) {
 const groupKey = record => SPECIES_BY_ID.has(record.speciesId) ? record.speciesId : 'legacy:' + record.id;
 
 function countDescription({ sightings, seen, heard, photos }) {
-  return `${sightings} ${sightings === 1 ? 'waarneming' : 'waarnemingen'}, ${seen} gezien, ${heard} gehoord, ${photos} ${photos === 1 ? 'eigen foto' : 'eigen foto’s'}`;
+  const recordsLabel = t(sightings === 1 ? '{count} waarneming' : '{count} waarnemingen', { count:sightings });
+  const photoLabel = t(photos === 1 ? '{count} eigen foto' : '{count} eigen foto’s', { count:photos });
+  return t('{records}, {seen} gezien, {heard} gehoord, {photos}', { records:recordsLabel, seen, heard, photos:photoLabel });
 }
 
 function groupTile(key, rows, media) {
@@ -432,9 +434,9 @@ function renderGroup(ctx, focusSightingId) {
     return;
   }
   const counts = observationCounts(rows, ctx.media);
-  const count = counts.seen === counts.sightings ? `${counts.seen}× gezien`
-    : counts.heard === counts.sightings ? `${counts.heard}× gehoord`
-      : `${counts.sightings} ${counts.sightings === 1 ? 'waarneming' : 'waarnemingen'}`;
+  const count = counts.seen === counts.sightings ? t('{count}× gezien', { count:counts.seen })
+    : counts.heard === counts.sightings ? t('{count}× gehoord', { count:counts.heard })
+      : t(counts.sightings === 1 ? '{count} waarneming' : '{count} waarnemingen', { count:counts.sightings });
   el.innerHTML = `<section class="observation-history">
     <div class="observation-group__header">
       ${observationCoverMarkup(bird?.id, { detail: true })}
@@ -527,13 +529,13 @@ async function openSighting(ctx, sighting, { mounted = false, focusMap, linkedDe
 
 // ── Helpers ────────────────────────────────────────────────
 function countLabel(n) {
-  return `${n} ${n === 1 ? 'waarneming' : 'waarnemingen'} opgeslagen`;
+  return t(n === 1 ? '{count} waarneming opgeslagen' : '{count} waarnemingen opgeslagen', { count:n });
 }
 
 function fmtDate(iso) {
   if (!iso) return '';
   const d = new Date(iso + 'T12:00:00');
-  return Number.isNaN(d.getTime()) ? String(iso) : d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long',
+  return Number.isNaN(d.getTime()) ? String(iso) : d.toLocaleDateString(localeId(), { day: 'numeric', month: 'long',
     ...(d.getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}) });
 }
 

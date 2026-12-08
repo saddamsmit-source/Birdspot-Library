@@ -1,4 +1,4 @@
-import { th } from '../../services/locale.js';
+import { guideCopy, t, th } from '../../services/locale.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
@@ -11,6 +11,17 @@ const ROLES = {
   winter: ['Winterkleed', 'snow'], eclipse: ['Eclipskleed', 'feather'],
   flight: ['In vlucht', 'flight'], other: ['Overige herkenningsfoto’s', 'media'],
 };
+
+export function localizedPhotoLabel(source) {
+  const full = t(source);
+  return full !== source ? full : source.split(' · ').map(part => t(part)).join(' · ');
+}
+
+export function enlargeHeroLabel(label, index, count) {
+  const role = localizedPhotoLabel(label);
+  return count > 1 ? t('Vergroot hoofdfoto · {role} · {index} van {count}', { role, index, count })
+    : t('Vergroot hoofdfoto · {role}', { role });
+}
 
 const isSamePhoto = (a,b) => a.image === b.image || Boolean(a.source && a.source === b.source);
 
@@ -78,7 +89,8 @@ export function guideRecognition(bird, photos, trial = false) {
 
 export function recognitionNote(entry) {
   const provisional = entry.photo.flightReview?.startsWith('voorwaardelijk') || /^voorlopig/i.test(entry.description);
-  const text = (provisional ? entry.photo.alt : entry.description) || entry.row.text;
+  const source = (provisional ? entry.photo.alt : entry.description) || entry.row.text;
+  const text = t(source || '');
   const short = text?.length > 160 ? text.match(/^.+?[.!?](?=\s|$)/)?.[0] || text : text;
   return {title:entry.label, icon:entry.row.icon, text:short || '', general:!entry.description && Boolean(text), key:entry.key};
 }
@@ -96,12 +108,13 @@ export function guideRecognitionNote() {
 function photoLinks(row) {
   return row.photos.map(entry => {
     const shown = recognitionNote(entry).text;
+    const description = t(entry.description);
     const additional = entry.key !== row.key ? '' :
-      entry.description.startsWith(shown) ? entry.description.slice(shown.length).trim() : entry.description;
+      description.startsWith(shown) ? description.slice(shown.length).trim() : description;
     return `<div class="guide-recognition-view">${additional ? `<p>${escHtml(additional)}</p>` : ''}
       <button type="button" class="guide-photo-link" data-guide-gallery-return="${entry.index}"
-        aria-label="Naar foto ${entry.index + 1} · ${escHtml(entry.label)}">
-        ${appIcon('camera')}<span>${escHtml(entry.label)} · Naar foto</span>${appIcon('chevronRight')}
+        aria-label="${th('Naar foto {index} · {role}', { index: entry.index + 1, role: localizedPhotoLabel(entry.label) })}">
+        ${appIcon('camera')}<span>${escHtml(localizedPhotoLabel(entry.label))} ${th("· Naar foto")}</span>${appIcon('chevronRight')}
       </button></div>`;
   }).join('');
 }
@@ -110,9 +123,9 @@ export function guideRecognitionRows({rows}) {
   const block = rows.length ? `<section class="guide-recognition" aria-labelledby="guidePlumageHeading">
     <h3 class="sd-h" id="guidePlumageHeading">${th("Verenkleed en vlucht")}</h3>
     <div class="guide-recognition-rows">${rows.map(row => `<details class="guide-recognition-row" data-recognition-row="${row.key}" id="guidePlumage-${row.key}">
-      <summary>${appIcon(row.icon)}<span><strong>${escHtml(row.title)}</strong>${row.badge ? `<small>${escHtml(row.badge)}</small>` : ''}</span>${appIcon('chevronRight')}</summary>
+      <summary>${appIcon(row.icon)}<span><strong>${th(row.title)}</strong>${row.badge ? `<small>${th(row.badge)}</small>` : ''}</span>${appIcon('chevronRight')}</summary>
       <div class="guide-recognition-content">
-        ${row.text ? `<p class="guide-recognition-description">${escHtml(row.text)}</p>` : ''}
+        ${row.text ? `<p class="guide-recognition-description">${guideCopy(row.text)}</p>` : ''}
         ${photoLinks(row)}
         ${row.photos.length ? '' : ("<small>" + th("Gidsfoto ontbreekt") + "</small>")}
       </div></details>`).join('')}</div></section>` : '';
@@ -122,8 +135,8 @@ export function guideRecognitionRows({rows}) {
 export function galleryPhotoMarkup({photo, index, label, key, roles}, src) {
   return `<button type="button" class="guide-gallery-thumb" data-gallery-index="${index}" data-recognition-role="${key}"
     data-recognition-roles="${roles.join(' ')}" data-gallery-image="${escHtml(assetUrl(photo.image))}"
-    aria-label="Foto ${index + 1} · ${escHtml(label)}" aria-pressed="${index === 0}">
-    <span class="guide-gallery-picture"><img alt="${escHtml(photo.alt || label)}" src="${escHtml(src)}" loading="lazy" decoding="async"><span hidden>${th("Foto ontbreekt")}</span></span>
-    <span class="guide-gallery-role">${escHtml(label)}</span>
+    aria-label="${th('Foto {index} · {role}', { index:index+1, role:localizedPhotoLabel(label) })}" aria-pressed="${index === 0}">
+    <span class="guide-gallery-picture"><img alt="${photo.alt ? th(photo.alt) : escHtml(localizedPhotoLabel(label))}" src="${escHtml(src)}" loading="lazy" decoding="async"><span hidden>${th("Foto ontbreekt")}</span></span>
+    <span class="guide-gallery-role">${escHtml(localizedPhotoLabel(label))}</span>
   </button>`;
 }

@@ -1,3 +1,4 @@
+import { t, th } from '../../services/locale.js';
 const THREE_URL = new URL('../../vendor/three/aviandra-three.min.js', import.meta.url).href;
 const MODEL_URL = new URL('../../../assets/models3d/ijsvogel-artlist-test.glb', import.meta.url).href;
 
@@ -14,24 +15,24 @@ export const artlistKingfisherButton = `
     <span>Artlist-proef</span>
   </div>`;
 
-const dialogMarkup = `
+const dialogMarkup = () => `
   <header class="artlist-kingfisher-heading">
-    <h3 id="artlistKingfisherTitle">IJsvogel in 3D</h3>
-    <form method="dialog"><button type="submit" class="sd-action" aria-label="Sluit 3D" autofocus>×</button></form>
+    <h3 id="artlistKingfisherTitle">${th('IJsvogel in 3D')}</h3>
+    <form method="dialog"><button type="submit" class="sd-action" aria-label="${th('Sluit 3D')}" autofocus>×</button></form>
   </header>
   <div class="artlist-kingfisher-stage" data-artlist-stage>
-    <p role="status" data-artlist-status>3D-model laden…</p>
+    <p role="status" data-artlist-status>${th('3D-model laden…')}</p>
   </div>
-  <div class="artlist-kingfisher-options" role="group" aria-label="Toon in 3D" data-artlist-options hidden>
-    <button type="button" class="sd-action" data-variant="both" aria-pressed="true">Naast elkaar</button>
-    <button type="button" class="sd-action" data-variant="male" aria-pressed="false">Mannetje</button>
-    <button type="button" class="sd-action" data-variant="female" aria-pressed="false">Vrouwtje</button>
-    <button type="button" class="sd-action" data-artlist-bill>Bekijk snavels</button>
+  <div class="artlist-kingfisher-options" role="group" aria-label="${th('Toon in 3D')}" data-artlist-options hidden>
+    <button type="button" class="sd-action" data-variant="both" aria-pressed="true">${th('Naast elkaar')}</button>
+    <button type="button" class="sd-action" data-variant="male" aria-pressed="false">${th('Mannetje')}</button>
+    <button type="button" class="sd-action" data-variant="female" aria-pressed="false">${th('Vrouwtje')}</button>
+    <button type="button" class="sd-action" data-artlist-bill>${th('Bekijk snavels')}</button>
   </div>
   <p class="artlist-kingfisher-note" data-artlist-note hidden>
-    Links staat het mannetje, rechts het vrouwtje. Vergelijk bij het vrouwtje de oranjerode basis van de ondersnavel.
+    ${th('Links staat het mannetje, rechts het vrouwtje. Vergelijk bij het vrouwtje de oranjerode basis van de ondersnavel.')}
   </p>
-  <p class="artlist-kingfisher-note">Artlist-proef voor visuele beoordeling. Sleep om te draaien en knijp of scroll om te zoomen.</p>`;
+  <p class="artlist-kingfisher-note">${th('Artlist-proef voor visuele beoordeling. Sleep om te draaien en knijp of scroll om te zoomen.')}</p>`;
 
 export function mountArtlistKingfisher(sheet) {
   const button = sheet.querySelector('[data-open-artlist-kingfisher]');
@@ -66,7 +67,7 @@ function openViewer(sheet, opener, onDismiss) {
   const dialog = document.createElement('dialog');
   dialog.className = 'artlist-kingfisher';
   dialog.setAttribute('aria-labelledby', 'artlistKingfisherTitle');
-  dialog.innerHTML = dialogMarkup;
+  dialog.innerHTML = dialogMarkup();
   sheet.append(dialog);
   dialog.showModal();
 
@@ -104,7 +105,7 @@ function openViewer(sheet, opener, onDismiss) {
     if (!live) return;
     releaseScene();
     status.hidden = false;
-    status.textContent = '3D is hier tijdelijk niet beschikbaar. Sluit dit venster om de gidsfoto’s te bekijken.';
+    status.textContent = t("3D is hier tijdelijk niet beschikbaar. Sluit dit venster om de gidsfoto’s te bekijken.");
     options.hidden = true;
     note.hidden = true;
   }
@@ -150,7 +151,7 @@ function openViewer(sheet, opener, onDismiss) {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       const canvas = renderer.domElement;
       canvas.tabIndex = 0;
-      canvas.setAttribute('aria-label', 'Draaibaar 3D-model. Gebruik pijltoetsen en plus of min.');
+      canvas.setAttribute('aria-label', t("Draaibaar 3D-model. Gebruik pijltoetsen en plus of min."));
       canvas.addEventListener('webglcontextlost', showFallback);
       stage.append(canvas);
 
@@ -219,8 +220,8 @@ function openViewer(sheet, opener, onDismiss) {
           male.position.x = variant === 'both' ? originalX[0] : 0;
           female.position.x = variant === 'both' ? originalX[1] : 0;
           note.textContent = variant === 'both'
-            ? 'Links staat het mannetje, rechts het vrouwtje. Vergelijk bij het vrouwtje de oranjerode basis van de ondersnavel.'
-            : variant === 'male' ? 'Mannetje · donkere ondersnavel.' : 'Vrouwtje · oranjerode basis aan de ondersnavel.';
+            ? t("Links staat het mannetje, rechts het vrouwtje. Vergelijk bij het vrouwtje de oranjerode basis van de ondersnavel.")
+            : variant === 'male' ? t("Mannetje · donkere ondersnavel.") : t("Vrouwtje · oranjerode basis aan de ondersnavel.");
           for (const option of options.querySelectorAll('[data-variant]')) {
             option.setAttribute('aria-pressed', String(option.dataset.variant === variant));
           }

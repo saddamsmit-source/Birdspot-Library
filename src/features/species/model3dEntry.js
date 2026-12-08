@@ -1,4 +1,5 @@
-import { th } from '../../services/locale.js';
+import { localeId, speciesName, th, t } from '../../services/locale.js';
+import { speciesById } from './guideViews.js';
 import { appIcon } from '../../utils/icons.js';
 
 const adult = {pose:'staand', variant:'adult'};
@@ -42,8 +43,8 @@ export function speciesModelControl(speciesId) {
   const available = hasSpeciesModel(speciesId);
   return `<div class="sd-model3d-entry">
     <button type="button" class="sd-action guide-model-control" ${available ? 'data-open-species-model aria-haspopup="dialog"' :
-      'disabled aria-label="3D bekijken" aria-describedby="guideModelUnavailable"'}>
-      ${appIcon('cube')}<span>3D bekijken</span>${available ? '' : ("<small id=\"guideModelUnavailable\">" + th("Nog geen 3D-model") + "</small>")}
+      `disabled aria-label="${th('3D bekijken')}" aria-describedby="guideModelUnavailable"`}>
+      ${appIcon('cube')}<span>${th("3D bekijken")}</span>${available ? '' : ("<small id=\"guideModelUnavailable\">" + th("Nog geen 3D-model") + "</small>")}
     </button>
     ${available ? '<p data-species-model-error role="status" hidden></p>' : ''}
   </div>`;
@@ -63,9 +64,12 @@ export function mountSpeciesModel(sheet, speciesId, closePhoto) {
       const { open3D } = await import('./model3d.js');
       if (!mounted) return;
       closePhoto?.();
-      close = open3D({ ...model, returnFocus: button });
+      const name = speciesName(speciesById.get(speciesId));
+      const title = localeId() === 'nl-NL' ? model.title : speciesId === 'sp075'
+        ? t('{species} · mannetje en vrouwtje', { species:name }) : `${name} · 3D`;
+      close = open3D({ ...model, title, returnFocus: button });
     } catch {
-      error.textContent = 'De 3D-weergave kon niet starten. Probeer het opnieuw.';
+      error.textContent = t("De 3D-weergave kon niet starten. Probeer het opnieuw.");
       error.hidden = false;
     } finally {
       button.disabled = false;

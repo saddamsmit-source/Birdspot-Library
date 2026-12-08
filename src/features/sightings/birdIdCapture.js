@@ -143,7 +143,7 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
       possible: 'Mogelijk vogelgeluid',
       loading: 'Herkenning laden…',
       unavailable: 'Live-analyse niet beschikbaar',
-    }[mode] ?? 'Luistert naar vogels…';
+    }[mode] ?? t("Luistert naar vogels…");
   }
 
   function receive(suggestions, second, evidence) {

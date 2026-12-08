@@ -5,7 +5,7 @@ import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
 import { photoInfoMarkup } from '../../utils/photoInfo.js';
 import { comparisonEvidence, comparisonSuggestions, dimensionTiles, guideOverviewPhotos, recognitionPanel, statusPanel, tabBar, wherePanel } from './detailSections.js';
-import { galleryPhotoMarkup, guideRecognitionNote, guideRecognitionRows } from './guideRecognition.js';
+import { enlargeHeroLabel, localizedPhotoLabel, galleryPhotoMarkup, guideRecognitionNote, guideRecognitionRows } from './guideRecognition.js';
 import { GUIDE_AUDIO } from './guideMedia.js';
 import { canCompareSpeciesModels, speciesModelControl } from './model3dEntry.js';
 
@@ -88,10 +88,9 @@ export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, p
   const heroLabel = entries[0]?.label || 'Gidsfoto';
   const stockHero = guidePhoto
     ? '<button type="button" class="sd-hero-photo" data-guide-image="' + escHtml(assetUrl(guidePhoto.image)) + '"' +
-        ' data-photo-label="' + escHtml(heroLabel) + '"' +
-        ' aria-label="Vergroot hoofdfoto · ' + escHtml(heroLabel) +
-        (entries.length > 1 ? ' · 1 van ' + entries.length : '') + '">' +
-      '<img class="species-guide-photo" data-src="' + escHtml(guideDisplaySource(guidePhoto)) + '" alt="' + escHtml(guidePhoto.alt) + '">' +
+        ' data-photo-label="' + escHtml(localizedPhotoLabel(heroLabel)) + '"' +
+        ' aria-label="' + escHtml(enlargeHeroLabel(heroLabel,1,entries.length)) + '">' +
+      '<img class="species-guide-photo" data-src="' + escHtml(guideDisplaySource(guidePhoto)) + '" alt="' + th(guidePhoto.alt) + '">' +
       appIcon('search','guide-hero-zoom') + ("<span class=\"guide-photo-status\" role=\"status\" hidden>" + th("Gidsfoto niet beschikbaar") + "</span></button>") + photoInfoMarkup(guidePhoto)
     : '<span class="bird-placeholder guide-hero-missing">' + appIcon('bird') + ("<small>" + th("Gidsfoto ontbreekt") + "</small></span>");
 
@@ -105,7 +104,7 @@ export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, p
       '<div class="sheet__handle" aria-hidden="true"></div>' +
       '<header class="guide-detail-header"><div class="signature-species-detail-top">' +
         ("<button type=\"button\" class=\"signature-species-detail-close\" aria-label=\"" + th("Sluit soortdetail") + "\">") + appIcon('back') + '</button>' +
-        '<div class="guide-brand"><img src="' + assetUrl('icons/aviandra-emblem.svg') + '" alt="" width="34" height="34"><span class="aviandra-wordmark">Aviandra</span></div>' +
+        '<div class="guide-brand"><img src="' + assetUrl('icons/aviandra-emblem.webp') + '" alt="" width="34" height="34"><span class="aviandra-wordmark">Aviandra</span></div>' +
         ("<button type=\"button\" id=\"guideDetailFavorite\" aria-label=\"" + th("Favoriet") + "\">") + appIcon('heart') + '</button>' +
         ("<button type=\"button\" id=\"guideDetailShare\" aria-label=\"" + th("Deel deze soort") + "\">") + appIcon('share') + '</button>' +
       '</div>' + tabBar('herkenning') + '</header>' +
@@ -140,7 +139,7 @@ export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, p
         compactSpeciesHead(s,guidePhoto,'guideMySpeciesTitle') +
         '<section class="detail-section sd-photos" aria-labelledby="speciesPhotosTitle">' +
           ("<div class=\"sd-photos-head\"><h3 class=\"detail-section__label\" id=\"speciesPhotosTitle\">" + th("Eigen vogelfoto’s") + "</h3>") +
-          ("<button type=\"button\" class=\"signature-species-media-link\" id=\"speciesDetailMedia\" aria-label=\"" + th("Open Media Studio") + "\">Media Studio <span aria-hidden=\"true\">↗</span></button></div>") +
+          ("<button type=\"button\" class=\"signature-species-media-link\" id=\"speciesDetailMedia\" aria-label=\"" + th("Open Media Studio") + ("\">" + th("Media Studio") + " <span aria-hidden=\"true\">↗</span></button></div>")) +
           '<div class="signature-species-photo-grid" id="speciesDetailPhotos">' +
             '<div class="detail-photos-loading"><span class="spinner" aria-hidden="true"></span></div></div>' +
         '</section>' +

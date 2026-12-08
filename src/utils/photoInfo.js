@@ -35,7 +35,7 @@ export function photoInfoMarkup(photo) {
       <span>${th("Maker:")} ${escHtml(photo.author)}</span>
       <span>${th("Licentie:")} ${link(licenseHref(photo), photo.license)}</span>
       ${photo.source ? `<span>${link(photo.source, 'Open fotobron')}</span>` : ''}
-      ${Number.isInteger(photo.width) && Number.isInteger(photo.height) ? `<span>${th("Appbestand:")} ${photo.width} × ${photo.height} px</span>` : ''}
+      ${Number.isInteger(photo.width) && Number.isInteger(photo.height) ? `<span>${th("Appbestand:")} ${photo.width} × ${photo.height} ${th("px")}</span>` : ''}
       ${photo.aiGenerated ? ("<span>" + th("Herkomst: AI-gegenereerd beeld") + "</span>") : ''}
       ${changes ? `<span>${th("Bewerking:")} ${escHtml(changes)}</span>` : ''}
     </div>

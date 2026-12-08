@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
 STILL="assets/aviandra-intro-still.avif"
-EMBLEM="icons/aviandra-emblem.svg"
+EMBLEM="icons/aviandra-emblem.webp"
 IMAGE=ROOT/STILL
 VIDEO="assets/aviandra-intro.mp4"
 WELCOME_KEY="aviandra-welcome-video-seen"

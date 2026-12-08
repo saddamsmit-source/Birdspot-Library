@@ -300,7 +300,7 @@ body:has(#appBackBar[data-active-route="species"])::before { background:var(--gu
 .guide-recent:has([aria-expanded="false"]) { padding-bottom:0; }
 .guide-recent-cards {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,8rem),1fr));
   gap:8px;
   padding-top:8px;
   border-top:1px solid var(--guide-line);
@@ -316,7 +316,8 @@ body:has(#appBackBar[data-active-route="species"])::before { background:var(--gu
   display:block;
   padding:4px 2px 0;
   font:700 clamp(.85rem,3.8vw,1.14rem)/1.18 var(--font-display);
-  overflow-wrap:anywhere;
+  hyphens:auto;
+  overflow-wrap:break-word;
 }
 .guide-view-options { display:flex;gap:12px; }
 .guide-page .guide-view-options .guide-button {

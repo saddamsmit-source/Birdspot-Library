@@ -1,4 +1,4 @@
-import { th } from '../../services/locale.js';
+import { localeId, speciesName, speciesNames, th, t } from '../../services/locale.js';
 /**
  * Birdspot Signature — Media Studio Phase 2
  *
@@ -22,7 +22,7 @@ const videoType = type => typeof type === 'string' && type.startsWith('video/');
 const dateLabel = d => {
   if (!d) return '';
   const date = new Date(d + 'T12:00:00');
-  return isNaN(date.getTime()) ? '' : date.toLocaleDateString('nl-NL', { day:'numeric',month:'short',year:'numeric' });
+  return isNaN(date.getTime()) ? '' : date.toLocaleDateString(localeId(), { day:'numeric',month:'short',year:'numeric' });
 };
 
 /** Metadata-only hint: no image analysis or exact-content claim. */
@@ -45,47 +45,48 @@ export function renderMedia(el, { mediaId, onSearchSelect } = {}) {
     visible:BATCH_SIZE, urls:new Map(), closePhoto:null };
   let favorites = getCollectionIds('media');
   let film = getCollectionIds('film');
-  const knownNames = new Map(SPECIES.map(s => [s.id,s.nameNL]));
+  const knownNames = new Map(SPECIES.map(bird => [bird.id, speciesName(bird)]));
+  const knownSearchNames = new Map(SPECIES.map(bird => [bird.id, speciesNames(bird).join(' ')]));
 
   el.classList.add('signature-screen','signature-media','signature-media-v2');
   el.innerHTML =
     '<header class="signature-page-hero signature-page-hero--media">' +
-      '<span class="signature-kicker">Jouw verzameling</span>' +
-      '<h1>Wildlife Media Studio</h1>' +
-      '<p>De foto’s en video’s die je zelf bij je waarnemingen bewaart.</p>' +
+      ("<span class=\"signature-kicker\">" + th("Jouw verzameling") + "</span>") +
+      ("<h1>" + th("Wildlife Media Studio") + "</h1>") +
+      ("<p>" + th("De foto’s en video’s die je zelf bij je waarnemingen bewaart.") + "</p>") +
       '<div class="signature-orbit" aria-hidden="true"></div></header>' +
     '<div class="signature-content">' +
-      '<div class="signature-media-summary" aria-label="Jouw mediacollectie">' +
+      ("<div class=\"signature-media-summary\" aria-label=\"" + th("Jouw mediacollectie") + "\">") +
         ("<div><strong id=\"mediaTotal\">—</strong><span>" + th("Media") + "</span></div>") +
         ("<div><strong id=\"mediaFavoritesCount\">—</strong><span>" + th("Favorieten") + "</span></div>") +
-        '<div><strong id="mediaFilmCount">—</strong><span>Filmselectie</span></div>' +
+        ("<div><strong id=\"mediaFilmCount\">—</strong><span>" + th("Filmselectie") + "</span></div>") +
       '</div>' +
-      '<div class="signature-section-head"><div><span class="signature-eyebrow">FOTO’S &amp; VIDEO’S</span>' +
-        '<h2>Eigen beelden</h2></div><span id="mediaCount" class="signature-count">Laden…</span></div>' +
+      ("<div class=\"signature-section-head\"><div><span class=\"signature-eyebrow\">" + th("FOTO’S & VIDEO’S") + "</span>") +
+        ("<h2>" + th("Eigen beelden") + "</h2></div><span id=\"mediaCount\" class=\"signature-count\">" + th("Laden…") + "</span></div>") +
       '<div class="signature-media-tools">' +
         ("<label class=\"signature-media-search-label\"><span>" + th("Zoeken") + "</span>") +
-          '<input id="mediaSearch" type="search" placeholder="Soort of locatie…" autocomplete="off"></label>' +
+          ("<input id=\"mediaSearch\" type=\"search\" placeholder=\"" + th("Soort of locatie…") + "\" autocomplete=\"off\"></label>") +
         ("<label class=\"signature-media-species-label\"><span>" + th("Soort") + "</span>") +
-          '<select id="mediaSpecies" aria-label="Filter op soort"><option value="all">Alle vogelsoorten</option></select></label>' +
+          ("<select id=\"mediaSpecies\" aria-label=\"" + th("Filter op soort") + "\"><option value=\"all\">" + th("Alle vogelsoorten") + "</option></select></label>") +
       '</div>' +
-      '<div class="signature-filterbar" role="group" aria-label="Filter media">' +
-        '<button class="signature-filter is-selected" data-media-filter="all" aria-pressed="true">Alles</button>' +
+      ("<div class=\"signature-filterbar\" role=\"group\" aria-label=\"" + th("Filter media") + "\">") +
+        ("<button class=\"signature-filter is-selected\" data-media-filter=\"all\" aria-pressed=\"true\">" + th("Alles") + "</button>") +
         ("<button class=\"signature-filter\" data-media-filter=\"photo\" aria-pressed=\"false\">" + th("Foto’s") + "</button>") +
-        '<button class="signature-filter" data-media-filter="video" aria-pressed="false">Video’s</button>' +
-        '<button class="signature-filter" data-media-filter="favorites" aria-pressed="false">★ Favorieten</button>' +
-        '<button class="signature-filter" data-media-filter="film" aria-pressed="false">'+appIcon('film')+' Mijn film</button>' +
+        ("<button class=\"signature-filter\" data-media-filter=\"video\" aria-pressed=\"false\">" + th("Video’s") + "</button>") +
+        ("<button class=\"signature-filter\" data-media-filter=\"favorites\" aria-pressed=\"false\">" + th("★ Favorieten") + "</button>") +
+        '<button class="signature-filter" data-media-filter="film" aria-pressed="false">'+appIcon('film')+(" " + th("Mijn film") + "</button>") +
       '</div>' +
       '<div id="mediaFeedback" class="signature-media-feedback" role="status" aria-live="polite"></div>' +
       '<div id="mediaDupHint" class="signature-dup-note" hidden></div>' +
       '<div id="mediaGallery" class="signature-media-grid" aria-live="polite">' +
-        '<p class="signature-empty">Je collectie wordt geladen…</p></div>' +
-      '<button id="mediaMore" class="signature-more" type="button" hidden>Meer media bekijken</button>' +
+        ("<p class=\"signature-empty\">" + th("Je collectie wordt geladen…") + "</p></div>") +
+      ("<button id=\"mediaMore\" class=\"signature-more\" type=\"button\" hidden>" + th("Meer media bekijken") + "</button>") +
       '<section class="signature-future" id="mediaFilmFuture">' +
-        '<span class="signature-eyebrow">JOUW FILMSELECTIE</span>' +
-        '<h3>Jouw mooiste vogelmomenten, één verhaal.</h3>' +
-        '<p id="mediaFilmInfo">Kies je favoriete foto’s en video’s met de filmknop bij elk bestand.</p>' +
-        '<small>Jouw filmselectie wordt op dit apparaat bewaard en blijft ook in de ZIP-back-up staan.</small>' +
-        '<button type="button" class="film-studio-media-launch" id="mediaOpenFilmStudio">'+appIcon('film')+' Open Wildlife Film Studio ↗</button>' +
+        ("<span class=\"signature-eyebrow\">" + th("JOUW FILMSELECTIE") + "</span>") +
+        ("<h3>" + th("Jouw mooiste vogelmomenten, één verhaal.") + "</h3>") +
+        ("<p id=\"mediaFilmInfo\">" + th("Kies je favoriete foto’s en video’s met de filmknop bij elk bestand.") + "</p>") +
+        ("<small>" + th("Jouw filmselectie wordt op dit apparaat bewaard en blijft ook in de ZIP-back-up staan.") + "</small>") +
+        '<button type="button" class="film-studio-media-launch" id="mediaOpenFilmStudio">'+appIcon('film')+(" " + th("Open Wildlife Film Studio ↗") + "</button>") +
       '</section>' +
     '</div>';
 
@@ -110,10 +111,10 @@ export function renderMedia(el, { mediaId, onSearchSelect } = {}) {
 
   function showSpeciesOptions() {
     const ids = [...new Set(state.items.map(x => x.speciesId).filter(Boolean))];
-    ids.sort((a,b) => (knownNames.get(a)||a).localeCompare(knownNames.get(b)||b,'nl'));
-    speciesSelect.innerHTML = '<option value="all">Alle vogelsoorten</option>' +
+    ids.sort((a,b) => (knownNames.get(a)||a).localeCompare(knownNames.get(b)||b,localeId()));
+    speciesSelect.innerHTML = ("<option value=\"all\">" + th("Alle vogelsoorten") + "</option>") +
       ids.map(id => '<option value="' + safe(id) + '">' +
-        safe(knownNames.get(id)||state.items.find(x=>x.speciesId===id)?.name||'Onbekende soort') +
+        safe(knownNames.get(id)||state.items.find(x=>x.speciesId===id)?.name||t('Onbekende soort')) +
         '</option>').join('');
   }
 
@@ -125,7 +126,7 @@ export function renderMedia(el, { mediaId, onSearchSelect } = {}) {
       if (state.filter === 'favorites' && !favorites.has(item.photo.id)) return false;
       if (state.filter === 'film' && !film.has(item.photo.id)) return false;
       if (state.species !== 'all' && item.speciesId !== state.species) return false;
-      if (state.search && ![item.name,item.where,item.photo.filename].join(' ').toLocaleLowerCase('nl').includes(state.search)) return false;
+      if (state.search && ![item.name,knownSearchNames.get(item.speciesId),item.where,item.photo.filename].join(' ').toLocaleLowerCase('nl').includes(state.search)) return false;
       return true;
     });
   }
@@ -136,8 +137,8 @@ export function renderMedia(el, { mediaId, onSearchSelect } = {}) {
     el.querySelector('#mediaFilmCount').textContent = state.items.filter(x=>film.has(x.photo.id)).length;
     const selected = state.items.filter(x=>film.has(x.photo.id)).length;
     el.querySelector('#mediaFilmInfo').textContent = selected
-      ? selected + (selected===1?' beeld klaar voor jouw wildlifevideo.':' beelden klaar voor jouw wildlifevideo.')
-      : 'Kies je favoriete foto’s en video’s met de filmknop bij elk bestand.';
+      ? selected + (selected===1?t(" beeld klaar voor jouw wildlifevideo."):t(" beelden klaar voor jouw wildlifevideo."))
+      : t("Kies je favoriete foto’s en video’s met de filmknop bij elk bestand.");
   }
 
   function draw() {
@@ -149,13 +150,13 @@ export function renderMedia(el, { mediaId, onSearchSelect } = {}) {
     updateStats();
     const filtered = getFiltered();
     const shown = filtered.slice(0,state.visible);
-    count.textContent = filtered.length + (filtered.length===1?' bestand':' bestanden');
+    count.textContent = filtered.length + (filtered.length===1?t(" bestand"):t(" bestanden"));
     if (!shown.length) {
       const message = state.items.length
-        ? '<h3>Geen beelden bij deze filters</h3><p>Probeer een andere soort of zoekterm.</p>' +
+        ? ("<h3>" + th("Geen beelden bij deze filters") + "</h3><p>" + th("Probeer een andere soort of zoekterm.") + "</p>") +
           ("<button class=\"field-action\" id=\"mediaReset\" type=\"button\">" + th("Wis filters") + "</button>")
-        : '<h3>Begin met je eerste vogelmoment</h3><p>Voeg bij een waarneming een foto of video toe. Die vind je hier terug.</p>' +
-          '<button class="field-action field-action--primary" id="mediaFirstSighting" type="button">+ Waarneming toevoegen</button>';
+        : ("<h3>" + th("Begin met je eerste vogelmoment") + "</h3><p>" + th("Voeg bij een waarneming een foto of video toe. Die vind je hier terug.") + "</p>") +
+          ("<button class=\"field-action field-action--primary\" id=\"mediaFirstSighting\" type=\"button\">" + th("+ Waarneming toevoegen") + "</button>");
       gallery.innerHTML = '<div class="signature-empty field-media-empty"><span aria-hidden="true">◇</span>' +
         message + '</div>';
     } else {
@@ -163,22 +164,22 @@ export function renderMedia(el, { mediaId, onSearchSelect } = {}) {
         const url = getPhotoUrl(item.photo);
         if (!url) return '';
         state.urls.set(item.photo.id,url);
-        const name = safe(item.name||'Vogelwaarneming');
-        const where = safe(item.where||'Mijn collectie');
+        const name = safe(item.name || t('Vogelwaarneming'));
+        const where = safe(item.where || t('Mijn collectie'));
         const date = safe(dateLabel(item.date));
         const id = safe(item.photo.id);
         const loved = favorites.has(item.photo.id), selected = film.has(item.photo.id);
         const frame = item.kind === 'video'
-          ? '<video controls playsinline preload="none" src="'+url+'" aria-label="Video: '+name+'"></video>'
-          : '<button class="signature-media-open" data-media-open="'+id+'" aria-label="Bekijk foto: '+name+'"><img src="'+url+'" alt="'+name+'" loading="lazy" decoding="async"></button>';
+          ? '<video controls playsinline preload="none" src="'+url+'" aria-label="'+th('Video: {name}', { name:item.name || t('Vogelwaarneming') })+'"></video>'
+          : '<button class="signature-media-open" data-media-open="'+id+'" aria-label="'+th('Bekijk foto: {name}', { name:item.name || t('Vogelwaarneming') })+'"><img src="'+url+'" alt="'+name+'" loading="lazy" decoding="async"></button>';
         return '<article class="signature-media-tile signature-media-tile--v2">' +
           '<div class="signature-media-frame">'+frame+
-          '<span class="signature-media-type">'+(item.kind==='video'?'VIDEO':'FOTO')+'</span>' +
-          (item.possibleDuplicate?'<span class="signature-possible-duplicate" title="Metadata komt overeen; geen bevestigde dubbele foto">Mogelijk dubbel</span>':'')+
+          '<span class="signature-media-type">'+th(item.kind === 'video' ? 'VIDEO' : 'FOTO')+'</span>' +
+          (item.possibleDuplicate?("<span class=\"signature-possible-duplicate\" title=\"" + th("Metadata komt overeen; geen bevestigde dubbele foto") + "\">" + th("Mogelijk dubbel") + "</span>"):'')+
           '</div><div class="signature-media-meta"><strong>'+name+'</strong><span>'+where+(date?' · '+date:'')+'</span></div>' +
           '<div class="signature-media-actions">' +
-          '<button type="button" data-media-fav="'+id+'" aria-pressed="'+loved+'" aria-label="'+(loved?'Verwijder favoriet':'Markeer als favoriet')+': '+name+'" class="'+(loved?'is-on':'')+'"><span aria-hidden="true">'+(loved?'★':'☆')+("</span> " + th("Favoriet") + "</button>") +
-          '<button type="button" data-media-film="'+id+'" aria-pressed="'+selected+'" aria-label="'+(selected?'Haal uit filmselectie':'Voeg toe aan filmselectie')+': '+name+'" class="'+(selected?'is-on':'')+'"><span aria-hidden="true">'+(selected?'✓':appIcon('film'))+'</span> Film</button>' +
+          '<button type="button" data-media-fav="'+id+'" aria-pressed="'+loved+'" aria-label="'+th(loved ? 'Verwijder favoriet' : 'Markeer als favoriet')+': '+name+'" class="'+(loved?'is-on':'')+'"><span aria-hidden="true">'+(loved?'★':'☆')+("</span> " + th("Favoriet") + "</button>") +
+          '<button type="button" data-media-film="'+id+'" aria-pressed="'+selected+'" aria-label="'+th(selected ? 'Haal uit filmselectie' : 'Voeg toe aan filmselectie')+': '+name+'" class="'+(selected?'is-on':'')+'"><span aria-hidden="true">'+(selected?'✓':appIcon('film'))+("</span> " + th("Film") + "</button>") +
           '</div></article>';
       }).join('');
     }
@@ -287,8 +288,8 @@ export function renderMedia(el, { mediaId, onSearchSelect } = {}) {
       if(dupIds.size) {
         const hint=el.querySelector('#mediaDupHint');
         hint.hidden=false;
-        hint.textContent=dupIds.size+' bestanden lijken mogelijk dubbel op basis van soort, datum, naam en grootte. '+
-          'Dit is geen beeldanalyse. Er wordt nooit automatisch iets verwijderd.';
+        hint.textContent=dupIds.size+t(" bestanden lijken mogelijk dubbel op basis van soort, datum, naam en grootte. ")+
+          t("Dit is geen beeldanalyse. Er wordt nooit automatisch iets verwijderd.");
       }
       if (!state.items.length) el.querySelector('.signature-media-tools').before(gallery);
       showSpeciesOptions();
@@ -302,8 +303,8 @@ export function renderMedia(el, { mediaId, onSearchSelect } = {}) {
         else frame?.focus({ preventScroll: true });
       }
     } catch(_) {
-      if(!state.destroyed) gallery.innerHTML='<div class="signature-empty"><h3>Media niet beschikbaar</h3>'+
-        '<p>Controleer de lokale opslag. Je bestanden zijn niet gewijzigd.</p></div>';
+      if(!state.destroyed) gallery.innerHTML=("<div class=\"signature-empty\"><h3>" + th("Media niet beschikbaar") + "</h3>")+
+        ("<p>" + th("Controleer de lokale opslag. Je bestanden zijn niet gewijzigd.") + "</p></div>");
     }
   })();
 

@@ -193,7 +193,7 @@ function buildSkeleton() {
     <!-- App-header: logo + zoekbalk + avatar -->
     <header class="app-header">
       <div class="app-header__logo">
-        <img class="app-header__logo-icon" src="${assetUrl('/icons/aviandra-emblem.svg')}" alt="Aviandra" width="38" height="38">
+        <img class="app-header__logo-icon" src="${assetUrl('/icons/aviandra-emblem.webp')}" alt="Aviandra" width="38" height="38">
       </div>
       ${searchTriggerMarkup()}
       <span data-account-slot hidden></span>
@@ -910,7 +910,7 @@ async function loadHotspotsMap(el, ctx) {
       const label = hasFavorites ? 'Favorieten met een bezoek' : 'Meest bezochte plekken';
       wrap.innerHTML = `
         ${displayed.length ? `<p class="hotspot-meta sr-only" aria-live="polite">${label}:
-          ${locations} locatie${locations === 1 ? '' : 's'} · ${observations} waarneming${observations === 1 ? '' : 'en'} met GPS</p>
+          ${locations} locatie${locations === 1 ? '' : 's'} · ${observations} waarneming${observations === 1 ? '' : 'en'} ${th("met GPS")}</p>
         <div class="hotspot-location-list" role="group" aria-label="${label}, op volgorde van bezoekdagen">${listing}</div>`
           : `<p class="hotspot-meta" aria-live="polite">${hasFavorites
             ? 'Geen bezoeken aan je favoriete plekken in dit jaar.'

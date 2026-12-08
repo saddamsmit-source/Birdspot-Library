@@ -1,4 +1,4 @@
-import { th } from '../../services/locale.js';
+import { th, t } from '../../services/locale.js';
 import { SPECIES } from '../../data/species.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { escHtml } from '../../utils/html.js';
@@ -15,7 +15,7 @@ const titles = ['Welke vogel?', 'Hoe waargenomen?', 'Datum en tijd', 'Locatie'];
 const dayFormat = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long' });
 
 export function observationBrand() {
-  return `<div class="observation-brand"><img src="${assetUrl('icons/aviandra-emblem.svg')}" alt="" width="44" height="44">
+  return `<div class="observation-brand"><img src="${assetUrl('icons/aviandra-emblem.webp')}" alt="" width="44" height="44">
     <span class="aviandra-wordmark">Aviandra</span></div>`;
 }
 
@@ -35,7 +35,7 @@ export function manualObservationMarkup(title) {
         <h3 tabindex="-1">${titles[0]}</h3>
         <label class="manual-observation__search">
           ${appIcon('search')}<span class="visually-hidden">${th("Zoek soort")}</span>
-          <input type="search" id="spPickerSearch" placeholder="Zoek op vogelnaam" autocomplete="off" enterkeyhint="search">
+          <input type="search" id="spPickerSearch" placeholder="${th("Zoek op vogelnaam")}" autocomplete="off" enterkeyhint="search">
         </label>
         <div id="spPickerList" class="manual-observation__birds"></div>
       </section>
@@ -56,7 +56,7 @@ export function manualObservationMarkup(title) {
           </label>
           <button type="button" class="manual-observation__today" id="sightDateToday">${th("Vandaag")}</button>
           <label class="manual-observation__field">${appIcon('status')}
-            <span>${th("Tijd")} <small>(optioneel)</small><input id="sightTime" type="time"></span>
+            <span>${th("Tijd")} <small>${th("(optioneel)")}</small><input id="sightTime" type="time"></span>
           </label>
         </div>
       </section>
@@ -72,22 +72,22 @@ export function manualObservationMarkup(title) {
             ${centerPinMarkup('manualMapPin')}
             <p id="manualMapStatus" hidden>${th("Kaarttegels niet beschikbaar")}</p>
           </div>
-          <button type="button" class="manual-observation__location-action" id="sightPinBtn">${appIcon('pin')}<span>Kies pin op de kaart</span></button>
+          <button type="button" class="manual-observation__location-action" id="sightPinBtn">${appIcon('pin')}<span>${th("Kies pin op de kaart")}</span></button>
           <label class="manual-observation__field" id="manualPlacePicker" hidden>${appIcon('map')}
-            <span>Bestaande plek <select id="manualPlace"><option value="">${th("Kies een plek")}</option></select></span>
+            <span>${th("Bestaande plek")} <select id="manualPlace"><option value="">${th("Kies een plek")}</option></select></span>
           </label>
           <label class="manual-observation__field" id="manualPlaceName" hidden>${appIcon('pin')}
-            <span>Pleknaam <input id="sightLocation" type="text" maxlength="80" autocomplete="off" placeholder="Geef de plek een naam"></span>
+            <span>${th("Pleknaam")} <input id="sightLocation" type="text" maxlength="80" autocomplete="off" placeholder="${th("Geef de plek een naam")}"></span>
           </label>
           <div class="manual-observation__coords" id="coordsHint"></div>
-          <button type="button" class="manual-observation__text-button" id="sightClearPin" hidden>Verwijder pin</button>
+          <button type="button" class="manual-observation__text-button" id="sightClearPin" hidden>${th("Verwijder pin")}</button>
         </div>
       </section>
     </div>
     <footer class="manual-observation__footer" hidden>
       <button type="button" id="manualPrevious" class="manual-observation__text-button">${th("Vorige")}</button>
-      <button type="button" id="manualNext" class="observation-gold" hidden>Verder</button>
-      <button type="button" id="addSheetSubmit" class="observation-gold" hidden>Waarneming opslaan</button>
+      <button type="button" id="manualNext" class="observation-gold" hidden>${th("Verder")}</button>
+      <button type="button" id="addSheetSubmit" class="observation-gold" hidden>${th("Waarneming opslaan")}</button>
     </footer>
   </div>`;
 }
@@ -177,7 +177,7 @@ export function bindManualObservation(overlay, { getState, today, getPlaces, onP
     at('manualPlaceName').hidden = !hasPin && !state.locationName;
     name.value = selected?.name ?? state.locationName ?? '';
     name.readOnly = Boolean(selected);
-    at('sightPinBtn').querySelector('span').textContent = hasPin ? 'Verplaats pin' : 'Kies pin op de kaart';
+    at('sightPinBtn').querySelector('span').textContent = hasPin ? t("Verplaats pin") : t("Kies pin op de kaart");
     renderMap();
   }
 
@@ -186,7 +186,7 @@ export function bindManualObservation(overlay, { getState, today, getPlaces, onP
     step = index;
     steps.forEach((section, i) => { section.hidden = i !== index; });
     progress.forEach((bar, i) => bar.classList.toggle('is-filled', i <= index));
-    at('manualStepLabel').textContent = `Stap ${index + 1} van ${steps.length}`;
+    at('manualStepLabel').textContent = t('Stap {step} van {total}', { step:index + 1, total:steps.length });
     footer.hidden = index === 0;
     at('manualNext').hidden = index !== 2;
     at('addSheetSubmit').hidden = index !== 3;
@@ -257,12 +257,12 @@ export function bindManualObservation(overlay, { getState, today, getPlaces, onP
   place.addEventListener('change', () => { gpsStatus.hidden = true; });
   gps.addEventListener('click', async () => {
     gpsStatus.hidden = false;
-    gpsStatus.textContent = 'Locatie zoeken…';
+    gpsStatus.textContent = t("Locatie zoeken…");
     gps.disabled = true;
     try {
       const result = await onGps();
-      gpsStatus.textContent = result === 'ok' ? 'Huidige locatie gekozen.' :
-        result === 'ignored' ? '' : 'Locatie niet beschikbaar. Kies handmatig een pin.';
+      gpsStatus.textContent = result === 'ok' ? t("Huidige locatie gekozen.") :
+        result === 'ignored' ? '' : t("Locatie niet beschikbaar. Kies handmatig een pin.");
       gpsStatus.hidden = !gpsStatus.textContent;
     } finally { gps.disabled = false; }
   });

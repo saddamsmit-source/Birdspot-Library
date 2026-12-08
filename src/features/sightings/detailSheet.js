@@ -1,4 +1,4 @@
-import { th, t } from '../../services/locale.js';
+import { localeId, th, t } from '../../services/locale.js';
 /**
  * Waarneming detail — bottom sheet (Fase D)
  * Toont alle velden van een opgeslagen waarneming (v2 schema).
@@ -78,9 +78,9 @@ export async function openDetailSheet(sighting, options = {}) {
     ? { route: 'map', sightingId: sighting.id }
     : place && validPin(place.lat, place.lon) ? { route: 'map', placeId: place.id, sightingId: sighting.id } : null;
   const menu = example ? '' : `<details class="observation-detail__menu">
-    <summary aria-label="Acties voor deze waarneming">${mount ? 'Acties' : '⋮'}</summary>
-    <div><button id="detailEdit" type="button">Bewerken</button>
-    <button id="detailDelete" type="button">Waarneming verwijderen</button></div>
+    <summary aria-label="${th("Acties voor deze waarneming")}">${mount ? 'Acties' : '⋮'}</summary>
+    <div><button id="detailEdit" type="button">${th("Bewerken")}</button>
+    <button id="detailDelete" type="button">${th("Waarneming verwijderen")}</button></div>
   </details>`;
   const cover = observationCoverMarkup(sighting.speciesId, { detail: true });
   const scientificName = species?.nameSci ? `<p class="observation-detail__scientific">${escHtml(species.nameSci)}</p>` : '';
@@ -90,7 +90,7 @@ export async function openDetailSheet(sighting, options = {}) {
       ${mount ? '' : `
       ${observationBrand()}
       <div class="sheet__header detail-header">
-        <button class="btn-close detail-close-btn" id="detailClose" type="button" aria-label="Sluiten en terug naar de lijst">
+        <button class="btn-close detail-close-btn" id="detailClose" type="button" aria-label="${th("Sluiten en terug naar de lijst")}">
           ${appIcon('back')}
         </button>
         <h2 class="sheet__title">${escHtml(speciesName)}</h2>
@@ -100,17 +100,17 @@ export async function openDetailSheet(sighting, options = {}) {
         ${example ? ("<p class=\"observation-example-note\">" + th("Voorbeeldgegevens") + "</p>") : ''}
         ${mount ? `${cover}<div class="observation-detail__species"><h2>${escHtml(speciesName)}</h2>${scientificName}</div>` : scientificName + cover}
         ${_renderSummary(sighting, photos, new Map(places.map(item => [item.id, item])), mapTarget, Boolean(mount))}
-        ${onNavigate && position?.status === 'gps' ? '<button type="button" class="btn-secondary" id="detailOpenRecordingMap">Opnamepositie op de kaart</button>' : ''}
+        ${onNavigate && position?.status === 'gps' ? ("<button type=\"button\" class=\"btn-secondary\" id=\"detailOpenRecordingMap\">" + th("Opnamepositie op de kaart") + "</button>") : ''}
         ${recording ? `<p class="detail-recording-location">${escHtml(labelBirdIdLocation(recording))}${example ? ' · Voorbeeld zonder audio' : sighting.birdIdHistory ? ' · Audio verwijderd' : ''}</p>
-        ${example ? '' : `<button type="button" class="btn-secondary detail-edit-btn" id="detailRecordingPin">${mapTarget ? 'Pin wijzigen' : 'Pin toevoegen'}</button>`}` : ''}
+        ${example ? '' : `<button type="button" class="btn-secondary detail-edit-btn" id="detailRecordingPin">${th(mapTarget ? 'Pin wijzigen' : 'Pin toevoegen')}</button>`}` : ''}
         ${mount ? menu : ''}
         ${example ? '' : `<details class="observation-detail__add">
           <summary class="observation-gold">${appIcon('camera')} ${th("Media toevoegen")}</summary>
-          <p>Bij deze waarneming van ${escHtml(speciesName)}</p>
+          <p>${th("Bij deze waarneming van")} ${escHtml(speciesName)}</p>
           <div>${MEDIA_CHOICES.map(({ label, id, icon }) =>
-            `<button type="button" id="detailAdd${id}">${appIcon(icon)} ${label}</button>`).join('')}</div>
+            `<button type="button" id="detailAdd${id}">${appIcon(icon)} ${th(label)}</button>`).join('')}</div>
         </details>
-        <button type="button" id="detailChangeCover">Omslag wijzigen</button>
+        <button type="button" id="detailChangeCover">${th("Omslag wijzigen")}</button>
         <p id="detailMediaStatus" role="status"></p>`}
         ${onNavigate && species ? ("<button type=\"button\" id=\"detailOpenSpecies\">" + th("Bekijk soort in de gids") + "</button>") : ''}
         ${_renderDetailBody(sighting, photos, audio, urls, Boolean(example))}
@@ -213,13 +213,13 @@ export async function openDetailSheet(sighting, options = {}) {
       const selected = picker.files[0];
       if (!selected || closed || button.disabled) return;
       addMediaButtons.forEach(control => { control.disabled = true; });
-      mediaStatus.textContent = 'Bestand controleren…';
+      mediaStatus.textContent = t("Bestand controleren…");
       try {
         await saveObservationAttachment(sighting.id, selected, kind);
         await redraw(label + ' toegevoegd.');
       } catch (error) {
-        mediaStatus.textContent = error?.name === 'QuotaExceededError' ? 'Onvoldoende opslagruimte. Media is niet toegevoegd.'
-          : 'Bestand kon niet worden toegevoegd. Probeer een ander bestand of probeer opnieuw.';
+        mediaStatus.textContent = error?.name === 'QuotaExceededError' ? t("Onvoldoende opslagruimte. Media is niet toegevoegd.")
+          : t("Bestand kon niet worden toegevoegd. Probeer een ander bestand of probeer opnieuw.");
       } finally {
         addMediaButtons.forEach(control => { control.disabled = false; });
       }
@@ -257,7 +257,7 @@ export async function openDetailSheet(sighting, options = {}) {
         return { coverPhotoId: choice };
       } });
       await redraw('Omslag bijgewerkt.');
-    } catch (_) { mediaStatus.textContent = 'Omslag kon niet worden gewijzigd.'; }
+    } catch (_) { mediaStatus.textContent = t("Omslag kon niet worden gewijzigd."); }
   });
   ov.querySelector('#detailRecordingPin')?.addEventListener('click', () => {
     const point = validPin(sighting.lat, sighting.lon) ? sighting : position?.status === 'gps' ? position : {};
@@ -267,7 +267,7 @@ export async function openDetailSheet(sighting, options = {}) {
         try {
           await updateSighting(sighting.id, { lat, lon, pinAccuracyM: accuracyM, placeId: null });
           await redraw('Kaartpin opgeslagen.');
-        } catch (_) { mediaStatus.textContent = 'Locatie kon niet worden opgeslagen.'; }
+        } catch (_) { mediaStatus.textContent = t("Locatie kon niet worden opgeslagen."); }
       },
     });
   });
@@ -309,14 +309,14 @@ export async function openDetailSheet(sighting, options = {}) {
           ...(birdId ? { certainty: 'certain' } : {}) };
       } });
     } catch (_) {
-      showToast('Eigen controle kon niet worden opgeslagen; er is niets gewijzigd.', 'error');
+      showToast(t("Eigen controle kon niet worden opgeslagen; er is niets gewijzigd."), 'error');
       return;
     }
     close();
     onUpdated?.(updated);
     showToast(countsForList(updated)
-      ? 'Eigen controle vastgelegd. Deze waarneming telt nu mee in je lijsten.'
-      : 'Eigen controle vastgelegd. Door zekerheid ‘mogelijk’ telt ze nog niet mee.', 'success');
+      ? t("Eigen controle vastgelegd. Deze waarneming telt nu mee in je lijsten.")
+      : t("Eigen controle vastgelegd. Door zekerheid ‘mogelijk’ telt ze nog niet mee."), 'success');
   });
 
   // ── Verwijder (met bevestiging) ───────────────────────────
@@ -331,7 +331,7 @@ export async function openDetailSheet(sighting, options = {}) {
     try {
       await deleteSighting(sighting.id);
     } catch (_) {
-      showToast('Verwijderen mislukt. De waarneming en foto’s zijn behouden.', 'error');
+      showToast(t("Verwijderen mislukt. De waarneming en foto’s zijn behouden."), 'error');
       return;
     }
     // Pas na succesvolle recordopslag verwijderbare media opruimen (foto's, video's en eigen opnamen).
@@ -341,7 +341,7 @@ export async function openDetailSheet(sighting, options = {}) {
     // Opnamen alleen echt weg als de veiligheidskopie ze niet meer nodig heeft (Terugzetten).
     await releaseSightingAudio(audioIds).catch(() => {});
     close();
-    showToast('Waarneming verwijderd', 'success');
+    showToast(t("Waarneming verwijderd"), 'success');
     onDeleted?.(sighting);
   });
 
@@ -355,7 +355,7 @@ export async function openDetailSheet(sighting, options = {}) {
       if (!fragment) return;
       fragmentPlayer.currentTime = Number(fragment.dataset.clipStart);
       stopAt = Number(fragment.dataset.clipEnd);
-      fragmentPlayer.play().catch(() => { mediaStatus.textContent = 'Fragment kon niet worden afgespeeld.'; });
+      fragmentPlayer.play().catch(() => { mediaStatus.textContent = t("Fragment kon niet worden afgespeeld."); });
     });
     fragmentPlayer.addEventListener('timeupdate', () => {
       if (stopAt != null && fragmentPlayer.currentTime >= stopAt) {
@@ -386,16 +386,16 @@ function _renderDetailBody(s, photos, audio, urls, readOnly) {
   const status = verificationStatus(s);
   return `
     <details class="observation-detail__extra"${status.key !== 'self' && status.key !== 'unrecorded' ? ' open' : ''}>
-    <summary>Meer details ${appIcon('chevronDown')}</summary>
+    <summary>${th("Meer details")} ${appIcon('chevronDown')}</summary>
     <div class="detail-field-group">
 
       <!-- Aantal (zekerheid staat in de samenvatting bovenaan) -->
       <div class="detail-field">
-        <div class="detail-field__label">Aantal</div>
+        <div class="detail-field__label">${th("Aantal")}</div>
         <div class="detail-field__value">${s.count ?? (isBirdIdObservation(s) ? 'Onbekend' : 1)}</div>
       </div>
       ${status.tone !== 'warn' ? `<div class="detail-field">
-        <div class="detail-field__label">Zekerheid</div>
+        <div class="detail-field__label">${th("Zekerheid")}</div>
         <div class="detail-field__value">${escHtml(CERTAINTY_NL[s.certainty] || 'Zeker')}</div>
       </div>` : ''}
 
@@ -404,25 +404,25 @@ function _renderDetailBody(s, photos, audio, urls, readOnly) {
         const st = verificationStatus(s);
         return `
         <div class="detail-field detail-field--status" data-status="${st.key}"><div class="detail-field__label">${th("Herkenning")}</div>
-          <div class="detail-field__value"><span class="detail-status detail-status--${st.tone}">${appIcon('shield')} ${escHtml(st.label)}</span></div>
-          ${st.hint ? `<p class="detail-field__hint">${escHtml(st.hint)}</p>` : ''}
-          ${!readOnly && (st.key === 'check-unknown' || isBirdIdObservation(s) && st.key === 'birdnet-suggested') ? `<button type="button" class="btn-secondary detail-selfcheck-btn" id="detailSelfCheck">${appIcon('shield')} Identificatie zelf controleren</button>` : ''}
+          <div class="detail-field__value"><span class="detail-status detail-status--${st.tone}">${appIcon('shield')} ${th(st.label)}</span></div>
+          ${st.hint ? `<p class="detail-field__hint">${th(st.hint)}</p>` : ''}
+          ${!readOnly && (st.key === 'check-unknown' || isBirdIdObservation(s) && st.key === 'birdnet-suggested') ? `<button type="button" class="btn-secondary detail-selfcheck-btn" id="detailSelfCheck">${appIcon('shield')} ${th("Identificatie zelf controleren")}</button>` : ''}
         </div>
         ${st.tone === 'warn' && s.certainty === 'certain' ? `
-        <p class="detail-field__hint sighting-evidence-conflict" role="note">Zekerheid staat op ‘zeker’, maar eigen controle is niet vastgelegd. Deze waarneming telt daarom niet mee in je lijsten.</p>` : ''}`;
+        <p class="detail-field__hint sighting-evidence-conflict" role="note">${th("Zekerheid staat op ‘zeker’, maar eigen controle is niet vastgelegd. Deze waarneming telt daarom niet mee in je lijsten.")}</p>` : ''}`;
       })()}
 
       <!-- GPS-pin (de plek zelf staat in de samenvatting bovenaan) -->
       ${s.lat != null && s.lon != null ? `
       <div class="detail-field">
-        <div class="detail-field__label">GPS-pin</div>
+        <div class="detail-field__label">${th("GPS-pin")}</div>
         <div class="detail-field__value detail-field__value--coords">${Number(s.lat).toFixed(5)}, ${Number(s.lon).toFixed(5)}</div>
       </div>` : ''}
 
       <!-- Habitat, gedrag, weer als chips (alleen tonen als ingevuld) -->
       ${(s.habitat || s.behavior || s.weather) ? `
       <div class="detail-field">
-        <div class="detail-field__label">Context</div>
+        <div class="detail-field__label">${th("Context")}</div>
         <div class="detail-field__value">
           <div class="detail-chip-row">
             ${s.habitat  ? `<span class="detail-chip detail-chip--habitat">${escHtml(_capFirst(s.habitat))}</span>`  : ''}
@@ -435,7 +435,7 @@ function _renderDetailBody(s, photos, audio, urls, readOnly) {
       <!-- Notitie -->
       ${s.notes ? `
       <div class="detail-field">
-        <div class="detail-field__label">Notitie</div>
+        <div class="detail-field__label">${th("Notitie")}</div>
         <div class="detail-field__value detail-field__value--notes">${escHtml(s.notes)}</div>
       </div>` : ''}
 
@@ -444,7 +444,7 @@ function _renderDetailBody(s, photos, audio, urls, readOnly) {
 
     ${photos.length ? `
     <div class="detail-field__label" style="margin-top:var(--space-16)">
-      Foto's &amp; video's (${photos.length})
+      ${th("Foto's & video's (")}${photos.length})
     </div>
     <div class="detail-media-grid">
       ${photos.map(p => {
@@ -462,7 +462,7 @@ function _renderDetailBody(s, photos, audio, urls, readOnly) {
       }).join('')}
     </div>` : ''}
     ${audio.length ? `
-    <div class="detail-field__label" style="margin-top:var(--space-16)">Geluidsopnamen (${audio.length})</div>
+    <div class="detail-field__label" style="margin-top:var(--space-16)">${th("Geluidsopnamen (")}${audio.length})</div>
     <div class="detail-audio-list">
       ${audio.map(({ id, record }) => {
         const url = record && isSightingAudio(record) ? _blobToUrl(record, urls) : null;
@@ -470,7 +470,7 @@ function _renderDetailBody(s, photos, audio, urls, readOnly) {
         return `<div class="detail-audio" data-audioid="${escHtml(id)}"${birdId ? ' data-bird-id-player' : ''}>
           <div class="detail-audio__name">${escHtml(record?.filename || 'Opname')}</div>
           ${url ? `<audio class="detail-audio__player" controls preload="metadata" src="${escHtml(url)}"></audio>`
-                : '<p class="detail-field__hint">Opname ontbreekt op dit toestel.</p>'}
+                : ("<p class=\"detail-field__hint\">" + th("Opname ontbreekt op dit toestel.") + "</p>")}
           ${birdId && url ? `<div class="detail-fragments">${s.birdId.moments.map(({ start, end }) =>
             `<button type="button" class="btn-secondary detail-edit-btn" data-clip-start="${start}" data-clip-end="${end}">
               ${appIcon('play')} ${elapsedLabel(Math.floor(start))}–${elapsedLabel(Math.ceil(end))}</button>`).join('')}</div>
@@ -488,32 +488,32 @@ function _renderSummary(s, photos, places, mapTarget, collectionDetail) {
   const where = placeOf(s, places);
   const whereText = {
     named: escHtml(where.name),
-    auto: `<span class="detail-place-name">${escHtml(where.name)}</span> <span class="detail-summary__hint">automatische naam</span>
-      <button type="button" class="detail-place-rename" id="detailPlaceRename" data-place-id="${escHtml(where.place?.id || '')}">Geef een naam</button>
+    auto: `<span class="detail-place-name">${escHtml(where.name)}</span> <span class="detail-summary__hint">${th("automatische naam")}</span>
+      <button type="button" class="detail-place-rename" id="detailPlaceRename" data-place-id="${escHtml(where.place?.id || '')}">${th("Geef een naam")}</button>
       <form class="detail-place-form" id="detailPlaceForm" hidden>
-        <label for="detailPlaceInput">Naam voor deze plek</label>
-        <input id="detailPlaceInput" maxlength="80" autocomplete="off" placeholder="Bijv. Kijkhut Zuid" enterkeyhint="done">
+        <label for="detailPlaceInput">${th("Naam voor deze plek")}</label>
+        <input id="detailPlaceInput" maxlength="80" autocomplete="off" placeholder="${th("Bijv. Kijkhut Zuid")}" enterkeyhint="done">
         <span class="detail-place-form__actions">
-          <button type="submit" class="btn-primary">Bewaar</button>
+          <button type="submit" class="btn-primary">${th("Bewaar")}</button>
           <button type="button" class="btn-secondary" id="detailPlaceCancel">${th("Annuleer")}</button>
         </span>
-        <span class="detail-place-form__hint">Geldt voor alle waarnemingen op deze plek.</span>
+        <span class="detail-place-form__hint">${th("Geldt voor alle waarnemingen op deze plek.")}</span>
       </form>`,
-    'text-pin': `${escHtml(where.name)} <span class="detail-summary__hint">met GPS-pin</span>`,
-    text: `${escHtml(where.name)} <span class="detail-summary__hint">zonder pin</span>`,
+    'text-pin': `${escHtml(where.name)} <span class="detail-summary__hint">${th("met GPS-pin")}</span>`,
+    text: `${escHtml(where.name)} <span class="detail-summary__hint">${th("zonder pin")}</span>`,
     gps: `Alleen GPS-coördinaten <span class="detail-summary__hint">${escHtml(where.name)}</span>`,
     none: 'Geen plek vastgelegd',
   }[where.kind];
   // UX-03B: een suggestie zonder eigen controle (of met onbekende controle) is nooit 'Zeker'.
   const st = verificationStatus(s);
   const sure = st.tone === 'warn'
-    ? `<span class="detail-sure detail-sure--unchecked">${escHtml(st.label)}</span>`   // UX-03C: uitleg alleen bij Herkenning, niet dubbel
+    ? `<span class="detail-sure detail-sure--unchecked">${th(st.label)}</span>`   // UX-03C: uitleg alleen bij Herkenning, niet dubbel
     : `<span class="detail-sure detail-sure--${escHtml(s.certainty || 'certain')}">${escHtml(CERTAINTY_NL[s.certainty] || 'Zeker')}</span>
-       ${st.key !== 'self' ? `<span class="detail-summary__hint">${escHtml(st.label)}</span>` : ''}`;
+       ${st.key !== 'self' ? `<span class="detail-summary__hint">${th(st.label)}</span>` : ''}`;
   if (collectionDetail) {
     const certainty = st.tone === 'warn' ? st.label : CERTAINTY_NL[s.certainty] || 'Zekerheid onbekend';
     const pinLabel = validPin(s.lat, s.lon) ? 'Bekijk op kaart' : 'Bekijk plek op kaart';
-    return `<section class="observation-record" aria-label="Samenvatting">
+    return `<section class="observation-record" aria-label="${th("Samenvatting")}">
       <div class="observation-record__date">${appIcon('calendar')}
         <div><strong>${escHtml(fmtDate(s.date) || 'Geen datum')}</strong>${s.time ? `<small>${escHtml(s.time)}</small>` : ''}</div>
       </div>
@@ -529,15 +529,15 @@ function _renderSummary(s, photos, places, mapTarget, collectionDetail) {
   }
   const hasOwnPhoto = photos.some(photo => isObservationPhoto(photo, s));
   return `
-    <dl class="detail-summary" aria-label="Samenvatting">
-      <div class="detail-summary__row"><dt>${observationIcon(observationMethodKey(s))}<span class="visually-hidden">Waargenomen via</span></dt>
+    <dl class="detail-summary" aria-label="${th("Samenvatting")}">
+      <div class="detail-summary__row"><dt>${observationIcon(observationMethodKey(s))}<span class="visually-hidden">${th("Waargenomen via")}</span></dt>
         <dd><span class="sighting-evidence-detail" data-observation-method="${observationMethodKey(s)}">${escHtml(methodLabel(s))}</span>
           ${hasOwnPhoto ? `<span class="observation-detail__photo-badge">${appIcon('camera')} ${th("Foto")}</span>` : ''}</dd></div>
-      <div class="detail-summary__row"><dt>${appIcon('calendar')}<span class="visually-hidden">Wanneer</span></dt>
+      <div class="detail-summary__row"><dt>${appIcon('calendar')}<span class="visually-hidden">${th("Wanneer")}</span></dt>
         <dd>${escHtml(dateStr || 'Geen datum')}</dd></div>
       <div class="detail-summary__row detail-summary__row--where" data-place-kind="${where.kind}"><dt>${appIcon('pin')}<span class="visually-hidden">${th("Waar")}</span></dt>
         <dd><div class="detail-place-value">${whereText}</div>${mapTarget ? ("<button type=\"button\" id=\"detailOpenMap\">" + th("Bekijk op de kaart") + "</button>") : ''}</dd></div>
-      ${st.key !== 'self' && st.key !== 'unrecorded' ? `<div class="detail-summary__row"><dt>${appIcon('shield')}<span class="visually-hidden">Hoe zeker</span></dt>
+      ${st.key !== 'self' && st.key !== 'unrecorded' ? `<div class="detail-summary__row"><dt>${appIcon('shield')}<span class="visually-hidden">${th("Hoe zeker")}</span></dt>
         <dd>${sure}</dd></div>` : ''}
     </dl>`;
 }
@@ -557,7 +557,7 @@ function _bindPlaceRename(ov, sighting, onPlaceRenamed) {
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const name = input.value.trim();
-    if (!name) { showToast('Vul een naam in voor deze plek', 'warn'); input.focus(); return; }
+    if (!name) { showToast(t("Vul een naam in voor deze plek"), 'warn'); input.focus(); return; }
     const save = form.querySelector('[type="submit"]');
     save.disabled = true;
     try {
@@ -571,7 +571,7 @@ function _bindPlaceRename(ov, sighting, onPlaceRenamed) {
       onPlaceRenamed?.(place, sighting);
     } catch (_) {
       save.disabled = false;
-      showToast('Naam opslaan mislukt; er is niets gewijzigd', 'error');
+      showToast(t("Naam opslaan mislukt; er is niets gewijzigd"), 'error');
     }
   });
 }
@@ -582,7 +582,7 @@ function _openVideoLightbox(url, trigger) {
   lb.className = 'lightbox';
   lb.setAttribute('role', 'dialog');
   lb.setAttribute('aria-modal', 'true');
-  lb.setAttribute('aria-label', 'Video bij deze waarneming');
+  lb.setAttribute('aria-label', t("Video bij deze waarneming"));
   lb.innerHTML = `
     <video src="${escHtml(url)}" controls autoplay playsinline
            style="max-width:100%;max-height:90vh;border-radius:8px"></video>
@@ -651,17 +651,17 @@ function _confirmSelfCheck(s) {
     dlg.innerHTML = `
       <div class="confirm-dialog selfcheck-dialog" role="dialog" aria-modal="true"
         aria-labelledby="selfCheckTitle" aria-describedby="selfCheckBody">
-        <div class="confirm-dialog__title" id="selfCheckTitle">Identificatie zelf controleren</div>
+        <div class="confirm-dialog__title" id="selfCheckTitle">${th("Identificatie zelf controleren")}</div>
         <div class="confirm-dialog__body" id="selfCheckBody">
-          <p>BirdNET stelde bij deze waarneming ${name} voor${score}. Of je dat zelf controleerde, is niet vastgelegd; daarom telt ze nu niet mee in je lijsten.</p>
+          <p>${th("BirdNET stelde bij deze waarneming")} ${name} voor${score}${th(". Of je dat zelf controleerde, is niet vastgelegd; daarom telt ze nu niet mee in je lijsten.")}</p>
           ${soundOk ? `
-          <p>Bevestig alleen als je de soort zelf hebt gecontroleerd, bijvoorbeeld met de opname, een foto of je veldnotities. Eigen controle is geen onafhankelijke wetenschappelijke verificatie. De BirdNET-suggestie blijft als bewijs bewaard.</p>
-          <label class="selfcheck-confirm"><input type="checkbox" id="selfCheckConfirm"> <span>Ik heb ${name} zelf gecontroleerd</span></label>` : `
-          <p>Een BirdNET-suggestie hoort bij een gehoorde waarneming. Leg eerst bij Bewerken vast hoe je de vogel waarnam (Gehoord of Gezien en gehoord).</p>`}
+          <p>${th("Bevestig alleen als je de soort zelf hebt gecontroleerd, bijvoorbeeld met de opname, een foto of je veldnotities. Eigen controle is geen onafhankelijke wetenschappelijke verificatie. De BirdNET-suggestie blijft als bewijs bewaard.")}</p>
+          <label class="selfcheck-confirm"><input type="checkbox" id="selfCheckConfirm"> <span>${th("Ik heb")} ${name} ${th("zelf gecontroleerd")}</span></label>` : `
+          <p>${th("Een BirdNET-suggestie hoort bij een gehoorde waarneming. Leg eerst bij Bewerken vast hoe je de vogel waarnam (Gehoord of Gezien en gehoord).")}</p>`}
         </div>
         <div class="confirm-dialog__actions">
-          <button class="btn-secondary confirm-cancel" type="button">${soundOk ? 'Annuleer' : 'Sluiten'}</button>
-          ${soundOk ? '<button class="btn btn--primary confirm-ok" id="selfCheckOk" type="button" disabled>Eigen controle vastleggen</button>' : ''}
+          <button class="btn-secondary confirm-cancel" type="button">${th(soundOk ? 'Annuleer' : 'Sluiten')}</button>
+          ${soundOk ? ("<button class=\"btn btn--primary confirm-ok\" id=\"selfCheckOk\" type=\"button\" disabled>" + th("Eigen controle vastleggen") + "</button>") : ''}
         </div>
       </div>`;
     document.body.appendChild(dlg);
@@ -691,7 +691,7 @@ function _blobToUrl(photo, urls) {
 function fmtDate(iso) {
   if (!iso) return '';
   const d = new Date(iso + 'T12:00:00');
-  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long',
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString(localeId(), { day: 'numeric', month: 'long',
     ...(d.getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}) });
 }
 

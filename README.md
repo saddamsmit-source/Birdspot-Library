@@ -5,6 +5,18 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.190 · Taal en correcties
+
+[Concept-PR #498](https://github.com/saddamsmit-source/Birdspot-Library/pull/498)
+breidt Engels en Duits uit voor de soortkaarten en bediening. Recent bekeken
+geeft lange soortnamen meer ruimte. De test voor soortgroepen controleert beide
+routes voor Dwaalgasten. De Signature-test opent het plusmenu na een koude en
+warme start. Goudlogo, installatie-iconen en keuze-illustraties komen uit de
+uitgeleverde #497-build.
+
+[Kandidaatdossier](docs/release/1.27.190/KANDIDAAT_1.27.190.md).
+Vast appadres en publieke vrijgave **HOLD**.
+
 ## Aviandra 1.27.189 · Geïntegreerde vervolgkandidaat
 
 De vervolgupdate vanaf [#493](https://github.com/saddamsmit-source/Birdspot-Library/pull/493)

@@ -4,6 +4,7 @@ on:
     paths:
       - "src/data/species.js"
       - "src/features/species/**"
+      - "src/i18n/**"
       - "src/features/sightings/speciesPicker.js"
       - "docs/data/**"
       - "tools/species/**"
@@ -15,6 +16,7 @@ on:
       - "tests/test_species_approved_designs.py"
       - "tests/test_guide_quick_wins.py"
       - "tests/test_aviandra_month_map.py"
+      - "tests/test_aviandra_locale_dictionary.mjs"
       - "src/data/speciesMonthMaps.js"
       - "src/data/speciesExtraMonthMaps.js"
       - "tests/test_month_map_cells.mjs"
@@ -75,6 +77,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Locale dictionaries preserve facts and offline access
+        run: node --test tests/test_aviandra_locale_dictionary.mjs
       - name: Verify the bundled grid and survey layers
         run: node tests/test_month_map_cells.mjs
       - name: Private photo feedback API QA

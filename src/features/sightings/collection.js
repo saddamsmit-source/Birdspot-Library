@@ -59,10 +59,10 @@ export function observationTotals(sightings, media) {
 }
 
 export function observationStatsMarkup(totals) {
-  return `<section class="observation-stats" aria-label="Mijn verzameling">
-    <dl><div><dt>${appIcon('bird')}<span class="visually-hidden">Unieke soorten</span></dt><dd id="observedSpeciesTotal">${totals.species}</dd></div>
+  return `<section class="observation-stats" aria-label="${th("Mijn verzameling")}">
+    <dl><div><dt>${appIcon('bird')}<span class="visually-hidden">${th("Unieke soorten")}</span></dt><dd id="observedSpeciesTotal">${totals.species}</dd></div>
     <div><dt>${appIcon('calendarCheck')}<span class="visually-hidden">${th("Waarnemingen")}</span></dt><dd id="observationTotal">${totals.sightings}</dd></div>
-    <div><dt>${appIcon('camera')}<span class="visually-hidden">Eigen foto’s</span></dt><dd id="observationPhotoTotal">${totals.photos}</dd></div></dl>
+    <div><dt>${appIcon('camera')}<span class="visually-hidden">${th("Eigen foto’s")}</span></dt><dd id="observationPhotoTotal">${totals.photos}</dd></div></dl>
     <button type="button" class="observation-insights">${th("Mijn inzichten")} ${appIcon('arrowRight')}</button>
     </section>`;
 }

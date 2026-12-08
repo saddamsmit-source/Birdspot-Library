@@ -1,6 +1,6 @@
 # Aviandra 1.27.190 · Taal en correcties
 
-Writerclaim ACTIEF · ChatGPT Work · uitsluitend deze werktak  
+Writerclaim ACTIEF · ChatGPT Work · [concept-PR #498](https://github.com/saddamsmit-source/Birdspot-Library/pull/498)
 Scope: afgeschermde correctiepreview. Vast appadres en publieke vrijgave HOLD.
 
 | Referentie | Exacte waarde |
@@ -20,3 +20,21 @@ Scope: afgeschermde correctiepreview. Vast appadres en publieke vrijgave HOLD.
 | Bestaande routes | Bronkaarten, contrast, zoeken, Vogel vinden, Profiel en Bird ID blijven werken. | Testmatrix voor de exacte kandidaat en bijbehorende GitHub-controles |
 
 Catalogus #490 blijft het lopende verificatiespoor voor soortfeiten.
+
+## Uitvoering
+
+De Nederlandse gidsgegevens, bronverwijzingen en soort-ID’s staan in de
+bestaande catalogus. De vertalingen staan daarnaast per Nederlandse brontekst.
+De woordenlijsten zijn opgenomen in de offline app. De inventaris controleert
+getallen, vaste verwijzingen en placeholders automatisch. Voor gemarkeerde
+gidsvelden is de voorgestelde vertaling handmatig met de bron vergeleken.
+`sp493` toont de bestaande wetenschappelijke naam. De nog open controle op
+gangbare soortnamen hoort bij de catalogusverificatie.
+
+Recent bekeken maakt het aantal kolommen afhankelijk van de beschikbare
+breedte. De gewone groepen behouden hun numerieke volgorde. Dwaalgasten
+houdt ID `vagrants` en is via beide ingangen getest. Signature wacht op een
+gebruiksklare Home en toetst de plusknop, het menu en terugkeer van de focus.
+
+In de [PR-controles](https://github.com/saddamsmit-source/Birdspot-Library/pull/498/checks)
+en het beeld- en testbewijs horen resultaten bij de exacte previewcommit.

@@ -1,4 +1,4 @@
-import { th } from '../../services/locale.js';
+import { th, t } from '../../services/locale.js';
 import { appIcon } from '../../utils/icons.js';
 
 const clock = seconds => Number.isFinite(seconds)
@@ -15,11 +15,11 @@ export function mountGuideAudio(sheet, voice, voiceJump) {
   const player = document.createElement('div');
   player.className = 'guide-audio-row';
   player.innerHTML = `
-    <button class="guide-audio-toggle" type="button" aria-label="Speel opname af">${appIcon('play')}</button>
-    <button class="guide-audio-more" type="button" aria-label="Alle opnamen en credits">
+    <button class="guide-audio-toggle" type="button" aria-label="${th("Speel opname af")}">${appIcon('play')}</button>
+    <button class="guide-audio-more" type="button" aria-label="${th("Alle opnamen en credits")}">
       <span class="guide-audio-caption"><strong>${th("Zang en roep")}</strong><span></span></span>${appIcon('chevronRight')}
     </button>
-    <label class="sr-only" for="guideAudioPosition">Positie in opname</label>
+    <label class="sr-only" for="guideAudioPosition">${th("Positie in opname")}</label>
     <input id="guideAudioPosition" type="range" min="0" max="1" value="0" step="any" disabled>
     <output>–:––</output>`;
   player.querySelector('.guide-audio-caption span').textContent = label;
@@ -42,7 +42,7 @@ export function mountGuideAudio(sheet, voice, voiceJump) {
     duration.textContent = clock(audio.duration);
     const paused = audio.paused || audio.ended;
     play.innerHTML = appIcon(paused ? 'play' : 'pause');
-    play.setAttribute('aria-label', paused ? 'Speel opname af' : 'Pauzeer opname');
+    play.setAttribute('aria-label', paused ? t("Speel opname af") : t("Pauzeer opname"));
   };
   const error = first.querySelector('.sd-audio-error').cloneNode(true);
   error.hidden = true;

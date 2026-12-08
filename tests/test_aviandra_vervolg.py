@@ -213,25 +213,25 @@ def finder(page, language, outfile=None):
     expect(page.locator('.identify-heading h1')).to_have_text(LANGUAGES[language][3])
     expect(page.locator('.identify-grid--size small')).to_have_text(['6–20 cm', '21–40 cm', '41–80 cm', '81–170 cm'])
     expect(page.locator('.identify-grid--legs small')).to_have_text(['1–3 cm', '3–6 cm', '7–15 cm', '16–40 cm'])
-    shapes = page.locator('.identify-grid--bill button svg').evaluate_all("""icons => icons.map(svg => {
+    shapes = page.locator('.identify-grid--size .identify-art, .identify-grid--legs .identify-art, .identify-grid--bill .identify-art').evaluate_all("""icons => icons.map(svg => {
       const view = svg.viewBox.baseVal;
       return [...svg.querySelectorAll('path,circle')].every(part => {
         const b = part.getBBox();
-        return b.x > view.x && b.y > view.y && b.x+b.width < view.x+view.width && b.y+b.height < view.y+view.height;
+        return b.x >= view.x + 2 && b.y >= view.y + 2 && b.x+b.width <= view.x+view.width-2 && b.y+b.height <= view.y+view.height-2;
       });
     })""")
-    assert shapes == [True] * 4
+    assert shapes == [True] * 12
     initial_size = page.viewport_size
-    bill_buttons = page.locator('.identify-grid--bill button')
     for width, height in SIZES:
         page.set_viewport_size({'width':width, 'height':height})
-        metrics = bill_buttons.evaluate_all("""buttons => buttons.map(button => {
+        metrics = page.locator('.identify-choice:has(> .identify-art):visible').evaluate_all("""buttons => buttons.map(button => {
           const target = button.getBoundingClientRect();
-          const svg = button.querySelector('svg').getBoundingClientRect();
-          return { y: target.y, width: target.width, height: target.height,
-            within: svg.left >= target.left && svg.right <= target.right };
+          const svg = button.querySelector('.identify-art').getBoundingClientRect();
+          return { field: button.dataset.field, y: target.y, width: target.width, height: target.height,
+            within: svg.left >= target.left && svg.right <= target.right && svg.top >= target.top && svg.bottom <= target.bottom };
         })""")
-        assert len(metrics) == 4 and len({target['y'] for target in metrics}) == 1
+        assert len(metrics) == 12
+        assert all(len({target['y'] for target in metrics if target['field'] == field}) == 1 for field in ('size', 'legs', 'bill'))
         assert all(target['within'] and min(target['width'], target['height']) >= 44 for target in metrics), (language, width, metrics)
         no_overflow(page)
     page.set_viewport_size(initial_size)

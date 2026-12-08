@@ -52,7 +52,7 @@ export function mountBirdIdReview(root, { recordingId, interrupted, onClose, onV
   root.innerHTML = `
     <div class="bird-id-review-scroll">
       ${rows.length ? `<p class="bird-id-review-saved" id="birdIdReviewSaved"><span>${appIcon('check')}</span>
-        ${rows.length} ${rows.length === 1 ? 'soort' : 'soorten'} opgeslagen</p>` : ''}
+        ${rows.length} ${rows.length === 1 ? 'soort' : 'soorten'} ${th("opgeslagen")}</p>` : ''}
       <h3 id="birdIdReviewTitle" tabindex="-1">${th("Welke heb je ook gezien?")}</h3>
       ${rows.length ? `<p id="birdIdReviewSummary" role="status" aria-atomic="true"></p>
         <p class="bird-id-review-label${confirmColumn ? ' has-confirm' : ''}" aria-hidden="true">${confirmColumn
@@ -134,7 +134,7 @@ export function mountBirdIdReview(root, { recordingId, interrupted, onClose, onV
       const done = savedHere.size ? `Bewaard voor ${names(savedHere)}. ` : 'Opslaan lukt niet. ';
       message.textContent = `${done}Nog niet bewaard voor ${names(open)}. Probeer opnieuw.`;
     } else {
-      message.textContent = savedHere.size === 1 ? '1 waarneming bijgewerkt.' : `${savedHere.size} waarnemingen bijgewerkt.`;
+      message.textContent = savedHere.size === 1 ? t("1 waarneming bijgewerkt.") : `${savedHere.size} waarnemingen bijgewerkt.`;
     }
     button.focus({ preventScroll: true });
     return open.size === 0;

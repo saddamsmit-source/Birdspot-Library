@@ -1,3 +1,4 @@
+import { t } from '../../services/locale.js';
 export const SOUND_RATE = 32000;
 export const SOUND_WINDOW_SECONDS = 3;
 const WINDOW = SOUND_RATE * SOUND_WINDOW_SECONDS;
@@ -64,7 +65,7 @@ export function startSoundRecognition(onStatus, onResults) {
       return;
     }
     finishReview('complete');
-    onStatus('Analyse afgerond. Kies de soorten die je wilt bewaren.', 'complete');
+    onStatus(t('Analyse afgerond. Kies de soorten die je wilt bewaren.'), 'complete');
   }
 
   function finishReview(outcome) {
@@ -82,7 +83,7 @@ export function startSoundRecognition(onStatus, onResults) {
 
   function unavailable() {
     if (closed) return;
-    onStatus('Automatische herkenning is nu niet beschikbaar. De opname loopt door.', 'unavailable');
+    onStatus(t('Automatische herkenning is nu niet beschikbaar. De opname loopt door.'), 'unavailable');
     stop('unavailable');
   }
 
@@ -92,7 +93,7 @@ export function startSoundRecognition(onStatus, onResults) {
     if (data.type === 'unavailable') { unavailable(); return; }
     if (data.type === 'ready') {
       ready = true;
-      onStatus(review ? 'Opname wordt geanalyseerd…' : 'Live herkenning actief zodra je opneemt.', 'ready');
+      onStatus(t(review ? 'Opname wordt geanalyseerd…' : 'Live herkenning actief zodra je opneemt.'), 'ready');
       sendNext();
       return;
     }
@@ -107,7 +108,7 @@ export function startSoundRecognition(onStatus, onResults) {
     }
   });
 
-  onStatus('Herkenning laden… De eerste keer wordt circa 82 MB gedownload.', 'loading');
+  onStatus(t('Herkenning laden… De eerste keer wordt circa 82 MB gedownload.'), 'loading');
   return {
     get closed() { return closed; },
     get ready() { return ready && !closed; },
@@ -147,7 +148,7 @@ export function startSoundRecognition(onStatus, onResults) {
       return new Promise(resolve => {
         reviewDone = resolve;
         review = { samples, offset: 0 };
-        if (ready) onStatus('Opname wordt geanalyseerd…', 'review');
+        if (ready) onStatus(t('Opname wordt geanalyseerd…'), 'review');
         sendNext();
       });
     },

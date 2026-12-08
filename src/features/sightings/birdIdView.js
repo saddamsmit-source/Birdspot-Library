@@ -131,7 +131,7 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
       const recentRecording = records.find(recording => recording.id === recordingId);
       const recentRows = byRecording.get(recordingId) || [];
       panel.innerHTML = `<div class="bird-id-summary">${appIcon('soundwave')}<div>
-        <h2>${tally(species.size, 'soort', 'soorten')} via Sound ID</h2>
+        <h2>${tally(species.size, 'soort', 'soorten')} ${th("via Sound ID")}</h2>
         <p>${confirmed.size} ${th("zelf bevestigd")}</p><p>${detected(moments)} · ${recordings(records.length)}</p>
         </div></div>
         ${recentRecording ? `<section class="bird-id-recent" id="birdIdRecent" tabindex="-1"><h2>${th("Zojuist opgeslagen")}</h2>

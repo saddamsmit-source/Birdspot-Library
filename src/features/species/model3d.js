@@ -1,4 +1,4 @@
-import { th } from '../../services/locale.js';
+import { guideCopy, th, t } from '../../services/locale.js';
 // Aviandra 3D-viewer voor vergelijkingen op de soortkaart.
 // - three.js (zelf gehost) en GLB-modellen laden pas na openen; één WebGL-renderer, ook voor het paar.
 // - Wisselen tussen varianten vervangt alleen het model: camera, hoek en zoom blijven gelijk.
@@ -18,7 +18,7 @@ export const MODELS_CACHE = 'aviandra-models-v1';
 let engineAttempt = 0;
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const vpLabel = variant => variant.label + (variant.aiGenerated ? ' · AI-model' : '');
+const vpLabel = variant => t(variant.label) + (variant.aiGenerated ? ' · ' + t('AI-model') : '');
 const hasTailStates = root => { let f = false, c = false; root?.traverse(o => { if (o.name === 'tail_fanned') f = true; if (o.name === 'tail_closed') c = true; }); return f && c; };
 const asset = path => new URL(String(path).replace(/^\//, ''), base).href;
 
@@ -90,7 +90,7 @@ function overlayShell(title) {
     <div class="m3d-sheet">
       <header class="m3d-head">
         <h2 class="m3d-title">${esc(title)}</h2>
-        <button type="button" class="m3d-close" data-m3d-close aria-label="Sluit 3D">×</button>
+        <button type="button" class="m3d-close" data-m3d-close aria-label="${th("Sluit 3D")}">×</button>
       </header>
       <div class="m3d-body"></div>
     </div>`;
@@ -98,10 +98,10 @@ function overlayShell(title) {
 }
 
 function fallbackHtml(fallback, reason) {
-  const photos = (fallback?.photos || []).map(p => `<figure class="m3d-fb-photo"><img src="${esc(asset(p.src))}" alt="${esc(p.alt || p.label)}" loading="lazy" decoding="async"><figcaption>${esc(p.label)}${p.credit ? `<small>${esc(p.credit)}</small>` : ''}</figcaption></figure>`).join('');
-  const texts = (fallback?.texts || []).map(t => `<li>${esc(t)}</li>`).join('');
+  const photos = (fallback?.photos || []).map(p => `<figure class="m3d-fb-photo"><img src="${esc(asset(p.src))}" alt="${th(p.alt || p.label)}" loading="lazy" decoding="async"><figcaption>${esc(p.label)}${p.credit ? `<small>${esc(p.credit)}</small>` : ''}</figcaption></figure>`).join('');
+  const texts = (fallback?.texts || []).map(text => `<li>${guideCopy(text)}</li>`).join('');
   return `<div class="m3d-fallback" data-m3d-fallback>
-    <p class="m3d-fb-reason" role="status">${esc(reason)}</p>
+    <p class="m3d-fb-reason" role="status">${th(reason)}</p>
     <div class="m3d-fb-photos">${photos}</div>
     ${texts ? `<ul class="m3d-fb-texts">${texts}</ul>` : ''}
   </div>`;
@@ -141,7 +141,7 @@ export function open3D({ id, title, returnFocus }) {
     speciesSheet.inert = true;
     speciesSheet.setAttribute('aria-hidden','true');
   }
-  body.innerHTML = '<p class="m3d-loading" role="status">3D-model laden…</p>';
+  body.innerHTML = ("<p class=\"m3d-loading\" role=\"status\">" + th("3D-model laden…") + "</p>");
   overlay.dataset.m3dState = 'loading';
 
   async function load() {
@@ -164,12 +164,12 @@ export function open3D({ id, title, returnFocus }) {
       overlay.dataset.m3dState = 'ready';
       if (!hardware) {
         body.querySelector('.m3d-controls').insertAdjacentHTML('beforeend',
-          '<p class="m3d-note">Dit toestel gebruikt software voor 3D. Met WebGL zie je fijner veerreliëf.</p>');
+          ("<p class=\"m3d-note\">" + th("Dit toestel gebruikt software voor 3D. Met WebGL zie je fijner veerreliëf.") + "</p>"));
       }
     } catch (error) {
       if (closed) return;
       console.warn('3D-weergave niet beschikbaar:', error);
-      const photos = [{ src: model?.fallbackImage ?? `assets/models3d/${id}.jpg`, label: title, alt: `Aanzicht van het 3D-model · ${title}` }];
+      const photos = [{ src: model?.fallbackImage ?? `assets/models3d/${id}.jpg`, label: title, alt: t('Aanzicht van het 3D-model · {model}', { model:title }) }];
       body.innerHTML = fallbackHtml({ photos, texts: model?.fallback }, navigator.onLine === false
         ? 'Dit 3D-model is offline niet beschikbaar.'
         : 'Dit 3D-model kon niet worden geopend. Sluit het venster om het opnieuw te proberen.');
@@ -290,16 +290,16 @@ async function createViewer({ THREE, model, body, overlay, signal }) {
   const hideVariants = standingPair
     ? model.pairs.length === 1
     : !pairMode && (flight || standing) && model.variants.length === 1;
-  const variants = `<div class="m3d-seg" role="group" aria-label="${pairMode || standing || sex ? 'Kleed' : 'Geslacht'}" data-m3d-variants ${hideVariants ? 'hidden' : ''}></div>`;
+  const variants = `<div class="m3d-seg" role="group" aria-label="${th(pairMode || standing || sex ? 'Kleed' : 'Geslacht')}" data-m3d-variants ${hideVariants ? 'hidden' : ''}></div>`;
   const variantError = '<p class="m3d-note" data-m3d-variant-error role="status" hidden></p>';
-  const sexPicker = sex ? `<div class="m3d-plumage-picker m3d-seg" role="group" aria-label="Geslacht">
-    ${model.sexes.map(choice => `<button type="button" data-m3d-sex="${esc(choice.key)}" aria-pressed="${choice === sex}">${esc(choice.label)}</button>`).join('')}
+  const sexPicker = sex ? `<div class="m3d-plumage-picker m3d-seg" role="group" aria-label="${th("Geslacht")}">
+    ${model.sexes.map(choice => `<button type="button" data-m3d-sex="${esc(choice.key)}" aria-pressed="${choice === sex}">${th(choice.label)}</button>`).join('')}
   </div>` : '';
   if (!comparison) body.innerHTML = `
     ${sexPicker}
     ${standingPair ? `<div class="m3d-plumage-picker">${variants}${variantError}</div>` : ''}
     <div class="m3d-stage${standing ? ' m3d-stage-standing' : ''}" data-m3d-stage>
-      <canvas class="m3d-canvas" tabindex="0" aria-label="3D-model. Sleep of gebruik de pijltjestoetsen om te draaien, plus en min om te zoomen."></canvas>
+      <canvas class="m3d-canvas" tabindex="0" aria-label="${th("3D-model. Sleep of gebruik de pijltjestoetsen om te draaien, plus en min om te zoomen.")}"></canvas>
       ${pairMode || sex ? '<div class="m3d-vplabel" data-vp="a"></div>' : ''}
       ${pairMode ? '<div class="m3d-vplabel" data-vp="b"></div>' : ''}
       ${standingPair ? '' : '<div class="m3d-pointer" data-pointer="a" hidden></div>'}
@@ -308,30 +308,30 @@ async function createViewer({ THREE, model, body, overlay, signal }) {
     <div class="m3d-controls">
       ${!standingPair ? variants : ''}
       ${!standingPair ? variantError : ''}
-      ${standing ? `<div class="m3d-seg" role="group" aria-label="Aanzicht">
-          <button type="button" data-view="side">Zijaanzicht</button>
-          <button type="button" data-view="quarter">Driekwart</button>
-          <button type="button" data-view="front">Vooraanzicht</button>
-          ${model.standingTopView ? '<button type="button" data-view="top">Bovenaanzicht</button>' : ''}</div>`
-        : flight ? `<div class="m3d-seg" role="group" aria-label="Aanzicht">
-          <button type="button" data-view="under">Onder</button>
-          <button type="button" data-view="top">Boven</button>
-          <button type="button" data-view="side">Zij</button>
-          <button type="button" data-view="quarter">Driekwart</button></div>` : ''}
+      ${standing ? `<div class="m3d-seg" role="group" aria-label="${th("Aanzicht")}">
+          <button type="button" data-view="side">${th("Zijaanzicht")}</button>
+          <button type="button" data-view="quarter">${th("Driekwart")}</button>
+          <button type="button" data-view="front">${th("Vooraanzicht")}</button>
+          ${model.standingTopView ? ("<button type=\"button\" data-view=\"top\">" + th("Bovenaanzicht") + "</button>") : ''}</div>`
+        : flight ? `<div class="m3d-seg" role="group" aria-label="${th("Aanzicht")}">
+          <button type="button" data-view="under">${th("Onder")}</button>
+          <button type="button" data-view="top">${th("Boven")}</button>
+          <button type="button" data-view="side">${th("Zij")}</button>
+          <button type="button" data-view="quarter">${th("Driekwart")}</button></div>` : ''}
       ${flight && pairMode ? `<div class="m3d-seg" role="group" aria-label="${th("Staart")}" data-tail-group>
-          <button type="button" data-tail="fanned" aria-pressed="true">Staart gespreid</button>
-          <button type="button" data-tail="closed" aria-pressed="false">Staart gesloten</button></div>` : ''}
+          <button type="button" data-tail="fanned" aria-pressed="true">${th("Staart gespreid")}</button>
+          <button type="button" data-tail="closed" aria-pressed="false">${th("Staart gesloten")}</button></div>` : ''}
       <div class="m3d-chips" role="group" aria-label="${th("Kenmerken")}">
         ${model.chips.map(c => `<button type="button" class="m3d-chip" data-chip="${esc(c.key)}" aria-pressed="false">${esc(c.label)}</button>`).join('')}
       </div>
       <div class="m3d-chip-panel" data-chip-panel aria-live="polite" hidden></div>
       <div class="m3d-actions">
-        <button type="button" data-m3d-reset>Hoek herstellen</button>
+        <button type="button" data-m3d-reset>${th("Hoek herstellen")}</button>
         <button type="button" data-m3d-offline hidden></button>
       </div>
       <p class="m3d-note" role="status" data-m3d-offline-error hidden></p>
-      ${model.note ? `<p class="m3d-note">${esc(model.note)}</p>` : ''}
-      ${model.openPoints?.length ? `<details class="m3d-open"><summary>Over deze 3D-modellen</summary><ul>${model.openPoints.map(p => `<li>${esc(p)}</li>`).join('')}</ul></details>` : ''}
+      ${model.note ? `<p class="m3d-note">${guideCopy(model.note)}</p>` : ''}
+      ${model.openPoints?.length ? `<details class="m3d-open"><summary>${th("Over deze 3D-modellen")}</summary><ul>${model.openPoints.map(p => `<li>${guideCopy(p)}</li>`).join('')}</ul></details>` : ''}
     </div>`;
   const canvas = body.querySelector('canvas');
   const stage = body.querySelector('[data-m3d-stage]');
@@ -467,8 +467,8 @@ async function createViewer({ THREE, model, body, overlay, signal }) {
       setVariant('a', left, leftRoot);
       setVariant('b', right, rightRoot);
       pairKey = selected;
-      body.querySelector('[data-vp="a"]').textContent = comparison || standingPair ? left.label : vpLabel(left);
-      body.querySelector('[data-vp="b"]').textContent = comparison || standingPair ? right.label : vpLabel(right);
+      body.querySelector('[data-vp="a"]').textContent = comparison || standingPair ? t(left.label) : vpLabel(left);
+      body.querySelector('[data-vp="b"]').textContent = comparison || standingPair ? t(right.label) : vpLabel(right);
       // Staartknoppen alleen als beide modellen een gespreide én gesloten staart hebben.
       const tailGroup = body.querySelector('[data-tail-group]');
       if (tailGroup) tailGroup.hidden = !Object.values(slots).every(sl => hasTailStates(sl.root));
@@ -696,9 +696,9 @@ async function createViewer({ THREE, model, body, overlay, signal }) {
     panel.hidden = false;
     panel.innerHTML = `<p><strong>${esc(chip.label)}</strong> · ${esc(chipText(chip))}</p>
       ${chip.together ? `<p class="m3d-together">${esc(chip.together)}</p>` : ''}
-      ${chip.uncertain ? `<p class="m3d-uncertain"><strong>Onzeker is terecht:</strong> ${esc(chip.uncertain)}</p>` : ''}
-      ${chip.caution ? `<p class="m3d-uncertain"><strong>Let op:</strong> ${esc(chip.caution)}</p>` : ''}
-      <button type="button" class="m3d-goto" data-chip-view hidden>Toon het juiste aanzicht</button>`;
+      ${chip.uncertain ? `<p class="m3d-uncertain"><strong>${th("Onzeker is terecht:")}</strong> ${esc(chip.uncertain)}</p>` : ''}
+      ${chip.caution ? `<p class="m3d-uncertain"><strong>${th("Let op:")}</strong> ${esc(chip.caution)}</p>` : ''}
+      <button type="button" class="m3d-goto" data-chip-view hidden>${th("Toon het juiste aanzicht")}</button>`;
     requestAnimationFrame(() => {
       draw();
       const anyVisible = [...body.querySelectorAll('.m3d-pointer')].some(p => p.dataset.visible === 'true');
@@ -776,7 +776,7 @@ async function createViewer({ THREE, model, body, overlay, signal }) {
         if (featureOffsets && activeChip) centrePairFeature(model.chips.find(chip => chip.key === activeChip));
       } catch {
         renderVariantButtons();
-        error.textContent = sexKey ? 'Deze vogel kon niet laden. Probeer het opnieuw.' : 'Dit kleed kon niet laden. Probeer het opnieuw.';
+        error.textContent = sexKey ? t("Deze vogel kon niet laden. Probeer het opnieuw.") : t("Dit kleed kon niet laden. Probeer het opnieuw.");
         error.hidden = false;
       } finally {
         switching = false;
@@ -818,7 +818,7 @@ async function createViewer({ THREE, model, body, overlay, signal }) {
         if (remove) await removeOffline(model);
         else await saveOffline(model);
       } catch {
-        error.textContent = remove ? 'Offline modellen wissen is mislukt.' : 'Offline bewaren is mislukt. Probeer het opnieuw.';
+        error.textContent = remove ? t("Offline modellen wissen is mislukt.") : t("Offline bewaren is mislukt. Probeer het opnieuw.");
         error.hidden = false;
       } finally {
         await refreshOffline();
@@ -834,7 +834,7 @@ async function createViewer({ THREE, model, body, overlay, signal }) {
     btn.dataset.state = state;
     btn.hidden = state === 'unsupported';
     btn.disabled = comparison && state === 'saved';
-    btn.textContent = state === 'saved' ? (comparison ? 'Offline beschikbaar' : 'Wis offline 3D') : 'Bewaar offline';
+    btn.textContent = state === 'saved' ? (comparison ? t("Offline beschikbaar") : t("Wis offline 3D")) : t("Bewaar offline");
   }
 
   controls.addEventListener('change', () => {

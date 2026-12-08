@@ -1,4 +1,4 @@
-import { guideCopy, speciesName, th } from '../../services/locale.js';
+import { activeLanguage, guideCopy, speciesName, th } from '../../services/locale.js';
 /**
  * Birdspot Library — weergave van kennisprofielen (contract v0.1, proef 10-11-2026).
  * Niveau 1 "Snel herkennen": samenvatting, het belangrijkste kritische kenmerk, 3–5 veldkenmerken met
@@ -120,7 +120,7 @@ function criticalCards(k, filter = () => true) {
     <dl>
       <dt>${th("Waar kijken")}</dt><dd>${guideCopy(c.where)}</dd>
       <dt>${th("Deze soort")}</dt><dd>${guideCopy(c.this)}</dd>
-      ${c.other !== '—' ? `<dt>${c.vs?.length ? esc(c.vs.map(name).join(', ')) : th('Andere soorten')}</dt><dd>${guideCopy(dropName(c))}</dd>` : ''}
+      ${c.other !== '—' ? `<dt>${c.vs?.length ? esc(c.vs.map(name).join(', ')) : th('Andere soorten')}</dt><dd>${guideCopy(activeLanguage().id === 'nl' ? dropName(c) : c.other)}</dd>` : ''}
       <dt>${th("Bruikbaar als")}</dt><dd>${guideCopy(c.conditions)}</dd>
       <dt>${th("Uitzonderingen")}</dt><dd>${guideCopy(c.exceptions)}</dd>
       <dt>${th("Maakt sterker")}</dt><dd>${guideCopy(c.supporting)}</dd>

@@ -77,8 +77,8 @@ function mediaCredit(media) {
 }
 
 function fieldPhoto(photo) {
-  return `<div class="photo-info-frame"><button type="button" class="sd-field-photo" data-guide-image="${esc(assetUrl(photo.image))}" aria-label="Vergroot foto: ${esc(photo.alt)}">
-    <img src="${esc(assetUrl(photo.image))}" alt="${esc(photo.alt)}" loading="lazy">
+  return `<div class="photo-info-frame"><button type="button" class="sd-field-photo" data-guide-image="${esc(assetUrl(photo.image))}" aria-label="${th('Vergroot foto: {label}', { label: t(photo.alt) })}">
+    <img src="${esc(assetUrl(photo.image))}" alt="${th(photo.alt)}" loading="lazy">
   </button>${photoInfoMarkup(photo)}</div>`;
 }
 
@@ -191,24 +191,24 @@ function plumageCard({key, icon: iconName, title, text, badge, photos, heroRef, 
     const label = photo.label || (photo.flight ? 'In vlucht' : '');
     // Source-backed notes remain available in the single explicit details
     // control when cards are placed side-by-side, not lost or duplicated.
-    return `<figure class="sd-plumage-photo">${fieldPhoto(photo)}${label ? `<figcaption>${esc(label)}</figcaption>` : ''}${!compact && photo.note ? `<p>${esc(photo.note)}</p>` : ''}</figure>`;
+    return `<figure class="sd-plumage-photo">${fieldPhoto(photo)}${label ? `<figcaption>${th(label)}</figcaption>` : ''}${!compact && photo.note ? `<p>${guideCopy(photo.note)}</p>` : ''}</figure>`;
   });
   const notes = [];
-  if (text) notes.push(`<p class="sd-plumage-description">${esc(text)}</p>`);
+  if (text) notes.push(`<p class="sd-plumage-description">${guideCopy(text)}</p>`);
   for (const photo of photos) {
     if (!photo.note) continue;
     const label = photo.label || (photo.flight ? 'In vlucht' : 'Foto');
-    notes.push(`<p><b>${esc(label)}:</b> ${esc(photo.note)}</p>`);
+    notes.push(`<p><b>${th(label)}:</b> ${guideCopy(photo.note)}</p>`);
   }
   const description = compact
     ? (notes.length ? `<details class="sd-plumage-more"><summary>${th("Kenmerken")}</summary><div>${notes.join('')}</div></details>` : '')
-    : (text ? `<p class="sd-plumage-description">${esc(text)}</p>` : '');
+    : (text ? `<p class="sd-plumage-description">${guideCopy(text)}</p>` : '');
   // Only the visual two-role mode collapses long prose. All other cards and
   // flight cards retain their original readable notes and source information.
   const stock = (gallery.length ? `<div class="sd-plumage-gallery">${gallery.join('')}</div>` : '') +
     (heroRef ? ("<p class=\"sd-hero-ref\">" + th("Foto: de hoofdfoto bovenaan deze kaart.") + "</p>") : '') +
     (flightRef ? ("<p class=\"sd-hero-ref\" data-flight-ref>" + th("Foto: zie In vlucht hieronder.") + "</p>") : '');
-  return `<div class="sd-plumage" data-plumage="${key}">${icon(iconName)}<div><strong>${esc(title)}${badge ? `<span class="sd-badge">${esc(badge)}</span>` : ''}</strong>${stock}${description}</div></div>`;
+  return `<div class="sd-plumage" data-plumage="${key}">${icon(iconName)}<div><strong>${th(title)}${badge ? `<span class="sd-badge">${th(badge)}</span>` : ''}</strong>${stock}${description}</div></div>`;
 }
 
 /** Foto's zonder vastgesteld geslacht/leeftijd (niet in een kleedgroep van guidePlumageGroups).
@@ -224,7 +224,7 @@ function posesPanel(photos) {
   if (!photos.length) return '';
   return `<section class="sd-poses" aria-label="${th("Overige herkenningsfoto’s")}"><h3 class="sd-h">${th("Overige herkenningsfoto’s")}</h3>` +
     '<div class="sd-compare-grid">' + photos.map(photo =>
-      `<div class="sd-compare-card"><strong>${esc(photo.label || 'Soortportret')}</strong>${fieldPhoto(photo)}${photo.note ? `<p>${esc(photo.note)}</p>` : ''}</div>`
+      `<div class="sd-compare-card"><strong>${esc(photo.label || 'Soortportret')}</strong>${fieldPhoto(photo)}${photo.note ? `<p>${guideCopy(photo.note)}</p>` : ''}</div>`
     ).join('') + '</div></section>';
 }
 
@@ -426,28 +426,28 @@ export function dimensionTiles(s) {
 
 function comparisonCard(id, group) {
   const {pairings} = group;
-  const own = speciesById.get(id).nameNL;
+  const own = speciesName(speciesById.get(id));
   const partnerSpecies = speciesById.get(group.partnerId);
-  const mark = (bird, text) => `<span class="sd-cmp-mark">${text ? `<span class="sr-only">${esc(bird)}: </span>${esc(text)}` : ''}</span>`;
+  const mark = (bird, text) => `<span class="sd-cmp-mark">${text ? `<span class="sr-only">${esc(bird)}: </span>${guideCopy(text)}` : ''}</span>`;
   const tabs = pairings.length > 1;
   const panels = pairings.map((pairing, i) => {
     const {entry, focal, partner, ownPhoto, partnerPhoto, inFlight} = pairing;
     const title = cmpPlumageTitle(entry, focal, ownPhoto, inFlight);
     const partnerTitle = cmpPlumageTitle(entry, partner, partnerPhoto, inFlight);
     const rows = cmpRows(pairing).map(row =>
-      `<div class="sd-cmp-row">${row.label ? `<b>${esc(row.label)}</b>` : ''}${mark(own, row.own)}${mark(partnerSpecies.nameNL, row.other)}</div>`
+      `<div class="sd-cmp-row">${row.label ? `<b>${guideCopy(row.label)}</b>` : ''}${mark(own, row.own)}${mark(speciesName(partnerSpecies), row.other)}</div>`
     ).join('');
     return `<div class="sd-cmp-panel" data-cmp-panel${inFlight ? ' data-cmp-flight' : ''}${i === 0 ? '' : ' hidden'}>
       <div class="sd-cmp-columns">
         <div class="sd-cmp-head">
-          <div class="sd-cmp-who"><strong>${esc(own)}</strong><small>${esc(title)}</small>${fieldPhoto(ownPhoto)}</div>
-          <div class="sd-cmp-who"><strong>${esc(partnerSpecies.nameNL)}</strong><small>${esc(partnerTitle)}</small>${fieldPhoto(partnerPhoto)}</div>
+          <div class="sd-cmp-who"><strong>${esc(own)}</strong><small>${th(title)}</small>${fieldPhoto(ownPhoto)}</div>
+          <div class="sd-cmp-who"><strong>${esc(speciesName(partnerSpecies))}</strong><small>${th(partnerTitle)}</small>${fieldPhoto(partnerPhoto)}</div>
         </div>
         ${rows ? `<div class="sd-cmp-rows">${rows}</div>` : ''}
       </div>
-      ${entry.tip ? `<p class="sd-cmp-tip">Tip: ${esc(entry.tip)}</p>` : ''}
+      ${entry.tip ? `<p class="sd-cmp-tip">${th("Tip:")} ${guideCopy(entry.tip)}</p>` : ''}
       <div class="sd-cmp-foot">
-        <button type="button" class="sd-compare-open" data-compare-species="${esc(partner.id)}">${th("Open")} ${esc(partnerSpecies.nameNL)}<span aria-hidden="true"> →</span></button>
+        <button type="button" class="sd-compare-open" data-compare-species="${esc(partner.id)}">${th("Open")} ${esc(speciesName(partnerSpecies))}<span aria-hidden="true"> →</span></button>
       </div>
     </div>`;
   }).join('');
@@ -466,7 +466,7 @@ function comparisonsSection(id, groups) {
   if (!rest.length) return primaryCard;
   const names = rest.map(group => speciesById.get(group.partnerId).nameNL);
   const moreCards = rest.map(group => comparisonCard(id, group)).join('');
-  return primaryCard + `<details class="sd-cmp-more"><summary>Nog ${rest.length} ${rest.length === 1 ? 'soort' : 'soorten'}: ${names.map(esc).join(' · ')}</summary>${moreCards}</details>`;
+  return primaryCard + `<details class="sd-cmp-more"><summary>${th("Nog")} ${rest.length} ${rest.length === 1 ? 'soort' : 'soorten'}: ${names.map(esc).join(' · ')}</summary>${moreCards}</details>`;
 }
 
 export function voiceText(voice) {
@@ -553,7 +553,7 @@ function legacyRecognitionMedia(s) {
         withPhotos.map(group => card(group, true)).join('') + '</div>');
       // Text-only seasonal/age roles must not take up the same picture grid.
       // Keep every historical fieldmark and hero reference one tap away.
-      if (withoutPhotos.length) out.push(`<details class="sd-plumage-other"><summary>Andere kleden (${withoutPhotos.length})</summary><div class="sd-plumage-list">${withoutPhotos.map(group => card(group)).join('')}</div></details>`);
+      if (withoutPhotos.length) out.push(`<details class="sd-plumage-other"><summary>${th("Andere kleden (")}${withoutPhotos.length})</summary><div class="sd-plumage-list">${withoutPhotos.map(group => card(group)).join('')}</div></details>`);
     } else {
       out.push(("<h3 class=\"sd-h\">" + th("Verenkleed") + "</h3><div class=\"sd-plumage-list\">") +
         groups.map(group => card(group)).join('') + '</div>');
@@ -688,7 +688,7 @@ export function statusPanel(s, life = null) {
   const tiles = [];
   // statusLabel (canonieke status_tekst) beschrijft soorten die meer dan één extra rol hebben,
   // bijvoorbeeld "Broedvogel, doortrekker en wintergast"; de filtercategorie blijft ongewijzigd.
-  const extra = s.statusLabel ? '' : s.statusExtra ? `<small>ook ${esc((CATEGORY_BADGES[s.statusExtra] || s.statusExtra).toLowerCase())}</small>` : '';
+  const extra = s.statusLabel ? '' : s.statusExtra ? `<small>${th("ook")} ${th(CATEGORY_BADGES[s.statusExtra] || s.statusExtra).toLocaleLowerCase(localeId())}</small>` : '';
   tiles.push(tile('status', 'Status', th(s.statusLabel || CATEGORY_BADGES[s.category] || s.category), extra));
   const f = FREQ[s.frequency];
   if (f) {
@@ -696,7 +696,7 @@ export function statusPanel(s, life = null) {
     tiles.push(tile('freq', 'Hoe vaak', th(f[1]), meter));
   }
   if (s.breeding) tiles.push(tile('nest', 'Broeden', th(BREEDING[s.breeding] || s.breeding)));
-  if (s.redList) tiles.push(tile('shield', 'Rode Lijst', esc(s.redList), '<small>broedvogels 2016</small>'));
+  if (s.redList) tiles.push(tile('shield', 'Rode Lijst', esc(s.redList), ("<small>" + th("broedvogels 2016") + "</small>")));
   out.push('<div class="sd-tiles sd-tiles--2">' + tiles.join('') + '</div>');
   if (!life) {
     out.push(`<p class="sd-note">${icon('info')}${th("Broeden, voedsel en trek voor deze soort volgen nog.")}</p>`);

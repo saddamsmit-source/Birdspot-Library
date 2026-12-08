@@ -6,6 +6,7 @@
  * Old sightings without observationMethod stay unknown (not silently "seen").
  * These helpers do not read/write storage or geocode location strings.
  */
+import { SPECIES_NAMES_DE } from '../../i18n/speciesNames.js';
 import { OBSERVATION_METHOD_COLORS as colors } from '../sightings/evidence.js';
 
 // K3: vaste kleurafspraak van de eigenaar — gezien blauw, gehoord geel, beide oranje.
@@ -31,7 +32,7 @@ export function normalizedSearch(value) {
   return String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .toLocaleLowerCase('nl').trim();
 }
-/** K5: zoekt op vogelnaam (NL, EN, Latijn) én op naam van de plek of locatie. */
+/** K5: zoekt op vogelnaam (NL, EN, DE, Latijn) én op naam van de plek of locatie. */
 export function filteredSightings(sightings,{speciesSearch='',status='all'}={},speciesCatalog=[],placeNames=new Map()) {
   const search=normalizedSearch(speciesSearch);
   const catalog=new Map(speciesCatalog.map(x=>[x.id,x]));
@@ -39,7 +40,7 @@ export function filteredSightings(sightings,{speciesSearch='',status='all'}={},s
     if(status!=='all'&&statusForSighting(s)!==status)return false;
     if(!search)return true;
     const item=catalog.get(s?.speciesId);
-    return [s?.speciesName,item?.nameNL,item?.nameEN,item?.nameSci,placeNames.get(s?.placeId),s?.locationName]
+    return [s?.speciesName,item?.nameNL,item?.nameEN,item?.nameSci,SPECIES_NAMES_DE[item?.id],placeNames.get(s?.placeId),s?.locationName]
       .filter(x=>typeof x==='string').some(n=>normalizedSearch(n).includes(search));
   });
 }
@@ -48,9 +49,9 @@ export function statusCounts(sightings) {
   for(const item of sightings??[]) counts[statusForSighting(item)]++;
   return counts;
 }
-export function statusCountLabel(counts){
+export function statusCountLabel(counts, translate = text => text, locale = 'nl'){
   return MAP_ORDER.filter(k=>counts[k]>0)
-    .map(k=>counts[k]+' '+MAP_STATUS[k].label.toLocaleLowerCase('nl')).join(', ');
+    .map(k=>counts[k]+' '+translate(MAP_STATUS[k].label).toLocaleLowerCase(locale)).join(', ');
 }
 /** Each share of the cluster ring is proportional to the number of observations. */
 export function clusterGradient(counts) {
