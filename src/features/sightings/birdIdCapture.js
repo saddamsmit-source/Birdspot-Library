@@ -14,7 +14,7 @@ import { createSoundMonitor, elapsedLabel } from './soundTimeline.js';
 const LIVE_MS = 3600;
 const STOP_TIMEOUT_MS = 5000;
 const REVIEW_TIMEOUT_MS = 45000;
-const plural = (number, singular, multiple) => `${number} ${number === 1 ? singular : multiple}`;
+const plural = (number, singular, multiple) => `${number} ${t(number === 1 ? singular : multiple)}`;
 
 export function birdIdPicture(id, large = false) {
   const photo = GUIDE_PHOTOS[id] || guideHeroPhoto(id);
@@ -103,9 +103,9 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
     modelDetail = {
       complete: '',
       ready: '',
-      unavailable: navigator.onLine ?
+      unavailable: t(navigator.onLine ?
         'Herkenningsmodel niet beschikbaar. Je kunt de opname wel bewaren.' :
-        'Herkenningsmodel is offline niet beschikbaar. Je kunt de opname wel bewaren.',
+        'Herkenningsmodel is offline niet beschikbaar. Je kunt de opname wel bewaren.'),
     }[condition] ?? message;
     paintModel();
   }
@@ -137,13 +137,13 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
     const mode = active?.pcmUnavailable || modelCondition === 'unavailable' ? 'unavailable' : detection;
     if (signal.dataset.mode === mode) return;
     signal.dataset.mode = mode;
-    signalLabel.textContent = {
+    signalLabel.textContent = t({
       recognized: 'Soort herkend',
       unknown: 'Vogelgeluid · soort onbekend',
       possible: 'Mogelijk vogelgeluid',
       loading: 'Herkenning laden…',
       unavailable: 'Live-analyse niet beschikbaar',
-    }[mode] ?? t("Luistert naar vogels…");
+    }[mode] ?? "Luistert naar vogels…");
   }
 
   function receive(suggestions, second, evidence) {
@@ -214,9 +214,9 @@ export function mountBirdIdCapture(root, { onStopped, onLegacy }) {
     signal.hidden = true;
     privacy.hidden = false;
     results.hidden = true;
-    status.textContent = message;
+    status.textContent = t(message);
     recordButton.disabled = false;
-    recordButton.innerHTML = `${appIcon('mic')} Start opname`;
+    recordButton.innerHTML = `${appIcon('mic')} ${th('Start opname')}`;
     legacy.hidden = false;
   }
 

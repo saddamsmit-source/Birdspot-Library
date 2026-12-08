@@ -43,3 +43,7 @@ Bij de eerste CI-run van #498 blokkeerde een lokale variabele in de 3D-bediening
 de vertaalfunctie voor foutmeldingen. De proef onderbreekt het laden van het
 winterkleed van de Koereiger. De foutmelding moet zichtbaar zijn, het broedkleed
 en het gekozen vrouwtje blijven actief, en opnieuw kiezen moet lukken.
+
+De laatste taalproef test ook het wegvallen van het Bird ID-model. De gebruiker
+krijgt in de actieve taal te horen dat de opname beschikbaar blijft. Het
+afrondscherm vertaalt de keuze, samenvatting, meldingen en bevestigingslabels.
