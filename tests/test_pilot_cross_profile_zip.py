@@ -69,6 +69,24 @@ def profile(page):
     page.locator("#btnExport").wait_for(timeout=12000)
 
 
+def set_preferences(page, language, appearance):
+    profile(page)
+    toggle = page.locator('#profileLanguageToggle')
+    if not toggle.evaluate('element => element.parentElement.open'):
+        toggle.click()
+    page.locator(f'.profile-language label:has(input[value="{language}"])').click()
+    page.locator('#profileOpenSettings').click()
+    page.locator(f'.profile-appearance label:has(input[value="{appearance}"])').click()
+    page.locator('#screen-profile .profile-back').click()
+    profile(page)
+    assert_preferences(page, language, appearance)
+
+
+def assert_preferences(page, language, appearance):
+    assert page.locator('html').get_attribute('lang') == language
+    assert page.locator('html').get_attribute('data-theme') == appearance
+
+
 def select_species(page):
     page.locator("#speciesPickerBtn").click()
     page.locator("#spPickerSearch").fill("Koolmees")
@@ -147,10 +165,11 @@ def main():
                   item.futureField = {keep: true, schema: 88};
                   localStorage.setItem(key, JSON.stringify(data));
                 }""", row["id"])
-                profile(source)
+                set_preferences(source, 'en', 'medium')
                 with source.expect_download(timeout=20000) as item:
                     source.locator("#btnExport").click()
                 item.value.save_as(str(dest_zip))
+                assert_preferences(source, 'en', 'medium')
                 with zipfile.ZipFile(dest_zip) as archive:
                     meta = json.loads(archive.read("gegevens.json"))
                     found = next(s for s in meta["sightings"] if s["id"] == row["id"])
@@ -172,7 +191,7 @@ def main():
                 print("CROSS-03 PASS — separate browser profile starts with zero records/photos")
 
                 # CROSS-04 — corrupt archive and cancel do not mutate clean destination.
-                profile(destination)
+                set_preferences(destination, 'de', 'light')
                 destination.locator("#importFile").set_input_files({
                     "name": "invalid.zip", "mimeType": "application/zip",
                     "buffer": b"bad-zip"
@@ -198,6 +217,7 @@ def main():
                 assert imported_photo and imported_photo["bytes"] == photo["bytes"]
                 assert imported_photo["sightingId"] == row["id"]
                 assert count_photos(destination) == 1
+                assert_preferences(destination, 'de', 'light')
                 print("CROSS-05 PASS — clean destination restored exact IDB PNG and all sighting fields")
 
                 # CROSS-06 — source remains independent; new context reopen fully offline.
@@ -213,6 +233,7 @@ def main():
                 destination = dest_context.new_page()
                 destination.on("pageerror", lambda error: errors.append("dest-offline: " + str(error)))
                 start(destination, url)
+                assert_preferences(destination, 'de', 'light')
                 disconnect(dest_context, destination)
                 assert not destination.evaluate("navigator.onLine")
                 records = current(destination)
@@ -267,8 +288,11 @@ def main():
                 )
                 assert not destination.evaluate("localStorage.getItem('birdspot-safety-copy')")
                 assert len(current(source)) == 1 and count_photos(source) == 1
+                assert_preferences(destination, 'de', 'light')
+                assert_preferences(source, 'en', 'medium')
                 assert not errors, errors
                 print("CROSS-08 PASS — original safety copy rolls clean profile back to empty, source untouched")
+                print("CROSS preferences PASS — language and appearance survive ZIP export, import, offline reopen and safety restore")
                 print("S1 CROSS-01..08 PASS (simulated second device only; physical second device NOT TESTED)")
             finally:
                 source_context.close()

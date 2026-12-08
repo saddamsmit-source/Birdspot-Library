@@ -1,14 +1,24 @@
-// CDNA / CSNA checklist, https://www.dutchavifauna.nl/list, retrieved 2026-12-07.
-// Keys are Aviandra species IDs joined by taxon. Values record the published case
-// count and source slug. The dated cases below come from the corresponding
-// accepted record, checked against the three 19th-century entries in the CDNA handbook.
-// CDNA stopped assessing some recurring birds. Their published counts cover only
-// its assessment period. They remain marked as vagrants in the Aviandra catalogue.
-export const VAGRANT_GROUP = { id: 'vagrants', label: 'Dwaalgasten', featured: null, families: [] };
+// Dutch Avifauna (CDNA / CSNA), accepted cases by species, checked 2026-12-08.
+// The list starts at 1800. For former assessment species, its totals cover the
+// CDNA assessment period. Rows below use species totals, including when a
+// subspecies on the checklist has the same source slug.
+export const VAGRANT_GROUP = { id: 'vagrants', label: 'Bijzondere gasten', featured: null, families: [] };
+export const VAGRANT_SOURCE = {
+  url: 'https://www.dutchavifauna.nl/list', startYear: 1800, snapshot: '2026-12-08',
+};
+export const EXTREME_CASE_LIMIT = 3;
+
+const assessmentEnd = {
+  sp357: 2014, sp358: 2014, sp381: 2022, sp390: 2022, sp391: 2018, sp404: 2002,
+  sp410: 2022, sp411: 2014, sp416: 2014, sp429: 2006, sp450: 1999, sp453: 1997,
+  sp458: 2017, sp460: 2021, sp463: 2019, sp464: 2011, sp506: 2020, sp513: 2017,
+  sp514: 2023, sp515: 2011, sp516: 2025, sp519: 2014, sp546: 2022, sp564: 2020,
+  sp567: 2014, sp572: 2014,
+};
 const cases = {
   sp353: [8, "ross'_gans"],
   sp354: [20, "siberische_taling"],
-  sp355: [48, "blauwvleugeltaling"],
+  sp355: [49, "blauwvleugeltaling"],
   sp356: [16, "bronskopeend"],
   sp357: [71, "amerikaanse_smient"],
   sp358: [74, "amerikaanse_wintertaling"],
@@ -16,12 +26,12 @@ const cases = {
   sp360: [1, "grote_tafeleend"],
   sp361: [1, "amerikaanse_tafeleend"],
   sp362: [62, "ringsnaveleend"],
-  sp363: [55, "kleine_topper"],
+  sp363: [56, "kleine_topper"],
   sp364: [6, "stellers_eider"],
   sp365: [20, "koningseider"],
   sp366: [1, "brileider"],
   sp367: [1, "harlekijneend"],
-  sp368: [36, "brilzee-eend"],
+  sp368: [37, "brilzee-eend"],
   sp369: [4, "amerikaanse_zee-eend"],
   sp370: [9, "buffelkopeend"],
   sp371: [20, "witkopeend"],
@@ -48,7 +58,7 @@ const cases = {
   sp392: [1, "grijskopkievit"],
   sp393: [2, "indische_kievit"],
   sp394: [59, "steppekievit"],
-  sp395: [11, "witstaartkievit"],
+  sp395: [12, "witstaartkievit"],
   sp396: [25, "woestijnplevier"],
   sp397: [4, "kaspische_plevier"],
   sp398: [1, "killdeerplevier"],
@@ -68,14 +78,14 @@ const cases = {
   sp412: [15, "grijze_strandloper"],
   sp413: [2, "alaskastrandloper"],
   sp414: [62, "grote_grijze_snip"],
-  sp415: [78, "poelsnip"],
+  sp415: [79, "poelsnip"],
   sp416: [64, "terekruiter"],
   sp417: [26, "grote_franjepoot"],
   sp418: [8, "amerikaanse_oeverloper"],
   sp419: [1, "amerikaanse_bosruiter"],
   sp420: [1, "siberische_grijze_ruiter"],
   sp421: [5, "grote_geelpootruiter"],
-  sp422: [64, "kleine_geelpootruiter"],
+  sp422: [65, "kleine_geelpootruiter"],
   sp423: [5, "renvogel"],
   sp424: [27, "vorkstaartplevier"],
   sp425: [2, "oosterse_vorkstaartplevier"],
@@ -113,7 +123,7 @@ const cases = {
   sp458: [114, "ralreiger"],
   sp459: [1, "groene_reiger"],
   sp460: [74, "grijze_wouw"],
-  sp461: [4, "aasgier"],
+  sp461: [5, "aasgier"],
   sp462: [6, "monniksgier"],
   sp463: [67, "vale_gier"],
   sp464: [67, "slangenarend"],
@@ -160,7 +170,7 @@ const cases = {
   sp505: [45, "veldrietzanger"],
   sp506: [93, "struikrietzanger"],
   sp507: [13, "siberische_sprinkhaanzanger"],
-  sp508: [4, "kleine_sprinkhaanzanger"],
+  sp508: [5, "kleine_sprinkhaanzanger"],
   sp509: [13, "rotszwaluw"],
   sp510: [1, "amoerroodstuitzwaluw"],
   sp511: [64, "bergfluiter"],
@@ -174,13 +184,13 @@ const cases = {
   sp519: [76, "grauwe_fitis"],
   sp520: [4, "swinhoes_boszanger"],
   sp521: [36, "noordse_boszanger"],
-  sp522: [1, "humes_braamsluiper"],
+  sp522: [9, "humes_braamsluiper"],
   sp523: [2, "westelijke_orpheusgrasmus"],
   sp524: [1, "afrikaanse_woestijngrasmus"],
   sp525: [3, "woestijngrasmus"],
   sp526: [12, "kleine_zwartkop"],
   sp527: [12, "westelijke_baardgrasmus"],
-  sp528: [2, "balkanbaardgrasmus"],
+  sp528: [45, "balkanbaardgrasmus"],
   sp529: [1, "brilgrasmus"],
   sp530: [1, "sardijnse_grasmus"],
   sp531: [18, "proven%C3%A7aalse_grasmus"],
@@ -257,10 +267,12 @@ export function vagrantEvidence(bird) {
   const [count, slug, lastAccepted, record] = row;
   const source = 'https://www.dutchavifauna.nl';
   const year = lastAccepted && Number(lastAccepted.slice(0, 4));
+  const historical = count === 1 && year >= 1801 && year <= 1900;
   return {
     count, source: source + '/species/' + slug, lastAccepted,
     acceptedRecord: record && source + '/record/' + record,
-    historical: year >= 1801 && year <= 1900,
+    historical, assessmentEnd: assessmentEnd[bird.id],
+    section: historical ? 'historic' : count <= EXTREME_CASE_LIMIT ? 'extreme' : 'scarce',
   };
 }
 

@@ -89,10 +89,48 @@ def home_frame(page):
 def dual_vagrant_route(page, outfile):
     page.locator('#app-nav [data-route="species"]').click()
     page.locator('#speciesCollection').click()
+    page.locator('#guideCollectionTabs [data-collection="groups"]').click()
+    tile = page.locator('[data-guide-group=vagrants]')
+    tile.click()
+    expect(tile).to_have_attribute('aria-pressed', 'true')
+    title = page.locator('#guideVagrantTitle')
+    expect(title).to_have_text('Bijzondere gasten')
+    expect(page.locator('.guide-vagrant-intro')).to_have_text('Dwaalgasten in Nederland')
+    menu = page.locator('.guide-vagrant-menu [data-vagrant-section]')
+    assert menu.evaluate_all("tiles => tiles.map(tile => tile.dataset.vagrantSection)") == ['scarce', 'extreme', 'historic']
+    expect(page.locator('.guide-vagrant-source a')).to_have_attribute('href', 'https://www.dutchavifauna.nl/list')
+    page.screenshot(path=str(outfile / '03-Bijzondere-gasten-Mijn-soorten.png'))
+    group_ids = {}
+    for key, label, member in (
+        ('scarce', 'Schaarse bezoekers', 'sp362'),
+        ('extreme', 'Extreem zeldzaam', 'sp537'),
+        ('historic', 'Historische vermeldingen', 'sp479'),
+    ):
+        entry = page.locator(f'[data-vagrant-section={key}]')
+        entry.click()
+        expect(title).to_have_text(label)
+        expect(title).to_be_focused()
+        record = page.locator(f'[data-guide-bird={member}]')
+        expect(record).to_be_visible()
+        group_ids[key] = set(page.locator('#speciesList [data-guide-bird]').evaluate_all(
+            'rows => rows.map(row => row.dataset.guideBird)'))
+        if key == 'historic':
+            expect(record).to_contain_text('1899')
+            record.click()
+            expect(page.locator('.guide-detail.open')).to_have_attribute('data-species-id', 'sp479')
+            page.go_back()
+            expect(record).to_be_focused()
+            page.locator('[data-vagrant-back]').click()
+        else:
+            page.go_back()
+        expect(title).to_have_text('Bijzondere gasten')
+        expect(entry).to_be_focused()
+    assert group_ids['historic'] == {'sp376', 'sp479'}
+    assert sum(map(len, group_ids.values())) == len(set.union(*group_ids.values())) == 243
+
     page.locator('#guideCollectionTabs [data-collection="vagrants"]').click()
-    expect(page.locator('[data-vagrant-section=historic]')).not_to_have_attribute('open', '')
-    assert page.locator('[data-vagrant-section=historic] [data-guide-bird]').evaluate_all('xs => xs.map(x => x.dataset.guideBird).sort()') == ['sp376', 'sp479']
-    page.screenshot(path=str(outfile / '03-Dwaalgasten-Mijn-soorten.png'))
+    expect(title).to_have_text('Bijzondere gasten')
+    expect(menu).to_have_count(3)
     search = page.locator('#speciesSearch')
     search.fill('Ringsnaveleend')
     page.locator('[data-guide-bird=sp362]').click()
@@ -102,7 +140,6 @@ def dual_vagrant_route(page, outfile):
     expect(page.locator('[data-guide-bird=sp362]')).to_be_focused()
     page.locator('#guideCatalogue').click()
     page.locator('[data-guide-view="Groepen"]').click()
-    tile = page.locator('[data-guide-group=vagrants]')
     tile.click()
     expect(tile).to_have_attribute('aria-pressed', 'true')
     page.screenshot(path=str(outfile / '04-Dwaalgasten-Groepen.png'))
@@ -114,15 +151,21 @@ def dual_vagrant_route(page, outfile):
     expect(tile).to_have_attribute('aria-pressed', 'true')
     expect(page.locator('[data-guide-bird=sp362]')).to_be_focused()
     search.fill('Siberische Lijster')
-    expect(page.locator('[data-vagrant-section=rare] [data-guide-bird=sp537]')).to_be_visible()
-    search.fill('Bandijsvogel')
-    history = page.locator('[data-vagrant-section=historic]')
-    history.locator('summary').click()
-    history.locator('[data-guide-bird=sp479]').click()
-    expect(page.locator('.guide-detail.open')).to_have_attribute('data-species-id', 'sp479')
-    page.go_back()
-    expect(history).to_have_attribute('open', '')
-    print(f'PASS {VERSION} Dwaalgasten · beide routes, stabiele ID’s, zoeken, focus, selectie en aanvaarde historische gevallen', flush=True)
+    expect(page.locator('[data-guide-bird=sp537]')).to_be_visible()
+    search.fill('Citroensijs')
+    expect(page.locator('[data-guide-bird=sp574]')).to_have_count(0)
+    home(page)
+    for name in ('Citroensijs', 'Reuzenalk'):
+        page.locator('#homeSearchTrigger').click()
+        page.locator('#homeSearch').fill(name)
+        expect(page.locator('#appSearchDialog').get_by_role('button', name=name, exact=False)).to_be_visible()
+        page.keyboard.press('Escape')
+    page.locator('#homeSearchTrigger').click()
+    page.locator('#homeSearch').fill('Dwaalgasten')
+    page.locator('#appSearchDialog').get_by_role('button', name='Bijzondere gasten', exact=False).click()
+    expect(title).to_have_text('Bijzondere gasten')
+    expect(menu).to_have_count(3)
+    print(f'PASS {VERSION} Bijzondere gasten · drie ingangen, zoekterm, stabiele ID’s, focus, beide subgroepen, archief en open soorten', flush=True)
 
 
 def finder_filters(page, language, outfile):
@@ -141,7 +184,41 @@ def finder_filters(page, language, outfile):
     original_size = page.viewport_size
     for width, height in SIZES:
         page.set_viewport_size({'width':width, 'height':height})
-        check_targets(page, '.identify-folds', 'button,summary')
+        check_targets(page, '.identify-screen', 'button,summary')
+        layout = page.locator('.identify-choice').evaluate_all(r"""buttons => {
+          const rectangles = element => element.getBoundingClientRect();
+          const within = (inner, outer) => inner.left >= outer.left - .5 && inner.right <= outer.right + .5
+            && inner.top >= outer.top - .5 && inner.bottom <= outer.bottom + .5;
+          function luminance(css) {
+            const channels = css.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => {
+              const s = v / 255;
+              return s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4;
+            });
+            return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2];
+          }
+          const ratio = (a, b) => (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+          return buttons.map(button => {
+            const rect = rectangles(button), style = getComputedStyle(button);
+            const label = button.querySelector('.identify-label');
+            const art = button.querySelector('.identify-art, .identify-swatch');
+            const textRange = document.createRange();
+            textRange.selectNodeContents(label);
+            const bg = luminance(style.backgroundColor);
+            return { field: button.dataset.field, key: button.dataset.key, x: rect.x, y: rect.y,
+              inside: within(rectangles(art), rect) && within(textRange.getBoundingClientRect(), rect),
+              text: ratio(luminance(style.color), bg), border: ratio(luminance(style.borderTopColor), bg) };
+          });
+        }""")
+        assert len(layout) == 45
+        assert all(item['inside'] and item['text'] >= 4.5 and item['border'] >= 3 for item in layout), (
+            language, width, [item for item in layout if not item['inside'] or item['text'] < 4.5 or item['border'] < 3])
+        for field, columns, rows in (('colors', 5, 2), ('habitat', 2, 4), ('behavior', 2, 4)):
+            cells = [item for item in layout if item['field'] == field]
+            assert len({item['x'] for item in cells}) == columns and len({item['y'] for item in cells}) == rows
+        assert page.locator('.identify-submit').evaluate("""button => {
+          const c = button.getBoundingClientRect(), body = document.querySelector('.identify-body').getBoundingClientRect();
+          return body.bottom <= c.top && button.contains(document.elementFromPoint(c.x + c.width / 2, c.y + c.height / 2));
+        }""")
         no_overflow(page)
     page.set_viewport_size(original_size)
     contrast(page, '.identify-grid--habitat button', '.identify-grid--habitat button')
@@ -213,22 +290,23 @@ def finder(page, language, outfile=None):
     expect(page.locator('.identify-heading h1')).to_have_text(LANGUAGES[language][3])
     expect(page.locator('.identify-grid--size small')).to_have_text(['6–20 cm', '21–40 cm', '41–80 cm', '81–170 cm'])
     expect(page.locator('.identify-grid--legs small')).to_have_text(['1–3 cm', '3–6 cm', '7–15 cm', '16–40 cm'])
-    shapes = page.locator('.identify-grid--size .identify-art, .identify-grid--legs .identify-art, .identify-grid--bill .identify-art').evaluate_all("""icons => icons.map(svg => {
-      const view = svg.viewBox.baseVal;
-      return [...svg.querySelectorAll('path,circle')].every(part => {
-        const b = part.getBBox();
-        return b.x >= view.x + 2 && b.y >= view.y + 2 && b.x+b.width <= view.x+view.width-2 && b.y+b.height <= view.y+view.height-2;
-      });
-    })""")
-    assert shapes == [True] * 12
+    art = page.locator('.identify-art').evaluate_all("""async images => Promise.all(images.map(async image => {
+      await image.decode();
+      return { src: new URL(image.src).pathname, width: image.naturalWidth, height: image.naturalHeight, alt: image.alt };
+    }))""")
+    assert len({item['src'] for item in art}) == len(art) == 35
+    assert all(item['src'].endswith('.webp') and '/assets/identify/' in item['src'] and
+               item['width'] >= 190 and item['height'] >= 150 and item['alt'] == '' for item in art), art
     initial_size = page.viewport_size
     for width, height in SIZES:
         page.set_viewport_size({'width':width, 'height':height})
         metrics = page.locator('.identify-choice:has(> .identify-art):visible').evaluate_all("""buttons => buttons.map(button => {
           const target = button.getBoundingClientRect();
-          const svg = button.querySelector('.identify-art').getBoundingClientRect();
+          const image = button.querySelector('.identify-art').getBoundingClientRect();
+          const label = button.querySelector('.identify-label').getBoundingClientRect();
           return { field: button.dataset.field, y: target.y, width: target.width, height: target.height,
-            within: svg.left >= target.left && svg.right <= target.right && svg.top >= target.top && svg.bottom <= target.bottom };
+            within: image.left >= target.left && image.right <= target.right && image.top >= target.top
+              && image.bottom <= label.top && label.right <= target.right && label.bottom <= target.bottom };
         })""")
         assert len(metrics) == 12
         assert all(len({target['y'] for target in metrics if target['field'] == field}) == 1 for field in ('size', 'legs', 'bill'))
@@ -247,12 +325,16 @@ def finder(page, language, outfile=None):
         swatch = page.locator(f'[data-field=colors][data-key={key}]')
         swatch.click()
     assert page.locator('.identify-grid--colors [aria-pressed=true]').count() == 2
+    expect(page.locator('.identify-grid--colors [aria-pressed=true] .identify-check:visible')).to_have_count(2)
+    expect(page.locator('.identify-grid--colors').get_by_role('button', pressed=True)).to_have_count(2)
     expect(page.locator('.identify-notice')).not_to_have_text('')
     contrast(page, '.identify-notice', '.identify-screen')
     page.locator('.identify-submit').click()
     result = page.locator('[data-result-bird=sp030]')
     expect(result).to_contain_text(LANGUAGES[language][6])
     assert page.locator('[data-result-bird]').count() <= 4
+    ids = page.locator('[data-result-bird]').evaluate_all('buttons => buttons.map(button => button.dataset.resultBird)')
+    assert len(ids) == len(set(ids)) <= 4
     result.click()
     expect(page.locator('.guide-detail.open')).to_have_attribute('data-species-id', 'sp030')
     expect(page.locator('#guideDetailSpeciesName')).to_have_text(LANGUAGES[language][6])

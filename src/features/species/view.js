@@ -1,6 +1,6 @@
 /** Soortengids, persoonlijke collectie en gedeelde soortdetailroute. */
 import { SPECIES, CATEGORY_LABELS, REGIONS, searchSpecies, activeCategories, CATEGORY_BADGES } from '../../data/species.js';
-import { VAGRANT_GROUP, isRegularGuideBird, vagrantEvidence } from '../../data/vagrants.js';
+import { EXTREME_CASE_LIMIT, VAGRANT_GROUP, VAGRANT_SOURCE, isRegularGuideBird, vagrantEvidence } from '../../data/vagrants.js';
 import { localeId, speciesName, speciesNames, t, th } from '../../services/locale.js';
 import { normalizeSearch } from '../sightings/sightingQuery.js';
 import { blueTitTrialPhotos } from './blueTitPhotoTrial.js';
@@ -164,10 +164,12 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
     layout: preferredGuideLayout(),
     group: guideGroups.some(group => group.id === state.group) ? state.group : groupByFamily.get(state.family || state.group) || '',
     pageLimit: state.pageLimit === -1 ? Infinity : state.pageLimit || LIST_PAGE,
-    collection: ['mine', 'discover', VAGRANT_GROUP.id].includes(state.collection) ? state.collection : '',
-    lastCollection: ['mine', 'discover', VAGRANT_GROUP.id].includes(state.lastCollection) ? state.lastCollection : 'mine',
-    vagrantOpen: Array.isArray(state.vagrantOpen) ? state.vagrantOpen : [],
-    collectionQuery: state.collectionQuery || '', groupScroll: state.groupScroll,
+    collection: collectionModes.includes(state.collection) ? state.collection : '',
+    lastCollection: collectionModes.includes(state.lastCollection) ? state.lastCollection : 'mine',
+    collectionGroup: groupsById.has(state.collectionGroup) ? state.collectionGroup : '10',
+    collectionQuery: state.collectionQuery || '', groupScroll: state.groupScroll, collectionGroupScroll: state.collectionGroupScroll,
+    vagrantSection: Object.hasOwn(vagrantSections, state.vagrantSection) ? state.vagrantSection : '',
+    vagrantFocus: Object.hasOwn(vagrantSections, state.vagrantFocus) ? state.vagrantFocus : '',
     recentIds: readRecentGuideIds(), recentCollapsed: Boolean(state.recentCollapsed),
     filterMode: '',
   });
@@ -254,6 +256,7 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
       <div id="guideCollectionTabs" class="guide-view-tabs" role="group" aria-label="${th("Collectieweergave")}" hidden>
         <button type="button" class="guide-button" data-collection="mine">${th("Geregistreerd")}</button>
         <button type="button" class="guide-button" data-collection="discover">${th("Nog ontdekken")}</button>
+        <button type="button" class="guide-button" data-collection="groups">${th("Groepen")}</button>
         <button type="button" class="guide-button" data-collection="vagrants">${th("Dwaalgasten")}</button>
       </div>
       <p class="sr-only" id="guideResultCount" role="status"></p>
@@ -271,6 +274,9 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
   renderList(el, seenIds, ctx);
   renderGuideRecent(el, ctx);
   bindEvents(el, ctx);
+  if (ctx.vagrantFocus && !ctx.vagrantSection) {
+    el.querySelector(`[data-vagrant-section="${ctx.vagrantFocus}"]`)?.focus({preventScroll:true});
+  }
   el.querySelector('#speciesClearYear')?.addEventListener('click', () => {
     ctx.yearList=null;
     ctx.yearLabel=null;
@@ -305,7 +311,15 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
 
 const LIST_PAGE = 60;
 const groupsById = new Map(guideGroups.map(group => [group.id,group]));
-const isVagrantView = ctx => ctx.collection === VAGRANT_GROUP.id || (!ctx.collection && ctx.group === VAGRANT_GROUP.id);
+const collectionModes = ['mine', 'discover', 'groups', VAGRANT_GROUP.id];
+const vagrantSections = {
+  scarce: ['Schaarse bezoekers', 'Af en toe bevestigd in Nederland, soms met jaren ertussen.'],
+  extreme: ['Extreem zeldzaam', 'Uitzonderlijk weinig bevestigde Nederlandse gevallen.'],
+  historic: ['Historische vermeldingen', 'Aanvaarde historische gevallen uit de negentiende eeuw.'],
+};
+const groupKey = ctx => ctx.collection === 'groups' ? 'collectionGroup' : 'group';
+const isVagrantView = ctx => ctx.collection === VAGRANT_GROUP.id
+  || ((!ctx.collection || ctx.collection === 'groups') && ctx[groupKey(ctx)] === VAGRANT_GROUP.id);
 const groupTitle = (group, select = false) => group.id === VAGRANT_GROUP.id ? t(group.label)
   : select ? `${group.id}. ${t(group.label)}` : t('Groep {number}', { number: group.id });
 
@@ -314,26 +328,34 @@ function guideScope(ctx) {
   const period = seasonPeriod(_seasons);
   const personal = Boolean(ctx.collection);
   const vagrants = isVagrantView(ctx);
+  const filters = !personal && !vagrants;
+  const group = !personal || ctx.collection === 'groups' ? ctx[groupKey(ctx)] : '';
   const query = normalizeSearch(personal ? ctx.collectionQuery : _searchQuery);
-  return searchSpecies('', personal || _currentCategory === ALL ? null : _currentCategory, personal ? [] : _currentRegions)
+  return searchSpecies('', filters && _currentCategory !== ALL ? _currentCategory : null, filters ? _currentRegions : [])
     .filter(bird => !query || [...speciesNames(bird), bird.family, t(bird.family), ...(bird.regions ?? [])]
       .some(name => normalizeSearch(name).includes(query)))
-    .filter(bird => !ctx.yearList || ctx.yearList.has(bird.id))
-    .filter(bird => !vagrants || vagrantEvidence(bird))
-    .filter(bird => personal || ((!ctx.group || vagrants || (isRegularGuideBird(bird) && groupByFamily.get(bird.family) === ctx.group))
-      && (!_onlyFavorites || favorites.has(bird.id)) && presentIn(bird, period)
+    .filter(bird => vagrants || !ctx.yearList || ctx.yearList.has(bird.id))
+    .filter(bird => vagrants ? vagrantEvidence(bird)
+      : !group || (isRegularGuideBird(bird) && groupByFamily.get(bird.family) === group))
+    .filter(bird => !filters || ((!_onlyFavorites || favorites.has(bird.id)) && presentIn(bird, period)
       && !(_seasons.length && _hideYearRound && isYearRound(bird))))
     .sort((a,b) => speciesName(a).localeCompare(speciesName(b), localeId()));
 }
 
-function rememberGuide(ctx) {
-  ctx.rememberTarget?.({ guideQuery: _searchQuery, guideState: {
+function guideTarget(ctx) {
+  return { guideQuery: _searchQuery, guideState: {
     view: ctx.view, collection: ctx.collection, group: ctx.group, collectionQuery: ctx.collectionQuery,
+    collectionGroup: ctx.collectionGroup, collectionGroupScroll: ctx.collectionGroupScroll,
     groupScroll: ctx.groupScroll, pageLimit: Number.isFinite(ctx.pageLimit) ? ctx.pageLimit : -1,
     category: _currentCategory, regions: _currentRegions, seasons: _seasons, favorites: _onlyFavorites,
-    hideYearRound: _hideYearRound, recentCollapsed: ctx.recentCollapsed, vagrantOpen: ctx.vagrantOpen,
+    hideYearRound: _hideYearRound, recentCollapsed: ctx.recentCollapsed,
+    vagrantSection: ctx.vagrantSection, vagrantFocus: ctx.vagrantFocus,
     lastCollection: ctx.lastCollection,
-  } });
+  } };
+}
+
+function rememberGuide(ctx) {
+  ctx.rememberTarget?.(guideTarget(ctx));
 }
 
 function syncGuideLayout(el, layout) {
@@ -409,12 +431,15 @@ function syncGuideControls(el, ctx) {
 }
 
 function groupOverview(secondary,ctx) {
+  const groupId = ctx[groupKey(ctx)];
+  const scrollKey = ctx.collection === 'groups' ? 'collectionGroupScroll' : 'groupScroll';
   let strip = secondary.querySelector('.guide-family-strip');
-  if (!strip) {
+  if (strip?.dataset.scope !== scrollKey) {
     secondary.innerHTML = `
       <div class="guide-family-strip" aria-label="${th("Blader door vogelgroepen")}"></div>
       <div class="guide-group-controls"><h2></h2><p></p></div>`;
     strip = secondary.querySelector('.guide-family-strip');
+    strip.dataset.scope = scrollKey;
     strip.innerHTML = guideGroups.map(group => {
       const bird = SPECIES.find(bird => bird.nameNL === group.featured && group.families.includes(bird.family));
       const photo = bird ? guideImage(bird) : null;
@@ -422,20 +447,21 @@ function groupOverview(secondary,ctx) {
         ${guidePicture(photo)}<span class="guide-group-number">${escHtml(groupTitle(group))}</span>
         ${group.id === VAGRANT_GROUP.id ? '' : `<span class="guide-group-name sr-only">${escHtml(t(group.label))}</span>`}</button>`;
     }).join('');
-    strip.addEventListener('scroll', () => { ctx.groupScroll = strip.scrollLeft; }, {passive:true});
-    if (Number.isFinite(ctx.groupScroll)) strip.scrollLeft = ctx.groupScroll;
+    strip.addEventListener('scroll', () => { ctx[scrollKey] = strip.scrollLeft; }, {passive:true});
+    if (Number.isFinite(ctx[scrollKey])) strip.scrollLeft = ctx[scrollKey];
   }
-  if (strip.dataset.active !== ctx.group) {
-    const selected = strip.querySelector(`[data-guide-group="${ctx.group}"]`);
-    const center = strip.dataset.active !== undefined || !Number.isFinite(ctx.groupScroll);
-    strip.dataset.active = ctx.group;
+  if (strip.dataset.active !== groupId) {
+    const selected = strip.querySelector(`[data-guide-group="${groupId}"]`);
+    const center = strip.dataset.active !== undefined || !Number.isFinite(ctx[scrollKey]);
+    strip.dataset.active = groupId;
     for (const button of strip.querySelectorAll('[data-guide-group]')) {
       button.setAttribute('aria-pressed', String(button === selected));
     }
     if (selected && center) strip.scrollLeft = selected.offsetLeft + selected.offsetWidth - strip.clientWidth;
   }
-  const group = groupsById.get(ctx.group);
+  const group = groupsById.get(groupId);
   const controls = secondary.querySelector('.guide-group-controls');
+  controls.hidden = groupId === VAGRANT_GROUP.id;
   controls.querySelector('h2').textContent = group ? groupTitle(group) : t('Alle groepen');
   controls.querySelector('p').textContent = group && group.id !== VAGRANT_GROUP.id ? t(group.label) : '';
 }
@@ -494,17 +520,17 @@ function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
   const letters = el.querySelector('#guideAlphabet');
   const source = guideScope(ctx);
   const collection = ctx.collection;
-  const grouped = !collection && ctx.view === 'Groepen';
+  const grouped = collection === 'groups' || (!collection && ctx.view === 'Groepen');
   const vagrants = isVagrantView(ctx);
   const isAlphabet = !collection && !grouped && !vagrants;
   let results = source;
   let tallies;
-  if (grouped) groupOverview(secondary,ctx);
+  if (grouped && !ctx.vagrantSection) groupOverview(secondary,ctx);
   else secondary.replaceChildren();
   if (collection && !vagrants) {
     tallies = collectionStats(guideSightings());
-    results = source.filter(bird => collection === 'mine' ? tallies.has(bird.id) :
-      isRegularGuideBird(bird) && !tallies.has(bird.id));
+    results = source.filter(bird => collection === 'discover' ? isRegularGuideBird(bird) && !tallies.has(bird.id)
+      : tallies.has(bird.id));
   }
   if (!collection && !ctx.yearList) {
     const seen = source.filter(bird => seenIds.has(bird.id)).length;
@@ -519,7 +545,7 @@ function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
     <select id="guideLetter"><option value="">${th("Ga naar letter")}</option>${[...buckets.keys()].map(letter => `<option>${letter}</option>`).join('')}</select>` : '';
   if (buckets.has(selectedLetter) && letters.firstElementChild) letters.querySelector('select').value = selectedLetter;
   list.className = 'species-list';
-  if (vagrants && results.length) {
+  if (vagrants) {
     ctx.results = renderVagrants(list, results, ctx);
     return;
   }
@@ -553,44 +579,43 @@ function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
 }
 
 function renderVagrants(list, birds, ctx) {
-  const ranked = birds.map(bird => ({ bird, ...vagrantEvidence(bird) }))
-    .sort((a,b) => b.count - a.count || speciesName(a.bird).localeCompare(speciesName(b.bird), localeId()));
-  const history = ranked.filter(record => record.historical);
-  const current = ranked.filter(record => !record.historical);
-  const frequent = current.filter(record => record.count >= 10);
-  const rare = current.filter(record => record.count < 10);
-  const search = (ctx.collection ? ctx.collectionQuery : _searchQuery).trim();
-  const first = search ? frequent : frequent.slice(0, 3);
-  const rest = frequent.slice(first.length);
-  const row = ({bird}) => `<button type="button" class="guide-vagrant-row" data-guide-bird="${bird.id}">
-    ${appIcon('bird')}<span><strong>${escHtml(speciesName(bird))}</strong><em lang="la">${escHtml(bird.nameSci)}</em></span>
-    ${appIcon('chevronRight')}</button>`;
-  const sections = [
-    { key:'frequent', title:'Meer terugkerende dwaalgasten', items:rest },
-    { key:'historic', title:'Historische vermeldingen', items:history },
-    { key:'rare', title:'Overige dwaalgasten', items:rare },
-  ].filter(section => section.items.length);
-  const opened = new Set(ctx.vagrantOpen);
-  if (search && rare.length) opened.add('rare');
-  list.innerHTML = (first.length ? `<section class="guide-vagrant-section">
-      <h2>${th('Vaker gemeld')}</h2>${first.map(row).join('')}</section>` : '') +
-    sections.map(({key,title,items}) => `<details class="guide-vagrant-history" data-vagrant-section="${key}"${opened.has(key) ? ' open' : ''}>
-      <summary>${th(title)}${appIcon('chevronDown')}</summary>${items.map(row).join('')}</details>`).join('');
-  const visible = () => [...first, ...sections.filter(section => opened.has(section.key)).flatMap(section => section.items)]
-    .map(record => record.bird);
-  for (const disclosure of list.querySelectorAll('details')) {
-    disclosure.addEventListener('toggle', () => {
-      if (!disclosure.isConnected) return;
-      const key = disclosure.dataset.vagrantSection;
-      if (opened.has(key) === disclosure.open) return;
-      if (disclosure.open) opened.add(key);
-      else opened.delete(key);
-      ctx.vagrantOpen = [...opened];
-      ctx.results = visible();
-      rememberGuide(ctx);
-    });
-  }
-  return visible();
+  const section = ctx.vagrantSection;
+  const query = (ctx.collection ? ctx.collectionQuery : _searchQuery).trim();
+  const records = birds.map(bird => ({ bird, ...vagrantEvidence(bird) }));
+  const visible = section ? records.filter(record => record.section === section) : query ? records : [];
+  const [title, description] = vagrantSections[section] || [VAGRANT_GROUP.label, 'Dwaalgasten in Nederland'];
+  const snapshot = new Intl.DateTimeFormat(localeId(), {dateStyle:'medium', timeZone:'UTC'}).format(new Date(VAGRANT_SOURCE.snapshot));
+  const source = `<p class="guide-vagrant-source">${th('Sinds {year} · peildatum {date}', {year:VAGRANT_SOURCE.startYear, date:snapshot})}
+    · <a href="${VAGRANT_SOURCE.url}" target="_blank" rel="noopener noreferrer">CDNA / CSNA</a></p>`;
+  const tile = (key, icon) => `<button type="button" class="guide-vagrant-tile" data-vagrant-section="${key}">
+    ${appIcon(icon)}<span><strong>${th(vagrantSections[key][0])}</strong>
+      <small>${th(vagrantSections[key][1])}</small></span>${appIcon('chevronRight')}</button>`;
+  const menu = `<div class="guide-vagrant-menu">${tile('scarce', 'bird')}${tile('extreme', 'star')}
+    <a class="guide-vagrant-archive" href="#guideVagrantTitle" data-vagrant-section="historic">
+      ${appIcon('archive')}${th(vagrantSections.historic[0])}${appIcon('chevronRight')}</a></div>`;
+  const rule = section === 'scarce' ? th('Vanaf {count} aanvaarde CDNA-gevallen', {count:EXTREME_CASE_LIMIT + 1})
+    : section === 'extreme' ? th('1–{count} aanvaarde CDNA-gevallen', {count:EXTREME_CASE_LIMIT}) : '';
+  list.innerHTML = `<section class="guide-vagrant-page" aria-labelledby="guideVagrantTitle">
+    ${section ? `<button type="button" class="guide-vagrant-back" data-vagrant-back>${appIcon('arrowLeft')}${th('Terug naar Bijzondere gasten')}</button>` : ''}
+    <h2 id="guideVagrantTitle" tabindex="-1">${th(title)}</h2>
+    <p class="guide-vagrant-intro">${th(description)}</p>
+    ${section || query ? `<div class="guide-vagrant-results">
+      ${rule ? `<p class="guide-vagrant-source">${rule}</p>` : ''}
+      ${visible.length ? visible.map(vagrantRow).join('') : `<p>${th('Geen soorten gevonden binnen deze selectie.')}</p>`}
+    </div>` : menu}
+    ${source}
+  </section>`;
+  return visible.map(record => record.bird);
+}
+
+function vagrantRow({bird, count, historical, lastAccepted, assessmentEnd}) {
+  const total = th(count === 1 ? '1 aanvaard geval bij de CDNA' : '{count} aanvaarde gevallen bij de CDNA', {count});
+  const period = historical ? lastAccepted.slice(0, 4)
+    : assessmentEnd ? th('Beoordeling tot stopjaar {year}', {year:assessmentEnd})
+      : `${VAGRANT_SOURCE.startYear}–${VAGRANT_SOURCE.snapshot.slice(0, 4)}`;
+  return `<button type="button" class="guide-vagrant-row" data-guide-bird="${bird.id}">
+    ${appIcon('bird')}<span><strong>${escHtml(speciesName(bird))}</strong><em lang="la">${escHtml(bird.nameSci)}</em>
+    <small>${total} · ${period}</small></span>${appIcon('chevronRight')}</button>`;
 }
 
 function speciesBadge(bird) {
@@ -681,6 +706,8 @@ function bindEvents(el, ctx) {
     if (personal) ctx.pageBeforeCollection = ctx.pageLimit;
     if (!personal) ctx.lastCollection = ctx.collection;
     ctx.collection = personal ? ctx.lastCollection : '';
+    ctx.vagrantSection = '';
+    ctx.vagrantFocus = '';
     ctx.pageLimit = personal ? LIST_PAGE : ctx.pageBeforeCollection || LIST_PAGE;
     input.value = personal ? ctx.collectionQuery : _searchQuery;
     showFilters('');
@@ -697,6 +724,7 @@ function bindEvents(el, ctx) {
   function clearFilters() {
     ctx.group = '';
     ctx.groupScroll = undefined;
+    ctx.vagrantSection = '';
     _currentCategory = ALL;
     _currentRegions = [];
     _seasons = [];
@@ -738,7 +766,13 @@ function bindEvents(el, ctx) {
   }
   el.addEventListener('change',event => {
     const control = event.target;
-    if (control.id === 'guideGroupFilter') { ctx.group = control.value; ctx.groupScroll = undefined; change(); }
+    if (control.id === 'guideGroupFilter') {
+      ctx.group = control.value;
+      ctx.groupScroll = undefined;
+      ctx.vagrantSection = '';
+      ctx.vagrantFocus = '';
+      change();
+    }
     if (control.id === 'guideLetter' && control.value) jumpToLetter(control.value);
   },{signal});
   el.addEventListener('error', event => {
@@ -752,14 +786,24 @@ function bindEvents(el, ctx) {
       });
       return;
     }
-    const button = event.target.closest('button');
+    const button = event.target.closest('button, a[data-vagrant-section]');
     if (!button) {
       const row = event.target.closest('.species-row');
       if (row) openResult(row.dataset.id, row.querySelector('.species-row__name'));
       return;
     }
     const {quickFilter, guideView, guideLayout, guideTab, collection, guideClear, guideGroup,
-      cat, region, season, guideBird, guideRecentBird} = button.dataset;
+      cat, region, season, guideBird, guideRecentBird, vagrantSection} = button.dataset;
+    if (button.hasAttribute('data-vagrant-back')) { history.back(); return; }
+    if (vagrantSection) {
+      event.preventDefault();
+      ctx.vagrantFocus = vagrantSection;
+      rememberGuide(ctx);
+      const target = guideTarget(ctx);
+      target.guideState.vagrantSection = vagrantSection;
+      ctx.onSearchSelect?.({route:'species', ...target, section:'guideVagrantTitle'});
+      return;
+    }
     if (guideTab) { selectMainTab(guideTab); return; }
     if (quickFilter) { showFilters(ctx.filterMode === quickFilter ? '' : quickFilter,button); return; }
     if (guideLayout) { changeLayout(guideLayout); return; }
@@ -771,8 +815,23 @@ function bindEvents(el, ctx) {
       change();
       return;
     }
-    if (collection) { ctx.collection = collection; ctx.lastCollection = collection; change(); return; }
-    if (guideGroup) { ctx.group = guideGroup; ctx.groupScroll = undefined; change(); return; }
+    if (collection) {
+      ctx.collection = collection;
+      ctx.lastCollection = collection;
+      ctx.vagrantSection = '';
+      ctx.vagrantFocus = '';
+      change();
+      return;
+    }
+    if (guideGroup) {
+      ctx[groupKey(ctx)] = guideGroup;
+      ctx[ctx.collection === 'groups' ? 'collectionGroupScroll' : 'groupScroll'] = undefined;
+      ctx.vagrantSection = '';
+      ctx.vagrantFocus = '';
+      change();
+      if (guideGroup === VAGRANT_GROUP.id) el.querySelector('#guideVagrantTitle').focus({preventScroll:true});
+      return;
+    }
     if (guideClear) {
       if (guideClear === 'group') { ctx.group = ''; ctx.groupScroll = undefined; }
       if (guideClear === 'status') _currentCategory = ALL;
@@ -851,6 +910,7 @@ function bindEvents(el, ctx) {
       case 'speciesOpenMedia': ctx.onSearchSelect?.({route:'media'}); break;
     }
   },{signal});
+
 }
 
 function toggleGuideFavorite(el,speciesId) {

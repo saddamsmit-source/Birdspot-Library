@@ -3,7 +3,6 @@ import { assetUrl } from '../../utils/assetUrl.js';
 import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
 import { guideThumbnail } from '../species/detailSections.js';
-import { traitIcon } from './icons.js';
 import { identifyBirds, supportedTraitValues } from './match.js';
 
 const sizes = [
@@ -11,9 +10,9 @@ const sizes = [
   ['large', 'Groot', '41–80 cm'], ['veryLarge', 'Zeer groot', '81–170 cm'],
 ];
 const colors = [
-  ['white', 'Wit', '#faf1dd'], ['gray', 'Grijs', '#999b99'], ['black', 'Zwart', '#151514'],
-  ['brown', 'Bruin', '#916746'], ['beige', 'Beige', '#cbb38c'], ['yellow', 'Geel', '#ffcc42'],
-  ['orange', 'Oranje', '#e78b38'], ['red', 'Rood', '#b75545'], ['green', 'Groen', '#77844b'], ['blue', 'Blauw', '#82a8bf'],
+  ['white', 'Wit', '#f4f4f1'], ['gray', 'Grijs', '#9c9e9d'], ['black', 'Zwart', '#101111'],
+  ['brown', 'Bruin', '#874625'], ['beige', 'Beige', '#e3c696'], ['yellow', 'Geel', '#ffcf2d'],
+  ['orange', 'Oranje', '#ff871c'], ['red', 'Rood', '#c63532'], ['green', 'Groen', '#44872a'], ['blue', 'Blauw', '#3294e9'],
 ];
 const legs = [
   ['short', 'Kort', '1–3 cm'], ['medium', 'Middellang', '3–6 cm'],
@@ -50,23 +49,24 @@ const multiChoiceNotices = {
 
 function button(field, [key, label, detail]) {
   const art = field === 'colors'
-    ? `<span class="identify-swatch" style="--swatch:${detail}"></span>`
-    : traitIcon(field, key);
-  const check = multiChoiceNotices[field] ? `<span class="identify-check">${appIcon('check')}</span>` : '';
+    ? `<span class="identify-swatch" aria-hidden="true" style="--swatch:${detail}"></span>`
+    : `<img class="identify-art" alt="" decoding="async" src="${assetUrl(`assets/identify/${field}-${key}.webp`)}">`;
   return `<button class="identify-choice" type="button" aria-pressed="false" data-field="${field}" data-key="${key}">
-    ${art}${check}<span>${th(label)}</span>${field === 'size' || field === 'legs' ? `<small>${detail}</small>` : ''}
+    ${art}<span class="identify-check" aria-hidden="true">${appIcon('check')}</span>
+    <span class="identify-label">${th(label)}</span>${field === 'size' || field === 'legs' ? `<small>${detail}</small>` : ''}
   </button>`;
 }
 
-function choiceGrid(field, items, wrap = false) {
-  return `<div class="identify-grid identify-grid--${field}${wrap ? ' identify-grid--wrap' : ''}">${items.map(item => button(field, item)).join('')}</div>`;
+function choiceGrid(field, items, context = false) {
+  return `<div class="identify-grid identify-grid--${field}${context ? ' identify-grid--context' : ''}">${items.map(item => button(field, item)).join('')}</div>`;
 }
 
 function group(field) {
   const [label, items] = groups[field];
   return `<section class="identify-group" aria-labelledby="identify-${field}"><div class="identify-rule">
     <h2 id="identify-${field}">${th(label)}</h2>${field === 'colors' ? `<small>${th('Max. 2 kleuren')}</small>` : ''}
-    </div>${choiceGrid(field, items)}${field === 'legs' ? ("<p class=\"identify-estimate\">" + th("Schat de zichtbare poten. Bij twijfel tellen andere kenmerken mee.") + "</p>") : ''}
+    </div>${choiceGrid(field, items)}${field === 'colors' ? '<p class="identify-notice" data-limit-notice="colors" role="status"></p>' : ''}
+    ${field === 'legs' ? ("<p class=\"identify-estimate\">" + th("Schat de zichtbare poten. Bij twijfel tellen andere kenmerken mee.") + "</p>") : ''}
     ${field === 'size' ? ("<p class=\"identify-estimate\">" + th("Geschatte lichaamslengte, van snavelpunt tot staartpunt.") + "</p>") : ''}</section>`;
 }
 
@@ -137,7 +137,6 @@ export function renderIdentify(el, { identifyChoices, identifyOpen, identifyResu
       <div class="identify-heading"><h1 tabindex="-1">${th("Vogel vinden")}</h1><button type="button" data-identify-clear>${th("Wis keuzes")}</button>
         <p>${th("Kies wat je hebt gezien.")}</p></div>
       ${['size', 'colors', 'legs', 'bill'].map(group).join('')}
-      <p class="identify-notice" data-limit-notice="colors" role="status"></p>
       <div class="identify-folds">${contextGroup('habitat')}${tailGroup()}${contextGroup('behavior')}</div>
       <section class="identify-results" aria-labelledby="identifyResultHeading" hidden></section>
     </div>

@@ -1,5 +1,6 @@
 import { speciesName, speciesNames, t, th } from '../../services/locale.js';
 import { SPECIES } from '../../data/species.js';
+import { VAGRANT_GROUP } from '../../data/vagrants.js';
 import { getSightingsSnapshot } from '../../data/sightings.js';
 import { loadPlaces } from '../../data/places.js';
 import { getMediaMetadata } from '../../data/db.js';
@@ -37,6 +38,7 @@ const shortcuts = [
   ['Gouden uur', 'Bekijk licht rond zonsopkomst en zonsondergang', { route: 'home', section: 'sunSection', weatherOpen: true }, 'zon gouden uur golden hour zonsopkomst zonsondergang fotografie', 'sun'],
   ['Weercondities', 'Bekijk het weer op het dashboard', { route: 'home', section: 'weatherSection', weatherOpen: true }, 'weer wind temperatuur neerslag', 'cloud'],
   ['Waarnemingen per maand', 'Bekijk de maandgrafiek op Home', { route: 'home', section: 'monthlySection', monthsOpen: true }, 'maand grafiek trend waarnemingen', 'calendar'],
+  [VAGRANT_GROUP.label, 'Dwaalgasten in Nederland', { route: 'species', guideState: { view: 'Groepen', group: VAGRANT_GROUP.id } }, 'dwaalgasten vagrants irrgäste', 'bird'],
 ];
 const speciesById = new Map(SPECIES.map(species => [species.id, species]));
 const normalize = normalizeSearch;
