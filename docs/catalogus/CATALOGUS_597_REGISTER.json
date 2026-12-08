@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 11,
   "technisch_getoetst": 11,
-  "eigenaar_geaccepteerd": 10,
+  "eigenaar_geaccepteerd": 11,
   "volgende_id": "sp012"
  },
  "batches": [
@@ -76,13 +76,16 @@
    "bereik": "sp011",
    "datum": "2026-12-08",
    "dossier": "docs/catalogus/CATALOGUS_B05_SP011_2026-12-08_DRAFT.md",
-   "status": "CONCEPT · R1 · WACHT OP AKKOORD",
+   "status": "GEACCEPTEERD ALS WERKCHECKPOINT",
    "release": "HOLD",
    "behandelt": [
     "B04-10",
     "B04-12"
    ],
-   "revisie": "R1 · 08-12-2026"
+   "revisie": "R1 · 08-12-2026",
+   "akkoord": "eigenaar 08-12-2026 op 5aa10c08aaec5c17d19f92ee235e99f68882171f",
+   "ci": "64/64 GitHub-checks geslaagd op 5aa10c08aaec5c17d19f92ee235e99f68882171f",
+   "na_akkoord": "B05-4 lokale steekproefgemiddelden Doñana (Palomino 2016, tabel 1, naar Sergio et al. 2007); jaarling iris derde kalenderjaar"
   }
  ],
  "soorten": {
@@ -310,7 +313,7 @@
    "uitkomst": {
     "identiteit": "VERIFIED (GBIF 5229167)",
     "herkenning": "HERSCHREVEN (species.js; geen kennisprofiel, KB-01): volwassen, jong, tweede kalenderjaar; zit en vlucht",
-    "maten": "GECORRIGEERD (55–60 cm, 135–155 cm NAT_BRIS/ON; gewicht 630–940 g mannetjes; vrouwtjes open B05-4: Sergio tabel 2 BLOCKED, Brooke tabel II niet aan geslacht te koppelen)",
+    "maten": "GECORRIGEERD (55–60 cm, 135–155 cm; gewicht 630–940 g mannetjes; Doñana-gemiddelden man 796,1 g, vrouw 914,7 g als lokale steekproef; B05-4 open)",
     "kleden": "AANGEVULD (volwassen, jong; jaarling voorjaar en najaar tweede kalenderjaar, R1; geslachten gelijk)",
     "leefgebied": "AANGEVULD (bos toegevoegd, VB; B05-3)",
     "leefwijze": "GECORRIGEERD (Sovon broedwaarden; VB zelfstandigheid, trek, geluid; voedsel R1 volgens VB en Naturalis BRIS)",
@@ -388,6 +391,16 @@
    "datum": "2026-12-08",
    "punt": "B04-12",
    "besluit": "Context bovenste vergelijkingstabel meenemen in B05"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B05-R1",
+   "besluit": "Geaccepteerd als werkcheckpoint op 5aa10c0 (CI 64/64)"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B05-4",
+   "besluit": "Doñana-gemiddelden (man 796,1 g n=38; vrouw 914,7 g n=51) registreren als lokale steekproefgemiddelden; appbereik blijft mannetjes; open voor representatief vrouwtjesbereik"
   }
  ]
 }

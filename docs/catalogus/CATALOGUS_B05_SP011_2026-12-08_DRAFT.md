@@ -7,7 +7,7 @@
 | Branch | `claude/aviandra-catalogus-b01-20261207` · PR #490 (concept) · writerclaim Claude actief |
 | Eigenaarbesluiten | ANWB NOT TESTED; KB-01 (geen kennisprofiel zonder gidsfoto); B01-8 open; B04-12 naar B05 |
 | Beoordelaar | Claude (Opus 5.5) — eigen beoordeling, geen onafhankelijke review |
-| Status | **CONCEPT · R1 · WACHT OP AKKOORD** · 0 volledig geverifieerd · release HOLD |
+| Status | **GEACCEPTEERD ALS WERKCHECKPOINT** door de eigenaar (08-12-2026, opdracht B06) op `5aa10c08aaec5c17d19f92ee235e99f68882171f` · CI 64/64 · 11/597 behandeld en geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 Sp011 heeft geen gidsfoto en daarom geen kennisprofiel (KB-01). Herkenning, kleed, maten, leefgebied en verspreiding staan in `species.js`; leefwijze in `species_life.json`; de vergelijking met Rode Wouw in drie tekstparen in `guideComparisons.js`.
 
@@ -176,7 +176,7 @@ Paar met **Rode Wouw** in dezelfde leeftijd en kijkhoek: zie B04 §4.
 | B05-1 | ANWB-passage Zwarte Wouw NOT TESTED | Rechtmatig exemplaar |
 | B05-2 | Geen kennisprofiel: KB-01 vraagt eerst een gidsfoto | Eigenaar: gidsfoto of besluit |
 | B05-3 | `regions` + `bos` (VB): sp011 verschijnt nu ook onder **Bos** | Eigenaar: vindbaarheid bevestigen |
-| B05-4 | Gewicht vrouwtjes: Sergio et al. 2007 tabel 2 BLOCKED (Wiley en CSIC niet bereikbaar); Brooke 1974 tabel II gelezen maar de OCR koppelt gewichten niet aan geslacht of bron (§12). Geen vrouwtjeswaarde ingevuld | Eigenaar: pdf of paginabeeld van Sergio tabel 2 of Brooke tabel II aanleveren |
+| B05-4 | Gewicht vrouwtjes. Lokale steekproefgemiddelden Doñana (Sergio et al. 2007 via Palomino 2016, tabel 1; §13): man 796,1 g (n=38), vrouw 914,7 g (n=51), vóór de eileg. Geen representatief vrouwtjesbereik; appbereik blijft voor mannetjes | Open: representatief vrouwtjesbereik |
 | B05-5 | Jaarrondlaag wijkt in 3 van 4 vakken af (975, 1039, 1290); maandlaag past | Onder B01-8 |
 | B05-6 | Bovenste vergelijkingstabel staat onder de knop *Mannetje* en wordt onder *Meer gecontroleerde kenmerken* herhaald. De context staat nu in de eerste rij; knop en herhaling vragen een weergavewijziging | Eigenaar: weergavewijziging (buiten opdracht) |
 | B04-10 | Blasco-Zumeta-lengte 59–66 cm identiek in beide wouwbestanden; sjabloonfout onbevestigd; niet gebruikt | Gesloten voor de app; bronopmerking blijft |
@@ -250,5 +250,19 @@ Uitkomst: **geen vrouwtjeswaarde ingevuld**. Geen gelezen passage koppelt een be
 | `tools/species/species_life.json` → `src/data/speciesLife.js` | sp011 `diet` |
 | `src/data/species.js` | sp011 `plumage.jaarling` |
 | dit dossier, `CATALOGUS_597_REGISTER.json`, `docs/catalogus/b05/r1/` | bronverantwoording, B05-4, browserbewijs |
+
+## 13. Eigenaarakkoord en B05-precisering · 08-12-2026
+
+De eigenaar accepteert B05-R1 als werkcheckpoint op `5aa10c08aaec5c17d19f92ee235e99f68882171f` (CI 64/64). Stand: **11/597 behandeld, 11 geaccepteerd als werkcheckpoint, 0 volledig geverifieerd.** Release HOLD. Overige B05-openpunten blijven in het register.
+
+### 13.1 B05-4 · lokale steekproefgemiddelden
+
+[Palomino, D. (2016). Milano negro – *Milvus migrans*. In: Salvador, A. & Morales, M. B. (Eds.), Enciclopedia Virtual de los Vertebrados Españoles, Museo Nacional de Ciencias Naturales](https://www.vertebradosibericos.org/aves/identificacion/milmigid.html), geraadpleegd 08-12-2026. Tabel 1: "Biometría y masa corporal de machos (n= 38) y hembras (n= 51) de Doñana (Sergio et al., 2007)." Lichaamsmassa mannetjes 796,1 + 15,3 g, vrouwtjes 914,7 + 13,4 g. Het teken voor de spreiding is als "+" weergegeven (waarschijnlijk ±); of het SD of SE is staat er niet; geen bereik. Gemeten "inmediatamente anteriores a comenzar las puestas" (vlak vóór de eileg), Doñana, Zuidwest-Spanje; ondersoort *M. m. migrans*. Oorspronkelijke bron: [Sergio et al. 2007, *Ethology* 113: 1141–1150](https://doi.org/10.1111/j.1439-0310.2007.01417.x) (tabel 2 zelf niet gelezen, B05-R1).
+
+Geregistreerd als **lokale steekproefgemiddelden**, niet als bereik. Het appveld blijft "ca. 630–940 g (mannetjes)". B05-4 blijft open voor een representatief vrouwtjesbereik.
+
+### 13.2 Jaarling · iris
+
+Jaarlingveld aangevuld: de iris wordt pas later licht; lichtbruin kan voorkomen bij vogels in het derde kalenderjaar, die ook aan hun veren op leeftijd te brengen zijn; iriskleur is alleen ondersteunend (BZ_ZWWOUW: derde jaar "iris light brown", met verenkenmerken). De beschrijvingen van voorjaar en najaar van het tweede kalenderjaar zijn ongewijzigd.
 
 Einde dossier · B05 · sp011
