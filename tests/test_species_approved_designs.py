@@ -34,7 +34,12 @@ def assert_accessibility(page, selector):
 
 
 def verify_comparison(page, detail):
-    detail.get_by_role('button', name='Foto 2 · Juveniel',exact=True).click()
+    juvenile = detail.get_by_role('button',name='Foto 2 · Juveniel',exact=True)
+    source = juvenile.get_attribute('data-gallery-image')
+    juvenile.click()
+    viewer = page.locator('.sd-photo-viewer.is-guide-viewer')
+    expect(viewer.locator('.sd-photo-frame img')).to_have_attribute('src',source)
+    viewer.get_by_role('button',name='Sluit foto',exact=True).click()
     detail.get_by_role('tab', name='Leefwijze', exact=True).click()
     trigger = detail.get_by_role('button', name='Vergelijk met Koolmees', exact=True)
     trigger.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")

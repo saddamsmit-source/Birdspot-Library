@@ -212,14 +212,14 @@ def browser_checks():
                                 if(!img.getAttribute('src') && img.dataset.src)img.src=img.dataset.src;
                                 await img.decode();
                                 return {ok:img.complete&&img.naturalWidth>0,
-                                        src:img.currentSrc,alt:img.alt};
+                                        src:img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc,alt:img.alt};
                             }""")
                             assert h["ok"] and h["alt"] and h["src"].endswith(bird["hero"]), (sid,h)
                             panel=page.locator("#sdPanel-herkenning")
                             expect(panel).to_have_count(1)
                             # Never count a source metadata reference as a second image.
                             shown=gallery(panel,additional=True).locator("img").evaluate_all(
-                                """imgs=>imgs.map(img=>img.currentSrc||img.getAttribute('src'))"""
+                                """imgs=>imgs.map(img=>img.closest('[data-gallery-image]').dataset.galleryImage)"""
                             )
                             assert not any(src.endswith(bird["hero"]) for src in shown), (
                                 sid, "Duplicate flight/hero photograph visible in gallery"
@@ -230,21 +230,21 @@ def browser_checks():
                                 f=flights.first.evaluate("""async img=>{
                                     img.loading='eager';await img.decode();
                                     return {ok:img.complete&&img.naturalWidth>0,
-                                            src:img.currentSrc,alt:img.alt};
+                                            src:img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc,alt:img.alt};
                                 }""")
                                 assert f["ok"] and f["alt"] and f["src"].endswith(bird["flight"])
                             if sid == "sp128":
                                 flights=gallery(panel,"flight",additional=True).locator("img")
                                 expect(flights).to_have_count(2)
-                                observed = flights.evaluate_all("""imgs=>imgs.map(img=>img.getAttribute('src'))""")
+                                observed = flights.evaluate_all("""imgs=>imgs.map(img=>img.closest('[data-gallery-image]').dataset.galleryImage)""")
                                 assert all(any(src.endswith(path) for src in observed) for path in bird["flights"]), (sid,observed)
                                 juv=gallery(panel,"juv",additional=True).locator("img")
                                 expect(juv).to_have_count(1)
-                                assert juv.get_attribute("src").endswith(bird["juvenile"])
+                                assert gallery(panel,"juv",additional=True).get_attribute("data-gallery-image").endswith(bird["juvenile"])
                                 poses=gallery(panel,"other",additional=True).locator("img")
                                 # Donspulletjes must be discoverable without lying about their age.
                                 assert any((src or "").endswith(bird["chick"]) for src in poses.evaluate_all(
-                                    """imgs=>imgs.map(img=>img.getAttribute('src'))"""
+                                    """imgs=>imgs.map(img=>img.closest('[data-gallery-image]').dataset.galleryImage)"""
                                 )), (sid,"chick photo missing in behavior section")
                             if sid == "sp170":
                                 assert not any(src.endswith(bird["hero"]) for src in shown)
