@@ -1,13 +1,15 @@
 async ({ action, birds = [] }) => {
     if (action === 'inventory') {
-        const [catalogue, guide, annual, temporal] = await Promise.all([
+        const [catalogue, guide, annual, temporal, media, heroSets] = await Promise.all([
             import('/src/data/species.js'), import('/src/features/species/detailSections.js'),
             import('/src/data/speciesDistribution.js'), import('/src/data/speciesMonthMaps.js'),
+            import('/src/features/species/guideMedia.js'), import('/src/features/species/guideHeroSets.js'),
         ]);
         return catalogue.SPECIES.map(bird => ({
             id: bird.id,
             name: bird.nameNL,
-            photos: guide.guideOverviewPhotos(bird).length,
+            photos: guide.guideOverviewPhotos(bird).length +
+                heroSets.releasedGuidePhotos(bird.id, media.GUIDE_ILLUSTRATIONS).length,
             layers: [
                 ...(temporal.MONTH_MAPS[bird.id]?.some(Boolean) ? ['records'] : []),
                 ...(annual.DISTRIBUTION[bird.id] ? ['annual'] : []),
