@@ -139,6 +139,8 @@ def main():
                 p.locator('#profileOpenSettings').click()
                 p.locator('.profile-appearance label:has(input[value="medium"])').click()
                 p.locator('html[lang=de][data-theme=medium]').wait_for(state='attached')
+                p.locator('#screen-profile .profile-back').click()
+                p.locator('#appVersion:visible').wait_for()
             before = snapshot(p)
             assert set(SEED_LS) <= set(before["ls"]) and before["photos"][0]["id"] == "ruf1", "RU-01 seed niet vastgelegd"
             print(f"RU-01 OK — basisversie {base_version} ({BASE_REF}) met {len(before['ls'])} localStorage-sleutels en {len(before['photos'])} foto")
