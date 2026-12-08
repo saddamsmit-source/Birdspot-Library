@@ -1057,7 +1057,8 @@ export const GUIDE_COMPARISONS = [
   {
     // Catalogus B04 (07-12-2026): tekstparen zonder gidsfoto's, per leeftijd en kijkhoek (max. drie rijen per paar).
     // Bronnen: BG_KITES (Forsman, BirdGuides 2019), BZ_ROWOUW, BZ_ZWWOUW (Blasco-Zumeta), VB_ROWOUW, VB_ZWWOUW (Vogelbescherming).
-    label: 'Rode Wouw en Zwarte Wouw · volwassen van onderen',
+    label: 'Rode Wouw en Zwarte Wouw · volwassen · van onderen in vlucht',
+    tabLabel: 'Volwassen · van onderen in vlucht',
     reciprocalText: true,
     birds: [
       {id: 'sp010', source: 'rode-wouw', textOnly: true, marks: 'Lange, smalle, geknikte vleugels en een lange, diep gevorkte roestrode staart. Scherp begrensd wit handpenvenster en een bijna witte kop.'},
@@ -1071,7 +1072,8 @@ export const GUIDE_COMPARISONS = [
     tip: 'Een gespreide staart van Zwarte Wouw kan recht lijken. Combineer de staart met de vleugelvorm en de ondervleugel.',
   },
   {
-    label: 'Rode Wouw en Zwarte Wouw · volwassen van boven en in zit',
+    label: 'Rode Wouw en Zwarte Wouw · volwassen · van boven en in zit',
+    tabLabel: 'Volwassen · van boven en in zit',
     reciprocalText: true,
     birds: [
       {id: 'sp010', source: 'rode-wouw', textOnly: true, marks: 'Van boven bovenvleugeldekveren met zwarte centra en een heldere kaneelrode staart. In zit steekt de staart ver voorbij de vleugelpunten.'},
@@ -1085,18 +1087,19 @@ export const GUIDE_COMPARISONS = [
     tip: 'In zit is de verhouding tussen staart en vleugelpunten het snelste verschil.',
   },
   {
-    label: 'Rode Wouw en Zwarte Wouw · jong',
+    label: 'Rode Wouw en Zwarte Wouw · jong (eerste jaar) · van onderen en in zit',
+    tabLabel: 'Jong (eerste jaar) · van onderen en in zit',
     reciprocalText: true,
     birds: [
-      {id: 'sp010', source: 'rode-wouw', textOnly: true, marks: 'Minder extreem van vorm dan volwassen: kortere staart met ondiepere vork, maar nog langer gevleugeld en gestaart dan elke Zwarte Wouw. Bleke lengtestrepen en zeer lichte onderstaart.'},
-      {id: 'sp011', source: 'zwarte-wouw', textOnly: true, marks: 'Roomkleurige kop met donker oogmasker en altijd een donker oog. In vers kleed overal lichte vlekjes.'},
+      {id: 'sp010', source: 'rode-wouw', textOnly: true, marks: 'Minder extreem van vorm dan volwassen: kortere staart met ondiepere vork, maar nog langer gevleugeld en gestaart dan elke Zwarte Wouw. Van onderen een wit, scherp begrensd handpenvenster, een bleke borst met smalle donkere lengtestreepjes en een zeer lichte onderstaart.'},
+      {id: 'sp011', source: 'zwarte-wouw', textOnly: true, marks: 'Grijzig, grof gebandeerd handpenvenster en een donkere, gebandeerde staart. In vers jeugdkleed overal lichte vlekjes en een roomkleurige kop met donker oogmasker; dat slijt in de eerste winter.'},
     ],
     rows: [
-      {label: 'Vorm', values: ['Kortere staart met ondiepere vork dan volwassen; toch langer gevleugeld en gestaart dan Zwarte Wouw; in zit steekt de staart voorbij de vleugels', 'Kort, ondiep gevorkt; in zit staart- en vleugelpunten vrijwel gelijk']},
-      {label: 'Onderzijde', values: ['Bleke lengtestrepen; zeer lichte onderstaartdekveren', 'Overal lichte vlekjes; handpenvenster grijzig en grof gebandeerd']},
-      {label: 'Kop en oog', values: ['Iris bruin tot bruingrijs', 'Roomkleurige kop met donker oogmasker; oog altijd donker']},
+      {label: 'Handpenvenster (van onderen)', values: ['Wit en scherp begrensd', 'Grijzer en grof gebandeerd']},
+      {label: 'Borst en kop (van onderen)', values: ['Bleke borst met smalle donkere lengtestreepjes', 'In vers jeugdkleed overal lichte vlekjes; roomkleurige kop met donker oogmasker']},
+      {label: 'In zit (dichtbij)', values: ['Staart steekt voorbij de vleugelpunten; iris bruin tot bruingrijs', 'Staart- en vleugelpunten vrijwel gelijk; oog donkerbruin']},
     ],
-    tip: 'Valkuil: bij een jonge Rode Wouw is de staartvork ondieper. Let dan op de langere vleugels en staart, de staart voorbij de vleugelpunten in zit en het kleed.',
+    tip: 'Valkuil: bij een jonge Rode Wouw is de staartvork ondieper. Combineer dan het handpenvenster, de langere vleugels en staart en, in zit, de staart voorbij de vleugelpunten.',
   },
   {
     label: 'Grote Zilverreiger en Lepelaar · veldkenmerken',

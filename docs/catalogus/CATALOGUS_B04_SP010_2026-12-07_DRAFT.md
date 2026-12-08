@@ -7,7 +7,7 @@
 | Branch | `claude/aviandra-catalogus-b01-20261207` · PR #490 (concept) · writerclaim Claude actief |
 | Eigenaarbesluiten | ANWB NOT TESTED; KB-01 (geen kennisprofiel zonder gidsfoto, besluit 10-11-2026); B01-8 en B02-5 open |
 | Beoordelaar | Claude (Opus 5.5) — eigen beoordeling, geen onafhankelijke review |
-| Status | **CONCEPT · WACHT OP AKKOORD** · 0 volledig geverifieerd · release HOLD |
+| Status | **CONCEPT · R1 · WACHT OP AKKOORD** · 0 volledig geverifieerd · release HOLD |
 
 Sp010 heeft geen gidsfoto en daarom geen kennisprofiel (KB-01). Herkenning, kleed, maten, leefgebied en verspreiding staan in `species.js`; leefwijze in `species_life.json`; de vergelijking met Zwarte Wouw als drie tekstparen in `guideComparisons.js` (bestaand patroon `reciprocalText` + `textOnly`).
 
@@ -58,30 +58,37 @@ Overlap: bij jonge Rode Wouw is de staartvork ondieper en een gespreide staart v
 
 **Suggestieverandering ter beoordeling (B04-7):** Rode Wouw kreeg eerst geen vergelijkingssuggestie, nu Zwarte Wouw; Zwarte Wouw eerst geen, nu Rode Wouw. Overige 595 suggestielijsten gelijk.
 
-## 4. Soortdossier voor eigen foto's en 3D
+## 4. Soortdossier voor eigen foto's en 3D (bijgewerkt in R1)
 
-**sp010 Rode Wouw** — ca. 60–70 cm, spanwijdte ca. 145–170 cm; lange, smalle, geknikte vleugels; lange, diep gevorkte staart die vaak gekanteld wordt (VB).
-- E · volwassen van onderen in vlucht: wit handpenvenster tot de achterrand, zwarte vleugelpunten, roestbruin lichaam met donkere schachtstrepen, bijna witte kop; paar met Zwarte Wouw in dezelfde hoek (BG_KITES, BZ_ROWOUW).
-- E · volwassen van boven: dekveren met zwarte centra, kaneelrode staart (BG_KITES).
-- E · zittend: staart ver voorbij de vleugelpunten (BG_KITES).
-- E · juveniel van onderen: bleke borst met smalle schachtstrepen, zeer lichte onderstaart, kortere staart met ondiepere vork; paar met jonge Zwarte Wouw (BZ_ROWOUW, BG_KITES).
-- B · iris per leeftijd (bruin → lichtgeel) en lichte toppen aan de dekveren van dichtbij (BZ_ROWOUW).
-- O · staart gekanteld tijdens het sturen. Geen man/vrouw-variant: het kleed is gelijk.
+**sp010 Rode Wouw** — ca. 60–70 cm, spanwijdte ca. 145–170 cm, gewicht ca. 840–1400 g; lange, smalle, geknikte vleugels; lange, diep gevorkte staart die vaak gekanteld wordt (VB). Geen man/vrouw-variant: het kleed is gelijk en de maten overlappen.
+
+| Kleed · kijkhoek | Moet zichtbaar zijn | Bron |
+|---|---|---|
+| Volwassen · van onderen in vlucht | wit handpenvenster tot de achterrand, scherp afgezet tegen donkere armpennen; zwarte vleugelpunten; roestbruin lichaam met donkere schachtstrepen; bijna witte kop; lange, diep gevorkte staart | BG_KITES, BZ_ROWOUW |
+| Volwassen · van boven | dekveren met zwarte centra; heldere kaneelrode staart | BG_KITES |
+| Volwassen · zittend | staart ver voorbij de vleugelpunten; lichtgele iris; gele snavelbasis | BG_KITES, BZ_ROWOUW |
+| Jong (eerste jaar) · van onderen in vlucht | wit, scherp begrensd handpenvenster; bleke borst met smalle donkere lengtestreepjes; zeer lichte onderstaart; kortere staart met ondiepere vork, toch langer gevleugeld en gestaart dan Zwarte Wouw | BG_KITES, BZ_ROWOUW |
+| Jong (eerste jaar) · zittend, dichtbij | staart voorbij de vleugelpunten; iris bruin tot bruingrijs; donkere snavelbasis; lichte toppen aan grote en handpendekveren (dunne lichte lijn) | BG_KITES, BZ_ROWOUW |
+| Jong · voorjaar | versleten, verbleekte bovenvleugeldekveren en dof gekleurde staart | BG_KITES |
+
+Paar met **Zwarte Wouw** in dezelfde leeftijd en kijkhoek: jong van onderen tegen een grijzig, grof gebandeerd handpenvenster, overal lichte vlekjes en een roomkleurige kop met donker oogmasker (vers jeugdkleed, slijt in de eerste winter); in zit staart- en vleugelpunten vrijwel gelijk en oog donkerbruin (BG_KITES, BZ_ZWWOUW). Matenbron Zwarte Wouw blijft open (B04-10, B05).
 
 ## 5. Open punten B04
 
 | ID | Punt | Kleinste vervolgactie |
 |---|---|---|
 | B04-1 | ANWB-passage Rode Wouw NOT TESTED | Rechtmatig exemplaar |
-| B04-2 | Sovon 2390 BLOCKED (serverfout ×3): trend, Rode Lijst, broedbiologie Sovon NOT TESTED | Later opnieuw lezen |
+| B04-2 | **Gesloten in R1:** Sovon 2390 gelezen op 08-12-2026 (§8.1) | — |
 | B04-3 | Geen kennisprofiel: KB-01 vraagt eerst een gidsfoto | Eigenaar: gidsfoto of besluit |
-| B04-4 | Vogellijst: maanden 'mrt-okt' terwijl GBIF ook nov–feb meldingen toont en VB 1–5 overwinteraars noemt | Lijstcontrole (`apply_status.py`), apart besluit |
-| B04-5 | Gewicht: één bereik (Oiseaux.net beschrijving), intern afwijkend van de eigen lijst; BTO alleen gemiddelde | Tweede bron met bereik |
-| B04-6 | Regio `rivierengebied` vervangen door `heide` (VB-leefgebied) | Eigenaar: bevestigen |
+| B04-4 | Vogellijst: maanden 'mrt-okt'. Sovon: het hele jaar te zien, voorjaarspiek maart–mei, najaarspiek oktober, overwintering schaars (1–5); VB: najaarstrek september–november; GBIF meldingen nov–feb. Lijstmaanden missen november en de schaarse winteraanwezigheid | Lijstcontrole via `vogellijst-nederland.json` en `apply_status.py`; eigenaarbesluit |
+| B04-5 | **Gesloten in R1:** gewicht ca. 840–1400 g volgens LIFE EUROKITE (§8.4) | — |
+| B04-6 | Regio `rivierengebied` vervangen door `heide`. Gevolg voor vindbaarheid: sp010 verschijnt onder **Heide** en verdwijnt uit **Water & moeras** (`rivierengebied` hoort bij die groep). VB noemt heide als deel van het halfopen landschap; rivierengebied wordt door geen gelezen bron als leefgebied genoemd | Eigenaar: vindbaarheid beslissen |
 | B04-7 | Nieuwe eerste suggestie Rode Wouw ↔ Zwarte Wouw | Eigenaar: beoordelen |
 | B04-8 | sp173 Bruine Kiekendief: vergelijking met Rode Wouw staat als 'Door de bron genoemd' | Bij sp173 |
 | B04-9 | Kaart: steekproef wijkt af van het B01–B03-patroon (som 144 tegen 154) | Onder B01-8 |
-| B04-10 | Blasco-Zumeta Black Kite noemt 59–66 cm, gelijk aan Red Kite: mogelijk sjabloonfout; niet gebruikt | Bij sp011 |
+| B04-10 | Blasco-Zumeta Black Kite noemt 59–66 cm, gelijk aan Red Kite: mogelijk sjabloonfout; niet gebruikt | **Open voor B05** (sp011) |
+| B04-11 | Broedbiologie: app volgt VB + BTO (31–32 dagen per ei, uitvliegen 50–60 dagen); Sovon noemt 2–3 eieren, broedduur 31–38 en nestjongenperiode 45–50 dagen | Eigenaar: bronbasis bevestigen of Sovon kiezen |
+| B04-12 | Vergelijkingsscherm toont bij tekstparen de eerste tabel bovenaan zonder kleed en kijkhoek (rol *Mannetje*) en herhaalt die onder *Meer gecontroleerde kenmerken*. Data kan dat niet oplossen; de labels onder *Meer gecontroleerde kenmerken* kloppen wel | Eigenaar: weergavewijziging (buiten deze opdracht) |
 | B01-8 / B02-5 / B01-10 | Kaartvakherbouw · naam Havik · `APP_VERSION` | Aparte besluiten |
 
 ## 6. Controles (lokaal, vóór push)
@@ -103,5 +110,88 @@ Overlap: bij jonge Rode Wouw is de staartvork ondieper en een gespreide staart v
 | `tools/species/species_life.json` → `speciesLife.js` | sp010: nest, legsel, uitvliegen, voedsel, trek, roep |
 | `src/features/species/guideComparisons.js` | drie nieuwe tekstparen Rode Wouw–Zwarte Wouw (bestaand datapatroon) |
 | `docs/catalogus/b04/kaartcontrole_gbif_maanden.json` | kaartbewijs |
+
+## 8. B04-R1 · 08-12-2026 (eigenaaropdracht B04-R1)
+
+Uitgevoerd op `0b04972` (laatst gecontroleerde kop; remote gelijk, PR #490 concept, writerclaim Claude). Raadpleegdatum alle bronnen hieronder: **08-12-2026**.
+
+### 8.1 Sovon 2390 (B04-2)
+
+[Sovon — Rode Wouw](https://stats.sovon.nl/stats/soort/2390/?language=dutch), geraadpleegd 08-12-2026. Pagina zonder bijwerkdatum.
+
+| Onderwerp | Sovon-passage |
+|---|---|
+| Broedpopulatie | "59 (2025)" |
+| Trend vanaf 1980 | "significante toename, >5% per jaar (++, minimaal verdubbeling in 15 jaar)" |
+| Trend laatste 12 jaar | idem: "significante toename, >5% per jaar" |
+| Winter | geschat maximum "1-5 (2012/13-2014/15)"; "Overwinterende vogels, een schaars fenomeen, bestrijken een groot gebied." Geen wintertrend op de pagina |
+| Doortrek | geschat maximum "1-100 (2007/08–2011/12)" |
+| Trek | "In het voorjaar trekken volwassen vogels vooral in maart […] mei"; "De najaarstrek piekt in oktober." |
+| Broedbiologie | "Eén broedsel per jaar, meestal 2-3 eieren, broedduur 31-38 dagen, nestjongenperiode 45-50 dagen." Eileg "van eind maart tot begin mei, vooral april." |
+| Rode Lijst | veld aanwezig, waarde "-" → **geen Rode Lijst-aanduiding overgenomen** (`redList` blijft leeg) |
+
+### 8.2 Voorkomen en trek
+
+`distribution` herschreven: halfopen landschap met bos en open terrein (VB: "Halfopen, laag gelegen of heuvelachtige bosrijke gebieden … liefst een combinatie met landbouwgebieden met extensieve beweiding met vee, of met heide"; in de winter ook meer open gebied); broedpopulatie 59 paar in 2025 met significante toename sinds 1980 en over de laatste twaalf jaar (Sovon); voorjaarstrek vooral maart–mei en dan ook in de noordwestelijke helft (VB: "In het voorjaar iets talrijker en dan ook in de noordwestelijke helft te zien, vooral van maart tot en met mei"; Sovon maart–mei); najaarstrek vooral door de zuidoostelijke helft, september–november (VB) met een piek in oktober (Sovon); overwintering schaars (Sovon, VB 1–5).
+
+Leefwijze `migration` gelijk getrokken: "Trekt over breed front naar zuidwest" (VB) plus dezelfde voor- en najaarstrek. De oude zin over Zweedse en Oost-/Midden-Europese vogels had geen gelezen bron en is vervallen. Verschil met de lijstmaanden mrt–okt: B04-4.
+
+### 8.3 Broedbiologie (B04-11)
+
+| Veld | App (VB + BTO) | VB | BTO | Sovon |
+|---|---|---|---|---|
+| Legsel | meestal 2 (1–3) | "meestal twee eieren" | "2 eggs", range "1-3" | "meestal 2-3 eieren" |
+| Broedduur | **31–32 dagen per ei** | "31-32 dagen per ei, begint na leg van eerste ei" | "31-32 days" | "31-38 dagen" |
+| Uitvliegen | **50–60 dagen** | "Jongen vliegen uit na 50-60 dagen" | "50-60 days" | nestjongenperiode "45-50 dagen" |
+| Zelfstandig | **pas 2–3 weken na het uitvliegen** (aparte zin) | "zijn pas zelfstandig na twee tot drie weken" | — | — |
+
+Keuze: VB en BTO vormen samen één samenhangende basis (zelfde waarden, VB definieert broedduur per ei en geeft de zelfstandigheid). Sovon meet anders: broedduur waarschijnlijk per legsel en *nestjongenperiode* tot het verlaten van het nest, wat korter kan zijn dan tot echt uitvliegen. Die definities staan niet expliciet op de Sovon-pagina; daarom alleen als afwijking vastgelegd.
+
+### 8.4 Maten en gewicht (B04-5)
+
+- Spanwijdte blijft **ca. 145–170 cm** (VB 143–171, Oiseaux.net 145–170; LIFE EUROKITE 145–165 valt erbinnen).
+- Gewicht **ca. 840–1400 g** volgens [LIFE EUROKITE, Rotmilanbuch p. 202](https://www.life-eurokite.eu/files/LIFE_EUROKITE_content/Rotmilanbuch/Rotmilanbuch_Seiten_175-205.pdf#page=27): "The females are in general larger and heavier (920 to 1,400 g) than the males (840 to 1,200 g)." Gekozen omdat het een gemeten bereik per geslacht uit een soortmonografie is; Oiseaux.net (800–1600 g in de beschrijving, 1071,8–1300 g in de eigen lijst) is breder en intern niet consistent; BTO geeft alleen een gemiddelde (1,1 kg). Het app-bereik is de omhullende van beide geslachten.
+- Kleedtekst: vrouwtjes gemiddeld groter en zwaarder, maar maten en gewicht overlappen en zijn in het veld niet bruikbaar voor geslachtsbepaling (LIFE EUROKITE; BZ_ROWOUW: "much overlap makes size an useless characteristic to sex individual specimens").
+
+### 8.5 Leefgebied en heide (B04-6)
+
+Heide staat in de tekst als onderdeel van het halfopen landschap met bos en open terrein, niet als zelfstandig leefgebied. De tag `heide` blijft staan; de eigenaar beslist over de vindbaarheid (B04-6).
+
+### 8.6 Determinatie Rode Wouw ↔ Zwarte Wouw
+
+Drie tekstparen behouden, elk drie rijen; nu met expliciet kleed en kijkhoek als tablabel (bestaand dataveld `tabLabel`):
+
+| Paar (tablabel) | Rijen |
+|---|---|
+| Volwassen · van onderen in vlucht | ongewijzigd: Staart · Ondervleugel · Kop |
+| Volwassen · van boven en in zit | ongewijzigd: Bovenvleugel · Staart van boven · In zit |
+| Jong (eerste jaar) · van onderen en in zit | **Handpenvenster (van onderen):** wit en scherp begrensd / grijzer en grof gebandeerd · **Borst en kop (van onderen):** bleke borst met smalle donkere lengtestreepjes / in vers jeugdkleed overal lichte vlekjes, roomkleurige kop met donker oogmasker · **In zit (dichtbij):** staart voorbij de vleugelpunten, iris bruin tot bruingrijs / staart- en vleugelpunten vrijwel gelijk, oog donkerbruin |
+
+Bronpassages jong: Forsman (BG_KITES) — Rode Wouw-venster "bright white", tot de achterrand en scherp afgezet; jonge Zwarte Wouw "the greyish and coarsely barred primary window", "light spots all over in fresh plumage", "creamy head with a dark eye-mask, but all these features will wear off during the first winter", "On perched juveniles the tail-tips and wing-tips are almost level", "Young Black Kites always have dark eyes"; jonge Rode Wouw "the underbody streaking is pale", "the tail projects beyond the wings", "first-year Red Kite still appears longer winged and longer tailed than any Black Kite". BZ_ROWOUW jong: "breast feathers mainly whitish with a narrow dark shaft streak", "brown or brownish-grey iris". BZ_ZWWOUW jong: "dark brown iris".
+
+Oogkleur staat in de zitrij (dichtbij), niet in de vluchtrijen; staartvork en vleugelverhoudingen staan in de soortregels en de tip, omdat ze bij jongen alleen in combinatie werken.
+
+Browsercontrole (390 px, `docs/catalogus/b04/vergelijking_r1_browser.json`, beelden `sp010-` en `sp011-verschillen-390.png`): Rode Wouw → eerste suggestie *Vergelijk met Zwarte Wouw*; Zwarte Wouw → *Vergelijk met Rode Wouw*. Onder *Meer gecontroleerde kenmerken* in beide richtingen drie tabellen met de juiste tablabels en negen rijen, kolommen in de juiste volgorde; 0 paginafouten. Beperking van het scherm: B04-12.
+
+### 8.7 Controles R1 (lokaal)
+
+| Controle | Uitkomst |
+|---|---|
+| Node `tests/*.mjs` | 76/76 |
+| `build_life.py` → `speciesLife.js`; `build_knowledge.py --check` | gelijk aan de bron; kennisbasis ongewijzigd (108 profielen) |
+| `test_species_data`, `test_species_detail`, `test_species_redesign` | geslaagd |
+| `test_f3_rev2_r01_browser` (beschermde F3-tekst), `test_kennisbaseline_browser`, `test_soortaudit_browser`, `test_guide_3d_comparison`, `test_lookalike_r11_browser` | geslaagd |
+| `test_lookalike_r10_browser`, `test_lookalike_r12_browser` | falen ook op de ongewijzigde kop `0b04972` (bestaand, niet in CI) |
+
+### 8.8 Gewijzigde bestanden R1
+
+| Bestand | Wijziging |
+|---|---|
+| `src/data/species.js` | sp010: gewicht, kleed volwassen (geslacht), kleed jong, verspreiding |
+| `tools/species/species_life.json` → `src/data/speciesLife.js` | sp010: broedduur per ei, uitvliegen + zelfstandig, trek |
+| `src/features/species/guideComparisons.js` | drie wouwparen: labels en `tabLabel`, jong paar herschreven |
+| `docs/catalogus/b04/` | browserbewijs vergelijking |
+
+Ongewijzigd: ontwerp, appfuncties, suggestielogica, kaartlagen en -logica, generatoren, tests, media, `APP_VERSION`, sp011-soortkaart (B05), statusvelden.
 
 Einde dossier · B04 · sp010

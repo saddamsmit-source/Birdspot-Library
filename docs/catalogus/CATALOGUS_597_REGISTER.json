@@ -58,8 +58,18 @@
    "bereik": "sp010",
    "datum": "2026-12-07",
    "dossier": "docs/catalogus/CATALOGUS_B04_SP010_2026-12-07_DRAFT.md",
-   "status": "CONCEPT · WACHT OP AKKOORD",
-   "release": "HOLD"
+   "status": "CONCEPT · R1 · WACHT OP AKKOORD",
+   "release": "HOLD",
+   "revisie": "R1 · 08-12-2026",
+   "open_besluiten": [
+    "B04-4",
+    "B04-6",
+    "B04-11",
+    "B04-12"
+   ],
+   "open_voor_B05": [
+    "B04-10"
+   ]
   }
  ],
  "soorten": {
@@ -264,31 +274,34 @@
    "uitkomst": {
     "identiteit": "VERIFIED (GBIF 5229168)",
     "herkenning": "HERSCHREVEN (species.js; geen kennisprofiel, KB-01)",
-    "maten": "GECORRIGEERD (spanwijdte); gewicht open (B04-5)",
-    "kleden": "AANGEVULD (volwassen, jong; geslachten gelijk)",
-    "leefgebied": "GECORRIGEERD (regio heide i.p.v. rivierengebied, B04-6)",
-    "leefwijze": "AANGEVULD (VB, BTO)",
-    "status": "Sovon BLOCKED (B04-2); lijstmaanden open (B04-4)",
-    "vergelijkingen": "Zwarte Wouw: drie tekstparen per leeftijd en kijkhoek; nieuwe suggestie (B04-7)",
+    "maten": "GECORRIGEERD (spanwijdte VB/ON; gewicht 840–1400 g LIFE EUROKITE, R1)",
+    "kleden": "AANGEVULD (volwassen, jong met handpenvenster; geslachten gelijk, maten overlappen)",
+    "leefgebied": "GECORRIGEERD (halfopen landschap met bos en open terrein; tag heide, vindbaarheid B04-6)",
+    "leefwijze": "BIJGEWERKT R1 (VB+BTO broedbiologie, Sovon-afwijking B04-11; trek Sovon/VB)",
+    "status": "Sovon gelezen 08-12-2026 (59 paar 2025, ++ sinds 1980 en 12 jaar, geen Rode Lijst-waarde); lijstmaanden open (B04-4)",
+    "vergelijkingen": "Zwarte Wouw: drie tekstparen met tablabel kleed · kijkhoek; jong paar herschreven (R1); suggestie beide richtingen (B04-7); schermbeperking B04-12",
     "kaart": "PARTIALLY TESTED (maandtotalen 12/12; steekproef vier vakken, B01-8)",
     "anwb": "NOT TESTED"
    },
    "open": [
     "B04-1",
-    "B04-2",
     "B04-3",
     "B04-4",
-    "B04-5",
     "B04-6",
     "B04-7",
     "B04-9",
+    "B04-10",
+    "B04-11",
+    "B04-12",
     "B01-8"
    ],
    "fotoDossier": "B04 §4"
   }
  },
  "opgeloste_punten": [
-  "B01-5 (R1)"
+  "B01-5 (R1)",
+  "B04-2 (R1)",
+  "B04-5 (R1)"
  ],
  "eigenaarbesluiten": [
   {
