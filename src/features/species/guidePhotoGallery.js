@@ -152,7 +152,8 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
       const template = document.createElement('template');
       template.innerHTML = photoInfoMarkup(photo);
       return {url:assetUrl(photo.image),preview:photo.preview && guideDisplaySource(photo),
-        alt:photo.alt || bird.nameNL,label,photoInfo:template.content.firstElementChild,trigger:stockButton};
+        alt:photo.alt ? t(photo.alt) : speciesName(bird),label:localizedPhotoLabel(label),
+        photoInfo:template.content.firstElementChild,trigger:stockButton};
     });
     const item = items[index];
     if (!item) return false;

@@ -5,6 +5,18 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.195 · Stadsduifillustraties
+
+[Concept-PR #504](https://github.com/saddamsmit-source/Birdspot-Library/pull/504)
+toont bij Stadsduif (sp001) zes door de eigenaar goedgekeurde AI-illustraties.
+De soortkaart opent met het zijaanzicht. De fotostrook toont de andere
+kijkhoek, het juveniel, de vrije vlucht en beide stedelijke habitats.
+De beeldinformatie bevat de herkomst en credits per referentiefoto.
+De vergroter gebruikt de native 4K-afbeelding met een compacte
+voorvertoning als terugval. De app laadt de voorvertoningen en miniaturen
+voor offlinegebruik vooraf. Bouwbasis is #500 (1.27.192).
+Vast appadres en publieke vrijgave **HOLD**.
+
 ## Aviandra 1.27.192 · Vogel vinden in vijf stappen en taalcorrecties
 
 [Concept-PR #500](https://github.com/saddamsmit-source/Birdspot-Library/pull/500)

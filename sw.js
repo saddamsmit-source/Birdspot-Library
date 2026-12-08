@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.192';
+const APP_VERSION = '1.27.195';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -299,7 +299,12 @@ async function precacheFieldGuideMedia() {
     const media = await caches.open(MEDIA_CACHE);
     const data = await (await fetch(atScope('assets/species/field-guide-media.json'), {cache:'no-cache'})).json();
     const variants = [...Object.values(data.plumage).flatMap(cards => Object.values(cards)), ...Object.values(data.poses || {}).flat()];
-    const urls = [...variants.map(photo => photo.image), ...Object.values(data.audio).flat().map(clip => clip.audio)];
+    const illustrations = Object.values(data.illustrations || {}).filter(set => set.released).flatMap(set => set.photos);
+    const urls = [
+      ...variants.map(photo => photo.image),
+      ...Object.values(data.audio).flat().map(clip => clip.audio),
+      ...illustrations.flatMap(image => [image.preview, image.thumb]),
+    ];
     await Promise.allSettled(urls.filter(Boolean).map(scopedAsset).map(async url => {
       if (!(await media.match(url))) await media.add(url);
     }));
