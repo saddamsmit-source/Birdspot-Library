@@ -1,3 +1,4 @@
+import { t } from '../../services/locale.js';
 import { SPECIES } from '../../data/species.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 
@@ -51,7 +52,7 @@ form.addEventListener('submit', async event => {
   let key = form.querySelector('input').value;
   items.replaceChildren();
   form.querySelector('input').value = '';
-  status.textContent = 'Inbox laden…';
+  status.textContent = t("Inbox laden…");
   const read = async (suffix = '') => {
     const response = await fetch(assetUrl('/api/photo-feedback' + suffix), {
       headers: {Authorization: `Bearer ${key}`}, signal, cache: 'no-store',
@@ -62,7 +63,7 @@ form.addEventListener('submit', async event => {
   };
   try {
     const {items: entries} = await read();
-    status.textContent = entries.length ? `${entries.length} ontvangen` : 'Nog geen fotovoorstellen.';
+    status.textContent = entries.length ? `${entries.length} ontvangen` : t("Nog geen fotovoorstellen.");
     for (const entry of entries) {
       const article = document.createElement('article');
       const button = document.createElement('button');
@@ -83,7 +84,7 @@ form.addEventListener('submit', async event => {
     }
   } catch (error) {
     key = '';
-    if (!signal.aborted) status.textContent = error instanceof SyntaxError ? 'De inbox is nog niet verbonden.' : error.message;
+    if (!signal.aborted) status.textContent = error instanceof SyntaxError ? t("De inbox is nog niet verbonden.") : error.message;
   }
 });
 
@@ -98,7 +99,7 @@ document.querySelector('#feedbackFile').addEventListener('change', async event =
     renderEntry(document.querySelector('#manualItems'), entry);
     status.textContent = '';
   } catch {
-    status.textContent = 'Dit fotovoorstel kon niet worden geopend.';
+    status.textContent = t("Dit fotovoorstel kon niet worden geopend.");
   } finally {
     event.target.value = '';
   }

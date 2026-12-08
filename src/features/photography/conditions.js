@@ -11,7 +11,7 @@ export function photoWeatherLocation(location) {
   let places = [];
   try { places = loadPlaces(); } catch (_) { /* De locatieaanduiding werkt ook zonder opgeslagen plekken. */ }
   const place = weatherPlace({ ...location, places });
-  return place ? [place.text, place.hint].filter(Boolean).join(' · ') : noLocationText(location.reason);
+  return place ? [place.text, place.hint && t(place.hint)].filter(Boolean).join(' · ') : t(noLocationText(location.reason));
 }
 
 export function currentPhotoTip(weather, profile) {

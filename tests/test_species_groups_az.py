@@ -24,7 +24,7 @@ import json
 import threading
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 from observation_test_controls import open_legacy_observation_form
 from guide_filter_controls import click_guide_filter
 
@@ -121,7 +121,11 @@ def main():
             page.locator('[data-guide-view="Groepen"]').click()
             groups = page.locator('[data-guide-group]').evaluate_all("nodes => nodes.map(n => n.dataset.guideGroup)")
             assert len(groups) > 1 and len(groups) == len(set(groups))
-            assert list(map(int, groups)) == sorted(map(int, groups))
+            assert groups[-1] == 'vagrants', "SG-04 aparte groep Dwaalgasten ontbreekt aan het eind"
+            regular_groups = list(map(int, groups[:-1]))
+            assert regular_groups == sorted(regular_groups), "SG-04 genummerde soortgroepen in bronvolgorde"
+            vagrants = page.locator('[data-guide-group="vagrants"]')
+            assert 'Dwaalgasten' in vagrants.inner_text()
             page.locator('[data-quick-filter="group"]').click()
             options = page.locator('#guideGroupFilter option').evaluate_all("nodes => nodes.slice(1).map(n => n.value)")
             assert options == groups, "Fotostrook en filter moeten dezelfde groepen gebruiken"
@@ -152,6 +156,26 @@ def main():
             page.locator(".signature-species-detail-overlay").wait_for(state="detached")
             search.fill("")
             print("SG-01/04/05/06 OK — gidsletters en vogelfamilies A-Z, bron-ID’s, zoeken en favorieten")
+
+            page.locator('[data-guide-view="Groepen"]').click()
+            # De aparte groep en Mijn soorten komen op dezelfde soort-ID uit.
+            vagrants.click()
+            search = page.locator("#speciesSearch")
+            for entry in ("Groepen", "Mijn soorten"):
+                if entry == "Mijn soorten":
+                    page.locator("#speciesCollection").click()
+                    page.locator('[data-collection="vagrants"]').click()
+                search.fill("Aythya collaris")
+                result = page.locator('#speciesList [data-guide-bird="sp362"]')
+                result.click()
+                expect(page.locator(".guide-detail.open")).to_have_attribute("data-species-id", "sp362")
+                page.go_back()
+                expect(search).to_have_value("Aythya collaris")
+                expect(result).to_be_focused()
+                selection = vagrants if entry == "Groepen" else page.locator('[data-collection="vagrants"]')
+                expect(selection).to_have_attribute("aria-pressed", "true")
+                search.clear()
+            page.locator("#guideCatalogue").click()
 
             # ── SG-02: soortkiezer bij waarneming loggen ────────────────
             page.locator('.nav-item[data-route="home"]').click()
@@ -186,23 +210,20 @@ def main():
             page.locator("#addSheetCancel").click()
 
             # ── SG-03: Profiel -> Mijn lijsten -> Alle soorten (regressie) ──
+            page.evaluate("""() => localStorage.setItem('birdspot-sightings', JSON.stringify({
+              schemaVersion: 2, sightings: [
+                {id:'sg-tit', speciesId:'sp030', speciesName:'Pimpelmees', date:'2026-12-02',
+                 count:1, observationMethod:'seen', photoIds:[]},
+                {id:'sg-duck', speciesId:'sp089', speciesName:'Wilde Eend', date:'2026-12-01',
+                 count:1, observationMethod:'seen', photoIds:[]}
+              ]
+            }))""")
             page.locator('[data-route="profile"]').click()
-            page.locator("#screen-profile").wait_for(timeout=10000)
-            lists_tab = page.locator('[data-profile-tab="lists"], .profile-tab[data-tab="lists"]').first
-            if lists_tab.count():
-                lists_tab.click()
-            all_species_entry = page.get_by_text("Alle soorten", exact=False).first
-            if all_species_entry.count():
-                all_species_entry.click()
-                page.locator(".profile-group-label").first.wait_for(timeout=8000)
-                profile_labels = page.eval_on_selector_all(
-                    ".profile-group-label", "els => els.map(e => e.textContent.trim())")
-                assert len(profile_labels) > 1, "SG-03 te weinig groepen in Mijn lijsten -> Alle soorten"
-                assert profile_labels == nl_sorted(profile_labels), \
-                    f"SG-03 Mijn lijsten/Alle soorten niet meer A-Z (regressie!): {profile_labels}"
-                print(f"SG-03 OK — Profiel/Mijn lijsten/Alle soorten blijft A-Z ({len(profile_labels)} groepen)")
-            else:
-                print("SG-03 overgeslagen — geen waarnemingen in deze sessie, 'Alle soorten' niet bereikbaar")
+            page.locator("#profileOpenLists").click()
+            page.locator("#profileAllSpecies summary").click()
+            profile_labels = page.locator(".profile-group-label:visible")
+            expect(profile_labels).to_have_text(["Eenden", "Mezen"])
+            print("SG-03 OK — Profiel/Mijn lijsten/Alle soorten blijft A-Z")
 
             assert not errors, f"paginafouten tijdens SG-run: {errors}"
             browser.close()

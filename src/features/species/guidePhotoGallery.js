@@ -1,9 +1,9 @@
-import { t } from '../../services/locale.js';
+import { speciesName, t } from '../../services/locale.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { appIcon } from '../../utils/icons.js';
 import { photoInfoMarkup } from '../../utils/photoInfo.js';
 import { photoSwipeStep } from '../../utils/photoViewer.js';
-import { recognitionNote } from './guideRecognition.js';
+import { enlargeHeroLabel, localizedPhotoLabel, recognitionNote } from './guideRecognition.js';
 import { guideDisplaySource } from './guideViews.js';
 
 export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRecognition) {
@@ -29,25 +29,25 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
     if (image.getAttribute('src') !== src) {
       image.hidden = false;
       status.hidden = true;
-      image.alt = photo.alt || bird.nameNL;
+      image.alt = photo.alt ? t(photo.alt) : speciesName(bird);
       image.src = src;
       stock.querySelector('.photo-info')?.remove();
       stockButton.insertAdjacentHTML('afterend',photoInfoMarkup(photo));
     }
     stockButton.dataset.guideImage = assetUrl(photo.image);
-    stockButton.dataset.photoLabel = label;
-    stockButton.setAttribute('aria-label',`Vergroot hoofdfoto · ${label}${count > 1 ? ` · ${entry.index + 1} van ${count}` : ''}`);
+    stockButton.dataset.photoLabel = localizedPhotoLabel(label);
+    stockButton.setAttribute('aria-label',enlargeHeroLabel(label,entry.index + 1,count));
   }
 
   function showNote(entry) {
     note.hidden = !entry;
     const info = entry && recognitionNote(entry);
     if (!info) return;
-    note.querySelector('#guideGalleryLabel').textContent = info.title;
+    note.querySelector('#guideGalleryLabel').textContent = localizedPhotoLabel(info.title);
     note.querySelector('.guide-photo-note-icon').innerHTML = appIcon(info.icon);
     const scope = note.querySelector('[data-guide-photo-scope]');
     scope.hidden = !info.general;
-    scope.textContent = info.general ? `Algemene kenmerken · ${entry.row.title}` : '';
+    scope.textContent = info.general ? t('Algemene kenmerken · {role}', { role:t(entry.row.title) }) : '';
     const detail = note.querySelector('[data-guide-photo-description]');
     detail.hidden = !info.text;
     detail.textContent = info.text;

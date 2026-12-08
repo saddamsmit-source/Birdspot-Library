@@ -83,7 +83,7 @@ function mapMarkup(bird, { title, vectors, cells, coverage = '', source, annual 
         return marker(x, y, BANDS.findIndex(max => count <= max), annual);
       }).join('')}</g>
     </svg>
-    <span class="guide-month-map-credit">${escHtml(source.short)} · Natural Earth</span>
+    <span class="guide-month-map-credit">${escHtml(source.short)} ${th("· Natural Earth")}</span>
     <div class="guide-month-zoom" role="group" aria-label="${th('Kaart vergroten of verkleinen')}">
       <button type="button" data-map-zoom="in" aria-label="${th('Kaart inzoomen')}">+</button>
       <button type="button" data-map-zoom="out" aria-label="${th('Kaart uitzoomen')}" disabled>−</button>

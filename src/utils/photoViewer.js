@@ -142,7 +142,7 @@ export function openPhotoViewer({
       if (image !== fresh) return;
       if (!usingPreview && item.preview && item.preview !== item.url) {
         usingPreview = true;
-        resolutionStatus.textContent = '4K-foto niet beschikbaar. Je ziet de voorvertoning.';
+        resolutionStatus.textContent = t("4K-foto niet beschikbaar. Je ziet de voorvertoning.");
         resolutionStatus.hidden = false;
         fresh.src = item.preview;
         return;

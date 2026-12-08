@@ -35,7 +35,7 @@ export function mountProfileAvatar(section) {
   const paint = () => {
     const avatar = loadSettings().profileAvatar;
     preview.innerHTML = avatarMarkup(avatar);
-    const label = avatar ? 'Afbeelding vervangen' : 'Afbeelding kiezen';
+    const label = t(avatar ? 'Afbeelding vervangen' : 'Afbeelding kiezen');
     choose.setAttribute('aria-label', label);
     if (!choose.querySelector('svg')) choose.textContent = label;
     remove.hidden = !avatar;

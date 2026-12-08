@@ -1,3 +1,4 @@
+import { t, th } from '../../services/locale.js';
 import { getPhoto, isPersonalGuidePhoto } from '../../data/db.js';
 import { appIcon } from '../../utils/icons.js';
 import { escHtml } from '../../utils/html.js';
@@ -20,15 +21,15 @@ export function observationCoverMarkup(speciesId, { detail = false, badge = fals
   const source = photo && (detail ? guideDisplaySource(photo) : guideImageSource(photo));
   return `<span class="observation-cover" data-observation-cover data-cover-source="${source ? 'guide' : 'missing'}"${badge ? ' data-cover-badge' : ''}>
     <span class="observation-cover-fallback" aria-hidden="true">${appIcon('bird')}</span>
-    ${source ? `<img alt="${detail ? escHtml(photo.alt || '') : ''}" src="${escHtml(source)}"${detail ? '' : ' loading="lazy"'} decoding="async" data-guide-cover>` : ''}
+    ${source ? `<img alt="${detail ? th(photo.alt || '') : ''}" src="${escHtml(source)}"${detail ? '' : ' loading="lazy"'} decoding="async" data-guide-cover>` : ''}
     <span class="observation-tile__source">${badge ? appIcon('book') + appIcon('camera') : ''}
-      <span class="observation-source-label${badge ? ' visually-hidden' : ''}">${SOURCE_LABELS[source ? 'guide' : 'missing']}</span></span>
+      <span class="observation-source-label${badge ? ' visually-hidden' : ''}">${th(SOURCE_LABELS[source ? 'guide' : 'missing'])}</span></span>
     ${detail ? photoInfoMarkup(photo) : ''}</span>`;
 }
 
 function setSource(frame, source) {
   frame.dataset.coverSource = source;
-  frame.querySelector('.observation-source-label').textContent = SOURCE_LABELS[source];
+  frame.querySelector('.observation-source-label').textContent = t(SOURCE_LABELS[source]);
 }
 
 export function handleGuideCoverError(event) {

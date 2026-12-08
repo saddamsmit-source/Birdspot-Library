@@ -304,7 +304,26 @@
   line-height: 1.1;
   overflow-wrap: anywhere;
 }
-.identify-choice > svg { width: clamp(31px, 10.5vw, 60px); height: clamp(24px, 7vw, 42px); }
+.identify-choice > .identify-art {
+  display: block;
+  width: clamp(49px, 15vw, 75px);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+}
+.identify-art__body { fill: currentColor; }
+.identify-art__inset { fill: var(--identify-card); opacity: .46; }
+.identify-art__eye { fill: var(--identify-card); }
+.identify-art__line, .identify-art__accent-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.identify-art__accent { fill: var(--identify-accent-ink); }
+.identify-art__accent-line { stroke: var(--identify-accent-ink); stroke-width: 2.8; }
+.identify-grid--tailShape .identify-art__line { stroke: var(--identify-card); stroke-width: 1.65; opacity: .62; }
 .identify-choice small { font-size: .93em; color: var(--identify-muted); font-weight: 500; }
 .identify-choice[aria-pressed="true"] { border-color: var(--identify-accent-ink); box-shadow: inset 0 0 0 1px var(--identify-accent-ink); }
 .identify-grid--size .identify-choice[aria-pressed="true"] { background: var(--identify-gold); color: #151513; }
@@ -315,6 +334,7 @@
   border-radius: 50%;
   border: 1px solid #b2ac9e;
   background: var(--swatch);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / .1);
 }
 .identify-check {
   display: none;
@@ -332,7 +352,7 @@
 .identify-choice[aria-pressed="true"] .identify-check { display: grid; }
 .identify-grid--wrap .identify-choice { align-items: flex-start; padding-inline: 8px 26px; text-align: start; }
 .identify-grid--wrap .identify-check { right: 6px; top: 50%; transform: translateY(-50%); }
-.identify-grid--tailShape .identify-choice > svg { width: min(100%, 40px); height: 28px; }
+.identify-grid--tailShape .identify-choice > .identify-art { width: min(100%, 55px); }
 .identify-notice, .identify-limit { color: var(--identify-accent-ink); font-size: .83rem; }
 .identify-notice:not(:empty) { margin-bottom: 8px; }
 .identify-limit:not(:empty) { margin: 6px 2px 2px; }

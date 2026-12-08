@@ -1,4 +1,4 @@
-import { t, th } from '../../services/locale.js';
+import { localeId, recordedSpeciesName, speciesName, t, th } from '../../services/locale.js';
 /**
  * Waarneming toevoegen / bewerken — bottom sheet (Fase D)
  *
@@ -181,7 +181,7 @@ function _openSightingForm(mode, initialState, { onSaved, editId, baseUpdatedAt 
   _state = initialState;
 
   const isEdit  = mode === 'edit';
-  const title   = isEdit ? 'Waarneming bewerken' : 'Nieuwe waarneming';
+  const title = t(isEdit ? 'Waarneming bewerken' : 'Nieuwe waarneming');
 
   const ov = document.createElement('div');
   ov.className = 'sheet-overlay';
@@ -199,7 +199,7 @@ function _openSightingForm(mode, initialState, { onSaved, editId, baseUpdatedAt 
         ${_renderFormBody()}
       </div>
       <div class="sheet__footer">
-        <p class="sighting-local-note">Bewaart op dit apparaat</p>
+        <p class="sighting-local-note">${th("Bewaart op dit apparaat")}</p>
         <button class="btn-primary" id="addSheetSubmit" type="button">${th("Opslaan")}</button>
       </div>
     </div>`;
@@ -291,9 +291,11 @@ function _openSightingForm(mode, initialState, { onSaved, editId, baseUpdatedAt 
 
   const pendingNote = () => {
     const parts = [];
-    if (_state.mediaFiles.length) parts.push(`${_state.mediaFiles.length} foto/video`);
-    if (_state.audioFiles.length) parts.push(`${_state.audioFiles.length} opname${_state.audioFiles.length === 1 ? '' : 'n'}`);
-    return parts.length ? `Let op: nieuw gekozen media (${parts.join(' en ')}) gaan niet mee in een concept; die kies je later opnieuw.` : '';
+    if (_state.mediaFiles.length) parts.push(t('{count} foto/video', { count:_state.mediaFiles.length }));
+    if (_state.audioFiles.length) parts.push(t(_state.audioFiles.length === 1 ? '{count} opname' : '{count} opnamen', { count:_state.audioFiles.length }));
+    return parts.length ? t('Let op: nieuw gekozen media ({media}) gaan niet mee in een concept; die kies je later opnieuw.', {
+      media:new Intl.ListFormat(localeId()).format(parts),
+    }) : '';
   };
   /** Alle sluitroutes (Annuleer, tik ernaast, greep, Escape, browser-/Android-terug) komen hier. */
   const requestClose = async () => {
@@ -306,21 +308,21 @@ function _openSightingForm(mode, initialState, { onSaved, editId, baseUpdatedAt 
     ctx.leaving = true;
     const choice = await choiceDialog({
       id: 'sightingLeaveDialog',
-      title: 'Nog niet opgeslagen',
-      body: isEdit ? 'Je wijzigingen aan deze waarneming zijn nog niet opgeslagen.' : 'Deze waarneming is nog niet opgeslagen.',
+      title: t('Nog niet opgeslagen'),
+      body: t(isEdit ? 'Je wijzigingen aan deze waarneming zijn nog niet opgeslagen.' : 'Deze waarneming is nog niet opgeslagen.'),
       note: pendingNote(),
       choices: [
-        { value: 'keep', label: 'Verder bewerken', kind: 'primary', cancel: true },
-        { value: 'draft', label: 'Concept bewaren en sluiten', kind: 'secondary' },
-        { value: 'discard', label: 'Wijzigingen verwerpen', kind: 'danger' },
+        { value: 'keep', label: t('Verder bewerken'), kind: 'primary', cancel: true },
+        { value: 'draft', label: t('Concept bewaren en sluiten'), kind: 'secondary' },
+        { value: 'discard', label: t('Wijzigingen verwerpen'), kind: 'danger' },
       ],
     });
     ctx.leaving = false;
     if (ctx.destroyed) return;
     if (choice === 'draft') {
-      if (!persistDraft()) { showToast('Concept kon niet worden bewaard — je invoer staat nog klaar', 'error'); return; }
+      if (!persistDraft()) { showToast(t("Concept kon niet worden bewaard — je invoer staat nog klaar"), 'error'); return; }
       close();
-      showToast(hasPendingMedia() ? 'Concept bewaard — zonder de nieuw gekozen media' : 'Concept bewaard', 'success');
+      showToast(hasPendingMedia() ? t("Concept bewaard — zonder de nieuw gekozen media") : t("Concept bewaard"), 'success');
     } else if (choice === 'discard') {
       deleteDraft(ctx.draftKey);
       ctx.draftWritten = false;
@@ -367,27 +369,27 @@ async function _offerDraft(ov, ctx, isEdit, close) {
   if (!draft) return;
   ctx.draftBlocked = true;
   const when = new Date(draft.savedAt || '');
-  const stamp = Number.isNaN(when.getTime()) ? '' : when.toLocaleString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-  const label = [draft.fields.speciesName || 'Nog geen soort', draft.fields.date || ''].filter(Boolean).join(' · ');
+  const stamp = Number.isNaN(when.getTime()) ? '' : when.toLocaleString(localeId(), { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const label = [recordedSpeciesName(draft.fields) || t('Nog geen soort'), draft.fields.date || ''].filter(Boolean).join(' · ');
   const stale = isEdit && draftIsStale(draft, { updatedAt: ctx.baseUpdatedAt });
   const choice = stale
     ? await choiceDialog({
-      id: 'sightingDraftDialog', title: 'Verouderd concept',
-      body: `Deze waarneming is gewijzigd nadat het concept${stamp ? ` (${stamp})` : ''} werd bewaard. Het concept wordt daarom niet toegepast.`,
+      id: 'sightingDraftDialog', title: t('Verouderd concept'),
+      body: t('Deze waarneming is gewijzigd nadat het concept{stamp} werd bewaard. Het concept wordt daarom niet toegepast.', { stamp:stamp ? ` (${stamp})` : '' }),
       choices: [
-        { value: 'delete', label: 'Concept verwijderen en bewerken', kind: 'primary' },
-        { value: 'later', label: 'Sluiten, concept bewaren', kind: 'secondary', cancel: true },
+        { value: 'delete', label: t('Concept verwijderen en bewerken'), kind: 'primary' },
+        { value: 'later', label: t('Sluiten, concept bewaren'), kind: 'secondary', cancel: true },
       ],
     })
     : await choiceDialog({
-      id: 'sightingDraftDialog', title: 'Onbewaard concept',
-      body: `${label}${stamp ? ` — bewaard ${stamp}` : ''}.`,
+      id: 'sightingDraftDialog', title: t('Onbewaard concept'),
+      body: stamp ? t('{label} — bewaard {stamp}.', { label, stamp }) : `${label}.`,
       note: draft.pendingPhotos || draft.pendingAudio
-        ? 'Foto’s, video’s en opnamen die je toen koos, zitten niet in het concept.' : '',
+        ? t('Foto’s, video’s en opnamen die je toen koos, zitten niet in het concept.') : '',
       choices: [
-        { value: 'resume', label: 'Concept hervatten', kind: 'primary' },
-        { value: 'delete', label: isEdit ? 'Concept verwijderen' : 'Concept verwijderen, nieuw beginnen', kind: 'danger' },
-        { value: 'later', label: 'Sluiten, concept bewaren', kind: 'secondary', cancel: true },
+        { value: 'resume', label: t('Concept hervatten'), kind: 'primary' },
+        { value: 'delete', label: t(isEdit ? 'Concept verwijderen' : 'Concept verwijderen, nieuw beginnen'), kind: 'danger' },
+        { value: 'later', label: t('Sluiten, concept bewaren'), kind: 'secondary', cancel: true },
       ],
     });
   ctx.draftBlocked = false;
@@ -420,7 +422,7 @@ async function _offerDraft(ov, ctx, isEdit, close) {
   ctx.touched = true;
   ctx.draftWritten = true;
   if (draft.pendingPhotos || draft.pendingAudio) {
-    ctx.mediaMessage = 'Concept hervat. Kies de foto’s, video’s of opnamen van toen opnieuw; die zaten niet in het concept.';
+    ctx.mediaMessage = t('Concept hervat. Kies de foto’s, video’s of opnamen van toen opnieuw; die zaten niet in het concept.');
   }
   ctx.refresh?.();
   ov.querySelector('#addSightingTitle')?.focus({ preventScroll: true });
@@ -431,11 +433,11 @@ function _renderFormBody() {
   const sp = _state.speciesId ? SPECIES.find(x => x.id === _state.speciesId) : null;
   const reuse = _state.reuse && (_state.reuse.date || _state.reuse.place) ? `
     <div class="sighting-reuse-note" id="sightReuseNote" role="note">
-      <span>Overgenomen van vorige waarneming: ${[
-        _state.reuse.date ? 'datum ' + escHtml(_fmtShortDate(_state.date)) : '',
-        _state.reuse.place ? 'plek ' + escHtml(_state.reuse.place) : '',
+      <span>${th("Overgenomen van vorige waarneming:")} ${[
+        _state.reuse.date ? th('datum {date}', { date:_fmtShortDate(_state.date) }) : '',
+        _state.reuse.place ? th('plek {place}', { place:_state.reuse.place }) : '',
       ].filter(Boolean).join(' · ')}</span>
-      ${_state.reuse.place ? '<button type="button" class="btn-text" id="sightReuseClearPlace">Wis plek</button>' : ''}
+      ${_state.reuse.place ? ("<button type=\"button\" class=\"btn-text\" id=\"sightReuseClearPlace\">" + th("Wis plek") + "</button>") : ''}
     </div>` : '';
 
   return `${reuse}
@@ -446,39 +448,39 @@ function _renderFormBody() {
         <div class="species-picker-btn__icon" aria-hidden="true">${_svgBird()}</div>
         <div class="species-picker-btn__text">
           ${sp
-            ? `<span class="species-picker-btn__name">${escHtml(sp.nameNL)}</span>
+            ? `<span class="species-picker-btn__name">${escHtml(speciesName(sp))}</span>
                <span class="species-picker-btn__sci">${escHtml(sp.nameSci)}</span>`
-            : `<span class="species-picker-btn__placeholder">Kies een soort…</span>`}
+            : `<span class="species-picker-btn__placeholder">${th("Kies een soort…")}</span>`}
         </div>
         ${_svgChevronRight()}
       </button>
     </div>
 
     <!-- Manier van waarnemen -->
-    <section class="form-field sighting-evidence-field" aria-label="Hoe heb je de vogel waargenomen?">
-      <div class="form-label">Hoe waargenomen?</div>
-      <div class="sighting-method-options" id="sightMethodGroup" role="group" aria-label="Gezien of gehoord">
+    <section class="form-field sighting-evidence-field" aria-label="${th("Hoe heb je de vogel waargenomen?")}">
+      <div class="form-label">${th("Hoe waargenomen?")}</div>
+      <div class="sighting-method-options" id="sightMethodGroup" role="group" aria-label="${th("Gezien of gehoord")}">
         ${Object.entries(OBSERVATION_METHODS).map(([value,label]) =>
           `<label class="sighting-method-choice${_state.observationMethod === value ? ' is-selected' : ''}" data-observation-method="${value}">
             <input type="radio" name="observationMethod" value="${value}" ${_state.observationMethod === value ? 'checked' : ''}>
-            <span class="sighting-method-choice__icon">${observationIcon(value)}</span><strong>${label}</strong>
+            <span class="sighting-method-choice__icon">${observationIcon(value)}</span><strong>${th(label)}</strong>
           </label>`).join('')}
       </div>
-      ${!_state.observationMethod ? '<p class="form-hint">Bij deze oudere waarneming is de manier van waarnemen niet vastgelegd. Selecteer die als je hem weet.</p>' : ''}
+      ${!_state.observationMethod ? ("<p class=\"form-hint\">" + th("Bij deze oudere waarneming is de manier van waarnemen niet vastgelegd. Selecteer die als je hem weet.") + "</p>") : ''}
     </section>
 
     <!-- Datum + Tijd -->
     <div class="form-field sighting-form-section">
-      <label class="form-label" for="sightDate">${appIcon('calendar')} Datum &amp; tijd <span class="form-required">*</span></label>
+      <label class="form-label" for="sightDate">${appIcon('calendar')} ${th('Datum & tijd')} <span class="form-required">*</span></label>
       <div class="form-row">
         <input type="date" id="sightDate" class="form-input"
           value="${escHtml(_state.date)}" max="${isoToday()}" required>
         <button class="form-btn-secondary" id="sightDateToday" type="button">${th("Vandaag")}</button>
       </div>
       <div class="form-row sighting-time-row">
-        <input type="time" id="sightTime" class="form-input form-input--time" aria-label="Tijd (optioneel)"
+        <input type="time" id="sightTime" class="form-input form-input--time" aria-label="${th("Tijd (optioneel)")}"
           value="${escHtml(_state.time || '')}" placeholder="--:--">
-        <span class="form-hint-inline">optioneel</span>
+        <span class="form-hint-inline">${th("optioneel")}</span>
       </div>
     </div>
 
@@ -487,12 +489,12 @@ function _renderFormBody() {
       <label class="form-label" for="sightLocation">${appIcon('pin')} ${th("Locatie")}</label>
       <div class="form-row">
         <input type="text" id="sightLocation" class="form-input"
-          placeholder="bijv. Nationaal Park De Hoge Veluwe"
+          placeholder="${th("bijv. Nationaal Park De Hoge Veluwe")}"
           value="${escHtml(_state.locationName)}">
       </div>
       <div class="form-row sighting-pin-actions">
-        <button class="form-btn-secondary sighting-pin-btn" id="sightPinBtn" type="button">${appIcon('pin')} Kies pin op kaart</button>
-        <button class="form-btn-secondary" id="sightClearPin" type="button" ${validPin(_state.lat,_state.lon) ? '' : 'hidden'}>Verwijder pin</button>
+        <button class="form-btn-secondary sighting-pin-btn" id="sightPinBtn" type="button">${appIcon('pin')} ${th("Kies pin op kaart")}</button>
+        <button class="form-btn-secondary" id="sightClearPin" type="button" ${validPin(_state.lat,_state.lon) ? '' : 'hidden'}>${th("Verwijder pin")}</button>
       </div>
       <div class="form-hint" id="coordsHint">
         ${_coordsHintText()}
@@ -502,14 +504,14 @@ function _renderFormBody() {
     <!-- Media -->
     <div class="sighting-form-section sighting-attachments">
       <div class="sighting-media-field" role="group" aria-labelledby="sightingMediaLabel">
-        <div class="form-label" id="sightingMediaLabel">${appIcon('camera')} Foto's &amp; video's</div>
+        <div class="form-label" id="sightingMediaLabel">${appIcon('camera')} ${th("Foto's & video's")}</div>
         <div class="media-attach-row" id="mediaAttachRow">
           ${_renderMediaItems()}
         </div>
         <p class="form-hint" id="sightingMediaStatus" role="status"></p>
       </div>
       <div class="sighting-audio-field" role="group" aria-labelledby="sightingAudioLabel">
-        <div class="form-label" id="sightingAudioLabel">${appIcon('soundwave')} Geluidsopnamen</div>
+        <div class="form-label" id="sightingAudioLabel">${appIcon('soundwave')} ${th("Geluidsopnamen")}</div>
         <div class="sighting-audio-list" id="audioAttachList">
           ${_renderAudioItems()}
         </div>
@@ -517,58 +519,58 @@ function _renderFormBody() {
       </div>
     </div>
     <details class="sighting-more" id="sightingMore">
-      <summary>Meer details</summary>
+      <summary>${th("Meer details")}</summary>
     <!-- Bron van herkenning -->
-    <section class="form-field sighting-source-field" aria-label="Hoe heb je de soort herkend?">
+    <section class="form-field sighting-source-field" aria-label="${th("Hoe heb je de soort herkend?")}">
       <div class="form-label">${th("Herkenning")}</div>
-      <div class="sighting-source-options" id="sightSourceGroup" role="group" aria-label="Herkenningsbron">
+      <div class="sighting-source-options" id="sightSourceGroup" role="group" aria-label="${th("Herkenningsbron")}">
         <label class="sighting-source-choice${_state.identificationSource === 'self' ? ' is-selected' : ''}">
           <input type="radio" name="identificationSource" value="self" ${_state.identificationSource === 'self' ? 'checked' : ''}>
           ${th("Eigen herkenning")}</label>
         <label class="sighting-source-choice${_state.identificationSource === 'merlin' ? ' is-selected' : ''}">
           <input type="radio" name="identificationSource" value="merlin" ${_state.identificationSource === 'merlin' ? 'checked' : ''}>
-          Merlin Sound ID</label>
+          ${th("Merlin Sound ID")}</label>
         ${_state.hasBirdnetSuggestion ? `
         <label class="sighting-source-choice${_state.identificationSource === 'birdnet' ? ' is-selected' : ''}">
           <input type="radio" name="identificationSource" value="birdnet" ${_state.identificationSource === 'birdnet' ? 'checked' : ''}>
-          BirdNET-suggestie</label>` : ''}
+          ${th("BirdNET-suggestie")}</label>` : ''}
       </div>
       ${_state.hasBirdnetSuggestion && _state.identificationSource === 'self' ? `
-        <p class="form-hint sighting-birdnet-legacy">Bij deze waarneming is een BirdNET-suggestie bewaard; of je die controleerde, is niet vastgelegd. Alleen opslaan verandert dat niet. Heb je de soort zelf gecontroleerd? Kies BirdNET-suggestie en vink ‘Zelf gecontroleerd’ aan.</p>` : ''}
+        <p class="form-hint sighting-birdnet-legacy">${th("Bij deze waarneming is een BirdNET-suggestie bewaard; of je die controleerde, is niet vastgelegd. Alleen opslaan verandert dat niet. Heb je de soort zelf gecontroleerd? Kies BirdNET-suggestie en vink ‘Zelf gecontroleerd’ aan.")}</p>` : ''}
       ${_state.identificationSource === 'birdnet' ? `
         <div class="sighting-merlin-panel sighting-birdnet-panel">
-          <strong>${appIcon('soundwave')} BirdNET-suggestie</strong>
-          <p>BirdNET stelt een soort voor; dat is geen bevestiging. Vink alleen aan als je de soort zelf hebt gecontroleerd. ${escHtml(SELF_CHECK_NOTE)}</p>
+          <strong>${appIcon('soundwave')} ${th("BirdNET-suggestie")}</strong>
+          <p>${th("BirdNET stelt een soort voor; dat is geen bevestiging. Vink alleen aan als je de soort zelf hebt gecontroleerd.")} ${escHtml(SELF_CHECK_NOTE)}</p>
           <label class="sighting-merlin-reviewed">
             <input id="sightBirdnetChecked" type="checkbox" ${_state.birdnetVerification === 'checked' ? 'checked' : ''}>
-            Zelf gecontroleerd
+            ${th("Zelf gecontroleerd")}
           </label>
         </div>` : ''}
       ${_state.identificationSource === 'merlin' ? `
         <div class="sighting-merlin-panel">
-          <strong>${appIcon('soundwave')} Merlin Sound ID</strong>
-          <p>Een suggestie van Merlin is niet automatisch een bevestigde soort. Controleer de vogel zelf via het geluid, de omgeving of de soortbeschrijving.</p>
+          <strong>${appIcon('soundwave')} ${th("Merlin Sound ID")}</strong>
+          <p>${th("Een suggestie van Merlin is niet automatisch een bevestigde soort. Controleer de vogel zelf via het geluid, de omgeving of de soortbeschrijving.")}</p>
           <label class="sighting-merlin-reviewed">
             <input id="sightMerlinChecked" type="checkbox" ${_state.merlinVerification === 'checked' ? 'checked' : ''}>
-            Ik heb de soort zelf gecontroleerd
+            ${th("Ik heb de soort zelf gecontroleerd")}
           </label>
         </div>` : ''}
     </section>
     <!-- Aantal + Zekerheid (naast elkaar) -->
     <div class="form-row form-row--fields">
       <div class="form-field form-field--half">
-        <label class="form-label" for="sightCount">Aantal</label>
+        <label class="form-label" for="sightCount">${th("Aantal")}</label>
         <input type="number" id="sightCount" class="form-input form-input--count"
           min="1" step="1" value="${_state.count ?? ''}">
       </div>
       <div class="form-field form-field--half">
-        <label class="form-label">Zekerheid</label>
+        <label class="form-label">${th("Zekerheid")}</label>
         <div class="certainty-group" id="certaintyGroup">
           ${['certain', 'probable', 'possible'].map(v => `
             <label class="certainty-option${_state.certainty === v ? ' certainty-option--active' : ''}">
               <input type="radio" name="certainty" value="${v}"
                 ${_state.certainty === v ? 'checked' : ''}>
-              ${escHtml(CERTAINTY_LABELS[v])}
+              ${th(CERTAINTY_LABELS[v])}
             </label>`).join('')}
         </div>
       </div>
@@ -576,7 +578,7 @@ function _renderFormBody() {
 
     <!-- Habitat -->
     <div class="form-field">
-      <label class="form-label">Habitat</label>
+      <label class="form-label">${th("Habitat")}</label>
       <div class="chip-row" id="habitatChips">
         ${HABITATS.map(h => `
           <button type="button" class="chip${_state.habitat === h ? ' chip--active' : ''}"
@@ -588,7 +590,7 @@ function _renderFormBody() {
 
     <!-- Gedrag -->
     <div class="form-field">
-      <label class="form-label">${th("Gedrag")} <small>optioneel</small></label>
+      <label class="form-label">${th("Gedrag")} <small>${th("optioneel")}</small></label>
       <div class="chip-row" id="behaviorChips">
         ${BEHAVIORS.map(b => `
           <button type="button" class="chip${_state.behavior === b ? ' chip--active' : ''}"
@@ -600,7 +602,7 @@ function _renderFormBody() {
 
     <!-- Weer -->
     <div class="form-field">
-      <label class="form-label">Weer</label>
+      <label class="form-label">${th("Weer")}</label>
       <div class="chip-row" id="weatherChips">
         ${WEATHERS.map(w => `
           <button type="button" class="chip${_state.weather === w ? ' chip--active' : ''}"
@@ -612,9 +614,9 @@ function _renderFormBody() {
 
     <!-- Notitie -->
     <div class="form-field">
-      <label class="form-label" for="sightNotes">Notitie</label>
+      <label class="form-label" for="sightNotes">${th("Notitie")}</label>
       <textarea id="sightNotes" class="form-textarea"
-        placeholder="Bijzonderheden, vluchtnummer, sociaal gedrag…">${escHtml(_state.notes)}</textarea>
+        placeholder="${th("Bijzonderheden, vluchtnummer, sociaal gedrag…")}">${escHtml(_state.notes)}</textarea>
     </div>
 
     </details>`;
@@ -624,8 +626,8 @@ function _renderMediaItems() {
   return `
         ${_state.existingPhotoIds.map(id => _renderExistingThumb(id)).join('')}
         ${_state.mediaFiles.map(m => _renderNewThumb(m)).join('')}
-        <button class="media-add-btn" id="mediaAddBtn" type="button" aria-label="Bestand toevoegen">
-          ${_svgPlus()} <span>Bestand toevoegen</span>
+        <button class="media-add-btn" id="mediaAddBtn" type="button" aria-label="${th("Bestand toevoegen")}">
+          ${_svgPlus()} <span>${th("Bestand toevoegen")}</span>
         </button>
   `;
 }
@@ -634,17 +636,17 @@ function _renderAudioItems() {
   return `
         ${_state.existingAudioIds.map(id => `
           <div class="sighting-audio-item" data-audioid="${escHtml(id)}">
-            <span class="sighting-audio-item__name" data-lazy-audio="${escHtml(id)}">Opname laden…</span>
-            <button class="sighting-audio-item__del" type="button" data-audioid="${escHtml(id)}" aria-label="Verwijder opname">${_svgClose()}</button>
+            <span class="sighting-audio-item__name" data-lazy-audio="${escHtml(id)}">${th("Opname laden…")}</span>
+            <button class="sighting-audio-item__del" type="button" data-audioid="${escHtml(id)}" aria-label="${th("Verwijder opname")}">${_svgClose()}</button>
           </div>`).join('')}
         ${_state.audioFiles.map(a => `
           <div class="sighting-audio-item" data-audiotemp="${escHtml(a.tempId)}">
             <span class="sighting-audio-item__name">${escHtml(a.file.name || 'Opname')}</span>
             <audio class="sighting-audio-item__player" controls preload="metadata" src="${escHtml(a.objectUrl)}"></audio>
-            <button class="sighting-audio-item__del" type="button" data-audiotemp="${escHtml(a.tempId)}" aria-label="Verwijder opname">${_svgClose()}</button>
+            <button class="sighting-audio-item__del" type="button" data-audiotemp="${escHtml(a.tempId)}" aria-label="${th("Verwijder opname")}">${_svgClose()}</button>
           </div>`).join('')}
-        <button class="media-add-btn sighting-audio-add" id="audioAddBtn" type="button" aria-label="Geluidsopname toevoegen">
-          ${_svgPlus()} <span>Geluidsopname</span>
+        <button class="media-add-btn sighting-audio-add" id="audioAddBtn" type="button" aria-label="${th("Geluidsopname toevoegen")}">
+          ${_svgPlus()} <span>${th("Geluidsopname")}</span>
         </button>
   `;
 }
@@ -654,8 +656,8 @@ async function _loadExistingAudio(containerEl) {
     try {
       const record = await getPhoto(label.dataset.lazyAudio);
       if (!label.isConnected) continue;
-      if (!(record?.blob instanceof Blob)) { label.textContent = 'Opname ontbreekt op dit toestel'; continue; }
-      label.textContent = record.filename || 'Opname';
+      if (!(record?.blob instanceof Blob)) { label.textContent = t("Opname ontbreekt op dit toestel"); continue; }
+      label.textContent = record.filename || t("Opname");
       const player = document.createElement('audio');
       player.className = 'sighting-audio-item__player';
       player.controls = true;
@@ -665,7 +667,7 @@ async function _loadExistingAudio(containerEl) {
       player.src = url;
       label.after(player);
     } catch (_) {
-      label.textContent = 'Opname kan niet worden geladen';
+      label.textContent = t("Opname kan niet worden geladen");
     }
   }
 }
@@ -673,9 +675,9 @@ async function _loadExistingAudio(containerEl) {
 function _renderExistingThumb(photoId) {
   return `
     <div class="media-thumb media-thumb--existing" data-photoid="${escHtml(photoId)}">
-      <span class="media-thumb__placeholder" data-lazy-idb="${escHtml(photoId)}">Media laden…</span>
+      <span class="media-thumb__placeholder" data-lazy-idb="${escHtml(photoId)}">${th("Media laden…")}</span>
       <button class="media-thumb__del" data-photoid="${escHtml(photoId)}"
-        aria-label="Verwijder bestand">
+        aria-label="${th("Verwijder bestand")}">
         ${_svgClose()}
       </button>
     </div>`;
@@ -689,7 +691,7 @@ function _renderNewThumb(m) {
         ? `<video src="${escHtml(m.objectUrl)}" class="media-thumb__img" muted playsinline></video>
            <div class="media-thumb__badge">▶</div>`
         : `<img src="${escHtml(m.objectUrl)}" class="media-thumb__img" alt="">`}
-      <button class="media-thumb__del" data-tempid="${m.tempId}" aria-label="Verwijder">
+      <button class="media-thumb__del" data-tempid="${m.tempId}" aria-label="${th("Verwijder")}">
         ${_svgClose()}
       </button>
     </div>`;
@@ -704,29 +706,33 @@ function _coordsHintText() {
   const dist = id => { const c = offer?.candidates.find(x => x.id === id); return c ? ` (${c.distanceM} m)` : ''; };
   if (place) {
     const undo = offer && offer.mode !== 'new'
-      ? ` <button type="button" class="link-btn" data-place-separate>Aparte spot</button>` +
-        (offer.mode === 'choose' ? ` <button type="button" class="link-btn" data-place-change>Andere plek</button>` : '')
+      ? ` <button type="button" class="link-btn" data-place-separate>${th("Aparte spot")}</button>` +
+        (offer.mode === 'choose' ? ` <button type="button" class="link-btn" data-place-change>${th("Andere plek")}</button>` : '')
       : '';
-    const auto = placeNameKind(place) === 'auto' ? ' (automatische naam)' : '';
-    return `${coords} · <span data-place-state="linked">Bekende plek: ${escHtml(place.name)}${auto}${dist(place.id)}</span>${undo}`;
+    const auto = placeNameKind(place) === 'auto' ? ` (${th('automatische naam')})` : '';
+    return `${coords} · <span data-place-state="linked">${th("Bekende plek:")} ${escHtml(place.name)}${auto}${dist(place.id)}</span>${undo}`;
   }
   // UX-02C: zonder plaatsnaam maakt de app bij opslaan een plek als "Plek n"; zeg dat vooraf.
-  const autoName = String(_state.locationName || '').trim() ? '' : ' · krijgt een automatische naam; vul Locatie in voor een eigen naam';
-  if (!offer || offer.mode === 'new') return `${coords} · <span data-place-state="new">Nieuwe plek${autoName}</span>`;
+  const autoName = String(_state.locationName || '').trim() ? '' : ' · ' + th('krijgt een automatische naam; vul Locatie in voor een eigen naam');
+  if (!offer || offer.mode === 'new') return `${coords} · <span data-place-state="new">${th("Nieuwe plek")}${autoName}</span>`;
   if (offer.separate) {
-    return `${coords} · <span data-place-state="separate">Aparte spot (nieuwe plek)</span>` +
-      ` <button type="button" class="link-btn" data-place-change>Toch bekende plek kiezen</button>`;
+    return `${coords} · <span data-place-state="separate">${th("Aparte spot (nieuwe plek)")}</span>` +
+      ` <button type="button" class="link-btn" data-place-change>${th("Toch bekende plek kiezen")}</button>`;
   }
   const why = offer.accurate ? '' : (Number.isFinite(_exactAccuracy())
-    ? ` Niet automatisch gekoppeld: positie ±${_exactAccuracy().toLocaleString('nl-NL', { maximumFractionDigits: 1 })} m (grens 50 m).`
-    : ' Niet automatisch gekoppeld: nauwkeurigheid onbekend.');
+    ? ' ' + t('Niet automatisch gekoppeld: positie ±{meters} m (grens 50 m).', {
+      meters:_exactAccuracy().toLocaleString(localeId(), { maximumFractionDigits:1 }),
+    })
+    : ' ' + t('Niet automatisch gekoppeld: nauwkeurigheid onbekend.'));
   const title = offer.mode === 'single'
-    ? `Bekende plek binnen ${offer.radiusM} m.${why}`
-    : `${offer.candidates.length} bekende plekken binnen ${offer.radiusM} m. Kies er één of een aparte spot.`;
-  return `${coords} · <span data-place-state="offer">Nieuwe plek</span>` +
-    `<div class="place-offer" role="group" aria-label="Bekende plekken in de buurt"><p class="place-offer__title">${escHtml(title)}</p>` +
+    ? t('Bekende plek binnen {radius} m.', { radius:offer.radiusM }) + why
+    : t('{count} bekende plekken binnen {radius} m. Kies er één of een aparte spot.', {
+      count:offer.candidates.length, radius:offer.radiusM,
+    });
+  return `${coords} · <span data-place-state="offer">${th("Nieuwe plek")}</span>` +
+    `<div class="place-offer" role="group" aria-label="${th("Bekende plekken in de buurt")}"><p class="place-offer__title">${escHtml(title)}</p>` +
     offer.candidates.map(c => `<button type="button" class="place-offer__choice" data-place-choice="${escHtml(c.id)}">${escHtml(c.name)} · ${c.distanceM} m</button>`).join('') +
-    `<button type="button" class="place-offer__choice place-offer__choice--separate" data-place-separate>Aparte spot</button></div>`;
+    `<button type="button" class="place-offer__choice place-offer__choice--separate" data-place-separate>${th("Aparte spot")}</button></div>`;
 }
 
 /** Het aanbod hoort alleen bij exact de huidige pin; een oud aanbod wordt nooit toegepast. */
@@ -787,7 +793,7 @@ function _renderHint(ov) {
   const hint = ov.querySelector('#coordsHint');
   if (hint) {
     hint.innerHTML = ov.classList.contains('manual-observation-overlay') && !validPin(_state.lat, _state.lon)
-      ? 'Je kunt ook zonder locatie opslaan.' : _coordsHintText();
+      ? th('Je kunt ook zonder locatie opslaan.') : _coordsHintText();
   }
   const clearPin = ov.querySelector('#sightClearPin');
   if (clearPin) clearPin.hidden = !validPin(_state.lat, _state.lon);
@@ -1058,7 +1064,7 @@ function _bindFormEvents(ov, fileInput, close, onSaved, { isEdit, editId, ctx })
     if (ctx.destroyed || ctx.saving || ctx.mediaChecking || !fileInput.files.length) return;
     const files = [...fileInput.files];
     ctx.mediaChecking = true;
-    ctx.mediaMessage = 'Bestanden controleren…';
+    ctx.mediaMessage = t('Bestanden controleren…');
     content().querySelector('#sightingMediaStatus').textContent = ctx.mediaMessage;
     const submit = ov.querySelector('#addSheetSubmit');
     submit.disabled = true;
@@ -1080,7 +1086,7 @@ function _bindFormEvents(ov, fileInput, close, onSaved, { isEdit, editId, ctx })
     }
     ctx.mediaChecking = false;
     submit.disabled = false;
-    ctx.mediaMessage = rejected.length ? 'Kan niet worden geopend: ' + rejected.join(', ') : '';
+    ctx.mediaMessage = rejected.length ? t('Kan niet worden geopend: {files}', { files:rejected.join(', ') }) : '';
     // Gebruik de huidige DOM. De gebruiker kan tussentijds een ander veld hebben gewijzigd.
     const current = content();
     const row = current.querySelector('#mediaAttachRow');
@@ -1136,7 +1142,7 @@ function _bindFormEvents(ov, fileInput, close, onSaved, { isEdit, editId, ctx })
     if (ctx.destroyed || ctx.saving || ctx.mediaChecking || !audioInput.files.length) return;
     const files = [...audioInput.files];
     ctx.mediaChecking = true;
-    ctx.audioMessage = 'Geluidsbestand controleren…';
+    ctx.audioMessage = t('Geluidsbestand controleren…');
     content().querySelector('#sightingAudioStatus').textContent = ctx.audioMessage;
     const submit = ov.querySelector('#addSheetSubmit');
     submit.disabled = true;
@@ -1150,15 +1156,15 @@ function _bindFormEvents(ov, fileInput, close, onSaved, { isEdit, editId, ctx })
         _state.audioFiles.push({ tempId: 'au_' + _uid(), file, blob, type, objectUrl });
       } catch (error) {
         // Inhoudsreden (bijv. 'WAV is afgebroken…') tonen; anders de algemene uitleg.
-        const reason = /WAV|MP3|M4A|AAC|OGG|leeg/.test(error?.message || '') ? ` (${error.message})` : '';
-        rejected.push((file.name || 'bestand') + reason);
+        const reason = /WAV|MP3|M4A|AAC|OGG|leeg/.test(error?.message || '') ? ` (${t(error.message)})` : '';
+        rejected.push((file.name || t('bestand')) + reason);
       }
       if (ctx.destroyed) return;
     }
     ctx.mediaChecking = false;
     submit.disabled = false;
     ctx.audioMessage = rejected.length
-      ? 'Niet toegevoegd (geen afspeelbaar WAV-, MP3-, M4A-, AAC- of OGG-bestand): ' + rejected.join(', ')
+      ? t('Niet toegevoegd (geen afspeelbaar WAV-, MP3-, M4A-, AAC- of OGG-bestand): {files}', { files:rejected.join(', ') })
       : '';
     const current = content();
     const list = current.querySelector('#audioAttachList');
@@ -1204,7 +1210,7 @@ async function _loadExistingThumbs(containerEl) {
       const photo = await getPhoto(placeholder.dataset.lazyIdb);
       if (!placeholder.isConnected) continue;
       if (!photo?.blob) {
-        placeholder.textContent = 'Bestand ontbreekt';
+        placeholder.textContent = t("Bestand ontbreekt");
         continue;
       }
       const video = photo.type?.startsWith('video/');
@@ -1221,14 +1227,14 @@ async function _loadExistingThumbs(containerEl) {
       thumb.src = url;
       placeholder.replaceWith(thumb);
     } catch (_) {
-      placeholder.textContent = 'Bestand kan niet worden geladen';
+      placeholder.textContent = t("Bestand kan niet worden geladen");
     }
   }
 }
 
 // ── Opslaan ────────────────────────────────────────────────
 async function _submitForm(ov, close, onSaved, { isEdit, editId, ctx }) {
-  if (!_state.speciesId) { showToast('Kies eerst een soort', 'warn'); return; }
+  if (!_state.speciesId) { showToast(t("Kies eerst een soort"), 'warn'); return; }
   const dateInput = ov.querySelector('#sightDate');
   if (!dateInput.validity.valid) {
     ctx.manual?.showDate();
@@ -1238,15 +1244,15 @@ async function _submitForm(ov, close, onSaved, { isEdit, editId, ctx }) {
   }
   let evidence;
   try { evidence=normalizeEvidence(_state); }
-  catch(err){ showToast(err.message, 'warn'); return; }
+  catch(err){ showToast(t(err.message), 'warn'); return; }
   if ((_state.lat !== null || _state.lon !== null) && !validPin(_state.lat,_state.lon)) {
-    showToast('Kies een geldige pin, of verwijder de coördinaten', 'warn');return;
+    showToast(t("Kies een geldige pin, of verwijder de coördinaten"), 'warn');return;
   }
   if(evidence.identificationSource==='merlin' && evidence.merlinVerification!=='checked' && _state.certainty==='certain') {
-    showToast('Een Merlin-suggestie is niet automatisch zeker. Kies Mogelijk/Waarschijnlijk of controleer de soort zelf.', 'warn');return;
+    showToast(t("Een Merlin-suggestie is niet automatisch zeker. Kies Mogelijk/Waarschijnlijk of controleer de soort zelf."), 'warn');return;
   }
   if(evidence.identificationSource==='birdnet' && evidence.birdnetVerification!=='checked' && _state.certainty==='certain') {
-    showToast('Een BirdNET-suggestie is niet automatisch zeker. Kies Mogelijk/Waarschijnlijk of controleer de soort zelf.', 'warn');return;
+    showToast(t("Een BirdNET-suggestie is niet automatisch zeker. Kies Mogelijk/Waarschijnlijk of controleer de soort zelf."), 'warn');return;
   }
 
   // UX-01A (D): een hervat bewerkconcept mag een intussen gewijzigde waarneming nooit overschrijven.
@@ -1254,7 +1260,7 @@ async function _submitForm(ov, close, onSaved, { isEdit, editId, ctx }) {
     const current = getSightingsSnapshot().find(item => item?.id === editId);
     if (!current || (current.updatedAt || null) !== ctx.baseUpdatedAt) {
       ctx.persistDraft?.();
-      showToast('Waarneming intussen gewijzigd — concept niet opgeslagen. Sluit en open de waarneming opnieuw.', 'error');
+      showToast(t("Waarneming intussen gewijzigd — concept niet opgeslagen. Sluit en open de waarneming opnieuw."), 'error');
       return;
     }
   }
@@ -1262,7 +1268,7 @@ async function _submitForm(ov, close, onSaved, { isEdit, editId, ctx }) {
   if (!btn || btn.disabled || ctx.mediaChecking || ctx.saving) return;   // guard: voorkomt dubbele submit
   btn.disabled = true;
   if (ctx.wizard) ov.querySelector('#manualPrevious').disabled = true;
-  btn.textContent = 'Opslaan…';
+  btn.textContent = t("Opslaan…");
 
   ctx.saving = true;
   // Opslagrace (#293 QA): de locatie ligt vast op het moment van Opslaan; een GPS-antwoord dat
@@ -1357,7 +1363,7 @@ async function _submitForm(ov, close, onSaved, { isEdit, editId, ctx }) {
     content.inert = false;
     cancel.disabled = false;
     btn.disabled = false;
-    btn.textContent = ctx.wizard ? 'Waarneming opslaan' : t("Opslaan");
+    btn.textContent = ctx.wizard ? t("Waarneming opslaan") : t("Opslaan");
     if (ctx.wizard) ov.querySelector('#manualPrevious').disabled = false;
     ctx.touched = true;
     ctx.persistDraft?.();   // UX-01A: na een opslagfout staat de invoer ook na herladen nog klaar
@@ -1376,7 +1382,7 @@ async function _submitForm(ov, close, onSaved, { isEdit, editId, ctx }) {
       }
       const status = ov.querySelector('#sightingAudioStatus');
       if (status) status.textContent = error.message;
-      showToast('Opnamen intussen gewijzigd — controleer en sla opnieuw op', 'warn');
+      showToast(t("Opnamen intussen gewijzigd — controleer en sla opnieuw op"), 'warn');
       return;
     }
     if (error?.name === 'AudioReadError') {
@@ -1384,10 +1390,10 @@ async function _submitForm(ov, close, onSaved, { isEdit, editId, ctx }) {
       ctx.audioMessage = error.message;
       const status = ov.querySelector('#sightingAudioStatus');
       if (status) status.textContent = error.message;
-      showToast('Opnamen konden niet worden gelezen — niets opgeslagen, probeer opnieuw', 'error');
+      showToast(t("Opnamen konden niet worden gelezen — niets opgeslagen, probeer opnieuw"), 'error');
       return;
     }
-    showToast('Opslaan mislukt — je invoer staat nog klaar', 'error');
+    showToast(t("Opslaan mislukt — je invoer staat nog klaar"), 'error');
     return;
   }
 
@@ -1403,7 +1409,7 @@ async function _submitForm(ov, close, onSaved, { isEdit, editId, ctx }) {
   deleteDraft(ctx.draftKey);   // UX-01A: opgeslagen = geen concept meer
   ctx.draftWritten = false;
   close();
-  if (isEdit || ctx.wizard) showToast(isEdit ? 'Waarneming bijgewerkt' : 'Waarneming opgeslagen', 'success');
+  if (isEdit || ctx.wizard) showToast(isEdit ? t("Waarneming bijgewerkt") : t("Waarneming opgeslagen"), 'success');
   else _showSavedActions(savedSighting, onSaved);
   onSaved?.(savedSighting);
 }
@@ -1424,11 +1430,11 @@ function _showSavedActions(saved, onSaved) {
   bar.setAttribute('role', 'status');
   bar.setAttribute('aria-live', 'polite');
   bar.innerHTML = `
-    <span class="saved-actions__text">${escHtml(saved.speciesName)} opgeslagen</span>
+    <span class="saved-actions__text">${escHtml(saved.speciesName)} ${th("opgeslagen")}</span>
     <span class="saved-actions__buttons">
       <button type="button" class="btn-secondary saved-actions__btn" data-saved-action="view">${th("Bekijk waarneming")}</button>
-      <button type="button" class="btn-primary saved-actions__btn" data-saved-action="again">Nog één toevoegen</button>
-      <button type="button" class="saved-actions__close" data-saved-action="close" aria-label="Melding sluiten">×</button>
+      <button type="button" class="btn-primary saved-actions__btn" data-saved-action="again">${th("Nog één toevoegen")}</button>
+      <button type="button" class="saved-actions__close" data-saved-action="close" aria-label="${th("Melding sluiten")}">×</button>
     </span>`;
   // Een oude melding (bijv. een eerdere opslagfout) hoort niet meer zichtbaar of voorleesbaar te zijn.
   const staleToast = document.querySelector('.toast:not(.app-update)');
@@ -1476,7 +1482,7 @@ function _recentSpeciesIds(limit = 6) {
 
 function _fmtShortDate(iso) {
   const d = new Date(`${iso}T12:00:00`);
-  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' });
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString(localeId(), { day: 'numeric', month: 'short' });
 }
 
 // ── GPS ────────────────────────────────────────────────────

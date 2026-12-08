@@ -3,6 +3,7 @@ import { assetUrl } from '../../utils/assetUrl.js';
 import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
 import { guideThumbnail } from '../species/detailSections.js';
+import { traitIcon } from './icons.js';
 import { identifyBirds, supportedTraitValues } from './match.js';
 
 const sizes = [
@@ -46,34 +47,6 @@ const multiChoiceNotices = {
   habitat: 'Kies maximaal twee habitats. Wis eerst een geselecteerd habitat.',
   behavior: 'Kies maximaal twee gedragingen. Wis eerst een geselecteerd gedrag.',
 };
-const sizeIconPaths = {
-  small:'M8 26l12-6 7-8q6-5 10 1l8 3-8 2q-3 9-14 8l-10 3Z',
-  medium:'M5 26l14-6 8-11q7-6 12 1l7 3-8 2q-2 12-15 12L8 30Z',
-  large:'M3 30 18 18l7-10q6-9 16-3l6 4-6 3q0 12-12 13l-12 6Z',
-  veryLarge:'M6 22q7-9 16-9l7-10q3-6 8-1l4 4 9 2q2 2-1 3l-12-2-4 5q0 7-10 11l-15 2Z',
-};
-const billIconPaths = {
-  fine: 'M26 14 13 19 26 18',
-  conical: 'M26 13 13 21l15 2',
-  hooked: 'M26 14c-8 0-13 5-13 12l5-6 10 1',
-  long: 'M26 14 4 22l24-4',
-};
-const tailIconPaths = {
-  straight: 'M20 5H28L36 24H12Z',
-  rounded: 'M20 5H28L36 22Q24 31 12 22Z',
-  pointed: 'M20 5H28L35 19L24 28L13 19Z',
-  forked: 'M20 5H28L36 26L24 19L12 26Z',
-};
-function traitIcon(field, key) {
-  if (field === 'size') return `<svg viewBox="0 0 52 38" aria-hidden="true"><path fill="currentColor" d="${sizeIconPaths[key]}"/><path stroke="currentColor" fill="none" stroke-width="1.5" d="M25 25v6l6 2m4-10-2 8 5 2"/></svg>`;
-  if (field === 'legs') {
-    const y = { short: 21, medium: 15, long: 9, veryLong: 3 }[key];
-    return `<svg viewBox="0 0 52 38" aria-hidden="true"><path d="M24 ${y} 18 31m-9 3 9-3 5 3M40 ${y} 35 31m-7 3 7-3 7 3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>`;
-  }
-  if (field === 'bill') return `<svg viewBox="0 0 54 38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M26 14c6-11 18-11 25-2M28 20l5 8"/><path d="${billIconPaths[key]}"/><circle cx="34" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg>`;
-  if (field === 'tailShape') return `<svg viewBox="0 0 48 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="${tailIconPaths[key]}"/></svg>`;
-  return '';
-}
 
 function button(field, [key, label, detail]) {
   const art = field === 'colors'
@@ -157,7 +130,7 @@ export function renderIdentify(el, { identifyChoices, identifyOpen, identifyResu
   el.innerHTML = `<article class="identify-screen">
     <header class="review-brand">
       <button type="button" aria-label="${th("Terug")}" data-feature-back>${appIcon('back')}</button>
-      <img alt="" src="${assetUrl('icons/aviandra-emblem.svg')}" width="34" height="34">
+      <img alt="" src="${assetUrl('icons/aviandra-emblem.webp')}" width="34" height="34">
       <span class="aviandra-wordmark">Aviandra</span>
     </header>
     <div class="identify-body">

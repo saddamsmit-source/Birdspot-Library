@@ -1,4 +1,4 @@
-import { t, th } from '../../services/locale.js';
+import { speciesName, speciesNames, t, th } from '../../services/locale.js';
 import { SPECIES } from '../../data/species.js';
 import { addSightings } from '../../data/sightings.js';
 import { changePhotos, SIGHTING_AUDIO_KIND } from '../../data/db.js';
@@ -19,7 +19,7 @@ const speciesById = new Map(SPECIES.map(species => [species.id, species]));
 const normalize = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('nl');
 const catalogue = SPECIES.map(species => ({
   species,
-  names: [species.nameNL, species.nameSci, species.nameEN || ''].map(normalize),
+  names: speciesNames(species).map(normalize),
 }));
 const pad = value => String(value).padStart(2, '0');
 let pendingFinalization = Promise.resolve();
@@ -35,80 +35,80 @@ export function mountSoundSession(root, onSaved) {
       <div class="sound-frequency">
         <div class="sound-frequency__axis" aria-hidden="true"><span>12</span><span>9</span><span>6</span><span>3</span><span>0</span></div>
         <div class="sound-frequency__plot">
-          <canvas id="soundSpectrogram" width="200" height="160" role="img" aria-label="Spectrogram. Horizontaal tijd, verticaal frequentie van nul tot twaalf kilohertz."></canvas>
+          <canvas id="soundSpectrogram" width="200" height="160" role="img" aria-label="${th("Spectrogram. Horizontaal tijd, verticaal frequentie van nul tot twaalf kilohertz.")}"></canvas>
           <div class="sound-frequency__cursor" id="soundSpectralCursor" aria-hidden="true" hidden></div>
         </div>
         <div class="sound-frequency__time" aria-hidden="true"><span id="soundSpectralFrom">0:00</span><span id="soundSpectralTo">0:08</span></div>
       </div>
       <div id="soundTimeline" hidden>
-        <canvas id="soundWaveform" width="640" height="84" role="img" aria-label="Geluidsniveau vanaf het begin van de opname"></canvas>
+        <canvas id="soundWaveform" width="640" height="84" role="img" aria-label="${th("Geluidsniveau vanaf het begin van de opname")}"></canvas>
         <div class="sound-ruler" aria-hidden="true"><span>00:00</span><span id="soundRulerEnd">00:00</span></div>
       </div>
-      <p id="soundCaptureState" role="status">Richt je microfoon op de vogel. Je kiest zelf of je de opname bewaart.</p>
+      <p id="soundCaptureState" role="status">${th("Richt je microfoon op de vogel. Je kiest zelf of je de opname bewaart.")}</p>
       <p id="soundRecognitionState" role="status"></p>
       <p id="soundLatestMatch" data-observation-method="heard" role="status"></p>
-      <div id="soundSpectralNavigation" class="sound-spectral-nav" aria-label="Fragment kiezen" role="group" hidden>
-        <button type="button" id="soundSpectralPrevious">Vorige 8 sec</button>
-        <button type="button" id="soundSpectralNext">Volgende 8 sec</button>
+      <div id="soundSpectralNavigation" class="sound-spectral-nav" aria-label="${th("Fragment kiezen")}" role="group" hidden>
+        <button type="button" id="soundSpectralPrevious">${th("Vorige 8 sec")}</button>
+        <button type="button" id="soundSpectralNext">${th("Volgende 8 sec")}</button>
       </div>
-      <audio id="soundPlayback" aria-label="Opname terugluisteren" controls hidden></audio>
+      <audio id="soundPlayback" aria-label="${th("Opname terugluisteren")}" controls hidden></audio>
       <div class="sound-clip-actions">
-        <button type="button" id="soundSaveDraft" hidden>Bewaar concept</button>
-        <button type="button" id="soundDiscard" hidden>Verwijder sessie</button>
+        <button type="button" id="soundSaveDraft" hidden>${th("Bewaar concept")}</button>
+        <button type="button" id="soundDiscard" hidden>${th("Verwijder sessie")}</button>
       </div>
       <p id="soundDraftState" role="status"></p>
     </div>
     <section class="sound-species" aria-labelledby="soundSpeciesTitle">
-      <h3 id="soundSpeciesTitle">Welke vogels hoor je?</h3>
-      <p>Soortvoorstellen verschijnen tijdens de opname. Vink aan wat je wilt bewaren.</p>
-      <label>Zoek een vogelsoort <input type="search" id="soundSpeciesSearch" autocomplete="off"></label>
-      <ul id="soundMatches" aria-label="Gevonden soorten" hidden></ul>
-      <ul id="soundSelection" aria-label="Soorten in de sessie" hidden></ul>
-      <p id="soundSelectionCount" role="status">Geen soorten geselecteerd</p>
+      <h3 id="soundSpeciesTitle">${th("Welke vogels hoor je?")}</h3>
+      <p>${th("Soortvoorstellen verschijnen tijdens de opname. Vink aan wat je wilt bewaren.")}</p>
+      <label>${th("Zoek een vogelsoort")} <input type="search" id="soundSpeciesSearch" autocomplete="off"></label>
+      <ul id="soundMatches" aria-label="${th("Gevonden soorten")}" hidden></ul>
+      <ul id="soundSelection" aria-label="${th("Soorten in de sessie")}" hidden></ul>
+      <p id="soundSelectionCount" role="status">${th("Geen soorten geselecteerd")}</p>
     </section>
     <form id="soundReview">
       <fieldset>
-        <legend>Datum, tijd en plek</legend>
+        <legend>${th("Datum, tijd en plek")}</legend>
         <p id="soundMoment"></p>
-        <p id="soundPosition" role="status" tabindex="-1">Plek bepalen…</p>
-        <ul id="soundPlaceOptions" aria-label="Beschikbare kaartpinnen" hidden></ul>
-        <button type="button" id="soundPlaceFix" class="sound-action-location" hidden>Kies een plek op de kaart</button>
-        <label id="soundAttachField" class="sound-attachment" hidden><input type="checkbox" id="soundAttach"> Bewaar de opname bij mijn waarneming</label>
-        <label id="soundAttachSpeciesField" class="sound-attachment" hidden><input type="checkbox" id="soundAttachSpecies"> Bewaar de opname bij mijn soortgeluiden</label>
-        <label id="soundVerifyField" class="sound-attachment" hidden><input type="checkbox" id="soundVerify"> Ik heb zelf gecontroleerd dat het geluid bij deze soort hoort</label>
+        <p id="soundPosition" role="status" tabindex="-1">${th("Plek bepalen…")}</p>
+        <ul id="soundPlaceOptions" aria-label="${th("Beschikbare kaartpinnen")}" hidden></ul>
+        <button type="button" id="soundPlaceFix" class="sound-action-location" hidden>${th("Kies een plek op de kaart")}</button>
+        <label id="soundAttachField" class="sound-attachment" hidden><input type="checkbox" id="soundAttach"> ${th("Bewaar de opname bij mijn waarneming")}</label>
+        <label id="soundAttachSpeciesField" class="sound-attachment" hidden><input type="checkbox" id="soundAttachSpecies"> ${th("Bewaar de opname bij mijn soortgeluiden")}</label>
+        <label id="soundVerifyField" class="sound-attachment" hidden><input type="checkbox" id="soundVerify"> ${th("Ik heb zelf gecontroleerd dat het geluid bij deze soort hoort")}</label>
         <p id="soundAttachNote" class="sound-attachment-hint" hidden></p>
         <details class="sound-details">
-          <summary>Details aanpassen</summary>
+          <summary>${th("Details aanpassen")}</summary>
           <div class="sound-date">
             <label>${th("Datum")} <input type="date" id="soundDate" required></label>
             <label>${th("Tijd")} <input type="time" id="soundTime" required></label>
           </div>
           <div class="sound-row">
-            <button type="button" id="soundPin">Kies plek op kaart</button>
+            <button type="button" id="soundPin">${th("Kies plek op kaart")}</button>
           </div>
-          <label id="soundPlaceNameField">Pleknaam <input id="soundPlace" maxlength="120"></label>
-          <label>Notitie voor deze vogels <textarea id="soundNotes" rows="2" maxlength="1000"></textarea></label>
+          <label id="soundPlaceNameField">${th("Pleknaam")} <input id="soundPlace" maxlength="120"></label>
+          <label>${th("Notitie voor deze vogels")} <textarea id="soundNotes" rows="2" maxlength="1000"></textarea></label>
         </details>
       </fieldset>
       <p id="soundSaveHint" role="status" aria-live="polite"></p>
       <p id="soundSaveState" role="status"></p>
-      <button class="btn-primary" id="soundSave" type="submit">Pin je waarneming</button>
+      <button class="btn-primary" id="soundSave" type="submit">${th("Pin je waarneming")}</button>
     </form>
-    <div id="soundExitPrompt" class="sound-exit-prompt" role="alertdialog" aria-label="Opname verlaten" tabindex="-1" hidden>
-      <strong id="soundExitTitle">Wat wil je met deze opname doen?</strong>
-      <p id="soundExitText">De opname is nog niet definitief opgeslagen.</p>
+    <div id="soundExitPrompt" class="sound-exit-prompt" role="alertdialog" aria-label="${th("Opname verlaten")}" tabindex="-1" hidden>
+      <strong id="soundExitTitle">${th("Wat wil je met deze opname doen?")}</strong>
+      <p id="soundExitText">${th("De opname is nog niet definitief opgeslagen.")}</p>
       <div class="sound-exit-actions" data-sound-exit-mode="recording" hidden>
         <button type="button" data-sound-exit="stop">${th("Stop opname")}</button>
-        <button type="button" data-sound-exit="resume">Doorgaan met opnemen</button>
+        <button type="button" data-sound-exit="resume">${th("Doorgaan met opnemen")}</button>
       </div>
       <div class="sound-exit-actions" data-sound-exit-mode="choice">
-        <button type="button" data-sound-exit="continue">Verder bewerken</button>
-        <button type="button" data-sound-exit="keep">Bewaar concept</button>
-        <button type="button" data-sound-exit="discard">Verwijder opname</button>
+        <button type="button" data-sound-exit="continue">${th("Verder bewerken")}</button>
+        <button type="button" data-sound-exit="keep">${th("Bewaar concept")}</button>
+        <button type="button" data-sound-exit="discard">${th("Verwijder opname")}</button>
       </div>
       <p id="soundExitState" role="status"></p>
     </div>
-    <div class="sound-record-dock" role="group" aria-label="Opnamebediening">
+    <div class="sound-record-dock" role="group" aria-label="${th("Opnamebediening")}">
       <button type="button" id="soundRecord" class="btn-primary">${th("Start opname")}</button>
       <span id="soundElapsed" aria-label="${th("Opnameduur")}">00:00</span>
     </div>`;
@@ -151,7 +151,7 @@ export function mountSoundSession(root, onSaved) {
   function showMoment() {
     find('soundMoment').textContent = date.value && time.value
       ? `${date.value.split('-').reverse().join('-')} · ${time.value}`
-      : 'Vul datum en tijd aan bij Details aanpassen.';
+      : t("Vul datum en tijd aan bij Details aanpassen.");
   }
   setMoment();
   date.addEventListener('change', () => { dateEdited = true; showMoment(); updateSelection(); persistDraft(); });
@@ -223,11 +223,11 @@ export function mountSoundSession(root, onSaved) {
     const entry = { checked, match, merlin: Boolean(merlin), seen: Boolean(seen), verified: Boolean(merlin && verified),
       birdnetChecked: Boolean(match && birdnetChecked) };
     candidates.set(id, entry);
-    const name = escHtml(speciesById.get(id).nameNL);
-    const suggestion = match ? `<small>BirdNET-suggestie · ${elapsedLabel(match.second)}</small>` : '';
+    const name = escHtml(speciesName(speciesById.get(id)));
+    const suggestion = match ? `<small>${th("BirdNET-suggestie ·")} ${elapsedLabel(match.second)}</small>` : '';
     const birdnetCheck = match ? `<label class="sound-extra__birdnet"><input type="checkbox" data-sound-birdnet-verified="${id}"
-        aria-label="${name}: BirdNET-suggestie zelf gecontroleerd" ${entry.birdnetChecked ? 'checked' : ''}> Zelf gecontroleerd
-        <small>eigen controle, geen wetenschappelijke verificatie</small></label>` : '';
+        aria-label="${name}: BirdNET-suggestie zelf gecontroleerd" ${entry.birdnetChecked ? 'checked' : ''}> ${th("Zelf gecontroleerd")}
+        <small>${th("eigen controle, geen wetenschappelijke verificatie")}</small></label>` : '';
     selection.insertAdjacentHTML('beforeend', `<li><label class="sound-pick"><input type="checkbox" value="${id}" ${checked ? 'checked' : ''}>
       <span>${name}${suggestion}</span></label>
       <div class="sound-extra">
@@ -242,7 +242,7 @@ export function mountSoundSession(root, onSaved) {
     if (closed || sessionCommitted || (!clip && recorder?.state !== 'recording')) return;
     const found = results.filter(({ id, score }) => addCandidate(id, { score, second }));
     if (!found.length) return;
-    latestMatch.textContent = 'Mogelijk gehoord: ' + found.map(({ id }) => speciesById.get(id).nameNL).join(', ');
+    latestMatch.textContent = t("Mogelijk gehoord: ") + found.map(({ id }) => speciesName(speciesById.get(id))).join(', ');
     root.dataset.soundDetections = String([...candidates.values()].filter(entry => entry.match).length);
     updateSelection();
     if (clip) persistDraft();
@@ -253,7 +253,7 @@ export function mountSoundSession(root, onSaved) {
     try {
       recognition = startSoundRecognition(text => { recognitionStatus.textContent = text; }, receiveSuggestions);
     } catch (_) {
-      recognitionStatus.textContent = 'Automatische herkenning is nu niet beschikbaar. De opname blijft mogelijk.';
+      recognitionStatus.textContent = t("Automatische herkenning is nu niet beschikbaar. De opname blijft mogelijk.");
     }
   }
 
@@ -267,7 +267,7 @@ export function mountSoundSession(root, onSaved) {
     const selected = [...candidates.values()].filter(entry => entry.checked).length;
     find('soundSelectionCount').textContent = selected
       ? `${selected} ${selected === 1 ? 'soort geselecteerd' : 'soorten geselecteerd'}`
-      : 'Geen soorten geselecteerd';
+      : t("Geen soorten geselecteerd");
     updateAttachments();
     const speciesOnly = attachSpecies && !attachClip && selected === 1;
     const requiresPosition = !speciesOnly;
@@ -283,21 +283,21 @@ export function mountSoundSession(root, onSaved) {
     // 'Details aanpassen' mag de enige route naar een geldige kaartpin niet zijn.
     const placeBlocked = requiresPosition && (!coordinates || locationPending || needsPlaceChoice);
     placeFix.hidden = sessionCommitted || !selected || !placeBlocked;
-    placeFix.textContent = needsPlaceChoice ? 'Kies bestaande of nieuwe plek op kaart' : 'Kies een plek op de kaart';
-    saveHint.textContent = sessionCommitted ? 'Opgeslagen.'
-      : !selected ? 'Selecteer eerst minimaal één vogelsoort.'
-      : starting || finishing || recorder?.state === 'recording' ? 'Stop de opname voordat je opslaat.'
-      : clip && wavState === 'pending' ? 'Opname wordt klaargemaakt; bewaarkeuzes worden zo beschikbaar.'
-      : wantsAudio && selected !== 1 ? 'Een opname kan aan één gekozen soort worden gekoppeld.'
-      : wantsAudio && !wavFile ? (wavState === 'pending' ? 'Opname wordt klaargemaakt; daarna kun je bewaren.' : 'De opname is nog niet beschikbaar als WAV; probeer opnieuw op te nemen.')
-      : attachSpecies && !verifyBox.checked ? 'Bevestig eerst dat je het geluid bij deze soort hebt gecontroleerd.'
-      : placeBlocked ? (locationPending ? 'GPS wordt opgehaald. Je kunt ook handmatig een pin kiezen.' : 'Kies een kaartpin om de waarneming vast te leggen.')
+    placeFix.textContent = needsPlaceChoice ? t("Kies bestaande of nieuwe plek op kaart") : t("Kies een plek op de kaart");
+    saveHint.textContent = sessionCommitted ? t("Opgeslagen.")
+      : !selected ? t("Selecteer eerst minimaal één vogelsoort.")
+      : starting || finishing || recorder?.state === 'recording' ? t("Stop de opname voordat je opslaat.")
+      : clip && wavState === 'pending' ? t("Opname wordt klaargemaakt; bewaarkeuzes worden zo beschikbaar.")
+      : wantsAudio && selected !== 1 ? t("Een opname kan aan één gekozen soort worden gekoppeld.")
+      : wantsAudio && !wavFile ? (wavState === 'pending' ? t("Opname wordt klaargemaakt; daarna kun je bewaren.") : t("De opname is nog niet beschikbaar als WAV; probeer opnieuw op te nemen."))
+      : attachSpecies && !verifyBox.checked ? t("Bevestig eerst dat je het geluid bij deze soort hebt gecontroleerd.")
+      : placeBlocked ? (locationPending ? t("GPS wordt opgehaald. Je kunt ook handmatig een pin kiezen.") : t("Kies een kaartpin om de waarneming vast te leggen."))
       : '';
-    save.textContent = sessionCommitted ? 'Al opgeslagen'
-      : speciesOnly ? 'Bewaar bij mijn soortgeluiden'
-      : attachClip && attachSpecies ? 'Bewaar bij waarneming én soort'
-      : attachClip ? 'Bewaar opname bij waarneming'
-      : selected > 1 ? `Pin ${selected} waarnemingen` : 'Pin je waarneming';
+    save.textContent = sessionCommitted ? t("Al opgeslagen")
+      : speciesOnly ? t("Bewaar bij mijn soortgeluiden")
+      : attachClip && attachSpecies ? t("Bewaar bij waarneming én soort")
+      : attachClip ? t("Bewaar opname bij waarneming")
+      : selected > 1 ? `Pin ${selected} waarnemingen` : t("Pin je waarneming");
   }
 
   function updateAttachments() {
@@ -313,7 +313,7 @@ export function mountSoundSession(root, onSaved) {
     verifyField.hidden = !wavFile || !attachSpecies;
     if (!attachSpecies) verifyBox.checked = false;
     attachNote.hidden = !wavFile || chosen.length === 1;
-    attachNote.textContent = 'Selecteer één soort om deze opname gericht op te slaan. Meerdere waarnemingen zonder geluidsbijlage blijven mogelijk.';
+    attachNote.textContent = t("Selecteer één soort om deze opname gericht op te slaan. Meerdere waarnemingen zonder geluidsbijlage blijven mogelijk.");
   }
 
   function prepareWav(analyze = false) {
@@ -341,7 +341,7 @@ export function mountSoundSession(root, onSaved) {
     // Eigenaarbesluit: stoppen en terugluisteren maken NOOIT vanzelf een duurzaam concept.
     if (!draftConsent || recorder?.state === 'recording' || finishing || (!clip && !candidates.size)) return Promise.resolve(false);
     const revision = ++draftRevision;
-    draftStatus.textContent = 'Sessie wordt bewaard…';
+    draftStatus.textContent = t("Sessie wordt bewaard…");
     persistWork = saveSoundDraft({
       id: sessionId, clip, seconds, levels: [...levels], candidates: [...candidates].map(([id, entry]) => [id, { ...entry }]),
       coordinates, positionOrigin, placeChoice,
@@ -350,11 +350,11 @@ export function mountSoundSession(root, onSaved) {
       ...(legacyMerlinUsed ? { merlin: { used: true } } : {}),
     }).then(() => {
       draftStored = true;
-      if (revision === draftRevision) draftStatus.textContent = 'Concept bewust bewaard op dit toestel.';
+      if (revision === draftRevision) draftStatus.textContent = t("Concept bewust bewaard op dit toestel.");
       return true;
     }, () => {
       if (revision === draftRevision) {
-        draftStatus.textContent = 'Sessie opslaan lukt niet. Houd dit scherm open om je bevindingen te bewaren.';
+        draftStatus.textContent = t("Sessie opslaan lukt niet. Houd dit scherm open om je bevindingen te bewaren.");
       }
       return false;
     });
@@ -376,13 +376,13 @@ export function mountSoundSession(root, onSaved) {
     placeOptions.hidden = !needsPlaceChoice;
     placeOptions.innerHTML = needsPlaceChoice ? match.alternatives.map(({ place, distance }) =>
       `<li><button type="button" data-sound-place="${escHtml(place.id)}">${escHtml(place.name)} · ${Math.round(distance)} m</button></li>`
-    ).join('') + '<li><button type="button" data-sound-new-pin>Gebruik een nieuwe pin</button></li>' : '';
+    ).join('') + ("<li><button type=\"button\" data-sound-new-pin>" + th("Gebruik een nieuwe pin") + "</button></li>") : '';
     const { lat, lon, pinAccuracyM } = coordinates;
     const accuracy = positionOrigin === 'GPS' && pinAccuracyM !== null ? ` · ±${pinAccuracyM} m` : '';
     if (matchedPlace) pinStatus.textContent = `Bestaande pin · ${matchedPlace.name}`;
     else if (needsPlaceChoice) pinStatus.textContent = match.alternatives.length
-      ? 'Kies een kaartpin of pas de plek aan bij Details aanpassen.'
-      : 'GPS is onnauwkeurig. Controleer de plek bij Details aanpassen.';
+      ? t("Kies een kaartpin of pas de plek aan bij Details aanpassen.")
+      : t("GPS is onnauwkeurig. Controleer de plek bij Details aanpassen.");
     else pinStatus.textContent = `Nieuwe pin · ${lat.toFixed(5)}, ${lon.toFixed(5)}${accuracy}`;
     updateSelection();
   }
@@ -402,15 +402,15 @@ export function mountSoundSession(root, onSaved) {
   async function locate() {
     const request = ++gpsRequest;
     locationPending = true;
-    pinStatus.textContent = 'GPS-locatie wordt opgehaald…';
+    pinStatus.textContent = t("GPS-locatie wordt opgehaald…");
     updateSelection();
     const { coords } = await requestPosition({ enableHighAccuracy: true, maximumAge: 0, timeout: 12000 });
     if (closed || request !== gpsRequest) return;
     locationPending = false;
     if (!coords || !setPosition(coords.latitude, coords.longitude, coords.accuracy, 'GPS')) {
       pinStatus.textContent = coordinates
-        ? 'GPS bijwerken lukt niet. De eerder gevonden plek blijft staan.'
-        : 'GPS is niet beschikbaar. Kies een plek via Details aanpassen.';
+        ? t("GPS bijwerken lukt niet. De eerder gevonden plek blijft staan.")
+        : t("GPS is niet beschikbaar. Kies een plek via Details aanpassen.");
       updateSelection();
     }
   }
@@ -419,7 +419,7 @@ export function mountSoundSession(root, onSaved) {
     if (recorder?.state === 'recording') { stopRecording(); return; }
     if (starting || finishing) return;
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-      captureStatus.textContent = 'Opnemen is niet beschikbaar in deze browser. Je kunt de soorten wel selecteren.';
+      captureStatus.textContent = t("Opnemen is niet beschikbaar in deze browser. Je kunt de soorten wel selecteren.");
       return;
     }
     starting = true;
@@ -432,7 +432,7 @@ export function mountSoundSession(root, onSaved) {
       });
       if (closed || document.hidden) {
         input.getTracks().forEach(track => track.stop());
-        if (!closed) captureStatus.textContent = 'Open dit scherm om een opname te starten.';
+        if (!closed) captureStatus.textContent = t("Open dit scherm om een opname te starten.");
         return;
       }
       stream = input;
@@ -460,13 +460,13 @@ export function mountSoundSession(root, onSaved) {
         if (audio.size) {
           clip = audio;
           if (!closed) setPlayback(audio);
-          captureStatus.textContent = 'Opname klaar. Luister terug en kies zelf waar je haar bewaart.';
+          captureStatus.textContent = t("Opname klaar. Luister terug en kies zelf waar je haar bewaart.");
         } else captureStatus.textContent = timedOut
-          ? 'De opname kon niet worden afgerond. Probeer het opnieuw.'
-          : 'Er is geen geluid opgenomen. Je kunt opnieuw proberen.';
+          ? t("De opname kon niet worden afgerond. Probeer het opnieuw.")
+          : t("Er is geen geluid opgenomen. Je kunt opnieuw proberen.");
         finishing = false;
         record.disabled = Boolean(clip);
-        record.textContent = clip ? 'Opname gestopt' : t("Start opname");
+        record.textContent = clip ? t("Opname gestopt") : t("Start opname");
         discarder.hidden = !clip && !candidates.size;
         updateSelection();
         prepareWav(true);
@@ -480,7 +480,7 @@ export function mountSoundSession(root, onSaved) {
       finalizeCapture = finalize;
       active.addEventListener('error', () => {
         stopTracks();
-        captureStatus.textContent = 'De opname is onderbroken.';
+        captureStatus.textContent = t("De opname is onderbroken.");
         if (settled || finishing) return;
         finishing = true;
         record.disabled = save.disabled = true;
@@ -502,7 +502,7 @@ export function mountSoundSession(root, onSaved) {
       started = performance.now();
       updateElapsed();
       timer = setInterval(updateElapsed, 1000);
-      captureStatus.textContent = 'Opname loopt. Houd dit scherm open.';
+      captureStatus.textContent = t("Opname loopt. Houd dit scherm open.");
       record.textContent = t("Stop opname");
       if ((!coordinates || (positionOrigin === 'GPS' && !placeChoice)) && !locationPending) locate();
       try {
@@ -511,11 +511,11 @@ export function mountSoundSession(root, onSaved) {
           onSpectrum: (bins, rate) => spectrogram.live(bins, rate, (performance.now() - started) / 1000),
           onFrame: frame => recognition?.push(frame),
           onPcmReady: available => {
-            if (!available) recognitionStatus.textContent = 'Live-analyse is niet beschikbaar. De opname wordt na stoppen geanalyseerd als het model geladen is.';
+            if (!available) recognitionStatus.textContent = t("Live-analyse is niet beschikbaar. De opname wordt na stoppen geanalyseerd als het model geladen is.");
           },
         });
       } catch (_) {
-        recognitionStatus.textContent = 'Live-analyse is niet beschikbaar. De opname kan daarna worden geanalyseerd.';
+        recognitionStatus.textContent = t("Live-analyse is niet beschikbaar. De opname kan daarna worden geanalyseerd.");
       }
       navigator.wakeLock?.request('screen').then(lock => {
         if (closed || active.state !== 'recording') lock.release().catch(() => {});
@@ -523,7 +523,7 @@ export function mountSoundSession(root, onSaved) {
       }).catch(() => {});
     } catch (_) {
       stopTracks();
-      if (!closed) captureStatus.textContent = 'Microfoon niet beschikbaar of geen toestemming. Je kunt de soorten wel selecteren.';
+      if (!closed) captureStatus.textContent = t("Microfoon niet beschikbaar of geen toestemming. Je kunt de soorten wel selecteren.");
     } finally {
       starting = false;
       if (!closed) {
@@ -546,8 +546,8 @@ export function mountSoundSession(root, onSaved) {
       !candidates.has(species.id) && names.some(name => name.includes(query))).slice(0, 8);
     matches.hidden = false;
     matches.innerHTML = hits.length ? hits.map(({ species }) =>
-      `<li><button type="button" data-add-sound-species="${species.id}">${escHtml(species.nameNL)}</button></li>`).join('')
-      : '<li>Geen nieuwe soorten gevonden.</li>';
+      `<li><button type="button" data-add-sound-species="${species.id}">${escHtml(speciesName(species))}</button></li>`).join('')
+      : ("<li>" + th("Geen nieuwe soorten gevonden.") + "</li>");
   });
 
   matches.addEventListener('click', event => {
@@ -613,7 +613,7 @@ export function mountSoundSession(root, onSaved) {
     gpsRequest++;
     locationPending = false;
     updateSelection();
-    if (!coordinates) pinStatus.textContent = 'Kies de plek voor deze waarnemingen.';
+    if (!coordinates) pinStatus.textContent = t("Kies de plek voor deze waarnemingen.");
     closePicker = openPinPicker({
       lat: coordinates?.lat ?? null,
       lon: coordinates?.lon ?? null,
@@ -699,7 +699,7 @@ export function mountSoundSession(root, onSaved) {
         try { await removeCreatedPlace(newPlace.id); }
         catch (_) { /* Waarnemingen zijn nog niet gepind. */ }
       }
-      find('soundSaveState').textContent = 'Opslaan mislukt. Je selectie staat nog klaar.';
+      find('soundSaveState').textContent = t("Opslaan mislukt. Je selectie staat nog klaar.");
       root.inert = false;
       updateSelection();
       return;
@@ -709,7 +709,7 @@ export function mountSoundSession(root, onSaved) {
     if (draftStored) {
       try { await deleteSoundDraft(sessionId); }
       catch (_) {
-        find('soundSaveState').textContent = 'Opgeslagen. Het oude concept kon niet worden verwijderd. Sluit dit scherm; dubbel opslaan is geblokkeerd.';
+        find('soundSaveState').textContent = t("Opgeslagen. Het oude concept kon niet worden verwijderd. Sluit dit scherm; dubbel opslaan is geblokkeerd.");
         root.inert = false;
         updateSelection();
         return;
@@ -753,15 +753,15 @@ export function mountSoundSession(root, onSaved) {
       selection.hidden = matches.hidden = timeline.hidden = discarder.hidden = true;
       record.disabled = false;
       record.textContent = t("Start opname");
-      captureStatus.textContent = 'Je kiest zelf of je de opname bewaart.';
-      pinStatus.textContent = 'Plek bepalen…';
+      captureStatus.textContent = t("Je kiest zelf of je de opname bewaart.");
+      pinStatus.textContent = t("Plek bepalen…");
       find('soundSaveState').textContent = latestMatch.textContent = '';
-      draftStatus.textContent = 'Sessie verwijderd.';
+      draftStatus.textContent = t("Sessie verwijderd.");
       paintTimeline();
       updateSelection();
       locate();
     } catch (_) {
-      draftStatus.textContent = 'Sessie verwijderen lukt niet. Probeer het opnieuw.';
+      draftStatus.textContent = t("Sessie verwijderen lukt niet. Probeer het opnieuw.");
     } finally {
       root.inert = false;
       if (discarder.hidden) record.focus();
@@ -792,20 +792,20 @@ export function mountSoundSession(root, onSaved) {
     verifyBox.checked = Boolean(attachments.confirmed);
     placeChoice = draft.placeChoice;
     if (draft.coordinates) setPosition(draft.coordinates.lat, draft.coordinates.lon, draft.coordinates.accuracyExactM ?? draft.coordinates.pinAccuracyM, draft.positionOrigin ?? 'Bewaarde plek', false);
-    else pinStatus.textContent = 'Deze sessie heeft nog geen plek. Kies er een via Details aanpassen.';
+    else pinStatus.textContent = t("Deze sessie heeft nog geen plek. Kies er een via Details aanpassen.");
     if (clip) {
       prepareWav();
       setPlayback(clip);
       timeline.hidden = false;
       paintTimeline();
       record.disabled = true;
-      record.textContent = 'Opname gestopt';
-      captureStatus.textContent = 'Opname klaar om terug te luisteren. Kies zelf waar je haar bewaart.';
+      record.textContent = t("Opname gestopt");
+      captureStatus.textContent = t("Opname klaar om terug te luisteren. Kies zelf waar je haar bewaart.");
     }
     discarder.hidden = false;
-    draftStatus.textContent = 'Bewaarde sessie geopend.';
+    draftStatus.textContent = t("Bewaarde sessie geopend.");
   }).catch(() => {
-    draftStatus.textContent = 'Bewaarde sessie is nu niet beschikbaar.';
+    draftStatus.textContent = t("Bewaarde sessie is nu niet beschikbaar.");
     if (!closed) locate();
   }).finally(() => { if (!closed) { root.inert = false; updateSelection(); } });
 
@@ -898,7 +898,7 @@ export function mountSoundSession(root, onSaved) {
       exitContinuation = null;
       done?.();
     } catch (_) {
-      find('soundExitState').textContent = 'Je opname is behouden. Kies Bewaar concept opnieuw of ga verder met bewerken.';
+      find('soundExitState').textContent = t("Je opname is behouden. Kies Bewaar concept opnieuw of ga verder met bewerken.");
     } finally {
       exitPrompt.querySelectorAll('button').forEach(button => { button.disabled = false; });
     }

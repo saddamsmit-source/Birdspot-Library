@@ -4,7 +4,7 @@ import http.server
 import socketserver
 import threading
 from pathlib import Path
-from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOTS = ROOT / "tests" / "screenshots"
@@ -50,6 +50,21 @@ def assert_compact_cards(page, selector, width, height):
         }""", selector)
         raise AssertionError(f"{selector} cards clipped at {width}×{height}: {details}") from error
 
+def assert_home_quick_add(page):
+    # Home can already contain the daily photo while the intro still owns focus.
+    page.locator("#app:not([data-starting]):not([inert]) #screen-home").wait_for(timeout=15000)
+    page.locator("#birdspotSplash").wait_for(state="detached", timeout=15000)
+    fab = page.locator("#fab")
+    expect(fab).to_be_visible()
+    fab.click()
+    menu = page.locator("#quickAddSheet").get_by_role("dialog", name="Toevoegen")
+    expect(menu).to_be_visible()
+    expect(menu.get_by_role("button", name="Waarneming toevoegen", exact=False)).to_be_visible()
+    expect(menu.get_by_role("button", name="Bird ID", exact=False)).to_be_visible()
+    menu.get_by_role("button", name="Sluiten", exact=True).click()
+    expect(menu).to_have_count(0)
+    expect(fab).to_be_focused()
+
 def main():
     with TCPServer(("127.0.0.1", 0), QuietServer) as server:
         thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -69,8 +84,11 @@ def main():
             assert page.locator("#statsRow").count() == 0
             assert page.locator("#screen-home .app-header + #appSearchDialog + #slideshow + .home-identify + #homeMoreFeatures + .home-phototip").count() == 1
             assert page.locator("#slideshow .field-featured-actions").is_visible()
-            assert page.locator("#fab").is_visible()
+            assert_home_quick_add(page)
             page.screenshot(path=str(SHOTS / "signature_home_390.png"), full_page=True)
+            page.reload(wait_until="domcontentloaded")
+            assert_home_quick_add(page)
+            print("PASS: cold and warm Home, central quick-add menu and focus restoration")
 
             page.locator("#stat-photos").click()
             page.locator(".signature-media h1").wait_for()

@@ -1,4 +1,4 @@
-import { th } from '../../services/locale.js';
+import { recordedSpeciesName, th, t } from '../../services/locale.js';
 /**
  * Aviandra Film Studio — premium client-only movie editor.
  * Uses existing Phase 2 film selection; exports a silent movie locally where
@@ -29,73 +29,73 @@ export function renderFilmStudio(el) {
     '<header class="film-studio-hero"><span class="signature-kicker">AVIANDRA / THE CREATIVE STUDIO</span>' +
       '<div class="film-studio-orbit" aria-hidden="true"></div>' +
       ("<h1>" + th("Wildlife Film Studio") + "</h1>") +
-      '<p>Van jouw vogelmomenten naar een persoonlijk, filmisch verhaal.</p>' +
-      '<button type="button" class="film-studio-return" id="filmBackToMedia">← Mijn Media Studio</button>' +
+      ("<p>" + th("Van jouw vogelmomenten naar een persoonlijk, filmisch verhaal.") + "</p>") +
+      ("<button type=\"button\" class=\"film-studio-return\" id=\"filmBackToMedia\">" + th("← Mijn Media Studio") + "</button>") +
     '</header>' +
     '<div class="signature-content film-studio-content">' +
-      '<div class="film-studio-intro"><span class="signature-eyebrow">CREATE / YOUR STORY</span>' +
-        '<h2>Jouw wildlifevideo</h2>' +
-        '<p>Combineer uitsluitend je eigen vogelbeelden. Kies volgorde, formaat en tempo voordat je de film maakt.</p></div>' +
-      '<div class="film-studio-counts"><div><strong id="filmSelectedCount">0</strong><span>Geselecteerd</span></div>' +
-        '<div><strong id="filmEstimate">—</strong><span>Filmduur (circa)</span></div>' +
-        '<div><strong id="filmFormat">—</strong><span>Exportformaat</span></div></div>' +
+      ("<div class=\"film-studio-intro\"><span class=\"signature-eyebrow\">" + th("CREATE / YOUR STORY") + "</span>") +
+        ("<h2>" + th("Jouw wildlifevideo") + "</h2>") +
+        ("<p>" + th("Combineer uitsluitend je eigen vogelbeelden. Kies volgorde, formaat en tempo voordat je de film maakt.") + "</p></div>") +
+      ("<div class=\"film-studio-counts\"><div><strong id=\"filmSelectedCount\">0</strong><span>" + th("Geselecteerd") + "</span></div>") +
+        ("<div><strong id=\"filmEstimate\">—</strong><span>" + th("Filmduur (circa)") + "</span></div>") +
+        ("<div><strong id=\"filmFormat\">—</strong><span>" + th("Exportformaat") + "</span></div></div>") +
       '<div id="filmEmptyState" class="film-studio-empty" hidden>' +
-        '<span aria-hidden="true">✦</span><h3>Elk verhaal begint met een vogelmoment</h3>' +
-        '<p>Selecteer eerst foto’s of video’s via de filmknop in je Media Studio. De originele bestanden blijven bewaard.</p>' +
-        '<button type="button" data-film-route="media">Kies mijn beelden ↗</button></div>' +
+        ("<span aria-hidden=\"true\">✦</span><h3>" + th("Elk verhaal begint met een vogelmoment") + "</h3>") +
+        ("<p>" + th("Selecteer eerst foto’s of video’s via de filmknop in je Media Studio. De originele bestanden blijven bewaard.") + "</p>") +
+        ("<button type=\"button\" data-film-route=\"media\">" + th("Kies mijn beelden ↗") + "</button></div>") +
       '<div id="filmEditor" hidden>' +
         '<section class="film-studio-panel film-studio-panel--preview">' +
-          '<div class="film-studio-panel-heading"><div><span class="signature-eyebrow">01 / STORYBOARD</span>' +
-            '<h3>Cinematic Preview</h3></div><small id="filmPreviewPosition">—</small></div>' +
-          '<div class="film-studio-preview" id="filmPreview" role="group" aria-label="Voorbeeld van geselecteerd vogelbeeld">' +
-            '<div class="film-studio-preview-empty">Kies een vogelmoment om te bekijken.</div></div>' +
+          ("<div class=\"film-studio-panel-heading\"><div><span class=\"signature-eyebrow\">" + th("01 / STORYBOARD") + "</span>") +
+            ("<h3>" + th("Cinematic Preview") + "</h3></div><small id=\"filmPreviewPosition\">—</small></div>") +
+          ("<div class=\"film-studio-preview\" id=\"filmPreview\" role=\"group\" aria-label=\"" + th("Voorbeeld van geselecteerd vogelbeeld") + "\">") +
+            ("<div class=\"film-studio-preview-empty\">" + th("Kies een vogelmoment om te bekijken.") + "</div></div>") +
           '<div class="film-studio-preview-controls">' +
-            '<button type="button" data-film-step="-1" aria-label="Vorig beeld">←</button>' +
-            '<button type="button" id="filmPlay" aria-label="Speel storyboard">▶ Bekijk volgorde</button>' +
-            '<button type="button" data-film-step="1" aria-label="Volgend beeld">→</button></div>' +
-          '<small class="film-studio-hint">Storyboard-preview toont de volgorde. De export voegt titelkaarten en overgangen toe.</small>' +
+            ("<button type=\"button\" data-film-step=\"-1\" aria-label=\"" + th("Vorig beeld") + "\">←</button>") +
+            ("<button type=\"button\" id=\"filmPlay\" aria-label=\"" + th("Speel storyboard") + "\">" + th("▶ Bekijk volgorde") + "</button>") +
+            ("<button type=\"button\" data-film-step=\"1\" aria-label=\"" + th("Volgend beeld") + "\">→</button></div>") +
+          ("<small class=\"film-studio-hint\">" + th("Storyboard-preview toont de volgorde. De export voegt titelkaarten en overgangen toe.") + "</small>") +
         '</section>' +
         '<section class="film-studio-panel film-studio-panel--settings">' +
-          '<div class="film-studio-panel-heading"><div><span class="signature-eyebrow">02 / PERSONALISE</span>' +
-            '<h3>Maak het persoonlijk</h3></div></div>' +
+          ("<div class=\"film-studio-panel-heading\"><div><span class=\"signature-eyebrow\">" + th("02 / PERSONALISE") + "</span>") +
+            ("<h3>" + th("Maak het persoonlijk") + "</h3></div></div>") +
           '<div class="film-studio-settings">' +
-            '<label class="film-studio-title-label">Filmtitel<input id="filmTitle" type="text" maxlength="65" ' +
-              'autocomplete="off" value="My Birding Story" placeholder="Mijn vogelverhaal"></label>' +
-            '<div class="film-studio-setting"><span>Beeldformaat</span><div role="group" aria-label="Beeldformaat">' +
-              '<button type="button" class="is-active" data-film-aspect="landscape" aria-pressed="true">▭ Liggend 16:9</button>' +
-              '<button type="button" data-film-aspect="portrait" aria-pressed="false">▯ Staand 9:16</button>' +
+            ("<label class=\"film-studio-title-label\">" + th("Filmtitel") + "<input id=\"filmTitle\" type=\"text\" maxlength=\"65\" ") +
+              ("autocomplete=\"off\" value=\"My Birding Story\" placeholder=\"" + th("Mijn vogelverhaal") + "\"></label>") +
+            ("<div class=\"film-studio-setting\"><span>" + th("Beeldformaat") + "</span><div role=\"group\" aria-label=\"" + th("Beeldformaat") + "\">") +
+              ("<button type=\"button\" class=\"is-active\" data-film-aspect=\"landscape\" aria-pressed=\"true\">" + th("▭ Liggend 16:9") + "</button>") +
+              ("<button type=\"button\" data-film-aspect=\"portrait\" aria-pressed=\"false\">" + th("▯ Staand 9:16") + "</button>") +
             '</div></div>' +
-            '<div class="film-studio-setting"><span>Tempo per beeld</span><div role="group" aria-label="Tempo">' +
-              '<button type="button" class="is-active" data-film-seconds="3" aria-pressed="true">3 sec · Dynamisch</button>' +
-              '<button type="button" data-film-seconds="5" aria-pressed="false">5 sec · Rustig</button>' +
+            ("<div class=\"film-studio-setting\"><span>" + th("Tempo per beeld") + "</span><div role=\"group\" aria-label=\"" + th("Tempo") + "\">") +
+              ("<button type=\"button\" class=\"is-active\" data-film-seconds=\"3\" aria-pressed=\"true\">" + th("3 sec · Dynamisch") + "</button>") +
+              ("<button type=\"button\" data-film-seconds=\"5\" aria-pressed=\"false\">" + th("5 sec · Rustig") + "</button>") +
             '</div></div>' +
           '</div>' +
-          '<div class="film-studio-format-note">Video wordt zonder soundtrack geëxporteerd. ' +
-             'De film wordt op je eigen apparaat samengesteld; geen upload en geen AI-creditverbruik.</div>' +
+          ("<div class=\"film-studio-format-note\">" + th("Video wordt zonder soundtrack geëxporteerd.") + " ") +
+             (th("De film wordt op je eigen apparaat samengesteld; geen upload en geen AI-creditverbruik.") + "</div>") +
         '</section>' +
         '<section class="film-studio-panel film-studio-panel--timeline">' +
-          '<div class="film-studio-panel-heading"><div><span class="signature-eyebrow">03 / SEQUENCE</span>' +
-            '<h3>Mijn montagevolgorde</h3></div><small>Maximaal '+FILM_LIMIT+' clips</small></div>' +
+          ("<div class=\"film-studio-panel-heading\"><div><span class=\"signature-eyebrow\">" + th("03 / SEQUENCE") + "</span>") +
+            ("<h3>" + th("Mijn montagevolgorde") + "</h3></div><small>" + th("Maximaal") + " ")+FILM_LIMIT+(" " + th("clips") + "</small></div>") +
           '<div id="filmTimeline" class="film-studio-timeline" aria-live="polite"></div>' +
-          '<button type="button" class="film-studio-add-more" data-film-route="media">+ Meer vogelbeelden kiezen</button>' +
+          ("<button type=\"button\" class=\"film-studio-add-more\" data-film-route=\"media\">" + th("+ Meer vogelbeelden kiezen") + "</button>") +
           '<div id="filmMissing" class="film-studio-message" hidden></div>' +
         '</section>' +
         '<section class="film-studio-panel film-studio-panel--export">' +
-          '<div class="film-studio-panel-heading"><div><span class="signature-eyebrow">04 / CREATE</span>' +
-            '<h3>Maak jouw film</h3></div></div>' +
-          '<p class="film-studio-export-copy">Een filmische intro, jouw eigen foto’s en video’s in de gekozen volgorde, en een afsluitende Aviandra-titelkaart.</p>' +
-          '<button type="button" id="filmExport" class="film-studio-primary">'+appIcon('film')+' <span id="filmExportLabel">Film maken op dit apparaat</span></button>' +
-          '<button type="button" id="filmCancel" class="film-studio-cancel" hidden>Stop filmexport</button>' +
+          ("<div class=\"film-studio-panel-heading\"><div><span class=\"signature-eyebrow\">" + th("04 / CREATE") + "</span>") +
+            ("<h3>" + th("Maak jouw film") + "</h3></div></div>") +
+          ("<p class=\"film-studio-export-copy\">" + th("Een filmische intro, jouw eigen foto’s en video’s in de gekozen volgorde, en een afsluitende Aviandra-titelkaart.") + "</p>") +
+          '<button type="button" id="filmExport" class="film-studio-primary">'+appIcon('film')+(" <span id=\"filmExportLabel\">" + th("Film maken op dit apparaat") + "</span></button>") +
+          ("<button type=\"button\" id=\"filmCancel\" class=\"film-studio-cancel\" hidden>" + th("Stop filmexport") + "</button>") +
           '<div class="film-studio-progress" id="filmProgress" hidden role="status" aria-live="polite">' +
-            '<div class="film-studio-progress-top"><span id="filmProgressLabel">Voorbereiden…</span>' +
+            ("<div class=\"film-studio-progress-top\"><span id=\"filmProgressLabel\">" + th("Voorbereiden…") + "</span>") +
             '<strong id="filmProgressValue">0%</strong></div>' +
             '<div class="film-studio-progress-track"><span id="filmProgressBar"></span></div></div>' +
           '<div id="filmMessage" class="film-studio-message" role="status" aria-live="polite"></div>' +
           '<div class="film-studio-result" id="filmResult" hidden>' +
-            '<span class="signature-eyebrow">YOUR FILM IS READY</span><h4>Jouw vogelverhaal is gemaakt</h4>' +
+            ("<span class=\"signature-eyebrow\">" + th("YOUR FILM IS READY") + "</span><h4>" + th("Jouw vogelverhaal is gemaakt") + "</h4>") +
             '<video id="filmResultVideo" controls playsinline preload="metadata"></video>' +
-            '<a class="film-studio-download" id="filmDownload" download>↓ Bewaar mijn film</a>' +
-            '<p>Bewaar het bestand op je apparaat. De download wordt niet automatisch toegevoegd aan je mediabibliotheek.</p>' +
+            ("<a class=\"film-studio-download\" id=\"filmDownload\" download>" + th("↓ Bewaar mijn film") + "</a>") +
+            ("<p>" + th("Bewaar het bestand op je apparaat. De download wordt niet automatisch toegevoegd aan je mediabibliotheek.") + "</p>") +
           '</div>' +
         '</section>' +
       '</div>' +
@@ -109,7 +109,7 @@ export function renderFilmStudio(el) {
   const message=byId('filmMessage');
   const notice=byId('filmMissing');
 
-  function inform(text) {message.textContent=text||'';}
+  function inform(text) {message.textContent=text ? t(text) : '';}
   function releaseUrls() {
     for(const url of urls.values())revokePhotoUrl(url);
     urls.clear();
@@ -124,7 +124,7 @@ export function renderFilmStudio(el) {
   function stopPreview() {
     playing=false;
     if(timer) {clearInterval(timer);timer=null;}
-    byId('filmPlay').textContent='▶ Bekijk volgorde';
+    byId('filmPlay').textContent=t("▶ Bekijk volgorde");
     const video=byId('filmPreview').querySelector('video');
     video?.pause();
   }
@@ -138,14 +138,14 @@ export function renderFilmStudio(el) {
   function drawPreview(){
     const out=byId('filmPreview');
     const item=items[selectedIndex];
-    if(!item){out.innerHTML='<div class="film-studio-preview-empty">Geen geselecteerd beeld</div>';return;}
+    if(!item){out.innerHTML=("<div class=\"film-studio-preview-empty\">" + th("Geen geselecteerd beeld") + "</div>");return;}
     const url=urls.get(item.id);
     if(!url)return;
     const caption='<div class="film-studio-preview-caption"><span>AVIANDRA / MY WILDLIFE</span>' +
       '<strong>'+safe(item.name)+'</strong><small>'+safe(item.where||'')+'</small></div>';
     const media=item.kind==='video'
-      ? '<video controls muted playsinline preload="metadata" src="'+url+'" aria-label="Voorbeeld: '+safe(item.name)+'"></video>'
-      : '<button type="button" class="film-studio-photo" aria-label="Vergroot foto: '+safe(item.name)+'">'+
+      ? '<video controls muted playsinline preload="metadata" src="'+url+'" aria-label="'+th('Voorbeeld: {name}', { name:item.name })+'"></video>'
+      : '<button type="button" class="film-studio-photo" aria-label="'+th('Vergroot foto: {name}', { name:item.name })+'">'+
         '<img alt="'+safe(item.name)+'" src="'+url+'" decoding="async"></button>';
     out.classList.toggle('is-portrait',state.aspect==='portrait');
     out.innerHTML='<div class="film-studio-preview-media">'+media+caption+'</div>';
@@ -154,19 +154,19 @@ export function renderFilmStudio(el) {
   function drawTimeline(){
     timeline.innerHTML=items.map((item,i)=>{
       const url=urls.get(item.id);
-      const mime=item.kind==='video'?'VIDEO':'FOTO';
+      const mime=th(item.kind==='video'?'VIDEO':'FOTO');
       const thumbnail=item.kind==='video'?
         '<span class="film-studio-video-mark">▶</span>':
         (url?'<img src="'+url+'" alt="" loading="lazy">':'');
       return '<article class="film-studio-shot '+(i===selectedIndex?'is-selected':'')+'" data-film-id="'+safe(item.id)+'">' +
-        '<button type="button" class="film-studio-shot-preview" data-film-select="'+i+'" aria-label="Bekijk beeld '+(i+1)+'">'+
+        '<button type="button" class="film-studio-shot-preview" data-film-select="'+i+'" aria-label="'+th('Bekijk beeld {number}', { number:i+1 })+'">'+
           '<span class="film-studio-shot-image">'+thumbnail+'</span>' +
           '<span class="film-studio-shot-text"><strong>'+safe(item.name)+'</strong>'+
-            '<small>'+mime+' · '+safe(item.where||'Eigen waarneming')+'</small></span></button>' +
+            '<small>'+mime+' · '+safe(item.where||t('Eigen waarneming'))+'</small></span></button>' +
         '<div class="film-studio-shot-actions">' +
-          '<button type="button" data-film-move="'+i+'" data-direction="-1" aria-label="Verplaats beeld omhoog" '+(i===0?'disabled':'')+'>↑</button>'+
-          '<button type="button" data-film-move="'+i+'" data-direction="1" aria-label="Verplaats beeld omlaag" '+(i===items.length-1?'disabled':'')+'>↓</button>'+
-          '<button type="button" data-film-remove="'+safe(item.id)+'" aria-label="Haal uit filmselectie">×</button>'+
+          '<button type="button" data-film-move="'+i+'" data-direction="-1" aria-label="'+th('Verplaats beeld omhoog')+'" '+(i===0?'disabled':'')+'>↑</button>'+
+          '<button type="button" data-film-move="'+i+'" data-direction="1" aria-label="'+th('Verplaats beeld omlaag')+'" '+(i===items.length-1?'disabled':'')+'>↓</button>'+
+          '<button type="button" data-film-remove="'+safe(item.id)+("\" aria-label=\"" + th("Haal uit filmselectie") + "\">×</button>")+
         '</div></article>';
     }).join('');
   }
@@ -174,9 +174,9 @@ export function renderFilmStudio(el) {
     byId('filmSelectedCount').textContent=items.length;
     const estimate=movieEstimate(items,state);
     const min=Math.floor(estimate.seconds/60),sec=estimate.seconds%60;
-    byId('filmEstimate').textContent=!items.length?'—':(min?min+'m '+String(sec).padStart(2,'0')+'s':estimate.seconds+' sec');
+    byId('filmEstimate').textContent=!items.length?'—':(min?min+'m '+String(sec).padStart(2,'0')+'s':estimate.seconds+t(" sec"));
     const fmt=chooseMovieFormat();
-    byId('filmFormat').textContent=fmt?(fmt.includes('mp4')?'MP4':'WebM'):'Niet beschikbaar';
+    byId('filmFormat').textContent=fmt?(fmt.includes('mp4')?t("MP4"):t("WebM")):t("Niet beschikbaar");
     byId('filmEmptyState').hidden=items.length>0;
     editor.hidden=items.length===0;
     if(items.length){
@@ -186,11 +186,11 @@ export function renderFilmStudio(el) {
       releaseUrls();stopPreview();
     }
     notice.hidden=missing===0;
-    if(missing)notice.textContent=missing+(missing===1?' eerder geselecteerd bestand bestaat niet meer.':' eerder geselecteerde bestanden bestaan niet meer.')+
-      ' Je originele filmselectie is niet automatisch aangepast.';
+    if(missing)notice.textContent=missing+(missing===1?t(" eerder geselecteerd bestand bestaat niet meer."):t(" eerder geselecteerde bestanden bestaan niet meer."))+
+      t(" Je originele filmselectie is niet automatisch aangepast.");
     exportBtn.disabled=busy||!items.length||items.length>FILM_LIMIT||!fmt;
-    exportLabel.textContent=busy?'Film wordt gemaakt…':'Film maken op dit apparaat';
-    if(items.length>FILM_LIMIT)inform('Kies maximaal '+FILM_LIMIT+' beelden om een film te maken.');
+    exportLabel.textContent=busy?t("Film wordt gemaakt…"):t("Film maken op dit apparaat");
+    if(items.length>FILM_LIMIT)inform(t('Kies maximaal {limit} beelden om een film te maken.', { limit:FILM_LIMIT }));
     if(!fmt)inform('Je browser ondersteunt geen export via canvas en MediaRecorder. De filmselectie blijft bewaard.');
   }
   function arrange(index,direction){
@@ -227,7 +227,7 @@ export function renderFilmStudio(el) {
     });
     if(field==='aspect')drawPreview();
     const estimate=movieEstimate(items,state);
-    byId('filmEstimate').textContent=estimate.seconds<60?estimate.seconds+' sec':
+    byId('filmEstimate').textContent=estimate.seconds<60?estimate.seconds+t(" sec"):
       Math.floor(estimate.seconds/60)+'m '+String(estimate.seconds%60).padStart(2,'0')+'s';
   }
   function tickPreview(){
@@ -241,7 +241,7 @@ export function renderFilmStudio(el) {
   function togglePlay(){
     if(busy||!items.length)return;
     if(playing){stopPreview();return;}
-    playing=true;byId('filmPlay').textContent='Ⅱ Stop preview';
+    playing=true;byId('filmPlay').textContent=t("Ⅱ Stop preview");
     const video=byId('filmPreview').querySelector('video');
     if(video){video.muted=true;video.play().catch(()=>{});}
     timer=setInterval(tickPreview,state.seconds*1000);
@@ -253,7 +253,7 @@ export function renderFilmStudio(el) {
     busy=true;abort=new AbortController();
     byId('filmProgress').hidden=false;
     byId('filmCancel').hidden=false;
-    exportBtn.disabled=true;exportLabel.textContent='Film wordt gemaakt…';
+    exportBtn.disabled=true;exportLabel.textContent=t("Film wordt gemaakt…");
     const clips=items.map(({id,name,where})=>({id,name,where}));
     const options={...state,title:shorten(byId('filmTitle').value,65)||'My Birding Story'};
     const progress=({done,total,label})=>{
@@ -277,7 +277,9 @@ export function renderFilmStudio(el) {
     } catch(err) {
       if(!destroyed)inform(abort?.signal?.aborted
         ?'Export geannuleerd. De selectie en originele mediabestanden zijn behouden.'
-        :'Filmexport mislukt ('+String(err?.name||'fout')+'): '+String(err?.message||'Onbekende fout'));
+        :t('Filmexport mislukt ({type}): {message}', {
+          type:err?.name||t('fout'),message:err?.message ? t(err.message) : t('Onbekende fout'),
+        }));
     } finally {
       busy=false;abort=null;
       if(!destroyed){
@@ -342,7 +344,7 @@ export function renderFilmStudio(el) {
         if(!(photo?.blob instanceof Blob)||!(/^(image|video)\//).test(typeOf(photo))){missing++;continue;}
         const sighting=bySighting.get(photo.sightingId)||byPhoto.get(id);
         const kind=typeOf(photo).startsWith('video/')?'video':'photo';
-        items.push({id,photo,kind,name:sighting?.speciesName||photo.speciesName||'Vogelmoment',
+        items.push({id,photo,kind,name:recordedSpeciesName(sighting)||recordedSpeciesName(photo)||t('Vogelmoment'),
           where:sighting?.locationName||'',date:sighting?.date||''});
       }
       refresh();

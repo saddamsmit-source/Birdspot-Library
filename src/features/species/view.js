@@ -389,7 +389,7 @@ function syncGuideControls(el, ctx) {
   const hint = el.querySelector('#seasonHint');
   const period = seasonPeriod(_seasons);
   hint.hidden = !period;
-  hint.textContent = period ? period.label + ': ' + periodMonthsText(period) + (_hideYearRound ? ' · zonder jaarrondvogels' : '') : '';
+  hint.textContent = period ? period.label + ': ' + periodMonthsText(period) + (_hideYearRound ? t(" · zonder jaarrondvogels") : '') : '';
   const isCollection = Boolean(ctx.collection);
   el.querySelector('h1').textContent = isCollection ? t("Mijn soorten") : t("Soortengids");
   el.querySelector('.guide-quick').hidden = isCollection;
@@ -403,7 +403,7 @@ function syncGuideControls(el, ctx) {
     tab.tabIndex = active ? 0 : -1;
   }
   el.querySelector('#guideContent').setAttribute('aria-labelledby', isCollection ? 'speciesCollection' : 'guideCatalogue');
-  el.querySelector('#speciesSub').textContent = ctx.yearLabel || (isCollection ? 'Jouw vogelwaarnemingen' : 'Vogels van Nederland');
+  el.querySelector('#speciesSub').textContent = ctx.yearLabel || (isCollection ? t("Jouw vogelwaarnemingen") : t("Vogels van Nederland"));
   el.querySelector('#guideViewTabs').hidden = isCollection;
   el.querySelector('#guideCollectionTabs').hidden = !isCollection;
 }
@@ -508,7 +508,7 @@ function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
   }
   if (!collection && !ctx.yearList) {
     const seen = source.filter(bird => seenIds.has(bird.id)).length;
-    el.querySelector('#speciesSub').textContent = 'Nederland · ' + seen + '/' + source.length + ' soorten waargenomen';
+    el.querySelector('#speciesSub').textContent = t("Nederland · ") + seen + '/' + source.length + t(" soorten waargenomen");
   }
   if (!collection && _seasons.length) el.querySelector('#seasonHint').append(' · ' + speciesCount(results.length));
   count.textContent = speciesCount(results.length);
@@ -638,7 +638,7 @@ function bindEvents(el, ctx) {
     toggle.setAttribute('aria-expanded', String(Boolean(mode)));
     el.querySelectorAll('[data-quick-filter]').forEach(button =>
       button.setAttribute('aria-expanded', String(button.dataset.quickFilter === mode)));
-    menus.querySelector('#guideFilterTitle').textContent = {group:'Groep',status:'Status',region:'Regio'}[mode] || 'Alle filters';
+    menus.querySelector('#guideFilterTitle').textContent = {group:'Groep',status:'Status',region:'Regio'}[mode] || t("Alle filters");
     menus.querySelectorAll('[data-filter-kind]').forEach(item => {
       item.hidden = Boolean(mode && mode !== 'all' && item.dataset.filterKind !== mode);
       if (item.matches('details')) item.open = mode === item.dataset.filterKind;
@@ -1075,7 +1075,9 @@ function openDetail(speciesId, screenEl, {
     }
     const months = [...monthSet(life.breeding?.months)];
     if (months.length) {
-      const labels = months.map(month => MONTH_NAMES[month].slice(0,3));
+      const shortMonth = new Intl.DateTimeFormat(localeId(), { month: 'short', timeZone: 'UTC' });
+      const labels = months.map(month => localeId() === 'nl-NL' ? MONTH_NAMES[month].slice(0,3) :
+        shortMonth.format(new Date(Date.UTC(2020, month, 1))));
       const continuous = months.every((month,index) => !index || month === months[index-1]+1);
       const short = continuous && labels.length > 1 ? labels[0] + ' – ' + labels.at(-1) : labels.join(', ');
       const breeding = facts.querySelector('.guide-breeding');
@@ -1333,7 +1335,7 @@ function openDetail(speciesId, screenEl, {
           card.className = 'sd-own-audio-item';
           card.dataset.privateAudioId = item.id;
           const heading = document.createElement('strong');
-          heading.textContent = item.filename || 'Eigen opname';
+          heading.textContent = item.filename || t("Eigen opname");
           const player = document.createElement('audio');
           player.controls = true;
           player.setAttribute('aria-label', t('Eigen opname van {name}', { name: speciesName(s) }));

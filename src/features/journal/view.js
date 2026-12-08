@@ -1,4 +1,4 @@
-import { t, th } from '../../services/locale.js';
+import { localeId, recordedSpeciesName, t, th } from '../../services/locale.js';
 /**
  * Aviandra Signature — Personal Birding Journal Phase 3
  * The user's existing sightings are the one source of truth.
@@ -16,15 +16,15 @@ import { OBSERVATION_BREAKDOWN, observationMethodKey, speciesTally } from '../si
 const safe=x=>escHtml(String(x??''));
 const fmtDay=value=>{
   const day=validDay(value);
-  return day?new Date(day+'T12:00:00').toLocaleDateString('nl-NL',{
+  return day?new Date(day+'T12:00:00').toLocaleDateString(localeId(),{
     day:'numeric',month:'long',year:'numeric',
-  }):'Datum niet ingevuld';
+  }):t('Datum niet ingevuld');
 };
 const fmtShort=value=>{
   const d=validDay(value);
-  return d?new Date(d+'T12:00:00').toLocaleDateString('nl-NL',{
+  return d?new Date(d+'T12:00:00').toLocaleDateString(localeId(),{
     day:'numeric',month:'short',year:'numeric',
-  }):'Onbekend';
+  }):t('Onbekend');
 };
 
 export function renderJournal(el, {
@@ -44,12 +44,12 @@ export function renderJournal(el, {
   el.classList.add('signature-screen','signature-journal','phase3-journal-screen');
   el.classList.toggle('phase3-journal-results-first', resultsFirst);
   const overview='<div class="phase3-journal-intro">' +
-    '<h2>Mijn verhaal in de natuur</h2>' +
-    '<p>Je waarnemingen, notities en foto’s op één plek.</p></div>' +
-    '<div class="signature-milestones phase3-journal-milestones" id="journalMilestones" aria-label="Mijn mijlpalen"></div>' +
+    ("<h2>" + th("Mijn verhaal in de natuur") + "</h2>") +
+    ("<p>" + th("Je waarnemingen, notities en foto’s op één plek.") + "</p></div>") +
+    ("<div class=\"signature-milestones phase3-journal-milestones\" id=\"journalMilestones\" aria-label=\"" + th("Mijn mijlpalen") + "\"></div>") +
     '<section class="phase3-journal-methods" id="journalMethods" aria-labelledby="journalMethodsTitle" hidden>'+
-      '<h3 id="journalMethodsTitle">Waarnemingswijze</h3>'+
-      '<p class="phase3-panel-sub" id="journalMethodsHint">Tik op een wijze om alleen die waarnemingen te tonen.</p>'+
+      ("<h3 id=\"journalMethodsTitle\">" + th("Waarnemingswijze") + "</h3>")+
+      ("<p class=\"phase3-panel-sub\" id=\"journalMethodsHint\">" + th("Tik op een wijze om alleen die waarnemingen te tonen.") + "</p>")+
       '<ul class="phase3-method-list" aria-describedby="journalMethodsHint"></ul></section>'+
     '<div class="phase3-journal-feature" id="journalFeature" hidden></div>';
   const results='<section class="phase3-journal-search-panel" aria-labelledby="journalResultsTitle">' +
@@ -60,24 +60,24 @@ export function renderJournal(el, {
         '<p id="journalSelectionLabel"></p></div>'+
       '<div class="phase3-journal-selection-actions">'+
         '<button type="button" id="journalClearMethod" class="phase3-filter-chip" hidden></button>'+
-        '<button type="button" id="journalClearSelection">Wis extra filters</button></div></div>'+
+        ("<button type=\"button\" id=\"journalClearSelection\">" + th("Wis extra filters") + "</button></div></div>")+
     '<div class="phase3-journal-filters">' +
-      ("<label>" + th("Zoeken") + "<input id=\"journalSearch\" type=\"search\" placeholder=\"Vogel, locatie of notitie…\" autocomplete=\"off\"></label>") +
-      ("<label>" + th("Jaar") + "<select id=\"journalYear\" aria-label=\"Filter dagboek op jaar\"><option value=\"all\">Alle jaren</option></select></label>") +
-      '<label>Groeperen<select id="journalGrouping"><option value="day">Per dag</option><option value="month">Per maand</option></select></label>'+
-      '<label>Volgorde<select id="journalSort" aria-label="Sorteer dagboek">' +
-        '<option value="newest">Nieuwste eerst</option><option value="oldest">Oudste eerst</option></select></label>' +
+      ("<label>" + th("Zoeken") + ("<input id=\"journalSearch\" type=\"search\" placeholder=\"" + th("Vogel, locatie of notitie…") + "\" autocomplete=\"off\"></label>")) +
+      ("<label>" + th("Jaar") + ("<select id=\"journalYear\" aria-label=\"" + th("Filter dagboek op jaar") + "\"><option value=\"all\">" + th("Alle jaren") + "</option></select></label>")) +
+      ("<label>" + th("Groeperen") + "<select id=\"journalGrouping\"><option value=\"day\">" + th("Per dag") + "</option><option value=\"month\">" + th("Per maand") + "</option></select></label>")+
+      ("<label>" + th("Volgorde") + "<select id=\"journalSort\" aria-label=\"" + th("Sorteer dagboek") + "\">") +
+        ("<option value=\"newest\">" + th("Nieuwste eerst") + "</option><option value=\"oldest\">" + th("Oudste eerst") + "</option></select></label>") +
     '</div></section>' +
     '<div id="journalTimeline" class="signature-timeline phase3-journal-timeline" aria-live="polite">' +
-      '<div class="signature-empty">Jouw dagboek wordt geladen…</div></div>' +
-    '<button type="button" class="signature-more" id="journalMore" hidden>Meer waarnemingen bekijken</button>';
+      ("<div class=\"signature-empty\">" + th("Jouw dagboek wordt geladen…") + "</div></div>") +
+    ("<button type=\"button\" class=\"signature-more\" id=\"journalMore\" hidden>" + th("Meer waarnemingen bekijken") + "</button>");
   el.innerHTML='<header class="signature-page-hero signature-page-hero--journal phase3-journal-hero">' +
     (resultsFirst ? '' : '<span class="signature-kicker">AVIANDRA / THE FIELD JOURNAL</span>') +
-    '<h1>Mijn Birding Journal</h1>' +
+    ("<h1>" + th("Mijn Birding Journal") + "</h1>") +
     (resultsFirst ? '' :
-      '<p>Elke vogelwaarneming vertelt een stukje van jouw verhaal.</p>' +
+      ("<p>" + th("Elke vogelwaarneming vertelt een stukje van jouw verhaal.") + "</p>") +
       '<div class="signature-orbit" aria-hidden="true"></div>') +
-    '<button type="button" class="phase3-hero-link" id="journalToInsights">Ontdek mijn Inzichten ↗</button></header>' +
+    ("<button type=\"button\" class=\"phase3-hero-link\" id=\"journalToInsights\">" + th("Ontdek mijn Inzichten ↗") + "</button></header>") +
     '<div class="signature-content phase3-journal-content">' +
       (resultsFirst ? results+overview : overview+results) +
     '</div>';
@@ -113,8 +113,8 @@ export function renderJournal(el, {
   // Compacte iconen voor gekoppelde eigen foto's en geluidsopnamen (bestaande velden photoIds en audioIds).
   function mediaIcons(s) {
     const icons=[];
-    if(hasLinkedFile(s.photoIds)) icons.push('<span class="phase3-media-icon" data-own-media="photo">'+appIcon('camera')+'<span class="sr-only">Met eigen foto</span></span>');
-    if(hasLinkedFile(s.audioIds)||s.birdId?.recordingId) icons.push('<span class="phase3-media-icon" data-own-media="audio">'+appIcon('mic')+'<span class="sr-only">Met eigen geluidsopname</span></span>');
+    if(hasLinkedFile(s.photoIds)) icons.push('<span class="phase3-media-icon" data-own-media="photo">'+appIcon('camera')+("<span class=\"sr-only\">" + th("Met eigen foto") + "</span></span>"));
+    if(hasLinkedFile(s.audioIds)||s.birdId?.recordingId) icons.push('<span class="phase3-media-icon" data-own-media="audio">'+appIcon('mic')+("<span class=\"sr-only\">" + th("Met eigen geluidsopname") + "</span></span>"));
     return icons.length?'<span class="phase3-media-icons">'+icons.join('')+'</span>':'';
   }
 
@@ -129,7 +129,7 @@ export function renderJournal(el, {
     });
     const query=search.trim().toLocaleLowerCase('nl');
     if(query) result=result.filter(s=>
-      [s.speciesName,s.locationName,s.notes,s.habitat].map(v=>String(v||''))
+      [s.speciesName,recordedSpeciesName(s),s.locationName,s.notes,s.habitat].map(v=>String(v||''))
         .join(' ').toLocaleLowerCase('nl').includes(query));
     return [...result].sort((a,b)=>{
       const cmp=(validDay(a.date)||'').localeCompare(validDay(b.date)||'');
@@ -154,7 +154,7 @@ export function renderJournal(el, {
       '<button type="button" class="signature-milestone phase3-journal-milestone phase3-journal-tile phase3-metric--'+icon+'" '+
         'data-journal-tile="'+tile+'"'+(tile==='media'?' aria-pressed="'+(selectedFilter==='media')+'"':'')+'>'+
         '<span aria-hidden="true">'+appIcon(icon)+'</span>'+
-        '<strong>'+number+'</strong><small>'+label+'</small></button>').join('');
+        '<strong>'+number+'</strong><small>'+th(label)+'</small></button>').join('');
     // Tellingen per wijze over de selectie zonder het wijzefilter, zodat je kunt wisselen.
     const base=getFiltered({ignoreMethod:true});
     const { methods }=summarizeFieldwork(base);
@@ -163,7 +163,7 @@ export function renderJournal(el, {
       .filter(([key])=>key!=='unrecorded'||methods.unrecorded)
       .map(([key,label])=>`<li><button type="button" class="phase3-method phase3-method--${key} phase3-method-link phase3-journal-method"
         data-journal-method="${key}" aria-pressed="${selectedMethod===key}">
-        <span aria-hidden="true">${observationIcon(key)}</span><span>${label}</span>
+        <span aria-hidden="true">${observationIcon(key)}</span><span>${th(label)}</span>
         <strong>${methods[key]}</strong></button></li>`).join('');
   }
 
@@ -173,13 +173,13 @@ export function renderJournal(el, {
       : filtered.find(s=>validDay(s.date));
     feature.hidden=!latest;
     if(!latest){feature.innerHTML='';return;}
-    feature.innerHTML='<span class="signature-eyebrow">Meest recente waarneming</span>' +
-      '<div class="phase3-journal-feature-body"><div><h3>'+safe(latest.speciesName||'Onbekende soort')+'</h3>' +
+    feature.innerHTML=("<span class=\"signature-eyebrow\">" + th("Meest recente waarneming") + "</span>") +
+      '<div class="phase3-journal-feature-body"><div><h3>'+safe(recordedSpeciesName(latest) || t('Onbekende soort'))+'</h3>' +
       '<p>'+safe(fmtShort(latest.date))+
         (latest.locationName?' · '+safe(latest.locationName):'')+'</p>'+
       (latest.notes?'<blockquote>'+safe(String(latest.notes).slice(0,220))+'</blockquote>':'')+
       '</div><span class="phase3-journal-feature-mark" aria-hidden="true">✦</span></div>'+
-      '<button type="button" data-journal-id="'+safe(latest.id)+'">Bekijk deze waarneming ↗</button>';
+      '<button type="button" data-journal-id="'+safe(latest.id)+("\">" + th("Bekijk deze waarneming ↗") + "</button>");
   }
 
   async function loadThumbnails(batch,token) {
@@ -204,7 +204,7 @@ export function renderJournal(el, {
         if(!url)continue;
         urls.add(url);
         const img=document.createElement('img');
-        img.alt='Eigen foto bij '+String(item.speciesName||'vogelwaarneming');
+        img.alt=t('Eigen foto bij {name}', { name:recordedSpeciesName(item) || t('vogelwaarneming') });
         img.loading='lazy';
         const release=()=>{revokePhotoUrl(url);urls.delete(url);};
         img.addEventListener('load',release,{once:true});
@@ -220,13 +220,13 @@ export function renderJournal(el, {
     generation++;
     releaseUrls();
     const filtered=getFiltered();
-    const monthLabel=selectedMonth&&new Intl.DateTimeFormat('nl-NL',{month:'long'}).format(new Date(2026,selectedMonth-1,1));
+    const monthLabel=selectedMonth&&new Intl.DateTimeFormat(localeId(),{month:'long'}).format(new Date(2026,selectedMonth-1,1));
     const query=search.trim();
-    const labels=[selectedDay&&fmtDay(selectedDay),monthLabel,OBSERVATION_BREAKDOWN[selectedMethod],selectedHabitat,
-      selectedSpecies&&items.find(s=>s.speciesId===selectedSpecies)?.speciesName,
-      FIELD_FILTERS[selectedFilter]?.label,query&&`Zoekterm ‘${query}’`].filter(Boolean);
+    const labels=[selectedDay&&fmtDay(selectedDay),monthLabel,t(OBSERVATION_BREAKDOWN[selectedMethod]),selectedHabitat,
+      selectedSpecies&&recordedSpeciesName(items.find(s=>s.speciesId===selectedSpecies)),
+      t(FIELD_FILTERS[selectedFilter]?.label),query&&t('Zoekterm ‘{query}’', { query })].filter(Boolean);
     selection.hidden=!labels.length && !(resultsFirst && year!=='all');
-    selection.querySelector('#journalSelectionKind').textContent=labels.length?t("Actieve filters"):'Geselecteerd jaar';
+    selection.querySelector('#journalSelectionKind').textContent=labels.length?t("Actieve filters"):t("Geselecteerd jaar");
     selection.querySelector('#journalSelectionLabel').textContent=
       [...(year==='all'?[]:[year]),...labels].join(' · ');
     selection.querySelector('#journalClearSelection').hidden=!labels.length;
@@ -234,10 +234,10 @@ export function renderJournal(el, {
     methodChip.hidden=!selectedMethod;
     if(selectedMethod){
       methodChip.innerHTML=`<span class="phase3-method--${selectedMethod}" aria-hidden="true">${observationIcon(selectedMethod)}</span>`+
-        `<span>${OBSERVATION_BREAKDOWN[selectedMethod]}</span><span aria-hidden="true">×</span>`;
-      methodChip.setAttribute('aria-label',`Filter ${OBSERVATION_BREAKDOWN[selectedMethod]} wissen`);
+        `<span>${th(OBSERVATION_BREAKDOWN[selectedMethod])}</span><span aria-hidden="true">×</span>`;
+      methodChip.setAttribute('aria-label',t('Filter {method} wissen', { method:t(OBSERVATION_BREAKDOWN[selectedMethod]) }));
     }
-    count.textContent=filtered.length+(filtered.length===1?' resultaat':' resultaten');
+    count.textContent=filtered.length+(filtered.length===1?t(" resultaat"):t(" resultaten"));
     updateMilestones(filtered);
     updateFeature(filtered);
     const shown=filtered.slice(0,visible);
@@ -245,7 +245,7 @@ export function renderJournal(el, {
     if(!shown.length){
       timeline.innerHTML='<div class="signature-empty"><span aria-hidden="true">✦</span>'+
         ("<h3>" + th("Geen waarnemingen gevonden") + "</h3>")+
-        '<p>'+(items.length?'Pas je filters aan om je eerdere vogelmomenten terug te vinden.':
+        '<p>'+th(items.length?'Pas je filters aan om je eerdere vogelmomenten terug te vinden.':
           'Leg je eerste vogelwaarneming vast. Zo begint jouw persoonlijke veldboek.')+'</p></div>';
       return;
     }
@@ -259,17 +259,17 @@ export function renderJournal(el, {
     timeline.innerHTML=[...byDay].map(([date,rows])=>
       '<section class="signature-journal-day phase3-journal-day"><h3 class="signature-journal-date">'+safe(
         groupBy==='month'&&date!=='onbekend'
-          ? new Date(date+'-01T12:00:00').toLocaleDateString('nl-NL',{month:'long',year:'numeric'})
+          ? new Date(date+'-01T12:00:00').toLocaleDateString(localeId(),{month:'long',year:'numeric'})
           : fmtDay(date))+'</h3>'+
         rows.map(s=>{
           const method=observationMethodKey(s);
           return '<button type="button" class="signature-journal-entry phase3-journal-entry" data-journal-id="'+safe(s.id)+'">'+
             '<span class="phase3-journal-photo" data-journal-photo="'+safe(s.id)+'" aria-hidden="true">✦</span>'+
-            '<span class="signature-journal-copy"><strong>'+safe(s.speciesName||'Onbekende soort')+'</strong>'+
-              '<small>'+safe(s.locationName||'Locatie niet vastgelegd')+
-                (Number(s.count)>1?' · '+Number(s.count)+' vogels':'')+'</small>'+
+            '<span class="signature-journal-copy"><strong>'+safe(recordedSpeciesName(s)||t('Onbekende soort'))+'</strong>'+
+              '<small>'+safe(s.locationName||t('Locatie niet vastgelegd'))+
+                (Number(s.count)>1?' · '+th('{count} vogels', { count:Number(s.count) }):'')+'</small>'+
               `<span class="phase3-entry-meta"><span class="phase3-method-badge phase3-method--${method}">
-                ${observationIcon(method)}${OBSERVATION_BREAKDOWN[method]}</span>${mediaIcons(s)}</span>`+
+                ${observationIcon(method)}${th(OBSERVATION_BREAKDOWN[method])}</span>${mediaIcons(s)}</span>`+
               (s.notes?'<em>'+safe(String(s.notes).slice(0,140))+'</em>':'')+
             '</span><span class="signature-journal-arrow" aria-hidden="true">↗</span>'+
           '</button>';
@@ -365,7 +365,7 @@ export function renderJournal(el, {
       const selected=journalSightingId && items.find(item=>item?.id===journalSightingId);
       if(selected) await openSighting(selected);
     }catch(_){
-      if(!destroyed)timeline.innerHTML='<div class="signature-empty">Dagboek niet beschikbaar. Je waarnemingen zijn niet gewijzigd.</div>';
+      if(!destroyed)timeline.innerHTML=("<div class=\"signature-empty\">" + th("Dagboek niet beschikbaar. Je waarnemingen zijn niet gewijzigd.") + "</div>");
     }
   })();
 

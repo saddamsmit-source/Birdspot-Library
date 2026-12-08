@@ -1,4 +1,4 @@
-import { speciesName, th } from '../../services/locale.js';
+import { guideCopy, localeId, speciesName, t, th } from '../../services/locale.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
@@ -27,9 +27,9 @@ const ROLES = [
 const PORTRAIT = ['portrait', 'Portret', 'media'];
 const ROLE_PREFERENCE = ['adult_m','juv','adult_f','flight'];
 
-const CHOOSE = `<button type="button" class="guide-button guide-compare-choose" data-compare-picker aria-haspopup="dialog">
-  ${appIcon('repeat')}Wijzig soort</button>`;
-const OPEN_SPECIES = '<button type="button" class="guide-button" data-compare-open-species>Open soortkaart</button>';
+const chooseMarkup = () => `<button type="button" class="guide-button guide-compare-choose" data-compare-picker aria-haspopup="dialog">
+  ${appIcon('repeat')}${th('Wijzig soort')}</button>`;
+const openSpeciesMarkup = () => `<button type="button" class="guide-button" data-compare-open-species>${th('Open soortkaart')}</button>`;
 
 // These source photos have room around the entire bird for a 4:3 crop.
 const JUVENILE_FRAMING = {
@@ -56,31 +56,31 @@ const samePair = (pair, own, other) => Boolean(own && other &&
 function comparisonCard(bird, photo, label, index, separateLabel = false) {
   const framing = photo && JUVENILE_FRAMING[photo.image];
   const content = photo
-    ? `<button type="button" class="guide-compare-photo" data-compare-zoom="${index}" data-compare-image="${escHtml(assetUrl(photo.image))}" aria-label="Vergroot ${escHtml(speciesName(bird))}">
-        <img src="${escHtml(guideDisplaySource(photo))}" alt="${escHtml(photo.alt || bird.nameNL)}"${framing ? ` data-compare-framing="${framing}"` : ''}>
+    ? `<button type="button" class="guide-compare-photo" data-compare-zoom="${index}" data-compare-image="${escHtml(assetUrl(photo.image))}" aria-label="${th('Vergroot {species}', { species: speciesName(bird) })}">
+        <img src="${escHtml(guideDisplaySource(photo))}" alt="${photo.alt ? th(photo.alt) : escHtml(speciesName(bird))}"${framing ? ` data-compare-framing="${framing}"` : ''}>
         ${appIcon('search')}</button>${photoInfoMarkup(photo)}`
-    : `<div class="guide-compare-missing">${appIcon('bird')}<span>Geen foto voor ${escHtml(label.toLowerCase())}</span></div>`;
+    : `<div class="guide-compare-missing">${appIcon('bird')}<span>${th('Geen foto voor {label}', { label: t(label).toLocaleLowerCase(localeId()) })}</span></div>`;
   return `<article><div class="guide-compare-image photo-info-frame">${content}</div>
     <div class="guide-compare-name"><h3>${escHtml(speciesName(bird))}</h3><p lang="la">${escHtml(bird.nameSci)}</p>
-      ${separateLabel ? `<span class="guide-compare-photo-label">${escHtml(label)}</span>` : ''}</div>
+      ${separateLabel ? `<span class="guide-compare-photo-label">${th(label)}</span>` : ''}</div>
   </article>`;
 }
 
 function featuresMarkup(set) {
-  return `<section class="guide-photo-features" aria-label="Herkenningspunten op foto’s">
-    <div class="guide-feature-choices" role="group" aria-label="Kenmerk vergelijken">
-      ${set.features.map(feature => `<button type="button" data-compare-feature="${feature.id}" aria-pressed="false">${feature.label}</button>`).join('')}
+  return `<section class="guide-photo-features" aria-label="${th("Herkenningspunten op foto’s")}">
+    <div class="guide-feature-choices" role="group" aria-label="${th("Kenmerk vergelijken")}">
+      ${set.features.map(feature => `<button type="button" data-compare-feature="${feature.id}" aria-pressed="false">${th(feature.label)}</button>`).join('')}
     </div>
     <div class="guide-feature-explanation" data-compare-feature-explanation aria-live="polite"></div>
-    <p class="guide-feature-tip">${escHtml(set.tip)}</p>
+    <p class="guide-feature-tip">${guideCopy(set.tip)}</p>
   </section>`;
 }
 
 function differenceTable(left, right, role, rows = alignedComparisonRows(left.id, right.id, role)) {
-  if (!rows.length) return '<p class="guide-compare-note">Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.</p>';
+  if (!rows.length) return ("<p class=\"guide-compare-note\">" + th("Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.") + "</p>");
   return `<table><thead class="sr-only"><tr><th>${th("Kenmerk")}</th><th>${escHtml(speciesName(left))}</th><th>${escHtml(speciesName(right))}</th></tr></thead>
     <tbody>${rows.map(({label,own,other}) => `<tr>
-      <th scope="row">${escHtml(label || 'Kenmerk')}</th><td>${escHtml(own || '—')}</td><td>${escHtml(other || '—')}</td>
+      <th scope="row">${guideCopy(label || 'Kenmerk')}</th><td>${guideCopy(own || '—')}</td><td>${guideCopy(other || '—')}</td>
       </tr>`).join('')}</tbody></table>`;
 }
 
@@ -90,26 +90,26 @@ function modelPane(left, right) {
     ${[[left,'a'],[right,'b']].map(([bird,key]) => `<article class="guide-model-card">
       <header><h3>${escHtml(speciesName(bird))}</h3><p data-vp="${key}"></p></header>
       <div class="guide-model-frame" data-m3d-viewport="${key}"></div></article>`).join('')}
-    <canvas class="m3d-canvas" tabindex="0" aria-label="3D-modellen. Sleep of gebruik de pijltjestoetsen om te draaien. Gebruik plus en min om te zoomen."></canvas>
+    <canvas class="m3d-canvas" tabindex="0" aria-label="${th("3D-modellen. Sleep of gebruik de pijltjestoetsen om te draaien. Gebruik plus en min om te zoomen.")}"></canvas>
   </div>
-  <div class="guide-model-status"><p data-compare-model-status role="status">3D-modellen laden…</p>
-    <button class="guide-button" type="button" data-compare-photo-fallback hidden>Naar Foto’s</button></div>
-  <div class="guide-compare-picker-row">${CHOOSE}</div>
+  <div class="guide-model-status"><p data-compare-model-status role="status">${th("3D-modellen laden…")}</p>
+    <button class="guide-button" type="button" data-compare-photo-fallback hidden>${th("Naar Foto’s")}</button></div>
+  <div class="guide-compare-picker-row">${chooseMarkup()}</div>
   <div class="guide-model-actions" data-m3d-comparison-controls hidden>
-    <div class="guide-model-controls" role="group" aria-label="3D-bediening">
-      <button type="button" data-m3d-sync aria-pressed="true">${appIcon('link')}<span>Samen draaien</span></button>
-      <button type="button" data-view="side" aria-pressed="true">Zij</button>
-      <button type="button" data-view="front" aria-pressed="false">Voor</button>
-      <button type="button" data-view="top" aria-pressed="false">Boven</button>
+    <div class="guide-model-controls" role="group" aria-label="${th("3D-bediening")}">
+      <button type="button" data-m3d-sync aria-pressed="true">${appIcon('link')}<span>${th("Samen draaien")}</span></button>
+      <button type="button" data-view="side" aria-pressed="true">${th("Zij")}</button>
+      <button type="button" data-view="front" aria-pressed="false">${th("Voor")}</button>
+      <button type="button" data-view="top" aria-pressed="false">${th("Boven")}</button>
     </div>
-    <div class="guide-model-targets" data-m3d-targets role="group" aria-label="Welk model wil je bedienen?" hidden>
+    <div class="guide-model-targets" data-m3d-targets role="group" aria-label="${th("Welk model wil je bedienen?")}" hidden>
       <button type="button" data-m3d-target="a" aria-pressed="true">${escHtml(speciesName(left))}</button>
       <button type="button" data-m3d-target="b" aria-pressed="false">${escHtml(speciesName(right))}</button>
     </div>
     <div class="guide-model-meta">
       <div>
-        <p data-m3d-ai hidden>AI-modellen · vormvergelijking zonder maatschaal</p>
-        ${titPair ? '<p>Eigen Artlist-referenties · Tripo H3.1 High</p>' : ''}
+        <p data-m3d-ai hidden>${th("AI-modellen · vormvergelijking zonder maatschaal")}</p>
+        ${titPair ? ("<p>" + th("Eigen Artlist-referenties · Tripo H3.1 High") + "</p>") : ''}
       </div>
       <button class="guide-button" type="button" data-m3d-offline hidden></button>
       <p class="guide-model-error" role="status" data-m3d-offline-error hidden></p>
@@ -121,14 +121,14 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose, 
   const overlay = document.createElement('div');
   overlay.className = 'sheet-overlay signature-species-detail-overlay guide-detail guide-compare-screen open';
   overlay.innerHTML = `<div class="sheet guide-compare-panel" role="dialog" aria-labelledby="guideCompareTitle">
-    <div class="guide-compare-top"><button type="button" class="guide-compare-back" aria-label="Terug naar soortdetail">${appIcon('back')}</button>
-      <div class="guide-brand"><img src="${assetUrl('icons/aviandra-emblem.svg')}" alt="" width="34" height="34"><span class="aviandra-wordmark">Aviandra</span></div></div>
+    <div class="guide-compare-top"><button type="button" class="guide-compare-back" aria-label="${th("Terug naar soortdetail")}">${appIcon('back')}</button>
+      <div class="guide-brand"><img src="${assetUrl('icons/aviandra-emblem.webp')}" alt="" width="34" height="34"><span class="aviandra-wordmark">Aviandra</span></div></div>
     <div class="guide-compare-body"><h2 id="guideCompareTitle">${th("Vergelijk soorten")}</h2>
-      <div class="guide-compare-modes" role="group" aria-label="Vergelijkingsmodus">
-        ${MODES.map(([id,label,icon]) => `<button type="button" data-compare-mode="${id}" aria-pressed="false">${appIcon(icon)}<span>${label}</span></button>`).join('')}
+      <div class="guide-compare-modes" role="group" aria-label="${th("Vergelijkingsmodus")}">
+        ${MODES.map(([id,label,icon]) => `<button type="button" data-compare-mode="${id}" aria-pressed="false">${appIcon(icon)}<span>${th(label)}</span></button>`).join('')}
       </div>
       <div data-compare-pane></div>
-      <section class="guide-compare-differences" aria-labelledby="guideCompareDifference"><h3 id="guideCompareDifference">Snel verschil</h3><div></div></section>
+      <section class="guide-compare-differences" aria-labelledby="guideCompareDifference"><h3 id="guideCompareDifference">${th("Snel verschil")}</h3><div></div></section>
     </div></div>`;
   const panel = overlay.firstElementChild;
   const nav = document.getElementById('app-nav');
@@ -189,7 +189,7 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose, 
     for (const [index,pair] of extraPairs.entries()) {
       const earlier = extraPairs.slice(0,index).filter(other => other.label === pair.label).length;
       const number = earlier + 1 + Number(standardLabels.has(pair.label));
-      const label = number > 1 ? `${pair.label} · paar ${number}` : pair.label;
+      const label = number > 1 ? t('{label} · paar {number}', { label: t(pair.label), number }) : pair.label;
       options.push([`checked-${index}`,label,pair.inFlight ? 'flight' : 'media']);
     }
     return options;
@@ -230,11 +230,11 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose, 
       if (!photoButton) status = 'Foto niet beschikbaar.';
       else if (photo.image !== checkedPortrait(bird.id)?.image) status = 'Voor deze variant is geen markering gecontroleerd.';
       else if (!point) status = 'Kenmerk op deze foto niet goed zichtbaar.';
-      return `<div><dt>${escHtml(speciesName(bird))}</dt><dd>${escHtml(text)}
-        ${status ? `<small>${status}</small>` : ''}</dd></div>`;
+      return `<div><dt>${escHtml(speciesName(bird))}</dt><dd>${guideCopy(text)}
+        ${status ? `<small>${th(status)}</small>` : ''}</dd></div>`;
     });
     pane.querySelector('[data-compare-feature-explanation]').innerHTML =
-      `<h3>${escHtml(feature.label)}</h3><dl>${columns.join('')}</dl>`;
+      `<h3>${th(feature.label)}</h3><dl>${columns.join('')}</dl>`;
   }
 
   function renderRole() {
@@ -257,14 +257,14 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose, 
     const rows = matched?.rows || alignedComparisonRows(left.id,right.id,role);
     const contextual = !rows.length && !excludedFlight ? evidence.pairings.find(pair => !pair.inFlight) : undefined;
     const featured = matched || contextual;
-    const labelText = contextual ? `<p class="guide-compare-note">${escHtml(contextual.label)}</p>` : '';
+    const labelText = contextual ? `<p class="guide-compare-note">${guideCopy(contextual.label)}</p>` : '';
     const main = rows.length || contextual ? differenceTable(left,right,role,rows.length ? rows : contextual.rows) : '';
-    const tip = featured?.tip ? `<p class="guide-compare-note">${escHtml(featured.tip)}</p>` : '';
-    const notes = evidence.notes.map(note => `<p class="guide-compare-note">${escHtml(note)}</p>`).join('');
+    const tip = featured?.tip ? `<p class="guide-compare-note">${guideCopy(featured.tip)}</p>` : '';
+    const notes = evidence.notes.map(note => `<p class="guide-compare-note">${guideCopy(note)}</p>`).join('');
     const context = evidence.pairings.filter(pair => pair !== featured &&
       (!pair.ownPhoto || !pair.partnerPhoto || evidence.pairings.find(first => samePair(first,pair.ownPhoto,pair.partnerPhoto)) !== pair));
-    const more = context.length ? `<details class="guide-compare-evidence"><summary>Meer gecontroleerde kenmerken</summary>
-      ${context.map(pair => `<h4>${escHtml(pair.label)}</h4>${differenceTable(left,right,role,pair.rows)}<p>${escHtml(pair.tip)}</p>`).join('')}
+    const more = context.length ? `<details class="guide-compare-evidence"><summary>${th("Meer gecontroleerde kenmerken")}</summary>
+      ${context.map(pair => `<h4>${guideCopy(pair.label)}</h4>${differenceTable(left,right,role,pair.rows)}<p>${guideCopy(pair.tip)}</p>`).join('')}
       </details>` : '';
     differences.querySelector('div').innerHTML = `${status ? `<p class="guide-compare-note" data-compare-image-status>${status}</p>` : ''}
       ${labelText}${main}${tip}${notes}${more}${main || notes || more || excludedFlight ? '' : differenceTable(left,right,role,[])}`;
@@ -287,7 +287,7 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose, 
     const pair = [left,right].map(bird => ({bird,model:comparisonModel(bird.id)}));
     const missing = pair.filter(item => !item.model).map(item => item.bird);
     if (missing.length) {
-      const names = new Intl.ListFormat('nl').format(missing.map(bird => bird.nameNL));
+      const names = new Intl.ListFormat(localeId()).format(missing.map(speciesName));
       unavailable(`Voor ${names} is geen volwassen 3D-model beschikbaar voor vergelijking.`);
       return;
     }
@@ -335,20 +335,20 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose, 
     differences.hidden = mode !== 'photos';
     if (scroll) panel.scrollTop = 0;
     if (mode === 'photos') {
-      pane.innerHTML = `<div class="guide-compare-roles" role="group" aria-label="Beeldrol">
-        ${availableRoles().map(([id,label,icon]) => `<button type="button" data-compare-role="${id}">${appIcon(icon)}<span>${label}</span></button>`).join('')}
+      pane.innerHTML = `<div class="guide-compare-roles" role="group" aria-label="${th("Beeldrol")}">
+        ${availableRoles().map(([id,label,icon]) => `<button type="button" data-compare-role="${id}">${appIcon(icon)}<span>${th(label)}</span></button>`).join('')}
         </div><p class="guide-compare-role-label" aria-live="polite"></p>
         <div class="guide-compare-cards${featureSet ? ' has-photo-features' : ''}"></div>
         <div class="guide-compare-picker-row">
-          ${featureSet ? '<button type="button" class="guide-button guide-compare-points" data-compare-points aria-pressed="true">Markeringen</button>' : ''}
-          ${CHOOSE}${onOpenSpecies ? OPEN_SPECIES : ''}
+          ${featureSet ? ("<button type=\"button\" class=\"guide-button guide-compare-points\" data-compare-points aria-pressed=\"true\">" + th("Markeringen") + "</button>") : ''}
+          ${chooseMarkup()}${onOpenSpecies ? openSpeciesMarkup() : ''}
         </div>
         ${featureSet ? featuresMarkup(featureSet) : ''}`;
       renderRole();
     } else if (mode === 'audio') {
       pane.innerHTML = `<div class="guide-compare-sound">${[left,right].map(bird => `<section aria-label="Geluid van ${escHtml(speciesName(bird))}">
-        <h3>${escHtml(speciesName(bird))}</h3>${GUIDE_AUDIO[bird.id]?.length ? '' : '<p>Geen afspeelbare bronopname.</p>'}${voicePanel(bird,null,voiceDetails(bird))}
-        </section>`).join('')}</div><div class="guide-compare-picker-row">${CHOOSE}</div>`;
+        <h3>${escHtml(speciesName(bird))}</h3>${GUIDE_AUDIO[bird.id]?.length ? '' : ("<p>" + th("Geen afspeelbare bronopname.") + "</p>")}${voicePanel(bird,null,voiceDetails(bird))}
+        </section>`).join('')}</div><div class="guide-compare-picker-row">${chooseMarkup()}</div>`;
     } else {
       void renderModels();
     }
@@ -448,7 +448,7 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose, 
       if (!photoButton) return;
       const message = document.createElement('span');
       message.className = 'guide-compare-missing';
-      message.textContent = 'Foto tijdelijk niet beschikbaar';
+      message.textContent = t("Foto tijdelijk niet beschikbaar");
       photoButton.replaceWith(message);
       renderFeatures();
     }

@@ -24,7 +24,7 @@ export function observationsTabs(active) {
   return `<div class="observation-tabs" role="tablist" aria-label="${th("Mijn waarnemingen weergeven")}">
     ${[['all', 'Alles'], ['sound', 'Sound ID']].map(([key, name]) =>
       `<button id="observationTab-${key}" type="button" role="tab" data-observation-tab="${key}"
-        aria-selected="${active === key}" tabindex="${active === key ? 0 : -1}"${active === key ? ' aria-controls="observationPanel"' : ''}>${name}</button>`).join('')}
+        aria-selected="${active === key}" tabindex="${active === key ? 0 : -1}"${active === key ? ' aria-controls="observationPanel"' : ''}>${th(name)}</button>`).join('')}
   </div>`;
 }
 
@@ -131,7 +131,7 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
       const recentRecording = records.find(recording => recording.id === recordingId);
       const recentRows = byRecording.get(recordingId) || [];
       panel.innerHTML = `<div class="bird-id-summary">${appIcon('soundwave')}<div>
-        <h2>${tally(species.size, 'soort', 'soorten')} via Sound ID</h2>
+        <h2>${tally(species.size, 'soort', 'soorten')} ${th("via Sound ID")}</h2>
         <p>${confirmed.size} ${th("zelf bevestigd")}</p><p>${detected(moments)} · ${recordings(records.length)}</p>
         </div></div>
         ${recentRecording ? `<section class="bird-id-recent" id="birdIdRecent" tabindex="-1"><h2>${th("Zojuist opgeslagen")}</h2>
@@ -189,7 +189,7 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
       <ul>${rows.map(row => `<li><button type="button" class="bird-id-list-row"
         data-bird-id-species="${escHtml(row.speciesId)}" data-bird-id-group="${escHtml(group)}">${birdIdPicture(row.speciesId)}
         <span><strong>${escHtml(speciesName(speciesById.get(row.speciesId)) || row.speciesName)}</strong>
-        <small>${countsForList(row) ? escHtml(OBSERVATION_METHODS[row.observationMethod] || methodLabel(row)) : 'Onbevestigde suggestie'}</small></span>
+        <small>${th(countsForList(row) ? OBSERVATION_METHODS[row.observationMethod] || methodLabel(row) : 'Onbevestigde suggestie')}</small></span>
         ${appIcon('chevronRight')}</button></li>`).join('')}</ul>
       ${birdIdReviewRows(rows, id).length ? ("<button type=\"button\" class=\"bird-id-secondary bird-id-review-entry\" data-review-recording>" + th("Welke heb je ook gezien?") + "</button>") : ''}
     </section>`;
@@ -214,7 +214,7 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
         <audio controls preload="none" aria-label="${th("Bird ID-opname")}" hidden></audio>
         ${sighting ? `
           <div class="bird-id-recording__actions" data-observation-id="${escHtml(sighting.id)}">
-            <p>${escHtml(methodLabel(sighting))} · <span data-confirmed>${countsForList(sighting) ? 'Zelf bevestigd' : 'Onbevestigd'}</span></p>
+            <p>${th(methodLabel(sighting))} · <span data-confirmed>${th(countsForList(sighting) ? 'Zelf bevestigd' : 'Onbevestigd')}</span></p>
             <button type="button" class="bird-id-secondary" data-confirm-sound ${countsForList(sighting) ? 'hidden' : ''}>${th("Bevestig soort")}</button>
             <button type="button" class="bird-id-secondary" data-review-recording ${reviewable ? '' : 'hidden'}>${th("Welke heb je ook gezien?")}</button>
             <button type="button" class="bird-id-secondary" data-add-sound-photo>${appIcon('camera')} ${th("Foto toevoegen")}</button>
@@ -309,7 +309,7 @@ export function renderBirdIdView(el, { soundAreaId, soundSpeciesId, recordingId,
       <header class="page-header"><h1 class="page-header__title" id="birdIdSpeciesHeading" tabindex="-1">${escHtml(name)}</h1></header>
       <div class="bird-id-detail">
         <figure>${birdIdPicture(id, true)}<figcaption>
-          <strong>${methods.size === 1 ? escHtml([...methods][0]) : 'Via Bird ID'}</strong>
+          <strong>${th(methods.size === 1 ? [...methods][0] : 'Via Bird ID')}</strong>
           <span>${appIcon('pin')} ${escHtml(group.label)}${group.status === 'gps' ? ` · circa ${BIRD_ID_AREA_METERS} m` : ''}</span>
           ${group.status === 'gps' ? ("<small>" + th("Gebaseerd op de opnamepositie van je toestel.") + "</small>") : ''}
         </figcaption></figure>

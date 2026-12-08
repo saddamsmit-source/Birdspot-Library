@@ -7,16 +7,17 @@
  * - Focus start op de eerste keuze en blijft in de dialoog.
  * @returns {Promise<string>} de gekozen value
  */
+import { t } from '../../services/locale.js';
 import { escHtml } from '../../utils/html.js';
 
 export async function confirmRecordingRemoval() {
   return await choiceDialog({
     id: 'birdIdRemoveDialog',
-    title: 'Bird ID-opname verwijderen?',
-    body: 'De audio en fragmenten van deze sessie verdwijnen. De detecties blijven bij de soorten staan, met hun bevestigingsstatus, opnamepositie, foto’s, video’s en pins.',
+    title: t('Bird ID-opname verwijderen?'),
+    body: t('De audio en fragmenten van deze sessie verdwijnen. De detecties blijven bij de soorten staan, met hun bevestigingsstatus, opnamepositie, foto’s, video’s en pins.'),
     choices: [
-      { value: 'cancel', label: 'Annuleren', cancel: true },
-      { value: 'remove', label: 'Opname verwijderen', kind: 'danger' },
+      { value: 'cancel', label: t('Annuleren'), cancel: true },
+      { value: 'remove', label: t('Opname verwijderen'), kind: 'danger' },
     ],
   }) === 'remove';
 }

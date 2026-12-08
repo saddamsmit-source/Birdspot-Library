@@ -1,3 +1,4 @@
+import { t } from './locale.js';
 /** Browser back belongs to the current sheet first, then to the app route. */
 import { closePhotoInfo } from '../utils/photoInfo.js';
 
@@ -72,7 +73,7 @@ export function installNavigation({navigate,current,currentEntry,currentTarget,c
       lastRootBack = Date.now();
       recordRoute('home');
       navigate('home',{history:false,force:true});
-      toast('Nogmaals terug om de app te verlaten.');
+      toast(t("Nogmaals terug om de app te verlaten."));
       return;
     }
     navigate(event.state?.[STATE] || 'home',{history:false,force:true});

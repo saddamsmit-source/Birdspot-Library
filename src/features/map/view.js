@@ -1,4 +1,4 @@
-import { th, t } from '../../services/locale.js';
+import { localeId, recordedSpeciesName, th, t } from '../../services/locale.js';
 /**
  * Kaart — Stap 6
  *
@@ -30,6 +30,11 @@ import { requestPosition } from '../../services/location.js';
 import { SEASON_COLORS, SEASON_ORDER, seasonCounts, monthHistogram, bestMonths, monthLabel, isNotable, cloudRadiusPx, applyLegendFilters } from './insights.js';
 import { centerPinMarkup, attachBaseLayers, pinAccuracyM, accuracyLabel, coordLabel, MAX_PIN_ACCURACY_M, LAYERS } from './centerPin.js';
 
+function localMonthLabel(index) {
+  return localeId() === 'nl-NL' ? monthLabel(index) :
+    new Intl.DateTimeFormat(localeId(), { month:'short', timeZone:'UTC' }).format(new Date(Date.UTC(2026,index,1)));
+}
+
 // Leaflet + MarkerCluster worden lazy geladen via <script> tags die we
 // eenmalig in de <head> injecteren zodra de kaart-view voor het eerst
 // gerenderd wordt. Na laden pas initialiseren.
@@ -54,7 +59,7 @@ export function renderMap(el, target = {}) {
         <label class="map-search" for="mapSpeciesSearch">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
           <input type="search" id="mapSpeciesSearch" list="mapSpeciesSuggestions"
-            placeholder="Vogel of plek" aria-label="Zoek vogel of plek" autocomplete="off" aria-describedby="mapFilterFeedback"
+            placeholder="${th("Vogel of plek")}" aria-label="${th("Zoek vogel of plek")}" autocomplete="off" aria-describedby="mapFilterFeedback"
             aria-controls="mapSearchResults">
         </label>
         <datalist id="mapSpeciesSuggestions"></datalist>
@@ -62,41 +67,41 @@ export function renderMap(el, target = {}) {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
           <span class="map-filter-dot" id="mapFilterDot" hidden></span>
         </button>
-        <button type="button" class="map-icon-btn map-icon-btn--labeled" id="explorerSightingsBtn" data-action-tone="sightings" aria-label="Mijn waarnemingen als lijst">
+        <button type="button" class="map-icon-btn map-icon-btn--labeled" id="explorerSightingsBtn" data-action-tone="sightings" aria-label="${th("Mijn waarnemingen als lijst")}">
           ${appIcon('observations')}
           <span class="map-icon-btn__label" aria-hidden="true">${th("Lijst")}</span>
         </button>
-        <button type="button" class="map-icon-btn" id="mapFavoritesBtn" data-action-tone="favorites" aria-label="Favoriete plekken"
-          aria-haspopup="dialog" aria-controls="mapFavoritesDialog" title="Favoriete plekken" disabled>
+        <button type="button" class="map-icon-btn" id="mapFavoritesBtn" data-action-tone="favorites" aria-label="${th("Favoriete plekken")}"
+          aria-haspopup="dialog" aria-controls="mapFavoritesDialog" title="${th("Favoriete plekken")}" disabled>
           ${appIcon('star')}
         </button>
       </header>
       <div class="map-meta">
-          <span class="map-toolbar__count" id="mapCount">laden…</span>
-        <div class="map-legend" role="group" aria-label="Legenda en filter: kleur per waarneming">
+          <span class="map-toolbar__count" id="mapCount">${th("laden…")}</span>
+        <div class="map-legend" role="group" aria-label="${th("Legenda en filter: kleur per waarneming")}">
           <button type="button" data-legend="seen" aria-pressed="false"><i class="map-legend__dot map-legend__dot--seen"></i>${th("Gezien")}</button>
           <button type="button" data-legend="heard" aria-pressed="false"><i class="map-legend__dot map-legend__dot--heard"></i>${th("Gehoord")}</button>
-          <button type="button" data-legend="both" aria-pressed="false"><i class="map-legend__dot map-legend__dot--both"></i>Beide</button>
+          <button type="button" data-legend="both" aria-pressed="false"><i class="map-legend__dot map-legend__dot--both"></i>${th("Beide")}</button>
         </div>
-        <div class="map-legend map-legend--seasons" role="group" aria-label="Legenda en filter: seizoen (wolken)">
-          ${SEASON_ORDER.map(k=>`<button type="button" data-season="${k}" aria-pressed="false"><i class="map-legend__cloud" style="background:${SEASON_COLORS[k]}"></i>${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}
+        <div class="map-legend map-legend--seasons" role="group" aria-label="${th("Legenda en filter: seizoen (wolken)")}">
+          ${SEASON_ORDER.map(k=>`<button type="button" data-season="${k}" aria-pressed="false"><i class="map-legend__cloud" style="background:${SEASON_COLORS[k]}"></i>${th(SEASONS[k].label)}</button>`).join('')}
         </div>
       </div>
 
-      <section class="map-search-results" id="mapSearchResults" aria-label="Plekken bij je zoekopdracht" hidden></section>
+      <section class="map-search-results" id="mapSearchResults" aria-label="${th("Plekken bij je zoekopdracht")}" hidden></section>
 
-      <section class="bird-map-filters" id="mapFilterPanel" aria-label="Filter vogelwaarnemingen" hidden>
+      <section class="bird-map-filters" id="mapFilterPanel" aria-label="${th("Filter vogelwaarnemingen")}" hidden>
         <div class="bird-map-filter-head">
-          <label class="bird-map-dropdown-label" for="mapStatusSelect">Gezien of gehoord</label>
+          <label class="bird-map-dropdown-label" for="mapStatusSelect">${th("Gezien of gehoord")}</label>
           <button type="button" id="mapClearFilters" hidden>${th("Wis filters")}</button>
         </div>
         <div class="bird-map-dropdown-wrap">
           <span id="mapStatusIndicator" class="bird-map-dropdown-dot bird-map-dot--all" aria-hidden="true"></span>
           <select id="mapStatusSelect" class="bird-map-dropdown"
-            aria-label="Filter op gezien, gehoord of Merlin Sound ID"
+            aria-label="${th("Filter op gezien, gehoord of Merlin Sound ID")}"
             aria-describedby="mapFilterFeedback">
-            <option value="all">Alle waarnemingen (0)</option>
-            ${MAP_ORDER.map(key=>`<option value="${key}">${MAP_STATUS[key].label} (0)</option>`).join('')}
+            <option value="all">${th("Alle waarnemingen (0)")}</option>
+            ${MAP_ORDER.map(key=>`<option value="${key}">${th(MAP_STATUS[key].label)} (0)</option>`).join('')}
           </select>
           <span class="bird-map-dropdown-chevron" aria-hidden="true">⌄</span>
         </div>
@@ -104,36 +109,36 @@ export function renderMap(el, target = {}) {
           <div class="map-period">
             <label for="mapPeriodSelect">${th("Periode")}</label>
             <select id="mapPeriodSelect">${SIGHTING_PERIODS.map(([value, label]) =>
-              `<option value="${value}">${label}</option>`).join('')}
+              `<option value="${value}">${th(label)}</option>`).join('')}
               ${year?`<option value="${year}">${year}</option>`:''}</select>
           </div>
           <fieldset class="map-season-filter">
             <legend>${th("Seizoen")}</legend>
             <div class="map-season-options">${SEASON_ORDER.map(key =>
-              `<button type="button" data-season-filter="${key}" aria-pressed="false">${SEASONS[key].label}</button>`).join('')}</div>
+              `<button type="button" data-season-filter="${key}" aria-pressed="false">${th(SEASONS[key].label)}</button>`).join('')}</div>
           </fieldset>
-          <label class="map-switch"><input type="checkbox" id="mapCloudsToggle" checked> Seizoenswolken tonen</label>
-          <label class="map-switch"><input type="checkbox" id="mapNotableToggle"> <span>★ Alleen bijzondere waarnemingen</span></label>
+          <label class="map-switch"><input type="checkbox" id="mapCloudsToggle" checked> ${th("Seizoenswolken tonen")}</label>
+          <label class="map-switch"><input type="checkbox" id="mapNotableToggle"> <span>${th("★ Alleen bijzondere waarnemingen")}</span></label>
         </div>
         <p class="bird-map-filter-feedback" id="mapFilterFeedback" role="status" aria-live="polite">${th("Alle waarnemingen met een pin")}</p>
       </section>
 
       <div class="map-side-controls">
-        <button type="button" class="map-icon-btn map-layer-btn" id="mapLayerBtn" aria-label="Wissel kaart en luchtfoto" aria-pressed="false">
+        <button type="button" class="map-icon-btn map-layer-btn" id="mapLayerBtn" aria-label="${th("Wissel kaart en luchtfoto")}" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>
           <span id="mapLayerLabel">${th("Luchtfoto")}</span>
         </button>
-        <button type="button" class="map-icon-btn map-locate-btn" id="mapLocateBtn" aria-label="Centreer op mijn locatie">
+        <button type="button" class="map-icon-btn map-locate-btn" id="mapLocateBtn" aria-label="${th("Centreer op mijn locatie")}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
         </button>
       </div>
       <p class="map-location-status" id="mapLocationStatus" role="status" hidden></p>
 
-      <button class="map-add-pin-btn" id="mapAddPinBtn" type="button" aria-pressed="false">+ Pin waarneming</button>
+      <button class="map-add-pin-btn" id="mapAddPinBtn" type="button" aria-pressed="false">${th("+ Pin waarneming")}</button>
 
       <dialog class="map-favorites" id="mapFavoritesDialog" aria-labelledby="mapFavoritesTitle">
         <header class="map-favorites__header">
-          <h2 id="mapFavoritesTitle">Favoriete plekken</h2>
+          <h2 id="mapFavoritesTitle">${th("Favoriete plekken")}</h2>
           <form method="dialog"><button type="submit" class="place-action" autofocus>${th("Sluiten")}</button></form>
         </header>
         <div id="mapFavoritesBody"></div>
@@ -141,12 +146,12 @@ export function renderMap(el, target = {}) {
 
       <!-- K2: vaste pin in het midden; schuif en zoom de kaart eronder -->
       ${centerPinMarkup()}
-      <div class="map-pin-panel" id="mapPinPanel" role="region" aria-label="Pin plaatsen" hidden>
-        <p class="map-pin-panel__hint" id="mapPinHint">Schuif en zoom de kaart tot de pin op de juiste plek staat.</p>
+      <div class="map-pin-panel" id="mapPinPanel" role="region" aria-label="${th("Pin plaatsen")}" hidden>
+        <p class="map-pin-panel__hint" id="mapPinHint">${th("Schuif en zoom de kaart tot de pin op de juiste plek staat.")}</p>
         <p class="map-pin-panel__coords"><span id="mapPinCoords">—</span> <b id="mapPinAccuracy"></b></p>
         <div class="map-pin-panel__actions">
           <button type="button" class="map-pin-cancel" id="mapPinCancel">${th("Annuleer")}</button>
-          <button type="button" class="map-pin-confirm" id="mapPinConfirm" disabled>Plaats hier</button>
+          <button type="button" class="map-pin-confirm" id="mapPinConfirm" disabled>${th("Plaats hier")}</button>
         </div>
       </div>
 
@@ -154,8 +159,8 @@ export function renderMap(el, target = {}) {
 
       <div class="bottom-sheet" id="mapDetailSheet" role="dialog" aria-modal="true" aria-labelledby="mapSheetName" inert>
         <div class="map-sheet-controls">
-          <button type="button" class="map-sheet-handle" id="mapSheetHandle" aria-label="Klap pininformatie in"></button>
-          <button type="button" class="map-sheet-dismiss" id="mapSheetDismiss" aria-label="Sluit pininformatie">×</button>
+          <button type="button" class="map-sheet-handle" id="mapSheetHandle" aria-label="${th("Klap pininformatie in")}"></button>
+          <button type="button" class="map-sheet-dismiss" id="mapSheetDismiss" aria-label="${th("Sluit pininformatie")}">×</button>
         </div>
         <div class="sheet-header" id="mapSheetHeader">
           <div class="sheet-header__icon" id="mapSheetIcon" aria-hidden="true">${appIcon('bird')}</div>
@@ -193,14 +198,14 @@ export function renderMap(el, target = {}) {
     findUserPosition(locateButton, locationStatus, ({ latitude, longitude }) => {
       const map = _mapInstance;
       if (!map) {
-        showToast('Locatie gevonden. De kaartlaag is nu niet beschikbaar.', 'warn');
+        showToast(t("Locatie gevonden. De kaartlaag is nu niet beschikbaar."), 'warn');
         return;
       }
       const position = [latitude, longitude];
       drawUserMarker(map, position);
       el.querySelector('.map-no-gps')?.remove();
       map.flyTo(position, 17, { duration: 1 });
-      showToast('Locatie gevonden op de kaart.');
+      showToast(t("Locatie gevonden op de kaart."));
     });
   });
 
@@ -249,7 +254,7 @@ export function renderMap(el, target = {}) {
       el.querySelector('#mapScreen')?.classList.remove('signature-map-loading');
       const notice = document.createElement('p');
       notice.className = 'map-offline-notice';
-      notice.textContent = 'Kaartgegevens konden niet geladen worden';
+      notice.textContent = t("Kaartgegevens konden niet geladen worden");
       el.querySelector('#leafletMap')?.appendChild(notice);
     }
   });
@@ -364,8 +369,8 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
 
   // Only species with an actual geolocated observation appear as suggestions.
   const suggestions = screenEl.querySelector('#mapSpeciesSuggestions');
-  const names=[...new Set([...geoSightings.map(s=>s.speciesName),...placeNames.values()].filter(n=>typeof n==='string'&&n.trim()))]
-    .sort((a,b)=>a.localeCompare(b,'nl'));
+  const names=[...new Set([...geoSightings.map(recordedSpeciesName),...placeNames.values()].filter(n=>typeof n==='string'&&n.trim()))]
+    .sort((a,b)=>a.localeCompare(b,localeId()));
   for(const name of names) {
     const option=document.createElement('option');option.value=name;suggestions.appendChild(option);
   }
@@ -390,23 +395,23 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
     const dot=screenEl.querySelector('#mapStatusIndicator');
     select.value=filterState.status;
     dot.className='bird-map-dropdown-dot bird-map-dot--'+filterState.status;
-    select.querySelector('option[value="all"]').textContent='Alle waarnemingen ('+periodMatches.length+')';
+    select.querySelector('option[value="all"]').textContent=t("Alle waarnemingen (")+periodMatches.length+')';
     const optionSymbols={seen:'●',merlin:'♫',both:'◉',heard:'♪',unknown:'?'};
     for(const key of MAP_ORDER){
       const option=select.querySelector('option[value="'+key+'"]');
-      if(option)option.textContent=optionSymbols[key]+' '+MAP_STATUS[key].label+' ('+counts[key]+')';
+      if(option)option.textContent=optionSymbols[key]+' '+t(MAP_STATUS[key].label)+' ('+counts[key]+')';
     }
     const number=matches.length,total=geoSightings.length;
     if(countEl)countEl.textContent=/^\d{4}$/.test(filterState.period)
-      ? number+' '+(number===1?'pin':'pins')+' · '+filterState.period
+      ? number+' '+(number===1?t("pin"):t("pins"))+' · '+filterState.period
       : filtered
-      ? number+' van '+total+' pins'
-      : (total===sightings.length?total+' '+(total===1?'pin':'pins'):total+' van '+sightings.length+' pins');
+      ? number+t(" van ")+total+t(" pins")
+      : (total===sightings.length?total+' '+(total===1?t("pin"):t("pins")):total+t(" van ")+sightings.length+t(" pins"));
     feedback.textContent=filtered
-      ? (number===0?'Geen waarnemingen met pin voor deze filters':
-         number+' '+(number===1?'waarneming':'waarnemingen')+' op de kaart')+
+      ? (number===0?t("Geen waarnemingen met pin voor deze filters"):
+         number+' '+(number===1?t("waarneming"):t("waarnemingen"))+t(" op de kaart"))+
         (filterState.speciesSearch?' · '+filterState.speciesSearch:'')
-      : total+' '+(total===1?'waarneming met pin':'waarnemingen met pin');
+      : total+' '+(total===1?t("waarneming met pin"):t("waarnemingen met pin"));
     updateMapMarkers(matches);
     showSearchResults(matches);
   }
@@ -455,7 +460,7 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
   function groupByPlace(rows){
     const groups=new Map();
     for(const s of rows){
-      const place=placeById.get(s.placeId)||{id:'s:'+s.id,name:s.locationName||s.speciesName||'Waarneming',lat:Number(s.lat),lon:Number(s.lon),loose:true};
+      const place=placeById.get(s.placeId)||{id:'s:'+s.id,name:s.locationName||recordedSpeciesName(s)||t('Waarneming'),lat:Number(s.lat),lon:Number(s.lon),loose:true};
       const g=groups.get(place.id)||{place,records:[]};
       g.records.push(s);groups.set(place.id,g);
     }
@@ -522,7 +527,7 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
           '<li><button type="button" data-favorite-place="' + escHtml(place.id) + '">' +
           appIcon('star') + '<span>' + escHtml(place.name) + '</span><span aria-hidden="true">›</span></button></li>'
         ).join('') + '</ul>'
-      : '<p class="place-empty">Open een pin en tik op de ster om die plek hier te bewaren.</p>';
+      : ("<p class=\"place-empty\">" + th("Open een pin en tik op de ster om die plek hier te bewaren.") + "</p>");
     favoritesDialog.showModal();
   };
   favoritesButton.disabled = false;
@@ -551,11 +556,11 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
     }
     groups.sort((a,b)=>b.records.length-a.records.length||a.place.name.localeCompare(b.place.name,'nl'));
     if(!groups.length){
-      resultsEl.innerHTML='<p class="map-search-results__empty">Geen plekken gevonden voor “'+escHtml(filterState.speciesSearch)+'”.</p>';
+      resultsEl.innerHTML=("<p class=\"map-search-results__empty\">" + th("Geen plekken gevonden voor “"))+escHtml(filterState.speciesSearch)+'”.</p>';
       resultsEl.hidden=!screenEl.querySelector('#mapFilterPanel').hidden;return;
     }
     resultsEl.innerHTML='<h3>'+groups.length+' '+(groups.length===1?'plek':'plekken')+'</h3><ul>'+groups.slice(0,8).map(g=>{
-      const species=[...new Set(g.records.map(r=>r.speciesName).filter(Boolean))];
+      const species=[...new Set(g.records.map(recordedSpeciesName).filter(Boolean))];
       return '<li><button type="button" data-place="'+escHtml(g.place.id)+'">'+
         '<i class="map-legend__dot map-legend__dot--'+(placeStatus(g.records)==='merlin'?'heard':placeStatus(g.records))+'"></i>'+
         '<span><b>'+escHtml(g.place.name)+'</b><small>'+escHtml(species.length ? species.slice(0,3).join(', ')+(species.length>3?' +'+(species.length-3):'') : 'Nog geen waarnemingen')+'</small></span>'+
@@ -636,7 +641,7 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
   const toggleLayer = attachBaseLayers(map, window.L, current => {
     layerBtn?.setAttribute('aria-pressed', String(current === 'luchtfoto'));
     const label = screenEl.querySelector('#mapLayerLabel');
-    if (label) label.textContent = current === 'luchtfoto' ? LAYERS.kaart.label : LAYERS.luchtfoto.label;
+    if (label) label.textContent = t(current === 'luchtfoto' ? LAYERS.kaart.label : LAYERS.luchtfoto.label);
   }, missing => { tileNotice.hidden = !missing; });
   layerBtn?.addEventListener('click', () => toggleLayer());
 
@@ -655,10 +660,10 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
 
   function markerFor({place,records}){
     const status=placeStatus(records);
-    const label=records.length===1?records[0].speciesName:place.name+' · '+records.length+' waarnemingen';
+    const label=records.length===1?recordedSpeciesName(records[0]):place.name+' · '+t('{count} waarnemingen', { count:records.length });
     const marker=window.L.marker([Number(place.lat),Number(place.lon)],{
       icon:makeBirdIcon(null,status,label,records.length,records.some(r=>isNotable(r,speciesById))),
-      title:label+' · '+MAP_STATUS[status].label,
+      title:label+' · '+t(MAP_STATUS[status].label),
       autoPanOnFocus: false,
     });
     marker.birdspotRecords=records;marker.birdspotRecord=records[0];marker.birdspotPlace=place;
@@ -723,8 +728,8 @@ function initMap(screenEl, sightings, leafletOk, { placeId, sightingId, section,
     pinAcc.classList.toggle('is-ok', ok);
     pinConfirm.disabled = !ok;
     pinHint.textContent = ok
-      ? 'Schuif en zoom tot de pin precies goed staat.'
-      : 'Zoom verder in om nauwkeurig te pinnen.';
+      ? t("Schuif en zoom tot de pin precies goed staat.")
+      : t("Zoom verder in om nauwkeurig te pinnen.");
   };
   const setPlacing = on => {
     placing = on;
@@ -776,7 +781,7 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
     const selected = rows.find(row => row.id === selectedSightingId);
     const position = selected && validPin(selected.lat, selected.lon) ? selected : place;
     screenEl.querySelector('#mapSheetMeta').textContent=
-      Number(position.lat).toFixed(6)+', '+Number(position.lon).toFixed(6)+(st?.last?' · laatst '+fmtDate(st.last):'');
+      Number(position.lat).toFixed(6)+', '+Number(position.lon).toFixed(6)+(st?.last?t(" · laatst ")+fmtDate(st.last):'');
 
     // UX-03R: plekstatistiek is ruwe locatiegegevens (alle registraties, ook suggesties); daarom 'geregistreerd'
     const tile=(n,l)=>'<div class="place-stat"><strong>'+n+'</strong><span>'+l+'</span></div>';
@@ -786,42 +791,42 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
         tile(st.visits,st.visits===1?'bezoek':'bezoeken')+tile(st.sightings,st.sightings===1?'waarneming':'waarnemingen')+'</div>':'')+
       (place.loose?'':'<div class="place-actions">'+
         '<button type="button" class="place-action place-favorite" id="placeFavorite" aria-pressed="false">'+
-        appIcon('star')+'Favoriete plek</button>'+
-        '<button type="button" class="place-action place-action--primary" id="placeAddSighting">+ Waarneming hier</button>'+
+        appIcon('star')+(th("Favoriete plek") + "</button>")+
+        ("<button type=\"button\" class=\"place-action place-action--primary\" id=\"placeAddSighting\">" + th("+ Waarneming hier") + "</button>")+
         '<input type="file" id="placeMediaInput" accept="'+MEDIA_ACCEPT+'" multiple hidden>'+
-        '<button type="button" class="place-action place-action--quiet" id="placeRename">Naam wijzigen</button></div>'+
+        ("<button type=\"button\" class=\"place-action place-action--quiet\" id=\"placeRename\">" + th("Naam wijzigen") + "</button></div>")+
         '<details class="place-media-choices"><summary class="place-action" id="placeMediaAdd">'+appIcon('camera')+(" " + th("Media toevoegen") + "</summary>")+
-        '<p>Bij deze plek · '+escHtml(place.name)+'</p><div>'+MEDIA_CHOICES.map(({ label, id, icon }) =>
-          '<button type="button" class="place-action" data-place-media-kind="'+id+'">'+appIcon(icon)+' '+label+'</button>').join('')+'</div></details>'+
-        '<div class="place-rename" id="placeRenameRow" hidden><input type="text" id="placeRenameInput" maxlength="80" value="'+escHtml(place.name)+'" aria-label="Naam van de plek">'+
-        '<button type="button" id="placeRenameSave">Bewaar</button></div>')+
-      (st&&st.species.length?'<h4 class="place-h">Geregistreerde soorten hier</h4><div class="place-species">'+st.species.map(sp=>
+        ("<p>" + th("Bij deze plek ·") + " ")+escHtml(place.name)+'</p><div>'+MEDIA_CHOICES.map(({ label, id, icon }) =>
+          '<button type="button" class="place-action" data-place-media-kind="'+id+'">'+appIcon(icon)+' '+th(label)+'</button>').join('')+'</div></details>'+
+        '<div class="place-rename" id="placeRenameRow" hidden><input type="text" id="placeRenameInput" maxlength="80" value="'+escHtml(place.name)+'" aria-label="'+th('Naam van de plek')+'">'+
+        ("<button type=\"button\" id=\"placeRenameSave\">" + th("Bewaar") + "</button></div>"))+
+      (st&&st.species.length?("<h4 class=\"place-h\">" + th("Geregistreerde soorten hier") + "</h4><div class=\"place-species\">")+st.species.map(sp=>
         '<button type="button" class="place-species__chip" data-species="'+escHtml(sp.speciesId||'')+'">'+escHtml(sp.name)+' <b>'+sp.count+'×</b></button>').join('')+'</div>':'')+
       (()=>{
         const hist=monthHistogram(rows),best=bestMonths(hist),max=Math.max(1,...hist);
         if(!best.length)return '';
-        return '<h4 class="place-h">Beste maanden</h4><div class="place-months" role="img" aria-label="Beste maanden: '+best.map(monthLabel).join(', ')+'">'+
-          hist.map((n,i)=>'<span class="place-month'+(best.includes(i)?' is-best':'')+'" title="'+monthLabel(i)+': '+n+'"><i style="height:'+Math.round(8+40*n/max)+'px"></i><b>'+monthLabel(i)[0].toUpperCase()+'</b></span>').join('')+
-          '</div><p class="place-months__caption">Beste maanden: '+best.map(monthLabel).join(', ')+'</p>';
+        return ("<h4 class=\"place-h\">" + th("Beste maanden") + "</h4><div class=\"place-months\" role=\"img\" aria-label=\"Beste maanden: ")+best.map(localMonthLabel).join(', ')+'">'+
+          hist.map((n,i)=>'<span class="place-month'+(best.includes(i)?' is-best':'')+'" title="'+localMonthLabel(i)+': '+n+'"><i style="height:'+Math.round(8+40*n/max)+'px"></i><b>'+localMonthLabel(i)[0].toUpperCase()+'</b></span>').join('')+
+          ("</div><p class=\"place-months__caption\">" + th("Beste maanden:") + " ")+best.map(localMonthLabel).join(', ')+'</p>';
       })()+
       ("<h4 class=\"place-h\">" + th("Waarnemingen") + "</h4><ul class=\"place-sightings\">")+sorted.map(s=>{
         const status=statusForSighting(s);
         return '<li><button type="button" data-sighting="'+escHtml(s.id)+'">'+
           '<i class="map-legend__dot map-legend__dot--'+(status==='merlin'?'heard':status)+'"></i>'+
           // UX-03B: zelfde herkenningsstatus als lijst en detail (alleen als er iets te melden is)
-          '<span><b>'+escHtml(s.speciesName||'Onbekend')+'</b><small>'+escHtml([fmtDate(s.date),methodLabel(s),
-            ...(()=>{const v=verificationStatus(s);return v.key==='self'||v.key==='unrecorded'?[]:[v.label];})()].filter(Boolean).join(' · '))+'</small></span>'+
+          '<span><b>'+escHtml(recordedSpeciesName(s)||t('Onbekend'))+'</b><small>'+escHtml([fmtDate(s.date),t(methodLabel(s)),
+            ...(()=>{const v=verificationStatus(s);return v.key==='self'||v.key==='unrecorded'?[]:[t(v.label)];})()].filter(Boolean).join(' · '))+'</small></span>'+
           '<em aria-hidden="true">›</em></button></li>';
       }).join('')+'</ul>'+
-      (place.loose?'':'<h4 class="place-h" id="placeEnvHeading">Omgevingsfoto\'s <small class="place-h__note">privé · alleen op dit toestel</small></h4>'+
+      (place.loose?'':("<h4 class=\"place-h\" id=\"placeEnvHeading\">" + th("Omgevingsfoto's") + " <small class=\"place-h__note\">" + th("privé · alleen op dit toestel") + "</small></h4>")+
         '<div class="place-env" id="placeEnv" role="group" aria-labelledby="placeEnvHeading">'+
-          '<div class="place-env__grid" id="placeEnvGrid"><p class="place-empty">Nog geen omgevingsfoto\'s van deze plek.</p></div>'+
-          '<button type="button" class="place-action" id="placeEnvAdd">+ Omgevingsfoto</button>'+
+          ("<div class=\"place-env__grid\" id=\"placeEnvGrid\"><p class=\"place-empty\">" + th("Nog geen omgevingsfoto's van deze plek.") + "</p></div>")+
+          ("<button type=\"button\" class=\"place-action\" id=\"placeEnvAdd\">" + th("+ Omgevingsfoto") + "</button>")+
           '<input type="file" id="placeEnvInput" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>'+
           '<p class="place-env__status" id="placeEnvStatus" role="status" aria-live="polite"></p>'+
           '<div class="place-env-detail" id="placeEnvDetail" hidden></div>'+
         '</div>'+
-        '<h4 class="place-h">Media bij deze plek</h4><div class="place-media" id="placeMedia"><p class="place-empty">Nog geen foto\'s, video\'s of geluid.</p></div>');
+        ("<h4 class=\"place-h\">" + th("Media bij deze plek") + "</h4><div class=\"place-media\" id=\"placeMedia\"><p class=\"place-empty\">" + th("Nog geen foto's, video's of geluid.") + "</p></div>"));
 
     const leaveFor = target => {
       closeSheet();
@@ -850,9 +855,9 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
         const saved = await setPlaceFavorite(place.id, favorite);
         if (!saved) throw new Error('Plek niet beschikbaar');
         syncFavorite(saved.favorite === true);
-        showToast(favorite ? 'Plek toegevoegd aan favorieten.' : 'Plek verwijderd uit favorieten.');
+        showToast(favorite ? t("Plek toegevoegd aan favorieten.") : t("Plek verwijderd uit favorieten."));
       } catch (_) {
-        showToast('Favoriete plek kon niet worden bijgewerkt.', 'error');
+        showToast(t("Favoriete plek kon niet worden bijgewerkt."), 'error');
       } finally {
         favoriteButton.disabled = false;
       }
@@ -867,7 +872,7 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
       try{
         const p=await renamePlace(place.id,body.querySelector('#placeRenameInput').value);
         if(p){place.name=p.name;screenEl.querySelector('#mapSheetName').textContent=p.name;renameRow.hidden=true;}
-      }catch(_){window.__birdspot?.toast?.('Naam opslaan mislukt','error');}
+      }catch(_){window.__birdspot?.toast?.(t("Naam opslaan mislukt"),'error');}
     });
     const input = body.querySelector('#placeMediaInput');
     const mediaChoices = [...body.querySelectorAll('[data-place-media-kind]')];
@@ -898,11 +903,11 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
         }
         if (closed) return;
         if (accepted.length) await savePlaceMedia(place.id, accepted);
-        if (rejected.length) showToast('Kan niet worden geopend: ' + rejected.join(', '), 'error');
-        else if (accepted.length) showToast('Media bij de plek opgeslagen', 'success');
+        if (rejected.length) showToast(t("Kan niet worden geopend: ") + rejected.join(', '), 'error');
+        else if (accepted.length) showToast(t("Media bij de plek opgeslagen"), 'success');
         drawMedia();
       } catch (_) {
-        showToast('Media bij de plek opslaan mislukt', 'error');
+        showToast(t("Media bij de plek opslaan mislukt"), 'error');
       } finally {
         mediaChoices.forEach(button => { button.disabled = false; });
       }
@@ -932,7 +937,7 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
         const gone=error?.name==='PlaceGoneError';
         const pending=error?.name==='PlaceMigrationPendingError';
         envStatus(gone||pending?error.message:'Opslaan mislukt — er is niets gewijzigd.');
-        showToast(gone?'Plek bestaat niet meer — foto niet opgeslagen':pending?'Plekken worden nog bijgewerkt — foto niet opgeslagen':'Omgevingsfoto opslaan mislukt','error');
+        showToast(gone?t("Plek bestaat niet meer — foto niet opgeslagen"):pending?t("Plekken worden nog bijgewerkt — foto niet opgeslagen"):t("Omgevingsfoto opslaan mislukt"),'error');
       }finally{
         add.disabled=false;
         if(!closed)drawEnv();
@@ -949,7 +954,7 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
     if(token!==envDraw||closed||!grid.isConnected)return; // alleen de laatste tekening telt
     envItems=items;
     envUrls.splice(0).forEach(u=>URL.revokeObjectURL(u));
-    if(!items.length){grid.innerHTML='<p class="place-empty">Nog geen omgevingsfoto\'s van deze plek.</p>';return;}
+    if(!items.length){grid.innerHTML=("<p class=\"place-empty\">" + th("Nog geen omgevingsfoto's van deze plek.") + "</p>");return;}
     grid.innerHTML=items.map(m=>{
       const src=m.thumb instanceof Blob?m.thumb:m.blob;
       const url=src instanceof Blob?URL.createObjectURL(src):'';
@@ -980,18 +985,18 @@ function openPlaceSheet(screenEl, place, visibleRecords, map, mediaId, { trigger
     const url=m.blob instanceof Blob?URL.createObjectURL(m.blob):'';
     if(url)envUrls.push(url);
     d.innerHTML=
-      '<button type="button" class="place-env-back" id="placeEnvBack">← Terug naar plek</button>'+
-      '<button type="button" class="place-env-detail__photo" id="placeEnvZoom" aria-label="Vergroot omgevingsfoto"><img src="'+url+'" alt="Omgevingsfoto van '+escHtml(place.name)+'"></button>'+
-      '<label class="place-env-detail__label" for="placeEnvCaption">Toelichting</label>'+
+      ("<button type=\"button\" class=\"place-env-back\" id=\"placeEnvBack\">" + th("← Terug naar plek") + "</button>")+
+      ("<button type=\"button\" class=\"place-env-detail__photo\" id=\"placeEnvZoom\" aria-label=\"" + th("Vergroot omgevingsfoto") + "\"><img src=\"")+url+'" alt="Omgevingsfoto van '+escHtml(place.name)+'"></button>'+
+      ("<label class=\"place-env-detail__label\" for=\"placeEnvCaption\">" + th("Toelichting") + "</label>")+
       '<textarea id="placeEnvCaption" rows="3" maxlength="'+ENV_CAPTION_MAX+'" placeholder="Bijv. rietkraag links van het bankje">'+escHtml(m.caption||'')+'</textarea>'+
       '<div class="place-env-detail__actions">'+
-        '<button type="button" class="place-action place-action--primary" id="placeEnvCaptionSave">Bewaar toelichting</button>'+
+        ("<button type=\"button\" class=\"place-action place-action--primary\" id=\"placeEnvCaptionSave\">" + th("Bewaar toelichting") + "</button>")+
         ("<button type=\"button\" class=\"place-action place-action--danger\" id=\"placeEnvDelete\">" + th("Verwijderen") + "</button>")+
       '</div>'+
-      '<div class="place-env-confirm" id="placeEnvConfirm" role="group" aria-label="Verwijderen bevestigen" hidden>'+
-        '<p>Deze omgevingsfoto verwijderen? Dit kan niet ongedaan worden gemaakt.</p>'+
+      ("<div class=\"place-env-confirm\" id=\"placeEnvConfirm\" role=\"group\" aria-label=\"" + th("Verwijderen bevestigen") + "\" hidden>")+
+        ("<p>" + th("Deze omgevingsfoto verwijderen? Dit kan niet ongedaan worden gemaakt.") + "</p>")+
         ("<button type=\"button\" class=\"place-action\" id=\"placeEnvDeleteCancel\">" + th("Annuleren") + "</button>")+
-        '<button type="button" class="place-action place-action--danger" id="placeEnvDeleteYes">Ja, verwijderen</button>'+
+        ("<button type=\"button\" class=\"place-action place-action--danger\" id=\"placeEnvDeleteYes\">" + th("Ja, verwijderen") + "</button>")+
       '</div>';
     body.querySelector('#placeEnvGrid').hidden=true;
     body.querySelector('#placeEnvAdd').hidden=true;
@@ -1131,7 +1136,7 @@ async function findUserPosition(btn, status, onLocated) {
     unsupported: 'Deze browser geeft geen locatie door.',
     timeout: 'Locatie bepalen duurt te lang. Probeer het opnieuw.',
   };
-  status.textContent = messages[reason] || 'Geen gps-signaal. Controleer of Locatie aanstaat en probeer het opnieuw.';
+  status.textContent = t(messages[reason] || 'Geen gps-signaal. Controleer of Locatie aanstaat en probeer het opnieuw.');
   status.hidden = false;
 }
 
@@ -1146,8 +1151,8 @@ function showNoGpsState(screenEl) {
       <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
       <circle cx="12" cy="10" r="3"/>
     </svg>
-    <p>Nog geen waarnemingen met een pin.<br>
-    Tik op <b>+ Pin waarneming</b> en schuif de kaart onder de pin.</p>`;
+    <p>${th("Nog geen waarnemingen met een pin.")}<br>
+    ${th("Tik op")} <b>${th("+ Pin waarneming")}</b> ${th("en schuif de kaart onder de pin.")}</p>`;
   mapEl.appendChild(notice);
 }
 
@@ -1160,7 +1165,7 @@ function averageCenter(sightings) {
 
 function fmtDate(iso) {
   if (!iso) return '';
-  return new Date(iso + 'T12:00:00').toLocaleDateString('nl-NL', {
+  return new Date(iso + 'T12:00:00').toLocaleDateString(localeId(), {
     day: 'numeric', month: 'short', year: 'numeric',
   });
 }
@@ -1175,7 +1180,7 @@ const PIN_GLYPH={
 };
 function makeBirdIcon(_emoji,status,speciesName,count=1,notable=false) {
   const style=MAP_STATUS[status]||MAP_STATUS.unknown;
-  const description=escHtml((speciesName||'Vogelwaarneming')+' · '+style.label+(notable?' · bijzondere waarneming':''));
+  const description=escHtml([speciesName||t('Vogelwaarneming'),t(style.label),notable&&t('bijzondere waarneming')].filter(Boolean).join(' · '));
   return window.L.divIcon({
     html:'<div class="bird-pin bird-pin--status-'+status+(notable?' bird-pin--notable':'')+'" role="img" aria-label="'+description+'">'+
       '<svg class="bird-pin-shape" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 1.5C7.5 1.5 1.5 7.4 1.5 14.7 1.5 24.6 15 38.5 15 38.5S28.5 24.6 28.5 14.7C28.5 7.4 22.5 1.5 15 1.5z"/></svg>'+
@@ -1193,7 +1198,7 @@ function makeClusterIcon(cluster) {
   const records=children.flatMap(m=>m.birdspotRecords||(m.birdspotRecord?[m.birdspotRecord]:[]));
   const counts=statusCounts(records);
   const n=records.length;
-  const label=escHtml(n+' waarnemingen: '+statusCountLabel(counts));
+  const label=th('{count} waarnemingen: {methods}', { count:n, methods:statusCountLabel(counts,t,localeId()) });
   const size=n<5?46:n<20?54:62;
   return window.L.divIcon({
     html:'<div class="bird-cluster-ring" role="img" aria-label="'+label+'" title="'+label+'"'+

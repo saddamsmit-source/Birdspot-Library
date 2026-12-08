@@ -1,4 +1,4 @@
-import { t, th } from '../../services/locale.js';
+import { localeId, recordedSpeciesName, t, th } from '../../services/locale.js';
 /**
  * Home / Dashboard — view
  * Home: zoeken en kernacties, uitgelichte vogel, je tellingen,
@@ -193,7 +193,7 @@ function buildSkeleton() {
     <!-- App-header: logo + zoekbalk + avatar -->
     <header class="app-header">
       <div class="app-header__logo">
-        <img class="app-header__logo-icon" src="${assetUrl('/icons/aviandra-emblem.svg')}" alt="Aviandra" width="38" height="38">
+        <img class="app-header__logo-icon" src="${assetUrl('/icons/aviandra-emblem.webp')}" alt="Aviandra" width="38" height="38">
       </div>
       ${searchTriggerMarkup()}
       <span data-account-slot hidden></span>
@@ -666,7 +666,7 @@ async function buildRecentItem(s) {
     <button type="button" class="recent-item" data-home-sighting="${escHtml(String(s.id))}">
       <span class="${thumbClass}">${thumbContent}</span>
       <span class="recent-item__body">
-        <span class="recent-item__name">${escHtml(s.speciesName || 'Onbekend')}</span>
+        <span class="recent-item__name">${escHtml(recordedSpeciesName(s) || t('Onbekend'))}</span>
         <span class="recent-item__meta">
           ${fmtDate(s.date)}${s.locationName ? ` · ${escHtml(s.locationName)}` : ''}
         </span>
@@ -715,8 +715,8 @@ async function loadMonthlyChart(el, ctx) {
       const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
       monthsByKey.set(key, {
         key,
-        label: d.toLocaleDateString('nl-NL', { month: 'short' }),
-        name: d.toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' }),
+        label: d.toLocaleDateString(localeId(), { month: 'short' }),
+        name: d.toLocaleDateString(localeId(), { month: 'long', year: 'numeric' }),
         methods: { seen: 0, heard: 0, both: 0, unrecorded: 0 },
         count: 0,
       });
@@ -890,7 +890,9 @@ async function loadHotspotsMap(el, ctx) {
     const paint = () => {
       clearHotspotsMap(ctx);
       const year = select.value;
-      const points = groupHotspots(sightings.filter(sighting => validDay(sighting.date)?.startsWith(year)), places);
+      const currentSightings = sightings.filter(sighting => validDay(sighting.date)?.startsWith(year))
+        .map(sighting => ({ ...sighting, speciesName:recordedSpeciesName(sighting) }));
+      const points = groupHotspots(currentSightings, places);
       const eligible = hasFavorites ? points.filter(point => point.favorite) : points;
       const displayed = eligible.slice(0, 3);
       const locations = eligible.length;
@@ -900,21 +902,24 @@ async function loadHotspotsMap(el, ctx) {
       // 1.27.183 (akkoordbeeld 02): compacte lijst van dezelfde selectie (favorieten eerst, max. drie,
       // op bezoekdagen). Soorten en bezoekdagen blijven voor schermlezers in het label.
       const listing = displayed.map(point => {
-        const species = point.speciesNames.slice(0, 2).join(' · ') || 'Vogelwaarneming';
+        const species = point.speciesNames.slice(0, 2).join(' · ') || t('Vogelwaarneming');
+        const visits = t(point.visits === 1 ? '{count} bezoekdag' : '{count} bezoekdagen', { count:point.visits });
         return `<button type="button" class="hotspot-place" data-home-hotspot-sighting="${escHtml(point.sightingId || '')}"
-          aria-label="Open ${escHtml(point.name)} op de kaart, ${point.visits} ${point.visits === 1 ? 'bezoekdag' : 'bezoekdagen'}, ${escHtml(species)}">
+          aria-label="${th('Open {name} op de kaart, {visits}, {species}', { name:point.name, visits, species })}">
           <span class="hotspot-place__pin" aria-hidden="true">${appIcon(point.favorite ? 'star' : 'pin')}</span>
           <span class="hotspot-place__details"><strong>${escHtml(point.name)}</strong></span>
         </button>`;
       }).join('');
-      const label = hasFavorites ? 'Favorieten met een bezoek' : 'Meest bezochte plekken';
+      const label = t(hasFavorites ? 'Favorieten met een bezoek' : 'Meest bezochte plekken');
+      const locationCount = t(locations === 1 ? '{count} locatie' : '{count} locaties', { count:locations });
+      const observationCount = t(observations === 1 ? '{count} waarneming' : '{count} waarnemingen', { count:observations });
       wrap.innerHTML = `
-        ${displayed.length ? `<p class="hotspot-meta sr-only" aria-live="polite">${label}:
-          ${locations} locatie${locations === 1 ? '' : 's'} · ${observations} waarneming${observations === 1 ? '' : 'en'} met GPS</p>
-        <div class="hotspot-location-list" role="group" aria-label="${label}, op volgorde van bezoekdagen">${listing}</div>`
-          : `<p class="hotspot-meta" aria-live="polite">${hasFavorites
+        ${displayed.length ? `<p class="hotspot-meta sr-only" aria-live="polite">${escHtml(label)}:
+          ${escHtml(locationCount)} · ${escHtml(observationCount)} ${th("met GPS")}</p>
+        <div class="hotspot-location-list" role="group" aria-label="${th('{label}, op volgorde van bezoekdagen', { label })}">${listing}</div>`
+          : `<p class="hotspot-meta" aria-live="polite">${th(hasFavorites
             ? 'Geen bezoeken aan je favoriete plekken in dit jaar.'
-            : 'Geen waarnemingen met GPS in dit jaar.'}</p>`}
+            : 'Geen waarnemingen met GPS in dit jaar.')}</p>`}
         <button type="button" class="hotspot-open" data-signature-route="map">${th("Bekijk volledige kaart")}</button>
       `;
     };
@@ -970,12 +975,12 @@ function refreshLocationCards(el, ctx, options) {
 
 function fmtTime(date) {
   if (!date || isNaN(date)) return '—';
-  return date.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
+  return date.toLocaleTimeString(localeId(), { hour: '2-digit', minute: '2-digit', hourCycle:'h23' });
 }
 
 function fmtDate(dateStr) {
   if (!dateStr) return '';
-  return new Date(dateStr).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short' });
+  return new Date(dateStr).toLocaleDateString(localeId(), { day: 'numeric', month: 'short' });
 }
 
 function txGet(store, key) {

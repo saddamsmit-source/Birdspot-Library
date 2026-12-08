@@ -65,7 +65,7 @@ export async function renderProfile(el, { onSearchSelect, rememberTarget, allSpe
     <div class="profile-screen profile-review">
       <header class="review-brand">
         <button type="button" class="profile-back" aria-label="${th("Terug")}">${appIcon('back')}</button>
-        <img alt="" src="${assetUrl('icons/aviandra-emblem.svg')}" width="34" height="34">
+        <img alt="" src="${assetUrl('icons/aviandra-emblem.webp')}" width="34" height="34">
         <span class="aviandra-wordmark">Aviandra</span>
       </header>
 
@@ -325,13 +325,13 @@ async function handleImport(el, file) {
     // Valideer eerst zonder te importeren
     const check = await validateBackupFile(file);
     if (!check.valid) {
-      showToast(check.error || 'Ongeldig back-upbestand', 'error');
+      showToast(check.error || t("Ongeldig back-upbestand"), 'error');
       return;
     }
 
     // Vraag bevestiging
     const confirmed = await showConfirm(el,
-      `<strong>${check.sightingCount}</strong> waarnemingen${check.photoCount ? ` en <strong>${check.photoCount}</strong> bestanden` : ''}${check.placeCount ? `, <strong>${check.placeCount}</strong> plekken` : ''}${check.envPhotoCount ? ` (waarvan <strong>${check.envPhotoCount}</strong> omgevingsfoto's)` : ''} worden samengevoegd met je huidige data.<br><br>
+      `<strong>${check.sightingCount}</strong> ${th("waarnemingen")}${check.photoCount ? ` en <strong>${check.photoCount}</strong> ${th("bestanden")}` : ''}${check.placeCount ? `, <strong>${check.placeCount}</strong> ${th("plekken")}` : ''}${check.envPhotoCount ? ` (waarvan <strong>${check.envPhotoCount}</strong> ${th("omgevingsfoto's)")}` : ''} worden samengevoegd met je huidige data.<br><br>
       ${th("Bestaande waarnemingen worden bijgewerkt waar de back-up nieuwer is. Je huidige data blijft bewaard.")}`
     );
     if (!confirmed) return;
