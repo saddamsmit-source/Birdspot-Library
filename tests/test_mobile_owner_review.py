@@ -313,12 +313,27 @@ def main():
         expect(warning).to_be_visible()
         for theme in themes:
             set_theme(page, theme)
+            fieldmarks.scroll_into_view_if_needed()
+            page.wait_for_function("""() => {
+                const text = document.querySelector('.guide-detail.open .guide-quick-recognition .guide-fieldmarks');
+                const sheet = text?.closest('.sheet');
+                if (!sheet) return false;
+                const panel = getComputedStyle(sheet);
+                const swatch = document.createElement('canvas').getContext('2d');
+                const color = value => {
+                    swatch.fillStyle = value.trim();
+                    return swatch.fillStyle;
+                };
+                return color(getComputedStyle(text).color) === color(panel.getPropertyValue('--guide-ink')) &&
+                    color(panel.backgroundColor) === color(panel.getPropertyValue('--guide-ground'));
+            }""", timeout=5000)
             ratio = contrast(fieldmarks, '.sheet')
             assert ratio >= 4.5, fieldmarks.evaluate("""(element, result) => ({
                 ...result,
                 foreground: getComputedStyle(element).color,
                 background: getComputedStyle(element.closest('.sheet')).backgroundColor
             })""", {'theme': theme, 'contrast': ratio})
+            warning.scroll_into_view_if_needed()
             assert contrast(warning) >= 4.5, theme
         notes.screenshot(path=str(SHOTS / 'mobile_owner_knowledge_390.png'))
         harrier.get_by_role('tab', name='Waar', exact=True).click()
