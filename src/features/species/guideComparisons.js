@@ -1102,6 +1102,23 @@ export const GUIDE_COMPARISONS = [
     tip: 'Valkuil: bij een jonge Rode Wouw is de staartvork ondieper. Combineer dan het handpenvenster, de langere vleugels en staart en, in zit, de staart voorbij de vleugelpunten.',
   },
   {
+    // Catalogus B07 (08-12-2026): tekstpaar zonder gidsfoto's, volwassen in zit en vlucht (max. drie rijen).
+    // Bronnen: Vogelbescherming (Bosuil, Ransuil), Naturalis Birds of Europe (Strix aluco), RSPB Tawny Owl, Blasco-Zumeta 07610.
+    label: 'Bosuil en Ransuil · volwassen · zit en vlucht',
+    tabLabel: 'Volwassen · zit en vlucht',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp013', source: 'bosuil', textOnly: true, marks: 'Gedrongen uil met grote ronde kop zonder oorpluimen en zwarte ogen; witte druppels op schouders en vleugels. Rust overdag tegen een boomstam.'},
+      {id: 'sp015', source: 'ransuil', textOnly: true, marks: 'Slanker, met lange, vaak opgerichte oorpluimen en oranjegele ogen; bovenzijde gemarmerd als boomschors. In de winter in groepen op vaste roestplaatsen, vaak in naaldbomen.'},
+    ],
+    rows: [
+      {label: 'Volwassen, zittend van voren: kop en ogen', values: ['Ronde kop zonder oorpluimen; zwarte ogen', 'Lange, vaak opgerichte oorpluimen; oranjegele ogen']},
+      {label: 'In vlucht: vleugels en kop', values: ['Korte, brede, afgeronde vleugels en grote kop', 'Langere, smallere vleugels; kleinere kop']},
+      {label: 'Bovenzijde', values: ['Grijs, donkerbruin of roestrood met lengtestrepen en witte druppels op schouders en vleugels', 'Geelbruin en gemarmerd als boomschors']},
+    ],
+    tip: 'Overlap: beide zijn bruin en gestreept, nachtactief en rusten overdag verscholen in bomen. Een Ransuil maakt zich bij gevaar lang en dun. Combineer oogkleur met kopvorm en, in vlucht, met de vleugelvorm.',
+  },
+  {
     // Catalogus B06-R1 (08-12-2026): tekstpaar zonder gidsfoto's, volwassen in vlucht (max. drie rijen).
     // Bronnen: Barn Owl Survey identificatiegids, BTO Barn Owl, Vogelbescherming (Kerkuil, Velduil), Naturalis Birds of Europe, Blasco-Zumeta 07350.
     label: 'Kerkuil en Velduil · volwassen · in vlucht',

@@ -171,18 +171,18 @@ export const LIFE = Object.freeze({
  },
  "sp013": {
   "breeding": {
-   "period": "feb–jun",
-   "nest": "In boomholte of uilenkast",
-   "eggs": "2–4",
+   "period": "jan–jun",
+   "nest": "In een boomholte of grote nestkast; soms in een gebouw of een oud nest van een middelgrote vogel, incidenteel op de grond; in de duinen in konijnenholen",
+   "eggs": "Meestal 2–5 (1–7 mogelijk); eileg eind januari tot eind maart, soms later",
    "incubation": "28–30 dagen",
-   "fledging": "32–37 dagen",
-   "broods": "1",
-   "months": "feb-jun"
+   "fledging": "Verlaten het nest na 29–35 dagen, vaak nog niet vliegvlug (takkelingen); vliegvlug na 6–7 weken; daarna nog ongeveer drie weken bedelend",
+   "broods": "1; in voedselarme jaren vaak geen broedsel",
+   "months": "jan-jun"
   },
-  "diet": "Muizen, kleine vogels, kikkers en regenwormen",
-  "behaviour": "Zit overdag verscholen tegen een stam; jaagt 's nachts vanaf een uitkijkpost",
-  "migration": "Standvogel",
-  "voice": "Mannetje \"hoe…hoe-hoe-hoe-hoeoe\"; vrouwtje scherp \"kie-wiek\""
+  "diet": "Vooral kleine zoogdieren en vogels, tot jonge konijnen en duiven; ook kikkers, padden, kevers, regenwormen en incidenteel vis",
+  "behaviour": "Nachtactief; jaagt vanaf een uitkijkpost. Rust overdag dicht tegen een boomstam en wordt dan vaak door gaaien, mezen en andere zangvogels belaagd. Verdedigt het nest soms agressief",
+  "migration": "Uitgesproken standvogel met een langdurige paarband; jongen worden vanaf de herfst weggejaagd en vestigen zich meestal binnen 10 tot 50 km van hun geboorteplaats",
+  "voice": "Mannetje: lange, trillende territoriumroep \"hoe… hoe-hoe-hoe-hoeoe\". Vrouwtje: meestal een schel \"ke-wiek\" als contactroep, vaak tussen de roepen van het mannetje (duet); ook een zuiverdere, minder ver dragende hoeroep met schorre ondertoon. Beide seksen roepen bij opwinding een versnellend \"kewik-kewik\". Roept jaarrond, het minst in mei–juli, vooral laat in de avond en vroeg in de ochtend. Uitgevlogen jongen bedelen eerst sjirpend; met de leeftijd lijkt het steeds meer op \"ke-wiek\""
  },
  "sp014": {
   "breeding": {

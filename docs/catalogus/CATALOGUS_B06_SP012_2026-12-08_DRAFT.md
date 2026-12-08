@@ -7,7 +7,7 @@
 | Branch | `claude/aviandra-catalogus-b01-20261207` · PR #490 (concept) · writerclaim Claude actief |
 | Eigenaarbesluiten | ANWB NOT TESTED; KB-01 (geen kennisprofiel zonder gidsfoto); B01-8 open |
 | Beoordelaar | Claude (Opus 5.5) — eigen beoordeling, geen onafhankelijke review |
-| Status | **DRAFT B06-R1 — wacht op eigenaarakkoord** (B06 op `a2932c0`, CI 64/64; revisie R1 in §11) · 12/597 behandeld · 11 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **GEACCEPTEERD ALS WERKCHECKPOINT** op `4c10fda1e68666378c898caebc6c49194650f112` (B06-R1, CI 64/64; eigenaarakkoord 08-12-2026) · open punten blijven open · 12/597 behandeld · 12 geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 Sp012 heeft geen gidsfoto en daarom geen kennisprofiel (KB-01). Herkenning, kleed, maten, leefgebied en verspreiding staan in `species.js`; leefwijze in `species_life.json`. Sp012 heeft geen vergelijkingen en geen suggesties (§6).
 
@@ -244,3 +244,7 @@ Weergave (`b06/r1/`): sp012 → eerste suggestie Velduil; sp255 → eerste sugge
 | dossier, register | B06-R1 |
 
 Ongewijzigd: ontwerp, appwerking, suggestielogica, kaartdata, generatoren, tests, media, `APP_VERSION`, statusvelden, sp255-soortrecord.
+
+## 12. Eigenaarakkoord B06-R1 (08-12-2026)
+
+De eigenaar heeft akkoord gegeven om vanuit B06-R1 verder te gaan. Werkcheckpoint: `4c10fda1e68666378c898caebc6c49194650f112`, CI 64/64. Open punten B06-1, B06-7, B06-9, B06-10, B06-11 en B01-8 blijven open met hun bewijsstatus. Appintegratie: sp012 zit nog niet in een appkandidaat (1.27.193 bevat sp001–sp011); opname volgt in de eerstvolgende geautoriseerde appintegratie.

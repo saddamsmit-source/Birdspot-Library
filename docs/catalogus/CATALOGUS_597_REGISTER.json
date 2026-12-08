@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 12,
+  "behandeld": 13,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 12,
-  "technisch_getoetst": 12,
-  "eigenaar_geaccepteerd": 11,
-  "volgende_id": "sp013"
+  "behandeld_met_open_inhoudspunten": 13,
+  "technisch_getoetst": 13,
+  "eigenaar_geaccepteerd": 12,
+  "volgende_id": "sp014"
  },
  "batches": [
   {
@@ -92,7 +92,7 @@
    "bereik": "sp012",
    "datum": "2026-12-08",
    "dossier": "docs/catalogus/CATALOGUS_B06_SP012_2026-12-08_DRAFT.md",
-   "status": "DRAFT R1 — wacht op eigenaarakkoord",
+   "status": "GEACCEPTEERD als werkcheckpoint",
    "release": "HOLD",
    "basis": "b62b90f",
    "revisie": "R1 · 08-12-2026",
@@ -105,7 +105,18 @@
     "B06-5",
     "B06-6",
     "B06-8"
-   ]
+   ],
+   "akkoord": "08-12-2026 · eigenaar",
+   "ci": "64/64 op 4c10fda1e68666378c898caebc6c49194650f112"
+  },
+  {
+   "id": "B07",
+   "bereik": "sp013",
+   "datum": "2026-12-08",
+   "dossier": "docs/catalogus/CATALOGUS_B07_SP013_2026-12-08_DRAFT.md",
+   "status": "DRAFT — wacht op eigenaarakkoord",
+   "release": "HOLD",
+   "basis": "4c10fda1e68666378c898caebc6c49194650f112"
   }
  ],
  "soorten": {
@@ -375,6 +386,35 @@
     "B01-8"
    ],
    "fotoDossier": "B06 §7"
+  },
+  "sp013": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 9282206)",
+    "herkenning": "HERSCHREVEN (species.js; geen kennisprofiel, KB-01): kop, ogen, kleurvormen, witte druppels, vlucht, rust tegen stam",
+    "maten": "GECORRIGEERD (ca. 37–42 cm; spanwijdte ca. 93–98 cm VB, B07-1; gewicht ca. 385–620 g Dunning via BRIS, 800 g zonder bron)",
+    "kleden": "AANGEVULD (drie kleurvormen; geslacht alleen op grootte met overlap; juveniel/takkeling en handkenmerken; jaarling)",
+    "leefgebied": "AANGEVULD (agrarisch, duinen; B07-5)",
+    "leefwijze": "GECORRIGEERD (periode jan–jun; nest, legsel, uitvliegen, broedsels, voedsel, gedrag, trek, geluid per context)",
+    "status": "Standvogel jaarrond bevestigd; lijstvelden ongewijzigd; trend Sovon (B07-3)",
+    "vergelijkingen": "NIEUW tekstpaar Ransuil (sp015), volwassen zit en vlucht; eerste suggestie wederzijds",
+    "kaart": "PARTIALLY TESTED (maand 12/12, 3/4 vakken; vak 1168 B07-6; jaarrond onder B01-8)",
+    "anwb": "NOT TESTED",
+    "taal": "NOT TESTED op catalogustak (B07-9)"
+   },
+   "open": [
+    "B07-1",
+    "B07-2",
+    "B07-3",
+    "B07-4",
+    "B07-5",
+    "B07-6",
+    "B07-7",
+    "B07-8",
+    "B07-9",
+    "B06-11",
+    "B01-8"
+   ],
+   "fotoDossier": "B07 §7"
   }
  },
  "opgeloste_punten": [
@@ -444,6 +484,11 @@
    "datum": "2026-12-08",
    "punt": "B05-4",
    "besluit": "Doñana-gemiddelden (man 796,1 g n=38; vrouw 914,7 g n=51) registreren als lokale steekproefgemiddelden; appbereik blijft mannetjes; open voor representatief vrouwtjesbereik"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B06-R1",
+   "besluit": "Geaccepteerd als werkcheckpoint op 4c10fda (CI 64/64); verder met B07 vanaf sp013"
   }
  ]
 }
