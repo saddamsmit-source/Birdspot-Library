@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
 STILL="assets/aviandra-intro-still.avif"
-EMBLEM="icons/aviandra-emblem.svg"
+EMBLEM="icons/aviandra-emblem.webp"
 IMAGE=ROOT/STILL
 VIDEO="assets/aviandra-intro.mp4"
 WELCOME_KEY="aviandra-welcome-video-seen"
@@ -60,7 +60,12 @@ def assert_brand(page):
             faces[0].status === "loaded" && style.backgroundClip === "text";
     }""")
     assert intro.get_by_text("Jouw veldboek voor vogels", exact=True).is_visible()
-    assert intro.locator(".birdspot-splash__emblem").get_attribute("src") == EMBLEM
+    emblem = intro.locator(".birdspot-splash__emblem")
+    assert emblem.get_attribute("src") == EMBLEM
+    assert emblem.evaluate("""async image => {
+        await image.decode();
+        return image.naturalWidth === 256 && image.naturalHeight === 256;
+    }""")
     brand = intro.locator(".birdspot-splash__brand").bounding_box()
     button = intro.get_by_role("button", name="Open Aviandra").bounding_box()
     assert brand and button and button["y"] > brand["y"] + brand["height"]
@@ -307,6 +312,10 @@ def subpath_offline_check():
                 const img=document.querySelector('.birdspot-splash__art');
                 return img && img.complete && img.naturalWidth>=600 && img.naturalHeight>=1000;
             }""",timeout=6000)
+            assert page2.locator(".birdspot-splash__emblem").evaluate("""async image => {
+                await image.decode();
+                return image.naturalWidth === 256 && image.naturalHeight === 256;
+            }""")
             assert not offline_errors, offline_errors
             page2.locator('#birdspotSplash').wait_for(state='detached', timeout=6500)
             page2.evaluate('key => localStorage.removeItem(key)', WELCOME_KEY)

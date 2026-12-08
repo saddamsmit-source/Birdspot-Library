@@ -105,7 +105,7 @@ export function createSpeciesDetail(s, {guidePhoto, recognition, linkedDetail, p
       '<div class="sheet__handle" aria-hidden="true"></div>' +
       '<header class="guide-detail-header"><div class="signature-species-detail-top">' +
         ("<button type=\"button\" class=\"signature-species-detail-close\" aria-label=\"" + th("Sluit soortdetail") + "\">") + appIcon('back') + '</button>' +
-        '<div class="guide-brand"><img src="' + assetUrl('icons/aviandra-emblem.svg') + '" alt="" width="34" height="34"><span class="aviandra-wordmark">Aviandra</span></div>' +
+        '<div class="guide-brand"><img src="' + assetUrl('icons/aviandra-emblem.webp') + '" alt="" width="34" height="34"><span class="aviandra-wordmark">Aviandra</span></div>' +
         ("<button type=\"button\" id=\"guideDetailFavorite\" aria-label=\"" + th("Favoriet") + "\">") + appIcon('heart') + '</button>' +
         ("<button type=\"button\" id=\"guideDetailShare\" aria-label=\"" + th("Deel deze soort") + "\">") + appIcon('share') + '</button>' +
       '</div>' + tabBar('herkenning') + '</header>' +

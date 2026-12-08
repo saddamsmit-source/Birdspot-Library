@@ -122,7 +122,7 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose, 
   overlay.className = 'sheet-overlay signature-species-detail-overlay guide-detail guide-compare-screen open';
   overlay.innerHTML = `<div class="sheet guide-compare-panel" role="dialog" aria-labelledby="guideCompareTitle">
     <div class="guide-compare-top"><button type="button" class="guide-compare-back" aria-label="Terug naar soortdetail">${appIcon('back')}</button>
-      <div class="guide-brand"><img src="${assetUrl('icons/aviandra-emblem.svg')}" alt="" width="34" height="34"><span class="aviandra-wordmark">Aviandra</span></div></div>
+      <div class="guide-brand"><img src="${assetUrl('icons/aviandra-emblem.webp')}" alt="" width="34" height="34"><span class="aviandra-wordmark">Aviandra</span></div></div>
     <div class="guide-compare-body"><h2 id="guideCompareTitle">${th("Vergelijk soorten")}</h2>
       <div class="guide-compare-modes" role="group" aria-label="Vergelijkingsmodus">
         ${MODES.map(([id,label,icon]) => `<button type="button" data-compare-mode="${id}" aria-pressed="false">${appIcon(icon)}<span>${label}</span></button>`).join('')}

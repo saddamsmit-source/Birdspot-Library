@@ -193,7 +193,7 @@ function buildSkeleton() {
     <!-- App-header: logo + zoekbalk + avatar -->
     <header class="app-header">
       <div class="app-header__logo">
-        <img class="app-header__logo-icon" src="${assetUrl('/icons/aviandra-emblem.svg')}" alt="Aviandra" width="38" height="38">
+        <img class="app-header__logo-icon" src="${assetUrl('/icons/aviandra-emblem.webp')}" alt="Aviandra" width="38" height="38">
       </div>
       ${searchTriggerMarkup()}
       <span data-account-slot hidden></span>

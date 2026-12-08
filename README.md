@@ -5,6 +5,14 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.188 · Holografisch goudlogo
+
+Het goedgekeurde goudlogo staat op Home, in de opstartintro, in de gids, in
+Vogel vinden, in Profiel en bij handmatige waarnemingen. De installatie-iconen
+en het favicon zijn afgeleid van hetzelfde transparante origineel. Het
+beeldmerk is opgenomen in de offline cache. Vaste app-ingang en publieke
+vrijgave **HOLD**.
+
 ## Aviandra 1.27.186 · Meer filters in Vogel vinden
 
 Habitat en Gedrag ondersteunen elk twee keuzes. Staartlengte en Staartvorm zijn
