@@ -1,4 +1,4 @@
-import { th } from '../../services/locale.js';
+import { guideCopy, speciesName, th } from '../../services/locale.js';
 /**
  * Birdspot Library — weergave van kennisprofielen (contract v0.1, proef 10-11-2026).
  * Niveau 1 "Snel herkennen": samenvatting, het belangrijkste kritische kenmerk, 3–5 veldkenmerken met
@@ -23,11 +23,11 @@ export const knowledgeFor = id => KNOWLEDGE[id] || null;
 
 function relPill(rel) {
   const [label, kind] = REL[rel] || [rel, 'support'];
-  return `<span class="kb-rel kb-rel--${kind}">${esc(label)}</span>`;
+  return `<span class="kb-rel kb-rel--${kind}">${th(label)}</span>`;
 }
 
 function name(id) {
-  return byId.get(id)?.nameNL || id;
+  return speciesName(byId.get(id)) || id;
 }
 
 /**
@@ -45,7 +45,7 @@ export function similarExtra(s, covered = new Set(), fallback = []) {
   const cls = profile ? 'kb-similar' : 'sd-similar-links';
   const marker = profile ? 'data-kb-similar' : 'data-text-similar';
   return `<div class="${cls}" ${marker}>${list.map(x => `<div class="${cls}__item">
-      <div><strong>${esc(name(x.id))}</strong><p>${esc(x.why)}</p></div>
+      <div><strong>${esc(name(x.id))}</strong><p>${guideCopy(x.why)}</p></div>
       <button type="button" class="sd-compare-open" data-compare-species="${esc(x.id)}">${th("Open")} ${esc(name(x.id))}<span aria-hidden="true"> →</span></button>
     </div>`).join('')}</div>`;
 }
@@ -61,11 +61,12 @@ function topCritical(k) {
 const hasLead = text => /^[^.:]{2,40}: /.test(text);
 // In de kaart staat de soortnaam al in <dt>; een gelijke voorloop in de tekst valt dan weg.
 function dropName(c) {
-  const lead = c.vs?.length ? `${name(c.vs[0])}: ` : null;
+  const lead = c.vs?.length ? `${byId.get(c.vs[0])?.nameNL}: ` : null;
   return lead && c.other.startsWith(lead) ? c.other.slice(lead.length) : c.other;
 }
 function otherLine(c) {
-  return hasLead(c.other) || !c.vs?.length ? c.other : `${c.vs.map(name).join(', ')}: ${c.other}`;
+  const text = guideCopy(c.other);
+  return hasLead(c.other) || !c.vs?.length ? text : `${esc(c.vs.map(name).join(', '))}: ${text}`;
 }
 
 /** Niveau 1 — staat direct onder de maten, vóór de fotosecties. Volgorde: samenvatting →
@@ -75,7 +76,7 @@ export function quickPanel(s) {
   const k = knowledgeFor(s.id);
   if (!k) return '';
   const crit = topCritical(k);
-  const mark = m => `<li class="kb-mark">${relPill(m.reliability)}<span>${esc(m.text)}</span></li>`;
+  const mark = m => `<li class="kb-mark">${relPill(m.reliability)}<span>${guideCopy(m.text)}</span></li>`;
   const all = k.keyMarks || [];
   // Kwaliteitsnorm v1.10 §2.3.B.3: alleen profielen met quickPrimary tonen max. 3 primaire punten
   // (kritisch kenmerk + 1–2 keyMarks); de overige keyMarks blijven ingeklapt in hetzelfde paneel.
@@ -85,15 +86,15 @@ export function quickPanel(s) {
   const marks = primary.map(mark).join('');
   const more = rest.length ? `<details class="kb-more-marks" data-kb-more-marks><summary>${th("Meer kenmerken")} <span class="kb-count">${rest.length}</span></summary><ul class="kb-marks">${rest.map(mark).join('')}</ul></details>` : '';
   const critical = crit ? `<div class="kb-critical" data-kb-critical>
-      <strong>Kritisch kenmerk · ${esc(crit.feature)}</strong>
-      <p>${esc(crit.this)}</p>
-      ${crit.vs?.length && crit.other !== '—' ? `<p class="kb-vs">${esc(otherLine(crit))}</p>` : ''}
+      <strong>${th('Kritisch kenmerk')} · ${guideCopy(crit.feature)}</strong>
+      <p>${guideCopy(crit.this)}</p>
+      ${crit.vs?.length && crit.other !== '—' ? `<p class="kb-vs">${otherLine(crit)}</p>` : ''}
       ${relPill(crit.reliability)}
     </div>` : '';
-  const caution = k.caution ? `<p class="kb-caution"><strong>${th("Let op")}</strong> ${esc(k.caution.text)}</p>` : '';
+  const caution = k.caution ? `<p class="kb-caution"><strong>${th("Let op")}</strong> ${guideCopy(k.caution.text)}</p>` : '';
   return `<section class="kb-quick" aria-label="${th("Snel herkennen")}" data-kb="${esc(s.id)}">
     <h3 class="sd-h">${th("Snel herkennen")}</h3>
-    <p class="kb-summary">${esc(k.summary.text)}</p>
+    <p class="kb-summary">${guideCopy(k.summary.text)}</p>
     ${critical}
     <ul class="kb-marks">${marks}</ul>
     ${more}${caution}
@@ -102,27 +103,27 @@ export function quickPanel(s) {
 
 function acc(id, title, body, count) {
   if (!body) return '';
-  return `<details class="kb-acc" data-kb-section="${esc(id)}"><summary><span>${esc(title)}</span>${count ? `<span class="kb-count">${count}</span>` : ''}</summary><div class="kb-acc__body">${body}</div></details>`;
+  return `<details class="kb-acc" data-kb-section="${esc(id)}"><summary><span>${th(title)}</span>${count ? `<span class="kb-count">${count}</span>` : ''}</summary><div class="kb-acc__body">${body}</div></details>`;
 }
 
 function items(list, labels = {}) {
   if (!list?.length) return '';
   return '<ul class="kb-list">' + list.map(it =>
-    `<li>${labels[it.kind || it.topic] ? `<b>${esc(labels[it.kind || it.topic])}</b> ` : ''}${esc(it.text)}</li>`).join('') + '</ul>';
+    `<li>${labels[it.kind || it.topic] ? `<b>${th(labels[it.kind || it.topic])}</b> ` : ''}${guideCopy(it.text)}</li>`).join('') + '</ul>';
 }
 
 function criticalCards(k, filter = () => true) {
   const list = (k.critical || []).filter(filter);
   if (!list.length) return '';
   return list.map(c => `<article class="kb-crit-card">
-    <header><strong>${esc(c.feature)}</strong>${relPill(c.reliability)}</header>
+    <header><strong>${guideCopy(c.feature)}</strong>${relPill(c.reliability)}</header>
     <dl>
-      <dt>${th("Waar kijken")}</dt><dd>${esc(c.where)}</dd>
-      <dt>${th("Deze soort")}</dt><dd>${esc(c.this)}</dd>
-      ${c.other !== '—' ? `<dt>${c.vs?.length ? esc(c.vs.map(name).join(', ')) : 'Andere soorten'}</dt><dd>${esc(dropName(c))}</dd>` : ''}
-      <dt>${th("Bruikbaar als")}</dt><dd>${esc(c.conditions)}</dd>
-      <dt>${th("Uitzonderingen")}</dt><dd>${esc(c.exceptions)}</dd>
-      <dt>${th("Maakt sterker")}</dt><dd>${esc(c.supporting)}</dd>
+      <dt>${th("Waar kijken")}</dt><dd>${guideCopy(c.where)}</dd>
+      <dt>${th("Deze soort")}</dt><dd>${guideCopy(c.this)}</dd>
+      ${c.other !== '—' ? `<dt>${c.vs?.length ? esc(c.vs.map(name).join(', ')) : th('Andere soorten')}</dt><dd>${guideCopy(dropName(c))}</dd>` : ''}
+      <dt>${th("Bruikbaar als")}</dt><dd>${guideCopy(c.conditions)}</dd>
+      <dt>${th("Uitzonderingen")}</dt><dd>${guideCopy(c.exceptions)}</dd>
+      <dt>${th("Maakt sterker")}</dt><dd>${guideCopy(c.supporting)}</dd>
     </dl>
     
   </article>`).join('');
@@ -158,8 +159,8 @@ export function criticalDetails(s) {
 export function guideFieldNotes(s) {
   const k = knowledgeFor(s.id);
   if (!k) return '';
-  const summary = k.summary.text === s.fieldmarks ? '' : `<p>${esc(k.summary.text)}</p>`;
-  const caution = k.caution ? `<p class="kb-caution"><strong>${th("Let op")}</strong> ${esc(k.caution.text)}</p>` : '';
+  const summary = k.summary.text === s.fieldmarks ? '' : `<p>${guideCopy(k.summary.text)}</p>`;
+  const caution = k.caution ? `<p class="kb-caution"><strong>${th("Let op")}</strong> ${guideCopy(k.caution.text)}</p>` : '';
   return `<details class="guide-field-notes" id="guideFieldNotes">
     <summary>${th("Meer kenmerken")}</summary><div>${summary}${items(k.keyMarks)}${caution}${criticalDetails(s)}${recognitionDetails(s)}</div>
   </details>`;

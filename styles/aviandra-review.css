@@ -283,7 +283,8 @@
 .identify-estimate { margin: 4px 0 0; color: var(--identify-muted); font-size: .75rem; }
 .identify-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
 .identify-grid--colors { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.identify-grid--tail, .identify-grid--behavior { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.identify-grid--tailLength { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.identify-grid--wrap { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr)); }
 .identify-choice {
   display: flex;
   position: relative;
@@ -329,8 +330,12 @@
 }
 .identify-check svg { width: 13px; height: 13px; }
 .identify-choice[aria-pressed="true"] .identify-check { display: grid; }
-.identify-notice { margin-bottom: 8px; color: var(--identify-accent-ink); font-size: .83rem; }
-.identify-notice:empty { margin: 0; }
+.identify-grid--wrap .identify-choice { align-items: flex-start; padding-inline: 8px 26px; text-align: start; }
+.identify-grid--wrap .identify-check { right: 6px; top: 50%; transform: translateY(-50%); }
+.identify-grid--tailShape .identify-choice > svg { width: min(100%, 40px); height: 28px; }
+.identify-notice, .identify-limit { color: var(--identify-accent-ink); font-size: .83rem; }
+.identify-notice:not(:empty) { margin-bottom: 8px; }
+.identify-limit:not(:empty) { margin: 6px 2px 2px; }
 .identify-folds {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -342,11 +347,14 @@
   border: 1px solid var(--identify-line);
   border-radius: 12px;
 }
-.identify-folds details[open] { grid-column: 1 / -1; }
+.identify-folds details:is([open], [data-collapse="habitat"]) { grid-column: 1 / -1; }
 .identify-folds details > div { padding: 0 6px 6px; }
 .identify-folds summary { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 8px; cursor: pointer; }
 .identify-folds summary::-webkit-details-marker { display: none; }
 .identify-folds details[open] summary svg { transform: rotate(180deg); }
+.identify-fold-hint { margin: 0 2px 6px; color: var(--identify-muted); font-size: .77rem; }
+.identify-tail-part + .identify-tail-part { margin-top: 9px; }
+.identify-tail-part h3 { margin: 0 2px 5px; font-size: .87rem; }
 .identify-footer {
   flex: none;
   padding: 6px 12px 8px;

@@ -4,7 +4,7 @@ import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
-from test_aviandra_review import VERSION, contrast, home, no_overflow, open_app
+from test_aviandra_review import VERSION, check_targets, choose_trait, contrast, home, no_overflow, open_app
 from test_cinematic_wetland import Quiet, Server
 
 
@@ -15,6 +15,16 @@ LANGUAGES = {
     'de': ('Deutsch', 'Profil & Einstellungen', 'Einstellungen', 'Vogel bestimmen', 'Flussseeschwalbe', 'Verbreitung', 'Blaumeise'),
 }
 THEMES = ('dark', 'medium', 'light')
+FILTER_LABELS = {
+    'nl': ('Habitat', 'Staartlengte', 'Staartvorm', 'Zoet water & oever', 'Duikt', 'Zwemt'),
+    'en': ('Habitat', 'Tail length', 'Tail shape', 'Fresh water & banks', 'Dives', 'Swims'),
+    'de': ('Lebensraum', 'Schwanzlänge', 'Schwanzform', 'Süßwasser & Ufer', 'Taucht', 'Schwimmt'),
+}
+PHOTO_LANGUAGES = {
+    'nl': ('sluitertijd', 'Sluitertijd', 'Hoe beweegt de vogel?', 'Weerlocatie', 'Breedtegraad'),
+    'en': ('shutter speed', 'Shutter speed', 'How is the bird moving?', 'Weather location', 'Latitude'),
+    'de': ('Verschlusszeit', 'Verschlusszeit', 'Wie bewegt sich der Vogel?', 'Wetterstandort', 'Breitengrad'),
+}
 
 
 def settings(page):
@@ -112,7 +122,90 @@ def dual_vagrant_route(page, outfile):
     expect(page.locator('.guide-detail.open')).to_have_attribute('data-species-id', 'sp479')
     page.go_back()
     expect(history).to_have_attribute('open', '')
-    print('PASS 1.27.185 Dwaalgasten · beide routes, stabiele ID’s, zoeken, focus, selectie en aanvaarde historische gevallen', flush=True)
+    print(f'PASS {VERSION} Dwaalgasten · beide routes, stabiele ID’s, zoeken, focus, selectie en aanvaarde historische gevallen', flush=True)
+
+
+def finder_filters(page, language, outfile):
+    habitat_label, length_label, shape_label, water_label, dives_label, swims_label = FILTER_LABELS[language]
+    folds = page.locator('.identify-folds details')
+    assert folds.evaluate_all('elements => elements.map(el => el.dataset.collapse)') == ['habitat', 'tail', 'behavior']
+    for fold in folds.all():
+        fold.locator('summary').press('Enter')
+        expect(fold).to_have_attribute('open', '')
+    expect(folds.first.locator('summary')).to_have_text(habitat_label)
+    expect(page.locator('.identify-tail-part h3')).to_have_text([length_label, shape_label])
+    expect(page.locator('.identify-grid--habitat button')).to_have_count(8)
+    expect(page.locator('.identify-grid--behavior button')).to_have_count(8)
+    expect(page.locator('.identify-grid--tailLength button')).to_have_count(3)
+    expect(page.locator('.identify-grid--tailShape button')).to_have_count(4)
+    original_size = page.viewport_size
+    for width, height in SIZES:
+        page.set_viewport_size({'width':width, 'height':height})
+        check_targets(page, '.identify-folds', 'button,summary')
+        no_overflow(page)
+    page.set_viewport_size(original_size)
+    contrast(page, '.identify-grid--habitat button', '.identify-grid--habitat button')
+    contrast(page, '.identify-grid--behavior button', '.identify-grid--behavior button')
+
+    length = choose_trait(page, 'tailLength', 'long')
+    shape = choose_trait(page, 'tailShape', 'forked')
+    expect(length).to_have_attribute('aria-pressed', 'true')
+    expect(shape).to_have_attribute('aria-pressed', 'true')
+    page.locator('.identify-submit').click()
+    swallow = page.locator('[data-result-bird]').first
+    expect(swallow).to_have_attribute('data-result-bird', 'sp114')
+    expect(swallow).to_contain_text(length_label)
+    expect(swallow).to_contain_text(shape_label)
+    page.locator('[data-identify-clear]').click()
+
+    for field, selected, third in (
+        ('habitat', ('freshwater', 'reedMarsh'), 'woods'),
+        ('behavior', ('dives', 'swims'), 'hovers'),
+    ):
+        first = choose_trait(page, field, selected[0])
+        second = choose_trait(page, field, selected[1])
+        expect(first.locator('.identify-check')).to_be_visible()
+        expect(second.locator('.identify-check')).to_be_visible()
+        blocked = choose_trait(page, field, third)
+        expect(blocked).to_have_attribute('aria-pressed', 'false')
+        notice = f'[data-limit-notice={field}]'
+        expect(page.locator(notice)).not_to_have_text('')
+        contrast(page, notice, f'details[data-collapse={field}]')
+        second.click()
+        blocked.click()
+        expect(blocked).to_have_attribute('aria-pressed', 'true')
+        blocked.click()
+        second.click()
+        expect(page.locator(f'[data-field={field}][aria-pressed=true]')).to_have_count(2)
+
+    if outfile:
+        page.locator('.identify-folds').evaluate("""el => {
+          const body = el.closest('.identify-body');
+          body.scrollTop += el.getBoundingClientRect().top - body.getBoundingClientRect().top - 4;
+        }""")
+        page.screenshot(path=str(outfile / '02b-Habitat-Staart-Gedrag.png'))
+    page.locator('.identify-submit').click()
+    kingfisher = page.locator('[data-result-bird=sp075]')
+    expect(kingfisher).to_contain_text(water_label)
+    expect(kingfisher).to_contain_text(dives_label)
+    expect(kingfisher).not_to_contain_text(swims_label)
+    assert 1 <= page.locator('[data-result-bird]').count() <= 4
+    if outfile:
+        page.locator('.identify-result__image img').evaluate_all("""images => Promise.all(images.map(image => {
+          image.loading = 'eager';
+          return image.decode().catch(() => {});
+        }))""")
+        page.screenshot(path=str(outfile / '02c-Resultaten-met-Habitat-en-Gedrag.png'))
+    kingfisher.click()
+    expect(page.locator('.guide-detail.open')).to_have_attribute('data-species-id', 'sp075')
+    page.go_back()
+    expect(kingfisher).to_be_focused()
+    expect(folds.first).to_have_attribute('open', '')
+    expect(page.locator('[data-field=habitat][aria-pressed=true]')).to_have_count(2)
+    expect(page.locator('[data-field=behavior][aria-pressed=true]')).to_have_count(2)
+    page.locator('[data-identify-clear]').click()
+    expect(page.locator('.identify-screen [data-field][aria-pressed=true]')).to_have_count(0)
+    expect(page.locator('.identify-results')).to_be_hidden()
 
 
 def finder(page, language, outfile=None):
@@ -170,6 +263,8 @@ def finder(page, language, outfile=None):
     if outfile:
         page.locator('.identify-body').evaluate('el => el.scrollTop=0')
         page.screenshot(path=str(outfile / '02-Vogel-vinden.png'))
+    page.locator('[data-identify-clear]').click()
+    finder_filters(page, language, outfile)
 
 
 def map_route(page, language):
@@ -189,6 +284,37 @@ def map_route(page, language):
     page.go_back()
     page.locator('#app-nav [data-route=map]').click()
     expect(page.locator('#screen-map')).to_be_visible()
+
+
+def photography_language(page, language):
+    term, shutter, question, location, latitude = PHOTO_LANGUAGES[language]
+    species = LANGUAGES[language][6]
+    search = page.locator('#homeSearchTrigger')
+    search.click()
+    expect(page.locator('#homeSearch')).to_be_focused()
+    contrast(page, '#appSearchTitle', '#appSearchDialog')
+    page.locator('#homeSearch').fill(f'{species} {term}')
+    dialog = page.locator('#appSearchDialog')
+    dialog.get_by_role('button', name=species, exact=False).first.click()
+    expect(page.locator('#photoSpecies')).to_have_text(species)
+    expect(page.locator('[data-photo-settings] dt', has_text=shutter)).to_be_visible()
+    location_picker = page.locator('[data-photo-location-pick]')
+    expect(location_picker).to_have_accessible_name(location)
+    location_picker.click()
+    sheet = page.locator('.manual-pin-sheet')
+    expect(sheet.get_by_text(latitude, exact=True)).to_be_visible()
+    expect(sheet.locator('#pinConfirm')).to_be_disabled()
+    contrast(page, '.manual-pin-sheet h2', '.manual-pin-sheet')
+    page.keyboard.press('Escape')
+    expect(location_picker).to_be_focused()
+    page.locator('#photoQuizTab').click()
+    expect(page.locator('#photoQuestion')).to_have_text(question)
+    for value in ('flight', 'bright', 'near', 'shutter'):
+        page.locator(f'label:has(input[data-quiz-answer][value={value}])').click()
+        page.locator('[data-quiz-next]').click()
+    expect(page.locator('.photography__result dt', has_text=shutter)).to_be_visible()
+    no_overflow(page)
+    home(page)
 
 
 def weather(page, language, width):
@@ -255,12 +381,13 @@ def verify(browser, origin, folder):
                 home_frame(page)
             page.set_viewport_size({'width':320,'height':568})
             weather(page, language, 320)
+            photography_language(page, language)
             finder(page, language)
             home(page)
             map_route(page, language)
             home(page)
             settings(page)
-            print(f'PASS 1.27.185 {language}/{theme} · 320/360/390/430/1366 Home, 320 weer, zoeken, gids, kaart, profiel en contrast', flush=True)
+            print(f'PASS {VERSION} {language}/{theme} · 320/360/390/430/1366 Home en vogelfilters, 320 weer, zoeken, fotografie, quiz, gids, kaart, profiel en contrast', flush=True)
     expect(page.locator('#appVersion')).to_have_attribute('data-version', VERSION, timeout=60000)
     expect(page.locator('#appVersion')).to_have_attribute('data-offline', 'true', timeout=60000)
     context.set_offline(True)
@@ -272,7 +399,7 @@ def verify(browser, origin, folder):
     finder(page, 'de')
     assert page.evaluate("localStorage.getItem('birdspot-sightings')") == saved
     assert not errors, errors
-    print('PASS 1.27.185 herstart offline · taal, weergave en Vogel vinden blijven beschikbaar', flush=True)
+    print(f'PASS {VERSION} herstart offline · taal, weergave en de nieuwe vogelfilters blijven beschikbaar', flush=True)
     context.close()
 
 

@@ -18,8 +18,9 @@ export function t(source, fields) {
 export const th = (source, fields) => escHtml(t(source, fields));
 
 export function guideCopy(source) {
+  if (!source) return '';
   const copy = th(source).replaceAll("'", '&#39;');
-  return language.id === 'nl' || MESSAGES.has(source) ? copy : `<span lang="nl">${copy}</span>`;
+  return language.id === 'nl' || MESSAGES.get(source)?.[language.id] ? copy : `<span lang="nl">${copy}</span>`;
 }
 
 export function speciesName(bird) {

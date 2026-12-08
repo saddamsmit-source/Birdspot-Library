@@ -51,15 +51,15 @@ const searchBirds = () => SPECIES.map(species => {
   const names = speciesNames(species);
   return {
     ...entry(speciesName(species), species.nameSci, { route: 'species', speciesId: species.id },
-      ...names, species.family, ...(species.regions ?? [])),
+      ...names, species.family, t(species.family), ...(species.regions ?? [])),
     names: names.map(normalize),
   };
 });
 
 const cameraTerms = new Set(['foto', 'fotografie', 'vogelfotografie', 'camera', 'instellingen', 'sluitertijd',
-  'iso', 'diafragma', 'belichting', 'lens', 'photography', 'settings', 'shutter', 'aperture',
-  'kamera', 'vogelfotografie', 'kameraeinstellungen', 'verschlusstaste', 'belichtungszeit', 'blende']);
-const connectingWords = new Set(['van', 'voor', 'de', 'het', 'met', 'for', 'the', 'fur', 'von', 'der', 'den', 'die', 'das']);
+  'iso', 'diafragma', 'belichting', 'lens', 'photography', 'settings', 'shutter', 'aperture', 'exposure',
+  'kamera', 'kameraeinstellungen', 'verschlusszeit', 'verschlusstaste', 'belichtungszeit', 'belichtung', 'blende', 'objektiv']);
+const connectingWords = new Set(['van', 'voor', 'de', 'het', 'met', 'for', 'the', 'speed', 'fur', 'von', 'der', 'den', 'die', 'das']);
 
 function speciesCameraEntry(query, birds) {
   if (!query.split(' ').some(word => cameraTerms.has(word))) return null;

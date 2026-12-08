@@ -9,14 +9,29 @@ from test_species_detail import LEAFLET_STUB, Quiet, Server, SHOTS
 
 
 def contrast(node, background=None):
-    return node.evaluate(r"""(el, background) => {
-      const luminance = color => {
-        const rgb = color.match(/[\d.]+/g).slice(0, 3).map(n => Number(n) / 255);
-        return rgb.map(n => n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4)
-          .reduce((sum, n, i) => sum + n * [0.2126, 0.7152, 0.0722][i], 0);
+    return node.evaluate("""(el, background) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 1;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const paint = color => {
+        ctx.fillStyle = color;
+        ctx.fillRect(0, 0, 1, 1);
       };
-      const a = luminance(getComputedStyle(el).color);
-      const b = luminance(getComputedStyle(background ? el.closest(background) : el).backgroundColor);
+      const luminance = () => [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3)
+          .map(channel => channel / 255)
+          .map(n => n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4)
+          .reduce((sum, n, i) => sum + n * [0.2126, 0.7152, 0.0722][i], 0);
+      const layers = [];
+      const surface = background ? el.closest(background) : el;
+      if (!surface) throw new Error('Contrast surface is not an ancestor');
+      for (let layer = surface; layer; layer = layer.parentElement) {
+        layers.unshift(getComputedStyle(layer).backgroundColor);
+      }
+      paint(getComputedStyle(document.documentElement).colorScheme === 'dark' ? '#000' : '#fff');
+      for (const layer of layers) paint(layer);
+      const b = luminance();
+      paint(getComputedStyle(el).color);
+      const a = luminance();
       return (Math.max(a,b) + 0.05) / (Math.min(a,b) + 0.05);
     }""", background)
 
@@ -305,10 +320,13 @@ def main():
         warning = notes.locator('.kb-caution')
         expect(fieldmarks).to_be_visible()
         expect(warning).to_be_visible()
-        for theme in themes:
-            set_theme(page, theme)
-            assert contrast(fieldmarks, '.sheet') >= 4.5, theme
-            assert contrast(warning) >= 4.5, theme
+        for system_theme in ('dark', 'light'):
+            page.emulate_media(color_scheme=system_theme)
+            for theme in themes:
+                set_theme(page, theme)
+                field_ratio, warning_ratio = contrast(fieldmarks), contrast(warning)
+                assert min(field_ratio, warning_ratio) >= 4.5, (theme, system_theme, field_ratio, warning_ratio)
+        page.emulate_media(color_scheme='dark')
         notes.screenshot(path=str(SHOTS / 'mobile_owner_knowledge_390.png'))
         harrier.get_by_role('tab', name='Waar', exact=True).click()
         harrier.locator('#guideHabitat').click()

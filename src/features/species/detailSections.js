@@ -1,4 +1,4 @@
-import { guideCopy, localeId, t, th } from '../../services/locale.js';
+import { guideCopy, localeId, speciesName, t, th } from '../../services/locale.js';
 /**
  * Birdspot Library — soortdetail: tabbladen met iconen (H2–H4).
  * Pure render-functies (HTML-strings); geen DOM-toegang, geen opslag.
@@ -470,7 +470,7 @@ function comparisonsSection(id, groups) {
 }
 
 export function voiceText(voice) {
-  return `<div class="sd-callout sd-voice">${icon('note')}<p>${esc(voice)}</p></div>`;
+  return `<div class="sd-callout sd-voice">${icon('note')}<p>${guideCopy(voice)}</p></div>`;
 }
 
 export function voicePanel(s, voice, sourced = '') {
@@ -480,8 +480,8 @@ export function voicePanel(s, voice, sourced = '') {
   const description = `<div class="sd-voice-text">${sourced || (voice ? voiceText(voice) : '')}</div>`;
   if (!clips.length) return title + description;
   const players = clips.map(clip => `<div class="sd-audio">
-    <strong>${esc(clip.label)}</strong>
-    <audio controls preload="none" src="${esc(assetUrl(clip.audio))}" aria-label="${esc(clip.label)} van ${esc(s.nameNL)}"></audio>
+    <strong>${th(clip.label)}</strong>
+    <audio controls preload="none" src="${esc(assetUrl(clip.audio))}" aria-label="${th('{clip} van {species}', { clip:t(clip.label), species:speciesName(s) })}"></audio>
     <p class="sd-audio-error" hidden role="status">${th("Deze opname is nu niet beschikbaar.")}</p>
   </div>`);
   // The visible player contains only the useful voice type. Original filenames,
@@ -496,7 +496,7 @@ export function voicePanel(s, voice, sourced = '') {
       : 'Niet gecontroleerd: soort en geluidstype volgen de bronvermelding';
   const status = clips.every(checked) ? ''
     : ("<p class=\"sd-audio-status\">" + th("Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd.") + "</p>");
-  const credits = clips.map(clip => `<li><strong>${esc(clip.label)}</strong><span class="sd-audio-state">Status: ${esc(state(clip))}</span>${mediaCredit(clip)}</li>`);
+  const credits = clips.map(clip => `<li><strong>${th(clip.label)}</strong><span class="sd-audio-state">${th('Status')}: ${th(state(clip))}</span>${mediaCredit(clip)}</li>`);
   return `${title}${status}${players.join('')}<details class="sd-audio-credits">
     <summary aria-label="${th("Informatie en bronvermelding bij deze geluidsopnamen")}"
       title="${th("Informatie over de opnamen")}"><span class="sd-audio-info-symbol" aria-hidden="true">i</span></summary>

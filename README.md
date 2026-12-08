@@ -5,6 +5,18 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.189 · Geïntegreerde vervolgkandidaat
+
+De vervolgupdate vanaf [#493](https://github.com/saddamsmit-source/Birdspot-Library/pull/493)
+staat in [concept-PR #494](https://github.com/saddamsmit-source/Birdspot-Library/pull/494).
+Home, beide ingangen voor Dwaalgasten, taal en Weergave zijn gebundeld met
+de uitgebreidere filters voor Habitat, Staart en Gedrag en de correcties op de
+kaartbronproef en het contrast van de gids. Engels en Duits zijn uitgebreid.
+Een deel van de doorlopende gidsinhoud blijft Nederlands en draagt een Nederlands taallabel.
+
+[Kandidaatdossier, bewijsgrens en herstelpunten](docs/release/1.27.189/KANDIDAAT_1.27.189.md).
+Vast appadres en publieke vrijgave staan op **HOLD**.
+
 ## Aviandra 1.27.185 · Vervolgupdate voor eigenaarreview
 
 Home begint met het volledige dagfotokader en daarna Vogel vinden, Meer ontdekken
