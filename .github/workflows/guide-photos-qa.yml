@@ -11,6 +11,7 @@ on:
       - 'tests/test_guide_photo_verification.mjs'
       - 'sw.js'
       - 'tests/test_guide_photos.py'
+      - 'tests/test_guide_photo_comparison.py'
       - '.github/workflows/guide-photos-qa.yml'
 jobs:
   guide-photos:
@@ -31,3 +32,4 @@ jobs:
           node tests/test_fotovolgorde_2026-11-10.mjs
           node tests/test_guide_photo_verification.mjs
       - run: python tests/test_guide_photos.py
+      - run: python tests/test_guide_photo_comparison.py

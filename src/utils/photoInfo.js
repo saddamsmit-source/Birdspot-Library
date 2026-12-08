@@ -20,7 +20,7 @@ export function visiblePhotoCredit(photo) {
     `<small class="photo-visible-credit">${escHtml(photo.visibleCredit)}</small>` : '';
 }
 
-export function photoInfoMarkup(photo) {
+export function photoInfoMarkup(photo, details = []) {
   if (!photo?.author || !photo.license) return '';
   const changes = photo.modifications?.startsWith('Resized to max') ?
     (photo.modifications.includes('no crop') ? 'Verkleind en omgezet naar WebP zonder uitsnede' :
@@ -38,6 +38,7 @@ export function photoInfoMarkup(photo) {
       ${Number.isInteger(photo.width) && Number.isInteger(photo.height) ? `<span>${th("Appbestand:")} ${photo.width} × ${photo.height} ${th("px")}</span>` : ''}
       ${photo.aiGenerated ? ("<span>" + th("Herkomst: AI-gegenereerd beeld") + "</span>") : ''}
       ${changes ? `<span>${th("Bewerking:")} ${th(changes)}</span>` : ''}
+      ${details.map(detail => `<span>${escHtml(detail)}</span>`).join('')}
     </div>
   </details>`;
 }

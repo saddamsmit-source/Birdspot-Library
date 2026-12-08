@@ -1,5 +1,5 @@
 """Browser integration: local guide images, uncropped layout, failure and offline cache."""
-import json,threading
+import json,re,threading
 from playwright.sync_api import expect, sync_playwright
 from guide_recognition_controls import gallery, select_photo
 from test_cinematic_wetland import Server,Quiet,ROOT
@@ -90,9 +90,11 @@ def main():
      if sid == 'sp173':
       # One gallery, two genuine female views, only one of them in free flight.
       sitting=gallery(p,'adult_f',path='sp173-female-rest.webp').locator('img')
+      expect(sitting).to_have_attribute('src',re.compile('^data:image/webp;base64,'))
       sitting.evaluate('i => i.decode()')
       assert gallery(p,'flight',path='sp173-female-rest.webp').count()==0
       flight=gallery(p,'adult_f','flight',path='sp173-adult_f.webp').locator('img')
+      expect(flight).to_have_attribute('src',re.compile('^data:image/webp;base64,'))
       flight.evaluate('i => i.decode()')
       assert flight.count() == 1 and flight.bounding_box()['width'] >= 44
      p.get_by_role('button',name='Sluit soortdetail',exact=True).click()

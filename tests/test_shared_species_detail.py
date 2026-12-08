@@ -64,8 +64,9 @@ CATALOGUE_CHECK = r"""async ({start,amount}) => {
     const thumbs = [...sheet.querySelectorAll('.guide-gallery-thumb[data-gallery-image] img')];
     assert(thumbs.length === images.length,id,'available photo strip');
     assert(sheet.querySelector('.guide-gallery-strip').hidden === (images.length < 2),id,'one or no photo needs no strip');
-    assert(thumbs.every((img,index) => img.src.endsWith(images[index].thumb || images[index].thumbnail || images[index].image)),
-      id,'photo strip sources and order');
+    const galleryIds = thumbs.map(img => new URL(img.parentElement.parentElement.dataset.galleryImage,location.href).pathname);
+    assert(galleryIds.every(path => images.some(photo => path.endsWith(photo.image))) &&
+      (!galleryIds.length || galleryIds[0].endsWith(images[0].image)),id,'photo strip sources and canonical first photo');
     if (thumbs.length > 1) counts.galleries++;
     assert(new Set(thumbs.map(img => img.parentElement.parentElement.dataset.galleryImage)).size === images.length,
       id,'distinct image sources in a single gallery');
@@ -195,7 +196,7 @@ def browser_review(browser, url):
                 gallery = detail.locator('[data-gallery-index="1"]')
                 gallery.click()
                 expect(gallery).to_have_attribute('aria-pressed','true')
-                detail.locator('.sd-hero-photo').click()
+                expect(page.locator('.sd-photo-viewer')).to_be_visible()
                 zoom = page.get_by_role('button',name='Inzoomen',exact=True)
                 zoom.click()
                 expect(page.locator('.sd-photo-viewport')).to_have_class(re.compile('is-zoomed'))

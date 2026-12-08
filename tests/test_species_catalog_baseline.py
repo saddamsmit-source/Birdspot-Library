@@ -189,9 +189,14 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
                 'lege laag toont geen expliciete terugval');
         }
         tabs[0].click();
-        const photoChecks = photos.map((photo,index) => {
-            const thumb = detail.querySelector('[data-gallery-index="' + index + '"]');
+        const photoChecks = photos.map(photo => {
+            const thumb = [...detail.querySelectorAll('[data-gallery-index]')].find(button =>
+                new URL(button.dataset.galleryImage,root).pathname === photo.image);
+            require(Boolean(thumb),'fotostrook mist ' + photo.image);
             thumb.click();
+            const viewer = document.querySelector('.sd-photo-viewer.is-guide-viewer');
+            require(viewer?.dataset.guidePhotoId === photo.image,'miniatuur opent de verkeerde gidsfoto');
+            viewer.querySelector('.signature-lightbox-close').click();
             const hero = detail.querySelector('.sd-hero-photo');
             const credit = detail.querySelector('.sd-guide-stock .photo-info');
             require(new URL(hero.dataset.guideImage,root).pathname === photo.image && hero.querySelector('img')?.alt === (photo.alt || bird.nameNL), 'foto-ID of caption wijkt af');
@@ -202,6 +207,7 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
             return {path:photo.image, label:hero.dataset.photoLabel, roles:thumb.dataset.recognitionRoles.split(' '), alt:hero.querySelector('img').alt};
         });
         detail.querySelector('[data-gallery-index="0"]')?.click();
+        document.querySelector('.sd-photo-viewer.is-guide-viewer .signature-lightbox-close')?.click();
         const cards = detail.querySelectorAll('[data-open-comparison]');
         require(cards.length === 1 && cards[0].classList.contains('guide-compare-entry'), 'meer dan één primaire vergelijkingskaart');
         const compare = cards[0];
@@ -379,6 +385,9 @@ def gaai_and_empty_media(browser, origin):
                 juvenile = gaai.locator('[data-gallery-index="1"]')
                 juvenile.click()
                 exact_photo = juvenile.get_attribute('data-gallery-image')
+                viewer = page.locator('.sd-photo-viewer.is-guide-viewer')
+                expect(viewer.locator('.sd-photo-frame img')).to_have_attribute('src',exact_photo)
+                viewer.get_by_role('button',name='Sluit foto',exact=True).click()
                 gaai.locator('.guide-photo-note').get_by_role('button',name='Meer kenmerken').click()
                 row = gaai.locator('[data-recognition-row="juv"]')
                 expect(row).to_have_attribute('open','')

@@ -9,7 +9,7 @@ import { enlargeHeroLabel, localizedPhotoLabel, galleryPhotoMarkup, guideRecogni
 import { GUIDE_AUDIO } from './guideMedia.js';
 import { canCompareSpeciesModels, speciesModelControl } from './model3dEntry.js';
 
-import { compactSpeciesHead, guideDisplaySource, guideImageSource, guidePicture } from './guideViews.js';
+import { compactSpeciesHead, guideDisplaySource, guidePicture } from './guideViews.js';
 
 function detailIntro(bird,entries) {
   const snapshot = bird.fieldmarks || '';
@@ -43,9 +43,11 @@ function detailIntro(bird,entries) {
       `<span data-month-kind="${escHtml(kind)}">${appIcon(icon)}${th(label)}</span>`).join('')}</div>` : '',
     gallery: `<div class="guide-gallery-bar">
       <div class="guide-gallery-strip" data-gallery-size="${entries.length}" role="group" aria-label="${th("Foto’s van deze soort")}"${entries.length > 1 ? '' : ' hidden'}>
-        ${entries.map(entry => galleryPhotoMarkup(entry,guideImageSource(entry.photo))).join('')}
+        ${entries.map(galleryPhotoMarkup).join('')}
       </div>
       ${guideRecognitionNote()}
+      ${entries.length ? `<button type="button" class="guide-photo-primary" data-open-guide-photo-compare aria-haspopup="dialog">
+        ${appIcon('repeat')} ${th('Vergelijk foto’s')}</button>` : ''}
       <div data-guide-compare-slot="herkenning">${comparisonLink}</div>
     </div>`,
     content: `

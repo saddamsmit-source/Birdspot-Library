@@ -999,7 +999,8 @@
 .sd-photo-step:disabled { opacity:.25; }
 .sd-photo-step:focus-visible, .sd-photo-zoom button:focus-visible { outline:3px solid #f2c14e; outline-offset:2px; }
 .sd-photo-caption { margin:0; max-width:100%; color:#fff; font-size:14px; text-align:center; overflow-wrap:anywhere; }
-.sd-photo-caption span::before { content:"·"; margin:0 6px; opacity:.7; }
+.sd-photo-caption-line { margin:0; }
+.sd-photo-caption-line > span::before { content:"·"; margin:0 6px; opacity:.7; }
 /* FOT-02: rustige aanduiding van meerdere hoofdfoto's op de soortkaart. */
 .signature-species-detail-image .sd-hero-count {
   position:absolute; right:10px; bottom:10px; z-index:1; padding:3px 9px; border-radius:999px;

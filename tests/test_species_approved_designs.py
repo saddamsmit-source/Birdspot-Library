@@ -244,7 +244,12 @@ def verify_gallery(page, detail, touch_swipe):
     note = detail.locator('.guide-photo-note')
     checked = {'Juveniel':'gelige wang', 'In vlucht':'blauwe kruin'}
     for role, phrase in checked.items():
-        detail.get_by_role('button',name=re.compile('Foto [23] · ' + role)).click()
+        thumb = detail.get_by_role('button',name=re.compile('Foto [23] · ' + role))
+        source = thumb.get_attribute('data-gallery-image')
+        thumb.click()
+        viewer = page.locator('.sd-photo-viewer')
+        expect(viewer.locator('.sd-photo-frame img')).to_have_attribute('src',source)
+        viewer.get_by_role('button',name='Sluit foto',exact=True).click()
         expect(hero).to_have_attribute('aria-label',re.compile(role))
         expect(note.locator('h3')).to_have_text(role)
         expect(note.locator('[data-guide-photo-description]')).to_contain_text(phrase)
@@ -316,6 +321,9 @@ def verify_photo_roles(browser, base):
     for i, button in enumerate(thumbs.all(),1):
         source = button.get_attribute('data-gallery-image')
         button.click()
+        viewer = page.locator('.sd-photo-viewer')
+        expect(viewer.locator('.sd-photo-frame img')).to_have_attribute('src',source)
+        viewer.get_by_role('button',name='Sluit foto',exact=True).click()
         expect(detail.locator('#guideGalleryCount')).to_have_text(f'{i} / 6')
         expect(detail.locator('.sd-guide-stock .sd-hero-photo')).to_have_attribute('data-guide-image',source)
         expect(detail.locator('#guideGalleryLabel')).to_have_text(button.inner_text().strip())
@@ -334,6 +342,7 @@ def verify_photo_roles(browser, base):
             expect(item.locator('[data-guide-gallery-return]')).to_have_count(0)
         item.locator('summary').click()
     bird.locator('.guide-gallery-thumb[data-recognition-roles~=flight]').click()
+    page.locator('.sd-photo-viewer').get_by_role('button',name='Sluit foto',exact=True).click()
     expect(bird.locator('.guide-photo-note')).to_contain_text('vooruitgestrekte hals')
     notice = bird.locator('#guideAudioWarning')
     expect(notice).to_have_text(re.compile('nog niet onafhankelijk bevestigd'))

@@ -58,11 +58,11 @@ def state(page):
         label: v.querySelector('.sd-photo-caption strong')?.textContent || null,
         count: v.querySelector('.sd-photo-caption span')?.textContent || null,
         zoom: v.querySelector('[data-zoom="reset"]').textContent, rotate: img?.style.transform || '',
-        maker: (v.querySelector(':scope > .photo-info .photo-info__panel')?.textContent.match(/Maker: ([^\\n]+)/) || [])[1]?.trim() || null,
+        maker: (v.querySelector('.photo-info .photo-info__panel')?.textContent.match(/Maker: ([^\\n]+)/) || [])[1]?.trim() || null,
         prev: v.querySelector('[data-step="-1"]')?.getAttribute('aria-label') || null,
         next: v.querySelector('[data-step="1"]')?.getAttribute('aria-label') || null,
         prevDisabled: v.querySelector('[data-step="-1"]')?.disabled ?? null, nextDisabled: v.querySelector('[data-step="1"]')?.disabled ?? null,
-        live: v.querySelector('.sd-photo-caption')?.getAttribute('aria-live') || null,
+        live: v.querySelector('.sd-photo-caption [aria-live]')?.getAttribute('aria-live') || null,
         scrollLeft: v.querySelector('.sd-photo-viewport').scrollLeft };
     }""")
 
@@ -89,7 +89,7 @@ SCROLLS = "() => [...document.querySelectorAll('.signature-species-detail-overla
 
 
 def open_gallery_photo(page, index):
-    select_photo(gallery(page).nth(index)).click()
+    gallery(page).nth(index).click()
     page.locator('.sd-photo-viewer').wait_for(timeout=10000)
     wait_img(page)
 
@@ -176,18 +176,18 @@ def fot01(page, cdp, width):
         stepSize: [...v.querySelectorAll('[data-step]')].map(b => Math.round(b.getBoundingClientRect().width)) }; }""")
     check(f'A8@{width}', 'pijlen, teller en zoomknoppen binnen beeld, geen overloop, doelen ≥44 px',
           lay['steps'] and lay['caption'] and lay['zoom'] and lay['overflow'] <= 1 and min(lay['stepSize']) >= 44, lay)
-    # A6: sluiten → focus op de laatst getoonde foto, scrollpositie gelijk; opnieuw openen.
-    shown = state(page)['src']
+    # A6: sluiten → focus op de miniatuur die de viewer opende, met dezelfde scrollpositie.
+    opener = photos[1]['src']
     page.locator('.sd-photo-viewer .signature-lightbox-close').click()
     page.locator('.sd-photo-viewer').wait_for(state='detached')
-    focus = page.evaluate("() => document.activeElement?.dataset?.guideImage?.split('/').pop() || null")
+    focus = page.evaluate("() => document.activeElement?.dataset?.galleryImage?.split('/').pop() || null")
     sheet_scroll_after = page.evaluate(SCROLLS)
     open_gallery_photo(page, 0)
     re_open = state(page)
     page.keyboard.press('Escape'); page.locator('.sd-photo-viewer').wait_for(state='detached')
-    check(f'A6@{width}', 'sluiten: focus op laatst getoonde foto, scrollpositie gelijk; opnieuw openen bij foto 1',
-          focus == shown and sheet_scroll_after == sheet_scroll_before and re_open['src'] == photos[0]['src'],
-          {'focus': focus, 'shown': shown, 'scroll': [sheet_scroll_before, sheet_scroll_after]})
+    check(f'A6@{width}', 'sluiten: focus op oorspronkelijke miniatuur, scrollpositie gelijk; opnieuw openen bij foto 1',
+          focus == opener and sheet_scroll_after == sheet_scroll_before and re_open['src'] == photos[0]['src'],
+          {'focus': focus, 'opener': opener, 'scroll': [sheet_scroll_before, sheet_scroll_after]})
     close_species(page)
 
 
@@ -202,7 +202,7 @@ def fot01_counts(page):
             wait_img(page)
             viewer = state(page)
             assert viewer['gallery'] == (count > 1)
-            assert viewer['count'] == ('1 van 2' if count == 2 else None)
+            assert viewer['count'] == f'1 van {count}'
             page.keyboard.press('Escape')
             page.locator('.sd-photo-viewer').wait_for(state='detached')
         out[expected] = count
@@ -230,18 +230,19 @@ def fot02(page):
     loaded_early = page.locator('.sd-guide-stock .sd-hero-photo img').count()
     open_gallery_photo(page, 0)
     seq = [state(page)]
-    for _ in range(2):
+    for _ in range(4):
         page.locator('.sd-photo-viewer [data-step="1"]').click()
         wait_img(page)
         seq.append(state(page))
     page.keyboard.press('Escape')
     page.locator('.sd-photo-viewer').wait_for(state='detached')
-    expected = [('sp019-hero-male.webp', 'Mannetje'), ('sp019-female-ground.webp', 'Vrouwtje'), ('sp019-flight.webp', 'Vrouwtje · in vlucht')]
+    expected = [('sp019-hero-male.webp','Mannetje'),('sp019.webp','Mannetje'),
+                ('sp019-female-ground.webp','Vrouwtje'),('sp019-juv.webp','Juveniel'),('sp019-flight.webp','Vrouwtje · in vlucht')]
     makers = [item['maker'] for item in seq]
-    check('B2', 'gecrediteerde voorkeursbeelden vooraan in galerij met alle vijf gidsfoto’s',
+    check('B2', 'gecrediteerde voorkeursbeelden behouden in de juiste fotogroepen',
           hero_badge == '1 / 5' and [(item['src'], item['label']) for item in seq] == expected
           and all(makers) and len(set(makers)) >= 2 and loaded_early == 1
-          and [item['count'] for item in seq] == ['1 van 5', '2 van 5', '3 van 5'], seq)
+          and [item['count'] for item in seq] == [f'{i} van 5' for i in range(1,6)], seq)
     close_species(page)
 
     page.evaluate("""async () => { const m = await import('/src/features/species/guideHeroSets.js');
@@ -249,14 +250,14 @@ def fot02(page):
         '/assets/species/plumage/sp019-juv.webp', '/assets/species/plumage/sp019-juv.webp']; }""")
     open_species(page, 'Groene Specht', 'sp019')
     paths = gallery(page).evaluate_all("buttons => buttons.map(button => button.dataset.galleryImage)")
-    open_gallery_photo(page, 1)
+    open_gallery_photo(page, 3)
     s2 = state(page)
     page.keyboard.press('Escape')
     page.locator('.sd-photo-viewer').wait_for(state='detached')
     close_species(page)
-    check('B3', 'geldige juveniele foto vooraan, dubbele en vreemde foto’s geweigerd',
+    check('B3', 'geldige juveniele foto in de leeftijdsgroep, dubbele en vreemde foto’s geweigerd',
           len(paths) == len(set(paths)) == 5 and not any(path.endswith(('sp045.webp','/nope.webp')) for path in paths)
-          and s2['src'] == 'sp019-juv.webp' and s2['label'] == 'Juveniel' and s2['count'] == '2 van 5', (paths, s2))
+          and s2['src'] == 'sp019-juv.webp' and s2['label'] == 'Juveniel' and s2['count'] == '4 van 5', (paths, s2))
     page.evaluate("async () => { const m = await import('/src/features/species/guideHeroSets.js'); delete m.GUIDE_HERO_SETS.sp019; }")
 
     page.evaluate("""async () => { const {openPhotoViewer} = await import('/src/utils/photoViewer.js');
