@@ -98,7 +98,7 @@ function overlayShell(title) {
 }
 
 function fallbackHtml(fallback, reason) {
-  const photos = (fallback?.photos || []).map(p => `<figure class="m3d-fb-photo"><img src="${esc(asset(p.src))}" alt="${th(p.alt || p.label)}" loading="lazy" decoding="async"><figcaption>${esc(p.label)}${p.credit ? `<small>${esc(p.credit)}</small>` : ''}</figcaption></figure>`).join('');
+  const photos = (fallback?.photos || []).map(p => `<figure class="m3d-fb-photo"><img src="${esc(asset(p.src))}" alt="${th(p.alt || p.label)}" loading="lazy" decoding="async"><figcaption>${th(p.label)}${p.credit ? `<small>${esc(p.credit)}</small>` : ''}</figcaption></figure>`).join('');
   const texts = (fallback?.texts || []).map(text => `<li>${guideCopy(text)}</li>`).join('');
   return `<div class="m3d-fallback" data-m3d-fallback>
     <p class="m3d-fb-reason" role="status">${th(reason)}</p>
@@ -322,7 +322,7 @@ async function createViewer({ THREE, model, body, overlay, signal }) {
           <button type="button" data-tail="fanned" aria-pressed="true">${th("Staart gespreid")}</button>
           <button type="button" data-tail="closed" aria-pressed="false">${th("Staart gesloten")}</button></div>` : ''}
       <div class="m3d-chips" role="group" aria-label="${th("Kenmerken")}">
-        ${model.chips.map(c => `<button type="button" class="m3d-chip" data-chip="${esc(c.key)}" aria-pressed="false">${esc(c.label)}</button>`).join('')}
+        ${model.chips.map(c => `<button type="button" class="m3d-chip" data-chip="${esc(c.key)}" aria-pressed="false">${th(c.label)}</button>`).join('')}
       </div>
       <div class="m3d-chip-panel" data-chip-panel aria-live="polite" hidden></div>
       <div class="m3d-actions">
@@ -493,7 +493,7 @@ async function createViewer({ THREE, model, body, overlay, signal }) {
     if (!host) return;
     const items = pairMode ? model.pairs.map(p => [p.key, p.label]) : model.variants.map(v => [v.key, v.label.replace('Volwassen ', '').replace(/^./, c => c.toUpperCase())]);
     const current = pairMode ? pairKey : variantKey;
-    host.innerHTML = items.map(([k, l]) => `<button type="button" data-variant="${esc(k)}" aria-pressed="${k === current}">${esc(l)}</button>`).join('');
+    host.innerHTML = items.map(([k, l]) => `<button type="button" data-variant="${esc(k)}" aria-pressed="${k === current}">${th(l)}</button>`).join('');
   }
 
   function frame() {
@@ -694,10 +694,10 @@ async function createViewer({ THREE, model, body, overlay, signal }) {
     body.querySelectorAll('[data-chip]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.chip === activeChip)));
     if (!chip) { panel.hidden = true; panel.innerHTML = ''; return; }
     panel.hidden = false;
-    panel.innerHTML = `<p><strong>${esc(chip.label)}</strong> · ${esc(chipText(chip))}</p>
-      ${chip.together ? `<p class="m3d-together">${esc(chip.together)}</p>` : ''}
-      ${chip.uncertain ? `<p class="m3d-uncertain"><strong>${th("Onzeker is terecht:")}</strong> ${esc(chip.uncertain)}</p>` : ''}
-      ${chip.caution ? `<p class="m3d-uncertain"><strong>${th("Let op:")}</strong> ${esc(chip.caution)}</p>` : ''}
+    panel.innerHTML = `<p><strong>${th(chip.label)}</strong> · ${guideCopy(chipText(chip))}</p>
+      ${chip.together ? `<p class="m3d-together">${guideCopy(chip.together)}</p>` : ''}
+      ${chip.uncertain ? `<p class="m3d-uncertain"><strong>${th("Onzeker is terecht:")}</strong> ${guideCopy(chip.uncertain)}</p>` : ''}
+      ${chip.caution ? `<p class="m3d-uncertain"><strong>${th("Let op:")}</strong> ${guideCopy(chip.caution)}</p>` : ''}
       <button type="button" class="m3d-goto" data-chip-view hidden>${th("Toon het juiste aanzicht")}</button>`;
     requestAnimationFrame(() => {
       draw();
@@ -800,9 +800,9 @@ async function createViewer({ THREE, model, body, overlay, signal }) {
       else { setView(standing ? standingViews[view] : flightViews[view]); updateChipPanel(); }
       return;
     }
-    const t = e.target.closest('[data-tail]')?.dataset.tail;
-    if (t) {
-      tail = t;
+    const tailChoice = e.target.closest('[data-tail]')?.dataset.tail;
+    if (tailChoice) {
+      tail = tailChoice;
       body.querySelectorAll('[data-tail]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tail === tail)));
       for (const s of Object.values(slots)) s.root?.traverse(o => { if (o.name === 'tail_fanned') o.visible = tail === 'fanned'; if (o.name === 'tail_closed') o.visible = tail === 'closed'; });
       updateChipPanel(); render(); return;

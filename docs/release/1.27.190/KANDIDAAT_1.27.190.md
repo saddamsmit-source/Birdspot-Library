@@ -38,3 +38,8 @@ gebruiksklare Home en toetst de plusknop, het menu en terugkeer van de focus.
 
 In de [PR-controles](https://github.com/saddamsmit-source/Birdspot-Library/pull/498/checks)
 en het beeld- en testbewijs horen resultaten bij de exacte previewcommit.
+
+Bij de eerste CI-run van #498 blokkeerde een lokale variabele in de 3D-bediening
+de vertaalfunctie voor foutmeldingen. De proef onderbreekt het laden van het
+winterkleed van de Koereiger. De foutmelding moet zichtbaar zijn, het broedkleed
+en het gekozen vrouwtje blijven actief, en opnieuw kiezen moet lukken.
