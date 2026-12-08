@@ -196,7 +196,7 @@ def integration(browser, origin, folder):
         expect(page.locator('[data-field="colors"][aria-pressed="true"]')).to_have_count(2)
         page.locator('[data-identify-clear]').click()
         page.locator('[data-collapse="tail"] summary').click()
-        choose_trait(page, 'tail', 'short')
+        choose_trait(page, 'tailLength', 'short')
         page.locator('[data-collapse="behavior"] summary').click()
         choose_trait(page, 'behavior', 'swims')
         choose_trait(page, 'size', 'veryLarge')
