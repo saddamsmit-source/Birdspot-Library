@@ -152,7 +152,7 @@ def browser():
                                     img.src=img.dataset.src;
                                 await img.decode();
                                 return {ok:img.complete&&img.naturalWidth>0,
-                                        src:img.currentSrc, alt:img.alt};
+                                        src:img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc, alt:img.alt};
                             }""")
                             assert h["ok"] and h["alt"] and h["src"].endswith(bird["hero"]), (sid,h)
                             panel=page.locator("#sdPanel-herkenning")
@@ -175,7 +175,7 @@ def browser():
                             # file in the same species' plumage/flight galleries.
                             own_repeat=gallery(panel,additional=True).locator("img").evaluate_all(
                                 """(imgs,path)=>imgs.filter(x=>
-                                  (x.currentSrc||x.getAttribute('src')||'').endsWith(path)).length""",
+                                  (x.closest('[data-gallery-image]')?.dataset.galleryImage || '').endsWith(path)).length""",
                                 bird["hero"]
                             )
                             assert own_repeat == 0, (sid,"same photo rendered twice",own_repeat)

@@ -160,8 +160,8 @@ def mobile_workflow(browser, url):
     second=detail.locator('[data-gallery-index="1"]')
     second.click()
     expect(second).to_have_attribute('aria-pressed','true')
-    detail.locator('.sd-hero-photo').click()
     viewer=page.locator('.sd-photo-viewer')
+    expect(viewer.locator('.sd-photo-frame img')).to_have_attribute('src',second.get_attribute('data-gallery-image'))
     viewer.get_by_role('button',name='Inzoomen').click()
     expect(viewer.locator('.sd-photo-viewport')).to_have_class(re.compile('is-zoomed'))
     viewer.get_by_role('button',name='Sluit foto').click()
@@ -368,7 +368,7 @@ def blue_tit_photo_trial(browser, url):
         for index, role in enumerate(roles):
             if index:
                 viewer.get_by_role('button', name=f'Volgende foto: {role}').tap()
-            image = viewer.locator('img')
+            image = viewer.locator('.sd-photo-frame img')
             expect(viewer.locator('.sd-photo-caption strong')).to_have_text(role)
             expect(image).to_have_js_property('naturalWidth', 3840)
             assert image.evaluate('img => img.naturalWidth') == 3840
@@ -378,6 +378,8 @@ def blue_tit_photo_trial(browser, url):
         viewer.get_by_role('button', name='Sluit foto').tap()
         thumb = strip.locator('[data-gallery-index="5"]')
         thumb.tap()
+        expect(viewer.locator('.sd-photo-frame img')).to_have_attribute('src',thumb.get_attribute('data-gallery-image'))
+        viewer.get_by_role('button', name='Sluit foto').tap()
         expect(thumb).to_have_attribute('aria-pressed', 'true')
         expect(detail.locator('#guideGalleryLabel')).to_have_text('Juveniel')
         assert hero.locator('img').evaluate('async img => { await img.decode(); return img.naturalWidth; }') == 3840

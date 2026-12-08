@@ -100,14 +100,23 @@ def verify_month_and_return(page, origin, width):
     source.click()
     bird.get_by_role('tab',name='Herkenning',exact=True).click()
     photo = bird.get_by_role('button',name='Vogelfotografie',exact=True)
+    page.evaluate('document.fonts.ready')
     photo.scroll_into_view_if_needed()
-    offset = photo.evaluate('el => el.getBoundingClientRect().top')
+    photo.evaluate("""el => el.addEventListener('click', () => {
+      const sheet = el.closest('.sheet');
+      window.qaPhotographyOffset = el.getBoundingClientRect().top - sheet.getBoundingClientRect().top;
+    }, {capture:true,once:true})""")
     photo.click()
     expect(page.get_by_role('tab',name='Tips & tricks')).to_be_visible()
     page.locator('.photography__back').click()
     expect(photo).to_be_focused()
     expect(bird.get_by_role('tab',name='Herkenning',exact=True)).to_have_attribute('aria-selected','true')
-    assert abs(photo.evaluate('el => el.getBoundingClientRect().top') - offset) <= 2
+    page.wait_for_function("""() => {
+      const el = document.querySelector('.guide-detail.open [data-photography-entry]');
+      if (!el || !Number.isFinite(window.qaPhotographyOffset)) return false;
+      const offset = el.getBoundingClientRect().top - el.closest('.sheet').getBoundingClientRect().top;
+      return Math.abs(offset - window.qaPhotographyOffset) <= 2;
+    }""")
     bird.get_by_role('tab',name='Waar',exact=True).click()
     expect(slider).to_have_attribute('aria-valuetext','februari')
     expect(chart).to_have_attribute('viewBox', panned)
@@ -152,7 +161,12 @@ def verified_fallbacks(page, origin):
     assert bird.locator('.guide-bird-facts').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
     close_species(page)
     bird = open_bird(page,'sp031','Matkop')
-    bird.get_by_role('button',name='Foto 2 · Juveniel',exact=True).click()
+    thumbnail = bird.get_by_role('button',name='Foto 2 · Juveniel',exact=True)
+    src = thumbnail.get_attribute('data-gallery-image')
+    thumbnail.click()
+    viewer = page.locator('.sd-photo-viewer.is-guide-viewer')
+    expect(viewer.locator('.sd-photo-frame img')).to_have_attribute('src',src)
+    viewer.get_by_role('button',name='Sluit foto',exact=True).click()
     bird.get_by_role('button',name='Meer kenmerken',exact=True).click()
     row = bird.locator('[data-recognition-row="juv"]')
     expect(row).to_have_attribute('open','')

@@ -213,7 +213,7 @@ def check_real_mobile_browser():
                                     img.src=img.dataset.src;
                                 await img.decode();
                                 return {ok:img.complete&&img.naturalWidth>0,
-                                        src:img.currentSrc,alt:img.alt};
+                                        src:img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc,alt:img.alt};
                             }""")
                             assert h["ok"] and h["alt"] and h["src"].endswith(bird["hero"]), (bird_id,h)
                             panel=page.locator("#sdPanel-herkenning")
@@ -225,7 +225,7 @@ def check_real_mobile_browser():
                                 v=pose.evaluate("""async img=>{
                                     img.loading='eager'; await img.decode();
                                     return {ok:img.complete&&img.naturalWidth>0,
-                                            src:img.currentSrc,alt:img.alt};
+                                            src:img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc,alt:img.alt};
                                 }""")
                                 assert v["ok"] and v["alt"] and "fladderend" in v["alt"].lower()
                                 assert v["src"].endswith(bird["pose"])

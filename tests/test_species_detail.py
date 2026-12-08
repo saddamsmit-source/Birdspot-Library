@@ -553,14 +553,14 @@ def main():
             photo.scroll_into_view_if_needed()
             photo.locator('img').evaluate("img => img.decode()")
             photo.click()
-            zoomed = p.locator('.signature-lightbox img')
+            zoomed = p.locator('.signature-lightbox .sd-photo-frame img')
             zoomed.evaluate("img => img.decode()")
             expect(zoomed).to_be_visible()
             initial = zoomed.bounding_box()["width"]
             p.get_by_role("button", name="Inzoomen", exact=True).click()
-            p.wait_for_function("width => document.querySelector('.signature-lightbox img').getBoundingClientRect().width > width", arg=initial)
+            p.wait_for_function("width => document.querySelector('.signature-lightbox .sd-photo-frame img').getBoundingClientRect().width > width", arg=initial)
             p.get_by_role("button", name="Zoom herstellen").click()
-            p.wait_for_function("width => Math.abs(document.querySelector('.signature-lightbox img').getBoundingClientRect().width - width) < 2", arg=initial)
+            p.wait_for_function("width => Math.abs(document.querySelector('.signature-lightbox .sd-photo-frame img').getBoundingClientRect().width - width) < 2", arg=initial)
             p.keyboard.press("Escape")
             expect(p.locator('.signature-lightbox')).to_have_count(0)
             expect(photo).to_be_focused()
@@ -600,13 +600,12 @@ def main():
             assert_photo_once("/assets/species/sp097.webp")
             assert_photo_once("/assets/species/sp225.webp")
             winter = gallery(p,'winter',path='sp097-winter.webp')
-            # src is sinds de subpad-fix een opgeloste absolute URL (assetUrl.js), geen
-            # ruw root-relatief pad meer — vergelijk daarom op het einde van de waarde.
-            assert winter.locator('img').get_attribute("src").endswith("/assets/species/plumage/sp097-winter.webp")
+            # De miniatuur houdt de identiteit van de opname op de galerieknop.
+            assert winter.get_attribute("data-gallery-image").endswith("/assets/species/plumage/sp097-winter.webp")
             close_detail()
             open_species("Wilde Eend", "sp089")
             eclipse = gallery(p,'eclipse',path='sp089-eclipse.webp')
-            assert eclipse.locator('img').get_attribute("src").endswith("/assets/species/plumage/sp089-eclipse.webp")
+            assert eclipse.get_attribute("data-gallery-image").endswith("/assets/species/plumage/sp089-eclipse.webp")
             close_detail()
             print("H4-02 OK — jonge specht (vergelijkingskaart), Kokmeeuw/Zwartkopmeeuw in broedkleed, Wilde Eend in eclipskleed")
 

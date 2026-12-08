@@ -194,7 +194,7 @@ def prepare_photo(browser,url):
             viewer=page.locator('.sd-photo-viewer')
             if block_full:
                 expect(viewer.get_by_text('4K-foto niet beschikbaar. Je ziet de voorvertoning.')).to_be_visible()
-            expect(viewer.locator('img')).to_have_js_property('naturalWidth',320 if block_full else 3840)
+            expect(viewer.locator('.sd-photo-frame img')).to_have_js_property('naturalWidth',320 if block_full else 3840)
             expect(viewer.locator('.photo-info summary')).to_be_visible()
             assert any(u.endswith(full) for u in requests)
     print('PASS vrijgavegrens, voorvertoning, 4K op aanvraag, credits en terugval bij fout',flush=True)

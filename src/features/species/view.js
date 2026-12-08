@@ -28,6 +28,7 @@ import { openPhotoViewer } from '../../utils/photoViewer.js';
 import { createSpeciesDetail } from './speciesDetailTemplate.js';
 import { guideRecognition } from './guideRecognition.js';
 import { mountGuidePhotoGallery } from './guidePhotoGallery.js';
+import { openGuidePhotoCompare } from './guidePhotoCompare.js';
 import { openGuideComparison } from './guideComparisonView.js';
 import { mountMonthMap } from './guideMonthMap.js';
 import { loadFieldWeather } from '../../services/fieldWeather.js';
@@ -993,12 +994,13 @@ function openDetail(speciesId, screenEl, {
   let closed = false;
   let closeViewer;
   let closeComparison;
+  let closePhotoComparison;
   let stopPhotoPositionRestore;
   const lifeAtOpen = speciesLife?.[speciesId];
   const sheet = createSpeciesDetail(s,{guidePhoto,recognition,linkedDetail,photoTrial,life:lifeAtOpen,neighbors});
   const mapSnapshot = mountMonthMap(sheet,s,restoreView?.map || mapPositions.get(speciesId));
   document.body.appendChild(sheet);
-  const selection = mountGuidePhotoGallery(sheet,s,recognition.entries,openViewer,() => selectTab('herkenning'));
+  const selection = mountGuidePhotoGallery(sheet,s,recognition.entries,openViewer,() => selectTab('herkenning'),comparePhotos);
   screenEl.inert = true;
   const unmountModel = mountSpeciesModel(sheet, speciesId, () => {
     closeViewer?.(false);
@@ -1163,6 +1165,7 @@ function openDetail(speciesId, screenEl, {
     const map = mapSnapshot();
     if (map) mapPositions.set(speciesId, map);
     sheet.querySelectorAll('audio').forEach(audio => audio.pause());
+    closePhotoComparison?.(false);
     closeViewer?.(false);
     closeComparison?.(false);
     document.removeEventListener('keydown',keyHandler);
@@ -1208,7 +1211,7 @@ function openDetail(speciesId, screenEl, {
     });
   }
   function keyHandler(event) {
-    if (event.defaultPrevented || closeViewer || closeComparison ||
+    if (event.defaultPrevented || closeViewer || closeComparison || closePhotoComparison ||
         document.querySelector('.m3d-overlay[open], #addSightingSheet, .sd-guide-editor[open]')) return;
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -1231,6 +1234,11 @@ function openDetail(speciesId, screenEl, {
     }
     const shortcut = event.target.closest('[data-guide-jump]');
     if (shortcut) { jump(shortcut.dataset.guideJump,shortcut.dataset.guideAnchor); return; }
+    const compareGallery = event.target.closest('[data-open-guide-photo-compare]');
+    if (compareGallery) {
+      comparePhotos(recognition.entries[selection.index()]?.id,compareGallery);
+      return;
+    }
     const newComparison = event.target.closest('[data-open-comparison]');
     if (newComparison) {
       const right = speciesById.get(newComparison.dataset.openComparison);
@@ -1355,12 +1363,41 @@ function openDetail(speciesId, screenEl, {
     openViewer(item.url, s.nameNL, button);
   });
 
-  function openViewer(url, alt, trigger, items = null, index = 0, onPhotoChange) {
+  function rememberPhotoPosition(viewer) {
+    const scrollers = viewer ? [viewer,...viewer.querySelectorAll('.sd-photo-viewport,.guide-viewer-filmstrip')] :
+      [panel,sheet.querySelector('.guide-gallery-strip')];
+    const positions = scrollers.map(element => [element,element.scrollLeft,element.scrollTop]);
+    return () => positions.forEach(([element,left,top]) => element.scrollTo({left,top,behavior:'instant'}));
+  }
+
+  function comparePhotos(photoId,trigger,viewer) {
+    const underneath = viewer || sheet;
+    const restoreFocus = rememberPhotoPosition(viewer);
+    const wasInert = underneath.inert;
+    underneath.inert = true;
+    sheet.querySelectorAll('audio').forEach(audio => audio.pause());
+    closePhotoComparison = openGuidePhotoCompare({bird:s,entries:recognition.entries,photoId,trigger,restoreFocus,
+      initialMode:viewer ? 'same' : 'pair',onClose:() => {
+        closePhotoComparison = undefined;
+        underneath.inert = wasInert;
+      },
+    });
+  }
+
+  function openViewer(url, alt, trigger, items = null, index = 0, onPhotoChange, guide) {
     closeViewer?.(false);
+    const wasInert = sheet.inert;
+    if (guide) {
+      guide.restorePosition = rememberPhotoPosition();
+      sheet.inert = true;
+    }
     closeViewer = openPhotoViewer({
-      url, alt, trigger, items, index, onPhotoChange,
+      url, alt, trigger, items, index, onPhotoChange, guide,
       photoInfo: trigger.parentElement.querySelector('.photo-info'),
-      onClose: () => { closeViewer = undefined; },
+      onClose: () => {
+        closeViewer = undefined;
+        if (guide) sheet.inert = wasInert;
+      },
     });
   }
 

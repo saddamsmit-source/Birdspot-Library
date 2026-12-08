@@ -135,7 +135,7 @@ def test_real_mobile_browser():
                                 await img.decode();
                                 return {
                                   ok: img.complete && img.naturalWidth > 0,
-                                  src: img.currentSrc, alt: img.alt
+                                  src: img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc, alt: img.alt
                                 };
                             }""")
                             assert info["ok"] and info["alt"] and f"{sid}.webp" in info["src"], (sid, info)
@@ -152,7 +152,7 @@ def test_real_mobile_browser():
                                     img.loading = 'eager';
                                     await img.decode();
                                     return {ok: img.complete && img.naturalWidth > 0,
-                                            src: img.currentSrc, alt: img.alt};
+                                            src: img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc, alt: img.alt};
                                 }""")
                                 assert f["ok"] and f["alt"] and "sp150-flight.webp" in f["src"]
                                 assert f["src"] != info["src"]

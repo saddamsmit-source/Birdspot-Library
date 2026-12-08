@@ -1,5 +1,7 @@
 import { th, t } from '../services/locale.js';
+import { assetUrl } from './assetUrl.js';
 import { escHtml } from './html.js';
+import { appIcon } from './icons.js';
 import { closePhotoInfo } from './photoInfo.js';
 
 const SWIPE_MIN_PX = 48;     // horizontale afstand voor een fotowissel
@@ -28,19 +30,28 @@ export function photoPointMarkup({x,y,radius,width,height}) {
  */
 export function openPhotoViewer({
   url, alt, trigger, photoInfo, onClose, label = 'Vogelfoto bekijken', closeLabel = 'Sluit foto',
-  items = null, index = 0, onPhotoChange,
+  items = null, index = 0, onPhotoChange, guide,
 }) {
   const gallery = Array.isArray(items) && items.length > 1 ? items : null;
+  const count = gallery?.length || 1;
   let current = gallery ? Math.max(0, Math.min(gallery.length - 1, Number(index) || 0)) : 0;
   const itemAt = i => gallery ? gallery[i] : items?.[0] || {url, alt, photoInfo, trigger};
 
   const dialog = document.createElement('div');
-  dialog.className = 'signature-lightbox sd-photo-viewer' + (gallery ? ' is-gallery' : '');
+  dialog.className = 'signature-lightbox sd-photo-viewer' + (gallery ? ' is-gallery' : '') + (guide ? ' is-guide-viewer' : '');
   dialog.setAttribute('role', 'dialog');
   dialog.setAttribute('aria-modal', 'true');
-  dialog.setAttribute('aria-label', label);
+  dialog.setAttribute('aria-label', t(label));
   dialog.innerHTML = `
-    <button type="button" class="signature-lightbox-close" aria-label="${escHtml(closeLabel)}">×</button>
+    ${guide ? `<header class="guide-photo-head">
+      <button type="button" class="signature-lightbox-close" aria-label="${th(closeLabel)}">${appIcon('back')}</button>
+      <div class="guide-photo-title"><img src="${escHtml(assetUrl('icons/aviandra-emblem.webp'))}" width="34" height="34" alt=""><h2>${escHtml(guide.title)}</h2></div>
+      <span class="guide-viewer-count" aria-hidden="true"></span>
+    </header>
+    <div class="guide-photo-categories" role="group" aria-label="${th('Ga naar fotocategorie')}">
+      ${guide.roles.map(([role,name]) => `<button type="button" data-viewer-role="${role}"
+        aria-pressed="false"${role === 'hero' || items.some(item => item.roles.includes(role)) ? '' : ' disabled'}>${escHtml(name)}</button>`).join('')}
+    </div><div class="guide-viewer-picture">` : `<button type="button" class="signature-lightbox-close" aria-label="${th(closeLabel)}">×</button>`}
     <button type="button" class="sd-photo-marking" aria-pressed="false" hidden>${th("Markering")}</button>
     <p class="sd-photo-res-status" role="status" hidden></p>
     <div class="sd-photo-viewport" tabindex="0" aria-label="${th("Vogelfoto, verschuif na het inzoomen")}">
@@ -48,26 +59,40 @@ export function openPhotoViewer({
     </div>
     ${gallery ? `
     <button type="button" class="sd-photo-step" data-step="-1" aria-label="${th("Vorige foto")}">‹</button>
-    <button type="button" class="sd-photo-step" data-step="1" aria-label="${th("Volgende foto")}">›</button>
-    <p class="sd-photo-caption" aria-live="polite"><strong></strong><span></span></p>` : ''}
+    <button type="button" class="sd-photo-step" data-step="1" aria-label="${th("Volgende foto")}">›</button>` : ''}
+    ${guide ? '</div>' : ''}
+    ${gallery || guide ? `<div class="sd-photo-caption${guide ? ' guide-viewer-caption' : ''}">
+      <p class="sd-photo-caption-line" aria-live="polite"><strong></strong><span></span></p>
+      ${guide ? '<div data-viewer-info></div>' : ''}
+    </div>` : ''}
     <div class="sd-photo-zoom" role="group" aria-label="${th("Fotobediening")}">
       <button type="button" data-turn="-1" aria-label="${th("Draai linksom")}">↶</button>
       <button type="button" data-zoom="out" aria-label="${th("Uitzoomen")}">−</button>
       <button type="button" data-zoom="reset" aria-label="${th("Zoom herstellen")}">1×</button>
       <button type="button" data-zoom="in" aria-label="${th("Inzoomen")}">+</button>
       <button type="button" data-turn="1" aria-label="${th("Draai rechtsom")}">↷</button>
-    </div>`;
+    </div>
+    ${guide ? `<div class="guide-viewer-filmstrip" role="group" aria-label="${th('Foto’s van deze soort')}">
+      ${items.map((item,i) => `<button type="button" data-viewer-photo="${i}" aria-pressed="false"
+        aria-label="${th('Foto {index} · {role}',{index:i+1,role:item.label})}">
+        <img ${item.thumbAttributes} alt="" decoding="async" loading="lazy"><span>${escHtml(item.label)}</span>
+      </button>`).join('')}
+    </div><button type="button" class="guide-photo-primary" data-viewer-compare>${appIcon('repeat')} ${th('Vergelijk foto’s')}</button>` : ''}`;
   document.body.appendChild(dialog);
+  guide?.hydrateThumbnails(dialog);
   const viewport = dialog.querySelector('.sd-photo-viewport');
   const stage = dialog.querySelector('.sd-photo-stage');
   const frame = dialog.querySelector('.sd-photo-frame');
-  let image = dialog.querySelector('img');
+  let image = frame.querySelector('img');
   const zoomIn = dialog.querySelector('[data-zoom="in"]');
   const zoomOut = dialog.querySelector('[data-zoom="out"]');
   const resetZoom = dialog.querySelector('[data-zoom="reset"]');
   const rotateButtons = [...dialog.querySelectorAll('[data-turn]')];
   const stepButtons = [...dialog.querySelectorAll('[data-step]')];
   const caption = dialog.querySelector('.sd-photo-caption');
+  const infoSlot = dialog.querySelector('[data-viewer-info]') || dialog;
+  const roleButtons = [...dialog.querySelectorAll('[data-viewer-role]')];
+  const strip = dialog.querySelector('.guide-viewer-filmstrip');
   const marking = dialog.querySelector('.sd-photo-marking');
   const resolutionStatus = dialog.querySelector('.sd-photo-res-status');
   let marker = null;
@@ -105,7 +130,7 @@ export function openPhotoViewer({
   }
 
   /** Laad foto i in dezelfde kijker: zoom en draaiing terug naar begin, credits van deze foto. */
-  function show(i) {
+  function show(i, shortcut) {
     current = i;
     const item = itemAt(i);
     zoom = 1;
@@ -157,30 +182,56 @@ export function openPhotoViewer({
     });
     image.src = item.url;
     // Fotocredits horen altijd bij de foto die in beeld is.
-    dialog.querySelector(':scope > .photo-info')?.remove();
+    infoSlot.querySelector(':scope > .photo-info')?.remove();
     if (item.photoInfo) {
       const copy = item.photoInfo.cloneNode(true);
       copy.open = false;
-      dialog.appendChild(copy);
+      infoSlot.appendChild(copy);
+    }
+    if (caption) {
+      const role = item.label || t('Foto');
+      const position = t('{index} van {count}',{index:i+1,count});
+      caption.querySelector('strong').textContent = role;
+      caption.querySelector('span').textContent = position;
+      dialog.setAttribute('aria-label', `${t(label)}: ${role}, ${position}`);
     }
     if (gallery) {
-      const role = item.label || 'Foto';
-      caption.querySelector('strong').textContent = role;
-      caption.querySelector('span').textContent = `${i + 1} van ${gallery.length}`;
       stepButtons[0].disabled = i === 0;
       stepButtons[1].disabled = i === gallery.length - 1;
-      stepButtons[0].setAttribute('aria-label', i === 0 ? t("Vorige foto (dit is de eerste)") : `Vorige foto: ${gallery[i - 1].label || 'foto'}`);
-      stepButtons[1].setAttribute('aria-label', i === gallery.length - 1 ? t("Volgende foto (dit is de laatste)") : `Volgende foto: ${gallery[i + 1].label || 'foto'}`);
-      dialog.setAttribute('aria-label', `${label}: ${role}, ${i + 1} van ${gallery.length}`);
+      stepButtons[0].setAttribute('aria-label', i === 0 ? t('Vorige foto (dit is de eerste)') : t('Vorige foto: {role}',{role:gallery[i-1].label || t('Foto')}));
+      stepButtons[1].setAttribute('aria-label', i === gallery.length - 1 ? t('Volgende foto (dit is de laatste)') : t('Volgende foto: {role}',{role:gallery[i+1].label || t('Foto')}));
+    }
+    if (guide) {
+      dialog.dataset.guidePhotoId = item.id;
+      dialog.querySelector('.guide-viewer-count').textContent = `${i+1} / ${count}`;
+      showShortcut(shortcut || (i === 0 ? 'hero' : item.primaryRole));
+      for (const button of strip.children) button.setAttribute('aria-pressed',String(Number(button.dataset.viewerPhoto) === i));
+      const selected = strip.children[i];
+      const left = selected.offsetLeft;
+      if (left < strip.scrollLeft) strip.scrollLeft = left;
+      if (left + selected.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+        strip.scrollLeft = left + selected.offsetWidth - strip.clientWidth;
+      }
     }
   }
 
   function step(delta) {
     if (!gallery) return false;
-    const next = current + delta;
+    return goTo(current + delta);
+  }
+
+  function showShortcut(role) {
+    for (const button of roleButtons) button.setAttribute('aria-pressed',String(button.dataset.viewerRole === role));
+  }
+
+  function goTo(next, shortcut) {
     if (next < 0 || next >= gallery.length) return false;
+    if (next === current) {
+      if (shortcut) showShortcut(shortcut);
+      return true;
+    }
     const hadFocus = document.activeElement;
-    show(next);
+    show(next, shortcut);
     onPhotoChange?.(next);
     // Focus blijft op een bruikbare knop als de vorige uitgeschakeld raakt.
     if (hadFocus?.disabled) (stepButtons.find(button => !button.disabled) || viewport).focus({preventScroll: true});
@@ -231,11 +282,16 @@ export function openPhotoViewer({
     window.removeEventListener('keydown', onKey, true);
     dialog.remove();
     // Terug naar de foto die het laatst in beeld was, zonder de soortkaart te verschuiven.
-    const back = itemAt(current).trigger?.isConnected ? itemAt(current).trigger : trigger;
-    if (restoreFocus) back?.focus({preventScroll:true});
-    onClose?.();
+    const back = !guide && itemAt(current).trigger?.isConnected ? itemAt(current).trigger : trigger;
+    if (guide) onClose?.();
+    if (restoreFocus) {
+      back?.focus({preventScroll:true});
+      guide?.restorePosition?.();
+    }
+    if (!guide) onClose?.();
   }
   function onKey(event) {
+    if (dialog.inert) return;
     if (event.key === 'Escape') {
       event.stopPropagation();
       if (!closePhotoInfo(dialog)) close();
@@ -258,10 +314,26 @@ export function openPhotoViewer({
     }
   }
   window.addEventListener('keydown', onKey, true);
-  dialog.querySelector('.signature-lightbox-close').focus();
+  dialog.querySelector('.signature-lightbox-close').focus({preventScroll:true});
   dialog.addEventListener('click',event=>{
     if (suppressClick && viewport.contains(event.target)) {
       suppressClick = false;
+      return;
+    }
+    const role = event.target.closest('[data-viewer-role]')?.dataset.viewerRole;
+    if (role) {
+      if (gallery) goTo(role === 'hero' ? 0 : gallery.findIndex(item => item.roles.includes(role)),role);
+      else showShortcut(role);
+      return;
+    }
+    const thumbnail = event.target.closest('[data-viewer-photo]');
+    if (thumbnail) {
+      if (gallery) goTo(Number(thumbnail.dataset.viewerPhoto));
+      return;
+    }
+    const compare = event.target.closest('[data-viewer-compare]');
+    if (compare) {
+      guide.onCompare(itemAt(current),compare,dialog);
       return;
     }
     const turn = event.target.dataset.turn;
@@ -270,7 +342,7 @@ export function openPhotoViewer({
     else if (turn) {
       turns = (turns + Number(turn) + 4) % 4;
       setZoom(zoom, true);
-    } else if (event.target === dialog || event.target === stage || event.target === viewport ||
+    } else if ((!guide && (event.target === dialog || event.target === stage || event.target === viewport)) ||
         event.target.closest('.signature-lightbox-close')) close();
     else if (event.target === zoomIn) setZoom(zoom * 2);
     else if (event.target === zoomOut) setZoom(zoom / 2);

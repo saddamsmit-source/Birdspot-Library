@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.192';
+const APP_VERSION = '1.27.193';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -48,6 +48,7 @@ const PRECACHE_PATHS = [
   'styles/dashboard.css',
   'styles/species.css',
   'styles/species-guide.css',
+  'styles/guide-photo-gallery.css',
   'styles/sightings.css',
   'styles/sound-workspace.css',
   'styles/map.css',
@@ -162,6 +163,8 @@ const PRECACHE_PATHS = [
   'src/features/species/speciesDetailTemplate.js',
   'src/features/species/guideRecognition.js',
   'src/features/species/guidePhotoGallery.js',
+  'src/features/species/guidePhotoCompare.js',
+  'src/features/species/guidePhotoThumbnails.js',
   'src/features/species/guidePhotoFeatures.js',
   'src/features/species/guideComparisonView.js',
   'src/features/species/guideMonthMap.js',
@@ -251,7 +254,8 @@ const PRECACHE_PATHS = [
   'src/utils/assetUrl.js',
   'src/utils/validateMedia.js',
 ];
-const PRECACHE_URLS = PRECACHE_PATHS.map(atScope);
+const guideThumbnailPaths = Array.from({length:30},(_,index) => `assets/species/mini/${index}.json`);
+const PRECACHE_URLS = [...PRECACHE_PATHS, ...guideThumbnailPaths].map(atScope);
 // Gidsdata bewaart root-relatieve paden ("/assets/species/..."); de app vraagt ze op via assetUrl()
 // onder zijn eigen locatie. Precache onder dezelfde scope-sleutel, anders mist de cache onder een subpad.
 const scopedAsset = path => (typeof path === 'string' && path.startsWith('/') ? atScope(path.slice(1)) : path);

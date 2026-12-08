@@ -203,7 +203,7 @@ def browser_test():
                                 if (!img.getAttribute('src') && img.dataset.src) img.src=img.dataset.src;
                                 await img.decode();
                                 return {ok:img.complete&&img.naturalWidth>0,
-                                        src:img.currentSrc,alt:img.alt};
+                                        src:img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc,alt:img.alt};
                             }""")
                             assert h["ok"] and h["alt"] and h["src"].endswith(bird["hero"]), (sid,h)
                             panel=page.locator("#sdPanel-herkenning")
@@ -213,7 +213,7 @@ def browser_test():
                             o=other.evaluate("""async img=>{
                                 img.loading='eager';await img.decode();
                                 return {ok:img.complete&&img.naturalWidth>0,
-                                        src:img.currentSrc,alt:img.alt};
+                                        src:img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc,alt:img.alt};
                             }""")
                             assert o["ok"] and o["alt"] and o["src"].endswith(bird["other"]), (sid,o)
                             assert o["src"] != h["src"]
@@ -225,7 +225,7 @@ def browser_test():
                                 # second independent image, regardless of section CSS.
                                 repeated=gallery(panel,additional=True).locator("img").evaluate_all(
                                     """(imgs,path)=>imgs.filter(img=>
-                                       (img.currentSrc||img.getAttribute('src')||'').endsWith(path)).length""",
+                                       (img.closest('[data-gallery-image]')?.dataset.galleryImage || '').endsWith(path)).length""",
                                     bird["hero"])
                                 assert repeated == 0, (sid,"hero reused in gallery",repeated)
                                 # R32 verified the two individual flight photos.

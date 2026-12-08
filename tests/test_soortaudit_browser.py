@@ -70,14 +70,16 @@ class Server(http.server.ThreadingHTTPServer):
 COLLECT = """() => {
   const sheet = document.querySelector('.signature-species-detail-sheet');
   const hero = sheet.querySelector('.sd-guide-stock .sd-hero-photo img');
+  const strip = sheet.querySelector('.guide-gallery-strip');
   const thumbs = [...sheet.querySelectorAll('.guide-gallery-thumb[data-gallery-image]')];
   const photos = thumbs.map(button => {
     const img = button.querySelector('img');
     return {src:new URL(button.dataset.galleryImage).pathname, ok:img.complete && img.naturalWidth > 0,
       label:button.querySelector('.guide-gallery-role').textContent, flight:button.dataset.recognitionRoles.split(' ').includes('flight')};
   });
-  const parts = [hero,sheet.querySelector('.guide-gallery-strip:not([hidden])'),sheet.querySelector('#guidePlumageHeading')];
+  const parts = [hero,strip.hidden ? null : strip,sheet.querySelector('#guidePlumageHeading')];
   return {photos, hero:hero && new URL(hero.src).pathname,
+    hasStrip:!strip.hidden,
     shown:hero && hero.complete && hero.naturalWidth > 0,
     tops:parts.map(el => el && el.getBoundingClientRect().top)};
 }"""
@@ -108,14 +110,17 @@ def main():
                 p.locator('#speciesSearch').fill(name)
                 p.locator(f'.species-row[data-id="{sid}"] .species-row__body').click()
                 p.locator('.sd-tabs').wait_for(timeout=8000)
-                # Alle lazy-afbeeldingen laden voordat we meten.
+                # Meet de hoofdfoto en alle zichtbare miniaturen, ook als het pakket nog ophaalt.
+                p.wait_for_function("""() => [...document.querySelectorAll('.guide-gallery-strip:not([hidden]) img')]
+                    .every(img => img.hasAttribute('src'))""")
                 p.evaluate("""async () => { for (const img of document.querySelectorAll('.signature-species-detail-sheet img')) { img.loading = 'eager'; try { await img.decode(); } catch (e) {} } }""")
                 layout = p.evaluate(COLLECT)
                 own = layout['photos']
                 srcs = [x['src'] for x in own]
                 judged = set(entry['assets'])
                 # SAB-01..03. The active image also has its control in the gallery.
-                assert layout['shown'] and all(x['ok'] for x in own), f"SAB-01 {sid}: gidsfoto laadt niet"
+                assert layout['hasStrip'] == (len(own) > 1), f"SAB-01 {sid}: onjuiste aanwezigheid van de fotostrook"
+                assert layout['shown'] and (not layout['hasStrip'] or all(x['ok'] for x in own)), f"SAB-01 {sid}: gidsfoto laadt niet"
                 assert srcs and srcs[0] == layout['hero'], f"SAB-02 {sid}: hoofdfoto niet vooraan"
                 assert set(srcs) == judged, f"SAB-02 {sid}: getoond {sorted(set(srcs))} != beoordeeld {sorted(judged)}"
                 assert len(srcs) == len(set(srcs)), f"SAB-03 {sid}: dubbele foto in fotostrook"

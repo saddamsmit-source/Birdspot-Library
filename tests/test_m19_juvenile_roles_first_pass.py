@@ -209,7 +209,7 @@ def test_actual_mobile_cards():
                                 if (!img.getAttribute('src') && img.dataset.src) img.src=img.dataset.src;
                                 await img.decode();
                                 return {ok:img.complete&&img.naturalWidth>0,
-                                        src:img.currentSrc,alt:img.alt};
+                                        src:img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc,alt:img.alt};
                             }""")
                             assert img["ok"] and img["alt"] and img["src"].endswith(bird["hero"]),(sid,"hero",img)
                             panel=page.locator("#sdPanel-herkenning")
@@ -219,7 +219,7 @@ def test_actual_mobile_cards():
                             actual=juv.evaluate("""async img=>{
                                 img.loading='eager';await img.decode();
                                 return {ok:img.complete&&img.naturalWidth>0,
-                                        src:img.currentSrc,alt:img.alt};
+                                        src:img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc,alt:img.alt};
                             }""")
                             assert actual["ok"] and actual["alt"] and actual["src"].endswith(bird["juv"]), (sid,"juv",actual)
                             flight=gallery(panel,"flight",additional=True).locator("img")
@@ -227,7 +227,7 @@ def test_actual_mobile_cards():
                             f=flight.evaluate("""async img=>{
                                 img.loading='eager';await img.decode();
                                 return {ok:img.complete&&img.naturalWidth>0,
-                                        src:img.currentSrc,alt:img.alt};
+                                        src:img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc,alt:img.alt};
                             }""")
                             assert f["ok"] and f["alt"] and f["src"].endswith(bird["flight"]), (sid,"flight",f)
                             assert len({img["src"],actual["src"],f["src"]})==3

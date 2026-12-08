@@ -1,5 +1,5 @@
 /* Soorten uses a single palette across the guide, detail and media panels. */
-:is(body:has(#appBackBar[data-active-route="species"]), .guide-page, .guide-detail, .guide-comparison-picker) {
+:is(body:has(#appBackBar[data-active-route="species"]), .guide-page, .guide-detail, .guide-comparison-picker, .is-guide-viewer, .guide-photos-compare) {
   --guide-ground:#111210;
   --guide-card:#1c1d1a;
   --guide-soft:#292a25;
@@ -16,13 +16,13 @@
   color:var(--guide-ink);
   color-scheme:var(--guide-scheme);
 }
-:root[data-theme="medium"] :is(body:has(#appBackBar[data-active-route="species"]), .guide-page, .guide-detail, .guide-comparison-picker) {
+:root[data-theme="medium"] :is(body:has(#appBackBar[data-active-route="species"]), .guide-page, .guide-detail, .guide-comparison-picker, .is-guide-viewer, .guide-photos-compare) {
   --guide-ground:#292e2b;
   --guide-card:#353e38;
   --guide-soft:#404b44;
   --guide-line:#869189;
 }
-:root[data-theme="light"] :is(body:has(#appBackBar[data-active-route="species"]), .guide-page, .guide-detail, .guide-comparison-picker) {
+:root[data-theme="light"] :is(body:has(#appBackBar[data-active-route="species"]), .guide-page, .guide-detail, .guide-comparison-picker, .is-guide-viewer, .guide-photos-compare) {
   --guide-ground:#f8f4e8;
   --guide-card:#fffcf4;
   --guide-soft:#eaf0e6;
