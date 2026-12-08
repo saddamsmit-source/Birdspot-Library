@@ -121,7 +121,10 @@ def main():
             page.locator('[data-guide-view="Groepen"]').click()
             groups = page.locator('[data-guide-group]').evaluate_all("nodes => nodes.map(n => n.dataset.guideGroup)")
             assert len(groups) > 1 and len(groups) == len(set(groups))
-            assert list(map(int, groups)) == sorted(map(int, groups))
+            assert groups[-1] == 'vagrants', "SG-04 aparte groep Dwaalgasten ontbreekt aan het eind"
+            regular_groups = list(map(int, groups[:-1]))
+            assert regular_groups == sorted(regular_groups), "SG-04 genummerde soortgroepen in bronvolgorde"
+            assert 'Dwaalgasten' in page.locator('[data-guide-group="vagrants"]').inner_text()
             page.locator('[data-quick-filter="group"]').click()
             options = page.locator('#guideGroupFilter option').evaluate_all("nodes => nodes.slice(1).map(n => n.value)")
             assert options == groups, "Fotostrook en filter moeten dezelfde groepen gebruiken"
