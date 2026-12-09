@@ -27,9 +27,11 @@ import sys
 import tarfile
 import tempfile
 import threading
+import time
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from guide_filter_controls import click_guide_filter
 
@@ -125,6 +127,43 @@ def fill_storage_quota(page, origin):
     }""")
     assert reached, "RU-10 Chrome weigerde de overschrijding van het ingestelde quotum niet"
     return audio_count
+
+
+def worker_report(page):
+    return page.evaluate("""() => new Promise(resolve => {
+        const worker = navigator.serviceWorker.controller;
+        if (!worker) return resolve(null);
+        const channel = new MessageChannel();
+        const timer = setTimeout(() => resolve(null), 3000);
+        channel.port1.onmessage = event => {
+            clearTimeout(timer);
+            resolve(event.data);
+        };
+        worker.postMessage({type: 'get-version'}, [channel.port2]);
+    })""")
+
+
+def rollback_after_quota(page, url, base, base_version):
+    SERVE["dir"] = str(base)
+    page.goto(url, wait_until="domcontentloaded")
+    wait_ready(page)
+    initial = worker_report(page)
+    if not initial or initial.get("version") != base_version:
+        if not page.locator("#profileUpdate:visible").count():
+            page.locator('#appAccountButton:visible, [data-route="profile"]:visible').first.click()
+        page.locator("#profileUpdate:visible").click()
+    deadline = time.monotonic() + 55
+    status = initial
+    while time.monotonic() < deadline:
+        try:
+            status = worker_report(page)
+        except PlaywrightError as error:
+            if "navigation" not in str(error).lower():
+                raise
+        if status and status.get("version") == base_version and status.get("offlineReady"):
+            return
+        page.wait_for_timeout(300)
+    raise AssertionError(f"RU-11 terugval naar {base_version} onder hetzelfde quotum mislukt: {status!r}")
 
 
 def main():
@@ -314,6 +353,13 @@ def main():
                 assert snapshot(p)['ls']['birdspot-settings'] == before['ls']['birdspot-settings']
                 print('RU-09 OK — Duits en Medium vanuit de basis behouden na echte upgrade en offline herstart')
             ctx.set_offline(False)
+            if CHECK_QUOTA:
+                rollback_after_quota(p, url, base, base_version)
+                rolled_back = snapshot(p)
+                assert rolled_back["photos"] == before["photos"], "RU-11 eigen foto's gewijzigd na terugval"
+                for key in SEED_LS:
+                    assert rolled_back["ls"][key] == before["ls"][key], f"RU-11 gebruikerssleutel {key} gewijzigd"
+                print("RU-11 OK — vorige worker en offlinebasis actief onder hetzelfde quotum; gebruikersgegevens behouden")
             browser.close()
         srv.shutdown()
     assert not errors, f"RU-07 paginafouten: {errors}"
@@ -321,7 +367,7 @@ def main():
     print(f"Releasegate upgrade {BASE_REF} → {NEW_VERSION}: RU-01..07 PASS" +
           (" + RU-08 PASS (new offline images and exact JS)" if NEW_VERSION == "1.27.7" else "") +
           (" + RU-09 PASS (locale and appearance)" if CHECK_PREFERENCES else "") +
-          (" + RU-10 PASS (storage quota recovery)" if CHECK_QUOTA else ""))
+          (" + RU-10/11 PASS (storage quota recovery and rollback)" if CHECK_QUOTA else ""))
 
 
 if __name__ == "__main__":

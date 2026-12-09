@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.204';
+const APP_VERSION = '1.27.205';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -25,6 +25,11 @@ const MODELS_CACHE = 'aviandra-models-v1';
 // een vast "/..." (L-027: één bron, hier de locatie van de SW zelf).
 const SCOPE_PATH = new URL('./', self.location).pathname;
 const atScope = path => SCOPE_PATH + path;
+
+// De offlinebasis is circa 12 MB. Houd ook ruimte vrij voor een tweede shell.
+const UPDATE_RESERVE = 16 * 1024 * 1024;
+const MEDIA_EVICTION_BATCH = 16;
+const DOWNLOADABLE_MEDIA = ['assets/species/audio/', 'assets/showcase/', 'assets/species/illustrations/', 'assets/species/'].map(atScope);
 
 // ── Bestanden die offline beschikbaar moeten zijn ──────────────────────────
 // Suncalc wordt via CDN geladen; als het offline niet beschikbaar is,
@@ -280,17 +285,37 @@ self.addEventListener('install', event => {
 
 const isQuotaExceeded = error => error?.name === 'QuotaExceededError' || /quota exceeded/i.test(error?.message ?? '');
 
+function downloadableMediaTier(request) {
+  const url = new URL(typeof request === 'string' ? request : request.url, self.location.origin);
+  return url.origin === self.location.origin ? DOWNLOADABLE_MEDIA.findIndex(prefix => url.pathname.startsWith(prefix)) : -1;
+}
+
 async function downloadableMedia(cache) {
   // Ruim gidsaudio eerst op zodat reeds beschikbare gidsfoto's zo lang mogelijk blijven.
-  const tiers = ['assets/species/audio/', 'assets/showcase/', 'assets/species/illustrations/', 'assets/species/'].map(atScope);
-  const groups = tiers.map(() => []);
+  const groups = DOWNLOADABLE_MEDIA.map(() => []);
   for (const request of await cache.keys()) {
-    const url = new URL(request.url);
-    if (url.origin !== self.location.origin) continue;
-    const tier = tiers.findIndex(prefix => url.pathname.startsWith(prefix));
+    const tier = downloadableMediaTier(request);
     if (tier !== -1) groups[tier].push(request);
   }
   return groups.flat();
+}
+
+async function availableStorage() {
+  try {
+    const {quota, usage} = await self.navigator.storage.estimate();
+    return Number.isFinite(quota) && Number.isFinite(usage) ? quota - usage : Infinity;
+  } catch {
+    return Infinity;
+  }
+}
+
+async function reserveUpdateSpace() {
+  if (await availableStorage() >= UPDATE_RESERVE) return;
+  const media = await caches.open(MEDIA_CACHE);
+  const disposable = await downloadableMedia(media);
+  while (disposable.length && await availableStorage() < UPDATE_RESERVE) {
+    await Promise.all(disposable.splice(0, MEDIA_EVICTION_BATCH).map(request => media.delete(request)));
+  }
 }
 
 async function precacheAppShell() {
@@ -307,7 +332,7 @@ async function precacheAppShell() {
         disposable = await downloadableMedia(media);
       }
       while (disposable.length) {
-        const batch = disposable.splice(0, 16);
+        const batch = disposable.splice(0, MEDIA_EVICTION_BATCH);
         await Promise.all(batch.map(request => media.delete(request)));
         recoveredSpace = true;
         try {
@@ -445,6 +470,7 @@ self.addEventListener('activate', event => {
         }
       }
       await purgeRetiredGuideMedia();
+      await reserveUpdateSpace().catch(error => console.warn('[SW] Bijwerkruimte niet gereserveerd', error?.message));
       // Neem meteen beheer over alle open tabs
       await self.clients.claim();
       // Een pagina van vóór 1.18.0 toont zijn updatemelding op dit bericht.
@@ -599,7 +625,7 @@ async function cacheFirstMedia(request) {
 
   try {
     const response = await fetch(request);
-    if (response.ok) {
+    if (response.ok && (downloadableMediaTier(request) < 0 || await availableStorage() >= UPDATE_RESERVE)) {
       cache.put(request, response.clone()).catch(error => {
         if (!isQuotaExceeded(error)) console.warn('[SW] Mediabestand niet gecachet', error?.message);
       });
