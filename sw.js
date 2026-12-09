@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.202';
+const APP_VERSION = '1.27.203';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -266,7 +266,8 @@ async function writeUpdateProbe(phase, detail = '') {
   if (!enabled.includes(self.location.hostname)) return;
   try {
     const cache = await caches.open('aviandra-update-proef');
-    await cache.put(atScope('src/services/update-probe.json'), new Response(
+    const probeKey = ['src', 'services', 'update-probe.json'].join('/');
+    await cache.put(atScope(probeKey), new Response(
       JSON.stringify({ version: APP_VERSION, phase, detail, time: Date.now() })
     ));
   } catch { /* De proefregistratie bepaalt het installatieresultaat niet. */ }
@@ -301,7 +302,8 @@ async function precacheAppShell(cache) {
   const batchSize = 16;
   for (let start = 0; start < PRECACHE_URLS.length; start += batchSize) {
     await Promise.all(PRECACHE_URLS.slice(start, start + batchSize).map(async url => {
-      const response = await fetch(url, {cache:'reload', credentials:'same-origin', redirect:'manual'});
+      const response = await fetch(url, {cache:'reload', credentials:'same-origin', redirect:'manual'})
+        .catch(error => { throw new Error('[SW] Netwerkfout offlinebasis ' + url + ': ' + error.message); });
       if (!response.ok || response.redirected) {
         const status = response.type === 'opaqueredirect' ? 'redirect' : response.status;
         throw new Error('[SW] Offlinebasis ' + url + ': ' + status);
@@ -310,7 +312,8 @@ async function precacheAppShell(cache) {
       if (url !== atScope('') && url !== atScope('index.html') && /^text\/html\b/i.test(mime)) {
         throw new Error('[SW] Offlinebasis ' + url + ': HTML in plaats van een runtimebestand');
       }
-      await cache.put(url, response);
+      await cache.put(url, response)
+        .catch(error => { throw new Error('[SW] Cachefout offlinebasis ' + url + ': ' + error.message); });
     }));
   }
 }
