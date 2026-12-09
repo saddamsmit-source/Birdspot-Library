@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 16,
+  "behandeld": 17,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 16,
-  "technisch_getoetst": 16,
-  "eigenaar_geaccepteerd": 15,
-  "volgende_id": "sp017"
+  "behandeld_met_open_inhoudspunten": 17,
+  "technisch_getoetst": 17,
+  "eigenaar_geaccepteerd": 16,
+  "volgende_id": "sp018"
  },
  "batches": [
   {
@@ -152,9 +152,19 @@
    "bereik": "sp016",
    "datum": "2026-12-09",
    "dossier": "docs/catalogus/CATALOGUS_B10_SP016_2026-12-09_DRAFT.md",
+   "status": "GEACCEPTEERD — werkcheckpoint 18b63ea56e6d73a1c10920c7f585fb9178ea661c (afronding in B11, dossier §12)",
+   "release": "HOLD",
+   "basis": "e401f22066276bfeecfa9a9b99388f4e66299dc8",
+   "ci": "64/64 op 18b63ea na één herhaling van de offlinecheck (live)"
+  },
+  {
+   "id": "B11",
+   "bereik": "sp017",
+   "datum": "2026-12-09",
+   "dossier": "docs/catalogus/CATALOGUS_B11_SP017_2026-12-09_DRAFT.md",
    "status": "DRAFT — wacht op onafhankelijke controle en eigenaarakkoord",
    "release": "HOLD",
-   "basis": "e401f22066276bfeecfa9a9b99388f4e66299dc8"
+   "basis": "18b63ea56e6d73a1c10920c7f585fb9178ea661c"
   }
  ],
  "soorten": {
@@ -514,10 +524,10 @@
     "maten": "ONGEWIJZIGD, per bron vastgelegd (lengte en spanwijdte volgens norm §1.1; gewicht B10-1)",
     "kleden": "AANGEVULD (nekvlek tegen kruin concreet; juveniel onderstaart en detailfotokenmerken; jaarling was leeg)",
     "leefgebied": "AANGEVULD (Boerenland, B10-8; verspreiding Sovon)",
-    "leefwijze": "GECORRIGEERD (eileg half april–eind mei; nest ongeveer helft nieuw, voorkeur loofbomen; 'noten' en 'zachter hout' zonder bron verwijderd; ouderzorg; trek; roffel tegen roep)",
+    "leefwijze": "GECORRIGEERD (eileg half april–eind mei; nest ongeveer helft nieuw, voorkeur loofbomen; 'noten' en 'zachter hout' zonder bron verwijderd; ouderzorg; trek; roffel tegen roep); afronding B11: voorkeur zachte houtsoorten zoals berk (VB), frequentie nieuwe holte volgens Sovon",
     "status": "Standvogel, geen Rode Lijst; trend broed- en wintervogels per meetperiode (Sovon)",
     "vergelijkingen": "Jong Grote–Middelste: onderstaart dof rood, jeugdrui, kijkhoek in tip; vluchtvergelijk kijkhoek in tip; overige paren ongewijzigd; eerste suggesties ongewijzigd",
-    "kaart": "PARTIALLY TESTED (totaal exact 32181; maand 12/12; 0/6 vakken exact; B01-8)",
+    "kaart": "PARTIALLY TESTED (totaal exact 32181; maand 12/12; 0/6 vakken exact; geen verifieerbare aanvulling; B10-10, B01-8)",
     "anwb": "NOT TESTED",
     "taal": "NOT TESTED op catalogustak"
    },
@@ -530,13 +540,46 @@
     "B10-6",
     "B10-7",
     "B10-8",
-    "B10-9",
     "B10-10",
     "B10-11",
     "B06-11",
     "B01-8"
    ],
    "fotoDossier": "B10 §7"
+  },
+  "sp017": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 9015784)",
+    "herkenning": "AANGEVULD: fieldmarks rug en vleugels; keyMarks en quickPrimary ongewijzigd (F3)",
+    "maten": "ONGEWIJZIGD, per bron vastgelegd (lengte en spanwijdte norm §1.1; gewicht B11-3)",
+    "kleden": "GECORRIGEERD (vrouwtje: lichte voorkruin en zwarte achterkruin i.p.v. 'lichte kruin'; man voorhoofd en zwarte rand; juveniel variatie in rood en geslacht; jaarling was leeg)",
+    "leefgebied": "Verspreiding per Sovon; onbewezen 'landgoederen' en 'vochtige bossen' geschrapt; labels ongewijzigd (B11-8)",
+    "leefwijze": "GECORRIGEERD (eileg half april–half mei; nest; voedsel; 'voeren' wordt 'begeleiden' 14–28 dagen; roep met seizoen)",
+    "status": "Standvogel, geen Rode Lijst; broedtrend per meetperiode (Sovon); geen wintertrend",
+    "vergelijkingen": "Vrouwtjespaar kop gecorrigeerd; Kleine–Middelste tip leeftijd; overige ongewijzigd; eerste suggesties ongewijzigd; rolcontrole B11-7",
+    "kaart": "PARTIALLY TESTED (totaal 1635 tegen 1584, drempel 5; maand 12/12; 1/6 vakken consistent; B11-9, B01-8)",
+    "anwb": "NOT TESTED",
+    "taal": "NOT TESTED op catalogustak"
+   },
+   "open": [
+    "B11-1",
+    "B11-2",
+    "B11-3",
+    "B11-4",
+    "B11-5",
+    "B11-6",
+    "B11-7",
+    "B11-8",
+    "B11-9",
+    "B11-10",
+    "B11-11",
+    "B11-12",
+    "B11-13",
+    "B10-7",
+    "B06-11",
+    "B01-8"
+   ],
+   "fotoDossier": "B11 §7"
   }
  },
  "opgeloste_punten": [
@@ -545,7 +588,9 @@
   "B04-5 (R1)",
   "B04-6 (besluit)",
   "B04-11 (besluit)",
-  "B09-9 (BirdGuides 'From above', onafhankelijk gecontroleerd door ChatGPT; Claude client_error)"
+  "B09-9 (BirdGuides 'From above', onafhankelijk gecontroleerd door ChatGPT; Claude client_error)",
+  "B10-9 (onafhankelijke live broncontrole Vogelbescherming, ChatGPT)",
+  "B10-5 deels (flank- en buikstrepen bevestigd; overlap onderstaartkleur open)"
  ],
  "eigenaarbesluiten": [
   {
@@ -637,6 +682,11 @@
    "datum": "2026-12-09",
    "punt": "B09-R1",
    "besluit": "Geaccepteerd als werkcheckpoint op e401f22; B09-9 opgelost met BirdGuides-passage; verder met B10 sp016"
+  },
+  {
+   "datum": "2026-12-09",
+   "punt": "B10",
+   "besluit": "Geaccepteerd als werkcheckpoint op 18b63ea; nest sp016 met voorkeur zachte houtsoorten (VB) en frequentie volgens Sovon; kaart zonder verifieerbare aanvulling; B10-7 naar appspoor; verder met B11 sp017"
   }
  ]
 }

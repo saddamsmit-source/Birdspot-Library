@@ -793,10 +793,10 @@ export const GUIDE_COMPARISONS = [
     label: 'Grote en Kleine Bonte Specht · vrouwtje',
     birds: [
       {id: 'sp016', source: 'grote-bonte-specht', plumage: 'adult_f', marks: 'Geen rood op de kop. Grote witte schoudervlekken en rode onderstaart.'},
-      {id: 'sp017', source: 'kleine-bonte-specht', plumage: 'adult_f', marks: 'Lichte kruin zonder rood. Dwarsgestreepte rug en geen rode onderstaart.'},
+      {id: 'sp017', source: 'kleine-bonte-specht', plumage: 'adult_f', marks: 'Licht voorhoofd en voorkruin, zwarte achterkruin, geen rood. Dwarsgestreepte rug en geen rode onderstaart.'},
     ],
     rows: [
-      {label: 'Kop', values: ['Zwarte kruin, geen rood', 'Lichte kruin, geen rood']},
+      {label: 'Kop', values: ['Zwarte kruin, geen rood', 'Lichte voorkruin, zwarte achterkruin; geen rood']},
       {label: 'Rug', values: ['Twee grote witte schoudervlekken', 'Zwart-wit dwarsgestreept']},
       {label: 'Onderstaart en formaat', values: ['Rode onderstaart; groter', 'Geen rode onderstaart; musformaat']},
     ],
@@ -822,7 +822,7 @@ export const GUIDE_COMPARISONS = [
       {label: 'Veren onder de staart', values: ['Geen roze of rood', 'Zalmroze']},
       {label: 'Rood op de kop', values: ['Volwassen mannetje heeft een rood petje; vrouwtje mist rood', 'Rode kruin bij beide geslachten']},
     ],
-    "tip": "Kijk eerst naar de rug en schouder. Een rood petje komt bij beide voor. Gebruik formaat alleen wanneer je een referentie hebt."
+    "tip": "Kijk eerst naar de rug en schouder. Een rood petje komt bij beide voor; bij jonge Kleine Bonte Spechten varieert het rood en kan het ontbreken. Gebruik formaat alleen wanneer je een referentie hebt."
   },
   {
     "label": "Zwarte en Groene Specht · volwassen",

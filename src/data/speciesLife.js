@@ -217,7 +217,7 @@ export const LIFE = Object.freeze({
  "sp016": {
   "breeding": {
    "period": "apr–jun; eileg half april tot eind mei",
-   "nest": "Zelfgehakte holte met rond invlieggat, in dode of levende bomen, bij voorkeur loofbomen. In ongeveer de helft van de gevallen een nieuwe holte; soms jarenlang dezelfde.",
+   "nest": "Zelfgehakte holte met rond gat, in dode of levende bomen, bij voorkeur loofbomen en zachte houtsoorten zoals berk. In ongeveer de helft van de gevallen een nieuwe holte; soms jarenlang dezelfde.",
    "eggs": "meestal 5–7",
    "incubation": "10–12 dagen",
    "fledging": "20–23 dagen",
@@ -231,18 +231,18 @@ export const LIFE = Object.freeze({
  },
  "sp017": {
   "breeding": {
-   "period": "apr–mei",
-   "nest": "Holte in dode tak of zacht, rottend hout, vaak berk, wilg of populier.",
+   "period": "apr–mei; eileg half april tot half mei",
+   "nest": "Zelfgehakte holte met een kleine, ronde opening, meestal in een dode loofboom of een dood deel van een levende loofboom. Vooral zachthout zoals berk, populier of wilg, soms beuk. Maakt vrijwel steeds een nieuwe holte.",
    "eggs": "meestal 5–6",
    "incubation": "10–11 dagen",
    "fledging": "21–25 dagen",
    "broods": "1",
    "months": "apr-mei"
   },
-  "diet": "Insecten en larven op stammen en twijgen; in de winter ook vruchten.",
-  "behaviour": "Foerageert vaak hoog aan dunne takken. Ouders voeren uitgevlogen jongen nog 14–28 dagen.",
-  "migration": "Standvogel; buiten broedtijd een ruimer voedselgebied.",
-  "voice": "Hoge snelle reeks kie-roepen. Roffel langer en zachter dan bij Grote Bonte Specht, naaimachineachtig."
+  "diet": "Hoofdzakelijk insecten; ’s winters ook wel fruit.",
+  "behaviour": "Klimt behendig langs stammen en takken, vaak hoog in de kroon op dunne takken. Zoekt in herfst en winter ook buiten het territorium voedsel, niet zelden samen met mezen. Golvende vlucht. Na het uitvliegen begeleiden de ouders de jongen nog zo’n 14–28 dagen.",
+  "migration": "Standvogel: blijft in Nederland het hele jaar in het broedgebied; zoekt in herfst en winter ook voedsel buiten het eigen territorium.",
+  "voice": "Roep schel, hoog en snel: kie-kie-ki-ki-ki-ki-ki, vooral in de broedtijd vanaf maart en in de nazomer; de rest van het jaar zwijgzaam. Roffel langer en zachter dan bij Grote Bonte Specht, meer als een naaimachine."
  },
  "sp018": {
   "breeding": {

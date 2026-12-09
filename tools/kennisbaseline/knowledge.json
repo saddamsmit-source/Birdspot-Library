@@ -5391,6 +5391,50 @@
       "edition": "online soortpagina, geraadpleegd 09-12-2026",
       "checked": "2026-12-09",
       "certainty": "hoog"
+    },
+    "BZ_KBS": {
+      "register": "F3 · leeftijd en rui",
+      "label": "Blasco-Zumeta & Heinze — Pico menor (Dendrocopos minor)",
+      "publisher": "Javier Blasco-Zumeta en Gerd-Michael Heinze (Aranzadi)",
+      "url": "https://monteriza.aranzadi.eus/wp-content/uploads/aves/265.dendrocopos-minor.pdf",
+      "scope": "Spanje (Pina de Ebro, Ebrovallei)",
+      "confirms": "14–15 cm; man rode kruin; vrouw lichte kruin, soms veren met roze of roodachtige punt; juvenielen alleen in uitgesproken gevallen op geslacht; heel jonge mannetjes soms zonder rood; juveniel witte top handpennen; 1e kj herfst/2e kj voorjaar contrast vleugeldekveren; volwassen soms een handpendekveer behouden",
+      "edition": "online soortfiche (pdf), geraadpleegd 09-12-2026",
+      "checked": "2026-12-09",
+      "certainty": "hoog"
+    },
+    "HBW_KBS": {
+      "register": "F3 · kleed",
+      "label": "Handbook of the Birds of the World — Lesser Spotted Woodpecker (Dryobates minor)",
+      "publisher": "Lynx Edicions / Cornell Lab (Birds of the World)",
+      "url": "https://www.hbw.com/node/56214",
+      "scope": "Wereldwijd, alle ondersoorten",
+      "confirms": "man wit tot lichtbruin voorhoofd, rode kruin smal zwart omrand, zwarte nek; vrouw wit tot lichtbruine voorkruin, zwarte zij- en achterkruin; juveniel doffer, licht voorhoofd met donkere punten, zwaarder maar vager gestreept, jong mannetje grijs gevlekt roze-rode voorkruin, jong vrouwtje lichte voorkruin met donkere punten",
+      "edition": "soortbeschrijving, gelezen via zoekfragment 09-12-2026",
+      "checked": "2026-12-09",
+      "certainty": "middel (fragment, volledige tekst achter betaalmuur)"
+    },
+    "OB_KBS": {
+      "register": "F3 · kleed",
+      "label": "Oiseaux-Birds — Lesser Spotted Woodpecker",
+      "publisher": "Oiseaux-Birds",
+      "url": "https://oiseaux-birds.com/card-lesser-spotted-woodpecker.html",
+      "scope": "Europa, met ondersoorten",
+      "confirms": "gewicht 16–26 g (afhankelijk van ondersoort); vrouw licht getinte voorkruin; onderstaartdekveren vaak zwart gevlekt; juveniel doffer, jong mannetje paarsrode voorkruin, jong vrouwtje lichte voorkruin met enkele roodachtige punten",
+      "edition": "online soortkaart, geraadpleegd 09-12-2026",
+      "checked": "2026-12-09",
+      "certainty": "middel"
+    },
+    "BTO_KBS": {
+      "register": "F2 · spechten",
+      "label": "BTO BirdFacts — Lesser Spotted Woodpecker",
+      "publisher": "British Trust for Ornithology",
+      "url": "https://www.bto.org/understanding-birds/birdfacts/lesser-spotted-woodpecker",
+      "scope": "Groot-Brittannië (ringgegevens)",
+      "confirms": "gewicht volwassen 20,7 g (19–22,5 g, n=59); juveniel 20,5 g",
+      "edition": "online soortpagina, geraadpleegd 09-12-2026",
+      "checked": "2026-12-09",
+      "certainty": "hoog"
     }
   },
   "sp021": {
@@ -9907,6 +9951,15 @@
         "field": "Broedduur en legsel",
         "source": "Vogelbescherming en Sovon: broedduur 10–12 dagen; Vogelbescherming legsel meestal 5–7. BTO (Groot-Brittannië): broedduur 14–16 dagen, legsel 4–6.",
         "app": "Nederlandse waarden van Vogelbescherming en Sovon."
+      },
+      {
+        "sources": [
+          "SOV_GROTE_BONTE_SPECHT",
+          "VB_GBS"
+        ],
+        "field": "Nieuwe nestholte",
+        "source": "Sovon: in ongeveer de helft van de gevallen een nieuw hol, kan ook jarenlang in een oud hol broeden. Vogelbescherming: gebruikt jaarlijks een nieuwe nestplek; voorkeur voor zachte houtsoorten zoals berk.",
+        "app": "Frequentie volgens Sovon; houtvoorkeur van Vogelbescherming opgenomen."
       }
     ],
     "open": []
@@ -24604,32 +24657,42 @@
     "detail": [
       {
         "topic": "geslacht",
-        "text": "Bij volwassen Kleine Bonte Spechten heeft het mannetje een rode kruin, het vrouwtje niet.",
+        "text": "Volwassen mannetje met een rode kruin, smal zwart omrand, en een licht voorhoofd. Volwassen vrouwtje zonder rood: lichte voorkruin, zwarte zij- en achterkruin; soms enkele kruinveren met een roze punt.",
         "sources": [
           "VB_KLEINE_BONTE_SPECHT",
-          "RSPB_KLEINE_BONTE_SPECHT"
+          "RSPB_KLEINE_BONTE_SPECHT",
+          "HBW_KBS",
+          "BZ_KBS"
         ]
       },
       {
         "topic": "leeftijd",
-        "text": "Juvenielen kunnen afwijken van de volwassen vogels. Leg leeftijd niet alleen vast op grond van een eventuele rode kruin.",
+        "text": "Jonge vogels zijn doffer, met een deels donker gepunt voorhoofd. Het rood op de kruin varieert; alleen uitgesproken gevallen zijn op geslacht te brengen, en heel jonge mannetjes kunnen nog geen rood hebben.",
         "sources": [
-          "WT_KLEINE_BONTE_SPECHT",
-          "VB_GBS"
+          "HBW_KBS",
+          "BZ_KBS",
+          "OB_KBS"
+        ]
+      },
+      {
+        "topic": "leeftijd",
+        "text": "Na de jeugdrui tot het tweede voorjaar lijken ze op volwassen vogels. Alleen op een scherpe detailfoto of in de hand is contrast tussen geruide en juveniele vleugeldekveren te zien.",
+        "sources": [
+          "BZ_KBS"
         ]
       }
     ],
     "voice": [
       {
         "kind": "roep",
-        "text": "Een hoge, snelle reeks herhaalde kie-tonen.",
+        "text": "Schel, hoog en snel kie-kie-ki-ki-ki, vooral in de broedtijd vanaf maart en in de nazomer; de rest van het jaar zwijgzaam.",
         "sources": [
           "VB_KLEINE_BONTE_SPECHT"
         ]
       },
       {
         "kind": "roffel",
-        "text": "Doorgaans langer en zachter dan bij de Grote Bonte Specht.",
+        "text": "Langer en zachter dan bij de Grote Bonte Specht, meer als een naaimachine.",
         "sources": [
           "VB_KLEINE_BONTE_SPECHT"
         ]
@@ -24663,9 +24726,10 @@
       },
       {
         "kind": "trend",
-        "text": "Het aantal broedvogels neemt sinds 1990 toe.",
+        "text": "Het aantal broedvogels neemt sinds 1990 toe, ook in de laatste 12 jaar. Vogelbescherming noemt regio’s waar het minder goed gaat.",
         "sources": [
-          "SOV_KLEINE_BONTE_SPECHT"
+          "SOV_KLEINE_BONTE_SPECHT",
+          "VB_KLEINE_BONTE_SPECHT"
         ]
       }
     ],
@@ -24676,6 +24740,14 @@
         "sources": [
           "VB_KLEINE_BONTE_SPECHT",
           "RSPB_KLEINE_BONTE_SPECHT"
+        ]
+      },
+      {
+        "kind": "broeden",
+        "text": "Eén legsel van meestal 5–6 eieren; eileg half april tot half mei. Broedduur 10–11 dagen, jongen 21–25 dagen in het nest en daarna zo’n 14–28 dagen begeleid door de ouders.",
+        "sources": [
+          "SOV_KLEINE_BONTE_SPECHT",
+          "VB_KLEINE_BONTE_SPECHT"
         ]
       }
     ],
@@ -24726,7 +24798,28 @@
         }
       ]
     },
-    "discrepancies": [],
+    "discrepancies": [
+      {
+        "sources": [
+          "BZ_KBS",
+          "HBW_KBS",
+          "RSPB_KLEINE_BONTE_SPECHT",
+          "VB_KLEINE_BONTE_SPECHT"
+        ],
+        "field": "Kruin vrouwtje",
+        "source": "Blasco-Zumeta & Heinze (Spanje): lichte kruin, soms veren met roze of roodachtige punt. HBW: lichte voorkruin, zwarte zij- en achterkruin. RSPB: kruin zwart. Vogelbescherming: helemaal geen rood.",
+        "app": "Lichte voorkruin en zwarte achterkruin (HBW, RSPB); enkele roze punten als uitzondering (BZ). Het vastgezette kenmerk 'lichte of zwarte kruin' blijft staan (F3)."
+      },
+      {
+        "sources": [
+          "BTO_KBS",
+          "OB_KBS"
+        ],
+        "field": "Gewicht",
+        "source": "BTO (Groot-Brittannië): volwassen 20,7 g, 19–22,5 g (n=59). Oiseaux-Birds: 16–26 g, afhankelijk van ondersoort.",
+        "app": "17–25 g blijft staan: verschillende populaties, niet blind combineren (§1)."
+      }
+    ],
     "open": [
       "Een overtuigende foto van een zelfstandig herkenbaar juveniel ontbreekt in de gids.",
       "De bestaande foto bij de nestholte is geen voldoende scherpe vrijevluchtvergelijking; geen foto kunstmatig als vrije vlucht labelen.",

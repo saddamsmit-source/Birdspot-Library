@@ -6,7 +6,7 @@
 | Basis en herstelpunt | `e401f22066276bfeecfa9a9b99388f4e66299dc8` (B09-R1, eigenaarakkoord, CI 64/64 na één herhaling van mobile-field-qa) |
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Omvang | sp016: soortrecord, kennisprofiel, Leefwijze. Vergelijkingen met Middelste Bonte Specht (sp020) en Kleine Bonte Specht (sp017), inclusief het vluchtvergelijk van de drie soorten. Volgende soort: sp017 Kleine Bonte Specht |
-| Status | **DRAFT — wacht op onafhankelijke controle en eigenaarakkoord** · 16/597 behandeld · 15 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **Eigenaarakkoord B10 — werkcheckpoint `18b63ea56e6d73a1c10920c7f585fb9178ea661c`** (CI 64/64 na één herhaling van de offlinecheck); afronding in §12 · 16/597 behandeld · 16 geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Inventaris vóór de wijziging (app op `e401f22`, 390 px)
 
@@ -51,7 +51,7 @@ F3/REV2-uitgangspunt: paren en foto's volgens eigenaarbesluit B (24-11-2026). De
 | `distribution` | "Bossen, parken en boomrijke tuinen verspreid over Nederland." | heel Nederland waar bomen staan; talrijkst op bosrijke zandgronden; sinds 1975 ook opener delen zoals boerenland met lanen en bosjes | SOV, VB_GBS | Waar |
 | `size` | ca. 22–25 cm · ca. 35–40 cm · 70–98 g | ongewijzigd (§5) | — | Overzicht |
 | Leefwijze `period` | "apr–jun; eileg vanaf begin april" | "apr–jun; eileg half april tot eind mei" | SOV (VB: broedt vanaf begin april) | Leefwijze |
-| Leefwijze `nest` | "… doorgaans jaarlijks nieuw en liefst in zachter hout." | holte met rond invlieggat in dode of levende bomen, voorkeur loofbomen; ongeveer de helft nieuw, soms jarenlang dezelfde | SOV, VB_GBS | Leefwijze |
+| Leefwijze `nest` | "… doorgaans jaarlijks nieuw en liefst in zachter hout." | holte met rond gat in dode of levende bomen, voorkeur loofbomen en (afronding §12) zachte houtsoorten zoals berk; ongeveer de helft nieuw, soms jarenlang dezelfde | SOV, VB_GBS | Leefwijze |
 | Leefwijze `diet` | "… plus noten." | voorjaar/zomer insecten; winter zaden uit dennen- en sparrenkegels en voer op voedertafels; ook eieren en jongen van andere vogels | VB_GBS | Leefwijze |
 | Leefwijze `behaviour` | klimt; golvende vlucht; ~10 dagen voedsel na uitvliegen | + zoekt voedsel in schors en bast; roffelt vroeg in het voorjaar voor het territorium; ouders verdelen de uitgevlogen jongen en voeren ze ~10 dagen | VB_GBS | Leefwijze |
 | Leefwijze `migration` | blijven meestal; jongen zwerven | blijven in of nabij broedgebied; jongen zwerven in het najaar, aug–okt soms trek, mogelijk deels lokaal | SOV, VB_GBS | Leefwijze |
@@ -137,7 +137,7 @@ Referentie voor beeldproductie. Alleen brononderbouwde kenmerken; wat een bron n
 | Maandlaag (bandbreedte) | 12/12 maandtotalen binnen de band (zichtbaar + afgeschermde vakken × 1–4) |
 | Vakken (exact, jaarrond tegen GBIF) | 1037: 2456 tegen 2317 (+139) · 1168: 1853 tegen 2253 (−400) · 1102: 1832 tegen 1866 (−34) · 1166: 262 tegen 442 (−180) · 1039: 1397 tegen 1050 (+347) · 1103: 1019 tegen 856 (+163). Maandlaag per vak telt op tot het jaarrondgetal |
 | Duiding | 6/6 vakken wijken af, in beide richtingen. Het gelijke totaal bij ongelijke vakken geeft een aanwijzing voor een mogelijke verschuiving in de vaktoewijzing; oorzaak en volledigheid blijven open onder B01-8. Vak 1168 is opnieuw laag (ook Bosuil, Steenuil, Ransuil). Vakgrenzen in de query zijn inclusief; dat verklaart geen verschillen van deze omvang |
-| Aanvulling | Niet nodig (totaal gelijk). Geen kaartdata gewijzigd; persoonlijke waarnemingen en gevoelige locaties niet geraakt |
+| Aanvulling | Geen verifieerbare aanvulling vastgesteld (afronding §12). De totalen komen overeen; zes onderzochte vakken wijken af; oorzaak en volledigheid open onder B10-10 en B01-8. Geen kaartdata gewijzigd; persoonlijke waarnemingen en gevoelige locaties niet geraakt |
 
 Bewijs: `b10/kaartcontrole_gbif_maanden.json`.
 
@@ -151,6 +151,7 @@ Bewijs: `b10/kaartcontrole_gbif_maanden.json`.
 | Legsel | VB 5–7 tegen BTO 4–6 (GB) | VB |
 | Begin broeden | VB "vanaf begin april" tegen SOV "eileg half april tot eind mei" | SOV voor eileg |
 | Wie broedt | VB man en vrouw tegen BTO vooral vrouw | niet in de app opgenomen |
+| Nieuwe nestholte (§12) | SOV ongeveer de helft nieuw, soms jarenlang hetzelfde hol; VB jaarlijks een nieuwe nestplek | Sovon voor de frequentie; VB voor de houtvoorkeur (zachte houtsoorten zoals berk) |
 
 ## 10. Open punten B10
 
@@ -182,3 +183,16 @@ Bewijs: `b10/kaartcontrole_gbif_maanden.json`.
 | Soortkaart vóór/na 390 en 320 px | alle nieuwe teksten zichtbaar, oude onjuiste teksten weg (`b10/sp016-na.json`); 0 paginafouten; geen overloop |
 | Paren 320/390, beide richtingen, alle rollen | sp016↔sp020 en sp016↔sp017: 3 rijen, geen overloop, 0 fouten (`b10/paar/paren.json`) |
 | EN/DE, ANWB | NOT TESTED op deze tak |
+
+## 12. Afronding B10 (09-12-2026, ronde B11)
+
+| | |
+|---|---|
+| Besluit | Eigenaarakkoord op B10; werkcheckpoint en herstelpunt `18b63ea56e6d73a1c10920c7f585fb9178ea661c`, CI 64/64 na één herhaling van de offlinecheck (`live`) |
+| B10-5 | Deels opgelost. Onafhankelijke live broncontrole bij Vogelbescherming (artikel Grote vs. Middelste, ChatGPT): Middelste is sterker gestreept op flanken en buik dan een jonge Grote. Dat staat al in de rij Onderzijde van het jongepaar. Koppatroon blijft het belangrijke kenmerk. De mate van overlap in onderstaartkleur (dof rood tegen roze) blijft open |
+| B10-9 | Opgelost met de onafhankelijke live broncontrole (ChatGPT). Eigen raadpleegwijze Claude, apart: WebFetch op 09-12-2026. De soortpagina gaf bij B10 een opgeslagen kopie van 30-11-2026 terug; bij de herhaling in B11 gaf de tool geen ophaaldatum en kon niet vaststellen of het live was. Het artikel gaf in B11 een opgeslagen kopie (artikel 15-07-2020, zijbalk 2026). Claude heeft dus geen bewezen live raadpleging |
+| Nest (correctie) | In B10 schrapte ik "liefst in zachter hout" als onbewezen. Dat was onjuist: Vogelbescherming noemt "een voorkeur voor zachte houtsoorten, zoals berken" en "een wat zachtere boomsoort". Nu opgenomen als brononderbouwde voorkeur. Frequentie nieuwe holte volgens Sovon (ongeveer de helft; soms jarenlang hetzelfde hol); Vogelbescherming zegt "jaarlijks een nieuwe nestplek". Verschil vastgelegd in §9 en in het kennisprofiel (`discrepancies`) |
+| Kaart | Geen verifieerbare aanvulling vastgesteld. Totalen gelijk; zes onderzochte vakken wijken af; oorzaak en volledigheid open onder B10-10 en B01-8. Ook in `b10/kaartcontrole_gbif_maanden.json` |
+| B10-7 | Bewijs bewaard voor het aparte appspoor: `b10/b10-7_rol_vrouwtje.json` met schermen `b10/paar/sp016-sp020-r1-{320,390}.png` en `b10/paar/sp020-sp016-r1-{320,390}.png`. Bij gekozen rol "Vrouwtje" toont de app in beide richtingen de tabel en tip van het jongepaar (tabelkop "Juveniel" vanaf Grote, "Volwassen" vanaf Middelste). Geen catalogusdata gewijzigd |
+| Schermbewijs nest | `b10/sp016-status-afronding-390.png`, `b10/sp016-afronding.json` |
+| Open | B10-1 t/m B10-4, B10-5 (alleen overlap onderstaartkleur), B10-6, B10-7 (appspoor), B10-8, B10-10, B10-11, B06-11, B01-8 |

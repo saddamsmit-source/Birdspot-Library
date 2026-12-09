@@ -190,6 +190,6 @@
    "oordeel": "app hoger (+163); ligt direct onder 1039"
   }
  ],
- "aanvulling": "Niet nodig: het GBIF-totaal is gelijk aan de jaarrondsom. Geen kaartdata gewijzigd; persoonlijke waarnemingen niet geraakt.",
- "conclusie": "Taxon klopt (2477968, ACCEPTED). Totaal exact: GBIF 32181 = jaarrondsom 32181 (90 vakken). Maandlaag: 12/12 maandtotalen binnen de band (bandbreedte; afgeschermde vakken tellen 1–4). Vakken: 6/6 afwijkend, in beide richtingen (+139, −400, −34, −180, +347, +163); maandlaag per vak gelijk aan jaarrond. Het gelijke totaal bij ongelijke vakken geeft een aanwijzing voor een mogelijke verschuiving in de vaktoewijzing; oorzaak en volledigheid blijven open onder B01-8. Vak 1168 is opnieuw laag."
+ "aanvulling": "Geen verifieerbare aanvulling vastgesteld. De totalen komen overeen (GBIF 32.181 = jaarrondsom 32.181); zes onderzochte vakken wijken af. Oorzaak en volledigheid blijven open onder B10-10 en B01-8. Geen kaartdata gewijzigd; persoonlijke waarnemingen niet geraakt.",
+ "conclusie": "Taxon klopt (2477968, ACCEPTED). Totaal exact: GBIF 32181 = jaarrondsom 32181 (90 vakken). Maandlaag: 12/12 maandtotalen binnen de band (bandbreedte; afgeschermde vakken tellen 1–4). Vakken: 6/6 afwijkend, in beide richtingen (+139, −400, −34, −180, +347, +163); maandlaag per vak gelijk aan jaarrond. Het gelijke totaal bij ongelijke vakken geeft een aanwijzing voor een mogelijke verschuiving in de vaktoewijzing; oorzaak en volledigheid blijven open onder B10-10 en B01-8. Geen verifieerbare aanvulling vastgesteld. Vak 1168 is opnieuw laag."
 }
