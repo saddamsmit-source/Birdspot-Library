@@ -1159,15 +1159,15 @@ export const GUIDE_COMPARISONS = [
     tabLabel: 'Volwassen · vlucht en kop',
     reciprocalText: true,
     birds: [
-      {id: 'sp015', source: 'ransuil', textOnly: true, marks: 'Donkerder, met oranjegele ogen en lange oorpluimen die in vlucht meestal niet zichtbaar zijn. Strikt nachtactief; overdag hooguit op een roestplaats in bomen of struiken.'},
-      {id: 'sp255', source: 'velduil', textOnly: true, marks: 'Iets groter en lichter, met scherp afgezette zwarte vleugelpunten en zwavelgele ogen in donkere vlekken. Jaagt ook overdag laag boven open terrein.'},
+      {id: 'sp015', source: 'ransuil', textOnly: true, marks: 'Donkerder, met fijn gebandeerde vleugeltoppen, oranjegele ogen en lange oorpluimen die in vlucht meestal niet zichtbaar zijn. Jaagt vooral \'s nachts, soms overdag; vliegt op trek ook overdag.'},
+      {id: 'sp255', source: 'velduil', textOnly: true, marks: 'Iets groter en lichter, met van onderen vrijwel egaal zwarte vleugeltoppen, een witte achterrand aan de bovenvleugel en zwavelgele ogen in donkere vlekken. Jaagt vaak overdag laag boven open terrein.'},
     ],
     rows: [
-      {label: 'Volwassen, van onderen in vlucht: vleugeltop en achterrand', values: ['Donkere vleugeltop minder scherp afgezet; geen witte achterrand', 'Donkere vleugeltop scherper afgezet; witte achterrand van de vleugel (minder duidelijk bij lichte vogels)']},
+      {label: 'Volwassen, van onderen in vlucht: vleugeltop', values: ['Fijn zwart gebandeerde vleugeltoppen', 'Vleugeltoppen vrijwel egaal zwart, alsof ze in inkt zijn gedoopt']},
       {label: 'Onderzijde', values: ['Licht roestgeel met donkere lengtestrepen', 'Lichter, meer geelachtig wit; donker vooral op keel en borst']},
       {label: 'Kop en ogen (dichtbij)', values: ['Oranjegele ogen; lange oorpluimen, zittend soms zichtbaar', 'Gele ogen in donkere vlekken tegen een licht gezicht; oorpluimen zeer kort']},
     ],
-    tip: 'Overlap: beide hebben een donkere polsvlek op de ondervleugel en zijn vaak lastig te onderscheiden. Kijk eerst naar vleugeltop en achterrand van onderen, dan naar de oogkleur. Een uil die overdag laag boven open terrein jaagt is eerder een Velduil.',
+    tip: 'Overlap: beide hebben een donkere polsvlek op de ondervleugel en zijn vaak lastig te onderscheiden. Van onderen: vleugeltop en onderzijde. Van boven: alleen de Velduil heeft een witte achterrand aan de vleugel, minder duidelijk bij lichte vogels of versleten veren. Van dichtbij: oogkleur. Dagjacht wijst eerder op Velduil, maar ook een Ransuil jaagt soms overdag en vliegt op trek overdag; combineer dat met de kenmerken die je wel ziet.',
   },
   {
     label: 'Grote Zilverreiger en Lepelaar · veldkenmerken',

@@ -174,7 +174,7 @@
    "gbif": 84,
    "jaarrond": 47,
    "maanden": "39–63",
-   "oordeel": "maandlaag en jaarrond beide te laag. 1102 ligt direct boven 1166: GBIF samen 114, jaarrond samen 114, maandlaag samen 98–134. Aanwijzing voor een mogelijke vakverschuiving tussen deze twee vakken, nu ook in de maandlaag"
+   "oordeel": "maandlaag en jaarrond beide te laag. 1102 ligt direct boven 1166: jaarrond 67 + 47 = 114; opgeslagen GBIF-controle 30 + 84 = 114; maandlaag 59–71 plus 39–63 = bandbreedte 98–134. Aanwijzing voor een mogelijke vakverschuiving; oorzaak en volledigheid open (B09-6, B01-8)"
   },
   {
    "vak": 1039,
@@ -191,5 +191,16 @@
    "oordeel": "maandlaag past; jaarrond 11 te laag. Zelfde vakpaar als bij Steenuil"
   }
  ],
- "conclusie": "Maandlaag: 12/12 maandtotalen binnen de band; 2/5 onderzochte vakken passen (1039, 1103); 1168 −4; 1102/1166 wijken in tegengestelde richting af terwijl de som overeenkomt. Jaarrondlaag: som 1300 tegen 1359; 5/5 onderzochte vakken afwijkend. De vakparen 1102/1166 en 1039/1103 zijn aanwijzingen voor een mogelijke vakverschuiving; tellingen met verschillende peildata stellen oorzaak en volledigheid niet vast. Geen kaartdata gewijzigd; onder B01-8."
+ "conclusie": "Maandlaag: 12/12 maandtotalen binnen de band; 2/5 onderzochte vakken passen (1039, 1103); 1168 488 tegen 492; 1102/1166 wijken in tegengestelde richting af, samen bandbreedte 98–134 tegen GBIF 114. Jaarrondlaag: som 1300 tegen 1359; 5/5 onderzochte vakken afwijkend; 1102 + 1166 = 114 = GBIF 114. Peildata jaarrond 08-11-2026, maand 03-12-2026, GBIF 09-12-2026. De vakparen 1102/1166 en 1039/1103 geven een aanwijzing voor een mogelijke vakverschuiving; oorzaak en volledigheid blijven open onder B09-6 en B01-8. Geen kaartdata gewijzigd.",
+ "vakpaar_1102_1166": {
+  "jaarrondlaag": "67 + 47 = 114",
+  "opgeslagen_gbif_controle": "30 + 84 = 114 (GBIF live opgevraagd 09-12-2026)",
+  "maandlaag": "59–71 plus 39–63 = bandbreedte 98–134",
+  "peildata": {
+   "jaarrondlaag": "08-11-2026",
+   "maandlaag": "03-12-2026",
+   "gbif_controle": "09-12-2026"
+  },
+  "duiding": "De tellingen geven een aanwijzing voor een mogelijke vakverschuiving tussen 1102 en 1166. Oorzaak en volledigheid blijven open onder B09-6 en B01-8."
+ }
 }

@@ -202,7 +202,7 @@ export const LIFE = Object.freeze({
  "sp015": {
   "breeding": {
    "period": "mrt–jul",
-   "nest": "In een oud nest van een andere vogel, bij voorkeur van Ekster of Zwarte Kraai, ook van roofvogels",
+   "nest": "In een oud nest van een andere vogel, bij voorkeur van Ekster of Zwarte Kraai, soms ook van Houtduif of een roofvogel; voorkeur voor naaldbomen, maar ook in loofbomen; incidenteel op de grond",
    "eggs": "Meestal 4–5, tot 8 in voedselrijke jaren; eileg half maart tot half april, in muizenjaren soms vanaf eind februari",
    "incubation": "27–28 dagen",
    "fledging": "Verlaten het nest na minstens 20 dagen, nog niet vliegvlug (takkelingen); vliegvlug na 33–35 dagen; pas daarna zelfstandig",
@@ -210,7 +210,7 @@ export const LIFE = Object.freeze({
    "months": "mrt-jul"
   },
   "diet": "Hoofdzakelijk woelmuizen, vooral veldmuizen; ook kleine vogels",
-  "behaviour": "Strikt nachtactief; jaagt boven open terrein met lage vegetatie, zoals akkers, weilanden en moerassen. Rust overdag verscholen in bomen; bij verstoring drukt hij de veren tegen het lichaam en zet de oorpluimen op, zodat hij lang en dun lijkt. Van oktober tot maart vaak in groepen op een gezamenlijke winterroest",
+  "behaviour": "Jaagt vooral 's nachts boven open terrein met lage vegetatie, zoals akkers, weilanden en moerassen; jaagt soms ook overdag en kan op trek overdag vliegen. Rust overdag verscholen in bomen; bij verstoring drukt hij de veren tegen het lichaam en zet de oorpluimen op, zodat hij lang en dun lijkt. Van oktober tot maart vaak in groepen op een gezamenlijke winterroest",
   "migration": "Volwassen vogels blijven jaarrond nabij de broedplaats; jongen zwerven soms honderden kilometers uit. In de winter komen er Ransuilen uit Noord-Europa en Rusland bij",
   "voice": "Mannetje: in het broedseizoen een laag, zacht, herhaald \"hoe\". Vrouwtje: een vibrerend \"weeeh\" bij het nest. In vlucht soms een scherp \"tik\" en vleugelklappen. Jongen bedelen met een hoog, langgerekt piepen (\"kie-jèè\") dat doet denken aan een piepende schommel, vooral na het donker"
  },

@@ -140,9 +140,11 @@
    "bereik": "sp015",
    "datum": "2026-12-09",
    "dossier": "docs/catalogus/CATALOGUS_B09_SP015_2026-12-09_DRAFT.md",
-   "status": "DRAFT — wacht op onafhankelijke controle en eigenaarakkoord",
+   "status": "DRAFT R1 — wacht op onafhankelijke controle en eigenaarakkoord",
    "release": "HOLD",
-   "basis": "6574c346d5fb465dc8312bf0ff19ba9740b0cfa6"
+   "basis": "6574c346d5fb465dc8312bf0ff19ba9740b0cfa6",
+   "revisie": "R1 · 09-12-2026",
+   "ci_b09": "64/64 op b8b9c5300b4cb5594d931722581d75e8b96631c7"
   }
  ],
  "soorten": {
@@ -474,9 +476,9 @@
     "maten": "GECORRIGEERD (ca. 35–37 cm; spanwijdte ca. 90–100 cm VB, B09-1; gewicht ca. 180–340 g Dunning, was 178–435 g)",
     "kleden": "AANGEVULD (vrouwtje en jaarling waren leeg; geslacht per kenmerk met zichtbaarheid; juveniel en rui per kenmerk)",
     "leefgebied": "ONGEWIJZIGD (bos, agrarisch, heide; B09-4)",
-    "leefwijze": "GECORRIGEERD (nest zonder 'naaldboom'; legsel 4–5 tot 8; nest ≥ 20 d / vliegvlug 33–35 d; gedrag; uitzwerven; geluid per context)",
+    "leefwijze": "GECORRIGEERD (R1: nest met voorkeur naaldbomen, ook loofbomen; jaagt vooral 's nachts, soms overdag, op trek overdag)",
     "status": "Standvogel en wintergast, Rode Lijst Kwetsbaar bevestigd; trend Sovon per periode; winterroest op landschapsniveau ('populieren' zonder bron vervangen)",
-    "vergelijkingen": "Bosuil–Ransuil behouden (kopregel gecorrigeerd); nieuw Ransuil–Velduil; eerste suggesties ongewijzigd",
+    "vergelijkingen": "Bosuil–Ransuil behouden; Ransuil–Velduil R1: rij vleugeltop van onderen (gebandeerd vs egaal zwart), witte achterrand bovenvleugel in tip; eerste suggesties ongewijzigd",
     "kaart": "PARTIALLY TESTED (maand 12/12; 2/5 vakken; vakparen 1102/1166 en 1039/1103; B01-8)",
     "anwb": "NOT TESTED",
     "taal": "NOT TESTED op catalogustak"
@@ -491,7 +493,8 @@
     "B09-7",
     "B09-8",
     "B06-11",
-    "B01-8"
+    "B01-8",
+    "B09-9"
    ],
    "fotoDossier": "B09 §7"
   }
@@ -583,6 +586,11 @@
    "datum": "2026-12-09",
    "punt": "B08 (incl. afronding)",
    "besluit": "Geaccepteerd als werkcheckpoint op 6574c34; verder met B09 sp015"
+  },
+  {
+   "datum": "2026-12-09",
+   "punt": "B09-R1",
+   "besluit": "Vier gerichte correcties sp015: vleugeltop per kijkhoek (Ransuil gebandeerd, Velduil egaal zwart), witte achterrand naar tip als bovenvleugelkenmerk Velduil, dagactiviteit genuanceerd, nestboomvoorkeur naaldbomen; kaartsamenvatting 1102/1166 exact"
   }
  ]
 }
