@@ -1,4 +1,4 @@
-"""Integrated comparisons and exact approved Stadsduif image set."""
+"""Integrated comparisons and approved pigeon illustrations."""
 import functools
 import http.server
 import json
@@ -27,17 +27,18 @@ def open_card(page, url, sid):
     return detail
 
 
-def check_pigeon(page, url):
-    media = json.loads((ROOT / 'assets/species/field-guide-media.json').read_text())['illustrations']['sp001']['photos']
-    detail = open_card(page, url, 'sp001')
+def check_pigeon(page, url, species_id, name, real_images=()):
+    media = json.loads((ROOT / 'assets/species/field-guide-media.json').read_text())['illustrations'][species_id]['photos']
+    assert len(media) == 6
+    detail = open_card(page, url, species_id)
     thumbs = detail.locator('[data-gallery-index]')
-    expect(thumbs).to_have_count(6)
-    assert thumbs.evaluate_all('buttons => buttons.map(b => new URL(b.dataset.galleryImage, location.href).pathname)') == [
-        p['image'] for p in media
-    ]
+    expect(thumbs).to_have_count(len(media) + len(real_images))
+    paths = thumbs.evaluate_all('buttons => buttons.map(b => new URL(b.dataset.galleryImage, location.href).pathname)')
+    assert paths[:len(media)] == [p['image'] for p in media]
+    assert set(paths[len(media):]) == set(real_images)
     photo = detail.locator('.sd-hero-photo')
     assert photo.evaluate('el => new URL(el.dataset.guideImage, location.href).pathname') == media[0]['image']
-    page.screenshot(path=str(OUT / 'Stadsduif-soortlink-320.png'))
+    page.screenshot(path=str(OUT / f'{name}-soortlink-320.png'))
     for index, item in enumerate(media):
         thumbs.nth(index).click()
         viewer = page.locator('.sd-photo-viewer.is-guide-viewer')
@@ -49,10 +50,10 @@ def check_pigeon(page, url):
         expect(info.locator(f'a[href="{item["reference"]["source"]}"]')).to_have_count(1)
         if index == 3:
             info.locator('summary').click()
-            page.screenshot(path=str(OUT / 'Stadsduif-vlucht-credits-320.png'))
+            page.screenshot(path=str(OUT / f'{name}-vlucht-credits-320.png'))
         viewer.locator('.signature-lightbox-close').click()
         expect(viewer).to_have_count(0)
-    print('PASS Stadsduif soortlink: zes unieke illustraties en credits', flush=True)
+    print(f'PASS {name} soortlink: zes unieke illustraties, credits en {len(real_images)} bestaande gidsfoto’s', flush=True)
 
 
 def check_comparison(page, url, left, right, count):
@@ -100,7 +101,12 @@ def main():
             with browser.new_context(viewport={'width':320, 'height':568},
                                      reduced_motion='reduce', service_workers='block') as ctx:
                 page = ctx.new_page()
-                check_pigeon(page, url)
+                check_pigeon(page, url, 'sp001', 'Stadsduif')
+                check_pigeon(page, url, 'sp002', 'Houtduif', (
+                    '/assets/species/sp002.webp',
+                    '/assets/species/plumage/sp002-flight-wingband.webp',
+                    '/assets/species/plumage/sp002-juv.webp',
+                ))
                 for ids in [('sp010', 'sp011', 3), ('sp011', 'sp010', 3),
                             ('sp012', 'sp255', 1), ('sp255', 'sp012', 1)]:
                     check_comparison(page, url, *ids)

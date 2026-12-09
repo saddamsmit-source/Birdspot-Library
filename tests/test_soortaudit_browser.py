@@ -35,6 +35,12 @@ SHOTS = ROOT / "tests" / "screenshots" / "soortaudit"
 SHOTS.mkdir(parents=True, exist_ok=True)
 (SHOTS / ".gitignore").write_text("*\n", encoding="utf-8")
 FLIGHT = json.loads((ROOT / "docs" / "fotokwaliteit" / "vluchtcontrole.json").read_text(encoding="utf-8"))["assets"]
+RELEASED_ILLUSTRATIONS = {
+    sid: entry['photos']
+    for sid, entry in json.loads((ROOT / 'assets' / 'species' / 'field-guide-media.json').read_text(encoding='utf-8'))
+    .get('illustrations', {}).items()
+    if entry['released'] and entry['photos']
+}
 ORDER = ["Hoofdfoto", "Fotostrook", "Verenkleed en vlucht"]
 SEX_WORDS = ("Mannetje", "Vrouwtje")
 
@@ -69,7 +75,8 @@ class Server(http.server.ThreadingHTTPServer):
 
 COLLECT = """() => {
   const sheet = document.querySelector('.signature-species-detail-sheet');
-  const hero = sheet.querySelector('.sd-guide-stock .sd-hero-photo img');
+  const heroButton = sheet.querySelector('.sd-guide-stock .sd-hero-photo');
+  const hero = heroButton?.querySelector('img');
   const strip = sheet.querySelector('.guide-gallery-strip');
   const thumbs = [...sheet.querySelectorAll('.guide-gallery-thumb[data-gallery-image]')];
   const photos = thumbs.map(button => {
@@ -78,7 +85,8 @@ COLLECT = """() => {
       label:button.querySelector('.guide-gallery-role').textContent, flight:button.dataset.recognitionRoles.split(' ').includes('flight')};
   });
   const parts = [hero,strip.hidden ? null : strip,sheet.querySelector('#guidePlumageHeading')];
-  return {photos, hero:hero && new URL(hero.src).pathname,
+  return {photos, hero:hero && new URL(heroButton.dataset.guideImage).pathname,
+    heroPreview:hero && new URL(hero.src).pathname,
     hasStrip:!strip.hidden,
     shown:hero && hero.complete && hero.naturalWidth > 0,
     tops:parts.map(el => el && el.getBoundingClientRect().top)};
@@ -117,11 +125,18 @@ def main():
                 layout = p.evaluate(COLLECT)
                 own = layout['photos']
                 srcs = [x['src'] for x in own]
-                judged = set(entry['assets'])
+                illustrations = RELEASED_ILLUSTRATIONS.get(sid, [])
+                approved = [photo['image'] for photo in illustrations]
+                judged = set(entry['assets']).union(approved)
                 # SAB-01..03. The active image also has its control in the gallery.
                 assert layout['hasStrip'] == (len(own) > 1), f"SAB-01 {sid}: onjuiste aanwezigheid van de fotostrook"
                 assert layout['shown'] and (not layout['hasStrip'] or all(x['ok'] for x in own)), f"SAB-01 {sid}: gidsfoto laadt niet"
                 assert srcs and srcs[0] == layout['hero'], f"SAB-02 {sid}: hoofdfoto niet vooraan"
+                if illustrations:
+                    assert srcs[:len(approved)] == approved, f"SAB-02 {sid}: onjuiste volgorde van illustraties"
+                    assert layout['heroPreview'] == illustrations[0]['preview'], f"SAB-02 {sid}: onjuiste voorvertoning"
+                else:
+                    assert layout['heroPreview'] == layout['hero'], f"SAB-02 {sid}: onjuiste fotobron"
                 assert set(srcs) == judged, f"SAB-02 {sid}: getoond {sorted(set(srcs))} != beoordeeld {sorted(judged)}"
                 assert len(srcs) == len(set(srcs)), f"SAB-03 {sid}: dubbele foto in fotostrook"
                 expect(p.locator('.guide-recognition-rows img')).to_have_count(0)

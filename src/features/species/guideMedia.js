@@ -10748,5 +10748,159 @@ export const GUIDE_ILLUSTRATIONS = Object.freeze({
         }
       }
     ]
+  },
+  "sp002": {
+    "released": true,
+    "photos": [
+      {
+        "image": "/assets/species/illustrations/sp002/01.webp",
+        "preview": "/assets/species/illustrations/sp002/01-preview.webp",
+        "thumb": "/assets/species/illustrations/sp002/01-thumb.webp",
+        "file": "sp002_01_volwassen_zijaanzicht.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Columba palumbus",
+        "alt": "Volwassen Houtduif in linker zijaanzicht, met witte halsvlek.",
+        "note": "Volwassen Houtduif in linker zijaanzicht, met witte halsvlek.",
+        "view": "Volwassen · Zijaanzicht",
+        "modifications": "Omgezet naar WebP zonder uitsnede",
+        "sourceSha256": "7ee46656b8b811cf567fe3a10aa01bf23870d6a5f9ec03a646fb7aff0e8b35a4",
+        "reference": {
+          "author": "Shlumble",
+          "source": "https://commons.wikimedia.org/wiki/File:Common_wood_pigeon_(Columba_palumbus)_at_Borthwood_Lynch_bird_hide.jpg",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      },
+      {
+        "image": "/assets/species/illustrations/sp002/02.webp",
+        "preview": "/assets/species/illustrations/sp002/02-preview.webp",
+        "thumb": "/assets/species/illustrations/sp002/02-thumb.webp",
+        "file": "sp002_02_volwassen_schuin_van_voren.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Columba palumbus",
+        "alt": "Volwassen Houtduif schuin van voren, met brede borst en zichtbare halsvlek.",
+        "note": "Volwassen Houtduif schuin van voren, met brede borst en zichtbare halsvlek.",
+        "view": "Volwassen · Schuin van voren",
+        "modifications": "Omgezet naar WebP zonder uitsnede",
+        "sourceSha256": "ec97f21ab446fbbdf3b688f1055618be98937b6070bf3297fb438f70db15a9b0",
+        "reference": {
+          "author": "Donald Hobern",
+          "source": "https://commons.wikimedia.org/wiki/File:Columba_palumbus_(19727247046).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      {
+        "image": "/assets/species/illustrations/sp002/03.webp",
+        "preview": "/assets/species/illustrations/sp002/03-preview.webp",
+        "thumb": "/assets/species/illustrations/sp002/03-thumb.webp",
+        "file": "sp002_03_juveniel_zijaanzicht.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Columba palumbus",
+        "alt": "Vliegvlugge jonge Houtduif met matte hals en lichte veerranden.",
+        "note": "Vliegvlugge jonge Houtduif met matte hals en lichte veerranden.",
+        "view": "Juveniel · Zijaanzicht",
+        "modifications": "Omgezet naar WebP zonder uitsnede",
+        "sourceSha256": "045702dd8821f5601c3f99898643041a0a26538a42a9230c8c43c1cd0e51a162",
+        "reference": {
+          "author": "Adrian Pingstone (Arpingstone)",
+          "source": "https://commons.wikimedia.org/wiki/File:Columba_palumbus_(juvenile)_arp.jpg",
+          "license": "Publiek domein",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:Columba_palumbus_(juvenile)_arp.jpg#Licensing"
+        }
+      },
+      {
+        "image": "/assets/species/illustrations/sp002/04.webp",
+        "preview": "/assets/species/illustrations/sp002/04-preview.webp",
+        "thumb": "/assets/species/illustrations/sp002/04-thumb.webp",
+        "file": "sp002_04_volwassen_in_vlucht.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Columba palumbus",
+        "alt": "Houtduif in voorwaartse vlucht, met zichtbare witte vleugelband.",
+        "note": "Houtduif in voorwaartse vlucht, met zichtbare witte vleugelband.",
+        "view": "In vlucht",
+        "modifications": "Omgezet naar WebP zonder uitsnede",
+        "sourceSha256": "fc0503a506c8f91bd11fcf7c34f6f58d6e5e78ec77d6eb4cd92e01c2480c2819",
+        "reference": {
+          "author": "Stefan Berndtsson",
+          "source": "https://commons.wikimedia.org/wiki/File:Columba_palumbus_SB.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      {
+        "image": "/assets/species/illustrations/sp002/05.webp",
+        "preview": "/assets/species/illustrations/sp002/05-preview.webp",
+        "thumb": "/assets/species/illustrations/sp002/05-thumb.webp",
+        "file": "sp002_05_habitat_bosrand.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Columba palumbus",
+        "alt": "Volwassen Houtduif op een tak aan een loofbosrand.",
+        "note": "Volwassen Houtduif op een tak aan een loofbosrand.",
+        "view": "Bosrand",
+        "modifications": "Omgezet naar WebP zonder uitsnede",
+        "sourceSha256": "59172c46983f6696b111a7674a266fde2f9f4d0c06297833b89ebf07a5f20db6",
+        "reference": {
+          "author": "djpmapleferryman",
+          "source": "https://commons.wikimedia.org/wiki/File:Columba_palumbus_-perching_on_branch-8.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      {
+        "image": "/assets/species/illustrations/sp002/06.webp",
+        "preview": "/assets/species/illustrations/sp002/06-preview.webp",
+        "thumb": "/assets/species/illustrations/sp002/06-thumb.webp",
+        "file": "sp002_06_habitat_akker.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Columba palumbus",
+        "alt": "Volwassen Houtduif zoekt voedsel op de grond van een stoppelakker.",
+        "note": "Volwassen Houtduif zoekt voedsel op de grond van een stoppelakker.",
+        "view": "Foeragerend op een akker",
+        "modifications": "Omgezet naar WebP zonder uitsnede",
+        "sourceSha256": "eda163b274052d577e81f6e60adfd8083256dd508c4526aa9fa8cb0e6f170f35",
+        "reference": {
+          "author": "Nigel Bentley",
+          "source": "https://www.inaturalist.org/photos/512311777",
+          "license": "CC BY"
+        }
+      }
+    ]
   }
 });
