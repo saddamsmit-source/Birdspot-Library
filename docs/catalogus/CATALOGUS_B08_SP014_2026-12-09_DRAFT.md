@@ -40,7 +40,7 @@ Niet bereikbaar: Vogelbescherming Ruigpootuil en Dwergooruil (client_error).
 
 | Veld | Was | Nu | Bron | Tabblad |
 |---|---|---|---|---|
-| `regions` | agrarisch, stedelijk, rivierengebied | **agrarisch, rivierengebied** | SOV "kleinschalig halfopen agrarisch landschap", hoogste dichtheden rivierengebied; STONE "op het platteland"; geen bron voor stad en dorp | Waar → Leefgebied |
+| `regions` | agrarisch, stedelijk, rivierengebied | **agrarisch, rivierengebied** | SOV "kleinschalig halfopen agrarisch landschap", hoogste dichtheden rivierengebied; STONE "op het platteland". Correctie afronding: BIJ12 §1.4 noemt wel erven van burgerwoningen en dorpsranden; dat staat nu in de verspreidingstekst, het filter Stad en dorp blijft weg (eigenaarbesluit) | Waar → Leefgebied |
 | `fieldmarks` | "Klein, gespierd, gele ogen, wit-gevlekt, dag- en nachtactief." | gedrongen; brede afgeplatte kop zonder oorpluimen; felgele ogen onder lichte wenkbrauwen; lange wit bevederde poten; witte stippen; lage golvende vlucht; vaak overdag zichtbaar | VB, STONE_SOORT, STONE_BROCH, NAT_BE_AN, BZ | Herkenning → Snel herkennen |
 | Lengte | 21–23 cm | ca. 21–23 cm | VB, STONE; BZ 21–27; BRIS/NAT 22 | overzicht |
 | Spanwijdte | 54–58 cm | ca. 54–58 cm | VB, STONE | overzicht |
@@ -100,7 +100,7 @@ Bewijs: `b08/kaartcontrole_gbif_maanden.json`. Peildata jaarrond 08-11-2026, maa
 |---|---|
 | Maandlaag | 12/12 maandtotalen binnen de band (GBIF 1082). Vakken 1232 (51 in 50–71), 1039 (3 in 1–4), 1103 (45 in 41–56) passen. Vak 1168: 290 tegen 306 (B08-7) |
 | Jaarrondlaag | som 1033 tegen 1082; 4/4 vakken afwijkend: 1168 −16, 1232 +11, 1039 +37, 1103 −37 |
-| Duiding | 1039 ligt direct boven 1103; de jaarrondwaarde 40 in 1039 past bij GBIF 45 in 1103 → verschoven vaktoewijzing in de jaarrondlaag, geen ontbrekende records. Vak 1168 telt ook bij Bosuil te laag in beide lagen |
+| Duiding | 1039 ligt direct boven 1103; de jaarrondwaarde 40 in 1039 ligt dicht bij GBIF 45 in 1103. Aanwijzing voor een mogelijke vakverschuiving; de tellingen en de verschillende peildata stellen oorzaak en volledigheid niet vast (afronding). Vak 1168 telt ook bij Bosuil te laag in beide lagen |
 | Wijzigingen | geen kaartdata; onder B01-8 |
 
 ## 7. Soortdossier voor eigen foto's en 3D
@@ -136,7 +136,7 @@ Bewijs: `b08/kaartcontrole_gbif_maanden.json`. Peildata jaarrond 08-11-2026, maa
 |---|---|---|
 | B08-1 | Gewicht per geslacht alleen uit STONE; geen gemeten bereik met n | Open |
 | B08-2 | Gidsfoto ontbreekt; geen kennisprofiel (KB-01) | Eigenaar |
-| B08-3 | Label *stedelijk* verwijderd: geen bron voor stad en dorp | Eigenaar: bevestigen |
+| B08-3 | Label *stedelijk* verwijderd | **Gesloten in afronding**: filters Boerenland en Rivieren; erven en dorpsranden in de tekst (BIJ12 §1.4). De eerdere reden "geen bron voor stad en dorp" was onjuist |
 | B08-4 | Regionale trend klei: Sovon (stabiel zeeklei) tegen STONE-citaat (klei nog steeds af) | Open |
 | B08-5 | Roepnotatie VB wijkt af | Open |
 | B08-6 | Ruigpootuil als gelijkende soort; geen bron met kenmerken per kijkhoek; sp478 staat als dwaalgast terwijl STONE_HL03 enkele broedparen in Drenthe noemt | sp478-batch |
@@ -156,3 +156,15 @@ Bewijs: `b08/kaartcontrole_gbif_maanden.json`. Peildata jaarrond 08-11-2026, maa
 | 597 t.o.v. `e37343a` | records alleen sp014; suggesties en vergelijkingsinhoud alleen sp014 en sp474 (nieuw paar, [] → wederzijds); 0 fouten |
 | Weergave vóór/na 390 px; paar 320/390 beide richtingen | PASS; 0 paginafouten, geen overloop |
 | EN/DE | NOT TESTED op deze tak |
+
+## 11. Afronding B08 (09-12-2026)
+
+Vanaf `c4c5b19` (CI 64/64, onafhankelijk gecontroleerd):
+
+| Punt | Was | Nu | Bron |
+|---|---|---|---|
+| B08-3 / `distribution` | geen vermelding van erven of dorpen; dossierreden "geen bron voor stad en dorp" | "Leeft er op erven van boerderijen en burgerwoningen en aan dorpsranden." Filters Boerenland en Rivieren behouden | [BIJ12, Kennisdocument Steenuil v1.0 (2017)](https://www.bij12.nl/wp-content/uploads/2023/11/Kennisdocument-Steenuil.pdf) §1.4: "erven van burgerwoningen, bij boerderijen in het agrarische cultuurlandschap en aan dorpsranden" |
+| `eggs` | "Meestal 3–5 (gemiddeld 4), in gunstige jaren 6 of 7; eileg …" | "Meestal 3–5 eieren, gemiddeld 4. In voedselrijke jaren soms 6 of 7. Eileg doorgaans half april tot half mei, vervolglegsels tot in juni" | BIJ12 §1.2 "meestal uit drie tot vijf eieren, met een gemiddelde van vier"; STONE_CYCLUS "legsels van 6 of 7 eieren" in gunstige jaren; SOV eileg |
+| Kaart 1039/1103 | "verschoven vaktoewijzing …, geen ontbrekende records" | aanwijzing voor een mogelijke vakverschuiving; oorzaak en volledigheid niet vastgesteld | dossier en `b08/kaartcontrole_gbif_maanden.json` |
+
+B08-7 en B01-8 blijven open. Bewijs: `b08/sp014-afronding.json`, `b08/sp014-waar-afronding-390.png`, `b08/sp014-status-afronding-390.png`.

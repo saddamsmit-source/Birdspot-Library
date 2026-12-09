@@ -187,8 +187,8 @@
    "gbif": 45,
    "jaarrond": 8,
    "maanden": "41–56",
-   "oordeel": "maandlaag past; jaarrond 37 te laag. 1039 ligt direct boven 1103: jaarrondwaarde 40 in 1039 past bij GBIF 45 in 1103, wat wijst op een verschoven vaktoewijzing in de jaarrondlaag"
+   "oordeel": "maandlaag past; jaarrond 37 te laag. 1039 ligt direct boven 1103; de jaarrondwaarde 40 in 1039 ligt dicht bij GBIF 45 in 1103. Dat is een aanwijzing voor een mogelijke vakverschuiving in de jaarrondlaag; de tellingen en de verschillende peildata stellen de oorzaak en de volledigheid niet vast"
   }
  ],
- "conclusie": "Maandlaag: 12/12 maandtotalen binnen de band; 3/4 onderzochte vakken passen; vak 1168 telt in beide lagen 290 tegen 306 in GBIF. Jaarrondlaag: som 1033 tegen 1082; 4/4 onderzochte vakken afwijkend (1168 −16, 1232 +11, 1039 +37, 1103 −37); het paar 1039/1103 wijst op vaktoewijzing, niet op ontbrekende records. Geen kaartdata gewijzigd; onder B01-8."
+ "conclusie": "Maandlaag: 12/12 maandtotalen binnen de band; 3/4 onderzochte vakken passen; vak 1168 telt in beide lagen 290 tegen 306 in GBIF. Jaarrondlaag: som 1033 tegen 1082; 4/4 onderzochte vakken afwijkend (1168 −16, 1232 +11, 1039 +37, 1103 −37). Het paar 1039/1103 is een aanwijzing voor een mogelijke vakverschuiving; tellingen met verschillende peildata stellen oorzaak en volledigheid niet vast. Geen kaartdata gewijzigd; B08-7 en B01-8 open."
 }

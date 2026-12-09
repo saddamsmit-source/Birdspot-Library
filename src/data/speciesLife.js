@@ -188,7 +188,7 @@ export const LIFE = Object.freeze({
   "breeding": {
    "period": "apr–aug",
    "nest": "In een natuurlijke holte in een boom, vooral knotwilgen en oude hoogstamfruitbomen, of in een holle ruimte in een gebouw zoals een schuurtje; ook veel in steenuilkasten",
-   "eggs": "Meestal 3–5 (gemiddeld 4), in gunstige jaren 6 of 7; eileg doorgaans half april tot half mei, vervolglegsels tot in juni",
+   "eggs": "Meestal 3–5 eieren, gemiddeld 4. In voedselrijke jaren soms 6 of 7. Eileg doorgaans half april tot half mei, vervolglegsels tot in juni",
    "incubation": "24–28 dagen",
    "fledging": "Verlaten het nest na 30–35 dagen, nog niet vliegvlug; vliegvlug na 38–46 dagen; daarna nog ongeveer 5 weken door de ouders verzorgd. Vanaf begin augustus verlaten de jongen het territorium",
    "broods": "1",
