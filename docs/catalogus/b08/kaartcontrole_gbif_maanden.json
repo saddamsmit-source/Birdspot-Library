@@ -1,0 +1,194 @@
+{
+ "_uitleg": "Bandbreedtecontrole maandtotalen sp014 en vakniveau-steekproef; filters en werkwijze als b01–b07.",
+ "bronmomenten": {
+  "jaarrondlaag": "08-11-2026",
+  "maandlaag": "03-12-2026",
+  "controle": "09-12-2026"
+ },
+ "gbifKeys": {
+  "sp014": {
+   "key": 2497266,
+   "naam": "Athene noctua (Scopoli, 1769)",
+   "status": "ACCEPTED",
+   "herkomst": "src/data/speciesDistribution.js; api.gbif.org/v1/species/2497266"
+  }
+ },
+ "filters": "taxonKey=2497266, country=NL, datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e, year=2020,2025, hasGeospatialIssue=false",
+ "bewijsgrenzen": "GBIF live opgevraagd op 09-12-2026 via WebFetch; app-lagen met peildata 08-11-2026 (jaarrond) en 03-12-2026 (maand). Vakgrenzen in de query inclusief. hasCoordinate, occurrenceStatus en license weggelaten (equivalent, B01). De controle toont afwijkingen, niet de oorzaak.",
+ "totaal2020_2025": {
+  "sp014": 1082
+ },
+ "jaarrond_som": {
+  "sp014": 1033
+ },
+ "maanden": {
+  "sp014": [
+   {
+    "maand": 1,
+    "gbif": 85,
+    "zichtbaar": 50,
+    "afgeschermdeVakken": 18,
+    "ondergrens": 68,
+    "bovengrens": 122,
+    "binnenBand": true
+   },
+   {
+    "maand": 2,
+    "gbif": 93,
+    "zichtbaar": 48,
+    "afgeschermdeVakken": 23,
+    "ondergrens": 71,
+    "bovengrens": 140,
+    "binnenBand": true
+   },
+   {
+    "maand": 3,
+    "gbif": 123,
+    "zichtbaar": 84,
+    "afgeschermdeVakken": 21,
+    "ondergrens": 105,
+    "bovengrens": 168,
+    "binnenBand": true
+   },
+   {
+    "maand": 4,
+    "gbif": 113,
+    "zichtbaar": 55,
+    "afgeschermdeVakken": 28,
+    "ondergrens": 83,
+    "bovengrens": 167,
+    "binnenBand": true
+   },
+   {
+    "maand": 5,
+    "gbif": 104,
+    "zichtbaar": 62,
+    "afgeschermdeVakken": 21,
+    "ondergrens": 83,
+    "bovengrens": 146,
+    "binnenBand": true
+   },
+   {
+    "maand": 6,
+    "gbif": 114,
+    "zichtbaar": 60,
+    "afgeschermdeVakken": 28,
+    "ondergrens": 88,
+    "bovengrens": 172,
+    "binnenBand": true
+   },
+   {
+    "maand": 7,
+    "gbif": 86,
+    "zichtbaar": 40,
+    "afgeschermdeVakken": 27,
+    "ondergrens": 67,
+    "bovengrens": 148,
+    "binnenBand": true
+   },
+   {
+    "maand": 8,
+    "gbif": 90,
+    "zichtbaar": 57,
+    "afgeschermdeVakken": 19,
+    "ondergrens": 76,
+    "bovengrens": 133,
+    "binnenBand": true
+   },
+   {
+    "maand": 9,
+    "gbif": 94,
+    "zichtbaar": 62,
+    "afgeschermdeVakken": 19,
+    "ondergrens": 81,
+    "bovengrens": 138,
+    "binnenBand": true
+   },
+   {
+    "maand": 10,
+    "gbif": 67,
+    "zichtbaar": 38,
+    "afgeschermdeVakken": 19,
+    "ondergrens": 57,
+    "bovengrens": 114,
+    "binnenBand": true
+   },
+   {
+    "maand": 11,
+    "gbif": 62,
+    "zichtbaar": 26,
+    "afgeschermdeVakken": 18,
+    "ondergrens": 44,
+    "bovengrens": 98,
+    "binnenBand": true
+   },
+   {
+    "maand": 12,
+    "gbif": 51,
+    "zichtbaar": 25,
+    "afgeschermdeVakken": 16,
+    "ondergrens": 41,
+    "bovengrens": 89,
+    "binnenBand": true
+   }
+  ]
+ },
+ "maandtotalen_binnen_band": {
+  "sp014": "12/12"
+ },
+ "vakniveau_intern": {
+  "sp014": {
+   "cellen": 61,
+   "ok": 34,
+   "onderDrempelConsistent": 21,
+   "afwijkend": 6,
+   "afwijkende_vakken": [
+    910,
+    977,
+    1039,
+    1040,
+    1103,
+    1358
+   ]
+  }
+ },
+ "steekproef_vier_vakken": [
+  {
+   "vak": 1168,
+   "lat": "51.83578–52.05249",
+   "lon": "5.62500–5.97656",
+   "gbif": 306,
+   "jaarrond": 290,
+   "maanden": "290 (geen afscherming)",
+   "oordeel": "beide lagen 16 onder GBIF; zelfde vak als bij Bosuil (−9)"
+  },
+  {
+   "vak": 1232,
+   "lat": "51.61802–51.83578",
+   "lon": "5.62500–5.97656",
+   "gbif": 51,
+   "jaarrond": 62,
+   "maanden": "50–71",
+   "oordeel": "maandlaag past; jaarrond 11 te hoog"
+  },
+  {
+   "vak": 1039,
+   "lat": "52.26816–52.48278",
+   "lon": "5.27344–5.62500",
+   "gbif": 3,
+   "jaarrond": 40,
+   "maanden": "1–4",
+   "oordeel": "maandlaag past; jaarrond 37 te hoog"
+  },
+  {
+   "vak": 1103,
+   "lat": "52.05249–52.26816",
+   "lon": "5.27344–5.62500",
+   "gbif": 45,
+   "jaarrond": 8,
+   "maanden": "41–56",
+   "oordeel": "maandlaag past; jaarrond 37 te laag. 1039 ligt direct boven 1103: jaarrondwaarde 40 in 1039 past bij GBIF 45 in 1103, wat wijst op een verschoven vaktoewijzing in de jaarrondlaag"
+  }
+ ],
+ "conclusie": "Maandlaag: 12/12 maandtotalen binnen de band; 3/4 onderzochte vakken passen; vak 1168 telt in beide lagen 290 tegen 306 in GBIF. Jaarrondlaag: som 1033 tegen 1082; 4/4 onderzochte vakken afwijkend (1168 −16, 1232 +11, 1039 +37, 1103 −37); het paar 1039/1103 wijst op vaktoewijzing, niet op ontbrekende records. Geen kaartdata gewijzigd; onder B01-8."
+}

@@ -1102,6 +1102,23 @@ export const GUIDE_COMPARISONS = [
     tip: 'Valkuil: bij een jonge Rode Wouw is de staartvork ondieper. Combineer dan het handpenvenster, de langere vleugels en staart en, in zit, de staart voorbij de vleugelpunten.',
   },
   {
+    // Catalogus B08 (09-12-2026): tekstpaar zonder gidsfoto's, volwassen in zit en vlucht (max. drie rijen).
+    // Bronnen: Naturalis Birds of Europe (Athene noctua, Otus scops), Blasco-Zumeta & Heinze 07570 en 07390, Vogelbescherming en STONE (Steenuil).
+    label: 'Steenuil en Dwergooruil · volwassen · zit en vlucht',
+    tabLabel: 'Volwassen · zit en vlucht',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp014', source: 'steenuil', textOnly: true, marks: 'Gedrongen, met brede, afgeplatte kop zonder oorpluimen, felgele ogen onder lichte wenkbrauwen en grove bruingrijze strepen op de onderzijde. Vaak ook overdag te zien.'},
+      {id: 'sp474', source: 'dwergooruil', textOnly: true, marks: 'Iets kleiner, grijs- of roodbruin met fijne zwarte vlekjes, bandjes en streepjes en een rij witte vlekken langs de mantel; gele ogen en oorpluimen. Geheel nachtactief en meestal alleen te horen.'},
+    ],
+    rows: [
+      {label: 'Volwassen, zittend van voren: kop', values: ['Brede, afgeplatte kop zonder oorpluimen; felgele ogen onder lichte wenkbrauwen', 'Kleinere kop met oorpluimen; gele ogen']},
+      {label: 'Onderzijde', values: ['Witachtig grijs met brede bruingrijze strepen en vlekken', 'Lichter, met fijne zwarte streepjes en bandjes']},
+      {label: 'In vlucht: staart en vlucht', values: ['Korte staart; duidelijk golvende vlucht', 'Langere staart; minder golvende vlucht']},
+    ],
+    tip: 'Overlap: beide zijn klein met gele ogen, en in het donker zijn ze soms lastig uit elkaar te houden. De Dwergooruil is in Nederland een zeldzame dwaalgast, vooral in april–juni, en roept een eentonig herhaald "tjuh". Combineer kopvorm, onderzijde en vluchtbeeld.',
+  },
+  {
     // Catalogus B07 (08-12-2026): tekstpaar zonder gidsfoto's, volwassen in zit en vlucht (max. drie rijen).
     // Bronnen: Vogelbescherming (Bosuil, Ransuil), Naturalis Birds of Europe (Strix aluco), RSPB Tawny Owl, Blasco-Zumeta 07610.
     label: 'Bosuil en Ransuil · volwassen · zit en vlucht',

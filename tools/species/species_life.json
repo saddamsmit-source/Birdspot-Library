@@ -146,16 +146,16 @@
   "voice": "Mannetje: lange, trillende territoriumroep \"hoe… hoe-hoe-hoe-hoeoe\". Vrouwtje: meestal een schel \"ke-wiek\" als contactroep, vaak tussen de roepen van het mannetje (duet); bij een gevolgd paar had ook het vrouwtje een hoeroep, minder zuiver dan die van het mannetje, met een schorre ondertoon en veel minder ver dragend. Beide seksen roepen bij opwinding een versnellend \"kewik-kewik\". Roept jaarrond, vooral laat in de avond en vroeg in de ochtend; bij een gevolgd paar het minst in mei–juli. Uitgevlogen jongen bedelen eerst sjirpend; met de leeftijd lijkt het steeds meer op \"ke-wiek\""
  },
  "sp014": {
-  "period": "apr–jul",
-  "nest": "In knotwilg, boomholte, schuur of steenuilenkast",
-  "eggs": "3–5",
-  "incubation": "27–28 dagen",
-  "fledging": "30–35 dagen",
+  "period": "apr–aug",
+  "nest": "In een natuurlijke holte in een boom, vooral knotwilgen en oude hoogstamfruitbomen, of in een holle ruimte in een gebouw zoals een schuurtje; ook veel in steenuilkasten",
+  "eggs": "Meestal 3–5 (gemiddeld 4), in gunstige jaren 6 of 7; eileg doorgaans half april tot half mei, vervolglegsels tot in juni",
+  "incubation": "24–28 dagen",
+  "fledging": "Verlaten het nest na 30–35 dagen, nog niet vliegvlug; vliegvlug na 38–46 dagen; daarna nog ongeveer 5 weken door de ouders verzorgd. Vanaf begin augustus verlaten de jongen het territorium",
   "broods": "1",
-  "diet": "Muizen, regenwormen, kevers en andere insecten",
-  "behaviour": "Zit vaak overdag op een paal of in een knotwilg; maakt knikbewegingen",
-  "migration": "Standvogel; zeer plaatstrouw",
-  "voice": "Klagend \"kiew\" en een oplopend \"hoe-oe\""
+  "diet": "Veldmuizen en andere kleine zoogdieren, kleine vogels, insecten en regenwormen; in mindere mate reptielen en amfibieën",
+  "behaviour": "Vooral actief in het donker, maar ook overdag goed te zien: zit bij rustig weer in de zon op een vaste zitplaats, ontspannen als een eivormig bolletje. Bij onraad rekt hij zich uit en maakt soms wipbewegingen om positie en afstand van het gevaar te bepalen. Zoekt voedsel vanaf paaltjes en andere verhogingen en vliegt daar in een lage, golvende vlucht op af",
+  "migration": "Uitgesproken standvogel; volwassen vogels blijven het hele jaar in de naaste omgeving van de broedplaats. Jongen zwerven uit; het merendeel vestigt zich binnen 10 km van de geboorteplaats en zelden verder dan enkele tientallen kilometers",
+  "voice": "Mannetje: territoriumroep, een herhaald, wat nasaal en oplopend \"ghoeek\", vooral in de baltstijd (februari–april) en in het najaar. Het hele jaar alarm- en opwindingsroepen als \"kiew\", \"kwiau\" of \"jau\"; beide seksen hebben een zachte contactroep. Pas uitgevlogen jongen bedelen vooral in de schemer met een sissend \"schiiie\""
  },
  "sp015": {
   "period": "mrt–jul",

@@ -7,7 +7,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Omvang | Alleen sp013. Sp014 Steenuil is de eerstvolgende soort. |
 | Beoordelaar | Claude (Opus 5.5) — eigen beoordeling, onafhankelijke controle door ChatGPT volgt |
-| Status | **DRAFT B07-R1 — wacht op onafhankelijke controle en eigenaarakkoord** (B07 op `57e673c`, CI 64/64; revisie R1 in §11) · 13/597 behandeld · 12 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **GEACCEPTEERD ALS WERKCHECKPOINT** op `e37343aefad0aeb0a77e37bf394052edb7670995` (afronding §12, CI 64/64; B07-R1 `dcd602b` onafhankelijk gecontroleerd; eigenaarakkoord 09-12-2026) · open punten blijven open · 13/597 behandeld · 13 geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Inventaris vóór de wijziging (app op `4c10fda`, 390 px)
 
@@ -214,4 +214,4 @@ Twee bronpreciseringen in bestaande velden van sp013, vanaf `dcd602b` (CI 64/64,
 | `juv` (vergelijking volwassen) | "(volwassen: een even brede, meestal doorlopende band)" | "(volwassen: een meestal doorlopende band, ongeveer even breed als de andere donkere banden op dezelfde slagpen)" | BZ_07610: "dark subterminal band with similar width than the other ones and usually unbroken" |
 | `voice` (vrouwtjes-hoeroep) | "ook een zuiverdere, minder ver dragende hoeroep met schorre ondertoon" | "bij een gevolgd paar had ook het vrouwtje een hoeroep, minder zuiver dan die van het mannetje, met een schorre ondertoon en veel minder ver dragend" | BIJ94: "minder zuiver, veel minder vèrdragend en met een schorre ondertoon" (één paar, West-Drenthe) |
 
-Bewijs: `b07/sp013-afronding.json` en `b07/sp013-herkenning-afronding-390.png`. Open punten B07-1, B07-2, B07-4, B07-6, B07-7, B07-8, B07-9, B06-11 en B01-8 blijven open. Het eigenaarakkoord op de afronding wordt in B08 vastgelegd met de SHA van deze commit.
+Bewijs: `b07/sp013-afronding.json` en `b07/sp013-herkenning-afronding-390.png`. Open punten B07-1, B07-2, B07-4, B07-6, B07-7, B07-8, B07-9, B06-11 en B01-8 blijven open. Eigenaarakkoord vastgelegd in B08: werkcheckpoint `e37343aefad0aeb0a77e37bf394052edb7670995`, CI 64/64.

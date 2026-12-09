@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 13,
+  "behandeld": 14,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 13,
-  "technisch_getoetst": 13,
-  "eigenaar_geaccepteerd": 12,
-  "volgende_id": "sp014"
+  "behandeld_met_open_inhoudspunten": 14,
+  "technisch_getoetst": 14,
+  "eigenaar_geaccepteerd": 13,
+  "volgende_id": "sp015"
  },
  "batches": [
   {
@@ -114,11 +114,23 @@
    "bereik": "sp013",
    "datum": "2026-12-08",
    "dossier": "docs/catalogus/CATALOGUS_B07_SP013_2026-12-08_DRAFT.md",
-   "status": "DRAFT R1 — wacht op onafhankelijke controle en eigenaarakkoord",
+   "status": "GEACCEPTEERD als werkcheckpoint",
    "release": "HOLD",
    "basis": "4c10fda1e68666378c898caebc6c49194650f112",
    "revisie": "R1 · 08-12-2026",
-   "ci_b07": "64/64 op 57e673c5312f13a1998eac82174144a5ec409cdf"
+   "ci_b07": "64/64 op 57e673c5312f13a1998eac82174144a5ec409cdf",
+   "akkoord": "09-12-2026 · eigenaar, na onafhankelijke controle B07-R1",
+   "ci": "64/64 op e37343aefad0aeb0a77e37bf394052edb7670995",
+   "afronding": "e37343a: twee bronpreciseringen (volwassen subterminale band; vrouwtjes-hoeroep Bijlsma)"
+  },
+  {
+   "id": "B08",
+   "bereik": "sp014",
+   "datum": "2026-12-09",
+   "dossier": "docs/catalogus/CATALOGUS_B08_SP014_2026-12-09_DRAFT.md",
+   "status": "DRAFT — wacht op onafhankelijke controle en eigenaarakkoord",
+   "release": "HOLD",
+   "basis": "e37343aefad0aeb0a77e37bf394052edb7670995"
   }
  ],
  "soorten": {
@@ -415,6 +427,34 @@
     "B01-8"
    ],
    "fotoDossier": "B07 §7"
+  },
+  "sp014": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2497266)",
+    "herkenning": "HERSCHREVEN (species.js; geen kennisprofiel, KB-01): kop, ogen, wenkbrauwen, poten, stippen, vlucht, dagzichtbaarheid",
+    "maten": "GECORRIGEERD (ca. 21–23 cm en 54–58 cm VB/STONE; gewicht ca. 150–260 g STONE, was 130–200 g; BTO en Dunning als bronverschil)",
+    "kleden": "AANGEVULD (vrouwtje en jaarling waren leeg; geslacht niet in het veld; juveniele kruin; ruigrens grote dekveren; handkenmerken)",
+    "leefgebied": "GECORRIGEERD (stedelijk verwijderd; agrarisch, rivierengebied; B08-3)",
+    "leefwijze": "GECORRIGEERD (periode apr–aug; nest, legsel, broedduur 24–28 d, nest 30–35 d / vliegvlug 38–46 d / ca. 5 weken verzorgd, voedsel, gedrag, plaatstrouw, geluid)",
+    "status": "Standvogel jaarrond, Rode Lijst Kwetsbaar bevestigd; trend Sovon per periode",
+    "vergelijkingen": "NIEUW tekstpaar Dwergooruil (sp474), volwassen zit en vlucht; eerste suggestie wederzijds",
+    "kaart": "PARTIALLY TESTED (maand 12/12, 3/4 vakken; 1168 −16; jaarrond 4/4 afwijkend, 1039/1103 vaktoewijzing; B01-8)",
+    "anwb": "NOT TESTED",
+    "taal": "NOT TESTED op catalogustak"
+   },
+   "open": [
+    "B08-1",
+    "B08-2",
+    "B08-3",
+    "B08-4",
+    "B08-5",
+    "B08-6",
+    "B08-7",
+    "B08-8",
+    "B06-11",
+    "B01-8"
+   ],
+   "fotoDossier": "B08 §7"
   }
  },
  "opgeloste_punten": [
@@ -494,6 +534,11 @@
    "datum": "2026-12-08",
    "punt": "B07-R1",
    "besluit": "Gerichte revisie sp013: Sovon voor legsel, broedduur, trend en plaatstrouw; VB-maten; jeugdtekening en jaarling volgens Blasco-Zumeta/BTO; labels Boerenland en Duinen behouden; Velduil alleen bij volledig onderbouwde passages"
+  },
+  {
+   "datum": "2026-12-09",
+   "punt": "B07 (incl. R1 en afronding)",
+   "besluit": "Geaccepteerd als werkcheckpoint op e37343a (CI 64/64); verder met B08 sp014"
   }
  ]
 }
