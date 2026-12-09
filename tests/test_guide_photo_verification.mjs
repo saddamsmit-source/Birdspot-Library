@@ -16,7 +16,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { SPECIES } from '../src/data/species.js';
 import { GUIDE_HEROES, GUIDE_PLUMAGE, GUIDE_POSES } from '../src/features/species/guideMedia.js';
 import { GUIDE_PHOTOS } from '../src/features/species/guidePhotos.js';
-import { guideGalleryPhotos, guideHeroPhoto, guidePlumageGroups, recognitionPanel } from '../src/features/species/detailSections.js';
+import { guideCatalogueCover, guideGalleryPhotos, guideHeroPhoto, guidePlumageGroups, recognitionPanel } from '../src/features/species/detailSections.js';
 import { guideRecognition } from '../src/features/species/guideRecognition.js';
 
 const root = new URL('../', import.meta.url);
@@ -184,4 +184,26 @@ assert.ok(entries.some(entry => entry.id === GUIDE_PHOTOS.sp003.image));
 assert.ok(entries.some(entry => entry.photo === GUIDE_POSES.sp003.find(photo => photo.age === 'juvenile')));
 assert.ok(entries.filter(entry => entry.photo.aiGenerated).every(entry => entry.photo.visibleCredit === 'AI · Artlist'));
 console.log('V-07 OK — vijf Holenduifillustraties en de echte vluchtfoto in de gekozen volgorde');
+
+// V-08 — the Collared Dove test sequence must never take over source-photo recognition roles.
+const collaredDove = byId.get('sp004');
+const collaredGallery = guideRecognition(collaredDove, guideGalleryPhotos(collaredDove));
+const collaredIllustrations = collaredGallery.entries.slice(0, 6);
+assert.deepEqual(collaredIllustrations.map(entry => entry.id),
+  ['01', '02', '03', '04', '05', '06'].map(shot => `/assets/species/illustrations/sp004/${shot}.webp`));
+assert.equal(guideCatalogueCover('sp004'), collaredIllustrations[0].photo);
+assert.ok(collaredIllustrations.every(({photo, roles}) => photo.aiGenerated &&
+  photo.visibleCredit === 'AI · Artlist' && photo.reference?.author && photo.reference?.licenseUrl &&
+  photo.reference?.source && !photo.sex && roles.length === 0));
+const collaredFlightIllustration = collaredIllustrations[3].photo;
+const collaredFlightPhoto = GUIDE_POSES.sp004.find(photo => photo.flight);
+assert.equal(collaredFlightIllustration.file, 'sp004_04_in_vlucht_staarttekening.png');
+assert.equal(collaredFlightIllustration.sourceSha256, '42930a768cbf17aabd31f3f20d31672f2b9b013c4ad92ff19b9208d852c8d734');
+assert.equal(collaredFlightIllustration.reference.author, 'Florian Pépellin');
+assert.equal(collaredFlightIllustration.reference.source, collaredFlightPhoto.source);
+assert.equal(collaredFlightIllustration.license, 'CC BY-SA 4.0');
+assert.equal(collaredFlightIllustration.licenseUrl, 'https://creativecommons.org/licenses/by-sa/4.0/');
+assert.ok(collaredGallery.rows.find(row => row.key === 'flight').photos.some(entry => entry.photo === collaredFlightPhoto));
+assert.ok(collaredGallery.rows.find(row => row.key === 'juv').photos.some(entry => entry.photo === GUIDE_POSES.sp004.find(photo => photo.age === 'juvenile')));
+console.log('V-08 OK — zes Turkse Tortelillustraties, gelijk delen voor de vlucht en behoud van echte herkenningsfoto’s');
 console.log('Bronaudit stap 1: alle controles geslaagd');
