@@ -7,7 +7,7 @@
 | B11-werkcheckpoint en B12-basis | `9e9facb618ac0080b936cbeedd56bab87a9b1e8e` (B11-afronding; vorige herstelpunt `db567b2`, CI 64/64) |
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Omvang | sp018: soortrecord, kennisprofiel, Leefwijze, vergelijkingsteksten Zwarte ↔ Groene Specht (zit en vlucht). sp019 is als record niet bewerkt. Kaart alleen gecontroleerd |
-| Status | **DRAFT B12-R1 — kandidaat, wacht op onafhankelijke controle en eigenaarakkoord** (B12 op `9f8dfee`, CI 64/64; revisie R1 in §12) · 18/597 behandeld · 17 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **Eigenaarakkoord B12 — werkcheckpoint na afronding (§13)** (R1 op `39a4e35`, CI 64/64 na één herhaling) · 18/597 behandeld · 17 geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Inventaris vóór de wijziging (Aviandra op `9e9facb`, 390 px)
 
@@ -162,8 +162,8 @@ Bewijs:
 | Jong mannetje · zijaanzicht | matter zwart, bij uitvliegen bruinig; rood minder fel en minder uitgebreid, reikt nauwelijks tot het voorhoofd; snavel korter en ogenschijnlijk dikker; iris licht blauwgrijs (pas uitgevlogen, dichtbij) | handpenkenmerk (alleen in de hand) |
 | Jong mannetje · van boven (kruin) | rood over het grootste deel van de kruin, maar het voorhoofd blijft (vrijwel) zwart; niet verwarren met een vrouwtje (alleen achterkruin) | — |
 | Jong vrouwtje · zijaanzicht en van boven | als jong mannetje, maar rood alleen op de achterkruin | — |
-| Na jeugdrui · gevouwen vleugel detail | ruigrens tussen vernieuwde zwarte middelste dekveren en behouden, bruinere of doffere grote dekveren; ook in de handpendekveren | in het veld niet te zien |
-| Volwassen · gevouwen vleugel detail | meestal geen ruigrens; soms oude handpendekveren behouden (ruigrens binnen de handpendekveren kan op volwassen wijzen) | in het veld niet te zien |
+| Na jeugdrui · gevouwen vleugel detail | contrast tussen vernieuwde zwarte (kleine en middelste) dekveren en behouden, doffere of bruinere juveniele dekveren (grote dekveren, handpendekveren); aantal vernieuwde dekveren varieert, soms ook enkele buitenste handpendekveren | in het veld niet te zien |
+| Volwassen · gevouwen vleugel detail | apart van het jeugdcontrast: een ruigrens tussen de handpendekveren onderling (oude naast nieuwere) is een aanwijzing voor een volwassen vogel | in het veld niet te zien |
 | Van boven (rug, stuit) | geheel zwart, ook de stuit | kruin bij sterk voorover |
 | Van onderen | geheel zwart; snavel licht | rood op de kruin vaak niet zichtbaar |
 | In vlucht · zijaanzicht | doorgaans rechtere, minder golvende, flapperende slagvlucht (als een Gaai); lange hals; geen witte of gele vlekken | kruinrood bij afstand |
@@ -287,3 +287,28 @@ Wat B12-7 betekent voor het schermbewijs: er is geen jong-paar. De R1-correcties
 | Kaarttest `test_aviandra_month_map` | 1 run PASS; geen herhaling |
 | Weergave 320/390 (zelfde route, zelfde rol) | Overzicht, Herkenning en Leefwijze gewijzigd; Waar ongewijzigd (`r1/sp018-{voor,na}.json`, `r1/sp018-*-{voor,na}-390.png`); vluchtpaar beide richtingen gewijzigd onder rol In vlucht; geen overloop; 0 paginafouten |
 | Testartefacten | `tests/screenshots` en `docs/fotokwaliteit/soortaudit/browser.json` teruggezet vóór de commit |
+
+## 13. Afronding B12 (09-12-2026, ronde B12-afronding + B13)
+
+| | |
+|---|---|
+| Besluit | Eigenaarakkoord op B12 na twee preciseringen; daarna geaccepteerd werkcheckpoint (afrondingscommit, zie PR-samenvatting) |
+| Startpunt | `39a4e35bdebd498d738185df3c8f406d3f8740ac` (B12-R1, CI 64/64 na één herhaling) |
+
+| # | Veld · scherm | Oud | Nieuw | Bron |
+|---|---|---|---|---|
+| 1 | `plumage.jaarling` · Herkenning | "… Behouden juveniele dekveren kunnen bruiner of doffer zijn … Zoek de ruigrens … tussen middelste en grote dekveren en in de handpendekveren … ook volwassen vogels kunnen oude handpendekveren behouden …" | Wat er nu staat:<br>- grote dekveren, handpendekveren en armpennen meestal nog juveniel en doffer of bruiner;<br>- kenmerkend is het contrast tussen vernieuwde zwarte en behouden, doffere dekveren;<br>- het aantal vernieuwde dekveren varieert; soms zijn ook enkele buitenste handpendekveren vernieuwd;<br>- apart daarvan: een ruigrens tussen de handpendekveren onderling, met oude naast nieuwere, is een aanwijzing voor een volwassen vogel;<br>- beide alleen op een scherpe detailfoto of in de hand | Jenni et al. 2026 p. 65–66 (ChatGPT), BZ 08630 |
+| 1 | Kennisprofiel `detail` leeftijd (ruigrens) · Herkenning | idem, gecombineerd | contrast vernieuwd/behouden met variatie; ruigrens tussen handpendekveren onderling apart als aanwijzing volwassen; voorbehoud detailfoto of hand | idem |
+| 1 | Foto- en 3D-referentie (§8) | twee rijen | herschreven: jeugdcontrast en volwassen-aanwijzing gescheiden | idem |
+| 2 | Leefwijze `period` | "eileg doorgaans april–begin mei; uitersten 27 maart–21 mei" | "eileg doorgaans april–begin mei; geschat legbegin in Nederlands nestonderzoek 1995–2010: 27 maart–21 mei" | Van Manen 2012 p. 163 (Claude zelf; ook ChatGPT), Sovon |
+| 2 | Kennisprofiel `life` broeden · Leefwijze | "… begon de eileg tussen 27 maart en 21 mei …" | "… werd het legbegin geschat tussen 27 maart en 21 mei …" | idem |
+
+Bewaard ongewijzigd: maandtegel (B12-10), broedduur, nestjongen, ouderzorg, F3-velden.
+
+Controle:
+- Herkenning en Leefwijze op 320 en 390 px tonen beide teksten (`b12/afronding/sp018-afronding.json`, `sp018-{herkenning,status}-afronding-390.png`).
+- 597-vergelijking t.o.v. `39a4e35`: alleen record sp018; suggesties en vergelijkingsinhoud 0 verschillen.
+
+- Tests: Node 76/76; `test_species_data`, `test_species_detail`, `test_f3_rev2_r01_browser`, `test_kennisbaseline_browser`, `test_guide_3d_comparison`: PASS bij de eerste run.
+
+Open punten blijven: B12-1 t/m B12-13 (B12-5a/5b gesplitst).

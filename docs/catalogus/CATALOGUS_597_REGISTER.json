@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 18,
   "technisch_getoetst": 18,
-  "eigenaar_geaccepteerd": 17,
+  "eigenaar_geaccepteerd": 18,
   "volgende_id": "sp019"
  },
  "batches": [
@@ -174,11 +174,12 @@
    "bereik": "sp018",
    "datum": "2026-12-09",
    "dossier": "docs/catalogus/CATALOGUS_B12_SP018_2026-12-09_DRAFT.md",
-   "status": "DRAFT R1 — kandidaat, wacht op onafhankelijke controle en eigenaarakkoord",
+   "status": "GEACCEPTEERD — werkcheckpoint na afronding (B12 §13)",
    "release": "HOLD",
    "basis": "9e9facb618ac0080b936cbeedd56bab87a9b1e8e",
    "revisie": "R1 · 09-12-2026",
-   "ci_b12": "64/64 op 9f8dfeef06dc6cca471f401b0a69362cdb522ead bij de eerste run"
+   "ci_b12": "64/64 op 9f8dfeef06dc6cca471f401b0a69362cdb522ead bij de eerste run",
+   "ci_r1": "64/64 op 39a4e35 na één herhaling van species-data"
   }
  ],
  "soorten": {
@@ -749,6 +750,11 @@
    "datum": "2026-12-09",
    "punt": "B12-R1",
    "besluit": "Gerichte revisie sp018: jong mannetje minder rood (nauwelijks tot voorhoofd), jong vrouwtje achterkruin; ruigrens volwassen mogelijk (Jenni et al.); behouden dekveren bruiner/doffer; iris als aanvullend kenmerk met tweede bron; vlucht relatief; eileg doorgaans april–begin mei, uitersten 27 maart–21 mei (Van Manen 2012)"
+  },
+  {
+   "datum": "2026-12-09",
+   "punt": "B12-afronding",
+   "besluit": "Jaarling: contrast vernieuwde/behouden dekveren met variatie, ruigrens tussen handpendekveren onderling apart als aanwijzing volwassen; eileg: 27 maart–21 mei als geschat legbegin NL nestonderzoek 1995–2010; B12 daarna geaccepteerd werkcheckpoint"
   }
  ]
 }
