@@ -5,14 +5,14 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
-## Aviandra 1.27.205 · Bijwerken bij volle browseropslag
+## Aviandra 1.27.206 · Bijwerken bij volle browseropslag
 
 Bij een volle browseropslag maakt de worker ruimte vrij uit opnieuw
 downloadbare gids- en diashowmedia. De volledige offlinebasis wordt opgeslagen
-voordat de nieuwe worker kan activeren. Na activering blijft ruimte
-beschikbaar voor een volgende update of terugval. Waarnemingen, eigen media,
-instellingen en de offlinebasis van de actieve versie blijven beschikbaar
-tijdens de installatie.
+voordat de nieuwe worker kan activeren. Bij activering toetst een tijdelijke
+cacheschrijfproef de ruimte voor een volgende update of terugval. De proefcache
+wordt direct verwijderd. Waarnemingen, eigen media, instellingen en de
+offlinebasis van de actieve versie blijven tijdens de installatie beschikbaar.
 [Concept-PR #507](https://github.com/saddamsmit-source/Birdspot-Library/pull/507)
 
 ## Aviandra 1.27.201 · Holenduif in de Soortenlijst

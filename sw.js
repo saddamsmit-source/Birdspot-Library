@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.205';
+const APP_VERSION = '1.27.206';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -28,6 +28,7 @@ const atScope = path => SCOPE_PATH + path;
 
 // De offlinebasis is circa 12 MB. Houd ook ruimte vrij voor een tweede shell.
 const UPDATE_RESERVE = 16 * 1024 * 1024;
+const UPDATE_RESERVE_CACHE = 'birdspot-app-rollback-space';
 const MEDIA_EVICTION_BATCH = 16;
 const DOWNLOADABLE_MEDIA = ['assets/species/audio/', 'assets/showcase/', 'assets/species/illustrations/', 'assets/species/'].map(atScope);
 
@@ -310,42 +311,50 @@ async function availableStorage() {
 }
 
 async function reserveUpdateSpace() {
-  if (await availableStorage() >= UPDATE_RESERVE) return;
-  const media = await caches.open(MEDIA_CACHE);
-  const disposable = await downloadableMedia(media);
-  while (disposable.length && await availableStorage() < UPDATE_RESERVE) {
-    await Promise.all(disposable.splice(0, MEDIA_EVICTION_BATCH).map(request => media.delete(request)));
+  // De geschatte ruimte kan groter zijn dan wat CacheStorage werkelijk accepteert.
+  const probe = new Blob([new Uint8Array(UPDATE_RESERVE)]);
+  const probePath = atScope('__aviandra_update_space__');
+  const recovery = {};
+  let cache;
+  try {
+    cache = await writeWithMediaRecovery(() => caches.open(UPDATE_RESERVE_CACHE), recovery);
+    await writeWithMediaRecovery(() => cache.put(probePath, new Response(probe)), recovery);
+  } finally {
+    try {
+      // Chromium houdt bytes van een verwijderde cache vast zolang er een Cache-handle is.
+      await cache?.delete(probePath);
+    } finally {
+      await caches.delete(UPDATE_RESERVE_CACHE);
+    }
+  }
+}
+
+async function writeWithMediaRecovery(write, recovery) {
+  try {
+    return await write();
+  } catch (error) {
+    if (!isQuotaExceeded(error)) throw error;
+    if (!recovery.disposable) {
+      recovery.media = await caches.open(MEDIA_CACHE);
+      recovery.disposable = await downloadableMedia(recovery.media);
+    }
+    while (recovery.disposable.length) {
+      const batch = recovery.disposable.splice(0, MEDIA_EVICTION_BATCH);
+      await Promise.all(batch.map(request => recovery.media.delete(request)));
+      recovery.reclaimed = true;
+      try {
+        return await write();
+      } catch (retryError) {
+        if (!isQuotaExceeded(retryError)) throw retryError;
+      }
+    }
+    throw error;
   }
 }
 
 async function precacheAppShell() {
-  let media;
-  let disposable;
-  let recoveredSpace = false;
-  async function store(write) {
-    try {
-      return await write();
-    } catch (error) {
-      if (!isQuotaExceeded(error)) throw error;
-      if (!disposable) {
-        media = await caches.open(MEDIA_CACHE);
-        disposable = await downloadableMedia(media);
-      }
-      while (disposable.length) {
-        const batch = disposable.splice(0, MEDIA_EVICTION_BATCH);
-        await Promise.all(batch.map(request => media.delete(request)));
-        recoveredSpace = true;
-        try {
-          return await write();
-        } catch (retryError) {
-          if (!isQuotaExceeded(retryError)) throw retryError;
-        }
-      }
-      throw error;
-    }
-  }
-
-  const cache = await store(() => caches.open(APP_CACHE));
+  const recovery = {};
+  const cache = await writeWithMediaRecovery(() => caches.open(APP_CACHE), recovery);
   const batchSize = 16;
   for (let start = 0; start < PRECACHE_URLS.length; start += batchSize) {
     const responses = await Promise.all(PRECACHE_URLS.slice(start, start + batchSize).map(async url => {
@@ -361,10 +370,10 @@ async function precacheAppShell() {
       return {url, response};
     }));
     for (const {url, response} of responses) {
-      await store(() => cache.put(url, response.clone()));
+      await writeWithMediaRecovery(() => cache.put(url, response.clone()), recovery);
     }
   }
-  return recoveredSpace;
+  return Boolean(recovery.reclaimed);
 }
 
 let legacyUpgrade = false;
@@ -462,15 +471,16 @@ async function networkOnlyRetired(request) {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(async keys => {
-      for (const key of keys) {
+      const oldAppCaches = keys.filter(key => key !== APP_CACHE && key !== UPDATE_RESERVE_CACHE && key.startsWith('birdspot-app-'));
+      for (const key of oldAppCaches) {
         // Verwijder alleen verouderde APP-caches; MEDIA_CACHE blijft altijd
-        if (key !== APP_CACHE && key !== MEDIA_CACHE && key.startsWith('birdspot-app-')) {
-          await caches.delete(key);
-          console.info(`[SW] verouderde cache verwijderd: ${key}`);
-        }
+        await caches.delete(key);
+        console.info(`[SW] verouderde cache verwijderd: ${key}`);
       }
       await purgeRetiredGuideMedia();
-      await reserveUpdateSpace().catch(error => console.warn('[SW] Bijwerkruimte niet gereserveerd', error?.message));
+      if (oldAppCaches.length || keys.includes(UPDATE_RESERVE_CACHE)) {
+        await reserveUpdateSpace().catch(error => console.warn('[SW] Bijwerkruimte niet gereserveerd', error?.message));
+      }
       // Neem meteen beheer over alle open tabs
       await self.clients.claim();
       // Een pagina van vóór 1.18.0 toont zijn updatemelding op dit bericht.

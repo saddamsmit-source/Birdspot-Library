@@ -161,6 +161,13 @@ def rollback_after_quota(page, url, base, base_version):
             if "navigation" not in str(error).lower():
                 raise
         if status and status.get("version") == base_version and status.get("offlineReady"):
+            page.reload(wait_until="domcontentloaded")
+            wait_ready(page)
+            if not page.locator("#appVersion:visible").count():
+                page.locator('#appAccountButton:visible, [data-route="profile"]:visible').first.click()
+            page.locator("#appVersion:visible").get_by_text(
+                re.compile(rf"\b{re.escape(base_version)}\b")
+            ).wait_for(timeout=15000)
             return
         page.wait_for_timeout(300)
     raise AssertionError(f"RU-11 terugval naar {base_version} onder hetzelfde quotum mislukt: {status!r}")
@@ -271,11 +278,17 @@ def main():
                     return {
                         audio: keys.filter(request => new URL(request.url).pathname.startsWith('/assets/species/audio/')).length,
                         personal: personal && await personal.text(),
+                        probeRetained: await caches.has('birdspot-app-rollback-space'),
                     };
                 }""")
                 assert cached["personal"] == "eigen proefmedia", "RU-10 eigen cachebestand verloren"
                 assert cached["audio"] < audio_before, "RU-10 gidsaudio is niet vrijgemaakt"
-                print("RU-10 OK — aantoonbaar vol Chrome-quotum, gidsaudio vrijgemaakt en eigen cachebestand behouden")
+                assert not cached["probeRetained"], "RU-10 tijdelijke proefcache is achtergebleven"
+                quota_session = ctx.new_cdp_session(p)
+                storage = quota_session.send("Storage.getUsageAndQuota", {"origin": url.rstrip("/")})
+                assert storage["overrideActive"], "RU-10 het beperkte quotum is weggevallen"
+                free_storage = storage["quota"] - storage["usage"]
+                print(f"RU-10 OK — vol Chrome-quotum, gidsaudio vrijgemaakt, eigen cachebestand behouden; {free_storage} bytes vrij")
 
             profile_text = p.locator("body").inner_text()
             assert re.search(r"\b2\b", profile_text), "RU-05 profiel toont de 2 waarnemingen niet"
@@ -359,6 +372,8 @@ def main():
                 assert rolled_back["photos"] == before["photos"], "RU-11 eigen foto's gewijzigd na terugval"
                 for key in SEED_LS:
                     assert rolled_back["ls"][key] == before["ls"][key], f"RU-11 gebruikerssleutel {key} gewijzigd"
+                if CHECK_PREFERENCES:
+                    assert rolled_back["ls"]["birdspot-settings"] == before["ls"]["birdspot-settings"]
                 print("RU-11 OK — vorige worker en offlinebasis actief onder hetzelfde quotum; gebruikersgegevens behouden")
             browser.close()
         srv.shutdown()
