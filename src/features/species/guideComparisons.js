@@ -1126,7 +1126,7 @@ export const GUIDE_COMPARISONS = [
     reciprocalText: true,
     birds: [
       {id: 'sp013', source: 'bosuil', textOnly: true, marks: 'Gedrongen uil met grote ronde kop zonder oorpluimen en zwarte ogen; witte druppels op schouders en vleugels. Rust overdag tegen een boomstam.'},
-      {id: 'sp015', source: 'ransuil', textOnly: true, marks: 'Slanker, met lange, vaak opgerichte oorpluimen en oranjegele ogen; bovenzijde gemarmerd als boomschors. In de winter in groepen op vaste roestplaatsen, vaak in naaldbomen.'},
+      {id: 'sp015', source: 'ransuil', textOnly: true, marks: 'Slanker, met lange, vaak opgerichte oorpluimen en oranjegele ogen; bovenzijde gemarmerd als boomschors. In de winter vaak in groepen op een gezamenlijke roestplaats, bij voorkeur in groenblijvende bomen.'},
     ],
     rows: [
       {label: 'Volwassen, zittend van voren: kop en ogen', values: ['Ronde kop zonder oorpluimen; zwarte ogen', 'Lange, vaak opgerichte oorpluimen; oranjegele ogen']},
@@ -1151,6 +1151,23 @@ export const GUIDE_COMPARISONS = [
       {label: 'Kop en ogen (dichtbij)', values: ['Witte, hartvormige gezichtssluier; zwarte ogen; geen oorpluimen', 'Zwavelgele iris met zwarte omranding; korte oorpluimpjes vaak niet zichtbaar']},
     ],
     tip: 'Overlap: beide jagen langzaam en laag boven open terrein, de Velduil ook overdag en de Kerkuil soms overdag. In het donker lijkt een Kerkuil alleen licht als hij aangelicht wordt. Let eerst op vleugelpunten en polsvlek van onderen, dan op de ogen.',
+  },
+  {
+    // Catalogus B09 (09-12-2026): tekstpaar zonder gidsfoto's, volwassen in vlucht en van dichtbij (max. drie rijen).
+    // Bronnen: Naturalis Birds of Europe (Asio flammeus, Asio otus), Barn Owl Survey identificatiegids, Blasco-Zumeta & Heinze 07670, Vogelbescherming (Ransuil, Velduil).
+    label: 'Ransuil en Velduil · volwassen · in vlucht',
+    tabLabel: 'Volwassen · vlucht en kop',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp015', source: 'ransuil', textOnly: true, marks: 'Donkerder, met oranjegele ogen en lange oorpluimen die in vlucht meestal niet zichtbaar zijn. Strikt nachtactief; overdag hooguit op een roestplaats in bomen of struiken.'},
+      {id: 'sp255', source: 'velduil', textOnly: true, marks: 'Iets groter en lichter, met scherp afgezette zwarte vleugelpunten en zwavelgele ogen in donkere vlekken. Jaagt ook overdag laag boven open terrein.'},
+    ],
+    rows: [
+      {label: 'Volwassen, van onderen in vlucht: vleugeltop en achterrand', values: ['Donkere vleugeltop minder scherp afgezet; geen witte achterrand', 'Donkere vleugeltop scherper afgezet; witte achterrand van de vleugel (minder duidelijk bij lichte vogels)']},
+      {label: 'Onderzijde', values: ['Licht roestgeel met donkere lengtestrepen', 'Lichter, meer geelachtig wit; donker vooral op keel en borst']},
+      {label: 'Kop en ogen (dichtbij)', values: ['Oranjegele ogen; lange oorpluimen, zittend soms zichtbaar', 'Gele ogen in donkere vlekken tegen een licht gezicht; oorpluimen zeer kort']},
+    ],
+    tip: 'Overlap: beide hebben een donkere polsvlek op de ondervleugel en zijn vaak lastig te onderscheiden. Kijk eerst naar vleugeltop en achterrand van onderen, dan naar de oogkleur. Een uil die overdag laag boven open terrein jaagt is eerder een Velduil.',
   },
   {
     label: 'Grote Zilverreiger en Lepelaar · veldkenmerken',

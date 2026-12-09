@@ -1,0 +1,195 @@
+{
+ "_uitleg": "Bandbreedtecontrole maandtotalen sp015 en vakniveau-steekproef; filters en werkwijze als b01–b08.",
+ "bronmomenten": {
+  "jaarrondlaag": "08-11-2026",
+  "maandlaag": "03-12-2026",
+  "controle": "09-12-2026"
+ },
+ "gbifKeys": {
+  "sp015": {
+   "key": 2497306,
+   "naam": "Asio otus (Linnaeus, 1758)",
+   "status": "ACCEPTED",
+   "herkomst": "src/data/speciesDistribution.js; api.gbif.org/v1/species/2497306"
+  }
+ },
+ "filters": "taxonKey=2497306, country=NL, datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e, year=2020,2025, hasGeospatialIssue=false",
+ "bewijsgrenzen": "GBIF live opgevraagd op 09-12-2026 via WebFetch; app-lagen met peildata 08-11-2026 (jaarrond) en 03-12-2026 (maand). Vakgrenzen in de query inclusief. hasCoordinate, occurrenceStatus en license weggelaten (equivalent, B01). Geen locaties of individuele waarnemingen vastgelegd. De tellingen tonen afwijkingen, niet de oorzaak of de volledigheid.",
+ "totaal2020_2025": {
+  "sp015": 1359
+ },
+ "jaarrond_som": {
+  "sp015": 1300
+ },
+ "maanden": {
+  "sp015": [
+   {
+    "maand": 1,
+    "gbif": 203,
+    "zichtbaar": 144,
+    "afgeschermdeVakken": 36,
+    "ondergrens": 180,
+    "bovengrens": 288,
+    "binnenBand": true
+   },
+   {
+    "maand": 2,
+    "gbif": 168,
+    "zichtbaar": 125,
+    "afgeschermdeVakken": 25,
+    "ondergrens": 150,
+    "bovengrens": 225,
+    "binnenBand": true
+   },
+   {
+    "maand": 3,
+    "gbif": 118,
+    "zichtbaar": 68,
+    "afgeschermdeVakken": 31,
+    "ondergrens": 99,
+    "bovengrens": 192,
+    "binnenBand": true
+   },
+   {
+    "maand": 4,
+    "gbif": 89,
+    "zichtbaar": 37,
+    "afgeschermdeVakken": 30,
+    "ondergrens": 67,
+    "bovengrens": 157,
+    "binnenBand": true
+   },
+   {
+    "maand": 5,
+    "gbif": 128,
+    "zichtbaar": 48,
+    "afgeschermdeVakken": 45,
+    "ondergrens": 93,
+    "bovengrens": 228,
+    "binnenBand": true
+   },
+   {
+    "maand": 6,
+    "gbif": 160,
+    "zichtbaar": 83,
+    "afgeschermdeVakken": 40,
+    "ondergrens": 123,
+    "bovengrens": 243,
+    "binnenBand": true
+   },
+   {
+    "maand": 7,
+    "gbif": 133,
+    "zichtbaar": 86,
+    "afgeschermdeVakken": 29,
+    "ondergrens": 115,
+    "bovengrens": 202,
+    "binnenBand": true
+   },
+   {
+    "maand": 8,
+    "gbif": 57,
+    "zichtbaar": 32,
+    "afgeschermdeVakken": 16,
+    "ondergrens": 48,
+    "bovengrens": 96,
+    "binnenBand": true
+   },
+   {
+    "maand": 9,
+    "gbif": 35,
+    "zichtbaar": 16,
+    "afgeschermdeVakken": 15,
+    "ondergrens": 31,
+    "bovengrens": 76,
+    "binnenBand": true
+   },
+   {
+    "maand": 10,
+    "gbif": 84,
+    "zichtbaar": 57,
+    "afgeschermdeVakken": 20,
+    "ondergrens": 77,
+    "bovengrens": 137,
+    "binnenBand": true
+   },
+   {
+    "maand": 11,
+    "gbif": 80,
+    "zichtbaar": 51,
+    "afgeschermdeVakken": 20,
+    "ondergrens": 71,
+    "bovengrens": 131,
+    "binnenBand": true
+   },
+   {
+    "maand": 12,
+    "gbif": 104,
+    "zichtbaar": 60,
+    "afgeschermdeVakken": 25,
+    "ondergrens": 85,
+    "bovengrens": 160,
+    "binnenBand": true
+   }
+  ]
+ },
+ "maandtotalen_binnen_band": {
+  "sp015": "12/12"
+ },
+ "vakniveau_intern": {
+  "sp015": {
+   "cellen": 74,
+   "ok": 41,
+   "onderDrempelConsistent": 25,
+   "afwijkend": 8,
+   "afwijkende_vakken": [
+    722,
+    849,
+    976,
+    977,
+    1039,
+    1041,
+    1103,
+    1105
+   ]
+  }
+ },
+ "steekproef_zes_vakken": [
+  {
+   "vak": 1168,
+   "gbif": 492,
+   "jaarrond": 488,
+   "maanden": "488 (geen afscherming)",
+   "oordeel": "beide lagen 4 onder GBIF; zelfde vak als bij Bosuil en Steenuil"
+  },
+  {
+   "vak": 1102,
+   "gbif": 30,
+   "jaarrond": 67,
+   "maanden": "59–71",
+   "oordeel": "maandlaag en jaarrond beide te hoog"
+  },
+  {
+   "vak": 1166,
+   "gbif": 84,
+   "jaarrond": 47,
+   "maanden": "39–63",
+   "oordeel": "maandlaag en jaarrond beide te laag. 1102 ligt direct boven 1166: GBIF samen 114, jaarrond samen 114, maandlaag samen 98–134. Aanwijzing voor een mogelijke vakverschuiving tussen deze twee vakken, nu ook in de maandlaag"
+  },
+  {
+   "vak": 1039,
+   "gbif": 11,
+   "jaarrond": 31,
+   "maanden": "7–28",
+   "oordeel": "maandlaag past; jaarrond 20 te hoog"
+  },
+  {
+   "vak": 1103,
+   "gbif": 36,
+   "jaarrond": 25,
+   "maanden": "33–45",
+   "oordeel": "maandlaag past; jaarrond 11 te laag. Zelfde vakpaar als bij Steenuil"
+  }
+ ],
+ "conclusie": "Maandlaag: 12/12 maandtotalen binnen de band; 2/5 onderzochte vakken passen (1039, 1103); 1168 −4; 1102/1166 wijken in tegengestelde richting af terwijl de som overeenkomt. Jaarrondlaag: som 1300 tegen 1359; 5/5 onderzochte vakken afwijkend. De vakparen 1102/1166 en 1039/1103 zijn aanwijzingen voor een mogelijke vakverschuiving; tellingen met verschillende peildata stellen oorzaak en volledigheid niet vast. Geen kaartdata gewijzigd; onder B01-8."
+}

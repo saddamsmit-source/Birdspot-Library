@@ -6,7 +6,7 @@
 | Basis en herstelpunt | `dcd602be9343d90be06593a557740d14e5f65150` (B07-R1, CI 64/64, onafhankelijk gecontroleerd) → afronding B07 `e37343aefad0aeb0a77e37bf394052edb7670995` (CI 64/64, geaccepteerd als werkcheckpoint) |
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Omvang | sp014 en het direct betrokken vergelijkingsdatablok met sp474 Dwergooruil. Volgende soort: sp015 Ransuil |
-| Status | **DRAFT — wacht op onafhankelijke controle en eigenaarakkoord** · 14/597 behandeld · 13 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **GEACCEPTEERD ALS WERKCHECKPOINT** op `6574c346d5fb465dc8312bf0ff19ba9740b0cfa6` (afronding §11; B08 `c4c5b19` onafhankelijk gecontroleerd, CI 64/64; eigenaarakkoord 09-12-2026) · open punten blijven open · 14/597 behandeld · 14 geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Inventaris vóór de wijziging (app op `e37343a`, 390 px)
 

@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 14,
+  "behandeld": 15,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 14,
-  "technisch_getoetst": 14,
-  "eigenaar_geaccepteerd": 13,
-  "volgende_id": "sp015"
+  "behandeld_met_open_inhoudspunten": 15,
+  "technisch_getoetst": 15,
+  "eigenaar_geaccepteerd": 14,
+  "volgende_id": "sp016"
  },
  "batches": [
   {
@@ -128,9 +128,21 @@
    "bereik": "sp014",
    "datum": "2026-12-09",
    "dossier": "docs/catalogus/CATALOGUS_B08_SP014_2026-12-09_DRAFT.md",
+   "status": "GEACCEPTEERD als werkcheckpoint",
+   "release": "HOLD",
+   "basis": "e37343aefad0aeb0a77e37bf394052edb7670995",
+   "akkoord": "09-12-2026 · eigenaar, na onafhankelijke controle",
+   "werkcheckpoint": "6574c346d5fb465dc8312bf0ff19ba9740b0cfa6",
+   "afronding": "erven/dorpsranden (BIJ12 §1.4), legselformulering, kaartduiding 1039/1103"
+  },
+  {
+   "id": "B09",
+   "bereik": "sp015",
+   "datum": "2026-12-09",
+   "dossier": "docs/catalogus/CATALOGUS_B09_SP015_2026-12-09_DRAFT.md",
    "status": "DRAFT — wacht op onafhankelijke controle en eigenaarakkoord",
    "release": "HOLD",
-   "basis": "e37343aefad0aeb0a77e37bf394052edb7670995"
+   "basis": "6574c346d5fb465dc8312bf0ff19ba9740b0cfa6"
   }
  ],
  "soorten": {
@@ -434,7 +446,7 @@
     "herkenning": "HERSCHREVEN (species.js; geen kennisprofiel, KB-01): kop, ogen, wenkbrauwen, poten, stippen, vlucht, dagzichtbaarheid",
     "maten": "GECORRIGEERD (ca. 21–23 cm en 54–58 cm VB/STONE; gewicht ca. 150–260 g STONE, was 130–200 g; BTO en Dunning als bronverschil)",
     "kleden": "AANGEVULD (vrouwtje en jaarling waren leeg; geslacht niet in het veld; juveniele kruin; ruigrens grote dekveren; handkenmerken)",
-    "leefgebied": "GECORRIGEERD (stedelijk verwijderd; agrarisch, rivierengebied; B08-3)",
+    "leefgebied": "GECORRIGEERD (filters agrarisch, rivierengebied; erven en dorpsranden in de tekst volgens BIJ12 §1.4; B08-3 gesloten)",
     "leefwijze": "GECORRIGEERD (periode apr–aug; nest, legsel, broedduur 24–28 d, nest 30–35 d / vliegvlug 38–46 d / ca. 5 weken verzorgd, voedsel, gedrag, plaatstrouw, geluid)",
     "status": "Standvogel jaarrond, Rode Lijst Kwetsbaar bevestigd; trend Sovon per periode",
     "vergelijkingen": "NIEUW tekstpaar Dwergooruil (sp474), volwassen zit en vlucht; eerste suggestie wederzijds",
@@ -445,7 +457,6 @@
    "open": [
     "B08-1",
     "B08-2",
-    "B08-3",
     "B08-4",
     "B08-5",
     "B08-6",
@@ -455,6 +466,34 @@
     "B01-8"
    ],
    "fotoDossier": "B08 §7"
+  },
+  "sp015": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2497306)",
+    "herkenning": "HERSCHREVEN (species.js; KB-01): oorpluimen (in vlucht meestal niet zichtbaar), ogen, gezichtssluier, boven-/onderzijde, houding bij verstoring",
+    "maten": "GECORRIGEERD (ca. 35–37 cm; spanwijdte ca. 90–100 cm VB, B09-1; gewicht ca. 180–340 g Dunning, was 178–435 g)",
+    "kleden": "AANGEVULD (vrouwtje en jaarling waren leeg; geslacht per kenmerk met zichtbaarheid; juveniel en rui per kenmerk)",
+    "leefgebied": "ONGEWIJZIGD (bos, agrarisch, heide; B09-4)",
+    "leefwijze": "GECORRIGEERD (nest zonder 'naaldboom'; legsel 4–5 tot 8; nest ≥ 20 d / vliegvlug 33–35 d; gedrag; uitzwerven; geluid per context)",
+    "status": "Standvogel en wintergast, Rode Lijst Kwetsbaar bevestigd; trend Sovon per periode; winterroest op landschapsniveau ('populieren' zonder bron vervangen)",
+    "vergelijkingen": "Bosuil–Ransuil behouden (kopregel gecorrigeerd); nieuw Ransuil–Velduil; eerste suggesties ongewijzigd",
+    "kaart": "PARTIALLY TESTED (maand 12/12; 2/5 vakken; vakparen 1102/1166 en 1039/1103; B01-8)",
+    "anwb": "NOT TESTED",
+    "taal": "NOT TESTED op catalogustak"
+   },
+   "open": [
+    "B09-1",
+    "B09-2",
+    "B09-3",
+    "B09-4",
+    "B09-5",
+    "B09-6",
+    "B09-7",
+    "B09-8",
+    "B06-11",
+    "B01-8"
+   ],
+   "fotoDossier": "B09 §7"
   }
  },
  "opgeloste_punten": [
@@ -539,6 +578,11 @@
    "datum": "2026-12-09",
    "punt": "B07 (incl. R1 en afronding)",
    "besluit": "Geaccepteerd als werkcheckpoint op e37343a (CI 64/64); verder met B08 sp014"
+  },
+  {
+   "datum": "2026-12-09",
+   "punt": "B08 (incl. afronding)",
+   "besluit": "Geaccepteerd als werkcheckpoint op 6574c34; verder met B09 sp015"
   }
  ]
 }
