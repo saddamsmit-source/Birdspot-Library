@@ -26,7 +26,7 @@ const stockDoveIllustrations = releasedGuidePhotos('sp003', GUIDE_ILLUSTRATIONS)
 assert.deepEqual(stockDoveIllustrations.map(photo => photo.image.split('/').at(-1)),
   ['01.webp','02.webp','03.webp','05.webp','06.webp']);
 assert.ok(stockDoveIllustrations.every(photo => photo.aiGenerated && photo.reference.source));
-assert.deepEqual(releasedGuidePhotos('sp004', GUIDE_ILLUSTRATIONS), []);
+assert.deepEqual(releasedGuidePhotos('sp005', GUIDE_ILLUSTRATIONS), []);
 assert.ok(guideOverviewPhotos(species.get('sp001')).every(image => !image.aiGenerated));
 const pigeonGallery = guideRecognition(species.get('sp001'), guideGalleryPhotos(species.get('sp001')));
 assert.deepEqual(pigeonGallery.entries.map(entry => entry.label), pigeonIllustrations.map(photo => photo.view));

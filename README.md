@@ -5,6 +5,25 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.208 · Beelden van de Turkse Tortel
+
+De Turkse Tortel opent met het volwassen zijaanzicht. Dat beeld staat ook als
+miniatuur in de Soortenlijst en het raster. De soortkaart toont de zes
+goedgekeurde testillustraties in shotvolgorde. Bij iedere illustratie vermeldt
+Foto-informatie AI · Artlist, de bronmaker, de bronpagina, de licentie en de
+bewerking. De bestaande gidsfoto’s zijn beschikbaar voor Herkenning en
+fotografische vergelijking. De compacte versies gebruiken de bestaande
+offline mediacache.
+
+De [vluchtillustratie](assets/species/illustrations/sp004/04.webp) en haar
+[voorvertoning](assets/species/illustrations/sp004/04-preview.webp) en
+[miniatuur](assets/species/illustrations/sp004/04-thumb.webp) worden aangeboden
+onder [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Aviandra
+bewerkte [Tourterelle turque en vol près de Chambéry (avril 2020)](https://commons.wikimedia.org/wiki/File:Tourterelle_turque_en_vol_pr%C3%A8s_de_Chamb%C3%A9ry_(avril_2020).JPG)
+van Florian Pépellin met Artlist Nano Banana Pro en zette de uitvoer om naar
+WebP. De beeldcredits van alle zes staan in het
+[mediaregister](assets/species/field-guide-media.json).
+
 ## Aviandra 1.27.207 · Bijwerken bij volle browseropslag
 
 Bij een volle browseropslag maakt de worker ruimte vrij uit opnieuw

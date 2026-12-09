@@ -11041,5 +11041,161 @@ export const GUIDE_ILLUSTRATIONS = Object.freeze({
       "/assets/species/illustrations/sp003/05.webp",
       "/assets/species/illustrations/sp003/06.webp"
     ]
+  },
+  "sp004": {
+    "released": true,
+    "catalogueCover": true,
+    "photos": [
+      {
+        "image": "/assets/species/illustrations/sp004/01.webp",
+        "preview": "/assets/species/illustrations/sp004/01-preview.webp",
+        "thumb": "/assets/species/illustrations/sp004/01-thumb.webp",
+        "file": "sp004_01_volwassen_zijaanzicht.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Streptopelia decaocto",
+        "alt": "Volwassen Turkse Tortel in rechter zijaanzicht op een ronde paal.",
+        "note": "Volwassen Turkse Tortel in rechter zijaanzicht op een ronde paal.",
+        "view": "Volwassen · Zijaanzicht",
+        "modifications": "AI-bewerking op basis van de referentiefoto. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "787daafe1ce9c3d3de37f969c34f1836b74712384b3bd0a4934402dd96edc035",
+        "reference": {
+          "author": "SteveM4560",
+          "source": "https://www.inaturalist.org/photos/255643857",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      {
+        "image": "/assets/species/illustrations/sp004/02.webp",
+        "preview": "/assets/species/illustrations/sp004/02-preview.webp",
+        "thumb": "/assets/species/illustrations/sp004/02-thumb.webp",
+        "file": "sp004_02_volwassen_schuin_van_voren.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Streptopelia decaocto",
+        "alt": "Volwassen Turkse Tortel schuin van voren op een gebogen tak, met de kop naar links.",
+        "note": "Volwassen Turkse Tortel schuin van voren op een gebogen tak, met de kop naar links.",
+        "view": "Volwassen · Schuin van voren",
+        "modifications": "AI-bewerking op basis van de referentiefoto. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "49544c51e79390b438e7732d70e3ef4bc8ba7e770819e35ce254e6d67499df67",
+        "reference": {
+          "author": "Luiz Lapa",
+          "source": "https://commons.wikimedia.org/wiki/File:R%C3%B4la-turca,_Eurasian_Collared_Dove_(53238381568).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      {
+        "image": "/assets/species/illustrations/sp004/03.webp",
+        "preview": "/assets/species/illustrations/sp004/03-preview.webp",
+        "thumb": "/assets/species/illustrations/sp004/03-thumb.webp",
+        "file": "sp004_03_juveniel.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Streptopelia decaocto",
+        "alt": "Juveniele Turkse Tortel op een houten rail, met een matte hals en lichte randen aan de dekveren.",
+        "note": "Juveniele Turkse Tortel op een houten rail, met een matte hals en lichte randen aan de dekveren.",
+        "view": "Juveniel",
+        "modifications": "AI-bewerking op basis van de referentiefoto. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "34b03968e5eef36a1ac6427a76d65a76f8e3532d75acfc632dff2ccc2b8f275b",
+        "reference": {
+          "author": "Gijs Romijn",
+          "source": "https://www.inaturalist.org/photos/548462569",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      {
+        "image": "/assets/species/illustrations/sp004/04.webp",
+        "preview": "/assets/species/illustrations/sp004/04-preview.webp",
+        "thumb": "/assets/species/illustrations/sp004/04-thumb.webp",
+        "file": "sp004_04_in_vlucht_staarttekening.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Streptopelia decaocto",
+        "alt": "Volwassen Turkse Tortel in vlucht, met een donkere staartbasis en lichtere uiteinden van de staartpennen.",
+        "note": "Volwassen Turkse Tortel in vlucht, met een donkere staartbasis en lichtere uiteinden van de staartpennen.",
+        "view": "Volwassen · In vlucht",
+        "modifications": "AI-bewerking op basis van de referentiefoto. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "42930a768cbf17aabd31f3f20d31672f2b9b013c4ad92ff19b9208d852c8d734",
+        "reference": {
+          "author": "Florian Pépellin",
+          "source": "https://commons.wikimedia.org/wiki/File:Tourterelle_turque_en_vol_pr%C3%A8s_de_Chamb%C3%A9ry_(avril_2020).JPG",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      {
+        "image": "/assets/species/illustrations/sp004/05.webp",
+        "preview": "/assets/species/illustrations/sp004/05-preview.webp",
+        "thumb": "/assets/species/illustrations/sp004/05-thumb.webp",
+        "file": "sp004_05_foeragerend_tuinpaar.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Streptopelia decaocto",
+        "alt": "Twee volwassen Turkse Tortels zoeken voedsel op vochtige tuintegels langs een border.",
+        "note": "Twee volwassen Turkse Tortels zoeken voedsel op vochtige tuintegels langs een border.",
+        "view": "Foeragerend tuinpaar",
+        "modifications": "AI-bewerking op basis van de referentiefoto. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "b1f0e3391c3f80a98785bdb112c3943739ab6d4d1d9d674feb7819095d8a2d18",
+        "reference": {
+          "author": "Sten van Houwelingen",
+          "source": "https://www.inaturalist.org/photos/518850688",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      {
+        "image": "/assets/species/illustrations/sp004/06.webp",
+        "preview": "/assets/species/illustrations/sp004/06-preview.webp",
+        "thumb": "/assets/species/illustrations/sp004/06-thumb.webp",
+        "file": "sp004_06_habitat_dakrand.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Streptopelia decaocto",
+        "alt": "Volwassen Turkse Tortel op een gebogen terracotta dakpan.",
+        "note": "Volwassen Turkse Tortel op een gebogen terracotta dakpan.",
+        "view": "Volwassen · Op een dakrand",
+        "modifications": "AI-bewerking op basis van de referentiefoto. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "0eb70096545e76b9fcd3a0daaf5ef78bbd9557523440f35e7b1d16b3f318f8b0",
+        "reference": {
+          "author": "Alexis Lours",
+          "source": "https://commons.wikimedia.org/wiki/File:Eurasian_colled_dove_2024_04_18.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      }
+    ]
   }
 });
