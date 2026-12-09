@@ -155,6 +155,19 @@ def worker_report(page):
 
 
 def rollback_after_quota(page, url, base, base_version):
+    session = page.context.new_cdp_session(page)
+    stats = session.send("Storage.getUsageAndQuota", {"origin": url.rstrip("/")})
+    assert stats["overrideActive"], "RU-11 het beperkte quotum is weggevallen"
+    filler_size = stats["quota"] - stats["usage"] - 512 * 1024
+    assert filler_size > 0, "RU-11 er is vooraf geen opslagruimte vrijgemaakt"
+    awaitable_fill = """async size => {
+        const media = await caches.open('birdspot-media');
+        await media.put('/assets/species/audio/ru-quota-retry.wav', new Response(new Uint8Array(size)));
+    }"""
+    page.evaluate(awaitable_fill, int(filler_size))
+    filled = session.send("Storage.getUsageAndQuota", {"origin": url.rstrip("/")})
+    assert filled["quota"] == stats["quota"] and filled["quota"] - filled["usage"] < 1024 * 1024
+
     SERVE["dir"] = str(base)
     page.goto(url, wait_until="domcontentloaded")
     wait_ready(page)

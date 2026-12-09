@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.206';
+const APP_VERSION = '1.27.207';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -329,6 +329,20 @@ async function reserveUpdateSpace() {
   }
 }
 
+let updateSpaceCheck;
+
+function prepareUpdateSpace() {
+  if (!updateSpaceCheck) {
+    updateSpaceCheck = reserveUpdateSpace()
+      .then(() => true, error => {
+        console.warn('[SW] Bijwerkruimte niet gereserveerd', error?.message);
+        return false;
+      })
+      .finally(() => { updateSpaceCheck = undefined; });
+  }
+  return updateSpaceCheck;
+}
+
 async function writeWithMediaRecovery(write, recovery) {
   try {
     return await write();
@@ -479,7 +493,7 @@ self.addEventListener('activate', event => {
       }
       await purgeRetiredGuideMedia();
       if (oldAppCaches.length || keys.includes(UPDATE_RESERVE_CACHE)) {
-        await reserveUpdateSpace().catch(error => console.warn('[SW] Bijwerkruimte niet gereserveerd', error?.message));
+        await prepareUpdateSpace();
       }
       // Neem meteen beheer over alle open tabs
       await self.clients.claim();
@@ -510,6 +524,9 @@ self.addEventListener('message', event => {
   }
   if (event.data?.type === 'get-version' && event.ports[0]) {
     event.waitUntil(reportVersion(event.ports[0]));
+  }
+  if (event.data?.type === 'prepare-update-space' && event.ports[0]) {
+    event.waitUntil(prepareUpdateSpace().then(ready => event.ports[0].postMessage(ready)));
   }
 });
 
