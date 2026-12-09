@@ -59,7 +59,7 @@ Niet bruikbaar: NHM Tawny owl-pagina (client_error).
 | `diet` | "Muizen, kleine vogels, kikkers en regenwormen" | kleine zoogdieren en vogels tot jonge konijnen en duiven; kikkers, padden, kevers, regenwormen, incidenteel vis | VB; NAT_BE | Leefwijze |
 | `behaviour` | rust tegen stam; jaagt vanaf uitkijkpost | + nachtactief; belaagd door gaaien, mezen en zangvogels; verdedigt nest soms agressief | VB, NAT_BE | Leefwijze |
 | `migration` | Standvogel | uitgesproken standvogel, langdurige paarband; jongen vanaf de herfst weggejaagd en blijven doorgaans binnen 10 km (R1) | SOV; VB 50 km als bronverschil | Leefwijze |
-| `voice` | man hoe-roep; vrouw "kie-wiek" | man trillende territoriumroep; vrouw "ke-wiek" contactroep, duet, eigen hoeroep; beide "kewik-kewik"; nachtdeel; roepdip mei–juli als waarneming van één paar (R1); bedelgeluid jongen | VB, BTO_OWL, BIJ94 | Herkenning → Zang en roep |
+| `voice` | man hoe-roep; vrouw "kie-wiek" | man trillende territoriumroep; vrouw "ke-wiek" contactroep, duet; vrouwtjes-hoeroep bij één gevolgd paar "minder zuiver, veel minder vèrdragend en met een schorre ondertoon" (afronding; B07 schreef ten onrechte "zuiverdere"); beide "kewik-kewik"; nachtdeel; roepdip mei–juli als waarneming van één paar (R1); bedelgeluid jongen | VB, BTO_OWL, BIJ94 | Herkenning → Zang en roep |
 | Status, maanden, frequentie, broedvogel, Rode Lijst | Standvogel · jaarrond · jan-dec · vrij-algemeen · ja · leeg | **ongewijzigd** | SOV (Rode Lijst "-") | — |
 
 Na-bewijs: `b07/sp013-overzicht-na-390.png`, `b07/sp013-herkenning-na-390.png`, `b07/sp013-status-na-390.png`, `b07/sp013-waar-na-390.png`, tekst in `b07/sp013-na.json`. Alle nieuwe teksten zijn in de app teruggevonden op het genoemde tabblad.
@@ -204,3 +204,14 @@ Vak 1168: 162 tegen 171 in de opgeslagen GBIF-controle, verschil in zes maanden,
 | Weergave R1 (390 px) | alle correcties zichtbaar bij Herkenning, Leefwijze en Waar; "lichte eindrand" en "10 tot 50 km" verdwenen; 0 paginafouten (`b07/sp013-*-r1-390.png`, `b07/sp013-r1.json`) |
 | Paar Bosuil ↔ Ransuil | beide richtingen 320/390 PASS, eerste suggesties ongewijzigd (`b07/paar/`) |
 | EN/DE | NOT TESTED op deze tak (B07-9) |
+
+## 12. Afronding B07 (09-12-2026)
+
+Twee bronpreciseringen in bestaande velden van sp013, vanaf `dcd602b` (CI 64/64, onafhankelijk gecontroleerd):
+
+| Veld | Was | Nu | Bron |
+|---|---|---|---|
+| `juv` (vergelijking volwassen) | "(volwassen: een even brede, meestal doorlopende band)" | "(volwassen: een meestal doorlopende band, ongeveer even breed als de andere donkere banden op dezelfde slagpen)" | BZ_07610: "dark subterminal band with similar width than the other ones and usually unbroken" |
+| `voice` (vrouwtjes-hoeroep) | "ook een zuiverdere, minder ver dragende hoeroep met schorre ondertoon" | "bij een gevolgd paar had ook het vrouwtje een hoeroep, minder zuiver dan die van het mannetje, met een schorre ondertoon en veel minder ver dragend" | BIJ94: "minder zuiver, veel minder vèrdragend en met een schorre ondertoon" (één paar, West-Drenthe) |
+
+Bewijs: `b07/sp013-afronding.json` en `b07/sp013-herkenning-afronding-390.png`. Open punten B07-1, B07-2, B07-4, B07-6, B07-7, B07-8, B07-9, B06-11 en B01-8 blijven open. Het eigenaarakkoord op de afronding wordt in B08 vastgelegd met de SHA van deze commit.
