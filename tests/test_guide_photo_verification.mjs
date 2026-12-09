@@ -16,7 +16,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { SPECIES } from '../src/data/species.js';
 import { GUIDE_HEROES, GUIDE_PLUMAGE, GUIDE_POSES } from '../src/features/species/guideMedia.js';
 import { GUIDE_PHOTOS } from '../src/features/species/guidePhotos.js';
-import { guideHeroPhoto, guidePlumageGroups, recognitionPanel } from '../src/features/species/detailSections.js';
+import { guideGalleryPhotos, guideHeroPhoto, guidePlumageGroups, recognitionPanel } from '../src/features/species/detailSections.js';
+import { guideRecognition } from '../src/features/species/guideRecognition.js';
 
 const root = new URL('../', import.meta.url);
 const byId = new Map(SPECIES.map(s => [s.id, s]));
@@ -160,4 +161,27 @@ console.log(`V-05 OK — ${heroes} nieuwe hoofdfoto's, ${verified.length} import
 const sanderling = (GUIDE_POSES.sp152 || []).find(p => p.image.endsWith('sp152-flight.webp'));
 assert.equal(sanderling.age, undefined); assert.ok(!/jonge|juveniel/i.test(sanderling.label + sanderling.alt));
 console.log('V-06 OK — geen ongedocumenteerde leeftijd');
+
+// V-07 — the Holenduif sequence combines five illustrations with an existing guide photo.
+const stockDove = byId.get('sp003');
+const guideFlight = GUIDE_POSES.sp003.find(photo => photo.flight);
+const expected = [
+  '/assets/species/illustrations/sp003/01.webp',
+  '/assets/species/illustrations/sp003/02.webp',
+  '/assets/species/illustrations/sp003/03.webp',
+  '/assets/species/plumage/sp003-flight-open-sky.webp',
+  '/assets/species/illustrations/sp003/05.webp',
+  '/assets/species/illustrations/sp003/06.webp',
+];
+const { entries, rows } = guideRecognition(stockDove, guideGalleryPhotos(stockDove));
+assert.deepEqual(entries.slice(0, 6).map(entry => entry.id), expected);
+assert.equal(entries[3].photo, guideFlight);
+assert.equal(entries[3].galleryRole, 'flight');
+assert.equal(entries[3].photo.aiGenerated, undefined);
+assert.equal(entries.filter(entry => entry.id === guideFlight.image).length, 1);
+assert.equal(rows.find(row => row.key === 'flight').photos[0].photo, guideFlight);
+assert.ok(entries.some(entry => entry.id === GUIDE_PHOTOS.sp003.image));
+assert.ok(entries.some(entry => entry.photo === GUIDE_POSES.sp003.find(photo => photo.age === 'juvenile')));
+assert.ok(entries.filter(entry => entry.photo.aiGenerated).every(entry => entry.photo.visibleCredit === 'AI · Artlist'));
+console.log('V-07 OK — vijf Holenduifillustraties en de echte vluchtfoto in de gekozen volgorde');
 console.log('Bronaudit stap 1: alle controles geslaagd');

@@ -3,7 +3,7 @@ import { assetUrl } from '../../utils/assetUrl.js';
 import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
 import { guideHeroPhoto, guidePlumageGroups } from './detailSections.js';
-import { GUIDE_PLUMAGE } from './guideMedia.js';
+import { GUIDE_ILLUSTRATIONS, GUIDE_PLUMAGE } from './guideMedia.js';
 import { guideThumbAttributes } from './guidePhotoThumbnails.js';
 
 const ROLES = {
@@ -101,7 +101,11 @@ export function guideRecognition(bird, photos, trial = false) {
   });
   if (!trial && entries.length > 1) {
     const [heroEntry,...rest] = entries;
-    rest.sort((a,b) => galleryOrder(a) - galleryOrder(b));
+    const approvedOrder = GUIDE_ILLUSTRATIONS[bird.id]?.galleryOrder;
+    const orderedImages = Array.isArray(approvedOrder) && approvedOrder[0] === heroEntry.id ? approvedOrder : [];
+    const ranks = new Map(orderedImages.map((path, index) => [path, index]));
+    const rank = entry => ranks.get(entry.id) ?? (ranks.size + 1 + galleryOrder(entry));
+    rest.sort((a,b) => rank(a) - rank(b));
     entries.splice(0,entries.length,heroEntry,...rest);
   }
   entries.forEach((entry,index) => {

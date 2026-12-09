@@ -5,6 +5,15 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.200 · Holenduifbeelden
+
+De soortkaart van Holenduif begint met het volwassen zijaanzicht. Daarna volgen
+het schuine portret, het juveniel, de bestaande echte vluchtfoto, de grasrand
+en het beeld bij de boomholte. De vijf illustraties tonen hun AI-herkomst en
+de referentiecredits. De echte gidsfoto's behouden hun herkenningsrollen.
+De compacte beeldvarianten zijn beschikbaar via de bestaande mediacache.
+[Bouwbasis 1.27.199](https://github.com/saddamsmit-source/Birdspot-Library/pull/506)
+
 ## Aviandra 1.27.199 · Houtduifillustraties
 
 De Houtduifkaart toont zes Artlist-illustraties in shotvolgorde, met het
