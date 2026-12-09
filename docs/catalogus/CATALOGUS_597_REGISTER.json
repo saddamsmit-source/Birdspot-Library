@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 15,
+  "behandeld": 16,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 15,
-  "technisch_getoetst": 15,
-  "eigenaar_geaccepteerd": 14,
-  "volgende_id": "sp016"
+  "behandeld_met_open_inhoudspunten": 16,
+  "technisch_getoetst": 16,
+  "eigenaar_geaccepteerd": 15,
+  "volgende_id": "sp017"
  },
  "batches": [
   {
@@ -140,11 +140,21 @@
    "bereik": "sp015",
    "datum": "2026-12-09",
    "dossier": "docs/catalogus/CATALOGUS_B09_SP015_2026-12-09_DRAFT.md",
-   "status": "DRAFT R1 — wacht op onafhankelijke controle en eigenaarakkoord",
+   "status": "GEACCEPTEERD — werkcheckpoint e401f22066276bfeecfa9a9b99388f4e66299dc8 (B09-R1)",
    "release": "HOLD",
    "basis": "6574c346d5fb465dc8312bf0ff19ba9740b0cfa6",
    "revisie": "R1 · 09-12-2026",
-   "ci_b09": "64/64 op b8b9c5300b4cb5594d931722581d75e8b96631c7"
+   "ci_b09": "64/64 op b8b9c5300b4cb5594d931722581d75e8b96631c7",
+   "ci_r1": "64/64 op e401f22 na één herhaling van mobile-field-qa"
+  },
+  {
+   "id": "B10",
+   "bereik": "sp016",
+   "datum": "2026-12-09",
+   "dossier": "docs/catalogus/CATALOGUS_B10_SP016_2026-12-09_DRAFT.md",
+   "status": "DRAFT — wacht op onafhankelijke controle en eigenaarakkoord",
+   "release": "HOLD",
+   "basis": "e401f22066276bfeecfa9a9b99388f4e66299dc8"
   }
  ],
  "soorten": {
@@ -493,10 +503,40 @@
     "B09-7",
     "B09-8",
     "B06-11",
-    "B01-8",
-    "B09-9"
+    "B01-8"
    ],
    "fotoDossier": "B09 §7"
+  },
+  "sp016": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2477968)",
+    "herkenning": "AANGEVULD: fieldmarks onderstaart diep rood, bij jongen doffer; keyMarks en quickPrimary ongewijzigd (F3)",
+    "maten": "ONGEWIJZIGD, per bron vastgelegd (lengte en spanwijdte volgens norm §1.1; gewicht B10-1)",
+    "kleden": "AANGEVULD (nekvlek tegen kruin concreet; juveniel onderstaart en detailfotokenmerken; jaarling was leeg)",
+    "leefgebied": "AANGEVULD (Boerenland, B10-8; verspreiding Sovon)",
+    "leefwijze": "GECORRIGEERD (eileg half april–eind mei; nest ongeveer helft nieuw, voorkeur loofbomen; 'noten' en 'zachter hout' zonder bron verwijderd; ouderzorg; trek; roffel tegen roep)",
+    "status": "Standvogel, geen Rode Lijst; trend broed- en wintervogels per meetperiode (Sovon)",
+    "vergelijkingen": "Jong Grote–Middelste: onderstaart dof rood, jeugdrui, kijkhoek in tip; vluchtvergelijk kijkhoek in tip; overige paren ongewijzigd; eerste suggesties ongewijzigd",
+    "kaart": "PARTIALLY TESTED (totaal exact 32181; maand 12/12; 0/6 vakken exact; B01-8)",
+    "anwb": "NOT TESTED",
+    "taal": "NOT TESTED op catalogustak"
+   },
+   "open": [
+    "B10-1",
+    "B10-2",
+    "B10-3",
+    "B10-4",
+    "B10-5",
+    "B10-6",
+    "B10-7",
+    "B10-8",
+    "B10-9",
+    "B10-10",
+    "B10-11",
+    "B06-11",
+    "B01-8"
+   ],
+   "fotoDossier": "B10 §7"
   }
  },
  "opgeloste_punten": [
@@ -504,7 +544,8 @@
   "B04-2 (R1)",
   "B04-5 (R1)",
   "B04-6 (besluit)",
-  "B04-11 (besluit)"
+  "B04-11 (besluit)",
+  "B09-9 (BirdGuides 'From above', onafhankelijk gecontroleerd door ChatGPT; Claude client_error)"
  ],
  "eigenaarbesluiten": [
   {
@@ -591,6 +632,11 @@
    "datum": "2026-12-09",
    "punt": "B09-R1",
    "besluit": "Vier gerichte correcties sp015: vleugeltop per kijkhoek (Ransuil gebandeerd, Velduil egaal zwart), witte achterrand naar tip als bovenvleugelkenmerk Velduil, dagactiviteit genuanceerd, nestboomvoorkeur naaldbomen; kaartsamenvatting 1102/1166 exact"
+  },
+  {
+   "datum": "2026-12-09",
+   "punt": "B09-R1",
+   "besluit": "Geaccepteerd als werkcheckpoint op e401f22; B09-9 opgelost met BirdGuides-passage; verder met B10 sp016"
   }
  ]
 }

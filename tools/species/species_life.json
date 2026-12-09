@@ -170,16 +170,16 @@
   "voice": "Mannetje: in het broedseizoen een laag, zacht, herhaald \"hoe\". Vrouwtje: een vibrerend \"weeeh\" bij het nest. In vlucht soms een scherp \"tik\" en vleugelklappen. Jongen bedelen met een hoog, langgerekt piepen (\"kie-jèè\") dat doet denken aan een piepende schommel, vooral na het donker"
  },
  "sp016": {
-  "period": "apr–jun; eileg vanaf begin april",
-  "nest": "Zelfgehakte holte, doorgaans jaarlijks nieuw en liefst in zachter hout.",
+  "period": "apr–jun; eileg half april tot eind mei",
+  "nest": "Zelfgehakte holte met rond invlieggat, in dode of levende bomen, bij voorkeur loofbomen. In ongeveer de helft van de gevallen een nieuwe holte; soms jarenlang dezelfde.",
   "eggs": "meestal 5–7",
   "incubation": "10–12 dagen",
   "fledging": "20–23 dagen",
   "broods": "1",
-  "diet": "Insecten en larven; ’s winters ook dennen- en sparrenzaden, plus noten.",
-  "behaviour": "Klimt langs stammen; golvende vlucht. Jongen krijgen na uitvliegen nog ongeveer tien dagen voedsel.",
-  "migration": "Nederlandse vogels blijven meestal; jonge vogels kunnen in het najaar zwerven.",
-  "voice": "Scherpe tsjik-roep. Korte, krachtige roffel; roffelen is instrumentaal geluid, geen zang.",
+  "diet": "In voorjaar en zomer insecten. ’s Winters zaden uit dennen- en sparrenkegels en voer op voedertafels. Eet ook eieren en jongen van andere vogels.",
+  "behaviour": "Klimt tegen stammen en over dikke takken en zoekt voedsel in schors en bast. Golvende vlucht. Roffelt al vroeg in het voorjaar om een territorium af te bakenen. Na het uitvliegen verdelen de ouders de jongen onder elkaar en voeren ze nog ongeveer 10 dagen.",
+  "migration": "Standvogel: Nederlandse vogels blijven in of nabij het broedgebied. Jonge vogels zwerven in het najaar; van augustus tot oktober soms trekkende spechten, mogelijk deels lokale verplaatsingen.",
+  "voice": "Roept vaak een luid ‘tsjik’. Roffel luid maar vrij kort, ongeveer een seconde; roffelen is instrumentaal geluid, geen roep of zang.",
   "months": "apr-jun"
  },
  "sp017": {

@@ -129,7 +129,7 @@ export const GUIDE_COMPARISONS = [
       {
         "id": "sp016",
         "source": "grote-bonte-specht",
-        "marks": "Grote: zwarte begrenzing onder rode jeugdkruin en duidelijke donkere tekening langs de kop; rode onderstaart.",
+        "marks": "Grote (jong): rode kruin met zwarte rand en een zwarte streep die doorloopt tot het achterhoofd; onderstaart dof rood.",
         "plumage": "juv"
       },
       {
@@ -141,12 +141,13 @@ export const GUIDE_COMPARISONS = [
       }
     ],
     // F3-REV2-R03b (eigenaarbesluit B, 24-11-2026): gelabelde rijen (volgorde vogels: Grote, Middelste) uit VB_GBS_MBS, VB_GBS en VB_MBS.
+    // Catalogus B10 (09-12-2026): onderstaart jong dof rood en jeugdrui uit Blasco-Zumeta & Heinze; kijkhoek in de tip; indeling en volgorde ongewijzigd.
     rows: [
       {label: 'Koptekening', values: ['Rode jeugdkruin met zwarte onderrand; zwarte streep loopt door tot het achterhoofd', 'Rode kruin doorgaans zonder zwarte onderrand; halsstreep niet verbonden met het achterhoofd; oog in licht gezicht']},
-      {label: 'Onderzijde', values: ['Rode onderstaart', 'Roze onderstaart en fijne flankstrepen']},
-      {label: 'Valkuil', values: ['Jonge vogels hebben een rood petje', 'Rood op de kruin in alle kleden']},
+      {label: 'Onderzijde', values: ['Onderstaart dof rood, minder diep dan bij volwassen vogels; flanken minder gestreept', 'Roze onderstaart; flanken en buik duidelijker gestreept']},
+      {label: 'Valkuil', values: ['Rood petje van het uitvliegen tot de jeugdrui, meestal voltooid in november', 'Rood op de kruin in alle kleden']},
     ],
-    "tip": "Een rode kruin alleen is onvoldoende: ook jonge Grote Bonte Spechten hebben die. Bekijk de kop van opzij en controleer onderstaart en flanken."
+    "tip": "Een rode kruin alleen is onvoldoende: ook jonge Grote Bonte Spechten hebben die. Van opzij: zwarte kruinrand en de streep tot het achterhoofd. Van opzij of van onderen: flanken en onderstaart; bij een jonge Grote Bonte Specht is de onderstaart doffer rood en dus minder onderscheidend. Witte schoudervlekken hebben beide. De Middelste is iets kleiner, maar formaat zonder referentie is onbetrouwbaar."
   },
   {
     // F3-REV2-R03b (eigenaarbesluit B, 24-11-2026): volwassen paar: mannetje Grote Bonte Specht tegen volwassen Middelste Bonte Specht.
@@ -1790,7 +1791,7 @@ export const GUIDE_COMPARISONS = [
       {label: 'Onderstaart', values: ['Rood', 'Niet rood', 'Roze, met gestreepte flanken']},
       {label: 'Rood op de kop', values: ['Mannetje: rode nekvlek', 'Mannetje: rode kruin', 'Rode kruin in alle kleden']},
     ],
-    tip: 'Combineer het rugpatroon, de flankstrepen en de kleur van de onderstaart. Op de Middelste-foto vallen vooral de vleugeltekening en onderzijde op. De foto’s tonen verschillende hoeken.',
+    tip: 'Van boven: rugpatroon en schoudervlekken. Van onderen of opzij: flankstrepen en de kleur van de onderstaart; bij jonge Grote Bonte Spechten is die doffer rood. Op de Middelste-foto vallen vooral de vleugeltekening en onderzijde op. De foto’s tonen verschillende hoeken.',
   },
   {
     label: 'Groene en Zwarte Specht · in vlucht',

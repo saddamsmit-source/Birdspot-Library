@@ -5358,6 +5358,39 @@
       "certainty": "hoog",
       "edition": "online soortportret, geraadpleegd 07-12-2026",
       "confirms": "volwassen leigrijs met licht gebandeerde onderzijde en kenmerkende baardstreep op de wangen, kin, hals en borst wit; jong donkerder en bruiner, baardstreep minder duidelijk afgetekend (\"weniger deutlich abgesetzt\"), borst duidelijk gedruppeld in plaats van dwars gebandeerd; man 38–45 cm, vrouw 46–51 cm, vrouwtje bijna buizerdgroot"
+    },
+    "BZ_GBS": {
+      "register": "F3 · leeftijd en rui",
+      "label": "Blasco-Zumeta & Heinze — Great Spotted Woodpecker (ageing and sexing)",
+      "publisher": "Javier Blasco-Zumeta en Gerd-Michael Heinze (Aranzadi)",
+      "url": "https://www.blascozumeta.com/specie_files/08760_ENG_Dendrocopos_major_aranzadi.pdf",
+      "scope": "Europa (Iberisch materiaal)",
+      "confirms": "geslacht volwassen (rode nekvlek / egaal blauwzwart achterhoofd), juveniel (rode kruin zwart omrand, zwart achterhoofd, dof rode onderstaartdekveren, witte top buitenste handpennen, spitse staartpunten), jeugdrui en vleugelcontrast eerste jaar",
+      "edition": "online soortfiche (pdf), geraadpleegd 09-12-2026",
+      "checked": "2026-12-09",
+      "certainty": "hoog"
+    },
+    "RSPB_GBS": {
+      "register": "F2 · spechten",
+      "label": "RSPB — Great Spotted Woodpecker",
+      "publisher": "RSPB",
+      "url": "https://www.rspb.org.uk/birds-and-wildlife/great-spotted-woodpecker",
+      "scope": "Groot-Brittannië",
+      "confirms": "roffel ongeveer een seconde, roep 'tchick', juveniel met rode kruin",
+      "edition": "online soortpagina, geraadpleegd 09-12-2026",
+      "checked": "2026-12-09",
+      "certainty": "hoog"
+    },
+    "BTO_GBS": {
+      "register": "F2 · spechten",
+      "label": "BTO BirdFacts — Great Spotted Woodpecker",
+      "publisher": "British Trust for Ornithology",
+      "url": "https://www.bto.org/understanding-birds/birdfacts/great-spotted-woodpecker",
+      "scope": "Groot-Brittannië (ringgegevens)",
+      "confirms": "gewicht volwassen 78,7 g (71–87 g, n=2113), legsel 4–6, broedduur 14–16 dagen, nestjongen 19,5–23,5 dagen",
+      "edition": "online soortpagina, geraadpleegd 09-12-2026",
+      "checked": "2026-12-09",
+      "certainty": "hoog"
     }
   },
   "sp021": {
@@ -9659,13 +9692,14 @@
         ],
         "reliability": "ondersteunend",
         "conditions": "Onderzijde goed zichtbaar, voldoende licht",
-        "exceptions": "Bij tegenlicht of een ongunstige hoek vallen flankstrepen en de kleur van de onderstaart weg.",
+        "exceptions": "Bij tegenlicht of een ongunstige hoek vallen flankstrepen en de kleur van de onderstaart weg. Jonge Grote Bonte Spechten hebben een doffer rode onderstaart dan volwassen vogels.",
         "supporting": "Koppatroon en rugtekening",
         "sources": [
           "VB_GBS",
           "VB_GBS_MBS",
           "VB_MBS",
-          "VB_KLEINE_BONTE_SPECHT"
+          "VB_KLEINE_BONTE_SPECHT",
+          "BZ_GBS"
         ]
       },
       {
@@ -9692,10 +9726,11 @@
     "similar": [
       {
         "id": "sp020",
-        "why": "Een jonge Grote Bonte Specht met rood petje lijkt erop; het koppatroon, de onderstaart en de flanken beslissen.",
+        "why": "Een jonge Grote Bonte Specht met rood petje lijkt erop; koppatroon en flanken beslissen. De onderstaart is bij jonge vogels doffer rood en daardoor minder onderscheidend.",
         "sources": [
           "VB_GBS_MBS",
-          "VB_MBS"
+          "VB_MBS",
+          "BZ_GBS"
         ]
       },
       {
@@ -9710,18 +9745,27 @@
     "detail": [
       {
         "topic": "geslacht",
-        "text": "Mannetje met rode vlek op het achterhoofd, vrouwtje zonder.",
+        "text": "Mannetje met rode vlek op het achterhoofd, vrouwtje met een egaal blauwzwart achterhoofd zonder rood.",
         "sources": [
           "VB_GBS",
-          "VB_GBS_MBS"
+          "VB_GBS_MBS",
+          "BZ_GBS"
         ]
       },
       {
         "topic": "leeftijd",
-        "text": "Pas uitgevlogen jongen hebben een volledig rode kruin.",
+        "text": "Pas uitgevlogen jongen hebben een volledig rode kruin met zwarte rand, een zwart achterhoofd en een dof rode onderstaart.",
         "sources": [
           "VB_GBS",
-          "VB_GBS_MBS"
+          "VB_GBS_MBS",
+          "BZ_GBS"
+        ]
+      },
+      {
+        "topic": "leeftijd",
+        "text": "Na de jeugdrui, meestal voltooid in november, lijken jonge vogels op volwassen vogels. Tot het volgende voorjaar is alleen op een scherpe detailfoto contrast te zien tussen diepzwarte en doffere, juveniele vleugeldekveren.",
+        "sources": [
+          "BZ_GBS"
         ]
       }
     ],
@@ -9735,9 +9779,10 @@
       },
       {
         "kind": "roffel",
-        "text": "Luid en vrij kort.",
+        "text": "Luid en vrij kort, ongeveer een seconde. Roffelt al vroeg in het voorjaar om het territorium af te bakenen.",
         "sources": [
-          "VB_GBS"
+          "VB_GBS",
+          "RSPB_GBS"
         ]
       }
     ],
@@ -9792,9 +9837,10 @@
     "habitat": [
       {
         "kind": "voorkeur",
-        "text": "Overal met bomen: bos, park en tuin; vooral loof- en gemengd bos.",
+        "text": "Overal met bomen: bos, park en tuin; vooral loof- en gemengd bos. Ook boerenland met lanen en bosjes.",
         "sources": [
-          "VB_GBS"
+          "VB_GBS",
+          "SOV_GROTE_BONTE_SPECHT"
         ]
       }
     ],
@@ -9809,9 +9855,8 @@
       },
       {
         "kind": "trend",
-        "text": "Het aantal broedvogels neemt sinds 1990 toe.",
+        "text": "Het aantal broedvogels neemt sinds 1990 toe, ook in de laatste 12 jaar. Wintervogels namen sinds 1980 toe, maar de laatste 12 jaar af.",
         "sources": [
-          "VB_GBS",
           "SOV_GROTE_BONTE_SPECHT"
         ]
       }
@@ -9826,13 +9871,44 @@
       },
       {
         "kind": "broeden",
-        "text": "Eén legsel van 5–7 eieren vanaf april; broedduur 10–12 dagen, jongen 20–23 dagen in het nest.",
+        "text": "Eén legsel van meestal 5–7 eieren; eileg half april tot eind mei. Broedduur 10–12 dagen, jongen 20–23 dagen in het nest en daarna nog ongeveer 10 dagen gevoerd.",
         "sources": [
-          "VB_GBS"
+          "VB_GBS",
+          "SOV_GROTE_BONTE_SPECHT"
         ]
       }
     ],
-    "discrepancies": [],
+    "discrepancies": [
+      {
+        "sources": [
+          "VB_GBS",
+          "WT_GBS",
+          "DK_GBS",
+          "BZ_GBS"
+        ],
+        "field": "Lengte",
+        "source": "Vogelbescherming 23–26 cm; The Wildlife Trusts 21–23 cm; RSPB-veldgids 22–23 cm; Blasco-Zumeta & Heinze 20–25 cm.",
+        "app": "ca. 22–25 cm volgens kwaliteitsnorm §1.1 (gemiddelde van Vogelbescherming en The Wildlife Trusts); ongewijzigd."
+      },
+      {
+        "sources": [
+          "BTO_GBS"
+        ],
+        "field": "Gewicht",
+        "source": "BTO (Groot-Brittannië, ringgegevens): volwassen 78,7 g, 71–87 g (n=2113); juvenielen 76,9 g. Geen Nederlandse bron gevonden.",
+        "app": "70–98 g blijft staan: één uitgever met een andere populatie is volgens §1 geen grond om te wijzigen."
+      },
+      {
+        "sources": [
+          "VB_GBS",
+          "SOV_GROTE_BONTE_SPECHT",
+          "BTO_GBS"
+        ],
+        "field": "Broedduur en legsel",
+        "source": "Vogelbescherming en Sovon: broedduur 10–12 dagen; Vogelbescherming legsel meestal 5–7. BTO (Groot-Brittannië): broedduur 14–16 dagen, legsel 4–6.",
+        "app": "Nederlandse waarden van Vogelbescherming en Sovon."
+      }
+    ],
     "open": []
   },
   "sp026": {

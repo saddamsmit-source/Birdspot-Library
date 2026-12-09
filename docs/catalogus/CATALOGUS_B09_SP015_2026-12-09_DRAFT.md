@@ -6,7 +6,7 @@
 | Basis en herstelpunt | `c4c5b19dd5d2d2bfcbbe9941af417a742003a3c6` (B08, CI 64/64, onafhankelijk gecontroleerd) → afronding B08 `6574c346d5fb465dc8312bf0ff19ba9740b0cfa6` (werkcheckpoint) |
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Omvang | sp015 en de direct betrokken vergelijkingsdatablokken (Bosuil–Ransuil, nieuw Ransuil–Velduil). Volgende soort: sp016 Grote Bonte Specht |
-| Status | **DRAFT B09-R1 — wacht op onafhankelijke controle en eigenaarakkoord** (B09 op `b8b9c53`, CI 64/64; revisie R1 in §11) · 15/597 behandeld · 14 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **Eigenaarakkoord B09-R1 — werkcheckpoint `e401f22066276bfeecfa9a9b99388f4e66299dc8`** (CI 64/64 na één herhaling van mobile-field-qa; onafhankelijk gecontroleerd; §11.2) · 15/597 behandeld · 15 geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Inventaris vóór de wijziging (app op `6574c34`, 390 px)
 
@@ -181,7 +181,7 @@ Suggesties ongewijzigd: sp015 [sp013, sp255], sp013 [sp015], sp255 [sp012, sp015
 
 | Open punt (nieuw) | |
 |---|---|
-| B09-9 | "Minder duidelijk bij versleten veren" volgt de eigenaaropdracht; de genoemde bron (BirdGuides) gaf een client_error en is niet gelezen. NAT_BE_AF noemt alleen lichte vogels |
+| B09-9 | ~~"Minder duidelijk bij versleten veren" volgt de eigenaaropdracht; de genoemde bron (BirdGuides) gaf een client_error en is niet gelezen.~~ **Opgelost 09-12-2026 (§11.2)** |
 
 ### 11.1 Controles R1
 
@@ -195,3 +195,11 @@ Suggesties ongewijzigd: sp015 [sp013, sp255], sp013 [sp015], sp255 [sp012, sp015
 | Node-tests | 76/76 |
 | Browsertests | species_data, species_detail, species_redesign, f3_rev2_r01, kennisbaseline, soortaudit, guide_3d_comparison, lookalike_r11: alle PASS |
 | Lokale kaarttest (test_aviandra_month_map) | 1 run, PASS; geen herhaling nodig |
+
+### 11.2 Eigenaarakkoord en bronbevestiging (09-12-2026)
+
+| | |
+|---|---|
+| Besluit | Eigenaarakkoord op B09-R1; werkcheckpoint en herstelpunt `e401f22066276bfeecfa9a9b99388f4e66299dc8`, CI 64/64 na één herhaling van mobile-field-qa |
+| B09-9 | Opgelost. [BirdGuides · Focus on eared owls](https://www.birdguides.com/articles/species-profiles/focus-on-eared-owls/), onder "From above": bij versleten Velduilen kan de witte achterrand minder zichtbaar zijn of ontbreken. Claude kreeg op deze pagina eerder een client_error (B09-R1) en opnieuw op 09-12-2026; ChatGPT heeft de passage onafhankelijk gecontroleerd. De apptekst ("minder duidelijk bij lichte vogels of versleten veren") blijft ongewijzigd; "kan ontbreken" staat er niet in. Aanscherpen alleen op eigenaarbesluit |
+| Overige open punten | B09-1 t/m B09-8, B06-11, B01-8 blijven open |
