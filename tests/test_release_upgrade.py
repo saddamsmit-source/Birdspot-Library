@@ -17,6 +17,7 @@ De service worker van de basisversie wordt dus echt vervangen.
 Starten (vanuit repo-root, volledige git-historie nodig):
   python3 tests/test_release_upgrade.py [--base <git-ref>]
   Voeg --preferences toe als beide versies taal en weergave ondersteunen.
+  Voeg --quota-pressure toe om een update met een vol Chrome-opslagquotum te toetsen.
 """
 import http.server
 import io
@@ -35,6 +36,7 @@ from guide_filter_controls import click_guide_filter
 ROOT = Path(__file__).resolve().parent.parent
 BASE_REF = sys.argv[sys.argv.index("--base") + 1] if "--base" in sys.argv else "5bf6704"
 CHECK_PREFERENCES = "--preferences" in sys.argv
+CHECK_QUOTA = "--quota-pressure" in sys.argv
 NEW_VERSION = re.search(r"const APP_VERSION = '([^']+)'", (ROOT / "sw.js").read_text(encoding="utf-8")).group(1)
 SERVE = {"dir": None}
 
@@ -100,6 +102,31 @@ def open_card(page, base, name, sid):
     page.locator('.sd-tabs').wait_for(timeout=8000)
 
 
+def fill_storage_quota(page, origin):
+    page.wait_for_function("() => !!navigator.serviceWorker.controller", timeout=60000)
+    audio_count = page.evaluate("""async () => {
+        const media = await caches.open('birdspot-media');
+        await media.put('/photos/ru-quota-behoud', new Response('eigen proefmedia'));
+        const keys = await media.keys();
+        return keys.filter(request => new URL(request.url).pathname.startsWith('/assets/species/audio/')).length;
+    }""")
+    assert audio_count > 0, "RU-10 uitgangspunt mist downloadbare gidsaudio"
+    session = page.context.new_cdp_session(page)
+    usage = session.send("Storage.getUsageAndQuota", {"origin": origin})["usage"]
+    session.send("Storage.overrideQuotaForOrigin", {"origin": origin, "quotaSize": usage + 65536})
+    reached = page.evaluate("""async () => {
+        const media = await caches.open('birdspot-media');
+        try {
+            await media.put('/photos/ru-quota-grens', new Response(new Uint8Array(2 * 1024 * 1024)));
+            return false;
+        } catch (error) {
+            return error.name === 'QuotaExceededError' || /quota exceeded/i.test(error.message);
+        }
+    }""")
+    assert reached, "RU-10 Chrome weigerde de overschrijding van het ingestelde quotum niet"
+    return audio_count
+
+
 def main():
     errors = []
     with tempfile.TemporaryDirectory() as tmp:
@@ -144,6 +171,7 @@ def main():
             before = snapshot(p)
             assert set(SEED_LS) <= set(before["ls"]) and before["photos"][0]["id"] == "ruf1", "RU-01 seed niet vastgelegd"
             print(f"RU-01 OK — basisversie {base_version} ({BASE_REF}) met {len(before['ls'])} localStorage-sleutels en {len(before['photos'])} foto")
+            audio_before = fill_storage_quota(p, url.rstrip("/")) if CHECK_QUOTA else None
 
             # Omschakelen naar de releasekandidaat op dezelfde origin.
             SERVE["dir"] = str(ROOT)
@@ -196,6 +224,19 @@ def main():
             print(f"RU-03 OK — {len(SEED_LS)} gebruikerssleutels byte-gelijk (incl. onbekende velden/sleutel); nieuw toegevoegd door de app: {new_keys or 'geen'}")
             assert after["photos"] == before["photos"], f"RU-04 foto's gewijzigd: {before['photos']} → {after['photos']}"
             print("RU-04 OK — IndexedDB-foto onveranderd (velden, extraVeld en blob-inhoud)")
+            if CHECK_QUOTA:
+                cached = p.evaluate("""async () => {
+                    const media = await caches.open('birdspot-media');
+                    const keys = await media.keys();
+                    const personal = await media.match('/photos/ru-quota-behoud');
+                    return {
+                        audio: keys.filter(request => new URL(request.url).pathname.startsWith('/assets/species/audio/')).length,
+                        personal: personal && await personal.text(),
+                    };
+                }""")
+                assert cached["personal"] == "eigen proefmedia", "RU-10 eigen cachebestand verloren"
+                assert cached["audio"] < audio_before, "RU-10 gidsaudio is niet vrijgemaakt"
+                print("RU-10 OK — aantoonbaar vol Chrome-quotum, gidsaudio vrijgemaakt en eigen cachebestand behouden")
 
             profile_text = p.locator("body").inner_text()
             assert re.search(r"\b2\b", profile_text), "RU-05 profiel toont de 2 waarnemingen niet"
@@ -279,7 +320,8 @@ def main():
     print("RU-07 OK — geen paginafouten")
     print(f"Releasegate upgrade {BASE_REF} → {NEW_VERSION}: RU-01..07 PASS" +
           (" + RU-08 PASS (new offline images and exact JS)" if NEW_VERSION == "1.27.7" else "") +
-          (" + RU-09 PASS (locale and appearance)" if CHECK_PREFERENCES else ""))
+          (" + RU-09 PASS (locale and appearance)" if CHECK_PREFERENCES else "") +
+          (" + RU-10 PASS (storage quota recovery)" if CHECK_QUOTA else ""))
 
 
 if __name__ == "__main__":

@@ -20,6 +20,7 @@ on:
       - "index.html"
       - "sw.js"
       - "tests/test_home_183.py"
+      - "tests/test_release_upgrade.py"
       - ".github/workflows/home-183-qa.yml"
 jobs:
   home-183:
@@ -48,6 +49,7 @@ jobs:
       - name: Upgrade eigenaarstest en ZIP-herstel in lokale Chromium
         run: |
           python tests/test_release_upgrade.py --base a3b80e0f24dd4cc6971147cfe4ef83815d8176e4 --preferences
+          python tests/test_release_upgrade.py --base a3b80e0f24dd4cc6971147cfe4ef83815d8176e4 --preferences --quota-pressure
           python tests/test_release_backup_roundtrip.py
       - name: Upload screenshot evidence
         if: always()
