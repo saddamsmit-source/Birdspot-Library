@@ -189,7 +189,8 @@ def integration(browser, origin, folder):
         paces = [
             ('Vogelfotografie', 'Vogelfotografie', '#photoTipsTab[aria-selected="true"]'),
             ('tips tricks', 'Tips & tricks', '#photoTipsTab[aria-selected="true"]'),
-            ('instellingenquiz', 'Instellingenquiz', '#photoQuizTab[aria-selected="true"]'),
+            ('instellingenquiz', 'Sneladvies', '#photoAdviceTab[aria-selected="true"]'),
+            ('oefenquiz', 'Oefenquiz', '#photoQuizTab[aria-selected="true"]'),
             ('iso', 'Camera-instellingen', '#photoCameraTitle'),
             ('Eurasian blue tit diafragma', 'Foto-instellingen · Pimpelmees', '#photoCameraTitle'),
         ]

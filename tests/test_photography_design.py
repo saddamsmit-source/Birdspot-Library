@@ -1,4 +1,4 @@
-"""The seven approved photography states, the shared entry points and the catalogue."""
+"""The six B-015 design states, the shared entry points and the catalogue."""
 from datetime import datetime
 import os
 from pathlib import Path
@@ -65,7 +65,7 @@ def expect_overview(page):
     }""")
 
 
-def answer(page, name, action='Volgende vraag'):
+def answer(page, name, action='Volgende'):
     page.get_by_role('radio',name=name,exact=True).check()
     if action:
         page.get_by_role('button',name=action,exact=True).click()
@@ -138,7 +138,7 @@ def menu_workflow(browser, origin, width, height, theme):
         tips_tab = page.get_by_role('tab',name='Tips & tricks')
         tips_tab.focus()
         tips_tab.press('ArrowRight')
-        quiz_tab = page.get_by_role('tab',name='Instellingenquiz')
+        quiz_tab = page.get_by_role('tab',name='Oefenquiz')
         expect(quiz_tab).to_be_focused()
         assert quiz_tab.evaluate("el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'")
         quiz_tab.press('ArrowLeft')
@@ -148,7 +148,8 @@ def menu_workflow(browser, origin, width, height, theme):
         page.get_by_role('button',name='Geoefend',exact=True).click()
         composition = page.get_by_role('button',name='Compositie & omgeving',exact=True)
         composition.click()
-        expect(page.get_by_role('heading',name='Geef de vogel kijkruimte',exact=True)).to_be_visible()
+        expect(page.get_by_role('heading',name='Compositie & omgeving',exact=True)).to_be_visible()
+        expect(page.locator('[data-photo-lesson]')).to_have_text(['Kijkruimte','Achtergrond Beginner','Vogel in zijn omgeving Ervaren'])
         assert page.locator('.photography__frames img').evaluate_all("""async frames => {
           await Promise.all(frames.map(frame => frame.decode()));
           return frames.length === 2 && frames[0].src !== frames[1].src
@@ -157,7 +158,8 @@ def menu_workflow(browser, origin, width, height, theme):
         expect(page.locator('.photography__frames figcaption')).to_have_text(['Vogelportret','Vogel in zijn omgeving'])
         accessible(page)
         capture(page,'04-compositie',shots)
-        page.get_by_text('Waarom dit werkt',exact=True).click()
+        page.get_by_role('button',name='Kijkruimte',exact=True).click()
+        expect(page.get_by_role('heading',name='Geef de vogel kijkruimte',exact=True)).to_be_visible()
         expect(page.locator('.photography__why')).to_have_attribute('open','')
         page.go_back()
         expect(composition).to_be_focused()
@@ -185,58 +187,75 @@ def menu_workflow(browser, origin, width, height, theme):
 
         page.locator('.home-phototip').click()
         expect_overview(page)
-        page.get_by_role('tab',name='Instellingenquiz',exact=True).click()
+        page.get_by_role('tab',name='Oefenquiz',exact=True).click()
         quiz = page.locator('#photoQuizPanel')
-        expect(quiz.locator('.photography__step')).to_have_text('Vraag 1 van 4')
+        quiz.get_by_label('Onderwerp').select_option('1')
+        expect(quiz.get_by_role('status')).to_contain_text('nog geen oefeningen')
+        quiz.get_by_label('Niveau').select_option('1')
+        quiz.get_by_role('button',name='Start oefening').click()
+        expect(quiz.get_by_role('heading',name='Welk kader geeft meer kijkruimte?')).to_be_visible()
+        expect(quiz.get_by_role('button',name='Bevestig antwoord')).to_be_disabled()
         assert quiz.locator('img.photography__answer-image').evaluate_all("""async images => {
+          await Promise.all(images.map(image => image.decode()));
+          return images.length === 2 && images[0].src !== images[1].src
+            && images.every(image => image.naturalWidth === 770);
+        }""")
+        answer(quiz,'Kader A',None)
+        accessible(page)
+        capture(page,'06-oefenvraag',shots)
+        answer(quiz,'Kader A','Bevestig antwoord')
+        expect(quiz.get_by_role('heading',name='Waarom werkt dit?')).to_be_visible()
+        expect(quiz.get_by_text('Een andere keuze past beter')).to_be_visible()
+        accessible(page)
+        capture(page,'07-antwoorduitleg',shots)
+        lesson = quiz.get_by_role('link',name='Bekijk het thema')
+        lesson.click()
+        expect(page.get_by_role('heading',name='Geef de vogel kijkruimte',exact=True)).to_be_visible()
+        page.go_back()
+        expect(lesson).to_be_focused()
+        page.locator('.photography__back').click()
+        expect(quiz.get_by_role('radio',name='Kader A')).to_be_checked()
+        answer(quiz,'Kader B','Bevestig antwoord')
+        expect(quiz.get_by_text('Deze keuze past')).to_be_visible()
+        page.locator('.photography__back').click()
+        page.locator('.photography__back').click()
+
+        page.get_by_role('tab',name='Sneladvies',exact=True).click()
+        advice = page.locator('#photoAdvicePanel')
+        expect(advice.locator('.photography__step')).to_have_text('Stap 1 van 4')
+        assert advice.locator('img.photography__answer-image').evaluate_all("""async images => {
           await Promise.all(images.map(image => image.decode()));
           return images.length === 2 && images[0].src !== images[1].src
             && images.every(image => image.naturalWidth === 1040);
         }""")
-        answer(page,'In vlucht',None)
-        expect(quiz.get_by_role('radio',name='In vlucht')).to_be_checked()
+        answer(advice,'In vlucht')
+        answer(advice,'Veraf')
+        expect(advice.locator('[data-advice-weather]')).to_be_visible()
+        answer(advice,'Helder')
+        expect(advice.locator('.photography__step')).to_have_text('Stap 4 van 4')
+        answer(advice,'Tegenlicht',None)
         accessible(page)
-        capture(page,'06-vraag-1',shots)
-        quiz.get_by_role('button',name='Volgende vraag',exact=True).click()
-        answer(page,'Bewolkt')
-        answer(page,'Veraf')
-        expect(quiz.locator('.photography__step')).to_have_text('Vraag 4 van 4')
-        answer(page,'Kortere sluitertijd',None)
-        expect(quiz.get_by_role('radio',name='Kortere sluitertijd')).to_be_checked()
-        expect(quiz.locator('.photography__situation-image')).to_be_visible()
-        flight_image = quiz.locator('.photography__situation-image').get_attribute('src')
+        capture(page,'08-situatie',shots)
+        page.go_back()
+        expect(advice.get_by_role('radio',name='Helder')).to_be_checked()
+        answer(advice,'Helder')
+        expect(advice.get_by_role('radio',name='Tegenlicht')).to_be_checked()
+        answer(advice,'Tegenlicht','Bekijk advies')
+        expect(advice.get_by_role('heading',name='Jouw startadvies',exact=True)).to_be_visible()
+        expect(advice.locator('.photography__values dd')).to_have_text(['1/2500 s','f/5,6–7,1','Auto'])
+        expect(advice.locator('.photography__situation')).to_contain_text('Tegenlicht')
+        flight_image = advice.locator('.photography__situation-image').get_attribute('src')
         assert flight_image.endswith('/quiz-in-vlucht.webp')
         accessible(page)
-        capture(page,'07-vraag-4',shots)
-        page.get_by_role('button',name='Vorige vraag',exact=True).click()
-        expect(quiz.get_by_role('radio',name='Veraf')).to_be_checked()
-        page.get_by_role('button',name='Volgende vraag',exact=True).click()
-        expect(quiz.get_by_role('radio',name='Kortere sluitertijd')).to_be_checked()
-        page.get_by_role('button',name='Bekijk advies',exact=True).click()
-        expect(quiz.get_by_role('heading',name='Jouw startadvies',exact=True)).to_be_visible()
-        expect(quiz.locator('.photography__values dd')).to_have_text(['1/2000 s','f/4–5,6','Auto'])
-        accessible(page)
-        expect(quiz.locator('.photography__situation-image')).to_be_visible()
-        expect(quiz.locator('.photography__situation-image')).to_have_attribute('src',flight_image)
-        expect(quiz.get_by_role('heading',name='Probeer in het veld',exact=True)).to_be_visible()
-        capture(page,'08-startadvies',shots)
-        page.get_by_role('button',name='Bekijk Vlucht & actie',exact=True).click()
-        expect(page.get_by_role('heading',name='Vlucht & actie',exact=True)).to_be_visible()
-        page.locator('.photography__back').click()
-        expect(quiz.get_by_role('heading',name='Jouw startadvies',exact=True)).to_be_visible()
-        expect(quiz.get_by_role('button',name='Bekijk Vlucht & actie',exact=True)).to_be_focused()
-        page.get_by_role('button',name='Pas situatie aan',exact=True).click()
-        expect(quiz.get_by_role('radio',name='In vlucht')).to_be_checked()
-        answer(page,'Stilzittend')
-        expect(quiz.get_by_role('radio',name='Bewolkt')).to_be_checked()
-        page.get_by_role('button',name='Volgende vraag',exact=True).click()
-        expect(quiz.get_by_role('radio',name='Veraf')).to_be_checked()
-        answer(page,'Dichtbij')
-        answer(page,'Kleiner diafragma','Bekijk advies')
-        expect(quiz.locator('[data-photo-shutter]')).to_have_text('1/640 s')
-        assert quiz.locator('.photography__situation-image').get_attribute('src').endswith('/quiz-stilzittend.webp')
-        page.get_by_role('button',name='Bekijk Camera-instellingen',exact=True).click()
-        expect(panel).to_be_visible()
+        capture(page,'09-startadvies',shots)
+        advice.get_by_role('button',name='Pas situatie aan',exact=True).click()
+        expect(advice.get_by_role('radio',name='In vlucht')).to_be_checked()
+        answer(advice,'Stilzittend')
+        answer(advice,'Veraf')
+        answer(advice,'Schemer')
+        answer(advice,'Weet ik niet','Bekijk advies')
+        expect(advice.locator('[data-photo-shutter]')).to_have_text('1/400 s')
+        assert advice.locator('.photography__situation-image').get_attribute('src').endswith('/quiz-stilzittend.webp')
 
         guide(page)
         tit = open_bird(page,'sp030','Pimpelmees')
@@ -303,7 +322,7 @@ def menu_workflow(browser, origin, width, height, theme):
         expect(month.locator('.guide-month-svg')).to_have_attribute('viewBox',box)
         assert len(requests)==1,requests
         assert not failures,failures
-        print(f'PASS zeven toestanden {width}×{height} {theme} · beide ingangen, focus, camera, quiz, contrast en tikvlak',flush=True)
+        print(f'PASS zes B-015-toestanden {width}×{height} {theme} · beide ingangen, focus, camera, quiz, contrast en tikvlak',flush=True)
 
 
 def direct_recognition(browser, origin):
@@ -330,12 +349,15 @@ def no_weather(browser, origin):
         expect(page.locator('[data-photo-weather-title]')).to_have_text('Weer niet beschikbaar')
         page.get_by_role('button',name='Schemer',exact=True).click()
         expect(page.locator('[data-photo-shutter]')).to_have_text('1/400 s')
-        page.get_by_role('tab',name='Instellingenquiz',exact=True).click()
-        answer(page,'In vlucht')
-        answer(page,'Schemer')
-        answer(page,'Veraf')
-        answer(page,'Groter diafragma','Bekijk advies')
-        expect(page.locator('#photoQuizPanel [data-photo-shutter]')).to_have_text('1/1250 s')
+        open_app(page,origin + '?photoTab=quiz')
+        advice = page.locator('#photoAdvicePanel')
+        expect(page.get_by_role('tab',name='Sneladvies')).to_have_attribute('aria-selected','true')
+        answer(advice,'In vlucht')
+        answer(advice,'Veraf')
+        expect(advice.locator('[data-advice-weather]')).to_have_count(0)
+        answer(advice,'Schemer')
+        answer(advice,'Weet ik niet','Bekijk advies')
+        expect(advice.locator('[data-photo-shutter]')).to_have_text('1/1250 s')
         open_app(page,origin + '?soort=sp030')
         weather = page.locator('#sdPanel-herkenning [data-species-photo-conditions]')
         expect(weather.locator('.photo-conditions__place')).not_to_have_text('Locatie bepalen…')
@@ -411,6 +433,45 @@ def catalogue(browser, origin):
         print(f'PASS beide fotografiekaarten elk één keer onderaan Herkenning op {count}/{total} soortkaarten · juiste soortcontext en kaart eerst in Waar',flush=True)
 
 
+def conditional_goal(browser, origin):
+    with browser.new_context(viewport={'width': 390, 'height': 844}, service_workers='block') as context:
+        page = context.new_page()
+        open_app(page, origin)
+        # Injected only by this test. Production never supplies a goal rule.
+        result = page.evaluate("""async () => {
+          const {adviceFlow} = await import('/src/features/photography/flows.js');
+          const panel = document.createElement('section');
+          document.body.append(panel);
+          const answers = {motion:'flight',distance:'far',light:'bright',direction:'backlit'};
+          const state = {step:3,answers};
+          const goalRule = {
+            applies: candidate => candidate.motion === 'flight',
+            question: {key:'goal',title:'Fotodoel',options:[['freeze','Bevriezen'],['motion','Beweging']]},
+            adjust: (advice, candidate) => ({...advice, shutter:candidate.goal === 'freeze' ? '1/4000 s' : advice.shutter})
+          };
+          const flow = adviceFlow(panel,{
+            profile:{}, state, weatherContext:() => ({}), onState() {}, goalRule,
+            goTo(step, result) { Object.assign(state,{step,result}); flow.render(); }
+          });
+          flow.render();
+          const before = panel.querySelector('.photography__step').textContent;
+          panel.querySelector('[data-advice-next]').click();
+          const after = panel.querySelector('.photography__step').textContent;
+          panel.querySelector('input[value=freeze]').click();
+          panel.querySelector('[data-advice-next]').click();
+          const adjusted = panel.querySelector('[data-photo-shutter]').textContent;
+          answers.motion = 'perched';
+          flow.render();
+          return {before,after,adjusted,answers,shutter:panel.querySelector('[data-photo-shutter]').textContent};
+        }""")
+        assert result == {
+            'before': 'Stap 4 van 5', 'after': 'Stap 5 van 5', 'adjusted': '1/4000 s',
+            'answers': {'motion': 'perched', 'distance': 'far', 'light': 'bright', 'direction': 'backlit'},
+            'shutter': '1/800 s',
+        }, result
+        print('PASS afgeschermde vijfstapsfixture en vervallen fotodoel', flush=True)
+
+
 if __name__ == '__main__':
     with Server(('127.0.0.1',0),Quiet) as server,sync_playwright() as pw:
         threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -422,4 +483,5 @@ if __name__ == '__main__':
             direct_recognition(browser,origin)
             no_weather(browser,origin)
             stale_weather(browser,origin)
+            conditional_goal(browser,origin)
             catalogue(browser,origin)

@@ -5,6 +5,27 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.209 · Vogelfotografie
+
+Vogelfotografie opent met drie tabs. Tips & tricks bevat zes thema’s met
+bestaande lessen, niveaus en veldopdrachten. Oefenquiz bevat instellingen- en
+compositievragen met feedback en links naar lessen. Sneladvies geeft een
+startpunt voor sluitertijd, diafragma en ISO op basis van vier situatievragen.
+Lichtrichting staat in de samenvatting. Een fotodoel is pas een vijfde vraag
+wanneer een inhoudelijk goedgekeurde adviesregel daarvan afhangt.
+
+De oude instellingenquiz-ingang opent Sneladvies. De bestaande
+Camera-instellingen en Sneladvies delen de berekening. Home, Zoeken, de
+soortkaart en het licht- en weerpaneel gebruiken de bestaande route en
+gegevens. De fotografieschermen hergebruiken de bestanden uit het
+[beeldregister](docs/design/AVIANDRA_VOGELFOTOGRAFIE_A3_BEELDEN_2026-12-05.md).
+Titel, vraag en resultaat zijn echte appcomponenten. De twee kaders van de
+IJsvogel komen uit dezelfde master.
+
+[B-015-controles op de fotografiepagina](tests/test_photography_design.py) ·
+[Upgrade- en terugvalproef](tests/test_release_upgrade.py). De actuele
+kandidaat- en vrijgavestatus staat in de bijbehorende pull request.
+
 ## Aviandra 1.27.208 · Beelden van de Turkse Tortel
 
 De Turkse Tortel opent met het volwassen zijaanzicht. Dat beeld staat ook als

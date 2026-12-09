@@ -369,6 +369,16 @@ async function startApp(initialRoute) {
     recordRoute('species', initialRoute === 'species', undefined, target);
     navigate('species', { history: false, target });
   } else {
-    navigate(ROUTES[initialRoute] ? initialRoute : 'home',{history:false});
+    const photoTab = startupUrl.searchParams.get('photoTab');
+    const themeParam = startupUrl.searchParams.get('photoTheme');
+    const photoTheme = /^[0-5]$/.test(themeParam ?? '') ? Number(themeParam) : undefined;
+    if (photoTheme !== undefined || ['tips','quiz','exercise','advice'].includes(photoTab)) {
+      const photoLesson = startupUrl.searchParams.get('photoLesson');
+      for (const key of ['photoTab','photoTheme','photoLesson']) startupUrl.searchParams.delete(key);
+      history.replaceState(history.state,'',startupUrl);
+      const target = {photoTab,photoTheme,photoLesson};
+      recordRoute('photography',initialRoute === 'photography',undefined,target);
+      navigate('photography',{history:false,target});
+    } else navigate(ROUTES[initialRoute] ? initialRoute : 'home',{history:false});
   }
 }
