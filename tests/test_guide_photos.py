@@ -32,7 +32,11 @@ def main():
  variants=[v['image'] for cards in guide_media['plumage'].values() for v in cards.values() if 'image' in v]
  clips=[clip['audio'] for entries in guide_media['audio'].values() for clip in entries]
  poses=[v['image'] for cards in guide_media.get('poses', {}).values() for v in cards]
- images=[v['image'] for v in photos.values()] + variants + poses
+ illustration_sets={sid: entry['photos'] for sid,entry in guide_media.get('illustrations',{}).items()
+                    if entry['released'] and entry['photos']}
+ compact_illustrations=[photo[key] for entries in illustration_sets.values() for photo in entries
+                        for key in ('preview','thumb')]
+ images=[v['image'] for v in photos.values()] + variants + poses + compact_illustrations
  hero_paths=guide_media.get('heroes', {})
  by_path={v['image']:v for entries in guide_media['poses'].values() for v in entries}
  by_path.update({v['image']:v for cards in guide_media['plumage'].values() for v in cards.values() if 'image' in v})
@@ -61,7 +65,9 @@ def main():
      row.click()
      hero=p.locator(f'#detailThumb-{sid} img')
      p.wait_for_function('(id)=>{const i=document.querySelector("#detailThumb-"+id+" img");return i&&i.complete&&i.naturalWidth>0}',arg=sid)
-     assert hero.get_attribute('src').endswith(hero_paths.get(sid, photo['image'])), (sid, hero.get_attribute('src'), photo['image'])
+     expected_hero=(illustration_sets[sid][0]['preview'] if sid in illustration_sets
+                    else hero_paths.get(sid, photo['image']))
+     assert hero.get_attribute('src').endswith(expected_hero), (sid, hero.get_attribute('src'), expected_hero)
      if sid == broken_sid:
       broken_url=hero.evaluate('image => image.currentSrc')
      assert_clear_hero(p, sid, width)

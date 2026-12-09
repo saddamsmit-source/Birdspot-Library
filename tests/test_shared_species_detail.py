@@ -53,8 +53,8 @@ CATALOGUE_CHECK = r"""async ({start,amount}) => {
       assert(sheet.querySelector('[lang=en]')?.textContent === species.nameEN,id,'English name');
     }
     const illustrations = releasedGuidePhotos(id, GUIDE_ILLUSTRATIONS);
-    const images = [...guideOverviewPhotos(species), ...illustrations];
-    const hero = guideHeroPhoto(id) || illustrations[0];
+    const images = [...illustrations, ...guideOverviewPhotos(species)];
+    const hero = illustrations[0] || guideHeroPhoto(id);
     if (hero) {
       const source = hero.aiGenerated ? hero.preview : hero.image;
       assert(sheet.querySelector('.sd-hero-photo img')?.src.endsWith(source),id,'canonical hero');
