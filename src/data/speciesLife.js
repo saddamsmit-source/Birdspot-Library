@@ -261,18 +261,18 @@ export const LIFE = Object.freeze({
  },
  "sp019": {
   "breeding": {
-   "period": "mrt–jun",
-   "nest": "Zelfgehakte holte in een oude boom.",
-   "eggs": "4–6",
+   "period": "eileg half april–half mei (Sovon); broedt maart–juni (Vogelbescherming)",
+   "nest": "Holte met ronde of (plat) ovale opening, nagenoeg altijd in een levende loofboom, niet zelden waar zijtakken uit de stam groeien. Gebruikt vaak een oud hol en hakt soms een nieuwe holte.",
+   "eggs": "meestal 5–8 (Sovon; Vogelbescherming: 4–6)",
    "incubation": "14–15 dagen",
    "fledging": "23–27 dagen",
    "broods": "1",
    "months": "mrt-jun"
   },
-  "diet": "Vooral mieren, hun larven en poppen.",
-  "behaviour": "Zoekt veel voedsel op de grond. Het gezin blijft na uitvliegen nog drie tot zeven weken bijeen.",
-  "migration": "Standvogel.",
-  "voice": "Luide lachende of hinnikende roep, vaak in nawinter en voorjaar; korter bij opvliegen. Roffelt zelden en zwak."
+  "diet": "Vooral grote mieren, met name rode bosmieren, en hun eieren, larven en poppen; meestal op de grond verzameld. In sneeuwrijke winters is voedsel schaars.",
+  "behaviour": "Zoekt voedsel hoofdzakelijk op de grond en kan flink tekeergaan op een mierenhoop. Na het uitvliegen blijft de familie nog 3–7 weken bijeen, of verdelen man en vrouw de jongen.",
+  "migration": "Uitgesproken standvogel; waarnemingen ver buiten de broedgebieden zijn ongewoon. Lijdt in strenge, sneeuwrijke winters grote verliezen.",
+  "voice": "Lange, lachende en hinnikende roep, vooral in late winter en voorjaar; vaak het eerste dat opvalt. Bij opvliegen een korte variant. Roffelt niet vaak en zwak."
  },
  "sp020": {
   "breeding": {

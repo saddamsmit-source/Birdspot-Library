@@ -5457,6 +5457,39 @@
       "edition": "artikel (pdf), gelezen door Claude en onafhankelijk door ChatGPT 09-12-2026",
       "checked": "2026-12-09",
       "certainty": "hoog"
+    },
+    "JENNI_GROENE_SPECHT": {
+      "register": "EU",
+      "label": "Jenni e.a. — Moult, ageing and sexing of European Hoopoe, Bee-eater, Kingfisher and woodpeckers (Ringing & Migration, 2026)",
+      "publisher": "Ringing & Migration (BTO / Taylor & Francis)",
+      "url": "https://doi.org/10.1080/03078698.2025.2573475",
+      "scope": "Europees; leeftijd en geslacht",
+      "confirms": "jong mannetje in volledig jeugdkleed kan gekleurde veertoppen in de baardstreep hebben of missen; zodra vernieuwde veren in de baardstreep verschijnen wordt het geslachtsonderscheid betrouwbaarder",
+      "edition": "soortsectie European Green Woodpecker p. 50–54; onafhankelijk gelezen door ChatGPT 09-12-2026; door Claude niet bereikbaar (client_error)",
+      "checked": "2026-12-09",
+      "certainty": "middel (niet door Claude zelf gelezen)"
+    },
+    "BTO_GROENE_SPECHT": {
+      "register": "F2 · spechten",
+      "label": "BTO BirdFacts — Green Woodpecker",
+      "publisher": "British Trust for Ornithology",
+      "url": "https://www.bto.org/understanding-birds/birdfacts/green-woodpecker",
+      "scope": "Groot-Brittannië (ringgegevens)",
+      "confirms": "gewicht volwassen 188,9 g (171–206 g, n=439), juveniel 180,8 g; legsel 4–6 (gem. 4,93); broedduur 18–20 dagen; nestjongen 20,5–23,5 dagen; 1 broedsel",
+      "edition": "online soortpagina, gelezen 09-12-2026",
+      "checked": "2026-12-09",
+      "certainty": "hoog"
+    },
+    "RSPB_GROENE_SPECHT": {
+      "register": "F2 · spechten",
+      "label": "RSPB — Green Woodpecker",
+      "publisher": "RSPB",
+      "url": "https://www.rspb.org.uk/birds-and-wildlife/green-woodpecker",
+      "scope": "Groot-Brittannië",
+      "confirms": "heldergele stuit; man zwarte baardstreep met rode kern, vrouw zwart; juvenielen gevlekt en gestreept over het hele lichaam; golvende vlucht; lachroep 'yaffle'; vooral mieren met eieren, larven en poppen",
+      "edition": "online soortpagina, gelezen 09-12-2026",
+      "checked": "2026-12-09",
+      "certainty": "hoog"
     }
   },
   "sp021": {
@@ -25270,30 +25303,46 @@
     "detail": [
       {
         "topic": "geslacht",
-        "text": "Bij volwassen mannetjes zit rood in de zwarte baardstreep. Bij vrouwtjes is die streep zwart.",
+        "text": "Bij volwassen mannetjes heeft de zwarte baardstreep een rode kern; bij vrouwtjes is die streep geheel zwart.",
         "sources": [
-          "VB_GROENE_SPECHT"
+          "VB_GROENE_SPECHT",
+          "RSPB_GROENE_SPECHT"
+        ]
+      },
+      {
+        "topic": "geslacht",
+        "text": "Bij een jonge vogel in volledig jeugdkleed is de baardstreep geen zeker kenmerk: een jong mannetje kan gekleurde veertoppen hebben of missen. Zodra vernieuwde veren in de baardstreep verschijnen, wordt het onderscheid betrouwbaarder.",
+        "sources": [
+          "JENNI_GROENE_SPECHT"
         ]
       },
       {
         "topic": "leeftijd",
-        "text": "Jonge vogels hebben een duidelijk gevlekte onderzijde en kop.",
+        "text": "Jonge vogels zijn zwaar gevlekt en gestreept over het hele lichaam, ook op kop en onderzijde.",
         "sources": [
-          "VB_GROENE_SPECHT"
+          "VB_GROENE_SPECHT",
+          "RSPB_GROENE_SPECHT"
         ]
       }
     ],
     "voice": [
       {
         "kind": "lachroep",
-        "text": "Een luide, lachende reeks, vooral te horen in de late winter en het voorjaar.",
+        "text": "Een lange, lachende en hinnikende reeks, vooral in de late winter en het voorjaar; vaak het eerste dat opvalt.",
+        "sources": [
+          "VB_GROENE_SPECHT"
+        ]
+      },
+      {
+        "kind": "opvliegen",
+        "text": "Bij opvliegen een korte variant van de lachroep.",
         "sources": [
           "VB_GROENE_SPECHT"
         ]
       },
       {
         "kind": "roffel",
-        "text": "Roffelt zelden.",
+        "text": "Roffelt niet vaak, en zwak.",
         "sources": [
           "VB_GROENE_SPECHT"
         ]
@@ -25302,7 +25351,7 @@
     "habitat": [
       {
         "topic": "leefgebied",
-        "text": "Bosranden, duinen en kleinschalig landschap met oude bomen en open plekken om mieren te zoeken.",
+        "text": "Vooral kleinschalig cultuurlandschap met veel oude bomen en de duinen; tegenwoordig vooral kleine (loof)bossen en halfopen landschap. Ontbreekt in grootschalig open landschap. Zoekt voedsel op de grond.",
         "sources": [
           "VB_GROENE_SPECHT",
           "SOV_GROENE_SPECHT"
@@ -25326,17 +25375,35 @@
       },
       {
         "kind": "trend",
-        "text": "Het aantal broedvogels nam toe sinds 1990 en in de laatste twaalf meetjaren.",
+        "text": "Broedvogels: significante toename sinds 1990 en in de laatste 12 jaar. Wintervogels: toename sinds 1980, in de laatste 12 jaar geen trend aantoonbaar. Sinds 2017 niet meer op de Rode Lijst.",
         "sources": [
-          "SOV_GROENE_SPECHT"
+          "SOV_GROENE_SPECHT",
+          "VB_GROENE_SPECHT"
         ]
       }
     ],
     "life": [
       {
         "kind": "voedsel",
-        "text": "Zoekt vooral mieren op de grond.",
+        "text": "Vooral grote mieren, met name rode bosmieren, en hun eieren, larven en poppen; meestal op de grond verzameld.",
         "sources": [
+          "VB_GROENE_SPECHT",
+          "RSPB_GROENE_SPECHT"
+        ]
+      },
+      {
+        "kind": "broeden",
+        "text": "Eén legsel van meestal 5–8 eieren; eileg half april tot half mei. Broedduur 14–15 dagen, jongen 23–27 dagen in het nest. Daarna blijft de familie nog 3–7 weken bijeen, of verdelen de ouders de jongen.",
+        "sources": [
+          "SOV_GROENE_SPECHT",
+          "VB_GROENE_SPECHT"
+        ]
+      },
+      {
+        "kind": "trek",
+        "text": "Uitgesproken standvogel; lijdt in strenge, sneeuwrijke winters grote verliezen.",
+        "sources": [
+          "SOV_GROENE_SPECHT",
           "VB_GROENE_SPECHT"
         ]
       }
@@ -25347,7 +25414,46 @@
         "VB_GROENE_SPECHT",
         "VB_ZWARTE_SPECHT"
       ]
-    }
+    },
+    "discrepancies": [
+      {
+        "sources": [
+          "SOV_GROENE_SPECHT",
+          "VB_GROENE_SPECHT",
+          "BTO_GROENE_SPECHT"
+        ],
+        "field": "Legsel",
+        "source": "Sovon: meestal 5–8 eieren. Vogelbescherming: 4–6. BTO (Groot-Brittannië): typisch 4–6, gemiddeld 4,93.",
+        "app": "Sovon als hoofdwaarde, Vogelbescherming tussen haakjes."
+      },
+      {
+        "sources": [
+          "SOV_GROENE_SPECHT",
+          "VB_GROENE_SPECHT",
+          "BTO_GROENE_SPECHT"
+        ],
+        "field": "Broedduur en nestjongen",
+        "source": "Sovon en Vogelbescherming: broedduur 14–15 dagen, nestjongen 23–27 dagen. BTO (Groot-Brittannië): broedduur 18–20 dagen, nestjongen 20,5–23,5 dagen.",
+        "app": "Nederlandse waarden."
+      },
+      {
+        "sources": [
+          "SOV_GROENE_SPECHT",
+          "VB_GROENE_SPECHT"
+        ],
+        "field": "Broedperiode",
+        "source": "Sovon: eileg half april tot half mei. Vogelbescherming: broedt in de periode maart–juni.",
+        "app": "Beide in Leefwijze; maandveld mrt–jun (Vogelbescherming) ongewijzigd."
+      },
+      {
+        "sources": [
+          "BTO_GROENE_SPECHT"
+        ],
+        "field": "Gewicht",
+        "source": "BTO (Groot-Brittannië, ringgegevens): volwassen 188,9 g, 171–206 g (n=439); juveniel 180,8 g. The Wildlife Trusts noemt 490 g: evident onjuist en niet gebruikt. Vogelbescherming en RSPB geven geen gewicht.",
+        "app": "150–250 g blijft in de data en wordt niet getoond: één bruikbare uitgever is volgens §1 niet genoeg om te tonen."
+      }
+    ]
   },
   "sp020": {
     "summary": {

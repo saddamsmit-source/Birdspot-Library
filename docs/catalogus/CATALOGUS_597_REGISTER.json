@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 18,
+  "behandeld": 19,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 18,
-  "technisch_getoetst": 18,
+  "behandeld_met_open_inhoudspunten": 19,
+  "technisch_getoetst": 19,
   "eigenaar_geaccepteerd": 18,
-  "volgende_id": "sp019"
+  "volgende_id": "sp020"
  },
  "batches": [
   {
@@ -179,7 +179,17 @@
    "basis": "9e9facb618ac0080b936cbeedd56bab87a9b1e8e",
    "revisie": "R1 · 09-12-2026",
    "ci_b12": "64/64 op 9f8dfeef06dc6cca471f401b0a69362cdb522ead bij de eerste run",
-   "ci_r1": "64/64 op 39a4e35 na één herhaling van species-data"
+   "ci_r1": "64/64 op 39a4e35 na één herhaling van species-data",
+   "ci_afronding": "64/64 op 2f9548a025f3f18701936aef63947fecc9b525b0 bij de eerste run"
+  },
+  {
+   "id": "B13",
+   "bereik": "sp019",
+   "datum": "2026-12-09",
+   "dossier": "docs/catalogus/CATALOGUS_B13_SP019_2026-12-09_DRAFT.md",
+   "status": "DRAFT — WACHT OP AKKOORD",
+   "release": "HOLD",
+   "basis": "2f9548a025f3f18701936aef63947fecc9b525b0"
   }
  ],
  "soorten": {
@@ -628,6 +638,37 @@
     "B12-5b"
    ],
    "fotoDossier": "B12 §8"
+  },
+  "sp019": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2478523)",
+    "herkenning": "GECORRIGEERD (geelgroene stuit, grondfoerageren, vlucht met rug en stuit); keyMarks/quickPrimary ongewijzigd (F3)",
+    "maten": "Lengte en spanwijdte ongewijzigd (B13-3); gewicht 150–250 g blijft verborgen, één bruikbare uitgever (BTO) (B13-2)",
+    "kleden": "GECORRIGEERD (man kruin, oogmasker, baardstreep met rode kern; vrouw baardstreep zwart; juveniel geslachtsvoorbehoud; jaarling ingevuld, Jenni via ChatGPT)",
+    "leefgebied": "GECORRIGEERD (Sovon-omschrijving, ontwikkeling 1975–2000; filter duinen toegevoegd; stedelijk alleen GB-bron, B13-6)",
+    "leefwijze": "GECORRIGEERD (eileg half april–half mei naast VB maart–juni; legsel 5–8 naast 4–6; nest oud hol/levende loofboom; voedsel; familie 3–7 weken; standvogel; roep per situatie)",
+    "status": "Standvogel; broed- en wintertrend per periode (Sovon); Rode Lijst-af sinds 2017 (VB)",
+    "vergelijkingen": "Groene-kant Zwarte–Groene Koptekening/Roep en Wielewaal-marks; suggesties ongewijzigd; tekstpaar Wielewaal niet zichtbaar (B13-4); rol Juveniel B13-5",
+    "kaart": "PARTIALLY TESTED (totaal 10187 tegen 10157, maand 12/12; 0/6 vakken exact; B13-11, B01-8)",
+    "anwb": "NOT TESTED",
+    "taal": "NOT TESTED op catalogustak"
+   },
+   "open": [
+    "B13-1",
+    "B13-2",
+    "B13-3",
+    "B13-4",
+    "B13-5",
+    "B13-6",
+    "B13-7",
+    "B13-8",
+    "B13-9",
+    "B13-10",
+    "B13-11",
+    "B13-12",
+    "B01-8"
+   ],
+   "fotoDossier": "B13 §8"
   }
  },
  "opgeloste_punten": [
@@ -756,5 +797,13 @@
    "punt": "B12-afronding",
    "besluit": "Jaarling: contrast vernieuwde/behouden dekveren met variatie, ruigrens tussen handpendekveren onderling apart als aanwijzing volwassen; eileg: 27 maart–21 mei als geschat legbegin NL nestonderzoek 1995–2010; B12 daarna geaccepteerd werkcheckpoint"
   }
- ]
+ ],
+ "vast_testadres": {
+  "peildatum": "2026-12-09",
+  "versie": "1.27.208",
+  "sha": "98a076526466217db0b361d5b413cdcc1e110ee7",
+  "deployment": "dpl_4BpKFjLFWVpaSN2j9feEVAb5xYQC (preview, READY)",
+  "catalogusdata": "sp001–sp012 gelijk aan catalogustak; sp013–sp019 zonder cataloguswerk",
+  "schermgedrag": "NOT TESTED"
+ }
 }

@@ -840,8 +840,8 @@ export const GUIDE_COMPARISONS = [
     ],
     rows: [
       {label: 'Verenkleed', values: ['Vrijwel geheel zwart', 'Olijfgroene bovenzijde en lichtere onderzijde']},
-      {label: 'Koptekening', values: ['Mannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood', 'Rode kruin en zwart oogmasker bij volwassen vogels']},
-      {label: 'Roep', values: ['Kru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit; lachende baltsroep minder rond', 'Een reeks lachende, hinnikende klanken']},
+      {label: 'Koptekening', values: ['Mannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood', 'Rode kruin en zwart oogmasker; mannetje met rood in de baardstreep']},
+      {label: 'Roep', values: ['Kru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit; lachende baltsroep minder rond', 'Lange lachende, hinnikende reeks in late winter en voorjaar; kort bij opvliegen']},
     ],
     "tip": "Bij beide kun je in nawinter en voorjaar een lachende roep horen; die van de Zwarte Specht klinkt minder rond. Kru-kru-kru in vlucht en een klaaglijke kli-èèèhh in zit wijzen op de Zwarte Specht. Controleer bij voldoende licht van opzij de koptekening en de kleur van het lichaam; in tegenlicht kan ook een Groene Specht donker lijken."
   },
@@ -1438,7 +1438,7 @@ export const GUIDE_COMPARISONS = [
     reciprocalText: true,
     birds: [
       {id: 'sp113', source: 'wielewaal', photoMissing: true, marks: 'Vrouwtjes en jonge vogels zijn groenig boven en fijn gestreept onder. Een jong heeft een vale snavel.'},
-      {id: 'sp019', source: 'groene-specht', photoMissing: true, marks: 'Let op de rode kruin en geelgroene stuit. Jonge vogels hebben een duidelijker gevlekte kop en onderzijde.'},
+      {id: 'sp019', source: 'groene-specht', photoMissing: true, marks: 'Let op de rode kruin, het zwarte oogmasker en de geelgroene stuit. Jonge vogels zijn zwaar gevlekt over het hele lichaam.'},
     ],
     tip: 'Bekijk de kruin en de onderzijde bij goed licht. Beide soorten kunnen golvend vliegen.',
   },
