@@ -5,6 +5,33 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.207 · Bijwerken bij volle browseropslag
+
+Bij een volle browseropslag maakt de worker ruimte vrij uit opnieuw
+downloadbare gids- en diashowmedia. De volledige offlinebasis wordt opgeslagen
+voordat de nieuwe worker kan activeren. Bij activering toetst een tijdelijke
+cacheschrijfproef de ruimte voor een volgende update of terugval. De proefcache
+wordt direct verwijderd. Waarnemingen, eigen media, instellingen en de
+offlinebasis van de actieve versie blijven tijdens de installatie beschikbaar.
+Als de installatie bij een handmatige updatecontrole faalt, kan de actieve
+worker eerst schrijfruimte vrijmaken en de controle één keer herhalen.
+[Concept-PR #507](https://github.com/saddamsmit-source/Birdspot-Library/pull/507)
+
+## Aviandra 1.27.201 · Holenduif in de Soortenlijst
+
+De lijst- en rasterweergave tonen bij Holenduif de compacte miniatuur van
+het gekozen volwassen zijaanzicht. Bij een laadfout verschijnt de bestaande
+echte gidsfoto. [Concept-PR #507](https://github.com/saddamsmit-source/Birdspot-Library/pull/507)
+
+## Aviandra 1.27.200 · Holenduifbeelden
+
+De soortkaart van Holenduif begint met het volwassen zijaanzicht. Daarna volgen
+het schuine portret, het juveniel, de bestaande echte vluchtfoto, de grasrand
+en het beeld bij de boomholte. De vijf illustraties tonen hun AI-herkomst en
+de referentiecredits. De echte gidsfoto's behouden hun herkenningsrollen.
+De compacte beeldvarianten zijn beschikbaar via de bestaande mediacache.
+[Bouwbasis 1.27.199](https://github.com/saddamsmit-source/Birdspot-Library/pull/506)
+
 ## Aviandra 1.27.199 · Houtduifillustraties
 
 De Houtduifkaart toont zes Artlist-illustraties in shotvolgorde, met het

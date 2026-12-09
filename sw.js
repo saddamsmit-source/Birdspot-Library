@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.199';
+const APP_VERSION = '1.27.207';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -25,6 +25,12 @@ const MODELS_CACHE = 'aviandra-models-v1';
 // een vast "/..." (L-027: één bron, hier de locatie van de SW zelf).
 const SCOPE_PATH = new URL('./', self.location).pathname;
 const atScope = path => SCOPE_PATH + path;
+
+// De offlinebasis is circa 12 MB. Houd ook ruimte vrij voor een tweede shell.
+const UPDATE_RESERVE = 16 * 1024 * 1024;
+const UPDATE_RESERVE_CACHE = 'birdspot-app-rollback-space';
+const MEDIA_EVICTION_BATCH = 16;
+const DOWNLOADABLE_MEDIA = ['assets/species/audio/', 'assets/showcase/', 'assets/species/illustrations/', 'assets/species/'].map(atScope);
 
 // ── Bestanden die offline beschikbaar moeten zijn ──────────────────────────
 // Suncalc wordt via CDN geladen; als het offline niet beschikbaar is,
@@ -263,10 +269,11 @@ const scopedAsset = path => (typeof path === 'string' && path.startsWith('/') ? 
 // ── Install: precache atomair ──────────────────────────────────────────────
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
-    const cache = await caches.open(APP_CACHE);
     // De offlinebasis moet compleet zijn voordat de nieuwe worker kan activeren.
-    await precacheAppShell(cache);
-    await Promise.all([precacheShowcase(), precacheGuidePhotos(), precacheFieldGuideMedia()]);
+    const recoveredSpace = await precacheAppShell();
+    if (!recoveredSpace) {
+      await Promise.all([precacheShowcase(), precacheGuidePhotos(), precacheFieldGuideMedia()]);
+    }
     // Releasegate 1.27.0 (RU-02): een service worker van vóór 1.18.0 kent het 'apply-update'-bericht niet en
     // haalt zijn app-shell network-first via de HTTP-cache op. Laat de nieuwe versie dan direct actief worden,
     // anders kan die oude worker oude en nieuwe modules door elkaar serveren en start de app niet.
@@ -277,10 +284,94 @@ self.addEventListener('install', event => {
   })());
 });
 
-async function precacheAppShell(cache) {
+const isQuotaExceeded = error => error?.name === 'QuotaExceededError' || /quota exceeded/i.test(error?.message ?? '');
+
+function downloadableMediaTier(request) {
+  const url = new URL(typeof request === 'string' ? request : request.url, self.location.origin);
+  return url.origin === self.location.origin ? DOWNLOADABLE_MEDIA.findIndex(prefix => url.pathname.startsWith(prefix)) : -1;
+}
+
+async function downloadableMedia(cache) {
+  // Ruim gidsaudio eerst op zodat reeds beschikbare gidsfoto's zo lang mogelijk blijven.
+  const groups = DOWNLOADABLE_MEDIA.map(() => []);
+  for (const request of await cache.keys()) {
+    const tier = downloadableMediaTier(request);
+    if (tier !== -1) groups[tier].push(request);
+  }
+  return groups.flat();
+}
+
+async function availableStorage() {
+  try {
+    const {quota, usage} = await self.navigator.storage.estimate();
+    return Number.isFinite(quota) && Number.isFinite(usage) ? quota - usage : Infinity;
+  } catch {
+    return Infinity;
+  }
+}
+
+async function reserveUpdateSpace() {
+  // De geschatte ruimte kan groter zijn dan wat CacheStorage werkelijk accepteert.
+  const probe = new Blob([new Uint8Array(UPDATE_RESERVE)]);
+  const probePath = atScope('__aviandra_update_space__');
+  const recovery = {};
+  let cache;
+  try {
+    cache = await writeWithMediaRecovery(() => caches.open(UPDATE_RESERVE_CACHE), recovery);
+    await writeWithMediaRecovery(() => cache.put(probePath, new Response(probe)), recovery);
+  } finally {
+    try {
+      // Chromium houdt bytes van een verwijderde cache vast zolang er een Cache-handle is.
+      await cache?.delete(probePath);
+    } finally {
+      await caches.delete(UPDATE_RESERVE_CACHE);
+    }
+  }
+}
+
+let updateSpaceCheck;
+
+function prepareUpdateSpace() {
+  if (!updateSpaceCheck) {
+    updateSpaceCheck = reserveUpdateSpace()
+      .then(() => true, error => {
+        console.warn('[SW] Bijwerkruimte niet gereserveerd', error?.message);
+        return false;
+      })
+      .finally(() => { updateSpaceCheck = undefined; });
+  }
+  return updateSpaceCheck;
+}
+
+async function writeWithMediaRecovery(write, recovery) {
+  try {
+    return await write();
+  } catch (error) {
+    if (!isQuotaExceeded(error)) throw error;
+    if (!recovery.disposable) {
+      recovery.media = await caches.open(MEDIA_CACHE);
+      recovery.disposable = await downloadableMedia(recovery.media);
+    }
+    while (recovery.disposable.length) {
+      const batch = recovery.disposable.splice(0, MEDIA_EVICTION_BATCH);
+      await Promise.all(batch.map(request => recovery.media.delete(request)));
+      recovery.reclaimed = true;
+      try {
+        return await write();
+      } catch (retryError) {
+        if (!isQuotaExceeded(retryError)) throw retryError;
+      }
+    }
+    throw error;
+  }
+}
+
+async function precacheAppShell() {
+  const recovery = {};
+  const cache = await writeWithMediaRecovery(() => caches.open(APP_CACHE), recovery);
   const batchSize = 16;
   for (let start = 0; start < PRECACHE_URLS.length; start += batchSize) {
-    await Promise.all(PRECACHE_URLS.slice(start, start + batchSize).map(async url => {
+    const responses = await Promise.all(PRECACHE_URLS.slice(start, start + batchSize).map(async url => {
       const response = await fetch(url, {cache:'reload', credentials:'same-origin', redirect:'manual'});
       if (!response.ok || response.redirected) {
         const status = response.type === 'opaqueredirect' ? 'redirect' : response.status;
@@ -290,9 +381,13 @@ async function precacheAppShell(cache) {
       if (url !== atScope('') && url !== atScope('index.html') && /^text\/html\b/i.test(mime)) {
         throw new Error('[SW] Offlinebasis ' + url + ': HTML in plaats van een runtimebestand');
       }
-      await cache.put(url, response);
+      return {url, response};
     }));
+    for (const {url, response} of responses) {
+      await writeWithMediaRecovery(() => cache.put(url, response.clone()), recovery);
+    }
   }
+  return Boolean(recovery.reclaimed);
 }
 
 let legacyUpgrade = false;
@@ -390,14 +485,16 @@ async function networkOnlyRetired(request) {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(async keys => {
-      for (const key of keys) {
+      const oldAppCaches = keys.filter(key => key !== APP_CACHE && key !== UPDATE_RESERVE_CACHE && key.startsWith('birdspot-app-'));
+      for (const key of oldAppCaches) {
         // Verwijder alleen verouderde APP-caches; MEDIA_CACHE blijft altijd
-        if (key !== APP_CACHE && key !== MEDIA_CACHE && key.startsWith('birdspot-app-')) {
-          await caches.delete(key);
-          console.info(`[SW] verouderde cache verwijderd: ${key}`);
-        }
+        await caches.delete(key);
+        console.info(`[SW] verouderde cache verwijderd: ${key}`);
       }
       await purgeRetiredGuideMedia();
+      if (oldAppCaches.length || keys.includes(UPDATE_RESERVE_CACHE)) {
+        await prepareUpdateSpace();
+      }
       // Neem meteen beheer over alle open tabs
       await self.clients.claim();
       // Een pagina van vóór 1.18.0 toont zijn updatemelding op dit bericht.
@@ -427,6 +524,9 @@ self.addEventListener('message', event => {
   }
   if (event.data?.type === 'get-version' && event.ports[0]) {
     event.waitUntil(reportVersion(event.ports[0]));
+  }
+  if (event.data?.type === 'prepare-update-space' && event.ports[0]) {
+    event.waitUntil(prepareUpdateSpace().then(ready => event.ports[0].postMessage(ready)));
   }
 });
 
@@ -552,7 +652,11 @@ async function cacheFirstMedia(request) {
 
   try {
     const response = await fetch(request);
-    if (response.ok) cache.put(request, response.clone());
+    if (response.ok && (downloadableMediaTier(request) < 0 || await availableStorage() >= UPDATE_RESERVE)) {
+      cache.put(request, response.clone()).catch(error => {
+        if (!isQuotaExceeded(error)) console.warn('[SW] Mediabestand niet gecachet', error?.message);
+      });
+    }
     return response;
   } catch (_) {
     return new Response('Media niet beschikbaar offline', {

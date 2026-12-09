@@ -10902,5 +10902,144 @@ export const GUIDE_ILLUSTRATIONS = Object.freeze({
         }
       }
     ]
+  },
+  "sp003": {
+    "released": true,
+    "catalogueCover": true,
+    "photos": [
+      {
+        "image": "/assets/species/illustrations/sp003/01.webp",
+        "preview": "/assets/species/illustrations/sp003/01-preview.webp",
+        "thumb": "/assets/species/illustrations/sp003/01-thumb.webp",
+        "file": "sp003_01_volwassen_zijaanzicht.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Columba oenas",
+        "alt": "Volwassen Holenduif in linker zijaanzicht op verweerd hout, met donker oog en korte vleugeltekening.",
+        "note": "Volwassen Holenduif in zijaanzicht op verweerd hout.",
+        "view": "Volwassen · Zijaanzicht",
+        "modifications": "AI-bewerking op basis van de referentiefoto. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "79153f74d7c3ae21e5ec6ce07dbe64e36a8f40dde7eff75452fbb49f400dc2ea",
+        "reference": {
+          "author": "Frank Vassen",
+          "source": "https://commons.wikimedia.org/wiki/File:Pigeon_colombin_(Columba_oenas),_Parc_de_Woluwe,_Bruxelles_(52843953909).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      {
+        "image": "/assets/species/illustrations/sp003/02.webp",
+        "preview": "/assets/species/illustrations/sp003/02-preview.webp",
+        "thumb": "/assets/species/illustrations/sp003/02-thumb.webp",
+        "file": "sp003_02_volwassen_schuin_van_voren_correctie1.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Columba oenas",
+        "alt": "Volwassen Holenduif schuin van voren op een tak, met gedempte wijnroze borst.",
+        "note": "Volwassen Holenduif schuin van voren op een tak, met gedempte wijnroze borst.",
+        "view": "Volwassen · Schuin van voren",
+        "modifications": "AI-bewerking op basis van de referentiefoto. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "4e6d897deaa8fa80f2c5de4488f0c42a9801a6ea5bbae77104380e67b3d78558",
+        "reference": {
+          "author": "Frank Vassen",
+          "source": "https://commons.wikimedia.org/wiki/File:Pigeon_colombin_(Colulmba_oenas),_Parc_de_Woluwe,_Bruxelles_(51919747133).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      {
+        "image": "/assets/species/illustrations/sp003/03.webp",
+        "preview": "/assets/species/illustrations/sp003/03-preview.webp",
+        "thumb": "/assets/species/illustrations/sp003/03-thumb.webp",
+        "file": "sp003_03_juveniel_zijaanzicht_correctie1.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Columba oenas",
+        "alt": "Juveniele Holenduif op een steile twijg, met matte hals en grijsbruine dekveren.",
+        "note": "Juveniele Holenduif op een steile twijg, met matte hals en grijsbruine dekveren.",
+        "view": "Juveniel · Zijaanzicht",
+        "modifications": "AI-bewerking op basis van de referentiefoto. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "115cb93fc613c074e0bab2bc753e6d21f9bfa9c675577a3d8e7dc3699c4757b3",
+        "reference": {
+          "author": "Paul Lewis",
+          "source": "https://www.inaturalist.org/photos/725640198",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      {
+        "image": "/assets/species/illustrations/sp003/05.webp",
+        "preview": "/assets/species/illustrations/sp003/05-preview.webp",
+        "thumb": "/assets/species/illustrations/sp003/05-thumb.webp",
+        "file": "sp003_05_habitat_grasrand_correctie1.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Columba oenas",
+        "alt": "Volwassen Holenduif foerageert langs een grasrand en zet een korte stap naar links.",
+        "note": "Volwassen Holenduif foerageert langs een grasrand en zet een korte stap naar links.",
+        "view": "Volwassen · Foeragerend aan de grasrand",
+        "modifications": "AI-bewerking op basis van de referentiefoto. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "6472d6adb92428b9d27d6c5ee67a78adf008243ae64696184992436f12721da2",
+        "reference": {
+          "author": "Chris Cant",
+          "source": "https://commons.wikimedia.org/wiki/File:Columba_oenas1.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      {
+        "image": "/assets/species/illustrations/sp003/06.webp",
+        "preview": "/assets/species/illustrations/sp003/06-preview.webp",
+        "thumb": "/assets/species/illustrations/sp003/06-thumb.webp",
+        "file": "sp003_06_habitat_boomholte_correctie1.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Columba oenas",
+        "alt": "Volwassen Holenduif op een stijgende tak naast de holte van een loofboom.",
+        "note": "Volwassen Holenduif rust naast een boomholte. De tenen klemmen om de smalle tak.",
+        "view": "Volwassen · Bij een boomholte",
+        "modifications": "AI-bewerking op basis van de referentiefoto. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "d1ddb4a90d8bfd694cf8c4623f527771fcfae15ac10c7a6332324518bae2c8dd",
+        "reference": {
+          "author": "Frank Vassen",
+          "source": "https://commons.wikimedia.org/wiki/File:Pigeon_colombin_(Colulmba_oenas),_Parc_de_Woluwe,_Bruxelles_(51921513878).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      }
+    ],
+    "galleryOrder": [
+      "/assets/species/illustrations/sp003/01.webp",
+      "/assets/species/illustrations/sp003/02.webp",
+      "/assets/species/illustrations/sp003/03.webp",
+      "/assets/species/plumage/sp003-flight-open-sky.webp",
+      "/assets/species/illustrations/sp003/05.webp",
+      "/assets/species/illustrations/sp003/06.webp"
+    ]
   }
 });

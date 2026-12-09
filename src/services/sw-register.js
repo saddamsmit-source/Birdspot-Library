@@ -6,6 +6,7 @@ const UPDATE_INTERVAL_MS = 60_000;
 const UPDATE_COOLDOWN_MS = 30_000;
 const ACTIVATION_TIMEOUT_MS = 15_000;
 const INSTALLATION_TIMEOUT_MS = 45_000;
+const UPDATE_SPACE_TIMEOUT_MS = 12_000;
 const AVAILABLE_MESSAGE = 'Nieuwe versie beschikbaar';
 const INPUT_MESSAGE = 'Sla je invoer op of sluit het formulier en tik daarna opnieuw.';
 const OFFLINE_MESSAGE = 'Je bent offline. Maak verbinding om op updates te controleren.';
@@ -39,6 +40,25 @@ function waitForInstallation(worker) {
       resolve();
     }
     worker.addEventListener('statechange', onStateChange);
+  });
+}
+
+function prepareUpdateSpace(worker) {
+  if (!worker) return Promise.resolve(false);
+  return new Promise(resolve => {
+    const channel = new MessageChannel();
+    const finish = ready => {
+      window.clearTimeout(timer);
+      channel.port1.close();
+      resolve(ready);
+    };
+    const timer = window.setTimeout(() => finish(false), UPDATE_SPACE_TIMEOUT_MS);
+    channel.port1.onmessage = event => finish(event.data === true);
+    try {
+      worker.postMessage({ type: 'prepare-update-space' }, [channel.port2]);
+    } catch {
+      finish(false);
+    }
   });
 }
 
@@ -163,17 +183,24 @@ const ready = (async () => {
       fetchUpdate().catch(() => {});
     }
 
+    async function checkInstallation() {
+      if (!reg.installing) await fetchUpdate();
+      const worker = reg.installing;
+      await waitForInstallation(worker);
+      if (worker?.state === 'redundant' && !reg.waiting && !reloadAvailable) {
+        throw new Error('Installatie mislukt');
+      }
+    }
+
     async function manualUpdate() {
       if (activationTimer) return true;
       if (!reg.waiting && !reloadAvailable) {
         if (!navigator.onLine) { showProfileStatus(OFFLINE_MESSAGE); return false; }
         try {
-          if (!reg.installing) await fetchUpdate();
-          const worker = reg.installing;
-          await waitForInstallation(worker);
-          if (worker?.state === 'redundant' && !reg.waiting && !reloadAvailable) {
-            throw new Error('Installatie mislukt');
-          }
+          await checkInstallation().catch(async error => {
+            if (reg.installing || !navigator.onLine || !await prepareUpdateSpace(reg.active)) throw error;
+            if (!reg.waiting && !reloadAvailable) await checkInstallation();
+          });
         } catch (error) {
           console.warn('[SW] Handmatige updatecontrole mislukt:', error.message);
           showProfileStatus(navigator.onLine ? 'Update controleren mislukt. Probeer opnieuw.' : OFFLINE_MESSAGE);

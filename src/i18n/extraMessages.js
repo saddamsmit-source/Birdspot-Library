@@ -10,6 +10,8 @@ export const EXTRA_MESSAGES = new Map([
   ["Schuin van voren","Front three-quarter view","Schräg von vorn"],
   ["Bosrand","Woodland edge","Waldrand"],
   ["Foeragerend op een akker","Foraging in a field","Futtersuche auf einem Feld"],
+  ["Foeragerend aan de grasrand","Foraging along a grassy edge","Futtersuche am Grasrand"],
+  ["Bij een boomholte","Beside a tree cavity","An einer Baumhöhle"],
   ["Volwassen Houtduif in linker zijaanzicht, met witte halsvlek.","Adult Woodpigeon in left profile, showing the white neck patch.","Adulte Ringeltaube im linken Seitenprofil mit weißem Halsfleck."],
   ["Volwassen Houtduif schuin van voren, met brede borst en zichtbare halsvlek.","Adult Woodpigeon from the front at an angle, showing its broad breast and neck patch.","Adulte Ringeltaube schräg von vorn mit breiter Brust und sichtbarem Halsfleck."],
   ["Vliegvlugge jonge Houtduif met matte hals en lichte veerranden.","Fledged young Woodpigeon with a dull neck and pale feather edges.","Flügge junge Ringeltaube mit mattem Hals und hellen Federsäumen."],
