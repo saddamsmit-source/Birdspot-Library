@@ -62,6 +62,17 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=SERVE["dir"], **kw)
 
+    def send_head(self):
+        if self.path.split("?", 1)[0] == "/sw.js":
+            # Een git-archief heeft een oudere mtime, ook als het weer actief wordt.
+            del self.headers["If-Modified-Since"]
+        return super().send_head()
+
+    def end_headers(self):
+        if self.path.split("?", 1)[0] == "/sw.js":
+            self.send_header("Cache-Control", "no-store, max-age=0, must-revalidate")
+        super().end_headers()
+
     def log_message(self, *a):
         pass
 
