@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 17,
+  "behandeld": 18,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 17,
-  "technisch_getoetst": 17,
+  "behandeld_met_open_inhoudspunten": 18,
+  "technisch_getoetst": 18,
   "eigenaar_geaccepteerd": 17,
-  "volgende_id": "sp018"
+  "volgende_id": "sp019"
  },
  "batches": [
   {
@@ -168,6 +168,15 @@
    "revisie": "R1 · 09-12-2026",
    "ci_b11": "64/64 op 39973ce17140be5d03706007ee09736461bc1580 (species-data 1× herhaald)",
    "ci_r1": "64/64 op db567b2 bij de eerste run"
+  },
+  {
+   "id": "B12",
+   "bereik": "sp018",
+   "datum": "2026-12-09",
+   "dossier": "docs/catalogus/CATALOGUS_B12_SP018_2026-12-09_DRAFT.md",
+   "status": "DRAFT — kandidaat, wacht op onafhankelijke controle en eigenaarakkoord",
+   "release": "HOLD",
+   "basis": "9e9facb618ac0080b936cbeedd56bab87a9b1e8e"
   }
  ],
  "soorten": {
@@ -583,6 +592,38 @@
     "B01-8"
    ],
    "fotoDossier": "B11 §7"
+  },
+  "sp018": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2477872)",
+    "herkenning": "AANGEVULD (vlucht als een Gaai, niet golvend; snavel; iris één bron); keyMarks/quickPrimary ongewijzigd (F3)",
+    "maten": "Gewicht ca. 230–370 g (MNHN + LPO Tarn, norm §1.1), nu zichtbaar; lengte en spanwijdte ongewijzigd",
+    "kleden": "AANGEVULD (geslacht ook bij jongen; juveniel matter/bruinig, handpen in de hand; jaarling per veergroep en kalenderjaar)",
+    "leefgebied": "GECORRIGEERD (zandgronden Oost- en Zuid-Nederland, bosgrootte; nestbomen apart; stobben)",
+    "leefwijze": "GECORRIGEERD (eileg april–begin mei; nestjongen 27–28; nieuwe holte volgens Sovon; ouderzorg tot een maand; dispersie; roepen per situatie, balts, roffel)",
+    "status": "Standvogel, geen Rode Lijst; broedtrend per periode, wintervogels geen trend (Sovon); bronverschil populatie VB",
+    "vergelijkingen": "Zwarte–Groene zit en vlucht aangescherpt (Zwarte-kant); rijlabels en rij 1 ongewijzigd (F3); suggesties ongewijzigd; rolcontrole B12-7",
+    "kaart": "PARTIALLY TESTED (totaal 2562 tegen 2540, drempel 5; maand 12/12; 0/6 vakken exact; B12-11, B01-8)",
+    "anwb": "NOT TESTED",
+    "taal": "NOT TESTED op catalogustak"
+   },
+   "open": [
+    "B12-1",
+    "B12-2",
+    "B12-3",
+    "B12-4",
+    "B12-5",
+    "B12-6",
+    "B12-7",
+    "B12-8",
+    "B12-9",
+    "B12-10",
+    "B12-11",
+    "B12-12",
+    "B12-13",
+    "B01-8"
+   ],
+   "fotoDossier": "B12 §8"
   }
  },
  "opgeloste_punten": [

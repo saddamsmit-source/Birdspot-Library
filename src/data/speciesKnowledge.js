@@ -5416,6 +5416,39 @@ const DATA = {
    "edition": "online soortpagina, geraadpleegd 09-12-2026",
    "checked": "2026-12-09",
    "certainty": "hoog"
+  },
+  "BZ_ZS": {
+   "register": "F3 · leeftijd en rui",
+   "label": "Blasco-Zumeta & Heinze — Black Woodpecker (08630, Identification, Sexing, Ageing, Moult)",
+   "publisher": "Javier Blasco-Zumeta en Gerd-Michael Heinze (Aranzadi)",
+   "url": "https://blascozumeta.com/specie_files/08630_ENG_Dryocopus_martius_aranzadi.pdf",
+   "scope": "Europa; herkomst van het materiaal niet vermeld op de fiche",
+   "confirms": "45–48 cm; geslacht bij jong en volwassen aan omvang rood (man hele kruin, vrouw achterkruin); juveniel matter zwart, rood minder fel, 10e handpen brede top, rechte of bolle binnenvlag, 16–28 mm voorbij handpendekveren; 1e kj herfst/2e kj voorjaar ruigrens; volwassen glanzend blauwzwart zonder ruigrens, 10e handpen smalle top, 3–17 mm voorbij dekveren; jeugdrui gedeeltelijk (lichaam, handpennen, kleine en middelste dekveren, staart), meestal klaar begin november",
+   "edition": "online soortfiche (pdf, Engels), volledig gelezen 09-12-2026",
+   "checked": "2026-12-09",
+   "certainty": "hoog"
+  },
+  "MNHN_ZS": {
+   "register": "EU · Frankrijk",
+   "label": "Cahiers d'Habitat « Oiseaux » — Pic noir (MEEDDAT–MNHN)",
+   "publisher": "Ministère (MEEDDAT) en Muséum national d'Histoire naturelle",
+   "url": "https://inpn.mnhn.fr/docs-web/docs/download/440892",
+   "scope": "Frankrijk",
+   "confirms": "man rood van voorhoofd tot nek, vrouw alleen nek; jongen bij uitvliegen bruinig, snavel korter en dikker; snavel wittig met donkere punt en rug; iris lichtgeel; 44–48 cm; 200–380 g; vlucht van ver als Zwarte Kraai maar onregelmatiger vleugelslag; roffel 1,5–2,5 s; eileg april–mei, 2–5 eieren, broedduur 12 dagen, uitvliegen 27–28 (tot 31) dagen, ouders verdelen jongen, zelfstandig eind juli of augustus; jongen zwerven tientallen kilometers",
+   "edition": "fiche projet (pdf), opgeslagen kopie, gelezen 09-12-2026",
+   "checked": "2026-12-09",
+   "certainty": "hoog"
+  },
+  "LPO_ZS": {
+   "register": "EU · Frankrijk",
+   "label": "LPO Tarn — Le Pic noir (P. Delgado)",
+   "publisher": "LPO Tarn",
+   "url": "https://tarn.lpo.fr/wp-content/uploads/2020/06/Le-Pic-noir-2.pdf",
+   "scope": "Frankrijk",
+   "confirms": "lengte 45–57 cm, spanwijdte 64–68 cm, gewicht 255–360 g; man rode kruin, vrouw alleen achterkant kop",
+   "edition": "soortfiche (pdf), gelezen 09-12-2026",
+   "checked": "2026-12-09",
+   "certainty": "middel"
   }
  },
  "profiles": {
@@ -24900,25 +24933,34 @@ const DATA = {
    "detail": [
     {
      "topic": "geslacht",
-     "text": "Bij een goed zichtbare kruin draagt het mannetje rood vanaf de voorzijde tot achter op de kop. Het vrouwtje heeft rood op de achterkruin.",
+     "text": "Mannetje met rood over de hele kruin, van voorhoofd tot achterhoofd; vrouwtje alleen met rood op de achterkruin. Dit verschil geldt ook voor jonge vogels.",
      "sources": [
       "VB_ZWARTE_SPECHT",
       "NAT_ZWARTE_SPECHT",
-      "JENNI_ZWARTE_SPECHT"
+      "BZ_ZS",
+      "MNHN_ZS"
      ]
     },
     {
      "topic": "leeftijd",
-     "text": "Bij jonge vogels is de rood-zwarte kruintekening variabeler en zijn volledige kleed- of ruikenmerken nodig voor een nauwkeurige leeftijdsbepaling. Een kopfoto alleen blijft beperkt bewijs.",
+     "text": "Jonge vogels zijn matter zwart, bij het uitvliegen min of meer bruinig, met minder fel rood. Alleen in de hand is de leeftijd ook af te lezen aan de vorm en lengte van de buitenste handpen.",
      "sources": [
-      "JENNI_ZWARTE_SPECHT"
+      "BZ_ZS",
+      "MNHN_ZS"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Na de gedeeltelijke jeugdrui zijn lichaam, handpennen, kleine en middelste dekveren en staart vernieuwd; grote dekveren, binnenste handpendekveren en armpennen blijven juveniel tot het tweede kalenderjaar. Die ruigrens is alleen op een scherpe detailfoto of in de hand te zien.",
+     "sources": [
+      "BZ_ZS"
      ]
     }
    ],
    "voice": [
     {
      "kind": "vlucht",
-     "text": "In vlucht klinkt vaak een herhaalde, luide kru-kru-kru-reeks.",
+     "text": "In vlucht een luide, herhaalde kru-kru-kru-reeks.",
      "sources": [
       "VB_ZWARTE_SPECHT",
       "NAT_ZWARTE_SPECHT"
@@ -24926,7 +24968,7 @@ const DATA = {
     },
     {
      "kind": "zitroep",
-     "text": "Vanaf een zitplaats kan een langgerekte, klagende roep worden gehoord.",
+     "text": "In zit een ver dragende, klaaglijke kli-èèèhh.",
      "sources": [
       "VB_ZWARTE_SPECHT",
       "NAT_ZWARTE_SPECHT"
@@ -24934,7 +24976,14 @@ const DATA = {
     },
     {
      "kind": "roffel",
-     "text": "Lange, harde en zware roffel.",
+     "text": "Hard, lang en zwaar; langzamer dan bij de Grote Bonte Specht, als een mitrailleur.",
+     "sources": [
+      "VB_ZWARTE_SPECHT"
+     ]
+    },
+    {
+     "kind": "balts",
+     "text": "In nawinter en voorjaar, vooral op frisse ochtenden, een lachend baltsgeluid, minder rond dan dat van de Groene Specht; bij de balts ook kauwachtige geluiden.",
      "sources": [
       "VB_ZWARTE_SPECHT"
      ]
@@ -24943,10 +24992,10 @@ const DATA = {
    "habitat": [
     {
      "kind": "nederland",
-     "text": "Vooral grotere bossen met oude dikke bomen als nestplaats en houtmieren als belangrijke voedselbron.",
+     "text": "Vooral grote bossen (meer dan 100 ha) of kleinere bossen die daarmee verbonden zijn, op de zandgronden van Oost- en Zuid-Nederland. Naaldbos met beukenlanen en -percelen; nest meestal in een dikke beuk. Stobben met keverlarven en mierennesten zijn belangrijk.",
      "sources": [
-      "VB_ZWARTE_SPECHT",
-      "NAT_ZWARTE_SPECHT"
+      "SOV_ZWARTE_SPECHT",
+      "VB_ZWARTE_SPECHT"
      ]
     }
    ],
@@ -24967,7 +25016,7 @@ const DATA = {
     },
     {
      "kind": "trend",
-     "text": "Het aantal broedvogels nam sinds 1990 af. In de laatste twaalf meetjaren nam het toe.",
+     "text": "Broedvogels: sinds 1990 een significante afname, maar in de laatste 12 jaar een significante toename. Bij wintervogels is geen trend aantoonbaar.",
      "sources": [
       "SOV_ZWARTE_SPECHT"
      ]
@@ -24976,26 +25025,38 @@ const DATA = {
    "life": [
     {
      "kind": "voedsel",
-     "text": "Eet vooral mieren en insectenlarven die uit dood hout en boomstammen worden gehaald.",
+     "text": "Gespecialiseerd in houtmieren; eet ook larven van kevers uit dood hout en soms vruchten en zaden. Foerageert veel op stobben en in jong naaldhout.",
      "sources": [
       "VB_ZWARTE_SPECHT",
-      "NAT_ZWARTE_SPECHT"
+      "NAT_ZWARTE_SPECHT",
+      "SOV_ZWARTE_SPECHT"
      ]
     },
     {
      "kind": "broeden",
-     "text": "Hakt een nestholte in een dikke boom, vaak een oude beuk; bestaand dood hout en grote bomen zijn belangrijk.",
+     "text": "Eén legsel van meestal 3–5 eieren; eileg april tot begin mei. Broedduur 12–14 dagen, jongen 27–28 dagen in het nest en daarna tot ongeveer een maand gevoerd. Nest meestal in een dikke beuk.",
      "sources": [
+      "SOV_ZWARTE_SPECHT",
+      "VB_ZWARTE_SPECHT"
+     ]
+    },
+    {
+     "kind": "trek",
+     "text": "Standvogel. Jonge vogels zwerven vanaf augustus; waarnemingen op meer dan enkele tientallen kilometers van bekende broedplaatsen zijn schaars.",
+     "sources": [
+      "SOV_ZWARTE_SPECHT",
       "VB_ZWARTE_SPECHT"
      ]
     }
    ],
    "basis": {
     "size": {
-     "text": "Lengte ca. 45–55 cm, spanwijdte ca. 65–70 cm.",
+     "text": "Lengte ca. 45–55 cm, spanwijdte ca. 65–70 cm, gewicht ca. 230–370 g.",
      "sources": [
       "VB_ZWARTE_SPECHT",
-      "ZTL_ZWARTE_SPECHT"
+      "ZTL_ZWARTE_SPECHT",
+      "MNHN_ZS",
+      "LPO_ZS"
      ]
     },
     "biometrics": [
@@ -25034,14 +25095,70 @@ const DATA = {
        }
       ],
       "note": "Afgeronde veldindicatie. Beide bronwaarden blijven zichtbaar."
+     },
+     {
+      "field": "weight",
+      "unit": "g",
+      "display": "ca. 230–370 g",
+      "values": [
+       {
+        "source": "MNHN_ZS",
+        "min": 200,
+        "max": 380
+       },
+       {
+        "source": "LPO_ZS",
+        "min": 255,
+        "max": 360
+       }
+      ],
+      "note": "Twee Franse uitgevers, geen Nederlandse bron. Geslacht, steekproef en meetmethode niet vermeld. Eerdere 250–370 g zonder herleidbare bron vervangen."
      }
     ]
    },
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "sources": [
+      "SOV_ZWARTE_SPECHT",
+      "VB_ZWARTE_SPECHT"
+     ],
+     "field": "Aantal broedparen",
+     "source": "Sovon: 700–1.100 broedparen (2018–2020). Vogelbescherming: populatie gestabiliseerd op ongeveer 1.100–1.600 paren, de laatste jaren iets afnemend; in de tabel ook 700–1.100 (2018–2020).",
+     "app": "Sovon 700–1.100 (2018–2020)."
+    },
+    {
+     "sources": [
+      "SOV_ZWARTE_SPECHT",
+      "VB_ZWARTE_SPECHT",
+      "MNHN_ZS"
+     ],
+     "field": "Eileg en nestjongen",
+     "source": "Sovon: eileg april en begin mei; nestjongen 27–28 dagen. Vogelbescherming: legtijd maart–mei; uitvliegen na 24–31 dagen. MNHN (Frankrijk): 27–28, tot 31 dagen.",
+     "app": "Sovon als hoofdwaarde, Vogelbescherming tussen haakjes. Maandveld broedperiode (mrt–mei) ongewijzigd."
+    },
+    {
+     "sources": [
+      "SOV_ZWARTE_SPECHT",
+      "VB_ZWARTE_SPECHT"
+     ],
+     "field": "Nieuwe nestholte",
+     "source": "Sovon: hakt regelmatig nieuwe holen, kan in levende bomen jaren achtereen een oude holte hergebruiken. Vogelbescherming: hakt elk jaar een nieuw nest.",
+     "app": "Frequentie volgens Sovon."
+    },
+    {
+     "sources": [
+      "BZ_ZS",
+      "MNHN_ZS",
+      "NAT_ZWARTE_SPECHT"
+     ],
+     "field": "Lengte",
+     "source": "Blasco-Zumeta & Heinze 45–48 cm; MNHN 44–48 cm; Naturalis 46 cm.",
+     "app": "ca. 45–55 cm volgens norm §1.1 (Vogelbescherming en Zootierliste); ongewijzigd."
+    }
+   ],
    "open": [
     "Het juveniele gidsbeeld toont uitsluitend de kop; een afzonderlijk volledig jeugdkleedportret ontbreekt.",
-    "De vrouwtjesfoto toont de rode achterkruin schuin van achteren. Een scherp zijaanzicht met vrij zicht op de kop blijft een verbetering.",
-    "Gewicht vraagt nog een eigen vergelijking van twee passende bronnen."
+    "De vrouwtjesfoto toont de rode achterkruin schuin van achteren. Een scherp zijaanzicht met vrij zicht op de kop blijft een verbetering."
    ]
   },
   "sp019": {

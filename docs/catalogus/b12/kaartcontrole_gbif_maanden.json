@@ -1,0 +1,208 @@
+{
+ "_uitleg": "Kaartcontrole sp018 Zwarte Specht: taxon, totalen, maandbanden en zes vakken. Filters en werkwijze als b01–b11. Alleen geaggregeerde tellingen; geen broedlocaties of persoonlijke waarnemingen.",
+ "bronmomenten": {
+  "jaarrondlaag": "08-11-2026",
+  "maandlaag": "03-12-2026",
+  "controle": "09-12-2026"
+ },
+ "gbifKeys": {
+  "sp018": {
+   "key": 2477872,
+   "naam": "Dryocopus martius (Linnaeus, 1758)",
+   "status": "ACCEPTED",
+   "herkomst": "src/data/speciesDistribution.js; api.gbif.org/v1/species/2477872 (opgeslagen kopie 27-11-2026)"
+  }
+ },
+ "filters": "taxonKey=2477872, country=NL, datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e, year=2020,2025, hasGeospatialIssue=false",
+ "weergavedrempel": "jaarrondlaag toont vakken met minstens 5 meldingen; maandlaag schermt vakken met 1–4 meldingen af (gestippelde rand)",
+ "bewijsgrenzen": "GBIF live opgevraagd op 09-12-2026 via WebFetch; vakgrenzen in de query inclusief.",
+ "totaal2020_2025": {
+  "sp018": 2562
+ },
+ "jaarrond_som": {
+  "sp018": 2540
+ },
+ "jaarrond_vakken": 38,
+ "maanden": {
+  "sp018": [
+   {
+    "maand": 1,
+    "gbif": 198,
+    "zichtbaar": 171,
+    "afgeschermdeVakken": 12,
+    "ondergrens": 183,
+    "bovengrens": 219,
+    "binnenBand": true
+   },
+   {
+    "maand": 2,
+    "gbif": 256,
+    "zichtbaar": 231,
+    "afgeschermdeVakken": 12,
+    "ondergrens": 243,
+    "bovengrens": 279,
+    "binnenBand": true
+   },
+   {
+    "maand": 3,
+    "gbif": 398,
+    "zichtbaar": 380,
+    "afgeschermdeVakken": 10,
+    "ondergrens": 390,
+    "bovengrens": 420,
+    "binnenBand": true
+   },
+   {
+    "maand": 4,
+    "gbif": 310,
+    "zichtbaar": 270,
+    "afgeschermdeVakken": 16,
+    "ondergrens": 286,
+    "bovengrens": 334,
+    "binnenBand": true
+   },
+   {
+    "maand": 5,
+    "gbif": 420,
+    "zichtbaar": 397,
+    "afgeschermdeVakken": 11,
+    "ondergrens": 408,
+    "bovengrens": 441,
+    "binnenBand": true
+   },
+   {
+    "maand": 6,
+    "gbif": 121,
+    "zichtbaar": 68,
+    "afgeschermdeVakken": 24,
+    "ondergrens": 92,
+    "bovengrens": 164,
+    "binnenBand": true
+   },
+   {
+    "maand": 7,
+    "gbif": 104,
+    "zichtbaar": 60,
+    "afgeschermdeVakken": 22,
+    "ondergrens": 82,
+    "bovengrens": 148,
+    "binnenBand": true
+   },
+   {
+    "maand": 8,
+    "gbif": 125,
+    "zichtbaar": 78,
+    "afgeschermdeVakken": 21,
+    "ondergrens": 99,
+    "bovengrens": 162,
+    "binnenBand": true
+   },
+   {
+    "maand": 9,
+    "gbif": 180,
+    "zichtbaar": 147,
+    "afgeschermdeVakken": 16,
+    "ondergrens": 163,
+    "bovengrens": 211,
+    "binnenBand": true
+   },
+   {
+    "maand": 10,
+    "gbif": 182,
+    "zichtbaar": 132,
+    "afgeschermdeVakken": 20,
+    "ondergrens": 152,
+    "bovengrens": 212,
+    "binnenBand": true
+   },
+   {
+    "maand": 11,
+    "gbif": 132,
+    "zichtbaar": 79,
+    "afgeschermdeVakken": 28,
+    "ondergrens": 107,
+    "bovengrens": 191,
+    "binnenBand": true
+   },
+   {
+    "maand": 12,
+    "gbif": 136,
+    "zichtbaar": 107,
+    "afgeschermdeVakken": 18,
+    "ondergrens": 125,
+    "bovengrens": 179,
+    "binnenBand": true
+   }
+  ]
+ },
+ "steekproef_zes_vakken": [
+  {
+   "vak": 1103,
+   "gbif": 254,
+   "jaarrond": 350,
+   "verschil_jaarrond": 96,
+   "maandband": [
+    352,
+    352
+   ],
+   "maandband_bevat_gbif": false
+  },
+  {
+   "vak": 1104,
+   "gbif": 238,
+   "jaarrond": 327,
+   "verschil_jaarrond": 89,
+   "maandband": [
+    327,
+    327
+   ],
+   "maandband_bevat_gbif": false
+  },
+  {
+   "vak": 1168,
+   "gbif": 297,
+   "jaarrond": 160,
+   "verschil_jaarrond": -137,
+   "maandband": [
+    155,
+    164
+   ],
+   "maandband_bevat_gbif": false
+  },
+  {
+   "vak": 1102,
+   "gbif": 150,
+   "jaarrond": 121,
+   "verschil_jaarrond": -29,
+   "maandband": [
+    147,
+    156
+   ],
+   "maandband_bevat_gbif": true
+  },
+  {
+   "vak": 1295,
+   "gbif": 97,
+   "jaarrond": 120,
+   "verschil_jaarrond": 23,
+   "maandband": [
+    102,
+    111
+   ],
+   "maandband_bevat_gbif": false
+  },
+  {
+   "vak": 1042,
+   "gbif": 76,
+   "jaarrond": 113,
+   "verschil_jaarrond": 37,
+   "maandband": [
+    78,
+    90
+   ],
+   "maandband_bevat_gbif": false
+  }
+ ],
+ "aanvulling": "Geen verifieerbare aanvulling of correctie vastgesteld: de vakafwijkingen zijn niet eenduidig toe te wijzen. Geen kaartdata gewijzigd; persoonlijke waarnemingen en gevoelige locaties niet geraakt.",
+ "conclusie": "Taxon klopt (2477872, ACCEPTED). Totaal: GBIF 2562 tegen jaarrondsom 2540 (38 vakken); verschil 22, mogelijk vakken onder de drempel van 5, niet exact te toetsen. Maandlaag: 12/12 maandtotalen binnen de band. Vakken jaarrond 0/6 exact: 1103 +96, 1104 +89, 1168 -137, 1102 -29, 1295 +23, 1042 +37; maandband bevat GBIF in 1/6. 1103 en 1104 hoog, 1168 opnieuw laag. Aanwijzing voor een mogelijke verschuiving in de vaktoewijzing; oorzaak en volledigheid open onder B12-kaart en B01-8."
+}

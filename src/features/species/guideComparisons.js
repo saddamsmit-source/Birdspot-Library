@@ -830,7 +830,7 @@ export const GUIDE_COMPARISONS = [
       {
         "id": "sp018",
         "source": "zwarte-specht",
-        "marks": "Zwarte: groot en vrijwel geheel zwart; rechte slagvlucht, kru-kru in vlucht en langgerekte roep in zit."
+        "marks": "Zwarte: groot en vrijwel geheel zwart met lichte snavel; vliegt flapperend in een rechte lijn; kru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit."
       },
       {
         "id": "sp019",
@@ -840,10 +840,10 @@ export const GUIDE_COMPARISONS = [
     ],
     rows: [
       {label: 'Verenkleed', values: ['Vrijwel geheel zwart', 'Olijfgroene bovenzijde en lichtere onderzijde']},
-      {label: 'Koptekening', values: ['Mannetje met geheel rode kruin; vrouwtje met rood achter op de kop', 'Rode kruin en zwart oogmasker bij volwassen vogels']},
-      {label: 'Roep', values: ['In zit een langgerekte klaagroep; ook een baltsroep die op lachen lijkt', 'Een reeks lachende, hinnikende klanken']},
+      {label: 'Koptekening', values: ['Mannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood', 'Rode kruin en zwart oogmasker bij volwassen vogels']},
+      {label: 'Roep', values: ['Kru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit; lachende baltsroep minder rond', 'Een reeks lachende, hinnikende klanken']},
     ],
-    "tip": "Bij beide kun je een lachende roep horen. Controleer bij voldoende licht ook de koptekening en de kleur van het lichaam."
+    "tip": "Bij beide kun je in nawinter en voorjaar een lachende roep horen; die van de Zwarte Specht klinkt minder rond. Kru-kru-kru in vlucht en een klaaglijke kli-èèèhh in zit wijzen op de Zwarte Specht. Controleer bij voldoende licht van opzij de koptekening en de kleur van het lichaam; in tegenlicht kan ook een Groene Specht donker lijken."
   },
   {
     "tabLabel": "Volwassen",
@@ -1798,13 +1798,13 @@ export const GUIDE_COMPARISONS = [
     flight: true,
     birds: [
       {id: 'sp019', source: 'groene-specht', marks: 'Groene bovendelen en een geelgroene stuit. In doorvlucht maakt de soort duidelijke golven.'},
-      {id: 'sp018', source: 'zwarte-specht', marks: 'Vrijwel geheel zwart met rood op de kop en een lichte snavel. De slagvlucht is rechter.'},
+      {id: 'sp018', source: 'zwarte-specht', marks: 'Vrijwel geheel zwart met rood op de kop en een lichte snavel. Vliegt flapperend in een rechte lijn, als een Gaai.'},
     ],
     rows: [
       {label: 'Rug en stuit', values: ['Groene rug en opvallend geelgroene stuit', 'Vrijwel geheel zwart, ook op de stuit']},
-      {label: 'Vluchtwijze', values: ['Duidelijk golvend in doorvlucht', 'Rechtere slagvlucht']},
+      {label: 'Vluchtwijze', values: ['Duidelijk golvend in doorvlucht', 'Flapperend in een rechte lijn, niet golvend']},
     ],
-    tip: 'Kijk naar de stuit zodra de vogel draait. Bij tegenlicht valt kleur vaak weg. Beoordeel de vluchtwijze over meerdere vleugelslagen.',
+    tip: 'Kijk naar de stuit zodra de vogel draait. Bij tegenlicht valt kleur vaak weg. Beoordeel de vluchtwijze over meerdere vleugelslagen: de Zwarte Specht vliegt flapperend en recht, de Groene golvend.',
   },
   {
     label: 'Zwarte Kraai en Kauw · in rust',
