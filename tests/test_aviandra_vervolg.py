@@ -426,10 +426,15 @@ def finder(page, language, outfile=None):
             metrics.extend(page.locator('.identify-choice:is([data-field=size],[data-field=legs],[data-field=bill]):visible').evaluate_all("""buttons => buttons.map(button => {
               const target = button.getBoundingClientRect();
               const image = button.querySelector('.identify-art').getBoundingClientRect();
-              const label = button.querySelector('.identify-label').getBoundingClientRect();
+              const labelElement = button.querySelector('.identify-label');
+              const label = labelElement.getBoundingClientRect();
+              const range = document.createRange();
+              range.selectNodeContents(labelElement);
+              const text = range.getBoundingClientRect();
               return { field: button.dataset.field, y: target.y, width: target.width, height: target.height,
                 within: image.left >= target.left && image.right <= target.right && image.top >= target.top
-                  && image.bottom <= label.top && label.right <= target.right && label.bottom <= target.bottom };
+                  && image.bottom <= label.top && label.right <= target.right && label.bottom <= target.bottom
+                  && text.left >= target.left && text.right <= target.right };
             })"""))
         assert len(metrics) == 12
         assert all(len({target['y'] for target in metrics if target['field'] == field}) == 1 for field in ('size', 'legs', 'bill'))

@@ -26,6 +26,8 @@ De [fotorelease](../1.27.193/KANDIDAAT_1.27.193.md) en het [catalogusdossier](..
 
 De eerste integratiebuild 1.27.197 (3d28b18f611ee9fdd1e4fc262988a8ab4031fdac) slaagde voor fotovergelijking en Stadsduif. De 320-px-proef vond woordbreuk in de tekstvergelijking van de Kerkuil. De smalleschermweergave geeft het kenmerk een eigen rij boven de twee vogelkolommen. De drie woorden die op 320 px zijn gecontroleerd komen uit de goedgekeurde brontekst.
 
+De offline herstart van de eerste integratiebuild bracht bij 320 px Duitse labels voor formaat en poten buiten hun tegel. De correctie houdt het label binnen de beschikbare breedte met de lettertypen die offline beschikbaar zijn. De browserproef controleert de grenzen van de getekende tekst naast de grenzen van de tegel.
+
 De historische updatefout is met echte Vercel-aanmelding op de proeforigin gereproduceerd. Het aangeboden workerbestand was 1.27.191, terwijl Appstatus 1.27.189 bleef tonen en de profielknop een fout meldde. De HTTP-status van het interne workerverzoek is niet vastgesteld. De kandidaat geeft /sw.js een no-store-header, weigert een omgeleide of onvolledige offlinebasis en legt de foutinformatie scherper vast. De echte upgrade en terugval bepalen of het vaste testadres mag worden gekoppeld. Het vaste adres, publieke productie en merge naar main hebben afzonderlijke vrijgavevoorwaarden.
 
 L-025, L-027, L-078 en L-080 blijven van toepassing. Fysieke Samsung Chrome, geïnstalleerde Samsung-PWA en TalkBack worden afzonderlijk geregistreerd.
