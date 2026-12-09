@@ -24523,10 +24523,11 @@
   },
   "sp017": {
     "summary": {
-      "text": "Kleine, musgrote bonte specht met opvallende dwarsbanden op de rug en zonder rode onderstaart. Het volwassen mannetje heeft een rode kruin; het vrouwtje mist dat rood.",
+      "text": "Kleine, musgrote bonte specht met opvallende dwarsbanden op de rug en zonder rode onderstaart. Het volwassen mannetje heeft een rode kruin; bij het vrouwtje is de kruin wit en zwart, soms met enkele roze of roodachtige veertoppen.",
       "sources": [
         "VB_KLEINE_BONTE_SPECHT",
-        "RSPB_KLEINE_BONTE_SPECHT"
+        "RSPB_KLEINE_BONTE_SPECHT",
+        "BZ_KBS"
       ]
     },
     "keyMarks": [
@@ -24635,7 +24636,7 @@
     "detail": [
       {
         "topic": "geslacht",
-        "text": "Volwassen mannetje met een rode kruin. Volwassen vrouwtje zonder rood: de kruin is wit en zwart, soms met enkele roze of roodachtige veerpunten.",
+        "text": "Volwassen mannetje met een rode kruin. Bij het volwassen vrouwtje is de kruin wit en zwart, soms met enkele roze of roodachtige veertoppen.",
         "sources": [
           "VB_KLEINE_BONTE_SPECHT",
           "RSPB_KLEINE_BONTE_SPECHT",
@@ -24651,7 +24652,7 @@
       },
       {
         "topic": "leeftijd",
-        "text": "Na de jeugdrui, meestal klaar in november, lijken ze tot het tweede voorjaar op volwassen vogels. Alleen op een scherpe detailfoto of in de hand is een ruigrens in de vleugeldekveren te zien.",
+        "text": "Na de gedeeltelijke jeugdrui lijken ze tot het voorjaar van het tweede kalenderjaar op volwassen vogels. Alleen op een scherpe detailfoto of in de hand is een ruigrens in de vleugeldekveren te zien.",
         "sources": [
           "BZ_KBS"
         ]
@@ -24783,7 +24784,7 @@
         ],
         "field": "Kruin vrouwtje",
         "source": "Blasco-Zumeta & Heinze: wit-zwarte kruin, soms veren met roodachtige of roze punt. RSPB: geen rood. Vogelbescherming: helemaal geen rood.",
-        "app": "Wit-zwarte kruin, zonder rood; roze veerpunten als uitzondering. Het vastgezette kenmerk 'lichte of zwarte kruin' blijft staan (F3)."
+        "app": "De kruin is wit en zwart, soms met enkele roze of roodachtige veertoppen (B11-afronding). Het vastgezette kenmerk 'lichte of zwarte kruin zonder rood' blijft staan (F3, B11-1)."
       },
       {
         "sources": [
@@ -24792,6 +24793,14 @@
         "field": "Gewicht",
         "source": "BTO (Groot-Brittannië): volwassen 20,7 g, 19–22,5 g (n=59).",
         "app": "17–25 g blijft staan: één bron met een andere populatie is geen grond om te wijzigen (§1)."
+      },
+      {
+        "sources": [
+          "BZ_KBS"
+        ],
+        "field": "Timing jeugdrui",
+        "source": "Blasco-Zumeta & Heinze: gedeeltelijke jeugdrui meestal voltooid in november. Jenni et al. (Ringing & Migration, volgens onafhankelijke lezing door ChatGPT): juni–september met uitloop tot begin oktober; door Claude niet zelf gelezen.",
+        "app": "Geen maand in de app; de jaarlingtekst gaat uit van de periode na de gedeeltelijke jeugdrui."
       }
     ],
     "open": [

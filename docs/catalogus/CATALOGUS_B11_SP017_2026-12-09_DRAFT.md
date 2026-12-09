@@ -7,7 +7,7 @@
 | Basis en herstelpunt | `18b63ea56e6d73a1c10920c7f585fb9178ea661c` (B10, eigenaarakkoord, CI 64/64 na één herhaling van de offlinecheck) |
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Omvang | Afronding B10 (zie B10 §12), sp017 (soortrecord, kennisprofiel, Leefwijze), vergelijkingen met Grote (sp016) en Middelste Bonte Specht (sp020), inclusief het vluchtvergelijk van de drie soorten. Volgende soort: sp018 Zwarte Specht |
-| Status | **DRAFT B11-R1 — wacht op onafhankelijke controle en eigenaarakkoord** (B11 op `39973ce`, CI 64/64; revisie R1 in §11) · 17/597 behandeld · 16 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **Eigenaarakkoord B11 — werkcheckpoint na afronding (§12)** (R1 op `db567b2`, CI 64/64 bij de eerste run) · release HOLD |
 
 ## 1. Inventaris vóór de wijziging (Aviandra op `18b63ea`, 390 px)
 
@@ -68,12 +68,12 @@ Alleen kenmerken uit volledig gelezen passages: Blasco-Zumeta & Heinze (BZ_KBS, 
 | Kleed | Kenmerk | Kijkhoek | Veld of detail | Bron |
 |---|---|---|---|---|
 | Man | rode kruin ("klein rood petje") | opzij, voor | veld | BZ_KBS, VB, RSPB |
-| Vrouw | geen rood; kruin wit en zwart | opzij, voor | veld | BZ_KBS, VB, RSPB |
+| Vrouw | kruin wit en zwart (afronding §12: niet absoluut "geen rood") | opzij, voor | veld | BZ_KBS, VB, RSPB |
 | Vrouw | soms enkele kruinveren met roodachtige of roze punt | kop van dichtbij | detailfoto | BZ_KBS |
 | Juveniel | rood op de kruin variabel; uitgesproken mannetje veel rood, vrouwtje weinig of geen; heel jonge mannetjes soms zonder rode kruinveren | opzij | veld, geslacht alleen bij uitgesproken vogels | BZ_KBS |
 | Juveniel | iris dof bruingrijs of kastanjebruin (volwassen roodbruin tot rood) | kop van dichtbij | detailfoto | BZ_KBS |
 | Juveniel | witte puntvlekjes aan de toppen van de buitenste handpennen | vleugelpunt | detailfoto | BZ_KBS |
-| Na de jeugdrui (1e kj herfst – 2e kj voorjaar) | lichaam en handpennen als volwassen; ruigrens tussen bleke, behouden juveniele handpendekveren (soms 1–3 buitenste vervangen) en buitenste grote dekveren tegen donkerder geruide dekveren | gevouwen vleugel | detailfoto of in de hand; volwassen houden soms een bruinige handpendekveer | BZ_KBS |
+| Na de gedeeltelijke jeugdrui (1e kj herfst – 2e kj voorjaar) | lichaam en handpennen als volwassen; ruigrens tussen bleke, behouden juveniele handpendekveren (soms 1–3 buitenste vervangen) en buitenste grote dekveren tegen donkerder geruide dekveren | gevouwen vleugel | detailfoto of in de hand; volwassen houden soms een bruinige handpendekveer | BZ_KBS |
 | Alle | zwart-witte dwarsbanden over de rug; geen grote witte schoudervlekken; geen rode onderstaart | rug, opzij, onder | veld | VB, RSPB, WT |
 
 Rood bij jonge vogels en geslacht: alleen uitgesproken vogels zijn op geslacht te brengen; een jonge vogel zonder rood kan een heel jong mannetje zijn (BZ_KBS). Rood op de kruin is bij jongen dus geen zelfstandig geslachtskenmerk.
@@ -122,7 +122,7 @@ De afwijkingen bestonden al op de basis. Het is appgedrag en valt buiten de cata
 | Kleed · houding · kijkhoek | Zichtbaar | Niet of nauwelijks zichtbaar |
 |---|---|---|
 | Man · op dunne tak · zijaanzicht | rode kruin, zwart-witte dwarsbanden op de rug, geen grote witte schoudervlekken, geen rode onderstaart | handpentoppen, dekveren, iris |
-| Vrouw · zijaanzicht | als man, maar kruin wit en zwart zonder rood; zelden een roze veerpunt | roze punten zonder detailfoto |
+| Vrouw · zijaanzicht | als man, maar kruin wit en zwart, soms met enkele roze of roodachtige veertoppen | veertoppen zonder detailfoto |
 | Volwassen · rugaanzicht | zwart met witte dwarsbanden over de rug, geen grote witte schoudervlekken | kruinkleur bij sterk voorover |
 | Juveniel · zijaanzicht | rood op de kruin variabel (veel, weinig of geen) | geslacht (meestal niet), handpentoppen |
 | Juveniel · detail kop | iris dof bruingrijs of kastanjebruin | — |
@@ -242,3 +242,42 @@ Rolcontrole R1 (`r1/rolcontrole.json`, beide richtingen, 320 en 390): de rol Vro
 | `test_aviandra_month_map` | 1 run, PASS; geen herhaling |
 | Weergave 320/390 | Herkenning en Waar: alle R1-teksten zichtbaar, geschrapte details afwezig (`r1/sp017-r1.json`); paren beide richtingen, alle rollen, geen overloop, 0 paginafouten (`r1/paar/paren.json`, `r1/rolcontrole.json`) |
 | Testartefacten | `tests/screenshots` en `docs/fotokwaliteit/soortaudit/browser.json` teruggezet vóór de commit |
+
+## 12. Afronding B11 (09-12-2026, ronde B11-afronding + B12)
+
+| | |
+|---|---|
+| Besluit | Eigenaarakkoord op B11 na afronding van twee tekstcorrecties; daarna geaccepteerd werkcheckpoint (afrondingscommit, zie PR-samenvatting) |
+| Startpunt | `db567b29850cd3afdfbeda36e73814e4cba227d8` (B11-R1, CI 64/64 bij de eerste run) |
+
+### 12.1 Correcties
+
+| # | Veld · scherm | Oud | Nieuw | Bron |
+|---|---|---|---|---|
+| 1 | `plumage.adult_f` · Herkenning | "Geen rood op de kop: de kruin is wit en zwart. Soms hebben enkele kruinveren een roze of roodachtige punt." | "De kruin is wit en zwart, soms met enkele roze of roodachtige veertoppen. Verder als het mannetje." | BZ_KBS "adult female with white and black crown, sometimes with some feathers tipped reddish or pink" |
+| 1 | Kennisprofiel `summary` · Herkenning | "… het vrouwtje mist dat rood." | "… bij het vrouwtje is de kruin wit en zwart, soms met enkele roze of roodachtige veertoppen." | idem (+ BZ_KBS als bron) |
+| 1 | Kennisprofiel `detail` geslacht · Herkenning | "Volwassen vrouwtje zonder rood: …" | "Bij het volwassen vrouwtje is de kruin wit en zwart, soms met enkele roze of roodachtige veertoppen." | idem |
+| 1 | Vergelijkingen | — | ongewijzigd: vrouwtjespaar en Kleine–Middelste hanteren de nuance al ("meestal geen rood") | — |
+| 1 | F3 `keyMarks` "Volwassen vrouwtje met lichte of zwarte kruin zonder rood" | — | ongewijzigd, vastgezet in `test_f3_rev2_r01_browser.py` en `test_f3_rev2_r04.mjs`; tegenspraak geregistreerd bij **B11-1** | — |
+| 2 | `plumage.jaarling` · Herkenning | "Na de gedeeltelijke jeugdrui, meestal voltooid in november, tot het tweede voorjaar." | "Vogels na de gedeeltelijke jeugdrui, in hun eerste herfst en winter tot het voorjaar van het tweede kalenderjaar." Kenmerken handpennen/dekveren en voorbehouden ongewijzigd | BZ_KBS (1st year autumn / 2nd year spring) |
+| 2 | Kennisprofiel `detail` leeftijd · Herkenning | "Na de jeugdrui, meestal klaar in november, …" | "Na de gedeeltelijke jeugdrui lijken ze tot het voorjaar van het tweede kalenderjaar op volwassen vogels. …" | idem |
+
+Bronverschil timing jeugdrui (vastgelegd in `discrepancies`, geen maand meer in de app):
+- Blasco-Zumeta & Heinze (08870): gedeeltelijke jeugdrui "usually finished in November". Herkomst materiaal niet vermeld.
+- Jenni et al., *Moult, ageing and sexing of European Hoopoe, Bee-eater, Kingfisher and woodpeckers*, Ringing & Migration, doi:10.1080/03078698.2025.2573475, soortsectie Kleine Bonte Specht vanaf p. 62 (paginering volgens eigenaar): juni–september met uitloop tot begin oktober.
+
+Bronraadpleging, apart:
+- **ChatGPT**: heeft de soortsectie van Jenni et al. onafhankelijk gelezen (eigenaaropdracht).
+- **Claude**: niet zelf gelezen. ResearchGate gaf op 09-12-2026 twee keer een client_error. De DOI gaf eerst een rate-limit van de ophaaldienst en daarna een client_error. Volume, nummer, jaar en paginering heeft Claude niet zelf geverifieerd; alleen titel en DOI zijn door Claude gecontroleerd (titel uit de ResearchGate-URL). Jenni et al. staat daarom niet als actieve bron in het kennisprofiel; de afronding steunt op BZ_KBS.
+
+### 12.2 Controle
+
+| Controle | Uitkomst |
+|---|---|
+| Herkenning 320/390 | nieuwe vrouwtjes-, samenvattings-, detail- en jaarlingtekst zichtbaar; "november" en "Geen rood op de kop: de kruin" afwezig (`b11/afronding/sp017-afronding.json`, `sp017-herkenning-afronding-390.png`) |
+| Vrouwtjespaar beide richtingen 320/390 | rol Vrouwtje toont het vrouwtjespaar met "Wit-zwarte kruin, meestal geen rood"; geen overloop; 0 fouten (`b11/afronding/paar/`) |
+| 597 t.o.v. `db567b2` | records: alleen sp017; suggesties 0 verschillen; vergelijkingsinhoud 0 verschillen |
+| Generator | `build_knowledge.py --check`: 108 profielen, 492 bronnen, gelijk aan de bron |
+| Tests | Node 76/76; `test_species_data`, `test_species_detail`, `test_f3_rev2_r01_browser`, `test_kennisbaseline_browser`, `test_guide_3d_comparison`: PASS. `test_lookalike_r11_browser`: de eerste run werd onderbroken door een herstart van de cloudomgeving (uitslag onbekend); herhaling PASS |
+
+Open punten blijven: B11-1 (F3-tekst vrouwtje), B11-2 (Jenni et al. niet door Claude gelezen), B11-3 t/m B11-13, B11-7 (appspoor), B11-9 (kaartspoor).

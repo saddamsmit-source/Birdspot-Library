@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 17,
   "technisch_getoetst": 17,
-  "eigenaar_geaccepteerd": 16,
+  "eigenaar_geaccepteerd": 17,
   "volgende_id": "sp018"
  },
  "batches": [
@@ -162,11 +162,12 @@
    "bereik": "sp017",
    "datum": "2026-12-09",
    "dossier": "docs/catalogus/CATALOGUS_B11_SP017_2026-12-09_DRAFT.md",
-   "status": "DRAFT R1 — wacht op onafhankelijke controle en eigenaarakkoord",
+   "status": "GEACCEPTEERD — werkcheckpoint na afronding (B11 §12)",
    "release": "HOLD",
    "basis": "18b63ea56e6d73a1c10920c7f585fb9178ea661c",
    "revisie": "R1 · 09-12-2026",
-   "ci_b11": "64/64 op 39973ce17140be5d03706007ee09736461bc1580 (species-data 1× herhaald)"
+   "ci_b11": "64/64 op 39973ce17140be5d03706007ee09736461bc1580 (species-data 1× herhaald)",
+   "ci_r1": "64/64 op db567b2 bij de eerste run"
   }
  ],
  "soorten": {
@@ -554,7 +555,7 @@
     "identiteit": "VERIFIED (GBIF 9015784)",
     "herkenning": "fieldmarks terug naar 'over de rug' (R1); keyMarks en quickPrimary ongewijzigd (F3)",
     "maten": "ONGEWIJZIGD, per bron vastgelegd (lengte en spanwijdte norm §1.1; gewicht B11-3)",
-    "kleden": "GECORRIGEERD R1 (vrouwtje wit-zwarte kruin, soms roze punten; man rode kruin; juveniel variatie in rood, iris, witte puntvlekjes buitenste handpennen; jaarling ruigrens; HBW/OB-details geschrapt)",
+    "kleden": "GECORRIGEERD R1 (vrouwtje wit-zwarte kruin, soms roze punten; man rode kruin; juveniel variatie in rood, iris, witte puntvlekjes buitenste handpennen; jaarling ruigrens; HBW/OB-details geschrapt); afronding: vrouwtje zonder absolute formulering, jaarling zonder maand",
     "leefgebied": "R1: ook op landgoederen (VB) en in verboste moerassen (Sovon); labels ongewijzigd (B11-8)",
     "leefwijze": "GECORRIGEERD (eileg half april–half mei; nest; voedsel; 'voeren' wordt 'begeleiden' 14–28 dagen; roep met seizoen)",
     "status": "Standvogel, geen Rode Lijst; broedtrend per meetperiode (Sovon); geen wintertrend",
@@ -694,6 +695,11 @@
    "datum": "2026-12-09",
    "punt": "B11-R1",
    "besluit": "Gerichte revisie sp017: kleedkenmerken alleen op volledig gelezen passages (BZ, VB, RSPB); HBW_KBS en OB_KBS uit actieve bronnen; vrouwtjesformulering niet absoluut; leefgebied landgoederen (VB) en verboste moerassen (Sovon); filters ongewijzigd"
+  },
+  {
+   "datum": "2026-12-09",
+   "punt": "B11-afronding",
+   "besluit": "Vrouwtje brongetrouw ('kruin wit en zwart, soms met enkele roze of roodachtige veertoppen'); jaarling zonder maand, na de gedeeltelijke jeugdrui; bronverschil BZ november tegen Jenni et al. juni–september/begin oktober; F3-tekst bij B11-1; B11 daarna geaccepteerd werkcheckpoint"
   }
  ]
 }
