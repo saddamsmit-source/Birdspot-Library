@@ -7,7 +7,7 @@
 | B11-werkcheckpoint en B12-basis | `9e9facb618ac0080b936cbeedd56bab87a9b1e8e` (B11-afronding; vorige herstelpunt `db567b2`, CI 64/64) |
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Omvang | sp018: soortrecord, kennisprofiel, Leefwijze, vergelijkingsteksten Zwarte ↔ Groene Specht (zit en vlucht). sp019 is als record niet bewerkt. Kaart alleen gecontroleerd |
-| Status | **DRAFT — kandidaat, wacht op onafhankelijke controle en eigenaarakkoord** · 18/597 behandeld · 17 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **DRAFT B12-R1 — kandidaat, wacht op onafhankelijke controle en eigenaarakkoord** (B12 op `9f8dfee`, CI 64/64; revisie R1 in §12) · 18/597 behandeld · 17 geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Inventaris vóór de wijziging (Aviandra op `9e9facb`, 390 px)
 
@@ -74,12 +74,13 @@ Vastgezet door tests (F3), ongewijzigd:
 
 ## 4. Kleed, leeftijd en geslacht (gescheiden)
 
-**Geslacht** (geldt voor jong en volwassen, BZ: "Juveniles and adults can be sexed by size of the red patch on crown"):
+**Geslacht** (BZ: "Juveniles and adults can be sexed by size of the red patch on crown"; R1: bij jongen is het verschil kleiner, Jenni et al.):
 
 | Geslacht | Kenmerk | Op afstand | Bron |
 |---|---|---|---|
-| Man | rood over de hele kruin, van voorhoofd tot achterhoofd | ja, bij zicht op de kruin van opzij | VB, BZ, MNHN |
-| Vrouw | rood alleen op de achterkruin; voorkruin zwart | ja, maar kijkhoek bepalend (van achteren lijkt het rood groter) | VB, BZ, NAT |
+| Man (volwassen) | rood over de hele kruin, van voorhoofd tot achterhoofd | ja, bij zicht op de kruin van opzij | VB, BZ, MNHN |
+| Man (jong, R1) | rood minder uitgebreid dan bij volwassen mannetjes; reikt nauwelijks tot het voorhoofd | van opzij of van boven; kijkhoek bepalend | Jenni et al. p. 65–66 (ChatGPT) |
+| Vrouw (volwassen en jong) | rood alleen op de achterkruin; voorkruin zwart | ja, maar kijkhoek bepalend (van achteren lijkt het rood groter) | VB, BZ, NAT, Jenni et al. |
 
 **Leeftijd:**
 
@@ -88,9 +89,10 @@ Vastgezet door tests (F3), ongewijzigd:
 | Juveniel (1e kj, tot de jeugdrui) | matter zwart, bij het uitvliegen min of meer bruinig; rood minder fel | veld, goed licht | BZ, MNHN |
 | Juveniel | snavel korter en ogenschijnlijk dikker | dichtbij | MNHN |
 | Juveniel | 10e handpen: brede top, rechte of bolle binnenvlag, 16–28 mm voorbij de handpendekveren | alleen in de hand | BZ |
-| 1e kj herfst – 2e kj voorjaar | vernieuwd: lichaam, handpennen, kleine en middelste dekveren, staart; juveniel: grote dekveren, binnenste handpendekveren (soms buitenste vernieuwd), armpennen → ruigrens | scherpe detailfoto van de vleugel of in de hand | BZ |
-| Volwassen | glanzend blauwzwart, geen ruigrens; 10e handpen smalle top, holle binnenvlag, 3–17 mm voorbij de handpendekveren | ruigrens: detailfoto; handpen: in de hand | BZ |
-| Volwassen | iris lichtgeel | dichtbij | MNHN (Frankrijk, één bron) |
+| 1e kj herfst – 2e kj voorjaar | vernieuwd: lichaam, handpennen, kleine en middelste dekveren, staart; juveniel: grote dekveren, binnenste handpendekveren (soms buitenste vernieuwd), armpennen. Behouden juveniele dekveren kunnen bruiner of doffer zijn (R1). Ruigrens zoeken tussen middelste en grote dekveren en in de handpendekveren | scherpe detailfoto van de gevouwen vleugel of in de hand | BZ, Jenni et al. |
+| Volwassen | glanzend blauwzwart; 10e handpen smalle top, holle binnenvlag, 3–17 mm voorbij de handpendekveren. R1: kan oude handpendekveren behouden; een ruigrens binnen de handpendekveren kan op een volwassen vogel wijzen (BZ zegt "without moult limits") | detailfoto of in de hand; handpen: in de hand | BZ, Jenni et al. |
+| Volwassen | iris geelwit (Jenni) tot lichtgeel (MNHN) | dichtbij, aanvullend | MNHN, Jenni et al. |
+| Pas uitgevlogen jong | iris licht blauwgrijs, verandert in de eerste weken naar de volwassen kleur | dichtbij, aanvullend | Jenni et al. |
 
 Timing van de jeugdrui staat bewust niet in de app. BZ zegt "usually finished early November"; Jenni et al. is niet door Claude gelezen (B12-1).
 
@@ -153,14 +155,18 @@ Bewijs:
 
 | Kleed · houding · kijkhoek | Zichtbaar | Niet of nauwelijks zichtbaar |
 |---|---|---|
-| Man · tegen stam · zijaanzicht | geheel zwart, glanzend; rood van voorhoofd tot achterhoofd; lange wittige snavel met donkere punt; lange hals | iris (alleen dichtbij), handpendetails |
+| Volwassen man · tegen stam · zijaanzicht | geheel zwart, glanzend; rood van voorhoofd tot achterhoofd; lange wittige snavel met donkere punt; lange hals; iris geelwit tot lichtgeel (dichtbij) | handpendetails |
+| Volwassen man · van boven (kruin) | rood over de hele kruin tot het voorhoofd | — |
 | Vrouw · zijaanzicht | als man; rood alleen op de achterkruin, voorkruin zwart | — |
 | Vrouw · van achteren | rood op de achterkruin lijkt groter; geslacht onzeker | voorkruin |
-| Juveniel · zijaanzicht | matter zwart, bij uitvliegen bruinig; rood minder fel, omvang naar geslacht; snavel korter en ogenschijnlijk dikker | handpenkenmerk (alleen in de hand) |
-| Na jeugdrui · gevouwen vleugel detail | ruigrens tussen vernieuwde en juveniele vleugelveren (grote dekveren, binnenste handpendekveren, armpennen) | in het veld niet te zien |
+| Jong mannetje · zijaanzicht | matter zwart, bij uitvliegen bruinig; rood minder fel en minder uitgebreid, reikt nauwelijks tot het voorhoofd; snavel korter en ogenschijnlijk dikker; iris licht blauwgrijs (pas uitgevlogen, dichtbij) | handpenkenmerk (alleen in de hand) |
+| Jong mannetje · van boven (kruin) | rood over het grootste deel van de kruin, maar het voorhoofd blijft (vrijwel) zwart; niet verwarren met een vrouwtje (alleen achterkruin) | — |
+| Jong vrouwtje · zijaanzicht en van boven | als jong mannetje, maar rood alleen op de achterkruin | — |
+| Na jeugdrui · gevouwen vleugel detail | ruigrens tussen vernieuwde zwarte middelste dekveren en behouden, bruinere of doffere grote dekveren; ook in de handpendekveren | in het veld niet te zien |
+| Volwassen · gevouwen vleugel detail | meestal geen ruigrens; soms oude handpendekveren behouden (ruigrens binnen de handpendekveren kan op volwassen wijzen) | in het veld niet te zien |
 | Van boven (rug, stuit) | geheel zwart, ook de stuit | kruin bij sterk voorover |
 | Van onderen | geheel zwart; snavel licht | rood op de kruin vaak niet zichtbaar |
-| In vlucht · zijaanzicht | flapperende, rechte vlucht als een Gaai; lange hals; geen witte of gele vlekken | kruinrood bij afstand |
+| In vlucht · zijaanzicht | doorgaans rechtere, minder golvende, flapperende slagvlucht (als een Gaai); lange hals; geen witte of gele vlekken | kruinrood bij afstand |
 
 Bestaande media zijn alleen gebruikt als schermbewijs. Open fotopunten uit het kennisprofiel blijven staan: er is geen volledig jeugdkleedportret, en het vrouwtje staat schuin van achteren.
 
@@ -185,11 +191,12 @@ Bewijs: `b12/kaartcontrole_gbif_maanden.json`.
 
 | ID | Punt | Vervolg |
 |---|---|---|
-| B12-1 | Jenni et al. (Zwarte Specht vanaf p. 65) niet door Claude gelezen (client_error); jaarlingtekst steunt op BZ | Onafhankelijke lezing of pdf |
+| B12-1 | R1: Jenni et al. (2026) p. 65–66 en fig. 113–116 onafhankelijk gelezen door ChatGPT; de bevindingen zijn verwerkt (jong rood, ruigrens volwassen, dekveren, iris). Door Claude nog steeds niet zelf gelezen (ResearchGate en DOI client_error, 09-12-2026) | Blijft open voor eigen lezing |
 | B12-2 | Gewicht op twee Franse bronnen; geen Nederlandse bron; geslacht en steekproef onbekend | Tweede primaire of NL-bron |
-| B12-3 | Maandveld broedperiode mrt–mei (VB) tegenover Sovon eileg april–begin mei; jongen tot ongeveer half juni in het nest (rekensom) | Eigenaar |
+| B12-3 | R1: de gebruikelijke periode (eileg doorgaans april–begin mei; Sovon, Van Manen: meeste paren rond 10 april) is iets anders dan het brede tijdvak (legbegin 27 maart–21 mei, Van Manen 2012, NL 1995–2010). Leefwijze toont nu beide. Het maandveld mrt–mei (VB) blijft ongewijzigd; de weergave van die tegel valt onder B12-10 (appspoor) | Eigenaar |
 | B12-4 | Moment van vliegvlug worden niet apart gebrond (nestverlaten 27–28 dagen); zelfstandigheid eind juli/augustus alleen MNHN (Frankrijk), niet in de app | Open |
-| B12-5 | Iris lichtgeel en snavelpunt/-rug donker: één bron (MNHN, Frankrijk) | Tweede bron |
+| B12-5a | Iris: twee bronnen (MNHN lichtgeel; Jenni et al. geelwit bij volwassenen, licht blauwgrijs bij pas uitgevlogen jongen). Jenni alleen via ChatGPT gelezen. Bewijsstatus: PARTIALLY VERIFIED | Eigen lezing Jenni |
+| B12-5b | Donkere snavelpunt en -rug: één bron (MNHN, Frankrijk, opgeslagen kopie). Bewijsstatus: ONE SOURCE | Tweede bron |
 | B12-6 | Voedsel per seizoen niet gebrond voor Nederland | Open |
 | B12-7 | Rol Juveniel toont het volwassen zitpaar (kop "Mannetje") | Appspoor, met B10-7/B11-7 |
 | B12-8 | **Correctie B10/B11:** gewicht sp016 (70–98 g) en sp017 (17–25 g) wordt niet getoond (`guideReview.dimensions` zonder `weight`); de dossiers noemden "size · Overzicht" | Eigenaarbesluit: zichtbaar maken na brontoets of zo laten |
@@ -211,4 +218,72 @@ Bewijs: `b12/kaartcontrole_gbif_maanden.json`.
 | `test_aviandra_month_map` | 1 run, PASS; geen herhaling |
 | Weergave 320/390 | Wat zichtbaar is (`b12/sp018-na.json`, schermen `*-na-390.png`):<br>- Overzicht: tekst en gewicht ca. 230–370 g;<br>- Herkenning: kleden, detail, zang en roep;<br>- Leefwijze: broeden, gedrag, trek, trend;<br>- Waar: verspreiding en leefgebied;<br>- oude teksten weg; 0 paginafouten; geen overloop |
 | Paren beide richtingen, alle rollen | nieuwe teksten zichtbaar onder Mannetje/Vrouwtje (zit) en In vlucht; rolcontrole §7 |
+| Testartefacten | `tests/screenshots` en `docs/fotokwaliteit/soortaudit/browser.json` teruggezet vóór de commit |
+
+## 12. B12-R1 · gerichte revisie kleed, leeftijd, iris, vlucht en eileg (09-12-2026)
+
+Startpunt `9f8dfeef06dc6cca471f401b0a69362cdb522ead` (lokaal = remote = PR-kop, werkboom schoon, CI 64/64, writerclaim Claude actief). Alleen sp018, de direct betrokken teksten van het paar Zwarte–Groene, bronverwijzingen en bewijs. Geen kaartdata, media, tests, generatoren, APP_VERSION of sp019-record.
+
+### 12.1 Bronnen R1
+
+| Bron | Raadpleging Claude (09-12-2026) | Gebruik |
+|---|---|---|
+| Jenni et al. (2026), *Moult, ageing and sexing of European Hoopoe, Bee-eater, Kingfisher and woodpeckers*, Ringing & Migration, [doi:10.1080/03078698.2025.2573475](https://doi.org/10.1080/03078698.2025.2573475), Black Woodpecker p. 65–66, fig. 113–116 | **Niet gelezen**: ResearchGate en DOI client_error. Gebruikt op basis van de bevindingen "onafhankelijk gelezen door ChatGPT" (eigenaaropdracht): jong mannetje minder rood, reikt nauwelijks tot voorhoofd; jong vrouwtje alleen achterkruin; volwassen kunnen oude handpendekveren behouden, ruigrens binnen handpendekveren kan op volwassen wijzen; behouden juveniele dekveren bruiner/doffer; iris volwassen geelwit, pas uitgevlogen licht blauwgrijs | JENNI_ZWARTE_SPECHT (bijgewerkt) |
+| [Van Manen (2012), Limosa 85: 161–170](https://pub.sovon.nl/static/publicaties/Limosa_85-4_2012_161-170_Vanmanen.pdf) | **Zelf gelezen** (p. 163, fig. 2): legbegin "varieerde van 27 maart tot 21 mei (gemiddeld 15 april, SD=10.5 dagen, N=149)"; "De meeste paren begonnen rond 10 april, met een geleidelijke uitloop tot de eerste dagen van mei". Nederland, 1995–2010; vooral Drenthe, Salland, Veluwe. Ook onafhankelijk gelezen door ChatGPT | VANMANEN_ZS (nieuw) |
+| Blasco-Zumeta & Heinze 08630 | eerder volledig gelezen (B12): volwassen "without moult limits" | bronverschil |
+| Vogelbescherming (Herkenning) | eerder gelezen (B12): "flapperend in een rechte lijn en niet golvend zoals andere spechten" | bronverschil vlucht |
+| [Naturalis](https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130777) | zelf gelezen: "Flight less undulating than other woodpeckers, reminiscent of Eurasian Jay." | relatieve vluchtomschrijving |
+| Sovon 8630 | eerder live gelezen (B12): eileg april en begin mei | gebruikelijke periode |
+
+Bronverschillen:
+- **Ruigrens volwassen.** BZ zegt dat volwassen vogels geen ruigrenzen hebben. Volgens Jenni et al. kunnen volwassen vogels oude handpendekveren behouden. Aviandra volgt Jenni en neemt dat voorbehoud op.
+- **Vlucht.** Vogelbescherming beschrijft een rechte, niet-golvende vlucht; Naturalis een vlucht die minder golvend is dan bij andere spechten. Aviandra gebruikt een relatieve omschrijving. Het F3-kenmerk "Rechtlijnige, flapperende vlucht; veel minder golvend …" blijft vastgezet.
+- **Eileg.** Sovon zegt april en begin mei. Van Manen geeft het brede tijdvak (27 maart–21 mei) en het gebruikelijke begin (rond 10 april). Vogelbescherming noemt maart–mei.
+
+### 12.2 Correcties oud → nieuw
+
+| # | Veld · Aviandra-scherm | Oud (B12) | Nieuw (R1) | Bron | Bewijs |
+|---|---|---|---|---|---|
+| 1 | `plumage.juv` · Herkenning | "Het geslacht is ook bij jongen te zien aan de omvang van het rood: mannetje over de hele kruin, vrouwtje alleen op de achterkruin." | "Jonge mannetjes hebben minder rood dan volwassen mannetjes; het rood reikt nauwelijks tot het voorhoofd. Bij jonge vrouwtjes blijft het rood beperkt tot de achterkruin." + iris pas uitgevlogen licht blauwgrijs; handpenkenmerk "alleen in de hand goed te beoordelen" | Jenni et al. (ChatGPT) | `r1/sp018-herkenning-{voor,na}-390.png`, `r1/sp018-{voor,na}.json` |
+| 2 | Kennisprofiel `detail` geslacht · Herkenning | "… Dit verschil geldt ook voor jonge vogels." | jong mannetje minder uitgebreid, nauwelijks tot voorhoofd; jong vrouwtje achterkruin | Jenni et al. | idem |
+| 3 | `plumage.jaarling` · Herkenning | "… een ruigrens tussen vernieuwde en juveniele vleugelveren. Volwassen vogels hebben geen ruigrens." | behouden juveniele dekveren bruiner of doffer; ruigrens zoeken tussen middelste en grote dekveren en in de handpendekveren; alleen op scherpe detailfoto of in de hand; volwassen kunnen oude handpendekveren behouden, ruigrens binnen handpendekveren kan op volwassen wijzen | BZ, Jenni et al. | idem |
+| 4 | Kennisprofiel `detail` leeftijd (ruigrens) · Herkenning | ruigrens alleen bij 1e kj | idem als #3 | BZ, Jenni et al. | idem |
+| 5 | `plumage.adult_m` · Herkenning | "iris lichtgeel (van dichtbij)" | "Van dichtbij, als aanvullend kenmerk: iris geelwit tot lichtgeel." | MNHN, Jenni et al. | idem |
+| 6 | Kennisprofiel `detail` leeftijd (iris, nieuw item) · Herkenning | — | volwassen geelwit tot lichtgeel; pas uitgevlogen licht blauwgrijs; aanvullend, alleen dichtbij | MNHN, Jenni et al. | idem |
+| 7 | `fieldmarks` · Overzicht | "Vliegt flapperend in een rechte lijn, als een Gaai, niet golvend zoals andere spechten." | "Vliegt doorgaans in een rechtere, minder golvende slagvlucht dan de Groene Specht en andere spechten, flapperend als een Gaai." | VB, Naturalis | `r1/sp018-overzicht-na-390.png`, json |
+| 8 | Vluchtpaar rij Vluchtwijze (Zwarte-kant) · Vergelijken, rol In vlucht | "Flapperend in een rechte lijn, niet golvend" | "Doorgaans een rechtere, minder golvende slagvlucht" | idem | `r1/paar/{voor,na}/sp018-sp019-r2-*`, `sp019-sp018-r2-*` |
+| 9 | Vluchtpaar tip · Vergelijken | "… de Zwarte Specht vliegt flapperend en recht, de Groene golvend." | "… de Zwarte Specht vliegt doorgaans rechter en minder golvend dan de Groene." Stuit-, tegenlicht- en vleugelslaghulp behouden | idem | idem |
+| 10 | Vluchtpaar kopregel Zwarte; zitpaar kopregel Zwarte | "Vliegt flapperend in een rechte lijn, als een Gaai." / "vliegt flapperend in een rechte lijn" | "Vliegt doorgaans rechter en minder golvend, flapperend als een Gaai." / "vliegt doorgaans rechter en minder golvend dan de Groene" | idem | **niet zichtbaar** op deze routes: bij paren met `rows` toont Aviandra de `marks` niet (`cmpRows`); alleen dataconsistentie |
+| 11 | Leefwijze `period` · Leefwijze | "eileg april–begin mei (Sovon; Vogelbescherming: maart–mei)" | "eileg doorgaans april–begin mei; uitersten 27 maart–21 mei" | Sovon, Van Manen | `r1/sp018-status-{voor,na}-390.png` |
+| 12 | Kennisprofiel `life` broeden · Leefwijze | "… eileg april tot begin mei …" | "Eileg doorgaans in april en begin mei; in Nederlands nestonderzoek (1995–2010) begon de eileg tussen 27 maart en 21 mei, bij de meeste paren rond 10 april." Broedduur, nestjongen en ouderzorg ongewijzigd | Sovon, Van Manen, VB | idem |
+| 13 | Kennisprofiel `discrepancies` | 4 items | eileg bijgewerkt; nieuw: ruigrens volwassen, vluchtwijze, iris | — | intern |
+| 14 | `_sources` | — | JENNI_ZWARTE_SPECHT bijgewerkt (titel, 2026, DOI, p. 65–66, gelezen door ChatGPT); VANMANEN_ZS nieuw (496 bronnen) | — | intern |
+| — | F3 `keyMarks`, `quickPrimary`, rijlabels, rij 1, roltoewijzing, suggestievolgorde, rijenaantal | ongewijzigd | — | — | — |
+
+### 12.3 Rolcontrole en B12-7
+
+`r1/rolcontrole.json` (beide richtingen, 320 en 390):
+
+| Rol | Getoonde tabel | R1 gewijzigd |
+|---|---|---|
+| Mannetje | zitpaar | nee |
+| Vrouwtje | zitpaar | nee |
+| In vlucht | vluchtpaar | ja: rij Vluchtwijze en tip |
+| Juveniel | volwassen zitpaar, tabelkop "Mannetje" (B12-7) | nee |
+
+Wat B12-7 betekent voor het schermbewijs: er is geen jong-paar. De R1-correcties over jonge vogels zijn daarom alleen in Herkenning te zien, niet in Vergelijken. Onder de rol Juveniel toont het schermbewijs de volwassen tabel. Dat is bekend appgedrag en geen bewijs voor de jeugdtekst.
+
+### 12.4 Controles R1
+
+| Controle | Uitkomst |
+|---|---|
+| 597 t.o.v. `9f8dfee` | Wat er verschilt:<br>- soortrecords: alleen sp018;<br>- suggesties: 0 verschillen;<br>- vergelijkingsinhoud: sp018/sp019 (paar Zwarte–Groene: rij Vluchtwijze en tip vlucht; kopregels);<br>- kaartbestanden: 0 verschillen;<br>- 0 fouten |
+| Generatoren | `build_life.py` 301; `build_knowledge.py` en `--check`: 108 profielen, 496 bronnen, KV-13/KV-14 PASS |
+| Node `tests/*.mjs` | 76/76 PASS |
+| Soortdetail | `test_species_data`, `test_species_detail`, `test_species_redesign`: PASS bij de eerste run |
+| Kennisbaseline | `test_kennisbaseline_browser`, `test_soortaudit_browser`: PASS bij de eerste run |
+| F3 | `test_f3_rev2_r01_browser`: PASS bij de eerste run (keyMarks, quickPrimary, rijlabels en rij 1 ongewijzigd) |
+| Vergelijken | `test_guide_3d_comparison`, `test_lookalike_r11_browser`, `test_woodpecker_models`, `test_plumage_compare_layout`, `test_plumage_keyboard_credits`: PASS bij de eerste run |
+| Kaarttest `test_aviandra_month_map` | 1 run PASS; geen herhaling |
+| Weergave 320/390 (zelfde route, zelfde rol) | Overzicht, Herkenning en Leefwijze gewijzigd; Waar ongewijzigd (`r1/sp018-{voor,na}.json`, `r1/sp018-*-{voor,na}-390.png`); vluchtpaar beide richtingen gewijzigd onder rol In vlucht; geen overloop; 0 paginafouten |
 | Testartefacten | `tests/screenshots` en `docs/fotokwaliteit/soortaudit/browser.json` teruggezet vóór de commit |

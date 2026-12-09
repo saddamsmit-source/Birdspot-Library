@@ -246,7 +246,7 @@ export const LIFE = Object.freeze({
  },
  "sp018": {
   "breeding": {
-   "period": "eileg april–begin mei (Sovon; Vogelbescherming: maart–mei)",
+   "period": "eileg doorgaans april–begin mei; uitersten 27 maart–21 mei",
    "nest": "Grote, zelfgehakte holte in een dikke boom, meestal een beuk; ook Amerikaanse eik, grove den of lariks. Opening ovaal, door boomgroei soms rond. Hakt regelmatig een nieuwe holte, maar kan in een levende boom jaren achtereen een oude holte hergebruiken.",
    "eggs": "meestal 3–5",
    "incubation": "12–14 dagen",

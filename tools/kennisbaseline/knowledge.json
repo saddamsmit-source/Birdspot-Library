@@ -3810,12 +3810,12 @@
     },
     "JENNI_ZWARTE_SPECHT": {
       "register": "EU",
-      "label": "Jenni e.a. — Moult, ageing and sexing of woodpeckers (2025)",
-      "url": "https://www.tandfonline.com/doi/full/10.1080/03078698.2025.2573475",
-      "edition": "onderzoekspublicatie 2025, Black Woodpecker sexingsectie gelezen 12-11-2026",
+      "label": "Jenni e.a. — Moult, ageing and sexing of European Hoopoe, Bee-eater, Kingfisher and woodpeckers (Ringing & Migration, 2026)",
+      "url": "https://doi.org/10.1080/03078698.2025.2573475",
+      "edition": "Ringing & Migration (2026), soortsectie Black Woodpecker p. 65–66 (Moult, Ageing, Sexing, fig. 113–116); onafhankelijk gelezen door ChatGPT 09-12-2026; door Claude niet bereikbaar (client_error). Eerder: sexingsectie gelezen 12-11-2026",
       "scope": "Europees; leeftijd/geslacht",
-      "confirms": "rode kruin bij man vanaf snavel tot achterhoofd, vrouw rood achter op kruin, juvenielen niet altijd op gewone foto betrouwbaar op leeftijd/geslacht te bepalen",
-      "checked": "2026-11-12",
+      "confirms": "jonge mannetjes minder rood dan volwassen, reikt nauwelijks tot voorhoofd; jonge vrouwtjes rood beperkt tot achterkruin; volwassen kunnen oude handpendekveren behouden, ruigrens binnen handpendekveren kan op volwassen wijzen; behouden juveniele dekveren bruiner of doffer; iris volwassen geelwit, pas uitgevlogen jong licht blauwgrijs, verandert in eerste weken",
+      "checked": "2026-12-09",
       "certainty": "hoog voor aangehaalde kenmerken; figuren niet zelfstandig geaudit",
       "publisher": "onderzoekers Jenni e.a. / wetenschappelijke publicatie"
     },
@@ -5446,6 +5446,17 @@
       "edition": "soortfiche (pdf), gelezen 09-12-2026",
       "checked": "2026-12-09",
       "certainty": "middel"
+    },
+    "VANMANEN_ZS": {
+      "register": "NL · onderzoek",
+      "label": "Van Manen (2012) — Broedbiologie van de Zwarte Specht in Nederland",
+      "publisher": "Limosa 85: 161–170 (NOU / Sovon)",
+      "url": "https://pub.sovon.nl/static/publicaties/Limosa_85-4_2012_161-170_Vanmanen.pdf",
+      "scope": "Nederland, nesten 1995–2010 (vooral Drenthe, Salland, Veluwe)",
+      "confirms": "legbegin 27 maart–21 mei (gemiddeld 15 april, N=149); meeste paren begonnen rond 10 april met uitloop tot begin mei (p. 163, fig. 2)",
+      "edition": "artikel (pdf), gelezen door Claude en onafhankelijk door ChatGPT 09-12-2026",
+      "checked": "2026-12-09",
+      "certainty": "hoog"
     }
   },
   "sp021": {
@@ -24929,12 +24940,13 @@
     "detail": [
       {
         "topic": "geslacht",
-        "text": "Mannetje met rood over de hele kruin, van voorhoofd tot achterhoofd; vrouwtje alleen met rood op de achterkruin. Dit verschil geldt ook voor jonge vogels.",
+        "text": "Volwassen mannetje met rood over de hele kruin, van voorhoofd tot achterhoofd; vrouwtje alleen met rood op de achterkruin. Bij jonge mannetjes is het rood minder uitgebreid en reikt het nauwelijks tot het voorhoofd; bij jonge vrouwtjes blijft het op de achterkruin.",
         "sources": [
           "VB_ZWARTE_SPECHT",
           "NAT_ZWARTE_SPECHT",
           "BZ_ZS",
-          "MNHN_ZS"
+          "MNHN_ZS",
+          "JENNI_ZWARTE_SPECHT"
         ]
       },
       {
@@ -24947,9 +24959,18 @@
       },
       {
         "topic": "leeftijd",
-        "text": "Na de gedeeltelijke jeugdrui zijn lichaam, handpennen, kleine en middelste dekveren en staart vernieuwd; grote dekveren, binnenste handpendekveren en armpennen blijven juveniel tot het tweede kalenderjaar. Die ruigrens is alleen op een scherpe detailfoto of in de hand te zien.",
+        "text": "Na de gedeeltelijke jeugdrui blijven grote dekveren, binnenste handpendekveren en armpennen juveniel; die kunnen bruiner of doffer zijn dan de vernieuwde zwarte dekveren. Ook volwassen vogels kunnen oude handpendekveren behouden; een ruigrens binnen de handpendekveren kan dus op een volwassen vogel wijzen. Alleen bruikbaar op een scherpe detailfoto of in de hand.",
         "sources": [
-          "BZ_ZS"
+          "BZ_ZS",
+          "JENNI_ZWARTE_SPECHT"
+        ]
+      },
+      {
+        "topic": "leeftijd",
+        "text": "Aanvullend, alleen van dichtbij: iris van volwassen vogels geelwit tot lichtgeel; pas uitgevlogen jongen hebben een licht blauwgrijze iris die in de eerste weken naar de volwassen kleur verandert.",
+        "sources": [
+          "MNHN_ZS",
+          "JENNI_ZWARTE_SPECHT"
         ]
       }
     ],
@@ -25030,9 +25051,10 @@
       },
       {
         "kind": "broeden",
-        "text": "Eén legsel van meestal 3–5 eieren; eileg april tot begin mei. Broedduur 12–14 dagen, jongen 27–28 dagen in het nest en daarna tot ongeveer een maand gevoerd. Nest meestal in een dikke beuk.",
+        "text": "Eén legsel van meestal 3–5 eieren. Eileg doorgaans in april en begin mei; in Nederlands nestonderzoek (1995–2010) begon de eileg tussen 27 maart en 21 mei, bij de meeste paren rond 10 april. Broedduur 12–14 dagen, jongen 27–28 dagen in het nest en daarna tot ongeveer een maand gevoerd. Nest meestal in een dikke beuk.",
         "sources": [
           "SOV_ZWARTE_SPECHT",
+          "VANMANEN_ZS",
           "VB_ZWARTE_SPECHT"
         ]
       },
@@ -25126,11 +25148,12 @@
         "sources": [
           "SOV_ZWARTE_SPECHT",
           "VB_ZWARTE_SPECHT",
+          "VANMANEN_ZS",
           "MNHN_ZS"
         ],
         "field": "Eileg en nestjongen",
-        "source": "Sovon: eileg april en begin mei; nestjongen 27–28 dagen. Vogelbescherming: legtijd maart–mei; uitvliegen na 24–31 dagen. MNHN (Frankrijk): 27–28, tot 31 dagen.",
-        "app": "Sovon als hoofdwaarde, Vogelbescherming tussen haakjes. Maandveld broedperiode (mrt–mei) ongewijzigd."
+        "source": "Sovon: eileg april en begin mei; nestjongen 27–28 dagen. Van Manen (2012, NL 1995–2010): legbegin 27 maart–21 mei, meeste paren rond 10 april. Vogelbescherming: legtijd maart–mei; uitvliegen na 24–31 dagen. MNHN (Frankrijk): 27–28, tot 31 dagen.",
+        "app": "Gebruikelijke periode april–begin mei, uitersten 27 maart–21 mei; nestjongen Sovon, Vogelbescherming tussen haakjes. Maandveld broedperiode (mrt–mei) ongewijzigd."
       },
       {
         "sources": [
@@ -25150,6 +25173,33 @@
         "field": "Lengte",
         "source": "Blasco-Zumeta & Heinze 45–48 cm; MNHN 44–48 cm; Naturalis 46 cm.",
         "app": "ca. 45–55 cm volgens norm §1.1 (Vogelbescherming en Zootierliste); ongewijzigd."
+      },
+      {
+        "sources": [
+          "BZ_ZS",
+          "JENNI_ZWARTE_SPECHT"
+        ],
+        "field": "Ruigrens volwassen",
+        "source": "Blasco-Zumeta & Heinze: volwassen 'without moult limits'. Jenni et al.: volwassen vogels kunnen oude handpendekveren behouden; een ruigrens binnen de handpendekveren kan op een volwassen vogel wijzen.",
+        "app": "Voorbehoud van Jenni et al. opgenomen; 'volwassen vogels hebben geen ruigrens' geschrapt."
+      },
+      {
+        "sources": [
+          "VB_ZWARTE_SPECHT",
+          "NAT_ZWARTE_SPECHT"
+        ],
+        "field": "Vluchtwijze",
+        "source": "Vogelbescherming: 'flapperend in een rechte lijn en niet golvend zoals andere spechten'. Naturalis: 'less undulating than other woodpeckers'.",
+        "app": "Relatief: doorgaans een rechtere, minder golvende slagvlucht. Het F3-kenmerk 'Rechtlijnige, flapperende vlucht; veel minder golvend…' blijft staan."
+      },
+      {
+        "sources": [
+          "MNHN_ZS",
+          "JENNI_ZWARTE_SPECHT"
+        ],
+        "field": "Iris",
+        "source": "MNHN: iris lichtgeel. Jenni et al.: volwassen geelwit; pas uitgevlogen jong licht blauwgrijs, verandert in de eerste weken.",
+        "app": "Aanvullend kenmerk van dichtbij: volwassen geelwit tot lichtgeel; pas uitgevlogen jong licht blauwgrijs."
       }
     ],
     "open": [

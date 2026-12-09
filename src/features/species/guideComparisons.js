@@ -830,7 +830,7 @@ export const GUIDE_COMPARISONS = [
       {
         "id": "sp018",
         "source": "zwarte-specht",
-        "marks": "Zwarte: groot en vrijwel geheel zwart met lichte snavel; vliegt flapperend in een rechte lijn; kru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit."
+        "marks": "Zwarte: groot en vrijwel geheel zwart met lichte snavel; vliegt doorgaans rechter en minder golvend dan de Groene; kru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit."
       },
       {
         "id": "sp019",
@@ -1798,13 +1798,13 @@ export const GUIDE_COMPARISONS = [
     flight: true,
     birds: [
       {id: 'sp019', source: 'groene-specht', marks: 'Groene bovendelen en een geelgroene stuit. In doorvlucht maakt de soort duidelijke golven.'},
-      {id: 'sp018', source: 'zwarte-specht', marks: 'Vrijwel geheel zwart met rood op de kop en een lichte snavel. Vliegt flapperend in een rechte lijn, als een Gaai.'},
+      {id: 'sp018', source: 'zwarte-specht', marks: 'Vrijwel geheel zwart met rood op de kop en een lichte snavel. Vliegt doorgaans rechter en minder golvend, flapperend als een Gaai.'},
     ],
     rows: [
       {label: 'Rug en stuit', values: ['Groene rug en opvallend geelgroene stuit', 'Vrijwel geheel zwart, ook op de stuit']},
-      {label: 'Vluchtwijze', values: ['Duidelijk golvend in doorvlucht', 'Flapperend in een rechte lijn, niet golvend']},
+      {label: 'Vluchtwijze', values: ['Duidelijk golvend in doorvlucht', 'Doorgaans een rechtere, minder golvende slagvlucht']},
     ],
-    tip: 'Kijk naar de stuit zodra de vogel draait. Bij tegenlicht valt kleur vaak weg. Beoordeel de vluchtwijze over meerdere vleugelslagen: de Zwarte Specht vliegt flapperend en recht, de Groene golvend.',
+    tip: 'Kijk naar de stuit zodra de vogel draait. Bij tegenlicht valt kleur vaak weg. Beoordeel de vluchtwijze over meerdere vleugelslagen: de Zwarte Specht vliegt doorgaans rechter en minder golvend dan de Groene.',
   },
   {
     label: 'Zwarte Kraai en Kauw · in rust',
