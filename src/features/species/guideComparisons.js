@@ -793,14 +793,14 @@ export const GUIDE_COMPARISONS = [
     label: 'Grote en Kleine Bonte Specht · vrouwtje',
     birds: [
       {id: 'sp016', source: 'grote-bonte-specht', plumage: 'adult_f', marks: 'Geen rood op de kop. Grote witte schoudervlekken en rode onderstaart.'},
-      {id: 'sp017', source: 'kleine-bonte-specht', plumage: 'adult_f', marks: 'Licht voorhoofd en voorkruin, zwarte achterkruin, geen rood. Dwarsgestreepte rug en geen rode onderstaart.'},
+      {id: 'sp017', source: 'kleine-bonte-specht', plumage: 'adult_f', marks: 'Wit-zwarte kruin, meestal zonder rood; soms enkele roze veerpunten. Dwarsgestreepte rug en geen rode onderstaart.'},
     ],
     rows: [
-      {label: 'Kop', values: ['Zwarte kruin, geen rood', 'Lichte voorkruin, zwarte achterkruin; geen rood']},
+      {label: 'Kop', values: ['Zwarte kruin, geen rood', 'Wit-zwarte kruin, meestal geen rood']},
       {label: 'Rug', values: ['Twee grote witte schoudervlekken', 'Zwart-wit dwarsgestreept']},
       {label: 'Onderstaart en formaat', values: ['Rode onderstaart; groter', 'Geen rode onderstaart; musformaat']},
     ],
-    tip: 'Bij vrouwtjes valt het rood op de kop als kenmerk weg. Kijk naar de rug en de onderstaart.',
+    tip: 'Bij vrouwtjes valt het rood op de kop als kenmerk vrijwel weg; een Kleine kan enkele roze veerpunten hebben. Kijk naar de rug en de onderstaart.',
   },
   {
     "label": "Kleine en Middelste Bonte Specht · volwassen",
@@ -820,7 +820,7 @@ export const GUIDE_COMPARISONS = [
     rows: [
       {label: 'Rug en schouder', values: ['Zwart-wit dwarsgestreepte rug', 'Grote witte schoudervlekken']},
       {label: 'Veren onder de staart', values: ['Geen roze of rood', 'Zalmroze']},
-      {label: 'Rood op de kop', values: ['Volwassen mannetje heeft een rood petje; vrouwtje mist rood', 'Rode kruin bij beide geslachten']},
+      {label: 'Rood op de kop', values: ['Volwassen mannetje heeft een rood petje; vrouwtje meestal zonder rood', 'Rode kruin bij beide geslachten']},
     ],
     "tip": "Kijk eerst naar de rug en schouder. Een rood petje komt bij beide voor; bij jonge Kleine Bonte Spechten varieert het rood en kan het ontbreken. Gebruik formaat alleen wanneer je een referentie hebt."
   },

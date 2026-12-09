@@ -162,9 +162,11 @@
    "bereik": "sp017",
    "datum": "2026-12-09",
    "dossier": "docs/catalogus/CATALOGUS_B11_SP017_2026-12-09_DRAFT.md",
-   "status": "DRAFT — wacht op onafhankelijke controle en eigenaarakkoord",
+   "status": "DRAFT R1 — wacht op onafhankelijke controle en eigenaarakkoord",
    "release": "HOLD",
-   "basis": "18b63ea56e6d73a1c10920c7f585fb9178ea661c"
+   "basis": "18b63ea56e6d73a1c10920c7f585fb9178ea661c",
+   "revisie": "R1 · 09-12-2026",
+   "ci_b11": "64/64 op 39973ce17140be5d03706007ee09736461bc1580 (species-data 1× herhaald)"
   }
  ],
  "soorten": {
@@ -550,13 +552,13 @@
   "sp017": {
    "uitkomst": {
     "identiteit": "VERIFIED (GBIF 9015784)",
-    "herkenning": "AANGEVULD: fieldmarks rug en vleugels; keyMarks en quickPrimary ongewijzigd (F3)",
+    "herkenning": "fieldmarks terug naar 'over de rug' (R1); keyMarks en quickPrimary ongewijzigd (F3)",
     "maten": "ONGEWIJZIGD, per bron vastgelegd (lengte en spanwijdte norm §1.1; gewicht B11-3)",
-    "kleden": "GECORRIGEERD (vrouwtje: lichte voorkruin en zwarte achterkruin i.p.v. 'lichte kruin'; man voorhoofd en zwarte rand; juveniel variatie in rood en geslacht; jaarling was leeg)",
-    "leefgebied": "Verspreiding per Sovon; onbewezen 'landgoederen' en 'vochtige bossen' geschrapt; labels ongewijzigd (B11-8)",
+    "kleden": "GECORRIGEERD R1 (vrouwtje wit-zwarte kruin, soms roze punten; man rode kruin; juveniel variatie in rood, iris, witte puntvlekjes buitenste handpennen; jaarling ruigrens; HBW/OB-details geschrapt)",
+    "leefgebied": "R1: ook op landgoederen (VB) en in verboste moerassen (Sovon); labels ongewijzigd (B11-8)",
     "leefwijze": "GECORRIGEERD (eileg half april–half mei; nest; voedsel; 'voeren' wordt 'begeleiden' 14–28 dagen; roep met seizoen)",
     "status": "Standvogel, geen Rode Lijst; broedtrend per meetperiode (Sovon); geen wintertrend",
-    "vergelijkingen": "Vrouwtjespaar kop gecorrigeerd; Kleine–Middelste tip leeftijd; overige ongewijzigd; eerste suggesties ongewijzigd; rolcontrole B11-7",
+    "vergelijkingen": "R1: vrouwtjespaar en Kleine–Middelste zonder absolute 'geen rood'; eerste suggesties ongewijzigd; rolcontrole B11-7",
     "kaart": "PARTIALLY TESTED (totaal 1635 tegen 1584, drempel 5; maand 12/12; 1/6 vakken consistent; B11-9, B01-8)",
     "anwb": "NOT TESTED",
     "taal": "NOT TESTED op catalogustak"
@@ -687,6 +689,11 @@
    "datum": "2026-12-09",
    "punt": "B10",
    "besluit": "Geaccepteerd als werkcheckpoint op 18b63ea; nest sp016 met voorkeur zachte houtsoorten (VB) en frequentie volgens Sovon; kaart zonder verifieerbare aanvulling; B10-7 naar appspoor; verder met B11 sp017"
+  },
+  {
+   "datum": "2026-12-09",
+   "punt": "B11-R1",
+   "besluit": "Gerichte revisie sp017: kleedkenmerken alleen op volledig gelezen passages (BZ, VB, RSPB); HBW_KBS en OB_KBS uit actieve bronnen; vrouwtjesformulering niet absoluut; leefgebied landgoederen (VB) en verboste moerassen (Sovon); filters ongewijzigd"
   }
  ]
 }

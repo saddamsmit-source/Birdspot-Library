@@ -5397,36 +5397,14 @@ const DATA = {
   },
   "BZ_KBS": {
    "register": "F3 · leeftijd en rui",
-   "label": "Blasco-Zumeta & Heinze — Pico menor (Dendrocopos minor)",
+   "label": "Blasco-Zumeta & Heinze — Lesser Spotted Woodpecker (08870, Sexing, Ageing, Moult)",
    "publisher": "Javier Blasco-Zumeta en Gerd-Michael Heinze (Aranzadi)",
-   "url": "https://monteriza.aranzadi.eus/wp-content/uploads/aves/265.dendrocopos-minor.pdf",
-   "scope": "Spanje (Pina de Ebro, Ebrovallei)",
-   "confirms": "14–15 cm; man rode kruin; vrouw lichte kruin, soms veren met roze of roodachtige punt; juvenielen alleen in uitgesproken gevallen op geslacht; heel jonge mannetjes soms zonder rood; juveniel witte top handpennen; 1e kj herfst/2e kj voorjaar contrast vleugeldekveren; volwassen soms een handpendekveer behouden",
-   "edition": "online soortfiche (pdf), geraadpleegd 09-12-2026",
+   "url": "https://www.blascozumeta.com/specie_files/08870_ENG_Dryobates_minor_aranzadi.pdf",
+   "scope": "Europa; herkomst van het materiaal niet vermeld op de fiche (Spaanse auteurs)",
+   "confirms": "14–15 cm; man rode kruin; vrouw wit-zwarte kruin, soms veren met roodachtige of roze punt; juvenielen alleen in uitgesproken gevallen op geslacht (man grote rode kruin, vrouw kleine of geen rode vlek); heel jonge mannetjes soms zonder rode kruinveren; juveniel witte puntvlekjes buitenste handpennen, iris dof bruingrijs of kastanjebruin; 1e kj herfst/2e kj voorjaar ruigrens behouden juveniele handpendekveren tegen geruide dekveren; volwassen soms bruinige handpendekveer; jeugdrui gedeeltelijk, meestal klaar in november",
+   "edition": "online soortfiche (pdf, Engels), volledig gelezen 09-12-2026",
    "checked": "2026-12-09",
    "certainty": "hoog"
-  },
-  "HBW_KBS": {
-   "register": "F3 · kleed",
-   "label": "Handbook of the Birds of the World — Lesser Spotted Woodpecker (Dryobates minor)",
-   "publisher": "Lynx Edicions / Cornell Lab (Birds of the World)",
-   "url": "https://www.hbw.com/node/56214",
-   "scope": "Wereldwijd, alle ondersoorten",
-   "confirms": "man wit tot lichtbruin voorhoofd, rode kruin smal zwart omrand, zwarte nek; vrouw wit tot lichtbruine voorkruin, zwarte zij- en achterkruin; juveniel doffer, licht voorhoofd met donkere punten, zwaarder maar vager gestreept, jong mannetje grijs gevlekt roze-rode voorkruin, jong vrouwtje lichte voorkruin met donkere punten",
-   "edition": "soortbeschrijving, gelezen via zoekfragment 09-12-2026",
-   "checked": "2026-12-09",
-   "certainty": "middel (fragment, volledige tekst achter betaalmuur)"
-  },
-  "OB_KBS": {
-   "register": "F3 · kleed",
-   "label": "Oiseaux-Birds — Lesser Spotted Woodpecker",
-   "publisher": "Oiseaux-Birds",
-   "url": "https://oiseaux-birds.com/card-lesser-spotted-woodpecker.html",
-   "scope": "Europa, met ondersoorten",
-   "confirms": "gewicht 16–26 g (afhankelijk van ondersoort); vrouw licht getinte voorkruin; onderstaartdekveren vaak zwart gevlekt; juveniel doffer, jong mannetje paarsrode voorkruin, jong vrouwtje lichte voorkruin met enkele roodachtige punten",
-   "edition": "online soortkaart, geraadpleegd 09-12-2026",
-   "checked": "2026-12-09",
-   "certainty": "middel"
   },
   "BTO_KBS": {
    "register": "F2 · spechten",
@@ -24661,26 +24639,23 @@ const DATA = {
    "detail": [
     {
      "topic": "geslacht",
-     "text": "Volwassen mannetje met een rode kruin, smal zwart omrand, en een licht voorhoofd. Volwassen vrouwtje zonder rood: lichte voorkruin, zwarte zij- en achterkruin; soms enkele kruinveren met een roze punt.",
+     "text": "Volwassen mannetje met een rode kruin. Volwassen vrouwtje zonder rood: de kruin is wit en zwart, soms met enkele roze of roodachtige veerpunten.",
      "sources": [
       "VB_KLEINE_BONTE_SPECHT",
       "RSPB_KLEINE_BONTE_SPECHT",
-      "HBW_KBS",
       "BZ_KBS"
      ]
     },
     {
      "topic": "leeftijd",
-     "text": "Jonge vogels zijn doffer, met een deels donker gepunt voorhoofd. Het rood op de kruin varieert; alleen uitgesproken gevallen zijn op geslacht te brengen, en heel jonge mannetjes kunnen nog geen rood hebben.",
+     "text": "Bij jonge vogels varieert het rood op de kruin. Alleen uitgesproken vogels zijn op geslacht te brengen: mannetje met veel rood, vrouwtje met weinig of geen. Heel jonge mannetjes kunnen nog geen rode kruinveren hebben.",
      "sources": [
-      "HBW_KBS",
-      "BZ_KBS",
-      "OB_KBS"
+      "BZ_KBS"
      ]
     },
     {
      "topic": "leeftijd",
-     "text": "Na de jeugdrui tot het tweede voorjaar lijken ze op volwassen vogels. Alleen op een scherpe detailfoto of in de hand is contrast tussen geruide en juveniele vleugeldekveren te zien.",
+     "text": "Na de jeugdrui, meestal klaar in november, lijken ze tot het tweede voorjaar op volwassen vogels. Alleen op een scherpe detailfoto of in de hand is een ruigrens in de vleugeldekveren te zien.",
      "sources": [
       "BZ_KBS"
      ]
@@ -24705,10 +24680,11 @@ const DATA = {
    "habitat": [
     {
      "kind": "nederland",
-     "text": "Gebruikt loof- en gemengde bossen met dood of kwijnend hout; vaak hoog in takken en boomkronen.",
+     "text": "Gebruikt loof- en gemengde bossen met dood of kwijnend hout, ook op landgoederen en in verboste moerassen; vaak hoog in takken en boomkronen.",
      "sources": [
       "VB_KLEINE_BONTE_SPECHT",
-      "RSPB_KLEINE_BONTE_SPECHT"
+      "RSPB_KLEINE_BONTE_SPECHT",
+      "SOV_KLEINE_BONTE_SPECHT"
      ]
     }
    ],
@@ -24806,22 +24782,20 @@ const DATA = {
     {
      "sources": [
       "BZ_KBS",
-      "HBW_KBS",
       "RSPB_KLEINE_BONTE_SPECHT",
       "VB_KLEINE_BONTE_SPECHT"
      ],
      "field": "Kruin vrouwtje",
-     "source": "Blasco-Zumeta & Heinze (Spanje): lichte kruin, soms veren met roze of roodachtige punt. HBW: lichte voorkruin, zwarte zij- en achterkruin. RSPB: kruin zwart. Vogelbescherming: helemaal geen rood.",
-     "app": "Lichte voorkruin en zwarte achterkruin (HBW, RSPB); enkele roze punten als uitzondering (BZ). Het vastgezette kenmerk 'lichte of zwarte kruin' blijft staan (F3)."
+     "source": "Blasco-Zumeta & Heinze: wit-zwarte kruin, soms veren met roodachtige of roze punt. RSPB: geen rood. Vogelbescherming: helemaal geen rood.",
+     "app": "Wit-zwarte kruin, zonder rood; roze veerpunten als uitzondering. Het vastgezette kenmerk 'lichte of zwarte kruin' blijft staan (F3)."
     },
     {
      "sources": [
-      "BTO_KBS",
-      "OB_KBS"
+      "BTO_KBS"
      ],
      "field": "Gewicht",
-     "source": "BTO (Groot-Brittannië): volwassen 20,7 g, 19–22,5 g (n=59). Oiseaux-Birds: 16–26 g, afhankelijk van ondersoort.",
-     "app": "17–25 g blijft staan: verschillende populaties, niet blind combineren (§1)."
+     "source": "BTO (Groot-Brittannië): volwassen 20,7 g, 19–22,5 g (n=59).",
+     "app": "17–25 g blijft staan: één bron met een andere populatie is geen grond om te wijzigen (§1)."
     }
    ],
    "open": [

@@ -7,7 +7,7 @@
 | Basis en herstelpunt | `18b63ea56e6d73a1c10920c7f585fb9178ea661c` (B10, eigenaarakkoord, CI 64/64 na één herhaling van de offlinecheck) |
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Omvang | Afronding B10 (zie B10 §12), sp017 (soortrecord, kennisprofiel, Leefwijze), vergelijkingen met Grote (sp016) en Middelste Bonte Specht (sp020), inclusief het vluchtvergelijk van de drie soorten. Volgende soort: sp018 Zwarte Specht |
-| Status | **DRAFT — wacht op onafhankelijke controle en eigenaarakkoord** · 17/597 behandeld · 16 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **DRAFT B11-R1 — wacht op onafhankelijke controle en eigenaarakkoord** (B11 op `39973ce`, CI 64/64; revisie R1 in §11) · 17/597 behandeld · 16 geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Inventaris vóór de wijziging (Aviandra op `18b63ea`, 390 px)
 
@@ -28,15 +28,15 @@ F3/REV2: `keyMarks` en `quickPrimary` [2, 3] zijn vastgezet in `test_f3_rev2_r01
 |---|---|---|---|
 | SOV_KLEINE_BONTE_SPECHT | [Sovon · Kleine Bonte Specht](https://stats.sovon.nl/stats/soort/8870) (live) | Wat Sovon zegt:<br>- broedparen 5.800–7.500 (2018–2020);<br>- trend broedvogels vanaf 1990 en de laatste 12 jaar significante toename (< 5 %/jaar); geen wintertrend;<br>- wintermaximum 15.000–20.000;<br>- Rode Lijst "-";<br>- broedgebied duinstreek, delen van het rivierengebied en vrijwel heel Hoog-Nederland; standvogel;<br>- nest meestal in een dode loofboom of een dood deel van een levende loofboom, meest zachthout (berk, populier, wilg), ook beuk; vrijwel steeds een nieuw hol;<br>- eileg half april tot half mei; meestal 5–6 eieren; broedduur 10–11; nestjongen 21–25; één broedsel;<br>- loofbos, soms oude hoogstamboomgaarden en parken | Nederland |
 | VB_KLEINE_BONTE_SPECHT | [Vogelbescherming · Kleine bonte specht](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kleine-bonte-specht) | Wat Vogelbescherming zegt:<br>- 14–16 cm, spanwijdte 26 cm; musgroot;<br>- horizontale rugstrepen; mannetje klein rood petje, vrouwtje helemaal geen rood; geen rode "broek"; golvende vlucht;<br>- roep schel, hoog, snel kie-kie-ki-ki-ki-ki-ki, in de broedtijd (vanaf maart) en de nazomer, verder zwijgzaam;<br>- roffel langer dan bij Grote Bonte Specht, zachter, als een naaimachine;<br>- hoofdzakelijk insecten, 's winters ook fruit; klimt behendig; zoekt in herfst en winter buiten het territorium voedsel, vaak met mezen;<br>- loof- en gemengd bos met zachte boomsoorten;<br>- nest zoals Sovon; kleine, ronde opening;<br>- broedt april–mei, 5–6 eieren, 10–11 en 21–25 dagen, daarna 14–28 dagen begeleid door de ouders;<br>- neemt toe, met regio's waar het minder goed gaat; blijft het hele jaar in het broedgebied | Nederland |
-| BZ_KBS | [Blasco-Zumeta & Heinze · Pico menor](https://monteriza.aranzadi.eus/wp-content/uploads/aves/265.dendrocopos-minor.pdf) | Spaanse tekst, letterlijk:<br>- "Macho adulto con capirote de color rojo."<br>- "Hembra adulta con capirote de color claro, si acaso con algunas plumas con punta rosa o rojiza."<br>- Juvenielen alleen in uitgesproken gevallen op geslacht te brengen.<br>- "CUIDADO: en edades muy tempranas puede haber machos sin nada de rojo en el capirote."<br>- Juveniel: witte top aan de handpennen.<br>- 1e kalenderjaar herfst / 2e kalenderjaar voorjaar: lichaam en handpennen als volwassen, contrast tussen geruide en behouden juveniele vleugeldekveren.<br>- Volwassen soms één handpendekveer behouden.<br>- Geen biometrie en geen maanden voor de rui. | Spanje (Pina de Ebro, Ebrovallei) |
-| HBW_KBS | [Handbook of the Birds of the World · Lesser Spotted Woodpecker](https://www.hbw.com/node/56214) | Gelezen via een zoekfragment:<br>- man: wit tot lichtbruin voorhoofd, rode kruin smal zwart omrand, zwarte nek;<br>- vrouw: geen rood, wit tot lichtbruine voorkruin, zwarte zij- en achterkruin;<br>- juveniel doffer, licht voorhoofd met donkere punten, onderzijde zwaarder maar vager gestreept;<br>- jong mannetje: grijs gevlekte roze-rode voorkruin; jong vrouwtje: lichte voorkruin met donkere punten | Wereldwijd |
-| OB_KBS | [Oiseaux-Birds · Lesser Spotted Woodpecker](https://oiseaux-birds.com/card-lesser-spotted-woodpecker.html) | Wat Oiseaux-Birds zegt:<br>- 16–26 g, afhankelijk van ondersoort;<br>- flanken fijn gestreept; onderstaartdekveren vaak zwart gevlekt;<br>- vrouw met licht getinte voorkruin;<br>- jong vrouwtje: lichte voorkruin met enkele roodachtige punten | Europa |
+| BZ_KBS | [Blasco-Zumeta & Heinze · Pico menor](https://monteriza.aranzadi.eus/wp-content/uploads/aves/265.dendrocopos-minor.pdf) | Spaanse tekst, letterlijk:<br>- "Macho adulto con capirote de color rojo."<br>- "Hembra adulta con capirote de color claro, si acaso con algunas plumas con punta rosa o rojiza."<br>- Juvenielen alleen in uitgesproken gevallen op geslacht te brengen.<br>- "CUIDADO: en edades muy tempranas puede haber machos sin nada de rojo en el capirote."<br>- Juveniel: witte top aan de handpennen.<br>- 1e kalenderjaar herfst / 2e kalenderjaar voorjaar: lichaam en handpennen als volwassen, contrast tussen geruide en behouden juveniele vleugeldekveren.<br>- Volwassen soms één handpendekveer behouden.<br>- Geen biometrie en geen maanden voor de rui. | ~~Spanje (Pina de Ebro, Ebrovallei)~~ R1: herkomst niet vermeld op de fiche (§11) |
+| HBW_KBS | [Handbook of the Birds of the World · Lesser Spotted Woodpecker](https://www.hbw.com/node/56214) | Gelezen via een zoekfragment:<br>- man: wit tot lichtbruin voorhoofd, rode kruin smal zwart omrand, zwarte nek;<br>- vrouw: geen rood, wit tot lichtbruine voorkruin, zwarte zij- en achterkruin;<br>- juveniel doffer, licht voorhoofd met donkere punten, onderzijde zwaarder maar vager gestreept;<br>- jong mannetje: grijs gevlekte roze-rode voorkruin; jong vrouwtje: lichte voorkruin met donkere punten | Wereldwijd | **R1: uit actieve bronnen gehaald (§11)**
+| OB_KBS | [Oiseaux-Birds · Lesser Spotted Woodpecker](https://oiseaux-birds.com/card-lesser-spotted-woodpecker.html) | Wat Oiseaux-Birds zegt:<br>- 16–26 g, afhankelijk van ondersoort;<br>- flanken fijn gestreept; onderstaartdekveren vaak zwart gevlekt;<br>- vrouw met licht getinte voorkruin;<br>- jong vrouwtje: lichte voorkruin met enkele roodachtige punten | Europa | **R1: uit actieve bronnen gehaald (§11)**
 | BTO_KBS | [BTO BirdFacts · Lesser Spotted Woodpecker](https://www.bto.org/understanding-birds/birdfacts/lesser-spotted-woodpecker) | volwassen 20,7 g (19–22,5 g, n=59); juveniel 20,5 g | Groot-Brittannië |
 | RSPB, WT, ZTL | bestaand (kennisprofiel), aanvullend RSPB-zoekfragment | RSPB: "Males have a red crown; females black" | Groot-Brittannië / Europa |
 
 **Raadpleegwijze.** Alle pagina's zijn via WebFetch gelezen. Sovon en GBIF gaven live antwoord. Voor Vogelbescherming gaf de tool geen ophaaldatum. Of die pagina live was, staat dus niet vast (B11-11).
 
-## 3. Wijzigingen per veld
+## 3. Wijzigingen per veld (B11; kleed en leefgebied herzien in R1, zie §11.2)
 
 | Veld | Was | Nu | Bron | App-plek |
 |---|---|---|---|---|
@@ -61,27 +61,22 @@ F3/REV2: `keyMarks` en `quickPrimary` [2, 3] zijn vastgezet in `test_f3_rev2_r01
 | Kennisprofiel `discrepancies` | leeg | kruin vrouwtje; gewicht | — | intern |
 | Ongewijzigd (F3) | `keyMarks` (o.a. "lichte of zwarte kruin"), `quickPrimary`, `summary`, `caution`, `critical`, `similar`, foto's | — | — | — |
 
-## 4. Kleden en geslacht
+## 4. Kleden en geslacht (herzien in R1)
 
-**Rood bij jonge vogels.** HBW, Oiseaux-Birds en BZ_KBS zeggen het volgende:
-- Jonge mannetjes hebben meestal een grijs gevlekte, roze-rode voorkruin.
-- Jonge vrouwtjes hebben weinig of geen rood, soms enkele roodachtige punten.
-- Heel jonge mannetjes kunnen nog geen rood hebben.
-
-Bruikbaarheid: alleen uitgesproken gevallen zijn op geslacht te brengen. Rood op de kruin van een jonge vogel is dus geen zelfstandig geslachtskenmerk.
-
-**Vrouwtje.** HBW en RSPB geven een lichte voorkruin en een zwarte zij- en achterkruin. BZ_KBS (Spaans materiaal) noemt de kruin "claro". Aviandra volgt HBW/RSPB en noemt de roze punten als uitzondering (B11-1).
+Alleen kenmerken uit volledig gelezen passages: Blasco-Zumeta & Heinze (BZ_KBS, Engelse fiche 08870, Sexing/Ageing/Moult), Vogelbescherming en RSPB. Herkomst van het BZ-materiaal: niet vermeld op de fiche.
 
 | Kleed | Kenmerk | Kijkhoek | Veld of detail | Bron |
 |---|---|---|---|---|
-| Man | rode kruin, smal zwart omrand; licht voorhoofd; zwarte nek | opzij, voor | veld | HBW_KBS, BZ_KBS |
-| Vrouw | lichte voorkruin, zwarte zij- en achterkruin, geen rood | opzij, voor | veld | HBW_KBS, RSPB |
-| Vrouw | soms een enkele kruinveer met roze punt | kop van dichtbij | detailfoto | BZ_KBS |
-| Juveniel | doffer, bruinig zwart, voorhoofd donker gepunt, onderzijde vager en zwaarder gestreept | opzij | veld bij goed licht | HBW_KBS |
-| Juveniel | witte top aan de handpennen | vleugelpunt | detailfoto | BZ_KBS |
-| Na de jeugdrui | contrast tussen geruide en juveniele vleugeldekveren | gevouwen vleugel | detailfoto of in de hand | BZ_KBS |
-| Alle | dwarsbanden over rug en vleugels; geen grote witte schoudervlekken | rug, opzij, vlucht van boven | veld | VB, WT |
-| Alle | geen rode onderstaart; onderstaartdekveren vaak zwart gevlekt; flanken fijn gestreept | opzij, onder | veld (vlekken: detailfoto) | VB, OB_KBS |
+| Man | rode kruin ("klein rood petje") | opzij, voor | veld | BZ_KBS, VB, RSPB |
+| Vrouw | geen rood; kruin wit en zwart | opzij, voor | veld | BZ_KBS, VB, RSPB |
+| Vrouw | soms enkele kruinveren met roodachtige of roze punt | kop van dichtbij | detailfoto | BZ_KBS |
+| Juveniel | rood op de kruin variabel; uitgesproken mannetje veel rood, vrouwtje weinig of geen; heel jonge mannetjes soms zonder rode kruinveren | opzij | veld, geslacht alleen bij uitgesproken vogels | BZ_KBS |
+| Juveniel | iris dof bruingrijs of kastanjebruin (volwassen roodbruin tot rood) | kop van dichtbij | detailfoto | BZ_KBS |
+| Juveniel | witte puntvlekjes aan de toppen van de buitenste handpennen | vleugelpunt | detailfoto | BZ_KBS |
+| Na de jeugdrui (1e kj herfst – 2e kj voorjaar) | lichaam en handpennen als volwassen; ruigrens tussen bleke, behouden juveniele handpendekveren (soms 1–3 buitenste vervangen) en buitenste grote dekveren tegen donkerder geruide dekveren | gevouwen vleugel | detailfoto of in de hand; volwassen houden soms een bruinige handpendekveer | BZ_KBS |
+| Alle | zwart-witte dwarsbanden over de rug; geen grote witte schoudervlekken; geen rode onderstaart | rug, opzij, onder | veld | VB, RSPB, WT |
+
+Rood bij jonge vogels en geslacht: alleen uitgesproken vogels zijn op geslacht te brengen; een jonge vogel zonder rood kan een heel jong mannetje zijn (BZ_KBS). Rood op de kruin is bij jongen dus geen zelfstandig geslachtskenmerk.
 
 ## 5. Maten
 
@@ -122,20 +117,21 @@ Indeling en rijen (3) zijn ook ongewijzigd.
 
 De afwijkingen bestonden al op de basis. Het is appgedrag en valt buiten de catalogusscope. Ze zijn geregistreerd voor het aparte appspoor, samen met B10-7.
 
-## 7. Soortdossier voor eigen foto's en 3D
+## 7. Soortdossier voor eigen foto's en 3D (herzien in R1)
 
 | Kleed · houding · kijkhoek | Zichtbaar | Niet of nauwelijks zichtbaar |
 |---|---|---|
-| Man · op dunne tak · zijaanzicht | rode kruin smal zwart omrand, licht voorhoofd, zwarte nek, witte wang en keel met zwarte baardstreep, dwarsbanden op rug en vleugels, geen rode onderstaart | handpentoppen, dekveren |
-| Vrouw · zijaanzicht | als man, maar lichte voorkruin en zwarte achterkruin, geen rood; zelden een roze veerpunt | roze punten zonder detailfoto |
-| Volwassen · rugaanzicht | zwart met witte dwarsbanden over rug en vleugels, geen grote witte schoudervlekken | kruinkleur bij sterk voorover |
-| Juveniel · zijaanzicht | doffer, bruinig zwart, voorhoofd donker gepunt, onderzijde zwaarder maar vager gestreept; rood op de kruin variabel | geslacht (meestal niet), handpentoppen |
-| Juveniel · detail vleugelpunt | witte toppen aan de handpennen | — |
-| Na de jeugdrui · gevouwen vleugel detail | contrast geruide tegen juveniele dekveren | in het veld niet te zien |
-| In vlucht · van boven | gebandeerde rug en vleugels, golvende vlucht | onderstaart |
-| In vlucht · van onderen | lichte onderzijde zonder rood, fijn gestreepte flanken | rug |
+| Man · op dunne tak · zijaanzicht | rode kruin, zwart-witte dwarsbanden op de rug, geen grote witte schoudervlekken, geen rode onderstaart | handpentoppen, dekveren, iris |
+| Vrouw · zijaanzicht | als man, maar kruin wit en zwart zonder rood; zelden een roze veerpunt | roze punten zonder detailfoto |
+| Volwassen · rugaanzicht | zwart met witte dwarsbanden over de rug, geen grote witte schoudervlekken | kruinkleur bij sterk voorover |
+| Juveniel · zijaanzicht | rood op de kruin variabel (veel, weinig of geen) | geslacht (meestal niet), handpentoppen |
+| Juveniel · detail kop | iris dof bruingrijs of kastanjebruin | — |
+| Juveniel · detail vleugelpunt | witte puntvlekjes aan de toppen van de buitenste handpennen | — |
+| Na de jeugdrui · gevouwen vleugel detail | ruigrens tussen bleke juveniele handpendekveren en donkerder geruide dekveren | in het veld niet te zien |
+| In vlucht · van boven | gebandeerde rug, golvende vlucht | onderstaart |
+| In vlucht · van onderen | onderzijde zonder rood | rug |
 
-Over de baardstreep: HBW noemt een zwarte baardstreep (fragment). Deze rij is beeldreferentie; de baardstreep staat niet in een appveld. Er is geen vluchtfoto van de Kleine Bonte Specht (bestaand). 3D-modellen zijn niet gewijzigd.
+Geen vluchtfoto van Kleine Bonte Specht (bestaand). 3D-modellen ongewijzigd. Geschrapt in R1 (alleen zoekfragment): smalle zwarte kruinrand, licht voorhoofd, zwarte nek, baardstreep, bruinige zwarte delen, donker gepunt voorhoofd en vagere streping bij jongen, gevlekte onderstaartdekveren, fijn gestreepte flanken.
 
 ## 8. Kaart sp017
 
@@ -156,8 +152,8 @@ Bewijs: `b11/kaartcontrole_gbif_maanden.json`.
 
 | ID | Punt | Vervolg |
 |---|---|---|
-| B11-1 | Kruin vrouwtje: BZ (Spanje) "claro" tegenover HBW/RSPB zwarte achterkruin. Het vastgezette kenmerk "lichte of zwarte kruin" (F3) blijft staan | Eigenaar; F3-tekst alleen via apart besluit |
-| B11-2 | HBW alleen via zoekfragment gelezen; de volledige tekst zit achter een betaalmuur | Volledige tekst of tweede veldgids |
+| B11-1 | R1: kruin vrouwtje volgens BZ "white and black"; de precieze verdeling licht/zwart is niet gelezen (Jenni et al. niet bereikbaar, HBW alleen fragment). Het vastgezette kenmerk "lichte of zwarte kruin" (F3) blijft staan | Eigenaar; F3-tekst alleen via apart besluit |
+| B11-2 | R1: HBW_KBS en OB_KBS uit actieve bronnen gehaald. Jenni et al. (2025) niet gelezen: ResearchGate en DOI gaven client_error (en één rate-limit) op 09-12-2026 | Eigenaar levert pdf of leesbare link; daarna mannetjesdetails (kruinrand, voorhoofd, nek) en juveniele details opnieuw toetsen |
 | B11-3 | Gewicht 17–25 g: herkomst onbekend; BTO 19–22,5 (GB), OB 16–26 | Tweede primaire bron |
 | B11-4 | Rui: BZ geeft geen maanden; "najaar" volgt alleen uit "otoño" | Open |
 | B11-5 | Vliegvlug worden en zelfstandigheid niet apart gebrond; alleen 21–25 dagen in het nest en 14–28 dagen begeleid | Open |
@@ -165,7 +161,7 @@ Bewijs: `b11/kaartcontrole_gbif_maanden.json`.
 | B11-7 | Rolcontrole: rol Juveniel (Grote↔Kleine) en rollen Vrouwtje/Juveniel (Kleine↔Middelste) tonen de volwassen tabel (§6) | Appspoor, samen met B10-7 |
 | B11-8 | Habitatfilters: Sovon noemt duinstreek, hoogstamboomgaarden en parken ("soms"). Labels bos en rivierengebied ongewijzigd | Eigenaar |
 | B11-9 | Kaart: 5/6 vakken afwijkend in de jaarrondlaag; 1168 laag | Onder B01-8 |
-| B11-10 | Zwart gevlekte onderstaartdekveren en fijn gestreepte flanken: één bron (OB), niet in een appveld | Open |
+| B11-10 | Zwart gevlekte onderstaartdekveren en fijn gestreepte flanken: alleen OB (fragment), niet in een appveld; R1 ook uit het beelddossier gehaald | Open |
 | B11-11 | Vogelbescherming: geen ophaaldatum, live niet vastgesteld | Onafhankelijke live controle |
 | B11-12 | Sovon geeft geen wintertrend | Open |
 | B11-13 | ANWB NOT TESTED; EN/DE niet toetsbaar op deze tak | Bij integratie |
@@ -184,3 +180,65 @@ Bewijs: `b11/kaartcontrole_gbif_maanden.json`.
 | sp016-nest (B10-afronding) | "zachte houtsoorten zoals berk" zichtbaar in Leefwijze (`b10/sp016-status-afronding-390.png`) |
 | Paren 320/390, beide richtingen, alle rollen | sp017↔sp016 en sp017↔sp020: geen overloop, 0 fouten; rolcontrole in §6 (`b11/paar/paren.json`) |
 | EN/DE, ANWB | NOT TESTED op deze tak |
+
+## 11. B11-R1 · gerichte revisie kleed en leefgebied (09-12-2026)
+
+Startpunt `39973ce17140be5d03706007ee09736461bc1580` (lokaal = remote = PR-kop, werkboom schoon, CI 64/64, writerclaim Claude actief). Alleen sp017, de direct betrokken vergelijkingsteksten en bronverwijzingen. Geen kaartbestanden, geen APP_VERSION.
+
+### 11.1 Bronnen R1
+
+| Bron | Raadpleging Claude (09-12-2026) | Gebruik |
+|---|---|---|
+| [Blasco-Zumeta & Heinze · 08870 (Engels)](https://www.blascozumeta.com/specie_files/08870_ENG_Dryobates_minor_aranzadi.pdf) | Volledig gelezen (Sexing, Ageing, Moult, Identification). Letterlijk o.a.: "adult female with white and black crown, sometimes with some feathers tipped reddish or pink"; "Juveniles can be sexed in extreme birds: male with large red crown; female with reduced, or absent, red patch on crown (CAUTION: in a very early age males with crown whithout red feathers can be found)"; "Juvenile with outer primaries with white spots on tips; iris dull brown-grey or chesnut"; jeugdrui "usually finished in November". Geen herkomst van het materiaal vermeld | Hoofdbron kleed en rui |
+| Jenni et al. 2025, Ringing & Migration ([DOI](https://doi.org/10.1080/03078698.2025.2573475), [ResearchGate](https://www.researchgate.net/publication/399952614_Moult_ageing_and_sexing_of_European_Hoopoe_Bee-eater_Kingfisher_and_woodpeckers)) | **Niet gelezen.** ResearchGate: client_error. DOI: eerst rate-limit van de ophaaldienst, daarna client_error. Geen tekst opgehaald | Niet gebruikt (B11-2) |
+| [Vogelbescherming · Leefgebied](https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kleine-bonte-specht) | Gelezen; geen ophaaldatum, live niet vastgesteld. Loof- en gemengd bos met zachte boomsoorten en dood hout, te vinden "op landgoederen, in parken, natuurgebieden" | Landgoederen |
+| [Sovon · 8870](https://stats.sovon.nl/stats/soort/8870) | Live gelezen. Onder Broedtijd: "kan ook broeden in voormalige grienden, verboste moerassen en hoogstamboomgaarden". Geen aparte sectie "Toelichting verspreiding" gevonden | Verboste moerassen |
+| Onafhankelijke broncontrole (ChatGPT, eigenaaropdracht) | Bevestigt landgoederen (Vogelbescherming) en verboste moerassen (Sovon) | Apart vastgelegd |
+
+Correctie B11: de dossiervermelding "'landgoederen' en 'vochtige bossen' zonder bron geschrapt" was voor landgoederen onjuist; Vogelbescherming noemt ze. "Vochtige bossen" blijft geschrapt; "verboste moerassen" (Sovon) komt ervoor in de plaats. Correctie scope: BZ_KBS heette in B11 "Spanje (Pina de Ebro, Ebrovallei)"; die herkomst staat niet op de fiche en is geschrapt.
+
+### 11.2 Correcties oud → nieuw
+
+| # | Veld · Aviandra-scherm | Oud (B11) | Nieuw (R1) | Reden / bron | Schermbewijs |
+|---|---|---|---|---|---|
+| 1 | `plumage.adult_f` · Herkenning | voorhoofd en voorkruin wit tot lichtbruin, zij- en achterkant zwart; soms roze punten | "Geen rood op de kop: de kruin is wit en zwart. Soms hebben enkele kruinveren een roze of roodachtige punt." | Verdeling licht/zwart alleen in HBW-fragment → afgezwakt tot BZ "white and black crown" | `r1/sp017-herkenning-r1-390.png` |
+| 2 | Vrouwtjespaar Grote↔Kleine · Vergelijken, rol Vrouwtje | kopregel "Licht voorhoofd en voorkruin, zwarte achterkruin, geen rood"; rij Kop "…; geen rood"; tip "valt … weg" | kopregel "Wit-zwarte kruin, meestal zonder rood; soms enkele roze veerpunten"; rij Kop "Wit-zwarte kruin, meestal geen rood"; tip "valt … vrijwel weg; een Kleine kan enkele roze veerpunten hebben" | absolute formulering gecorrigeerd (BZ) | `r1/paar/sp017-sp016-r1-{320,390}.png`, `sp016-sp017-r1-*` |
+| 3 | Kleine↔Middelste rij "Rood op de kop" · Vergelijken | "vrouwtje mist rood" | "vrouwtje meestal zonder rood" | zelfde absolute formulering (BZ) | `r1/paar/sp017-sp020-r0-*`, `sp020-sp017-r0-*` |
+| 4 | `plumage.adult_m` · Herkenning | rode kruin smal zwart omrand, wit tot lichtbruin voorhoofd, zwarte nek; rug en vleugels gebandeerd | "Rode kruin (klein rood petje). Rug zwart met witte dwarsbanden; kleine snavel." | kruinrand, voorhoofd en nek alleen in HBW-fragment; BZ heeft geen voorhoofd- of nektekst → geschrapt. "Vleugels" niet door een gelezen bron gedragen | idem |
+| 5 | `fieldmarks` · Overzicht | dwarsbanden "over rug en vleugels" | dwarsbanden "over de rug" (terug naar de oorspronkelijke tekst) | B11 noemde BZ en WT; WT bevestigt alleen rugbanden, BZ niets | `r1/sp017-r1.json` |
+| 6 | `plumage.juv` · Herkenning | doffer, voorhoofd donker gepunt, onderzijde zwaarder maar vager gestreept; jong man grijs gevlekt roze-rood; witte toppen handpennen | variatie in rood (uitgesproken man veel, vrouw weinig of geen); geslacht alleen bij uitgesproken vogels; heel jonge mannetjes soms zonder rode kruinveren; iris dof bruingrijs tot kastanjebruin; detailkenmerk: witte puntvlekjes aan de toppen van de **buitenste** handpennen | voorhoofd, streping, "grijs gevlekt roze-rood" alleen HBW/OB-fragment → geschrapt; rest BZ | idem |
+| 7 | `plumage.jaarling` · Herkenning | jeugdrui "in het najaar"; contrast dekveren; volwassen soms één handpendekveer | jeugdrui gedeeltelijk, meestal voltooid in november; buitenste handpennen zonder witte puntvlekjes; ruigrens bleke juveniele handpendekveren tegen donkerder geruide dekveren; voorbehoud bruinige handpendekveer bij volwassen | aansluiting op jeugdtekst (puntvlekjes), timing en voorbehoud letterlijk uit BZ; herkomst materiaal niet vermeld | idem |
+| 8 | Kennisprofiel `detail` · Herkenning | 3 items met HBW_KBS/OB_KBS | 3 items alleen met VB, RSPB, BZ_KBS | HBW_KBS en OB_KBS uit actieve bronnen (ook uit `_sources`) | idem |
+| 9 | Kennisprofiel `discrepancies` | kruin vrouwtje met HBW; gewicht met OB | kruin vrouwtje BZ/RSPB/VB; gewicht alleen BTO | idem | intern |
+| 10 | `distribution` · Waar | "… zachte boomsoorten en dood hout; soms oude hoogstamboomgaarden en parken" | "… en dood hout, ook op landgoederen en in verboste moerassen; soms oude hoogstamboomgaarden en parken" | VB (landgoederen), Sovon (verboste moerassen) | `r1/sp017-waar-r1-390.png` |
+| 11 | Kennisprofiel `habitat` · Waar | "loof- en gemengde bossen met dood of kwijnend hout; vaak hoog …" | + "ook op landgoederen en in verboste moerassen"; + bron Sovon | idem | idem |
+| — | Habitatfilters (`regions`) | bos, rivierengebied | ongewijzigd | eigenaaropdracht | — |
+
+### 11.3 Geschrapt of afgezwakt wegens ontbrekend bewijs
+
+| Detail | Stond in | Reden |
+|---|---|---|
+| Lichte voorkruin / zwarte zij- en achterkruin (vrouw) | plumage, detail, vrouwtjespaar, beelddossier | alleen HBW-zoekfragment; BZ zegt alleen "white and black" |
+| Smalle zwarte kruinrand, licht voorhoofd, zwarte nek (man) | plumage, beelddossier | alleen HBW-zoekfragment |
+| Baardstreep | beelddossier | alleen HBW-zoekfragment |
+| Zwarte delen bruinig, voorhoofd donker gepunt, onderzijde zwaarder maar vager gestreept (jong) | plumage, beelddossier | alleen HBW-zoekfragment |
+| Jong mannetje grijs gevlekt roze-rode voorkruin | plumage, detail | HBW- en OB-fragment; vervangen door BZ "male with large red crown" (uitgesproken vogels) |
+| Gevlekte onderstaartdekveren, fijn gestreepte flanken | beelddossier | alleen OB-fragment |
+| Dwarsbanden over de vleugels | fieldmarks, plumage | niet door een gelezen bron gedragen |
+| "Spanje (Pina de Ebro)" als herkomst BZ | dossier, `_sources` | niet op de fiche vermeld |
+
+### 11.4 Controle
+
+Rolcontrole R1 (`r1/rolcontrole.json`, beide richtingen, 320 en 390): de rol Vrouwtje bij Grote↔Kleine toont het vrouwtjespaar met de nieuwe tekst; de gecorrigeerde Kleine–Middelste-rij is zichtbaar onder de passende rollen Portret en Mannetje. B11-7 (rol Juveniel/Vrouwtje toont de volwassen tabel) beperkt de schermcontrole van geen enkele R1-tekst. 597-vergelijking en tests: §11.5.
+
+### 11.5 Controles R1
+
+| Controle | Uitkomst |
+|---|---|
+| 597 t.o.v. `39973ce` | records: alleen sp017; suggesties: 0 verschillen; vergelijkingsinhoud (rijen): sp016, sp017, sp020 (vrouwtjespaar Grote–Kleine, rij Kleine–Middelste); 0 fouten |
+| Generatoren | `build_life.py` 301; `build_knowledge.py` en `--check`: 108 profielen, 492 bronnen (−2: HBW_KBS, OB_KBS), gelijk aan de bron |
+| Node `tests/*.mjs` | 76/76 PASS |
+| Browsertests | `test_species_data`, `_detail`, `_redesign`, `test_f3_rev2_r01_browser`, `test_kennisbaseline_browser`, `test_soortaudit_browser`, `test_guide_3d_comparison`, `test_lookalike_r11_browser`, `test_woodpecker_models`, `test_mobile_owner_review`: alle PASS bij de eerste run |
+| `test_aviandra_month_map` | 1 run, PASS; geen herhaling |
+| Weergave 320/390 | Herkenning en Waar: alle R1-teksten zichtbaar, geschrapte details afwezig (`r1/sp017-r1.json`); paren beide richtingen, alle rollen, geen overloop, 0 paginafouten (`r1/paar/paren.json`, `r1/rolcontrole.json`) |
+| Testartefacten | `tests/screenshots` en `docs/fotokwaliteit/soortaudit/browser.json` teruggezet vóór de commit |
