@@ -707,11 +707,12 @@ export const GUIDE_COMPARISONS = [
     label: 'Torenvalk en Slechtvalk · juveniel',
     birds: [
       {id: 'sp008', source: 'torenvalk', plumage: 'juv', marks: 'Warmer bruine, gebandeerde rug en lange staart. Lijkt sterk op een volwassen vrouwtje Torenvalk.'},
-      {id: 'sp009', source: 'slechtvalk', plumage: 'juv', marks: 'Donkerder bruine bovenzijde met lichte veerranden, zware bouw en een brede donkere baardstreep.'},
+      {id: 'sp009', source: 'slechtvalk', plumage: 'juv', marks: 'Donkerder bruine bovenzijde met lichte veerranden, zware bouw en een herkenbare, maar minder scherp afgetekende baardstreep.'},
     ],
     // F3-REV2-R03b (eigenaarbesluit B, 24-11-2026): gelabelde rijen (volgorde vogels: Torenvalk, Slechtvalk) uit VB_TOREN, BZ_TOREN en VB_SLECHT.
+    // Catalogus B03-5 (07-12-2026): baardstreep jonge Slechtvalk herkenbaar maar minder scherp afgetekend (LFU_WF, LBV_WF).
     rows: [
-      {label: 'Kop', values: ['Bruine kop; lijkt sterk op een volwassen vrouwtje Torenvalk', 'Brede donkere baardstreep']},
+      {label: 'Kop', values: ['Bruine kop; lijkt sterk op een volwassen vrouwtje Torenvalk', 'Baardstreep herkenbaar, minder scherp afgetekend']},
       {label: 'Bovenzijde', values: ['Warmer bruin met dwarsbanden op de rug', 'Donkerder bruin met lichte veerranden']},
       {label: 'Bouw en staart', values: ['Slanker; lange staart', 'Zware bouw; vrij korte staart']},
     ],
@@ -734,16 +735,18 @@ export const GUIDE_COMPARISONS = [
   {
     label: 'Slechtvalk en Havik · juveniel',
     birds: [
-      {id: 'sp009', source: 'slechtvalk', plumage: 'juv', marks: 'Brede donkere baardstreep. In vlucht spitser gevleugeld en korter gestaart dan Havik.'},
-      {id: 'sp007', source: 'havik', plumage: 'juv', marks: 'Opvallende lichte wenkbrauw, stevige poten en een langere staart. Jonge vogels hebben eveneens lengtestrepen.'},
+      {id: 'sp009', source: 'slechtvalk', plumage: 'juv', marks: 'Blauwgrijze snavelwas en oogring; baardstreep herkenbaar, minder scherp afgetekend. Bruin met lengtestrepen.'},
+      {id: 'sp007', source: 'havik', plumage: 'juv', marks: 'Citroengele snavelwas en lichtgele iris. Lichte wenkbrauw, zwak tot duidelijk (bronnen verschillen). Eveneens lengtestrepen.'},
     ],
     // F3-REV2-R02b: gelabelde rijen (volgorde vogels: Slechtvalk, Havik).
+    // Catalogus B03-R1 (07-12-2026): alleen juveniele kenmerken in zit, uit volledig gelezen Europese bronnen;
+    // BZ_SLECHT, ON_PER, LFU_WF, LBV_WF (Slechtvalk); BZ_HAVIK, ON_HAVIK (Havik). Wenkbrauw jonge Havik alleen als aanvulling (B03-4).
     rows: [
-      {label: 'Kop', values: ['Brede donkere baardstreep', 'Opvallende lichte wenkbrauw']},
-      {label: 'Vleugels en staart', values: ['Spitse vleugels met brede basis; vrij korte staart', 'Langere staart met afgeronde punt']},
-      {label: 'Valkuil', values: ['Jonge vogels zijn bruin en gestreept', 'Jonge vogels hebben eveneens lengtestrepen']},
+      {label: 'Snavelwas', values: ['Blauwgrijs', 'Citroengeel']},
+      {label: 'Oog', values: ['Blauwgrijze oogring', 'Lichtgele iris']},
+      {label: 'Kop (aanvulling)', values: ['Baardstreep herkenbaar, minder scherp afgetekend', 'Lichte wenkbrauw, zwak tot duidelijk (bronnen verschillen)']},
     ],
-    tip: 'Lengtestrepen komen bij beide voor. Vergelijk de koptekening, staart en vleugels; formaat zonder referentie is lastig.',
+    tip: 'Begin bij de kleur van snavelwas en oog. Lengtestrepen komen bij beide jonge vogels voor; de wenkbrauw van een jonge Havik is alleen een aanvulling. Formaat zonder referentie is lastig.',
   },
   {
     // F3-REV2-R03b (eigenaarbesluit B, 24-11-2026): volwassen paar in vlucht. Slechtvalk: Commons-foto met bevestigde rechten (zijaanzicht);
@@ -1050,6 +1053,70 @@ export const GUIDE_COMPARISONS = [
       {label: 'Flank', values: ['Witte lengtestreep', 'Lichte dwarsstrepen']},
     ],
     tip: 'Kijk eerst of de lichte flanktekening in de lengte of dwars loopt. Jonge Waterhoentjes hebben een bruiner kleed en missen de opvallend rode snavel.',
+  },
+  {
+    // Catalogus B04 (07-12-2026): tekstparen zonder gidsfoto's, per leeftijd en kijkhoek (max. drie rijen per paar).
+    // Bronnen: BG_KITES (Forsman, BirdGuides 2019), BZ_ROWOUW, BZ_ZWWOUW (Blasco-Zumeta), VB_ROWOUW, VB_ZWWOUW (Vogelbescherming).
+    label: 'Rode Wouw en Zwarte Wouw · volwassen · van onderen in vlucht',
+    tabLabel: 'Volwassen · van onderen in vlucht',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp010', source: 'rode-wouw', textOnly: true, marks: 'Lange, smalle, geknikte vleugels en een lange, diep gevorkte roestrode staart. Scherp begrensd wit handpenvenster en een bijna witte kop.'},
+      {id: 'sp011', source: 'zwarte-wouw', textOnly: true, marks: 'Iets bredere vleugels met een vierkanter afgesneden, stomper vleugelpunt (vijf duidelijke vingers) en een kortere, ondiep gevorkte staart die gespreid bijna recht is. Vaag, nauwelijks lichter handpenvenster; donkerbruin zonder fel roestrood.'},
+    ],
+    rows: [
+      {label: 'Volwassen, van onderen in vlucht: staart', values: ['Lang en diep gevorkt', 'Korter en ondiep gevorkt; gespreid bijna recht, vaak geen vork zichtbaar']},
+      {label: 'Ondervleugel', values: ['Scherp begrensd wit handpenvenster tot aan de achterrand', 'Vaag venster, nauwelijks lichter grijs dan de rest, grof en diffuus gebandeerd; op afstand egaal donker']},
+      {label: 'Kop', values: ['Bijna wit, met lichte iris', 'Grijs bij oudere vogels, met lichte iris']},
+    ],
+    tip: 'Overlap: de staart van Zwarte Wouw is gesloten ondiep gevorkt, maar gespreid bijna recht. Combineer de staart met de vleugelvorm (Zwarte Wouw bredere vleugels, stomper vleugelpunt) en het handpenvenster. Oostelijke Zwarte Wouwen (mengvormen) kunnen gemengde kenmerken tonen.',
+  },
+  {
+    label: 'Rode Wouw en Zwarte Wouw · volwassen · van boven en in zit',
+    tabLabel: 'Volwassen · van boven en in zit',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp010', source: 'rode-wouw', textOnly: true, marks: 'Van boven bovenvleugeldekveren met zwarte centra en een heldere kaneelrode staart. In zit steekt de staart ver voorbij de vleugelpunten.'},
+      {id: 'sp011', source: 'zwarte-wouw', textOnly: true, marks: 'Van boven vrij egale dekveren en een staart zonder roestrood. In zit liggen staart- en vleugelpunten vrijwel gelijk.'},
+    ],
+    rows: [
+      {label: 'Bovenvleugel', values: ['Dekveren met zwarte centra', 'Vrij egale dekveren']},
+      {label: 'Staart van boven', values: ['Heldere kaneelrode, diep gevorkte staart', 'Geen roestrood in de staart']},
+      {label: 'In zit', values: ['Staart steekt ver voorbij de vleugelpunten', 'Staart- en vleugelpunten vrijwel gelijk']},
+    ],
+    tip: 'In zit is de verhouding tussen staart en vleugelpunten het snelste verschil.',
+  },
+  {
+    label: 'Rode Wouw en Zwarte Wouw · jong (eerste jaar) · van onderen en in zit',
+    tabLabel: 'Jong (eerste jaar) · van onderen en in zit',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp010', source: 'rode-wouw', textOnly: true, marks: 'Minder extreem van vorm dan volwassen: kortere staart met ondiepere vork, maar nog langer gevleugeld en gestaart dan elke Zwarte Wouw. Van onderen een wit, scherp begrensd handpenvenster, een bleke borst met smalle donkere lengtestreepjes en een zeer lichte onderstaart.'},
+      {id: 'sp011', source: 'zwarte-wouw', textOnly: true, marks: 'Grijzig, grof gebandeerd handpenvenster en een donkere, gebandeerde staart. In vers jeugdkleed overal lichte vlekjes en een roomkleurige kop met donker oogmasker; dat slijt in de eerste winter.'},
+    ],
+    rows: [
+      {label: 'Handpenvenster (van onderen)', values: ['Wit en scherp begrensd', 'Grijzer en grof gebandeerd']},
+      {label: 'Borst en kop (van onderen)', values: ['Bleke borst met smalle donkere lengtestreepjes', 'In vers jeugdkleed overal lichte vlekjes; roomkleurige kop met donker oogmasker']},
+      {label: 'In zit (dichtbij)', values: ['Staart steekt voorbij de vleugelpunten; iris bruin tot bruingrijs', 'Staart- en vleugelpunten vrijwel gelijk; oog donkerbruin']},
+    ],
+    tip: 'Valkuil: bij een jonge Rode Wouw is de staartvork ondieper. Combineer dan het handpenvenster, de langere vleugels en staart en, in zit, de staart voorbij de vleugelpunten.',
+  },
+  {
+    // Catalogus B06-R1 (08-12-2026): tekstpaar zonder gidsfoto's, volwassen in vlucht (max. drie rijen).
+    // Bronnen: Barn Owl Survey identificatiegids, BTO Barn Owl, Vogelbescherming (Kerkuil, Velduil), Naturalis Birds of Europe, Blasco-Zumeta 07350.
+    label: 'Kerkuil en Velduil · volwassen · in vlucht',
+    tabLabel: 'Volwassen · in vlucht',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp012', source: 'kerkuil', textOnly: true, marks: 'Zeer lichte uil met een witte, hartvormige gezichtssluier en zwarte ogen. Ondervleugel en onderzijde licht, zonder donkere vleugelpunten of polsvlek.'},
+      {id: 'sp255', source: 'velduil', textOnly: true, marks: 'Donkerder en sterker getekend. Lichte ondervleugel met zwart gestreepte vleugelpunten en een donkere vlek bij de vleugelboeg; zwavelgele iris met zwarte omranding.'},
+    ],
+    rows: [
+      {label: 'Volwassen, in vlucht: ondervleugel', values: ['Licht, zonder donkere vleugelpunten of polsvlek; bij vrouwtjes vaak gestippeld', 'Licht, met zwart gestreepte vleugelpunten en een donkere vlek bij de vleugelboeg (pols)']},
+      {label: 'Borst en keel', values: ['Wit tot geelbruin; hooguit fijne stippen', 'Donkerder: vooral keel en bovenborst; onderzijde witachtig geel met donkere vlekken']},
+      {label: 'Kop en ogen (dichtbij)', values: ['Witte, hartvormige gezichtssluier; zwarte ogen; geen oorpluimen', 'Zwavelgele iris met zwarte omranding; korte oorpluimpjes vaak niet zichtbaar']},
+    ],
+    tip: 'Overlap: beide jagen langzaam en laag boven open terrein, de Velduil ook overdag en de Kerkuil soms overdag. In het donker lijkt een Kerkuil alleen licht als hij aangelicht wordt. Let eerst op vleugelpunten en polsvlek van onderen, dan op de ogen.',
   },
   {
     label: 'Grote Zilverreiger en Lepelaar · veldkenmerken',

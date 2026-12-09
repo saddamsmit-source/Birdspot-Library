@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.192';
+const APP_VERSION = '1.27.198';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -48,6 +48,7 @@ const PRECACHE_PATHS = [
   'styles/dashboard.css',
   'styles/species.css',
   'styles/species-guide.css',
+  'styles/guide-photo-gallery.css',
   'styles/sightings.css',
   'styles/sound-workspace.css',
   'styles/map.css',
@@ -162,6 +163,8 @@ const PRECACHE_PATHS = [
   'src/features/species/speciesDetailTemplate.js',
   'src/features/species/guideRecognition.js',
   'src/features/species/guidePhotoGallery.js',
+  'src/features/species/guidePhotoCompare.js',
+  'src/features/species/guidePhotoThumbnails.js',
   'src/features/species/guidePhotoFeatures.js',
   'src/features/species/guideComparisonView.js',
   'src/features/species/guideMonthMap.js',
@@ -251,7 +254,8 @@ const PRECACHE_PATHS = [
   'src/utils/assetUrl.js',
   'src/utils/validateMedia.js',
 ];
-const PRECACHE_URLS = PRECACHE_PATHS.map(atScope);
+const guideThumbnailPaths = Array.from({length:30},(_,index) => `assets/species/mini/${index}.json`);
+const PRECACHE_URLS = [...PRECACHE_PATHS, ...guideThumbnailPaths].map(atScope);
 // Gidsdata bewaart root-relatieve paden ("/assets/species/..."); de app vraagt ze op via assetUrl()
 // onder zijn eigen locatie. Precache onder dezelfde scope-sleutel, anders mist de cache onder een subpad.
 const scopedAsset = path => (typeof path === 'string' && path.startsWith('/') ? atScope(path.slice(1)) : path);
@@ -260,7 +264,8 @@ const scopedAsset = path => (typeof path === 'string' && path.startsWith('/') ? 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(APP_CACHE);
-    await cache.addAll(PRECACHE_URLS.map(url => new Request(url, { cache: 'reload' })));
+    // De offlinebasis moet compleet zijn voordat de nieuwe worker kan activeren.
+    await precacheAppShell(cache);
     await Promise.all([precacheShowcase(), precacheGuidePhotos(), precacheFieldGuideMedia()]);
     // Releasegate 1.27.0 (RU-02): een service worker van vóór 1.18.0 kent het 'apply-update'-bericht niet en
     // haalt zijn app-shell network-first via de HTTP-cache op. Laat de nieuwe versie dan direct actief worden,
@@ -271,6 +276,24 @@ self.addEventListener('install', event => {
     }
   })());
 });
+
+async function precacheAppShell(cache) {
+  const batchSize = 16;
+  for (let start = 0; start < PRECACHE_URLS.length; start += batchSize) {
+    await Promise.all(PRECACHE_URLS.slice(start, start + batchSize).map(async url => {
+      const response = await fetch(url, {cache:'reload', credentials:'same-origin', redirect:'manual'});
+      if (!response.ok || response.redirected) {
+        const status = response.type === 'opaqueredirect' ? 'redirect' : response.status;
+        throw new Error('[SW] Offlinebasis ' + url + ': ' + status);
+      }
+      const mime = response.headers.get('Content-Type') || '';
+      if (url !== atScope('') && url !== atScope('index.html') && /^text\/html\b/i.test(mime)) {
+        throw new Error('[SW] Offlinebasis ' + url + ': HTML in plaats van een runtimebestand');
+      }
+      await cache.put(url, response);
+    }));
+  }
+}
 
 let legacyUpgrade = false;
 
@@ -299,7 +322,12 @@ async function precacheFieldGuideMedia() {
     const media = await caches.open(MEDIA_CACHE);
     const data = await (await fetch(atScope('assets/species/field-guide-media.json'), {cache:'no-cache'})).json();
     const variants = [...Object.values(data.plumage).flatMap(cards => Object.values(cards)), ...Object.values(data.poses || {}).flat()];
-    const urls = [...variants.map(photo => photo.image), ...Object.values(data.audio).flat().map(clip => clip.audio)];
+    const illustrations = Object.values(data.illustrations || {}).filter(set => set.released).flatMap(set => set.photos);
+    const urls = [
+      ...variants.map(photo => photo.image),
+      ...Object.values(data.audio).flat().map(clip => clip.audio),
+      ...illustrations.flatMap(image => [image.preview, image.thumb]),
+    ];
     await Promise.allSettled(urls.filter(Boolean).map(scopedAsset).map(async url => {
       if (!(await media.match(url))) await media.add(url);
     }));

@@ -173,7 +173,7 @@ def check_browser():
                               }
                               return els.map(img=>({
                                 ok:img.complete&&img.naturalWidth>0,
-                                src:img.currentSrc, alt:img.getAttribute('alt')
+                                src:img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc, alt:img.getAttribute('alt')
                               }));
                             }""")
                             assert all(a["ok"] and a["alt"] for a in result),(bird_id,result)
@@ -187,7 +187,7 @@ def check_browser():
                             photo=flight_picture.evaluate("""async img=>{
                                 img.loading='eager'; await img.decode();
                                 return {ok:img.complete && img.naturalWidth>0,
-                                        src:img.currentSrc,alt:img.alt};
+                                        src:img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc,alt:img.alt};
                             }""")
                             assert photo["ok"] and photo["alt"] and photo["src"] not in {
                                 a["src"] for a in result
@@ -199,12 +199,14 @@ def check_browser():
                                 "document.documentElement.scrollWidth > innerWidth + 2"
                             ),(bird_id,width,"horizontal overflow")
                             first=grid.first
+                            source = first.get_attribute('data-gallery-image')
                             first.press("Enter")
-                            detail(panel).locator(".sd-guide-stock .sd-hero-photo").press("Enter")
                             viewer=page.get_by_role("dialog", name="Vogelfoto bekijken")
                             expect(viewer).to_have_count(1)
+                            expect(viewer.locator('.sd-photo-frame img')).to_have_attribute('src', source)
                             page.keyboard.press("Escape")
                             expect(viewer).to_have_count(0)
+                            expect(first).to_be_focused()
                             assert not errors,errors
                             print(f"M15 {bird_id} BROWSER-{width} PASS: winter/juv, "
                                   "real separate flight, related species and working zoom")

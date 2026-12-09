@@ -1,5 +1,5 @@
 /* Soorten uses a single palette across the guide, detail and media panels. */
-:is(body:has(#appBackBar[data-active-route="species"]), .guide-page, .guide-detail, .guide-comparison-picker) {
+:is(body:has(#appBackBar[data-active-route="species"]), .guide-page, .guide-detail, .guide-comparison-picker, .is-guide-viewer, .guide-photos-compare) {
   --guide-ground:#111210;
   --guide-card:#1c1d1a;
   --guide-soft:#292a25;
@@ -16,13 +16,13 @@
   color:var(--guide-ink);
   color-scheme:var(--guide-scheme);
 }
-:root[data-theme="medium"] :is(body:has(#appBackBar[data-active-route="species"]), .guide-page, .guide-detail, .guide-comparison-picker) {
+:root[data-theme="medium"] :is(body:has(#appBackBar[data-active-route="species"]), .guide-page, .guide-detail, .guide-comparison-picker, .is-guide-viewer, .guide-photos-compare) {
   --guide-ground:#292e2b;
   --guide-card:#353e38;
   --guide-soft:#404b44;
   --guide-line:#869189;
 }
-:root[data-theme="light"] :is(body:has(#appBackBar[data-active-route="species"]), .guide-page, .guide-detail, .guide-comparison-picker) {
+:root[data-theme="light"] :is(body:has(#appBackBar[data-active-route="species"]), .guide-page, .guide-detail, .guide-comparison-picker, .is-guide-viewer, .guide-photos-compare) {
   --guide-ground:#f8f4e8;
   --guide-card:#fffcf4;
   --guide-soft:#eaf0e6;
@@ -269,10 +269,21 @@ body:has(#appBackBar[data-active-route="species"])::before { background:var(--gu
 .guide-active-filters .guide-button { flex:none; }
 .guide-page .species-season-hint { margin:5px 0 0;padding:0;line-height:1.35;color:var(--guide-muted);font-size:.77rem; }
 .guide-view-tabs { display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 8px; }
-.guide-page #guideCollectionTabs { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px; }
-.guide-page #guideCollectionTabs .guide-button { min-width:0;min-height:44px;padding-inline:5px; }
-@media (min-width:390px) {
-  .guide-page #guideCollectionTabs { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.guide-page #guideCollectionTabs {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:5px;
+}
+.guide-page #guideCollectionTabs .guide-button {
+  min-width:0;
+  min-height:44px;
+  padding-inline:5px;
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:none;
+}
+.guide-page #guideCollectionTabs.guide-collection--four-columns {
+  grid-template-columns:repeat(4,minmax(0,1fr));
 }
 .guide-page #guideViewTabs { flex-wrap:wrap;column-gap:5px; }
 .guide-view-tools { display:flex;align-items:center;gap:6px;margin-inline-start:auto; }
@@ -342,8 +353,6 @@ body:has(#appBackBar[data-active-route="species"])::before { background:var(--gu
   border-radius:4px;
   background:var(--guide-gold);
 }
-#guideCollectionTabs { display:grid;grid-template-columns:repeat(3,minmax(0,1fr)); }
-#guideCollectionTabs button { padding-inline:4px; overflow-wrap:anywhere; }
 #guideAlphabet:empty { display:none; }
 #guideAlphabet select { min-height:44px;font-size:.81rem; }
 .guide-page .species-list { display:block;margin:0;padding:0; }
@@ -1468,6 +1477,21 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
 }
 .guide-compare-differences th[scope="row"] { width:24%;color:var(--guide-gold);font-family:var(--font-display); }
 .guide-compare-differences table td { border-left:1px solid var(--guide-line); }
+@media (max-width:360px) {
+  .guide-compare-differences--text :is(table,tbody) { display:block; }
+  .guide-compare-differences--text tbody tr {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .guide-compare-differences--text th[scope="row"] {
+    grid-column:1 / -1;
+    width:auto;
+    padding-block-end:2px;
+  }
+  .guide-compare-differences--text table :is(th,td) { overflow-wrap:break-word; }
+  .guide-compare-differences--text tbody td { border-top:0; }
+  .guide-compare-differences--text tbody td:nth-child(2) { border-inline-start:0; }
+}
 .guide-compare-differences table tr:first-child > * { border-top:0; }
 .guide-compare-differences > div,
 .guide-month-source {

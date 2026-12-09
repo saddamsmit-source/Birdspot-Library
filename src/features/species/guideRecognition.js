@@ -4,13 +4,18 @@ import { escHtml } from '../../utils/html.js';
 import { appIcon } from '../../utils/icons.js';
 import { guideHeroPhoto, guidePlumageGroups } from './detailSections.js';
 import { GUIDE_PLUMAGE } from './guideMedia.js';
+import { guideThumbAttributes } from './guidePhotoThumbnails.js';
 
 const ROLES = {
   adult_m: ['Mannetje', 'male'], adult: ['Volwassen', 'bird'], adult_f: ['Vrouwtje', 'female'],
   juv: ['Juveniel', 'chick'], jaarling: ['Jaarling', 'year'], breeding: ['Broedkleed', 'sun'],
   winter: ['Winterkleed', 'snow'], eclipse: ['Eclipskleed', 'feather'],
-  flight: ['In vlucht', 'flight'], other: ['Overige herkenningsfoto’s', 'media'],
+  flight: ['In vlucht', 'flight'], habitat: ['In habitat', 'tree'], other: ['Overige herkenningsfoto’s', 'media'],
 };
+
+export const photoComparisonRoles = ['adult_m', 'adult_f', 'juv', 'flight'];
+export const guidePhotoRoles = [...photoComparisonRoles, 'habitat'];
+export const guidePhotoRoleName = role => ROLES[role]?.[0];
 
 export function localizedPhotoLabel(source) {
   const full = t(source);
@@ -44,6 +49,8 @@ function verifiedRoles(photo, speciesId, groups) {
     keys.add('adult');
   }
   if (photo.flight && !/^(uit-rol|archief)/.test(photo.flightReview || '')) keys.add('flight');
+  // Only an explicit habitat annotation establishes this role. A visible background is insufficient.
+  if (photo.habitat || /^in habitat$/i.test(photo.view || '')) keys.add('habitat');
   return keys;
 }
 
@@ -56,6 +63,8 @@ function photoLabel(photo, index, keys, trial) {
   if (labels.length) return labels.join(' · ');
   return photo.label || (index === 0 ? 'Portret' : 'Gidsfoto');
 }
+
+const galleryOrder = ({galleryRole}) => galleryRole ? guidePhotoRoles.indexOf(galleryRole) : guidePhotoRoles.length;
 
 // Every gallery item and every disclosure refer to these same rows and photo descriptions.
 export function guideRecognition(bird, photos, trial = false) {
@@ -70,6 +79,10 @@ export function guideRecognition(bird, photos, trial = false) {
     return rows.get(key);
   }
   const entries = photos.map((photo, index) => {
+    if (photo.aiGenerated) return {
+      photo, id: photo.image, index, label: photo.view, key: '', roles: [],
+      row: {icon:'media'}, description: photo.note || photo.alt || '',
+    };
     const keys = verifiedRoles(photo,bird.id,groups);
     const label = photoLabel(photo,index,keys,trial);
     // The existing adult entry can point to the standard photo without assigning it a sex.
@@ -80,11 +93,28 @@ export function guideRecognition(bird, photos, trial = false) {
     const key = keys.has('flight') ? 'flight' : [...keys].find(role => rows.has(role)) || [...keys][0];
     const row = rowFor(key);
     const description = photo.note || photo.alt || '';
-    const entry = {photo,index,label,key,row,description,roles:[...keys]};
-    for (const role of keys) rowFor(role).photos.push(entry);
-    return entry;
+    const galleryRole = keys.has('flight') ? 'flight' : keys.has('habitat') ? 'habitat' : guidePhotoRoles.find(role => keys.has(role));
+    return {photo,id:photo.image,index,label,key,row,description,galleryRole,roles:[...keys]};
+  });
+  if (!trial && entries.length > 1) {
+    const [heroEntry,...rest] = entries;
+    rest.sort((a,b) => galleryOrder(a) - galleryOrder(b));
+    entries.splice(0,entries.length,heroEntry,...rest);
+  }
+  entries.forEach((entry,index) => {
+    entry.index = index;
+    for (const role of entry.roles) rowFor(role).photos.push(entry);
   });
   return { entries, rows: Object.keys(ROLES).filter(key => rows.has(key)).map(key => rows.get(key)) };
+}
+
+// Keep variant details available without widening the short labels in the filmstrip.
+export function guidePhotoDetails(entry) {
+  const {photo,label} = entry;
+  const details = [photo.label,photo.plumage,photo.view,photo.pose,photo.angle,
+    typeof photo.habitat === 'string' ? photo.habitat : null,photo.alt];
+  return [...new Set(details.filter(value => typeof value === 'string' && value !== label)
+    .map(localizedPhotoLabel))];
 }
 
 export function recognitionNote(entry) {
@@ -132,11 +162,11 @@ export function guideRecognitionRows({rows}) {
   return block;
 }
 
-export function galleryPhotoMarkup({photo, index, label, key, roles}, src) {
+export function galleryPhotoMarkup({photo, index, label, key, roles}) {
   return `<button type="button" class="guide-gallery-thumb" data-gallery-index="${index}" data-recognition-role="${key}"
     data-recognition-roles="${roles.join(' ')}" data-gallery-image="${escHtml(assetUrl(photo.image))}"
     aria-label="${th('Foto {index} · {role}', { index:index+1, role:localizedPhotoLabel(label) })}" aria-pressed="${index === 0}">
-    <span class="guide-gallery-picture"><img alt="${photo.alt ? th(photo.alt) : escHtml(localizedPhotoLabel(label))}" src="${escHtml(src)}" loading="lazy" decoding="async"><span hidden>${th("Foto ontbreekt")}</span></span>
+    <span class="guide-gallery-picture"><img alt="${photo.alt ? th(photo.alt) : escHtml(localizedPhotoLabel(label))}" ${guideThumbAttributes(photo)} loading="lazy" decoding="async"><span hidden>${th("Foto ontbreekt")}</span></span>
     <span class="guide-gallery-role">${escHtml(localizedPhotoLabel(label))}</span>
   </button>`;
 }

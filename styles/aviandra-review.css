@@ -272,6 +272,11 @@
 .identify-rule::after { content: ""; flex: 1; border-top: 1px solid var(--identify-accent-ink); }
 .identify-rule h3 { font: 700 1.04rem/1.2 var(--font-display); }
 .identify-grid--legs .identify-choice, .identify-grid--size .identify-choice { overflow-wrap: normal; }
+.identify-grid:is(.identify-grid--legs,.identify-grid--size) .identify-label {
+  max-inline-size: 100%;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
 .identify-choice small { white-space: nowrap; }
 .identify-rule small { order: 1; flex: none; font-size: .72rem; color: var(--identify-muted); }
 .identify-estimate { margin: 4px 0 0; color: var(--identify-muted); font-size: .75rem; }

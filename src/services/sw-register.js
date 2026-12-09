@@ -174,7 +174,8 @@ const ready = (async () => {
           if (worker?.state === 'redundant' && !reg.waiting && !reloadAvailable) {
             throw new Error('Installatie mislukt');
           }
-        } catch {
+        } catch (error) {
+          console.warn('[SW] Handmatige updatecontrole mislukt:', error.message);
           showProfileStatus(navigator.onLine ? 'Update controleren mislukt. Probeer opnieuw.' : OFFLINE_MESSAGE);
           return false;
         }

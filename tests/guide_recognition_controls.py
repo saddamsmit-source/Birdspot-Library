@@ -1,5 +1,6 @@
 """Published species controls and fixtures for the historical species audits."""
 import json
+import re
 
 from playwright.sync_api import expect
 
@@ -25,7 +26,11 @@ def row(scope, role):
 
 
 def select_photo(thumb):
+    source = thumb.get_attribute('data-gallery-image')
     thumb.click()
+    viewer = thumb.page.locator('.sd-photo-viewer.is-guide-viewer')
+    expect(viewer.locator('.sd-photo-frame img')).to_have_attribute('src', re.compile(re.escape(source)+'$'))
+    viewer.get_by_role('button',name='Sluit foto',exact=True).click()
     return detail(thumb).locator(".sd-guide-stock:not([hidden]) .sd-hero-photo")
 
 

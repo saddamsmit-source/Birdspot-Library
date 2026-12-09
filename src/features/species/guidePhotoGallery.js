@@ -3,10 +3,11 @@ import { assetUrl } from '../../utils/assetUrl.js';
 import { appIcon } from '../../utils/icons.js';
 import { photoInfoMarkup } from '../../utils/photoInfo.js';
 import { photoSwipeStep } from '../../utils/photoViewer.js';
-import { enlargeHeroLabel, localizedPhotoLabel, recognitionNote } from './guideRecognition.js';
+import { enlargeHeroLabel, guidePhotoDetails, guidePhotoRoleName, guidePhotoRoles, localizedPhotoLabel, recognitionNote } from './guideRecognition.js';
 import { guideDisplaySource } from './guideViews.js';
+import { guideThumbAttributes, hydrateGuideThumbnails } from './guidePhotoThumbnails.js';
 
-export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRecognition) {
+export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRecognition, compare) {
   const hero = sheet.querySelector('.signature-species-detail-hero');
   const camera = hero.querySelector('.signature-species-detail-image');
   const stock = camera.querySelector('.sd-guide-stock');
@@ -22,6 +23,7 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
   const thumbAt = index => thumbs.find(thumb => Number(thumb.dataset.galleryIndex) === index);
   let index = 0;
   let start, suppressClick = false;
+  if (!strip.hidden) hydrateGuideThumbnails(strip);
 
   function updateImage(entry, count) {
     const {photo,label} = entry;
@@ -56,7 +58,7 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
     more.querySelector('span').textContent = info.key === 'flight' ? t("Meer vluchtkenmerken") : t("Meer kenmerken");
   }
 
-  function select(next) {
+  function select(next, reveal = true) {
     const entry = entries[next];
     if (!entry) return;
     index = next;
@@ -66,7 +68,7 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
     counter.querySelector('span').textContent = `${next + 1} / ${count}`;
     for (const thumb of thumbs) thumb.setAttribute('aria-pressed',String(Number(thumb.dataset.galleryIndex) === next));
     const active = thumbAt(next);
-    if (active && !strip.hidden) {
+    if (reveal && active && !strip.hidden) {
       const visible = strip.getBoundingClientRect();
       const box = active.getBoundingClientRect();
       if (box.left < visible.left || box.right > visible.right) {
@@ -126,7 +128,11 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
 
   sheet.addEventListener('click',event => {
     const thumb = event.target.closest('[data-gallery-index]');
-    if (thumb) { select(Number(thumb.dataset.galleryIndex));return; }
+    if (thumb) {
+      select(Number(thumb.dataset.galleryIndex),false);
+      zoom(thumb,event.detail);
+      return;
+    }
     if (event.target.closest('[data-guide-photo-more]') && more.dataset.guidePhotoMore) {
       showRecognition();
       const row = sheet.querySelector(`#guidePlumage-${CSS.escape(more.dataset.guidePhotoMore)}`);
@@ -146,17 +152,24 @@ export function mountGuidePhotoGallery(sheet, bird, entries, openViewer, showRec
   });
 
   function zoom(trigger, clickDetail) {
-    if (trigger !== stockButton) return false;
-    if (suppressClick && clickDetail > 0) return true;
-    const items = entries.map(({photo,label}) => {
+    if (trigger !== stockButton && !trigger.matches('[data-gallery-index]')) return false;
+    if (trigger === stockButton && suppressClick && clickDetail > 0) return true;
+    const items = entries.map(entry => {
+      const {photo,label,id,roles,galleryRole} = entry;
       const template = document.createElement('template');
-      template.innerHTML = photoInfoMarkup(photo);
-      return {url:assetUrl(photo.image),preview:photo.preview && guideDisplaySource(photo),
-        alt:photo.alt || bird.nameNL,label,photoInfo:template.content.firstElementChild,trigger:stockButton};
+      template.innerHTML = photoInfoMarkup(photo,guidePhotoDetails(entry));
+      return {id,roles,url:assetUrl(photo.image),preview:photo.preview && guideDisplaySource(photo),thumbAttributes:guideThumbAttributes(photo),
+        alt:photo.alt ? t(photo.alt) : speciesName(bird),label:localizedPhotoLabel(label),
+        photoInfo:template.content.firstElementChild,
+        primaryRole:galleryRole};
     });
     const item = items[index];
     if (!item) return false;
-    openViewer(item.url, item.alt, trigger, items, index, select);
+    openViewer(item.url, item.alt, trigger, items, index, undefined, {
+      title:speciesName(bird),roles:[['hero',t('Hoofdfoto')],...guidePhotoRoles.map(role => [role,t(guidePhotoRoleName(role))])],
+      hydrateThumbnails:hydrateGuideThumbnails,
+      onCompare:(current, button, viewer) => compare(current.id,button,viewer),
+    });
     return true;
   }
 

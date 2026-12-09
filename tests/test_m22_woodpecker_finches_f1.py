@@ -251,7 +251,7 @@ def mobile_ui():
                                if(!img.getAttribute('src')&&img.dataset.src) img.src=img.dataset.src;
                                await img.decode();
                                return {ok:img.complete&&img.naturalWidth>0,
-                                       src:img.currentSrc, alt:img.alt};
+                                       src:img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc, alt:img.alt};
                             }""")
                             assert h["ok"] and h["alt"] and h["src"].endswith(bird["hero"]), (sid,h)
                             panel = page.locator("#sdPanel-herkenning")
@@ -264,7 +264,7 @@ def mobile_ui():
                             expect(others).to_have_count(len(bird["others"]))
                             for path in bird["others"]:
                                 found = others.evaluate_all("""(imgs, path)=>
-                                  imgs.filter(i => (i.currentSrc||i.getAttribute('src')||'').endsWith(path)).length
+                                  imgs.filter(i => (i.closest('[data-gallery-image]')?.dataset.galleryImage || '').endsWith(path)).length
                                 """, path)
                                 assert found == 1, (sid,path,found)
                             flight = gallery(panel,"flight",additional=True).locator("img")
@@ -273,7 +273,7 @@ def mobile_ui():
                                 details=flight.evaluate("""async img=>{
                                   img.loading='eager'; await img.decode();
                                   return {ok:img.complete&&img.naturalWidth>0,
-                                          src:img.currentSrc,alt:img.alt};
+                                          src:img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc,alt:img.alt};
                                 }""")
                                 assert details["ok"] and details["alt"] and details["src"].endswith(bird["flight"])
                                 assert details["src"]!=h["src"]

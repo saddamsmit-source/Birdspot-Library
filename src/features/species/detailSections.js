@@ -14,7 +14,7 @@ import { monthSet, MONTH_NAMES } from '../../data/seasons.js';
 import { GUIDE_COMPARISONS } from './guideComparisons.js';
 import { isRegularGuideBird, vagrantEvidence } from '../../data/vagrants.js';
 import { GUIDE_PHOTOS } from './guidePhotos.js';
-import { GUIDE_AUDIO, GUIDE_HEROES, GUIDE_PLUMAGE, GUIDE_POSES } from './guideMedia.js';
+import { GUIDE_AUDIO, GUIDE_HEROES, GUIDE_ILLUSTRATIONS, GUIDE_PLUMAGE, GUIDE_POSES } from './guideMedia.js';
 import { GUIDE_HERO_SETS, MAX_HERO_PHOTOS, releasedGuidePhotos } from './guideHeroSets.js';
 import { photoInfoMarkup } from '../../utils/photoInfo.js';
 import { assetUrl } from '../../utils/assetUrl.js';
@@ -119,6 +119,10 @@ export function guideOverviewPhotos(s, featured = []) {
     keys.forEach(key => sources.add(key));
     return true;
   });
+}
+
+export function guideGalleryPhotos(bird) {
+  return guideOverviewPhotos(bird, releasedGuidePhotos(bird.id, GUIDE_ILLUSTRATIONS));
 }
 
 const ROLE_LABELS = {adult_m: 'Mannetje', adult_f: 'Vrouwtje', juv: 'Juveniel'};
@@ -418,10 +422,20 @@ function speciesComparisonGroups(id) {
   return groupComparisonsByPartner(id,[...entries.filter(pair => !pair.flight),...entries.filter(pair => pair.flight)]);
 }
 
+function localizedWeight(value) {
+  const weights = /^Man (.+?)([,;] )vrouw (.+)$/.exec(value);
+  if (!weights) return value;
+  const [, male, separator, female] = weights;
+  return t('Man {male}{separator}vrouw {female}', { male, separator, female });
+}
+
 export function dimensionTiles(s) {
   const fields = [['length', 'ruler', 'Lengte'], ['wingspan', 'wingspan', 'Spanwijdte'], ['weight', 'weight', 'Gewicht']];
   return fields.filter(([key]) => s.size?.[key] && (!s.guideReview || s.guideReview.dimensions.includes(key)))
-    .map(([key,iconName,label]) => tile(iconName,label,esc(s.size[key]))).join('');
+    .map(([key,iconName,label]) => {
+      const value = s.size[key];
+      return tile(iconName,label,esc(key === 'weight' ? localizedWeight(value) : value));
+    }).join('');
 }
 
 function comparisonCard(id, group) {

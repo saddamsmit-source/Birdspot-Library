@@ -11,6 +11,7 @@ on:
       - 'tests/test_guide_photo_verification.mjs'
       - 'sw.js'
       - 'tests/test_guide_photos.py'
+      - 'tests/test_guide_photo_comparison.py'
       - '.github/workflows/guide-photos-qa.yml'
 jobs:
   guide-photos:
@@ -18,6 +19,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -31,3 +34,11 @@ jobs:
           node tests/test_fotovolgorde_2026-11-10.mjs
           node tests/test_guide_photo_verification.mjs
       - run: python tests/test_guide_photos.py
+      - run: python tests/test_guide_photo_comparison.py
+      - run: python tests/test_integrated_aviandra.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aviandra-gidsfoto-vergelijking
+          path: test-results/guide-photo-comparison/
+          if-no-files-found: ignore

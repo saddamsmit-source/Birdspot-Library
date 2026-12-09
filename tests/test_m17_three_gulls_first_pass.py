@@ -184,7 +184,7 @@ def mobile_browser():
                                 if (!img.getAttribute('src') && img.dataset.src) img.src = img.dataset.src;
                                 await img.decode();
                                 return {ok: img.complete && img.naturalWidth > 0,
-                                        src: img.currentSrc, alt: img.alt};
+                                        src: img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc, alt: img.alt};
                             }""")
                             assert hero_img["ok"] and hero_img["alt"]
                             assert hero_img["src"].endswith(bird["hero"]), (bird_id, hero_img)
@@ -205,7 +205,7 @@ def mobile_browser():
                                 img.loading = 'eager';
                                 await img.decode();
                                 return {ok: img.complete && img.naturalWidth > 0,
-                                        src: img.currentSrc, alt: img.alt};
+                                        src: img.closest('[data-gallery-image]')?.dataset.galleryImage || img.currentSrc, alt: img.alt};
                             }""")
                             assert flight["ok"] and flight["alt"] and flight["src"].endswith(bird["flight"])
                             assert flight["src"] != hero_img["src"]

@@ -9,14 +9,12 @@ from pathlib import Path
 from PIL import Image
 from playwright.sync_api import expect, sync_playwright
 
+from test_feature_reconciliation import boot
 from test_species_detail import Quiet, Server, ROOT
 
 
 def open_app(page, origin):
-    page.goto(origin, wait_until='domcontentloaded')
-    skip = page.locator('#birdspotSplashSkip')
-    if skip.is_visible():
-        skip.click()
+    boot(page, origin)
     expect(page.locator('#homeSearchTrigger')).to_be_visible()
 
 
