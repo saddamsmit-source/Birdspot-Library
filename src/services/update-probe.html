@@ -7,16 +7,19 @@
   <p>Diagnose van de actieve en aangeboden serviceworker op de afgeschermde proefingang.</p>
   <button id="check">Controleer update</button>
   <button id="register">Test versiegebonden registratie</button>
+  <button id="fresh">Herstel alleen de proefworker</button>
   <button id="read">Lees installatiestatus</button>
   <pre id="result" aria-live="polite"></pre>
   <script>
     const result = document.getElementById('result');
     const check = document.getElementById('check');
     const register = document.getElementById('register');
+    const fresh = document.getElementById('fresh');
     const read = document.getElementById('read');
     const allowed = ['birdspot-f2-24-private-preview-updateproef-197-smittoe.vercel.app', '127.0.0.1', 'localhost'];
     const isAllowed = allowed.includes(location.hostname);
-    check.disabled = read.disabled = register.disabled = !isAllowed;
+    check.disabled = read.disabled = register.disabled = fresh.disabled = !isAllowed;
+    const reloadKey = 'aviandra-update-proef-herstart';
 
     async function readTrace() {
       const cache = await caches.open('aviandra-update-proef');
@@ -89,6 +92,39 @@
     }
     check.addEventListener('click', () => runUpdate(false));
     register.addEventListener('click', () => runUpdate(true));
-    if (isAllowed) display('gereed voor proef');
+    fresh.addEventListener('click', async () => {
+      try {
+        const registration = await navigator.serviceWorker.getRegistration();
+        if (registration && !await registration.unregister()) throw new Error('Afmelden is niet bevestigd');
+        sessionStorage.setItem(reloadKey, 'true');
+        location.reload();
+      } catch (error) {
+        await display({ error: error.name, message: error.message });
+      }
+    });
+
+    async function startFreshRegistration() {
+      sessionStorage.removeItem(reloadKey);
+      fresh.disabled = true;
+      try {
+        const root = new URL('../../', location.href);
+        const previous = await navigator.serviceWorker.getRegistration(root);
+        if (previous?.active || navigator.serviceWorker.controller) {
+          throw new Error('Sluit de andere proefpagina’s voordat je de registratie herstelt');
+        }
+        const created = await navigator.serviceWorker.register(new URL('sw.js', root), {
+          scope: root.pathname,
+          updateViaCache: 'none',
+        });
+        await display({ fresh: true, worker: await waitForResult(created.installing || created.active) });
+      } catch (error) {
+        await display({ error: error.name, message: error.message });
+      } finally {
+        fresh.disabled = false;
+      }
+    }
+
+    if (isAllowed && sessionStorage.getItem(reloadKey)) startFreshRegistration();
+    else if (isAllowed) display('gereed voor proef');
   </script>
 </html>
