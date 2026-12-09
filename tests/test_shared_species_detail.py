@@ -10,6 +10,8 @@ CATALOGUE_CHECK = r"""async ({start,amount}) => {
   const {LIFE} = await import('/src/data/speciesLife.js');
   const {guideHeroPhoto,guideOverviewPhotos,recognitionPanel,statusPanel,wherePanel} =
     await import('/src/features/species/detailSections.js');
+  const {GUIDE_ILLUSTRATIONS} = await import('/src/features/species/guideMedia.js');
+  const {releasedGuidePhotos} = await import('/src/features/species/guideHeroSets.js');
   const {guideRecognition,guideRecognitionRows} = await import('/src/features/species/guideRecognition.js');
   const {hasSpeciesModel} = await import('/src/features/species/model3dEntry.js');
   const rows = new Map([...document.querySelectorAll('#speciesList .species-row')]
@@ -50,17 +52,23 @@ CATALOGUE_CHECK = r"""async ({start,amount}) => {
     if (species.nameEN) {
       assert(sheet.querySelector('[lang=en]')?.textContent === species.nameEN,id,'English name');
     }
-    const hero = guideHeroPhoto(id);
+    const illustrations = releasedGuidePhotos(id, GUIDE_ILLUSTRATIONS);
+    const images = [...guideOverviewPhotos(species), ...illustrations];
+    const hero = guideHeroPhoto(id) || illustrations[0];
     if (hero) {
-      assert(sheet.querySelector('.sd-hero-photo img')?.src.endsWith(hero.image),id,'canonical hero');
-      assert(Boolean(sheet.querySelector('.signature-species-detail-image .photo-info')) ===
-        Boolean(hero.author && hero.license),id,'canonical hero credits');
+      const source = hero.aiGenerated ? hero.preview : hero.image;
+      assert(sheet.querySelector('.sd-hero-photo img')?.src.endsWith(source),id,'canonical hero');
+      const credit = sheet.querySelector('.signature-species-detail-image .photo-info');
+      assert(Boolean(credit) === Boolean(hero.author && hero.license),id,'canonical hero credits');
+      if (hero.aiGenerated) {
+        assert(credit.querySelector('.photo-visible-credit')?.textContent === 'AI · Artlist',
+          id,'visible AI credit');
+      }
       counts.hero++;
     } else {
       assert(sheet.querySelector('.guide-hero-missing'),id,'missing-photo fallback');
       counts.fallback++;
     }
-    const images = guideOverviewPhotos(species);
     const thumbs = [...sheet.querySelectorAll('.guide-gallery-thumb[data-gallery-image] img')];
     assert(thumbs.length === images.length,id,'available photo strip');
     assert(sheet.querySelector('.guide-gallery-strip').hidden === (images.length < 2),id,'one or no photo needs no strip');

@@ -1,5 +1,6 @@
 """Exercise the two photo routes through their actual mobile entry points."""
 import os
+from itertools import product
 import re
 from pathlib import Path
 from threading import Thread
@@ -296,7 +297,7 @@ def matrix(browser, url):
         'en': ('Compare photos','This species','Two species','Male','Female'),
         'de': ('Fotos vergleichen','Diese Art','Zwei Arten','Männchen','Weibchen'),
     }
-    for theme,language in (('dark','nl'),('medium','en'),('light','de')):
+    for theme, language in product(('dark','medium','light'), local_names):
         for width,height in ((320,568),(360,780),(390,844),(430,932)):
             with browser.new_context(viewport={'width':width,'height':height},is_mobile=True,has_touch=True,
                                      reduced_motion='reduce',service_workers='block') as context:

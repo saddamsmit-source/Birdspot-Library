@@ -11172,5 +11172,161 @@
         "retiredReason": "Eigenaarbesluit 23-11-2026 22:10 (F3-REV2-R02c): herkomstregio niet vastgesteld, onderscheid Euraziatische/Amerikaanse Havik niet bewezen, leeftijd niet vastgesteld; foto klein, donker en beperkt bruikbaar. Origineel en bron-/rechtenadministratie bewaard."
       }
     ]
+  },
+  "illustrations": {
+    "sp001": {
+      "released": true,
+      "photos": [
+        {
+          "image": "/assets/species/illustrations/sp001/01.webp",
+          "preview": "/assets/species/illustrations/sp001/01-preview.webp",
+          "thumb": "/assets/species/illustrations/sp001/01-thumb.webp",
+          "file": "sp001_01_volwassen_zijaanzicht.png",
+          "author": "Aviandra · Artlist Nano Banana Pro",
+          "license": "Artlist AI Services License",
+          "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+          "aiGenerated": true,
+          "visibleCredit": "AI · Artlist",
+          "width": 5056,
+          "height": 3392,
+          "latin": "Columba livia",
+          "alt": "Stadsduif in zijaanzicht met twee donkere vleugelbanden.",
+          "note": "Stadsduif in zijaanzicht met twee donkere vleugelbanden.",
+          "view": "Volwassen · Zijaanzicht",
+          "modifications": "Omgezet naar WebP zonder uitsnede",
+          "sourceSha256": "6e043507aafb9d5d5389847abacb02388dc83703b11ca1dc5ebb9038c6e57edc",
+          "reference": {
+            "author": "Felix Abraham",
+            "source": "https://commons.wikimedia.org/wiki/File:Stadttaube-FelixAbraham.jpg",
+            "license": "Publiek domein",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Stadttaube-FelixAbraham.jpg#Licensing"
+          }
+        },
+        {
+          "image": "/assets/species/illustrations/sp001/02.webp",
+          "preview": "/assets/species/illustrations/sp001/02-preview.webp",
+          "thumb": "/assets/species/illustrations/sp001/02-thumb.webp",
+          "file": "sp001_02_volwassen_schuine_hoek.png",
+          "author": "Aviandra · Artlist Nano Banana Pro",
+          "license": "Artlist AI Services License",
+          "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+          "aiGenerated": true,
+          "visibleCredit": "AI · Artlist",
+          "width": 5056,
+          "height": 3392,
+          "latin": "Columba livia",
+          "alt": "Volwassen Stadsduif schuin van opzij, met borst en vleugelbanden in beeld.",
+          "note": "Volwassen Stadsduif schuin van opzij, met borst en vleugelbanden in beeld.",
+          "view": "Volwassen · Schuine kijkhoek",
+          "modifications": "Omgezet naar WebP zonder uitsnede",
+          "sourceSha256": "8dd0d1bf4fc605f75995d3a15d9b686e6de3f3c22e7beb1077af396f6adcdca1",
+          "reference": {
+            "author": "Alexis Lours",
+            "source": "https://commons.wikimedia.org/wiki/File:Feral_pigeon_2022_03_18_01.jpg",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        },
+        {
+          "image": "/assets/species/illustrations/sp001/03.webp",
+          "preview": "/assets/species/illustrations/sp001/03-preview.webp",
+          "thumb": "/assets/species/illustrations/sp001/03-thumb.webp",
+          "file": "sp001_03_juveniel_zijaanzicht.png",
+          "author": "Aviandra · Artlist Nano Banana Pro",
+          "license": "Artlist AI Services License",
+          "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+          "aiGenerated": true,
+          "visibleCredit": "AI · Artlist",
+          "width": 5056,
+          "height": 3392,
+          "latin": "Columba livia",
+          "alt": "Jonge Stadsduif met matte hals en bruine iris.",
+          "note": "Jonge Stadsduif met matte hals en bruine iris.",
+          "view": "Juveniel · Zijaanzicht",
+          "modifications": "Omgezet naar WebP zonder uitsnede",
+          "sourceSha256": "6141394c92004530abf46b2f62cd437c8047b4dbc9140a6a18ad294e995cd559",
+          "reference": {
+            "author": "open_a_ir",
+            "source": "https://www.inaturalist.org/photos/631319063",
+            "license": "CC BY"
+          }
+        },
+        {
+          "image": "/assets/species/illustrations/sp001/04.webp",
+          "preview": "/assets/species/illustrations/sp001/04-preview.webp",
+          "thumb": "/assets/species/illustrations/sp001/04-thumb.webp",
+          "file": "sp001_04_volwassen_vrije_vlucht.png",
+          "author": "Aviandra · Artlist Nano Banana Pro",
+          "license": "Artlist AI Services License",
+          "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+          "aiGenerated": true,
+          "visibleCredit": "AI · Artlist",
+          "width": 5056,
+          "height": 3392,
+          "latin": "Columba livia",
+          "alt": "Stadsduif in vrije vlucht met witte stuit en donkere staarteindband.",
+          "note": "Stadsduif in vrije vlucht met witte stuit en donkere staarteindband.",
+          "view": "In vlucht",
+          "modifications": "Omgezet naar WebP zonder uitsnede",
+          "sourceSha256": "6c2644814b0382ff9f41a5070b1a106cecb426ffc463ab05c90a6c8a989cd7ae",
+          "reference": {
+            "author": "Tylwyth Eldar",
+            "source": "https://commons.wikimedia.org/wiki/File:Carcassonne_-_Pigeon_08.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "image": "/assets/species/illustrations/sp001/05.webp",
+          "preview": "/assets/species/illustrations/sp001/05-preview.webp",
+          "thumb": "/assets/species/illustrations/sp001/05-thumb.webp",
+          "file": "sp001_05_habitat_oude_binnenstad.png",
+          "author": "Aviandra · Artlist Nano Banana Pro",
+          "license": "Artlist AI Services License",
+          "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+          "aiGenerated": true,
+          "visibleCredit": "AI · Artlist",
+          "width": 5056,
+          "height": 3392,
+          "latin": "Columba livia",
+          "alt": "Stadsduif op de stenen rand van een bakstenen gevel.",
+          "note": "Stadsduif op de stenen rand van een bakstenen gevel.",
+          "view": "Oude binnenstad",
+          "modifications": "Omgezet naar WebP zonder uitsnede",
+          "sourceSha256": "7999df471d8d576c6497551a5a56c586988a92bfca624a858d1bdace1f2a5bb6",
+          "reference": {
+            "author": "Aethonatic",
+            "source": "https://commons.wikimedia.org/wiki/File:Columba_livia_-_12_November_2026.jpg",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        },
+        {
+          "image": "/assets/species/illustrations/sp001/06.webp",
+          "preview": "/assets/species/illustrations/sp001/06-preview.webp",
+          "thumb": "/assets/species/illustrations/sp001/06-thumb.webp",
+          "file": "sp001_06_habitat_stadsplein_grijs_geblokt.png",
+          "author": "Aviandra · Artlist Nano Banana Pro",
+          "license": "Artlist AI Services License",
+          "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+          "aiGenerated": true,
+          "visibleCredit": "AI · Artlist",
+          "width": 5056,
+          "height": 3392,
+          "latin": "Columba livia",
+          "alt": "Grijs geblokte Stadsduif op een bestraat plein.",
+          "note": "Grijs geblokte Stadsduif op een bestraat plein.",
+          "view": "Stadsplein · Grijs geblokt",
+          "modifications": "Omgezet naar WebP zonder uitsnede",
+          "sourceSha256": "81f0a65351eff5514225c414fc5a2b26802a8be9e40bac840cf5bb608afdee44",
+          "reference": {
+            "author": "Aethonatic",
+            "source": "https://commons.wikimedia.org/wiki/File:Columba_livia_(1)_-_30_April_2026.jpg",
+            "license": "CC0 1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        }
+      ]
+    }
   }
 }

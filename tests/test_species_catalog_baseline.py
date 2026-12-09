@@ -78,7 +78,7 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
     const root = new URL(document.baseURI);
     const { navigate } = await import(new URL('src/app.js', root));
     const { SPECIES } = await import(new URL('src/data/species.js', root));
-    const { guideOverviewPhotos, comparisonSuggestions, comparisonEvidence } = await import(new URL('src/features/species/detailSections.js', root));
+    const { guideGalleryPhotos, comparisonSuggestions, comparisonEvidence } = await import(new URL('src/features/species/detailSections.js', root));
     const { GUIDE_AUDIO } = await import(new URL('src/features/species/guideMedia.js', root));
     const { comparisonModel, hasSpeciesModel } = await import(new URL('src/features/species/model3dEntry.js', root));
     const { FEATURE_PHOTOS } = await import(new URL('src/features/species/guidePhotoFeatures.js', root));
@@ -87,7 +87,7 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
     const expectedTabs = ['Herkenning', 'Leefwijze', 'Waar', 'Mijn waarnemingen'];
     const results = [];
     for (const bird of SPECIES.slice(start, start + amount)) {
-        const photos = guideOverviewPhotos(bird);
+        const photos = guideGalleryPhotos(bird);
         const suggestions = comparisonSuggestions(bird.id);
         const recommendation = SPECIES.find(other => other.id === suggestions[0]);
         const evidence = recommendation && comparisonEvidence(bird.id,recommendation.id);
@@ -199,9 +199,10 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
             viewer.querySelector('.signature-lightbox-close').click();
             const hero = detail.querySelector('.sd-hero-photo');
             const credit = detail.querySelector('.sd-guide-stock .photo-info');
+            const source = photo.aiGenerated ? photo.reference.source : photo.source;
             require(new URL(hero.dataset.guideImage,root).pathname === photo.image && hero.querySelector('img')?.alt === (photo.alt || bird.nameNL), 'foto-ID of caption wijkt af');
             require(credit?.querySelector('summary')?.getClientRects().length && credit.textContent.includes(photo.author) &&
-                credit.textContent.includes(photo.license) && [...credit.querySelectorAll('a')].some(a => a.href === new URL(photo.source,root).href),
+                credit.textContent.includes(photo.license) && [...credit.querySelectorAll('a')].some(a => a.href === new URL(source,root).href),
                 'maker, licentie of bron wijkt af voor ' + photo.image);
             if (photo.visibleCredit) require(credit.querySelector('.photo-visible-credit')?.textContent === photo.visibleCredit, 'vereiste zichtbare credit ontbreekt');
             return {path:photo.image, label:hero.dataset.photoLabel, roles:thumb.dataset.recognitionRoles.split(' '), alt:hero.querySelector('img').alt};

@@ -1,0 +1,103 @@
+"""Integrated comparisons and exact approved Stadsduif image set."""
+import functools
+import http.server
+import json
+from pathlib import Path
+import threading
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'test-results/guide-photo-comparison'
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *_args):
+        pass
+
+
+def open_card(page, url, sid):
+    page.goto(f'{url}/?soort={sid}', wait_until='domcontentloaded')
+    splash = page.locator('#birdspotSplashSkip')
+    if splash.is_visible():
+        splash.click()
+    page.locator('#birdspotSplash').wait_for(state='detached', timeout=20000)
+    detail = page.locator('.signature-species-detail-overlay')
+    expect(detail).to_be_visible()
+    return detail
+
+
+def check_pigeon(page, url):
+    media = json.loads((ROOT / 'assets/species/field-guide-media.json').read_text())['illustrations']['sp001']['photos']
+    detail = open_card(page, url, 'sp001')
+    thumbs = detail.locator('[data-gallery-index]')
+    expect(thumbs).to_have_count(6)
+    assert thumbs.evaluate_all('buttons => buttons.map(b => new URL(b.dataset.galleryImage, location.href).pathname)') == [
+        p['image'] for p in media
+    ]
+    photo = detail.locator('.sd-hero-photo')
+    assert photo.evaluate('el => new URL(el.dataset.guideImage, location.href).pathname') == media[0]['image']
+    page.screenshot(path=str(OUT / 'Stadsduif-soortlink-320.png'))
+    for index, item in enumerate(media):
+        thumbs.nth(index).click()
+        viewer = page.locator('.sd-photo-viewer.is-guide-viewer')
+        expect(viewer).to_have_attribute('data-guide-photo-id', item['image'])
+        info = viewer.locator('.photo-info')
+        expect(info.locator('summary')).to_contain_text('AI · Artlist')
+        expect(info).to_contain_text(item['author'])
+        expect(info).to_contain_text(item['reference']['license'])
+        expect(info.locator(f'a[href="{item["reference"]["source"]}"]')).to_have_count(1)
+        if index == 3:
+            info.locator('summary').click()
+            page.screenshot(path=str(OUT / 'Stadsduif-vlucht-credits-320.png'))
+        viewer.locator('.signature-lightbox-close').click()
+        expect(viewer).to_have_count(0)
+    print('PASS Stadsduif soortlink: zes unieke illustraties en credits', flush=True)
+
+
+def check_comparison(page, url, left, right, count):
+    detail = open_card(page, url, left)
+    detail.locator(f'[data-open-comparison="{right}"]').click()
+    differences = page.locator('.guide-compare-differences')
+    expect(differences).to_be_visible()
+    for more in differences.locator('details summary').all():
+        more.click()
+    tables = differences.locator('table')
+    expect(tables).to_have_count(count)
+    rows = tables.evaluate_all("tables => tables.map(table => table.querySelector('tbody').innerText)")
+    assert len(set(rows)) == count, (left, right, rows)
+    assert 'geen gecontroleerd fotopaar' in differences.locator('[data-compare-image-status]').inner_text()
+    if left in ('sp012', 'sp255'):
+        assert tables.evaluate_all("""tables => tables.every(t => [...t.querySelectorAll('th, td')].every(cell => {
+          const node = [...cell.childNodes].find(n => n.nodeType === Node.TEXT_NODE) || cell.firstElementChild?.firstChild;
+          if (!node?.textContent) return true;
+          return [...node.textContent.matchAll(/vleugelpunten|gezichtssluier|ondervleugel(?![a-z])/gi)].every(match => {
+            const range = document.createRange();
+            range.setStart(node, match.index);
+            range.setEnd(node, match.index + match[0].length);
+            return range.getClientRects().length === 1;
+          });
+        }))"""), left
+    differences.scroll_into_view_if_needed()
+    page.screenshot(path=str(OUT / f'{left}-{right}-verschillen-320.png'))
+    print(f'PASS vergelijking {left} → {right}: {count} verschillende tabellen', flush=True)
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    handler = functools.partial(Quiet, directory=ROOT)
+    with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server, sync_playwright() as pw:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        url = f'http://127.0.0.1:{server.server_address[1]}'
+        with pw.chromium.launch() as browser:
+            with browser.new_context(viewport={'width':320, 'height':568},
+                                     reduced_motion='reduce', service_workers='block') as ctx:
+                page = ctx.new_page()
+                check_pigeon(page, url)
+                for ids in [('sp010', 'sp011', 3), ('sp011', 'sp010', 3),
+                            ('sp012', 'sp255', 1), ('sp255', 'sp012', 1)]:
+                    check_comparison(page, url, *ids)
+
+
+if __name__ == '__main__':
+    main()

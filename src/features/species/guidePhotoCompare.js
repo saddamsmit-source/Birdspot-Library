@@ -6,7 +6,7 @@ import { appIcon } from '../../utils/icons.js';
 import { closePhotoInfo, photoInfoMarkup } from '../../utils/photoInfo.js';
 import { photoSwipeStep } from '../../utils/photoViewer.js';
 import { normalizeSearch } from '../sightings/sightingQuery.js';
-import { comparisonSuggestions, guideOverviewPhotos } from './detailSections.js';
+import { comparisonSuggestions, guideGalleryPhotos } from './detailSections.js';
 import { guidePhotoDetails, guidePhotoRoleName, guideRecognition, localizedPhotoLabel, photoComparisonRoles } from './guideRecognition.js';
 import { guideDisplaySource, speciesById } from './guideViews.js';
 import { guideThumbAttributes, hydrateGuideThumbnails } from './guidePhotoThumbnails.js';
@@ -15,7 +15,7 @@ const modes = [['pair','Twee soorten'], ['same','Deze soort']];
 const roleLabel = role => t(guidePhotoRoleName(role));
 
 function verifiedFor(entry, role) {
-  if (!entry.roles.includes(role)) return false;
+  if (entry.photo.aiGenerated || !entry.roles.includes(role)) return false;
   if (role === 'flight') return !/^voorwaardelijk/i.test(entry.photo.flightReview || '');
   return role === 'juv' || !entry.roles.includes('juv');
 }
@@ -294,7 +294,7 @@ export function openGuidePhotoCompare({bird,entries,photoId,initialMode,trigger,
     else if (speciesChoice) {
       const candidate = speciesById.get(speciesChoice);
       albums[edit.slot] = candidate.id === bird.id ? original :
-        {bird:candidate,entries:guideRecognition(candidate,guideOverviewPhotos(candidate)).entries};
+        {bird:candidate,entries:guideRecognition(candidate,guideGalleryPhotos(candidate)).entries};
       endEdit();
     } else if (photoChoice !== undefined) {
       same[edit.slot] = entries[Number(photoChoice)];

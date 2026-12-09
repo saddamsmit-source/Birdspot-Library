@@ -256,7 +256,13 @@ export function openGuideComparison({left, right, trigger, openViewer, onClose, 
         : 'Voor deze weergave is geen gecontroleerd fotopaar beschikbaar.') : '';
     const rows = matched?.rows || alignedComparisonRows(left.id,right.id,role);
     const contextual = !rows.length && !excludedFlight ? evidence.pairings.find(pair => !pair.inFlight) : undefined;
-    const featured = matched || contextual;
+    // A row set can be selected by role even when its photographs are absent.
+    const textual = rows.length && evidence.pairings.find(({rows: candidate}) =>
+      candidate.length === rows.length && candidate.every((row,index) =>
+        row.label === rows[index].label && row.own === rows[index].own && row.other === rows[index].other));
+    const featured = matched || contextual || textual;
+    differences.classList.toggle('guide-compare-differences--text',
+      Boolean(featured && !featured.ownPhoto && !featured.partnerPhoto));
     const labelText = contextual ? `<p class="guide-compare-note">${guideCopy(contextual.label)}</p>` : '';
     const main = rows.length || contextual ? differenceTable(left,right,role,rows.length ? rows : contextual.rows) : '';
     const tip = featured?.tip ? `<p class="guide-compare-note">${guideCopy(featured.tip)}</p>` : '';

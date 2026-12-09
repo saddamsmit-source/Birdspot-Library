@@ -5,6 +5,15 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.197 · Geïntegreerde eigenaarstest
+
+[Concept-PR #505](https://github.com/saddamsmit-source/Birdspot-Library/pull/505)
+bundelt Vogel vinden, Bijzondere gasten, gidsfotovergelijking, zes
+Stadsduifillustraties, Mijn soorten en de goedgekeurde catalogusdata B01–B06-R1.
+De eerdere catalogus- en fotoversies bewaren aparte kandidaatdossiers.
+Het [integratiedossier](docs/release/1.27.197/KANDIDAAT_1.27.197.md)
+legt de bouwbasis, broncommits en herstelmapping vast.
+
 ## Aviandra 1.27.193 · Gidsfoto’s bekijken en vergelijken
 
 De soortkaart opent met de bekende hoofdfoto. Een tik in de horizontale fotostrook opent die opname in de kijker. Met **Vergelijk foto’s** kan de gebruiker twee soorten onder elkaar beoordelen met één categoriebediening, of binnen één soort twee opnamen kiezen. [Kandidaatdossier, fotodekking en toetsroutes](docs/release/1.27.193/KANDIDAAT_1.27.193.md).

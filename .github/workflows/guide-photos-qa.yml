@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -33,3 +35,10 @@ jobs:
           node tests/test_guide_photo_verification.mjs
       - run: python tests/test_guide_photos.py
       - run: python tests/test_guide_photo_comparison.py
+      - run: python tests/test_integrated_aviandra.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aviandra-gidsfoto-vergelijking
+          path: test-results/guide-photo-comparison/
+          if-no-files-found: ignore

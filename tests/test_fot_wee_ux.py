@@ -193,22 +193,30 @@ def fot01(page, cdp, width):
 
 def fot01_counts(page):
     out = {}
-    for name, sid, expected in (('Stadsduif','sp001',0),('Fitis','sp057',1),('Staartmees','sp034',2)):
+    cases = (
+        ('Noordse Waterlijster', 'sp593', 0),
+        ('Fitis', 'sp057', 1),
+        ('Staartmees', 'sp034', 2),
+        ('Stadsduif', 'sp001', 6),
+    )
+    for name, sid, expected in cases:
         open_species(page, name, sid)
         count = gallery(page).count()
-        if count:
+        if expected:
             page.locator('.sd-guide-stock .sd-hero-photo').click()
             page.locator('.sd-photo-viewer').wait_for()
             wait_img(page)
             viewer = state(page)
-            assert viewer['gallery'] == (count > 1)
-            assert viewer['count'] == f'1 van {count}'
+            assert viewer['gallery'] == (expected > 1)
+            assert viewer['count'] == f'1 van {expected}'
             page.keyboard.press('Escape')
             page.locator('.sd-photo-viewer').wait_for(state='detached')
+        else:
+            assert page.locator('.sd-guide-stock .sd-hero-photo').count() == 0
         out[expected] = count
         close_species(page)
-    check('A7', 'fotoaantallen: 0 geen kijker, 1 zonder fotostrook, 2 als galerij "1 van 2"',
-          out == {0:0,1:1,2:2},out)
+    check('A7', 'fotoaantallen: 0 zonder kijker, 1 zonder fotostrook, 2 en 6 met galerijteller',
+          out == {0:0,1:1,2:2,6:6},out)
 
 
 def fot02(page):
