@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="nl">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviandra updateproef</title>
+  <h1>Aviandra updateproef</h1>
+  <p>Diagnose van de actieve en aangeboden serviceworker op de afgeschermde proefingang.</p>
+  <button id="check">Controleer update</button>
+  <button id="read">Lees installatiestatus</button>
+  <pre id="result" aria-live="polite"></pre>
+  <script>
+    const result = document.getElementById('result');
+    const check = document.getElementById('check');
+    const read = document.getElementById('read');
+    const allowed = ['birdspot-f2-24-private-preview-updateproef-197-smittoe.vercel.app', '127.0.0.1', 'localhost'];
+    const isAllowed = allowed.includes(location.hostname);
+    check.disabled = read.disabled = !isAllowed;
+
+    async function readTrace() {
+      const cache = await caches.open('aviandra-update-proef');
+      const trace = await cache.match(new URL('update-probe.json', location.href));
+      return trace ? trace.json() : null;
+    }
+
+    function workerState(worker) {
+      return worker ? { path: new URL(worker.scriptURL).pathname, state: worker.state } : null;
+    }
+
+    async function display(update) {
+      const registration = await navigator.serviceWorker.getRegistration();
+      result.textContent = JSON.stringify({
+        update,
+        active: workerState(registration?.active),
+        waiting: workerState(registration?.waiting),
+        installing: workerState(registration?.installing),
+        installTrace: await readTrace(),
+      }, null, 2);
+    }
+
+    function waitForResult(worker) {
+      const terminal = ['installed', 'activated', 'redundant'];
+      if (!worker || terminal.includes(worker.state)) return Promise.resolve(workerState(worker));
+      return new Promise(resolve => {
+        function finish() {
+          worker.removeEventListener('statechange', onChange);
+          clearTimeout(timer);
+          resolve(workerState(worker));
+        }
+        function onChange() {
+          if (terminal.includes(worker.state)) finish();
+        }
+        const timer = setTimeout(finish, 45000);
+        worker.addEventListener('statechange', onChange);
+      });
+    }
+
+    read.addEventListener('click', () => display('status gelezen'));
+    check.addEventListener('click', async () => {
+      check.disabled = true;
+      try {
+        const registration = await navigator.serviceWorker.getRegistration();
+        if (!registration) throw new Error('Geen bestaande workerregistratie gevonden');
+        let candidate;
+        const watch = () => { candidate = registration.installing; };
+        registration.addEventListener('updatefound', watch);
+        try {
+          await registration.update();
+          await display({ completed: true, worker: await waitForResult(candidate || registration.installing || registration.waiting) });
+        } finally {
+          registration.removeEventListener('updatefound', watch);
+        }
+      } catch (error) {
+        await display({ error: error.name, message: error.message });
+      } finally {
+        check.disabled = false;
+      }
+    });
+    if (isAllowed) display('gereed voor proef');
+  </script>
+</html>

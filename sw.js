@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.201';
+const APP_VERSION = '1.27.202';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -260,13 +260,33 @@ const PRECACHE_URLS = [...PRECACHE_PATHS, ...guideThumbnailPaths].map(atScope);
 // onder zijn eigen locatie. Precache onder dezelfde scope-sleutel, anders mist de cache onder een subpad.
 const scopedAsset = path => (typeof path === 'string' && path.startsWith('/') ? atScope(path.slice(1)) : path);
 
+// Tijdelijke releaseproef. Deze cache bevat uitsluitend installatiestatus.
+async function writeUpdateProbe(phase, detail = '') {
+  const enabled = ['birdspot-f2-24-private-preview-updateproef-197-smittoe.vercel.app', '127.0.0.1', 'localhost'];
+  if (!enabled.includes(self.location.hostname)) return;
+  try {
+    const cache = await caches.open('aviandra-update-proef');
+    await cache.put(atScope('src/services/update-probe.json'), new Response(
+      JSON.stringify({ version: APP_VERSION, phase, detail, time: Date.now() })
+    ));
+  } catch { /* De proefregistratie bepaalt het installatieresultaat niet. */ }
+}
+
 // ── Install: precache atomair ──────────────────────────────────────────────
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
-    const cache = await caches.open(APP_CACHE);
-    // De offlinebasis moet compleet zijn voordat de nieuwe worker kan activeren.
-    await precacheAppShell(cache);
-    await Promise.all([precacheShowcase(), precacheGuidePhotos(), precacheFieldGuideMedia()]);
+    await writeUpdateProbe('start');
+    try {
+      const cache = await caches.open(APP_CACHE);
+      // De offlinebasis moet compleet zijn voordat de nieuwe worker kan activeren.
+      await precacheAppShell(cache);
+      await writeUpdateProbe('offlinebasis gereed');
+      await Promise.all([precacheShowcase(), precacheGuidePhotos(), precacheFieldGuideMedia()]);
+      await writeUpdateProbe('installatie gereed');
+    } catch (error) {
+      await writeUpdateProbe('installatie mislukt', String(error?.message ?? error));
+      throw error;
+    }
     // Releasegate 1.27.0 (RU-02): een service worker van vóór 1.18.0 kent het 'apply-update'-bericht niet en
     // haalt zijn app-shell network-first via de HTTP-cache op. Laat de nieuwe versie dan direct actief worden,
     // anders kan die oude worker oude en nieuwe modules door elkaar serveren en start de app niet.
