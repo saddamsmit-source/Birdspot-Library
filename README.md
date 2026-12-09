@@ -5,6 +5,16 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.199 · Houtduifillustraties
+
+De Houtduifkaart toont zes Artlist-illustraties in shotvolgorde, met het
+volwassen zijaanzicht als hoofdfoto. Foto-informatie vermeldt de beeldherkomst
+en de maker en licentie van de referentiefoto. De bestaande gidsfoto’s blijven
+beschikbaar in de galerij, bij Herkenning en voor vergelijking. De compacte
+beeldbestanden worden met de bestaande gidsmedia voor offline gebruik bewaard.
+[Concept-PR #506](https://github.com/saddamsmit-source/Birdspot-Library/pull/506)
+gebruikt 1.27.198 uit #505 als bouwbasis en legt test- en uitrolbewijs vast.
+
 ## Aviandra 1.27.198 · Geïntegreerde eigenaarstest
 
 [Concept-PR #505](https://github.com/saddamsmit-source/Birdspot-Library/pull/505)

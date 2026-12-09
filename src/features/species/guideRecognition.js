@@ -64,7 +64,10 @@ function photoLabel(photo, index, keys, trial) {
   return photo.label || (index === 0 ? 'Portret' : 'Gidsfoto');
 }
 
-const galleryOrder = ({galleryRole}) => galleryRole ? guidePhotoRoles.indexOf(galleryRole) : guidePhotoRoles.length;
+function galleryOrder({photo, galleryRole}) {
+  if (photo.aiGenerated) return -1;
+  return galleryRole ? guidePhotoRoles.indexOf(galleryRole) : guidePhotoRoles.length;
+}
 
 // Every gallery item and every disclosure refer to these same rows and photo descriptions.
 export function guideRecognition(bird, photos, trial = false) {
