@@ -10905,6 +10905,7 @@ export const GUIDE_ILLUSTRATIONS = Object.freeze({
   },
   "sp003": {
     "released": true,
+    "catalogueCover": true,
     "photos": [
       {
         "image": "/assets/species/illustrations/sp003/01.webp",

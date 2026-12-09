@@ -91,6 +91,10 @@ export function guideHeroPhoto(id) {
 
 export const guideThumbnail = id => GUIDE_PHOTOS[id] || guideHeroPhoto(id);
 
+export function guideCatalogueCover(id) {
+  if (GUIDE_ILLUSTRATIONS[id]?.catalogueCover === true) return releasedGuidePhotos(id, GUIDE_ILLUSTRATIONS)[0];
+}
+
 /** FOT-02: hoofdfoto plus optionele extra hoofdfoto's (max. MAX_HERO_PHOTOS), alleen uit de eigen,
  * gecrediteerde gidsfoto's van deze soort; geen dubbele opnames. Label alleen uit vastgelegde rol. */
 export function guideHeroPhotos(id, sets = GUIDE_HERO_SETS) {

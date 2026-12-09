@@ -34,6 +34,8 @@ def main():
  poses=[v['image'] for cards in guide_media.get('poses', {}).values() for v in cards]
  illustration_sets={sid: entry['photos'] for sid,entry in guide_media.get('illustrations',{}).items()
                     if entry['released'] and entry['photos']}
+ catalogue_covers={sid: entries[0] for sid,entries in illustration_sets.items()
+                   if guide_media['illustrations'][sid].get('catalogueCover') is True}
  compact_illustrations=[photo[key] for entries in illustration_sets.values() for photo in entries
                         for key in ('preview','thumb')]
  images=[v['image'] for v in photos.values()] + variants + poses + compact_illustrations
@@ -55,13 +57,17 @@ def main():
     for sid,photo in pictured_species.items():
      p.locator('#speciesSearch').fill(photo['nl'])
      row=p.locator(f'.species-row[data-id="{sid}"]');row.wait_for()
-     if sid in photos:
+     if sid in photos or sid in catalogue_covers:
       thumb=row.locator('.species-guide-thumb img')
-      # src is sinds de subpad-fix een opgeloste absolute URL (assetUrl.js), geen
-      # ruw root-relatief pad meer — vergelijk daarom op het einde van de waarde.
-      assert thumb.get_attribute('src').endswith(photo['image'])
+      expected_thumb=catalogue_covers[sid]['thumb'] if sid in catalogue_covers else photo['image']
+      expect(thumb).to_have_attribute('src',re.compile(re.escape(expected_thumb)+'$'))
       # A–Z uses compact, filled card previews. The detail below shows the full photo.
       assert thumb.evaluate('(i)=>getComputedStyle(i).objectFit')=='cover'
+      if sid in catalogue_covers:
+       p.locator('[data-guide-layout="grid"]').click()
+       expect(thumb).to_have_attribute('src',re.compile(re.escape(expected_thumb)+'$'))
+       assert thumb.evaluate('async i => {await i.decode(); return i.naturalWidth}')==400
+       p.locator('[data-guide-layout="list"]').click()
      row.click()
      hero=p.locator(f'#detailThumb-{sid} img')
      p.wait_for_function('(id)=>{const i=document.querySelector("#detailThumb-"+id+" img");return i&&i.complete&&i.naturalWidth>0}',arg=sid)
@@ -121,6 +127,15 @@ def main():
     expect(hero.get_by_role('status')).to_be_visible()
     expect(hero.locator('img')).to_be_hidden()
     assert broken_url in blocked
+    p.get_by_role('button',name='Sluit soortdetail',exact=True).click()
+    p.locator('.signature-species-detail-overlay').wait_for(state='detached')
+    cover=catalogue_covers['sp003']['thumb']
+    ctx.route(re.compile(re.escape(cover)+'$'),block_photo)
+    p.locator('#speciesSearch').fill('Holenduif')
+    thumb=p.locator('.species-row[data-id="sp003"] .species-guide-thumb img')
+    expect(thumb).to_have_attribute('src',re.compile(re.escape(photos['sp003']['image'])+'$'))
+    assert thumb.evaluate('async i => {await i.decode(); return i.naturalWidth}') > 0
+    assert any(url.endswith(cover) for url in blocked)
     ctx.close();print('PASS guide display and failure',width,flush=True)
    ctx=browser.new_context();p=ctx.new_page();p.goto(url)
    # Wait for actual precached media, not merely SW registration.
@@ -147,6 +162,10 @@ def main():
    expect(p.locator('#birdspotSplash')).to_have_count(0)
    p.get_by_role('button',name='Soorten',exact=True).click()
    assert p.locator('#speciesFilters [data-cat="alle"]').get_attribute('aria-pressed') == 'true'
+   p.locator('#speciesSearch').fill('Holenduif')
+   thumb=p.locator('.species-row[data-id="sp003"] .species-guide-thumb img')
+   expect(thumb).to_have_attribute('src',re.compile(re.escape(catalogue_covers['sp003']['thumb'])+'$'))
+   assert thumb.evaluate('async i => {await i.decode(); return i.naturalWidth}')==400
    sid='sp057'  # Fitis heeft zowel een lokale gidsfoto als een soortkaart.
    photo=photos[sid]
    p.locator('#speciesSearch').fill(photo['nl'])

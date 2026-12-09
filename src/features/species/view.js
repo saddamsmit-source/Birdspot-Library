@@ -4,7 +4,7 @@ import { EXTREME_CASE_LIMIT, VAGRANT_GROUP, VAGRANT_SOURCE, isRegularGuideBird, 
 import { localeId, speciesName, speciesNames, t, th } from '../../services/locale.js';
 import { normalizeSearch } from '../sightings/sightingQuery.js';
 import { blueTitTrialPhotos } from './blueTitPhotoTrial.js';
-import { guideHeroPhoto, guideThumbnail, guideGalleryPhotos, voicePanel, voiceText, statusPanel } from './detailSections.js';
+import { guideHeroPhoto, guideThumbnail, guideCatalogueCover, guideGalleryPhotos, voicePanel, voiceText, statusPanel } from './detailSections.js';
 import { SEASONS, SEASON_ORDER, toggleSeason, seasonPeriod, presentIn, periodMonthsText, isYearRound, monthSet, MONTH_NAMES } from '../../data/seasons.js';
 import { getPhotosBySpecies, getPhoto, changePhotos, isSightingAudio, isPersonalGuidePhoto } from '../../data/db.js';
 import { withDataLock } from '../../data/dataLock.js';
@@ -161,7 +161,7 @@ let speciesLife;
 const emptyThumb = () => '<span class="bird-placeholder">' + appIcon('bird') + ("<small>" + th("Foto ontbreekt") + "</small></span>");
 const thumbnailPath = photo => photo.thumb || photo.thumbnail || photo.preview || photo.image;
 
-function mountSpeciesThumb(container, url) {
+function mountSpeciesThumb(container, url, fallbackUrl) {
   const img = document.createElement('img');
   img.alt = '';
   img.loading = 'lazy';
@@ -170,6 +170,10 @@ function mountSpeciesThumb(container, url) {
   container.classList.add('species-guide-thumb');
   img.addEventListener('error', () => {
     if (img.parentNode !== container) return;
+    if (fallbackUrl && fallbackUrl !== url) {
+      mountSpeciesThumb(container, fallbackUrl);
+      return;
+    }
     container.classList.remove('species-guide-thumb');
     container.innerHTML = emptyThumb();
   }, { once: true });
@@ -603,8 +607,10 @@ function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
   if (!collection) {
     const thumbs = list.querySelectorAll('.species-row__thumb');
     shown.forEach((bird, index) => {
-      const photo = guideThumbnail(bird.id);
-      if (photo) mountSpeciesThumb(thumbs[index], thumbnailPath(photo));
+      const cover = guideCatalogueCover(bird.id);
+      const fallback = guideThumbnail(bird.id);
+      const photo = cover || fallback;
+      if (photo) mountSpeciesThumb(thumbs[index], thumbnailPath(photo), cover && fallback && thumbnailPath(fallback));
     });
   }
 }
