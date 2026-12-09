@@ -68,18 +68,25 @@ def check_comparison(page, url, left, right, count):
     assert len(set(rows)) == count, (left, right, rows)
     assert 'geen gecontroleerd fotopaar' in differences.locator('[data-compare-image-status]').inner_text()
     if left in ('sp012', 'sp255'):
-        assert tables.evaluate_all("""tables => tables.every(t => [...t.querySelectorAll('th, td')].every(cell => {
-          const node = [...cell.childNodes].find(n => n.nodeType === Node.TEXT_NODE) || cell.firstElementChild?.firstChild;
-          if (!node?.textContent) return true;
-          return [...node.textContent.matchAll(/vleugelpunten|gezichtssluier|ondervleugel(?![a-z])/gi)].every(match => {
-            const range = document.createRange();
-            range.setStart(node, match.index);
-            range.setEnd(node, match.index + match[0].length);
-            return range.getClientRects().length === 1;
-          });
-        }))"""), left
+        words = tables.evaluate_all("""tables => tables.flatMap(t => [...t.querySelectorAll('tbody th, tbody td')].flatMap(cell => {
+          const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+          const words = [];
+          while (walker.nextNode()) {
+            const node = walker.currentNode;
+            for (const match of node.data.matchAll(/vleugelpunten|gezichtssluier|ondervleugel(?![a-z])/gi)) {
+              const range = document.createRange();
+              range.setStart(node, match.index);
+              range.setEnd(node, match.index + match[0].length);
+              words.push({word:match[0].toLowerCase(),lines:range.getClientRects().length});
+            }
+          }
+          return words;
+        }))""")
+        assert {'vleugelpunten', 'gezichtssluier', 'ondervleugel'} <= {word['word'] for word in words}, (left, words)
     differences.scroll_into_view_if_needed()
     page.screenshot(path=str(OUT / f'{left}-{right}-verschillen-320.png'))
+    if left in ('sp012', 'sp255'):
+        assert all(word['lines'] == 1 for word in words), (left, words)
     print(f'PASS vergelijking {left} → {right}: {count} verschillende tabellen', flush=True)
 
 

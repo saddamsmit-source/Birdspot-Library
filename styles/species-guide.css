@@ -1478,11 +1478,19 @@ body:has(.guide-detail.open):not(:has(.sheet-overlay.open:not(.guide-detail),.si
 .guide-compare-differences th[scope="row"] { width:24%;color:var(--guide-gold);font-family:var(--font-display); }
 .guide-compare-differences table td { border-left:1px solid var(--guide-line); }
 @media (max-width:360px) {
-  .guide-compare-differences--text th[scope="row"] { width:32%; }
-  .guide-compare-differences--text table :is(th,td) {
-    padding-inline:3px;
-    overflow-wrap:break-word;
+  .guide-compare-differences--text :is(table,tbody) { display:block; }
+  .guide-compare-differences--text tbody tr {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
   }
+  .guide-compare-differences--text th[scope="row"] {
+    grid-column:1 / -1;
+    width:auto;
+    padding-block-end:2px;
+  }
+  .guide-compare-differences--text table :is(th,td) { overflow-wrap:break-word; }
+  .guide-compare-differences--text tbody td { border-top:0; }
+  .guide-compare-differences--text tbody td:nth-child(2) { border-inline-start:0; }
 }
 .guide-compare-differences table tr:first-child > * { border-top:0; }
 .guide-compare-differences > div,

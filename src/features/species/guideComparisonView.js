@@ -78,7 +78,7 @@ function featuresMarkup(set) {
 
 function differenceTable(left, right, role, rows = alignedComparisonRows(left.id, right.id, role)) {
   if (!rows.length) return ("<p class=\"guide-compare-note\">" + th("Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.") + "</p>");
-  return `<table><thead class="sr-only"><tr><th>${th("Kenmerk")}</th><th>${escHtml(speciesName(left))}</th><th>${escHtml(speciesName(right))}</th></tr></thead>
+  return `<table role="table"><thead class="sr-only"><tr><th>${th("Kenmerk")}</th><th>${escHtml(speciesName(left))}</th><th>${escHtml(speciesName(right))}</th></tr></thead>
     <tbody>${rows.map(({label,own,other}) => `<tr>
       <th scope="row">${guideCopy(label || 'Kenmerk')}</th><td>${guideCopy(own || '—')}</td><td>${guideCopy(other || '—')}</td>
       </tr>`).join('')}</tbody></table>`;
