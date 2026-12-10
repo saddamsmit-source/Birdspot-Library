@@ -1,0 +1,188 @@
+{
+ "soort": "sp022 Corvus corone",
+ "taxon": {
+  "gbif_key": 9409796,
+  "status": "ACCEPTED",
+  "opgeslagen_kopie": "2026-11-01"
+ },
+ "filters": {
+  "datasetKey": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "country": "NL",
+  "year": "2020,2025",
+  "hasGeospatialIssue": false
+ },
+ "peildata": {
+  "jaarrond": "2026-11-08",
+  "maand": "2026-12-03",
+  "gbif_herhaling": "2026-12-10"
+ },
+ "drempel": {
+  "jaarlaag": ">=5 per vak",
+  "maandlaag": "vakken met 1-4 afgeschermd; band = zichtbaar + afgeschermd x 1..4"
+ },
+ "jaarrond": {
+  "vakken": 91,
+  "som": 70264,
+  "gbif_totaal": 70265
+ },
+ "maanden": [
+  {
+   "maand": 1,
+   "gbif": 5850,
+   "band": [
+    5833,
+    5869
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 2,
+   "gbif": 5398,
+   "band": [
+    5377,
+    5416
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 3,
+   "gbif": 7061,
+   "band": [
+    7052,
+    7076
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 4,
+   "gbif": 8458,
+   "band": [
+    8454,
+    8469
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 5,
+   "gbif": 8484,
+   "band": [
+    8476,
+    8491
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 6,
+   "gbif": 5572,
+   "band": [
+    5564,
+    5588
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 7,
+   "gbif": 4922,
+   "band": [
+    4907,
+    4946
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 8,
+   "gbif": 4378,
+   "band": [
+    4362,
+    4398
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 9,
+   "gbif": 4849,
+   "band": [
+    4833,
+    4875
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 10,
+   "gbif": 5627,
+   "band": [
+    5607,
+    5643
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 11,
+   "gbif": 4500,
+   "band": [
+    4476,
+    4515
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 12,
+   "gbif": 5166,
+   "band": [
+    5144,
+    5192
+   ],
+   "binnen_band": true
+  }
+ ],
+ "steekproefvakken": {
+  "1037": {
+   "jaarrond": 8384,
+   "gbif_nu": 7957,
+   "verschil": 427,
+   "maandband": [
+    8384,
+    8384
+   ]
+  },
+  "1100": {
+   "jaarrond": 4376,
+   "gbif_nu": 4399,
+   "verschil": -23,
+   "maandband": [
+    4376,
+    4376
+   ]
+  },
+  "1168": {
+   "jaarrond": 3866,
+   "gbif_nu": 4431,
+   "verschil": -565,
+   "maandband": [
+    3866,
+    3866
+   ]
+  },
+  "1102": {
+   "jaarrond": 3424,
+   "gbif_nu": 3169,
+   "verschil": 255,
+   "maandband": [
+    3424,
+    3424
+   ]
+  },
+  "1353": {
+   "jaarrond": 3036,
+   "gbif_nu": 3611,
+   "verschil": -575,
+   "maandband": [
+    3486,
+    3486
+   ]
+  }
+ },
+ "oordeel": "12/12 maanden binnen de band; landelijk totaal sluit (70.265 tegen 70.264). Steekproefvakken 1037 (+427), 1100 (-23), 1168 (-565), 1102 (+255) en 1353 (-575) wijken af terwijl het totaal sluit: hetzelfde patroon als bij sp021, een verschil in vaktoewijzing tussen de bbox-zoekvraag en de kaartgenerator, geen tellingverschil. Vak 1353 telt in de maandlaag 3.486 tegen 3.036 in de jaarlaag (verschillende peildata of toewijzing). Geen datacorrectie; onder B01-8.",
+ "kaartdata_gewijzigd": false,
+ "privacy": "alleen geaggregeerde vaktotalen, geen locaties of waarnemingen"
+}

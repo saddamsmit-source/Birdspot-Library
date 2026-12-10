@@ -1,0 +1,195 @@
+{
+ "_uitleg": "Kaartcontrole sp016 Grote Bonte Specht: taxon, totalen, maandbanden en zes vakken. Filters en werkwijze als b01–b09.",
+ "bronmomenten": {
+  "jaarrondlaag": "08-11-2026",
+  "maandlaag": "03-12-2026",
+  "controle": "09-12-2026"
+ },
+ "gbifKeys": {
+  "sp016": {
+   "key": 2477968,
+   "naam": "Dendrocopos major (Linnaeus, 1758)",
+   "status": "ACCEPTED",
+   "herkomst": "src/data/speciesDistribution.js; api.gbif.org/v1/species/2477968 (opgeslagen kopie 01-11-2026)"
+  }
+ },
+ "filters": "taxonKey=2477968, country=NL, datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e, year=2020,2025, hasGeospatialIssue=false",
+ "bewijsgrenzen": "GBIF live opgevraagd op 09-12-2026 via WebFetch. Vakgrenzen in de query inclusief; een melding op een vakgrens kan in twee vakken meetellen. Geen locaties of individuele waarnemingen vastgelegd. Tellingen tonen afwijkingen, niet de oorzaak.",
+ "totaal2020_2025": {
+  "sp016": 32181
+ },
+ "jaarrond_som": {
+  "sp016": 32181
+ },
+ "jaarrond_vakken": 90,
+ "maanden": {
+  "sp016": [
+   {
+    "maand": 1,
+    "gbif": 2731,
+    "zichtbaar": 2675,
+    "afgeschermdeVakken": 23,
+    "ondergrens": 2698,
+    "bovengrens": 2767,
+    "binnenBand": true
+   },
+   {
+    "maand": 2,
+    "gbif": 2559,
+    "zichtbaar": 2529,
+    "afgeschermdeVakken": 16,
+    "ondergrens": 2545,
+    "bovengrens": 2593,
+    "binnenBand": true
+   },
+   {
+    "maand": 3,
+    "gbif": 3337,
+    "zichtbaar": 3293,
+    "afgeschermdeVakken": 18,
+    "ondergrens": 3311,
+    "bovengrens": 3365,
+    "binnenBand": true
+   },
+   {
+    "maand": 4,
+    "gbif": 3600,
+    "zichtbaar": 3555,
+    "afgeschermdeVakken": 18,
+    "ondergrens": 3573,
+    "bovengrens": 3627,
+    "binnenBand": true
+   },
+   {
+    "maand": 5,
+    "gbif": 3868,
+    "zichtbaar": 3849,
+    "afgeschermdeVakken": 9,
+    "ondergrens": 3858,
+    "bovengrens": 3885,
+    "binnenBand": true
+   },
+   {
+    "maand": 6,
+    "gbif": 2635,
+    "zichtbaar": 2587,
+    "afgeschermdeVakken": 17,
+    "ondergrens": 2604,
+    "bovengrens": 2655,
+    "binnenBand": true
+   },
+   {
+    "maand": 7,
+    "gbif": 2135,
+    "zichtbaar": 2099,
+    "afgeschermdeVakken": 17,
+    "ondergrens": 2116,
+    "bovengrens": 2167,
+    "binnenBand": true
+   },
+   {
+    "maand": 8,
+    "gbif": 2137,
+    "zichtbaar": 2097,
+    "afgeschermdeVakken": 16,
+    "ondergrens": 2113,
+    "bovengrens": 2161,
+    "binnenBand": true
+   },
+   {
+    "maand": 9,
+    "gbif": 2230,
+    "zichtbaar": 2182,
+    "afgeschermdeVakken": 22,
+    "ondergrens": 2204,
+    "bovengrens": 2270,
+    "binnenBand": true
+   },
+   {
+    "maand": 10,
+    "gbif": 2571,
+    "zichtbaar": 2542,
+    "afgeschermdeVakken": 15,
+    "ondergrens": 2557,
+    "bovengrens": 2602,
+    "binnenBand": true
+   },
+   {
+    "maand": 11,
+    "gbif": 2067,
+    "zichtbaar": 2012,
+    "afgeschermdeVakken": 21,
+    "ondergrens": 2033,
+    "bovengrens": 2096,
+    "binnenBand": true
+   },
+   {
+    "maand": 12,
+    "gbif": 2311,
+    "zichtbaar": 2267,
+    "afgeschermdeVakken": 21,
+    "ondergrens": 2288,
+    "bovengrens": 2351,
+    "binnenBand": true
+   }
+  ]
+ },
+ "steekproef_zes_vakken": [
+  {
+   "vak": 1037,
+   "gbif": 2317,
+   "jaarrond": 2456,
+   "maandlaag_som": 2456,
+   "maandlaag_afgeschermd": 0,
+   "verschil_jaarrond": 139,
+   "oordeel": "app hoger (+139); hoogste vak van de soort"
+  },
+  {
+   "vak": 1168,
+   "gbif": 2253,
+   "jaarrond": 1853,
+   "maandlaag_som": 1853,
+   "maandlaag_afgeschermd": 0,
+   "verschil_jaarrond": -400,
+   "oordeel": "app lager (−400); terugkerend laag vak (eerder Bosuil, Steenuil, Ransuil)"
+  },
+  {
+   "vak": 1102,
+   "gbif": 1866,
+   "jaarrond": 1832,
+   "maandlaag_som": 1832,
+   "maandlaag_afgeschermd": 0,
+   "verschil_jaarrond": -34,
+   "oordeel": "app iets lager (−34)"
+  },
+  {
+   "vak": 1166,
+   "gbif": 442,
+   "jaarrond": 262,
+   "maandlaag_som": 262,
+   "maandlaag_afgeschermd": 0,
+   "verschil_jaarrond": -180,
+   "oordeel": "app lager (−180); ligt direct onder 1102"
+  },
+  {
+   "vak": 1039,
+   "gbif": 1050,
+   "jaarrond": 1397,
+   "maandlaag_som": 1397,
+   "maandlaag_afgeschermd": 0,
+   "verschil_jaarrond": 347,
+   "oordeel": "app hoger (+347)"
+  },
+  {
+   "vak": 1103,
+   "gbif": 856,
+   "jaarrond": 1019,
+   "maandlaag_som": 1019,
+   "maandlaag_afgeschermd": 0,
+   "verschil_jaarrond": 163,
+   "oordeel": "app hoger (+163); ligt direct onder 1039"
+  }
+ ],
+ "aanvulling": "Geen verifieerbare aanvulling vastgesteld. De totalen komen overeen (GBIF 32.181 = jaarrondsom 32.181); zes onderzochte vakken wijken af. Oorzaak en volledigheid blijven open onder B10-10 en B01-8. Geen kaartdata gewijzigd; persoonlijke waarnemingen niet geraakt.",
+ "conclusie": "Taxon klopt (2477968, ACCEPTED). Totaal exact: GBIF 32181 = jaarrondsom 32181 (90 vakken). Maandlaag: 12/12 maandtotalen binnen de band (bandbreedte; afgeschermde vakken tellen 1–4). Vakken: 6/6 afwijkend, in beide richtingen (+139, −400, −34, −180, +347, +163); maandlaag per vak gelijk aan jaarrond. Het gelijke totaal bij ongelijke vakken geeft een aanwijzing voor een mogelijke verschuiving in de vaktoewijzing; oorzaak en volledigheid blijven open onder B10-10 en B01-8. Geen verifieerbare aanvulling vastgesteld. Vak 1168 is opnieuw laag."
+}

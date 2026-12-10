@@ -1,0 +1,201 @@
+{
+ "_uitleg": "Kaartcontrole sp017 Kleine Bonte Specht: taxon, totalen, maandbanden en zes vakken. Filters en werkwijze als b01–b10.",
+ "bronmomenten": {
+  "jaarrondlaag": "08-11-2026",
+  "maandlaag": "03-12-2026",
+  "controle": "09-12-2026"
+ },
+ "gbifKeys": {
+  "sp017": {
+   "key": 9015784,
+   "naam": "Dryobates minor (Linnaeus, 1758)",
+   "status": "ACCEPTED",
+   "herkomst": "src/data/speciesDistribution.js; api.gbif.org/v1/species/9015784 (opgeslagen kopie 27-11-2026)"
+  }
+ },
+ "filters": "taxonKey=9015784, country=NL, datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e, year=2020,2025, hasGeospatialIssue=false",
+ "bewijsgrenzen": "GBIF live opgevraagd op 09-12-2026 via WebFetch. Vakgrenzen in de query inclusief. De jaarrondlaag toont alleen vakken met minstens 5 meldingen (MAP_MIN_RECORDS); de maandlaag schermt vakken met 1–4 meldingen af. Geen locaties of individuele waarnemingen vastgelegd.",
+ "totaal2020_2025": {
+  "sp017": 1635
+ },
+ "jaarrond_som": {
+  "sp017": 1584
+ },
+ "jaarrond_vakken": 45,
+ "maanden": {
+  "sp017": [
+   {
+    "maand": 1,
+    "gbif": 92,
+    "zichtbaar": 34,
+    "afgeschermdeVakken": 32,
+    "ondergrens": 66,
+    "bovengrens": 162,
+    "binnenBand": true
+   },
+   {
+    "maand": 2,
+    "gbif": 155,
+    "zichtbaar": 111,
+    "afgeschermdeVakken": 28,
+    "ondergrens": 139,
+    "bovengrens": 223,
+    "binnenBand": true
+   },
+   {
+    "maand": 3,
+    "gbif": 280,
+    "zichtbaar": 235,
+    "afgeschermdeVakken": 21,
+    "ondergrens": 256,
+    "bovengrens": 319,
+    "binnenBand": true
+   },
+   {
+    "maand": 4,
+    "gbif": 264,
+    "zichtbaar": 218,
+    "afgeschermdeVakken": 21,
+    "ondergrens": 239,
+    "bovengrens": 302,
+    "binnenBand": true
+   },
+   {
+    "maand": 5,
+    "gbif": 153,
+    "zichtbaar": 91,
+    "afgeschermdeVakken": 31,
+    "ondergrens": 122,
+    "bovengrens": 215,
+    "binnenBand": true
+   },
+   {
+    "maand": 6,
+    "gbif": 109,
+    "zichtbaar": 52,
+    "afgeschermdeVakken": 28,
+    "ondergrens": 80,
+    "bovengrens": 164,
+    "binnenBand": true
+   },
+   {
+    "maand": 7,
+    "gbif": 92,
+    "zichtbaar": 28,
+    "afgeschermdeVakken": 32,
+    "ondergrens": 60,
+    "bovengrens": 156,
+    "binnenBand": true
+   },
+   {
+    "maand": 8,
+    "gbif": 105,
+    "zichtbaar": 56,
+    "afgeschermdeVakken": 25,
+    "ondergrens": 81,
+    "bovengrens": 156,
+    "binnenBand": true
+   },
+   {
+    "maand": 9,
+    "gbif": 126,
+    "zichtbaar": 87,
+    "afgeschermdeVakken": 21,
+    "ondergrens": 108,
+    "bovengrens": 171,
+    "binnenBand": true
+   },
+   {
+    "maand": 10,
+    "gbif": 107,
+    "zichtbaar": 57,
+    "afgeschermdeVakken": 22,
+    "ondergrens": 79,
+    "bovengrens": 145,
+    "binnenBand": true
+   },
+   {
+    "maand": 11,
+    "gbif": 68,
+    "zichtbaar": 16,
+    "afgeschermdeVakken": 24,
+    "ondergrens": 40,
+    "bovengrens": 112,
+    "binnenBand": true
+   },
+   {
+    "maand": 12,
+    "gbif": 84,
+    "zichtbaar": 28,
+    "afgeschermdeVakken": 26,
+    "ondergrens": 54,
+    "bovengrens": 132,
+    "binnenBand": true
+   }
+  ]
+ },
+ "steekproef_zes_vakken": [
+  {
+   "vak": 1295,
+   "gbif": 120,
+   "jaarrond": 149,
+   "maandband": [
+    114,
+    123
+   ],
+   "oordeel": "jaarrond hoger (+29); maandband 114–123 bevat GBIF"
+  },
+  {
+   "vak": 1103,
+   "gbif": 74,
+   "jaarrond": 103,
+   "maandband": [
+    93,
+    96
+   ],
+   "oordeel": "jaarrond hoger (+29); maandband 93–96 ook boven GBIF"
+  },
+  {
+   "vak": 1102,
+   "gbif": 100,
+   "jaarrond": 89,
+   "maandband": [
+    79,
+    97
+   ],
+   "oordeel": "jaarrond lager (−11); maandband 79–97 net onder GBIF"
+  },
+  {
+   "vak": 1168,
+   "gbif": 103,
+   "jaarrond": 75,
+   "maandband": [
+    68,
+    86
+   ],
+   "oordeel": "jaarrond lager (−28); maandband 68–86 onder GBIF; terugkerend laag vak"
+  },
+  {
+   "vak": 1166,
+   "gbif": 2,
+   "jaarrond": null,
+   "maandband": [
+    2,
+    8
+   ],
+   "oordeel": "GBIF 2: onder de jaarronddrempel van 5 (geen stip), maandband 2–8 bevat GBIF; consistent"
+  },
+  {
+   "vak": 1039,
+   "gbif": 26,
+   "jaarrond": 31,
+   "maandband": [
+    14,
+    41
+   ],
+   "oordeel": "jaarrond hoger (+5); maandband 14–41 bevat GBIF"
+  }
+ ],
+ "aanvulling": "Geen verifieerbare aanvulling vastgesteld. Geen kaartdata gewijzigd; persoonlijke waarnemingen en gevoelige locaties niet geraakt.",
+ "conclusie": "Taxon klopt (9015784, ACCEPTED). Totaal: GBIF 1635 tegen jaarrondsom 1584 (45 vakken); verschil 51, waarschijnlijk vakken onder de drempel van 5, niet exact te toetsen. Maandlaag: 12/12 maandtotalen binnen de band. Vakken: jaarrond 1/6 consistent (1166 onder de drempel), 5/6 afwijkend (+29, +29, −11, −28, +5); maandband bevat GBIF in 3/6 (1295, 1166, 1039). 1168 opnieuw laag. Aanwijzing voor een mogelijke verschuiving in de vaktoewijzing; oorzaak en volledigheid open onder B11-9 en B01-8."
+}

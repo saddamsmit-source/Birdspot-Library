@@ -1,0 +1,260 @@
+{
+ "_uitleg": "Bandbreedtecontrole maandtotalen sp013 en vakniveau-steekproef; filters en werkwijze als b01/b05/b06. Raadpleging api.gbif.org via WebFetch op 08-12-2026.",
+ "bronmomenten": {
+  "jaarrondlaag": "08-11-2026",
+  "maandlaag": "03-12-2026",
+  "controle": "08-12-2026"
+ },
+ "gbifKeys": {
+  "sp013": {
+   "key": 9282206,
+   "naam": "Strix aluco Linnaeus, 1758",
+   "status": "ACCEPTED",
+   "herkomst": "src/data/speciesDistribution.js; api.gbif.org/v1/species/9282206"
+  }
+ },
+ "filters": "taxonKey=9282206, country=NL, datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e, year=2020,2025, hasGeospatialIssue=false",
+ "totaal2020_2025": {
+  "sp013": 1539
+ },
+ "jaarrond_som": {
+  "sp013": 1497
+ },
+ "maanden": {
+  "sp013": [
+   {
+    "maand": 1,
+    "gbif": 159,
+    "zichtbaar": 98,
+    "afgeschermdeVakken": 27,
+    "ondergrens": 125,
+    "bovengrens": 206,
+    "binnenBand": true
+   },
+   {
+    "maand": 2,
+    "gbif": 139,
+    "zichtbaar": 83,
+    "afgeschermdeVakken": 25,
+    "ondergrens": 108,
+    "bovengrens": 183,
+    "binnenBand": true
+   },
+   {
+    "maand": 3,
+    "gbif": 133,
+    "zichtbaar": 89,
+    "afgeschermdeVakken": 28,
+    "ondergrens": 117,
+    "bovengrens": 201,
+    "binnenBand": true
+   },
+   {
+    "maand": 4,
+    "gbif": 138,
+    "zichtbaar": 79,
+    "afgeschermdeVakken": 32,
+    "ondergrens": 111,
+    "bovengrens": 207,
+    "binnenBand": true
+   },
+   {
+    "maand": 5,
+    "gbif": 151,
+    "zichtbaar": 88,
+    "afgeschermdeVakken": 31,
+    "ondergrens": 119,
+    "bovengrens": 212,
+    "binnenBand": true
+   },
+   {
+    "maand": 6,
+    "gbif": 136,
+    "zichtbaar": 78,
+    "afgeschermdeVakken": 29,
+    "ondergrens": 107,
+    "bovengrens": 194,
+    "binnenBand": true
+   },
+   {
+    "maand": 7,
+    "gbif": 113,
+    "zichtbaar": 66,
+    "afgeschermdeVakken": 24,
+    "ondergrens": 90,
+    "bovengrens": 162,
+    "binnenBand": true
+   },
+   {
+    "maand": 8,
+    "gbif": 133,
+    "zichtbaar": 85,
+    "afgeschermdeVakken": 25,
+    "ondergrens": 110,
+    "bovengrens": 185,
+    "binnenBand": true
+   },
+   {
+    "maand": 9,
+    "gbif": 122,
+    "zichtbaar": 69,
+    "afgeschermdeVakken": 30,
+    "ondergrens": 99,
+    "bovengrens": 189,
+    "binnenBand": true
+   },
+   {
+    "maand": 10,
+    "gbif": 96,
+    "zichtbaar": 37,
+    "afgeschermdeVakken": 29,
+    "ondergrens": 66,
+    "bovengrens": 153,
+    "binnenBand": true
+   },
+   {
+    "maand": 11,
+    "gbif": 114,
+    "zichtbaar": 66,
+    "afgeschermdeVakken": 20,
+    "ondergrens": 86,
+    "bovengrens": 146,
+    "binnenBand": true
+   },
+   {
+    "maand": 12,
+    "gbif": 105,
+    "zichtbaar": 68,
+    "afgeschermdeVakken": 22,
+    "ondergrens": 90,
+    "bovengrens": 156,
+    "binnenBand": true
+   }
+  ]
+ },
+ "maandtotalen_binnen_band": {
+  "sp013": "12/12"
+ },
+ "vakniveau_intern": {
+  "sp013": {
+   "cellen": 69,
+   "ok": 34,
+   "onderDrempelConsistent": 21,
+   "afwijkend": 14,
+   "afwijkende_vakken": [
+    1038,
+    1042,
+    1043,
+    1100,
+    1102,
+    1107,
+    1228,
+    1230,
+    1294,
+    1295,
+    1296,
+    1358,
+    1359,
+    1360
+   ]
+  }
+ },
+ "steekproef_vier_vakken": [
+  {
+   "vak": 1168,
+   "lat": "51.83578–52.05249",
+   "lon": "5.62500–5.97656",
+   "gbif": 171,
+   "jaarrond": 162,
+   "maanden": "162 (geen afscherming)",
+   "per_maand_app_vs_gbif": {
+    "1": [
+     23,
+     23
+    ],
+    "2": [
+     24,
+     25
+    ],
+    "3": [
+     12,
+     13
+    ],
+    "4": [
+     7,
+     9
+    ],
+    "5": [
+     9,
+     9
+    ],
+    "6": [
+     5,
+     8
+    ],
+    "7": [
+     7,
+     7
+    ],
+    "8": [
+     9,
+     9
+    ],
+    "9": [
+     13,
+     14
+    ],
+    "10": [
+     13,
+     13
+    ],
+    "11": [
+     20,
+     20
+    ],
+    "12": [
+     20,
+     21
+    ]
+   },
+   "oordeel": "beide lagen 162 tegen 171 in GBIF: verschil in 6 maanden (feb +1, mrt +1, apr +2, jun +3, sep +1, dec +1), samen 9 waarnemingen; oorzaak open onder B01-8",
+   "verschil_per_maand": {
+    "2": 1,
+    "3": 1,
+    "4": 2,
+    "6": 3,
+    "9": 1,
+    "12": 1
+   }
+  },
+  {
+   "vak": 1100,
+   "lat": "52.05249–52.26816",
+   "lon": "4.21875–4.57031",
+   "gbif": 150,
+   "jaarrond": 151,
+   "maanden": "150",
+   "oordeel": "maandlaag exact; jaarrond 151 tegen 150 (1 te hoog), dus afwijkend"
+  },
+  {
+   "vak": 1038,
+   "lat": "52.26816–52.48278",
+   "lon": "4.92188–5.27344",
+   "gbif": 21,
+   "jaarrond": 42,
+   "maanden": "13–22",
+   "oordeel": "maandlaag past; jaarrond 2x te hoog (vaktoewijzing jaarrondlaag)"
+  },
+  {
+   "vak": 1360,
+   "lat": "51.17934–51.39921",
+   "lon": "5.62500–5.97656",
+   "gbif": 28,
+   "jaarrond": 11,
+   "maanden": "24–36",
+   "oordeel": "maandlaag past; jaarrond 17 te laag"
+  }
+ ],
+ "conclusie": "Maandlaag: 12/12 maandtotalen binnen de band; 3/4 onderzochte vakken passen; vak 1168 telt in beide lagen 162 tegen 171 in GBIF (6 maanden, samen 9). Jaarrondlaag: som 1497 tegen 1539; 4/4 onderzochte vakken wijken af (1168 −9, 1100 +1, 1038 +21, 1360 −17). Oorzaak open onder B01-8. Geen kaartdata gewijzigd.",
+ "bewijsgrenzen": "GBIF-tellingen zijn live opgevraagd op 08-12-2026 met WebFetch; de app-lagen hebben peildata 08-11-2026 (jaarrond) en 03-12-2026 (maand). Vakgrenzen in de query zijn inclusief; records precies op een vakgrens kunnen in twee vakken meetellen. hasCoordinate, occurrenceStatus en license zijn weggelaten wegens URL-lengte (equivalent aangetoond in B01). De controle zegt niets over de oorzaak van verschillen."
+}

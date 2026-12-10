@@ -1,0 +1,188 @@
+{
+ "soort": "sp021 Pica pica",
+ "taxon": {
+  "gbif_key": 5229490,
+  "status": "ACCEPTED",
+  "opgeslagen_kopie": "2026-11-01"
+ },
+ "filters": {
+  "datasetKey": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "country": "NL",
+  "year": "2020,2025",
+  "hasGeospatialIssue": false
+ },
+ "peildata": {
+  "jaarrond": "2026-11-08",
+  "maand": "2026-12-03",
+  "gbif_herhaling": "2026-12-10"
+ },
+ "drempel": {
+  "jaarlaag": ">=5 per vak",
+  "maandlaag": "vakken met 1-4 afgeschermd; band = zichtbaar + afgeschermd x 1..4"
+ },
+ "jaarrond": {
+  "vakken": 91,
+  "som": 52258,
+  "gbif_totaal": 52261
+ },
+ "maanden": [
+  {
+   "maand": 1,
+   "gbif": 4866,
+   "band": [
+    4837,
+    4906
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 2,
+   "gbif": 4437,
+   "band": [
+    4418,
+    4469
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 3,
+   "gbif": 5369,
+   "band": [
+    5331,
+    5391
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 4,
+   "gbif": 6187,
+   "band": [
+    6170,
+    6215
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 5,
+   "gbif": 5802,
+   "band": [
+    5783,
+    5825
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 6,
+   "gbif": 3827,
+   "band": [
+    3803,
+    3860
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 7,
+   "gbif": 3247,
+   "band": [
+    3220,
+    3274
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 8,
+   "gbif": 2815,
+   "band": [
+    2787,
+    2847
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 9,
+   "gbif": 3503,
+   "band": [
+    3471,
+    3534
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 10,
+   "gbif": 4317,
+   "band": [
+    4297,
+    4354
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 11,
+   "gbif": 3711,
+   "band": [
+    3689,
+    3737
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 12,
+   "gbif": 4180,
+   "band": [
+    4159,
+    4207
+   ],
+   "binnen_band": true
+  }
+ ],
+ "steekproefvakken": {
+  "1037": {
+   "jaarrond": 7353,
+   "gbif_nu": 7006,
+   "verschil": 347,
+   "maandband": [
+    7353,
+    7353
+   ]
+  },
+  "1100": {
+   "jaarrond": 3540,
+   "gbif_nu": 3553,
+   "verschil": -13,
+   "maandband": [
+    3556,
+    3556
+   ]
+  },
+  "1168": {
+   "jaarrond": 3135,
+   "gbif_nu": 3545,
+   "verschil": -410,
+   "maandband": [
+    3135,
+    3135
+   ]
+  },
+  "1102": {
+   "jaarrond": 2984,
+   "gbif_nu": 2648,
+   "verschil": 336,
+   "maandband": [
+    2984,
+    2984
+   ]
+  },
+  "1038": {
+   "jaarrond": 2496,
+   "gbif_nu": 2205,
+   "verschil": 291,
+   "maandband": [
+    2496,
+    2496
+   ]
+  }
+ },
+ "oordeel": "12/12 maanden binnen de band; landelijk totaal sluit (52.261 tegen 52.258). Vak 1100 wijkt 13 af; 1037 (+347), 1168 (-410), 1102 (+336) en 1038 (+291) wijken sterk af terwijl het totaal sluit. Dat wijst op een verschil in vaktoewijzing tussen de bbox-zoekvraag en de kaartgenerator, niet op een tellingverschil. Geen datacorrectie; onder B01-8.",
+ "kaartdata_gewijzigd": false,
+ "privacy": "alleen geaggregeerde vaktotalen, geen locaties of waarnemingen"
+}

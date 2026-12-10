@@ -1,0 +1,165 @@
+{
+ "basis": "9fcd20a3ec3702e5f6e0d0d1774df1fb54f67297",
+ "routes": {
+  "sp019>sp018-390|Mannetje": {
+   "eerste_suggestie_voor": "Vergelijk met Zwarte Specht",
+   "rijen_voor": 6,
+   "koptekening_voor": "Koptekening\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+   "eerste_suggestie_na": "Vergelijk met Zwarte Specht",
+   "rijen_na": 6,
+   "koptekening_na": "Koptekening\tRode kruin; volwassen met zwart oogmasker, mannetje met rood in de baardstreep\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+   "tabelkop_na": "",
+   "rol_vs_tabel": "conform"
+  },
+  "sp019>sp018-390|Vrouwtje": {
+   "eerste_suggestie_voor": "Vergelijk met Zwarte Specht",
+   "rijen_voor": 6,
+   "koptekening_voor": "Koptekening\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+   "eerste_suggestie_na": "Vergelijk met Zwarte Specht",
+   "rijen_na": 6,
+   "koptekening_na": "Koptekening\tRode kruin; volwassen met zwart oogmasker, mannetje met rood in de baardstreep\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+   "tabelkop_na": "",
+   "rol_vs_tabel": "conform"
+  },
+  "sp019>sp018-390|In vlucht": {
+   "eerste_suggestie_voor": "Vergelijk met Zwarte Specht",
+   "rijen_voor": 5,
+   "koptekening_voor": null,
+   "eerste_suggestie_na": "Vergelijk met Zwarte Specht",
+   "rijen_na": 5,
+   "koptekening_na": null,
+   "tabelkop_na": "",
+   "rol_vs_tabel": "conform"
+  },
+  "sp019>sp018-390|Juveniel": {
+   "eerste_suggestie_voor": "Vergelijk met Zwarte Specht",
+   "rijen_voor": 6,
+   "koptekening_voor": "Koptekening\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+   "eerste_suggestie_na": "Vergelijk met Zwarte Specht",
+   "rijen_na": 6,
+   "koptekening_na": "Koptekening\tRode kruin; volwassen met zwart oogmasker, mannetje met rood in de baardstreep\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+   "tabelkop_na": "Mannetje",
+   "rol_vs_tabel": "B13-5 appspoor: volwassen zitpaar onder Juveniel"
+  },
+  "sp018>sp019-390|Mannetje": {
+   "eerste_suggestie_voor": "Vergelijk met Groene Specht",
+   "rijen_voor": 6,
+   "koptekening_voor": "Koptekening\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep",
+   "eerste_suggestie_na": "Vergelijk met Groene Specht",
+   "rijen_na": 6,
+   "koptekening_na": "Koptekening\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood\tRode kruin; volwassen met zwart oogmasker, mannetje met rood in de baardstreep",
+   "tabelkop_na": "",
+   "rol_vs_tabel": "conform"
+  },
+  "sp018>sp019-390|Vrouwtje": {
+   "eerste_suggestie_voor": "Vergelijk met Groene Specht",
+   "rijen_voor": 6,
+   "koptekening_voor": "Koptekening\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep",
+   "eerste_suggestie_na": "Vergelijk met Groene Specht",
+   "rijen_na": 6,
+   "koptekening_na": "Koptekening\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood\tRode kruin; volwassen met zwart oogmasker, mannetje met rood in de baardstreep",
+   "tabelkop_na": "",
+   "rol_vs_tabel": "conform"
+  },
+  "sp018>sp019-390|In vlucht": {
+   "eerste_suggestie_voor": "Vergelijk met Groene Specht",
+   "rijen_voor": 5,
+   "koptekening_voor": null,
+   "eerste_suggestie_na": "Vergelijk met Groene Specht",
+   "rijen_na": 5,
+   "koptekening_na": null,
+   "tabelkop_na": "",
+   "rol_vs_tabel": "conform"
+  },
+  "sp018>sp019-390|Juveniel": {
+   "eerste_suggestie_voor": "Vergelijk met Groene Specht",
+   "rijen_voor": 6,
+   "koptekening_voor": "Koptekening\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep",
+   "eerste_suggestie_na": "Vergelijk met Groene Specht",
+   "rijen_na": 6,
+   "koptekening_na": "Koptekening\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood\tRode kruin; volwassen met zwart oogmasker, mannetje met rood in de baardstreep",
+   "tabelkop_na": "Mannetje",
+   "rol_vs_tabel": "B13-5 appspoor: volwassen zitpaar onder Juveniel"
+  },
+  "sp019>sp018-320|Mannetje": {
+   "eerste_suggestie_voor": "Vergelijk met Zwarte Specht",
+   "rijen_voor": 6,
+   "koptekening_voor": "Koptekening\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+   "eerste_suggestie_na": "Vergelijk met Zwarte Specht",
+   "rijen_na": 6,
+   "koptekening_na": "Koptekening\tRode kruin; volwassen met zwart oogmasker, mannetje met rood in de baardstreep\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+   "tabelkop_na": "",
+   "rol_vs_tabel": "conform"
+  },
+  "sp019>sp018-320|Vrouwtje": {
+   "eerste_suggestie_voor": "Vergelijk met Zwarte Specht",
+   "rijen_voor": 6,
+   "koptekening_voor": "Koptekening\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+   "eerste_suggestie_na": "Vergelijk met Zwarte Specht",
+   "rijen_na": 6,
+   "koptekening_na": "Koptekening\tRode kruin; volwassen met zwart oogmasker, mannetje met rood in de baardstreep\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+   "tabelkop_na": "",
+   "rol_vs_tabel": "conform"
+  },
+  "sp019>sp018-320|In vlucht": {
+   "eerste_suggestie_voor": "Vergelijk met Zwarte Specht",
+   "rijen_voor": 5,
+   "koptekening_voor": null,
+   "eerste_suggestie_na": "Vergelijk met Zwarte Specht",
+   "rijen_na": 5,
+   "koptekening_na": null,
+   "tabelkop_na": "",
+   "rol_vs_tabel": "conform"
+  },
+  "sp019>sp018-320|Juveniel": {
+   "eerste_suggestie_voor": "Vergelijk met Zwarte Specht",
+   "rijen_voor": 6,
+   "koptekening_voor": "Koptekening\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+   "eerste_suggestie_na": "Vergelijk met Zwarte Specht",
+   "rijen_na": 6,
+   "koptekening_na": "Koptekening\tRode kruin; volwassen met zwart oogmasker, mannetje met rood in de baardstreep\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+   "tabelkop_na": "Mannetje",
+   "rol_vs_tabel": "B13-5 appspoor: volwassen zitpaar onder Juveniel"
+  },
+  "sp018>sp019-320|Mannetje": {
+   "eerste_suggestie_voor": "Vergelijk met Groene Specht",
+   "rijen_voor": 6,
+   "koptekening_voor": "Koptekening\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep",
+   "eerste_suggestie_na": "Vergelijk met Groene Specht",
+   "rijen_na": 6,
+   "koptekening_na": "Koptekening\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood\tRode kruin; volwassen met zwart oogmasker, mannetje met rood in de baardstreep",
+   "tabelkop_na": "",
+   "rol_vs_tabel": "conform"
+  },
+  "sp018>sp019-320|Vrouwtje": {
+   "eerste_suggestie_voor": "Vergelijk met Groene Specht",
+   "rijen_voor": 6,
+   "koptekening_voor": "Koptekening\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep",
+   "eerste_suggestie_na": "Vergelijk met Groene Specht",
+   "rijen_na": 6,
+   "koptekening_na": "Koptekening\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood\tRode kruin; volwassen met zwart oogmasker, mannetje met rood in de baardstreep",
+   "tabelkop_na": "",
+   "rol_vs_tabel": "conform"
+  },
+  "sp018>sp019-320|In vlucht": {
+   "eerste_suggestie_voor": "Vergelijk met Groene Specht",
+   "rijen_voor": 5,
+   "koptekening_voor": null,
+   "eerste_suggestie_na": "Vergelijk met Groene Specht",
+   "rijen_na": 5,
+   "koptekening_na": null,
+   "tabelkop_na": "",
+   "rol_vs_tabel": "conform"
+  },
+  "sp018>sp019-320|Juveniel": {
+   "eerste_suggestie_voor": "Vergelijk met Groene Specht",
+   "rijen_voor": 6,
+   "koptekening_voor": "Koptekening\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep",
+   "eerste_suggestie_na": "Vergelijk met Groene Specht",
+   "rijen_na": 6,
+   "koptekening_na": "Koptekening\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood\tRode kruin; volwassen met zwart oogmasker, mannetje met rood in de baardstreep",
+   "tabelkop_na": "Mannetje",
+   "rol_vs_tabel": "B13-5 appspoor: volwassen zitpaar onder Juveniel"
+  }
+ }
+}
