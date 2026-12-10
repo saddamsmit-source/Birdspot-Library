@@ -239,9 +239,22 @@
    "bereik": "sp021",
    "datum": "2026-12-10",
    "dossier": "docs/catalogus/CATALOGUS_B15_SP021_2026-12-10_DRAFT.md",
-   "status": "DRAFT — WACHT OP AKKOORD",
+   "status": "B15-R1 — kandidaat ter onafhankelijke controle",
    "release": "HOLD",
-   "basis": "e6ec392ff99b6d11403d9c505ece4a685db3e99f"
+   "basis": "e6ec392ff99b6d11403d9c505ece4a685db3e99f",
+   "ci": "63/64 op d260c8064760dc8335247c24622c86f45fbc0383; soortkaart 360 px dark 2× installatiefout",
+   "r1": {
+    "datum": "2026-12-10",
+    "basis": "d260c8064760dc8335247c24622c86f45fbc0383",
+    "status": "KANDIDAAT TER ONAFHANKELIJKE CONTROLE",
+    "bewijs": "docs/catalogus/b15/r1/",
+    "besluiten": [
+     "B15-3 filter bos verwijderd (alleen sp021)",
+     "B15-5 gewicht ca. 180–270 g akkoord, NL-reeks ontbreekt",
+     "B15-6 fototip eigenaartekst",
+     "B15-4 Grote Bonte Specht blijft voorstel"
+    ]
+   }
   }
  ],
  "soorten": {
@@ -778,9 +791,9 @@
    "uitkomst": {
     "identiteit": "VERIFIED (GBIF 5229490)",
     "herkenning": "GECORRIGEERD (bouw, snavel, witte buik en schoudervelden, lange staart, glans bij goed licht, witte handvleugel); keyMarks ongewijzigd",
-    "maten": "Lengte ca. 45–50 cm en spanwijdte ca. 50–60 cm ongewijzigd (+LPO); gewicht 200–250 g zonder bron vervangen door ca. 180–270 g (MME beide geslachten + LPO), tegel was al zichtbaar",
-    "kleden": "GECORRIGEERD (Volwassen met geslachtsoverlap; juveniel glans/staart/iris/huid/P9–P10; jaarling ingevuld met duimvleugel, staart, P9–P10 en variatie; adult_f leeg) — Blasco-Zumeta & Heinze, LPO",
-    "leefgebied": "GECORRIGEERD (halfopen landschap, singels, hagen; tuinen en stadsparken; niet in grote bossen; winterslaapplaatsen); filter bos niet gesteund, voorstel B15-3",
+    "maten": "Lengte ca. 45–50 cm en spanwijdte ca. 50–60 cm ongewijzigd (+LPO); gewicht 200–250 g zonder bron vervangen door ca. 180–270 g (MME beide geslachten + LPO), tegel was al zichtbaar; eigenaarakkoord gewicht (B15-5), NL-reeks ontbreekt",
+    "kleden": "GECORRIGEERD (Volwassen met geslachtsoverlap; juveniel glans/staart/iris/huid/P9–P10; jaarling ingevuld met duimvleugel, staart, P9–P10 en variatie; adult_f leeg) — Blasco-Zumeta & Heinze, LPO; R1: jaarling ook behouden handpendekveren en slagpennen, staart behalve middelste veren",
+    "leefgebied": "GECORRIGEERD (broedhabitat halfopen, stedelijke bebouwing, in bossen hooguit randen; winterslaapplaatsen apart); filter bos verwijderd (eigenaarbesluit B15-3)",
     "leefwijze": "GECORRIGEERD (eileg vooral april; nest met verborgen ingang en doornstruiken; dieet met bron; 6 weken bij/in de buurt van ouders; jeugdbendes; roep 4–8 droge tonen; 'tsjak-tsjak' en 'slim en nieuwsgierig' zonder bron vervangen)",
     "status": "Standvogel jan–dec, Algemeen; 47.000–68.000 paren (2018–2020); broed- en wintertrend",
     "vergelijkingen": "Gaai↔Ekster (verborgen) ongewijzigd; Grote Bonte Specht verschillen in critical/similar, geen suggestie (B15-4)",
@@ -790,17 +803,19 @@
    },
    "open": [
     "B15-1",
-    "B15-2",
-    "B15-3",
     "B15-4",
-    "B15-5",
-    "B15-6",
     "B15-7",
     "B15-8",
     "B01-8"
    ],
    "fotoDossier": "B15 §8",
-   "status_catalogus": "kandidaat ter onafhankelijke controle (B15)"
+   "status_catalogus": "kandidaat ter onafhankelijke controle (B15-R1)",
+   "afgedekt_r1": [
+    "B15-2",
+    "B15-3 (besluit)",
+    "B15-5 (besluit)",
+    "B15-6 (besluit)"
+   ]
   }
  },
  "opgeloste_punten": [

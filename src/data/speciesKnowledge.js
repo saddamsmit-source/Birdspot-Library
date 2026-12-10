@@ -10,7 +10,7 @@ const DATA = {
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/ekster",
    "edition": "online soortpagina, live gelezen 10-12-2026",
    "scope": "Nederland",
-   "confirms": "zwart-wit met lange staart; groen-paarse-blauwe glanslaag; bijna geheel witte handvleugel in vlucht; 46–50 cm, spanwijdte 52–60 cm; krassende en schorre geluiden, zachte zang, imitatie; open gebieden met verspreid staande bomen, mijdt boomloos land en dicht bos, vaak dicht bij mensen in tuinen, stadsparken en boerenland; jager-verzamelaar, voedsel bijna altijd op de grond (ongewervelden, kleine zoogdieren, eieren en jongen, hagedissen, bessen, zaden, afval, verkeersslachtoffers); groot overdekt nest met verborgen ingang in vork van hoge boom; 1 broedsel van 5–7 eieren, 17–24 dagen, 22–30 dagen, ongeveer 6 weken in de buurt van de ouders; eileg eind maart tot in juni, vooral april; buiten de broedtijd in groepen, jeugdbendes tot het derde levensjaar; talrijke broedvogel; lijkt op Grote Bonte Specht (niet uitgelegd)",
+   "confirms": "zwart-wit met lange staart; groen-paarse-blauwe glanslaag; bijna geheel witte handvleugel in vlucht; 46–50 cm, spanwijdte 52–60 cm; krassende en schorre geluiden, zachte zang, imitatie; open gebieden met verspreid staande bomen, mijdt boomloos land en dicht bos, vaak dicht bij mensen in tuinen, stadsparken en boerenland; jager-verzamelaar, voedsel bijna altijd op de grond (ongewervelden, kleine zoogdieren, eieren en jongen, hagedissen, bessen, zaden, afval, verkeersslachtoffers); groot overdekt nest met verborgen ingang in vork van hoge boom; 1 broedsel van 5–7 eieren, 17–24 dagen, 22–30 dagen, ongeveer 6 weken in de buurt van de ouders; eileg eind maart tot in juni, vooral april; buiten de broedtijd in groepen, jeugdbendes tot het derde levensjaar; talrijke broedvogel; lijkt op Grote Bonte Specht (niet uitgelegd); geluidsvoorbeelden 'Roep', 'Zang', 'Roep', 'Bedelroep jong' (zonder vermelding van opnemer, licentie of bron)",
    "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
@@ -4222,9 +4222,9 @@ const DATA = {
    "register": "NL07",
    "label": "Blasco-Zumeta en Heinze — Ekster",
    "url": "https://www.blascozumeta.com/specie_files/15490_ENG_Pica_pica_aranzadi.pdf",
-   "edition": "soortfiche (pdf), gelezen 10-12-2026",
+   "edition": "soortfiche 15490 (pdf), p. 1 Moult en Ageing, gelezen 10-12-2026",
    "scope": "Europa",
-   "confirms": "geslachten gelijk; alleen extreme vleugellengtes helpen (man >198 mm, vrouw <178 mm), veel vogels niet te seksen door overlap; volledige rui na het broeden; gedeeltelijke jeugdrui (lichaam, kleine, middelste en enkele binnenste grote dekveren, soms alle; soms ook tertiairen en middelste staartveren), meestal klaar in oktober; jong: grote donkere vlek op 9e–10e handpen, blauwgrijze iris en blauwgrijze kale huid rond het oog; 1e kj/2e kj: ruigrens tussen vernieuwde glanzende vleugelveren en behouden doffere duimvleugel, versleten doffe staart, 9e–10e handpen als juveniel; volwassen: glanzend zonder ruigrens, kleine donkere vlek op 9e–10e handpen, donkere iris, geen kale huid; totale lengte 40–51 cm, staart 16–20 cm",
+   "confirms": "geslachten gelijk; alleen extreme vleugellengtes helpen (man >198 mm, vrouw <178 mm), veel vogels niet te seksen door overlap; volledige rui na het broeden; gedeeltelijke jeugdrui (lichaam, kleine, middelste en enkele binnenste grote dekveren, soms alle; soms ook tertiairen en middelste staartveren), meestal klaar in oktober; jong: grote donkere vlek op 9e–10e handpen, blauwgrijze iris en blauwgrijze kale huid rond het oog; 1e kj/2e kj: ruigrens tussen vernieuwde glanzende vleugelveren en behouden doffere juveniele duimvleugel, handpendekveren en slagpennen, versleten doffe staart, 9e–10e handpen als juveniel; volwassen: glanzend zonder ruigrens, kleine donkere vlek op 9e–10e handpen, donkere iris, geen kale huid; totale lengte 40–51 cm, staart 16–20 cm",
    "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Sociedad de Ciencias Aranzadi"
@@ -4477,7 +4477,7 @@ const DATA = {
    "url": "https://stats.sovon.nl/stats/soort/15490",
    "edition": "Online soortpagina",
    "scope": "Nederland",
-   "confirms": "47.000–68.000 broedparen (2018–2020); wintermaximum 150.000–250.000 (2012/13–2014/15); broed sinds 1990 afname <5%/jr, laatste 12 jaar geen significante verandering; winter sinds 1980 en laatste 12 jaar afname <5%/jr; halfopen landschap met singels en uitgegroeide hagen, bijna overal behalve boomloze landschappen en grote bossen; landelijke stand sinds 1995 'bijzonder stabiel'; eileg eind maart tot in juni, vooral april; 5–7 eieren, 17–24, 22–30 dagen; jongen na uitvliegen nog ongeveer 6 weken met ouders bijeen; winterslaapplaatsen met soms tientallen vogels in dichte bosjes of bomenlanen",
+   "confirms": "47.000–68.000 broedparen (2018–2020); wintermaximum 150.000–250.000 (2012/13–2014/15); broed sinds 1990 afname <5%/jr, laatste 12 jaar geen significante verandering; winter sinds 1980 en laatste 12 jaar afname <5%/jr; halfopen landschap met singels en uitgegroeide hagen, bijna overal behalve boomloze landschappen en grote bossen; landelijke stand sinds 1995 'bijzonder stabiel'; eileg eind maart tot in juni, vooral april; 5–7 eieren, 17–24, 22–30 dagen; jongen na uitvliegen nog ongeveer 6 weken met ouders bijeen; winterslaapplaatsen met soms tientallen vogels in dichte bosjes of bomenlanen; nestelt in halfopen landschap met dichte forse doornstruiken of hoge bomen, ook in hoogspanningsmasten, tegenwoordig weinig meer in bossen (hooguit in randen), des te meer in stedelijke bebouwing; op de hoge gronden sinds 1990 afgenomen, vooral in bosrijke gebieden",
    "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
@@ -5685,7 +5685,7 @@ const DATA = {
     },
     {
      "topic": "leeftijd",
-     "text": "Na de gedeeltelijke jeugdrui, op een scherpe vleugelfoto of in de hand: een ruigrens tussen vernieuwde glanzende vleugelveren en de behouden, doffere duimvleugel, een versleten doffe staart en buitenste twee handpennen met een grote donkere vlek zoals bij jonge vogels. Hoe ver de jeugdrui gaat, varieert.",
+     "text": "Na de gedeeltelijke jeugdrui, als aanvullend kenmerk op een scherpe vleugelfoto of in de hand: een ruigrens tussen vernieuwde glanzende vleugelveren en de behouden, doffere duimvleugel, handpendekveren en slagpennen. De staart is versleten en dof, behalve eventueel vernieuwde middelste staartveren; de buitenste twee handpennen lijken nog op die van jonge vogels. Hoe ver de jeugdrui gaat, varieert.",
      "sources": [
       "BZH_EKSTER"
      ]
@@ -5703,6 +5703,13 @@ const DATA = {
     {
      "kind": "zang",
      "text": "Kan ook zacht zingen en andere vogels nadoen.",
+     "sources": [
+      "VB_EKSTER"
+     ]
+    },
+    {
+     "kind": "bedelroep",
+     "text": "Jonge vogels bedelen; Vogelbescherming geeft een geluidsvoorbeeld 'Bedelroep jong'.",
      "sources": [
       "VB_EKSTER"
      ]
@@ -5850,7 +5857,7 @@ const DATA = {
    "habitat": [
     {
      "topic": "leefgebied",
-     "text": "Halfopen landschap met singels, uitgegroeide hagen en verspreid staande bomen; mijdt boomloos land en dicht of groot bos. De laatste decennia vaak dicht bij mensen in tuinen, stadsparken en op boerenland.",
+     "text": "Broedt in halfopen landschap met singels, uitgegroeide hagen, dichte doornstruiken of hoge bomen, en steeds meer in stedelijke bebouwing, tuinen en stadsparken. In bossen tegenwoordig weinig meer, hooguit aan de randen; mijdt boomloos land en uitgestrekt bos.",
      "sources": [
       "SOV_EKSTER",
       "VB_EKSTER"
@@ -5883,7 +5890,7 @@ const DATA = {
      ],
      "field": "Gewicht",
      "source": "MME: mannetje 210–272 g, vrouwtje 182–214 g. LPO: 180–275 g. Vogelbescherming en Blasco-Zumeta & Heinze geven geen gewicht.",
-     "app": "ca. 180–270 g getoond (was 200–250 g zonder herleidbare bron). De tegel werd al getoond, omdat sp021 geen guideReview-maatfilter heeft."
+     "app": "ca. 180–270 g getoond; eigenaarakkoord 10-12-2026 (B15-5) op deze weergave uit de Franse LPO-band en de Hongaarse MME-waarden per geslacht. Een Nederlandse meetreeks ontbreekt nog."
     },
     {
      "sources": [
@@ -5899,12 +5906,12 @@ const DATA = {
       "VB_EKSTER"
      ],
      "field": "Habitatfilter bos",
-     "source": "Sovon: ontbreekt in grote bossen; Vogelbescherming: mijdt dicht bos.",
-     "app": "Filter 'bos' ongewijzigd; voorstel tot verwijderen ligt bij de eigenaar (B15-3)."
+     "source": "Sovon: broedt 'tegenwoordig weinig meer in bossen (hooguit in randen), des te meer in stedelijke bebouwing'; ontbreekt in uitgestrekte bossen; winterslaapplaatsen in dichte bosjes of bomenlanen. Vogelbescherming: mijdt dicht bos.",
+     "app": "Eigenaarbesluit 10-12-2026 (B15-3), alleen voor sp021: filter 'bos' verwijderd; stedelijk en agrarisch behouden. Bosranden en winterslaapplaatsen staan in de tekst."
     }
    ],
    "open": [
-    "Een geluidsopname van de zachte zang, imitatie en de bedelroep van jongen ontbreekt; alleen tekstbewijs voor zang en imitatie (Vogelbescherming)."
+    "Een Nederlandse gewichtsreeks ontbreekt. Geluid: Vogelbescherming toont een voorbeeld 'Bedelroep jong'; beluistering door Claude NOT TESTED en gebruiksrechten onbekend. Geen opname in de app opgenomen."
    ]
   },
   "sp057": {
