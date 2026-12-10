@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 21,
+  "behandeld": 22,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 21,
-  "technisch_getoetst": 21,
+  "behandeld_met_open_inhoudspunten": 22,
+  "technisch_getoetst": 22,
   "eigenaar_geaccepteerd": 21,
-  "volgende_id": "sp022"
+  "volgende_id": "sp023"
  },
  "batches": [
   {
@@ -265,8 +265,20 @@
      "B15-6 fototip",
      "B15-4 voorstel"
     ],
-    "appintegratie": "sp021 bij volgende geautoriseerde appintegratie (ontbreekt nog)"
+    "appintegratie": "sp021 bij volgende geautoriseerde appintegratie (ontbreekt nog)",
+    "ci_afronding": "64/64 op 6dcdc2b6205a2e6d77d5663a73ef496742657276 na één herhaling van F1 123/140 (playwright-installatie exit 100)"
    }
+  },
+  {
+   "id": "B16",
+   "bereik": "sp022",
+   "datum": "2026-12-10",
+   "dossier": "docs/catalogus/CATALOGUS_B16_SP022_2026-12-10_DRAFT.md",
+   "status": "KANDIDAAT TER ONAFHANKELIJKE CONTROLE",
+   "release": "HOLD",
+   "basis": "6dcdc2b6205a2e6d77d5663a73ef496742657276",
+   "ci": "zie PR-checks op de B16-eind-SHA",
+   "bewijs": "docs/catalogus/b16/"
   }
  ],
  "soorten": {
@@ -828,6 +840,37 @@
     "B15-5 (besluit)",
     "B15-6 (besluit)"
    ]
+  },
+  "sp022": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 9409796)",
+    "herkenning": "GECORRIGEERD (geheel zwart incl. snavel, oog en poten; licht gebogen snavel met bevederde basis; roep in reeksen); keyMarks ongewijzigd",
+    "maten": "Lengte ca. 45–50 cm en spanwijdte ca. 90–100 cm ongewijzigd (+LPO, BZH, OIS); gewicht 370–650 g zonder bron vervangen door ca. 410–610 g (BTO n=51 + LPO; OIS uitgesloten); eigenaarbesluit gevraagd (B16-1)",
+    "kleden": "GECORRIGEERD (Volwassen met glans/slijtage, zonder ruigrens, geslacht alleen extreme vleugellengte; juveniel glansloos, grijzige iris, rode/roze mondholte; jaarling ingevuld met ruigrens slagpennen/staart en roze bovensnavel in de hand; adult_f leeg; 'paarse' glans zonder bron vervallen) — Blasco-Zumeta & Heinze, LPO, Oiseaux.net",
+    "leefgebied": "GECORRIGEERD (heel Nederland, (half)open land met bomen, hoogste dichtheden kleinschalig boerenland; 'kust' uit tekst); filters ongewijzigd (B16-2)",
+    "leefwijze": "GECORRIGEERD (nestmateriaal; legsel 'Meestal 4 (3–5)'; dieet; ca. vijf weken voeren na uitvliegen; territoriaal, groepen en gezamenlijke slaapplaatsen; zwervende jongen; roep in reeksen)",
+    "status": "Standvogel jan–dec, Algemeen; 57.000–96.000 paren (2018–2020); wintermaximum 200.000–400.000; broed- en wintertrend apart",
+    "vergelijkingen": "Zwarte Kraai↔Kauw ongewijzigd; Roek (jong) en Raaf alleen in critical/similar; nieuwe blokken voorstel B16-3; Bonte Kraai voorstel B16-4; suggesties vóór = na (Roek, Kauw, Raaf)",
+    "kaart": "PARTIALLY TESTED (totaal 70.265 tegen 70.264; maand 12/12; vakken afwijkend door vaktoewijzing; B16-8, B01-8)",
+    "hybriden": "NOT TESTED (bestaan bevestigd door RSPB/BTO, geen kenmerken gelezen; B16-5)",
+    "anwb": "NOT TESTED",
+    "mme": "BLOCKED (client_error)",
+    "taal": "NOT TESTED op catalogustak"
+   },
+   "open": [
+    "B16-1",
+    "B16-2",
+    "B16-3",
+    "B16-4",
+    "B16-5",
+    "B16-6",
+    "B16-7",
+    "B16-8",
+    "B16-9",
+    "B01-8"
+   ],
+   "fotoDossier": "B16 §8",
+   "status_catalogus": "KANDIDAAT TER ONAFHANKELIJKE CONTROLE"
   }
  },
  "opgeloste_punten": [
