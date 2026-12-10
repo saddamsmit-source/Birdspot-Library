@@ -5,10 +5,10 @@
       "register": "NL07",
       "label": "Vogelbescherming — Ekster",
       "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/ekster",
-      "edition": "online soortpagina, geraadpleegd 10-11-2026",
+      "edition": "online soortpagina, live gelezen 10-12-2026",
       "scope": "Nederland",
-      "confirms": "kleedpatroon, glans, witte handvleugel, maten, geluid, aantallen en trend (Sovon-cijfers 2018–2020 en 2012/13–2014/15), broedgegevens",
-      "checked": "2026-11-10",
+      "confirms": "zwart-wit met lange staart; groen-paarse-blauwe glanslaag; bijna geheel witte handvleugel in vlucht; 46–50 cm, spanwijdte 52–60 cm; krassende en schorre geluiden, zachte zang, imitatie; open gebieden met verspreid staande bomen, mijdt boomloos land en dicht bos, vaak dicht bij mensen in tuinen, stadsparken en boerenland; jager-verzamelaar, voedsel bijna altijd op de grond (ongewervelden, kleine zoogdieren, eieren en jongen, hagedissen, bessen, zaden, afval, verkeersslachtoffers); groot overdekt nest met verborgen ingang in vork van hoge boom; 1 broedsel van 5–7 eieren, 17–24 dagen, 22–30 dagen, ongeveer 6 weken in de buurt van de ouders; eileg eind maart tot in juni, vooral april; buiten de broedtijd in groepen, jeugdbendes tot het derde levensjaar; talrijke broedvogel; lijkt op Grote Bonte Specht (niet uitgelegd)",
+      "checked": "2026-12-10",
       "certainty": "hoog",
       "publisher": "Vogelbescherming Nederland"
     },
@@ -4208,21 +4208,21 @@
       "register": "NL07",
       "label": "MME — Ekster",
       "url": "https://mme.hu/en/magyarorszagmadarai/madaradatbazis-picpic",
-      "edition": "online bron, geraadpleegd 14-11-2026",
+      "edition": "online soortpagina, gelezen 10-12-2026",
       "scope": "Europa",
-      "confirms": "lengte 44–46 cm, spanwijdte 52–60 cm",
-      "checked": "2026-11-14",
+      "confirms": "lengte 44–46 cm, spanwijdte 52–60 cm; gewicht mannetje 210–272 g, vrouwtje 182–214 g",
+      "checked": "2026-12-10",
       "certainty": "hoog",
       "publisher": "MME BirdLife Hungary"
     },
     "BZH_EKSTER": {
       "register": "NL07",
       "label": "Blasco-Zumeta en Heinze — Ekster",
-      "url": "https://blascozumeta.wimbitek.com/specie_files/15490_ENG_Pica_pica_aranzadi.pdf",
-      "edition": "online bron, geraadpleegd 14-11-2026",
+      "url": "https://www.blascozumeta.com/specie_files/15490_ENG_Pica_pica_aranzadi.pdf",
+      "edition": "soortfiche (pdf), gelezen 10-12-2026",
       "scope": "Europa",
-      "confirms": "jeugdkenmerken, ruigrens en leeftijds- en geslachtsbeleid",
-      "checked": "2026-11-14",
+      "confirms": "geslachten gelijk; alleen extreme vleugellengtes helpen (man >198 mm, vrouw <178 mm), veel vogels niet te seksen door overlap; volledige rui na het broeden; gedeeltelijke jeugdrui (lichaam, kleine, middelste en enkele binnenste grote dekveren, soms alle; soms ook tertiairen en middelste staartveren), meestal klaar in oktober; jong: grote donkere vlek op 9e–10e handpen, blauwgrijze iris en blauwgrijze kale huid rond het oog; 1e kj/2e kj: ruigrens tussen vernieuwde glanzende vleugelveren en behouden doffere duimvleugel, versleten doffe staart, 9e–10e handpen als juveniel; volwassen: glanzend zonder ruigrens, kleine donkere vlek op 9e–10e handpen, donkere iris, geen kale huid; totale lengte 40–51 cm, staart 16–20 cm",
+      "checked": "2026-12-10",
       "certainty": "hoog",
       "publisher": "Sociedad de Ciencias Aranzadi"
     },
@@ -4474,8 +4474,8 @@
       "url": "https://stats.sovon.nl/stats/soort/15490",
       "edition": "Online soortpagina",
       "scope": "Nederland",
-      "confirms": "Broedpopulatie 2018–2020 en landelijke broedtrend",
-      "checked": "2026-11-15",
+      "confirms": "47.000–68.000 broedparen (2018–2020); wintermaximum 150.000–250.000 (2012/13–2014/15); broed sinds 1990 afname <5%/jr, laatste 12 jaar geen significante verandering; winter sinds 1980 en laatste 12 jaar afname <5%/jr; halfopen landschap met singels en uitgegroeide hagen, bijna overal behalve boomloze landschappen en grote bossen; landelijke stand sinds 1995 'bijzonder stabiel'; eileg eind maart tot in juni, vooral april; 5–7 eieren, 17–24, 22–30 dagen; jongen na uitvliegen nog ongeveer 6 weken met ouders bijeen; winterslaapplaatsen met soms tientallen vogels in dichte bosjes of bomenlanen",
+      "checked": "2026-12-10",
       "certainty": "hoog",
       "publisher": "Sovon Vogelonderzoek Nederland"
     },
@@ -5556,6 +5556,17 @@
       "edition": "Steckbrief zur Art A238 der Vogelschutz-Richtlinie, Stand 17.02.2016, gelezen 10-12-2026",
       "checked": "2026-12-10",
       "certainty": "hoog"
+    },
+    "LPO_EKSTER": {
+      "register": "EU · Frankrijk",
+      "label": "LPO — Pie bavarde (fiche espèce)",
+      "publisher": "Ligue pour la Protection des Oiseaux (LPO)",
+      "url": "https://www.lpo.fr/decouvrir-la-nature/fiches-especes/fiches-especes/oiseaux/corvides/pie-bavarde",
+      "scope": "Frankrijk",
+      "confirms": "lengte 40–51 cm, spanwijdte 52–60 cm, gewicht 180–275 g; kleed bij beide geslachten gelijk; jong met kortere staart, zwart met minder glans, wit licht roestig, lichte oogrand; vleugels en staart metallisch blauwgroen; peri-urbaan, agrarisch, ook bossen, parken en tuinen; meest gehoorde roep een snelle reeks van 4–8 droge tonen",
+      "edition": "online soortfiche, gelezen 10-12-2026 (geen datum op de pagina)",
+      "checked": "2026-12-10",
+      "certainty": "middel"
     }
   },
   "sp021": {
@@ -5601,25 +5612,29 @@
         "feature": "Kleedpatroon en staart",
         "where": "Hele vogel, zittend of vliegend",
         "this": "Strak zwart-wit met lange, glanzende staart",
-        "other": "De bron noemt de Grote Bonte Specht als soort die erop kan lijken; die vergelijking is in de bron niet uitgewerkt.",
+        "other": "Grote Bonte Specht is veel kleiner (ca. 22–25 cm tegen ca. 45–50 cm), heeft een rode onderstaart en zoekt voedsel vooral tegen verticale stammen. De Ekster heeft een lange staart en een witte buik en zoekt bijna altijd op de grond.",
         "vs": [
           "sp016"
         ],
         "reliability": "ondersteunend",
-        "conditions": "Bij elk redelijk zicht",
+        "conditions": "Ook bij een korte zwart-witwaarneming: let op formaat en staartlengte, en of de vogel op de grond of tegen een stam zit",
         "exceptions": "Geen genoemd in de geraadpleegde bron",
         "supporting": "Schorre roep; witte handvleugel in vlucht",
         "sources": [
-          "VB_EKSTER"
+          "VB_EKSTER",
+          "VB_GBS",
+          "VB_TIP_BONTE_SPECHTEN"
         ]
       }
     ],
     "similar": [
       {
         "id": "sp016",
-        "why": "Door de bron als gelijkende soort genoemd (zwart-wit); in de praktijk weinig verwarring",
+        "why": "Door de bron als gelijkende soort genoemd (zwart-wit). Bij een korte zwart-witwaarneming: de specht is veel kleiner, heeft een rode onderstaart en zit vooral tegen stammen; de Ekster heeft een lange staart en zoekt op de grond.",
         "sources": [
-          "VB_EKSTER"
+          "VB_EKSTER",
+          "VB_GBS",
+          "VB_TIP_BONTE_SPECHTEN"
         ]
       },
       {
@@ -5634,9 +5649,10 @@
     "detail": [
       {
         "topic": "bouw",
-        "text": "Stevige donkere snavel en donkere poten.",
+        "text": "Stevige donkere snavel en donkere poten. De lange staart (16–20 cm) telt mee in de totale lengte.",
         "sources": [
-          "VB_EKSTER"
+          "VB_EKSTER",
+          "BZH_EKSTER"
         ]
       },
       {
@@ -5647,8 +5663,25 @@
         ]
       },
       {
+        "topic": "geslacht",
+        "text": "Mannetje en vrouwtje hebben hetzelfde kleed. Mannetjes zijn gemiddeld iets groter en zwaarder, maar door overlap is het geslacht van de meeste vogels niet te bepalen.",
+        "sources": [
+          "BZH_EKSTER",
+          "LPO_EKSTER",
+          "MME_EKSTER"
+        ]
+      },
+      {
         "topic": "leeftijd",
-        "text": "Een jonge Ekster heeft een blauwgrijze iris en vaak zichtbare blauwgrijze huid rond het oog.",
+        "text": "Een jonge Ekster heeft een blauwgrijze iris en vaak zichtbare blauwgrijze huid rond het oog; het zwart glanst minder en de staart is korter. Volwassen vogels hebben een donkere iris en geen kale huid rond het oog.",
+        "sources": [
+          "BZH_EKSTER",
+          "LPO_EKSTER"
+        ]
+      },
+      {
+        "topic": "leeftijd",
+        "text": "Na de gedeeltelijke jeugdrui, op een scherpe vleugelfoto of in de hand: een ruigrens tussen vernieuwde glanzende vleugelveren en de behouden, doffere duimvleugel, een versleten doffe staart en buitenste twee handpennen met een grote donkere vlek zoals bij jonge vogels. Hoe ver de jeugdrui gaat, varieert.",
         "sources": [
           "BZH_EKSTER"
         ]
@@ -5657,9 +5690,10 @@
     "voice": [
       {
         "kind": "roep",
-        "text": "Veel schorre, krassende geluiden.",
+        "text": "Grote variatie aan krassende en schorre roepen; de meest gehoorde roep is een snelle reeks van 4 tot 8 droge tonen.",
         "sources": [
-          "VB_EKSTER"
+          "VB_EKSTER",
+          "LPO_EKSTER"
         ]
       },
       {
@@ -5672,10 +5706,11 @@
     ],
     "basis": {
       "size": {
-        "text": "Lengte ca. 45–50 cm, spanwijdte ca. 50–60 cm.",
+        "text": "Lengte ca. 45–50 cm (inclusief staart), spanwijdte ca. 50–60 cm, gewicht ca. 180–270 g.",
         "sources": [
           "VB_EKSTER",
-          "MME_EKSTER"
+          "MME_EKSTER",
+          "LPO_EKSTER"
         ]
       },
       "biometrics": [
@@ -5693,9 +5728,14 @@
               "source": "MME_EKSTER",
               "min": 44,
               "max": 46
+            },
+            {
+              "source": "LPO_EKSTER",
+              "min": 40,
+              "max": 51
             }
           ],
-          "note": "Afgeronde veldindicatie uit twee soortbeschrijvingen. De bronwaarden blijven zichtbaar."
+          "note": "Totale lengte inclusief de lange staart (Blasco-Zumeta & Heinze: staart 16–20 cm). Gemiddelde van Vogelbescherming 46–50, MME 44–46 en LPO 40–51: 43,3–49 → ca. 45–50 cm (stap 5 cm)."
         },
         {
           "field": "wingspan",
@@ -5711,9 +5751,32 @@
               "source": "MME_EKSTER",
               "min": 52,
               "max": 60
+            },
+            {
+              "source": "LPO_EKSTER",
+              "min": 52,
+              "max": 60
             }
           ],
-          "note": "Afgeronde veldindicatie uit twee soortbeschrijvingen. De bronwaarden blijven zichtbaar."
+          "note": "Vogelbescherming, MME en LPO geven alle 52–60 cm → ca. 50–60 cm (stap 5 cm)."
+        },
+        {
+          "field": "weight",
+          "unit": "g",
+          "display": "ca. 180–270 g",
+          "values": [
+            {
+              "source": "MME_EKSTER",
+              "min": 182,
+              "max": 272
+            },
+            {
+              "source": "LPO_EKSTER",
+              "min": 180,
+              "max": 275
+            }
+          ],
+          "note": "MME geeft gewicht per geslacht (man 210–272 g, vrouw 182–214 g); hier als één bereik over beide geslachten genomen (§1.1 punt 7: eerlijk breder bereik met toelichting). LPO 180–275 g voor beide geslachten. Geen Nederlandse bron. Gemiddelde 181–273,5 → ca. 180–270 g (stap 10 g). Eerdere 200–250 g zonder herleidbare bron vervangen."
         }
       ]
     },
@@ -5739,28 +5802,105 @@
         "sources": [
           "SOV_EKSTER"
         ]
+      },
+      {
+        "kind": "trend",
+        "text": "Wintervogels: significante afname van minder dan 5% per jaar, zowel sinds 1980 als in de laatste twaalf jaar.",
+        "sources": [
+          "SOV_EKSTER"
+        ]
       }
     ],
     "life": [
       {
         "kind": "broeden",
-        "text": "Eileg van eind maart tot juni, vooral in april; één broedsel van meestal 5–7 eieren, broedduur 17–24 dagen, jongen 22–30 dagen in het nest.",
+        "text": "Eileg van eind maart tot in juni, vooral in april; één broedsel van meestal 5–7 eieren, broedduur 17–24 dagen, jongen 22–30 dagen in het nest. Na het uitvliegen blijven de jongen nog ongeveer 6 weken bij of in de buurt van de ouders.",
+        "sources": [
+          "VB_EKSTER",
+          "SOV_EKSTER"
+        ]
+      },
+      {
+        "kind": "nest",
+        "text": "Groot nest, meestal in een vork hoog in een boom, ook in dichte doornstruiken; van boven overdekt met een verborgen ingang.",
+        "sources": [
+          "VB_EKSTER",
+          "SOV_EKSTER"
+        ]
+      },
+      {
+        "kind": "voedsel",
+        "text": "Zoekt voedsel bijna altijd op de grond: vooral insecten en andere ongewervelden, ook kleine zoogdieren, eieren en jongen van kleinere vogels, hagedissen, bessen en zaden; in de stad ook voedselresten.",
         "sources": [
           "VB_EKSTER"
         ]
       },
       {
-        "kind": "nest",
-        "text": "Groot nest, meestal in een vork hoog in een boom, van boven overdekt met een verscholen ingang.",
+        "kind": "gedrag",
+        "text": "Buiten de broedtijd vaak in groepen; jonge vogels leven tot hun derde jaar in 'jeugdbendes'.",
         "sources": [
           "VB_EKSTER"
         ]
       }
     ],
-    "habitat": [],
-    "discrepancies": [],
+    "habitat": [
+      {
+        "topic": "leefgebied",
+        "text": "Halfopen landschap met singels, uitgegroeide hagen en verspreid staande bomen; mijdt boomloos land en dicht of groot bos. De laatste decennia vaak dicht bij mensen in tuinen, stadsparken en op boerenland.",
+        "sources": [
+          "SOV_EKSTER",
+          "VB_EKSTER"
+        ]
+      },
+      {
+        "topic": "winterslaapplaats",
+        "text": "In de winter bezoeken soms tientallen Eksters gemeenschappelijke slaapplaatsen, vaak in dichte bosjes of bomenlanen.",
+        "sources": [
+          "SOV_EKSTER"
+        ]
+      }
+    ],
+    "discrepancies": [
+      {
+        "sources": [
+          "VB_EKSTER",
+          "MME_EKSTER",
+          "LPO_EKSTER",
+          "BZH_EKSTER"
+        ],
+        "field": "Lengte",
+        "source": "Vogelbescherming 46–50 cm; MME 44–46 cm; LPO en Blasco-Zumeta & Heinze 40–51 cm (staart 16–20 cm).",
+        "app": "ca. 45–50 cm volgens §1.1 uit VB, MME en LPO; de ruimere band van LPO verandert de afronding niet."
+      },
+      {
+        "sources": [
+          "MME_EKSTER",
+          "LPO_EKSTER"
+        ],
+        "field": "Gewicht",
+        "source": "MME: mannetje 210–272 g, vrouwtje 182–214 g. LPO: 180–275 g. Vogelbescherming en Blasco-Zumeta & Heinze geven geen gewicht.",
+        "app": "ca. 180–270 g getoond (was 200–250 g zonder herleidbare bron). De tegel werd al getoond, omdat sp021 geen guideReview-maatfilter heeft."
+      },
+      {
+        "sources": [
+          "SOV_EKSTER"
+        ],
+        "field": "Trend",
+        "source": "Sovon: broedvogels sinds 1990 significante afname (<5%/jr), laatste 12 jaar geen significante verandering; elders op de pagina 'sinds 1995 bijzonder stabiel'.",
+        "app": "Beide uitspraken met hun periode; geen eigen samenvatting."
+      },
+      {
+        "sources": [
+          "SOV_EKSTER",
+          "VB_EKSTER"
+        ],
+        "field": "Habitatfilter bos",
+        "source": "Sovon: ontbreekt in grote bossen; Vogelbescherming: mijdt dicht bos.",
+        "app": "Filter 'bos' ongewijzigd; voorstel tot verwijderen ligt bij de eigenaar (B15-3)."
+      }
+    ],
     "open": [
-      "Gewicht en een afzonderlijk voorbeeld van de zachte zang blijven open."
+      "Een geluidsopname van de zachte zang, imitatie en de bedelroep van jongen ontbreekt; alleen tekstbewijs voor zang en imitatie (Vogelbescherming)."
     ]
   },
   "sp057": {

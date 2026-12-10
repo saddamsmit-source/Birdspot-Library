@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 20,
+  "behandeld": 21,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 20,
-  "technisch_getoetst": 20,
+  "behandeld_met_open_inhoudspunten": 21,
+  "technisch_getoetst": 21,
   "eigenaar_geaccepteerd": 20,
-  "volgende_id": "sp021"
+  "volgende_id": "sp022"
  },
  "batches": [
   {
@@ -233,6 +233,15 @@
      "B14-2 spanwijdte 33–34 cm rechtstreeks VB-bronbereik (alleen sp020)"
     ]
    }
+  },
+  {
+   "id": "B15",
+   "bereik": "sp021",
+   "datum": "2026-12-10",
+   "dossier": "docs/catalogus/CATALOGUS_B15_SP021_2026-12-10_DRAFT.md",
+   "status": "DRAFT — WACHT OP AKKOORD",
+   "release": "HOLD",
+   "basis": "e6ec392ff99b6d11403d9c505ece4a685db3e99f"
   }
  ],
  "soorten": {
@@ -764,6 +773,34 @@
      "B01-8"
     ]
    }
+  },
+  "sp021": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 5229490)",
+    "herkenning": "GECORRIGEERD (bouw, snavel, witte buik en schoudervelden, lange staart, glans bij goed licht, witte handvleugel); keyMarks ongewijzigd",
+    "maten": "Lengte ca. 45–50 cm en spanwijdte ca. 50–60 cm ongewijzigd (+LPO); gewicht 200–250 g zonder bron vervangen door ca. 180–270 g (MME beide geslachten + LPO), tegel was al zichtbaar",
+    "kleden": "GECORRIGEERD (Volwassen met geslachtsoverlap; juveniel glans/staart/iris/huid/P9–P10; jaarling ingevuld met duimvleugel, staart, P9–P10 en variatie; adult_f leeg) — Blasco-Zumeta & Heinze, LPO",
+    "leefgebied": "GECORRIGEERD (halfopen landschap, singels, hagen; tuinen en stadsparken; niet in grote bossen; winterslaapplaatsen); filter bos niet gesteund, voorstel B15-3",
+    "leefwijze": "GECORRIGEERD (eileg vooral april; nest met verborgen ingang en doornstruiken; dieet met bron; 6 weken bij/in de buurt van ouders; jeugdbendes; roep 4–8 droge tonen; 'tsjak-tsjak' en 'slim en nieuwsgierig' zonder bron vervangen)",
+    "status": "Standvogel jan–dec, Algemeen; 47.000–68.000 paren (2018–2020); broed- en wintertrend",
+    "vergelijkingen": "Gaai↔Ekster (verborgen) ongewijzigd; Grote Bonte Specht verschillen in critical/similar, geen suggestie (B15-4)",
+    "kaart": "PARTIALLY TESTED (totaal 52.261 tegen 52.258; maand 12/12; vakken ±300–400 door vaktoewijzing; B15-7, B01-8)",
+    "anwb": "NOT TESTED",
+    "taal": "NOT TESTED op catalogustak"
+   },
+   "open": [
+    "B15-1",
+    "B15-2",
+    "B15-3",
+    "B15-4",
+    "B15-5",
+    "B15-6",
+    "B15-7",
+    "B15-8",
+    "B01-8"
+   ],
+   "fotoDossier": "B15 §8",
+   "status_catalogus": "kandidaat ter onafhankelijke controle (B15)"
   }
  },
  "opgeloste_punten": [

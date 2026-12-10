@@ -291,18 +291,18 @@ export const LIFE = Object.freeze({
  },
  "sp021": {
   "breeding": {
-   "period": "mrt–jun",
-   "nest": "Overdekt koepelnest van takken hoog in boom of struik",
+   "period": "eileg eind maart tot in juni, vooral april",
+   "nest": "Groot nest van takken, van boven overdekt met een verborgen ingang; meestal in de vork van een hoge boom, ook in dichte, forse doornstruiken.",
    "eggs": "5–7",
    "incubation": "17–24 dagen",
    "fledging": "22–30 dagen",
    "broods": "1",
    "months": "mrt-jun"
   },
-  "diet": "Alleseter: insecten, wormen, zaden, afval, eieren en jongen van zangvogels",
-  "behaviour": "Slim en nieuwsgierig; slaapt in de winter in groepen",
-  "migration": "Standvogel",
-  "voice": "Ratelend \"tsjak-tsjak-tsjak\""
+  "diet": "Alleseter die bijna altijd op de grond zoekt: vooral insecten en andere ongewervelden, ook kleine zoogdieren, eieren en jongen van kleinere vogels, hagedissen, bessen en zaden; in de stad ook voedselresten en verkeersslachtoffers.",
+  "behaviour": "Na het uitvliegen blijven de jongen nog ongeveer 6 weken bij of in de buurt van de ouders. Buiten de broedtijd vaak in groepen; jonge vogels leven tot hun derde jaar in 'jeugdbendes'. In de winter soms met tientallen op gemeenschappelijke slaapplaatsen.",
+  "migration": "Standvogel; na het broedseizoen zwerven vooral jonge vogels in kleine groepjes rond.",
+  "voice": "Grote variatie aan krassende en schorre roepen; de meest gehoorde roep is een snelle reeks van 4 tot 8 droge tonen. Kan ook zacht zingen en andere vogels imiteren."
  },
  "sp022": {
   "breeding": {
