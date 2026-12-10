@@ -187,9 +187,16 @@
    "bereik": "sp019",
    "datum": "2026-12-09",
    "dossier": "docs/catalogus/CATALOGUS_B13_SP019_2026-12-09_DRAFT.md",
-   "status": "DRAFT — WACHT OP AKKOORD",
+   "status": "B13-R1 — kandidaat ter onafhankelijke controle",
    "release": "HOLD",
-   "basis": "2f9548a025f3f18701936aef63947fecc9b525b0"
+   "basis": "2f9548a025f3f18701936aef63947fecc9b525b0",
+   "ci": "64/64 op 9fcd20a3ec3702e5f6e0d0d1774df1fb54f67297 na één herhaling van species-data",
+   "r1": {
+    "datum": "2026-12-10",
+    "basis": "9fcd20a3ec3702e5f6e0d0d1774df1fb54f67297",
+    "status": "KANDIDAAT TER ONAFHANKELIJKE CONTROLE",
+    "bewijs": "docs/catalogus/b13/r1/"
+   }
   }
  ],
  "soorten": {
@@ -643,12 +650,12 @@
    "uitkomst": {
     "identiteit": "VERIFIED (GBIF 2478523)",
     "herkenning": "GECORRIGEERD (geelgroene stuit, grondfoerageren, vlucht met rug en stuit); keyMarks/quickPrimary ongewijzigd (F3)",
-    "maten": "Lengte en spanwijdte ongewijzigd (B13-3); gewicht 150–250 g blijft verborgen, één bruikbare uitgever (BTO) (B13-2)",
-    "kleden": "GECORRIGEERD (man kruin, oogmasker, baardstreep met rode kern; vrouw baardstreep zwart; juveniel geslachtsvoorbehoud; jaarling ingevuld, Jenni via ChatGPT)",
-    "leefgebied": "GECORRIGEERD (Sovon-omschrijving, ontwikkeling 1975–2000; filter duinen toegevoegd; stedelijk alleen GB-bron, B13-6)",
+    "maten": "Lengte ca. 30–35 cm (§1.1, VB + LPO; getoond, KV-13/14 PASS). Spanwijdte 40–42 cm getoond zonder biometrie-item: §1.1 rondt LPO 40–42 en WT 41 af tot ca. 40–40 cm (B13R1-1). Gewicht niet getoond: BTO-percentiel en LPO-band niet combineerbaar (§1.1-7), één veldgidsuitgever; 150–250 g onbevestigd (B13-2)",
+    "kleden": "GECORRIGEERD (man kruin, oogmasker, baardstreep met rode kern; vrouw baardstreep zwart; juveniel geslachtsvoorbehoud; jaarling ingevuld, Jenni via ChatGPT); R1: juveniel zonder egaal oogmasker; jaarling vleugelkenmerken na jeugdrui (lichte vlekjes behouden handpendekveren, contrast buitenste armpennen/grote dekveren, variatie binnenste armpennen) en apart ruigrens handpendekveren = mogelijk volwassen (Jenni p. 50–54, onafhankelijk gelezen door ChatGPT; Claude BLOCKED)",
+    "leefgebied": "GECORRIGEERD (Sovon-omschrijving; R1: stadsparken en sportparken (VB), randen grote bossen, herbezetting na 1975–2000 en terugkeer rivierengebied (Sovon)); filters ongewijzigd; B13-6 afgedekt",
     "leefwijze": "GECORRIGEERD (eileg half april–half mei naast VB maart–juni; legsel 5–8 naast 4–6; nest oud hol/levende loofboom; voedsel; familie 3–7 weken; standvogel; roep per situatie)",
     "status": "Standvogel; broed- en wintertrend per periode (Sovon); Rode Lijst-af sinds 2017 (VB)",
-    "vergelijkingen": "Groene-kant Zwarte–Groene Koptekening/Roep en Wielewaal-marks; suggesties ongewijzigd; tekstpaar Wielewaal niet zichtbaar (B13-4); rol Juveniel B13-5",
+    "vergelijkingen": "Groene-kant Zwarte–Groene Koptekening/Roep en Wielewaal-marks; suggesties ongewijzigd; tekstpaar Wielewaal niet zichtbaar (B13-4); rol Juveniel B13-5; R1: Koptekening Groene-kant en Wielewaal-marks koppelen oogmasker aan volwassen vogels",
     "kaart": "PARTIALLY TESTED (totaal 10187 tegen 10157, maand 12/12; 0/6 vakken exact; B13-11, B01-8)",
     "anwb": "NOT TESTED",
     "taal": "NOT TESTED op catalogustak"
@@ -656,19 +663,22 @@
    "open": [
     "B13-1",
     "B13-2",
-    "B13-3",
     "B13-4",
     "B13-5",
-    "B13-6",
     "B13-7",
-    "B13-8",
-    "B13-9",
     "B13-10",
     "B13-11",
     "B13-12",
+    "B13R1-1",
     "B01-8"
    ],
-   "fotoDossier": "B13 §8"
+   "fotoDossier": "B13 §8",
+   "status_catalogus": "kandidaat ter onafhankelijke controle (B13-R1)",
+   "afgedekt_r1": [
+    "B13-3 (lengte)",
+    "B13-6",
+    "B13-8 en B13-9 (via B13-1, PARTIALLY VERIFIED)"
+   ]
   }
  },
  "opgeloste_punten": [

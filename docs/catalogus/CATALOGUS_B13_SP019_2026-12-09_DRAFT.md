@@ -7,7 +7,7 @@
 | B12-werkcheckpoint en B13-basis | `2f9548a025f3f18701936aef63947fecc9b525b0` (B12-afronding; CI 64/64 bij de eerste run) |
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief; lokaal = remote = PR-head = `2f9548a` bij de start van de B13-commit |
 | Omvang | sp019: soortrecord, kennisprofiel, Leefwijze, vergelijkingsteksten Groene-kant (Zwarte–Groene zit, Wielewaal–Groene tekstpaar). Kaart alleen gecontroleerd |
-| Status | **WACHT OP AKKOORD** · 19/597 behandeld · 18 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **B13-R1 — kandidaat ter onafhankelijke controle** (§13) · 19/597 behandeld · 18 geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Inventaris vóór de wijziging (Aviandra op `2f9548a`, 390 px)
 
@@ -160,12 +160,14 @@ Dit is een bestaand appgedrag (B13-4). De marks-tekst is wel bijgewerkt in de da
 
 | Kleed · houding · kijkhoek | Zichtbaar | Niet of nauwelijks zichtbaar |
 |---|---|---|
-| Volwassen man · op de grond foeragerend · zijaanzicht | rode kruin, zwart oogmasker, baardstreep met rode kern, grijze dolksnavel, olijfgroene rug, lichtere onderzijde | stuit (onder de vleugels) |
+| Volwassen man · op de grond foeragerend · zijaanzicht | rode kruin, egaal zwart oogmasker (alleen volwassen), baardstreep met rode kern, grijze dolksnavel, olijfgroene rug, lichtere onderzijde | stuit (onder de vleugels) |
 | Volwassen vrouw · zijaanzicht kop | als man; baardstreep geheel zwart | — |
 | Volwassen · van achteren of schuin achter | rode kruin en groene rug | baardstreep: geslacht onzeker |
 | Volwassen · tegen stam | groene rug, stuit soms zichtbaar tussen de vleugels | onderzijde |
-| Volledig jeugdkleed · zijaanzicht | zwaar gevlekt en gestreept over kop, onderzijde en lichaam | geslacht niet zeker uit de baardstreep (kleurige toppen kunnen ontbreken) |
-| Eerste herfst/winter · kop dichtbij | vernieuwde baardstreepveren: rood (man) of zwart (vrouw) | moultdetails van vleugel en dekveren: niet gebrond (B13-8) |
+| Volledig jeugdkleed · zijaanzicht | zwaar gevlekt en gestreept over kop, onderzijde en lichaam; **geen egaal zwart oogmasker** (R1, Jenni) | geslacht niet zeker uit de baardstreep (kleurige toppen kunnen ontbreken) |
+| Eerste herfst/winter · kop dichtbij | vernieuwde baardstreepveren: rood (man) of zwart (vrouw) | leeftijd niet uit de kop af te lezen |
+| Eerste herfst/winter · gevouwen vleugel, scherp van opzij of in de hand (R1) | behouden juveniele handpendekveren met duidelijke lichte vlekjes; doffere, behouden buitenste armpennen tegen vernieuwde groene grote dekveren | binnenste armpennen: rui varieert, niet gebruiken als hoofdkenmerk |
+| Volwassen · gevouwen vleugel, detailfoto of in de hand (R1, apart) | ruigrens binnen de handpendekveren: oude naast vernieuwde handpendekveren kan op een volwassen vogel wijzen | niet te beoordelen in veldzicht of op afstand |
 | In vlucht · van boven | groene rug, opvallend geelgroene stuit, diep golvende vlucht | koptekening |
 | In vlucht · van onderen | lichte onderzijde; golvende vlucht | stuit en kruin vaak niet zichtbaar |
 | In tegenlicht | silhouet: forse specht met dolksnavel, golvende vlucht | groen, stuitkleur en baardstreep |
@@ -206,17 +208,18 @@ Bewijs: `b13/kaartcontrole_gbif_maanden.json`.
 | ID | Punt | Vervolg |
 |---|---|---|
 | B13-1 | Jenni et al. (p. 50–54) door ChatGPT gelezen, niet door Claude (client_error 09-12-2026). Het geslachtsvoorbehoud bij jongen en de betrouwbaarheid na vernieuwing in de baardstreep zijn overgenomen. Bewijsstatus: PARTIALLY VERIFIED | Eigen lezing |
-| B13-2 | Gewicht 150–250 g: geen herleidbare bron; BTO 171–206 g is één uitgever (GB); WT 490 g onjuist. Blijft verborgen | Tweede uitgever of eigenaarbesluit |
-| B13-3 | Lengte en spanwijdte zonder kennisbiometrie; spanwijdte één uitgever (WT 41) | Brontoets volgens norm §1.1 |
+| B13-2 | Gewicht: BTO-percentielband (GB) en LPO-band zijn niet combineerbaar (§1.1-7); als veldgidsband alleen LPO. 150–250 g onbevestigd en verborgen | **R1: blijft open, met reden** · tweede veldgidsuitgever of eigenaarbesluit |
+| B13-3 | Lengte en spanwijdte zonder kennisbiometrie | **R1: lengte afgedekt** (ca. 30–35 cm, VB + LPO); spanwijdte → B13R1-1 |
 | B13-4 | Wielewaal–Groene tekstpaar niet zichtbaar; `test_lookalike_r31_browser` faalt op de basis en op deze tak (r. 105) | Appspoor |
 | B13-5 | Rol Juveniel toont het volwassen zitpaar (kop "Mannetje") | Appspoor, met B10-7/B11-7/B12-7 |
-| B13-6 | Filter `stedelijk` alleen gesteund door GB-bron (RSPB parken en tuinen) | Nederlandse bron of eigenaarbesluit |
+| B13-6 | Filter `stedelijk` alleen gesteund door GB-bron | **R1: afgedekt** door Vogelbescherming (stadsparken, sportparken) |
 | B13-7 | Halsbandparkiet (VB-lookalike) zonder vergelijkingspaar | Later besluit |
-| B13-8 | Ruidetails buiten de baardstreep (veergroepcontrast, ruigrens handpendekveren) niet door Claude gebrond | Na eigen lezing Jenni |
-| B13-9 | Oogmasker bij jongen niet gebrond | Open |
+| B13-8 | Ruidetails buiten de baardstreep | **R1: verwerkt** uit Jenni p. 50–54 (onafhankelijk gelezen door ChatGPT); eigen lezing Claude BLOCKED → PARTIALLY VERIFIED, valt onder B13-1 |
+| B13-9 | Oogmasker bij jongen | **R1: verwerkt** uit Jenni (onafhankelijk gelezen door ChatGPT); valt onder B13-1 |
 | B13-10 | Tegel "Broedperiode" toont het maandveld mrt–jun (VB); eileg volgens Sovon half april–half mei; afkorting zoals B12-10 | Appspoor / eigenaar |
 | B13-11 | Kaart: 6/6 vakken afwijkend in de jaarrondlaag; 1295 jaarrond > maandsom | Onder B01-8 |
-| B13-12 | Vogelbescherming zonder ophaaldatum; ANWB NOT TESTED; EN/DE niet toetsbaar op deze tak | Onafhankelijke controle / integratie |
+| B13-12 | ANWB NOT TESTED; EN/DE niet toetsbaar op deze tak. Vogelbescherming: **R1 ophaaldatum 10-12-2026 vastgelegd** | Onafhankelijke controle / integratie |
+| B13R1-1 | Spanwijdte: §1.1 rondt LPO 40–42 en WT 41 af tot "ca. 40–40 cm"; 40–42 cm blijft getoond zonder biometrie-item | Eigenaarbesluit over afronding of weergave |
 
 ## 12. Controles
 
@@ -231,4 +234,81 @@ Bewijs: `b13/kaartcontrole_gbif_maanden.json`.
 | `test_aviandra_month_map` | FAIL bij de eerste run en bij de herhaling, r. 106 (fotopositie sp114). Zelfde FAIL op de basis `2f9548a` (eigen kopie). Lokaal bestaand; in CI eerder 1× herhaald en PASS |
 | Weergave 320/390 | Bewijs: `b13/sp019-na.json`, `b13/sp113-na.json` en schermen `*-na-390.png`.<br>Wat zichtbaar is:<br>- Overzicht: nieuwe tekst;<br>- Herkenning: kleden, jaarling, detail, roep;<br>- Leefwijze: broeden, nest, voedsel, gedrag, trek, trend;<br>- Waar: verspreiding, leefgebied, filter duinen;<br>- 0 paginafouten; geen overloop |
 | Paren beide richtingen, alle rollen | Groene-teksten zichtbaar onder Mannetje en Vrouwtje (zit); vluchtpaar ongewijzigd; rolcontrole §7 |
+| Testartefacten | `tests/screenshots` en `docs/fotokwaliteit/soortaudit/browser.json` teruggezet vóór de commit |
+
+## 13. Revisie B13-R1 (10-12-2026)
+
+| | |
+|---|---|
+| Basis en herstelpunt | `9fcd20a3ec3702e5f6e0d0d1774df1fb54f67297` (B13, CI 64/64 na één herhaling) |
+| Kop vóór de eerste wijziging | lokaal = remote = PR-head = `9fcd20a`; writerclaim Claude actief; werkboom schoon |
+| Omvang | sp019: soortrecord (`fieldmarks`, `size.length`, `plumage.juv`, `plumage.jaarling`, `photoTip`, `guideReview`, `distribution`), kennisprofiel (`detail`, `habitat`, `basis`, `discrepancies`), bronnen; Groene-kant van twee bestaande vergelijkingsteksten. Geen kaartdata, media, tests, generatoren of APP_VERSION |
+| Bewijs | `docs/catalogus/b13/r1/` (`voor/`, `na/`, `paar/voor`, `paar/na`, `rolcontrole.json`) |
+
+### 13.1 Bronnen
+
+| Code | Passage | Raadpleging | Reikwijdte |
+|---|---|---|---|
+| JENNI_GROENE_SPECHT | p. 50–54, Ageing criteria, Sexing criteria, fig. 84–91. Wat ChatGPT las:<br>- in volledig jeugdkleed ontbreekt het egale zwarte oogmasker;<br>- na de jeugdrui hebben behouden juveniele handpendekveren duidelijke lichte vlekjes;<br>- doffere, behouden buitenste armpennen contrasteren met vernieuwde groene grote dekveren;<br>- de rui van de binnenste armpennen varieert;<br>- een mix van oude en vernieuwde handpendekveren kan op een volwassen vogel wijzen | **Onafhankelijk gelezen door ChatGPT.** Claude: BLOCKED op 10-12-2026, DOI en ResearchGate gaven client_error (ook op 09-12-2026) | Europa |
+| VB_GROENE_SPECHT · Leefgebied | Wat Vogelbescherming zegt:<br>- broedt vooral in kleinschalig cultuurlandschap met oude bomen en in de duinen, maar steeds vaker in polders in recreatiebossen, stadsparken en sportparken;<br>- in grote bosgebieden vaak alleen langs de randen of rond kale stukken;<br>- nest in oude loofbomen;<br>- vergrassing en verruiging zijn nadelig voor mieren | Claude, 10-12-2026 | Nederland |
+| SOV_GROENE_SPECHT · Broedtijd | Wat Sovon zegt:<br>- 1975–2000 verdwenen uit grote aaneengesloten bosgebieden op de zandgronden, "maar werd jaren later weer opgevuld in dit habitat";<br>- sterke toename in het Deltagebied;<br>- terugkeer in het rivierengebied;<br>- grote bosgebieden vaak alleen langs randen of rond kaalslagen bezet | Claude, 10-12-2026 | Nederland |
+| LPO_GROENE_SPECHT | Description: longueur 30–36 cm, envergure 40–42 cm, poids 180–220 g; geen steekproef, meetmethode of datum | Claude, 10-12-2026 | Frankrijk |
+| BTO_GROENE_SPECHT · Biometrics | Wat BTO geeft:<br>- volwassen 188,9 ± 11,5 g (171–206 g = 5e–95e percentiel, n = 439);<br>- juveniel 180,8 g (156–204 g, n = 394) | Claude, 10-12-2026 | Groot-Brittannië, ringgegevens |
+| WT_GROENE_SPECHT | 31–33 cm, spanwijdte 41 cm, "490g" (onjuist) | Claude, 09-12-2026; nu als bronsleutel vastgelegd | Groot-Brittannië |
+
+### 13.2 Oud → nieuw
+
+| Veld · scherm | Oud | Nieuw | Bron |
+|---|---|---|---|
+| `fieldmarks` · Overzicht | "Forse groene specht met rode kruin, zwart oogmasker en geelgroene stuit. …" | "Forse groene specht met rode kruin en geelgroene stuit; volwassen vogels hebben een zwart oogmasker. …" | VB, Jenni (ChatGPT) |
+| `size.length` · Overzicht | 30–36 cm | **ca. 30–35 cm**: §1.1, gemiddelde van VB 30–36 en LPO 30–36, stap 5 cm | VB, LPO |
+| `size.wingspan` · Overzicht | 40–42 cm | ongewijzigd (zie 13.3) | LPO, WT |
+| `size.weight` | 150–250 g, niet getoond | ongewijzigd en niet getoond; als onbevestigd vastgelegd (zie 13.3) | — |
+| `plumage.juv` · Herkenning | … "oogt veel minder egaal dan een volwassen vogel. Het geslacht …" | + "Het egale zwarte oogmasker van volwassen vogels ontbreekt nog." Geslachtsvoorbehoud baardstreep behouden | Jenni (ChatGPT) |
+| `plumage.jaarling` · Herkenning | baardstreep na vernieuwing; "Gebruik voor de leeftijd niet alleen de vlekking." | Bestaande tekst behouden, plus:<br>- kijk op een scherpe vleugelfoto of in de hand: behouden juveniele handpendekveren met duidelijke lichte vlekjes;<br>- doffere, behouden buitenste armpennen tegen vernieuwde groene grote dekveren;<br>- hoeveel binnenste armpennen vernieuwd zijn, varieert;<br>- apart: een ruigrens binnen de handpendekveren kan op een volwassen vogel wijzen | Jenni (ChatGPT) |
+| `photoTip` · Fotografie (niet in Overzicht/Herkenning/Waar) | "… snorstreep voor geslacht, lichaamsvlekken voor jeugd. …" | Wat er nu staat:<br>- baardstreep geeft het geslacht bij volwassen vogels;<br>- zware vlekking en het ontbreken van het egale oogmasker wijzen op een jonge vogel;<br>- voor leeftijd na de jeugdrui is een scherpe foto van de gevouwen vleugel nodig | VB, Jenni (ChatGPT) |
+| `guideReview` · bronnenlijst | toelichting "Spanwijdte 40–42 cm volgens RSPB …"; Sovon 09-12; Vogelbescherming 06-11 | LPO toegevoegd; Sovon en Vogelbescherming 10-12. Toelichting: lengte volgens §1.1 uit VB en LPO; spanwijdte volgens LPO en WT; RSPB vermeldt geen maten meer | LPO, WT, RSPB |
+| `distribution` · Waar | … "tegenwoordig vooral in kleine (loof)bossen en halfopen landschap. Tussen 1975 en 2000 verdween de soort … en nam hij sterk toe in het Deltagebied." … | Toegevoegd:<br>- steeds vaker in polders in recreatiebossen, stadsparken en sportparken, met oude loofbomen voor het nest en open, niet verruigde grond met mieren;<br>- grote bosgebieden vaak alleen langs de randen of rond kaalslagen bezet;<br>- de verlaten bosgebieden zijn jaren later weer bezet;<br>- de soort keerde terug in het rivierengebied | VB, Sovon |
+| Kennisprofiel `detail` | 3 items | 6 items:<br>- leeftijd: geen egaal oogmasker in jeugdkleed;<br>- leeftijd: vleugel na de jeugdrui (vlekjes op handpendekveren, contrast armpennen en grote dekveren, variatie in de rui);<br>- leeftijd: ruigrens handpendekveren, apart | Jenni (ChatGPT) |
+| Kennisprofiel `habitat` | 1 item | Wat er nu staat:<br>- leefgebied met stadsparken, sportparken en recreatiebossen, oude loofbomen, open grond met mieren, randen van grote bossen;<br>- nieuw item "ontwikkeling": 1975–2000 en de herbezetting | VB, Sovon |
+| Kennisprofiel `basis` | — | `size`-tekst en `biometrics.length` (ca. 30–35 cm uit VB en LPO; WT 31–33 cm valt binnen de band) | VB, LPO, WT |
+| Kennisprofiel `discrepancies` | Gewicht (BTO) | Gewicht herschreven (BTO-percentiel tegen LPO-band, WT onjuist, 150–250 g onbevestigd); nieuw: Spanwijdte | BTO, LPO, WT |
+| Vergelijken Zwarte ↔ Groene · Koptekening, Groene-kant | "Rode kruin en zwart oogmasker; mannetje met rood in de baardstreep" | "Rode kruin; volwassen met zwart oogmasker, mannetje met rood in de baardstreep" | VB, Jenni (ChatGPT) |
+| Vergelijken Wielewaal ↔ Groene · marks Groene | "Let op de rode kruin, het zwarte oogmasker en de geelgroene stuit. Jonge vogels zijn zwaar gevlekt over het hele lichaam." | "Let op de rode kruin en de geelgroene stuit; volwassen vogels hebben een zwart oogmasker. Jonge vogels zijn zwaar gevlekt over het hele lichaam en missen het egale oogmasker." | VB, Jenni (ChatGPT) |
+
+Ongewijzigd en beschermd:
+- `keyMarks`: "Bij volwassen vogels een zwart oogmasker…" koppelt het masker al aan de leeftijd;
+- `quickPrimary`, MORE, de caution en de rijindeling;
+- rij 1 en de labels van het Zwarte–Groene paar;
+- de Zwarte- en Wielewaal-kant;
+- de suggestievolgorde en de roltoewijzing.
+
+### 13.3 Maten volgens §1.1
+
+| Maat | Bronwaarden | Uitkomst |
+|---|---|---|
+| Lengte | VB 30–36 (NL), LPO 30–36 (FR); WT 31–33 (GB) ter controle | Twee uitgevers, gelijke definitie. Gemiddelde 30–36, afgerond met stap 5 cm: **ca. 30–35 cm**, getoond; KV-13/KV-14 PASS. B13-3 voor lengte afgedekt |
+| Spanwijdte | LPO 40–42, WT 41 | Wel twee uitgevers, maar §1.1 rondt beide af tot "ca. 40–40 cm", een band zonder breedte. **40–42 cm blijft getoond zonder biometrie-item**, vastgelegd in `discrepancies`. Eigenaarbesluit over de afronding nodig (B13R1-1) |
+| Gewicht | BTO 171–206 g: 5e–95e percentiel van 439 volwassen vogels, ringgegevens GB. LPO 180–220 g: band zonder steekproef of methode. WT 490 g: onjuist | Volgens §1.1 punt 7 worden verschillende meetmethoden niet gecombineerd; zo is ook bij sp002 een BTO-percentiel apart gehouden. Als veldgidsband blijft alleen LPO over, dus één uitgever. **Niet getoond.** De bestaande 150–250 g is onbevestigd, blijft verborgen in de data en is vastgelegd in `discrepancies`. B13-2 blijft open met deze reden |
+
+### 13.4 Waar · B13-6
+
+B13-6 is inhoudelijk afgedekt. Vogelbescherming (NL) noemt stadsparken en sportparken als broedhabitat, en dat steunt het bestaande filter Stad en dorp. De Waar-tekst noemt nu wat de vogel daar nodig heeft:
+- oude loofbomen voor het nest;
+- open, niet verruigde grond met mieren om te foerageren.
+
+De habitatfilters zijn ongewijzigd.
+
+### 13.5 Controles
+
+| Controle | Uitkomst |
+|---|---|
+| Schermen 320/390 (zelfde route en toestand, voor op `9fcd20a`, na op de werkboom) | Overzicht:<br>- nieuwe kenmerktekst;<br>- tegels Lengte **ca. 30–35 cm** (was 30–36 cm) en Spanwijdte 40–42 cm;<br>- geen gewichtstegel.<br><br>Herkenning: juveniel zonder egaal oogmasker; jaarling met vleugelkenmerken en een aparte ruigrens.<br><br>Waar: stadsparken, sportparken en de herbezetting.<br><br>0 paginafouten, geen overloop op 320 en 390. Bewijs:<br>- `r1/voor/sp019-*-voor-{320,390}.png` en `r1/na/sp019-*-na-{320,390}.png`;<br>- `r1/voor/sp019-voor.json` en `r1/na/sp019-na.json` (veld `maten`) |
+| Vergelijkingsrollen, beide richtingen | Zie `r1/rolcontrole.json`. Wat er te zien is:<br>- Mannetje en Vrouwtje: zitpaar, nieuwe Koptekening zichtbaar;<br>- In vlucht: ongewijzigd;<br>- Juveniel: volwassen zitpaar (B13-5, appspoor), nu wel met "volwassen" in de Groene-cel;<br>- eerste suggestie vóór en na gelijk.<br><br>Wielewaal-tekstpaar: niet zichtbaar (B13-4, appspoor) |
+| 597 t.o.v. `9fcd20a` | Wat er verschilt:<br>- soortrecords: alleen sp019;<br>- suggestievolgorde: 0 verschillen;<br>- kaartbestanden: 0 verschillen;<br>- vergelijkingsteksten: sp019, sp018 (Koptekening Groene-kant), sp113 (Wielewaal-marks Groene-kant);<br>- 0 fouten |
+| Generatoren | `build_knowledge.py --check`: 108 profielen, 501 bronnen, gelijk aan de bron. `build_life.py`: geen wijziging |
+| Node `tests/*.mjs` | 76/76 PASS bij de eerste run |
+| Browser, eerste run | **12/12 PASS**:<br>- `test_species_data`, `_detail`, `_redesign`;<br>- `test_f3_rev2_r01_browser`, `test_kennisbaseline_browser`, `test_soortaudit_browser`;<br>- `test_guide_3d_comparison`, `test_lookalike_r11_browser`, `test_woodpecker_models`;<br>- `test_plumage_compare_layout`, `test_plumage_keyboard_credits`, `test_fot_wee_ux`.<br><br>Na de laatste datumcorrectie (`accessed` Vogelbescherming) is `test_species_data` nogmaals gedraaid: PASS |
+| `test_lookalike_r31_browser` | Eerste run FAIL r. 105 `check_oriole` (Wielewaal–Groene tekstpaar). Basis `9fcd20a` (eigen kopie): zelfde FAIL r. 105. Bestaand, B13-4; geen herhaling |
+| `test_aviandra_month_map` | Eerste run FAIL r. 106 (fotopositie sp114). Basis `9fcd20a` (eigen kopie): zelfde FAIL r. 106. Herhaling op de werkboom: PASS. Bestaand, wisselend |
 | Testartefacten | `tests/screenshots` en `docs/fotokwaliteit/soortaudit/browser.json` teruggezet vóór de commit |

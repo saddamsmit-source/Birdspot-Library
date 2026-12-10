@@ -4444,8 +4444,8 @@ const DATA = {
    "url": "https://stats.sovon.nl/stats/soort/8560",
    "edition": "Online soortpagina",
    "scope": "Nederland",
-   "confirms": "Jaarrond aanwezig, broedparen in 2018–2020 en landelijke broedtrend",
-   "checked": "2026-11-15",
+   "confirms": "Jaarrond aanwezig, broedparen in 2018–2020 en landelijke broedtrend; 1975–2000 verdwenen uit grote aaneengesloten bosgebieden op de zandgronden, jaren later weer opgevuld; sterke toename Deltagebied en terugkeer rivierengebied; grote bosgebieden vaak alleen langs randen of rond kaalslagen bezet",
+   "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -4466,8 +4466,8 @@ const DATA = {
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/groene-specht",
    "edition": "Online soortpagina",
    "scope": "Nederland",
-   "confirms": "Koptekening, jeugdkleed, stuitkleur, vlucht, geluid, leefgebied en voedsel",
-   "checked": "2026-11-15",
+   "confirms": "Koptekening, jeugdkleed, stuitkleur, vlucht, geluid, leefgebied en voedsel; leefgebied: kleinschalig cultuurlandschap met oude bomen en duinen, steeds vaker in polders in recreatiebossen, stadsparken en sportparken; nest in oude loofbomen; vergrassing en verruiging nadelig voor mieren",
+   "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -5467,9 +5467,9 @@ const DATA = {
    "publisher": "Ringing & Migration (BTO / Taylor & Francis)",
    "url": "https://doi.org/10.1080/03078698.2025.2573475",
    "scope": "Europees; leeftijd en geslacht",
-   "confirms": "jong mannetje in volledig jeugdkleed kan gekleurde veertoppen in de baardstreep hebben of missen; zodra vernieuwde veren in de baardstreep verschijnen wordt het geslachtsonderscheid betrouwbaarder",
-   "edition": "soortsectie European Green Woodpecker p. 50–54; onafhankelijk gelezen door ChatGPT 09-12-2026; door Claude niet bereikbaar (client_error)",
-   "checked": "2026-12-09",
+   "confirms": "jong mannetje in volledig jeugdkleed kan gekleurde veertoppen in de baardstreep hebben of missen; zodra vernieuwde veren in de baardstreep verschijnen wordt het geslachtsonderscheid betrouwbaarder; in volledig jeugdkleed ontbreekt het egale zwarte oogmasker van volwassen vogels; na de gedeeltelijke jeugdrui duidelijke lichte vlekjes op behouden juveniele handpendekveren en contrast tussen doffere, behouden buitenste armpennen en vernieuwde groene grote dekveren, met variatie in de rui van de binnenste armpennen; een mix van oude en vernieuwde handpendekveren kan op een volwassen vogel wijzen",
+   "edition": "soortsectie European Green Woodpecker p. 50–54 (Ageing criteria, Sexing criteria, fig. 84–91); onafhankelijk gelezen door ChatGPT; door Claude niet bereikbaar op 09-12-2026 en 10-12-2026 (client_error via DOI en ResearchGate)",
+   "checked": "2026-12-10",
    "certainty": "middel (niet door Claude zelf gelezen)"
   },
   "BTO_GROENE_SPECHT": {
@@ -5478,9 +5478,9 @@ const DATA = {
    "publisher": "British Trust for Ornithology",
    "url": "https://www.bto.org/understanding-birds/birdfacts/green-woodpecker",
    "scope": "Groot-Brittannië (ringgegevens)",
-   "confirms": "gewicht volwassen 188,9 g (171–206 g, n=439), juveniel 180,8 g; legsel 4–6 (gem. 4,93); broedduur 18–20 dagen; nestjongen 20,5–23,5 dagen; 1 broedsel",
-   "edition": "online soortpagina, gelezen 09-12-2026",
-   "checked": "2026-12-09",
+   "confirms": "gewicht volwassen 188,9 ± 11,5 g; 171–206 g is het 5e–95e percentiel (n=439, ringgegevens); juveniel 180,8 g (156–204 g, n=394); legsel 4–6 (gem. 4,93); broedduur 18–20 dagen; nestjongen 20,5–23,5 dagen",
+   "edition": "online soortpagina (Biometrics), gelezen 10-12-2026",
+   "checked": "2026-12-10",
    "certainty": "hoog"
   },
   "RSPB_GROENE_SPECHT": {
@@ -5493,6 +5493,28 @@ const DATA = {
    "edition": "online soortpagina, gelezen 09-12-2026",
    "checked": "2026-12-09",
    "certainty": "hoog"
+  },
+  "LPO_GROENE_SPECHT": {
+   "register": "EU · Frankrijk",
+   "label": "LPO — Pic vert (fiche espèce)",
+   "publisher": "Ligue pour la Protection des Oiseaux (LPO)",
+   "url": "https://www.lpo.fr/decouvrir-la-nature/fiches-especes/fiches-especes/oiseaux/pics/pic-vert",
+   "scope": "Frankrijk",
+   "confirms": "lengte 30–36 cm, spanwijdte 40–42 cm, gewicht 180–220 g (bandbreedte zonder steekproef of meetmethode); man rode vlek in de zwarte baardstreep, vrouw geheel zwart; jong sterk gevlekt; bossen, boomgaarden en grote parken",
+   "edition": "online soortfiche, gelezen 10-12-2026",
+   "checked": "2026-12-10",
+   "certainty": "middel"
+  },
+  "WT_GROENE_SPECHT": {
+   "register": "EU · Groot-Brittannië",
+   "label": "The Wildlife Trusts — Green Woodpecker",
+   "publisher": "The Wildlife Trusts",
+   "url": "https://www.wildlifetrusts.org/wildlife-explorer/birds/woodpeckers-cuckoo-kingfisher-and-waxwing/green-woodpecker",
+   "scope": "Groot-Brittannië",
+   "confirms": "lengte 31–33 cm, spanwijdte 41 cm; gewicht '490g' evident onjuist en niet gebruikt",
+   "edition": "online soortpagina, gelezen 09-12-2026",
+   "checked": "2026-12-09",
+   "certainty": "middel"
   }
  },
  "profiles": {
@@ -25327,6 +25349,27 @@ const DATA = {
       "VB_GROENE_SPECHT",
       "RSPB_GROENE_SPECHT"
      ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "In volledig jeugdkleed ontbreekt het egale zwarte oogmasker van volwassen vogels.",
+     "sources": [
+      "JENNI_GROENE_SPECHT"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Na de gedeeltelijke jeugdrui, op een scherpe vleugelfoto of in de hand: de behouden juveniele handpendekveren hebben duidelijke lichte vlekjes, en de doffere, behouden buitenste armpennen steken af tegen de vernieuwde groene grote dekveren. Hoeveel binnenste armpennen vernieuwd zijn, varieert.",
+     "sources": [
+      "JENNI_GROENE_SPECHT"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Apart daarvan: een ruigrens binnen de handpendekveren, met oude naast vernieuwde handpendekveren, kan op een volwassen vogel wijzen. Alleen te beoordelen op een scherpe detailfoto of in de hand.",
+     "sources": [
+      "JENNI_GROENE_SPECHT"
+     ]
     }
    ],
    "voice": [
@@ -25355,9 +25398,16 @@ const DATA = {
    "habitat": [
     {
      "topic": "leefgebied",
-     "text": "Vooral kleinschalig cultuurlandschap met veel oude bomen en de duinen; tegenwoordig vooral kleine (loof)bossen en halfopen landschap. Ontbreekt in grootschalig open landschap. Zoekt voedsel op de grond.",
+     "text": "Vooral kleinschalig cultuurlandschap met veel oude bomen en de duinen; tegenwoordig vooral kleine (loof)bossen en halfopen landschap, en steeds vaker recreatiebossen, stadsparken en sportparken in polders. Nodig zijn oude loofbomen voor het nest en open, niet verruigde grond met mieren. Grote bosgebieden zijn vaak alleen langs de randen of rond kaalslagen bezet. Ontbreekt in grootschalig open landschap. Zoekt voedsel op de grond.",
      "sources": [
       "VB_GROENE_SPECHT",
+      "SOV_GROENE_SPECHT"
+     ]
+    },
+    {
+     "topic": "ontwikkeling",
+     "text": "Tussen 1975 en 2000 verdween de soort uit grote aaneengesloten bosgebieden op de zandgronden; jaren later werden die weer bezet. In dezelfde periode nam hij sterk toe in het Deltagebied en keerde hij terug in het rivierengebied.",
+     "sources": [
       "SOV_GROENE_SPECHT"
      ]
     }
@@ -25451,13 +25501,54 @@ const DATA = {
     },
     {
      "sources": [
-      "BTO_GROENE_SPECHT"
+      "BTO_GROENE_SPECHT",
+      "LPO_GROENE_SPECHT",
+      "WT_GROENE_SPECHT"
      ],
      "field": "Gewicht",
-     "source": "BTO (Groot-Brittannië, ringgegevens): volwassen 188,9 g, 171–206 g (n=439); juveniel 180,8 g. The Wildlife Trusts noemt 490 g: evident onjuist en niet gebruikt. Vogelbescherming en RSPB geven geen gewicht.",
-     "app": "150–250 g blijft in de data en wordt niet getoond: één bruikbare uitgever is volgens §1 niet genoeg om te tonen."
+     "source": "BTO (Groot-Brittannië, ringgegevens): volwassen 188,9 ± 11,5 g; 171–206 g is het 5e–95e percentiel van 439 volwassen vogels. LPO (Frankrijk): 180–220 g, een bandbreedte zonder steekproef of meetmethode. The Wildlife Trusts: '490g', evident onjuist. Vogelbescherming en RSPB geven geen gewicht.",
+     "app": "Niet getoond. Volgens §1.1 punt 7 worden een percentielband uit ringgegevens en een veldgidsband niet gecombineerd (zoals bij sp002); als veldgidsband blijft alleen LPO over, één uitgever. De bestaande 150–250 g is onbevestigd: geen herleidbare bron, blijft verborgen in de data."
+    },
+    {
+     "sources": [
+      "LPO_GROENE_SPECHT",
+      "WT_GROENE_SPECHT"
+     ],
+     "field": "Spanwijdte",
+     "source": "LPO: 40–42 cm. The Wildlife Trusts: 41 cm. RSPB vermeldt geen maten meer.",
+     "app": "40–42 cm blijft getoond zonder circa-band: de afronding van §1.1 (stap 5 cm vanaf 30 cm) maakt van beide bronwaarden 'ca. 40–40 cm', een band zonder breedte. Eigenaarbesluit over de afronding nodig."
     }
-   ]
+   ],
+   "basis": {
+    "size": {
+     "text": "Lengte ca. 30–35 cm, spanwijdte 40–42 cm. Gewicht niet getoond.",
+     "sources": [
+      "VB_GROENE_SPECHT",
+      "LPO_GROENE_SPECHT",
+      "WT_GROENE_SPECHT"
+     ]
+    },
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 30–35 cm",
+      "values": [
+       {
+        "source": "VB_GROENE_SPECHT",
+        "min": 30,
+        "max": 36
+       },
+       {
+        "source": "LPO_GROENE_SPECHT",
+        "min": 30,
+        "max": 36
+       }
+      ],
+      "note": "Twee uitgevers met dezelfde lichaamslengte (Nederland, Frankrijk). The Wildlife Trusts (31–33 cm) valt binnen deze band. Afronding volgens §1.1 (stap 5 cm vanaf 30 cm)."
+     }
+    ]
+   }
   },
   "sp020": {
    "summary": {
