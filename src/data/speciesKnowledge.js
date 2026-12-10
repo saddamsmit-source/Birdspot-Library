@@ -393,10 +393,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Grote bonte vs. middelste bonte (specht)",
    "url": "https://www.vogelbescherming.nl/actueel/bericht/grote-bonte-vs-middelste-bonte-specht",
-   "edition": "online artikel, 15 juli 2020, geraadpleegd 10-11-2026",
+   "edition": "online artikel (G. Ottens), 15 juli 2020, gelezen 10-12-2026",
    "scope": "Nederland",
-   "confirms": "rode kap per leeftijd/geslacht, koppatroon (halsstreep verbonden met achterhoofd), flanken, roep, juveniele grote bonte als valkuil",
-   "checked": "2026-11-10",
+   "confirms": "rode kap per leeftijd/geslacht, koppatroon (halsstreep verbonden met achterhoofd), flanken, roep, juveniele grote bonte als valkuil; nasaal gaaiachtig kwèè-kwèè-kwèè uniek; Middelste iets kleiner; bij volwassen vogels volstaat de kop",
+   "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -4189,10 +4189,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Middelste Bonte Specht",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/middelste-bonte-specht",
-   "edition": "online bron, geraadpleegd 14-11-2026",
-   "scope": "Europa",
-   "confirms": "Herkenning, territoriale roep, roffel, leefgebied, lengte en spanwijdte",
-   "checked": "2026-11-14",
+   "edition": "online soortpagina, gelezen 10-12-2026 (opgeslagen kopie 20-11-2026)",
+   "scope": "Nederland",
+   "confirms": "rode pet in alle kleden, niet met zwart afgezet; wit gezicht met geïsoleerd oog; zalmroze broek en flankstreepjes; grote witte schoudervlek; iets kleiner dan Grote Bonte Specht; klagende territoriale roep als havik of gaai; roffelt zelden, twee à drie keer kort; 22–24 cm, spanwijdte 33–34 cm; oud loofbos met ruwe bast (oude eiken); insecten, rupsen, bessen en noten; hergebruikt vaak de nestholte in hard- of zachthouten loofbomen; nesten binnen 250 m; 5–6 eieren, 11–14 dagen, 20–23 dagen; eind april–begin juni; vooral oost en zuid, breidt westwaarts uit; trekt niet, jongen zwerven uit",
+   "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -4202,8 +4202,8 @@ const DATA = {
    "url": "https://www.vogelwarte.ch/en/birds-of-switzerland/middle-spotted-woodpecker/",
    "edition": "online bron, geraadpleegd 14-11-2026",
    "scope": "Europa",
-   "confirms": "lengte, spanwijdte, gewicht en habitat",
-   "checked": "2026-11-14",
+   "confirms": "lengte, spanwijdte en gewicht (gelezen 14-11-2026; op 10-12-2026 niet meer zichtbaar in de opgehaalde pagina); habitat: vooral voormalige middenbossen met veel oude eiken; korte, vrij zwakke snavel meer geschikt om te prikken dan te hakken; roffelt veel minder dan andere spechten; klagende roep in de broedtijd",
+   "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Schweizerische Vogelwarte"
   },
@@ -4455,8 +4455,8 @@ const DATA = {
    "url": "https://stats.sovon.nl/stats/soort/8830",
    "edition": "Online soortpagina",
    "scope": "Nederland",
-   "confirms": "Jaarrond aanwezig, broedparen in 2020–2022 en landelijke broedtrend",
-   "checked": "2026-11-15",
+   "confirms": "1.900–2.400 broedparen (2020–2022); broed sinds 1980 en laatste 12 jaar toename >5%/jr; winter sinds 1991 >5%/jr, laatste 12 jaar <5%/jr; wintermaximum 1.500–2.500 (2012/13–2014/15); vrij oude, vaak vrij open loofbossen (hard- en zachthout), ruwe stammen en dood staand hout; in de 20e eeuw zeldzaam, sinds 1996 jaarlijks broedvogel; eileg eind april–begin juni, 5–6 eieren, 11–14 dagen, 20–23 dagen, 1 broedsel; nesten soms binnen 250 m; jongen zwerven vanaf augustus uit; waarnemingen ver buiten broedgebied schaars",
+   "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -5515,6 +5515,39 @@ const DATA = {
    "edition": "online soortpagina, gelezen 09-12-2026",
    "checked": "2026-12-09",
    "certainty": "middel"
+  },
+  "JENNI_MBS": {
+   "register": "EU",
+   "label": "Jenni e.a. — Moult, ageing and sexing of European Hoopoe, Bee-eater, Kingfisher and woodpeckers (Ringing & Migration, 2026)",
+   "publisher": "Ringing & Migration (BTO / Taylor & Francis)",
+   "url": "https://doi.org/10.1080/03078698.2025.2573475",
+   "scope": "Europees; leeftijd en geslacht",
+   "confirms": "rood op de kruin bij beide volwassen geslachten en bij juvenielen; verschillen in omvang en intensiteit van het rood, met overlap; na de jeugdrui contrast tussen behouden juveniele handpendekveren en omringende vernieuwde dekveren",
+   "edition": "soortsectie Middle Spotted Woodpecker p. 60–62 (Moult, Ageing, Sexing, fig. 104–106); onafhankelijk gelezen door ChatGPT; door Claude niet bereikbaar op 10-12-2026 (client_error via ResearchGate)",
+   "checked": "2026-12-10",
+   "certainty": "middel (niet door Claude zelf gelezen)"
+  },
+  "LPO_MBS": {
+   "register": "EU · Frankrijk",
+   "label": "LPO — Pic mar (fiche espèce)",
+   "publisher": "Ligue pour la Protection des Oiseaux (LPO)",
+   "url": "https://www.lpo.fr/decouvrir-la-nature/fiches-especes/fiches-especes/oiseaux/pics/pic-mar",
+   "scope": "Frankrijk",
+   "confirms": "geslachten in het veld niet te onderscheiden; kruin vrijwel geheel rood; minder zwart en meer wit in het gezicht; smalle flankstreepjes; onderstaart verwaterd rood tot roze, niet vermiljoen als bij Grote Bonte Specht; geen maten",
+   "edition": "online soortfiche (LPO Île-de-France), gelezen 10-12-2026",
+   "checked": "2026-12-10",
+   "certainty": "middel"
+  },
+  "VB_TIP_BONTE_SPECHTEN": {
+   "register": "NL07",
+   "label": "Vogelbescherming — Herkenningstips bonte spechten (Tuinvogeltelling)",
+   "publisher": "Vogelbescherming Nederland",
+   "url": "https://www.vogelbescherming.nl/tuinvogeltelling/herkenningstips/?tip=5",
+   "scope": "Nederland",
+   "confirms": "Middelste vooral in het oosten, relatief zeldzaam, zelden in tuinen; hele petje rood en zalmroze broek; zoekt graag horizontale takken op, waar hij onderaan hangt of bovenop scharrelt",
+   "edition": "online herkenningstip, gelezen 10-12-2026",
+   "checked": "2026-12-10",
+   "certainty": "hoog"
   }
  },
  "profiles": {
@@ -25619,7 +25652,7 @@ const DATA = {
    ],
    "basis": {
     "size": {
-     "text": "Lengte ca. 21–23 cm. Beide bronpagina’s geven een spanwijdte van 33–34 cm.",
+     "text": "Lengte ca. 21–23 cm. Spanwijdte 33–34 cm volgens Vogelbescherming. Gewicht niet getoond.",
      "sources": [
       "VB_MBS",
       "CH_MBS"
@@ -25649,10 +25682,19 @@ const DATA = {
    "habitat": [
     {
      "topic": "leefgebied",
-     "text": "Oud loofbos met veel oude eiken en ruwe bast.",
+     "text": "Vrij oude en vaak vrij open loofbossen, met hard- en zachthout. Ruwe stammen en dood staand hout zijn kenmerkend; grote voorkeur voor oude eiken. Komt zelden in tuinen.",
      "sources": [
+      "SOV_MIDDELSTE_BONTE_SPECHT",
       "VB_MBS",
-      "CH_MBS"
+      "VB_TIP_BONTE_SPECHTEN"
+     ]
+    },
+    {
+     "topic": "ontwikkeling",
+     "text": "In de twintigste eeuw zeldzaam in Nederland; broedt sinds 1996 elk jaar, vooral in het oosten en zuiden, en breidt zich westwaarts uit.",
+     "sources": [
+      "SOV_MIDDELSTE_BONTE_SPECHT",
+      "VB_MBS"
      ]
     }
    ],
@@ -25661,27 +25703,52 @@ const DATA = {
    ],
    "detail": [
     {
+     "topic": "geslacht",
+     "text": "Mannetje en vrouwtje hebben allebei een rode kruin. Omvang en intensiteit van het rood verschillen, maar overlappen; in het veld is het geslacht daarom meestal niet zeker te bepalen.",
+     "sources": [
+      "JENNI_MBS",
+      "LPO_MBS"
+     ]
+    },
+    {
      "topic": "leeftijd",
      "text": "Middelste Bonte Specht heeft in alle kleden rood op de kruin. Zoek voor leeftijdsbepaling extra kenmerken in plaats van alleen de hoeveelheid rood.",
      "sources": [
       "VB_MBS",
       "VB_GBS_MBS"
      ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Ook jonge vogels hebben een rode kruin; omvang en intensiteit van het rood overlappen met die van volwassen vogels.",
+     "sources": [
+      "JENNI_MBS"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Na de gedeeltelijke jeugdrui kan op een scherpe vleugelfoto of in de hand het contrast tussen behouden juveniele handpendekveren en de omringende vernieuwde dekveren op een jonge vogel wijzen. In het veld is dat zelden te zien.",
+     "sources": [
+      "JENNI_MBS"
+     ]
     }
    ],
    "voice": [
     {
      "kind": "roep",
-     "text": "De territoriale roep klinkt klagend.",
+     "text": "De territoriale roep klinkt klagend, als havik of gaai, en is vooral in de broedtijd te horen. Een nasaal, gaaiachtig kwèè-kwèè-kwèè is volgens Vogelbescherming uniek en helpt dan bij de herkenning.",
      "sources": [
-      "VB_MBS"
+      "VB_MBS",
+      "VB_GBS_MBS",
+      "CH_MBS"
      ]
     },
     {
      "kind": "roffel",
-     "text": "Roffelt zelden. De roffel is kort.",
+     "text": "Roffelt zelden; dan twee à drie keer kort achter elkaar. Een roffel alleen helpt daarom weinig bij de herkenning.",
      "sources": [
-      "VB_MBS"
+      "VB_MBS",
+      "CH_MBS"
      ]
     }
    ],
@@ -25702,10 +25769,56 @@ const DATA = {
     },
     {
      "kind": "trend",
-     "text": "Het aantal broedvogels nam sterk toe sinds 1980 en in de laatste twaalf meetjaren.",
+     "text": "Broedvogels: sterke toename (meer dan 5% per jaar) sinds 1980 en in de laatste twaalf meetjaren.",
      "sources": [
       "SOV_MIDDELSTE_BONTE_SPECHT"
      ]
+    },
+    {
+     "kind": "trend",
+     "text": "Wintervogels: toename van meer dan 5% per jaar sinds 1991; in de laatste twaalf jaar een toename van minder dan 5% per jaar. Wintermaximum 1.500–2.500 vogels (2012/13–2014/15).",
+     "sources": [
+      "SOV_MIDDELSTE_BONTE_SPECHT"
+     ]
+    }
+   ],
+   "discrepancies": [
+    {
+     "sources": [
+      "VB_MBS",
+      "CH_MBS"
+     ],
+     "field": "Spanwijdte",
+     "source": "Vogelbescherming: 33–34 cm. Vogelwarte gaf op 14-11-2026 ook 33–34 cm; op 10-12-2026 waren in de opgehaalde pagina geen maten zichtbaar.",
+     "app": "33–34 cm getoond zonder circa-band. De afronding van §1.1 (stap 5 cm vanaf 30 cm) zou 'ca. 35–35 cm' geven, een band zonder breedte. Het besluit voor sp019 (B13R1-1) geldt niet automatisch voor sp020; eigenaarbesluit nodig."
+    },
+    {
+     "sources": [
+      "VB_MBS",
+      "LPO_MBS",
+      "CH_MBS"
+     ],
+     "field": "Gewicht",
+     "source": "Vogelbescherming en LPO geven geen gewicht. Vogelwarte noemde op 14-11-2026 een gewicht; op 10-12-2026 niet te herlezen.",
+     "app": "50–85 g blijft verborgen en is onbevestigd: geen herleidbare bron en geen twee uitgevers volgens §1.1."
+    },
+    {
+     "sources": [
+      "VB_MBS",
+      "CH_MBS"
+     ],
+     "field": "Lengte",
+     "source": "Vogelbescherming: 22–24 cm. Vogelwarte: 20–22 cm (gelezen 14-11-2026; op 10-12-2026 niet meer zichtbaar in de opgehaalde pagina).",
+     "app": "ca. 21–23 cm volgens §1.1 blijft staan; de Vogelwarte-waarde moet opnieuw bevestigd worden."
+    },
+    {
+     "sources": [
+      "VB_MBS",
+      "SOV_MIDDELSTE_BONTE_SPECHT"
+     ],
+     "field": "Frequentie",
+     "source": "Vogelbescherming noemt de soort een zeer schaarse broedvogel; Sovon: 1.900–2.400 broedparen (2020–2022).",
+     "app": "Het formele frequentieveld volgt de statusroute (vogellijst: Vrij algemeen) en is niet gewijzigd. Eigenaarbesluit over de statusbron nodig."
     }
    ]
   },

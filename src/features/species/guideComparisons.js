@@ -820,9 +820,9 @@ export const GUIDE_COMPARISONS = [
     rows: [
       {label: 'Rug en schouder', values: ['Zwart-wit dwarsgestreepte rug', 'Grote witte schoudervlekken']},
       {label: 'Veren onder de staart', values: ['Geen roze of rood', 'Zalmroze']},
-      {label: 'Rood op de kop', values: ['Volwassen mannetje heeft een rood petje; vrouwtje meestal zonder rood', 'Rode kruin bij beide geslachten']},
+      {label: 'Rood op de kop', values: ['Volwassen mannetje heeft een rood petje; vrouwtje meestal zonder rood', 'Rode kruin bij beide geslachten, ook bij jonge vogels']},
     ],
-    "tip": "Kijk eerst naar de rug en schouder. Een rood petje komt bij beide voor; bij jonge Kleine Bonte Spechten varieert het rood en kan het ontbreken. Gebruik formaat alleen wanneer je een referentie hebt."
+    "tip": "Kijk eerst naar rug en schouder, van boven of schuin achter; de onderstaart zie je van opzij of van onderen. Een rood petje komt bij beide voor; bij jonge Kleine Bonte Spechten varieert het rood en kan het ontbreken. Gebruik formaat alleen wanneer je een referentie hebt."
   },
   {
     "label": "Zwarte en Groene Specht · volwassen",

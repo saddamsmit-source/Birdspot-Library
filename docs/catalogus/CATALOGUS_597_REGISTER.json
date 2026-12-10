@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 19,
+  "behandeld": 20,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 19,
-  "technisch_getoetst": 19,
+  "behandeld_met_open_inhoudspunten": 20,
+  "technisch_getoetst": 20,
   "eigenaar_geaccepteerd": 19,
-  "volgende_id": "sp020"
+  "volgende_id": "sp021"
  },
  "batches": [
   {
@@ -204,6 +204,15 @@
     "besluit": "B13R1-1: spanwijdte 40–42 cm als rechtstreeks LPO-bronbereik, alleen sp019",
     "fotografie": "VERIFIED 320/390 (docs/catalogus/b13/afronding/)"
    }
+  },
+  {
+   "id": "B14",
+   "bereik": "sp020",
+   "datum": "2026-12-10",
+   "dossier": "docs/catalogus/CATALOGUS_B14_SP020_2026-12-10_DRAFT.md",
+   "status": "DRAFT — WACHT OP AKKOORD",
+   "release": "HOLD",
+   "basis": "b2c302a5b01d5d6f4ee8bab35fb8f17caccf9aae"
   }
  ],
  "soorten": {
@@ -695,6 +704,34 @@
      "B01-8"
     ]
    }
+  },
+  "sp020": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 8773033)",
+    "herkenning": "GECORRIGEERD (zijhalsstreep niet verbonden met achterhoofd, grote witte schoudervlek); keyMarks/quickPrimary ongewijzigd (F3)",
+    "maten": "Lengte ca. 21–23 cm ongewijzigd (Vogelwarte niet te herlezen, B14-3); spanwijdte 33–34 cm getoond, §1.1 zou ca. 35–35 cm geven (B14-2); gewicht 50–85 g verborgen en onbevestigd (B14-4)",
+    "kleden": "GECORRIGEERD (gedeelde kaart Volwassen met geslachtsvoorbehoud; juveniel overlap rood; jaarling ingevuld; adult_f bewust leeg om roltoewijzing te behouden; Jenni p. 60–62 via ChatGPT, Claude BLOCKED)",
+    "leefgebied": "GECORRIGEERD (Sovon: vrij oude, vaak open loofbossen, hard- en zachthout, ruwe stammen en dood hout; sinds 1996 jaarlijks, oost en zuid, westwaarts); filter bos ongewijzigd",
+    "leefwijze": "GECORRIGEERD (eileg, nest hergebruik vaak, 250 m, gedrag horizontale takken zonder 'dunne', dispersie vanaf augustus, roep en roffel met luistercontext)",
+    "status": "Standvogel jan–dec, broedt; 1.900–2.400 paren (2020–2022); broed- en wintertrend; frequentie statusroute Vrij algemeen tegen VB zeer schaars (B14-5)",
+    "vergelijkingen": "Kleine↔Middelste rij Rood op de kop (ook jonge vogels) en tip met kijkhoek; Grote↔Middelste en vlucht ongewijzigd; suggesties ongewijzigd; rolweergave B14-6",
+    "kaart": "PARTIALLY TESTED (GBIF 1517 tegen 1481; maand 12/12; 2/5 vakken sluiten; B14-7, B01-8)",
+    "anwb": "NOT TESTED",
+    "taal": "NOT TESTED op catalogustak"
+   },
+   "open": [
+    "B14-1",
+    "B14-2",
+    "B14-3",
+    "B14-4",
+    "B14-5",
+    "B14-6",
+    "B14-7",
+    "B14-8",
+    "B01-8"
+   ],
+   "fotoDossier": "B14 §8",
+   "status_catalogus": "kandidaat ter onafhankelijke controle (B14)"
   }
  },
  "opgeloste_punten": [
@@ -825,11 +862,11 @@
   }
  ],
  "vast_testadres": {
-  "peildatum": "2026-12-09",
+  "peildatum": "2026-12-10T12:28:00Z",
   "versie": "1.27.208",
   "sha": "98a076526466217db0b361d5b413cdcc1e110ee7",
   "deployment": "dpl_4BpKFjLFWVpaSN2j9feEVAb5xYQC (preview, READY)",
-  "catalogusdata": "sp001–sp012 gelijk aan catalogustak; sp013–sp019 zonder cataloguswerk",
+  "catalogusdata": "sp001–sp012 gelijk aan catalogustak; sp013–sp020 zonder cataloguswerk",
   "schermgedrag": "NOT TESTED"
  }
 }
