@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 21,
   "technisch_getoetst": 21,
-  "eigenaar_geaccepteerd": 20,
+  "eigenaar_geaccepteerd": 21,
   "volgende_id": "sp022"
  },
  "batches": [
@@ -239,7 +239,7 @@
    "bereik": "sp021",
    "datum": "2026-12-10",
    "dossier": "docs/catalogus/CATALOGUS_B15_SP021_2026-12-10_DRAFT.md",
-   "status": "B15-R1 — kandidaat ter onafhankelijke controle",
+   "status": "GEACCEPTEERD — cataloguscheckpoint na afronding",
    "release": "HOLD",
    "basis": "e6ec392ff99b6d11403d9c505ece4a685db3e99f",
    "ci": "63/64 op d260c8064760dc8335247c24622c86f45fbc0383; soortkaart 360 px dark 2× installatiefout",
@@ -254,6 +254,18 @@
      "B15-6 fototip eigenaartekst",
      "B15-4 Grote Bonte Specht blijft voorstel"
     ]
+   },
+   "afronding": {
+    "datum": "2026-12-10",
+    "basis": "a7b8044e6a809e6c045f0f3dd139458e750ff22d",
+    "ci_r1": "64/64 op a7b8044 bij de eerste run",
+    "besluiten": [
+     "B15-3 bos verwijderd",
+     "B15-5 gewicht akkoord",
+     "B15-6 fototip",
+     "B15-4 voorstel"
+    ],
+    "appintegratie": "sp021 bij volgende geautoriseerde appintegratie (ontbreekt nog)"
    }
   }
  ],
@@ -809,7 +821,7 @@
     "B01-8"
    ],
    "fotoDossier": "B15 §8",
-   "status_catalogus": "kandidaat ter onafhankelijke controle (B15-R1)",
+   "status_catalogus": "GEACCEPTEERD (eigenaarakkoord 10-12-2026, cataloguscheckpoint B15-afronding)",
    "afgedekt_r1": [
     "B15-2",
     "B15-3 (besluit)",
@@ -952,5 +964,17 @@
   "deployment": "dpl_4BpKFjLFWVpaSN2j9feEVAb5xYQC (preview, READY)",
   "catalogusdata": "sp001–sp012 gelijk aan catalogustak; sp013–sp020 zonder cataloguswerk",
   "schermgedrag": "NOT TESTED"
- }
+ },
+ "appintegratie_wachtrij": [
+  "sp013",
+  "sp014",
+  "sp015",
+  "sp016",
+  "sp017",
+  "sp018",
+  "sp019",
+  "sp020",
+  "sp021"
+ ],
+ "appintegratie_wachtrij_toelichting": "Geaccepteerde soorten die nog in geen appkandidaat zitten (alleen #490); bij de volgende geautoriseerde appintegratie meenemen. sp001–sp011 zitten in #502; sp012 staat al op het vaste testadres (1.27.208, 98a0765)."
 }

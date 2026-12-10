@@ -7,7 +7,7 @@
 | B14-werkcheckpoint en B15-basis | `e6ec392ff99b6d11403d9c505ece4a685db3e99f` (B14-afronding, geen datawijziging) |
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief; lokaal = remote = PR-head = `a23b3a9` bij de start |
 | Omvang | sp021:<br>- soortrecord;<br>- Leefwijze;<br>- kennisprofiel en bronnen.<br><br>Kaart alleen gecontroleerd. Geen wijziging aan vergelijkingsdata (`guideComparisons.js`), suggesties, ontwerp, functies, schema, generatoren, tests, media of APP_VERSION |
-| Status | **B15-R1 — kandidaat ter onafhankelijke controle** (§13) · 21/597 behandeld · 20 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **Eigenaarakkoord B15 — cataloguscheckpoint na afronding (§14)** · 21/597 behandeld · 21 geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Inventaris vóór de wijziging (`e6ec392`, 320 en 390)
 
@@ -232,3 +232,14 @@ Niet opnieuw uitgelezen in deze ronde. Laatste uitlezing 10-12-2026 12:28 UTC: 1
 | `test_lookalike_r31_browser` | FAIL r. 105 `check_oriole` (B13-4). Basis `d260c80`: dezelfde FAIL. Bestaand |
 | Fouten vóór de testuitvoering | Geen lokaal |
 | Testartefacten | `tests/screenshots` en `docs/fotokwaliteit/soortaudit/browser.json` teruggezet vóór de commit |
+
+## 14. Afronding B15 (10-12-2026)
+
+| | |
+|---|---|
+| Eigenaarakkoord | B15-R1 (`a7b8044`) is geaccepteerd als cataloguscheckpoint. CI op `a7b8044`: 64/64 bij de eerste run, zonder herhalingen |
+| Uitgevoerde eigenaarbesluiten (alleen sp021) | Vier besluiten:<br>- B15-3: filter `bos` verwijderd;<br>- B15-5: gewicht ca. 180–270 g geaccepteerd;<br>- B15-6: fototip;<br>- B15-4: Grote Bonte Specht blijft een afzonderlijk voorstel |
+| Open (bewaard) | Wat open blijft:<br>- B15-1: bedelroep VB, beluistering NOT TESTED, rechten UNKNOWN; zachte zang en imitatie zonder opname;<br>- B15-5: Nederlandse gewichtsreeks ontbreekt;<br>- B15-4: vergelijkingsvoorstel Grote Bonte Specht;<br>- B15-7: kaartvakken (B01-8);<br>- B15-8: ANWB en EN/DE NOT TESTED |
+| Appintegratie | sp021 hoort bij de volgende geautoriseerde appintegratie, omdat het daar nog ontbreekt (alleen op #490) |
+| Data | Geen datawijziging in deze afronding |
+| Volgende basis | De afrondingscommit is de basis voor B16 (sp022 Zwarte Kraai) |
