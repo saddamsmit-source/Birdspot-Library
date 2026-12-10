@@ -210,9 +210,20 @@
    "bereik": "sp020",
    "datum": "2026-12-10",
    "dossier": "docs/catalogus/CATALOGUS_B14_SP020_2026-12-10_DRAFT.md",
-   "status": "DRAFT — WACHT OP AKKOORD",
+   "status": "B14-R1 — kandidaat ter onafhankelijke controle",
    "release": "HOLD",
-   "basis": "b2c302a5b01d5d6f4ee8bab35fb8f17caccf9aae"
+   "basis": "b2c302a5b01d5d6f4ee8bab35fb8f17caccf9aae",
+   "ci": "64/64 op 8bcdaaa6e693ecb5e4725f770288c4b76076c0dd na drie herhalingen (browserinstallatie runner)",
+   "r1": {
+    "datum": "2026-12-10",
+    "basis": "8bcdaaa6e693ecb5e4725f770288c4b76076c0dd",
+    "status": "KANDIDAAT TER ONAFHANKELIJKE CONTROLE",
+    "bewijs": "docs/catalogus/b14/r1/",
+    "besluiten": [
+     "B14-2 spanwijdte 33–34 cm rechtstreeks VB-bronbereik (alleen sp020)",
+     "B14-5 frequentie Schaars via statusroute (alleen sp020, geen nieuwe klassegrenzen)"
+    ]
+   }
   }
  ],
  "soorten": {
@@ -709,11 +720,11 @@
    "uitkomst": {
     "identiteit": "VERIFIED (GBIF 8773033)",
     "herkenning": "GECORRIGEERD (zijhalsstreep niet verbonden met achterhoofd, grote witte schoudervlek); keyMarks/quickPrimary ongewijzigd (F3)",
-    "maten": "Lengte ca. 21–23 cm ongewijzigd (Vogelwarte niet te herlezen, B14-3); spanwijdte 33–34 cm getoond, §1.1 zou ca. 35–35 cm geven (B14-2); gewicht 50–85 g verborgen en onbevestigd (B14-4)",
-    "kleden": "GECORRIGEERD (gedeelde kaart Volwassen met geslachtsvoorbehoud; juveniel overlap rood; jaarling ingevuld; adult_f bewust leeg om roltoewijzing te behouden; Jenni p. 60–62 via ChatGPT, Claude BLOCKED)",
+    "maten": "Lengte ca. 21–23 cm (§1.1: VB 22–24 + RLP A238 20–22; Vogelwarte historisch); spanwijdte 33–34 cm als rechtstreeks VB-bronbereik (eigenaarbesluit B14-2); gewicht 50–85 g verborgen en onbevestigd (B14-4)",
+    "kleden": "GECORRIGEERD (gedeelde kaart Volwassen met geslachtsvoorbehoud; juveniel overlap rood; jaarling ingevuld; adult_f bewust leeg om roltoewijzing te behouden; Jenni p. 60–62 via ChatGPT, Claude BLOCKED); R1: man gemiddeld groter en intenser rood dan vrouw, overlap; jaarling + uitlijning lichte vlekken armpennen (Jenni via ChatGPT)",
     "leefgebied": "GECORRIGEERD (Sovon: vrij oude, vaak open loofbossen, hard- en zachthout, ruwe stammen en dood hout; sinds 1996 jaarlijks, oost en zuid, westwaarts); filter bos ongewijzigd",
-    "leefwijze": "GECORRIGEERD (eileg, nest hergebruik vaak, 250 m, gedrag horizontale takken zonder 'dunne', dispersie vanaf augustus, roep en roffel met luistercontext)",
-    "status": "Standvogel jan–dec, broedt; 1.900–2.400 paren (2020–2022); broed- en wintertrend; frequentie statusroute Vrij algemeen tegen VB zeer schaars (B14-5)",
+    "leefwijze": "GECORRIGEERD (eileg, nest hergebruik vaak, 250 m, gedrag horizontale en ook wel dunne takken (R1-correctie, VB live), dispersie vanaf augustus, roep en roffel met luistercontext)",
+    "status": "Standvogel jan–dec, broedt; 1.900–2.400 paren (2020–2022); broed- en wintertrend; frequentie Schaars via statusroute (eigenaarbesluit B14-5)",
     "vergelijkingen": "Kleine↔Middelste rij Rood op de kop (ook jonge vogels) en tip met kijkhoek; Grote↔Middelste en vlucht ongewijzigd; suggesties ongewijzigd; rolweergave B14-6",
     "kaart": "PARTIALLY TESTED (GBIF 1517 tegen 1481; maand 12/12; 2/5 vakken sluiten; B14-7, B01-8)",
     "anwb": "NOT TESTED",
@@ -721,17 +732,29 @@
    },
    "open": [
     "B14-1",
-    "B14-2",
-    "B14-3",
     "B14-4",
-    "B14-5",
     "B14-6",
     "B14-7",
     "B14-8",
     "B01-8"
    ],
    "fotoDossier": "B14 §8",
-   "status_catalogus": "kandidaat ter onafhankelijke controle (B14)"
+   "status_catalogus": "kandidaat ter onafhankelijke controle (B14-R1)",
+   "afgedekt_r1": [
+    "B14-2 (besluit)",
+    "B14-3",
+    "B14-5 (besluit)",
+    "B14-1 verwerkt via ChatGPT-lezing (PARTIALLY VERIFIED)"
+   ],
+   "sporen": {
+    "app": [
+     "B14-6"
+    ],
+    "kaart": [
+     "B14-7",
+     "B01-8"
+    ]
+   }
   }
  },
  "opgeloste_punten": [

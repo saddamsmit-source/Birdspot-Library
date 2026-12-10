@@ -7,7 +7,7 @@
 | B13-werkcheckpoint en B14-basis | `b2c302a5b01d5d6f4ee8bab35fb8f17caccf9aae` (B13-afronding) |
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief; lokaal = remote = PR-head = `ad8e888` bij de start |
 | Omvang | sp020:<br>- soortrecord;<br>- Leefwijze;<br>- kennisprofiel en bronnen;<br>- Middelste-kant van het paar Kleine ↔ Middelste.<br><br>Kaart alleen gecontroleerd. Geen wijziging aan ontwerp, functies, schema, generatoren, tests, media, kaartdata of APP_VERSION |
-| Status | **WACHT OP AKKOORD** · 20/597 behandeld · 19 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **B14-R1 — kandidaat ter onafhankelijke controle** (§13) · 20/597 behandeld · 19 geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Inventaris vóór de wijziging (`b2c302a`, 320 en 390)
 
@@ -51,7 +51,7 @@ Vóór-bewijs: `b14/voor/` (sp020, sp016, sp017; Overzicht, Herkenning, Leefwijz
 | `size` | ca. 21–23 cm · 33–34 cm · 50–85 g (verborgen) | ongewijzigd (§5) | — |
 | Leefwijze `period` | "eind apr–begin jun" | "eileg eind april–begin juni" | SOV, VB_MBS |
 | Leefwijze `nest` | "Boomholte in hard of zacht hout; gebruikt soms een bestaande nestholte opnieuw." | holte in een loofboom met hard of zacht hout; **hergebruikt de nestholte vaak**; nesten in goede gebieden op 250 m of minder | VB_MBS, SOV |
-| Leefwijze `behaviour` | "Zoekt veel op horizontale en dunne takken." | zoekt voedsel graag op horizontale takken, onderaan hangend of bovenop scharrelend; korte, vrij zwakke snavel, meer prikken dan hakken. "Dunne takken" vervalt: in de bron hoort dat bij Kleine Bonte Specht | VB_TIP, CH_MBS |
+| Leefwijze `behaviour` | "Zoekt veel op horizontale en dunne takken." | zoekt voedsel graag op horizontale takken, onderaan hangend of bovenop scharrelend; korte, vrij zwakke snavel, meer prikken dan hakken. **Correctie in R1 (§13):** het schrappen van "dunne takken" was onjuist. De live Vogelbescherming-pagina noemt onder Leefgebied "horizontale en ook wel dunne takken"; de toen gelezen opgeslagen kopie (20-11-2026) miste die zin | VB_TIP, CH_MBS |
 | Leefwijze `migration` | "Standvogel; jonge vogels zwerven." | standvogel; jongen zwerven vanaf augustus rond de broedplaatsen uit; in sommige jaren kleine trekbewegingen; ver buiten de broedgebieden schaars | SOV, VB_MBS |
 | Leefwijze `voice` | "Klagende territoriumroep, die aan gaai of havik kan doen denken. Roffelt weinig, met korte reeksen." | Wat er nu staat:<br>- klagende territoriumroep in de broedtijd;<br>- nasaal, gaaiachtig kwèè-kwèè-kwèè is kenmerkend;<br>- roffelt zelden, twee à drie keer kort;<br>- een roffel alleen helpt weinig | VB_MBS, VB_GBS_MBS, CH_MBS |
 | Eieren 5–6, broedduur 11–14, nestjongen 20–23, 1 broedsel, maandveld apr–jun | — | bevestigd, ongewijzigd | SOV, VB_MBS |
@@ -161,14 +161,14 @@ Bewijs: `b14/vast_testadres_2026-12-10.json`.
 
 | ID | Punt | Vervolg |
 |---|---|---|
-| B14-1 | Jenni p. 60–62 alleen door ChatGPT gelezen; Claude BLOCKED. Niet in de app:<br>- vlekpatroon van de armpennen;<br>- richting van het geslachtsverschil in rood;<br>- variatie in de rui | Eigen lezing of eigenaaraanlevering van de passage |
-| B14-2 | Spanwijdte 33–34 cm: §1.1 geeft "ca. 35–35 cm" | Eigenaarbesluit (zoals B13R1-1) |
-| B14-3 | Vogelwarte-maten (lengte 20–22 cm) op 10-12 niet te herlezen | Herbevestigen of tweede lengtebron |
+| B14-1 | Jenni p. 60–62 alleen door ChatGPT gelezen; Claude BLOCKED | **R1: verwerkt.** Geslachtsverschil in het rood en de uitlijning van de lichte vlekken op de armpennen staan in de app; bron onafhankelijk gelezen door ChatGPT. Eigen lezing door Claude blijft open (PARTIALLY VERIFIED) |
+| B14-2 | Spanwijdte 33–34 cm: §1.1 geeft "ca. 35–35 cm" | **R1: gesloten.** Eigenaarbesluit 10-12-2026, alleen voor sp020: 33–34 cm wordt getoond als rechtstreeks bronbereik van Vogelbescherming |
+| B14-3 | Vogelwarte-maten op 10-12 niet te herlezen | **R1: gesloten.** De lengte steunt nu op Vogelbescherming 22–24 + RLP A238 20–22 cm; Vogelwarte geldt als historisch bewijs (`excluded`) |
 | B14-4 | Gewicht 50–85 g onbevestigd, verborgen | Twee uitgevers of eigenaarbesluit |
-| B14-5 | Frequentie: statusroute "Vrij algemeen" tegen VB "zeer schaarse broedvogel" | Eigenaarbesluit over de statusbron |
+| B14-5 | Frequentie: statusroute "Vrij algemeen" tegen VB "zeer schaarse broedvogel" | **R1: gesloten.** Eigenaarbesluit: Schaars via de statusroute, alleen voor sp020; geen nieuwe klassegrenzen |
 | B14-6 | Rolweergave: Juveniel en Vrouwtje tonen een volwassen of ander paar; sp020 ↔ sp017 Juveniel zonder fotopaar | Appspoor (met B13-5) |
 | B14-7 | Kaartvakken 1295, 1168, 1102 | Onder B01-8 |
-| B14-8 | Vogelbescherming-soortpagina alleen als opgeslagen kopie (20-11-2026) gelezen; ANWB NOT TESTED; EN/DE NOT TESTED | Onafhankelijke controle |
+| B14-8 | Vogelbescherming-soortpagina eerst alleen als opgeslagen kopie gelezen; ANWB en EN/DE NOT TESTED | **R1:** pagina live gelezen op 10-12-2026 (Leefgebied: dunne takken; status zeer schaarse broedvogel). Onafhankelijke lezing door ChatGPT geregistreerd. ANWB en EN/DE blijven NOT TESTED |
 
 ## 12. Controles
 
@@ -183,4 +183,68 @@ Bewijs: `b14/vast_testadres_2026-12-10.json`.
 | `test_aviandra_month_map` | Eerste run FAIL r. 106 (fotopositie sp114). Herhaling FAIL r. 106. Op basis `b2c302a` dezelfde FAIL. Bestaand lokaal; in CI eerder wisselend |
 | Weergave 320/390 | Wat er te zien is:<br>- Overzicht: nieuwe kenmerktekst; tegels ongewijzigd (ca. 21–23 cm, 33–34 cm, apr–jun);<br>- Herkenning: Volwassen met geslachtsvoorbehoud, Juveniel, nieuwe kaart Jaarling, roep en roffel;<br>- Leefwijze: eileg, nest, gedrag, dispersie, wintertrend;<br>- Waar: Sovon-omschrijving en verspreiding;<br>- Fotografie: nieuwe tip;<br>- 0 paginafouten, geen overloop.<br>Bewijs:<br>- `b14/na/sp020-*-na-{320,390}.png`, `b14/na/sp020-na.json`;<br>- `b14/na/sp020-fotografie-na-{320,390}.png`;<br>- vóór-bestanden in `b14/voor/` |
 | Paren | `b14/paar/{voor,na}/` en `b14/rolcontrole.json` |
+| Testartefacten | `tests/screenshots` en `docs/fotokwaliteit/soortaudit/browser.json` teruggezet vóór de commit |
+
+## 13. Revisie B14-R1 (10-12-2026)
+
+| | |
+|---|---|
+| Basis en herstelpunt | `8bcdaaa6e693ecb5e4725f770288c4b76076c0dd` (B14). CI 64/64 na drie herhalingen; de browserinstallatie op de runner faalde vóór de tests |
+| Kop vóór de eerste wijziging | lokaal = remote = PR-head = `8bcdaaa`; writerclaim Claude actief; werkboom schoon |
+| Omvang | sp020:<br>- `plumage.adult_m` (kaart Volwassen) en `plumage.jaarling`;<br>- `photoTip` en `guideReview`;<br>- Leefwijze `behaviour`;<br>- frequentie via de statusroute;<br>- kennisprofiel (`detail`, `basis`, `discrepancies`) en bronnen.<br><br>Geen vergelijkingsdata, kaartdata, media, tests of APP_VERSION |
+| Bewijs | `docs/catalogus/b14/r1/` (`voor/` op `8bcdaaa`, `na/` op de werkboom; Overzicht, Herkenning, Leefwijze, Waar, Fotografie en tegel Hoe vaak op 320 en 390) |
+
+### 13.1 Bronnen
+
+| Code | Passage | Raadpleging |
+|---|---|---|
+| VB_MBS · Leefgebied (live) | "In tegenstelling tot de meeste spechten zoekt de middelste bonte zijn voedsel vaak op de horizontale en ook wel dunne takken"; status "zeer schaarse broedvogel \| jaarrond aanwezig" | Claude, live, 10-12-2026; ook onafhankelijk gelezen door ChatGPT (B14-8) |
+| RLP_A238_MBS (nieuw) | LfU Rheinland-Pfalz, Steckbrief A238 Vogelschutz-Richtlinie, "Mittelspecht (Dendrocopos medius)", Stand 17.02.2016:<br>- "Länge 20 – 22 cm";<br>- geen spanwijdte of gewicht;<br>- de oudere wetenschappelijke naam Dendrocopos medius is dezelfde soort als Dendrocoptes medius | Claude, 10-12-2026 |
+| JENNI_MBS | p. 60–62 (Moult, Ageing, Sexing, fig. 104–106). Wat ChatGPT las:<br>- rode kruin bij mannetjes gemiddeld groter en intenser dan bij vrouwtjes, met overlap;<br>- regelmatige uitlijning van lichte vlekken over de armpennen kan op een jonge vogel wijzen; bij volwassen vogels vaak onregelmatig;<br>- vernieuwing van de dekveren varieert | **Onafhankelijk gelezen door ChatGPT.** Claude: BLOCKED (ResearchGate client_error, 10-12-2026, opnieuw) |
+| CH_MBS | lengte 20–22 cm, spanwijdte 33–34 cm (14-11-2026) | historisch bewijs; in de biometrie als `excluded` met reden |
+
+### 13.2 Oud → nieuw
+
+| Veld · scherm | Oud | Nieuw | Bron |
+|---|---|---|---|
+| `plumage.adult_m` (kaart **Volwassen**) · Herkenning | "… Mannetje en vrouwtje hebben allebei een rode kruin; omvang en intensiteit van het rood verschillen, maar overlappen. In het veld is het geslacht daarom meestal niet zeker te bepalen." | "… Mannetje en vrouwtje hebben allebei een rode kruin. Bij mannetjes is het rood gemiddeld groter en intenser dan bij vrouwtjes, maar de geslachten overlappen. De kruin alleen is daarom meestal onvoldoende voor een zekere geslachtsbepaling in het veld." | JENNI_MBS (ChatGPT), LPO_MBS |
+| `plumage.adult_f` | leeg | **blijft leeg**: de kaart heet zichtbaar "Volwassen · Man en vrouw lijken op elkaar"; er is geen kaart "Mannetje" | — |
+| `plumage.jaarling` · Herkenning | contrast tussen behouden handpendekveren en vernieuwde dekveren; "in het veld is dat zelden te zien" | Contrast behouden, plus:<br>- regelmatige uitlijning van de lichte vlekken over de armpennen wijst op een jonge vogel; bij volwassen vogels vaak onregelmatig;<br>- vernieuwing van de dekveren varieert;<br>- leeftijdsbepaling vraagt ervaring en is in het veld zelden mogelijk | JENNI_MBS (ChatGPT) |
+| `photoTip` · Fotografie | "… scherpe foto van de gevouwen vleugel nodig." | "… nodig, met handpendekveren en armpennen in beeld." | JENNI_MBS |
+| Leefwijze `behaviour` | "Zoekt voedsel graag op horizontale takken, waar hij onderaan hangt of bovenop scharrelt. …" | "Zoekt voedsel vaak op horizontale en ook wel dunne takken, waar hij onderaan hangt of bovenop scharrelt. …" | VB_MBS (live), VB_TIP |
+| `frequency` (tegel **Hoe vaak**) | vrij-algemeen ("Vrij algemeen") | **schaars ("Schaars")**: alleen het veld `frequentie` van Dendrocoptes medius in `docs/data/vogellijst-nederland.json` aangepast, daarna `tools/species/apply_status.py`. Het resultaat raakt alleen het frequentieveld van sp020; een tweede run verandert niets | Eigenaarbesluit B14-5; VB "zeer schaarse broedvogel" |
+| `guideReview` | toelichting met Vogelwarte; 5 bronnen | Wat er veranderde:<br>- toelichting: lengte uit VB en RLP A238;<br>- spanwijdte als rechtstreeks VB-bronbereik (eigenaarbesluit);<br>- RLP-bron toegevoegd | — |
+| Kennisprofiel `detail` | geslacht: overlap; leeftijd na de jeugdrui: contrast | Wat er veranderde:<br>- geslacht: man gemiddeld groter en intenser, overlap, kruin alleen meestal onvoldoende;<br>- leeftijd: + uitlijning van de armpenvlekken, variatie, ervaring | JENNI_MBS, LPO_MBS |
+| Kennisprofiel `basis.biometrics.length` | VB 22–24 + CH 20–22 | VB 22–24 + **RLP_A238_MBS 20–22**; CH als `excluded` (historisch). Gemiddelde 21–23, stap 1 cm: **ca. 21–23 cm**, ongewijzigd getoond | VB_MBS, RLP_A238_MBS |
+| Kennisprofiel `discrepancies` | Spanwijdte, Lengte, Frequentie: besluit open | Wat er nu is vastgelegd:<br>- Spanwijdte: eigenaarbesluit; reguliere afronding zou beide grenzen op 35 cm zetten;<br>- Lengte: RLP + historische Vogelwarte;<br>- Frequentie: eigenaarbesluit Schaars, geen nieuwe klassegrenzen;<br>- Gewicht: ongewijzigd open (B14-4) | — |
+
+### 13.3 Foto- en 3D-referentie (aanvulling op §8)
+
+| Kijkhoek | Moet zichtbaar zijn | Label dat de waarneming kan dragen |
+|---|---|---|
+| Zijaanzicht kop en hals, volwassen | rode kruin (omvang en intensiteit), wit gezicht, zijhalsstreep niet tot het achterhoofd | **Volwassen**. Grote, intens rode kruin = mogelijk mannetje, alleen ondersteunend; geen geslachtslabel op de kruin alleen |
+| Kop van boven of schuin achter | uitgestrektheid van het rood op de kruin | ondersteunend voor geslacht; overlap, dus geen zeker label |
+| Gevouwen vleugel, scherp van opzij of in de hand | behouden juveniele handpendekveren tegen vernieuwde dekveren, en de uitlijning van de lichte vlekken over de armpennen | **Jaarling (eerste herfst/winter)** alleen als beide kenmerken samen wijzen op jong; regelmatige uitlijning wijst op jong, onregelmatig vaak op volwassen; variatie, dus ervaring nodig |
+| Gevouwen vleugel op afstand of onscherp | — | geen leeftijdslabel |
+| Volledig jeugdkleed, zijaanzicht | rode kruin met overlap; kop- en halstekening | **Juveniel** alleen met verdere jeugdkenmerken; niet uit het rood |
+
+### 13.4 Eigenaarbesluiten
+
+| Besluit | Inhoud | Vastgelegd in |
+|---|---|---|
+| B14-2 Spanwijdte | 33–34 cm wordt getoond als rechtstreeks bronbereik van Vogelbescherming, alleen voor sp020. De reguliere afronding van §1.1 zou beide grenzen op 35 cm zetten | `discrepancies` (Spanwijdte), `guideReview.note`, dit dossier |
+| B14-5 Frequentie | Schaars, alleen voor sp020, via de statusroute. Onderbouwing: Vogelbescherming noemt een zeer schaarse broedvogel. Schaars is het gekozen bestaande Aviandra-label; het besluit stelt geen nieuwe grenzen voor de frequentieklassen vast | `vogellijst-nederland.json`, `species.js` (`frequency`), `discrepancies` (Frequentie), dit dossier |
+
+### 13.5 Controles
+
+| Controle | Uitkomst |
+|---|---|
+| Schermen 320/390 | Wat er na de wijziging te zien is:<br>- Overzicht: tegels Lengte **ca. 21–23 cm** en Spanwijdte **33–34 cm**, geen gewicht;<br>- Herkenning: kaart **Volwassen** ("Man en vrouw lijken op elkaar") met de nieuwe geslachtstekst; kaart Jaarling met de uitlijning;<br>- Leefwijze: "horizontale en ook wel dunne takken"; tegel **Hoe vaak: Schaars** (vóór: Vrij algemeen);<br>- Fotografie: nieuwe tip;<br>- 0 paginafouten, geen overloop.<br>Bewijs:<br>- `r1/voor/sp020-*-voor-{320,390}.png`, `r1/na/sp020-*-na-{320,390}.png`;<br>- `r1/{voor,na}/sp020-hoevaak-*`, `r1/{voor,na}/sp020-fotografie-*` |
+| 597 t.o.v. `8bcdaaa` | Wat er verschilt:<br>- soortrecords: alleen sp020;<br>- vergelijkingsdata: 0 verschillen (`guideComparisons.js` ongewijzigd);<br>- suggesties: 0 verschillen;<br>- kaartbestanden: 0 verschillen;<br>- 0 fouten |
+| Statusroute | `apply_status.py` meldt "597 soorten bijgewerkt", maar alleen het frequentieveld van sp020 is gewijzigd. Een tweede run is idempotent (geen diff). `insights.js` reageert alleen op zeldzaam/zeer-zeldzaam, dus Schaars verandert daar niets |
+| Generatoren | `build_life.py`: alleen sp020 `behaviour`. `build_knowledge.py --check`: 108 profielen, 505 bronnen; KV-13/14 PASS |
+| Node `tests/*.mjs` | 76/76 PASS bij de eerste run |
+| Browser, eerste run | **14/14 PASS**:<br>- `test_species_data`, `_detail`, `_redesign`;<br>- `test_f3_rev2_r01_browser`, met rollen Kleine ↔ Middelste `["Mannetje","Volwassen"]`;<br>- `test_kennisbaseline_browser`, `test_soortaudit_browser`;<br>- `test_guide_3d_comparison`, `test_lookalike_r11_browser`;<br>- `test_woodpecker_models`, `test_plumage_compare_layout`, `test_plumage_keyboard_credits`;<br>- `test_fot_wee_ux`, `test_m22_woodpecker_finches_f1`;<br>- `test_aviandra_month_map` (deze keer PASS bij de eerste run) |
+| `test_lookalike_r31_browser` | Inhoudelijke FAIL r. 105 `check_oriole` (Wielewaal–Groene, B13-4). Basis `8bcdaaa`: zelfde FAIL. Bestaand; geen herhaling |
+| Fouten vóór de testuitvoering | Geen lokaal. In CI zijn eerdere fouten van de browserinstallatie op de runner apart gerapporteerd (zie PR) |
 | Testartefacten | `tests/screenshots` en `docs/fotokwaliteit/soortaudit/browser.json` teruggezet vóór de commit |

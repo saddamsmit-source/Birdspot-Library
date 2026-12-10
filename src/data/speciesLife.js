@@ -285,7 +285,7 @@ export const LIFE = Object.freeze({
    "months": "apr-jun"
   },
   "diet": "Insecten en rupsen; daarnaast bessen en noten.",
-  "behaviour": "Zoekt voedsel graag op horizontale takken, waar hij onderaan hangt of bovenop scharrelt. De korte, vrij zwakke snavel is meer geschikt om te prikken dan om te hakken.",
+  "behaviour": "Zoekt voedsel vaak op horizontale en ook wel dunne takken, waar hij onderaan hangt of bovenop scharrelt. De korte, vrij zwakke snavel is meer geschikt om te prikken dan om te hakken.",
   "migration": "Standvogel. Jonge vogels zwerven vanaf augustus rond de broedplaatsen uit; in sommige jaren kleine trekbewegingen. Waarnemingen ver buiten de broedgebieden zijn schaars.",
   "voice": "Klagende territoriumroep in de broedtijd, die aan havik of gaai kan doen denken; een nasaal, gaaiachtig kwèè-kwèè-kwèè is kenmerkend. Roffelt zelden, dan twee à drie keer kort achter elkaar; een roffel alleen helpt weinig bij de herkenning."
  },
