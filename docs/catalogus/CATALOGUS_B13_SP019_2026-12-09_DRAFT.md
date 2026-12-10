@@ -7,7 +7,7 @@
 | B12-werkcheckpoint en B13-basis | `2f9548a025f3f18701936aef63947fecc9b525b0` (B12-afronding; CI 64/64 bij de eerste run) |
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief; lokaal = remote = PR-head = `2f9548a` bij de start van de B13-commit |
 | Omvang | sp019: soortrecord, kennisprofiel, Leefwijze, vergelijkingsteksten Groene-kant (Zwarte–Groene zit, Wielewaal–Groene tekstpaar). Kaart alleen gecontroleerd |
-| Status | **B13-R1 — kandidaat ter onafhankelijke controle** (§13) · 19/597 behandeld · 18 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **Eigenaarakkoord B13 — werkcheckpoint na afronding (§14)** · 19/597 behandeld · 19 geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Inventaris vóór de wijziging (Aviandra op `2f9548a`, 390 px)
 
@@ -219,7 +219,7 @@ Bewijs: `b13/kaartcontrole_gbif_maanden.json`.
 | B13-10 | Tegel "Broedperiode" toont het maandveld mrt–jun (VB); eileg volgens Sovon half april–half mei; afkorting zoals B12-10 | Appspoor / eigenaar |
 | B13-11 | Kaart: 6/6 vakken afwijkend in de jaarrondlaag; 1295 jaarrond > maandsom | Onder B01-8 |
 | B13-12 | ANWB NOT TESTED; EN/DE niet toetsbaar op deze tak. Vogelbescherming: **R1 ophaaldatum 10-12-2026 vastgelegd** | Onafhankelijke controle / integratie |
-| B13R1-1 | Spanwijdte: §1.1 rondt LPO 40–42 en WT 41 af tot "ca. 40–40 cm"; 40–42 cm blijft getoond zonder biometrie-item | Eigenaarbesluit over afronding of weergave |
+| B13R1-1 | Spanwijdte: §1.1 rondt LPO 40–42 en WT 41 af tot "ca. 40–40 cm" | **Gesloten 10-12-2026:** eigenaarbesluit — 40–42 cm als rechtstreeks LPO-bronbereik, alleen voor sp019 (§14) |
 
 ## 12. Controles
 
@@ -312,3 +312,15 @@ De habitatfilters zijn ongewijzigd.
 | `test_lookalike_r31_browser` | Eerste run FAIL r. 105 `check_oriole` (Wielewaal–Groene tekstpaar). Basis `9fcd20a` (eigen kopie): zelfde FAIL r. 105. Bestaand, B13-4; geen herhaling |
 | `test_aviandra_month_map` | Eerste run FAIL r. 106 (fotopositie sp114). Basis `9fcd20a` (eigen kopie): zelfde FAIL r. 106. Herhaling op de werkboom: PASS. Bestaand, wisselend |
 | Testartefacten | `tests/screenshots` en `docs/fotokwaliteit/soortaudit/browser.json` teruggezet vóór de commit |
+
+## 14. Afronding B13 (10-12-2026)
+
+| | |
+|---|---|
+| Eigenaarakkoord | B13-R1 (`ad8e888`) geaccepteerd als werkcheckpoint. CI op `ad8e888`: 64/64 na één herhaling (browserinstallatie op de runner) |
+| B13R1-1 | Eigenaarbesluit, alleen voor sp019: 40–42 cm wordt getoond als rechtstreeks LPO-bronbereik. Vastgelegd in de bestaande velden:<br>- kennisprofiel `discrepancies` (Spanwijdte), met The Wildlife Trusts 41 cm (binnen het LPO-bereik) en het afrondingseffect "ca. 40–40 cm";<br>- toelichting in `guideReview.note`.<br>Weergave ongewijzigd: Spanwijdte 40–42 cm |
+| Gewicht | Bewijsstatus blijft open (B13-2): niet getoond; BTO-percentiel en LPO-band niet combineerbaar; 150–250 g onbevestigd |
+| Fotografie-route | Route: soort → Herkenning → Vogelfotografie → Camera-instellingen. De kaart "Fotografeer Groene Specht" toont op 320 en 390:<br>- de baardstreep als geslachtskenmerk bij volwassen vogels;<br>- zware vlekking en het ontbreken van het egale oogmasker als kenmerk van een jonge vogel;<br>- dat een scherpe foto van de gevouwen vleugel nodig is voor de leeftijd na de jeugdrui.<br>0 paginafouten, geen overloop. **VERIFIED.**<br>Bewijs: `b13/afronding/sp019-fotografie-na-{320,390}.png` en `sp019-fotografie-na.json` |
+| Open, in sporen | Appspoor:<br>- B13-4 (Wielewaal–Groene tekstpaar onzichtbaar);<br>- B13-5 (volwassen tabel onder Juveniel).<br><br>Kaartspoor: B13-11 (onder B01-8).<br><br>Overig open: B13-1, B13-2, B13-7, B13-10, B13-12 |
+| Controles | `build_knowledge.py --check` OK (108 profielen, 501 bronnen). Gerichte tests, alle PASS bij de eerste run:<br>- `test_species_data`;<br>- `test_kennisbaseline_browser`;<br>- `test_f3_rev2_r01_browser`;<br>- `test_species_detail` (bevat de Fotografie-route) |
+| Volgende basis | De afrondingscommit is de basis voor B14 (sp020) |

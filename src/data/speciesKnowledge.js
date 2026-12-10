@@ -25515,8 +25515,8 @@ const DATA = {
       "WT_GROENE_SPECHT"
      ],
      "field": "Spanwijdte",
-     "source": "LPO: 40–42 cm. The Wildlife Trusts: 41 cm. RSPB vermeldt geen maten meer.",
-     "app": "40–42 cm blijft getoond zonder circa-band: de afronding van §1.1 (stap 5 cm vanaf 30 cm) maakt van beide bronwaarden 'ca. 40–40 cm', een band zonder breedte. Eigenaarbesluit over de afronding nodig."
+     "source": "LPO: 40–42 cm. The Wildlife Trusts: 41 cm (valt binnen het LPO-bereik). RSPB vermeldt geen maten meer.",
+     "app": "40–42 cm getoond als rechtstreeks LPO-bronbereik, zonder circa-band. Eigenaarbesluit 10-12-2026 (B13R1-1), alleen voor sp019: de afronding van §1.1 (stap 5 cm vanaf 30 cm) zou van LPO 40–42 en WT 41 'ca. 40–40 cm' maken, een band zonder breedte."
     }
    ],
    "basis": {
