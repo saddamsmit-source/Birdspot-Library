@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 20,
   "technisch_getoetst": 20,
-  "eigenaar_geaccepteerd": 19,
+  "eigenaar_geaccepteerd": 20,
   "volgende_id": "sp021"
  },
  "batches": [
@@ -210,7 +210,7 @@
    "bereik": "sp020",
    "datum": "2026-12-10",
    "dossier": "docs/catalogus/CATALOGUS_B14_SP020_2026-12-10_DRAFT.md",
-   "status": "B14-R1 — kandidaat ter onafhankelijke controle",
+   "status": "GEACCEPTEERD — werkcheckpoint na afronding",
    "release": "HOLD",
    "basis": "b2c302a5b01d5d6f4ee8bab35fb8f17caccf9aae",
    "ci": "64/64 op 8bcdaaa6e693ecb5e4725f770288c4b76076c0dd na drie herhalingen (browserinstallatie runner)",
@@ -222,6 +222,15 @@
     "besluiten": [
      "B14-2 spanwijdte 33–34 cm rechtstreeks VB-bronbereik (alleen sp020)",
      "B14-5 frequentie Schaars via statusroute (alleen sp020, geen nieuwe klassegrenzen)"
+    ]
+   },
+   "afronding": {
+    "datum": "2026-12-10",
+    "basis": "a23b3a9f8524a94bfb0f878f54379c98b0b4c660",
+    "ci_r1": "64/64 op a23b3a9; drie runnerjobs 1× herhaald (browserinstallatie), 0 inhoudelijke CI-fouten",
+    "besluiten": [
+     "B14-5 frequentie Schaars (alleen sp020)",
+     "B14-2 spanwijdte 33–34 cm rechtstreeks VB-bronbereik (alleen sp020)"
     ]
    }
   }
@@ -739,7 +748,7 @@
     "B01-8"
    ],
    "fotoDossier": "B14 §8",
-   "status_catalogus": "kandidaat ter onafhankelijke controle (B14-R1)",
+   "status_catalogus": "GEACCEPTEERD (eigenaarakkoord 10-12-2026, werkcheckpoint B14-afronding)",
    "afgedekt_r1": [
     "B14-2 (besluit)",
     "B14-3",

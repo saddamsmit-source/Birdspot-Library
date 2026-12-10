@@ -7,7 +7,7 @@
 | B13-werkcheckpoint en B14-basis | `b2c302a5b01d5d6f4ee8bab35fb8f17caccf9aae` (B13-afronding) |
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief; lokaal = remote = PR-head = `ad8e888` bij de start |
 | Omvang | sp020:<br>- soortrecord;<br>- Leefwijze;<br>- kennisprofiel en bronnen;<br>- Middelste-kant van het paar Kleine ↔ Middelste.<br><br>Kaart alleen gecontroleerd. Geen wijziging aan ontwerp, functies, schema, generatoren, tests, media, kaartdata of APP_VERSION |
-| Status | **B14-R1 — kandidaat ter onafhankelijke controle** (§13) · 20/597 behandeld · 19 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **Eigenaarakkoord B14 — werkcheckpoint na afronding (§14)** · 20/597 behandeld · 20 geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Inventaris vóór de wijziging (`b2c302a`, 320 en 390)
 
@@ -248,3 +248,13 @@ Bewijs: `b14/vast_testadres_2026-12-10.json`.
 | `test_lookalike_r31_browser` | Inhoudelijke FAIL r. 105 `check_oriole` (Wielewaal–Groene, B13-4). Basis `8bcdaaa`: zelfde FAIL. Bestaand; geen herhaling |
 | Fouten vóór de testuitvoering | Geen lokaal. In CI zijn eerdere fouten van de browserinstallatie op de runner apart gerapporteerd (zie PR) |
 | Testartefacten | `tests/screenshots` en `docs/fotokwaliteit/soortaudit/browser.json` teruggezet vóór de commit |
+
+## 14. Afronding B14 (10-12-2026)
+
+| | |
+|---|---|
+| Eigenaarakkoord | B14-R1 (`a23b3a9`) is geaccepteerd als werkcheckpoint. CI op `a23b3a9`: 64/64. Drie jobs zijn elk één keer herhaald omdat de browserinstallatie op de runner faalde, vóór de tests; er waren 0 inhoudelijke CI-fouten |
+| Uitgevoerde eigenaarbesluiten (alleen sp020) | Twee besluiten:<br>- B14-5: frequentie **Schaars** via de statusroute (`vogellijst-nederland.json` → `apply_status.py`); geen nieuwe klassegrenzen;<br>- B14-2: spanwijdte **33–34 cm** als rechtstreeks bronbereik van Vogelbescherming; de reguliere afronding zou 35–35 geven |
+| Open bewijsstatus (bewaard) | Wat open blijft:<br>- B14-4: gewicht 50–85 g onbevestigd en verborgen;<br>- B14-8: ANWB NOT TESTED en vertalingen EN/DE NOT TESTED;<br>- B14-6: vergelijkingsrollen Juveniel/Vrouwtje (appspoor);<br>- B14-7: kaartvakken 1295, 1168, 1102 (kaartspoor, B01-8);<br>- B14-1: eigen lezing van Jenni door Claude (PARTIALLY VERIFIED) |
+| Data | Geen datawijziging in deze afronding |
+| Volgende basis | De afrondingscommit is de basis voor B15 (sp021 Ekster) |
