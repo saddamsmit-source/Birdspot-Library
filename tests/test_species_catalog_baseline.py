@@ -201,7 +201,7 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
             const credit = detail.querySelector('.sd-guide-stock .photo-info');
             const originalIllustration = (bird.id === 'sp005' &&
                 ['02', '04', '11'].some(shot => photo.image === '/assets/species/illustrations/sp005/' + shot + '.webp')) ||
-                (bird.id === 'sp006' && photo.image.startsWith('/assets/species/illustrations/sp006/'));
+                (['sp006','sp007'].includes(bird.id) && photo.image.startsWith('/assets/species/illustrations/' + bird.id + '/'));
             require(!originalIllustration || (photo.aiGenerated && !photo.reference && photo.licenseUrl),
                 'originele Artlist-illustratie mist zijn licentie of heeft een onjuiste referentiefoto');
             const source = originalIllustration ? photo.licenseUrl :

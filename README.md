@@ -5,6 +5,16 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.214 · Vier Havikillustraties
+
+De Havik (sp007) toont het zittende mannetje uit R04 als hoofdfoto en
+lijst- en rasterminiatuur. Galerij 01–04 bevat achtereenvolgens het mannetje,
+het vrouwtje, de juveniel in zit en het mannetje in glijvlucht. De kijker
+opent de volledige bestanden met AI-label en Artlist-credit. De bestaande
+gidsfoto’s blijven beschikbaar voor herkenning en vergelijking. Het
+[mediaregister](assets/species/field-guide-media.json) bevat hun brongegevens
+en de vier geïllustreerde rollen. R04-shots 05–07 wachten op beeldcorrectie.
+
 ## Aviandra 1.27.212 · Zeven Sperwerillustraties
 
 De Sperwer (sp006) toont de zittende man als hoofdfoto en als

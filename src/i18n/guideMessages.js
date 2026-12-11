@@ -8692,6 +8692,10 @@ export const GUIDE_MESSAGES = new Map([
   ["—","—","—"],
 
   ["Volwassen man, zittend","Adult male, perched","Adultes Männchen, sitzend"],
+  ["Zittende volwassen Havikman met blauwgrijze bovenzijde en fijne grijze dwarsbanden.","Perched adult male Eurasian Goshawk with blue-grey upperparts and fine grey barring.","Sitzender adulter Habicht mit blaugrauer Oberseite und feiner grauer Querbänderung."],
+  ["Zittende volwassen Havikvrouw met bruingrijze bovenzijde en fijne dwarsbanden.","Perched adult female Eurasian Goshawk with brownish-grey upperparts and fine barring.","Sitzendes adultes Habichtweibchen mit braungrauer Oberseite und feiner Querbänderung."],
+  ["Jonge Havik met bruine bovenzijde en duidelijke lengtestrepen op de borst.","Juvenile Eurasian Goshawk with brown upperparts and prominent lengthwise breast streaks.","Junger Habicht mit brauner Oberseite und deutlichen Längsstreifen auf der Brust."],
+  ["Havikman in glijvlucht, met een uitstekende kop en een diepe borst.","Male Eurasian Goshawk gliding, with a projecting head and a deep chest.","Habichtmännchen im Gleitflug mit vorstehendem Kopf und tiefer Brust."],
   ["Zittende volwassen mannelijke Sperwer.","Sitting adult male Eurasian Sparrowhawk.","Sitzender adulter männlicher Sperber."],
   ["Volwassen vrouw, zittend","Adult female, perched","Adultes Weibchen, sitzend"],
   ["Zittende volwassen vrouwelijke Sperwer met donkere dwarsbanden op lichte onderdelen.","Sitting adult female Eurasian Sparrowhawk with dark bars on pale underparts.","Sitzender adulter weiblicher Sperber mit dunkler Querbänderung auf heller Unterseite."],
