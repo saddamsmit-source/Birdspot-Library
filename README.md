@@ -5,6 +5,17 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.212 · Zeven Sperwerillustraties
+
+De Sperwer (sp006) toont de zittende man als hoofdfoto en als
+lijst- en rasterminiatuur. De manrol verwijst naar hetzelfde beeld.
+De galerij opent de zeven goedgekeurde Artlist-illustraties in
+shotvolgorde. De echte herkennings- en vergelijkingsfoto’s blijven
+beschikbaar met hun eigen credits. De kijker laadt de volledige
+4K-bestanden op aanvraag. Compacte varianten gebruiken de bestaande
+offline mediacache. Het [mediaregister](assets/species/field-guide-media.json)
+legt per beeld de bronhash, herkomst, licentie en rol vast.
+
 ## Aviandra 1.27.210 · Elf Buizerdillustraties
 
 Op de kaart van de Buizerd (sp005) staat de goedgekeurde C01-hoofdfoto.

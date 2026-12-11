@@ -11460,5 +11460,169 @@ export const GUIDE_ILLUSTRATIONS = Object.freeze({
         }
       }
     ]
+  },
+  "sp006": {
+    "released": true,
+    "catalogueCover": true,
+    "photos": [
+      {
+        "image": "/assets/species/illustrations/sp006/01.webp",
+        "preview": "/assets/species/illustrations/sp006/01-preview.webp",
+        "thumb": "/assets/species/illustrations/sp006/01-thumb.webp",
+        "file": "sp006_01_mannetje_zittend.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Accipiter nisus",
+        "alt": "Volwassen man, zittend",
+        "note": "Zittende volwassen mannelijke Sperwer.",
+        "view": "Volwassen man, zittend",
+        "illustrationRoles": [
+          "adult_m"
+        ],
+        "modifications": "Gegenereerd uit tekst. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "586afcb04a7ffa2981ab654872afeff86375eb7fd41be9cc1f03b5969be22ef9"
+      },
+      {
+        "image": "/assets/species/illustrations/sp006/02.webp",
+        "preview": "/assets/species/illustrations/sp006/02-preview.webp",
+        "thumb": "/assets/species/illustrations/sp006/02-thumb.webp",
+        "file": "sp006_02_vrouwtje_zittend.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Accipiter nisus",
+        "alt": "Volwassen vrouw, zittend",
+        "note": "Zittende volwassen vrouwelijke Sperwer met donkere dwarsbanden op lichte onderdelen.",
+        "view": "Volwassen vrouw, zittend",
+        "illustrationRoles": [
+          "adult_f"
+        ],
+        "modifications": "Gegenereerd uit tekst. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "e9dcba308dd0ccbf1223d2f0b3738c05241d7c7b07dc4897a318575c864e09e9"
+      },
+      {
+        "image": "/assets/species/illustrations/sp006/03.webp",
+        "preview": "/assets/species/illustrations/sp006/03-preview.webp",
+        "thumb": "/assets/species/illustrations/sp006/03-thumb.webp",
+        "file": "sp006_03_juveniel_zittend.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Accipiter nisus",
+        "alt": "Juveniel, zittend",
+        "note": "Zittende jonge Sperwer met rosbruine veerranden.",
+        "view": "Juveniel, zittend",
+        "illustrationRoles": [
+          "juv"
+        ],
+        "modifications": "Gegenereerd uit tekst. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "f174165c5c86964a69092be8bf11b70426640d96fde04ed377bff320459df48b"
+      },
+      {
+        "image": "/assets/species/illustrations/sp006/04.webp",
+        "preview": "/assets/species/illustrations/sp006/04-preview.webp",
+        "thumb": "/assets/species/illustrations/sp006/04-thumb.webp",
+        "file": "sp006_04_mannetje_vlucht.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Accipiter nisus",
+        "alt": "Volwassen man, in vlucht",
+        "note": "Volwassen mannelijke Sperwer in vlucht. De onderzijde toont rossige dwarsbanden.",
+        "view": "Volwassen man, in vlucht",
+        "illustrationRoles": [
+          "flight",
+          "adult_m"
+        ],
+        "modifications": "Gegenereerd uit tekst. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "e8a01fb82d050f2bc971fdc2d0a97750ae7f9f059fdcbb23cd095eb0fd3c2bdd"
+      },
+      {
+        "image": "/assets/species/illustrations/sp006/05.webp",
+        "preview": "/assets/species/illustrations/sp006/05-preview.webp",
+        "thumb": "/assets/species/illustrations/sp006/05-thumb.webp",
+        "file": "sp006_05_vrouwtje_vlucht.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Accipiter nisus",
+        "alt": "Volwassen vrouw, in vlucht",
+        "note": "Volwassen vrouwelijke Sperwer in vlucht. De staartvorm is één van meerdere indicaties.",
+        "view": "Volwassen vrouw, in vlucht",
+        "illustrationRoles": [
+          "flight",
+          "adult_f"
+        ],
+        "modifications": "Gegenereerd uit tekst. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "54a484a0174fea16a1276cb3de9c7e44f65e08763a10cf1b3c57a056210531ae"
+      },
+      {
+        "image": "/assets/species/illustrations/sp006/06.webp",
+        "preview": "/assets/species/illustrations/sp006/06-preview.webp",
+        "thumb": "/assets/species/illustrations/sp006/06-thumb.webp",
+        "file": "sp006_06_juveniel_vlucht.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Accipiter nisus",
+        "alt": "Juveniel, in vlucht",
+        "note": "Jonge Sperwer in vlucht, van onderen gezien. Vergroot het beeld om de jeugdtekening te bekijken.",
+        "view": "Juveniel, in vlucht",
+        "illustrationRoles": [
+          "flight",
+          "juv"
+        ],
+        "modifications": "Gegenereerd uit tekst. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "922b88247368abd3f96844117147d821ab0c4982b0e05ba7ff01c7371ba8034d"
+      },
+      {
+        "image": "/assets/species/illustrations/sp006/07.webp",
+        "preview": "/assets/species/illustrations/sp006/07-preview.webp",
+        "thumb": "/assets/species/illustrations/sp006/07-thumb.webp",
+        "file": "sp006_07_lage_vlucht_haag.png",
+        "author": "Aviandra · Artlist Nano Banana Pro",
+        "license": "Artlist AI Services License",
+        "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+        "aiGenerated": true,
+        "visibleCredit": "AI · Artlist",
+        "width": 5056,
+        "height": 3392,
+        "latin": "Accipiter nisus",
+        "alt": "Lage vlucht langs een haag",
+        "note": "Sperwer in lage vlucht langs een haag, met de kop naar links.",
+        "view": "Lage vlucht langs een haag",
+        "illustrationRoles": [
+          "habitat",
+          "flight"
+        ],
+        "modifications": "Gegenereerd uit tekst. Omgezet naar WebP zonder uitsnede.",
+        "sourceSha256": "ab2663a1e131a4deedddf8f1d42083da06dec8060521bd54f81caeb6f7e77c15"
+      }
+    ]
   }
 });
