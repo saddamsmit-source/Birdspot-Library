@@ -7,7 +7,8 @@ Voor iedere soort in docs/fotokwaliteit/soortaudit/M*.json, op 390 px (Chromium)
   SAB-03  Geen eigen foto twee keer op de kaart.
   SAB-04  Volgorde: hoofdfoto, fotostrook, daarna tekstvolle kleden en vlucht.
   SAB-05  In "In vlucht" staan alleen foto's met een goedgekeurde/voorwaardelijke vluchtbeoordeling;
-          uit-rol-foto's staan er niet in. Holenduif sp003 heeft één gevalideerde vluchtfoto. Tjiftjaf sp056 heeft géén "In vlucht".
+          uit-rol-foto's staan er niet in. Vluchtillustraties volgen de goedgekeurde galerij met AI-credit en bronhash.
+          Holenduif sp003 heeft één gevalideerde vluchtfoto. Tjiftjaf sp056 heeft géén "In vlucht".
   SAB-06  Kaartlabels tonen geen geslacht bij soorten waarvan de audit zegt dat geslacht niet op kleed te zien is.
   SAB-07  Zoomviewer opent en sluit op de hoofdfoto.
   SAB-08  Volledige kaart als screenshot; uitslag per soort in docs/fotokwaliteit/soortaudit/browser.json.
@@ -149,7 +150,23 @@ def main():
                 assert firsts == sorted(firsts), f"SAB-04 {sid}: {list(zip(order,firsts))}"
                 # SAB-05
                 fl = [x["src"] for x in own if x["flight"]]
+                illustrated_flight = {
+                    photo['image']: photo for photo in illustrations
+                    if 'flight' in photo.get('illustrationRoles', [])
+                }
+                assert set(fl).intersection(approved) == illustrated_flight.keys(), (
+                    f"SAB-05 {sid}: vluchtillustraties wijken af van de goedgekeurde galerij"
+                )
                 for s in fl:
+                    if s in illustrated_flight:
+                        photo = illustrated_flight[s]
+                        assert photo.get('aiGenerated') is True and photo.get('visibleCredit') == 'AI · Artlist', (
+                            f"SAB-05 {sid}: {s} mist de AI-herkomst"
+                        )
+                        assert re.fullmatch(r'[0-9a-f]{64}', photo.get('sourceSha256', '')), (
+                            f"SAB-05 {sid}: {s} mist de hash van het akkoordbeeld"
+                        )
+                        continue
                     assert FLIGHT.get(s, {}).get("decision") in ("goedgekeurd", "voorwaardelijk"), f"SAB-05 {sid}: {s} in In vlucht zonder goedkeuring"
                     assert entry["assets"][s]["verdict"] != "uit-rol", f"SAB-05 {sid}: uit-rol-foto in In vlucht"
                 if sid == "sp003":
