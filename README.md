@@ -5,6 +5,16 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.211 · Goedgekeurde soortinformatie sp001–sp021
+
+De eigenaar-geaccepteerde catalogusinformatie van sp013–sp021 (Bosuil,
+Steenuil, Ransuil, Grote Bonte, Kleine Bonte, Zwarte, Groene en Middelste
+Bonte Specht, Ekster) staat nu in Aviandra: kenmerken, maten, kleden,
+verspreiding, Leefwijze, kennisprofielen, fototips, statusroute en
+vergelijkingen. sp001–sp012 waren al gelijk aan het cataloguscheckpoint.
+Bron: cataloguscheckpoint `6dcdc2b` (PR #490); delta per veld toegepast op
+1.27.208. Ontwerp, appwerking, media en kaartdata zijn ongewijzigd.
+
 ## Aviandra 1.27.208 · Beelden van de Turkse Tortel
 
 De Turkse Tortel opent met het volwassen zijaanzicht. Dat beeld staat ook als
