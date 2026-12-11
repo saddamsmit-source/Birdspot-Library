@@ -199,7 +199,13 @@ CATALOGUE_CHECK = """async ({start, amount}) => {
             viewer.querySelector('.signature-lightbox-close').click();
             const hero = detail.querySelector('.sd-hero-photo');
             const credit = detail.querySelector('.sd-guide-stock .photo-info');
-            const source = photo.aiGenerated ? photo.reference.source : photo.source;
+            const originalIllustration = bird.id === 'sp005' &&
+                ['02', '04', '11'].some(shot => photo.image === '/assets/species/illustrations/sp005/' + shot + '.webp');
+            require(!originalIllustration || (photo.aiGenerated && !photo.reference && photo.licenseUrl),
+                'originele Artlist-illustratie mist zijn licentie of heeft een onjuiste referentiefoto');
+            const source = originalIllustration ? photo.licenseUrl :
+                photo.aiGenerated ? photo.reference?.source : photo.source;
+            require(Boolean(source), 'bronverwijzing ontbreekt voor ' + photo.image);
             require(new URL(hero.dataset.guideImage,root).pathname === photo.image && hero.querySelector('img')?.alt === (photo.alt || bird.nameNL), 'foto-ID of caption wijkt af');
             require(credit?.querySelector('summary')?.getClientRects().length && credit.textContent.includes(photo.author) &&
                 credit.textContent.includes(photo.license) && [...credit.querySelectorAll('a')].some(a => a.href === new URL(source,root).href),
