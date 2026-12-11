@@ -2,11 +2,13 @@ import { guideCopy, speciesName, th, t } from '../../services/locale.js';
 import { fieldWeatherIsStale, loadFieldWeather } from '../../services/fieldWeather.js';
 import { FIELD_REFRESH_MS, resolveLocation, setManualLocation } from '../../services/location.js';
 import { escHtml } from '../../utils/html.js';
+import { assetUrl } from '../../utils/assetUrl.js';
 import { appIcon } from '../../utils/icons.js';
 import { openPinPicker } from '../sightings/pinPicker.js';
 import { speciesById } from '../species/guideViews.js';
 import { DISTANCES, LIGHT_CHOICES, MOTIONS, displayValue, photoLightLabel, photoSettings, photoWarning, weatherLight } from './settings.js';
-import { CAMERA_THEME, adviceValues, mountQuiz, overviewMarkup, themeMarkup } from './learning.js';
+import { CAMERA_THEME, adviceValues, levelForLesson, overviewMarkup, themeMarkup, themeTitle } from './learning.js';
+import { adviceFlow, exerciseFlow } from './flows.js';
 import { currentPhotoTip, photoWeatherLocation } from './conditions.js';
 
 const EMPTY_ADVICE = { shutter: '—', aperture: '—', iso: '—' };
@@ -19,7 +21,8 @@ function photoSession(key) {
       level: 0,
       camera: { motion: 'perched', light: 'auto', distance: 'far' },
       hour: 'now',
-      quiz: { step: 0, answers: {}, result: false },
+      exercise: { stage: 'start', subject: 0, level: 0, index: 0, selected: null },
+      advice: { step: 0, answers: {}, result: false, source: 'manual' },
     };
   }
   return currentSession;
@@ -73,34 +76,52 @@ function cameraMarkup(camera, species, cameraPage) {
     ${species?.photoTip ? `<section class="photography__card"><h2>${th('Fotografeer {species}', { species: speciesName(species) })}</h2><p>${guideCopy(species.photoTip)}</p></section>` : ''}`;
 }
 
-export function renderPhotography(el, { speciesId, photoKey, photoTheme, photoTab, photoReturn, rememberTarget, onSearchSelect } = {}) {
+export function renderPhotography(el, { speciesId, photoKey, photoTheme, photoTab, photoLesson, photoReturn,
+  photoAdviceStep, photoAdviceResult, rememberTarget, onSearchSelect } = {}) {
   const species = speciesById.get(speciesId);
   const profile = { speciesId: species?.id, family: species?.family };
   const session = photoSession(photoKey);
   const {camera} = session;
-  const cameraPage = photoTheme === CAMERA_THEME;
-  const overview = photoTheme == null;
-  const tipsMarkup = (overview ? overviewMarkup(session.level) : themeMarkup(photoTheme,session.level)) +
+  const theme = themeTitle(photoTheme) ? photoTheme : null;
+  const cameraPage = theme === CAMERA_THEME;
+  const overview = theme == null;
+  const linkedLevel = levelForLesson(theme, photoLesson);
+  let lessonLevel = linkedLevel >= 0 ? linkedLevel : session.level;
+  let lessonOpened = linkedLevel >= 0;
+  if (Number.isInteger(photoAdviceStep)) {
+    session.advice.step = photoAdviceStep;
+    session.advice.result = Boolean(photoAdviceResult);
+  }
+  const tipsMarkup = (overview ? overviewMarkup(session.level) : themeMarkup(theme,lessonLevel,lessonOpened)) +
     (overview || cameraPage ? cameraMarkup(camera,species,cameraPage) : '');
 
   el.innerHTML = `<article class="photography">
     <header class="photography__header">
       <button type="button" class="photography__back" aria-label="${th("Terug")}">${appIcon('chevronRight')}</button>
-      <h1 tabindex="-1"${species ? ' aria-describedby="photoSpecies"' : ''}>${th("Vogelfotografie")}</h1>
+      <h1 tabindex="-1"${species ? ' aria-describedby="photoSpecies"' : ''}>${th(themeTitle(theme) ?? "Vogelfotografie")}</h1>
+      <span class="photography__brand aviandra-wordmark" hidden><img src="${assetUrl('icons/aviandra-emblem.webp')}" alt="" width="34" height="34">Aviandra</span>
       ${species ? `<span class="photography__species sr-only" id="photoSpecies">${escHtml(speciesName(species))}</span>` : ''}
     </header>
     <div class="photography__tabs" role="tablist" aria-label="${th("Vogelfotografie")}">
       <button type="button" role="tab" id="photoTipsTab" aria-controls="photoTipsPanel" aria-selected="true">${th("Tips & tricks")}</button>
-      <button type="button" role="tab" id="photoQuizTab" aria-controls="photoQuizPanel" aria-selected="false" tabindex="-1">${th("Instellingenquiz")}</button>
+      <button type="button" role="tab" id="photoQuizTab" aria-controls="photoQuizPanel" aria-selected="false" tabindex="-1">${th("Oefenquiz")}</button>
+      <button type="button" role="tab" id="photoAdviceTab" aria-controls="photoAdvicePanel" aria-selected="false" tabindex="-1">${th("Sneladvies")}</button>
     </div>
     <div id="photoTipsPanel" role="tabpanel" aria-labelledby="photoTipsTab">${tipsMarkup}</div>
     <div id="photoQuizPanel" role="tabpanel" aria-labelledby="photoQuizTab" hidden></div>
+    <div id="photoAdvicePanel" role="tabpanel" aria-labelledby="photoAdviceTab" hidden></div>
   </article>`;
 
   const by = selector => el.querySelector(selector);
   const tips = by('#photoTipsPanel');
   const quiz = by('#photoQuizPanel');
-  const tabs = [by('#photoTipsTab'),by('#photoQuizTab')];
+  const advice = by('#photoAdvicePanel');
+  const tabs = [by('#photoTipsTab'),by('#photoQuizTab'),by('#photoAdviceTab')];
+  const panels = [tips,quiz,advice];
+  const tabNames = ['tips','exercise','advice'];
+  const scrollbox = el.closest('#main-view');
+  const tabScroll = [null,null,null];
+  let shown = 0;
   const hours = by('[data-photo-hours]');
   const period = by('[data-photo-period]');
   const locationText = by('[data-photo-location]');
@@ -111,21 +132,53 @@ export function renderPhotography(el, { speciesId, photoKey, photoTheme, photoTa
   const events = new AbortController();
   const eventOptions = { signal: events.signal };
 
-  function showTab(tab) {
-    const inQuiz = tab === tabs[1];
-    for (const button of tabs) {
-      button.setAttribute('aria-selected',String(button === tab));
-      button.tabIndex = button === tab ? 0 : -1;
-    }
-    tips.hidden = inQuiz;
-    quiz.hidden = !inQuiz;
-    rememberTarget?.({ photoKey: session.key, photoTab: inQuiz ? 'quiz' : 'tips' });
+  function compactHeader() {
+    const compact = shown === 1 && exercise.inner() || shown === 2 && quickAdvice.inner();
+    by('.photography__header').classList.toggle('photography__header--compact',compact);
+    by('.photography__brand').hidden = !compact;
+    by('h1').classList.toggle('sr-only',compact);
+    by('.photography__tabs').hidden = compact;
   }
 
-  function openTheme(theme) {
-    rememberTarget?.({photoReturn: quiz.hidden ? theme : 'quiz-lesson'});
-    onSearchSelect?.({route:'photography',speciesId,photoKey:session.key,photoTheme:theme});
+  function showTab(index, activate = false) {
+    if (activate && shown !== index && scrollbox) tabScroll[shown] = scrollbox.scrollTop;
+    shown = index;
+    tabs.forEach((button, i) => {
+      button.setAttribute('aria-selected',String(index === i));
+      button.tabIndex = index === i ? 0 : -1;
+      panels[i].hidden = index !== i;
+    });
+    compactHeader();
+    if (activate && scrollbox) scrollbox.scrollTop = tabScroll[index] ?? 0;
+    const step = index === 2 ? {photoAdviceStep:session.advice.step,photoAdviceResult:session.advice.result} : {};
+    rememberTarget?.({photoKey:session.key,photoTab:tabNames[index],...step});
   }
+
+  function openTheme(nextTheme, lesson) {
+    rememberTarget?.({photoReturn: lesson ? 'quiz-lesson' : nextTheme});
+    onSearchSelect?.({route:'photography',speciesId,photoKey:session.key,photoTheme:nextTheme,photoLesson:lesson});
+  }
+
+  function weatherContext() {
+    const usable = !fieldWeatherIsStale(weather) ? weather : null;
+    const warning = photoWarning(usable?.weather_code);
+    const description = [location && photoWeatherLocation(location), usable?.time?.slice(11,16)].filter(Boolean).join(' · ');
+    return {
+      light: warning ? null : weatherLight(usable),
+      label: description,
+      wind: usable?.wind_speed_10m,
+      warning: warning ? currentPhotoTip(usable,profile).text : '',
+    };
+  }
+
+  const exercise = exerciseFlow(quiz,{state:session.exercise,openTheme,onState:compactHeader,eventOptions});
+  const quickAdvice = adviceFlow(advice,{
+    profile,state:session.advice,weatherContext,onState:compactHeader,eventOptions,
+    goTo(step, result) {
+      onSearchSelect?.({route:'photography',speciesId,photoKey:session.key,photoTheme:theme,photoLesson,
+        photoTab:'advice',photoAdviceStep:step,photoAdviceResult:result});
+    },
+  });
 
   function renderAdvice() {
     if (!hours) return;
@@ -166,7 +219,6 @@ export function renderPhotography(el, { speciesId, photoKey, photoTheme, photoTa
   }
 
   async function refreshWeather({ fresh = false } = {}) {
-    if (!hours) return;
     const revision = ++refreshRevision;
     weatherCheckedAt = Date.now();
     const nextLocation = await resolveLocation({fresh}).catch(() => ({state:'none',reason:'unavailable'}));
@@ -174,6 +226,8 @@ export function renderPhotography(el, { speciesId, photoKey, photoTheme, photoTa
     if (events.signal.aborted || revision !== refreshRevision) return;
     location = nextLocation;
     weather = nextWeather;
+    quickAdvice.refresh();
+    if (!hours) return;
     const times = weather?.photoHours ?? [];
     if (!times.some(item => item.time === session.hour)) session.hour = 'now';
     const focusedTime = hours.contains(document.activeElement) && document.activeElement.dataset.photoHour;
@@ -191,33 +245,38 @@ export function renderPhotography(el, { speciesId, photoKey, photoTheme, photoTa
     renderAdvice();
   }
 
-  for (const tab of tabs) {
-    tab.addEventListener('click',() => showTab(tab),eventOptions);
+  tabs.forEach((tab,index) => {
+    tab.addEventListener('click',() => showTab(index,true),eventOptions);
     tab.addEventListener('keydown',event => {
-      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      const offset = {ArrowLeft:-1,ArrowRight:1,Home:-index,End:tabs.length-1-index}[event.key];
+      if (offset === undefined) return;
       event.preventDefault();
-      const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs[1] : tabs.find(button => button !== tab);
-      showTab(next);
-      next.focus();
+      const next = (index+offset+tabs.length)%tabs.length;
+      showTab(next,true);
+      tabs[next].focus();
     },eventOptions);
-  }
+  });
+
   tips.addEventListener('click',event => {
     const level = event.target.closest('[data-photo-level]');
-    const theme = event.target.closest('[data-photo-theme]');
+    const lesson = event.target.closest('[data-photo-lesson]');
+    const tile = event.target.closest('[data-photo-theme]');
     const time = event.target.closest('[data-photo-hour]');
     const choice = event.target.closest('[data-camera-choice]');
-    if (theme) openTheme(Number(theme.value));
+    if (tile) openTheme(Number(tile.value));
     if (time) session.hour = time.dataset.photoHour;
     if (choice) camera[choice.dataset.cameraChoice] = choice.value;
     if (time || choice) renderAdvice();
-    if (level && session.level !== Number(level.value)) {
+    if (overview && level) {
       session.level = Number(level.value);
-      if (overview) tips.querySelectorAll('[data-photo-level]').forEach(button =>
+      tips.querySelectorAll('[data-photo-level]').forEach(button =>
         button.setAttribute('aria-pressed',String(button === level)));
-      else {
-        by('.photography__lesson').outerHTML = themeMarkup(photoTheme,session.level);
-        tips.querySelector(`[data-photo-level][value="${session.level}"]`).focus({preventScroll:true});
-      }
+    } else if (lesson || level) {
+      lessonLevel = lesson ? levelForLesson(theme,lesson.value) : Number(level.value);
+      if (level && linkedLevel < 0) session.level = lessonLevel;
+      lessonOpened = Boolean(lesson);
+      by('.photography__lesson').outerHTML = themeMarkup(theme,lessonLevel,lessonOpened);
+      by(lesson ? '#photoExerciseTitle' : `[data-photo-level][value="${lessonLevel}"]`).focus({preventScroll:!lesson});
     }
   },eventOptions);
   by('[data-photo-location-pick]')?.addEventListener('click',() => openPinPicker({
@@ -229,16 +288,22 @@ export function renderPhotography(el, { speciesId, photoKey, photoTheme, photoTa
     onConfirm: ({ lat, lon }) => { if (setManualLocation(lat,lon) && !events.signal.aborted) refreshWeather(); },
   }),eventOptions);
   addEventListener('online',() => refreshWeather(),eventOptions);
-  addEventListener('offline',renderAdvice,eventOptions);
+  addEventListener('offline',() => { renderAdvice(); quickAdvice.refresh(); },eventOptions);
   document.addEventListener('visibilitychange',() => {
     if (document.visibilityState === 'visible' && Date.now() - weatherCheckedAt >= FIELD_REFRESH_MS) refreshWeather({fresh:true});
   },eventOptions);
-  by('.photography__back').addEventListener('click',() => history.back(),eventOptions);
-  mountQuiz(quiz,{profile,state:session.quiz,openTheme,eventOptions});
-  showTab(tabs[photoTab === 'quiz' ? 1 : 0]);
-  const returnButton = tips.hidden && photoReturn === 'quiz-lesson' ? by('[data-quiz-lesson]')
-    : overview && !tips.hidden && by(`[data-photo-theme][value="${photoReturn}"]`);
-  (returnButton || (!tips.hidden && by('#photoLessonTitle')) || by('h1')).focus({preventScroll:true});
+  by('.photography__back').addEventListener('click',() => {
+    if (shown === 1 && exercise.back()) return;
+    if (shown === 2 && !Number.isInteger(photoAdviceStep) && quickAdvice.back()) return;
+    history.back();
+  },eventOptions);
+  exercise.render();
+  quickAdvice.render();
+  showTab(photoTab === 'quiz' ? 2 : Math.max(0,tabNames.indexOf(photoTab)));
+  const returnButton = shown === 1 && photoReturn === 'quiz-lesson' ? by('[data-exercise-lesson]')
+    : overview && shown === 0 && Number.isInteger(photoReturn) ? by(`[data-photo-theme][value="${photoReturn}"]`) : null;
+  const activeHeading = shown > 0 ? panels[shown].querySelector('h2') : null;
+  (returnButton || (linkedLevel >= 0 && by('#photoExerciseTitle')) || activeHeading || by('h1')).focus({preventScroll:true});
   renderAdvice();
   const ready = refreshWeather();
   return {ready,cleanup:() => events.abort()};

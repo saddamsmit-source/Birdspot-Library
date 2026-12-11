@@ -290,3 +290,97 @@
   .photography__themes button { font-size: .82rem; }
   .photography__choices button { font-size: .84rem; }
 }
+
+/* B-015: drie bestemmingen op het overzicht, compacte kop binnen een oefening. */
+.photography__header { justify-content: center; position: relative; padding-inline: var(--hit-field); }
+.photography__header h1 { text-align: center; overflow-wrap: anywhere; }
+.photography__back { position: absolute; inset-inline-start: 0; }
+.photography__header--compact { border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.photography__brand:not([hidden]) { display: flex; align-items: center; gap: 7px; font-size: 1.55rem; }
+.photography__tabs {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+.photography__tabs[hidden] { display: none; }
+.photography__tabs button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 3px;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.photography__tabs button + button { border-inline-start: 1px solid var(--line); }
+.photography__tabs button[aria-selected="true"] {
+  border-radius: var(--r-sm);
+  background: var(--aviandra-gold-active);
+  color: var(--aviandra-on-gold);
+}
+.photography__learning .photography__themes button { text-align: start; }
+.photography__theme-image { aspect-ratio: 2.25; }
+.photography__theme-feature { margin: 0; }
+.photography__theme-feature figcaption { margin-top: 5px; font-size: .88rem; }
+.photography__subtopics { display: grid; gap: 5px; }
+.photography__subtopics button, .photography__field-task > summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: start;
+}
+.photography__subtopics button small { margin-inline-start: auto; font-size: .75rem; }
+.photography__subtopics button svg { width: 18px; height: 18px; margin-inline-start: auto; flex: none; }
+.photography__field-task > summary { justify-content: center; list-style: none; cursor: pointer; }
+.photography__field-task > summary::-webkit-details-marker { display: none; }
+.photography__field-task > summary svg { width: 24px; height: 24px; }
+.photography__field-task .photography__exercise { margin-top: 7px; }
+.photography__select-label { display: grid; gap: 5px; font-weight: 650; }
+.photography__select-label select {
+  min-height: 44px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+}
+.photography__lesson-link { display: flex; align-items: center; min-height: 44px; color: var(--ink); }
+.photography__weather-choice { display: grid; gap: 4px; }
+.photography__light-source { font-size: .88rem; color: var(--ink-2); overflow-wrap: anywhere; }
+.photography__result .photography__values { gap: 5px; border: 0; background: transparent; }
+.photography__result .photography__values > div {
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+.photography__result .photography__values dt { overflow-wrap: anywhere; }
+.photography__question .photography__situation-image { aspect-ratio: 1.55; }
+.photography__result .photography__situation-image { aspect-ratio: 1.7; }
+.photography__answer-image[src*="compositie-"] { aspect-ratio: 1.65; }
+.photography__progress {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 15px;
+}
+.photography__progress::before {
+  content: '';
+  position: absolute;
+  inset-inline: 5px;
+  height: 2px;
+  background: var(--line);
+}
+.photography__progress span {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+}
+.photography__progress .is-complete { border-color: var(--gold-ink); background: var(--gold-ink); }
+.photography__header--compact ~ [role="tabpanel"] h2 {
+  font: 650 clamp(1.3rem, 5.9vw, 1.8rem)/1.14 var(--font-display);
+}

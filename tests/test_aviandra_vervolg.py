@@ -527,11 +527,11 @@ def photography_language(page, language):
     contrast(page, '.manual-pin-sheet h2', '.manual-pin-sheet')
     page.keyboard.press('Escape')
     expect(location_picker).to_be_focused()
-    page.locator('#photoQuizTab').click()
-    expect(page.locator('#photoQuestion')).to_have_text(question)
-    for value in ('flight', 'bright', 'near', 'shutter'):
-        page.locator(f'label:has(input[data-quiz-answer][value={value}])').click()
-        page.locator('[data-quiz-next]').click()
+    page.locator('#photoAdviceTab').click()
+    expect(page.locator('#photoAdviceQuestion')).to_have_text(question)
+    for value in ('flight', 'near', 'bright', 'unknown'):
+        page.locator(f'#photoAdvicePanel label:has(input[value={value}])').click()
+        page.locator('[data-advice-next]').click()
     expect(page.locator('.photography__result dt', has_text=shutter)).to_be_visible()
     no_overflow(page)
     home(page)
