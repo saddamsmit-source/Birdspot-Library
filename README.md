@@ -5,6 +5,18 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.210 · Elf Buizerdillustraties
+
+Op de kaart van de Buizerd (sp005) staat de goedgekeurde C01-hoofdfoto.
+Soorten gebruikt de compacte variant als lijst- en rasterminiatuur.
+De galerij toont de elf gekozen beelden in oplopende shotvolgorde.
+Foto-informatie vermeldt de AI-herkomst en bij bewerkte bronfoto’s
+de bronmaker, bronlink, licentie en bewerking. Herkenning en
+vergelijking gebruiken de bestaande gidsfoto’s. De twee volwassen
+illustraties tonen afzonderlijk de man- en vrouwrol. Man en vrouw
+lijken sterk op elkaar. De compacte beelden gebruiken de bestaande
+offline mediacache.
+
 ## Aviandra 1.27.208 · Beelden van de Turkse Tortel
 
 De Turkse Tortel opent met het volwassen zijaanzicht. Dat beeld staat ook als
