@@ -12213,6 +12213,101 @@
           "sourceSha256": "ab2663a1e131a4deedddf8f1d42083da06dec8060521bd54f81caeb6f7e77c15"
         }
       ]
+    },
+    "sp007": {
+      "released": true,
+      "catalogueCover": true,
+      "photos": [
+        {
+          "image": "/assets/species/illustrations/sp007/01.webp",
+          "preview": "/assets/species/illustrations/sp007/01-preview.webp",
+          "thumb": "/assets/species/illustrations/sp007/01-thumb.webp",
+          "file": "sp007_01_mannetje_zittend.png",
+          "author": "Aviandra · Artlist Nano Banana Pro",
+          "license": "Artlist AI Services License",
+          "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+          "aiGenerated": true,
+          "visibleCredit": "AI · Artlist",
+          "width": 5056,
+          "height": 3392,
+          "latin": "Accipiter gentilis",
+          "alt": "Volwassen man, zittend",
+          "note": "Zittende volwassen Havikman met blauwgrijze bovenzijde en fijne grijze dwarsbanden.",
+          "view": "Volwassen man, zittend",
+          "illustrationRoles": [
+            "adult_m"
+          ],
+          "modifications": "Gegenereerd uit tekst. Omgezet naar WebP zonder uitsnede.",
+          "sourceSha256": "8ce033ddb69af406b6cebc55fb564ec7f29bbd04d9b2e8e2e8ed689dd8847d4b"
+        },
+        {
+          "image": "/assets/species/illustrations/sp007/02.webp",
+          "preview": "/assets/species/illustrations/sp007/02-preview.webp",
+          "thumb": "/assets/species/illustrations/sp007/02-thumb.webp",
+          "file": "sp007_02_vrouwtje_zittend.png",
+          "author": "Aviandra · Artlist Nano Banana Pro",
+          "license": "Artlist AI Services License",
+          "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+          "aiGenerated": true,
+          "visibleCredit": "AI · Artlist",
+          "width": 5056,
+          "height": 3392,
+          "latin": "Accipiter gentilis",
+          "alt": "Volwassen vrouw, zittend",
+          "note": "Zittende volwassen Havikvrouw met bruingrijze bovenzijde en fijne dwarsbanden.",
+          "view": "Volwassen vrouw, zittend",
+          "illustrationRoles": [
+            "adult_f"
+          ],
+          "modifications": "Gegenereerd uit tekst. Omgezet naar WebP zonder uitsnede.",
+          "sourceSha256": "889f50e2f0f0304ba99f92e146c226a16c3a46672b4a7abc5d75f8f3c85904d4"
+        },
+        {
+          "image": "/assets/species/illustrations/sp007/03.webp",
+          "preview": "/assets/species/illustrations/sp007/03-preview.webp",
+          "thumb": "/assets/species/illustrations/sp007/03-thumb.webp",
+          "file": "sp007_03_juveniel_zittend.png",
+          "author": "Aviandra · Artlist Nano Banana Pro",
+          "license": "Artlist AI Services License",
+          "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+          "aiGenerated": true,
+          "visibleCredit": "AI · Artlist",
+          "width": 5056,
+          "height": 3392,
+          "latin": "Accipiter gentilis",
+          "alt": "Juveniel, zittend",
+          "note": "Jonge Havik met bruine bovenzijde en duidelijke lengtestrepen op de borst.",
+          "view": "Juveniel, zittend",
+          "illustrationRoles": [
+            "juv"
+          ],
+          "modifications": "Gegenereerd uit tekst. Omgezet naar WebP zonder uitsnede.",
+          "sourceSha256": "1f02f2371ea081dc4c73849027b9e5e79c071d1b0d353b6c9766c051534f229e"
+        },
+        {
+          "image": "/assets/species/illustrations/sp007/04.webp",
+          "preview": "/assets/species/illustrations/sp007/04-preview.webp",
+          "thumb": "/assets/species/illustrations/sp007/04-thumb.webp",
+          "file": "sp007_04_mannetje_vlucht.png",
+          "author": "Aviandra · Artlist Nano Banana Pro",
+          "license": "Artlist AI Services License",
+          "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+          "aiGenerated": true,
+          "visibleCredit": "AI · Artlist",
+          "width": 5056,
+          "height": 3392,
+          "latin": "Accipiter gentilis",
+          "alt": "Volwassen man, in vlucht",
+          "note": "Havikman in glijvlucht, met een uitstekende kop en een diepe borst.",
+          "view": "Volwassen man, in vlucht",
+          "illustrationRoles": [
+            "flight",
+            "adult_m"
+          ],
+          "modifications": "Gegenereerd uit tekst. Omgezet naar WebP zonder uitsnede.",
+          "sourceSha256": "c8d8687f41cd33923b1f7f30010d1d05365b1cf29d11ce6971d046212ca7d4ca"
+        }
+      ]
     }
   }
 }
