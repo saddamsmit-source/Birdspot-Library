@@ -1,7 +1,6 @@
-import { t, th } from '../../services/locale.js';
+import { th } from '../../services/locale.js';
 import { appIcon } from '../../utils/icons.js';
-import { escHtml } from '../../utils/html.js';
-import { DISTANCES, LIGHT_CHOICES, MOTIONS, displayValue, photoSettings } from './settings.js';
+import { displayValue } from './settings.js';
 import { photographyImage } from './photos.js';
 
 const LEVELS = ['Beginner', 'Geoefend', 'Ervaren'];
@@ -38,38 +37,23 @@ const THEMES = [
   ] },
 ];
 
-const QUESTIONS = [
-  { key: 'motion', title: 'Hoe beweegt de vogel?', options: MOTIONS },
-  { key: 'light', title: 'Welk licht heb je?', options: LIGHT_CHOICES.slice(1) },
-  { key: 'distance', title: 'Hoe ver is de vogel?', options: DISTANCES },
-];
-const FLIGHT_QUESTION = {
-  key: 'technique', title: 'Wat helpt om de beweging te bevriezen?',
-  options: [['shutter', 'Kortere sluitertijd'], ['aperture', 'Kleiner diafragma'], ['iso', 'Lagere ISO']],
-  correct: 'shutter', explanation: 'Een kortere sluitertijd beperkt bewegingsonscherpte.', theme: 3,
-};
-const PERCHED_QUESTION = {
-  key: 'technique', title: 'Wat helpt om oog én snavel scherp te krijgen?',
-  options: [['aperture', 'Kleiner diafragma'], ['shutter', 'Kortere sluitertijd'], ['iso', 'Lagere ISO']],
-  correct: 'aperture', explanation: 'Een kleiner diafragma kan meer van kop en snavel scherp houden.', theme: 1,
-};
-const DISTANT_QUESTION = {
-  key: 'technique', title: 'Waar stel je scherp op bij een stilzittende vogel veraf?',
-  options: [['eye', 'Op het oog'], ['ground', 'Op de grond'], ['background', 'Op de achtergrond']],
-  correct: 'eye', explanation: 'Het oog geeft de kijker een scherp aandachtspunt.', theme: 2,
-};
-const LOW_LIGHT_QUESTION = {
-  key: 'technique', title: 'Hoe geef je de camera meer licht bij dezelfde sluitertijd?',
-  options: [['open', 'Groter diafragma'], ['aperture', 'Kleiner diafragma'], ['iso', 'Lagere ISO']],
-  correct: 'open', explanation: 'Door een grotere lensopening valt meer licht op de sensor.', theme: 1,
-};
-
 export const CAMERA_THEME = 1;
 
-function applicationQuestion(answers) {
-  if (answers.motion === 'flight' && answers.light !== 'low') return FLIGHT_QUESTION;
-  if (answers.light === 'low') return LOW_LIGHT_QUESTION;
-  return answers.distance === 'near' ? PERCHED_QUESTION : DISTANT_QUESTION;
+const SUBTOPICS = [
+  [['soft-light', 'Zacht licht'], ['sidelight', 'Zijlicht'], ['white-feathers', 'Detail in witte veren']],
+  [['movement', 'Sluitertijd'], ['depth', 'Diafragma'], ['lens-limit', 'Lensgrenzen']],
+  [['eye', 'Oog'], ['head', 'Volgen'], ['foreground', 'Voorgrond']],
+  [['frame', 'Kader'], ['tracking', 'Timing'], ['wings', 'Vleugelbeweging']],
+  [['background', 'Achtergrond'], ['look-room', 'Kijkruimte'], ['habitat', 'Vogel in zijn omgeving']],
+  [['distance', 'Afstand'], ['observation', 'Observeren'], ['disturbance', 'Verstoring']],
+];
+
+export function themeTitle(theme) {
+  return THEMES[theme]?.title;
+}
+
+export function levelForLesson(theme, id) {
+  return SUBTOPICS[theme]?.findIndex(([lessonId]) => lessonId === id) ?? -1;
 }
 
 function levelsMarkup(selected) {
@@ -91,119 +75,39 @@ export function overviewMarkup(level) {
   </section>`;
 }
 
-export function themeMarkup(theme, level) {
+export function themeMarkup(theme, level, openedLesson) {
   const {title, icon, photo, lessons} = THEMES[theme];
   const [lesson, practice, reason] = lessons[level];
-  return `<section class="photography__lesson" aria-labelledby="photoLessonTitle">
-    <h2 id="photoLessonTitle" tabindex="-1">${th(title)}</h2>
-    ${photographyImage(photo,'photography__hero photography__hero--lesson')}
-    <h3 id="photoLessonLevel">${th("Niveau")}</h3>
+  const subtopics = SUBTOPICS[theme].map(([id, label], index) => ({id, label, index}));
+  if (theme === 4) [subtopics[0], subtopics[1]] = [subtopics[1], subtopics[0]];
+  return `<section class="photography__lesson" aria-label="${th(title)}">
+    <h2 id="photoLessonLevel">${th("Niveau")}</h2>
     ${levelsMarkup(level)}
     ${theme === 4 ? `<div class="photography__frames">
       <figure>${photographyImage('composition-portrait','photography__frame')}<figcaption>${th('Vogelportret')}</figcaption></figure>
       <figure>${photographyImage('composition-habitat','photography__frame')}<figcaption>${th('Vogel in zijn omgeving')}</figcaption></figure>
-    </div>` : ''}
-    <section class="photography__card photography__exercise" aria-labelledby="photoExerciseTitle">
-      ${appIcon(icon)}
-      <div><p class="photography__exercise-label">${th("Probeer in het veld")}</p>
-        <h3 id="photoExerciseTitle">${th(lesson)}</h3><p>${th(practice)}</p></div>
-    </section>
-    <details class="photography__options photography__card photography__why">
-      <summary>${th('Waarom dit werkt')} ${appIcon('chevronDown')}</summary><p>${th(reason)}</p>
+    </div>` : `<figure class="photography__theme-feature">${photographyImage(photo,'photography__hero photography__hero--lesson')}<figcaption>${th(title)}</figcaption></figure>`}
+    <h2>${th('Subonderwerpen')}</h2>
+    <div class="photography__subtopics">
+      ${subtopics.map(({id, label, index}) => `<button type="button" class="photography__action photography__text-action" value="${id}" data-photo-lesson
+        aria-current="${index === level}" aria-controls="photoFieldTask">${th(label)}
+        ${index === level ? '' : `<small>${th(LEVELS[index])}</small>`}${appIcon('chevronRight')}</button>`).join('')}
+    </div>
+    <details id="photoFieldTask" class="photography__field-task"${openedLesson ? ' open' : ''}>
+      <summary class="photography__action photography__primary">${appIcon('binoculars')}${th("Probeer in het veld")}</summary>
+      <section class="photography__card photography__exercise" aria-labelledby="photoExerciseTitle">
+        ${appIcon(icon)}
+        <div><h3 id="photoExerciseTitle" tabindex="-1">${th(lesson)}</h3><p>${th(practice)}</p></div>
+      </section>
+      <details class="photography__options photography__card photography__why"${openedLesson ? ' open' : ''}>
+        <summary>${th('Waarom dit werkt')} ${appIcon('chevronDown')}</summary><p>${th(reason)}</p>
+      </details>
     </details>
   </section>`;
 }
 
-export function adviceValues(advice) {
+export function adviceValues(advice, fallback = false) {
   const values = [['shutter','Sluitertijd'],['aperture','Diafragma'],['iso','ISO']];
   return `<dl class="photography__values" aria-label="${th("Startadvies")}">${values.map(([key,label]) =>
-    `<div><dt>${th(label)}</dt><dd data-photo-${key}>${th(displayValue(key,advice[key]))}</dd></div>`).join('')}</dl>`;
-}
-
-function situation(answers) {
-  return QUESTIONS.map(({ key, options }) => options.find(([value]) => value === answers[key])?.[1]).filter(Boolean).map(label => t(label)).join(' · ');
-}
-
-function situationMarkup(answers) {
-  return `<div class="photography__scene">
-    ${photographyImage(answers.motion,'photography__situation-image')}
-    <p class="photography__situation">${escHtml(situation(answers))}</p>
-  </div>`;
-}
-
-export function mountQuiz(quiz, { profile, state, openTheme, eventOptions }) {
-  const {answers} = state;
-  const lastQuestion = () => applicationQuestion(answers);
-  const currentQuestion = () => [...QUESTIONS, lastQuestion()][state.step];
-
-  function showQuestion(focus = false) {
-    const question = currentQuestion();
-    const selected = answers[question.key];
-    const showPhotos = question.key === 'motion';
-    quiz.innerHTML = `<section class="photography__question">
-      <p class="photography__step">${th('Vraag {step} van 4', { step: state.step + 1 })}</p>
-      <progress value="${state.step + 1}" max="4" aria-label="${th("Quizvoortgang")}"></progress>
-      ${state.step === 3 ? situationMarkup(answers) : ''}
-      <h2 tabindex="-1" id="photoQuestion">${th(question.title)}</h2>
-      <div class="photography__answers${showPhotos ? ' photography__answers--photos' : ''}" role="radiogroup" aria-labelledby="photoQuestion">
-        ${question.options.map(([value, name]) => `<label>
-          ${showPhotos ? photographyImage(value,'photography__answer-image',{decorative:true}) : ''}
-          <span class="photography__answer-label"><input type="radio" name="aviandra-photo-answer" value="${value}"
-            data-quiz-answer${selected === value ? ' checked' : ''}>${th(name)}</span></label>`).join('')}
-      </div>
-      <button type="button" class="photography__action photography__primary" data-quiz-next ${selected ? '' : 'disabled'}>
-        ${th(state.step === 3 ? 'Bekijk advies' : 'Volgende vraag')}
-      </button>
-      ${state.step > 0 ? `<button type="button" class="photography__action photography__text-action" data-quiz-back>${th('Vorige vraag')}</button>` : ''}
-    </section>`;
-    if (focus) quiz.querySelector('h2').focus();
-  }
-
-  function showResult(focus = false) {
-    const advice = photoSettings({ ...profile, ...answers });
-    const question = lastQuestion();
-    const correctAnswer = t(question.options.find(([key]) => key === question.correct)[1]);
-    quiz.innerHTML = `<section class="photography__result">
-      <h2 tabindex="-1">${th("Jouw startadvies")}</h2>${situationMarkup(answers)}
-      ${adviceValues(advice)}
-      <div class="photography__card photography__reason"><h3>${th('Waarom deze keuze?')}</h3>
-        <p>${answers.technique === question.correct ? '' : `${th('Het juiste antwoord is ‘{answer}’.', { answer: correctAnswer })} `}${th(question.explanation)}</p>
-      </div>
-      <div class="photography__card photography__reason"><h3>${th("Probeer in het veld")}</h3>
-        <p>${th(advice.tip)}</p>
-      </div>
-      <button type="button" class="photography__action photography__primary" data-quiz-lesson>${th("Bekijk")} ${th(THEMES[question.theme].title)}</button>
-      <button type="button" class="photography__action photography__text-action" data-quiz-reset>${th("Pas situatie aan")}</button>
-    </section>`;
-    if (focus) quiz.querySelector('h2').focus();
-  }
-
-  quiz.addEventListener('change', event => {
-    if (!event.target.matches('[data-quiz-answer]')) return;
-    const {key} = currentQuestion();
-    const {value} = event.target;
-    const priorQuestion = lastQuestion();
-    answers[key] = value;
-    if (priorQuestion !== lastQuestion()) delete answers.technique;
-    quiz.querySelector('[data-quiz-next]').disabled = false;
-  }, eventOptions);
-  quiz.addEventListener('click', event => {
-    if (event.target.closest('[data-quiz-next]')) {
-      if (state.step === 3) {
-        state.result = true;
-        showResult(true);
-      } else {
-        state.step++;
-        showQuestion(true);
-      }
-    } else if (event.target.closest('[data-quiz-back], [data-quiz-reset]')) {
-      state.step = event.target.closest('[data-quiz-back]') ? state.step - 1 : 0;
-      state.result = false;
-      showQuestion(true);
-    } else if (event.target.closest('[data-quiz-lesson]')) {
-      openTheme(lastQuestion().theme);
-    }
-  }, eventOptions);
-  if (state.result) showResult();
-  else showQuestion();
+    `<div><dt>${th(label)}</dt><dd data-photo-${key}>${th(fallback && !advice.tip ? advice[key] : displayValue(key,advice[key]))}</dd></div>`).join('')}</dl>`;
 }
