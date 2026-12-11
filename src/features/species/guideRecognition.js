@@ -82,10 +82,17 @@ export function guideRecognition(bird, photos, trial = false) {
     return rows.get(key);
   }
   const entries = photos.map((photo, index) => {
-    if (photo.aiGenerated) return {
-      photo, id: photo.image, index, label: photo.view, key: '', roles: [],
-      row: {icon:'media'}, description: photo.note || photo.alt || '',
-    };
+    if (photo.aiGenerated) {
+      // Approved illustration roles link back to the same gallery item.
+      // Photo comparisons continue to use their existing real guide photos.
+      const roles = (photo.illustrationRoles || []).filter(role => guidePhotoRoles.includes(role));
+      const key = roles[0] || '';
+      return {
+        photo, id: photo.image, index, label: photo.view, key, roles,
+        row: key ? rowFor(key) : {icon:'media'},
+        description: photo.note || photo.alt || '',
+      };
+    }
     const keys = verifiedRoles(photo,bird.id,groups);
     const label = photoLabel(photo,index,keys,trial);
     // The existing adult entry can point to the standard photo without assigning it a sex.
