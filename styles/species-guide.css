@@ -464,6 +464,8 @@ body:has(#appBackBar[data-active-route="species"])::before { background:var(--gu
 }
 .guide-family-strip button { padding:0;border:0;background:transparent;text-align:center; }
 .guide-family-strip .guide-picture { aspect-ratio:1.65;border:1px solid var(--guide-line);border-radius:13px; }
+.guide-family-strip [data-guide-cover] img { object-fit:contain; }
+.guide-group-credit { grid-column:2;color:var(--guide-muted);font-size:.72rem; }
 .guide-family-strip button[aria-pressed="true"] .guide-picture { box-shadow:inset 0 0 0 1px var(--guide-gold);border:2px solid var(--guide-gold); }
 .guide-family-strip button:focus-visible { outline-offset:-2px; }
 .guide-family-strip .bird-placeholder svg { width:34px;height:34px;color:var(--guide-gold); }

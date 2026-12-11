@@ -124,6 +124,22 @@ def main():
             assert groups[-1] == 'vagrants', "SG-04 aparte groep Bijzondere gasten ontbreekt aan het eind"
             regular_groups = list(map(int, groups[:-1]))
             assert regular_groups == sorted(regular_groups), "SG-04 genummerde soortgroepen in bronvolgorde"
+            covers = {'5': ('Roofvogels en uilen', '05'), '8': ('Lijsters, vliegenvangers en kwikstaarten', '08')}
+            assert page.locator('[data-guide-cover]').evaluate_all(
+                'nodes => nodes.map(node => node.dataset.guideGroup)') == list(covers)
+            for group_id, (label, file_id) in covers.items():
+                button = page.locator(f'[data-guide-group="{group_id}"]')
+                button.focus()
+                page.keyboard.press('Enter')
+                expect(button).to_have_attribute('aria-pressed', 'true')
+                expect(page.locator('.guide-group-controls')).to_contain_text(label)
+                expect(page.locator('.guide-group-credit')).to_have_text('AI · Artlist')
+                photo = button.locator('img')
+                expect(photo).to_have_attribute('src', f'{base}assets/species/group-covers/{file_id}-r01.webp')
+                assert photo.evaluate("""async img => {
+                    await img.decode();
+                    return [img.naturalWidth, img.naturalHeight, getComputedStyle(img).objectFit];
+                }""") == [544, 300, 'contain']
             vagrants = page.locator('[data-guide-group="vagrants"]')
             assert 'Bijzondere gasten' in vagrants.inner_text()
             page.locator('[data-quick-filter="group"]').click()
@@ -132,6 +148,7 @@ def main():
             page.locator('#guideGroupFilter').select_option('10')
             page.locator('#guideFilterClose').click()
             assert page.locator('[data-guide-group="10"]').get_attribute('aria-pressed') == 'true'
+            expect(page.locator('.guide-group-credit')).to_be_hidden()
             assert 'Mezen' in page.locator('.guide-group-controls').inner_text()
             rows = page.locator('#speciesList .species-row')
             ids = rows.evaluate_all("rows => rows.map(row => row.dataset.id)")

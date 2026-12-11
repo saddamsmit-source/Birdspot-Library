@@ -11721,3 +11721,27 @@ export const GUIDE_ILLUSTRATIONS = Object.freeze({
     ]
   }
 });
+export const GUIDE_GROUP_COVERS = Object.freeze({
+  "5": {
+    "image": "/assets/species/group-covers/05-r01.webp",
+    "file": "AVI_GRP_05_r01.jpeg",
+    "subjects": "Buizerd, Torenvalk en Kerkuil",
+    "width": 544,
+    "height": 300,
+    "aiGenerated": true,
+    "visibleCredit": "AI · Artlist",
+    "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+    "sourceSha256": "36b3697f79281ab6922c8e8631da87c5e8918befd60fe3c8536f426e9381a240"
+  },
+  "8": {
+    "image": "/assets/species/group-covers/08-r01.webp",
+    "file": "AVI_GRP_08_r01.jpeg",
+    "subjects": "Merel, Roodborst en Witte Kwikstaart",
+    "width": 544,
+    "height": 300,
+    "aiGenerated": true,
+    "visibleCredit": "AI · Artlist",
+    "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+    "sourceSha256": "661e61ea150812f9f9fe8cd672fec107ae719c8507c64331047d558f2354c84f"
+  }
+});

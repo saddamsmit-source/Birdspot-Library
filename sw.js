@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.214';
+const APP_VERSION = '1.27.215';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -422,6 +422,7 @@ async function precacheFieldGuideMedia() {
       ...variants.map(photo => photo.image),
       ...Object.values(data.audio).flat().map(clip => clip.audio),
       ...illustrations.flatMap(image => [image.preview, image.thumb]),
+      ...Object.values(data.groupCovers || {}).map(cover => cover.image),
     ];
     await Promise.allSettled(urls.filter(Boolean).map(scopedAsset).map(async url => {
       if (!(await media.match(url))) await media.add(url);

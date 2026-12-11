@@ -17,6 +17,7 @@ import { getCollectionIds, toggleCollectionItem } from '../../storage/collection
 import { mountSpeciesModel } from './model3dEntry.js';
 
 import { GUIDE_PHOTOS } from './guidePhotos.js';
+import { GUIDE_GROUP_COVERS } from './guideMedia.js';
 import { closePhotoInfo } from '../../utils/photoInfo.js';
 import {
   collectionStats, cycleGuideFocus, groupByFamily, guideGroups, guidePicture, guideViews, nl,
@@ -472,13 +473,14 @@ function groupOverview(secondary,ctx) {
   if (strip?.dataset.scope !== scrollKey) {
     secondary.innerHTML = `
       <div class="guide-family-strip" aria-label="${th("Blader door vogelgroepen")}"></div>
-      <div class="guide-group-controls"><h2></h2><p></p></div>`;
+      <div class="guide-group-controls"><h2></h2><p></p><small class="guide-group-credit" hidden></small></div>`;
     strip = secondary.querySelector('.guide-family-strip');
     strip.dataset.scope = scrollKey;
     strip.innerHTML = guideGroups.map(group => {
+      const cover = GUIDE_GROUP_COVERS[group.id];
       const bird = SPECIES.find(bird => bird.nameNL === group.featured && group.families.includes(bird.family));
-      const photo = bird ? guideImage(bird) : null;
-      return `<button type="button" data-guide-group="${group.id}">
+      const photo = cover || (bird ? guideImage(bird) : null);
+      return `<button type="button" data-guide-group="${group.id}"${cover ? ' data-guide-cover' : ''}>
         ${guidePicture(photo)}<span class="guide-group-number">${escHtml(groupTitle(group))}</span>
         ${group.id === VAGRANT_GROUP.id ? '' : `<span class="guide-group-name sr-only">${escHtml(t(group.label))}</span>`}</button>`;
     }).join('');
@@ -499,6 +501,10 @@ function groupOverview(secondary,ctx) {
   controls.hidden = groupId === VAGRANT_GROUP.id;
   controls.querySelector('h2').textContent = group ? groupTitle(group) : t('Alle groepen');
   controls.querySelector('p').textContent = group && group.id !== VAGRANT_GROUP.id ? t(group.label) : '';
+  const credit = controls.querySelector('.guide-group-credit');
+  const cover = GUIDE_GROUP_COVERS[groupId];
+  credit.hidden = !cover;
+  credit.textContent = cover?.visibleCredit || '';
 }
 
 function speciesCount(total) { return t(total === 1 ? '{count} soort' : '{count} soorten', { count: total }); }
