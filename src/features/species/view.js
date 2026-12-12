@@ -497,12 +497,16 @@ function groupOverview(secondary,ctx) {
     if (selected && center) strip.scrollLeft = selected.offsetLeft + selected.offsetWidth - strip.clientWidth;
   }
   const group = groupsById.get(groupId);
-  const controls = secondary.querySelector('.guide-group-controls');
-  controls.hidden = groupId === VAGRANT_GROUP.id;
-  controls.querySelector('h2').textContent = group ? groupTitle(group) : t('Alle groepen');
-  controls.querySelector('p').textContent = group && group.id !== VAGRANT_GROUP.id ? t(group.label) : '';
-  const credit = controls.querySelector('.guide-group-credit');
+  const isVagrantGroup = groupId === VAGRANT_GROUP.id;
   const cover = GUIDE_GROUP_COVERS[groupId];
+  const controls = secondary.querySelector('.guide-group-controls');
+  const title = controls.querySelector('h2');
+  const label = controls.querySelector('p');
+  controls.hidden = isVagrantGroup && !cover;
+  title.hidden = label.hidden = isVagrantGroup;
+  title.textContent = group ? groupTitle(group) : t('Alle groepen');
+  label.textContent = group && !isVagrantGroup ? t(group.label) : '';
+  const credit = controls.querySelector('.guide-group-credit');
   credit.hidden = !cover;
   credit.textContent = cover?.visibleCredit || '';
 }

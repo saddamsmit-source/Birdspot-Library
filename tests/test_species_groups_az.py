@@ -124,22 +124,45 @@ def main():
             assert groups[-1] == 'vagrants', "SG-04 aparte groep Bijzondere gasten ontbreekt aan het eind"
             regular_groups = list(map(int, groups[:-1]))
             assert regular_groups == sorted(regular_groups), "SG-04 genummerde soortgroepen in bronvolgorde"
-            covers = {'5': ('Roofvogels en uilen', '05'), '8': ('Lijsters, vliegenvangers en kwikstaarten', '08')}
+            covers = {
+                '1': ('Eenden, ganzen en zwanen', '01-r02', 300),
+                '2': ('Zeevogels, futen en duikers', '02-r02', 300),
+                '3': ('Steltlopers', '03-r02', 300),
+                '4': ('Reigers en moerasvogels', '04-r03', 304),
+                '5': ('Roofvogels en uilen', '05-r01', 300),
+                '6': ('Hoenders, duiven en papegaaien', '06-r02', 300),
+                '7': ('Spechten, ijsvogels en meer', '07-r02', 300),
+                '8': ('Lijsters, vliegenvangers en kwikstaarten', '08-r01', 300),
+                '9': ('Zangers, rietvogels en zwaluwen', '09-r03', 304),
+                '10': ('Mezen, goudhaantjes en boomvogels', '10-r03', 304),
+                '11': ('Vinken, gorzen en mussen', '11-r02', 300),
+                '12': ('Kraaien, spreeuwen en overige zangvogels', '12-r02', 300),
+                'vagrants': ('Bijzondere gasten', 'vagrants-r03', 304),
+            }
             assert page.locator('[data-guide-cover]').evaluate_all(
                 'nodes => nodes.map(node => node.dataset.guideGroup)') == list(covers)
-            for group_id, (label, file_id) in covers.items():
-                button = page.locator(f'[data-guide-group="{group_id}"]')
+            for group_id, (label, filename, height) in covers.items():
+                button = page.get_by_role('button', name=label).and_(
+                    page.locator(f'[data-guide-group="{group_id}"]'))
                 button.focus()
                 page.keyboard.press('Enter')
                 expect(button).to_have_attribute('aria-pressed', 'true')
-                expect(page.locator('.guide-group-controls')).to_contain_text(label)
-                expect(page.locator('.guide-group-credit')).to_have_text('AI · Artlist')
+                if group_id == 'vagrants':
+                    expect(page.locator('#guideVagrantTitle')).to_have_text(label)
+                    expect(page.locator('.guide-group-controls h2')).to_be_hidden()
+                    expect(page.locator('.guide-group-controls p')).to_be_hidden()
+                else:
+                    expect(page.locator('.guide-group-controls p')).to_have_text(label)
+                credit = page.locator('.guide-group-credit')
+                expect(credit).to_be_visible()
+                expect(credit).to_have_text('AI · Artlist')
                 photo = button.locator('img')
-                expect(photo).to_have_attribute('src', f'{base}assets/species/group-covers/{file_id}-r01.webp')
+                expect(photo).to_have_attribute('src', f'{base}assets/species/group-covers/{filename}.webp')
                 assert photo.evaluate("""async img => {
                     await img.decode();
                     return [img.naturalWidth, img.naturalHeight, getComputedStyle(img).objectFit];
-                }""") == [544, 300, 'contain']
+                }""") == [544, height, 'contain']
+            print('SG-04 covers OK — 13 juiste groepskaarten, uitsnede, credits en toetsenbordselectie')
             vagrants = page.locator('[data-guide-group="vagrants"]')
             assert 'Bijzondere gasten' in vagrants.inner_text()
             page.locator('[data-quick-filter="group"]').click()
@@ -148,7 +171,7 @@ def main():
             page.locator('#guideGroupFilter').select_option('10')
             page.locator('#guideFilterClose').click()
             assert page.locator('[data-guide-group="10"]').get_attribute('aria-pressed') == 'true'
-            expect(page.locator('.guide-group-credit')).to_be_hidden()
+            expect(page.locator('.guide-group-credit')).to_be_visible()
             assert 'Mezen' in page.locator('.guide-group-controls').inner_text()
             rows = page.locator('#speciesList .species-row')
             ids = rows.evaluate_all("rows => rows.map(row => row.dataset.id)")

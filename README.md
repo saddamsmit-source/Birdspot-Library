@@ -5,6 +5,16 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.216 · Dertien groepscovers
+
+De Soortengids gebruikt de dertien goedgekeurde groepscovers, inclusief
+de R03-cover voor de Zangers, rietvogels en zwaluwen. De groepsknoppen
+behouden hun filterfunctie en tonen de volledige cover in de mobiele
+miniatuur. Bij de gekozen groep staat de Artlist-herkomst, ook bij
+Bijzondere gasten. De groepscovers maken deel uit van de offlinebasis.
+Het [mediaregister](assets/species/field-guide-media.json) legt de bronhashes
+vast.
+
 ## Aviandra 1.27.215 · Twee groepscovers
 
 De Soortengids gebruikt de R01-cover voor Roofvogels en uilen (groep 5)

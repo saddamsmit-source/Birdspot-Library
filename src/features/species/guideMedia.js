@@ -11722,6 +11722,50 @@ export const GUIDE_ILLUSTRATIONS = Object.freeze({
   }
 });
 export const GUIDE_GROUP_COVERS = Object.freeze({
+  "1": {
+    "image": "/assets/species/group-covers/01-r02.webp",
+    "file": "AVI_GRP_01_r02.jpeg",
+    "subjects": "Wilde Eend, Grauwe Gans en Knobbelzwaan",
+    "width": 544,
+    "height": 300,
+    "aiGenerated": true,
+    "visibleCredit": "AI · Artlist",
+    "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+    "sourceSha256": "3f7537658c8363e15f4d5ea3e71928096dc47aa1a404439c0411d553e1f3fafc"
+  },
+  "2": {
+    "image": "/assets/species/group-covers/02-r02.webp",
+    "file": "AVI_GRP_02_r02.jpeg",
+    "subjects": "Jan-van-gent, Fuut en Roodkeelduiker",
+    "width": 544,
+    "height": 300,
+    "aiGenerated": true,
+    "visibleCredit": "AI · Artlist",
+    "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+    "sourceSha256": "555d04693a39f727a9072b2fb2fd332a3caecd00846f6dabeaa21832414173c0"
+  },
+  "3": {
+    "image": "/assets/species/group-covers/03-r02.webp",
+    "file": "AVI_GRP_03_r02.jpeg",
+    "subjects": "Scholekster, Kluut en Kievit",
+    "width": 544,
+    "height": 300,
+    "aiGenerated": true,
+    "visibleCredit": "AI · Artlist",
+    "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+    "sourceSha256": "86b76b15b88c06d12c65e6036bf4e705f041f2da3678d09bf8c51d99a082088e"
+  },
+  "4": {
+    "image": "/assets/species/group-covers/04-r03.webp",
+    "file": "AVI_GRP_04_r03.png",
+    "subjects": "Blauwe Reiger, Ooievaar en Meerkoet",
+    "width": 544,
+    "height": 304,
+    "aiGenerated": true,
+    "visibleCredit": "AI · Artlist",
+    "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+    "sourceSha256": "be439f4f1ad693783339531e656907c2e8676a4915fdbb3fd82417ad8af79847"
+  },
   "5": {
     "image": "/assets/species/group-covers/05-r01.webp",
     "file": "AVI_GRP_05_r01.jpeg",
@@ -11733,6 +11777,28 @@ export const GUIDE_GROUP_COVERS = Object.freeze({
     "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
     "sourceSha256": "36b3697f79281ab6922c8e8631da87c5e8918befd60fe3c8536f426e9381a240"
   },
+  "6": {
+    "image": "/assets/species/group-covers/06-r02.webp",
+    "file": "AVI_GRP_06_r02.jpeg",
+    "subjects": "Houtduif, Fazant en Halsbandparkiet",
+    "width": 544,
+    "height": 300,
+    "aiGenerated": true,
+    "visibleCredit": "AI · Artlist",
+    "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+    "sourceSha256": "1bbf35fc934b34a841f33e9820667a2c51f69cd9584c517464301353512c9f6c"
+  },
+  "7": {
+    "image": "/assets/species/group-covers/07-r02.webp",
+    "file": "AVI_GRP_07_r02.jpeg",
+    "subjects": "Grote Bonte Specht, IJsvogel en Hop",
+    "width": 544,
+    "height": 300,
+    "aiGenerated": true,
+    "visibleCredit": "AI · Artlist",
+    "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+    "sourceSha256": "3ab3147a7da2c1297acfefe4c56574b528a26154d865ad4bf23b97cfbec6bc71"
+  },
   "8": {
     "image": "/assets/species/group-covers/08-r01.webp",
     "file": "AVI_GRP_08_r01.jpeg",
@@ -11743,5 +11809,60 @@ export const GUIDE_GROUP_COVERS = Object.freeze({
     "visibleCredit": "AI · Artlist",
     "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
     "sourceSha256": "661e61ea150812f9f9fe8cd672fec107ae719c8507c64331047d558f2354c84f"
+  },
+  "9": {
+    "image": "/assets/species/group-covers/09-r03.webp",
+    "file": "AVI_GRP_09_r03.png",
+    "subjects": "Boerenzwaluw, Kleine Karekiet en Zwartkop",
+    "width": 544,
+    "height": 304,
+    "aiGenerated": true,
+    "visibleCredit": "AI · Artlist",
+    "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+    "sourceSha256": "51ac236b98bb091bc5178e9a94aff536b41442287241c8a5824c2e2d22eca839"
+  },
+  "10": {
+    "image": "/assets/species/group-covers/10-r03.webp",
+    "file": "AVI_GRP_10_r03.png",
+    "subjects": "Pimpelmees, Goudhaantje en Boomklever",
+    "width": 544,
+    "height": 304,
+    "aiGenerated": true,
+    "visibleCredit": "AI · Artlist",
+    "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+    "sourceSha256": "d1a5c8546dca7f9efb2a66a46bddcc27d9f76d0e5a3f0d93e7e600ec1a6b16e0"
+  },
+  "11": {
+    "image": "/assets/species/group-covers/11-r02.webp",
+    "file": "AVI_GRP_11_r02.jpeg",
+    "subjects": "Putter, Huismus en Geelgors",
+    "width": 544,
+    "height": 300,
+    "aiGenerated": true,
+    "visibleCredit": "AI · Artlist",
+    "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+    "sourceSha256": "70e287a7eb15e2bce4bc48ce8a05ec0a7dff264515e89db658296549d25e0e64"
+  },
+  "12": {
+    "image": "/assets/species/group-covers/12-r02.webp",
+    "file": "AVI_GRP_12_r02.jpeg",
+    "subjects": "Ekster, Spreeuw en Veldleeuwerik",
+    "width": 544,
+    "height": 300,
+    "aiGenerated": true,
+    "visibleCredit": "AI · Artlist",
+    "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+    "sourceSha256": "f704e652c2554f4d62308b5baa1b9d317788a291f160098054a7075500be8c02"
+  },
+  "vagrants": {
+    "image": "/assets/species/group-covers/vagrants-r03.webp",
+    "file": "AVI_GRP_vagrants_r03.png",
+    "subjects": "Sneeuwuil, Geelsnavelkoekoek en Dikbekfuut",
+    "width": 544,
+    "height": 304,
+    "aiGenerated": true,
+    "visibleCredit": "AI · Artlist",
+    "licenseUrl": "https://artlist.io/help-center/privacy-terms/terms-of-use/",
+    "sourceSha256": "9e7602960529234b9a5e46f3a99fb488969c44aa047248696c982800ae24b9ff"
   }
 });
