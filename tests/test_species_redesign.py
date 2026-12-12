@@ -433,10 +433,10 @@ def three_species_views(browser, url):
                 if (bottom <= top || !card.contains(document.elementFromPoint(x, y))) {
                     throw new Error('De soortkaart heeft geen zichtbaar tikpunt boven de navigatie.');
                 }
-                return { x, y, scrollTop: main.scrollTop };
+                return { x, y, scrollTop: main.scrollTop, top: box.top };
             }""")
             page.touchscreen.tap(position['x'], position['y'])
-            return position['scrollTop']
+            return position
 
         page.goto(url, wait_until='domcontentloaded')
         page.locator('#birdspotSplash').wait_for(state='detached', timeout=20000)
@@ -476,21 +476,24 @@ def three_species_views(browser, url):
         layout(page, '.guide-page')
         capture('Groepen', '#speciesList [data-id="sp030"] img')
         group_bird = page.locator('#speciesList [data-id="sp030"] .species-row__name')
-        group_bird.scroll_into_view_if_needed()
-        before = page.locator('#main-view').evaluate('el => el.scrollTop')
         list_offset = page.locator('#speciesList').evaluate('el => el.offsetTop')
-        before_y = group_bird.bounding_box()['y']
-        group_bird.tap()
+        # Measure the position at the visible tap point, after scrolling clear of the fixed navigation.
+        tap = tap_visible_card(group_bird)
+        before, before_y = tap['scrollTop'], tap['top']
         expect(page.get_by_role('dialog', name='Pimpelmees', exact=True)).to_be_visible()
         page.go_back()
         expect(page.locator('.guide-detail')).to_have_count(0)
         expect(page.locator('#speciesSearch')).to_have_value('Pimpelmees')
         expect(page.locator('[data-guide-group="10"]')).to_have_attribute('aria-pressed', 'true')
         recent_height = page.locator('#speciesList').evaluate('el => el.offsetTop') - list_offset
-        expected_scroll = before + recent_height if before > 0 else 0
-        expect(page.locator('#main-view')).to_have_js_property('scrollTop', expected_scroll)
+        target_scroll = before + recent_height if before > 0 else 0
+        main = page.locator('#main-view')
+        max_scroll = main.evaluate('el => el.scrollHeight - el.clientHeight')
+        expected_scroll = min(target_scroll, max_scroll)
+        expect(main).to_have_js_property('scrollTop', expected_scroll)
         if before > 0:
-            assert abs(group_bird.bounding_box()['y'] - before_y) <= 1
+            expected_y = before_y + target_scroll - expected_scroll
+            assert abs(group_bird.bounding_box()['y'] - expected_y) <= 1
         expect(group_bird).to_be_focused()
         page.locator('#speciesCollection').tap()
         expect(page.get_by_role('tab', name='Mijn soorten')).to_have_attribute('aria-selected', 'true')
@@ -502,7 +505,7 @@ def three_species_views(browser, url):
         expect(page.locator('[data-guide-bird="sp029"]')).to_contain_text('Gidsbeeld')
         layout(page, '.guide-page')
         capture('Mijn-soorten', '[data-guide-bird="sp030"] img')
-        before = tap_visible_card(bird)
+        before = tap_visible_card(bird)['scrollTop']
         expect(page.locator('#sightingsChips')).to_contain_text('Pimpelmees')
         expect(page.locator('[data-collection-group="sp030"]')).to_have_attribute('data-registration-count', '2')
         page.go_back()
