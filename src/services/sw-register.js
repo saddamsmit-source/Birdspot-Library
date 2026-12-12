@@ -63,7 +63,12 @@ function prepareUpdateSpace(worker) {
 }
 
 const ready = (async () => {
-  if (!('serviceWorker' in navigator) || isObservationExample(new URL(location.href))) return null;
+  const url = new URL(location.href);
+  if (!('serviceWorker' in navigator) || isObservationExample(url)) return null;
+  if (url.searchParams.get('proef') === 'inzichten-indigo') {
+    const { isInsightsExample } = await import('../features/insights/previewExample.js');
+    if (isInsightsExample(url)) return null;
+  }
   const serviceWorker = navigator.serviceWorker;
   // Relatief (i.p.v. vast "/sw.js") zodat registratie en scope ook onder een
   // subpad kloppen (bv. een GitHub Pages-projectpagina) — zie sw.js SCOPE_PATH.

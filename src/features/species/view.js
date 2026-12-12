@@ -182,7 +182,7 @@ function mountSpeciesThumb(container, url, fallbackUrl) {
 }
 
 // ── Render entrypoint ──────────────────────────────────────────
-export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, linkedDetail, detailTab, detailReturn, guideQuery, guideState, rememberTarget, onSearchSelect, returnToEntry } = {}) {
+export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, discoveryIds, linkedDetail, detailTab, detailReturn, guideQuery, guideState, rememberTarget, onSearchSelect, returnToEntry } = {}) {
   if (_speciesCtx?.cleanup) _speciesCtx.cleanup();
   _searchQuery = guideQuery ?? '';
   const ctx = { destroyed:false, detailCleanup:null, returnToEntry, cleanup:null, filterEvents:new AbortController(), rememberTarget, onSearchSelect };
@@ -216,7 +216,10 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
       const day=validDay(s.date);
       return day?.slice(0,4)===String(listYear)&&(!month||Number(day.slice(5,7))<=month);
     })).counting;
-    ctx.yearLabel=month
+    if(Array.isArray(discoveryIds)) {
+      ctx.yearList=new Set(discoveryIds.filter(id=>ctx.yearList.has(id)));
+    }
+    ctx.yearLabel=Array.isArray(discoveryIds)?t('Recente ontdekkingen in {year}',{year:listYear}):month
       ? `Jaarlijst t/m ${new Intl.DateTimeFormat('nl-NL',{month:'long'}).format(new Date(listYear,month-1,1))} ${listYear}`
       : `Jaarlijst ${listYear}`;
   } else if (listAll) {
@@ -316,7 +319,7 @@ export function renderSpecies(el, { speciesId, listYear, listMonth, listAll, lin
     ctx.yearList=null;
     ctx.yearLabel=null;
     el.querySelector('#speciesYearScope').remove();
-    rememberTarget?.({listYear:null,listMonth:null,listAll:false});
+    rememberTarget?.({listYear:null,listMonth:null,listAll:false,discoveryIds:null});
     renderList(el,seenIds,ctx);
     el.querySelector('#speciesSearch').focus({preventScroll:true});
   });

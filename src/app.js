@@ -37,6 +37,7 @@ import { t, th } from './services/locale.js';
 
 const startupUrl = new URL(location.href);
 const example = isObservationExample(startupUrl) ? observationExample : null;
+let insightsExample = false;
 
 for (const [method, color] of Object.entries(OBSERVATION_METHOD_COLORS)) {
   document.documentElement.style.setProperty('--method-' + method, color);
@@ -158,7 +159,7 @@ export function navigate(route, { force = false, history: addHistory = true, tar
     rememberTarget({ profileLanguageOpen: true });
     navigate(route, { force: true, history: false });
   };
-  try { result = ROUTES[route].render(screen, { ...target, example, rememberTarget, setObservationTitle,
+  try { result = ROUTES[route].render(screen, { ...target, example, insightsExample, rememberTarget, setObservationTitle,
     onSearchSelect: selectSearchResult, onLanguageChange }); }
   catch (error) {
     console.error('[Aviandra] Scherm openen mislukt:', route, error);
@@ -355,6 +356,20 @@ async function startApp(initialRoute) {
   else await Promise.race([recovery, new Promise(resolve => setTimeout(resolve, 1500))]);
   await Promise.race([initPlaces().catch(error => console.error('[places] init', error)), new Promise(resolve => setTimeout(resolve, 1500))]);
   startLocation();
+  if (startupUrl.searchParams.get('proef') === 'inzichten-indigo') {
+    const { isInsightsExample, seedInsightsExample } = await import('./features/insights/previewExample.js');
+    if (isInsightsExample(startupUrl)) {
+      try {
+        seedInsightsExample();
+        insightsExample = true;
+      } catch (error) { console.error('[insights example]',error); }
+      document.getElementById('birdspotSplashSkip')?.click();
+      document.getElementById('birdspotSplash')?.remove();
+      if (initialRoute === 'home') recordRoute('insights');
+      navigate(initialRoute === 'home' ? 'insights' : initialRoute,{history:false});
+      return;
+    }
+  }
   const sharedSpecies = startupUrl.searchParams.get('soort');
   if (speciesById.has(sharedSpecies)) {
     startupUrl.searchParams.delete('soort');

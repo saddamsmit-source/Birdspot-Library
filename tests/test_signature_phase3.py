@@ -29,8 +29,8 @@ def use_theme(page, theme):
         const input = document.querySelector('#journalSearch');
         const surface = input || document.querySelector('.phase3-month-panel');
         const probe = document.createElement('span');
-        probe.style.color = input ? 'var(--bg)' : 'var(--surface)';
-        document.body.append(probe);
+        probe.style.color = input ? 'var(--bg)' : 'var(--mi-card, var(--surface))';
+        (input ? document.body : surface).append(probe);
         const painted = getComputedStyle(surface).backgroundColor === getComputedStyle(probe).color;
         probe.remove();
         return painted;
