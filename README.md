@@ -5,6 +5,14 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.217 · Review van grotere groepscovers
+
+De Soortengids toont grotere groepscovers met hun volledige beeldverhouding.
+Op mobiel blijft een deel van de volgende kaart zichtbaar. Tikken behoudt
+de exacte horizontale positie en swipen behoudt de actieve groepsfilter.
+De grote kaarten gebruiken dezelfde dertien bestanden uit de offlinebasis.
+Deze versie is uitsluitend voor de afgeschermde ontwerpreview.
+
 ## Aviandra 1.27.216 · Dertien groepscovers
 
 De Soortengids gebruikt de dertien goedgekeurde groepscovers, inclusief

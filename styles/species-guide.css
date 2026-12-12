@@ -468,6 +468,29 @@ body:has(#appBackBar[data-active-route="species"])::before { background:var(--gu
 .guide-group-credit { grid-column:2;color:var(--guide-muted);font-size:.72rem; }
 .guide-family-strip button[aria-pressed="true"] .guide-picture { box-shadow:inset 0 0 0 1px var(--guide-gold);border:2px solid var(--guide-gold); }
 .guide-family-strip button:focus-visible { outline-offset:-2px; }
+.guide-family-strip[data-scope="groupScroll"] {
+  grid-auto-columns:min(84%,300px);
+}
+.guide-family-strip[data-scope="groupScroll"] [data-guide-cover] .guide-picture {
+  aspect-ratio:var(--guide-cover-ratio);
+  box-sizing:content-box;
+}
+.guide-family-strip[data-scope="groupScroll"] button[aria-pressed="true"] .guide-picture {
+  border:1px solid var(--guide-line);
+  box-shadow:none;
+}
+.guide-family-strip[data-scope="groupScroll"] button[aria-pressed="true"] .guide-picture::after {
+  position:absolute;
+  inset:0;
+  border:3px solid var(--guide-gold);
+  border-radius:12px;
+  pointer-events:none;
+  content:"";
+}
+.guide-family-strip[data-scope="groupScroll"] .guide-group-number {
+  padding:6px 4px;
+  font-size:.875rem;
+}
 .guide-family-strip .bird-placeholder svg { width:34px;height:34px;color:var(--guide-gold); }
 .guide-family-strip .bird-placeholder > span { display:none; }
 .guide-group-number { display:block;padding:4px 0;color:var(--guide-ink);font-size:.77rem; }

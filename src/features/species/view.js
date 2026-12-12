@@ -469,10 +469,11 @@ function syncGuideControls(el, ctx) {
 function groupOverview(secondary,ctx) {
   const groupId = ctx[groupKey(ctx)];
   const scrollKey = ctx.collection === 'groups' ? 'collectionGroupScroll' : 'groupScroll';
+  const catalogue = scrollKey === 'groupScroll';
   let strip = secondary.querySelector('.guide-family-strip');
   if (strip?.dataset.scope !== scrollKey) {
     secondary.innerHTML = `
-      <div class="guide-family-strip" aria-label="${th("Blader door vogelgroepen")}"></div>
+      <div class="guide-family-strip" role="group" aria-label="${th("Blader door vogelgroepen")}"></div>
       <div class="guide-group-controls"><h2></h2><p></p><small class="guide-group-credit" hidden></small></div>`;
     strip = secondary.querySelector('.guide-family-strip');
     strip.dataset.scope = scrollKey;
@@ -480,7 +481,8 @@ function groupOverview(secondary,ctx) {
       const cover = GUIDE_GROUP_COVERS[group.id];
       const bird = SPECIES.find(bird => bird.nameNL === group.featured && group.families.includes(bird.family));
       const photo = cover || (bird ? guideImage(bird) : null);
-      return `<button type="button" data-guide-group="${group.id}"${cover ? ' data-guide-cover' : ''}>
+      const ratio = catalogue && cover ? ` style="--guide-cover-ratio:${cover.width}/${cover.height}"` : '';
+      return `<button type="button" data-guide-group="${group.id}"${cover ? ' data-guide-cover' : ''}${ratio}>
         ${guidePicture(photo)}<span class="guide-group-number">${escHtml(groupTitle(group))}</span>
         ${group.id === VAGRANT_GROUP.id ? '' : `<span class="guide-group-name sr-only">${escHtml(t(group.label))}</span>`}</button>`;
     }).join('');
@@ -489,12 +491,15 @@ function groupOverview(secondary,ctx) {
   }
   if (strip.dataset.active !== groupId) {
     const selected = strip.querySelector(`[data-guide-group="${groupId}"]`);
-    const center = strip.dataset.active !== undefined || !Number.isFinite(ctx[scrollKey]);
+    const revealSelection = !Number.isFinite(ctx[scrollKey]) || (!catalogue && strip.dataset.active !== undefined);
     strip.dataset.active = groupId;
     for (const button of strip.querySelectorAll('[data-guide-group]')) {
       button.setAttribute('aria-pressed', String(button === selected));
     }
-    if (selected && center) strip.scrollLeft = selected.offsetLeft + selected.offsetWidth - strip.clientWidth;
+    if (selected && revealSelection) {
+      strip.scrollLeft = catalogue ? selected.offsetLeft - strip.firstElementChild.offsetLeft
+        : selected.offsetLeft + selected.offsetWidth - strip.clientWidth;
+    }
   }
   const group = groupsById.get(groupId);
   const isVagrantGroup = groupId === VAGRANT_GROUP.id;
@@ -872,11 +877,14 @@ function bindEvents(el, ctx) {
     }
     if (guideGroup) {
       ctx[groupKey(ctx)] = guideGroup;
-      ctx[ctx.collection === 'groups' ? 'collectionGroupScroll' : 'groupScroll'] = undefined;
+      if (ctx.collection === 'groups') ctx.collectionGroupScroll = undefined;
+      else ctx.groupScroll = button.parentElement.scrollLeft;
       ctx.vagrantSection = '';
       ctx.vagrantFocus = '';
       change();
-      if (guideGroup === VAGRANT_GROUP.id) el.querySelector('#guideVagrantTitle').focus({preventScroll:true});
+      if (guideGroup === VAGRANT_GROUP.id && ctx.collection === 'groups') {
+        el.querySelector('#guideVagrantTitle').focus({preventScroll:true});
+      }
       return;
     }
     if (guideClear) {
