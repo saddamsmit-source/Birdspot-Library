@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.214';
+const APP_VERSION = '1.27.217';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -90,6 +90,21 @@ const PRECACHE_PATHS = [
   'assets/photography/in-het-veld.webp',
   'assets/photography/quiz-stilzittend.webp',
   'assets/photography/quiz-in-vlucht.webp',
+
+  // Groepsnavigatie: houd covers beschikbaar wanneer optionele gidsmedia worden vrijgemaakt.
+  'assets/species/group-covers/01-r02.webp',
+  'assets/species/group-covers/02-r02.webp',
+  'assets/species/group-covers/03-r02.webp',
+  'assets/species/group-covers/04-r03.webp',
+  'assets/species/group-covers/05-r01.webp',
+  'assets/species/group-covers/06-r02.webp',
+  'assets/species/group-covers/07-r02.webp',
+  'assets/species/group-covers/08-r01.webp',
+  'assets/species/group-covers/09-r03.webp',
+  'assets/species/group-covers/10-r03.webp',
+  'assets/species/group-covers/11-r02.webp',
+  'assets/species/group-covers/12-r02.webp',
+  'assets/species/group-covers/vagrants-r03.webp',
 
   // Vogel vinden
   'assets/identify/size-small.webp',

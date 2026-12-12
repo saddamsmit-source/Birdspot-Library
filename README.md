@@ -5,6 +5,33 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.217 · Review van grotere groepscovers
+
+De Soortengids toont grotere groepscovers met hun volledige beeldverhouding.
+Op mobiel blijft een deel van de volgende kaart zichtbaar. Tikken behoudt
+de exacte horizontale positie en swipen behoudt de actieve groepsfilter.
+De grote kaarten gebruiken dezelfde dertien bestanden uit de offlinebasis.
+Deze versie is uitsluitend voor de afgeschermde ontwerpreview.
+
+## Aviandra 1.27.216 · Dertien groepscovers
+
+De Soortengids gebruikt de dertien goedgekeurde groepscovers, inclusief
+de R03-cover voor de Zangers, rietvogels en zwaluwen. De groepsknoppen
+behouden hun filterfunctie en tonen de volledige cover in de mobiele
+miniatuur. Bij de gekozen groep staat de Artlist-herkomst, ook bij
+Bijzondere gasten. De groepscovers maken deel uit van de offlinebasis.
+Het [mediaregister](assets/species/field-guide-media.json) legt de bronhashes
+vast.
+
+## Aviandra 1.27.215 · Twee groepscovers
+
+De Soortengids gebruikt de R01-cover voor Roofvogels en uilen (groep 5)
+en Lijsters, vliegenvangers en kwikstaarten (groep 8). De groepsknoppen
+behouden hun gebruikelijke filterfunctie. De volledige cover past in de
+mobiele miniatuur en toont de Artlist-herkomst bij de geselecteerde groep.
+Het [mediaregister](assets/species/field-guide-media.json) legt de bronhashes
+vast. De elf overige groepen behouden hun bestaande weergave.
+
 ## Aviandra 1.27.214 · Vier Havikillustraties
 
 De Havik (sp007) toont het zittende mannetje uit R04 als hoofdfoto en

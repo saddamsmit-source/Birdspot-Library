@@ -433,10 +433,10 @@ def three_species_views(browser, url):
                 if (bottom <= top || !card.contains(document.elementFromPoint(x, y))) {
                     throw new Error('De soortkaart heeft geen zichtbaar tikpunt boven de navigatie.');
                 }
-                return { x, y, scrollTop: main.scrollTop };
+                return { x, y, scrollTop: main.scrollTop, top: box.top };
             }""")
             page.touchscreen.tap(position['x'], position['y'])
-            return position['scrollTop']
+            return position
 
         page.goto(url, wait_until='domcontentloaded')
         page.locator('#birdspotSplash').wait_for(state='detached', timeout=20000)
@@ -476,21 +476,24 @@ def three_species_views(browser, url):
         layout(page, '.guide-page')
         capture('Groepen', '#speciesList [data-id="sp030"] img')
         group_bird = page.locator('#speciesList [data-id="sp030"] .species-row__name')
-        group_bird.scroll_into_view_if_needed()
-        before = page.locator('#main-view').evaluate('el => el.scrollTop')
         list_offset = page.locator('#speciesList').evaluate('el => el.offsetTop')
-        before_y = group_bird.bounding_box()['y']
-        group_bird.tap()
+        # Measure the position at the visible tap point, after scrolling clear of the fixed navigation.
+        tap = tap_visible_card(group_bird)
+        before, before_y = tap['scrollTop'], tap['top']
         expect(page.get_by_role('dialog', name='Pimpelmees', exact=True)).to_be_visible()
         page.go_back()
         expect(page.locator('.guide-detail')).to_have_count(0)
         expect(page.locator('#speciesSearch')).to_have_value('Pimpelmees')
         expect(page.locator('[data-guide-group="10"]')).to_have_attribute('aria-pressed', 'true')
         recent_height = page.locator('#speciesList').evaluate('el => el.offsetTop') - list_offset
-        expected_scroll = before + recent_height if before > 0 else 0
-        expect(page.locator('#main-view')).to_have_js_property('scrollTop', expected_scroll)
+        target_scroll = before + recent_height if before > 0 else 0
+        main = page.locator('#main-view')
+        max_scroll = main.evaluate('el => el.scrollHeight - el.clientHeight')
+        expected_scroll = min(target_scroll, max_scroll)
+        expect(main).to_have_js_property('scrollTop', expected_scroll)
         if before > 0:
-            assert abs(group_bird.bounding_box()['y'] - before_y) <= 1
+            expected_y = before_y + target_scroll - expected_scroll
+            assert abs(group_bird.bounding_box()['y'] - expected_y) <= 1
         expect(group_bird).to_be_focused()
         page.locator('#speciesCollection').tap()
         expect(page.get_by_role('tab', name='Mijn soorten')).to_have_attribute('aria-selected', 'true')
@@ -502,7 +505,7 @@ def three_species_views(browser, url):
         expect(page.locator('[data-guide-bird="sp029"]')).to_contain_text('Gidsbeeld')
         layout(page, '.guide-page')
         capture('Mijn-soorten', '[data-guide-bird="sp030"] img')
-        before = tap_visible_card(bird)
+        before = tap_visible_card(bird)['scrollTop']
         expect(page.locator('#sightingsChips')).to_contain_text('Pimpelmees')
         expect(page.locator('[data-collection-group="sp030"]')).to_have_attribute('data-registration-count', '2')
         page.go_back()
@@ -519,11 +522,194 @@ def three_species_views(browser, url):
         print(f'PASS {width}×{height}: A–Z, gedeelde groepsselectie, Mijn soorten, Pimpelmees-waarnemingen en scrollherstel.')
 
 
+def open_group_strip(browser, url, width, height, mobile):
+    context = browser.new_context(viewport={'width': width, 'height': height},
+                                  is_mobile=mobile, has_touch=mobile, reduced_motion='reduce')
+    page = context.new_page()
+    page.goto(url, wait_until='domcontentloaded')
+    page.locator('#birdspotSplash').wait_for(state='detached', timeout=20000)
+    guide(page)
+    page.get_by_role('button', name='Groepen', exact=True).click()
+    strip = page.locator('.guide-family-strip[data-scope=groupScroll]')
+    expect(strip.get_by_role('button')).to_have_count(13)
+    return context, page, strip
+
+
+def cover_measurement(page, strip, width, shot_directory=None):
+    strip.evaluate('row => { row.scrollLeft = 0; }')
+    covers = strip.locator('[data-guide-cover]')
+    expect(covers).to_have_count(13)
+    covers.first.click()
+    expect(covers.first).to_have_attribute('aria-pressed', 'true')
+    image = covers.first.locator('img')
+    image.evaluate('img => img.decode()')
+    measurement = strip.evaluate("""row => {
+      const buttons = row.querySelectorAll('[data-guide-cover]');
+      const image = buttons[0].querySelector('img');
+      const {width, height} = image.getBoundingClientRect();
+      const naturalRatio = image.naturalWidth / image.naturalHeight;
+      const rowRect = row.getBoundingClientRect();
+      const next = buttons[1].getBoundingClientRect();
+      return {
+        imageWidth: Math.min(width, height * naturalRatio),
+        imageHeight: Math.min(height, width / naturalRatio),
+        rowWidth: row.clientWidth,
+        nextVisible: Math.min(next.width, rowRect.right - next.left),
+        nextWidth: next.width,
+        objectFit: getComputedStyle(image).objectFit,
+        overflow: document.documentElement.scrollWidth - innerWidth,
+      };
+    }""")
+    if shot_directory:
+        page.screenshot(path=str(Path(shot_directory) / f'covers-{width}.png'), animations='disabled')
+    return measurement
+
+
+def settle_strip(strip):
+    return strip.evaluate("""async row => {
+      let left = row.scrollLeft;
+      let stable = 0;
+      for (let frame = 0; frame < 60; frame++) {
+        await new Promise(requestAnimationFrame);
+        const next = row.scrollLeft;
+        stable = next === left ? stable + 1 : 0;
+        left = next;
+        if (stable === 6) return left;
+      }
+      throw new Error('Group strip did not settle');
+    }""")
+
+
+def swipe_group_strip(context, page, strip, direction):
+    row = strip.bounding_box()
+    x = row['x'] + row['width'] * (.78 if direction < 0 else .22)
+    y = row['y'] + row['height'] * .45
+    cdp = context.new_cdp_session(page)
+    try:
+        def touch(event, points):
+            cdp.send('Input.dispatchTouchEvent', {'type': event, 'touchPoints': points})
+
+        touch('touchStart', [{'x': x, 'y': y}])
+        for step in range(1, 13):
+            point = x + direction * row['width'] * .56 * step / 12
+            touch('touchMove', [{'x': point, 'y': y}])
+        settle_strip(strip)
+        touch('touchEnd', [])
+    finally:
+        cdp.detach()
+    return settle_strip(strip)
+
+
+def tap_visible_group(page, strip, group):
+    button = strip.locator(f'[data-guide-group="{group}"]')
+    point = button.evaluate("""button => {
+      const row = button.parentElement.getBoundingClientRect();
+      const box = button.getBoundingClientRect();
+      const left = Math.max(row.left + 2, box.left);
+      const right = Math.min(row.right - 2, box.right);
+      const x = (left + right) / 2;
+      const y = box.top + box.height * .45;
+      if (right - left < 8 || !button.contains(document.elementFromPoint(x, y))) {
+        throw new Error('Group has no visible tap point');
+      }
+      return {x, y};
+    }""")
+    before = strip.evaluate('row => row.scrollLeft')
+    page.touchscreen.tap(point['x'], point['y'])
+    expect(button).to_have_attribute('aria-pressed', 'true')
+    after = settle_strip(strip)
+    print(f'Groep {group}: scrollLeft {before} → {after}', flush=True)
+    assert after == before, f'Group {group} moved the strip from {before} to {after}'
+    return before
+
+
+def group_cover_mobile(context, page, strip):
+    identity = strip.element_handle()
+    initial = settle_strip(strip)
+    selected = strip.locator('[aria-pressed=true]').get_attribute('data-guide-group')
+    result = page.locator('#guideResultCount')
+    original_filter = result.inner_text()
+    species_rows = page.locator('#speciesList .species-row')
+    original_ids = species_rows.evaluate_all('rows => rows.map(row => row.dataset.id)')
+    after_swipe = swipe_group_strip(context, page, strip, -1)
+    assert after_swipe > initial
+    expect(strip.locator('[aria-pressed=true]')).to_have_attribute('data-guide-group', selected)
+    expect(result).to_have_text(original_filter)
+    target = strip.evaluate("""row => {
+      const bounds = row.getBoundingClientRect();
+      return [...row.querySelectorAll('[aria-pressed=false]')].find(button => {
+        const box = button.getBoundingClientRect();
+        return Math.min(bounds.right, box.right) - Math.max(bounds.left, box.left) >= 22;
+      }).dataset.guideGroup;
+    }""")
+    tap_visible_group(page, strip, target)
+    tap_visible_group(page, strip, target)
+    expect(strip.locator('[aria-pressed=true]')).to_have_count(1)
+    assert identity.evaluate('row => row === document.querySelector(".guide-family-strip")')
+    filtered_ids = species_rows.evaluate_all('rows => rows.map(row => row.dataset.id)')
+    assert filtered_ids and filtered_ids != original_ids
+    for direction in (1, -1):
+        position = swipe_group_strip(context, page, strip, direction)
+        assert direction * (position - after_swipe) < 0, (direction, position, after_swipe)
+        after_swipe = position
+        expect(strip.locator('[aria-pressed=true]')).to_have_attribute('data-guide-group', target)
+        assert filtered_ids == species_rows.evaluate_all('rows => rows.map(row => row.dataset.id)')
+
+    strip.evaluate('row => { row.scrollLeft = 0; }')
+    assert tap_visible_group(page, strip, '1') == 0
+    first_species = page.locator('#speciesList .species-row__name').first
+    first_species.tap()
+    page.go_back()
+    expect(page.locator('.guide-detail')).to_have_count(0)
+    expect(strip.locator('[aria-pressed=true]')).to_have_attribute('data-guide-group', '1')
+    assert settle_strip(strip) == 0
+    page.locator('#main-view').evaluate('main => { main.scrollTop = 0; }')
+    strip.evaluate('row => { row.scrollLeft = row.scrollWidth; }')
+    maximum = strip.evaluate('row => row.scrollWidth - row.clientWidth')
+    assert tap_visible_group(page, strip, 'vagrants') == maximum
+    tap_visible_group(page, strip, 'vagrants')
+    expect(page.locator('.guide-group-credit')).to_have_text('AI · Artlist')
+
+
+def group_cover_workflow(browser, url):
+    for width, height in ((320, 568), (360, 800), (390, 844), (430, 932), (1280, 900)):
+        mobile = width < 500
+        context, page, strip = open_group_strip(browser, url, width, height, mobile)
+        if mobile:
+            group_cover_mobile(context, page, strip)
+        else:
+            strip.evaluate('row => { row.scrollLeft = row.scrollWidth; }')
+            vagrants = strip.get_by_role('button', name='Bijzondere gasten')
+            vagrants.focus()
+            page.keyboard.press('Shift+Tab')
+            group = strip.get_by_role('button', name=re.compile('Groep 12'))
+            expect(group).to_be_focused()
+            position = settle_strip(strip)
+            page.keyboard.press('Enter')
+            expect(group).to_have_attribute('aria-pressed', 'true')
+            expect(group).to_be_focused()
+            assert group.evaluate('button => button.matches(":focus-visible")')
+            assert settle_strip(strip) == position
+            page.keyboard.press('Tab')
+            expect(vagrants).to_be_focused()
+            page.keyboard.press('Space')
+            expect(vagrants).to_be_focused()
+            expect(vagrants).to_have_attribute('aria-pressed', 'true')
+        dimensions = cover_measurement(page, strip, width, SHOTS)
+        assert dimensions['objectFit'] == 'contain' and dimensions['overflow'] <= 1, dimensions
+        assert dimensions['imageWidth'] >= .78 * min(dimensions['rowWidth'], 300), dimensions
+        if mobile:
+            assert 20 <= dimensions['nextVisible'] < dimensions['nextWidth'], dimensions
+        print(f'PASS groepscovers {width}px: {dimensions}', flush=True)
+        context.close()
+
+
 def main():
     with Server(('127.0.0.1',0),Quiet) as server,sync_playwright() as pw:
         threading.Thread(target=server.serve_forever,daemon=True).start()
         url=f'http://127.0.0.1:{server.server_address[1]}/'
         browser=pw.chromium.launch()
+        group_cover_workflow(browser,url)
         mobile_workflow(browser,url)
         desktop_workflow(browser,url)
         small_viewports(browser,url)
