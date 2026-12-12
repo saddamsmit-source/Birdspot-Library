@@ -321,11 +321,12 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
     ];
     body.innerHTML=`<div class="phase3-kpi-grid">${kpis.map(([icon,count,label,target])=>action(`overview-${icon}`,
       `<span class="mi-kpi-icon" aria-hidden="true">${appIcon(icon==='observations'?'binoculars':icon)}</span>
-      <small>${th(label)}</small><strong>${safe(numberLabel(count))}</strong>${arrow}`,target,`phase3-kpi phase3-metric--${icon} phase3-kpi-link`)).join('')}</div>`+
+      <strong>${safe(numberLabel(count))}</strong><small>${th(label)}</small>${arrow}`,target,`phase3-kpi phase3-metric--${icon} phase3-kpi-link`,`${t(label)}: ${numberLabel(count)}`)).join('')}</div>`+
       (!stats.total?`<section class="phase3-insights-empty"><h3>${th('Jouw ontdekkingen beginnen hier')}</h3>
         <p>${th('Er zijn nog geen waarnemingen met een geldige datum in')} ${year}${th('. Voeg een vogelwaarneming toe om jouw inzichten op te bouwen.')}</p></section>`:'')+
-      (stats.uncountedSpeciesCount?`<p class="phase3-count-note" id="insightsUncounted">${th(
-        '{count} geregistreerde soorten tellen nog niet mee. Geregistreerde soorten in {year}: {total}.',
+      (stats.uncountedSpeciesCount?`<p class="phase3-count-note" id="insightsUncounted">${th(stats.uncountedSpeciesCount===1
+        ?'1 soort is alleen geregistreerd als suggestie zonder eigen controle, ‘controle onbekend’ of ‘mogelijk’ en telt niet mee. Geregistreerde soorten in {year}: {total}.'
+        :'{count} soorten zijn alleen geregistreerd als suggestie zonder eigen controle, ‘controle onbekend’ of ‘mogelijk’ en tellen niet mee. Geregistreerde soorten in {year}: {total}.',
         { count:stats.uncountedSpeciesCount,year,total:stats.registeredSpeciesCount })}</p>`:'')+
       `<section class="phase3-panel phase3-month-panel">
         <div class="phase3-panel-head">${heading('freq','Jaaroverzicht')}</div>
