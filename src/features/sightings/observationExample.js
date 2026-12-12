@@ -1,5 +1,3 @@
-import { SCHEMA_VERSION, STORAGE_KEY, migrateSighting } from '../../data/sightings.js';
-
 function isExampleOrigin(url) {
   return /^birdspot-f2-24-private-preview-[a-z0-9]+-smittoe\.vercel\.app$/.test(url.hostname)
     || ['localhost', '127.0.0.1'].includes(url.hostname);
@@ -34,7 +32,8 @@ export const observationExample = {
 };
 
 // Seed only a new local store on the isolated UX08 review origin.
-export function seedInsightsExample() {
+export async function seedInsightsExample() {
+  const { SCHEMA_VERSION, STORAGE_KEY, migrateSighting } = await import('../../data/sightings.js');
   if (localStorage.getItem(STORAGE_KEY) !== null) return;
   const birds = [
     ['sp050','Roodborst'],['sp029','Koolmees'],['sp045','Merel'],['sp030','Pimpelmees'],

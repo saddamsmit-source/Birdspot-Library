@@ -1,6 +1,6 @@
 import { t } from './locale.js';
 /** Controleer automatisch op updates. De gebruiker kiest wanneer de app herlaadt. */
-import { isInsightsExample, isObservationExample } from '../features/sightings/observationExample.js';
+import { isObservationExample } from '../features/sightings/observationExample.js';
 
 const UPDATE_INTERVAL_MS = 60_000;
 const UPDATE_COOLDOWN_MS = 30_000;
@@ -64,7 +64,11 @@ function prepareUpdateSpace(worker) {
 
 const ready = (async () => {
   const url = new URL(location.href);
-  if (!('serviceWorker' in navigator) || isObservationExample(url) || isInsightsExample(url)) return null;
+  if (!('serviceWorker' in navigator) || isObservationExample(url)) return null;
+  if (url.searchParams.get('proef') === 'inzichten-indigo') {
+    const exampleModule = await import('../features/sightings/observationExample.js');
+    if (exampleModule.isInsightsExample?.(url)) return null;
+  }
   const serviceWorker = navigator.serviceWorker;
   // Relatief (i.p.v. vast "/sw.js") zodat registratie en scope ook onder een
   // subpad kloppen (bv. een GitHub Pages-projectpagina) — zie sw.js SCOPE_PATH.

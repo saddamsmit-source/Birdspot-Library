@@ -31,7 +31,7 @@ import { initPlaces }        from './data/places.js';
 import { startLocation }     from './services/location.js';
 import { OBSERVATION_METHOD_COLORS } from './features/sightings/evidence.js';
 import { drawAccountButton } from './features/profile/avatar.js';
-import { isInsightsExample, isObservationExample, observationExample, seedInsightsExample } from './features/sightings/observationExample.js';
+import { isObservationExample, observationExample } from './features/sightings/observationExample.js';
 import { appIcon } from './utils/icons.js';
 import { t, th } from './services/locale.js';
 
@@ -356,16 +356,19 @@ async function startApp(initialRoute) {
   else await Promise.race([recovery, new Promise(resolve => setTimeout(resolve, 1500))]);
   await Promise.race([initPlaces().catch(error => console.error('[places] init', error)), new Promise(resolve => setTimeout(resolve, 1500))]);
   startLocation();
-  if (isInsightsExample(startupUrl)) {
-    try {
-      seedInsightsExample();
-      insightsExample = true;
-    } catch (error) { console.error('[insights example]',error); }
-    document.getElementById('birdspotSplashSkip')?.click();
-    document.getElementById('birdspotSplash')?.remove();
-    if (initialRoute === 'home') recordRoute('insights');
-    navigate(initialRoute === 'home' ? 'insights' : initialRoute,{history:false});
-    return;
+  if (startupUrl.searchParams.get('proef') === 'inzichten-indigo') {
+    const exampleModule = await import('./features/sightings/observationExample.js');
+    if (exampleModule.isInsightsExample?.(startupUrl)) {
+      try {
+        await exampleModule.seedInsightsExample();
+        insightsExample = true;
+      } catch (error) { console.error('[insights example]',error); }
+      document.getElementById('birdspotSplashSkip')?.click();
+      document.getElementById('birdspotSplash')?.remove();
+      if (initialRoute === 'home') recordRoute('insights');
+      navigate(initialRoute === 'home' ? 'insights' : initialRoute,{history:false});
+      return;
+    }
   }
   const sharedSpecies = startupUrl.searchParams.get('soort');
   if (speciesById.has(sharedSpecies)) {
