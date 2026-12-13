@@ -99,11 +99,13 @@ export function recentDiscoveries(records, year) {
     .sort((a,b) => b.row.date.localeCompare(a.row.date) || displaySpecies(a.row).localeCompare(displaySpecies(b.row),'nl'));
 }
 
-export function calculateInsights(records, requestedYear) {
+export function calculateInsights(records, requestedYear, { allowEmptyYear = false } = {}) {
   const all = Array.isArray(records) ? records.filter(x=>x && typeof x === 'object') : [];
   const years = availableYears(all);
-  const selectedYear = Number.isInteger(Number(requestedYear)) && years.includes(Number(requestedYear))
-    ? Number(requestedYear) : (years[0] ?? new Date().getFullYear());
+  const selected = Number(requestedYear);
+  const validYear = Number.isInteger(selected) && selected >= 1900 && selected <= 2100;
+  const selectedYear = validYear && (allowEmptyYear || years.includes(selected))
+    ? selected : (years[0] ?? new Date().getFullYear());
 
   const dated = all.filter(row=>validDay(row.date));
   const filtered = dated.filter(row=>Number(row.date.slice(0,4)) === selectedYear);

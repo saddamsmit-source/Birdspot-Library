@@ -40,14 +40,19 @@ const fmtDay=day=>{
   return Number.isNaN(date.getTime())?'—':date.toLocaleDateString(localeId(),{day:'numeric',month:'long',year:'numeric'});
 };
 
-function chartSvg(stats, speciesMode, diagram, methods, segmentAction, monthAction) {
-  const now=new Date();
-  const measured=stats.year===now.getFullYear()?now.getMonth()+1:stats.year<now.getFullYear()?12:0;
-  const visibleCount=Math.max(measured,stats.months.findLastIndex(month=>month.count>0)+1);
+function chartMonthCount(stats) {
+  const current=new Date();
+  const calendarMonths=stats.year===current.getFullYear()?current.getMonth()+1:stats.year<current.getFullYear()?12:0;
+  return Math.max(calendarMonths,stats.months.findLastIndex(month=>month.count>0)+1);
+}
+
+function chartSvg(stats, speciesMode, diagram, methods, visibleCount, segmentAction, monthAction) {
   const values=stats.months.map(m=>speciesMode?m.uniqueSpecies:m.count);
   const maximum=Math.max(1,...values.slice(0,visibleCount));
-  const magnitude=10**Math.floor(Math.log10(maximum));
-  const step=Math.max(1,Math.ceil(maximum/(5*magnitude))*magnitude);
+  const rawStep=maximum/5;
+  const magnitude=10**Math.floor(Math.log10(rawStep));
+  const roundedStep=[1,2,5,10].find(unit=>unit*magnitude>=rawStep);
+  const step=Math.max(1,roundedStep*magnitude);
   const ceiling=Math.ceil(maximum/step)*step;
   const bottom=148, plot=124, width=366, bar=19;
   const xAt=i=>49+i*27;
@@ -107,17 +112,17 @@ function segmentButtons(month, methods) {
     <span aria-hidden="true">${observationIcon(key)}</span><span>${th(label)}</span><strong>${month.methods[key]}</strong></button></li>`).join('');
 }
 
-function chartDetails(stats, speciesMode, methods, isOpen, action) {
+function chartDetails(stats, speciesMode, methods, visibleCount, isOpen, action) {
   const keys=speciesMode ? [['uniqueSpecies', 'Soorten op jaarlijst']] : [['count', 'Totaal'], ...methods];
   return `<details class="phase3-month-detail"${isOpen ? ' open' : ''}>
     <summary>${th("Bekijk aantallen per maand")}</summary>
     <table aria-label="${th(speciesMode ? 'Jaarlijst per maand' : 'Waarnemingen per maand')}">
       <thead><tr><th scope="col">${th("Maand")}</th>${keys.map(([,label])=>`<th scope="col">${th(label)}</th>`).join('')}</tr></thead>
-      <tbody>${stats.months.map(month=>`<tr><th scope="row">${action(
+      <tbody>${stats.months.map(month=>`<tr><th scope="row">${month.month>visibleCount?safe(monthLabel(month.month)):action(
         `month-${month.month}`,monthLabel(month.month),
         speciesMode ? {route:'species',listYear:stats.year,listMonth:month.month} : {month:month.month},
         'phase3-month-link')}</th>
-        ${keys.map(([key])=>`<td>${month[key] ?? month.methods[key]}</td>`).join('')}</tr>`).join('')}</tbody>
+        ${keys.map(([key])=>`<td>${month.month>visibleCount?'—':month[key] ?? month.methods[key]}</td>`).join('')}</tr>`).join('')}</tbody>
     </table>
   </details>`;
 }
@@ -269,7 +274,7 @@ function milestones(stats, action) {
     c.target,'phase3-achievement phase3-link-arrow')).join('')+'</div>';
 }
 
-export function renderInsights(el, { year: initialYear, chartMode, chartDiagram, segmentMonth, detailsOpen: initialDetailsOpen, onSearchSelect, rememberTarget, insightsExample = false } = {}) {
+export function renderInsights(el, { year: initialYear, chartMode, chartDiagram, segmentMonth, detailsOpen: initialDetailsOpen, onSearchSelect, rememberTarget } = {}) {
   let destroyed=false,items=[],year=initialYear??null,mode=chartMode==='species'?'species':'observations';
   let pickerMonth=segmentMonth??null,lastStats=null,lastMethods=[];
   let diagram=chartDiagram??storedDiagram();
@@ -282,7 +287,7 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
       <h1>${th('Mijn Inzichten')}</h1><p>${th('Jouw ontdekkingstocht in beeld')}</p>
       <div class="mi-hero-controls"><select id="insightsYear" aria-label="${th('Selecteer statistiekjaar')}"></select>
         <button type="button" id="insightsToJournal" data-insights-action="journal-header" class="mi-hero-journal">${appIcon('book')}${journalLabel}</button></div>
-      ${insightsExample?`<small class="mi-example">${th('Voorbeeldgegevens')}</small>`:''}</div>
+      </div>
     <a class="mi-hero-credit" href="https://commons.wikimedia.org/wiki/File:Eurasian_Blue_Tit_2025_04_07.jpg" rel="noopener noreferrer" target="_blank">Alexis Lours · CC BY 4.0</a>
     </header><div class="signature-content phase3-insights-content"><div id="insightsBody" aria-live="polite">
       <div class="signature-empty">${th('Inzichten worden berekend…')}</div></div></div>`;
@@ -290,7 +295,7 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
 
   function draw() {
     if(destroyed) return;
-    const stats=calculateInsights(items,year);
+    const stats=calculateInsights(items,year,{allowEmptyYear:true});
     year=stats.year;
     destinations.clear();
     urls.forEach(revokePhotoUrl);
@@ -300,6 +305,7 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
        `<button type="button" class="${className}" data-insights-action="${key}"${ariaLabel?` aria-label="${safe(ariaLabel)}"`:''}>${label}</button>`);
     destinations.set('journal-header',{route:'journal',year});
     const speciesMode=mode==='species';
+    const visibleCount=chartMonthCount(stats);
     const methods=Object.entries(OBSERVATION_BREAKDOWN).filter(([key])=>key!=='unrecorded'||stats.fieldwork.methods.unrecorded);
     lastStats=stats; lastMethods=methods;
     const detailsOpen=body.querySelector('.phase3-month-detail')?.open??initialDetailsOpen;
@@ -337,9 +343,9 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
           <button type="button" data-chart-diagram="bar" aria-pressed="${diagram==='bar'}">${appIcon('freq')}${th('Staaf')}</button>
           <button type="button" data-chart-diagram="line" aria-pressed="${diagram==='line'}">${appIcon('flight')}${th('Lijn')}</button></div>
         <p class="phase3-panel-sub">${th(speciesMode?'Cumulatief aantal soorten op je jaarlijst':'Waarnemingen per maand, uitgesplitst naar waarnemingswijze')}</p>
-        <div class="phase3-chart-wrap">${chartSvg(stats,speciesMode,diagram,methods,destinationsByMonth,monthSpecies)}</div>
+        <div class="phase3-chart-wrap">${chartSvg(stats,speciesMode,diagram,methods,visibleCount,destinationsByMonth,monthSpecies)}</div>
         ${speciesMode?'':methodTotals(stats,methods,action)+segmentPicker(stats,methods,pickerMonth)}
-        ${chartDetails(stats,speciesMode,methods,detailsOpen,action)}</section>
+        ${chartDetails(stats,speciesMode,methods,visibleCount,detailsOpen,action)}</section>
       <section class="phase3-panel mi-top-species"><div class="phase3-panel-head">${heading('star','Mijn meest waargenomen vogels')}</div>
         <p class="phase3-panel-sub">${th('Alleen soorten op je jaarlijst; aantal = meetellende waarnemingen.')}</p>
         ${topSpeciesMarkup(stats,action)}</section>
@@ -415,9 +421,9 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
     try {
       items=await Promise.resolve().then(()=>getSightingsSnapshot({strict:true}));
       if(destroyed) return;
-      const initial=calculateInsights(items,year);
+      const initial=calculateInsights(items,year,{allowEmptyYear:true});
       year=initial.year;
-      const years=initial.years.length?initial.years:[initial.year];
+      const years=[...new Set([...initial.years,initial.year,new Date().getFullYear()])].sort((a,b)=>b-a);
       select.innerHTML=years.map(y=>'<option value="'+y+'">'+y+'</option>').join('');
       select.value=String(initial.year);
       draw();

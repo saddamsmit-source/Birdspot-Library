@@ -49,6 +49,53 @@ def contrast(page, text, surface, pseudo=None):
         return (Math.max(a,b) + .05) / (Math.min(a,b) + .05);
     }""", [text, surface, pseudo])
 
+def check_indigo_controls(page):
+    storage_before = page.evaluate("localStorage.getItem('birdspot-sightings')")
+    table = page.locator('.phase3-month-detail')
+    for mode in ('observations', 'species'):
+        page.locator(f'[data-chart-mode={mode}]').click()
+        values = []
+        for diagram in ('bar', 'line'):
+            selector = page.locator(f'[data-chart-diagram={diagram}]')
+            selector.press('Enter')
+            expect(selector).to_have_attribute('aria-pressed', 'true')
+            expect(page.locator('.phase3-chart-svg')).to_have_count(1)
+            if diagram == 'line':
+                assert page.locator('.mi-line').count() == (4 if mode == 'observations' else 1)
+            else:
+                assert page.locator('.phase3-chart-bar').count() > 0
+            if table.get_attribute('open') is None:
+                table.locator('summary').click()
+            values.append(table.locator('tbody').inner_text())
+        assert values[0] == values[1], (mode, values)
+    page.locator('[data-chart-mode=observations]').click()
+    page.locator('#insightsSegmentMonth').select_option('3')
+    page.locator('#insightsSegmentMethods [data-insights-action=segment-3-both]').click()
+    expect(page.locator('#journalYear')).to_have_value('2026')
+    expect(page.locator('#journalResultsCount')).to_have_text('1 resultaat')
+    page.locator('#appBack').click()
+    expect(page.locator('#insightsSegmentMonth')).to_have_value('3')
+    expect(page.locator('[data-chart-diagram=line]')).to_have_attribute('aria-pressed','true')
+    expect(table).to_have_attribute('open','')
+    page.locator('[data-insights-action=top-records-0]').click()
+    expect(page.locator('#journalSelectionLabel')).to_contain_text('Meetellende waarnemingen')
+    expect(page.locator('#journalSelectionLabel')).to_contain_text('Stadsduif')
+    page.locator('#appBack').click()
+    expect(page.locator('[data-insights-action=top-records-0]')).to_be_focused()
+    page.locator('[data-insights-action=discoveries-all]').click()
+    expect(page.locator('#speciesYearScope')).to_contain_text('Recente ontdekkingen in 2026')
+    expect(page.locator('#speciesList .species-row')).to_have_count(3)
+    page.locator('#appBack').click()
+    page.locator('[data-insights-action=journal-footer]').click()
+    expect(page.locator('#journalYear')).to_have_value('2026')
+    page.locator('#appBack').click()
+    assert page.evaluate("localStorage.getItem('birdspot-sightings')") == storage_before
+    page.reload(wait_until='domcontentloaded')
+    expect(page.locator('[data-chart-diagram=line]')).to_have_attribute('aria-pressed','true')
+    page.locator('[data-chart-diagram=bar]').click()
+    print('PASS: Indigo vier grafiekstanden, jaarcontext, ontdekken, beide Journaalingangen en terugfocus', flush=True)
+
+
 def check_insights_links(page):
     def tap(key):
         page.locator(f'[data-insights-action="{key}"]').click()
@@ -291,6 +338,7 @@ def main():
             page.locator("#main-view").evaluate("(el) => el.scrollTop=1160")
             page.screenshot(path=str(SHOTS/"phase3_insights_habitat_390.png"),animations="disabled")
             check_insights_links(page)
+            check_indigo_controls(page)
             page.locator('[data-chart-mode="species"]').click()
             assert page.locator('[data-chart-mode="species"]').get_attribute("aria-pressed")=="true"
             assert "Cumulatief" in page.locator(".phase3-panel-sub").first.inner_text()

@@ -46,6 +46,10 @@ for (const html of ['index.html', 'feedback-inbox.html']) {
 const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
 const pre = sw.match(/const PRECACHE_PATHS = \[([\s\S]*?)\];/)[1];
 for (const [, p] of pre.matchAll(/'([^']*)'/g)) need(p || 'index.html', 'sw.js');
+const { groupCovers } = JSON.parse(readFileSync(join(ROOT, 'assets/species/field-guide-media.json'), 'utf8'));
+const precachedCovers = [...pre.matchAll(/'(assets\/species\/group-covers\/[^']+)'/g)].map(([, path]) => `/${path}`);
+assert.deepEqual(precachedCovers, Object.values(groupCovers).map(cover => cover.image),
+  'alle goedgekeurde groepscovers moeten in de offlinebasis staan');
 for (const [, p] of sw.matchAll(/atScope\('([^']+\.[a-z0-9]+)'\)/g)) need(p, 'sw.js'); // prefixen als 'photos/' en 'api/' zijn routes, geen bestanden
 // 3. Manifesticonen: Chrome moet elke variant zonder apart netwerkverzoek kunnen lezen.
 const manifestIcons = JSON.parse(readFileSync(join(ROOT, 'manifest.webmanifest'), 'utf8')).icons;
