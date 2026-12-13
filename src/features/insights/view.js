@@ -196,7 +196,7 @@ function topSpeciesMarkup(stats, action) {
     return `<li class="mi-top-row">${action(`top-${i}`,`${speciesThumb(speciesId)}
       <span class="phase3-top-body"><span class="phase3-top-row"><strong>${safe(name)}</strong></span>
         <span class="mi-rank-value"><b>${safe(numberLabel(s.count))}</b><span class="phase3-top-track" aria-hidden="true">
-        <span style="width:${(s.count/peak*100).toFixed(1)}%"></span></span></span></span>`,target,'phase3-top-link',name)}
+        <span style="width:${(s.count/peak*100).toFixed(1)}%"></span></span></span></span>`,target,'phase3-top-link',`${name}: ${countLabel(s.count)}`)}
       <span class="mi-bird-actions">${valid?action(`top-guide-${i}`,`${appIcon('book')}${th('Soortkaart')}${arrow}`,target,'mi-mini-action'):''}
       ${action(`top-records-${i}`,`${appIcon('observations')}${th('Mijn waarnemingen')}${arrow}`,registrations,'mi-mini-action')}</span></li>`;
   }).join('')+'</ol>';
@@ -214,7 +214,7 @@ function discoveryMarkup(stats, items, action) {
     const name=recordedSpeciesName(row);
     return `<article class="mi-discovery-card">${action(`discovery-${i}`,speciesThumb(speciesId)+
       `<span class="mi-discovery-caption"><strong>${safe(name)}</strong><small>${th(first?'Voor het eerst':'Voor het eerst dit jaar')}</small>
-        <small>${safe(fmtDay(row.date))}</small></span>`,target,'mi-discovery-link',name)}
+        <small>${safe(fmtDay(row.date))}</small></span>`,target,'mi-discovery-link')}
       ${action(`discovery-records-${i}`,th('Mijn waarnemingen')+arrow,{speciesId,filter:'counting',resultsFirst:true},'mi-mini-action')}</article>`;
   }).join('');
   return `<section class="phase3-panel mi-discoveries"><div class="phase3-panel-head">${heading('star','Recente ontdekkingen')}${all}</div>
@@ -288,7 +288,7 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
       <div class="mi-hero-controls"><select id="insightsYear" aria-label="${th('Selecteer statistiekjaar')}"></select>
         <button type="button" id="insightsToJournal" data-insights-action="journal-header" class="mi-hero-journal">${appIcon('book')}${journalLabel}</button></div>
       </div>
-    <a class="mi-hero-credit" href="https://commons.wikimedia.org/wiki/File:Eurasian_Blue_Tit_2025_04_07.jpg" rel="noopener noreferrer" target="_blank">Alexis Lours · CC BY 4.0</a>
+    <a class="mi-hero-credit" href="https://commons.wikimedia.org/wiki/File:Eurasian_Blue_Tit_2025_04_07.jpg" rel="noopener noreferrer" target="_blank"><span>Alexis Lours · CC BY 4.0</span></a>
     </header><div class="signature-content phase3-insights-content"><div id="insightsBody" aria-live="polite">
       <div class="signature-empty">${th('Inzichten worden berekend…')}</div></div></div>`;
   const select=el.querySelector('#insightsYear'),body=el.querySelector('#insightsBody');

@@ -51,6 +51,10 @@ def contrast(page, text, surface, pseudo=None):
 
 def check_indigo_controls(page):
     storage_before = page.evaluate("localStorage.getItem('birdspot-sightings')")
+    credit = page.locator('.mi-hero-credit').bounding_box()
+    assert credit['width'] >= 44 and credit['height'] >= 44, credit
+    expect(page.locator('[data-insights-action=top-0]')).to_have_accessible_name('Stadsduif: 2 waarnemingen')
+    expect(page.locator('[data-insights-action=discovery-0]')).to_have_accessible_name(re.compile(r'Voor het eerst.*2026'))
     table = page.locator('.phase3-month-detail')
     for mode in ('observations', 'species'):
         page.locator(f'[data-chart-mode={mode}]').click()

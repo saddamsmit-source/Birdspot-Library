@@ -486,7 +486,7 @@
 .mi-hero-image {grid-area:1/1/2/3;z-index:-1;position:relative;overflow:hidden;}
 .mi-hero-image img {position:absolute;inset:0 0 0 auto;width:62%;height:100%;object-fit:cover;object-position:44% 53%;}
 .mi-hero-image::after {position:absolute;inset:0;content:"";background:linear-gradient(90deg,#302b4d 0%,#393350 40%,#42385e75 61%,#73658a11 100%);}
-.mi-hero-content {grid-area:1/1/2/3;align-self:center;display:grid;justify-items:start;padding:17px 18px 24px;min-width:0;}
+.mi-hero-content {grid-area:1/1/2/3;align-self:center;display:grid;justify-items:start;padding:17px 18px 44px;min-width:0;}
 .mi-brand {display:inline-flex;align-items:center;gap:7px;line-height:1;font-size:1.04rem;}
 .mi-brand img {object-fit:contain;}
 .mi-indigo .mi-hero h1 {margin:8px 0 2px;color:#fff9fb;font-family:var(--font-display);font-size:clamp(1.9rem,8vw,3.8rem);line-height:1.01;text-shadow:0 2px 6px #252038;}
@@ -495,7 +495,8 @@
 .mi-hero-controls select {min-height:44px;background:#fff9fb;color:#292442;border:0;border-radius:20px;padding:0 8px;font-weight:750;}
 .mi-hero-journal {min-height:44px;color:#fff9fb;display:inline-flex;align-items:center;gap:7px;padding:0 6px;text-decoration:underline;text-underline-offset:.2em;text-shadow:0 2px 4px #252038;}
 .mi-hero-journal .ui-icon {width:19px;height:19px;}
-.mi-hero-credit {position:absolute;right:5px;bottom:2px;color:white;font-size:.6rem;line-height:1.3;padding:2px 4px;background:#28213eea;border-radius:4px;}
+.mi-hero-credit {position:absolute;right:5px;bottom:0;display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:white;font-size:.6rem;line-height:1.3;}
+.mi-hero-credit span {padding:2px 4px;background:#28213eea;border-radius:4px;}
 .mi-indigo .phase3-insights-content {max-width:970px;margin:auto;padding:12px clamp(9px,3vw,26px) 25px;}
 .mi-indigo .phase3-kpi-grid {gap:8px;margin-bottom:12px;}
 .mi-indigo .phase3-kpi {display:grid;grid-template-columns:34px minmax(0,1fr) 10px;grid-template-rows:auto auto;
