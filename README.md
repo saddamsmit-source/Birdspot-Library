@@ -5,9 +5,9 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
-## Aviandra 1.27.220 · Mijn Inzichten 2.0 en weergave Bijzondere gasten
+## Aviandra 1.27.221 · Mijn Inzichten 2.0 en weergave Bijzondere gasten
 
-Mijn Inzichten krijgt grotere vogelminiaturen, zichtbare soortacties en consistentere ontdekkingskaarten. De volgorde bij beeldterugval volgt de soortengids en blijft beperkt tot beelden van dezelfde soort. De bestaande telregels, filters, diagrammen en dagboekroutes blijven leidend. De gecrediteerde Pimpelmeesfoto op riet blijft offline beschikbaar. Basis 1.27.217 behoudt de goedgekeurde groepscovers en eerdere data- en mediafixes. Status en bewijs in [PR #515](https://github.com/saddamsmit-source/Birdspot-Library/pull/515).
+Mijn Inzichten krijgt grotere vogelminiaturen, zichtbare soortacties en consistentere ontdekkingskaarten. Na een eigen beeld heeft een goedgekeurde gidsfoto voorrang. Een vrijgegeven AI-illustratie van dezelfde soort is beschikbaar als terugval en krijgt ook in de Top 5 een zichtbaar label. De bestaande telregels, filters, diagrammen en dagboekroutes blijven leidend. De gecrediteerde Pimpelmeesfoto op riet blijft offline beschikbaar. Basis 1.27.217 behoudt de goedgekeurde groepscovers en eerdere data- en mediafixes. Status en bewijs in [PR #515](https://github.com/saddamsmit-source/Birdspot-Library/pull/515).
 
 Bij Bijzondere gasten worden het groepsmenu en de soortresultaten in lijst- of rastervorm getoond volgens de bestaande gidsvoorkeur. De gekozen categorie, zoekterm en soortroutes blijven behouden bij omschakelen.
 

@@ -189,18 +189,21 @@ function habitatChart(stats, action) {
 
 function insightsGuidePhotos(speciesId) {
   if(!GUIDE_IDS.has(speciesId)) return [];
-  return [guideCatalogueCover(speciesId),guideThumbnail(speciesId)].filter(photo=>photo?.image);
+  return [guideThumbnail(speciesId),guideCatalogueCover(speciesId)].filter(photo=>photo?.image);
 }
 
-const guideSource=photo=>photo.type==='illustration'||photo.license?.includes('Artlist')?'AI-illustratie':'Gidsfoto';
+const guideSource=photo=>photo.aiGenerated||photo.type==='illustration'||photo.license?.includes('Artlist')?'AI-illustratie':'Gidsfoto';
 const missingPhoto=()=>`${appIcon('bird')}<span class="mi-missing-photo">${th('Geen foto')}</span>`;
 
 function speciesThumb(speciesId, showSource=false) {
   const [guide]=insightsGuidePhotos(speciesId);
-  const source=th(guide?guideSource(guide):'Geen foto');
-  return `<span class="mi-species-photo" data-mi-photo="${safe(speciesId)}" data-source="${source}">
+  const label=guide?guideSource(guide):'Geen foto';
+  const source=th(label);
+  const sourceVisible=guide&&(showSource||label==='AI-illustratie');
+  const sourceId=showSource?'':` id="mi-rank-photo-${safe(speciesId)}"`;
+  return `<span class="mi-species-photo" data-mi-photo="${safe(speciesId)}" data-source="${source}"${showSource?' data-show-source':''}>
     ${guide?`<img alt="" decoding="async" loading="lazy" ${guideThumbAttributes(guide)}>`:missingPhoto()}
-    ${showSource?`<span class="mi-photo-source"${guide?'':' hidden'}>${source}</span>`:''}</span>`;
+    <span class="mi-photo-source"${sourceId}${sourceVisible?'':' hidden'}>${source}</span></span>`;
 }
 
 function topSpeciesMarkup(stats, action) {
@@ -247,21 +250,31 @@ function discoveryMarkup(stats, items, action) {
     ${cards?`<div class="mi-discovery-grid">${cards}</div>`:emptyNote('compass','Nog geen nieuwe ontdekkingen.')}</section>`;
 }
 
-function showPhotoSource(node,label,content) {
+function setPhotoSource(node,label) {
   const source=node.querySelector('.mi-photo-source');
   node.dataset.source=t(label);
-  node.innerHTML=content;
-  if(source) {
-    source.textContent=t(label);
-    source.hidden=label==='Geen foto';
-    node.append(source);
+  source.textContent=t(label);
+  source.hidden=label==='Geen foto'||!node.hasAttribute('data-show-source')&&label!=='AI-illustratie';
+  const button=source.id&&node.closest('button');
+  if(button) {
+    if(source.hidden) button.removeAttribute('aria-describedby');
+    else button.setAttribute('aria-describedby',source.id);
   }
+}
+
+function showPhotoSource(node,label,content) {
+  const source=node.querySelector('.mi-photo-source');
+  node.innerHTML=content;
+  node.append(source);
+  setPhotoSource(node,label);
 }
 
 function bindGuidePhotoFallback(frame) {
   const image=frame.querySelector('img');
   if(!image) return;
-  const candidates=insightsGuidePhotos(frame.dataset.miPhoto).flatMap(photo=>
+  const photos=insightsGuidePhotos(frame.dataset.miPhoto);
+  setPhotoSource(frame,guideSource(photos[0]));
+  const candidates=photos.flatMap(photo=>
     [photo.thumb,photo.thumbnail,photo.preview,photo.image].filter(Boolean).map(path=>({path:assetUrl(path),label:guideSource(photo)})));
   const attempted=new Set();
   const onError=()=>{
@@ -272,9 +285,7 @@ function bindGuidePhotoFallback(frame) {
       showPhotoSource(frame,'Geen foto',missingPhoto());
       return;
     }
-    const source=frame.querySelector('.mi-photo-source');
-    frame.dataset.source=t(next.label);
-    if(source) source.textContent=t(next.label);
+    setPhotoSource(frame,next.label);
     image.src=next.path;
   };
   image.addEventListener('error',onError);

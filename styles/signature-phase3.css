@@ -593,6 +593,8 @@
 .mi-discovery-link .mi-species-photo {width:100%;aspect-ratio:1;border-radius:0;position:relative;}
 .mi-photo-source {position:absolute;inset:5px auto auto 5px;max-width:calc(100% - 10px);border-radius:8px;
   background:#fcf5ff;color:#30244e;font-size:.65rem;font-weight:700;padding:3px 5px;overflow-wrap:anywhere;}
+.mi-top-row .mi-species-photo {position:relative;}
+.mi-top-row .mi-photo-source {inset:auto 2px 2px;max-width:none;padding:2px 3px;text-align:center;line-height:1.12;}
 .mi-discovery-caption {display:grid;align-content:start;justify-items:start;gap:5px;padding:7px;line-height:1.16;min-width:0;}
 .mi-discovery-caption strong {font-family:var(--font-display);font-size:1.04rem;line-height:1.1;overflow-wrap:anywhere;}
 .mi-discovery-caption small {max-width:100%;color:var(--mi-copy);font-size:.72rem;line-height:1.16;overflow-wrap:anywhere;}
