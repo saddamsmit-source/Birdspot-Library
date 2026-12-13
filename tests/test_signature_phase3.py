@@ -255,6 +255,17 @@ def main():
             page.locator('#homeMoreFeatures [data-signature-route="insights"]').click()
             page.locator(".phase3-insights-empty").wait_for(timeout=9000)
             assert "Jouw ontdekkingen beginnen" in page.locator(".phase3-insights-empty").inner_text()
+            expect(page.locator(".phase3-chart-svg")).to_have_count(0)
+            expect(page.locator("[data-chart-diagram=line] [data-icon=chartLine]")).to_have_count(1)
+            page.locator(".phase3-month-detail summary").click()
+            expect(page.locator(".phase3-month-detail tbody tr")).to_have_count(12)
+            page.locator(".phase3-month-detail summary").click()
+            first_observation=page.locator(".mi-add-observation")
+            first_observation.click()
+            expect(page.locator("#quickAddSheet [data-quick-action=seen]")).to_be_visible()
+            expect(page.locator("#quickAddSheet [data-quick-action=sound]")).to_be_visible()
+            page.locator("#addSheetCancel").click()
+            expect(first_observation).to_be_focused()
             shot(page,"phase3_insights_empty_390.png")
 
             # Real IDB photo plus dated, historical and invalid-date records.

@@ -20,8 +20,9 @@ import { OBSERVATION_BREAKDOWN } from '../sightings/evidence.js';
 const PALETTE=['#769054','#6b9abc','#d9ac51','#b77e89','#75a9a4','#9d9aac'];
 const DIAGRAM_KEY='aviandra-insights-diagram';
 const numberLabel=value=>new Intl.NumberFormat(localeId()).format(value);
-const heading=(icon,label)=>`<h3><span aria-hidden="true">${appIcon(icon)}</span>${th(label)}</h3>`;
-const arrow='<span class="mi-chevron" aria-hidden="true">›</span>';
+const heading=(icon,label)=>`<h2>${appIcon(icon)}${th(label)}</h2>`;
+const arrow=appIcon('chevronRight','mi-chevron');
+const emptyNote=(icon,label,params)=>`<p class="phase3-empty-small">${appIcon(icon)}<span>${th(label,params)}</span></p>`;
 
 function storedDiagram() {
   try { return localStorage.getItem(DIAGRAM_KEY)==='line'?'line':'bar'; }
@@ -55,8 +56,11 @@ function chartSvg(stats, speciesMode, diagram, methods, visibleCount, segmentAct
   const roundedStep=[1,2,5,10].find(unit=>unit*magnitude>=rawStep);
   const step=Math.max(1,roundedStep*magnitude);
   const ceiling=Math.ceil(maximum/step)*step;
-  const bottom=148, plot=124, width=366, bar=19;
-  const xAt=i=>49+i*27;
+  const bottom=127, plot=102, width=420;
+  const plotStart=Math.max(33,numberLabel(ceiling).length*8+9);
+  const column=(width-2-plotStart)/12;
+  const bar=column*.65;
+  const xAt=i=>plotStart+(i+.5)*column;
   const yAt=value=>bottom-(value/ceiling)*plot;
   const series=speciesMode?[['species','Soorten op jaarlijst']]:methods;
   const dataFor=(m,key)=>key==='species'?m.uniqueSpecies:m.methods[key];
@@ -64,13 +68,16 @@ function chartSvg(stats, speciesMode, diagram, methods, visibleCount, segmentAct
   const dataAction=(month,key)=>speciesMode?monthAction(month):segmentAction(month,key);
   const guides=Array.from({length:Math.round(ceiling/step)+1},(_,i)=>i*step).map(value=>{
     const y=yAt(value);
-    return `<line x1="36" y1="${y}" x2="359" y2="${y}" class="phase3-chart-grid"/>
-      <text x="30" y="${y+4}" text-anchor="end" class="phase3-chart-grid-label">${safe(numberLabel(value))}</text>`;
+    return `<line x1="${plotStart}" y1="${y}" x2="${width-2}" y2="${y}" class="phase3-chart-grid"/>
+      <text x="${plotStart-5}" y="${y+4}" text-anchor="end" class="phase3-chart-grid-label">${safe(numberLabel(value))}</text>`;
   }).join('');
-  const lines=diagram==='line'?series.map(([key])=>{
+  const lineSeries=diagram==='line'?series.map(([key])=>{
     const points=stats.months.slice(0,visibleCount).map((month,i)=>`${xAt(i)},${yAt(dataFor(month,key))}`);
-    return `<polyline points="${points.join(' ')}" class="mi-line ${tone(key)}"/>`;
-  }).join(''):'';
+    return {points:points.join(' '),style:tone(key)};
+  }):[];
+  const lines=lineSeries.map(({points,style})=>
+    `<polyline points="${points}" class="mi-line-border ${style}"/>`).join('')+
+    lineSeries.map(({points,style})=>`<polyline points="${points}" class="mi-line ${style}"/>`).join('');
   const marks=stats.months.map((month,i)=>{
     const x=xAt(i);
     const summary=speciesMode?`${monthLabel(month.month)}: ${values[i]}`:
@@ -84,13 +91,14 @@ function chartSvg(stats, speciesMode, diagram, methods, visibleCount, segmentAct
       if(!value) return '';
       stack+=value;
       return `<rect x="${x-bar/2}" y="${yAt(stack)}" width="${bar}" height="${value/ceiling*plot}"
-        class="phase3-chart-bar phase3-chart-segment ${tone(key)}" data-method="${key}" data-insights-action="${dataAction(month,key)}"/>`;
+        rx="${stack===values[i]?2:0}" class="phase3-chart-bar phase3-chart-segment ${tone(key)}"
+        data-method="${key}" data-insights-action="${dataAction(month,key)}"/>`;
     }).join('');
     return `<g class="phase3-bar-group" data-month="${month.month}">
       ${i<visibleCount?`<title>${safe(summary)}</title>`:''}${mark}
-      <text x="${x}" y="170" text-anchor="middle" class="phase3-chart-label">${safe(monthLabel(month.month))}</text></g>`;
+      <text x="${x}" y="146" text-anchor="middle" class="phase3-chart-label">${safe(monthLabel(month.month))}</text></g>`;
   }).join('');
-  return `<svg class="phase3-chart-svg" viewBox="0 0 ${width} 180" role="img" aria-label="${th(speciesMode
+  return `<svg class="phase3-chart-svg" viewBox="0 0 ${width} 153" role="img" aria-label="${th(speciesMode
     ?'Soorten op je jaarlijst, cumulatief per maand in {year}':'Waarnemingen per maand in {year}',{year:stats.year})}">${guides}${lines}${marks}</svg>`;
 }
 
@@ -129,36 +137,39 @@ function chartDetails(stats, speciesMode, methods, visibleCount, isOpen, action)
 }
 
 function methodTotals(stats, methods, action) {
-  return `<ul class="phase3-method-list" aria-label="${th("Totaal per waarnemingswijze")}">
+  return `<ul class="phase3-method-list mi-method-totals" aria-label="${th("Totaal per waarnemingswijze")}">
     ${methods.map(([key,label])=>`<li>${action(`method-${key}`,`
       <span aria-hidden="true">${observationIcon(key)}</span><span>${th(label)}</span>
       <strong>${stats.fieldwork.methods[key]}</strong>`,{method:key},
-      `phase3-method phase3-method--${key} phase3-method-link`)}</li>`).join('')}
+        `phase3-method phase3-method--${key} phase3-method-link`)}</li>`).join('')}
   </ul>`;
 }
 
 function fieldworkMarkup(stats, action) {
   const { audioCount, notesCount, gpsCount, sourceReviewCount }=stats.fieldwork;
   const facts=[
-    ['calendar','Dagen met waarnemingen',stats.activeDays,{group:'day',resultsFirst:true}],
-    ['year','Maanden met waarnemingen',stats.activeMonths,{group:'month',resultsFirst:true}],
-    ['pin','Waarnemingen met GPS',gpsCount,{route:'map',calendarYear:stats.year}],
-    ['book','Waarnemingen met notities',notesCount,{filter:'notes',resultsFirst:true}],
-    ['soundwave','Waarnemingen met eigen geluidsopname',audioCount,{filter:'audio',resultsFirst:true}],
-    ['shield','Zelf gecontroleerde geluidssuggesties',sourceReviewCount,{filter:'reviewed',resultsFirst:true}],
+    ['calendar','calendar','Actieve dagen','Dagen met waarnemingen',stats.activeDays,{group:'day',resultsFirst:true}],
+    ['year','calendarCheck','Actieve maanden','Maanden met waarnemingen',stats.activeMonths,{group:'month',resultsFirst:true}],
+    ['pin','pin','Met GPS','Waarnemingen met GPS',gpsCount,{route:'map',calendarYear:stats.year}],
+    ['book','notebook','Met notities','Waarnemingen met notities',notesCount,{filter:'notes',resultsFirst:true}],
+    ['soundwave','soundwave','Eigen geluidsopnamen','Waarnemingen met eigen geluidsopname',audioCount,{filter:'audio',resultsFirst:true}],
+    ['shield','check','Zelf gecontroleerde geluidssuggesties','Zelf gecontroleerde geluidssuggesties',sourceReviewCount,{filter:'reviewed',resultsFirst:true}],
   ];
   return `<section class="phase3-panel phase3-fieldwork">
     <div class="phase3-panel-head">${heading("binoculars","In het veld")}</div>
-    <ul class="phase3-field-rows">${facts.map(([icon,label,count,target])=>`<li>${action(
-      `field-${icon}`,`<span class="phase3-field-label">
-        <span class="phase3-field-icon" aria-hidden="true">${appIcon(icon)}</span><span>${th(label)}</span>
-      </span><strong>${numberLabel(count)}</strong><span class="phase3-field-arrow" aria-hidden="true">›</span>`,
-      target,'phase3-field-link')}</li>`).join('')}</ul>
+    <ul class="phase3-field-rows">${facts.map(([key,icon,label,definition,count,target])=>`<li>${action(
+      `field-${key}`,`<span class="phase3-field-icon">${appIcon(icon)}</span>
+      <span class="phase3-field-label">${th(label)}</span><strong>${numberLabel(count)}</strong>
+      ${appIcon('chevronRight','mi-chevron phase3-field-arrow')}`,
+      target,'phase3-field-link',`${t(label)}: ${numberLabel(count)}${label!==definition?` · ${t(definition)}`:''}`)}</li>`).join('')}</ul>
+    <details class="mi-field-definitions"><summary>${th('Hoe wordt dit geteld?')}</summary>
+      <dl>${facts.filter(([, ,label,definition])=>label!==definition).map(([, ,label,definition])=>
+        `<div><dt>${th(label)}</dt><dd>${th(definition)}</dd></div>`).join('')}</dl></details>
   </section>`;
 }
 
 function habitatChart(stats, action) {
-  if(!stats.habitats.length) return ("<div class=\"phase3-empty-small\">" + th("Nog geen leefgebieden geregistreerd voor dit jaar.") + "</div>");
+  if(!stats.habitats.length) return emptyNote('leaf','Nog geen leefgebieden geregistreerd voor dit jaar.');
   const total=stats.habitatTotal||1;
   let offset=0;
   const segments=stats.habitats.map((item,i)=>{
@@ -172,21 +183,23 @@ function habitatChart(stats, action) {
     {habitat:item.name},'phase3-habitat-legend-item phase3-link-arrow')}</li>`).join('');
   return '<div class="phase3-habitats">' +
     '<div class="phase3-habitat-donut" role="img" aria-label="'+th('{count} waarnemingen met leefgebied', { count:stats.habitatTotal })+'" '+
-      'style="background:conic-gradient('+segments.join(',')+')"><div><strong>'+numberLabel(stats.habitatTotal)+("</strong><small>" + th("met leefgebied") + "</small></div></div>")+
+      'style="background:conic-gradient('+segments.join(',')+')"><div>'+appIcon('leaf')+'<strong>'+numberLabel(stats.habitatTotal)+("</strong><small>" + th("met leefgebied") + "</small></div></div>")+
     '<ul class="phase3-habitat-legend">'+list+'</ul></div>';
 }
 
-function speciesThumb(speciesId) {
+function speciesThumb(speciesId, showSource=false) {
   const guide=GUIDE_IDS.has(speciesId)?guideThumbnail(speciesId) ?? guideCatalogueCover(speciesId):null;
   const label=guide?.type==='illustration'||guide?.license?.includes('Artlist')?'AI-illustratie':'Gidsfoto';
-  return `<span class="mi-species-photo" data-mi-photo="${safe(speciesId)}" data-source="${th(guide?label:'Geen foto')}">
-    ${guide?`<img alt="" decoding="async" loading="lazy" ${guideThumbAttributes(guide)}>`:appIcon('bird')}</span>`;
+  const source=th(guide?label:'Geen foto');
+  return `<span class="mi-species-photo" data-mi-photo="${safe(speciesId)}" data-source="${source}">
+    ${guide?`<img alt="" decoding="async" loading="lazy" ${guideThumbAttributes(guide)}>`:appIcon('bird')}
+    ${showSource?`<span class="mi-photo-source">${source}</span>`:''}</span>`;
 }
 
 function topSpeciesMarkup(stats, action) {
-  if (!stats.topSpecies.length) return '<div class="phase3-empty-small">'+(stats.registeredSpeciesCount
-    ? th('Nog geen soorten op je jaarlijst. Geregistreerde suggesties en onzekere waarnemingen tellen niet mee.')
-    : th('Nog geen soorten geregistreerd voor dit jaar.'))+'</div>';
+  if (!stats.topSpecies.length) return stats.registeredSpeciesCount
+    ? emptyNote('bird','Geen meetellende soorten in {year}',{year:stats.year})
+    : emptyNote('bird','Nog geen soorten geregistreerd voor dit jaar.');
   const peak=Math.max(1,stats.topSpecies[0].count);
   return '<ol class="phase3-top-species">'+stats.topSpecies.map((s,i)=>{
     const speciesId=s.key.slice(3);
@@ -198,8 +211,10 @@ function topSpeciesMarkup(stats, action) {
       <span class="phase3-top-body"><span class="phase3-top-row"><strong>${safe(name)}</strong></span>
         <span class="mi-rank-value"><b>${safe(numberLabel(s.count))}</b><span class="phase3-top-track" aria-hidden="true">
         <span style="width:${(s.count/peak*100).toFixed(1)}%"></span></span></span></span>`,target,'phase3-top-link',`${name}: ${countLabel(s.count)}`)}
-      <span class="mi-bird-actions">${valid?action(`top-guide-${i}`,`${appIcon('book')}${th('Soortkaart')}${arrow}`,target,'mi-mini-action'):''}
-      ${action(`top-records-${i}`,`${appIcon('observations')}${th('Mijn waarnemingen')}${arrow}`,registrations,'mi-mini-action')}</span></li>`;
+      <span class="mi-bird-actions">${valid?action(`top-guide-${i}`,`${appIcon('book')}<span>${th('Soortkaart')}</span>`,target,
+        'mi-mini-action',`${t('Soortkaart')}: ${name}`):''}
+      ${action(`top-records-${i}`,`${appIcon('observations')}<span>${th('Mijn waarnemingen')}</span>`,registrations,
+        'mi-mini-action',`${t('Mijn waarnemingen')}: ${name}`)}</span></li>`;
   }).join('')+'</ol>';
 }
 
@@ -213,14 +228,23 @@ function discoveryMarkup(stats, items, action) {
     const {speciesId}=row;
     const target=GUIDE_IDS.has(speciesId)?{route:'species',speciesId,linkedDetail:true}:{speciesId};
     const name=recordedSpeciesName(row);
-    return `<article class="mi-discovery-card">${action(`discovery-${i}`,speciesThumb(speciesId)+
+    return `<article class="mi-discovery-card">${action(`discovery-${i}`,speciesThumb(speciesId,true)+
       `<span class="mi-discovery-caption"><strong>${safe(name)}</strong><small>${th(first?'Voor het eerst':'Voor het eerst dit jaar')}</small>
         <small>${safe(fmtDay(row.date))}</small></span>`,target,'mi-discovery-link')}
       ${action(`discovery-records-${i}`,th('Mijn waarnemingen')+arrow,{speciesId,filter:'counting',resultsFirst:true},'mi-mini-action')}</article>`;
   }).join('');
-  return `<section class="phase3-panel mi-discoveries"><div class="phase3-panel-head">${heading('star','Recente ontdekkingen')}${all}</div>
-    <p class="phase3-panel-sub">${th(fresh.length?'Nieuwe soorten op je persoonlijke lijst':'Eerste meetellende waarnemingen van dit jaar')}</p>
-    ${cards?`<div class="mi-discovery-grid">${cards}</div>`:`<div class="phase3-empty-small">${th('Nog geen nieuwe ontdekkingen.')}</div>`}</section>`;
+  return `<section class="phase3-panel mi-discoveries"><div class="phase3-panel-head">${heading('compass','Recente ontdekkingen')}${all}</div>
+    ${cards?`<div class="mi-discovery-grid">${cards}</div>`:emptyNote('compass','Nog geen nieuwe ontdekkingen.')}</section>`;
+}
+
+function showPhotoSource(node,label,content) {
+  const source=node.querySelector('.mi-photo-source');
+  node.dataset.source=t(label);
+  node.innerHTML=content;
+  if(source) {
+    source.textContent=t(label);
+    node.append(source);
+  }
 }
 
 async function loadInsightsPhoto(id, nodes, items, urls) {
@@ -245,8 +269,7 @@ async function loadInsightsPhoto(id, nodes, items, urls) {
   const url=getPhotoUrl({blob:thumbnail});
   urls.add(url);
   for(const node of nodes) {
-    node.dataset.source=t('Eigen foto');
-    node.innerHTML=`<img src="${safe(url)}" alt="" loading="lazy" decoding="async">`;
+    showPhotoSource(node,'Eigen foto',`<img src="${safe(url)}" alt="" loading="lazy" decoding="async">`);
   }
 }
 
@@ -282,13 +305,13 @@ function milestones(stats, action) {
     target:stats.first.id?{route:'sightings',sightingId:stats.first.id,linkedDetail:true}:{date:stats.first.date}});
   if(stats.topMonth) cards.push({icon:'year',title:'Actiefste maand',text:monthLabel(stats.topMonth.month)+' · '+countLabel(stats.topMonth.count),target:{month:stats.topMonth.month}});
   if(stats.mostActiveDay) cards.push({icon:'calendar',title:'Actiefste dag',text:fmtDay(stats.mostActiveDay.date)+' · '+countLabel(stats.mostActiveDay.count),target:{date:stats.mostActiveDay.date}});
-  if(!cards.length) return ("<div class=\"phase3-empty-small\">" + th("Leg je eerste vogelwaarneming vast om persoonlijke mijlpalen te ontdekken.") + "</div>");
+  if(!cards.length) return emptyNote('star','Nog geen mijlpalen in dit jaar.');
   return '<div class="phase3-achievement-grid">'+cards.map(c=>action(`moment-${c.icon}`,
     `<span aria-hidden="true">${appIcon(c.icon)}</span><span><strong>${th(c.title)}</strong><small>${safe(c.text)}</small></span>`,
     c.target,'phase3-achievement phase3-link-arrow')).join('')+'</div>';
 }
 
-export function renderInsights(el, { year: initialYear, chartMode, chartDiagram, segmentMonth, detailsOpen: initialDetailsOpen, onSearchSelect, rememberTarget } = {}) {
+export function renderInsights(el, { year: initialYear, chartMode, chartDiagram, segmentMonth, detailsOpen: initialDetailsOpen, onSearchSelect, rememberTarget, onAddObservation } = {}) {
   let destroyed=false,items=[],year=initialYear??null,mode=chartMode==='species'?'species':'observations';
   let pickerMonth=segmentMonth??null,lastStats=null,lastMethods=[];
   let diagram=chartDiagram??storedDiagram(), disconnectPhotos;
@@ -299,13 +322,16 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
     <div class="mi-hero-image"><img src="${safe(assetUrl('assets/species/sp030.webp'))}" alt="${th('Pimpelmees')}" fetchpriority="high"></div>
     <div class="mi-hero-content"><span class="mi-brand"><img src="${safe(assetUrl('icons/aviandra-emblem.webp'))}" width="28" height="28" alt=""><span class="aviandra-wordmark">Aviandra</span></span>
       <h1>${th('Mijn Inzichten')}</h1><p>${th('Jouw ontdekkingstocht in beeld')}</p>
-      <div class="mi-hero-controls"><select id="insightsYear" aria-label="${th('Selecteer statistiekjaar')}"></select>
+      <div class="mi-hero-controls"><select id="insightsYear" aria-label="${th('Selecteer statistiekjaar')}" disabled></select>
         <button type="button" id="insightsToJournal" data-insights-action="journal-header" class="mi-hero-journal">${appIcon('book')}${journalLabel}</button></div>
       </div>
     <a class="mi-hero-credit" href="https://commons.wikimedia.org/wiki/File:Eurasian_Blue_Tit_2025_04_07.jpg" rel="noopener noreferrer" target="_blank"><span>Alexis Lours · CC BY 4.0</span></a>
-    </header><div class="signature-content phase3-insights-content"><div id="insightsBody" aria-live="polite">
-      <div class="signature-empty">${th('Inzichten worden berekend…')}</div></div></div>`;
+    </header><div class="signature-content phase3-insights-content">
+      <p class="mi-offline" role="status" hidden>${appIcon('phone')}${th('Offline · lokale gegevens')}</p>
+      <div id="insightsBody"><div class="mi-state" role="status">${th('Inzichten worden berekend…')}</div></div></div>`;
   const select=el.querySelector('#insightsYear'),body=el.querySelector('#insightsBody');
+  const offlineStatus=el.querySelector('.mi-offline');
+  const updateOnlineStatus=()=>{ offlineStatus.hidden=navigator.onLine; };
 
   function draw() {
     if(destroyed) return;
@@ -320,6 +346,8 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
        `<button type="button" class="${className}" data-insights-action="${key}"${ariaLabel?` aria-label="${safe(ariaLabel)}"`:''}>${label}</button>`);
     destinations.set('journal-header',{route:'journal',year});
     const speciesMode=mode==='species';
+    const hasChartData=speciesMode?stats.speciesCount>0:stats.total>0;
+    const emptyYearLabel=speciesMode&&stats.total?'Geen meetellende soorten in {year}':'Geen waarnemingen in {year}';
     const visibleCount=chartMonthCount(stats);
     const methods=Object.entries(OBSERVATION_BREAKDOWN).filter(([key])=>key!=='unrecorded'||stats.fieldwork.methods.unrecorded);
     lastStats=stats; lastMethods=methods;
@@ -335,38 +363,40 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
       return id;
     };
     const kpis=[
-      ['bird',stats.speciesCount,'Soorten op jaarlijst',{route:'species',listYear:year}],
-      ['observations',stats.total,'Waarnemingen',{}],
-      ['pin',stats.locationsCount,'Locaties',{filter:'location'}],
-      ['media',stats.fieldwork.mediaCount,'Met beeld of geluid',{filter:'media'}],
+      ['bird','bird',stats.speciesCount,'Soorten op jaarlijst',{route:'species',listYear:year}],
+      ['observations','binoculars',stats.total,'Waarnemingen',{}],
+      ['pin','pin',stats.locationsCount,'Locaties',{filter:'location'}],
+      ['media','camera',stats.fieldwork.mediaCount,'Met beeld of geluid',{filter:'media'}],
     ];
-    body.innerHTML=`<div class="phase3-kpi-grid">${kpis.map(([icon,count,label,target])=>action(`overview-${icon}`,
-      `<span class="mi-kpi-icon" aria-hidden="true">${appIcon(icon==='observations'?'binoculars':icon)}</span>
-      <strong>${safe(numberLabel(count))}</strong><small>${th(label)}</small>${arrow}`,target,`phase3-kpi phase3-metric--${icon} phase3-kpi-link`,`${t(label)}: ${numberLabel(count)}`)).join('')}</div>`+
-      (!stats.total?`<section class="phase3-insights-empty"><h3>${th('Jouw ontdekkingen beginnen hier')}</h3>
-        <p>${th('Er zijn nog geen waarnemingen met een geldige datum in')} ${year}${th('. Voeg een vogelwaarneming toe om jouw inzichten op te bouwen.')}</p></section>`:'')+
+    body.innerHTML=`<div class="phase3-kpi-grid">${kpis.map(([key,icon,count,label,target])=>action(`overview-${key}`,
+      `<span class="mi-kpi-icon">${appIcon(icon)}</span>
+      <strong>${safe(numberLabel(count))}</strong><small>${th(label)}</small>${arrow}`,target,`phase3-kpi phase3-metric--${key} phase3-kpi-link`,`${t(label)}: ${numberLabel(count)}`)).join('')}</div>`+
+      (!items.length?`<section class="phase3-insights-empty"><span class="mi-kpi-icon">${appIcon('binoculars')}</span>
+        <div><h2>${th('Jouw ontdekkingen beginnen hier')}</h2><p>${th('Voeg je eerste vogelwaarneming toe.')}</p>
+        <button type="button" class="mi-add-observation">${th('Waarneming toevoegen')}${arrow}</button></div></section>`:'')+
+      (!stats.total&&stats.datedCount?`<p class="mi-year-note">${th('Kies een ander jaar om eerdere waarnemingen te zien.')}</p>`:'')+
       (stats.uncountedSpeciesCount?`<p class="phase3-count-note" id="insightsUncounted">${th(stats.uncountedSpeciesCount===1
         ?'1 soort is alleen geregistreerd als suggestie zonder eigen controle, ‘controle onbekend’ of ‘mogelijk’ en telt niet mee. Geregistreerde soorten in {year}: {total}.'
         :'{count} soorten zijn alleen geregistreerd als suggestie zonder eigen controle, ‘controle onbekend’ of ‘mogelijk’ en tellen niet mee. Geregistreerde soorten in {year}: {total}.',
         { count:stats.uncountedSpeciesCount,year,total:stats.registeredSpeciesCount })}</p>`:'')+
       `<section class="phase3-panel phase3-month-panel">
         <div class="phase3-panel-head">${heading('freq','Jaaroverzicht')}</div>
-        <div class="phase3-segments" role="group" aria-label="${th('Kies gegevens voor de grafiek')}">
+        <div class="mi-chart-controls"><div class="phase3-segments" role="group" aria-label="${th('Kies gegevens voor de grafiek')}">
           <button type="button" data-chart-mode="observations" aria-pressed="${mode==='observations'}">${th('Waarnemingen')}</button>
           <button type="button" data-chart-mode="species" aria-pressed="${mode==='species'}">${th('Soorten')}</button></div>
         <div class="mi-chart-types" role="group" aria-label="${th('Kies grafiektype')}">
           <button type="button" data-chart-diagram="bar" aria-pressed="${diagram==='bar'}">${appIcon('freq')}${th('Staaf')}</button>
-          <button type="button" data-chart-diagram="line" aria-pressed="${diagram==='line'}">${appIcon('flight')}${th('Lijn')}</button></div>
-        <p class="phase3-panel-sub">${th(speciesMode?'Cumulatief aantal soorten op je jaarlijst':'Waarnemingen per maand, uitgesplitst naar waarnemingswijze')}</p>
-        <div class="phase3-chart-wrap">${chartSvg(stats,speciesMode,diagram,methods,visibleCount,destinationsByMonth,monthSpecies)}</div>
+          <button type="button" data-chart-diagram="line" aria-pressed="${diagram==='line'}">${appIcon('chartLine')}${th('Lijn')}</button></div></div>
+        ${hasChartData?`<p class="phase3-panel-sub">${th(speciesMode?'Cumulatief aantal soorten op je jaarlijst':'Waarnemingen per maand, uitgesplitst naar waarnemingswijze')}</p>
+          <div class="phase3-chart-wrap">${chartSvg(stats,speciesMode,diagram,methods,visibleCount,destinationsByMonth,monthSpecies)}</div>`
+          :emptyNote('freq',emptyYearLabel,{year})}
         ${speciesMode?'':methodTotals(stats,methods,action)+segmentPicker(stats,methods,pickerMonth)}
         ${chartDetails(stats,speciesMode,methods,visibleCount,detailsOpen,action)}</section>
-      <section class="phase3-panel mi-top-species"><div class="phase3-panel-head">${heading('star','Mijn meest waargenomen vogels')}</div>
-        <p class="phase3-panel-sub">${th('Alleen soorten op je jaarlijst; aantal = meetellende waarnemingen.')}</p>
+      <section class="phase3-panel mi-top-species"><div class="phase3-panel-head">${heading('list','Mijn meest waargenomen vogels')}</div>
+        ${stats.topSpecies.length?`<p class="phase3-panel-sub">${th('Meetellende waarnemingen')}</p>`:''}
         ${topSpeciesMarkup(stats,action)}</section>
       ${discoveryMarkup(stats,items,action)}${fieldworkMarkup(stats,action)}
-      <section class="phase3-panel"><div class="phase3-panel-head">${heading('leaf','Mijn leefgebieden')}</div>
-        <p class="phase3-panel-sub">${th('Verdeling van de ingevulde leefgebieden bij je waarnemingen.')}</p>${habitatChart(stats,action)}</section>
+      <section class="phase3-panel"><div class="phase3-panel-head">${heading('leaf','Mijn leefgebieden')}</div>${habitatChart(stats,action)}</section>
       <section class="phase3-panel"><div class="phase3-panel-head">${heading('star','Bijzondere momenten')}</div>${milestones(stats,action)}</section>
       ${action('journal-footer',`${appIcon('book')}<strong>${th('Open mijn Birding Journal')}</strong>${arrow}`,{},'mi-journal-footer')}`+
       (stats.unknownDateCount?'<p class="phase3-data-note">'+stats.unknownDateCount+
@@ -375,8 +405,7 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
     for(const node of body.querySelectorAll('.mi-species-photo img')) node.addEventListener('error',()=>{
       const frame=node.parentElement;
       if(!frame) return;
-      frame.dataset.source=t('Geen foto');
-      frame.innerHTML=appIcon('bird');
+      showPhotoSource(frame,'Geen foto',appIcon('bird'));
     },{once:true});
     hydrateGuideThumbnails(body);
     disconnectPhotos=watchInsightsPhotos(body,items,urls);
@@ -398,6 +427,10 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
     if(e.target.matches('.phase3-month-detail')) rememberTarget?.({detailsOpen:e.target.open});
   };
   const onClick=e=>{
+    if(e.target.closest('.mi-add-observation')) {
+      onAddObservation?.();
+      return;
+    }
     const diagramToggle=e.target.closest('[data-chart-diagram]');
     if(diagramToggle) {
       const next=diagramToggle.dataset.chartDiagram;
@@ -442,9 +475,13 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
       const years=[...new Set([...initial.years,initial.year,new Date().getFullYear()])].sort((a,b)=>b-a);
       select.innerHTML=years.map(y=>'<option value="'+y+'">'+y+'</option>').join('');
       select.value=String(initial.year);
+      select.disabled=false;
       draw();
+      updateOnlineStatus();
+      window.addEventListener('online',updateOnlineStatus);
+      window.addEventListener('offline',updateOnlineStatus);
     } catch(_){
-      if(!destroyed) body.innerHTML=("<div class=\"signature-empty\">" + th("Inzichten zijn niet beschikbaar. Je waarnemingen zijn niet gewijzigd.") + "</div>");
+      if(!destroyed) body.innerHTML=`<div class="mi-state" role="alert">${appIcon('info')}${th('Inzichten zijn niet beschikbaar. Je waarnemingen zijn niet gewijzigd.')}</div>`;
     }
   })();
 
@@ -456,5 +493,7 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
     el.removeEventListener('change',onChange);
     el.removeEventListener('click',onClick);
     el.removeEventListener('toggle',onToggle,true);
+    window.removeEventListener('online',updateOnlineStatus);
+    window.removeEventListener('offline',updateOnlineStatus);
   }};
 }

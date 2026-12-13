@@ -21,6 +21,7 @@ const P = {
   calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   calendarCheck: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4m-8 8 2.5 2.5L16 13"/>',
   freq:    '<path d="M4 20V14M9 20V10M14 20V6M19 20V3"/>',
+  chartLine:'<path d="M3 3v18h18M6 16l5-6 4 2 5-6"/><path d="M6 16h.01M11 10h.01M15 12h.01M20 6h.01" stroke-width="3"/>',
   nest:    '<path d="M3 12c2 5 16 5 18 0"/><path d="M5 14c2 3 12 3 14 0"/><ellipse cx="9.5" cy="10" rx="2" ry="2.6"/><ellipse cx="14" cy="10" rx="2" ry="2.6"/>',
   shield:  '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 8v5M12 16h.01"/>',
   status:  '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
