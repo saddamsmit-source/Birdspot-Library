@@ -599,6 +599,7 @@ function renderList(el, seenIds = getObservedIds(), ctx = _speciesCtx) {
   if (buckets.has(selectedLetter) && letters.firstElementChild) letters.querySelector('select').value = selectedLetter;
   list.className = 'species-list';
   if (vagrants) {
+    list.classList.toggle('guide-catalogue-grid', ctx.layout === 'grid');
     ctx.results = renderVagrants(list, results, ctx);
     return;
   }
@@ -736,7 +737,7 @@ function bindEvents(el, ctx) {
     const scrollTop = scroll?.scrollTop ?? 0;
     const toolbarBottom = el.querySelector('.species-toolbar').getBoundingClientRect().bottom;
     const bottom = scroll?.getBoundingClientRect().bottom ?? innerHeight;
-    const anchor = scrollTop > 0 && [...list.querySelectorAll('.species-row')].find(row => {
+    const anchor = scrollTop > 0 && [...list.querySelectorAll('.species-row, .guide-vagrant-row, .guide-vagrant-tile')].find(row => {
       const bounds = row.getBoundingClientRect();
       return bounds.bottom > toolbarBottom && bounds.top < bottom;
     });
