@@ -5,9 +5,9 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
-## Aviandra 1.27.218 · Mijn Inzichten 2.0
+## Aviandra 1.27.219 · Mijn Inzichten 2.0
 
-Mijn Inzichten krijgt Aviandra Indigo, vier combinaties van gegevens en diagram, fotografische soortacties en recente persoonlijke ontdekkingen. De bestaande telregels, waarnemingen, jaarlijst en dagboekroutes blijven leidend. De diagramvoorkeur blijft lokaal bewaard. De Pimpelmeesfoto op riet heeft een zichtbare broncredit en blijft offline beschikbaar. Basis 1.27.217 behoudt alle dertien grotere groepscovers, de stabiele groepsrail en de eerdere data- en mediafixes. Status en bewijs in [PR #515](https://github.com/saddamsmit-source/Birdspot-Library/pull/515).
+Mijn Inzichten krijgt grotere vogelminiaturen, zichtbare soortacties en consistentere ontdekkingskaarten. De volgorde bij beeldterugval volgt de soortengids en blijft beperkt tot beelden van dezelfde soort. De bestaande telregels, filters, diagrammen en dagboekroutes blijven leidend. De gecrediteerde Pimpelmeesfoto op riet blijft offline beschikbaar. Basis 1.27.217 behoudt de goedgekeurde groepscovers en eerdere data- en mediafixes. Status en bewijs in [PR #515](https://github.com/saddamsmit-source/Birdspot-Library/pull/515).
 
 ## Aviandra 1.27.217 · Review van grotere groepscovers
 

@@ -54,11 +54,21 @@ def check_indigo_controls(page):
     credit = page.locator('.mi-hero-credit').bounding_box()
     assert credit['width'] >= 44 and credit['height'] >= 44, credit
     top = page.locator('[data-insights-action=top-0]')
-    expect(top).to_have_accessible_name('Stadsduif: 2 waarnemingen')
+    expect(top).to_have_accessible_name('Soortkaart: Stadsduif, 2 waarnemingen')
+    expect(top.get_by_text('Soortkaart', exact=True)).to_be_visible()
+    records = page.locator('[data-insights-action=top-records-0]')
+    expect(records.get_by_text('Mijn waarnemingen', exact=True)).to_be_visible()
+    for action in (top, records):
+        bounds = action.bounding_box()
+        assert bounds['width'] >= 44 and bounds['height'] >= 44, bounds
     top.scroll_into_view_if_needed()
     photo = top.locator('[data-source="Eigen foto"] img')
     expect(photo).to_be_visible()
     page.wait_for_function("document.querySelector('[data-insights-action=top-0] [data-source=\"Eigen foto\"] img').naturalWidth === 240")
+    ai_photo = page.locator('.mi-top-row [data-mi-photo=sp003]')
+    ai_photo.scroll_into_view_if_needed()
+    expect(ai_photo).to_have_attribute('data-source', 'AI-illustratie')
+    page.wait_for_function("document.querySelector('.mi-top-row [data-mi-photo=sp003] img')?.naturalWidth > 0")
     expect(page.locator('[data-insights-action=discovery-0]')).to_have_accessible_name(re.compile(r'Voor het eerst.*2026'))
     table = page.locator('.phase3-month-detail')
     for mode in ('observations', 'species'):
@@ -228,7 +238,8 @@ def check_insights_links(page):
 
     tap("top-0")
     expect(page.locator(".signature-species-detail-sheet")).to_be_visible()
-    back()
+    page.get_by_role('button',name='Sluit soortdetail').click()
+    expect(page.locator('[data-insights-action=top-0]')).to_be_focused()
     tap("moment-first")
     expect(page.locator("#detailSightingSheet .sheet__title")).to_have_text("Stadsduif")
     back()

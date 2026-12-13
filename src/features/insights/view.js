@@ -187,13 +187,20 @@ function habitatChart(stats, action) {
     '<ul class="phase3-habitat-legend">'+list+'</ul></div>';
 }
 
+function insightsGuidePhotos(speciesId) {
+  if(!GUIDE_IDS.has(speciesId)) return [];
+  return [guideCatalogueCover(speciesId),guideThumbnail(speciesId)].filter(photo=>photo?.image);
+}
+
+const guideSource=photo=>photo.type==='illustration'||photo.license?.includes('Artlist')?'AI-illustratie':'Gidsfoto';
+const missingPhoto=()=>`${appIcon('bird')}<span class="mi-missing-photo">${th('Geen foto')}</span>`;
+
 function speciesThumb(speciesId, showSource=false) {
-  const guide=GUIDE_IDS.has(speciesId)?guideThumbnail(speciesId) ?? guideCatalogueCover(speciesId):null;
-  const label=guide?.type==='illustration'||guide?.license?.includes('Artlist')?'AI-illustratie':'Gidsfoto';
-  const source=th(guide?label:'Geen foto');
+  const [guide]=insightsGuidePhotos(speciesId);
+  const source=th(guide?guideSource(guide):'Geen foto');
   return `<span class="mi-species-photo" data-mi-photo="${safe(speciesId)}" data-source="${source}">
-    ${guide?`<img alt="" decoding="async" loading="lazy" ${guideThumbAttributes(guide)}>`:appIcon('bird')}
-    ${showSource?`<span class="mi-photo-source">${source}</span>`:''}</span>`;
+    ${guide?`<img alt="" decoding="async" loading="lazy" ${guideThumbAttributes(guide)}>`:missingPhoto()}
+    ${showSource?`<span class="mi-photo-source"${guide?'':' hidden'}>${source}</span>`:''}</span>`;
 }
 
 function topSpeciesMarkup(stats, action) {
@@ -204,17 +211,18 @@ function topSpeciesMarkup(stats, action) {
   return '<ol class="phase3-top-species">'+stats.topSpecies.map((s,i)=>{
     const speciesId=s.key.slice(3);
     const valid=GUIDE_IDS.has(speciesId);
-    const target=valid?{route:'species',speciesId,linkedDetail:true}:{speciesId};
     const name=recordedSpeciesName({speciesId,speciesName:s.name});
     const registrations={speciesId,filter:'counting',resultsFirst:true};
+    const target=valid?{route:'species',speciesId,linkedDetail:true,returnToEntry:true}:registrations;
+    const label=valid?'Soortkaart':'Mijn waarnemingen';
     return `<li class="mi-top-row">${action(`top-${i}`,`${speciesThumb(speciesId)}
       <span class="phase3-top-body"><span class="phase3-top-row"><strong>${safe(name)}</strong></span>
         <span class="mi-rank-value"><b>${safe(numberLabel(s.count))}</b><span class="phase3-top-track" aria-hidden="true">
-        <span style="width:${(s.count/peak*100).toFixed(1)}%"></span></span></span></span>`,target,'phase3-top-link',`${name}: ${countLabel(s.count)}`)}
-      <span class="mi-bird-actions">${valid?action(`top-guide-${i}`,`${appIcon('book')}<span>${th('Soortkaart')}</span>`,target,
-        'mi-mini-action',`${t('Soortkaart')}: ${name}`):''}
-      ${action(`top-records-${i}`,`${appIcon('observations')}<span>${th('Mijn waarnemingen')}</span>`,registrations,
-        'mi-mini-action',`${t('Mijn waarnemingen')}: ${name}`)}</span></li>`;
+        <span style="width:${(s.count/peak*100).toFixed(1)}%"></span></span></span></span>
+        <span class="mi-guide-action">${appIcon(valid?'book':'observations')}${th(label)}</span>`,
+        target,'phase3-top-link',`${t(label)}: ${name}, ${countLabel(s.count)}`)}
+      ${valid?action(`top-records-${i}`,`${appIcon('observations')}<span>${th('Mijn waarnemingen')}</span>`,registrations,
+        'mi-mini-action mi-top-records',`${t('Mijn waarnemingen')}: ${name}`):''}</li>`;
   }).join('')+'</ol>';
 }
 
@@ -226,12 +234,14 @@ function discoveryMarkup(stats, items, action) {
   const all=subset.length?action('discoveries-all',th('Bekijk alle')+arrow,{route:'species',listYear:stats.year,discoveryIds:subset},'mi-text-action'):'';
   const cards=visible.map(({row,first},i)=>{
     const {speciesId}=row;
-    const target=GUIDE_IDS.has(speciesId)?{route:'species',speciesId,linkedDetail:true}:{speciesId};
+    const guide=GUIDE_IDS.has(speciesId);
+    const records={speciesId,filter:'counting',resultsFirst:true};
+    const target=guide?{route:'species',speciesId,linkedDetail:true,returnToEntry:true}:records;
     const name=recordedSpeciesName(row);
     return `<article class="mi-discovery-card">${action(`discovery-${i}`,speciesThumb(speciesId,true)+
-      `<span class="mi-discovery-caption"><strong>${safe(name)}</strong><small>${th(first?'Voor het eerst':'Voor het eerst dit jaar')}</small>
-        <small>${safe(fmtDay(row.date))}</small></span>`,target,'mi-discovery-link')}
-      ${action(`discovery-records-${i}`,th('Mijn waarnemingen')+arrow,{speciesId,filter:'counting',resultsFirst:true},'mi-mini-action')}</article>`;
+      `<span class="mi-discovery-caption"><strong>${safe(name)}</strong><small class="mi-discovery-kind">${th(first?'Voor het eerst':'Voor het eerst dit jaar')}</small>
+        <small>${safe(fmtDay(row.date))}</small><span class="mi-discovery-destination">${appIcon(guide?'book':'observations')}${th(guide?'Soortkaart':'Mijn waarnemingen')}</span></span>`,target,'mi-discovery-link')}
+      ${guide?action(`discovery-records-${i}`,appIcon('observations')+th('Mijn waarnemingen'),records,'mi-mini-action',`${t('Mijn waarnemingen')}: ${name}`):''}</article>`;
   }).join('');
   return `<section class="phase3-panel mi-discoveries"><div class="phase3-panel-head">${heading('compass','Recente ontdekkingen')}${all}</div>
     ${cards?`<div class="mi-discovery-grid">${cards}</div>`:emptyNote('compass','Nog geen nieuwe ontdekkingen.')}</section>`;
@@ -243,28 +253,55 @@ function showPhotoSource(node,label,content) {
   node.innerHTML=content;
   if(source) {
     source.textContent=t(label);
+    source.hidden=label==='Geen foto';
     node.append(source);
   }
 }
 
+function bindGuidePhotoFallback(frame) {
+  const image=frame.querySelector('img');
+  if(!image) return;
+  const candidates=insightsGuidePhotos(frame.dataset.miPhoto).flatMap(photo=>
+    [photo.thumb,photo.thumbnail,photo.preview,photo.image].filter(Boolean).map(path=>({path:assetUrl(path),label:guideSource(photo)})));
+  const attempted=new Set();
+  const onError=()=>{
+    if(image.parentElement!==frame) return;
+    attempted.add(image.getAttribute('src'));
+    const next=candidates.find(({path})=>!attempted.has(path));
+    if(!next) {
+      showPhotoSource(frame,'Geen foto',missingPhoto());
+      return;
+    }
+    const source=frame.querySelector('.mi-photo-source');
+    frame.dataset.source=t(next.label);
+    if(source) source.textContent=t(next.label);
+    image.src=next.path;
+  };
+  image.addEventListener('error',onError);
+  if(image.hasAttribute('src')&&image.complete&&!image.naturalWidth) onError();
+}
+
 async function loadInsightsPhoto(id, nodes, items, urls) {
   if(!nodes.some(node=>node.isConnected)) return;
-  let photo=await getPreferredGuideCover(id);
-  if(!photo) {
+  const preferredCover=await getPreferredGuideCover(id);
+  const resize=photo=>makeEnvThumbnail(photo.blob,240).catch(()=>null);
+  let thumbnail=preferredCover?await resize(preferredCover):null;
+  if(!thumbnail) {
     const rows=items.filter(row=>row.speciesId===id && Array.isArray(row.photoIds));
     for(const row of rows) {
       const preferred=row.photoIds.includes(row.coverPhotoId)?row.coverPhotoId:null;
       const photoIds=[...new Set([preferred,...row.photoIds])].filter(key=>typeof key==='string');
       for(const key of photoIds) {
         const candidate=await getPhoto(key).catch(()=>null);
-        if(candidate?.blob?.type?.startsWith('image/') && (candidate.sightingId===row.id ||
-          !candidate.sightingId&&candidate.speciesId===id)) { photo=candidate; break; }
+        if(candidate?.blob?.type?.startsWith('image/') && (!candidate.speciesId||candidate.speciesId===id) &&
+          (candidate.sightingId===row.id || !candidate.sightingId&&candidate.speciesId===id)) {
+          thumbnail=await resize(candidate);
+          if(thumbnail) break;
+        }
       }
-      if(photo) break;
+      if(thumbnail) break;
     }
   }
-  if(!photo||!nodes.some(node=>node.isConnected)) return;
-  const thumbnail=await makeEnvThumbnail(photo.blob,240).catch(()=>null);
   if(!thumbnail||!nodes.some(node=>node.isConnected)) return;
   const url=getPhotoUrl({blob:thumbnail});
   urls.add(url);
@@ -402,11 +439,7 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
       (stats.unknownDateCount?'<p class="phase3-data-note">'+stats.unknownDateCount+
         (stats.unknownDateCount===1?' waarneming zonder geldige datum ontbreekt':' waarnemingen zonder geldige datum ontbreken')+
         (' '+th('in de jaarcijfers.')+'</p>'):'');
-    for(const node of body.querySelectorAll('.mi-species-photo img')) node.addEventListener('error',()=>{
-      const frame=node.parentElement;
-      if(!frame) return;
-      showPhotoSource(frame,'Geen foto',appIcon('bird'));
-    },{once:true});
+    body.querySelectorAll('[data-mi-photo]').forEach(bindGuidePhotoFallback);
     hydrateGuideThumbnails(body);
     disconnectPhotos=watchInsightsPhotos(body,items,urls);
     body.querySelectorAll('[data-chart-mode]').forEach(btn=>{
