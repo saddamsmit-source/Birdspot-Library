@@ -6,6 +6,7 @@ import { localeId, recordedSpeciesName, t, th } from '../../services/locale.js';
 import { appIcon, observationIcon } from '../../utils/icons.js';
 import { getSightingsSnapshot } from '../../data/sightings.js';
 import { getPhoto } from '../../data/db.js';
+import { makeEnvThumbnail } from '../../data/placeEnv.js';
 import { getPhotoUrl, revokePhotoUrl } from '../../utils/photoUrl.js';
 import { assetUrl } from '../../utils/assetUrl.js';
 import { guideThumbnail, guideCatalogueCover } from '../species/detailSections.js';
@@ -222,7 +223,34 @@ function discoveryMarkup(stats, items, action) {
     ${cards?`<div class="mi-discovery-grid">${cards}</div>`:`<div class="phase3-empty-small">${th('Nog geen nieuwe ontdekkingen.')}</div>`}</section>`;
 }
 
-async function hydrateInsightsPhotos(root, items, urls) {
+async function loadInsightsPhoto(id, nodes, items, urls) {
+  if(!nodes.some(node=>node.isConnected)) return;
+  let photo=await getPreferredGuideCover(id);
+  if(!photo) {
+    const rows=items.filter(row=>row.speciesId===id && Array.isArray(row.photoIds));
+    for(const row of rows) {
+      const preferred=row.photoIds.includes(row.coverPhotoId)?row.coverPhotoId:null;
+      const photoIds=[...new Set([preferred,...row.photoIds])].filter(key=>typeof key==='string');
+      for(const key of photoIds) {
+        const candidate=await getPhoto(key).catch(()=>null);
+        if(candidate?.blob?.type?.startsWith('image/') && (candidate.sightingId===row.id ||
+          !candidate.sightingId&&candidate.speciesId===id)) { photo=candidate; break; }
+      }
+      if(photo) break;
+    }
+  }
+  if(!photo||!nodes.some(node=>node.isConnected)) return;
+  const thumbnail=await makeEnvThumbnail(photo.blob,240).catch(()=>null);
+  if(!thumbnail||!nodes.some(node=>node.isConnected)) return;
+  const url=getPhotoUrl({blob:thumbnail});
+  urls.add(url);
+  for(const node of nodes) {
+    node.dataset.source=t('Eigen foto');
+    node.innerHTML=`<img src="${safe(url)}" alt="" loading="lazy" decoding="async">`;
+  }
+}
+
+function watchInsightsPhotos(root, items, urls) {
   const bySpecies=new Map();
   for(const node of root.querySelectorAll('[data-mi-photo]')) {
     const id=node.dataset.miPhoto;
@@ -230,34 +258,20 @@ async function hydrateInsightsPhotos(root, items, urls) {
     if(!bySpecies.has(id)) bySpecies.set(id,[]);
     bySpecies.get(id).push(node);
   }
-  for(const [id,nodes] of bySpecies) {
-    let photo=await getPreferredGuideCover(id);
-    if(!photo) {
-      const rows=items.filter(row=>row.speciesId===id && Array.isArray(row.photoIds));
-      for(const row of rows) {
-        const photoIds=[...new Set([row.coverPhotoId,...row.photoIds])].filter(key=>typeof key==='string' && row.photoIds.includes(key));
-        for(const key of photoIds) {
-          const candidate=await getPhoto(key).catch(()=>null);
-          if(candidate?.blob?.type?.startsWith('image/') && (candidate.sightingId===row.id ||
-            !candidate.sightingId&&candidate.speciesId===id)) { photo=candidate; break; }
-        }
-        if(photo) break;
-      }
+  let queue=Promise.resolve();
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries) {
+      if(!entry.isIntersecting) continue;
+      const id=entry.target.dataset.miPhoto;
+      const nodes=bySpecies.get(id);
+      if(!nodes) continue;
+      bySpecies.delete(id);
+      nodes.forEach(node=>observer.unobserve(node));
+      queue=queue.then(()=>loadInsightsPhoto(id,nodes,items,urls)).catch(()=>{});
     }
-    if(!nodes.some(node=>node.isConnected)) continue;
-    const url=getPhotoUrl(photo);
-    if(!url) continue;
-    const image=new Image();
-    image.src=url;
-    try { await image.decode(); }
-    catch (_) { revokePhotoUrl(url); continue; }
-    if(!nodes.some(node=>node.isConnected)) { revokePhotoUrl(url); continue; }
-    urls.add(url);
-    for(const node of nodes) {
-      node.dataset.source=t('Eigen foto');
-      node.innerHTML=`<img src="${safe(url)}" alt="" loading="lazy" decoding="async">`;
-    }
-  }
+  },{root:root.closest('#main-view'),rootMargin:'160px'});
+  for(const nodes of bySpecies.values()) nodes.forEach(node=>observer.observe(node));
+  return ()=>observer.disconnect();
 }
 
 const countLabel=count=>t(count === 1 ? '{count} waarneming' : '{count} waarnemingen', { count });
@@ -277,7 +291,7 @@ function milestones(stats, action) {
 export function renderInsights(el, { year: initialYear, chartMode, chartDiagram, segmentMonth, detailsOpen: initialDetailsOpen, onSearchSelect, rememberTarget } = {}) {
   let destroyed=false,items=[],year=initialYear??null,mode=chartMode==='species'?'species':'observations';
   let pickerMonth=segmentMonth??null,lastStats=null,lastMethods=[];
-  let diagram=chartDiagram??storedDiagram();
+  let diagram=chartDiagram??storedDiagram(), disconnectPhotos;
   const destinations=new Map(),urls=new Set();
   const journalLabel=th('Birding Journal');
   el.classList.add('signature-screen','phase3-insights-screen','mi-indigo');
@@ -298,6 +312,7 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
     const stats=calculateInsights(items,year,{allowEmptyYear:true});
     year=stats.year;
     destinations.clear();
+    disconnectPhotos?.();
     urls.forEach(revokePhotoUrl);
     urls.clear();
     const action=(key,label,{route='journal',...target},className,ariaLabel)=>
@@ -359,11 +374,12 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
         (' '+th('in de jaarcijfers.')+'</p>'):'');
     for(const node of body.querySelectorAll('.mi-species-photo img')) node.addEventListener('error',()=>{
       const frame=node.parentElement;
+      if(!frame) return;
       frame.dataset.source=t('Geen foto');
       frame.innerHTML=appIcon('bird');
     },{once:true});
     hydrateGuideThumbnails(body);
-    void hydrateInsightsPhotos(body,items,urls);
+    disconnectPhotos=watchInsightsPhotos(body,items,urls);
     body.querySelectorAll('[data-chart-mode]').forEach(btn=>{
       btn.classList.toggle('is-active',btn.dataset.chartMode===mode);
     });
@@ -434,6 +450,7 @@ export function renderInsights(el, { year: initialYear, chartMode, chartDiagram,
 
   return {ready,cleanup:()=>{
     destroyed=true;
+    disconnectPhotos?.();
     urls.forEach(revokePhotoUrl);
     urls.clear();
     el.removeEventListener('change',onChange);

@@ -53,7 +53,12 @@ def check_indigo_controls(page):
     storage_before = page.evaluate("localStorage.getItem('birdspot-sightings')")
     credit = page.locator('.mi-hero-credit').bounding_box()
     assert credit['width'] >= 44 and credit['height'] >= 44, credit
-    expect(page.locator('[data-insights-action=top-0]')).to_have_accessible_name('Stadsduif: 2 waarnemingen')
+    top = page.locator('[data-insights-action=top-0]')
+    expect(top).to_have_accessible_name('Stadsduif: 2 waarnemingen')
+    top.scroll_into_view_if_needed()
+    photo = top.locator('[data-source="Eigen foto"] img')
+    expect(photo).to_be_visible()
+    page.wait_for_function("document.querySelector('[data-insights-action=top-0] [data-source=\"Eigen foto\"] img').naturalWidth === 240")
     expect(page.locator('[data-insights-action=discovery-0]')).to_have_accessible_name(re.compile(r'Voor het eerst.*2026'))
     table = page.locator('.phase3-month-detail')
     for mode in ('observations', 'species'):
@@ -256,12 +261,15 @@ def main():
             page.evaluate("""async () => {
               const {getDB}=await import('/src/data/db.js');
               const db=await getDB();
-              const xml='<svg xmlns="http://www.w3.org/2000/svg" width="100" height="80"><rect width="100" height="80" fill="#398267"/></svg>';
-              const blob=new Blob([xml],{type:'image/svg+xml'});
+              const canvas=document.createElement('canvas');
+              canvas.width=4096; canvas.height=2160;
+              const context=canvas.getContext('2d');
+              context.fillStyle='#398267'; context.fillRect(0,0,canvas.width,canvas.height);
+              const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg'));
               await new Promise((resolve,reject)=>{
                 const tx=db.transaction('photos','readwrite');
-                tx.objectStore('photos').put({id:'p3-photo-1',blob,type:'image/svg+xml',
-                  sightingId:'p3-a',speciesId:'sp001',filename:'journaal.svg'});
+                tx.objectStore('photos').put({id:'p3-photo-1',blob,type:'image/jpeg',
+                  sightingId:'p3-a',speciesId:'sp001',filename:'journaal.jpg'});
                 tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
               });
               localStorage.setItem('birdspot-sightings',JSON.stringify({schemaVersion:2,
