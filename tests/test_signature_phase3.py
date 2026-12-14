@@ -29,8 +29,8 @@ def use_theme(page, theme):
         const input = document.querySelector('#journalSearch');
         const surface = input || document.querySelector('.phase3-month-panel');
         const probe = document.createElement('span');
-        probe.style.color = input ? 'var(--bg)' : 'var(--surface)';
-        document.body.append(probe);
+        probe.style.color = input ? 'var(--bg)' : 'var(--mi-card, var(--surface))';
+        (input ? document.body : surface).append(probe);
         const painted = getComputedStyle(surface).backgroundColor === getComputedStyle(probe).color;
         probe.remove();
         return painted;
@@ -48,6 +48,160 @@ def contrast(page, text, surface, pseudo=None):
         const b = luminance(tone(surface, 'backgroundColor'));
         return (Math.max(a,b) + .05) / (Math.min(a,b) + .05);
     }""", [text, surface, pseudo])
+
+def check_species_action_labels(page):
+    labels = {
+        ".mi-top-row .mi-guide-action > span": "Soortkaart",
+        ".mi-top-records > span": "Mijn waarnemingen",
+        ".mi-discovery-destination > span": "Soortkaart",
+        ".mi-discovery-card .mi-mini-action > span": "Mijn waarnemingen",
+    }
+    for width in (320, 390):
+        for scale in (1, 2):
+            # A fresh document keeps the preceding viewport or enlarged font out of the measurement.
+            layout = page.context.new_page()
+            try:
+                layout.set_viewport_size({"width": width, "height": 844})
+                layout.goto(page.url, wait_until="domcontentloaded")
+                layout.locator("#homeMoreFeatures summary").click()
+                layout.locator('#homeMoreFeatures [data-signature-route="insights"]').click()
+                layout.locator(".mi-discovery-card").first.wait_for()
+                expected_size = layout.evaluate("""scale => {
+                    const root = document.documentElement;
+                    const size = scale * parseFloat(getComputedStyle(root).fontSize);
+                    if (scale === 2) root.style.setProperty('font-size', size + 'px', 'important');
+                    return size;
+                }""", scale)
+                layout.wait_for_function(
+                    "size => parseFloat(getComputedStyle(document.documentElement).fontSize) === size",
+                    arg=expected_size,
+                )
+                layout.evaluate("() => document.fonts.ready")
+                assert layout.evaluate("""() => {
+                    const area = document.querySelector('.mi-indigo');
+                    return document.documentElement.scrollWidth <= innerWidth && area.scrollWidth <= area.clientWidth;
+                }"""), (width, scale)
+                for selector, label in labels.items():
+                    elements = layout.locator(selector)
+                    assert elements.count() > 0, selector
+                    assert all(text.strip() == label for text in elements.all_text_contents()), (selector, label)
+                    failures = elements.evaluate_all(r"""nodes => nodes.flatMap(node => {
+                        const button = node.closest('button');
+                        const bounds = button.getBoundingClientRect();
+                        const text = node.firstChild;
+                        if (!text || text.nodeType !== Node.TEXT_NODE || bounds.width < 43.9 || bounds.height < 43.9 ||
+                            bounds.left < 0 || bounds.right > innerWidth) return [button.dataset.insightsAction];
+                        return [...text.data.matchAll(/\S+/g)].flatMap(word => {
+                            const range = document.createRange();
+                            range.setStart(text, word.index);
+                            range.setEnd(text, word.index + word[0].length);
+                            const rects = [...range.getClientRects()];
+                            const fits = rects.length === 1 && rects.every(rect => rect.left >= bounds.left - 1 &&
+                                rect.right <= bounds.right + 1 && rect.top >= bounds.top - 1 && rect.bottom <= bounds.bottom + 1);
+                            return fits ? [] : [button.dataset.insightsAction + ': ' + word[0]];
+                        });
+                    })""")
+                    assert not failures, (width, scale, failures)
+            finally:
+                layout.close()
+    print('PASS: volledige soortacties op 320 en 390 px bij 100% en 200% tekst', flush=True)
+
+
+def check_indigo_controls(page):
+    check_species_action_labels(page)
+    storage_before = page.evaluate("localStorage.getItem('birdspot-sightings')")
+    credit = page.locator('.mi-hero-credit').bounding_box()
+    assert credit['width'] >= 44 and credit['height'] >= 44, credit
+    top = page.locator('[data-insights-action=top-0]')
+    expect(top).to_have_accessible_name('Soortkaart: Stadsduif, 2 waarnemingen')
+    expect(top.get_by_text('Soortkaart', exact=True)).to_be_visible()
+    records = page.locator('[data-insights-action=top-records-0]')
+    expect(records.get_by_text('Mijn waarnemingen', exact=True)).to_be_visible()
+    for label in (top.locator('.mi-guide-action'), records):
+        assert label.evaluate("(el) => getComputedStyle(el).borderTopWidth !== '0px'")
+    for action in (top, records):
+        bounds = action.bounding_box()
+        assert bounds['width'] >= 44 and bounds['height'] >= 44, bounds
+    top.scroll_into_view_if_needed()
+    photo = top.locator('[data-source="Eigen foto"] img')
+    expect(photo).to_be_visible()
+    page.wait_for_function("document.querySelector('[data-insights-action=top-0] [data-source=\"Eigen foto\"] img').naturalWidth === 240")
+    holenduif = page.locator('.mi-top-row').filter(has=page.locator('[data-mi-photo=sp003]'))
+    guide_photo = holenduif.locator('[data-mi-photo=sp003]')
+    guide_photo.scroll_into_view_if_needed()
+    expect(guide_photo).to_have_attribute('data-source', 'Gidsfoto')
+    expect(guide_photo.locator('img')).to_have_attribute('data-guide-thumb', '/assets/species/sp003.webp')
+    blocked_photo = '**/assets/species/sp003.webp'
+    page.route(blocked_photo, lambda route: route.abort())
+    guide_photo.locator('img').evaluate('image => image.src = image.dataset.thumbFallback')
+    expect(guide_photo).to_have_attribute('data-source', 'AI-illustratie')
+    expect(guide_photo.locator('.mi-photo-source')).to_be_visible()
+    expect(holenduif.get_by_role('button', name=re.compile('Soortkaart: Holenduif'))).to_have_accessible_description('AI-illustratie')
+    page.wait_for_function("document.querySelector('.mi-top-row [data-mi-photo=sp003] img')?.naturalWidth > 0")
+    page.unroute(blocked_photo)
+    expect(page.locator('[data-insights-action=discovery-0]')).to_have_accessible_name(re.compile(r'Voor het eerst.*2026'))
+    first_discovery = page.locator('[data-insights-action=discovery-0]')
+    assert first_discovery.evaluate("""el => {
+        const image = el.querySelector('.mi-species-photo').getBoundingClientRect();
+        const label = el.querySelector('.mi-discovery-caption strong').getBoundingClientRect();
+        return label.top >= image.top && label.bottom <= image.bottom;
+    }""")
+    table = page.locator('.phase3-month-detail')
+    for mode in ('observations', 'species'):
+        page.locator(f'[data-chart-mode={mode}]').click()
+        values = []
+        for diagram in ('bar', 'line'):
+            selector = page.locator(f'[data-chart-diagram={diagram}]')
+            selector.press('Enter')
+            expect(selector).to_have_attribute('aria-pressed', 'true')
+            expect(page.locator('.phase3-chart-svg')).to_have_count(1)
+            if diagram == 'line':
+                assert page.locator('.mi-line').count() == (4 if mode == 'observations' else 1)
+            else:
+                assert page.locator('.phase3-chart-bar').count() > 0
+            if table.get_attribute('open') is None:
+                table.locator('summary').click()
+            values.append(table.locator('tbody').inner_text())
+        assert values[0] == values[1], (mode, values)
+    page.locator('[data-chart-mode=observations]').click()
+    page.locator('#insightsSegmentMonth').select_option('3')
+    page.locator('#insightsSegmentMethods [data-insights-action=segment-3-both]').click()
+    expect(page.locator('#journalYear')).to_have_value('2026')
+    expect(page.locator('#journalResultsCount')).to_have_text('1 resultaat')
+    page.locator('#appBack').click()
+    expect(page.locator('#insightsSegmentMonth')).to_have_value('3')
+    expect(page.locator('[data-chart-diagram=line]')).to_have_attribute('aria-pressed','true')
+    expect(table).to_have_attribute('open','')
+    page.locator('[data-insights-action=top-records-0]').click()
+    expect(page.locator('#journalSelectionLabel')).to_contain_text('Meetellende waarnemingen')
+    expect(page.locator('#journalSelectionLabel')).to_contain_text('Stadsduif')
+    page.locator('#appBack').click()
+    expect(page.locator('[data-insights-action=top-records-0]')).to_be_focused()
+    discovery_records = page.locator('[data-insights-action=discovery-records-0]')
+    name = page.locator('[data-insights-action=discovery-0] .mi-discovery-caption strong').inner_text()
+    expect(discovery_records).to_have_accessible_name('Mijn waarnemingen: ' + name)
+    discovery_records.click()
+    expect(page.locator('#journalSelectionLabel')).to_contain_text(name)
+    expect(page.locator('#journalYear')).to_have_value('2026')
+    page.locator('#appBack').click()
+    expect(discovery_records).to_be_focused()
+    page.locator('[data-insights-action=discoveries-all]').click()
+    expect(page.locator('#speciesYearScope')).to_contain_text('Recente ontdekkingen in 2026')
+    expect(page.locator('#speciesList .species-row')).to_have_count(3)
+    page.locator('#appBack').click()
+    journal_footer = page.locator('[data-insights-action=journal-footer]')
+    journal_footer.scroll_into_view_if_needed()
+    assert journal_footer.locator('img').evaluate('image => image.decode().then(() => image.naturalWidth > 0)')
+    expect(page.locator('.mi-journal-credit')).to_contain_text('Zeynel Cebeci · CC BY-SA 4.0')
+    journal_footer.click()
+    expect(page.locator('#journalYear')).to_have_value('2026')
+    page.locator('#appBack').click()
+    assert page.evaluate("localStorage.getItem('birdspot-sightings')") == storage_before
+    page.reload(wait_until='domcontentloaded')
+    expect(page.locator('[data-chart-diagram=line]')).to_have_attribute('aria-pressed','true')
+    page.locator('[data-chart-diagram=bar]').click()
+    print('PASS: Indigo vier grafiekstanden, jaarcontext, ontdekken, beide Journaalingangen en terugfocus', flush=True)
+
 
 def check_insights_links(page):
     def tap(key):
@@ -172,7 +326,8 @@ def check_insights_links(page):
 
     tap("top-0")
     expect(page.locator(".signature-species-detail-sheet")).to_be_visible()
-    back()
+    page.get_by_role('button',name='Sluit soortdetail').click()
+    expect(page.locator('[data-insights-action=top-0]')).to_be_focused()
     tap("moment-first")
     expect(page.locator("#detailSightingSheet .sheet__title")).to_have_text("Stadsduif")
     back()
@@ -199,18 +354,32 @@ def main():
             page.locator('#homeMoreFeatures [data-signature-route="insights"]').click()
             page.locator(".phase3-insights-empty").wait_for(timeout=9000)
             assert "Jouw ontdekkingen beginnen" in page.locator(".phase3-insights-empty").inner_text()
+            expect(page.locator(".phase3-chart-svg")).to_have_count(0)
+            expect(page.locator("[data-chart-diagram=line] [data-icon=chartLine]")).to_have_count(1)
+            page.locator(".phase3-month-detail summary").click()
+            expect(page.locator(".phase3-month-detail tbody tr")).to_have_count(12)
+            page.locator(".phase3-month-detail summary").click()
+            first_observation=page.locator(".mi-add-observation")
+            first_observation.click()
+            expect(page.locator("#quickAddSheet [data-quick-action=seen]")).to_be_visible()
+            expect(page.locator("#quickAddSheet [data-quick-action=sound]")).to_be_visible()
+            page.locator("#addSheetCancel").click()
+            expect(first_observation).to_be_focused()
             shot(page,"phase3_insights_empty_390.png")
 
             # Real IDB photo plus dated, historical and invalid-date records.
             page.evaluate("""async () => {
               const {getDB}=await import('/src/data/db.js');
               const db=await getDB();
-              const xml='<svg xmlns="http://www.w3.org/2000/svg" width="100" height="80"><rect width="100" height="80" fill="#398267"/></svg>';
-              const blob=new Blob([xml],{type:'image/svg+xml'});
+              const canvas=document.createElement('canvas');
+              canvas.width=4096; canvas.height=2160;
+              const context=canvas.getContext('2d');
+              context.fillStyle='#398267'; context.fillRect(0,0,canvas.width,canvas.height);
+              const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg'));
               await new Promise((resolve,reject)=>{
                 const tx=db.transaction('photos','readwrite');
-                tx.objectStore('photos').put({id:'p3-photo-1',blob,type:'image/svg+xml',
-                  sightingId:'p3-a',speciesId:'sp001',filename:'journaal.svg'});
+                tx.objectStore('photos').put({id:'p3-photo-1',blob,type:'image/jpeg',
+                  sightingId:'p3-a',speciesId:'sp001',filename:'journaal.jpg'});
                 tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
               });
               localStorage.setItem('birdspot-sightings',JSON.stringify({schemaVersion:2,
@@ -291,6 +460,7 @@ def main():
             page.locator("#main-view").evaluate("(el) => el.scrollTop=1160")
             page.screenshot(path=str(SHOTS/"phase3_insights_habitat_390.png"),animations="disabled")
             check_insights_links(page)
+            check_indigo_controls(page)
             page.locator('[data-chart-mode="species"]').click()
             assert page.locator('[data-chart-mode="species"]').get_attribute("aria-pressed")=="true"
             assert "Cumulatief" in page.locator(".phase3-panel-sub").first.inner_text()

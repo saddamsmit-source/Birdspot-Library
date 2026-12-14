@@ -54,7 +54,7 @@ const ROUTES = {
   profile:   { render: renderProfile,   fab: true  },
   media:     { render: renderMedia,     fab: true  },
   journal:   { render: renderJournal,   fab: true  },
-  insights:  { render: renderInsights,  fab: true  },
+  insights:  { render: (screen, options) => renderInsights(screen, { ...options, onAddObservation: openObservationMenu }), fab: true },
   film:      { render: renderFilmStudio, fab: true  },
   photography: { render: renderPhotography, fab: true },
   identify:  { render: renderIdentify,  fab: true  },
@@ -274,7 +274,7 @@ function openObservationForm(initial = {}, wizard = false) {
 }
 
 // ── De centrale + biedt de twee herkenbare keuzes ──────────
-document.getElementById('fab').addEventListener('click', () => {
+function openObservationMenu() {
   if (example) { navigate('home'); return; }
   openQuickAdd({
     onChoose: initial => openObservationForm(initial, true),
@@ -290,7 +290,8 @@ document.getElementById('fab').addEventListener('click', () => {
       showToast(count === 1 ? t("Waarneming gepind") : `${count} waarnemingen gepind`, 'success');
     },
   });
-});
+}
+document.getElementById('fab').addEventListener('click', openObservationMenu);
 
 // ── Toast utility ─────────────────────────────────────────
 // UX-03C: één meldingslaag met een toon. Kleur is nooit het enige signaal: elke toon heeft

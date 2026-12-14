@@ -104,7 +104,10 @@
 .recent-item,.species-row,.sight-card {
   transition:transform .2s ease,box-shadow .2s ease;
 }
-.recent-item:hover,.species-row:hover,.sight-card:hover {transform:translateY(-2px);}
+.recent-item:hover,.sight-card:hover {transform:translateY(-2px);}
+@media (hover:hover) and (pointer:fine) {
+  .species-row:hover {transform:translateY(-2px);}
+}
 .signature-screen {min-height:100%;background:var(--bg);}
 .signature-page-hero {
   position:relative;isolation:isolate;overflow:hidden;padding:38px 22px 50px;

@@ -61,6 +61,7 @@ export const FIELD_FILTERS = Object.freeze({
   notes: { label: 'Met notities', matches: row => typeof row.notes === 'string' && row.notes.trim().length > 0 },
   gps: { label: 'Met GPS', matches: row => validPin(row.lat, row.lon) },
   reviewed: { label: 'Zelf gecontroleerd geluid', matches: row => ['merlin-checked','birdnet-checked'].includes(verificationStatus(row).key) },
+  counting: { label: 'Meetellende waarnemingen', matches: countsForList },
 });
 
 export function habitatLabel(row) {
@@ -82,11 +83,29 @@ export function summarizeFieldwork(records) {
   return { methods, mediaCount, audioCount, notesCount, gpsCount, sourceReviewCount };
 }
 
-export function calculateInsights(records, requestedYear) {
+export function recentDiscoveries(records, year) {
+  const firstEver = new Map(), firstThisYear = new Map();
+  for (const row of records) {
+    const date = validDay(row?.date);
+    if (!date || !countsForList(row)) continue;
+    const { speciesId } = row;
+    if (!firstEver.has(speciesId) || date < firstEver.get(speciesId).date) firstEver.set(speciesId,row);
+    if (Number(date.slice(0,4)) === year && (!firstThisYear.has(speciesId) || date < firstThisYear.get(speciesId).date)) {
+      firstThisYear.set(speciesId,row);
+    }
+  }
+  return [...firstThisYear.values()]
+    .map(row => ({ row, first: firstEver.get(row.speciesId) === row }))
+    .sort((a,b) => b.row.date.localeCompare(a.row.date) || displaySpecies(a.row).localeCompare(displaySpecies(b.row),'nl'));
+}
+
+export function calculateInsights(records, requestedYear, { allowEmptyYear = false } = {}) {
   const all = Array.isArray(records) ? records.filter(x=>x && typeof x === 'object') : [];
   const years = availableYears(all);
-  const selectedYear = Number.isInteger(Number(requestedYear)) && years.includes(Number(requestedYear))
-    ? Number(requestedYear) : (years[0] ?? new Date().getFullYear());
+  const selected = Number(requestedYear);
+  const validYear = Number.isInteger(selected) && selected >= 1900 && selected <= 2100;
+  const selectedYear = validYear && (allowEmptyYear || years.includes(selected))
+    ? selected : (years[0] ?? new Date().getFullYear());
 
   const dated = all.filter(row=>validDay(row.date));
   const filtered = dated.filter(row=>Number(row.date.slice(0,4)) === selectedYear);

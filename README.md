@@ -5,6 +5,15 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.226 · Mijn Inzichten 2.0 R03
+
+De goedgekeurde versie van Mijn Inzichten bevat het persoonlijke overzicht,
+het jaaroverzicht, de Top 5, recente ontdekkingen, veldstatistieken, leefgebieden,
+mijlpalen en het Birding Journal. De soortacties houden hun volledige labels,
+afzonderlijke bestemmingen en terugfocus. De gecrediteerde Pimpelmeesfoto op riet
+blijft het tijdelijke kopbeeld. De catalogus en groepscovers komen uit de
+bewezen vaste 1.27.225-basis. [Bewijs en uitrolstatus](https://github.com/saddamsmit-source/Birdspot-Library/pull/515).
+
 ## Aviandra 1.27.225 · Goedgekeurde soortinformatie sp001–sp022
 
 De eigenaar-geaccepteerde catalogusinformatie van sp013–sp022 (Bosuil,

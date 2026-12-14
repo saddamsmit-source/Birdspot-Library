@@ -674,6 +674,26 @@
   color: var(--guide-gold);
   text-decoration: underline;
 }
+.guide-catalogue-grid :is(.guide-vagrant-menu,.guide-vagrant-results) {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.guide-catalogue-grid :is(.guide-vagrant-results > p,.guide-vagrant-archive) { grid-column:1/-1; }
+.guide-catalogue-grid :is(.guide-vagrant-row,.guide-vagrant-tile) {
+  grid-template-columns:minmax(0,1fr) 17px;
+  grid-template-rows:auto 1fr;
+  align-items:start;
+  min-width:0;
+  gap:4px 6px;
+}
+.guide-catalogue-grid :is(.guide-vagrant-row,.guide-vagrant-tile) > span {
+  grid-area:2/1/3/-1;
+  padding-inline-start:0;
+  border-inline-start:0;
+}
+.guide-catalogue-grid :is(.guide-vagrant-row,.guide-vagrant-tile) > svg:last-child { grid-area:1/2; }
+@media (min-width:720px) {
+  .guide-catalogue-grid .guide-vagrant-results { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
 #app-nav .nav-item--observations span { white-space: normal; overflow-wrap: anywhere; }
 .profile-review__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
 .profile-review__link {
