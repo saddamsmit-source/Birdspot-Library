@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 22,
+  "behandeld": 23,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 22,
-  "technisch_getoetst": 22,
+  "behandeld_met_open_inhoudspunten": 23,
+  "technisch_getoetst": 23,
   "eigenaar_geaccepteerd": 22,
-  "volgende_id": "sp023"
+  "volgende_id": "sp024"
  },
  "batches": [
   {
@@ -300,6 +300,17 @@
    "release": "HOLD",
    "basis": "704a9c3c5afe25eec0531a92b1dd44799d2602b9",
    "vaste_app": "1.27.225 · 33b51951f96ca92c6d7d293b2bb9c0bdd3339da9 · dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej"
+  },
+  {
+   "id": "B17-R1",
+   "bereik": "sp023",
+   "datum": "2026-12-14",
+   "dossier": "docs/catalogus/CATALOGUS_B17_SP023_2026-12-14_REVIEW.md §7",
+   "status": "KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "16a24dd4da22cec2b7865575cfccbea943b32437",
+   "bewijs": "docs/catalogus/b17/r1/",
+   "ci": "zie PR-checks op de B17-R1-eind-SHA"
   }
  ],
  "soorten": {
@@ -899,23 +910,28 @@
     "identiteit": "VERIFIED (GBIF 2482515, Corvus cornix ACCEPTED; BOU-split 2002, BirdLife niet)",
     "status": "wintergast bevestigd (Sovon 2–4 broedparen 2025; winter 50–80; doortrek 1–100)",
     "maanden": "OPEN B17-1",
-    "maten": "spanwijdte voorstel ca. 85–100; lengte OPEN B17-3; gewicht OPEN B17-4",
-    "kleden": "voorstel volwassen/juveniel; jaarling OPEN B17-2",
-    "leefwijze": "voorstellen eieren, broedduur, nestjongen, dieet, gedrag, trek",
+    "maten": "ca. 45–50 cm en ca. 85–100 cm (VB + IAA, §1.1); gewicht 370–600 g verborgen via guideReview; Oiseaux.net 48–54 cm apart",
+    "kleden": "Volwassen en Juveniel gecorrigeerd; Jaarling leeg (B17-2)",
+    "leefwijze": "Sovon 3–6 eieren, 17–22 dagen, 30–36 dagen; nest, dieet, gedrag, trek en roep volgens VB/Sovon",
     "hybriden": "grens onderstaart/dijen (Duquet 2012); tweede detailbron OPEN B17-5",
-    "schermcheck": "NOT TESTED"
+    "schermcheck": "PASS lokaal 320/390",
+    "herkenning": "GECORRIGEERD B17-R1 (typisch kleed, vergelijking met geheel zwarte Zwarte Kraai in tekst, hybridegrens als aanvullend controlepunt, slijtage, geslacht)",
+    "leefgebied": "Waar: zeer schaarse wintergast en incidentele broedvogel met aantallen en periode; 'oosten' vervallen; filters ongewijzigd",
+    "kennisprofiel": "NIET TOEGESTAAN (KB-01: geen gidsfoto); historie en trend alleen in het dossier (B17-10)",
+    "vergelijking": "beide richtingen alleen terugvalweergave, geen blok (B17-9/B16-4)"
    },
    "open": [
     "B17-1",
     "B17-2",
-    "B17-3",
-    "B17-4",
     "B17-5",
     "B17-6",
     "B17-7",
+    "B17-8",
+    "B17-9",
+    "B17-10",
     "B16-4"
    ],
-   "status_catalogus": "REVIEWPAKKET B17 — wacht op onafhankelijke controle en eigenaarakkoord vóór datawijziging"
+   "status_catalogus": "B17-R1 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE"
   }
  },
  "opgeloste_punten": [

@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude · basis `704a9c3c5afe25eec0531a92b1dd44799d2602b9` |
 | Werkelijke vaste basis (teruggelezen 14-12-2026, Vercel) | 1.27.225 · `33b51951f96ca92c6d7d293b2bb9c0bdd3339da9` · `dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej` (READY), sp001–sp022. T5/T6 PASS volgens #511 en #512 (comments 7704142312, 7704224908, 7704229267) |
 | sp023 in de app | soortrecord en Leefwijze op 1.27.225 **gelijk** aan de catalogustak. Geen kennisprofiel, geen vergelijkingsblok, geen suggesties ("Vergelijk met…") |
-| Status | **REVIEWPAKKET — voorstellen, geen datawijziging.** 22/597 geaccepteerd; sp023 niet behandeld als data |
+| Status | **B17-R1 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE** (§7). Het reviewpakket (§1–§6) is onafhankelijk beoordeeld; de eigenaar heeft de gerichte correcties goedgekeurd. 22/597 geaccepteerd |
 
 ## 0. Werkwijzebronnen
 
@@ -121,3 +121,104 @@ Legenda conclusie: **B** = bevestigd · **C** = corrigeren (voorstel) · **O** =
 - **Bronbewijs:** §2–§4. Live gelezen: Sovon, GBIF, Van Manen 2017 en Duquet 2012. Opgeslagen kopieën: Vogelbescherming (13-12), BTO (14-12) en Giammarino 2012. Fragmenten: RSPB, OIS en Naturalis.
 - **Lokaal datavergelijk:** sp023-record en -Leefwijze op 1.27.225 `33b5195` zijn byte-gelijk aan de catalogustak. Geen kennisprofiel; 0 vergelijkingsblokken.
 - **Schermcontrole:** **NOT TESTED** in deze ronde. Geen app- of toesteltest uitgevoerd of geclaimd.
+
+## 7. B17-R1 · gerichte correcties (14-12-2026)
+
+Basis `16a24dd4da22cec2b7865575cfccbea943b32437`: lokaal = remote = PR-head, werkboom schoon, writerclaim Claude. Alleen sp023 in soortrecord en Leefwijze. Vaste app (1.27.225) en `APP_VERSION` ongewijzigd.
+
+### 7.1 Kennisprofiel: niet toegestaan
+
+KB-01 (eigenaarsbesluit 10-11-2026, `tests/test_kennisbaseline.mjs`): een profiel mag alleen bij een soort met gidsfoto. sp023 heeft geen gidsfoto (geen `GUIDE_PHOTOS`, `GUIDE_HEROES`, `GUIDE_PLUMAGE` of `GUIDE_POSES`). Daarom komt er geen profiel.
+
+Verdeling van de geverifieerde tekst:
+
+| Tekst | Plaats |
+|---|---|
+| Kenmerken, kleed, hybridegrens, slijtage, geslacht | `fieldmarks`, `plumage.adult_m`, `plumage.juv` |
+| Huidige NL-status, aantallen met periode, broedgevallen, hybride paren | `distribution` (Waar) |
+| Broedbiologie, nest, dieet, gedrag, trek, roep | Leefwijze |
+| Bronnen, maatregel, verborgen gewicht | `guideReview` (bestaand veld, zelfde vorm als sp016–sp020) |
+| **Alleen in het dossier:** historische overwintering (§3 #6), trend niet-broedvogels (§3 #7), taxonomische notitie (§3 #1), verspreiding elders (§3 #8), Knief e.a. 2019 (genetica), bronverschillen | dit dossier; pas zichtbaar na een gidsfoto en een kennisprofiel |
+
+### 7.2 Oud → nieuw
+
+| Veld (scherm) | Oud | Nieuw | Bron (regio · leeftijd/kleed · voorbehoud) |
+|---|---|---|---|
+| `nameSci` | *Corvus cornix* | **ongewijzigd** | Sovon voert *C. cornix* (Bonte Kraai op stats.sovon.nl 15673); Vogelbescherming *C. corone cornix*. De algemene splitsingsclaim (§3 #1) vervalt |
+| `fieldmarks` (Overzicht · Snel herkennen) | "Grijs lichaam, zwarte kop/vleugels/staart." | "Grijze mantel, rug en onderzijde tegenover zwarte kop, keel, bovenborst, vleugels en staart. Zelfde formaat en bouw als de Zwarte Kraai, die typisch geheel zwart is. Kleurverschillen zijn het best te zien bij goed licht; de roep is gelijk en helpt niet bij het onderscheid." | VB (NL; "lichtgrijze rug, mantel en buik contrasteren met zwarte kop, vleugels en staart"); Duquet 2012 (Europa; adult); BTO Bird Table 111 (VK; "same size and build"); Oiseaux.net (zelfde silhouet; contrast slecht te zien bij slecht licht); VB (roep gelijk) |
+| `size.length` | 45–47 cm | **ca. 45–50 cm** | §1.1: VB 44–51 cm (NL) en Irish Aviation Authority, *Bird & Wildlife Strike Management at Aerodromes*, Issue 1, maart 2021, §4.6 p. 16: "Length 44-51cm, wingspan 84-100cm" (Ierland). Gemiddelde 44–51, stap 5. **Apart:** Oiseaux.net "Taille 48 à 54 cm", niet gebruikt |
+| `size.wingspan` | 93–104 cm | **ca. 85–100 cm** | VB 84–100 en IAA 84–100 cm; Oiseaux.net ook 84–100 |
+| `size.weight` | 370–600 g, zichtbaar | 370–600 g **verborgen** via `guideReview.dimensions = ['length','wingspan']` | geen herleidbare bron. Oiseaux.net "Poids 450 à 426.5 g" is incoherent en niet gebruikt; BTO Key Stats noemt alleen "505g" (zonder bereik). Geen nieuw bereik |
+| `plumage.adult_m` (Herkenning · Volwassen) | "Zwarte kop, keel, vleugels en staart; grijs lichaam en buik" | Wat er nu staat:<br>- zwart kop/keel/bovenborst/vleugels/staart; grijze mantel, rug en onderzijde;<br>- bij twijfel en goed zicht: onderstaartdekveren, dijbevedering en in vlucht de kleine en middelste ondervleugeldekveren grijs bij een typische Bonte Kraai;<br>- zwarte vlekken daar kunnen op een hybride wijzen; een typisch bont kleed bewijst geen genetische zuiverheid;<br>- bij onvoldoende zicht: "Bonte Kraai, hybride niet uitgesloten";<br>- slijtage maakt het grijs bruiniger;<br>- geslachten gelijk; vleugellengte alleen niet betrouwbaar | Duquet 2012 (Europa; adult; hybridetypen volgens Saino & Villa 1992); Knief e.a. 2019 (Europese hybridezones; 14 van 49 vogels met het lichte genotype toch intermediair; genoomwijde genenstroom reikt verder dan de zichtbare zone); Giammarino e.a. 2012 (NW-Italië, 159 vogels, DNA/gonaden; kleed niet verschillend per geslacht; vleugel man 317 mm (290–340,5), vrouw 302 mm (267–320), alle leeftijden samen; leeftijd vereist vóór gebruik van maten) |
+| Badge Volwassen | geen | "Man en vrouw lijken op elkaar" (`guideReview.similarSexes`) | Giammarino 2012: "sexually monomorphic in plumage" |
+| `plumage.juv` | "Matter; minder contrasterend grijs" | "Grijs van de bovendelen bruiner en minder egaal dan bij volwassen vogels; de zwarte keelstreepjes zijn minder duidelijk. Let op: ook volwassen veren worden door slijtage bruiniger." | Duquet 2012 (juveniel; één detailbron, B17-6) |
+| `plumage.jaarling` | leeg | **leeg** | geen toepasbare soortbron (B17-2) |
+| `distribution` (Waar) | "…meer in het noorden en oosten" | Wat er nu staat:<br>- zeer schaarse wintergast en incidentele broedvogel;<br>- overwinteraars vooral in de noordelijke provincies, doorgaans losse vogels; geschat wintermaximum 50–80 (2012/13–2014/15);<br>- broedgevallen vooral op de Waddeneilanden (2–4 paren in 2025), volgens Sovon vaak gemengde paren met de Zwarte Kraai of vogels met hybride kenmerken.<br>"oosten" vervalt | Sovon 15673 (NL; live 14-12-2026, geen versiedatum): "2-4 (2025)", "50-80 (2012/13-2014/15)", broedgevallen "meestal op de Waddeneilanden", telrichtlijn "Nederlandse broedvogels vertonen vaak hybride kenmerken". VB (NL): overwinteraars "vooral in de noordelijke provincies", "vooral om solitaire vogels" |
+| `status`, `months`, `frequency`, `breeding`, `regions` | — | **ongewijzigd** | zie B17-1 |
+| Leefwijze `eggs` | 4–6 | **Meestal 3–6** | Sovon (NL broedbiologie) |
+| Leefwijze `incubation` | 18–20 dagen | **17–22 dagen** | Sovon |
+| Leefwijze `fledging` (tegel "Jongen in nest") | 28–35 dagen | **30–36 dagen** (nestjongenperiode) | Sovon: "nestjongenperiode 30-36 dagen, jongen na uitvliegen nog tot 5 weken verzorgd" |
+| Leefwijze `nest` | "Takkennest in een boom" | Wat er nu staat:<br>- nest meestal boven in een boom; het mannetje brengt materiaal aan, het vrouwtje bouwt;<br>- in Nederland meestal in open tot halfopen terrein, doorgaans agrarisch cultuurland of duingebied | VB (algemeen); Sovon (NL-situatie) |
+| Leefwijze `diet` | "Alleseter: aas, afval, schelpdieren en eieren" | "Alleseter en opportunist: insecten, aas, kleine zoogdieren, slakken, aangespoelde zeedieren en menselijk afval." | VB. "Eieren" en "schelpdieren" vervallen: niet gelezen |
+| Leefwijze `behaviour` | "Langs de kust; vormt soms gemengde paren met de Zwarte Kraai" | "Territoriaal. Het vrouwtje broedt, beide ouders voeren de jongen; na het uitvliegen worden de jongen nog tot 5 weken verzorgd. Families gaan meestal laat in de zomer uiteen." | VB; Sovon (5 weken). Gemengde paren staan nu onder Waar (Sovon) |
+| Leefwijze `migration` | "Wintergast uit Scandinavië en Oost-Europa (okt–mrt); zeer zelden broedvogel" | "Sterke vlieger en dagtrekker. Wintergasten uit Scandinavië komen in de late herfst en winter. Zeer zelden broedvogel in Nederland; elders zijn zuidelijkere populaties vaker standvogel." | VB ("dagtrekker"; Scandinavische vogels "in de late herfst en winter"). "Oost-Europa" en "okt–mrt" vervallen. Elders en NL in aparte zinnen |
+| Leefwijze `voice` | "Rauw \"kraa\", als de Zwarte Kraai" | "Gelijk aan de Zwarte Kraai: het typische "kraaah, kraaah". Niet bruikbaar om beide te onderscheiden." | VB |
+| `period` | apr–jun | **ongewijzigd** | VB (begin april tot juni), Sovon (eileg april of begin mei) |
+
+**Bronverschillen (alleen in het dossier):**
+
+| Onderwerp | Bronnen en keuze |
+|---|---|
+| Eieren | VB 4–6, soms 7; Sovon 3–6 (gebruikt); BTO 3–6 (2–7); Oiseaux.net tekst 4–6, tabel 4–5 |
+| Broedduur | VB 17–20; Sovon 17–22 (gebruikt); BTO 18–19 |
+| Jongen | VB "Na 3-5 weken zijn jongen vliegvlug" (vliegvlug); Sovon nestjongenperiode 30–36 dagen (gebruikt in de tegel "Jongen in nest"); BTO uitvliegen 28–30; Oiseaux.net 32 en 34 dagen |
+| Dijen | Duquet: bij zuivere vogels "culottes" zonder zwarte markering. Oiseaux.net noemt de "tibias" zwart. **Tegenstrijdig**; de app noemt de dijbevedering alleen als aanvullend controlepunt (eigenaarbesluit). B17-8 |
+| Wintertrend | Sovon 15673, twee keer gelezen (14-12-2026): niet-broedvogels vanaf 1980 significante afname, meer dan 5% per jaar; laatste 12 jaar "geen trend aantoonbaar (~)". Gelijk aan de onafhankelijke lezing. Niet zichtbaar: er is geen kennisprofiel |
+
+### 7.3 Schermbewijs (lokaal, catalogustak, Chromium)
+
+Route: Soorten → zoeken "Bonte Kraai" → lijstrij sp023 → soortkaart. 320 en 390 px, dezelfde route en toestand vóór (`16a24dd`) en na.
+
+| Scherm | Vóór | Na (320 en 390 gelijk) |
+|---|---|---|
+| Overzicht · Snel herkennen | "Grijs lichaam, zwarte kop/vleugels/staart." | nieuwe `fieldmarks` zichtbaar |
+| Overzicht · tegels | Lengte 45–47 cm · Spanwijdte 93–104 cm · **Gewicht 370–600 g** · Broedperiode apr – jun | Lengte ca. 45–50 cm · Spanwijdte ca. 85–100 cm · Broedperiode apr – jun. **Gewicht niet meer zichtbaar** |
+| Herkenning | Volwassen en Juveniel met de oude tekst | Wat er nu staat:<br>- Volwassen met badge "Man en vrouw lijken op elkaar" en de nieuwe tekst;<br>- Juveniel met de nieuwe tekst;<br>- geen kaart Jaarling |
+| Leefwijze | oude waarden | Wat er nu staat:<br>- Eieren "Meestal 3–6", Broedduur 17–22 dagen, Jongen in nest 30–36 dagen, Broedsels 1;<br>- nest, voedsel, gedrag, trek en roep nieuw;<br>- "Wanneer in Nederland" blijft "januari, februari, maart, april, oktober, november, december" (B17-1) |
+| Waar | oude verspreiding | nieuwe verspreiding; filters Boerenland, Kust, Polder ongewijzigd |
+| Fouten en overloop | 0 paginafouten, geen overloop | 0 paginafouten, geen overloop |
+
+Bewijs: `b17/r1/voor/` en `b17/r1/na/` (`sp023-{overzicht,herkenning,status,waar}-{voor,na}-{320,390}.png`, `veldbewijs-{voor,na}.json` met de getoonde tekst per scherm).
+
+### 7.4 Vergelijking per richting (320 en 390, vóór = na)
+
+| Richting | Route | Wat de app toont |
+|---|---|---|
+| sp023 → sp022 | soortkaart Bonte Kraai → "Vergelijk met…" (geen eerste suggestie) → soortkiezer → Zwarte Kraai | vergelijkingspaneel met 5 rollen (Portret, Mannetje, Vrouwtje, In vlucht, Juveniel). Tekst: "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd." Dat is de terugvalweergave: **er is geen vergelijkingsblok voor dit paar** |
+| sp022 → sp023 | soortkaart Zwarte Kraai → "Vergelijk met Roek" (eerste suggestie, ongewijzigd) → "Wijzig soort" → Bonte Kraai | dezelfde terugvalweergave, 5 rollen. Geen eigen blok |
+| Suggestievolgorde | sp022: Roek, Kauw, Raaf (vóór = na); sp023: geen | ongewijzigd |
+
+Ontbrekende stap: een eigen vergelijkingsblok Bonte ↔ Zwarte Kraai, voorstel B16-4/B17-9. De vergelijking staat nu alleen als tekst in de sp023-kenmerken en het Volwassen-kleed. Bewijs: `b17/r1/{voor,na}/vergelijking-*.json` en `sp023-sp022-r0-*` / `sp022-sp023-r0-*`.
+
+### 7.5 Controles
+
+| Controle | Uitkomst |
+|---|---|
+| 597-vergelijking t.o.v. `16a24dd` | Wat er verschilt:<br>- soortrecords: alleen sp023 (aanbevelingsrecord);<br>- suggesties en vergelijkingsdata: 0 verschillen;<br>- kaart: 0.<br><br>Diff: alleen `species.js`, `species_life.json` en `speciesLife.js` |
+| Generatoren | `build_life.py`: alleen sp023. `build_knowledge.py --check`: 108 profielen, 515 bronnen, gelijk |
+| Node `tests/*.mjs` | 76/76 PASS |
+| Browser (eerste run) | **14/14 PASS**:<br>- `kennisbaseline_browser` (KBB-01..08), `soortaudit_browser` (101);<br>- `species_data` (I1–I5), `species_detail` (H2–H4), `shared_species_detail`, `species_catalog_baseline`;<br>- `guide_search_update`, `lookalike_r11_browser`, `f3_rev2_r01_browser`;<br>- `species_redesign`, `season_filter` (I6), `aviandra_month_map`, `fot_wee_ux` (35/35), `guide_3d_comparison` |
+| CI | zie PR-checks op de eind-SHA |
+
+### 7.6 Open punten na R1
+
+| ID | Punt |
+|---|---|
+| B17-1 | Maanden okt–apr zichtbaar via `months`/statusregel ("Wintergast · oktober–april") en de maandbalk; actuele vertrekmaand maart of april onbewezen. Bewust ongewijzigd |
+| B17-2 | Jaarling leeg (geen soortbron) |
+| B17-5 | Hybridegrens onderstaart/dijen: detailbron Duquet; Knief bevestigt de variatie, niet de veldregel |
+| B17-6 | Juveniel: één bron |
+| B17-7 | LPO en ANWB NOT TESTED; RSPB en Naturalis alleen als fragment; IAA als opgeslagen kopie |
+| B17-8 | Dijen: Duquet (grijs bij zuiver) tegen Oiseaux.net ("tibias" zwart) |
+| B17-9 / B16-4 | Geen vergelijkingsblok Bonte ↔ Zwarte Kraai; geen suggestie |
+| B17-10 | Kennisprofiel geblokkeerd door KB-01 (geen gidsfoto); historie, trend en verspreiding elders alleen in het dossier |

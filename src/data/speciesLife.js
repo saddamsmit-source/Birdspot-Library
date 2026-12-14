@@ -322,17 +322,17 @@ export const LIFE = Object.freeze({
  "sp023": {
   "breeding": {
    "period": "apr–jun",
-   "nest": "Takkennest in een boom",
-   "eggs": "4–6",
-   "incubation": "18–20 dagen",
-   "fledging": "28–35 dagen",
+   "nest": "Nest meestal boven in een boom; het mannetje brengt materiaal aan, het vrouwtje bouwt. In Nederland meestal in open tot halfopen terrein, doorgaans agrarisch cultuurland of duingebied.",
+   "eggs": "Meestal 3–6",
+   "incubation": "17–22 dagen",
+   "fledging": "30–36 dagen",
    "broods": "1",
    "months": "apr-jun"
   },
-  "diet": "Alleseter: aas, afval, schelpdieren en eieren",
-  "behaviour": "Langs de kust; vormt soms gemengde paren met de Zwarte Kraai",
-  "migration": "Wintergast uit Scandinavië en Oost-Europa (okt–mrt); zeer zelden broedvogel",
-  "voice": "Rauw \"kraa\", als de Zwarte Kraai"
+  "diet": "Alleseter en opportunist: insecten, aas, kleine zoogdieren, slakken, aangespoelde zeedieren en menselijk afval.",
+  "behaviour": "Territoriaal. Het vrouwtje broedt, beide ouders voeren de jongen; na het uitvliegen worden de jongen nog tot 5 weken verzorgd. Families gaan meestal laat in de zomer uiteen.",
+  "migration": "Sterke vlieger en dagtrekker. Wintergasten uit Scandinavië komen in de late herfst en winter. Zeer zelden broedvogel in Nederland; elders zijn zuidelijkere populaties vaker standvogel.",
+  "voice": "Gelijk aan de Zwarte Kraai: het typische “kraaah, kraaah”. Niet bruikbaar om beide te onderscheiden."
  },
  "sp024": {
   "breeding": {

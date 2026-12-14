@@ -1,0 +1,62 @@
+{
+ "sp023": {
+  "390": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "maten.length": true,
+    "maten.wingspan": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "texts": {
+    "overzicht": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Bonte Kraai Corvus cornix · Hooded Crow Wintergast KRAAIEN Vergelijk met… Kies een tweede soort Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Grijze mantel, rug en onderzijde tegenover zwarte kop, keel, bovenborst, vleugels en staart. Zelfde formaat en bouw als de Zwarte Kraai, die typisch geheel zwart is. Kleurverschillen zijn het best te zien bij goed licht; de roep is gelijk en helpt niet bij het onderscheid. Herkenningskenmerken Lengte ca. 45–50 cm Spanwijdte ca. 85–100 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+    "maten": "Lengte ca. 45–50 cm Spanwijdte ca. 85–100 cm Broedperiode apr – jun",
+    "herkenning": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Zwarte kop, keel, bovenborst, vleugels en staart; grijze mantel, rug en onderzijde. Bij twijfel, en bij goed zicht: onderstaartdekveren en dijbevedering, en in vlucht de kleine en middelste ondervleugeldekveren zijn bij een typische Bonte Kraai grijs. Zwarte vlekken in deze normaal grijze delen kunnen op een hybride met de Zwarte Kraai wijzen; een typisch bont kleed bewijst geen genetische zuiverheid. Bij onvoldoende zicht: \"Bonte Kraai, hybride niet uitgesloten\". Door slijtage kan het grijs bruiniger worden. Mannetje en vrouwtje hebben hetzelfde kleed; vleugellengte alleen geeft geen betrouwbare geslachtsbepaling. + Eigen foto · Volwassen Juveniel Grijs van de bovendelen bruiner en minder egaal dan bij volwassen vogels; de zwarte keelstreepjes zijn minder duidelijk. Let op: ook volwassen veren worden door slijtage bruiniger. + Eigen foto · Juveniel Eigen gidsfoto’s In vlucht + Eigen foto · In vlucht Zang en roep ZANG EN ROEP Gelijk aan de Zwarte Kraai: het typische “kraaah, kraaah”. Niet bruikbaar om beide te onderscheiden. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+    "status": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · januari, februari, maart, april, oktober, november, december Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Wintergast Hoe vaak Zeldzaam Broeden Broedt soms BROEDEN apr–jun Eieren Meestal 3–6 Broedduur 17–22 dagen Jongen in nest 30–36 dagen Broedsels per jaar 1 Nest meestal boven in een boom; het mannetje brengt materiaal aan, het vrouwtje bouwt. In Nederland meestal in open tot halfopen terrein, doorgaans agrarisch cultuurland of duingebied. Voedsel Alleseter en opportunist: insecten, aas, kleine zoogdieren, slakken, aangespoelde zeedieren en menselijk afval. Gedrag Territoriaal. Het vrouwtje broedt, beide ouders voeren de jongen; na het uitvliegen worden de jongen nog tot 5 weken verzorgd. Families gaan meestal laat in de zomer uiteen. Trek Sterke vlieger en dagtrekker. Wintergasten uit Scandinavië komen in de late herfst en winter. Zeer zelden broedvogel in Nederland; elders zijn zuidelijkere populaties vaker standvogel.",
+    "waar": "Bonte Kraai Corvus cornix Wintergast Verspreiding in Nederland · jaarrond Jaarrondkaart Maandgegevens zijn nog niet beschikbaar. Nederland · 2020–2025 Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Alle seizoenen samen. Ook in een leeg vak kan de soort voorkomen. Vaak bezochte plekken kunnen meer openbare meldingen hebben. Bron en kaartdekking Openbare meldingen per vak · Nederland · 2020–2025 · vakken van circa 24 km Teken Openbare meldingen per vak 0–4 · geen stip 5–24 25–99 100–499 500 of meer Grotere stippen gaan van geel naar rood bij meer meldingen. Elke stip staat midden in het vak. Alle seizoenen samen. Ook in een leeg vak kan de soort voorkomen. Vaak bezochte plekken kunnen meer openbare meldingen hebben. EOD – eBird Observation Dataset via GBIF · CC BY 4.0 · Natural Earth (publiek domein) Leefgebied Boerenland Kust Polder Zeer schaarse wintergast en incidentele broedvogel. Overwinteraars worden vooral in de noordelijke provincies gezien, doorgaans als losse vogels; geschat wintermaximum 50–80 vogels (2012/13–2014/15). Incidentele broedgevallen vooral op de Waddeneilanden (2–4 paren in 2025), volgens Sovon vaak gemengde paren met de Zwarte Kraai of vogels met hybride kenmerken. Toon op de kaart"
+   },
+   "fails": []
+  },
+  "320": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "maten.length": true,
+    "maten.wingspan": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "texts": {
+    "overzicht": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Bonte Kraai Corvus cornix · Hooded Crow Wintergast KRAAIEN Vergelijk met… Kies een tweede soort Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Grijze mantel, rug en onderzijde tegenover zwarte kop, keel, bovenborst, vleugels en staart. Zelfde formaat en bouw als de Zwarte Kraai, die typisch geheel zwart is. Kleurverschillen zijn het best te zien bij goed licht; de roep is gelijk en helpt niet bij het onderscheid. Herkenningskenmerken Lengte ca. 45–50 cm Spanwijdte ca. 85–100 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+    "maten": "Lengte ca. 45–50 cm Spanwijdte ca. 85–100 cm Broedperiode apr – jun",
+    "herkenning": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Zwarte kop, keel, bovenborst, vleugels en staart; grijze mantel, rug en onderzijde. Bij twijfel, en bij goed zicht: onderstaartdekveren en dijbevedering, en in vlucht de kleine en middelste ondervleugeldekveren zijn bij een typische Bonte Kraai grijs. Zwarte vlekken in deze normaal grijze delen kunnen op een hybride met de Zwarte Kraai wijzen; een typisch bont kleed bewijst geen genetische zuiverheid. Bij onvoldoende zicht: \"Bonte Kraai, hybride niet uitgesloten\". Door slijtage kan het grijs bruiniger worden. Mannetje en vrouwtje hebben hetzelfde kleed; vleugellengte alleen geeft geen betrouwbare geslachtsbepaling. + Eigen foto · Volwassen Juveniel Grijs van de bovendelen bruiner en minder egaal dan bij volwassen vogels; de zwarte keelstreepjes zijn minder duidelijk. Let op: ook volwassen veren worden door slijtage bruiniger. + Eigen foto · Juveniel Eigen gidsfoto’s In vlucht + Eigen foto · In vlucht Zang en roep ZANG EN ROEP Gelijk aan de Zwarte Kraai: het typische “kraaah, kraaah”. Niet bruikbaar om beide te onderscheiden. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+    "status": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · januari, februari, maart, april, oktober, november, december Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Wintergast Hoe vaak Zeldzaam Broeden Broedt soms BROEDEN apr–jun Eieren Meestal 3–6 Broedduur 17–22 dagen Jongen in nest 30–36 dagen Broedsels per jaar 1 Nest meestal boven in een boom; het mannetje brengt materiaal aan, het vrouwtje bouwt. In Nederland meestal in open tot halfopen terrein, doorgaans agrarisch cultuurland of duingebied. Voedsel Alleseter en opportunist: insecten, aas, kleine zoogdieren, slakken, aangespoelde zeedieren en menselijk afval. Gedrag Territoriaal. Het vrouwtje broedt, beide ouders voeren de jongen; na het uitvliegen worden de jongen nog tot 5 weken verzorgd. Families gaan meestal laat in de zomer uiteen. Trek Sterke vlieger en dagtrekker. Wintergasten uit Scandinavië komen in de late herfst en winter. Zeer zelden broedvogel in Nederland; elders zijn zuidelijkere populaties vaker standvogel.",
+    "waar": "Bonte Kraai Corvus cornix Wintergast Verspreiding in Nederland · jaarrond Jaarrondkaart Maandgegevens zijn nog niet beschikbaar. Nederland · 2020–2025 Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Alle seizoenen samen. Ook in een leeg vak kan de soort voorkomen. Vaak bezochte plekken kunnen meer openbare meldingen hebben. Bron en kaartdekking Openbare meldingen per vak · Nederland · 2020–2025 · vakken van circa 24 km Teken Openbare meldingen per vak 0–4 · geen stip 5–24 25–99 100–499 500 of meer Grotere stippen gaan van geel naar rood bij meer meldingen. Elke stip staat midden in het vak. Alle seizoenen samen. Ook in een leeg vak kan de soort voorkomen. Vaak bezochte plekken kunnen meer openbare meldingen hebben. EOD – eBird Observation Dataset via GBIF · CC BY 4.0 · Natural Earth (publiek domein) Leefgebied Boerenland Kust Polder Zeer schaarse wintergast en incidentele broedvogel. Overwinteraars worden vooral in de noordelijke provincies gezien, doorgaans als losse vogels; geschat wintermaximum 50–80 vogels (2012/13–2014/15). Incidentele broedgevallen vooral op de Waddeneilanden (2–4 paren in 2025), volgens Sovon vaak gemengde paren met de Zwarte Kraai of vogels met hybride kenmerken. Toon op de kaart"
+   },
+   "fails": []
+  }
+ },
+ "_errors": {
+  "390": [],
+  "320": []
+ }
+}
