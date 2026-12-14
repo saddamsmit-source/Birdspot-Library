@@ -1,5 +1,7 @@
 # Aviandra 1.27.223 · catalogusintegratie sp001–sp021 · kandidaatbewijs
 
+> **VERVANGEN** door `CATALOGUS_INTEGRATIE_1.27.225_2026-12-14.md` (sp001–sp022, versie 1.27.225). Versie .223 is ook op #515 gebruikt en is geen release-identiteit meer.
+
 | | |
 |---|---|
 | PR / tak | #511 · `claude/aviandra-catalogus-integratie-20261211` · writerclaim Claude |

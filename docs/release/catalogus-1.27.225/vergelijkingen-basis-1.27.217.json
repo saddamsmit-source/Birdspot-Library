@@ -1,0 +1,814 @@
+{
+ "sp016:sp020-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Middelste Bonte Specht",
+  "rollen": 6,
+  "missing": [
+   "Lichte dwarsbanden, geen grote schoudervlek",
+   "Niet rood",
+   "Mannetje: rode kruin"
+  ],
+  "n": 33,
+  "overflow": false,
+  "errors": []
+ },
+ "sp020:sp016-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Grote Bonte Specht",
+  "rollen": 6,
+  "missing": [
+   "Lichte dwarsbanden, geen grote schoudervlek",
+   "Niet rood",
+   "Mannetje: rode kruin"
+  ],
+  "n": 33,
+  "overflow": false,
+  "errors": []
+ },
+ "sp006:sp007-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Havik",
+  "rollen": 5,
+  "missing": [
+   "In doorgaande vlucht puntigere vleugels",
+   "Lang; bij het bidden vaak waaiervormig gespreid",
+   "Hangt biddend stil; rustige, ondiepe vleugelslag"
+  ],
+  "n": 34,
+  "overflow": false,
+  "errors": []
+ },
+ "sp007:sp006-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Sperwer",
+  "rollen": 5,
+  "missing": [
+   "In doorgaande vlucht puntigere vleugels",
+   "Lang; bij het bidden vaak waaiervormig gespreid",
+   "Hangt biddend stil; rustige, ondiepe vleugelslag"
+  ],
+  "n": 34,
+  "overflow": false,
+  "errors": []
+ },
+ "sp005:sp253-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Wespendief",
+  "rollen": 6,
+  "missing": [],
+  "n": 11,
+  "overflow": false,
+  "errors": []
+ },
+ "sp253:sp005-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Buizerd",
+  "rollen": 6,
+  "missing": [],
+  "n": 11,
+  "overflow": false,
+  "errors": []
+ },
+ "sp005:sp248-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Wespendief",
+  "rollen": 7,
+  "missing": [],
+  "n": 21,
+  "overflow": false,
+  "errors": []
+ },
+ "sp248:sp005-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Buizerd",
+  "rollen": 7,
+  "missing": [],
+  "n": 21,
+  "overflow": false,
+  "errors": []
+ },
+ "sp008:sp009-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Sperwer",
+  "rollen": 5,
+  "missing": [],
+  "n": 20,
+  "overflow": false,
+  "errors": []
+ },
+ "sp009:sp008-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Boomvalk",
+  "rollen": 5,
+  "missing": [],
+  "n": 20,
+  "overflow": false,
+  "errors": []
+ },
+ "sp008:sp006-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Sperwer",
+  "rollen": 5,
+  "missing": [
+   "Kop steekt ver uit; vleugels langer ten opzichte van de staart; brede 'heupen'",
+   "Duidelijk afgerond",
+   "Langzamer en krachtiger, behalve tijdens een achtervolging"
+  ],
+  "n": 23,
+  "overflow": false,
+  "errors": []
+ },
+ "sp006:sp008-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Havik",
+  "rollen": 5,
+  "missing": [
+   "Kop steekt ver uit; vleugels langer ten opzichte van de staart; brede 'heupen'",
+   "Duidelijk afgerond",
+   "Langzamer en krachtiger, behalve tijdens een achtervolging"
+  ],
+  "n": 23,
+  "overflow": false,
+  "errors": []
+ },
+ "sp009:sp007-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Boomvalk",
+  "rollen": 4,
+  "missing": [],
+  "n": 20,
+  "overflow": false,
+  "errors": []
+ },
+ "sp007:sp009-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Sperwer",
+  "rollen": 4,
+  "missing": [],
+  "n": 20,
+  "overflow": false,
+  "errors": []
+ },
+ "sp016:sp017-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Middelste Bonte Specht",
+  "rollen": 4,
+  "missing": [
+   "Witte schoudervlekken",
+   "Roze, met gestreepte flanken",
+   "Rode kruin in alle kleden"
+  ],
+  "n": 33,
+  "overflow": false,
+  "errors": []
+ },
+ "sp017:sp016-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Grote Bonte Specht",
+  "rollen": 4,
+  "missing": [
+   "Witte schoudervlekken",
+   "Roze, met gestreepte flanken",
+   "Rode kruin in alle kleden"
+  ],
+  "n": 33,
+  "overflow": false,
+  "errors": []
+ },
+ "sp017:sp020-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Grote Bonte Specht",
+  "rollen": 5,
+  "missing": [
+   "Mannetje: rode nekvlek"
+  ],
+  "n": 23,
+  "overflow": false,
+  "errors": []
+ },
+ "sp020:sp017-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Grote Bonte Specht",
+  "rollen": 5,
+  "missing": [
+   "Mannetje: rode nekvlek"
+  ],
+  "n": 23,
+  "overflow": false,
+  "errors": []
+ },
+ "sp018:sp019-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Groene Specht",
+  "rollen": 4,
+  "missing": [],
+  "n": 17,
+  "overflow": false,
+  "errors": []
+ },
+ "sp019:sp018-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Zwarte Specht",
+  "rollen": 4,
+  "missing": [],
+  "n": 17,
+  "overflow": false,
+  "errors": []
+ },
+ "sp010:sp011-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Zwarte Wouw",
+  "rollen": 4,
+  "missing": [],
+  "n": 30,
+  "overflow": false,
+  "errors": []
+ },
+ "sp011:sp010-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Rode Wouw",
+  "rollen": 4,
+  "missing": [],
+  "n": 30,
+  "overflow": false,
+  "errors": []
+ },
+ "sp012:sp255-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Velduil",
+  "rollen": 4,
+  "missing": [],
+  "n": 10,
+  "overflow": false,
+  "errors": []
+ },
+ "sp255:sp012-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Kerkuil",
+  "rollen": 4,
+  "missing": [],
+  "n": 10,
+  "overflow": false,
+  "errors": []
+ },
+ "sp113:sp019-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Groene Specht",
+  "rollen": 4,
+  "missing": [],
+  "n": 1,
+  "overflow": false,
+  "errors": []
+ },
+ "sp019:sp113-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Zwarte Specht",
+  "rollen": 4,
+  "missing": [],
+  "n": 1,
+  "overflow": false,
+  "errors": []
+ },
+ "sp007:sp008-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Sperwer",
+  "rollen": 5,
+  "missing": [
+   "Kop steekt weinig uit; korte, rechthoekige vleugels",
+   "Recht afgesneden hoeken",
+   "Snelle slagen met korte glijstukken"
+  ],
+  "n": 13,
+  "overflow": false,
+  "errors": []
+ },
+ "sp008:sp007-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Sperwer",
+  "rollen": 5,
+  "missing": [
+   "Kop steekt weinig uit; korte, rechthoekige vleugels",
+   "Recht afgesneden hoeken",
+   "Snelle slagen met korte glijstukken"
+  ],
+  "n": 13,
+  "overflow": false,
+  "errors": []
+ },
+ "sp002:sp003-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Holenduif",
+  "rollen": 5,
+  "missing": [
+   "Vergelijk de vleugeltekening en de staart."
+  ],
+  "n": 11,
+  "overflow": false,
+  "errors": []
+ },
+ "sp003:sp002-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Houtduif",
+  "rollen": 5,
+  "missing": [
+   "Vergelijk de vleugeltekening en de staart."
+  ],
+  "n": 11,
+  "overflow": false,
+  "errors": []
+ },
+ "sp002:sp004-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Holenduif",
+  "rollen": 4,
+  "missing": [],
+  "n": 1,
+  "overflow": false,
+  "errors": []
+ },
+ "sp004:sp002-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Zomertortel",
+  "rollen": 4,
+  "missing": [],
+  "n": 1,
+  "overflow": false,
+  "errors": []
+ },
+ "sp003:sp004-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Houtduif",
+  "rollen": 4,
+  "missing": [],
+  "n": 1,
+  "overflow": false,
+  "errors": []
+ },
+ "sp004:sp003-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Zomertortel",
+  "rollen": 4,
+  "missing": [],
+  "n": 1,
+  "overflow": false,
+  "errors": []
+ },
+ "sp022:sp025-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Roek",
+  "rollen": 5,
+  "missing": [],
+  "n": 2,
+  "overflow": false,
+  "errors": []
+ },
+ "sp025:sp022-390": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Zwarte Kraai",
+  "rollen": 5,
+  "missing": [],
+  "n": 2,
+  "overflow": false,
+  "errors": []
+ },
+ "sp026:sp021-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Pestvogel",
+  "rollen": 4,
+  "missing": [
+   "Vleugel",
+   "Klein blauw veld met donkere dwarsbandjes.",
+   "Breed wit veld in de handvleugel.",
+   "Silhouet",
+   "Kortere zwarte staart en witte stuit.",
+   "Lange, smalle staart die ver achter het lichaam uitsteekt.",
+   "Kijk eerst naar staartlengte en vleugeltekening. De witte stuit van de Gaai is het best van achteren te zien."
+  ],
+  "n": 7,
+  "overflow": false,
+  "errors": []
+ },
+ "sp021:sp026-390": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met…",
+  "rollen": 4,
+  "missing": [
+   "Vleugel",
+   "Klein blauw veld met donkere dwarsbandjes.",
+   "Breed wit veld in de handvleugel.",
+   "Silhouet",
+   "Kortere zwarte staart en witte stuit.",
+   "Lange, smalle staart die ver achter het lichaam uitsteekt.",
+   "Kijk eerst naar staartlengte en vleugeltekening. De witte stuit van de Gaai is het best van achteren te zien."
+  ],
+  "n": 7,
+  "overflow": false,
+  "errors": []
+ },
+ "sp016:sp020-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Middelste Bonte Specht",
+  "rollen": 6,
+  "missing": [
+   "Lichte dwarsbanden, geen grote schoudervlek",
+   "Niet rood",
+   "Mannetje: rode kruin"
+  ],
+  "n": 33,
+  "overflow": false,
+  "errors": []
+ },
+ "sp020:sp016-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Grote Bonte Specht",
+  "rollen": 6,
+  "missing": [
+   "Lichte dwarsbanden, geen grote schoudervlek",
+   "Niet rood",
+   "Mannetje: rode kruin"
+  ],
+  "n": 33,
+  "overflow": false,
+  "errors": []
+ },
+ "sp006:sp007-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Havik",
+  "rollen": 5,
+  "missing": [
+   "In doorgaande vlucht puntigere vleugels",
+   "Lang; bij het bidden vaak waaiervormig gespreid",
+   "Hangt biddend stil; rustige, ondiepe vleugelslag"
+  ],
+  "n": 34,
+  "overflow": false,
+  "errors": []
+ },
+ "sp007:sp006-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Sperwer",
+  "rollen": 5,
+  "missing": [
+   "In doorgaande vlucht puntigere vleugels",
+   "Lang; bij het bidden vaak waaiervormig gespreid",
+   "Hangt biddend stil; rustige, ondiepe vleugelslag"
+  ],
+  "n": 34,
+  "overflow": false,
+  "errors": []
+ },
+ "sp005:sp253-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Wespendief",
+  "rollen": 6,
+  "missing": [],
+  "n": 11,
+  "overflow": false,
+  "errors": []
+ },
+ "sp253:sp005-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Buizerd",
+  "rollen": 6,
+  "missing": [],
+  "n": 11,
+  "overflow": false,
+  "errors": []
+ },
+ "sp005:sp248-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Wespendief",
+  "rollen": 7,
+  "missing": [],
+  "n": 21,
+  "overflow": false,
+  "errors": []
+ },
+ "sp248:sp005-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Buizerd",
+  "rollen": 7,
+  "missing": [],
+  "n": 21,
+  "overflow": false,
+  "errors": []
+ },
+ "sp008:sp009-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Sperwer",
+  "rollen": 5,
+  "missing": [],
+  "n": 20,
+  "overflow": false,
+  "errors": []
+ },
+ "sp009:sp008-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Boomvalk",
+  "rollen": 5,
+  "missing": [],
+  "n": 20,
+  "overflow": false,
+  "errors": []
+ },
+ "sp008:sp006-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Sperwer",
+  "rollen": 5,
+  "missing": [
+   "Kop steekt ver uit; vleugels langer ten opzichte van de staart; brede 'heupen'",
+   "Duidelijk afgerond",
+   "Langzamer en krachtiger, behalve tijdens een achtervolging"
+  ],
+  "n": 23,
+  "overflow": false,
+  "errors": []
+ },
+ "sp006:sp008-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Havik",
+  "rollen": 5,
+  "missing": [
+   "Kop steekt ver uit; vleugels langer ten opzichte van de staart; brede 'heupen'",
+   "Duidelijk afgerond",
+   "Langzamer en krachtiger, behalve tijdens een achtervolging"
+  ],
+  "n": 23,
+  "overflow": false,
+  "errors": []
+ },
+ "sp009:sp007-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Boomvalk",
+  "rollen": 4,
+  "missing": [],
+  "n": 20,
+  "overflow": false,
+  "errors": []
+ },
+ "sp007:sp009-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Sperwer",
+  "rollen": 4,
+  "missing": [],
+  "n": 20,
+  "overflow": false,
+  "errors": []
+ },
+ "sp016:sp017-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Middelste Bonte Specht",
+  "rollen": 4,
+  "missing": [
+   "Witte schoudervlekken",
+   "Roze, met gestreepte flanken",
+   "Rode kruin in alle kleden"
+  ],
+  "n": 33,
+  "overflow": false,
+  "errors": []
+ },
+ "sp017:sp016-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Grote Bonte Specht",
+  "rollen": 4,
+  "missing": [
+   "Witte schoudervlekken",
+   "Roze, met gestreepte flanken",
+   "Rode kruin in alle kleden"
+  ],
+  "n": 33,
+  "overflow": false,
+  "errors": []
+ },
+ "sp017:sp020-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Grote Bonte Specht",
+  "rollen": 5,
+  "missing": [
+   "Mannetje: rode nekvlek"
+  ],
+  "n": 23,
+  "overflow": false,
+  "errors": []
+ },
+ "sp020:sp017-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Grote Bonte Specht",
+  "rollen": 5,
+  "missing": [
+   "Mannetje: rode nekvlek"
+  ],
+  "n": 23,
+  "overflow": false,
+  "errors": []
+ },
+ "sp018:sp019-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Groene Specht",
+  "rollen": 4,
+  "missing": [],
+  "n": 17,
+  "overflow": false,
+  "errors": []
+ },
+ "sp019:sp018-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Zwarte Specht",
+  "rollen": 4,
+  "missing": [],
+  "n": 17,
+  "overflow": false,
+  "errors": []
+ },
+ "sp010:sp011-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Zwarte Wouw",
+  "rollen": 4,
+  "missing": [],
+  "n": 30,
+  "overflow": false,
+  "errors": []
+ },
+ "sp011:sp010-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Rode Wouw",
+  "rollen": 4,
+  "missing": [],
+  "n": 30,
+  "overflow": false,
+  "errors": []
+ },
+ "sp012:sp255-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Velduil",
+  "rollen": 4,
+  "missing": [],
+  "n": 10,
+  "overflow": false,
+  "errors": []
+ },
+ "sp255:sp012-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Kerkuil",
+  "rollen": 4,
+  "missing": [],
+  "n": 10,
+  "overflow": false,
+  "errors": []
+ },
+ "sp113:sp019-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Groene Specht",
+  "rollen": 4,
+  "missing": [],
+  "n": 1,
+  "overflow": false,
+  "errors": []
+ },
+ "sp019:sp113-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Zwarte Specht",
+  "rollen": 4,
+  "missing": [],
+  "n": 1,
+  "overflow": false,
+  "errors": []
+ },
+ "sp007:sp008-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Sperwer",
+  "rollen": 5,
+  "missing": [
+   "Kop steekt weinig uit; korte, rechthoekige vleugels",
+   "Recht afgesneden hoeken",
+   "Snelle slagen met korte glijstukken"
+  ],
+  "n": 13,
+  "overflow": false,
+  "errors": []
+ },
+ "sp008:sp007-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Sperwer",
+  "rollen": 5,
+  "missing": [
+   "Kop steekt weinig uit; korte, rechthoekige vleugels",
+   "Recht afgesneden hoeken",
+   "Snelle slagen met korte glijstukken"
+  ],
+  "n": 13,
+  "overflow": false,
+  "errors": []
+ },
+ "sp002:sp003-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Holenduif",
+  "rollen": 5,
+  "missing": [
+   "Vergelijk de vleugeltekening en de staart."
+  ],
+  "n": 11,
+  "overflow": false,
+  "errors": []
+ },
+ "sp003:sp002-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Houtduif",
+  "rollen": 5,
+  "missing": [
+   "Vergelijk de vleugeltekening en de staart."
+  ],
+  "n": 11,
+  "overflow": false,
+  "errors": []
+ },
+ "sp002:sp004-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Holenduif",
+  "rollen": 4,
+  "missing": [],
+  "n": 1,
+  "overflow": false,
+  "errors": []
+ },
+ "sp004:sp002-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Zomertortel",
+  "rollen": 4,
+  "missing": [],
+  "n": 1,
+  "overflow": false,
+  "errors": []
+ },
+ "sp003:sp004-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Houtduif",
+  "rollen": 4,
+  "missing": [],
+  "n": 1,
+  "overflow": false,
+  "errors": []
+ },
+ "sp004:sp003-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Zomertortel",
+  "rollen": 4,
+  "missing": [],
+  "n": 1,
+  "overflow": false,
+  "errors": []
+ },
+ "sp022:sp025-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Roek",
+  "rollen": 5,
+  "missing": [],
+  "n": 2,
+  "overflow": false,
+  "errors": []
+ },
+ "sp025:sp022-320": {
+  "route": "Soorten → zoeken → soortkaart → eerste suggestie",
+  "eerste": "Vergelijk met Zwarte Kraai",
+  "rollen": 5,
+  "missing": [],
+  "n": 2,
+  "overflow": false,
+  "errors": []
+ },
+ "sp026:sp021-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met Pestvogel",
+  "rollen": 4,
+  "missing": [
+   "Vleugel",
+   "Klein blauw veld met donkere dwarsbandjes.",
+   "Breed wit veld in de handvleugel.",
+   "Silhouet",
+   "Kortere zwarte staart en witte stuit.",
+   "Lange, smalle staart die ver achter het lichaam uitsteekt.",
+   "Kijk eerst naar staartlengte en vleugeltekening. De witte stuit van de Gaai is het best van achteren te zien."
+  ],
+  "n": 7,
+  "overflow": false,
+  "errors": []
+ },
+ "sp021:sp026-320": {
+  "route": "Soorten → zoeken → soortkaart → gekozen partner",
+  "eerste": "Vergelijk met…",
+  "rollen": 4,
+  "missing": [
+   "Vleugel",
+   "Klein blauw veld met donkere dwarsbandjes.",
+   "Breed wit veld in de handvleugel.",
+   "Silhouet",
+   "Kortere zwarte staart en witte stuit.",
+   "Lange, smalle staart die ver achter het lichaam uitsteekt.",
+   "Kijk eerst naar staartlengte en vleugeltekening. De witte stuit van de Gaai is het best van achteren te zien."
+  ],
+  "n": 7,
+  "overflow": false,
+  "errors": []
+ }
+}

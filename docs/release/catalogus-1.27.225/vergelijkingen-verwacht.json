@@ -1,0 +1,1118 @@
+{
+ "sp016:sp020": {
+  "label": [
+   "Grote of middelste bonte specht?",
+   "Grote en Middelste Bonte Specht · volwassen",
+   "Grote, Kleine en Middelste Bonte Specht · in vlucht"
+  ],
+  "strings": [
+   "Koptekening",
+   "Rode jeugdkruin met zwarte onderrand; zwarte streep loopt door tot het achterhoofd",
+   "Rode kruin doorgaans zonder zwarte onderrand; halsstreep niet verbonden met het achterhoofd; oog in licht gezicht",
+   "Onderzijde",
+   "Onderstaart dof rood, minder diep dan bij volwassen vogels; flanken minder gestreept",
+   "Roze onderstaart; flanken en buik duidelijker gestreept",
+   "Valkuil",
+   "Rood petje van het uitvliegen tot de jeugdrui, meestal voltooid in november",
+   "Rood op de kruin in alle kleden",
+   "Een rode kruin alleen is onvoldoende: ook jonge Grote Bonte Spechten hebben die. Van opzij: zwarte kruinrand en de streep tot het achterhoofd. Van opzij of van onderen: flanken en onderstaart; bij een jonge Grote Bonte Specht is de onderstaart doffer rood en dus minder onderscheidend. Witte schoudervlekken hebben beide. De Middelste is iets kleiner, maar formaat zonder referentie is onbetrouwbaar.",
+   "Rood op de kop",
+   "Zwarte kruin; mannetje met rode nekvlek, vrouwtje zonder rood",
+   "Rode kruin in alle kleden",
+   "Nekstreep en gezicht",
+   "Zwarte streep loopt door tot het achterhoofd",
+   "Halsstreep niet verbonden met het achterhoofd; licht gezicht",
+   "Onderzijde",
+   "Rode onderstaart",
+   "Roze onderstaart en fijne flankstrepen",
+   "Bij Grote Bonte Specht zit het rood van het mannetje in de nek, bij Middelste Bonte Specht op de hele kruin. Bij volwassen vogels is het koppatroon meestal goed te zien.",
+   "Rug en schouder",
+   "Grote witte schoudervlekken",
+   "Lichte dwarsbanden, geen grote schoudervlek",
+   "Witte schoudervlekken",
+   "Onderstaart",
+   "Rood",
+   "Niet rood",
+   "Roze, met gestreepte flanken",
+   "Rood op de kop",
+   "Mannetje: rode nekvlek",
+   "Mannetje: rode kruin",
+   "Rode kruin in alle kleden",
+   "Van boven: rugpatroon en schoudervlekken. Van onderen of opzij: flankstrepen en de kleur van de onderstaart; bij jonge Grote Bonte Spechten is die doffer rood. Op de Middelste-foto vallen vooral de vleugeltekening en onderzijde op. De foto’s tonen verschillende hoeken."
+  ],
+  "nameA": "Grote Bonte Specht",
+  "nameB": "Middelste Bonte Specht"
+ },
+ "sp020:sp016": {
+  "label": [
+   "Grote of middelste bonte specht?",
+   "Grote en Middelste Bonte Specht · volwassen",
+   "Grote, Kleine en Middelste Bonte Specht · in vlucht"
+  ],
+  "strings": [
+   "Koptekening",
+   "Rode jeugdkruin met zwarte onderrand; zwarte streep loopt door tot het achterhoofd",
+   "Rode kruin doorgaans zonder zwarte onderrand; halsstreep niet verbonden met het achterhoofd; oog in licht gezicht",
+   "Onderzijde",
+   "Onderstaart dof rood, minder diep dan bij volwassen vogels; flanken minder gestreept",
+   "Roze onderstaart; flanken en buik duidelijker gestreept",
+   "Valkuil",
+   "Rood petje van het uitvliegen tot de jeugdrui, meestal voltooid in november",
+   "Rood op de kruin in alle kleden",
+   "Een rode kruin alleen is onvoldoende: ook jonge Grote Bonte Spechten hebben die. Van opzij: zwarte kruinrand en de streep tot het achterhoofd. Van opzij of van onderen: flanken en onderstaart; bij een jonge Grote Bonte Specht is de onderstaart doffer rood en dus minder onderscheidend. Witte schoudervlekken hebben beide. De Middelste is iets kleiner, maar formaat zonder referentie is onbetrouwbaar.",
+   "Rood op de kop",
+   "Zwarte kruin; mannetje met rode nekvlek, vrouwtje zonder rood",
+   "Rode kruin in alle kleden",
+   "Nekstreep en gezicht",
+   "Zwarte streep loopt door tot het achterhoofd",
+   "Halsstreep niet verbonden met het achterhoofd; licht gezicht",
+   "Onderzijde",
+   "Rode onderstaart",
+   "Roze onderstaart en fijne flankstrepen",
+   "Bij Grote Bonte Specht zit het rood van het mannetje in de nek, bij Middelste Bonte Specht op de hele kruin. Bij volwassen vogels is het koppatroon meestal goed te zien.",
+   "Rug en schouder",
+   "Grote witte schoudervlekken",
+   "Lichte dwarsbanden, geen grote schoudervlek",
+   "Witte schoudervlekken",
+   "Onderstaart",
+   "Rood",
+   "Niet rood",
+   "Roze, met gestreepte flanken",
+   "Rood op de kop",
+   "Mannetje: rode nekvlek",
+   "Mannetje: rode kruin",
+   "Rode kruin in alle kleden",
+   "Van boven: rugpatroon en schoudervlekken. Van onderen of opzij: flankstrepen en de kleur van de onderstaart; bij jonge Grote Bonte Spechten is die doffer rood. Op de Middelste-foto vallen vooral de vleugeltekening en onderzijde op. De foto’s tonen verschillende hoeken."
+  ],
+  "nameA": "Middelste Bonte Specht",
+  "nameB": "Grote Bonte Specht"
+ },
+ "sp006:sp007": {
+  "label": [
+   "Sperwer en Havik · volwassen mannetjes",
+   "Sperwer en Havik · volwassen vrouwtjes",
+   "Sperwer en Havik · jonge vogels",
+   "Sperwer, Havik en Torenvalk · in vlucht"
+  ],
+  "strings": [
+   "Kop",
+   "Oranje wangen, geen witte wenkbrauw",
+   "Duidelijke lichte wenkbrauw; kop steekt ver uit",
+   "Onderzijde",
+   "Bruinoranje dwarsbanden",
+   "Licht met fijne donkere dwarsbanden",
+   "Bouw",
+   "Rank, met lange, dunne poten",
+   "Zware borst, stevige poten",
+   "De roestige wangen en onderzijde van een mannetje Sperwer vallen vooral op bij goed licht.",
+   "Beide zijn dwarsgebandeerd. Gebruik bouw en staartvorm samen, want grootte is op afstand lastig te schatten.",
+   "Borst en buik",
+   "Dwarsbanden, vaak hoekig of V-vormig",
+   "Lengtestrepen (druppelvormige vlekken)",
+   "Staartpunt",
+   "Recht afgesneden hoeken",
+   "Duidelijk afgerond",
+   "Kop",
+   "Steekt weinig uit",
+   "Steekt ver uit; lichte wenkbrauw",
+   "Let bij een jonge vogel op de richting van de tekening op de borst. Beide soorten zijn bruin van boven.",
+   "Kop en vleugels",
+   "Kop steekt weinig uit; korte, rechthoekige vleugels",
+   "Kop steekt ver uit; vleugels langer ten opzichte van de staart; brede 'heupen'",
+   "In doorgaande vlucht puntigere vleugels",
+   "Staart",
+   "Recht afgesneden hoeken",
+   "Duidelijk afgerond",
+   "Lang; bij het bidden vaak waaiervormig gespreid",
+   "Vliegstijl",
+   "Snelle slagen met korte glijstukken",
+   "Langzamer en krachtiger, behalve tijdens een achtervolging",
+   "Hangt biddend stil; rustige, ondiepe vleugelslag",
+   "Vergelijk eerst vleugelvorm, staart en bouw. De foto’s tonen verschillende vlieghoudingen; gebruik schijnbare grootte alleen als extra aanwijzing."
+  ],
+  "nameA": "Sperwer",
+  "nameB": "Havik"
+ },
+ "sp007:sp006": {
+  "label": [
+   "Sperwer en Havik · volwassen mannetjes",
+   "Sperwer en Havik · volwassen vrouwtjes",
+   "Sperwer en Havik · jonge vogels",
+   "Sperwer, Havik en Torenvalk · in vlucht"
+  ],
+  "strings": [
+   "Kop",
+   "Oranje wangen, geen witte wenkbrauw",
+   "Duidelijke lichte wenkbrauw; kop steekt ver uit",
+   "Onderzijde",
+   "Bruinoranje dwarsbanden",
+   "Licht met fijne donkere dwarsbanden",
+   "Bouw",
+   "Rank, met lange, dunne poten",
+   "Zware borst, stevige poten",
+   "De roestige wangen en onderzijde van een mannetje Sperwer vallen vooral op bij goed licht.",
+   "Beide zijn dwarsgebandeerd. Gebruik bouw en staartvorm samen, want grootte is op afstand lastig te schatten.",
+   "Borst en buik",
+   "Dwarsbanden, vaak hoekig of V-vormig",
+   "Lengtestrepen (druppelvormige vlekken)",
+   "Staartpunt",
+   "Recht afgesneden hoeken",
+   "Duidelijk afgerond",
+   "Kop",
+   "Steekt weinig uit",
+   "Steekt ver uit; lichte wenkbrauw",
+   "Let bij een jonge vogel op de richting van de tekening op de borst. Beide soorten zijn bruin van boven.",
+   "Kop en vleugels",
+   "Kop steekt weinig uit; korte, rechthoekige vleugels",
+   "Kop steekt ver uit; vleugels langer ten opzichte van de staart; brede 'heupen'",
+   "In doorgaande vlucht puntigere vleugels",
+   "Staart",
+   "Recht afgesneden hoeken",
+   "Duidelijk afgerond",
+   "Lang; bij het bidden vaak waaiervormig gespreid",
+   "Vliegstijl",
+   "Snelle slagen met korte glijstukken",
+   "Langzamer en krachtiger, behalve tijdens een achtervolging",
+   "Hangt biddend stil; rustige, ondiepe vleugelslag",
+   "Vergelijk eerst vleugelvorm, staart en bouw. De foto’s tonen verschillende vlieghoudingen; gebruik schijnbare grootte alleen als extra aanwijzing."
+  ],
+  "nameA": "Havik",
+  "nameB": "Sperwer"
+ },
+ "sp005:sp253": {
+  "label": [
+   "Buizerd en Ruigpootbuizerd · volwassen in vlucht",
+   "Buizerd en Ruigpootbuizerd · jonge vogels"
+  ],
+  "strings": [
+   "Staartbasis",
+   "Meerdere fijne dwarsbanden over een groot deel van de staart",
+   "Brede witte basis die contrasteert met de donkere band(en) naar de punt",
+   "Polsvlek en buik",
+   "Polsvlekken kunnen ook bij lichte vogels voorkomen",
+   "Grote donkere polsvlekken; vaak een donker buikschild",
+   "Valkuil",
+   "Lichte Buizerds worden vaak voor Ruigpootbuizerd aangezien",
+   "Bij tegenlicht of gesloten staart is de witte basis lastig te zien",
+   "Bekijk eerst de gespreide staart en controleer vervolgens de ondervleugels en buik. Beide soorten kunnen bidden.",
+   "Beoordeel staartbasis, buik en ondervleugels samen. Bij twijfel helpt een foto met gespreide staart in beter licht."
+  ],
+  "nameA": "Buizerd",
+  "nameB": "Ruigpootbuizerd"
+ },
+ "sp253:sp005": {
+  "label": [
+   "Buizerd en Ruigpootbuizerd · volwassen in vlucht",
+   "Buizerd en Ruigpootbuizerd · jonge vogels"
+  ],
+  "strings": [
+   "Staartbasis",
+   "Meerdere fijne dwarsbanden over een groot deel van de staart",
+   "Brede witte basis die contrasteert met de donkere band(en) naar de punt",
+   "Polsvlek en buik",
+   "Polsvlekken kunnen ook bij lichte vogels voorkomen",
+   "Grote donkere polsvlekken; vaak een donker buikschild",
+   "Valkuil",
+   "Lichte Buizerds worden vaak voor Ruigpootbuizerd aangezien",
+   "Bij tegenlicht of gesloten staart is de witte basis lastig te zien",
+   "Bekijk eerst de gespreide staart en controleer vervolgens de ondervleugels en buik. Beide soorten kunnen bidden.",
+   "Beoordeel staartbasis, buik en ondervleugels samen. Bij twijfel helpt een foto met gespreide staart in beter licht."
+  ],
+  "nameA": "Ruigpootbuizerd",
+  "nameB": "Buizerd"
+ },
+ "sp005:sp248": {
+  "label": [
+   "Buizerd en Wespendief · volwassen in vlucht",
+   "Buizerd en Wespendief · vrouwtje Wespendief in vlucht",
+   "Buizerd en Wespendief · jonge vogels"
+  ],
+  "strings": [
+   "Kop",
+   "Kort, breed en stomp; steekt weinig uit",
+   "Smaller en verder uitstekend, doet aan een koekoek denken",
+   "Staart",
+   "Korter dan de vleugelbreedte; volwassen met een brede donkere band vlak voor de punt",
+   "Langer, met afgeronde hoeken; mannetje met brede eindband en twee smalle banden bij de basis",
+   "Vleugelhouding",
+   "Zweeft in een ondiepe V; snelle, wat stijve slagen",
+   "Zweeft met vlakke vleugels; soepelere slagen",
+   "Begin met de verhouding tussen staart, vleugelbreedte en kop. Gebruik daarna de staartbanden om je indruk te toetsen.",
+   "Kop",
+   "Kort, breed en stomp; steekt weinig uit",
+   "Smaller en verder uitstekend",
+   "Staart",
+   "Vrij kort, met fijne dwarsbanden",
+   "Langer, met afgeronde hoeken",
+   "Ondervleugel",
+   "Komma-vormige polsvlek en lichte handpenvlakken",
+   "Donkere banden op de ondervleugel",
+   "Vergelijk eerst kop en staart. Gebruik de vleugelbanden als extra aanwijzing wanneer de onderzijde goed zichtbaar is.",
+   "Jonge Wespendieven kunnen in vlucht extra veel op Buizerd lijken. Combineer de staarttekening met de verhoudingen en, als je die ziet, de koptekening."
+  ],
+  "nameA": "Buizerd",
+  "nameB": "Wespendief"
+ },
+ "sp248:sp005": {
+  "label": [
+   "Buizerd en Wespendief · volwassen in vlucht",
+   "Buizerd en Wespendief · vrouwtje Wespendief in vlucht",
+   "Buizerd en Wespendief · jonge vogels"
+  ],
+  "strings": [
+   "Kop",
+   "Kort, breed en stomp; steekt weinig uit",
+   "Smaller en verder uitstekend, doet aan een koekoek denken",
+   "Staart",
+   "Korter dan de vleugelbreedte; volwassen met een brede donkere band vlak voor de punt",
+   "Langer, met afgeronde hoeken; mannetje met brede eindband en twee smalle banden bij de basis",
+   "Vleugelhouding",
+   "Zweeft in een ondiepe V; snelle, wat stijve slagen",
+   "Zweeft met vlakke vleugels; soepelere slagen",
+   "Begin met de verhouding tussen staart, vleugelbreedte en kop. Gebruik daarna de staartbanden om je indruk te toetsen.",
+   "Kop",
+   "Kort, breed en stomp; steekt weinig uit",
+   "Smaller en verder uitstekend",
+   "Staart",
+   "Vrij kort, met fijne dwarsbanden",
+   "Langer, met afgeronde hoeken",
+   "Ondervleugel",
+   "Komma-vormige polsvlek en lichte handpenvlakken",
+   "Donkere banden op de ondervleugel",
+   "Vergelijk eerst kop en staart. Gebruik de vleugelbanden als extra aanwijzing wanneer de onderzijde goed zichtbaar is.",
+   "Jonge Wespendieven kunnen in vlucht extra veel op Buizerd lijken. Combineer de staarttekening met de verhoudingen en, als je die ziet, de koptekening."
+  ],
+  "nameA": "Wespendief",
+  "nameB": "Buizerd"
+ },
+ "sp008:sp009": {
+  "label": [
+   "Torenvalk en Slechtvalk · volwassen in vlucht",
+   "Torenvalk en Slechtvalk · juveniel"
+  ],
+  "strings": [
+   "Bouw, vleugels en staart",
+   "Slank; spitse vleugels; lange staart met donkere eindband",
+   "Zware borst; spitse vleugels met brede basis; vrij korte staart",
+   "Kop",
+   "Mannetje: grijze kop",
+   "Zwarte kopkap en brede donkere baardstreep",
+   "Jachtwijze",
+   "Hangt biddend stil boven open terrein",
+   "Stootduik of volhardende achtervolging",
+   "Vergelijk de lengte van de staart ten opzichte van de vleugelbasis. Vleugels kunnen in verschillende vluchtfasen smaller lijken. De foto’s zijn niet op dezelfde schaal.",
+   "Kop",
+   "Bruine kop; lijkt sterk op een volwassen vrouwtje Torenvalk",
+   "Baardstreep herkenbaar, minder scherp afgetekend",
+   "Bovenzijde",
+   "Warmer bruin met dwarsbanden op de rug",
+   "Donkerder bruin met lichte veerranden",
+   "Bouw en staart",
+   "Slanker; lange staart",
+   "Zware bouw; vrij korte staart",
+   "Beide jonge vogels hebben lengtestrepen: die alleen bepalen de soort niet. Combineer koptekening met lichaamsbouw en staartlengte."
+  ],
+  "nameA": "Torenvalk",
+  "nameB": "Slechtvalk"
+ },
+ "sp009:sp008": {
+  "label": [
+   "Torenvalk en Slechtvalk · volwassen in vlucht",
+   "Torenvalk en Slechtvalk · juveniel"
+  ],
+  "strings": [
+   "Bouw, vleugels en staart",
+   "Slank; spitse vleugels; lange staart met donkere eindband",
+   "Zware borst; spitse vleugels met brede basis; vrij korte staart",
+   "Kop",
+   "Mannetje: grijze kop",
+   "Zwarte kopkap en brede donkere baardstreep",
+   "Jachtwijze",
+   "Hangt biddend stil boven open terrein",
+   "Stootduik of volhardende achtervolging",
+   "Vergelijk de lengte van de staart ten opzichte van de vleugelbasis. Vleugels kunnen in verschillende vluchtfasen smaller lijken. De foto’s zijn niet op dezelfde schaal.",
+   "Kop",
+   "Bruine kop; lijkt sterk op een volwassen vrouwtje Torenvalk",
+   "Baardstreep herkenbaar, minder scherp afgetekend",
+   "Bovenzijde",
+   "Warmer bruin met dwarsbanden op de rug",
+   "Donkerder bruin met lichte veerranden",
+   "Bouw en staart",
+   "Slanker; lange staart",
+   "Zware bouw; vrij korte staart",
+   "Beide jonge vogels hebben lengtestrepen: die alleen bepalen de soort niet. Combineer koptekening met lichaamsbouw en staartlengte."
+  ],
+  "nameA": "Slechtvalk",
+  "nameB": "Torenvalk"
+ },
+ "sp008:sp006": {
+  "label": [
+   "Torenvalk en Sperwer · juveniel",
+   "Sperwer, Havik en Torenvalk · in vlucht"
+  ],
+  "strings": [
+   "Borsttekening",
+   "Gestreepte borst",
+   "Dwarsbanden, ook bij jonge vogels",
+   "Vleugels",
+   "Relatief puntige vleugels",
+   "Korte, brede vleugels",
+   "Jachtwijze",
+   "Bidt vaak boven open terrein",
+   "Jaagt laag langs heggen met snelle slagen en een glijvlucht",
+   "Let op de richting van de borsttekening en de vleugelvorm. Alleen een lange staart is onvoldoende.",
+   "Kop en vleugels",
+   "Kop steekt weinig uit; korte, rechthoekige vleugels",
+   "Kop steekt ver uit; vleugels langer ten opzichte van de staart; brede 'heupen'",
+   "In doorgaande vlucht puntigere vleugels",
+   "Staart",
+   "Recht afgesneden hoeken",
+   "Duidelijk afgerond",
+   "Lang; bij het bidden vaak waaiervormig gespreid",
+   "Vliegstijl",
+   "Snelle slagen met korte glijstukken",
+   "Langzamer en krachtiger, behalve tijdens een achtervolging",
+   "Hangt biddend stil; rustige, ondiepe vleugelslag",
+   "Vergelijk eerst vleugelvorm, staart en bouw. De foto’s tonen verschillende vlieghoudingen; gebruik schijnbare grootte alleen als extra aanwijzing."
+  ],
+  "nameA": "Torenvalk",
+  "nameB": "Sperwer"
+ },
+ "sp006:sp008": {
+  "label": [
+   "Torenvalk en Sperwer · juveniel",
+   "Sperwer, Havik en Torenvalk · in vlucht"
+  ],
+  "strings": [
+   "Borsttekening",
+   "Gestreepte borst",
+   "Dwarsbanden, ook bij jonge vogels",
+   "Vleugels",
+   "Relatief puntige vleugels",
+   "Korte, brede vleugels",
+   "Jachtwijze",
+   "Bidt vaak boven open terrein",
+   "Jaagt laag langs heggen met snelle slagen en een glijvlucht",
+   "Let op de richting van de borsttekening en de vleugelvorm. Alleen een lange staart is onvoldoende.",
+   "Kop en vleugels",
+   "Kop steekt weinig uit; korte, rechthoekige vleugels",
+   "Kop steekt ver uit; vleugels langer ten opzichte van de staart; brede 'heupen'",
+   "In doorgaande vlucht puntigere vleugels",
+   "Staart",
+   "Recht afgesneden hoeken",
+   "Duidelijk afgerond",
+   "Lang; bij het bidden vaak waaiervormig gespreid",
+   "Vliegstijl",
+   "Snelle slagen met korte glijstukken",
+   "Langzamer en krachtiger, behalve tijdens een achtervolging",
+   "Hangt biddend stil; rustige, ondiepe vleugelslag",
+   "Vergelijk eerst vleugelvorm, staart en bouw. De foto’s tonen verschillende vlieghoudingen; gebruik schijnbare grootte alleen als extra aanwijzing."
+  ],
+  "nameA": "Sperwer",
+  "nameB": "Torenvalk"
+ },
+ "sp009:sp007": {
+  "label": [
+   "Slechtvalk en Havik · juveniel",
+   "Slechtvalk en Havik · volwassen in vlucht"
+  ],
+  "strings": [
+   "Snavelwas",
+   "Blauwgrijs",
+   "Citroengeel",
+   "Oog",
+   "Blauwgrijze oogring",
+   "Lichtgele iris",
+   "Kop (aanvulling)",
+   "Baardstreep herkenbaar, minder scherp afgetekend",
+   "Lichte wenkbrauw, zwak tot duidelijk (bronnen verschillen)",
+   "Begin bij de kleur van snavelwas en oog. Lengtestrepen komen bij beide jonge vogels voor; de wenkbrauw van een jonge Havik is alleen een aanvulling. Formaat zonder referentie is lastig.",
+   "Kop",
+   "Zwarte kopkap en brede donkere baardstreep",
+   "Kop steekt ver uit; lichte wenkbrauwstreep",
+   "Vleugels en staart",
+   "Spitse vleugels met brede basis; vrij korte staart",
+   "Brede 'heupen'; langere staart met afgeronde punt",
+   "Vliegstijl",
+   "Stootduik of volhardende achtervolging",
+   "Langzamer en krachtiger, behalve tijdens een achtervolging",
+   "Kijk eerst naar kopkap en baardstreep, dan naar de staartlengte ten opzichte van de vleugels. Volwassen Haviken zijn van onderen fijn dwarsgebandeerd. De foto’s tonen verschillende hoeken; formaat zonder referentie misleidt."
+  ],
+  "nameA": "Slechtvalk",
+  "nameB": "Havik"
+ },
+ "sp007:sp009": {
+  "label": [
+   "Slechtvalk en Havik · juveniel",
+   "Slechtvalk en Havik · volwassen in vlucht"
+  ],
+  "strings": [
+   "Snavelwas",
+   "Blauwgrijs",
+   "Citroengeel",
+   "Oog",
+   "Blauwgrijze oogring",
+   "Lichtgele iris",
+   "Kop (aanvulling)",
+   "Baardstreep herkenbaar, minder scherp afgetekend",
+   "Lichte wenkbrauw, zwak tot duidelijk (bronnen verschillen)",
+   "Begin bij de kleur van snavelwas en oog. Lengtestrepen komen bij beide jonge vogels voor; de wenkbrauw van een jonge Havik is alleen een aanvulling. Formaat zonder referentie is lastig.",
+   "Kop",
+   "Zwarte kopkap en brede donkere baardstreep",
+   "Kop steekt ver uit; lichte wenkbrauwstreep",
+   "Vleugels en staart",
+   "Spitse vleugels met brede basis; vrij korte staart",
+   "Brede 'heupen'; langere staart met afgeronde punt",
+   "Vliegstijl",
+   "Stootduik of volhardende achtervolging",
+   "Langzamer en krachtiger, behalve tijdens een achtervolging",
+   "Kijk eerst naar kopkap en baardstreep, dan naar de staartlengte ten opzichte van de vleugels. Volwassen Haviken zijn van onderen fijn dwarsgebandeerd. De foto’s tonen verschillende hoeken; formaat zonder referentie misleidt."
+  ],
+  "nameA": "Havik",
+  "nameB": "Slechtvalk"
+ },
+ "sp016:sp017": {
+  "label": [
+   "Grote of kleine bonte specht?",
+   "Grote en Kleine Bonte Specht · vrouwtje",
+   "Grote, Kleine en Middelste Bonte Specht · in vlucht"
+  ],
+  "strings": [
+   "Rug",
+   "Twee grote witte schoudervlekken",
+   "Dwarsgestreepte rug zonder grote witte schoudervlekken",
+   "Rood op de kop",
+   "Mannetje: rode nekvlek, zwarte kruin",
+   "Mannetje: rode kruin",
+   "Onderstaart en formaat",
+   "Rode onderstaart; groter",
+   "Geen rode onderstaart; musformaat",
+   "Gebruik rugpatroon en onderstaart naast formaat. Formaat zonder referentie is onbetrouwbaar.",
+   "Kop",
+   "Zwarte kruin, geen rood",
+   "Wit-zwarte kruin, meestal geen rood",
+   "Rug",
+   "Twee grote witte schoudervlekken",
+   "Zwart-wit dwarsgestreept",
+   "Onderstaart en formaat",
+   "Rode onderstaart; groter",
+   "Geen rode onderstaart; musformaat",
+   "Bij vrouwtjes valt het rood op de kop als kenmerk vrijwel weg; een Kleine kan enkele roze veerpunten hebben. Kijk naar de rug en de onderstaart.",
+   "Rug en schouder",
+   "Grote witte schoudervlekken",
+   "Lichte dwarsbanden, geen grote schoudervlek",
+   "Witte schoudervlekken",
+   "Onderstaart",
+   "Rood",
+   "Niet rood",
+   "Roze, met gestreepte flanken",
+   "Rood op de kop",
+   "Mannetje: rode nekvlek",
+   "Mannetje: rode kruin",
+   "Rode kruin in alle kleden",
+   "Van boven: rugpatroon en schoudervlekken. Van onderen of opzij: flankstrepen en de kleur van de onderstaart; bij jonge Grote Bonte Spechten is die doffer rood. Op de Middelste-foto vallen vooral de vleugeltekening en onderzijde op. De foto’s tonen verschillende hoeken."
+  ],
+  "nameA": "Grote Bonte Specht",
+  "nameB": "Kleine Bonte Specht"
+ },
+ "sp017:sp016": {
+  "label": [
+   "Grote of kleine bonte specht?",
+   "Grote en Kleine Bonte Specht · vrouwtje",
+   "Grote, Kleine en Middelste Bonte Specht · in vlucht"
+  ],
+  "strings": [
+   "Rug",
+   "Twee grote witte schoudervlekken",
+   "Dwarsgestreepte rug zonder grote witte schoudervlekken",
+   "Rood op de kop",
+   "Mannetje: rode nekvlek, zwarte kruin",
+   "Mannetje: rode kruin",
+   "Onderstaart en formaat",
+   "Rode onderstaart; groter",
+   "Geen rode onderstaart; musformaat",
+   "Gebruik rugpatroon en onderstaart naast formaat. Formaat zonder referentie is onbetrouwbaar.",
+   "Kop",
+   "Zwarte kruin, geen rood",
+   "Wit-zwarte kruin, meestal geen rood",
+   "Rug",
+   "Twee grote witte schoudervlekken",
+   "Zwart-wit dwarsgestreept",
+   "Onderstaart en formaat",
+   "Rode onderstaart; groter",
+   "Geen rode onderstaart; musformaat",
+   "Bij vrouwtjes valt het rood op de kop als kenmerk vrijwel weg; een Kleine kan enkele roze veerpunten hebben. Kijk naar de rug en de onderstaart.",
+   "Rug en schouder",
+   "Grote witte schoudervlekken",
+   "Lichte dwarsbanden, geen grote schoudervlek",
+   "Witte schoudervlekken",
+   "Onderstaart",
+   "Rood",
+   "Niet rood",
+   "Roze, met gestreepte flanken",
+   "Rood op de kop",
+   "Mannetje: rode nekvlek",
+   "Mannetje: rode kruin",
+   "Rode kruin in alle kleden",
+   "Van boven: rugpatroon en schoudervlekken. Van onderen of opzij: flankstrepen en de kleur van de onderstaart; bij jonge Grote Bonte Spechten is die doffer rood. Op de Middelste-foto vallen vooral de vleugeltekening en onderzijde op. De foto’s tonen verschillende hoeken."
+  ],
+  "nameA": "Kleine Bonte Specht",
+  "nameB": "Grote Bonte Specht"
+ },
+ "sp017:sp020": {
+  "label": [
+   "Kleine en Middelste Bonte Specht · volwassen",
+   "Grote, Kleine en Middelste Bonte Specht · in vlucht"
+  ],
+  "strings": [
+   "Rug en schouder",
+   "Zwart-wit dwarsgestreepte rug",
+   "Grote witte schoudervlekken",
+   "Veren onder de staart",
+   "Geen roze of rood",
+   "Zalmroze",
+   "Rood op de kop",
+   "Volwassen mannetje heeft een rood petje; vrouwtje meestal zonder rood",
+   "Rode kruin bij beide geslachten, ook bij jonge vogels",
+   "Kijk eerst naar rug en schouder, van boven of schuin achter; de onderstaart zie je van opzij of van onderen. Een rood petje komt bij beide voor; bij jonge Kleine Bonte Spechten varieert het rood en kan het ontbreken. Gebruik formaat alleen wanneer je een referentie hebt.",
+   "Rug en schouder",
+   "Grote witte schoudervlekken",
+   "Lichte dwarsbanden, geen grote schoudervlek",
+   "Witte schoudervlekken",
+   "Onderstaart",
+   "Rood",
+   "Niet rood",
+   "Roze, met gestreepte flanken",
+   "Rood op de kop",
+   "Mannetje: rode nekvlek",
+   "Mannetje: rode kruin",
+   "Rode kruin in alle kleden",
+   "Van boven: rugpatroon en schoudervlekken. Van onderen of opzij: flankstrepen en de kleur van de onderstaart; bij jonge Grote Bonte Spechten is die doffer rood. Op de Middelste-foto vallen vooral de vleugeltekening en onderzijde op. De foto’s tonen verschillende hoeken."
+  ],
+  "nameA": "Kleine Bonte Specht",
+  "nameB": "Middelste Bonte Specht"
+ },
+ "sp020:sp017": {
+  "label": [
+   "Kleine en Middelste Bonte Specht · volwassen",
+   "Grote, Kleine en Middelste Bonte Specht · in vlucht"
+  ],
+  "strings": [
+   "Rug en schouder",
+   "Zwart-wit dwarsgestreepte rug",
+   "Grote witte schoudervlekken",
+   "Veren onder de staart",
+   "Geen roze of rood",
+   "Zalmroze",
+   "Rood op de kop",
+   "Volwassen mannetje heeft een rood petje; vrouwtje meestal zonder rood",
+   "Rode kruin bij beide geslachten, ook bij jonge vogels",
+   "Kijk eerst naar rug en schouder, van boven of schuin achter; de onderstaart zie je van opzij of van onderen. Een rood petje komt bij beide voor; bij jonge Kleine Bonte Spechten varieert het rood en kan het ontbreken. Gebruik formaat alleen wanneer je een referentie hebt.",
+   "Rug en schouder",
+   "Grote witte schoudervlekken",
+   "Lichte dwarsbanden, geen grote schoudervlek",
+   "Witte schoudervlekken",
+   "Onderstaart",
+   "Rood",
+   "Niet rood",
+   "Roze, met gestreepte flanken",
+   "Rood op de kop",
+   "Mannetje: rode nekvlek",
+   "Mannetje: rode kruin",
+   "Rode kruin in alle kleden",
+   "Van boven: rugpatroon en schoudervlekken. Van onderen of opzij: flankstrepen en de kleur van de onderstaart; bij jonge Grote Bonte Spechten is die doffer rood. Op de Middelste-foto vallen vooral de vleugeltekening en onderzijde op. De foto’s tonen verschillende hoeken."
+  ],
+  "nameA": "Middelste Bonte Specht",
+  "nameB": "Kleine Bonte Specht"
+ },
+ "sp018:sp019": {
+  "label": [
+   "Zwarte en Groene Specht · volwassen",
+   "Groene en Zwarte Specht · in vlucht"
+  ],
+  "strings": [
+   "Verenkleed",
+   "Vrijwel geheel zwart",
+   "Olijfgroene bovenzijde en lichtere onderzijde",
+   "Koptekening",
+   "Mannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+   "Rode kruin; volwassen met zwart oogmasker, mannetje met rood in de baardstreep",
+   "Roep",
+   "Kru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit; lachende baltsroep minder rond",
+   "Lange lachende, hinnikende reeks in late winter en voorjaar; kort bij opvliegen",
+   "Bij beide kun je in nawinter en voorjaar een lachende roep horen; die van de Zwarte Specht klinkt minder rond. Kru-kru-kru in vlucht en een klaaglijke kli-èèèhh in zit wijzen op de Zwarte Specht. Controleer bij voldoende licht van opzij de koptekening en de kleur van het lichaam; in tegenlicht kan ook een Groene Specht donker lijken.",
+   "Rug en stuit",
+   "Groene rug en opvallend geelgroene stuit",
+   "Vrijwel geheel zwart, ook op de stuit",
+   "Vluchtwijze",
+   "Duidelijk golvend in doorvlucht",
+   "Doorgaans een rechtere, minder golvende slagvlucht",
+   "Kijk naar de stuit zodra de vogel draait. Bij tegenlicht valt kleur vaak weg. Beoordeel de vluchtwijze over meerdere vleugelslagen: de Zwarte Specht vliegt doorgaans rechter en minder golvend dan de Groene."
+  ],
+  "nameA": "Zwarte Specht",
+  "nameB": "Groene Specht"
+ },
+ "sp019:sp018": {
+  "label": [
+   "Zwarte en Groene Specht · volwassen",
+   "Groene en Zwarte Specht · in vlucht"
+  ],
+  "strings": [
+   "Verenkleed",
+   "Vrijwel geheel zwart",
+   "Olijfgroene bovenzijde en lichtere onderzijde",
+   "Koptekening",
+   "Mannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+   "Rode kruin; volwassen met zwart oogmasker, mannetje met rood in de baardstreep",
+   "Roep",
+   "Kru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit; lachende baltsroep minder rond",
+   "Lange lachende, hinnikende reeks in late winter en voorjaar; kort bij opvliegen",
+   "Bij beide kun je in nawinter en voorjaar een lachende roep horen; die van de Zwarte Specht klinkt minder rond. Kru-kru-kru in vlucht en een klaaglijke kli-èèèhh in zit wijzen op de Zwarte Specht. Controleer bij voldoende licht van opzij de koptekening en de kleur van het lichaam; in tegenlicht kan ook een Groene Specht donker lijken.",
+   "Rug en stuit",
+   "Groene rug en opvallend geelgroene stuit",
+   "Vrijwel geheel zwart, ook op de stuit",
+   "Vluchtwijze",
+   "Duidelijk golvend in doorvlucht",
+   "Doorgaans een rechtere, minder golvende slagvlucht",
+   "Kijk naar de stuit zodra de vogel draait. Bij tegenlicht valt kleur vaak weg. Beoordeel de vluchtwijze over meerdere vleugelslagen: de Zwarte Specht vliegt doorgaans rechter en minder golvend dan de Groene."
+  ],
+  "nameA": "Groene Specht",
+  "nameB": "Zwarte Specht"
+ },
+ "sp010:sp011": {
+  "label": [
+   "Rode Wouw en Zwarte Wouw · volwassen · van onderen in vlucht",
+   "Rode Wouw en Zwarte Wouw · volwassen · van boven en in zit",
+   "Rode Wouw en Zwarte Wouw · jong (eerste jaar) · van onderen en in zit"
+  ],
+  "strings": [
+   "Volwassen, van onderen in vlucht: staart",
+   "Lang en diep gevorkt",
+   "Korter en ondiep gevorkt; gespreid bijna recht, vaak geen vork zichtbaar",
+   "Ondervleugel",
+   "Scherp begrensd wit handpenvenster tot aan de achterrand",
+   "Vaag venster, nauwelijks lichter grijs dan de rest, grof en diffuus gebandeerd; op afstand egaal donker",
+   "Kop",
+   "Bijna wit, met lichte iris",
+   "Grijs bij oudere vogels, met lichte iris",
+   "Overlap: de staart van Zwarte Wouw is gesloten ondiep gevorkt, maar gespreid bijna recht. Combineer de staart met de vleugelvorm (Zwarte Wouw bredere vleugels, stomper vleugelpunt) en het handpenvenster. Oostelijke Zwarte Wouwen (mengvormen) kunnen gemengde kenmerken tonen.",
+   "Bovenvleugel",
+   "Dekveren met zwarte centra",
+   "Vrij egale dekveren",
+   "Staart van boven",
+   "Heldere kaneelrode, diep gevorkte staart",
+   "Geen roestrood in de staart",
+   "In zit",
+   "Staart steekt ver voorbij de vleugelpunten",
+   "Staart- en vleugelpunten vrijwel gelijk",
+   "In zit is de verhouding tussen staart en vleugelpunten het snelste verschil.",
+   "Handpenvenster (van onderen)",
+   "Wit en scherp begrensd",
+   "Grijzer en grof gebandeerd",
+   "Borst en kop (van onderen)",
+   "Bleke borst met smalle donkere lengtestreepjes",
+   "In vers jeugdkleed overal lichte vlekjes; roomkleurige kop met donker oogmasker",
+   "In zit (dichtbij)",
+   "Staart steekt voorbij de vleugelpunten; iris bruin tot bruingrijs",
+   "Staart- en vleugelpunten vrijwel gelijk; oog donkerbruin",
+   "Valkuil: bij een jonge Rode Wouw is de staartvork ondieper. Combineer dan het handpenvenster, de langere vleugels en staart en, in zit, de staart voorbij de vleugelpunten."
+  ],
+  "nameA": "Rode Wouw",
+  "nameB": "Zwarte Wouw"
+ },
+ "sp011:sp010": {
+  "label": [
+   "Rode Wouw en Zwarte Wouw · volwassen · van onderen in vlucht",
+   "Rode Wouw en Zwarte Wouw · volwassen · van boven en in zit",
+   "Rode Wouw en Zwarte Wouw · jong (eerste jaar) · van onderen en in zit"
+  ],
+  "strings": [
+   "Volwassen, van onderen in vlucht: staart",
+   "Lang en diep gevorkt",
+   "Korter en ondiep gevorkt; gespreid bijna recht, vaak geen vork zichtbaar",
+   "Ondervleugel",
+   "Scherp begrensd wit handpenvenster tot aan de achterrand",
+   "Vaag venster, nauwelijks lichter grijs dan de rest, grof en diffuus gebandeerd; op afstand egaal donker",
+   "Kop",
+   "Bijna wit, met lichte iris",
+   "Grijs bij oudere vogels, met lichte iris",
+   "Overlap: de staart van Zwarte Wouw is gesloten ondiep gevorkt, maar gespreid bijna recht. Combineer de staart met de vleugelvorm (Zwarte Wouw bredere vleugels, stomper vleugelpunt) en het handpenvenster. Oostelijke Zwarte Wouwen (mengvormen) kunnen gemengde kenmerken tonen.",
+   "Bovenvleugel",
+   "Dekveren met zwarte centra",
+   "Vrij egale dekveren",
+   "Staart van boven",
+   "Heldere kaneelrode, diep gevorkte staart",
+   "Geen roestrood in de staart",
+   "In zit",
+   "Staart steekt ver voorbij de vleugelpunten",
+   "Staart- en vleugelpunten vrijwel gelijk",
+   "In zit is de verhouding tussen staart en vleugelpunten het snelste verschil.",
+   "Handpenvenster (van onderen)",
+   "Wit en scherp begrensd",
+   "Grijzer en grof gebandeerd",
+   "Borst en kop (van onderen)",
+   "Bleke borst met smalle donkere lengtestreepjes",
+   "In vers jeugdkleed overal lichte vlekjes; roomkleurige kop met donker oogmasker",
+   "In zit (dichtbij)",
+   "Staart steekt voorbij de vleugelpunten; iris bruin tot bruingrijs",
+   "Staart- en vleugelpunten vrijwel gelijk; oog donkerbruin",
+   "Valkuil: bij een jonge Rode Wouw is de staartvork ondieper. Combineer dan het handpenvenster, de langere vleugels en staart en, in zit, de staart voorbij de vleugelpunten."
+  ],
+  "nameA": "Zwarte Wouw",
+  "nameB": "Rode Wouw"
+ },
+ "sp014:sp474": {
+  "label": [
+   "Steenuil en Dwergooruil · volwassen · zit en vlucht"
+  ],
+  "strings": [
+   "Volwassen, zittend van voren: kop",
+   "Brede, afgeplatte kop zonder oorpluimen; felgele ogen onder lichte wenkbrauwen",
+   "Kleinere kop met oorpluimen; gele ogen",
+   "Onderzijde",
+   "Witachtig grijs met brede bruingrijze strepen en vlekken",
+   "Lichter, met fijne zwarte streepjes en bandjes",
+   "In vlucht: staart en vlucht",
+   "Korte staart; duidelijk golvende vlucht",
+   "Langere staart; minder golvende vlucht",
+   "Overlap: beide zijn klein met gele ogen, en in het donker zijn ze soms lastig uit elkaar te houden. De Dwergooruil is in Nederland een zeldzame dwaalgast, vooral in april–juni, en roept een eentonig herhaald \"tjuh\". Combineer kopvorm, onderzijde en vluchtbeeld."
+  ],
+  "nameA": "Steenuil",
+  "nameB": "Dwergooruil"
+ },
+ "sp474:sp014": {
+  "label": [
+   "Steenuil en Dwergooruil · volwassen · zit en vlucht"
+  ],
+  "strings": [
+   "Volwassen, zittend van voren: kop",
+   "Brede, afgeplatte kop zonder oorpluimen; felgele ogen onder lichte wenkbrauwen",
+   "Kleinere kop met oorpluimen; gele ogen",
+   "Onderzijde",
+   "Witachtig grijs met brede bruingrijze strepen en vlekken",
+   "Lichter, met fijne zwarte streepjes en bandjes",
+   "In vlucht: staart en vlucht",
+   "Korte staart; duidelijk golvende vlucht",
+   "Langere staart; minder golvende vlucht",
+   "Overlap: beide zijn klein met gele ogen, en in het donker zijn ze soms lastig uit elkaar te houden. De Dwergooruil is in Nederland een zeldzame dwaalgast, vooral in april–juni, en roept een eentonig herhaald \"tjuh\". Combineer kopvorm, onderzijde en vluchtbeeld."
+  ],
+  "nameA": "Dwergooruil",
+  "nameB": "Steenuil"
+ },
+ "sp013:sp015": {
+  "label": [
+   "Bosuil en Ransuil · volwassen · zit en vlucht"
+  ],
+  "strings": [
+   "Volwassen, zittend van voren: kop en ogen",
+   "Ronde kop zonder oorpluimen; zwarte ogen",
+   "Lange, vaak opgerichte oorpluimen; oranjegele ogen",
+   "In vlucht: vleugels en kop",
+   "Korte, brede, afgeronde vleugels en grote kop",
+   "Langere, smallere vleugels; kleinere kop",
+   "Bovenzijde",
+   "Grijs, donkerbruin of roestrood met lengtestrepen en witte druppels op schouders en vleugels",
+   "Geelbruin en gemarmerd als boomschors",
+   "Overlap: beide zijn bruin en gestreept, nachtactief en rusten overdag verscholen in bomen. Een Ransuil maakt zich bij gevaar lang en dun. Combineer oogkleur met kopvorm en, in vlucht, met de vleugelvorm."
+  ],
+  "nameA": "Bosuil",
+  "nameB": "Ransuil"
+ },
+ "sp015:sp013": {
+  "label": [
+   "Bosuil en Ransuil · volwassen · zit en vlucht"
+  ],
+  "strings": [
+   "Volwassen, zittend van voren: kop en ogen",
+   "Ronde kop zonder oorpluimen; zwarte ogen",
+   "Lange, vaak opgerichte oorpluimen; oranjegele ogen",
+   "In vlucht: vleugels en kop",
+   "Korte, brede, afgeronde vleugels en grote kop",
+   "Langere, smallere vleugels; kleinere kop",
+   "Bovenzijde",
+   "Grijs, donkerbruin of roestrood met lengtestrepen en witte druppels op schouders en vleugels",
+   "Geelbruin en gemarmerd als boomschors",
+   "Overlap: beide zijn bruin en gestreept, nachtactief en rusten overdag verscholen in bomen. Een Ransuil maakt zich bij gevaar lang en dun. Combineer oogkleur met kopvorm en, in vlucht, met de vleugelvorm."
+  ],
+  "nameA": "Ransuil",
+  "nameB": "Bosuil"
+ },
+ "sp012:sp255": {
+  "label": [
+   "Kerkuil en Velduil · volwassen · in vlucht"
+  ],
+  "strings": [
+   "Volwassen, in vlucht: ondervleugel",
+   "Licht, zonder donkere vleugelpunten of polsvlek; bij vrouwtjes vaak gestippeld",
+   "Licht, met zwart gestreepte vleugelpunten en een donkere vlek bij de vleugelboeg (pols)",
+   "Borst en keel",
+   "Wit tot geelbruin; hooguit fijne stippen",
+   "Donkerder: vooral keel en bovenborst; onderzijde witachtig geel met donkere vlekken",
+   "Kop en ogen (dichtbij)",
+   "Witte, hartvormige gezichtssluier; zwarte ogen; geen oorpluimen",
+   "Zwavelgele iris met zwarte omranding; korte oorpluimpjes vaak niet zichtbaar",
+   "Overlap: beide jagen langzaam en laag boven open terrein, de Velduil ook overdag en de Kerkuil soms overdag. In het donker lijkt een Kerkuil alleen licht als hij aangelicht wordt. Let eerst op vleugelpunten en polsvlek van onderen, dan op de ogen."
+  ],
+  "nameA": "Kerkuil",
+  "nameB": "Velduil"
+ },
+ "sp255:sp012": {
+  "label": [
+   "Kerkuil en Velduil · volwassen · in vlucht"
+  ],
+  "strings": [
+   "Volwassen, in vlucht: ondervleugel",
+   "Licht, zonder donkere vleugelpunten of polsvlek; bij vrouwtjes vaak gestippeld",
+   "Licht, met zwart gestreepte vleugelpunten en een donkere vlek bij de vleugelboeg (pols)",
+   "Borst en keel",
+   "Wit tot geelbruin; hooguit fijne stippen",
+   "Donkerder: vooral keel en bovenborst; onderzijde witachtig geel met donkere vlekken",
+   "Kop en ogen (dichtbij)",
+   "Witte, hartvormige gezichtssluier; zwarte ogen; geen oorpluimen",
+   "Zwavelgele iris met zwarte omranding; korte oorpluimpjes vaak niet zichtbaar",
+   "Overlap: beide jagen langzaam en laag boven open terrein, de Velduil ook overdag en de Kerkuil soms overdag. In het donker lijkt een Kerkuil alleen licht als hij aangelicht wordt. Let eerst op vleugelpunten en polsvlek van onderen, dan op de ogen."
+  ],
+  "nameA": "Velduil",
+  "nameB": "Kerkuil"
+ },
+ "sp015:sp255": {
+  "label": [
+   "Ransuil en Velduil · volwassen · in vlucht"
+  ],
+  "strings": [
+   "Volwassen, van onderen in vlucht: vleugeltop",
+   "Fijn zwart gebandeerde vleugeltoppen",
+   "Vleugeltoppen vrijwel egaal zwart, alsof ze in inkt zijn gedoopt",
+   "Onderzijde",
+   "Licht roestgeel met donkere lengtestrepen",
+   "Lichter, meer geelachtig wit; donker vooral op keel en borst",
+   "Kop en ogen (dichtbij)",
+   "Oranjegele ogen; lange oorpluimen, zittend soms zichtbaar",
+   "Gele ogen in donkere vlekken tegen een licht gezicht; oorpluimen zeer kort",
+   "Overlap: beide hebben een donkere polsvlek op de ondervleugel en zijn vaak lastig te onderscheiden. Van onderen: vleugeltop en onderzijde. Van boven: alleen de Velduil heeft een witte achterrand aan de vleugel, minder duidelijk bij lichte vogels of versleten veren. Van dichtbij: oogkleur. Dagjacht wijst eerder op Velduil, maar ook een Ransuil jaagt soms overdag en vliegt op trek overdag; combineer dat met de kenmerken die je wel ziet."
+  ],
+  "nameA": "Ransuil",
+  "nameB": "Velduil"
+ },
+ "sp255:sp015": {
+  "label": [
+   "Ransuil en Velduil · volwassen · in vlucht"
+  ],
+  "strings": [
+   "Volwassen, van onderen in vlucht: vleugeltop",
+   "Fijn zwart gebandeerde vleugeltoppen",
+   "Vleugeltoppen vrijwel egaal zwart, alsof ze in inkt zijn gedoopt",
+   "Onderzijde",
+   "Licht roestgeel met donkere lengtestrepen",
+   "Lichter, meer geelachtig wit; donker vooral op keel en borst",
+   "Kop en ogen (dichtbij)",
+   "Oranjegele ogen; lange oorpluimen, zittend soms zichtbaar",
+   "Gele ogen in donkere vlekken tegen een licht gezicht; oorpluimen zeer kort",
+   "Overlap: beide hebben een donkere polsvlek op de ondervleugel en zijn vaak lastig te onderscheiden. Van onderen: vleugeltop en onderzijde. Van boven: alleen de Velduil heeft een witte achterrand aan de vleugel, minder duidelijk bij lichte vogels of versleten veren. Van dichtbij: oogkleur. Dagjacht wijst eerder op Velduil, maar ook een Ransuil jaagt soms overdag en vliegt op trek overdag; combineer dat met de kenmerken die je wel ziet."
+  ],
+  "nameA": "Velduil",
+  "nameB": "Ransuil"
+ },
+ "sp113:sp019": {
+  "label": [
+   "Wielewaal en Groene Specht"
+  ],
+  "strings": [
+   "Bekijk de kruin en de onderzijde bij goed licht. Beide soorten kunnen golvend vliegen."
+  ],
+  "nameA": "Wielewaal",
+  "nameB": "Groene Specht"
+ },
+ "sp019:sp113": {
+  "label": [
+   "Wielewaal en Groene Specht"
+  ],
+  "strings": [
+   "Bekijk de kruin en de onderzijde bij goed licht. Beide soorten kunnen golvend vliegen."
+  ],
+  "nameA": "Groene Specht",
+  "nameB": "Wielewaal"
+ },
+ "sp007:sp008": {
+  "label": [
+   "Sperwer, Havik en Torenvalk · in vlucht"
+  ],
+  "strings": [
+   "Kop en vleugels",
+   "Kop steekt weinig uit; korte, rechthoekige vleugels",
+   "Kop steekt ver uit; vleugels langer ten opzichte van de staart; brede 'heupen'",
+   "In doorgaande vlucht puntigere vleugels",
+   "Staart",
+   "Recht afgesneden hoeken",
+   "Duidelijk afgerond",
+   "Lang; bij het bidden vaak waaiervormig gespreid",
+   "Vliegstijl",
+   "Snelle slagen met korte glijstukken",
+   "Langzamer en krachtiger, behalve tijdens een achtervolging",
+   "Hangt biddend stil; rustige, ondiepe vleugelslag",
+   "Vergelijk eerst vleugelvorm, staart en bouw. De foto’s tonen verschillende vlieghoudingen; gebruik schijnbare grootte alleen als extra aanwijzing."
+  ],
+  "nameA": "Havik",
+  "nameB": "Torenvalk"
+ },
+ "sp008:sp007": {
+  "label": [
+   "Sperwer, Havik en Torenvalk · in vlucht"
+  ],
+  "strings": [
+   "Kop en vleugels",
+   "Kop steekt weinig uit; korte, rechthoekige vleugels",
+   "Kop steekt ver uit; vleugels langer ten opzichte van de staart; brede 'heupen'",
+   "In doorgaande vlucht puntigere vleugels",
+   "Staart",
+   "Recht afgesneden hoeken",
+   "Duidelijk afgerond",
+   "Lang; bij het bidden vaak waaiervormig gespreid",
+   "Vliegstijl",
+   "Snelle slagen met korte glijstukken",
+   "Langzamer en krachtiger, behalve tijdens een achtervolging",
+   "Hangt biddend stil; rustige, ondiepe vleugelslag",
+   "Vergelijk eerst vleugelvorm, staart en bouw. De foto’s tonen verschillende vlieghoudingen; gebruik schijnbare grootte alleen als extra aanwijzing."
+  ],
+  "nameA": "Torenvalk",
+  "nameB": "Havik"
+ },
+ "sp002:sp003": {
+  "label": [
+   "Houtduif en Holenduif · in vlucht",
+   "Houtduif en Holenduif · in rust"
+  ],
+  "strings": [
+   "Vergelijk de vleugeltekening en de staart.",
+   "Hals",
+   "Volwassen: witte halsvlek",
+   "Geen wit; groen glanzende halsvlek",
+   "Oog",
+   "Volwassen: lichte iris",
+   "Donker oog",
+   "Gevouwen vleugel",
+   "Witte rand van de vleugelband",
+   "Twee korte zwarte strepen, geen wit",
+   "Beide foto’s tonen een volwassen vogel van opzij. Jonge Houtduiven missen halsvlek en lichte iris en lijken dan op Holenduif; let dan op het wit in de vleugel."
+  ],
+  "nameA": "Houtduif",
+  "nameB": "Holenduif"
+ },
+ "sp003:sp002": {
+  "label": [
+   "Houtduif en Holenduif · in vlucht",
+   "Houtduif en Holenduif · in rust"
+  ],
+  "strings": [
+   "Vergelijk de vleugeltekening en de staart.",
+   "Hals",
+   "Volwassen: witte halsvlek",
+   "Geen wit; groen glanzende halsvlek",
+   "Oog",
+   "Volwassen: lichte iris",
+   "Donker oog",
+   "Gevouwen vleugel",
+   "Witte rand van de vleugelband",
+   "Twee korte zwarte strepen, geen wit",
+   "Beide foto’s tonen een volwassen vogel van opzij. Jonge Houtduiven missen halsvlek en lichte iris en lijken dan op Holenduif; let dan op het wit in de vleugel."
+  ],
+  "nameA": "Holenduif",
+  "nameB": "Houtduif"
+ },
+ "sp002:sp004": {
+  "label": [
+   "Houtduif en Turkse Tortel · in vlucht"
+  ],
+  "strings": [
+   "Vergelijk de vleugeltekening en de staart. De foto’s tonen verschillende hoeken en afstanden."
+  ],
+  "nameA": "Houtduif",
+  "nameB": "Turkse Tortel"
+ },
+ "sp004:sp002": {
+  "label": [
+   "Houtduif en Turkse Tortel · in vlucht"
+  ],
+  "strings": [
+   "Vergelijk de vleugeltekening en de staart. De foto’s tonen verschillende hoeken en afstanden."
+  ],
+  "nameA": "Turkse Tortel",
+  "nameB": "Houtduif"
+ },
+ "sp003:sp004": {
+  "label": [
+   "Holenduif en Turkse Tortel · in vlucht"
+  ],
+  "strings": [
+   "Vergelijk de vleugeltekening en de staart. De foto’s tonen verschillende hoeken en afstanden."
+  ],
+  "nameA": "Holenduif",
+  "nameB": "Turkse Tortel"
+ },
+ "sp004:sp003": {
+  "label": [
+   "Holenduif en Turkse Tortel · in vlucht"
+  ],
+  "strings": [
+   "Vergelijk de vleugeltekening en de staart. De foto’s tonen verschillende hoeken en afstanden."
+  ],
+  "nameA": "Turkse Tortel",
+  "nameB": "Holenduif"
+ },
+ "sp022:sp025": {
+  "label": [
+   "Zwarte Kraai en Kauw · in rust",
+   "Zwarte Kraai en Kauw · in vlucht"
+  ],
+  "strings": [
+   "Vergelijk het zijaanzicht van de kop. Bij jonge Kauwen is de iris doorgaans donkerder.",
+   "Vergelijk bouw en snavel bij een goede kijkhoek. In tegenlicht zijn de lichte iris en grijze nek van de Kauw moeilijk te zien."
+  ],
+  "nameA": "Zwarte Kraai",
+  "nameB": "Kauw"
+ },
+ "sp025:sp022": {
+  "label": [
+   "Zwarte Kraai en Kauw · in rust",
+   "Zwarte Kraai en Kauw · in vlucht"
+  ],
+  "strings": [
+   "Vergelijk het zijaanzicht van de kop. Bij jonge Kauwen is de iris doorgaans donkerder.",
+   "Vergelijk bouw en snavel bij een goede kijkhoek. In tegenlicht zijn de lichte iris en grijze nek van de Kauw moeilijk te zien."
+  ],
+  "nameA": "Kauw",
+  "nameB": "Zwarte Kraai"
+ },
+ "sp026:sp021": {
+  "label": [
+   "Gaai en Ekster · in vlucht"
+  ],
+  "strings": [
+   "Vleugel",
+   "Klein blauw veld met donkere dwarsbandjes.",
+   "Breed wit veld in de handvleugel.",
+   "Silhouet",
+   "Kortere zwarte staart en witte stuit.",
+   "Lange, smalle staart die ver achter het lichaam uitsteekt.",
+   "Kijk eerst naar staartlengte en vleugeltekening. De witte stuit van de Gaai is het best van achteren te zien."
+  ],
+  "nameA": "Gaai",
+  "nameB": "Ekster"
+ },
+ "sp021:sp026": {
+  "label": [
+   "Gaai en Ekster · in vlucht"
+  ],
+  "strings": [
+   "Vleugel",
+   "Klein blauw veld met donkere dwarsbandjes.",
+   "Breed wit veld in de handvleugel.",
+   "Silhouet",
+   "Kortere zwarte staart en witte stuit.",
+   "Lange, smalle staart die ver achter het lichaam uitsteekt.",
+   "Kijk eerst naar staartlengte en vleugeltekening. De witte stuit van de Gaai is het best van achteren te zien."
+  ],
+  "nameA": "Ekster",
+  "nameB": "Gaai"
+ }
+}
