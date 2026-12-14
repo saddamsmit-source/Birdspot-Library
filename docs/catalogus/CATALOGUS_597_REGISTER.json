@@ -290,6 +290,16 @@
    "basis": "6737dc0575c09b353f189695462700b1674a8dba",
    "ci": "64/64 op 8212f77 bij de eerste run (incl. r2b)",
    "bewijs": "docs/catalogus/b16/r1/"
+  },
+  {
+   "id": "B17",
+   "bereik": "sp023",
+   "datum": "2026-12-14",
+   "dossier": "docs/catalogus/CATALOGUS_B17_SP023_2026-12-14_REVIEW.md",
+   "status": "REVIEWPAKKET — voorstellen, geen datawijziging",
+   "release": "HOLD",
+   "basis": "704a9c3c5afe25eec0531a92b1dd44799d2602b9",
+   "vaste_app": "1.27.225 · 33b51951f96ca92c6d7d293b2bb9c0bdd3339da9 · dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej"
   }
  ],
  "soorten": {
@@ -883,6 +893,29 @@
    ],
    "fotoDossier": "B16 §8",
    "status_catalogus": "GEACCEPTEERD (B16-R1, onafhankelijke review 14-12-2026, batchacceptatie eigenaar)"
+  },
+  "sp023": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2482515, Corvus cornix ACCEPTED; BOU-split 2002, BirdLife niet)",
+    "status": "wintergast bevestigd (Sovon 2–4 broedparen 2025; winter 50–80; doortrek 1–100)",
+    "maanden": "OPEN B17-1",
+    "maten": "spanwijdte voorstel ca. 85–100; lengte OPEN B17-3; gewicht OPEN B17-4",
+    "kleden": "voorstel volwassen/juveniel; jaarling OPEN B17-2",
+    "leefwijze": "voorstellen eieren, broedduur, nestjongen, dieet, gedrag, trek",
+    "hybriden": "grens onderstaart/dijen (Duquet 2012); tweede detailbron OPEN B17-5",
+    "schermcheck": "NOT TESTED"
+   },
+   "open": [
+    "B17-1",
+    "B17-2",
+    "B17-3",
+    "B17-4",
+    "B17-5",
+    "B17-6",
+    "B17-7",
+    "B16-4"
+   ],
+   "status_catalogus": "REVIEWPAKKET B17 — wacht op onafhankelijke controle en eigenaarakkoord vóór datawijziging"
   }
  },
  "opgeloste_punten": [
@@ -1013,24 +1046,13 @@
   }
  ],
  "vast_testadres": {
-  "peildatum": "2026-12-10T12:28:00Z",
-  "versie": "1.27.208",
-  "sha": "98a076526466217db0b361d5b413cdcc1e110ee7",
-  "deployment": "dpl_4BpKFjLFWVpaSN2j9feEVAb5xYQC (preview, READY)",
-  "catalogusdata": "sp001–sp012 gelijk aan catalogustak; sp013–sp020 zonder cataloguswerk",
-  "schermgedrag": "NOT TESTED"
+  "peildatum": "2026-12-14T15:51:00Z",
+  "versie": "1.27.225",
+  "sha": "33b51951f96ca92c6d7d293b2bb9c0bdd3339da9",
+  "deployment": "dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej (READY)",
+  "catalogusdata": "sp001–sp022 gelijk aan catalogus (T6 PASS, #511 comment 7704224908)",
+  "schermgedrag": "T6 PASS door uitroluitvoerder; Samsung-update door eigenaar bevestigd, offline/gegevensbehoud op toestel niet gemeten"
  },
- "appintegratie_wachtrij": [
-  "sp013",
-  "sp014",
-  "sp015",
-  "sp016",
-  "sp017",
-  "sp018",
-  "sp019",
-  "sp020",
-  "sp021",
-  "sp022"
- ],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 in cumulatieve appkandidaat #511 (1.27.225) op vaste basis 1.27.217; privé-uitrol volgt na T5/T6"
+ "appintegratie_wachtrij": [],
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej)"
 }
