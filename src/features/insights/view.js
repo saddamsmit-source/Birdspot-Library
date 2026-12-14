@@ -244,8 +244,8 @@ function discoveryMarkup(stats, items, action) {
       `<span class="mi-discovery-caption"><strong>${safe(name)}</strong>
         <small class="mi-discovery-kind">${appIcon('star')}${th(first?'Voor het eerst':'Voor het eerst dit jaar')}</small>
         <small class="mi-discovery-date">${appIcon('calendar')}${safe(fmtDay(row.date,'short'))}</small>
-        <span class="mi-discovery-destination">${appIcon(guide?'book':'observations')}${th(guide?'Soortkaart':'Mijn waarnemingen')}</span></span>`,target,'mi-discovery-link')}
-      ${guide?action(`discovery-records-${i}`,appIcon('observations')+th('Mijn waarnemingen'),records,'mi-mini-action',`${t('Mijn waarnemingen')}: ${name}`):''}</article>`;
+        <span class="mi-discovery-destination">${appIcon(guide?'book':'observations')}<span>${th(guide?'Soortkaart':'Mijn waarnemingen')}</span></span></span>`,target,'mi-discovery-link')}
+      ${guide?action(`discovery-records-${i}`,appIcon('observations')+`<span>${th('Mijn waarnemingen')}</span>`,records,'mi-mini-action',`${t('Mijn waarnemingen')}: ${name}`):''}</article>`;
   }).join('');
   return `<section class="phase3-panel mi-discoveries"><div class="phase3-panel-head">${heading('compass','Recente ontdekkingen')}${all}</div>
     ${cards?`<p class="phase3-panel-sub">${th('Eerste meetellende waarnemingen van dit jaar')}</p>

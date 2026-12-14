@@ -5,6 +5,10 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.223 · Mobiele soortacties
+
+De labels Soortkaart en Mijn waarnemingen blijven volledig leesbaar in de Top 5 en Recente ontdekkingen. De beschikbare breedte en tekstgrootte bepalen wanneer de acties en kaarten onder elkaar komen. De soortkaart en de persoonlijke registraties blijven afzonderlijke bestemmingen. De browserproef controleert per woord de werkelijke tekstpositie op 320 en 390 px bij 100% en 200% tekst.
+
 ## Aviandra 1.27.222 · Mijn Inzichten 2.0 R03
 
 De indigo-vormgeving van Mijn Inzichten krijgt gelijkwaardige soortacties, fotografische ontdekkingskaarten, meer nadruk op de leefgebiedenring en compactere jaarmijlpalen. Het Birding Journal gebruikt de offline beschikbare gidsfoto van de Tureluur met broncredit. De bestaande Pimpelmeesfoto op riet blijft de tijdelijke kopfoto. De waarnemingen, filters en navigatie hergebruiken de bestaande routes. Op aanraakschermen houdt de gidskaart zijn verticale positie bij terugkeer uit de soortkaart.

@@ -49,7 +49,56 @@ def contrast(page, text, surface, pseudo=None):
         return (Math.max(a,b) + .05) / (Math.min(a,b) + .05);
     }""", [text, surface, pseudo])
 
+def check_species_action_labels(page):
+    original_viewport = page.viewport_size
+    labels = {
+        ".mi-top-row .mi-guide-action > span": "Soortkaart",
+        ".mi-top-records > span": "Mijn waarnemingen",
+        ".mi-discovery-destination > span": "Soortkaart",
+        ".mi-discovery-card .mi-mini-action > span": "Mijn waarnemingen",
+    }
+    try:
+        for width in (320, 390):
+            page.set_viewport_size({"width": width, "height": 844})
+            for scale in (1, 2):
+                page.evaluate("""scale => {
+                    const root = document.documentElement;
+                    root.style.removeProperty('font-size');
+                    if (scale === 2) root.style.fontSize = 2 * parseFloat(getComputedStyle(root).fontSize) + 'px';
+                }""", scale)
+                assert page.evaluate("""() => {
+                    const area = document.querySelector('.mi-indigo');
+                    return document.documentElement.scrollWidth <= innerWidth && area.scrollWidth <= area.clientWidth;
+                }"""), (width, scale)
+                for selector, label in labels.items():
+                    elements = page.locator(selector)
+                    assert elements.count() > 0, selector
+                    assert all(text.strip() == label for text in elements.all_text_contents()), (selector, label)
+                    failures = elements.evaluate_all(r"""nodes => nodes.flatMap(node => {
+                        const button = node.closest('button');
+                        const bounds = button.getBoundingClientRect();
+                        const text = node.firstChild;
+                        if (!text || text.nodeType !== Node.TEXT_NODE || bounds.width < 43.9 || bounds.height < 43.9 ||
+                            bounds.left < 0 || bounds.right > innerWidth) return [button.dataset.insightsAction];
+                        return [...text.data.matchAll(/\S+/g)].flatMap(word => {
+                            const range = document.createRange();
+                            range.setStart(text, word.index);
+                            range.setEnd(text, word.index + word[0].length);
+                            const rects = [...range.getClientRects()];
+                            const fits = rects.length === 1 && rects.every(rect => rect.left >= bounds.left - 1 &&
+                                rect.right <= bounds.right + 1 && rect.top >= bounds.top - 1 && rect.bottom <= bounds.bottom + 1);
+                            return fits ? [] : [button.dataset.insightsAction + ': ' + word[0]];
+                        });
+                    })""")
+                    assert not failures, (width, scale, failures)
+    finally:
+        page.evaluate("document.documentElement.style.removeProperty('font-size')")
+        page.set_viewport_size(original_viewport)
+    print('PASS: volledige soortacties op 320 en 390 px bij 100% en 200% tekst', flush=True)
+
+
 def check_indigo_controls(page):
+    check_species_action_labels(page)
     storage_before = page.evaluate("localStorage.getItem('birdspot-sightings')")
     credit = page.locator('.mi-hero-credit').bounding_box()
     assert credit['width'] >= 44 and credit['height'] >= 44, credit
@@ -118,6 +167,14 @@ def check_indigo_controls(page):
     expect(page.locator('#journalSelectionLabel')).to_contain_text('Stadsduif')
     page.locator('#appBack').click()
     expect(page.locator('[data-insights-action=top-records-0]')).to_be_focused()
+    discovery_records = page.locator('[data-insights-action=discovery-records-0]')
+    name = page.locator('[data-insights-action=discovery-0] .mi-discovery-caption strong').inner_text()
+    expect(discovery_records).to_have_accessible_name('Mijn waarnemingen: ' + name)
+    discovery_records.click()
+    expect(page.locator('#journalSelectionLabel')).to_contain_text(name)
+    expect(page.locator('#journalYear')).to_have_value('2026')
+    page.locator('#appBack').click()
+    expect(discovery_records).to_be_focused()
     page.locator('[data-insights-action=discoveries-all]').click()
     expect(page.locator('#speciesYearScope')).to_contain_text('Recente ontdekkingen in 2026')
     expect(page.locator('#speciesList .species-row')).to_have_count(3)
