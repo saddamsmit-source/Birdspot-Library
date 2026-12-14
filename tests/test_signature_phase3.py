@@ -58,6 +58,8 @@ def check_indigo_controls(page):
     expect(top.get_by_text('Soortkaart', exact=True)).to_be_visible()
     records = page.locator('[data-insights-action=top-records-0]')
     expect(records.get_by_text('Mijn waarnemingen', exact=True)).to_be_visible()
+    for label in (top.locator('.mi-guide-action'), records):
+        assert label.evaluate("(el) => getComputedStyle(el).borderTopWidth !== '0px'")
     for action in (top, records):
         bounds = action.bounding_box()
         assert bounds['width'] >= 44 and bounds['height'] >= 44, bounds
@@ -79,6 +81,12 @@ def check_indigo_controls(page):
     page.wait_for_function("document.querySelector('.mi-top-row [data-mi-photo=sp003] img')?.naturalWidth > 0")
     page.unroute(blocked_photo)
     expect(page.locator('[data-insights-action=discovery-0]')).to_have_accessible_name(re.compile(r'Voor het eerst.*2026'))
+    first_discovery = page.locator('[data-insights-action=discovery-0]')
+    assert first_discovery.evaluate("""el => {
+        const image = el.querySelector('.mi-species-photo').getBoundingClientRect();
+        const label = el.querySelector('.mi-discovery-caption strong').getBoundingClientRect();
+        return label.top >= image.top && label.bottom <= image.bottom;
+    }""")
     table = page.locator('.phase3-month-detail')
     for mode in ('observations', 'species'):
         page.locator(f'[data-chart-mode={mode}]').click()
@@ -114,7 +122,11 @@ def check_indigo_controls(page):
     expect(page.locator('#speciesYearScope')).to_contain_text('Recente ontdekkingen in 2026')
     expect(page.locator('#speciesList .species-row')).to_have_count(3)
     page.locator('#appBack').click()
-    page.locator('[data-insights-action=journal-footer]').click()
+    journal_footer = page.locator('[data-insights-action=journal-footer]')
+    journal_footer.scroll_into_view_if_needed()
+    assert journal_footer.locator('img').evaluate('image => image.decode().then(() => image.naturalWidth > 0)')
+    expect(page.locator('.mi-journal-credit')).to_contain_text('Zeynel Cebeci · CC BY-SA 4.0')
+    journal_footer.click()
     expect(page.locator('#journalYear')).to_have_value('2026')
     page.locator('#appBack').click()
     assert page.evaluate("localStorage.getItem('birdspot-sightings')") == storage_before

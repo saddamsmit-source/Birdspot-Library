@@ -12,7 +12,7 @@
  *   birdspot-media           — foto's/IDB-exports (permanent)
  */
 
-const APP_VERSION = '1.27.221';
+const APP_VERSION = '1.27.222';
 const APP_CACHE   = `birdspot-app-v${APP_VERSION}`;
 const MEDIA_CACHE = 'birdspot-media';
 const MODELS_CACHE = 'aviandra-models-v1';
@@ -91,8 +91,9 @@ const PRECACHE_PATHS = [
   'assets/photography/quiz-stilzittend.webp',
   'assets/photography/quiz-in-vlucht.webp',
 
-  // Mijn Inzichten gebruikt deze gidsfoto als vaste paginakop, ook zonder netwerk.
+  // Mijn Inzichten gebruikt deze twee gidsbeelden voor kop en dagboek, ook zonder netwerk.
   'assets/species/sp030.webp',
+  'assets/species/sp102.webp',
 
   // Groepsnavigatie: houd covers beschikbaar wanneer optionele gidsmedia worden vrijgemaakt.
   'assets/species/group-covers/01-r02.webp',

@@ -494,6 +494,24 @@ def three_species_views(browser, url):
         if before > 0:
             expected_y = before_y + target_scroll - expected_scroll
             assert abs(group_bird.bounding_box()['y'] - expected_y) <= 1
+            if width == 390:
+                # Touch may transiently leave :hover on the returned row without changing scrollTop.
+                session = context.new_cdp_session(page)
+                session.send('DOM.enable')
+                session.send('CSS.enable')
+                root = session.send('DOM.getDocument')['root']['nodeId']
+                row = session.send('DOM.querySelector', {
+                    'nodeId': root, 'selector': '#speciesList .species-row[data-id="sp030"]',
+                })['nodeId']
+                assert row
+                session.send('CSS.forcePseudoState', {'nodeId': row, 'forcedPseudoClasses': ['hover']})
+                try:
+                    assert group_bird.evaluate("button => button.closest('.species-row').matches(':hover')")
+                    assert abs(group_bird.bounding_box()['y'] - expected_y) <= 1
+                    expect(main).to_have_js_property('scrollTop', expected_scroll)
+                finally:
+                    session.send('CSS.forcePseudoState', {'nodeId': row, 'forcedPseudoClasses': []})
+                    session.detach()
         expect(group_bird).to_be_focused()
         page.locator('#speciesCollection').tap()
         expect(page.get_by_role('tab', name='Mijn soorten')).to_have_attribute('aria-selected', 'true')

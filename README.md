@@ -5,6 +5,12 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.222 · Mijn Inzichten 2.0 R03
+
+De indigo-vormgeving van Mijn Inzichten krijgt gelijkwaardige soortacties, fotografische ontdekkingskaarten, meer nadruk op de leefgebiedenring en compactere jaarmijlpalen. Het Birding Journal gebruikt de offline beschikbare gidsfoto van de Tureluur met broncredit. De bestaande Pimpelmeesfoto op riet blijft de tijdelijke kopfoto. De waarnemingen, filters en navigatie hergebruiken de bestaande routes. Op aanraakschermen houdt de gidskaart zijn verticale positie bij terugkeer uit de soortkaart.
+
+[Voortgang UX08 en afzonderlijke uitrolcontroles](https://github.com/saddamsmit-source/Birdspot-Library/pull/515).
+
 ## Aviandra 1.27.221 · Mijn Inzichten 2.0 en weergave Bijzondere gasten
 
 Mijn Inzichten krijgt grotere vogelminiaturen, zichtbare soortacties en consistentere ontdekkingskaarten. Na een eigen beeld heeft een goedgekeurde gidsfoto voorrang. Een vrijgegeven AI-illustratie van dezelfde soort is beschikbaar als terugval en krijgt ook in de Top 5 een zichtbaar label. De bestaande telregels, filters, diagrammen en dagboekroutes blijven leidend. De gecrediteerde Pimpelmeesfoto op riet blijft offline beschikbaar. Basis 1.27.217 behoudt de goedgekeurde groepscovers en eerdere data- en mediafixes. Status en bewijs in [PR #515](https://github.com/saddamsmit-source/Birdspot-Library/pull/515).
