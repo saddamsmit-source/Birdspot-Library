@@ -7,7 +7,7 @@
 | B15-checkpoint en B16-basis | `6dcdc2b6205a2e6d77d5663a73ef496742657276` (B15-afronding, geen datawijziging) |
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief; lokaal = remote = PR-head = `6dcdc2b` bij de start van B16 |
 | Omvang | sp022:<br>- soortrecord;<br>- Leefwijze;<br>- kennisprofiel en bronnen.<br><br>Kaart alleen gecontroleerd. Geen wijziging aan vergelijkingsdata (`guideComparisons.js`), suggesties, filters, ontwerp, functies, schema, generatoren, tests, media of APP_VERSION |
-| Status | **KANDIDAAT TER ONAFHANKELIJKE CONTROLE** · 22/597 behandeld · 21 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **B16-R1 KANDIDAAT TER ONAFHANKELIJKE CONTROLE** (§14) · 22/597 behandeld · 21 geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Inventaris vóór de wijziging (`6dcdc2b`, 320 en 390)
 
@@ -186,3 +186,34 @@ Overgenomen open punten: bedelroep en rechten (B15-1), Nederlands gewicht (B15-5
 ## 13. Appintegratie
 
 sp013–sp021 staan in `appintegratie_wachtrij` (register) voor de volgende geautoriseerde appintegratie; sp021 ontbreekt in elke appkandidaat. sp022 blijft **kandidaat** tot de onafhankelijke controle en het eigenaarakkoord.
+
+## 14. B16-R1 · gerichte revisie na eigenaarbesluiten (11–14-12-2026)
+
+Basis en herstelpunt `6737dc0575c09b353f189695462700b1674a8dba`; lokaal = remote = PR-head, writerclaim Claude actief, werkboom schoon bij de start. Alleen sp022.
+
+| Besluit | Uitvoering | Bron en reikwijdte |
+|---|---|---|
+| Geslacht | Zichtbare tekst (kaart Volwassen, detail "Geslacht"): hetzelfde kleed, in het veld niet te onderscheiden; mannetjes gemiddeld iets groter, vleugellengtes overlappen sterk, vleugellengte alleen geeft geen betrouwbare geslachtsbepaling. **>335 mm en <300 mm staan niet meer in zichtbare tekst** (alleen in de bronregistratie en `discrepancies`, die de app niet toont; 320/390: geen "335" in Overzicht, Herkenning, Leefwijze of Waar) | Blasco-Zumeta & Heinze 15670 (Europa, ringerscriteria, extreme waarden). Lequitte-Charransol, Le Saux & Jiguet 2022, *Ringing & Migration*, tabel 2: Parijs 2016–2021, eerste kalenderjaar, 93 vogels DNA-gesekst (CHD). Vleugel vrouwtjes 304,0 ± 10,7 mm (277–330), mannetjes 318,6 ± 9,6 mm (290–337); Demongin 2013: 283–335 / 298–345. Vleugellengte alleen 78% juist, vier maten 88% |
+| Wintertrend | Sovon 15671 twee keer gelezen (10 en 11-12-2026; geen versiedatum op de pagina; wintergrafiek 1979–2015, PTT december 1986 – december 2025). Niet-broedvogels: vanaf 1980 "significante afname, <5% per jaar (-)"; laatste 12 jaar bij mijn lezing **"geen significante aantalsverandering (0)"**. Dat wijkt af van de onafhankelijke lezing (significante afname). Beide versies vastgelegd; **de laatste-12-jaarsuitspraak is uit de app gehaald** en staat open (B16R1-1). Zichtbaar: "Wintervogels: significante afname van minder dan 5% per jaar sinds 1980." | Sovon |
+| Legsel | Leefwijze-tegel en kennisprofiel: "Meestal 4 eieren, doorgaans 3–6" | Vogelbescherming ("meestal zo'n 4"), Sovon ("meestal 3-6"). Verschillen LPO 3–5, Oiseaux.net 3–5, BTO 3–4 in `discrepancies` |
+| Gewicht | Tegel "ca. 410–610 g" behouden; kennisprofiel noemt "volwassen vogels". Notitie: BTO geeft 410–610 g als **5e–95e percentiel van 51 volwassen vogels** (label op de pagina bevestigd 11-12-2026); een Nederlandse meetreeks ontbreekt | BTO, LPO |
+| Leefgebied | Waar en kennisprofiel: bosranden toegevoegd; "in bossen broedt hij meestal alleen aan de rand". Filters ongewijzigd (stedelijk, agrarisch, kust, polder) | Vogelbescherming |
+| Fotografie | `photoTip` toegevoegd met de eigenaartekst; de kaart "Fotografeer Zwarte Kraai" staat onder Herkenning → Vogelfotografie → Camera-instellingen. Vóór: geen kaart | eigenaartekst |
+| Vergelijken | **Jonge Roek ↔ Zwarte Kraai (voorrang):** uitzondering bij het kritieke kenmerk Snavelbasis en de `similar`-tekst laten drie kenmerken samen toetsen: snavelvorm (Roek dunner, rechter, spitser; Zwarte Kraai dikker, stomper, meer gebogen), kopprofiel (Roek steil voorhoofd en puntige kruin; Zwarte Kraai rond en plat) en dijen (Roek bevederd, Zwarte Kraai kaal). Extra regel: "Eén kenmerk alleen is bij een jonge Roek niet genoeg." **Raaf ↔ Zwarte Kraai in vlucht:** `similar` en detail Vlucht noemen de lange, ruitvormige staart en lange, smallere vleugels van de Raaf tegen kortere, bredere vleugels en een hoekige tot licht afgeronde staart; ook diepere vleugelslag | Vogelbescherming "Zwarte kraai vs. raaf" (G. Ottens, 6-3-2020), Vogelbescherming Roek, RSPB Roek, BTO "Identifying Rooks" (opgeslagen kopie), BirdGuides (opgeslagen kopie; de nieuwe URL gaf op 11-12-2026 `client_error`: BLOCKED) |
+| Vergelijkingsblokken | `guideComparisons.js` heeft voor sp022 alleen het Kauw-paar. Nieuwe blokken jonge Roek ↔ Zwarte Kraai en Raaf ↔ Zwarte Kraai zouden nieuwe paren, rollen en suggestie-invloed toevoegen; **vastgelegd als voorstel B16R1-2**. Suggesties vóór = na (Roek, Kauw, Raaf); 597-vergelijking: alleen de aanbeveling van sp022 anders | — |
+| Bonte Kraai en hybriden | bewaard voor B17 | — |
+| Kaart | 70.265 = som van de GBIF-maandcijfers (12 maanden); 70.264 = Aviandra-jaarlaag. Alle vijf onderzochte vakken (1037, 1100, 1168, 1102, 1353) wijken af; vaktoewijzing tussen bbox-zoekvraag en kaartgenerator is een mogelijke verklaring. B01-8 open; geen kaartdata gewijzigd | GBIF |
+| Jaarling | onderbouwde tekst ongewijzigd | — |
+
+**Controles B16-R1**
+
+| Controle | Uitkomst |
+|---|---|
+| Voor/na 320 en 390 (zelfde route en toestand) | Overzicht, Herkenning, Leefwijze, Waar en Fotografie in `b16/r1/voor` en `b16/r1/na`. Herkenning: geslacht zonder mm, drie-kenmerkentoets jonge Roek, Raaf in vlucht. Leefwijze: legsel en wintertrend. Waar: bosranden. Fotografie: vóór geen kaart, na de eigenaartekst. 0 paginafouten, geen overloop |
+| 597-vergelijking t.o.v. `6737dc0` | Soortrecords: alleen sp022. Suggesties en vergelijkingsdata: 0 verschillen. Kaart: 0 |
+| Generatoren | `build_life.py` alleen sp022; `build_knowledge.py --check` 108 profielen, 515 bronnen, OK |
+| Node | 76/76 PASS bij de eerste run |
+| Browser | Wat er slaagde:<br>- `species_data`, `species_redesign`, `shared_species_detail`, `species_detail`, `species_catalog_baseline`;<br>- `f3_rev2_r01`, `kennisbaseline`, `soortaudit` (101), `lookalike_r11`, `guide_3d_comparison`, `guide_search_update`, `fot_wee_ux`, `season_filter`.<br><br>Wat faalde, en waarom niet door deze wijziging:<br>- **Faalt ook op de basis:** `lookalike_r31` r. 105 (B13-4) en `bird_id` r. 278.<br>- **Wisselend:** `aviandra_month_map` r. 106 faalde in de eerste en tweede run en slaagde in de derde. Op basis `6737dc0` slaagde hij één keer en faalde hij één keer op dezelfde regel.<br>- Eerste browserrun werd onderbroken doordat de werkomgeving stopte; de onvoltooide tests zijn volledig opnieuw gedraaid |
+| CI | op de eind-SHA, zie PR-checks |
+
+**Open B16-R1:** B16R1-1 wintertrend laatste 12 jaar (betwist); B16R1-2 vergelijkingsblokken jonge Roek en Raaf; B16-1 NL-meetreeks gewicht; B16-2 filter kust/bos (filters blijven zoals ze zijn); B16-5 hybriden (B17); B16-7 bronnen BLOCKED/NOT TESTED; B16-8 kaartvakken (B01-8); B16-9 geluid.

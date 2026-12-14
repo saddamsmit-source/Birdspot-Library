@@ -277,8 +277,19 @@
    "status": "KANDIDAAT TER ONAFHANKELIJKE CONTROLE",
    "release": "HOLD",
    "basis": "6dcdc2b6205a2e6d77d5663a73ef496742657276",
-   "ci": "zie PR-checks op de B16-eind-SHA",
+   "ci": "64/64 op 6737dc0 na 1× herhaling van 3 jobs (2× installatie, 1× kaarttest-flake)",
    "bewijs": "docs/catalogus/b16/"
+  },
+  {
+   "id": "B16-R1",
+   "bereik": "sp022",
+   "datum": "2026-12-14",
+   "dossier": "docs/catalogus/CATALOGUS_B16_SP022_2026-12-10_DRAFT.md §14",
+   "status": "KANDIDAAT TER ONAFHANKELIJKE CONTROLE",
+   "release": "HOLD",
+   "basis": "6737dc0575c09b353f189695462700b1674a8dba",
+   "ci": "zie PR-checks op de B16-R1-eind-SHA",
+   "bewijs": "docs/catalogus/b16/r1/"
   }
  ],
  "soorten": {
@@ -845,32 +856,33 @@
    "uitkomst": {
     "identiteit": "VERIFIED (GBIF 9409796)",
     "herkenning": "GECORRIGEERD (geheel zwart incl. snavel, oog en poten; licht gebogen snavel met bevederde basis; roep in reeksen); keyMarks ongewijzigd",
-    "maten": "Lengte ca. 45–50 cm en spanwijdte ca. 90–100 cm ongewijzigd (+LPO, BZH, OIS); gewicht 370–650 g zonder bron vervangen door ca. 410–610 g (BTO n=51 + LPO; OIS uitgesloten); eigenaarbesluit gevraagd (B16-1)",
+    "maten": "Lengte ca. 45–50 cm en spanwijdte ca. 90–100 cm ongewijzigd (+LPO, BZH, OIS); gewicht 370–650 g zonder bron vervangen door ca. 410–610 g (BTO n=51 + LPO; OIS uitgesloten); eigenaarbesluit gevraagd (B16-1); B16-R1: BTO 5e–95e percentiel n=51 volwassen vastgelegd, indicatie voor volwassen vogels",
     "kleden": "GECORRIGEERD (Volwassen met glans/slijtage, zonder ruigrens, geslacht alleen extreme vleugellengte; juveniel glansloos, grijzige iris, rode/roze mondholte; jaarling ingevuld met ruigrens slagpennen/staart en roze bovensnavel in de hand; adult_f leeg; 'paarse' glans zonder bron vervallen) — Blasco-Zumeta & Heinze, LPO, Oiseaux.net",
-    "leefgebied": "GECORRIGEERD (heel Nederland, (half)open land met bomen, hoogste dichtheden kleinschalig boerenland; 'kust' uit tekst); filters ongewijzigd (B16-2)",
-    "leefwijze": "GECORRIGEERD (nestmateriaal; legsel 'Meestal 4 (3–5)'; dieet; ca. vijf weken voeren na uitvliegen; territoriaal, groepen en gezamenlijke slaapplaatsen; zwervende jongen; roep in reeksen)",
-    "status": "Standvogel jan–dec, Algemeen; 57.000–96.000 paren (2018–2020); wintermaximum 200.000–400.000; broed- en wintertrend apart",
-    "vergelijkingen": "Zwarte Kraai↔Kauw ongewijzigd; Roek (jong) en Raaf alleen in critical/similar; nieuwe blokken voorstel B16-3; Bonte Kraai voorstel B16-4; suggesties vóór = na (Roek, Kauw, Raaf)",
-    "kaart": "PARTIALLY TESTED (totaal 70.265 tegen 70.264; maand 12/12; vakken afwijkend door vaktoewijzing; B16-8, B01-8)",
+    "leefgebied": "GECORRIGEERD (bosranden toegevoegd; in bossen meestal alleen aan de rand); filters ongewijzigd",
+    "leefwijze": "GECORRIGEERD (nestmateriaal; legsel 'Meestal 4 (3–5)'; dieet; ca. vijf weken voeren na uitvliegen; territoriaal, groepen en gezamenlijke slaapplaatsen; zwervende jongen; roep in reeksen); B16-R1 legsel 'Meestal 4 eieren, doorgaans 3–6' (VB + Sovon)",
+    "status": "Standvogel jan–dec, Algemeen; 57.000–96.000 paren (2018–2020); wintermaximum 200.000–400.000; wintertrend vanaf 1980 afname <5%/jr; laatste 12 jaar betwist en niet getoond (B16R1-1)",
+    "vergelijkingen": "B16-R1: jonge Roek drie-kenmerkentoets (snavel, kopprofiel, dijen) en Raaf in vlucht (staart, vleugelverhouding) in critical/similar/detail; nieuwe blokken voorstel B16R1-2; Kauw-paar en suggesties ongewijzigd",
+    "kaart": "PARTIALLY TESTED (GBIF-maandsom 70.265; Aviandra-jaarlaag 70.264; 5/5 onderzochte vakken wijken af, mogelijk vaktoewijzing; B01-8 open)",
     "hybriden": "NOT TESTED (bestaan bevestigd door RSPB/BTO, geen kenmerken gelezen; B16-5)",
     "anwb": "NOT TESTED",
     "mme": "BLOCKED (client_error)",
-    "taal": "NOT TESTED op catalogustak"
+    "taal": "NOT TESTED op catalogustak",
+    "geslacht": "GECORRIGEERD B16-R1: geen vleugelgrenzen in zichtbare tekst; vleugellengte alleen niet betrouwbaar (Lequitte-Charransol e.a. 2022, tabel 2; Blasco-Zumeta in dossier)",
+    "fotografie": "photoTip toegevoegd (eigenaartekst B16-R1)"
    },
    "open": [
+    "B16R1-1",
+    "B16R1-2",
     "B16-1",
     "B16-2",
-    "B16-3",
-    "B16-4",
     "B16-5",
-    "B16-6",
     "B16-7",
     "B16-8",
     "B16-9",
     "B01-8"
    ],
    "fotoDossier": "B16 §8",
-   "status_catalogus": "KANDIDAAT TER ONAFHANKELIJKE CONTROLE"
+   "status_catalogus": "B16-R1 KANDIDAAT TER ONAFHANKELIJKE CONTROLE"
   }
  },
  "opgeloste_punten": [
@@ -1019,5 +1031,5 @@
   "sp020",
   "sp021"
  ],
- "appintegratie_wachtrij_toelichting": "Geaccepteerde soorten die nog in geen appkandidaat zitten (alleen #490); bij de volgende geautoriseerde appintegratie meenemen. sp001–sp011 zitten in #502; sp012 staat al op het vaste testadres (1.27.208, 98a0765)."
+ "appintegratie_wachtrij_toelichting": "sp001–sp021 geïntegreerd in appkandidaat #511 (1.27.223, claude/aviandra-catalogus-integratie-20261211) op vaste basis 1.27.217; sp022 volgt na acceptatie"
 }

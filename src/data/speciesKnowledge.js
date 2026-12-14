@@ -571,8 +571,8 @@ const DATA = {
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/zwarte-kraai",
    "edition": "online soortpagina, live gelezen 10-12-2026 (eerder 11-11-2026)",
    "scope": "Nederland",
-   "confirms": "helemaal zwart ook snavel en poten; hoekige staart (Raaf wigvormig); Raaf groter; laag indringend krassen en diverse roepen; 44–51 cm, spanwijdte 84–100 cm, geen gewicht; akkers, bos, parken, stedelijk gebied, weiden, broedt in (half)open landschap met bomen, soms hoogspanningsmasten, hoogste dichtheden in kleinschalig cultuurlandschap; alleseter (kadavers, zwerfafval, insecten, zaden, noten, houdt in de lente nesten in de gaten); nest van twijgen en takken met modder, zacht bekleed; meestal 4 eieren, 1 legsel, broedduur 17–22 dagen, 30–36 dagen in het nest, daarna ca. vijf weken gevoed; broedt eind maart tot juni; buiten het broedseizoen in groepen, ook niet-territoriale vogels; 57.000–96.000 paren (2018–2020); geen tekst over glans, jonge vogels, slaapplaatsen of hybriden",
-   "checked": "2026-12-10",
+   "confirms": "helemaal zwart ook snavel en poten; hoekige staart (Raaf wigvormig); Raaf groter; laag indringend krassen en diverse roepen; 44–51 cm, spanwijdte 84–100 cm, geen gewicht; akkers, bos, parken, stedelijk gebied, weiden, broedt in (half)open landschap met bomen, soms hoogspanningsmasten, hoogste dichtheden in kleinschalig cultuurlandschap; alleseter (kadavers, zwerfafval, insecten, zaden, noten, houdt in de lente nesten in de gaten); nest van twijgen en takken met modder, zacht bekleed; meestal 4 eieren, 1 legsel, broedduur 17–22 dagen, 30–36 dagen in het nest, daarna ca. vijf weken gevoed; broedt eind maart tot juni; buiten het broedseizoen in groepen, ook niet-territoriale vogels; 57.000–96.000 paren (2018–2020); geen tekst over glans, jonge vogels, slaapplaatsen of hybriden; meestal zo'n 4 eieren; in bossen broedt hij meestal alleen aan de rand",
+   "checked": "2026-12-11",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -4486,10 +4486,10 @@ const DATA = {
    "register": "NL01",
    "label": "Sovon — Zwarte Kraai",
    "url": "https://stats.sovon.nl/stats/soort/15671",
-   "edition": "online soortpagina (Euring 15671), live gelezen 10-12-2026",
+   "edition": "online soortpagina (Euring 15671) zonder versiedatum; twee keer gelezen 11-12-2026 (ook 10-12-2026). Wintergrafiek 1979–2015; PTT-reeks december 1986 – december 2025",
    "scope": "Nederland",
-   "confirms": "broedpopulatie 57.000–96.000 paren (2018–2020); geschat wintermaximum 200.000–400.000 (2012/13–2014/15); broedvogels sinds 1990 en laatste 12 jaar geen significante verandering; wintervogels sinds 1980 significante afname <5%/jr, laatste 12 jaar geen significante verandering; standvogel, sommige jonge vogels zwerven, gerichte bewegingen vooral half maart–begin mei; hoogste dichtheden in kleinschalig boerenland; sterke uitbreiding sinds ca. 1975; Rode Lijst: geen status; geen tekst over slaapplaatsen of hybriden",
-   "checked": "2026-12-10",
+   "confirms": "broedpopulatie 57.000–96.000 paren (2018–2020); geschat wintermaximum 200.000–400.000 (2012/13–2014/15); broedvogels sinds 1990 en laatste 12 jaar geen significante verandering; niet-broedvogels (PTT december) vanaf 1980 'significante afname, <5% per jaar (-)'; laatste 12 jaar bij lezing door Claude 'geen significante aantalsverandering (0)', bij de onafhankelijke controle significante afname: betwist, niet getoond; standvogel, sommige jonge vogels zwerven, gerichte bewegingen vooral half maart–begin mei; hoogste dichtheden in kleinschalig boerenland; sterke uitbreiding sinds ca. 1975; Rode Lijst: geen status; geen tekst over slaapplaatsen of hybriden; legsel 'meestal 3-6 eieren', broedduur 17-22 dagen, eileg begin april tot eind mei, vooral april",
+   "checked": "2026-12-11",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -5610,9 +5610,9 @@ const DATA = {
    "publisher": "British Trust for Ornithology",
    "url": "https://www.bto.org/understanding-birds/birdfacts/carrion-crow",
    "scope": "Verenigd Koninkrijk; ringgegevens",
-   "confirms": "gewicht volwassen gemiddeld 508,7 ± 65,3 g (410–610 g, n=51), juveniel gemiddeld 429,2 g; vleugel 309,3 ± 20,9 mm; eerste broedjaar 2; legsel 3–4, broedduur 18–20 dagen, uitvliegen 28,5–29,5 dagen, 1 broedsel; geheel zwart kleed en snavel onderscheidt van Bonte Kraai en Roek; vaker alleen dan Roek; hybriden met Bonte Kraai waar de soorten overlappen; geen kenmerken van hybriden",
-   "edition": "online BirdFacts, gelezen 10-12-2026",
-   "checked": "2026-12-10",
+   "confirms": "gewicht volwassen gemiddeld 508,7 ± 65,3 g; 5e–95e percentiel 410–610 g; n=51, juveniel gemiddeld 429,2 g; vleugel 309,3 ± 20,9 mm; eerste broedjaar 2; legsel 3–4, broedduur 18–20 dagen, uitvliegen 28,5–29,5 dagen, 1 broedsel; geheel zwart kleed en snavel onderscheidt van Bonte Kraai en Roek; vaker alleen dan Roek; hybriden met Bonte Kraai waar de soorten overlappen; geen kenmerken van hybriden",
+   "edition": "online BirdFacts, gelezen 10-12-2026; percentiellabel bevestigd 11-12-2026",
+   "checked": "2026-12-11",
    "certainty": "hoog"
   },
   "BTO_ROEK_ID": {
@@ -5644,9 +5644,31 @@ const DATA = {
    "url": "https://www.birdguides.com/articles/june-id-tips-juvenile-rook-and-carrion-crow/",
    "scope": "West-Europa",
    "confirms": "jonge Roek: dunnere, spitsere snavel, ruigere veren op de snavelbasis, steiler voorhoofd en hogere kruin, bevederde dijen ('broek'), staart vaak meer spatelvormig en afgerond, in vlucht smallere vleugel met bijna rechte achterrand en slappere vlucht, kale basis pas laat in de winter of vroeg in het voorjaar; jonge Zwarte Kraai met kale dijen en nette bevedering op de snavelbasis; bruinere tint wijst bij beide soorten op een jonge vogel; geen auteur of datum op de pagina",
-   "edition": "online artikel; opgeslagen kopie gelezen 10-12-2026, geen auteur of datum",
+   "edition": "online artikel; opgeslagen kopie gelezen 10-12-2026, geen auteur of datum; URL /articles/identification/… op 11-12-2026 BLOCKED (client_error)",
    "checked": "2026-12-10",
    "certainty": "middel"
+  },
+  "LCJ_ZKR_2022": {
+   "register": "nieuw",
+   "label": "Lequitte-Charransol, Le Saux & Jiguet 2022 — Sexing first-calendar-year Carrion Crows from biometrics",
+   "publisher": "Ringing & Migration (Taylor & Francis); pdf via CRBPO/MNHN",
+   "url": "https://crbpo.mnhn.fr/IMG/pdf/lequitte-charransol_2022_ring_migr_sex_dimorphism_corvus_corone.pdf",
+   "edition": "artikel 2022, DOI 10.1080/03078698.2022.2098369; pdf gelezen 11-12-2026",
+   "scope": "Parijs (Jardin des Plantes) 2016–2021; vogels in hun eerste kalenderjaar; 93 met DNA (CHD) gesekst",
+   "confirms": "tabel 2 vleugellengte DNA-gesekst: vrouwtjes 304,0 ± 10,7 mm (277–330), mannetjes 318,6 ± 9,6 mm (290–337); literatuur (Demongin 2013) vrouwtjes 283–335, mannetjes 298–345; bereiken overlappen sterk; discriminantfunctie met alleen vleugellengte 78% juist, met vier maten 88%",
+   "checked": "2026-12-11",
+   "certainty": "hoog"
+  },
+  "VB_ZKR_RAAF": {
+   "register": "NL01",
+   "label": "Vogelbescherming — Zwarte kraai vs. raaf",
+   "publisher": "Vogelbescherming Nederland",
+   "url": "https://www.vogelbescherming.nl/actueel/bericht/zwarte-kraai-vs-raaf",
+   "edition": "bericht van Gert Ottens, 6 maart 2020; gelezen 11-12-2026",
+   "scope": "Nederland",
+   "confirms": "Zwarte Kraai duidelijk kleiner dan Raaf; Raaf met enorme, zware snavel, lange ruitvormige staart, lange relatief smalle vleugels; Zwarte Kraai kortere en bredere vleugels; Raaf rustigere, diepere vleugelslag en zweeft vaker; kopprofiel rond en plat bij Zwarte Kraai, puntige kruin bij Roek",
+   "checked": "2026-12-11",
+   "certainty": "hoog"
   }
  },
  "profiles": {
@@ -12175,11 +12197,12 @@ const DATA = {
      ],
      "reliability": "ondersteunend",
      "conditions": "Goed licht en een vrij zichtbare snavelbasis.",
-     "exceptions": "Een jonge Roek heeft tot laat in de winter of het voorjaar van het tweede kalenderjaar nog een bevederde, donkere snavelbasis. Let dan op de dunnere, spitsere snavel, het steilere voorhoofd en de bevederde dijen.",
-     "supporting": "Let ook op de snavelvorm en het voorhoofd.",
+     "exceptions": "Een jonge Roek heeft tot laat in de winter of het voorjaar van het tweede kalenderjaar nog een bevederde snavelbasis. Toets dan drie kenmerken samen: snavelvorm (Roek dunner, rechter en spitser; Zwarte Kraai dikker, stomper en meer gebogen), kopprofiel (Roek steil voorhoofd en puntige kruin; Zwarte Kraai rond en plat) en dijen (Roek bevederd, Zwarte Kraai kaal).",
+     "supporting": "Eén kenmerk alleen is bij een jonge Roek niet genoeg.",
      "sources": [
       "VB_ZKR",
       "VB_ROEK",
+      "VB_ZKR_RAAF",
       "RSPB_ROEK",
       "BTO_ROEK_ID",
       "BG_ROEK_ZKR"
@@ -12189,9 +12212,10 @@ const DATA = {
    "similar": [
     {
      "id": "sp024",
-     "why": "Vergelijk de snavelbasis en bouw. Volwassen Roek heeft een bleke, kale snavelbasis; een jonge Roek nog niet, let dan op de spitsere snavel en de bevederde dijen.",
+     "why": "Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
      "sources": [
       "VB_ROEK",
+      "VB_ZKR_RAAF",
       "RSPB_ROEK",
       "BTO_ROEK_ID",
       "BG_ROEK_ZKR"
@@ -12207,10 +12231,10 @@ const DATA = {
     },
     {
      "id": "sp027",
-     "why": "Een Raaf is groter met een zwaardere snavel. Bij goed zicht op de staart in vlucht toont een Raaf een wigvormige staart; bij de Zwarte Kraai is de staartrand hoekiger tot licht afgerond.",
+     "why": "Een Raaf is duidelijk groter met een enorme, zware snavel. In vlucht heeft een Raaf een lange, ruitvormige staart en lange, relatief smalle vleugels; de Zwarte Kraai heeft een staart met hoekige tot licht afgeronde rand en kortere, bredere vleugels.",
      "sources": [
+      "VB_ZKR_RAAF",
       "VB_ZKR",
-      "OIS_ZKR",
       "BTO_KRAAIEN_ID"
      ]
     }
@@ -12218,8 +12242,9 @@ const DATA = {
    "detail": [
     {
      "topic": "geslacht",
-     "text": "Mannetje en vrouwtje hebben hetzelfde kleed. Alleen een extreme vleugellengte in de hand wijst op het geslacht (mannetje boven 335 mm, vrouwtje onder 300 mm); de meeste vogels zijn niet te seksen.",
+     "text": "Mannetje en vrouwtje hebben hetzelfde kleed en zijn in het veld niet te onderscheiden. Mannetjes zijn gemiddeld iets groter, maar de vleugellengtes overlappen sterk: vleugellengte alleen geeft geen betrouwbare geslachtsbepaling.",
      "sources": [
+      "LCJ_ZKR_2022",
       "BZH_ZKR",
       "LPO_ZKR",
       "RSPB_ZKR"
@@ -12253,11 +12278,12 @@ const DATA = {
     },
     {
      "topic": "vlucht",
-     "text": "Brede vleugels en een licht afgeronde tot hoekige staart; vliegt recht en vrij laag met trage vleugelslagen. Een jonge Roek heeft smallere vleugels met een bijna rechte achterrand.",
+     "text": "Kortere, bredere vleugels dan een Raaf en een hoekige tot licht afgeronde staart; vliegt recht en vrij laag met trage vleugelslagen. Een Raaf heeft een lange, ruitvormige staart, lange, smallere vleugels en een diepere vleugelslag. Een jonge Roek heeft smallere vleugels met een bijna rechte achterrand.",
      "sources": [
       "BTO_KRAAIEN_ID",
       "RSPB_ZKR",
       "VB_ZKR",
+      "VB_ZKR_RAAF",
       "BG_ROEK_ZKR"
      ]
     }
@@ -12275,7 +12301,7 @@ const DATA = {
    ],
    "basis": {
     "size": {
-     "text": "Indicatieve lengte ca. 45–50 cm, spanwijdte ca. 90–100 cm en gewicht ca. 410–610 g.",
+     "text": "Indicatieve lengte ca. 45–50 cm, spanwijdte ca. 90–100 cm en gewicht van volwassen vogels ca. 410–610 g.",
      "sources": [
       "VB_ZKR",
       "RSPB_CORVIDS",
@@ -12353,7 +12379,8 @@ const DATA = {
        {
         "source": "BTO_ZKR",
         "min": 410,
-        "max": 610
+        "max": 610,
+        "note": "5e–95e percentiel, n=51 volwassen"
        },
        {
         "source": "LPO_ZKR",
@@ -12369,13 +12396,13 @@ const DATA = {
         "reason": "Smal bereik zonder steekproef of geslacht; ligt grotendeels boven het BTO-gemiddelde van 509 g uit ringgegevens (n=51)."
        }
       ],
-      "note": "BTO 410–610 g (volwassen, n=51, gemiddeld 508,7 g; juvenielen gemiddeld 429,2 g) en LPO 400–600 g: gemiddelde 405–605 → ca. 410–610 g (stap 10 g). Vogelbescherming en Blasco-Zumeta & Heinze geven geen gewicht; een Nederlandse meetreeks ontbreekt. Eerdere 370–650 g zonder herleidbare bron vervangen."
+      "note": "Indicatie voor volwassen vogels. BTO geeft 410–610 g als 5e–95e percentiel van 51 volwassen vogels (gemiddeld 508,7 g; juvenielen gemiddeld 429,2 g); LPO 400–600 g. Gemiddelde 405–605 → ca. 410–610 g (stap 10 g). Een Nederlandse meetreeks ontbreekt. Eerdere 370–650 g zonder herleidbare bron vervangen."
      }
     ]
    },
    "habitat": [
     {
-     "text": "Komt in heel Nederland voor: akkers, weiden, parken, bos en bebouwd gebied. Broedt in (half)open landschap met bomen; de hoogste dichtheden liggen in kleinschalig boerenland.",
+     "text": "Komt in heel Nederland voor: akkers, weiden, parken, bosranden en bebouwd gebied. Broedt in (half)open landschap met bomen; in bossen meestal alleen aan de rand. De hoogste dichtheden liggen in kleinschalig boerenland.",
      "sources": [
       "VB_ZKR",
       "SOV_ZWARTE_KRAAI"
@@ -12409,7 +12436,7 @@ const DATA = {
     },
     {
      "kind": "trend",
-     "text": "Wintervogels: significante afname van minder dan 5% per jaar sinds 1980; in de laatste twaalf jaar geen significante verandering.",
+     "text": "Wintervogels: significante afname van minder dan 5% per jaar sinds 1980.",
      "sources": [
       "SOV_ZWARTE_KRAAI"
      ]
@@ -12417,9 +12444,10 @@ const DATA = {
    ],
    "life": [
     {
-     "text": "Broedt van eind maart tot juni; één legsel van meestal 4 eieren, broedduur 17–22 dagen, jongen 30–36 dagen in het nest en daarna nog ongeveer vijf weken gevoerd.",
+     "text": "Broedt van eind maart tot juni; één legsel van meestal 4 eieren, doorgaans 3–6; broedduur 17–22 dagen, jongen 30–36 dagen in het nest en daarna nog ongeveer vijf weken gevoerd.",
      "sources": [
-      "VB_ZKR"
+      "VB_ZKR",
+      "SOV_ZWARTE_KRAAI"
      ],
      "kind": "broeden"
     },
@@ -12473,13 +12501,14 @@ const DATA = {
     {
      "sources": [
       "VB_ZKR",
+      "SOV_ZWARTE_KRAAI",
       "LPO_ZKR",
       "OIS_ZKR",
       "BTO_ZKR"
      ],
      "field": "Legsel",
-     "source": "Vogelbescherming: meestal 4. LPO: 3–5. Oiseaux.net: 3–5, meestal 4. BTO: 3–4.",
-     "app": "'Meestal 4 (3–5)'."
+     "source": "Vogelbescherming: meestal zo'n 4. Sovon: meestal 3–6. LPO: 3–5. Oiseaux.net: 3–5, meestal 4. BTO: 3–4.",
+     "app": "'Meestal 4 eieren, doorgaans 3–6' uit de Nederlandse bronnen (eigenaarbesluit B16-R1)."
     },
     {
      "sources": [
@@ -12499,6 +12528,23 @@ const DATA = {
      "field": "Gewicht",
      "source": "BTO 410–610 g (n=51); LPO 400–600 g; Oiseaux.net 570–600 g.",
      "app": "ca. 410–610 g uit BTO en LPO; Oiseaux.net uitgesloten met reden."
+    },
+    {
+     "sources": [
+      "BZH_ZKR",
+      "LCJ_ZKR_2022"
+     ],
+     "field": "Geslacht",
+     "source": "Blasco-Zumeta & Heinze: alleen extreme vleugellengte (man >335 mm, vrouw <300 mm). Lequitte-Charransol e.a. 2022 (DNA, eerste kalenderjaar, Parijs): bereiken overlappen sterk, vleugellengte alleen 78% juist.",
+     "app": "Geen vleugelgrenzen in de app; alleen dat vleugellengte alleen geen betrouwbare geslachtsbepaling geeft."
+    },
+    {
+     "sources": [
+      "SOV_ZWARTE_KRAAI"
+     ],
+     "field": "Wintertrend laatste 12 jaar",
+     "source": "Lezing Claude (10 en 11-12-2026): geen significante aantalsverandering. Onafhankelijke controle: significante afname <5% per jaar.",
+     "app": "Betwist; niet getoond. Alleen de trend vanaf 1980 is zichtbaar."
     }
    ]
   },

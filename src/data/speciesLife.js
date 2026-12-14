@@ -308,7 +308,7 @@ export const LIFE = Object.freeze({
   "breeding": {
    "period": "mrt–jun",
    "nest": "Vrij groot nest van twijgen en takken, verstevigd met modder en van binnen zacht bekleed; hoog in een boom, soms in een hoogspanningsmast.",
-   "eggs": "Meestal 4 (3–5)",
+   "eggs": "Meestal 4 eieren, doorgaans 3–6",
    "incubation": "17–22 dagen",
    "fledging": "30–36 dagen",
    "broods": "1",
