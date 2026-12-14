@@ -129,7 +129,7 @@ export const GUIDE_COMPARISONS = [
       {
         "id": "sp016",
         "source": "grote-bonte-specht",
-        "marks": "Grote: zwarte begrenzing onder rode jeugdkruin en duidelijke donkere tekening langs de kop; rode onderstaart.",
+        "marks": "Grote (jong): rode kruin met zwarte rand en een zwarte streep die doorloopt tot het achterhoofd; onderstaart dof rood.",
         "plumage": "juv"
       },
       {
@@ -141,12 +141,13 @@ export const GUIDE_COMPARISONS = [
       }
     ],
     // F3-REV2-R03b (eigenaarbesluit B, 24-11-2026): gelabelde rijen (volgorde vogels: Grote, Middelste) uit VB_GBS_MBS, VB_GBS en VB_MBS.
+    // Catalogus B10 (09-12-2026): onderstaart jong dof rood en jeugdrui uit Blasco-Zumeta & Heinze; kijkhoek in de tip; indeling en volgorde ongewijzigd.
     rows: [
       {label: 'Koptekening', values: ['Rode jeugdkruin met zwarte onderrand; zwarte streep loopt door tot het achterhoofd', 'Rode kruin doorgaans zonder zwarte onderrand; halsstreep niet verbonden met het achterhoofd; oog in licht gezicht']},
-      {label: 'Onderzijde', values: ['Rode onderstaart', 'Roze onderstaart en fijne flankstrepen']},
-      {label: 'Valkuil', values: ['Jonge vogels hebben een rood petje', 'Rood op de kruin in alle kleden']},
+      {label: 'Onderzijde', values: ['Onderstaart dof rood, minder diep dan bij volwassen vogels; flanken minder gestreept', 'Roze onderstaart; flanken en buik duidelijker gestreept']},
+      {label: 'Valkuil', values: ['Rood petje van het uitvliegen tot de jeugdrui, meestal voltooid in november', 'Rood op de kruin in alle kleden']},
     ],
-    "tip": "Een rode kruin alleen is onvoldoende: ook jonge Grote Bonte Spechten hebben die. Bekijk de kop van opzij en controleer onderstaart en flanken."
+    "tip": "Een rode kruin alleen is onvoldoende: ook jonge Grote Bonte Spechten hebben die. Van opzij: zwarte kruinrand en de streep tot het achterhoofd. Van opzij of van onderen: flanken en onderstaart; bij een jonge Grote Bonte Specht is de onderstaart doffer rood en dus minder onderscheidend. Witte schoudervlekken hebben beide. De Middelste is iets kleiner, maar formaat zonder referentie is onbetrouwbaar."
   },
   {
     // F3-REV2-R03b (eigenaarbesluit B, 24-11-2026): volwassen paar: mannetje Grote Bonte Specht tegen volwassen Middelste Bonte Specht.
@@ -792,14 +793,14 @@ export const GUIDE_COMPARISONS = [
     label: 'Grote en Kleine Bonte Specht · vrouwtje',
     birds: [
       {id: 'sp016', source: 'grote-bonte-specht', plumage: 'adult_f', marks: 'Geen rood op de kop. Grote witte schoudervlekken en rode onderstaart.'},
-      {id: 'sp017', source: 'kleine-bonte-specht', plumage: 'adult_f', marks: 'Lichte kruin zonder rood. Dwarsgestreepte rug en geen rode onderstaart.'},
+      {id: 'sp017', source: 'kleine-bonte-specht', plumage: 'adult_f', marks: 'Wit-zwarte kruin, meestal zonder rood; soms enkele roze veerpunten. Dwarsgestreepte rug en geen rode onderstaart.'},
     ],
     rows: [
-      {label: 'Kop', values: ['Zwarte kruin, geen rood', 'Lichte kruin, geen rood']},
+      {label: 'Kop', values: ['Zwarte kruin, geen rood', 'Wit-zwarte kruin, meestal geen rood']},
       {label: 'Rug', values: ['Twee grote witte schoudervlekken', 'Zwart-wit dwarsgestreept']},
       {label: 'Onderstaart en formaat', values: ['Rode onderstaart; groter', 'Geen rode onderstaart; musformaat']},
     ],
-    tip: 'Bij vrouwtjes valt het rood op de kop als kenmerk weg. Kijk naar de rug en de onderstaart.',
+    tip: 'Bij vrouwtjes valt het rood op de kop als kenmerk vrijwel weg; een Kleine kan enkele roze veerpunten hebben. Kijk naar de rug en de onderstaart.',
   },
   {
     "label": "Kleine en Middelste Bonte Specht · volwassen",
@@ -819,9 +820,9 @@ export const GUIDE_COMPARISONS = [
     rows: [
       {label: 'Rug en schouder', values: ['Zwart-wit dwarsgestreepte rug', 'Grote witte schoudervlekken']},
       {label: 'Veren onder de staart', values: ['Geen roze of rood', 'Zalmroze']},
-      {label: 'Rood op de kop', values: ['Volwassen mannetje heeft een rood petje; vrouwtje mist rood', 'Rode kruin bij beide geslachten']},
+      {label: 'Rood op de kop', values: ['Volwassen mannetje heeft een rood petje; vrouwtje meestal zonder rood', 'Rode kruin bij beide geslachten, ook bij jonge vogels']},
     ],
-    "tip": "Kijk eerst naar de rug en schouder. Een rood petje komt bij beide voor. Gebruik formaat alleen wanneer je een referentie hebt."
+    "tip": "Kijk eerst naar rug en schouder, van boven of schuin achter; de onderstaart zie je van opzij of van onderen. Een rood petje komt bij beide voor; bij jonge Kleine Bonte Spechten varieert het rood en kan het ontbreken. Gebruik formaat alleen wanneer je een referentie hebt."
   },
   {
     "label": "Zwarte en Groene Specht · volwassen",
@@ -829,7 +830,7 @@ export const GUIDE_COMPARISONS = [
       {
         "id": "sp018",
         "source": "zwarte-specht",
-        "marks": "Zwarte: groot en vrijwel geheel zwart; rechte slagvlucht, kru-kru in vlucht en langgerekte roep in zit."
+        "marks": "Zwarte: groot en vrijwel geheel zwart met lichte snavel; vliegt doorgaans rechter en minder golvend dan de Groene; kru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit."
       },
       {
         "id": "sp019",
@@ -839,10 +840,10 @@ export const GUIDE_COMPARISONS = [
     ],
     rows: [
       {label: 'Verenkleed', values: ['Vrijwel geheel zwart', 'Olijfgroene bovenzijde en lichtere onderzijde']},
-      {label: 'Koptekening', values: ['Mannetje met geheel rode kruin; vrouwtje met rood achter op de kop', 'Rode kruin en zwart oogmasker bij volwassen vogels']},
-      {label: 'Roep', values: ['In zit een langgerekte klaagroep; ook een baltsroep die op lachen lijkt', 'Een reeks lachende, hinnikende klanken']},
+      {label: 'Koptekening', values: ['Mannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood', 'Rode kruin; volwassen met zwart oogmasker, mannetje met rood in de baardstreep']},
+      {label: 'Roep', values: ['Kru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit; lachende baltsroep minder rond', 'Lange lachende, hinnikende reeks in late winter en voorjaar; kort bij opvliegen']},
     ],
-    "tip": "Bij beide kun je een lachende roep horen. Controleer bij voldoende licht ook de koptekening en de kleur van het lichaam."
+    "tip": "Bij beide kun je in nawinter en voorjaar een lachende roep horen; die van de Zwarte Specht klinkt minder rond. Kru-kru-kru in vlucht en een klaaglijke kli-èèèhh in zit wijzen op de Zwarte Specht. Controleer bij voldoende licht van opzij de koptekening en de kleur van het lichaam; in tegenlicht kan ook een Groene Specht donker lijken."
   },
   {
     "tabLabel": "Volwassen",
@@ -1102,6 +1103,40 @@ export const GUIDE_COMPARISONS = [
     tip: 'Valkuil: bij een jonge Rode Wouw is de staartvork ondieper. Combineer dan het handpenvenster, de langere vleugels en staart en, in zit, de staart voorbij de vleugelpunten.',
   },
   {
+    // Catalogus B08 (09-12-2026): tekstpaar zonder gidsfoto's, volwassen in zit en vlucht (max. drie rijen).
+    // Bronnen: Naturalis Birds of Europe (Athene noctua, Otus scops), Blasco-Zumeta & Heinze 07570 en 07390, Vogelbescherming en STONE (Steenuil).
+    label: 'Steenuil en Dwergooruil · volwassen · zit en vlucht',
+    tabLabel: 'Volwassen · zit en vlucht',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp014', source: 'steenuil', textOnly: true, marks: 'Gedrongen, met brede, afgeplatte kop zonder oorpluimen, felgele ogen onder lichte wenkbrauwen en grove bruingrijze strepen op de onderzijde. Vaak ook overdag te zien.'},
+      {id: 'sp474', source: 'dwergooruil', textOnly: true, marks: 'Iets kleiner, grijs- of roodbruin met fijne zwarte vlekjes, bandjes en streepjes en een rij witte vlekken langs de mantel; gele ogen en oorpluimen. Geheel nachtactief en meestal alleen te horen.'},
+    ],
+    rows: [
+      {label: 'Volwassen, zittend van voren: kop', values: ['Brede, afgeplatte kop zonder oorpluimen; felgele ogen onder lichte wenkbrauwen', 'Kleinere kop met oorpluimen; gele ogen']},
+      {label: 'Onderzijde', values: ['Witachtig grijs met brede bruingrijze strepen en vlekken', 'Lichter, met fijne zwarte streepjes en bandjes']},
+      {label: 'In vlucht: staart en vlucht', values: ['Korte staart; duidelijk golvende vlucht', 'Langere staart; minder golvende vlucht']},
+    ],
+    tip: 'Overlap: beide zijn klein met gele ogen, en in het donker zijn ze soms lastig uit elkaar te houden. De Dwergooruil is in Nederland een zeldzame dwaalgast, vooral in april–juni, en roept een eentonig herhaald "tjuh". Combineer kopvorm, onderzijde en vluchtbeeld.',
+  },
+  {
+    // Catalogus B07 (08-12-2026): tekstpaar zonder gidsfoto's, volwassen in zit en vlucht (max. drie rijen).
+    // Bronnen: Vogelbescherming (Bosuil, Ransuil), Naturalis Birds of Europe (Strix aluco), RSPB Tawny Owl, Blasco-Zumeta 07610.
+    label: 'Bosuil en Ransuil · volwassen · zit en vlucht',
+    tabLabel: 'Volwassen · zit en vlucht',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp013', source: 'bosuil', textOnly: true, marks: 'Gedrongen uil met grote ronde kop zonder oorpluimen en zwarte ogen; witte druppels op schouders en vleugels. Rust overdag tegen een boomstam.'},
+      {id: 'sp015', source: 'ransuil', textOnly: true, marks: 'Slanker, met lange, vaak opgerichte oorpluimen en oranjegele ogen; bovenzijde gemarmerd als boomschors. In de winter vaak in groepen op een gezamenlijke roestplaats, bij voorkeur in groenblijvende bomen.'},
+    ],
+    rows: [
+      {label: 'Volwassen, zittend van voren: kop en ogen', values: ['Ronde kop zonder oorpluimen; zwarte ogen', 'Lange, vaak opgerichte oorpluimen; oranjegele ogen']},
+      {label: 'In vlucht: vleugels en kop', values: ['Korte, brede, afgeronde vleugels en grote kop', 'Langere, smallere vleugels; kleinere kop']},
+      {label: 'Bovenzijde', values: ['Grijs, donkerbruin of roestrood met lengtestrepen en witte druppels op schouders en vleugels', 'Geelbruin en gemarmerd als boomschors']},
+    ],
+    tip: 'Overlap: beide zijn bruin en gestreept, nachtactief en rusten overdag verscholen in bomen. Een Ransuil maakt zich bij gevaar lang en dun. Combineer oogkleur met kopvorm en, in vlucht, met de vleugelvorm.',
+  },
+  {
     // Catalogus B06-R1 (08-12-2026): tekstpaar zonder gidsfoto's, volwassen in vlucht (max. drie rijen).
     // Bronnen: Barn Owl Survey identificatiegids, BTO Barn Owl, Vogelbescherming (Kerkuil, Velduil), Naturalis Birds of Europe, Blasco-Zumeta 07350.
     label: 'Kerkuil en Velduil · volwassen · in vlucht',
@@ -1117,6 +1152,23 @@ export const GUIDE_COMPARISONS = [
       {label: 'Kop en ogen (dichtbij)', values: ['Witte, hartvormige gezichtssluier; zwarte ogen; geen oorpluimen', 'Zwavelgele iris met zwarte omranding; korte oorpluimpjes vaak niet zichtbaar']},
     ],
     tip: 'Overlap: beide jagen langzaam en laag boven open terrein, de Velduil ook overdag en de Kerkuil soms overdag. In het donker lijkt een Kerkuil alleen licht als hij aangelicht wordt. Let eerst op vleugelpunten en polsvlek van onderen, dan op de ogen.',
+  },
+  {
+    // Catalogus B09 (09-12-2026): tekstpaar zonder gidsfoto's, volwassen in vlucht en van dichtbij (max. drie rijen).
+    // Bronnen: Naturalis Birds of Europe (Asio flammeus, Asio otus), Barn Owl Survey identificatiegids, Blasco-Zumeta & Heinze 07670, Vogelbescherming (Ransuil, Velduil).
+    label: 'Ransuil en Velduil · volwassen · in vlucht',
+    tabLabel: 'Volwassen · vlucht en kop',
+    reciprocalText: true,
+    birds: [
+      {id: 'sp015', source: 'ransuil', textOnly: true, marks: 'Donkerder, met fijn gebandeerde vleugeltoppen, oranjegele ogen en lange oorpluimen die in vlucht meestal niet zichtbaar zijn. Jaagt vooral \'s nachts, soms overdag; vliegt op trek ook overdag.'},
+      {id: 'sp255', source: 'velduil', textOnly: true, marks: 'Iets groter en lichter, met van onderen vrijwel egaal zwarte vleugeltoppen, een witte achterrand aan de bovenvleugel en zwavelgele ogen in donkere vlekken. Jaagt vaak overdag laag boven open terrein.'},
+    ],
+    rows: [
+      {label: 'Volwassen, van onderen in vlucht: vleugeltop', values: ['Fijn zwart gebandeerde vleugeltoppen', 'Vleugeltoppen vrijwel egaal zwart, alsof ze in inkt zijn gedoopt']},
+      {label: 'Onderzijde', values: ['Licht roestgeel met donkere lengtestrepen', 'Lichter, meer geelachtig wit; donker vooral op keel en borst']},
+      {label: 'Kop en ogen (dichtbij)', values: ['Oranjegele ogen; lange oorpluimen, zittend soms zichtbaar', 'Gele ogen in donkere vlekken tegen een licht gezicht; oorpluimen zeer kort']},
+    ],
+    tip: 'Overlap: beide hebben een donkere polsvlek op de ondervleugel en zijn vaak lastig te onderscheiden. Van onderen: vleugeltop en onderzijde. Van boven: alleen de Velduil heeft een witte achterrand aan de vleugel, minder duidelijk bij lichte vogels of versleten veren. Van dichtbij: oogkleur. Dagjacht wijst eerder op Velduil, maar ook een Ransuil jaagt soms overdag en vliegt op trek overdag; combineer dat met de kenmerken die je wel ziet.',
   },
   {
     label: 'Grote Zilverreiger en Lepelaar · veldkenmerken',
@@ -1386,7 +1438,7 @@ export const GUIDE_COMPARISONS = [
     reciprocalText: true,
     birds: [
       {id: 'sp113', source: 'wielewaal', photoMissing: true, marks: 'Vrouwtjes en jonge vogels zijn groenig boven en fijn gestreept onder. Een jong heeft een vale snavel.'},
-      {id: 'sp019', source: 'groene-specht', photoMissing: true, marks: 'Let op de rode kruin en geelgroene stuit. Jonge vogels hebben een duidelijker gevlekte kop en onderzijde.'},
+      {id: 'sp019', source: 'groene-specht', photoMissing: true, marks: 'Let op de rode kruin en de geelgroene stuit; volwassen vogels hebben een zwart oogmasker. Jonge vogels zijn zwaar gevlekt over het hele lichaam en missen het egale oogmasker.'},
     ],
     tip: 'Bekijk de kruin en de onderzijde bij goed licht. Beide soorten kunnen golvend vliegen.',
   },
@@ -1739,20 +1791,20 @@ export const GUIDE_COMPARISONS = [
       {label: 'Onderstaart', values: ['Rood', 'Niet rood', 'Roze, met gestreepte flanken']},
       {label: 'Rood op de kop', values: ['Mannetje: rode nekvlek', 'Mannetje: rode kruin', 'Rode kruin in alle kleden']},
     ],
-    tip: 'Combineer het rugpatroon, de flankstrepen en de kleur van de onderstaart. Op de Middelste-foto vallen vooral de vleugeltekening en onderzijde op. De foto’s tonen verschillende hoeken.',
+    tip: 'Van boven: rugpatroon en schoudervlekken. Van onderen of opzij: flankstrepen en de kleur van de onderstaart; bij jonge Grote Bonte Spechten is die doffer rood. Op de Middelste-foto vallen vooral de vleugeltekening en onderzijde op. De foto’s tonen verschillende hoeken.',
   },
   {
     label: 'Groene en Zwarte Specht · in vlucht',
     flight: true,
     birds: [
       {id: 'sp019', source: 'groene-specht', marks: 'Groene bovendelen en een geelgroene stuit. In doorvlucht maakt de soort duidelijke golven.'},
-      {id: 'sp018', source: 'zwarte-specht', marks: 'Vrijwel geheel zwart met rood op de kop en een lichte snavel. De slagvlucht is rechter.'},
+      {id: 'sp018', source: 'zwarte-specht', marks: 'Vrijwel geheel zwart met rood op de kop en een lichte snavel. Vliegt doorgaans rechter en minder golvend, flapperend als een Gaai.'},
     ],
     rows: [
       {label: 'Rug en stuit', values: ['Groene rug en opvallend geelgroene stuit', 'Vrijwel geheel zwart, ook op de stuit']},
-      {label: 'Vluchtwijze', values: ['Duidelijk golvend in doorvlucht', 'Rechtere slagvlucht']},
+      {label: 'Vluchtwijze', values: ['Duidelijk golvend in doorvlucht', 'Doorgaans een rechtere, minder golvende slagvlucht']},
     ],
-    tip: 'Kijk naar de stuit zodra de vogel draait. Bij tegenlicht valt kleur vaak weg. Beoordeel de vluchtwijze over meerdere vleugelslagen.',
+    tip: 'Kijk naar de stuit zodra de vogel draait. Bij tegenlicht valt kleur vaak weg. Beoordeel de vluchtwijze over meerdere vleugelslagen: de Zwarte Specht vliegt doorgaans rechter en minder golvend dan de Groene.',
   },
   {
     label: 'Zwarte Kraai en Kauw · in rust',

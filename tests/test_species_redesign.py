@@ -494,6 +494,24 @@ def three_species_views(browser, url):
         if before > 0:
             expected_y = before_y + target_scroll - expected_scroll
             assert abs(group_bird.bounding_box()['y'] - expected_y) <= 1
+            if width == 390:
+                # Touch may transiently leave :hover on the returned row without changing scrollTop.
+                session = context.new_cdp_session(page)
+                session.send('DOM.enable')
+                session.send('CSS.enable')
+                root = session.send('DOM.getDocument')['root']['nodeId']
+                row = session.send('DOM.querySelector', {
+                    'nodeId': root, 'selector': '#speciesList .species-row[data-id="sp030"]',
+                })['nodeId']
+                assert row
+                session.send('CSS.forcePseudoState', {'nodeId': row, 'forcedPseudoClasses': ['hover']})
+                try:
+                    assert group_bird.evaluate("button => button.closest('.species-row').matches(':hover')")
+                    assert abs(group_bird.bounding_box()['y'] - expected_y) <= 1
+                    expect(main).to_have_js_property('scrollTop', expected_scroll)
+                finally:
+                    session.send('CSS.forcePseudoState', {'nodeId': row, 'forcedPseudoClasses': []})
+                    session.detach()
         expect(group_bird).to_be_focused()
         page.locator('#speciesCollection').tap()
         expect(page.get_by_role('tab', name='Mijn soorten')).to_have_attribute('aria-selected', 'true')
@@ -701,7 +719,51 @@ def group_cover_workflow(browser, url):
         if mobile:
             assert 20 <= dimensions['nextVisible'] < dimensions['nextWidth'], dimensions
         print(f'PASS groepscovers {width}px: {dimensions}', flush=True)
+        if width in (320, 390, 1280):
+            check_vagrant_layout(page, width)
         context.close()
+
+
+def check_vagrant_layout(page, width):
+    page.locator('.guide-family-strip[data-scope=groupScroll] [data-guide-group=vagrants]').click()
+    grid = page.get_by_role('button', name='Raster', exact=True)
+    line = page.get_by_role('button', name='Lijst', exact=True)
+    menu = page.locator('.guide-vagrant-menu')
+    section = page.locator('[data-vagrant-section=scarce]')
+    rows = page.locator('.guide-vagrant-row')
+
+    def check_columns(container, expected):
+        assert container.evaluate('el => getComputedStyle(el).gridTemplateColumns.split(" ").length') == expected
+
+    line.click()
+    check_columns(menu, 1)
+    grid.click()
+    expect(grid).to_have_attribute('aria-pressed', 'true')
+    check_columns(menu, 2)
+    section.click()
+    expect(rows.nth(1)).to_be_visible()
+    results = page.locator('.guide-vagrant-results')
+    check_columns(results, 4 if width >= 720 else 2)
+    first, second = [rows.nth(index).bounding_box() for index in range(2)]
+    assert abs(first['y'] - second['y']) < 1 and second['x'] > first['x'], (first, second)
+    ids = rows.evaluate_all('els => els.map(el => el.dataset.guideBird)')
+    line.click()
+    expect(line).to_have_attribute('aria-pressed', 'true')
+    check_columns(results, 1)
+    first, second = [rows.nth(index).bounding_box() for index in range(2)]
+    assert abs(first['x'] - second['x']) < 1 and second['y'] > first['y'], (first, second)
+    assert ids == rows.evaluate_all('els => els.map(el => el.dataset.guideBird)')
+    grid.click()
+    rows.first.click()
+    expect(page.locator('.signature-species-detail-overlay')).to_have_attribute('data-species-id', ids[0])
+    page.get_by_role('button', name='Sluit soortdetail').click()
+    expect(rows.first).to_be_focused()
+    check_columns(results, 4 if width >= 720 else 2)
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.locator('[data-vagrant-back]').click()
+    expect(menu).to_be_visible()
+    check_columns(menu, 2)
+    print(f'PASS Bijzondere gasten {width}px: menu, lijst en raster, vaste soortselectie en terugkeer', flush=True)
 
 
 def main():

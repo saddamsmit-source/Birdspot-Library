@@ -314,8 +314,12 @@ def main():
                 free_storage = storage["quota"] - storage["usage"]
                 print(f"RU-10 OK — vol Chrome-quotum, gidsaudio vrijgemaakt, eigen cachebestand behouden; {free_storage} bytes vrij")
 
-            profile_text = p.locator("body").inner_text()
-            assert re.search(r"\b2\b", profile_text), "RU-05 profiel toont de 2 waarnemingen niet"
+            if not p.locator('#appVersion:visible').count():
+                p.locator('#appAccountButton:visible').click()
+            p.locator('#profileOpenLists').click()
+            sightings_total = p.locator('#screen-profile [data-profile-stat=""][data-year="2026"] strong')
+            sightings_total.wait_for(state='visible')
+            assert sightings_total.inner_text().strip() == "2", "RU-05 profiel toont de 2 waarnemingen niet"
             open_card(p, url, "Merel", "sp045")
             p.locator('[data-sd-tab="mijn"]').click()
             p.locator("#sdAllSightings").click()
