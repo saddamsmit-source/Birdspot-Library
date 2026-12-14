@@ -5,6 +5,17 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
+## Aviandra 1.27.225 · Goedgekeurde soortinformatie sp001–sp022
+
+De eigenaar-geaccepteerde catalogusinformatie van sp013–sp022 (Bosuil,
+Steenuil, Ransuil, Grote Bonte, Kleine Bonte, Zwarte, Groene en Middelste
+Bonte Specht, Ekster, Zwarte Kraai) staat nu in Aviandra: kenmerken, maten,
+kleden, verspreiding, Leefwijze, kennisprofielen, fototips, statusroute en
+vergelijkingen. sp001–sp012 waren al gelijk aan het cataloguscheckpoint.
+Bronnen: cataloguscheckpoint `6dcdc2b` (sp001–sp021) en B16-R1 `8212f77`
+(sp022), beide uit PR #490; delta per veld toegepast op 1.27.217. Ontwerp,
+appwerking, media en kaartdata zijn ongewijzigd.
+
 ## Aviandra 1.27.217 · Review van grotere groepscovers
 
 De Soortengids toont grotere groepscovers met hun volledige beeldverhouding.

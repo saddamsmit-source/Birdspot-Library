@@ -1,0 +1,558 @@
+{
+ "sp001": {
+  "390": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "waar.distribution": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  },
+  "320": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "waar.distribution": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  }
+ },
+ "sp002": {
+  "390": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "herkenning.kennis.summary": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  },
+  "320": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "herkenning.kennis.summary": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  }
+ },
+ "sp003": {
+  "390": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "herkenning.kennis.summary": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  },
+  "320": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "herkenning.kennis.summary": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  }
+ },
+ "sp004": {
+  "390": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "herkenning.kennis.summary": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  },
+  "320": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "herkenning.kennis.summary": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  }
+ },
+ "sp005": {
+  "390": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "herkenning.kennis.summary": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  },
+  "320": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "herkenning.kennis.summary": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  }
+ },
+ "sp006": {
+  "390": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.adult_f": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "herkenning.kennis.summary": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  },
+  "320": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.adult_f": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "herkenning.kennis.summary": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  }
+ },
+ "sp007": {
+  "390": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.adult_f": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "herkenning.kennis.summary": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  },
+  "320": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.adult_f": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "herkenning.kennis.summary": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  }
+ },
+ "sp008": {
+  "390": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.adult_f": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "herkenning.kennis.summary": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true,
+    "fotografie.photoTip": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  },
+  "320": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.adult_f": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "herkenning.kennis.summary": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true,
+    "fotografie.photoTip": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  }
+ },
+ "sp009": {
+  "390": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "herkenning.kennis.summary": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true,
+    "fotografie.photoTip": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  },
+  "320": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "herkenning.kennis.summary": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true,
+    "fotografie.photoTip": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  }
+ },
+ "sp010": {
+  "390": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  },
+  "320": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  }
+ },
+ "sp011": {
+  "390": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "herkenning.jaarling": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  },
+  "320": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.juv": true,
+    "herkenning.jaarling": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  }
+ },
+ "sp012": {
+  "390": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.adult_f": true,
+    "herkenning.juv": true,
+    "herkenning.jaarling": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  },
+  "320": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": true,
+    "herkenning.adult_m": true,
+    "herkenning.adult_f": true,
+    "herkenning.juv": true,
+    "herkenning.jaarling": true,
+    "status.nest": true,
+    "status.diet": true,
+    "status.behaviour": true,
+    "status.migration": true,
+    "waar.distribution": true,
+    "maten.length": true,
+    "maten.wingspan": true,
+    "maten.weight": true
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "fails": []
+  }
+ },
+ "_errors": {
+  "390": [],
+  "320": []
+ }
+}
