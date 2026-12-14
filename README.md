@@ -5,7 +5,7 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
-## Aviandra 1.27.223 · Mobiele soortacties
+## Aviandra 1.27.224 · Mobiele soortacties
 
 De labels Soortkaart en Mijn waarnemingen blijven volledig leesbaar in de Top 5 en Recente ontdekkingen. De beschikbare breedte en tekstgrootte bepalen wanneer de acties en kaarten onder elkaar komen. De soortkaart en de persoonlijke registraties blijven afzonderlijke bestemmingen. De browserproef controleert per woord de werkelijke tekstpositie op 320 en 390 px bij 100% en 200% tekst.
 

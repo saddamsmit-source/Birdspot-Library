@@ -50,28 +50,39 @@ def contrast(page, text, surface, pseudo=None):
     }""", [text, surface, pseudo])
 
 def check_species_action_labels(page):
-    original_viewport = page.viewport_size
     labels = {
         ".mi-top-row .mi-guide-action > span": "Soortkaart",
         ".mi-top-records > span": "Mijn waarnemingen",
         ".mi-discovery-destination > span": "Soortkaart",
         ".mi-discovery-card .mi-mini-action > span": "Mijn waarnemingen",
     }
-    try:
-        for width in (320, 390):
-            page.set_viewport_size({"width": width, "height": 844})
-            for scale in (1, 2):
-                page.evaluate("""scale => {
+    for width in (320, 390):
+        for scale in (1, 2):
+            # A fresh document keeps the preceding viewport or enlarged font out of the measurement.
+            layout = page.context.new_page()
+            try:
+                layout.set_viewport_size({"width": width, "height": 844})
+                layout.goto(page.url, wait_until="domcontentloaded")
+                layout.locator("#homeMoreFeatures summary").click()
+                layout.locator('#homeMoreFeatures [data-signature-route="insights"]').click()
+                layout.locator(".mi-discovery-card").first.wait_for()
+                expected_size = layout.evaluate("""scale => {
                     const root = document.documentElement;
-                    root.style.removeProperty('font-size');
-                    if (scale === 2) root.style.fontSize = 2 * parseFloat(getComputedStyle(root).fontSize) + 'px';
+                    const size = scale * parseFloat(getComputedStyle(root).fontSize);
+                    if (scale === 2) root.style.setProperty('font-size', size + 'px', 'important');
+                    return size;
                 }""", scale)
-                assert page.evaluate("""() => {
+                layout.wait_for_function(
+                    "size => parseFloat(getComputedStyle(document.documentElement).fontSize) === size",
+                    arg=expected_size,
+                )
+                layout.evaluate("() => document.fonts.ready")
+                assert layout.evaluate("""() => {
                     const area = document.querySelector('.mi-indigo');
                     return document.documentElement.scrollWidth <= innerWidth && area.scrollWidth <= area.clientWidth;
                 }"""), (width, scale)
                 for selector, label in labels.items():
-                    elements = page.locator(selector)
+                    elements = layout.locator(selector)
                     assert elements.count() > 0, selector
                     assert all(text.strip() == label for text in elements.all_text_contents()), (selector, label)
                     failures = elements.evaluate_all(r"""nodes => nodes.flatMap(node => {
@@ -91,9 +102,8 @@ def check_species_action_labels(page):
                         });
                     })""")
                     assert not failures, (width, scale, failures)
-    finally:
-        page.evaluate("document.documentElement.style.removeProperty('font-size')")
-        page.set_viewport_size(original_viewport)
+            finally:
+                layout.close()
     print('PASS: volledige soortacties op 320 en 390 px bij 100% en 200% tekst', flush=True)
 
 

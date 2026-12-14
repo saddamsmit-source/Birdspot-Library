@@ -590,9 +590,11 @@
 .mi-indigo :is(.mi-guide-action,.mi-top-records) {display:inline-flex;align-items:center;justify-content:center;gap:4px;
   min-height:44px;padding:5px;border:1px solid var(--mi-line);border-radius:12px;
   background:var(--mi-card-alt);color:var(--mi-accent);overflow-wrap:normal;line-height:1.12;text-align:start;}
-.mi-indigo .mi-top-records {flex:0 1 max(8.5rem,32%);margin-inline-start:auto;font-size:.72rem;gap:3px;padding-inline:4px;}
+.mi-indigo :is(.mi-guide-action,.mi-discovery-destination) {flex-wrap:wrap;}
 .mi-indigo :is(.mi-guide-action,.mi-top-records,.mi-discovery-destination,.mi-discovery-card .mi-mini-action) {
-  flex-wrap:wrap;overflow-wrap:normal;word-break:normal;hyphens:none;}
+  overflow-wrap:normal;word-break:normal;hyphens:none;}
+.mi-indigo .mi-top-records {display:grid;grid-template-columns:auto minmax(min-content,1fr) auto;
+  justify-content:stretch;flex:0 1 max(9.4rem,32%);margin-inline-start:auto;font-size:.72rem;gap:3px;padding-inline:4px;}
 .mi-indigo :is(.mi-guide-action,.mi-top-records) .mi-chevron {width:11px;}
 .mi-indigo .phase3-top-link:is(:hover,:active) .mi-guide-action {background:var(--mi-wash);}
 .mi-discoveries .mi-text-action {margin-left:auto;}
@@ -620,7 +622,8 @@
 .mi-discovery-caption .ui-icon {width:13px;height:13px;flex:none;}
 .mi-discovery-destination {padding:2px 0;color:#fff;font-size:.68rem;}
 .mi-discovery-link .mi-photo-source {z-index:2;}
-.mi-indigo .mi-discovery-card .mi-mini-action {width:100%;padding:5px 4px;text-align:center;border-top:1px solid var(--mi-line);border-radius:0;}
+.mi-indigo .mi-discovery-card .mi-mini-action {display:grid;justify-items:center;gap:2px;width:100%;padding:5px 2px;
+  text-align:center;border-top:1px solid var(--mi-line);border-radius:0;}
 .mi-discovery-link:is(:hover,:active) .mi-discovery-destination {text-decoration:underline;}
 .mi-indigo .phase3-field-rows {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0;padding:0;}
 .mi-indigo .phase3-field-link {display:grid;grid-template-columns:29px minmax(0,1fr) 9px;grid-template-rows:auto auto;gap:2px 5px;
