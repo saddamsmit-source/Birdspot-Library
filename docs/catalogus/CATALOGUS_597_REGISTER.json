@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 23,
+  "behandeld": 24,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 23,
-  "technisch_getoetst": 23,
+  "behandeld_met_open_inhoudspunten": 24,
+  "technisch_getoetst": 24,
   "eigenaar_geaccepteerd": 23,
-  "volgende_id": "sp024"
+  "volgende_id": "sp025"
  },
  "batches": [
   {
@@ -323,6 +323,17 @@
    "bewijs": "docs/catalogus/b17/r2/",
    "ci": "64/64 op 80bdcbb1c47585efde5ea413ee609702919a6aa8 (mobile-field-qa 1× herhaald, daarna PASS)",
    "akkoord": "eigenaar 14-12-2026 op 80bdcbb1c47585efde5ea413ee609702919a6aa8"
+  },
+  {
+   "id": "B18",
+   "bereik": "sp024",
+   "datum": "2026-12-14",
+   "dossier": "docs/catalogus/CATALOGUS_B18_SP024_2026-12-14_DRAFT.md",
+   "status": "KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "653dcef7a600ee106d0b65fd20c04704133d2ba5",
+   "bewijs": "docs/catalogus/b18/",
+   "ci": "zie PR-checks op de B18-eind-SHA"
   }
  ],
  "soorten": {
@@ -945,6 +956,35 @@
     "B16-4"
    ],
    "status_catalogus": "GEACCEPTEERD (B17-R2, onafhankelijke eindcontrole geslaagd, eigenaarakkoord 14-12-2026)"
+  },
+  "sp024": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2482513, Corvus frugilegus ACCEPTED)",
+    "status": "Standvogel, ook wintergast, jan–dec, Algemeen bevestigd (Sovon 57.000–59.500 paren 2025; winter 150.000–175.000; doortrek 50.000–200.000)",
+    "herkenning": "GECORRIGEERD (glans, kale grijswitte basis volwassen, snavel, kop, broek; jonge vogel zonder kale basis tot laat in de eerste winter of vroeg voorjaar; staart in vlucht)",
+    "kleden": "Volwassen gecorrigeerd + similarSexes; Juveniel drietoets snavel/kop/dijen; Jaarling ingevuld (kale basis kj2, bruinige slagpennen)",
+    "maten": "Lengte 44–46 cm ongewijzigd (B18-1); spanwijdte ca. 80–95 cm (VB, LPO Alsace, Oiseaux.net); gewicht ca. 420–520 g (BTO n=442 + LPO Alsace; oud 280–490 zonder bron)",
+    "leefgebied": "GECORRIGEERD ('heel Nederland' vervallen; provincies, bebouwd gebied, westen schaars, aantallen met periode); filters ongewijzigd",
+    "leefwijze": "GECORRIGEERD (nest, legsel 'Meestal 3–5', nestjongen 32–35 dagen Sovon, voedsel, gedrag, trek, roep); broedperiode open (B18-2)",
+    "roep": "GECORRIGEERD naar VB/eBird (lichter, nasaler); conflict LPO Alsace open (B18-3)",
+    "vergelijkingen": "Roek ↔ Zwarte Kraai beide richtingen vóór = na (terugval, sp022-similar); per leeftijd en kijkhoek in dossier §4; nieuw blok voorstel B18-5",
+    "kaart": "PARTIALLY TESTED (12/12 maanden binnen de band; GBIF 5.223 tegen jaarlaag 5.189; vakken 1295/786/1168/1488 wijken licht af, vak 1295 maandlaag -124; B01-8)",
+    "kennisprofiel": "NIET TOEGESTAAN (KB-01: geen gidsfoto); trend en historie alleen in het dossier",
+    "schermcheck": "PASS lokaal 320/390 (Overzicht, Herkenning, Leefwijze, Waar, beide vergelijkingsrichtingen)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B18-1",
+    "B18-2",
+    "B18-3",
+    "B18-4",
+    "B18-5",
+    "B18-6",
+    "B18-7",
+    "B18-8",
+    "B01-8"
+   ],
+   "status_catalogus": "B18 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE"
   }
  },
  "opgeloste_punten": [
