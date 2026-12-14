@@ -145,26 +145,31 @@ def check_fieldwork_label_reflow(page):
                         arg=scale * normal_size,
                     )
                     layout.evaluate('() => document.fonts.ready')
-                    failures = labels.evaluate_all(r"""labels => labels.flatMap(label => {
-                        const button = label.closest('button');
-                        const target = button.getBoundingClientRect();
-                        const bounds = label.getBoundingClientRect();
-                        const text = label.firstChild;
-                        if (target.width < 44 || target.height < 44 || target.left < 0 || target.right > innerWidth ||
-                            bounds.width > target.width || !text || text.nodeType !== Node.TEXT_NODE) return [label.textContent];
-                        return [...text.data.matchAll(/\S+/g)].flatMap(word => {
-                            const range = document.createRange();
-                            range.setStart(text, word.index);
-                            range.setEnd(text, word.index + word[0].length);
-                            const rects = [...range.getClientRects()];
-                            const lines = new Set(rects.map(rect => rect.top));
-                            const fits = lines.size === 1 && rects.every(rect => rect.left >= bounds.left - 1 &&
-                                rect.right <= bounds.right + 1 && rect.top >= target.top - 1 && rect.bottom <= target.bottom + 1);
-                            return fits ? [] : [word[0]];
-                        });
-                    })""")
-                    assert not failures, (theme, width, scale, failures)
-    print('PASS: alle zes veldlabels en tellers bij 320/390 px, 100/200% tekst, licht en donker', flush=True)
+                    fonts = (None, 'DejaVu Sans') if width == 320 and scale == 2 else (None,)
+                    for fallback_font in fonts:
+                        if fallback_font:
+                            layout.add_style_tag(content=f'.phase3-field-label {{ font-family: "{fallback_font}", system-ui, sans-serif; }}')
+                            layout.evaluate('() => document.fonts.ready')
+                        failures = labels.evaluate_all(r"""labels => labels.flatMap(label => {
+                            const button = label.closest('button');
+                            const target = button.getBoundingClientRect();
+                            const bounds = label.getBoundingClientRect();
+                            const text = label.firstChild;
+                            if (target.width < 44 || target.height < 44 || target.left < 0 || target.right > innerWidth ||
+                                bounds.width > target.width || !text || text.nodeType !== Node.TEXT_NODE) return [label.textContent];
+                            return [...text.data.matchAll(/\S+/g)].flatMap(word => {
+                                const range = document.createRange();
+                                range.setStart(text, word.index);
+                                range.setEnd(text, word.index + word[0].length);
+                                const rects = [...range.getClientRects()];
+                                const lines = new Set(rects.map(rect => rect.top));
+                                const fits = lines.size === 1 && rects.every(rect => rect.left >= bounds.left - 1 &&
+                                    rect.right <= bounds.right + 1 && rect.top >= target.top - 1 && rect.bottom <= target.bottom + 1);
+                                return fits ? [] : [word[0]];
+                            });
+                        })""")
+                        assert not failures, (theme, width, scale, fallback_font, failures)
+    print('PASS: zes veldlabels en tellers op 320/390 px, 100/200%, licht/donker en DejaVu Sans op 320/200%', flush=True)
 
 
 def check_indigo_controls(page):

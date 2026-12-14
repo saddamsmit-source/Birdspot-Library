@@ -642,6 +642,14 @@
     grid-column:1/-1;
   }
 }
+@container (width < 17rem) {
+  .mi-indigo :is([data-insights-action="field-soundwave"],[data-insights-action="field-shield"]) .phase3-field-label {
+    grid-column:1/-1;
+  }
+  .mi-indigo :is([data-insights-action="field-soundwave"],[data-insights-action="field-shield"]) .phase3-field-icon {
+    grid-row:2;
+  }
+}
 .mi-field-definitions {margin:5px 0 0;color:var(--mi-copy);font-size:.78rem;}
 .mi-field-definitions dl {display:grid;gap:6px;margin:0 0 6px;}
 .mi-field-definitions dl div {display:grid;grid-template-columns:1fr 1.2fr;gap:8px;}
