@@ -3,6 +3,7 @@ Local synthetic fixtures only. No real records touched.
 """
 from __future__ import annotations
 import http.server
+import json
 import re
 import socketserver
 import threading
@@ -105,6 +106,65 @@ def check_species_action_labels(page):
             finally:
                 layout.close()
     print('PASS: volledige soortacties op 320 en 390 px bij 100% en 200% tekst', flush=True)
+
+
+def check_fieldwork_label_reflow(page):
+    expected_labels = [
+        'Actieve dagen', 'Actieve maanden', 'Met GPS', 'Met notities',
+        'Eigen geluidsopnamen', 'Zelf gecontroleerde geluidssuggesties',
+    ]
+    expected_counts = page.locator('.phase3-field-link strong').all_text_contents()
+    assert len(expected_counts) == len(expected_labels)
+    storage = page.evaluate('() => Object.fromEntries(Object.entries(localStorage))')
+    settings = json.loads(storage.get('birdspot-settings', '{}'))
+    for theme in ('light', 'dark'):
+        themed_storage = {**storage, 'birdspot-settings': json.dumps({**settings, 'appearance': theme})}
+        for width, height in ((320, 568), (390, 844)):
+            for scale in (1, 2):
+                with page.context.browser.new_context(
+                    viewport={'width': width, 'height': height}, color_scheme=theme,
+                    reduced_motion='reduce', is_mobile=True, has_touch=True,
+                    service_workers='block',
+                ) as context:
+                    context.add_init_script(f"""
+                        for (const [key, value] of Object.entries({json.dumps(themed_storage)})) localStorage.setItem(key, value);
+                    """)
+                    layout = context.new_page()
+                    layout.goto(page.url, wait_until='domcontentloaded')
+                    layout.locator('#homeMoreFeatures summary').click()
+                    layout.locator('#homeMoreFeatures [data-signature-route="insights"]').click()
+                    expect(layout.locator('html')).to_have_attribute('data-theme', theme)
+                    labels = layout.locator('.phase3-field-label')
+                    expect(labels).to_have_text(expected_labels)
+                    expect(layout.locator('.phase3-field-link strong')).to_have_text(expected_counts)
+                    normal_size = layout.evaluate('() => parseFloat(getComputedStyle(document.documentElement).fontSize)')
+                    if scale == 2:
+                        layout.add_style_tag(content=f'html {{ font-size: {2 * normal_size}px !important; }}')
+                    layout.wait_for_function(
+                        'size => parseFloat(getComputedStyle(document.documentElement).fontSize) === size',
+                        arg=scale * normal_size,
+                    )
+                    layout.evaluate('() => document.fonts.ready')
+                    failures = labels.evaluate_all(r"""labels => labels.flatMap(label => {
+                        const button = label.closest('button');
+                        const target = button.getBoundingClientRect();
+                        const bounds = label.getBoundingClientRect();
+                        const text = label.firstChild;
+                        if (target.width < 44 || target.height < 44 || target.left < 0 || target.right > innerWidth ||
+                            bounds.width > target.width || !text || text.nodeType !== Node.TEXT_NODE) return [label.textContent];
+                        return [...text.data.matchAll(/\S+/g)].flatMap(word => {
+                            const range = document.createRange();
+                            range.setStart(text, word.index);
+                            range.setEnd(text, word.index + word[0].length);
+                            const rects = [...range.getClientRects()];
+                            const lines = new Set(rects.map(rect => rect.top));
+                            const fits = lines.size === 1 && rects.every(rect => rect.left >= bounds.left - 1 &&
+                                rect.right <= bounds.right + 1 && rect.top >= target.top - 1 && rect.bottom <= target.bottom + 1);
+                            return fits ? [] : [word[0]];
+                        });
+                    })""")
+                    assert not failures, (theme, width, scale, failures)
+    print('PASS: alle zes veldlabels en tellers bij 320/390 px, 100/200% tekst, licht en donker', flush=True)
 
 
 def check_indigo_controls(page):
@@ -460,6 +520,7 @@ def main():
             page.locator("#main-view").evaluate("(el) => el.scrollTop=1160")
             page.screenshot(path=str(SHOTS/"phase3_insights_habitat_390.png"),animations="disabled")
             check_insights_links(page)
+            check_fieldwork_label_reflow(page)
             check_indigo_controls(page)
             page.locator('[data-chart-mode="species"]').click()
             assert page.locator('[data-chart-mode="species"]').get_attribute("aria-pressed")=="true"
