@@ -206,4 +206,35 @@ assert.equal(collaredFlightIllustration.licenseUrl, 'https://creativecommons.org
 assert.ok(collaredGallery.rows.find(row => row.key === 'flight').photos.some(entry => entry.photo === collaredFlightPhoto));
 assert.ok(collaredGallery.rows.find(row => row.key === 'juv').photos.some(entry => entry.photo === GUIDE_POSES.sp004.find(photo => photo.age === 'juvenile')));
 console.log('V-08 OK — zes Turkse Tortelillustraties, gelijk delen voor de vlucht en behoud van echte herkenningsfoto’s');
+const sparrowhawk = byId.get('sp006');
+const sparrowhawkGallery = guideRecognition(sparrowhawk, guideGalleryPhotos(sparrowhawk));
+const sparrowhawkIllustrations = sparrowhawkGallery.entries.slice(0, 7);
+assert.deepEqual(sparrowhawkIllustrations.map(entry => entry.id),
+  ['01', '02', '03', '04', '05', '06', '07'].map(shot => `/assets/species/illustrations/sp006/${shot}.webp`));
+assert.deepEqual(sparrowhawkIllustrations.map(entry => entry.roles),
+  [['adult_m'], ['adult_f'], ['juv'], ['flight','adult_m'], ['flight','adult_f'], ['flight','juv'], ['habitat','flight']]);
+assert.equal(guideCatalogueCover('sp006'), sparrowhawkIllustrations[0].photo);
+assert.ok(sparrowhawkIllustrations.every(({photo}) =>
+  photo.aiGenerated && photo.visibleCredit === 'AI · Artlist' && photo.licenseUrl && !photo.reference));
+assert.equal(sparrowhawkGallery.entries.filter(entry => entry.id === sparrowhawkIllustrations[0].id).length, 1);
+assert.ok(sparrowhawkGallery.rows.find(row => row.key === 'adult_m').photos.includes(sparrowhawkIllustrations[0]));
+assert.ok(sparrowhawkGallery.entries.some(entry => entry.id.endsWith('/sp006-juv.webp') && !entry.photo.aiGenerated));
+assert.ok(sparrowhawkGallery.entries.some(entry => entry.id.endsWith('/sp006-flight.webp') && !entry.photo.aiGenerated));
+console.log('V-09 OK — zeven Sperwerillustraties, manrol deelt hoofdfoto, echte gidsfoto’s behouden');
+
+const goshawk = byId.get('sp007');
+const goshawkGallery = guideRecognition(goshawk, guideGalleryPhotos(goshawk));
+const approvedGoshawkShots = ['01', '02', '03', '04'].map(shot => `/assets/species/illustrations/sp007/${shot}.webp`);
+const goshawkIllustrations = goshawkGallery.entries.filter(({photo}) => photo.aiGenerated);
+assert.deepEqual(goshawkIllustrations.map(entry => entry.id), approvedGoshawkShots);
+assert.deepEqual(goshawkGallery.entries.slice(0, 4).map(entry => entry.id), approvedGoshawkShots);
+assert.deepEqual(goshawkIllustrations.map(entry => entry.roles),
+  [['adult_m'], ['adult_f'], ['juv'], ['flight', 'adult_m']]);
+assert.equal(guideCatalogueCover('sp007'), goshawkIllustrations[0].photo);
+assert.ok(goshawkIllustrations.every(({photo}) =>
+  photo.visibleCredit === 'AI · Artlist' && photo.licenseUrl && !photo.reference && /^[a-f0-9]{64}$/.test(photo.sourceSha256)));
+for (const path of ['sp007-juv.webp', 'sp007-male-flight.webp', 'sp007-adult_f.webp']) {
+  assert.ok(goshawkGallery.entries.some(entry => entry.id.endsWith('/' + path) && !entry.photo.aiGenerated), path);
+}
+console.log('V-10 OK — vier goedgekeurde Havikillustraties en echte gidsfoto’s behouden');
 console.log('Bronaudit stap 1: alle controles geslaagd');

@@ -705,7 +705,9 @@ def main():
             for path in ("sp006-flight.webp", "sp007-male-flight.webp", "sp008-flight.webp"):
                 assert_photo_once(f"/assets/species/plumage/{path}")
             expect(p.locator('#sdPanel-herkenning section.sd-similar [data-guide-image$="/sp007-flight.webp"]')).to_have_count(0)
-            expect(gallery(p,"flight","adult_m")).to_have_count(1)
+            expect(gallery(p,"flight","adult_m")).to_have_count(2)
+            expect(gallery(p,"flight","adult_m",path="sp006-flight.webp")).to_have_count(1)
+            expect(gallery(p,"flight","adult_m",path="illustrations/sp006/04.webp")).to_have_count(1)
             assert p.get_by_label("Roep vrouwtje van Sperwer").count() == 1
             open_partner_card("Havik")
             assert p.get_by_role("dialog", name="Havik", exact=True).count() == 1

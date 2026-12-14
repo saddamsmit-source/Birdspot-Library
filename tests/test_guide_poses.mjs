@@ -26,7 +26,14 @@ const stockDoveIllustrations = releasedGuidePhotos('sp003', GUIDE_ILLUSTRATIONS)
 assert.deepEqual(stockDoveIllustrations.map(photo => photo.image.split('/').at(-1)),
   ['01.webp','02.webp','03.webp','05.webp','06.webp']);
 assert.ok(stockDoveIllustrations.every(photo => photo.aiGenerated && photo.reference.source));
-assert.deepEqual(releasedGuidePhotos('sp005', GUIDE_ILLUSTRATIONS), []);
+const buzzardIllustrations = releasedGuidePhotos('sp005', GUIDE_ILLUSTRATIONS);
+assert.deepEqual(buzzardIllustrations.map(photo => photo.image),
+  ['01', '02', '04', '06', '07', '08', '09', '11', '12', '15', '16']
+    .map(shot => `/assets/species/illustrations/sp005/${shot}.webp`));
+assert.ok(buzzardIllustrations.every(photo => photo.aiGenerated && !photo.sex &&
+  photo.visibleCredit === 'AI · Artlist' && photo.sourceSha256));
+assert.equal(buzzardIllustrations[0].file, 'AVI_SP005_01_Buizerd_Hoofdfoto_R04_C01.png');
+assert.equal(buzzardIllustrations[4].file, 'AVI_SP005_07_Donker_Vlucht_R05_C01.png');
 assert.ok(guideOverviewPhotos(species.get('sp001')).every(image => !image.aiGenerated));
 const pigeonGallery = guideRecognition(species.get('sp001'), guideGalleryPhotos(species.get('sp001')));
 assert.deepEqual(pigeonGallery.entries.map(entry => entry.label), pigeonIllustrations.map(photo => photo.view));

@@ -5,7 +5,7 @@ Handbook. Kickoff-baseline per App Kickoff Gate (Handbook §1.3); vastgelegd
 retroactief, na reeds afgeronde en nog openstaande featurewerk, zodat de
 baseline alsnog klopt met de werkelijke stand van de app.
 
-## Aviandra 1.27.211 · Goedgekeurde soortinformatie sp001–sp021
+## Aviandra 1.27.223 · Goedgekeurde soortinformatie sp001–sp021
 
 De eigenaar-geaccepteerde catalogusinformatie van sp013–sp021 (Bosuil,
 Steenuil, Ransuil, Grote Bonte, Kleine Bonte, Zwarte, Groene en Middelste
@@ -13,7 +13,67 @@ Bonte Specht, Ekster) staat nu in Aviandra: kenmerken, maten, kleden,
 verspreiding, Leefwijze, kennisprofielen, fototips, statusroute en
 vergelijkingen. sp001–sp012 waren al gelijk aan het cataloguscheckpoint.
 Bron: cataloguscheckpoint `6dcdc2b` (PR #490); delta per veld toegepast op
-1.27.208. Ontwerp, appwerking, media en kaartdata zijn ongewijzigd.
+1.27.217. Ontwerp, appwerking, media en kaartdata zijn ongewijzigd.
+
+## Aviandra 1.27.217 · Review van grotere groepscovers
+
+De Soortengids toont grotere groepscovers met hun volledige beeldverhouding.
+Op mobiel blijft een deel van de volgende kaart zichtbaar. Tikken behoudt
+de exacte horizontale positie en swipen behoudt de actieve groepsfilter.
+De grote kaarten gebruiken dezelfde dertien bestanden uit de offlinebasis.
+Deze versie is uitsluitend voor de afgeschermde ontwerpreview.
+
+## Aviandra 1.27.216 · Dertien groepscovers
+
+De Soortengids gebruikt de dertien goedgekeurde groepscovers, inclusief
+de R03-cover voor de Zangers, rietvogels en zwaluwen. De groepsknoppen
+behouden hun filterfunctie en tonen de volledige cover in de mobiele
+miniatuur. Bij de gekozen groep staat de Artlist-herkomst, ook bij
+Bijzondere gasten. De groepscovers maken deel uit van de offlinebasis.
+Het [mediaregister](assets/species/field-guide-media.json) legt de bronhashes
+vast.
+
+## Aviandra 1.27.215 · Twee groepscovers
+
+De Soortengids gebruikt de R01-cover voor Roofvogels en uilen (groep 5)
+en Lijsters, vliegenvangers en kwikstaarten (groep 8). De groepsknoppen
+behouden hun gebruikelijke filterfunctie. De volledige cover past in de
+mobiele miniatuur en toont de Artlist-herkomst bij de geselecteerde groep.
+Het [mediaregister](assets/species/field-guide-media.json) legt de bronhashes
+vast. De elf overige groepen behouden hun bestaande weergave.
+
+## Aviandra 1.27.214 · Vier Havikillustraties
+
+De Havik (sp007) toont het zittende mannetje uit R04 als hoofdfoto en
+lijst- en rasterminiatuur. Galerij 01–04 bevat achtereenvolgens het mannetje,
+het vrouwtje, de juveniel in zit en het mannetje in glijvlucht. De kijker
+opent de volledige bestanden met AI-label en Artlist-credit. De bestaande
+gidsfoto’s blijven beschikbaar voor herkenning en vergelijking. Het
+[mediaregister](assets/species/field-guide-media.json) bevat hun brongegevens
+en de vier geïllustreerde rollen. R04-shots 05–07 wachten op beeldcorrectie.
+
+## Aviandra 1.27.212 · Zeven Sperwerillustraties
+
+De Sperwer (sp006) toont de zittende man als hoofdfoto en als
+lijst- en rasterminiatuur. De manrol verwijst naar hetzelfde beeld.
+De galerij opent de zeven goedgekeurde Artlist-illustraties in
+shotvolgorde. De echte herkennings- en vergelijkingsfoto’s blijven
+beschikbaar met hun eigen credits. De kijker laadt de volledige
+4K-bestanden op aanvraag. Compacte varianten gebruiken de bestaande
+offline mediacache. Het [mediaregister](assets/species/field-guide-media.json)
+legt per beeld de bronhash, herkomst, licentie en rol vast.
+
+## Aviandra 1.27.210 · Elf Buizerdillustraties
+
+Op de kaart van de Buizerd (sp005) staat de goedgekeurde C01-hoofdfoto.
+Soorten gebruikt de compacte variant als lijst- en rasterminiatuur.
+De galerij toont de elf gekozen beelden in oplopende shotvolgorde.
+Foto-informatie vermeldt de AI-herkomst en bij bewerkte bronfoto’s
+de bronmaker, bronlink, licentie en bewerking. Herkenning en
+vergelijking gebruiken de bestaande gidsfoto’s. De twee volwassen
+illustraties tonen afzonderlijk de man- en vrouwrol. Man en vrouw
+lijken sterk op elkaar. De compacte beelden gebruiken de bestaande
+offline mediacache.
 
 ## Aviandra 1.27.208 · Beelden van de Turkse Tortel
 
