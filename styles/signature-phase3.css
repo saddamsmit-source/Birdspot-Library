@@ -721,7 +721,7 @@
     .mi-indigo .phase3-top-link {flex-basis:9rem;width:auto;}
     .mi-indigo .phase3-top-link .phase3-top-body {display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;}
     .mi-indigo .phase3-top-link .mi-rank-value {flex:0 1 auto;max-width:100%;grid-template-columns:auto minmax(0,2.25rem);}
-    .mi-indigo .mi-top-records {flex-basis:7rem;}
+    .mi-indigo .mi-top-records {flex-basis:7rem;min-inline-size:min-content;}
   }
 }
 @media (max-width:350px) {

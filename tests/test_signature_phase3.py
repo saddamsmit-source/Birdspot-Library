@@ -78,34 +78,38 @@ def check_species_action_labels(page):
                     arg=expected_size,
                 )
                 layout.evaluate("() => document.fonts.ready")
-                assert layout.evaluate("""() => {
-                    const area = document.querySelector('.mi-indigo');
-                    return document.documentElement.scrollWidth <= innerWidth && area.scrollWidth <= area.clientWidth;
-                }"""), (width, scale)
-                for selector, label in labels.items():
-                    elements = layout.locator(selector)
-                    assert elements.count() > 0, selector
-                    assert all(text.strip() == label for text in elements.all_text_contents()), (selector, label)
-                    failures = elements.evaluate_all(r"""nodes => nodes.flatMap(node => {
-                        const button = node.closest('button');
-                        const bounds = button.getBoundingClientRect();
-                        const text = node.firstChild;
-                        if (!text || text.nodeType !== Node.TEXT_NODE || bounds.width < 43.9 || bounds.height < 43.9 ||
-                            bounds.left < 0 || bounds.right > innerWidth) return [button.dataset.insightsAction];
-                        return [...text.data.matchAll(/\S+/g)].flatMap(word => {
-                            const range = document.createRange();
-                            range.setStart(text, word.index);
-                            range.setEnd(text, word.index + word[0].length);
-                            const rects = [...range.getClientRects()];
-                            const fits = rects.length === 1 && rects.every(rect => rect.left >= bounds.left - 1 &&
-                                rect.right <= bounds.right + 1 && rect.top >= bounds.top - 1 && rect.bottom <= bounds.bottom + 1);
-                            return fits ? [] : [button.dataset.insightsAction + ': ' + word[0]];
-                        });
-                    })""")
-                    assert not failures, (width, scale, failures)
+                for fallback_font in (None, 'DejaVu Sans'):
+                    if fallback_font:
+                        layout.add_style_tag(content=f':root {{ --font-body: "{fallback_font}", system-ui, sans-serif; }}')
+                        layout.evaluate('() => document.fonts.ready')
+                    assert layout.evaluate("""() => {
+                        const area = document.querySelector('.mi-indigo');
+                        return document.documentElement.scrollWidth <= innerWidth && area.scrollWidth <= area.clientWidth;
+                    }"""), (width, scale, fallback_font)
+                    for selector, label in labels.items():
+                        elements = layout.locator(selector)
+                        assert elements.count() > 0, selector
+                        assert all(text.strip() == label for text in elements.all_text_contents()), (selector, label)
+                        failures = elements.evaluate_all(r"""nodes => nodes.flatMap(node => {
+                            const button = node.closest('button');
+                            const bounds = button.getBoundingClientRect();
+                            const text = node.firstChild;
+                            if (!text || text.nodeType !== Node.TEXT_NODE || bounds.width < 43.9 || bounds.height < 43.9 ||
+                                bounds.left < 0 || bounds.right > innerWidth) return [button.dataset.insightsAction];
+                            return [...text.data.matchAll(/\S+/g)].flatMap(word => {
+                                const range = document.createRange();
+                                range.setStart(text, word.index);
+                                range.setEnd(text, word.index + word[0].length);
+                                const rects = [...range.getClientRects()];
+                                const fits = rects.length === 1 && rects.every(rect => rect.left >= bounds.left - 1 &&
+                                    rect.right <= bounds.right + 1 && rect.top >= bounds.top - 1 && rect.bottom <= bounds.bottom + 1);
+                                return fits ? [] : [button.dataset.insightsAction + ': ' + word[0]];
+                            });
+                        })""")
+                        assert not failures, (width, scale, fallback_font, failures)
             finally:
                 layout.close()
-    print('PASS: volledige soortacties op 320 en 390 px bij 100% en 200% tekst', flush=True)
+    print('PASS: volledige soortacties op 320 en 390 px bij 100/200% met app- en vervangend lettertype', flush=True)
 
 
 def check_fieldwork_label_reflow(page):
