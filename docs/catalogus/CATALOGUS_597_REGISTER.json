@@ -311,6 +311,17 @@
    "basis": "16a24dd4da22cec2b7865575cfccbea943b32437",
    "bewijs": "docs/catalogus/b17/r1/",
    "ci": "zie PR-checks op de B17-R1-eind-SHA"
+  },
+  {
+   "id": "B17-R2",
+   "bereik": "sp023",
+   "datum": "2026-12-14",
+   "dossier": "docs/catalogus/CATALOGUS_B17_SP023_2026-12-14_REVIEW.md §8",
+   "status": "KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE (revisieakkoord eigenaar op twee tekstcorrecties)",
+   "release": "HOLD",
+   "basis": "f716fd58ea023783330096216cb05e8eb8003a9d",
+   "bewijs": "docs/catalogus/b17/r2/",
+   "ci": "zie PR-checks op de B17-R2-eind-SHA"
   }
  ],
  "soorten": {
@@ -913,10 +924,10 @@
     "maten": "ca. 45–50 cm en ca. 85–100 cm (VB + IAA, §1.1); gewicht 370–600 g verborgen via guideReview; Oiseaux.net 48–54 cm apart",
     "kleden": "Volwassen en Juveniel gecorrigeerd; Jaarling leeg (B17-2)",
     "leefwijze": "Sovon 3–6 eieren, 17–22 dagen, 30–36 dagen; nest, dieet, gedrag, trek en roep volgens VB/Sovon",
-    "hybriden": "grens onderstaart/dijen (Duquet 2012); tweede detailbron OPEN B17-5",
-    "schermcheck": "PASS lokaal 320/390",
-    "herkenning": "GECORRIGEERD B17-R1 (typisch kleed, vergelijking met geheel zwarte Zwarte Kraai in tekst, hybridegrens als aanvullend controlepunt, slijtage, geslacht)",
-    "leefgebied": "Waar: zeer schaarse wintergast en incidentele broedvogel met aantallen en periode; 'oosten' vervallen; filters ongewijzigd",
+    "hybriden": "controlepunten bij goed zicht: onderstaartdekveren en in vlucht kleine/middelste ondervleugeldekveren (Duquet 2012); dijbevedering uit de actieve check gehaald (B17-R2, B17-8); tweede detailbron OPEN B17-5",
+    "schermcheck": "PASS lokaal 320/390 (R1 en R2; R2: Herkenning/Volwassen en Waar/Leefgebied, beide vergelijkingsrichtingen vóór = na)",
+    "herkenning": "GECORRIGEERD B17-R1, bijgesteld B17-R2 (dijbevedering niet meer als controlepunt; onderstaart en ondervleugel behouden; 'hybride niet uitgesloten' behouden)",
+    "leefgebied": "Waar: zeer schaarse wintergast en incidentele broedvogel; broedgevallen vooral op de Waddeneilanden; landelijk broedcijfer apart: Sovon 2–4 paren (2025) (B17-R2); 'oosten' vervallen; filters ongewijzigd",
     "kennisprofiel": "NIET TOEGESTAAN (KB-01: geen gidsfoto); historie en trend alleen in het dossier (B17-10)",
     "vergelijking": "beide richtingen alleen terugvalweergave, geen blok (B17-9/B16-4)"
    },
@@ -929,9 +940,10 @@
     "B17-8",
     "B17-9",
     "B17-10",
+    "B17-11",
     "B16-4"
    ],
-   "status_catalogus": "B17-R1 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE"
+   "status_catalogus": "B17-R2 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE"
   }
  },
  "opgeloste_punten": [

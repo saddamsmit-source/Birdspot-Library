@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude · basis `704a9c3c5afe25eec0531a92b1dd44799d2602b9` |
 | Werkelijke vaste basis (teruggelezen 14-12-2026, Vercel) | 1.27.225 · `33b51951f96ca92c6d7d293b2bb9c0bdd3339da9` · `dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej` (READY), sp001–sp022. T5/T6 PASS volgens #511 en #512 (comments 7704142312, 7704224908, 7704229267) |
 | sp023 in de app | soortrecord en Leefwijze op 1.27.225 **gelijk** aan de catalogustak. Geen kennisprofiel, geen vergelijkingsblok, geen suggesties ("Vergelijk met…") |
-| Status | **B17-R1 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE** (§7). Het reviewpakket (§1–§6) is onafhankelijk beoordeeld; de eigenaar heeft de gerichte correcties goedgekeurd. 22/597 geaccepteerd |
+| Status | **B17-R2 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE** (§8). B17-R1 (§7) is onafhankelijk eindgecontroleerd. De eigenaar gaf revisieakkoord op twee tekstcorrecties; catalogusacceptatie volgt na controle van R2. 22/597 geaccepteerd |
 
 ## 0. Werkwijzebronnen
 
@@ -222,3 +222,88 @@ Ontbrekende stap: een eigen vergelijkingsblok Bonte ↔ Zwarte Kraai, voorstel B
 | B17-8 | Dijen: Duquet (grijs bij zuiver) tegen Oiseaux.net ("tibias" zwart) |
 | B17-9 / B16-4 | Geen vergelijkingsblok Bonte ↔ Zwarte Kraai; geen suggestie |
 | B17-10 | Kennisprofiel geblokkeerd door KB-01 (geen gidsfoto); historie, trend en verspreiding elders alleen in het dossier |
+
+## 8. B17-R2 · twee tekstcorrecties (14-12-2026)
+
+Revisieakkoord van de eigenaar op twee correcties uit de onafhankelijke eindcontrole van B17-R1. Catalogusacceptatie volgt na controle van deze oplevering.
+
+Basis `f716fd58ea023783330096216cb05e8eb8003a9d`: lokaal = remote = PR-head #490, werkboom schoon, writerclaim Claude actief, geen ander werk op de tak. Alleen `species.js` sp023 (`plumage.adult_m`, `distribution`) gewijzigd. sp022, vergelijkingsdata, suggesties, status- en maandvelden, kaart, Leefwijze, `guideReview`, ontwerp, appwerking, media en `APP_VERSION` ongewijzigd.
+
+### 8.1 Bronvindplaatsen (gelezen 14-12-2026)
+
+| Bron | Vindplaats | Wat er staat |
+|---|---|---|
+| Duquet 2012, *Ornithos* 19(1): 57–67 | [pdf faune-savoie](https://cdnfiles2.biolovision.net/www.faune-savoie.org/pdffiles/news/DuquetCorneillehybride_%281%29-6780.pdf), opgeslagen kopie | p. 62, foto 8 (adult *C. cornix*, Vardø, Noorwegen, juni 2004): onderstaartdekveren, "culottes" en buik uniform grijs. Typisch kleed met geheel grijze onderstaartdekveren: p. 58. Hybridetype 1 met zwart op onder meer de culottes en controle op zwart in de onderstaartdekveren: p. 61. **Vindplaats p. 60 niet bevestigd**: in de tekstextractie behandelt p. 60 gedrag, roep en habitat, met het bijschrift van foto 7. De paginering in de extractie is onzeker; foto 8 op p. 62 komt overeen met de opdracht |
+| Oiseaux.net, Corneille mantelée | [oiseaux.net](https://www.oiseaux.net/oiseaux/corneille.mantelee.html), opgeslagen kopie, sectie "Identification" (geen kop "Description identification" gevonden) | "La tête, le haut de la poitrine, les ailes, la queue et les tibias sont noirs, le reste du plumage est gris." |
+| Sovon 15673 | [stats.sovon.nl](https://stats.sovon.nl/stats/soort/15673), live | Landelijke aantallen: broedpopulatie "2-4 (2025)", wintermaximum "50-80 (2012/13-2014/15)". Broedtijd: broedgevallen "meestal op de Waddeneilanden"; "doorgaans mengparen met Zwarte Kraai of vogels met hybride kenmerken" |
+
+### 8.2 Oud → nieuw
+
+| Veld (scherm) | Oud | Nieuw |
+|---|---|---|
+| `plumage.adult_m` (Herkenning · Volwassen) | "…Bij twijfel, en bij goed zicht: onderstaartdekveren **en dijbevedering, en** in vlucht de kleine en middelste ondervleugeldekveren zijn bij een typische Bonte Kraai grijs. …" | "…Bij twijfel, en bij goed zicht: onderstaartdekveren **en, in vlucht,** de kleine en middelste ondervleugeldekveren zijn bij een typische Bonte Kraai grijs. …" De overige kleedtekst (hybride-zin, geen genetische zekerheid, "Bonte Kraai, hybride niet uitgesloten", slijtage, geslacht) is ongewijzigd |
+| `distribution` (Waar · Leefgebied) | "…Incidentele broedgevallen vooral op de Waddeneilanden (2–4 paren in 2025), volgens Sovon vaak gemengde paren met de Zwarte Kraai of vogels met hybride kenmerken." | "…Incidentele broedgevallen worden vooral op de Waddeneilanden vastgesteld, volgens Sovon vaak gemengde paren met de Zwarte Kraai of vogels met hybride kenmerken. Voor heel Nederland schat Sovon de broedpopulatie in 2025 op 2–4 paren." De wintertekst is ongewijzigd |
+
+Waarom: het landelijke broedcijfer stond tussen haakjes achter de Waddeneilanden en leek daardoor alleen voor de Waddeneilanden te gelden. De dijbevedering is uit de actieve check gehaald omdat de twee bronnen elkaar tegenspreken (B17-8).
+
+### 8.3 B17-8 · dijbevedering
+
+| Bron | Uitspraak | Beoordeling |
+|---|---|---|
+| Duquet 2012 | grijze "culottes" bij het afgebeelde Noorse exemplaar (foto 8, p. 62); zwarte culottes als hybridekenmerk (p. 61) | één afgebeeld exemplaar plus hybridebeschrijving |
+| Oiseaux.net | "tibias" zwart, in de beschrijving van het normale kleed | algemene beschrijving |
+
+Het is niet vast te stellen of "culottes" en "tibias" dezelfde veerzone aanduiden: culottes = bevedering van het onderbeen/de dij zichtbaar onder de flank; tibias = onderbeen, mogelijk inclusief of exclusief die bevedering. **Besluit (eigenaar):** dijbevedering is geen actief controlepunt in de app. B17-8 blijft open. Eerstvolgende controle: een veld-ID-bron die de zone benoemt en afbeeldt (bijvoorbeeld Svensson, Dutch Birding of BirdGuides).
+
+### 8.4 Schermbewijs (lokaal, Chromium 158, dezelfde route en toestand vóór en na)
+
+Route: Soorten → zoeken "Bonte Kraai" → lijstrij sp023 → soortkaart → tab → kaart openklikken (Herkenning: Volwassen; Waar: Leefgebied) → kaart bovenaan in beeld. 320 en 390 px, viewporthoogte 844, `reduced_motion`, service worker geblokkeerd.
+
+| Scherm | 320 | 390 |
+|---|---|---|
+| Herkenning · Volwassen | nieuwe zin zichtbaar; "dijbevedering" niet meer in het paneel. Kaart volledig boven de navigatiebalk (onderkant 652 px, balk 772 px) | idem (572 / 772) |
+| Waar · Leefgebied | aparte zin "Voor heel Nederland schat Sovon de broedpopulatie in 2025 op 2–4 paren." zichtbaar; wintertekst en filters Boerenland, Kust, Polder gelijk (708 / 772) | idem (673 / 772) |
+| Overloop | geen horizontale overloop in document, paneel of kaart | geen |
+| Paginafouten | 0 (vóór en na) | 0 (vóór en na) |
+
+Bestanden: `b17/r2/{voor,na}/sp023-{herkenning,waar}-{voor,na}-{320,390}.png` (schermbeeld), `…-volledig.png` (hele kaart), `veldbewijs-{voor,na}.json` (route, getoonde tekst, overloop, posities).
+
+Beperking: cdnjs.cloudflare.com is in deze sandbox niet bereikbaar (HTTP 403 via de proxy). Dat gaf geen paginafouten en raakt de getoonde tekst niet. Toestel- en previewtest: **NOT TESTED**.
+
+### 8.5 Bonte Kraai ↔ Zwarte Kraai (320 en 390, beide richtingen)
+
+| Richting | Route | Vóór = na |
+|---|---|---|
+| sp023 → sp022 | soortkaart Bonte Kraai → "Vergelijk met…" (geen eerste suggestie) → soortkiezer → Zwarte Kraai | gelijk: 5 rollen (Portret, Mannetje, Vrouwtje, In vlucht, Juveniel), 0 verschilrijen, terugvaltekst "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd." Kiezer-top-8 gelijk |
+| sp022 → sp023 | soortkaart Zwarte Kraai → "Vergelijk met Roek" (eerste suggestie) → "Wijzig soort" → Bonte Kraai | gelijk: zelfde 5 rollen, 0 verschilrijen, zelfde terugvaltekst. Suggesties sp022: Roek, Kauw, Raaf |
+
+Schermbeelden met de rol Portret actief: 390 px beide richtingen en 320 px sp022 → sp023 pixelgelijk vóór en na. 320 px sp023 → sp022: één strook van 2 px antialiasing op de kaartrand (y 453–455); tekst, rollen en suggesties gelijk. Al bestaand en niet door deze ronde veroorzaakt: op 320 px breekt het rollabel "Mannetje" af als "Mannetj/e".
+
+**Beperking:** voor dit paar zijn geen verschilrijen vastgelegd. Het scherm toont alleen de terugvalweergave (B17-9/B16-4). Bestanden: `b17/r2/{voor,na}/sp023-sp022-*`, `sp022-sp023-*`, `vergelijking-{voor,na}.json`.
+
+### 8.6 Controles
+
+| Controle | Uitkomst |
+|---|---|
+| 597-vergelijking t.o.v. `f716fd5` (`b17/r2/diff597.json`) | 597 = 597. Soortrecords: alleen sp023, velden `plumage.adult_m` en `distribution`. Leefwijze, kennisprofielen, vergelijkingsdata, suggesties (0 van 597 gewijzigd) en kaart (verspreiding, maand-, broed-, winter- en extra kaarten): gelijk |
+| Node `tests/*.mjs` | 76/76 PASS. Eerste run 75/76: `test_photo_feedback.mjs` vond `sharp` niet, omdat afhankelijkheden in de sandbox nog niet waren geïnstalleerd. Na `npm ci` PASS. Faalt op het herstelpunt op dezelfde manier: omgeving, geen regressie |
+| Browser | **14/14 PASS**, dezelfde set als R1:<br>- `kennisbaseline_browser` (KBB-01..08), `soortaudit_browser` (101 soorten), `species_data` (I1–I5), `species_detail` (H2–H4);<br>- `shared_species_detail`, `species_catalog_baseline`, `guide_search_update`, `lookalike_r11_browser`, `f3_rev2_r01_browser`;<br>- `species_redesign`, `season_filter` (I6), `aviandra_month_map`, `fot_wee_ux` (35/35), `guide_3d_comparison`.<br>Herhaling: de eerste achtergrondrun liep tegen de tijdslimiet van de sessie aan na 4 PASS, tijdens `shared_species_detail`. De overige 10 zijn opnieuw gestart en geslaagd. Geen inhoudelijk falen |
+| Testartefacten | 17 gegenereerde bestanden teruggezet (`tests/screenshots/species_*`, `docs/fotokwaliteit/soortaudit/browser.json`); `tests/screenshots/lookalike_r11/` verwijderd. Gecommit: alleen sp023-data, dossier, register en `b17/r2/` |
+| CI | zie PR-checks op de eind-SHA |
+| Reproductie | `b17/r2/script/capture.py` (schermbewijs) en `b17/r2/script/diff597.mjs` (597-vergelijking) |
+
+### 8.7 Open punten na R2
+
+| ID | Punt |
+|---|---|
+| B17-1 | Maanden okt–apr; actuele vertrekmaand maart of april onbewezen |
+| B17-2 | Jaarling leeg (geen soortbron) |
+| B17-5 | Hybridegrens onderstaart/ondervleugel: één detailbron (Duquet) |
+| B17-6 | Juveniel: één bron |
+| B17-7 | LPO en ANWB NOT TESTED; RSPB en Naturalis alleen als fragment; Oiseaux.net als opgeslagen kopie |
+| B17-8 | Dijbevedering: niet meer actief in de app. Bronconflict Duquet ("culottes" grijs) tegen Oiseaux.net ("tibias" zwart) open; zone-equivalentie onbewezen |
+| B17-9 / B16-4 | Geen vergelijkingsblok en geen suggestie Bonte ↔ Zwarte Kraai |
+| B17-10 | Kennisprofiel geblokkeerd door KB-01 (geen gidsfoto) |
+| B17-11 | Duquet-vindplaats "p. 60" uit de opdracht niet bevestigd in de tekstextractie (§8.1); foto 8 op p. 62 bevestigd |
+
+Teller: technisch getoetst 23 · eigenaar geaccepteerd **22** (ongewijzigd tot acceptatie van B17-R2).
