@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 23,
   "technisch_getoetst": 23,
-  "eigenaar_geaccepteerd": 22,
+  "eigenaar_geaccepteerd": 23,
   "volgende_id": "sp024"
  },
  "batches": [
@@ -296,7 +296,7 @@
    "bereik": "sp023",
    "datum": "2026-12-14",
    "dossier": "docs/catalogus/CATALOGUS_B17_SP023_2026-12-14_REVIEW.md",
-   "status": "REVIEWPAKKET — voorstellen, geen datawijziging",
+   "status": "GEACCEPTEERD via B17-R2",
    "release": "HOLD",
    "basis": "704a9c3c5afe25eec0531a92b1dd44799d2602b9",
    "vaste_app": "1.27.225 · 33b51951f96ca92c6d7d293b2bb9c0bdd3339da9 · dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej"
@@ -306,7 +306,7 @@
    "bereik": "sp023",
    "datum": "2026-12-14",
    "dossier": "docs/catalogus/CATALOGUS_B17_SP023_2026-12-14_REVIEW.md §7",
-   "status": "KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE",
+   "status": "Onafhankelijk eindgecontroleerd; opgevolgd door B17-R2",
    "release": "HOLD",
    "basis": "16a24dd4da22cec2b7865575cfccbea943b32437",
    "bewijs": "docs/catalogus/b17/r1/",
@@ -317,11 +317,12 @@
    "bereik": "sp023",
    "datum": "2026-12-14",
    "dossier": "docs/catalogus/CATALOGUS_B17_SP023_2026-12-14_REVIEW.md §8",
-   "status": "KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE (revisieakkoord eigenaar op twee tekstcorrecties)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 14-12-2026, na geslaagde onafhankelijke eindcontrole)",
    "release": "HOLD",
    "basis": "f716fd58ea023783330096216cb05e8eb8003a9d",
    "bewijs": "docs/catalogus/b17/r2/",
-   "ci": "zie PR-checks op de B17-R2-eind-SHA"
+   "ci": "64/64 op 80bdcbb1c47585efde5ea413ee609702919a6aa8 (mobile-field-qa 1× herhaald, daarna PASS)",
+   "akkoord": "eigenaar 14-12-2026 op 80bdcbb1c47585efde5ea413ee609702919a6aa8"
   }
  ],
  "soorten": {
@@ -929,7 +930,8 @@
     "herkenning": "GECORRIGEERD B17-R1, bijgesteld B17-R2 (dijbevedering niet meer als controlepunt; onderstaart en ondervleugel behouden; 'hybride niet uitgesloten' behouden)",
     "leefgebied": "Waar: zeer schaarse wintergast en incidentele broedvogel; broedgevallen vooral op de Waddeneilanden; landelijk broedcijfer apart: Sovon 2–4 paren (2025) (B17-R2); 'oosten' vervallen; filters ongewijzigd",
     "kennisprofiel": "NIET TOEGESTAAN (KB-01: geen gidsfoto); historie en trend alleen in het dossier (B17-10)",
-    "vergelijking": "beide richtingen alleen terugvalweergave, geen blok (B17-9/B16-4)"
+    "vergelijking": "beide richtingen alleen terugvalweergave, geen blok (B17-9/B16-4)",
+    "bronvindplaats_duquet": "B17-11 GESLOTEN: gedrukte p. 60 van Duquet 2012 onafhankelijk bevestigd op het paginabeeld"
    },
    "open": [
     "B17-1",
@@ -940,10 +942,9 @@
     "B17-8",
     "B17-9",
     "B17-10",
-    "B17-11",
     "B16-4"
    ],
-   "status_catalogus": "B17-R2 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE"
+   "status_catalogus": "GEACCEPTEERD (B17-R2, onafhankelijke eindcontrole geslaagd, eigenaarakkoord 14-12-2026)"
   }
  },
  "opgeloste_punten": [
@@ -954,7 +955,8 @@
   "B04-11 (besluit)",
   "B09-9 (BirdGuides 'From above', onafhankelijk gecontroleerd door ChatGPT; Claude client_error)",
   "B10-9 (onafhankelijke live broncontrole Vogelbescherming, ChatGPT)",
-  "B10-5 deels (flank- en buikstrepen bevestigd; overlap onderstaartkleur open)"
+  "B10-5 deels (flank- en buikstrepen bevestigd; overlap onderstaartkleur open)",
+  "B17-11 (gedrukte p. 60 Duquet 2012 onafhankelijk bevestigd op het paginabeeld; eindcontrole B17-R2)"
  ],
  "eigenaarbesluiten": [
   {
@@ -1071,6 +1073,11 @@
    "datum": "2026-12-09",
    "punt": "B12-afronding",
    "besluit": "Jaarling: contrast vernieuwde/behouden dekveren met variatie, ruigrens tussen handpendekveren onderling apart als aanwijzing volwassen; eileg: 27 maart–21 mei als geschat legbegin NL nestonderzoek 1995–2010; B12 daarna geaccepteerd werkcheckpoint"
+  },
+  {
+   "datum": "2026-12-14",
+   "punt": "B17-afronding",
+   "besluit": "B17-R2 sp023 Bonte Kraai geaccepteerd als cataloguscheckpoint op 80bdcbb1c47585efde5ea413ee609702919a6aa8 (onafhankelijke eindcontrole geslaagd, CI 64/64); B17-11 gesloten; overige open punten blijven; sp023 kan mee met de volgende geautoriseerde appintegratie"
   }
  ],
  "vast_testadres": {
@@ -1081,6 +1088,8 @@
   "catalogusdata": "sp001–sp022 gelijk aan catalogus (T6 PASS, #511 comment 7704224908)",
   "schermgedrag": "T6 PASS door uitroluitvoerder; Samsung-update door eigenaar bevestigd, offline/gegevensbehoud op toestel niet gemeten"
  },
- "appintegratie_wachtrij": [],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej)"
+ "appintegratie_wachtrij": [
+  "sp023"
+ ],
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023 geaccepteerd en wacht op de volgende geautoriseerde appintegratie"
 }

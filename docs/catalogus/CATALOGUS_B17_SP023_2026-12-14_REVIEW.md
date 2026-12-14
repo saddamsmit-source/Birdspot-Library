@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude · basis `704a9c3c5afe25eec0531a92b1dd44799d2602b9` |
 | Werkelijke vaste basis (teruggelezen 14-12-2026, Vercel) | 1.27.225 · `33b51951f96ca92c6d7d293b2bb9c0bdd3339da9` · `dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej` (READY), sp001–sp022. T5/T6 PASS volgens #511 en #512 (comments 7704142312, 7704224908, 7704229267) |
 | sp023 in de app | soortrecord en Leefwijze op 1.27.225 **gelijk** aan de catalogustak. Geen kennisprofiel, geen vergelijkingsblok, geen suggesties ("Vergelijk met…") |
-| Status | **B17-R2 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE** (§8). B17-R1 (§7) is onafhankelijk eindgecontroleerd. De eigenaar gaf revisieakkoord op twee tekstcorrecties; catalogusacceptatie volgt na controle van R2. 22/597 geaccepteerd |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B17-R2 `80bdcbb1c47585efde5ea413ee609702919a6aa8` (eigenaar 14-12-2026, §9). Onafhankelijke eindcontrole geslaagd, CI 64/64. 23/597 geaccepteerd |
 
 ## 0. Werkwijzebronnen
 
@@ -304,6 +304,19 @@ Schermbeelden met de rol Portret actief: 390 px beide richtingen en 320 px sp022
 | B17-8 | Dijbevedering: niet meer actief in de app. Bronconflict Duquet ("culottes" grijs) tegen Oiseaux.net ("tibias" zwart) open; zone-equivalentie onbewezen |
 | B17-9 / B16-4 | Geen vergelijkingsblok en geen suggestie Bonte ↔ Zwarte Kraai |
 | B17-10 | Kennisprofiel geblokkeerd door KB-01 (geen gidsfoto) |
-| B17-11 | Duquet-vindplaats "p. 60" uit de opdracht niet bevestigd in de tekstextractie (§8.1); foto 8 op p. 62 bevestigd |
+| ~~B17-11~~ | **Gesloten (§9).** Duquet-vindplaats "p. 60": in de tekstextractie niet bevestigd (§8.1); de gedrukte p. 60 is daarna onafhankelijk op het paginabeeld bevestigd |
 
-Teller: technisch getoetst 23 · eigenaar geaccepteerd **22** (ongewijzigd tot acceptatie van B17-R2).
+Teller na R2: technisch getoetst 23 · eigenaar geaccepteerd 22. Na §9: **23**.
+
+## 9. Eigenaarakkoord B17-R2 (14-12-2026)
+
+| | |
+|---|---|
+| Besluit | Eigenaar accepteert B17-R2 sp023 Bonte Kraai als **cataloguscheckpoint** op `80bdcbb1c47585efde5ea413ee609702919a6aa8` |
+| Grondslag | Onafhankelijke eindcontrole geslaagd; CI 64/64 op `80bdcbb` |
+| Gecontroleerd vóór vastleggen | Kop catalogustak = PR-head #490 = `80bdcbb`; writerclaim Claude actief, alleen deze tak; werkboom schoon |
+| B17-11 | **Gesloten.** De gedrukte p. 60 van Duquet 2012 is onafhankelijk bevestigd op het paginabeeld |
+| Open | B17-1, B17-2, B17-5, B17-6, B17-7, B17-8, B17-9/B16-4, B17-10 blijven open |
+| App | sp023 kan mee met de volgende geautoriseerde appintegratie. Geen appintegratie in deze ronde |
+| Teller | **23/597 eigenaar geaccepteerd** · 0 volledig geverifieerd · release HOLD |
+| Datawijziging | geen |
