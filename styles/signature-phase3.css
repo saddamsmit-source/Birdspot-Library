@@ -629,6 +629,7 @@
 .mi-indigo .phase3-field-rows {display:grid;gap:7px;margin:0;padding:0;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8rem,calc((100% - 7px)/2))),1fr));}
 .mi-indigo .phase3-field-link {display:grid;grid-template-columns:29px minmax(0,1fr) 9px;grid-template-rows:auto auto;gap:2px 5px;
+  container:mi-field-card / inline-size;
   padding:7px;min-height:69px;height:100%;background:linear-gradient(130deg,var(--mi-kpi),var(--mi-card));
   border-color:var(--mi-line);color:var(--mi-ink);border-radius:13px;box-shadow:var(--mi-shadow);}
 .mi-indigo .phase3-field-label {grid-area:1/2/2/-1;display:block;color:var(--mi-copy);line-height:1.16;font-size:.75rem;
@@ -642,7 +643,7 @@
     grid-column:1/-1;
   }
 }
-@container (width < 17rem) {
+@container mi-field-card (width < 11rem) {
   .mi-indigo :is([data-insights-action="field-soundwave"],[data-insights-action="field-shield"]) .phase3-field-label {
     grid-column:1/-1;
   }

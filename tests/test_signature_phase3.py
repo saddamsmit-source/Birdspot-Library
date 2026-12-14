@@ -145,8 +145,7 @@ def check_fieldwork_label_reflow(page):
                         arg=scale * normal_size,
                     )
                     layout.evaluate('() => document.fonts.ready')
-                    fonts = (None, 'DejaVu Sans') if width == 320 and scale == 2 else (None,)
-                    for fallback_font in fonts:
+                    for fallback_font in (None, 'DejaVu Sans'):
                         if fallback_font:
                             layout.add_style_tag(content=f'.phase3-field-label {{ font-family: "{fallback_font}", system-ui, sans-serif; }}')
                             layout.evaluate('() => document.fonts.ready')
@@ -169,7 +168,7 @@ def check_fieldwork_label_reflow(page):
                             });
                         })""")
                         assert not failures, (theme, width, scale, fallback_font, failures)
-    print('PASS: zes veldlabels en tellers op 320/390 px, 100/200%, licht/donker en DejaVu Sans op 320/200%', flush=True)
+    print('PASS: zes veldlabels en tellers met app- en vervangend lettertype op 320/390 px, 100/200% en licht/donker', flush=True)
 
 
 def check_indigo_controls(page):
