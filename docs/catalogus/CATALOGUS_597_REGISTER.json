@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 22,
   "technisch_getoetst": 22,
-  "eigenaar_geaccepteerd": 21,
+  "eigenaar_geaccepteerd": 22,
   "volgende_id": "sp023"
  },
  "batches": [
@@ -274,7 +274,7 @@
    "bereik": "sp022",
    "datum": "2026-12-10",
    "dossier": "docs/catalogus/CATALOGUS_B16_SP022_2026-12-10_DRAFT.md",
-   "status": "KANDIDAAT TER ONAFHANKELIJKE CONTROLE",
+   "status": "GEACCEPTEERD via B16-R1",
    "release": "HOLD",
    "basis": "6dcdc2b6205a2e6d77d5663a73ef496742657276",
    "ci": "64/64 op 6737dc0 na 1× herhaling van 3 jobs (2× installatie, 1× kaarttest-flake)",
@@ -285,10 +285,10 @@
    "bereik": "sp022",
    "datum": "2026-12-14",
    "dossier": "docs/catalogus/CATALOGUS_B16_SP022_2026-12-10_DRAFT.md §14",
-   "status": "KANDIDAAT TER ONAFHANKELIJKE CONTROLE",
+   "status": "GEACCEPTEERD — onafhankelijk gecontroleerd (14-12-2026) en batch geaccepteerd voor privé-uitrol",
    "release": "HOLD",
    "basis": "6737dc0575c09b353f189695462700b1674a8dba",
-   "ci": "zie PR-checks op de B16-R1-eind-SHA",
+   "ci": "64/64 op 8212f77 bij de eerste run (incl. r2b)",
    "bewijs": "docs/catalogus/b16/r1/"
   }
  ],
@@ -882,7 +882,7 @@
     "B01-8"
    ],
    "fotoDossier": "B16 §8",
-   "status_catalogus": "B16-R1 KANDIDAAT TER ONAFHANKELIJKE CONTROLE"
+   "status_catalogus": "GEACCEPTEERD (B16-R1, onafhankelijke review 14-12-2026, batchacceptatie eigenaar)"
   }
  },
  "opgeloste_punten": [
@@ -1029,7 +1029,8 @@
   "sp018",
   "sp019",
   "sp020",
-  "sp021"
+  "sp021",
+  "sp022"
  ],
- "appintegratie_wachtrij_toelichting": "sp001–sp021 geïntegreerd in appkandidaat #511 (1.27.223, claude/aviandra-catalogus-integratie-20261211) op vaste basis 1.27.217; sp022 volgt na acceptatie"
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 in cumulatieve appkandidaat #511 (1.27.225) op vaste basis 1.27.217; privé-uitrol volgt na T5/T6"
 }

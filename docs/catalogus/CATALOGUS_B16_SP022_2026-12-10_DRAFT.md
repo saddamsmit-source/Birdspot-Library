@@ -7,7 +7,7 @@
 | B15-checkpoint en B16-basis | `6dcdc2b6205a2e6d77d5663a73ef496742657276` (B15-afronding, geen datawijziging) |
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief; lokaal = remote = PR-head = `6dcdc2b` bij de start van B16 |
 | Omvang | sp022:<br>- soortrecord;<br>- Leefwijze;<br>- kennisprofiel en bronnen.<br><br>Kaart alleen gecontroleerd. Geen wijziging aan vergelijkingsdata (`guideComparisons.js`), suggesties, filters, ontwerp, functies, schema, generatoren, tests, media of APP_VERSION |
-| Status | **B16-R1 KANDIDAAT TER ONAFHANKELIJKE CONTROLE** (§14) · 22/597 behandeld · 21 geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **B16-R1 ONAFHANKELIJK GECONTROLEERD EN BATCH GEACCEPTEERD** (§15) · 22/597 behandeld · 21 geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Inventaris vóór de wijziging (`6dcdc2b`, 320 en 390)
 
@@ -217,3 +217,16 @@ Basis en herstelpunt `6737dc0575c09b353f189695462700b1674a8dba`; lokaal = remote
 | CI | op de eind-SHA, zie PR-checks |
 
 **Open B16-R1:** B16R1-1 wintertrend laatste 12 jaar (betwist); B16R1-2 vergelijkingsblokken jonge Roek en Raaf; B16-1 NL-meetreeks gewicht; B16-2 filter kust/bos (filters blijven zoals ze zijn); B16-5 hybriden (B17); B16-7 bronnen BLOCKED/NOT TESTED; B16-8 kaartvakken (B01-8); B16-9 geluid.
+
+## 15. Onafhankelijke review en batchacceptatie (14-12-2026)
+
+- **Review:** onafhankelijke review door ChatGPT op `8212f7775b3aff661cf2841d950647e0ae1ab01a` (PR #511, reactie van 14-12-2026 08:09): "inhoud binnen de afgesproken revisiescope akkoord". Gecontroleerd zijn de diff, opgeslagen schermen en tekstoutput van Herkenning, Leefwijze, Waar en Fotografie op 320/390. Per onderwerp:
+  - geslacht: Lequitte-Charransol e.a. 2022, tabel 2;
+  - legsel en bosrand: Vogelbescherming en Sovon;
+  - wintertrend: alleen sinds 1980; de twaalfjaarstrend blijft buiten de app;
+  - gewicht: indicatief, BTO n=51, 5e–95e percentiel;
+  - jonge Roek en Raaf: alleen in kennisvelden, geen gewijzigde vergelijkingsblokken.
+- **Batchacceptatie:** de eigenaar (Kevin) heeft de batch tot en met sp022 opgedragen voor privé-uitrol (opdracht 14-12-2026, "eerst alle 22 soortupdates live"), zonder nieuw akkoord per soort. sp022 telt daarmee als geaccepteerd.
+- **CI:** B16-R1 64/64 bij de eerste run, inclusief r2b.
+- **Buiten de uitrol:** B01-8, nieuwe vergelijkingsparen (B16R1-2), betwiste wintertrend (B16R1-1), B17 Bonte Kraai, mediarechten en open claims.
+- **Appintegratie:** sp022 gaat mee in de cumulatieve kandidaat #511 (1.27.225).
