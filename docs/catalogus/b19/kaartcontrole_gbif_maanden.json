@@ -1,0 +1,181 @@
+{
+ "soort": "sp025 Coloeus monedula",
+ "taxon": {
+  "gbif_key": 6100954,
+  "status": "ACCEPTED",
+  "naam": "Coloeus monedula (Linnaeus, 1758)",
+  "bron": "api.gbif.org/v1/species/6100954 (opgeslagen kopie 2026-12-14)"
+ },
+ "filters": {
+  "datasetKey": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "country": "NL",
+  "year": "2020,2025",
+  "hasGeospatialIssue": false
+ },
+ "peildata": {
+  "jaarrond": "2026-11-08",
+  "maand": "2026-12-03",
+  "gbif_herhaling": "2026-12-15"
+ },
+ "drempel": {
+  "jaarlaag": ">=5 per vak",
+  "maandlaag": "vakken met 1-4 afgeschermd; band = zichtbaar + afgeschermd x 1..4"
+ },
+ "jaarrond": {
+  "vakken": 90,
+  "som": 52235,
+  "gbif_totaal": 52238,
+  "gbif_maandsom": 52238
+ },
+ "maanden": [
+  {
+   "maand": 1,
+   "gbif": 4350,
+   "band": [
+    4313,
+    4370
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 2,
+   "gbif": 4035,
+   "band": [
+    4020,
+    4062
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 3,
+   "gbif": 5153,
+   "band": [
+    5125,
+    5179
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 4,
+   "gbif": 6428,
+   "band": [
+    6406,
+    6442
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 5,
+   "gbif": 7049,
+   "band": [
+    7029,
+    7065
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 6,
+   "gbif": 4018,
+   "band": [
+    3995,
+    4046
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 7,
+   "gbif": 2950,
+   "band": [
+    2923,
+    2980
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 8,
+   "gbif": 2779,
+   "band": [
+    2750,
+    2807
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 9,
+   "gbif": 3908,
+   "band": [
+    3876,
+    3930
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 10,
+   "gbif": 4593,
+   "band": [
+    4575,
+    4623
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 11,
+   "gbif": 3341,
+   "band": [
+    3309,
+    3384
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 12,
+   "gbif": 3634,
+   "band": [
+    3594,
+    3672
+   ],
+   "binnen_band": true
+  }
+ ],
+ "steekproefvakken": {
+  "1037": {
+   "jaarrond": 7894,
+   "gbif_nu": 7505,
+   "verschil_jaar_min_live": 389,
+   "maandband": [
+    7894,
+    7894
+   ]
+  },
+  "1100": {
+   "jaarrond": 3968,
+   "gbif_nu": 4023,
+   "verschil_jaar_min_live": -55,
+   "maandband": [
+    3968,
+    3968
+   ]
+  },
+  "1168": {
+   "jaarrond": 3236,
+   "gbif_nu": 3910,
+   "verschil_jaar_min_live": -674,
+   "maandband": [
+    3236,
+    3236
+   ]
+  },
+  "1102": {
+   "jaarrond": 2658,
+   "gbif_nu": 2539,
+   "verschil_jaar_min_live": 119,
+   "maandband": [
+    2658,
+    2658
+   ]
+  }
+ },
+ "oordeel": "12/12 maanden binnen de band. Jaarlaag 52.235 tegen GBIF-totaal 52.238 (verschil 3). Steekproefvakken: 1037 jaar 7.894 tegen live 7.505 (-389), 1100 3.968 tegen 4.023 (+55), 1168 3.236 tegen 3.910 (+674), 1102 2.658 tegen 2.539 (-119); maandlaag per vak gelijk aan jaarlaag. Grootste afwijking tot nu toe (vak 1168). Totalen sluiten, dus vaktoewijzing (bbox-zoekvraag tegen kaartgenerator) is de waarschijnlijke verklaring; niet bewezen. Geen datacorrectie; onder B01-8.",
+ "kaartdata_gewijzigd": false,
+ "privacy": "alleen geaggregeerde vaktotalen, geen locaties of waarnemingen"
+}

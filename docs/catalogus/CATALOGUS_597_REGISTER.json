@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 24,
+  "behandeld": 25,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 24,
-  "technisch_getoetst": 24,
+  "behandeld_met_open_inhoudspunten": 25,
+  "technisch_getoetst": 25,
   "eigenaar_geaccepteerd": 24,
-  "volgende_id": "sp025"
+  "volgende_id": "sp026"
  },
  "batches": [
   {
@@ -346,6 +346,17 @@
    "bewijs": "docs/catalogus/b18/r1/",
    "ci": "64/64 op 21c85c1a5ef6a88a88f93f3e057eb2ac602abbf3 (eerste run)",
    "akkoord": "eigenaar 15-12-2026 op 21c85c1a5ef6a88a88f93f3e057eb2ac602abbf3"
+  },
+  {
+   "id": "B19",
+   "bereik": "sp025",
+   "datum": "2026-12-15",
+   "dossier": "docs/catalogus/CATALOGUS_B19_SP025_2026-12-15_DRAFT.md",
+   "status": "KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "af2ccef451f99bca2ff72ae08c0e3b86ab82a59f",
+   "bewijs": "docs/catalogus/b19/",
+   "ci": "zie PR-checks op de B19-eind-SHA"
   }
  ],
  "soorten": {
@@ -997,6 +1008,33 @@
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD (B18-R1, onafhankelijke eindcontrole geslaagd, eigenaarakkoord 15-12-2026)"
+  },
+  "sp025": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 6100954, Coloeus monedula ACCEPTED; NL-broedvogel spermologus, wintergasten monedula/soemmerringii)",
+    "status": "Standvogel, ook wintergast, jan–dec, Algemeen bevestigd (Sovon 100.000–150.000 paren 2018–2020; winter 300.000–500.000; doortrek 200.000–1.000.000)",
+    "herkenning": "GECORRIGEERD (kap, grijze nek/wangen, lichte iris volwassen, korte snavel, vleugelslag, op afstand zwart)",
+    "kleden": "Volwassen gecorrigeerd + similarSexes + ondersoorten; Juveniel: bruinig, zwakker grijs, iris donker of blauwgrijs (bronverschil); Jaarling leeg (B19-1)",
+    "maten": "ca. 30–35 cm, ca. 65–75 cm, ca. 220–270 g (norm §1.1; oud gewicht 136–265 zonder bron)",
+    "leefgebied": "GECORRIGEERD ('kliffen' vervallen; Sovon-verspreiding en aantallen met periode)",
+    "leefwijze": "nest, voedsel, gedrag, trek, roep gecorrigeerd; periode, legsel, broedduur, jongen, broedsels bevestigd",
+    "kennisprofiel": "BIJGEWERKT (kenmerken, critical-voorwaarden, leeftijd/geslacht/ondersoorten, roep, maten, habitat, trend gecorrigeerd, 6 bronverschillen); critical-kern en similar ongewijzigd",
+    "vergelijkingen": "sp025↔sp022 en sp025↔sp024 beide richtingen vóór = na; per leeftijd en kijkhoek in dossier §4; Kauw ↔ Roek voorstel B19-3",
+    "kaart": "PARTIALLY TESTED (12/12 maanden binnen de band; GBIF 52.238 tegen 52.235; vakken 1168 +674, 1037 -389, 1100 +55, 1102 -119; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B19-1",
+    "B19-2",
+    "B19-3",
+    "B19-4",
+    "B19-5",
+    "B19-6",
+    "B19-7",
+    "B01-8"
+   ],
+   "status_catalogus": "B19 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE"
   }
  },
  "opgeloste_punten": [

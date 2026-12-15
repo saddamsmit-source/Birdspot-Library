@@ -577,10 +577,10 @@
       "register": "NL07",
       "label": "Vogelbescherming Nederland — Kauw",
       "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kauw",
-      "edition": "Online geraadpleegd 11-11-2026",
+      "edition": "online soortpagina, live gelezen 15-12-2026 (eerder 11-11-2026)",
       "scope": "Nederland",
-      "confirms": "kleed, bouw, vliegstijl, roep, maten, broeden, leefgebied en voedsel",
-      "checked": "2026-11-11",
+      "confirms": "kleine kraaiachtige, zwartgrijs met lichtgrijze nek en achterhoofd, opvallend lichte iris, stevige relatief korte donkere snavel, vrij lange staart; 30–34 cm, spanwijdte 64–73 cm, geen gewicht; snellere vleugelslagen dan Zwarte Kraai en Roek, dichtere groepen; zeer gevarieerd geluid, meest kenmerkend explosief 'ka!'; broedt april tot in juni, meestal één nest van 3–8 eieren (meestal 4), broedduur 17–19 dagen, jongen 30–35 dagen op het nest en ca. 4 weken na uitvliegen gevoerd; holten (bomen, oude Zwarte Spechtnesten, uilenkasten, muurgaten, onder dakpannen, schoorstenen, soms konijnenholen), losse kolonies; leefgebied bebouwd gebied, kleinschalig cultuurlandschap, schaars in bossen en open duinen Waddeneilanden, winter grote groepen op het platteland; alleseter, vooral op de grond; pikorde, levenslange paarband; NL-broedvogels jaarrond, Scandinavische en Oost-Europese vogels vanaf oktober, vertrek maart–april, dagtrekker vaak met Roeken, als trekvogel sterk afgenomen; trend vanaf 1990 geen significante verandering, eerder afnemend; aantallen volgens Sovon",
+      "checked": "2026-12-15",
       "certainty": "hoog",
       "publisher": "Vogelbescherming Nederland"
     },
@@ -632,10 +632,10 @@
       "register": "nieuwe soortreferentie",
       "label": "RSPB — Jackdaw",
       "url": "https://www.rspb.org.uk/birds-and-wildlife/jackdaw",
-      "edition": "Online geraadpleegd 11-11-2026",
+      "edition": "online soortpagina, live gelezen 15-12-2026 (eerder 11-11-2026)",
       "scope": "Groot-Brittannië, soortkenmerken",
-      "confirms": "kleed, oogkleur, leeftijd en overeenkomst tussen de geslachten",
-      "checked": "2026-11-11",
+      "confirms": "kleine zwarte kraai met zilverige glans op het achterhoofd, grijze 'kap' rond het achterhoofd met zwarte kruin, lichte blauwgrijze ogen, korte stompe snavel; geslachten gelijk, jongen bruiner met donkerder ogen; kleiner dan kraaien en Roeken; harde 'tchack'; alleseter; nestelt april–juni, één legsel; sneller in de vlucht dan grotere kraaiachtigen, buitelende vluchten; slaapplaatsen soms met Roeken",
+      "checked": "2026-12-15",
       "certainty": "hoog",
       "publisher": "RSPB"
     },
@@ -4494,10 +4494,10 @@
       "register": "NL01",
       "label": "Sovon — Kauw",
       "url": "https://stats.sovon.nl/stats/soort/15600",
-      "edition": "Online soortpagina",
+      "edition": "online soortpagina, live gelezen 15-12-2026 (eerder 15-11-2026)",
       "scope": "Nederland",
-      "confirms": "Broedpopulatie 2018–2020 en landelijke broedtrend",
-      "checked": "2026-11-15",
+      "confirms": "broedpopulatie 100.000–150.000 paren (2018–2020), wintermaximum 300.000–500.000 (2012/13–2014/15), doortrek 200.000–1.000.000 (2007/08–2011/12), Rode Lijst '-'; trend broedvogels vanaf 2007 en laatste 12 jaar significante afname <5%/jr; niet-broedvogels vanaf 1980 geen significante verandering, laatste 12 jaar significante afname <5%/jr; eileg eind maart–eind mei, één legsel, meestal 4–7 eieren, broedduur 16–19 dagen, nestjongen 30–35 dagen, tot 4 weken gevoerd; door het hele land, talrijkst in oudere stadswijken en kleinschalig boerenland, grote bossen gemeden, sinds ca. 1975 uitbreiding Zeeland en Flevoland, tekst: landelijke stand al tientallen jaren vrijwel stabiel; eigen Kauwen blijven vrijwel allemaal in NL, doortrek oostelijke en noordelijke vogels vooral tweede helft oktober, voorjaarstrek vooral maart en eerste helft april, sommige overwinteraars lijken op Noordse of Russische Kauwen (subtiel, aantal lijkt af te nemen)",
+      "checked": "2026-12-15",
       "certainty": "hoog",
       "publisher": "Sovon Vogelonderzoek Nederland"
     },
@@ -5666,6 +5666,72 @@
       "confirms": "Zwarte Kraai duidelijk kleiner dan Raaf; Raaf met enorme, zware snavel, lange ruitvormige staart, lange relatief smalle vleugels; Zwarte Kraai kortere en bredere vleugels; Raaf rustigere, diepere vleugelslag en zweeft vaker; kopprofiel rond en plat bij Zwarte Kraai, puntige kruin bij Roek",
       "checked": "2026-12-11",
       "certainty": "hoog"
+    },
+    "BTO_KAUW": {
+      "register": "nieuwe soortreferentie",
+      "label": "BTO BirdFacts — Jackdaw",
+      "url": "https://www.bto.org/understanding-birds/birdfacts/jackdaw",
+      "edition": "online, live gelezen 15-12-2026",
+      "scope": "Groot-Brittannië, biometrie en soortkenmerken",
+      "confirms": "zwart met contrasterende lichtgrijze nek; iris zilvergeel bij volwassen vogels, blauw bij jonge vogels; gewicht volwassen 231,8 ± 21 g (196–265, n=764), man 241,8 g (210–270, n=195), vrouw 225,5 g (198–251, n=211), jong 210 g (151–259, n=83); vleugel man 238 mm, vrouw 229,8 mm; legsel 4–5 (2–9), broedduur ca. 20 dagen (16–23,5), uitvliegen 31,5–32,5 dagen (28–34,5), 1 legsel; standvogel, winter aangevuld met Noord-Europese vogels; 'chack-chack' bij slaapplaatsen",
+      "checked": "2026-12-15",
+      "certainty": "hoog",
+      "publisher": "British Trust for Ornithology"
+    },
+    "LPO_KAUW": {
+      "register": "nieuwe soortreferentie",
+      "label": "LPO — Corvidés (1/3), Médiation faune sauvage (S. Bornier, aug. 2019)",
+      "url": "https://alsace.lpo.fr/images/stories/Articles/docLPO/FM_Corvides2019.pdf",
+      "edition": "pdf, laatst bijgewerkt augustus 2019; Choucas-deel via zoekindex (letterlijke tekst) 15-12-2026",
+      "scope": "Frankrijk",
+      "confirms": "Choucas des tours 33–34 cm, spanwijdte 67–74 cm, 220–270 g; nest in boom- of gebouwholte; 4–6 eieren april–juli; korte krachtige zwarte snavel; iris lichtgrijs",
+      "checked": "2026-12-15",
+      "certainty": "middel",
+      "publisher": "Ligue pour la Protection des Oiseaux"
+    },
+    "MNHN_KAUW": {
+      "register": "nieuwe soortreferentie",
+      "label": "MEEDDAT/MNHN — Cahiers d'Habitat Oiseaux: Choucas des tours",
+      "url": "https://inpn.mnhn.fr/docs-web/docs/download/440856",
+      "edition": "pdf, geen datum; opgeslagen kopie gelezen 15-12-2026",
+      "scope": "Frankrijk",
+      "confirms": "30–31 cm; 224–257 g (man 224–257, vrouw 193–250); kap, snavel en poten zwart, zijkop en achterhals asgrijs, iris wit; jongen: zwart en grijs bruinig getint, iris blauwgrijs; drie ondersoorten in Frankrijk; bij zittende vogels is het ontbreken van grijs op de kop bij Roek en Zwarte Kraai diagnostisch; in vlucht scheiden formaat, spanwijdte en roep",
+      "checked": "2026-12-15",
+      "certainty": "middel",
+      "publisher": "Muséum national d'Histoire naturelle"
+    },
+    "OIS_KAUW": {
+      "register": "nieuwe soortreferentie",
+      "label": "Oiseaux.net — Western Jackdaw",
+      "url": "https://oiseaux.net/birds/western.jackdaw.html",
+      "edition": "online, gelezen 15-12-2026 (samenvatting via ophaalhulpmiddel)",
+      "scope": "Europa",
+      "confirms": "34–39 cm, spanwijdte 64–73 cm, 220–270 g; kleinste inheemse zwarte kraaiachtige, op afstand zwart; volwassen spermologus grijze kop- en halszijden en witte iris; jongen doffer met blauwige iris; monedula iets lichter met aanzet tot witte halskraag, soemmerringii nog lichter met duidelijke witte halve kraag; kraast niet zoals Zwarte Kraai en Roek, roep 'kiak'; acrobatische vlucht; slaapplaatsen soms met Roeken; 3–8 eieren, broedduur 17–19 dagen",
+      "checked": "2026-12-15",
+      "certainty": "middel",
+      "publisher": "Oiseaux.net"
+    },
+    "ODJ_KAUW": {
+      "register": "nieuwe soortreferentie",
+      "label": "Oiseaux des jardins (LPO/MNHN) — fiche Choucas des tours",
+      "url": "https://cdnfiles1.biolovision.net/www.oiseauxdesjardins.fr/userfiles/Fichesespces/FicheespceCDT.pdf",
+      "edition": "pdf, geen datum; teksten B. Tranchand en A. Audevard; gelezen 15-12-2026",
+      "scope": "Frankrijk",
+      "confirms": "licht oog en grijze nek, Zwarte Kraai geheel zwart; man en vrouw gelijk; jong lastiger maar veel kleiner dan andere kraaiachtigen, iris donker, geheel donker zonder de grijze overgang van volwassen vogels; 220–270 g, 33 cm, 67–74 cm",
+      "checked": "2026-12-15",
+      "certainty": "middel",
+      "publisher": "Oiseaux des jardins"
+    },
+    "VOOUS_KAUW_1960": {
+      "register": "nieuwe soortreferentie",
+      "label": "Voous 1960 — Oosteuropese Kauwen in Nederland, Limosa 33: 128–133",
+      "url": "https://natuurtijdschriften.nl/pub/1027695/LIM1960033004003.pdf",
+      "edition": "Limosa 33 (3–4), 1960, p. 128–133; gelezen 15-12-2026",
+      "scope": "Nederland, wintergasten 1948–1949",
+      "confirms": "soemmeringii t.o.v. Nederlandse broedvogels: lichtere grijze nek die scherper contrasteert, halvemaanvormige witte vlek op de halszijde (ontbreekt bij Nederlandse broedvogels), lichtere onderzijde; Scandinavische monedula ook zeer lichte nek, witte halsvlek daar zelden; eerstejaars lastiger",
+      "checked": "2026-12-15",
+      "certainty": "middel",
+      "publisher": "Nederlandse Ornithologische Unie (Limosa)"
     }
   },
   "sp021": {
@@ -12549,7 +12615,8 @@
       "text": "Compacte kraaiachtige met een relatief korte snavel. Bij volwassen vogels vallen vaak de lichte iris en het grijze achterhoofd op.",
       "sources": [
         "VB_KAUW",
-        "RSPB_KAUW"
+        "RSPB_KAUW",
+        "BTO_KAUW"
       ]
     },
     "keyMarks": [
@@ -12557,7 +12624,9 @@
         "text": "Grijze nek en grijs achterhoofd bij volwassen vogels.",
         "sources": [
           "VB_KAUW",
-          "RSPB_KAUW"
+          "RSPB_KAUW",
+          "BTO_KAUW",
+          "MNHN_KAUW"
         ],
         "reliability": "ondersteunend"
       },
@@ -12565,14 +12634,25 @@
         "text": "Opvallend lichte iris bij volwassen vogels.",
         "sources": [
           "VB_KAUW",
-          "RSPB_KAUW"
+          "RSPB_KAUW",
+          "BTO_KAUW",
+          "MNHN_KAUW"
         ],
         "reliability": "ondersteunend"
       },
       {
         "text": "Compacte bouw en relatief korte, donkere snavel.",
         "sources": [
-          "VB_KAUW"
+          "VB_KAUW",
+          "RSPB_KAUW"
+        ],
+        "reliability": "ondersteunend"
+      },
+      {
+        "text": "Snellere vleugelslagen dan Zwarte Kraai en Roek, vaak in dichtere groepen.",
+        "sources": [
+          "VB_KAUW",
+          "RSPB_KAUW"
         ],
         "reliability": "ondersteunend"
       }
@@ -12587,13 +12667,15 @@
           "sp022"
         ],
         "reliability": "ondersteunend",
-        "conditions": "Goed zicht op de kop en voldoende licht.",
-        "exceptions": "Jonge Kauwen zijn bruiner en hebben donkerdere ogen.",
+        "conditions": "Goed zicht op de kop en voldoende licht. Op afstand oogt de Kauw geheel zwart.",
+        "exceptions": "Jonge Kauwen zijn bruiner, met zwakker grijs op de nek en een donkerdere iris.",
         "supporting": "Let op de korte snavel en het compacte silhouet.",
         "sources": [
           "VB_KAUW",
           "VB_ZKR",
-          "RSPB_KAUW"
+          "RSPB_KAUW",
+          "MNHN_KAUW",
+          "OIS_KAUW"
         ]
       }
     ],
@@ -12609,35 +12691,57 @@
     ],
     "detail": [
       {
-        "text": "Juvenielen zijn doorgaans bruiner en hebben een donkerder iris dan volwassen vogels.",
+        "text": "Jonge Kauwen zijn doffer en bruiner, met zwakker, minder contrastrijk grijs op de nek. Hun iris is donkerder dan bij volwassen vogels: bronnen beschrijven die als donker of als blauw tot blauwgrijs. Volwassen vogels hebben een zilverwitte tot lichtgrijze iris.",
         "sources": [
-          "RSPB_KAUW"
+          "RSPB_KAUW",
+          "BTO_KAUW",
+          "MNHN_KAUW",
+          "OIS_KAUW",
+          "ODJ_KAUW",
+          "LPO_KAUW"
         ],
         "topic": "leeftijd"
       },
       {
-        "text": "Mannetje en vrouwtje lijken op elkaar.",
+        "text": "Mannetje en vrouwtje hebben hetzelfde kleed. Mannetjes zijn gemiddeld iets zwaarder en langvleugeliger, maar de maten overlappen sterk.",
         "sources": [
-          "RSPB_KAUW"
+          "RSPB_KAUW",
+          "ODJ_KAUW",
+          "BTO_KAUW",
+          "MNHN_KAUW"
         ],
         "topic": "geslacht"
+      },
+      {
+        "text": "Wintergasten uit Scandinavië en Oost-Europa kunnen een lichtere nek hebben. Oost-Europese vogels tonen vaak een witte halvemaanvormige vlek op de halszijde, die bij Nederlandse broedvogels ontbreekt. Het verschil met Scandinavische vogels is subtiel.",
+        "sources": [
+          "VOOUS_KAUW_1960",
+          "SOV_KAUW",
+          "OIS_KAUW"
+        ],
+        "topic": "kleed"
       }
     ],
     "voice": [
       {
-        "text": "Korte, scherpe contactroep, vaak weergegeven als “ka”.",
+        "text": "Zeer gevarieerd. Meest kenmerkend is een korte, harde, explosieve roep, weergegeven als “ka!” of “tsjak”. Kraast niet zoals Zwarte Kraai en Roek.",
         "sources": [
-          "VB_KAUW"
+          "VB_KAUW",
+          "RSPB_KAUW",
+          "OIS_KAUW"
         ],
         "kind": "contactroep"
       }
     ],
     "basis": {
       "size": {
-        "text": "Vogelbescherming noemt 30–34 cm lengte en 64–73 cm spanwijdte. Kent Wildlife Trust noemt 33–34 cm en een spanwijdte van 70 cm.",
+        "text": "Lengte ca. 30–35 cm (Vogelbescherming 30–34, LPO 33–34, MNHN 30–31, Oiseaux.net 34–39). Spanwijdte ca. 65–75 cm (Vogelbescherming 64–73, LPO 67–74). Volwassen vogels wegen volgens BTO 196–265 g.",
         "sources": [
           "VB_KAUW",
-          "KWT_KAUW"
+          "LPO_KAUW",
+          "MNHN_KAUW",
+          "OIS_KAUW",
+          "BTO_KAUW"
         ]
       }
     },
@@ -12646,6 +12750,13 @@
         "text": "Veel in bebouwd gebied, ook in kleinschalig cultuurlandschap en bij geschikte holten elders.",
         "sources": [
           "VB_KAUW"
+        ],
+        "kind": "nederland"
+      },
+      {
+        "text": "Broedt door het hele land, het talrijkst in oudere stadswijken en kleinschalig boerenland; grote aaneengesloten bossen worden gemeden.",
+        "sources": [
+          "SOV_KAUW"
         ],
         "kind": "nederland"
       }
@@ -12661,14 +12772,21 @@
       },
       {
         "kind": "aantal",
-        "text": "100.000–150.000 broedparen (2018–2020).",
+        "text": "100.000–150.000 broedparen (2018–2020); 300.000–500.000 overwinteraars (2012/13–2014/15).",
         "sources": [
           "SOV_KAUW"
         ]
       },
       {
         "kind": "trend",
-        "text": "Het aantal broedvogels nam af sinds 1990 en ook in de laatste twaalf meetjaren.",
+        "text": "Broedvogels: significante afname vanaf 2007 en in de laatste twaalf jaar (minder dan 5% per jaar).",
+        "sources": [
+          "SOV_KAUW"
+        ]
+      },
+      {
+        "kind": "trend",
+        "text": "Niet-broedvogels: geen significante verandering vanaf 1980, wel een significante afname in de laatste twaalf jaar (minder dan 5% per jaar).",
         "sources": [
           "SOV_KAUW"
         ]
@@ -12690,9 +12808,75 @@
         "kind": "voedsel"
       }
     ],
-    "discrepancies": [],
+    "discrepancies": [
+      {
+        "sources": [
+          "VB_KAUW",
+          "LPO_KAUW",
+          "MNHN_KAUW",
+          "OIS_KAUW"
+        ],
+        "field": "Lengte",
+        "source": "Vogelbescherming 30–34 cm; LPO 33–34; MNHN 30–31; Oiseaux.net 34–39.",
+        "app": "ca. 30–35 cm volgens §1.1 (gemiddeld 32–34,5)."
+      },
+      {
+        "sources": [
+          "BTO_KAUW",
+          "LPO_KAUW",
+          "MNHN_KAUW",
+          "OIS_KAUW"
+        ],
+        "field": "Gewicht",
+        "source": "BTO volwassen 196–265 g (n=764); LPO 220–270; MNHN 224–257 (vrouw 193–250); Oiseaux.net 220–270. Oude app-waarde 136–265 g zonder bron.",
+        "app": "ca. 220–270 g; geldt voor volwassen vogels."
+      },
+      {
+        "sources": [
+          "VB_KAUW",
+          "SOV_KAUW",
+          "BTO_KAUW",
+          "OIS_KAUW"
+        ],
+        "field": "Legsel",
+        "source": "Vogelbescherming 3–8, meestal 4; Sovon meestal 4–7; BTO 4–5 (2–9); Oiseaux.net gem. 4 (3–8).",
+        "app": "'3–8, meestal 4' uit Vogelbescherming behouden."
+      },
+      {
+        "sources": [
+          "VB_KAUW",
+          "SOV_KAUW",
+          "BTO_KAUW"
+        ],
+        "field": "Broedduur",
+        "source": "Vogelbescherming 17–19 dagen; Sovon 16–19; BTO ca. 20 (16–23,5).",
+        "app": "17–19 dagen behouden."
+      },
+      {
+        "sources": [
+          "BTO_KAUW",
+          "RSPB_KAUW",
+          "MNHN_KAUW",
+          "OIS_KAUW",
+          "LPO_KAUW"
+        ],
+        "field": "Iriskleur",
+        "source": "Volwassen: BTO zilvergeel, RSPB licht blauwgrijs, MNHN en Oiseaux.net wit, LPO lichtgrijs. Jong: BTO blauw, MNHN blauwgrijs, Oiseaux.net blauwig, RSPB donkerder, Oiseaux des jardins donker.",
+        "app": "'zilverwit tot lichtgrijs' bij volwassen vogels; bij jonge vogels 'donkerder, donker of blauw tot blauwgrijs'."
+      },
+      {
+        "sources": [
+          "SOV_KAUW",
+          "VB_KAUW"
+        ],
+        "field": "Trend",
+        "source": "Sovon-index: broedvogels significante afname vanaf 2007. Sovon-tekst: landelijke stand al tientallen jaren vrijwel stabiel. Vogelbescherming: vanaf 1990 geen significante verandering, eerder afnemend.",
+        "app": "Sovon-indexlabels getoond; tekstverschil hier vermeld."
+      }
+    ],
     "open": [
-      "Een close-up met meer detail van de jonge vogel en een afzonderlijke alarmroep kunnen de kaart verder aanvullen."
+      "Een close-up met meer detail van de jonge vogel en een afzonderlijke alarmroep kunnen de kaart verder aanvullen.",
+      "Iriskleur en kleed in het tweede kalenderjaar: geen bron gevonden, Jaarling blijft leeg."
     ]
   },
   "sp054": {
