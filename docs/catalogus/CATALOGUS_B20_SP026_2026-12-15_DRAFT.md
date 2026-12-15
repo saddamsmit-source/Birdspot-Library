@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `1d5fd6f87cb8c8f37b5177b1c3086292bf6bb54a` (B19-afronding). Lokaal = remote = PR-head, werkboom schoon |
 | Omvang | Alleen sp026: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`; 5 nieuwe bronsleutels, 3 bijgewerkt). Vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` ongewijzigd |
-| Status | **KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE.** 26 technisch getoetst · 25 eigenaar geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **B20-R1 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE** (§9). B20 (`90fbcac`) is onafhankelijk eindgecontroleerd; de eigenaar gaf akkoord op twee zichtbare tekstcorrecties. Catalogusacceptatie volgt na controle van R1. B20-1 en B20-7 blijven aparte besluiten. 26 technisch getoetst · 25 eigenaar geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Bronnen (gelezen 15-12-2026)
 
@@ -137,12 +137,39 @@ Vergelijkingen: vastgelegde gegevens vóór = na; schermen pixelgelijk, behalve 
 | ID | Punt | Eerstvolgende controle |
 |---|---|---|
 | B20-1 | Lengte: §1.1 geeft "ca. 35–35 cm"; VB-waarde 32–36 cm behouden | eigenaarbesluit (norm voor smalle bronbanden) |
-| B20-2 | Spanwijdte: één uitgever met bereik | tweede uitgever |
-| B20-3 | Tweede-jaarskenmerken alleen in de hand beschreven | veldliteratuur |
+| B20-2 | Spanwijdte: Vogelbescherming 50–60 cm; tweede bronvermelding (R1) Universiteit van Göteborg 54–58 cm in Zweedse context (secundaire compilatie uit o.a. Collins, NatureGate, BirdID, Wikipedia). 50–60 cm in de app behouden | eigenaarbesluit of tweede primaire uitgever |
+| B20-3 | Tweede-jaarskenmerken (bandjes, kortere jeugddekveren) alleen beschreven bij vogels in de hand; R1-tekst belooft geen leeftijdsbepaling op afstand | veldliteratuur |
 | B20-4 | Oiseaux.net alleen samenvatting; ODJ en Blauwe Klauwier via zoekindex; RSPB opgeslagen kopie; ANWB NOT TESTED | volledige lezing |
-| B20-5 | `critical.other` met twee soortlabels leest vreemd in Meer kenmerken | tekstbesluit (raakt vergelijkingsweergave) |
+| ~~B20-5~~ | **Opgelost in R1** (§9): `critical.other` koppelt elk kenmerk expliciet aan Pestvogel of Hop; kop "Pestvogel, Hop" blijft | — |
 | B20-6 | Geen maandlaag voor sp026 | gezamenlijke kaartherbouw |
 | B20-7 | Geluidstekst onzichtbaar bij soorten met opnamen (app-gedrag); geldt ook voor sp025 | eigenaarbesluit (appwijziging, buiten catalogus) |
 | B01-8 | Vakafwijkingen 1168 (+327), 1102 (−151), 1037 (−110) | kaartherbouw |
 
 Teller: technisch getoetst **26** · eigenaar geaccepteerd 25 · 0 volledig geverifieerd. Volgende ID: sp027 Raaf.
+
+## 9. B20-R1 · twee zichtbare tekstcorrecties (eigenaarakkoord 15-12-2026)
+
+| | |
+|---|---|
+| Basis | `90fbcac9f08248557e293cce26e270a6afb98313` = PR-head #490 (geen nieuwere kop, geen eerdere revisie op de tak), writerclaim Claude actief, werkboom schoon |
+| Omvang | Alleen sp026: `plumage.jaarling` (`species.js`) en kennisprofiel (`detail[2]` leeftijd, `critical[0].other`, `basis.size`, `open`, bronsleutel `GU_GAAI`). Maten, geluidspeler, opnamestatus, Leefwijze, kaart, vergelijkingsdata, suggesties, ontwerp, appwerking, media en `APP_VERSION` ongewijzigd |
+
+### 9.1 Wijzigingen
+
+| Veld (scherm) | B20 | R1 | Bron |
+|---|---|---|---|
+| Jaarling (Herkenning) en `detail` leeftijd (Meer kenmerken) | "…onregelmatiger zwarte dwarsbandjes, en de buitenste grote dekveer draagt minder bandjes dan bij volwassen vogels. Behouden jeugddekveren zijn korter. Alleen dichtbij of op een scherpe foto te zien; aanvullend kenmerk." (profiel: "minder bandjes (7–9 tegen 9–12)…") | "Eerste herfst tot tweede voorjaar, beschreven bij vogels in de hand: de buitenste grote dekveer kan 7–9 zwarte bandjes hebben, tegenover 9–12 bij volwassen vogels; negen komt bij beide voor. De bandjes in het blauwe veld staan bij jonge vogels onregelmatiger. Kortere jeugddekveren zijn alleen een aanwijzing als behouden veren naast vernieuwde grote dekveren te zien zijn. Een scherpe foto kan helpen als de juiste veren zichtbaar zijn. Aanvullende aanwijzingen; geen leeftijdsbepaling op afstand." Jaarling en profiel woordelijk gelijk | BZH_GAAI, Ageing p. 1–2 (in de hand) |
+| `critical[0].other` (Meer kenmerken, onder kop "Pestvogel, Hop") | "Pestvogel: zwart oogmasker en gele staartpunt. Hop: lange, neergebogen snavel en zwart-wit gebandeerde vleugels." Gerenderd als "Pestvogel, Hop · zwart oogmasker en gele staartpunt. Hop: …": de app haalt de voorloop "Pestvogel: " weg (`dropName`), waardoor oogmasker en staartpunt zonder soortnaam onder de dubbele kop stonden | "Pestvogel heeft een zwart oogmasker en een gele staartpunt; Hop heeft een lange, neergebogen snavel en zwart-wit gebandeerde vleugels." Gerenderd: kop "Pestvogel, Hop", daaronder elk kenmerk expliciet per soort | VB_PESTVOGEL, VB_HOP (ongewijzigd) |
+| `basis.size` (Meer kenmerken / Waar niet zichtbaar als tegel) + B20-2 | spanwijdte alleen Vogelbescherming | + Universiteit van Göteborg: 32–35 cm, spanwijdte 54–58 cm (Zweedse context). App-tegel blijft 50–60 cm | GU_GAAI (pdf 2022-09, soort nr. 82; maten volgens de bron zelf overgenomen uit Collins Bird Guide, NatureGate, BirdID of Wikipedia) |
+
+**Waar de critical-tekst doorwerkt.** Alleen in Herkenning → Meer kenmerken → Kritische determinatieverschillen (`criticalDetails`, `knowledgeSections.js`). Het snelpaneel (`quickPanel`, `otherLine`) verschijnt niet voor sp026 (geen treffer buiten Herkenning). De vergelijkingen Gaai ↔ Pestvogel en Gaai ↔ Hop gebruiken de `guideComparisons.js`-teksten en de `similar`-zinnen, **niet** `critical.other`. Ze zijn vóór = na in beide richtingen, met dezelfde suggesties (sp026 → Pestvogel, Hop).
+
+### 9.2 Controle
+
+**597-vergelijking t.o.v. `90fbcac`** (`b20/r1/diff597.json`): soortrecords alleen sp026, veld `plumage.jaarling`; kennisprofielen alleen sp026; Leefwijze, vergelijkingsdata, suggesties (0/597) en kaart gelijk. `build_knowledge.py --check`: 108 profielen, 530 bronnen.
+
+**Schermbewijs** (`b20/r1/{voor,na}`, 320 en 390): na toont de R1-tekst in Jaarling en Meer kenmerken, en "negen komt bij beide voor" in beide. De oude zin "draagt minder bandjes" is weg. Overzicht, Leefwijze en Waar zijn tekstueel gelijk. 0 paginafouten; geen nieuwe overloop.
+
+**Vergelijkingen** Gaai ↔ Ekster, Pestvogel en Hop, beide richtingen: vastgelegde gegevens vóór = na. Pixels 0–60 px met max 2/255, behalve Gaai → Ekster op 320 px. Daar wijkt de **vóór**-opname af in het fotovak (10.503 px, max 20). De na-opname is pixelgelijk aan beide eerdere B20-opnames (vóór en na); het gaat dus om opnamevariatie in de worktree-run, zoals in B19-R1.
+
+Tests en CI: zie PR #490 (B20-R1-rij) op de eind-SHA. Teller: 26 technisch getoetst · **25** eigenaar geaccepteerd. B20-1 en B20-7 blijven aparte besluiten.

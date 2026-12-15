@@ -5823,6 +5823,17 @@ const DATA = {
    "checked": "2026-12-15",
    "certainty": "middel",
    "publisher": "Vogelwerkgroep De Blauwe Klauwier"
+  },
+  "GU_GAAI": {
+   "register": "nieuwe soortreferentie",
+   "label": "Universiteit van Göteborg — Birds (soortenoverzicht, nr. 82 Jay/Nötskrika)",
+   "url": "https://www.gu.se/sites/default/files/2022-09/Birds.pdf#page=104",
+   "edition": "pdf (2022-09), zonder titelpagina of jaartal in de tekst; gelezen 15-12-2026",
+   "scope": "Zweden",
+   "confirms": "lichaamslengte 32–35 cm, spanwijdte 54–58 cm, gewicht 140–185 g; teksten H. Aronsson en S. Faurby; maten overgenomen uit Collins Bird Guide, NatureGate, BirdID (Nord University) of Wikipedia (secundaire compilatie)",
+   "checked": "2026-12-15",
+   "certainty": "middel",
+   "publisher": "Göteborgs universitet"
   }
  },
  "profiles": {
@@ -10542,7 +10553,7 @@ const DATA = {
      "feature": "Kleedpatroon",
      "where": "Hele vogel",
      "this": "Beigebruin met een blauw-zwart gebandeerd vleugelveld en een witte stuit.",
-     "other": "Pestvogel: zwart oogmasker en gele staartpunt. Hop: lange, neergebogen snavel en zwart-wit gebandeerde vleugels.",
+     "other": "Pestvogel heeft een zwart oogmasker en een gele staartpunt; Hop heeft een lange, neergebogen snavel en zwart-wit gebandeerde vleugels.",
      "vs": [
       "sp287",
       "sp256"
@@ -10603,7 +10614,7 @@ const DATA = {
     },
     {
      "topic": "leeftijd",
-     "text": "Eerste herfst tot tweede voorjaar: het blauwe vleugelveld heeft onregelmatiger zwarte dwarsbandjes en de buitenste grote dekveer minder bandjes (7–9 tegen 9–12 bij volwassen vogels); behouden jeugddekveren zijn korter. Beschreven voor vogels in de hand; in het veld alleen dichtbij of op een scherpe foto bruikbaar, als aanvullend kenmerk.",
+     "text": "Eerste herfst tot tweede voorjaar, beschreven bij vogels in de hand: de buitenste grote dekveer kan 7–9 zwarte bandjes hebben, tegenover 9–12 bij volwassen vogels; negen komt bij beide voor. De bandjes in het blauwe veld staan bij jonge vogels onregelmatiger. Kortere jeugddekveren zijn alleen een aanwijzing als behouden veren naast vernieuwde grote dekveren te zien zijn. Een scherpe foto kan helpen als de juiste veren zichtbaar zijn. Aanvullende aanwijzingen; geen leeftijdsbepaling op afstand.",
      "sources": [
       "BZH_GAAI"
      ]
@@ -10631,11 +10642,12 @@ const DATA = {
    ],
    "basis": {
     "size": {
-     "text": "Vogelbescherming noemt 32–36 cm lengte en 50–60 cm spanwijdte; RSPB 34–35 cm; Oiseaux.net 32–36 cm. Volwassen vogels wegen volgens BTO 144–189 g (5e–95e percentiel).",
+     "text": "Vogelbescherming noemt 32–36 cm lengte en 50–60 cm spanwijdte; RSPB 34–35 cm; Oiseaux.net 32–36 cm; Universiteit van Göteborg 32–35 cm en een spanwijdte van 54–58 cm (Zweedse context). Volwassen vogels wegen volgens BTO 144–189 g (5e–95e percentiel).",
      "sources": [
       "VB_GAAI",
       "RSPB_GAAI",
       "OIS_GAAI",
+      "GU_GAAI",
       "BTO_GAAI"
      ]
     },
@@ -10766,8 +10778,8 @@ const DATA = {
    ],
    "open": [
     "Een afzonderlijk opnamevoorbeeld van de zachte zang met imitaties staat open.",
-    "Lengte: §1.1 geeft een band zonder bereik; spanwijdte heeft maar één uitgever met een bereik (Vogelbescherming 50–60 cm).",
-    "Kleedkenmerken van het tweede jaar zijn beschreven voor vogels in de hand; geen veldbron over zichtbaarheid op afstand."
+    "Lengte: §1.1 geeft een band zonder bereik. Spanwijdte: Vogelbescherming 50–60 cm en Universiteit van Göteborg 54–58 cm (Zweedse context, secundaire compilatie); 50–60 cm in de app behouden.",
+    "Kleedkenmerken van het tweede jaar zijn beschreven bij vogels in de hand; geen veldbron over zichtbaarheid op afstand (B20-3)."
    ]
   },
   "sp065": {

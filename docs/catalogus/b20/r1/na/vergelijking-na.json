@@ -1,0 +1,656 @@
+{
+ "sp026>sp021-320": {
+  "route": "soortkaart Gaai: knop \"Vergelijk met Pestvogel Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Ekster",
+  "eerste_suggestie_id": "sp287",
+  "eerste_suggestie": "Vergelijk met Pestvogel Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp256",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "GaaiGarrulus glandarius",
+   "EksterPica pica"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor dit paar is geen gelijkwaardig vluchtfotopaar beschikbaar. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp021>sp026-320": {
+  "route": "soortkaart Ekster: knop \"Vergelijk met… Kies een tweede soort\" → soortkiezer (geen eerste suggestie) → kiezer: Gaai",
+  "eerste_suggestie_id": "",
+  "eerste_suggestie": "Vergelijk met… Kies een tweede soort",
+  "kiezer_top8": [
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223",
+   "sp428"
+  ],
+  "getoonde_soorten": [
+   "EksterPica pica",
+   "GaaiGarrulus glandarius"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor dit paar is geen gelijkwaardig vluchtfotopaar beschikbaar. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp026>sp287-320": {
+  "route": "soortkaart Gaai: knop \"Vergelijk met Pestvogel Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp287",
+  "eerste_suggestie": "Vergelijk met Pestvogel Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GaaiGarrulus glandarius",
+   "PestvogelBombycilla garrulus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gaai Pestvogel Kenmerk Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Kuif, zwart oogmasker en gele staartpunt. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gaai Pestvogel Kenmerk Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Kuif, zwart oogmasker en gele staartpunt. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gaai Pestvogel Kenmerk Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Kuif, zwart oogmasker en gele staartpunt. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kop en vleugel Kenmerk Gaai Pestvogel Kenmerk Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Kuif, zwart oogmasker en gele staartpunt. Kijk naar het oogmasker, het vleugelveld en de staartpunt bij goed licht. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kop en vleugel Kenmerk Gaai Pestvogel Kenmerk Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Kuif, zwart oogmasker en gele staartpunt. Kijk naar het oogmasker, het vleugelveld en de staartpunt bij goed licht. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld.",
+    "rijen": 2
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp287>sp026-320": {
+  "route": "soortkaart Pestvogel: knop \"Foto ontbreekt Vergelijk met Gaai Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp026",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Gaai Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "PestvogelBombycilla garrulus",
+   "GaaiGarrulus glandarius"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Pestvogel Gaai Kenmerk Kuif, zwart oogmasker en gele staartpunt. Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Pestvogel Gaai Kenmerk Kuif, zwart oogmasker en gele staartpunt. Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Pestvogel Gaai Kenmerk Kuif, zwart oogmasker en gele staartpunt. Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kop en vleugel Kenmerk Pestvogel Gaai Kenmerk Kuif, zwart oogmasker en gele staartpunt. Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Kijk naar het oogmasker, het vleugelveld en de staartpunt bij goed licht. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kop en vleugel Kenmerk Pestvogel Gaai Kenmerk Kuif, zwart oogmasker en gele staartpunt. Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Kijk naar het oogmasker, het vleugelveld en de staartpunt bij goed licht. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld.",
+    "rijen": 2
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp026>sp256-320": {
+  "route": "soortkaart Gaai: knop \"Vergelijk met Pestvogel Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Hop",
+  "eerste_suggestie_id": "sp287",
+  "eerste_suggestie": "Vergelijk met Pestvogel Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp256",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "GaaiGarrulus glandarius",
+   "HopUpupa epops"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gaai Hop Kenmerk Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gaai Hop Kenmerk Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gaai Hop Kenmerk Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Snavel en vleugel Kenmerk Gaai Hop Kenmerk Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Vergelijk de snavel en vleugeltekening. De kuif van de Hop kan plat liggen. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Snavel en vleugel Kenmerk Gaai Hop Kenmerk Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Vergelijk de snavel en vleugeltekening. De kuif van de Hop kan plat liggen. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld.",
+    "rijen": 2
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp256>sp026-320": {
+  "route": "soortkaart Hop: knop \"Foto ontbreekt Vergelijk met Gaai Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp026",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Gaai Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "HopUpupa epops",
+   "GaaiGarrulus glandarius"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Hop Gaai Kenmerk Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Hop Gaai Kenmerk Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Hop Gaai Kenmerk Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Snavel en vleugel Kenmerk Hop Gaai Kenmerk Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Vergelijk de snavel en vleugeltekening. De kuif van de Hop kan plat liggen. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Snavel en vleugel Kenmerk Hop Gaai Kenmerk Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Vergelijk de snavel en vleugeltekening. De kuif van de Hop kan plat liggen. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld.",
+    "rijen": 2
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp026>sp021-390": {
+  "route": "soortkaart Gaai: knop \"Vergelijk met Pestvogel Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Ekster",
+  "eerste_suggestie_id": "sp287",
+  "eerste_suggestie": "Vergelijk met Pestvogel Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp256",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "GaaiGarrulus glandarius",
+   "EksterPica pica"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor dit paar is geen gelijkwaardig vluchtfotopaar beschikbaar. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp021>sp026-390": {
+  "route": "soortkaart Ekster: knop \"Vergelijk met… Kies een tweede soort\" → soortkiezer (geen eerste suggestie) → kiezer: Gaai",
+  "eerste_suggestie_id": "",
+  "eerste_suggestie": "Vergelijk met… Kies een tweede soort",
+  "kiezer_top8": [
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223",
+   "sp428"
+  ],
+  "getoonde_soorten": [
+   "EksterPica pica",
+   "GaaiGarrulus glandarius"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor dit paar is geen gelijkwaardig vluchtfotopaar beschikbaar. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Gaai heeft een beigebruin lichaam, blauw-zwart vleugelveld en witte stuit. Ekster toont witte handvleugels en een lange staart. Let op de relatief korte staart en het blauw-zwart gebandeerde vleugelveld van de Gaai. De Ekster heeft een langere staart en brede witte vleugelvelden.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp026>sp287-390": {
+  "route": "soortkaart Gaai: knop \"Vergelijk met Pestvogel Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp287",
+  "eerste_suggestie": "Vergelijk met Pestvogel Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GaaiGarrulus glandarius",
+   "PestvogelBombycilla garrulus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gaai Pestvogel Kenmerk Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Kuif, zwart oogmasker en gele staartpunt. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gaai Pestvogel Kenmerk Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Kuif, zwart oogmasker en gele staartpunt. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gaai Pestvogel Kenmerk Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Kuif, zwart oogmasker en gele staartpunt. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kop en vleugel Kenmerk Gaai Pestvogel Kenmerk Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Kuif, zwart oogmasker en gele staartpunt. Kijk naar het oogmasker, het vleugelveld en de staartpunt bij goed licht. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kop en vleugel Kenmerk Gaai Pestvogel Kenmerk Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Kuif, zwart oogmasker en gele staartpunt. Kijk naar het oogmasker, het vleugelveld en de staartpunt bij goed licht. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld.",
+    "rijen": 2
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp287>sp026-390": {
+  "route": "soortkaart Pestvogel: knop \"Foto ontbreekt Vergelijk met Gaai Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp026",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Gaai Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "PestvogelBombycilla garrulus",
+   "GaaiGarrulus glandarius"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Pestvogel Gaai Kenmerk Kuif, zwart oogmasker en gele staartpunt. Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Pestvogel Gaai Kenmerk Kuif, zwart oogmasker en gele staartpunt. Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Pestvogel Gaai Kenmerk Kuif, zwart oogmasker en gele staartpunt. Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kop en vleugel Kenmerk Pestvogel Gaai Kenmerk Kuif, zwart oogmasker en gele staartpunt. Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Kijk naar het oogmasker, het vleugelveld en de staartpunt bij goed licht. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kop en vleugel Kenmerk Pestvogel Gaai Kenmerk Kuif, zwart oogmasker en gele staartpunt. Blauw-zwart gebandeerd vleugelveld en een donkere baardstreep. Kijk naar het oogmasker, het vleugelveld en de staartpunt bij goed licht. Pestvogel heeft een kuif, zwart oogmasker en een gele staartpunt. Kijk bij Gaai naar de donkere baardstreep en het blauw gebandeerde vleugelveld.",
+    "rijen": 2
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp026>sp256-390": {
+  "route": "soortkaart Gaai: knop \"Vergelijk met Pestvogel Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Hop",
+  "eerste_suggestie_id": "sp287",
+  "eerste_suggestie": "Vergelijk met Pestvogel Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp256",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "GaaiGarrulus glandarius",
+   "HopUpupa epops"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gaai Hop Kenmerk Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gaai Hop Kenmerk Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Gaai Hop Kenmerk Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Snavel en vleugel Kenmerk Gaai Hop Kenmerk Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Vergelijk de snavel en vleugeltekening. De kuif van de Hop kan plat liggen. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Snavel en vleugel Kenmerk Gaai Hop Kenmerk Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Vergelijk de snavel en vleugeltekening. De kuif van de Hop kan plat liggen. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld.",
+    "rijen": 2
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp256>sp026-390": {
+  "route": "soortkaart Hop: knop \"Foto ontbreekt Vergelijk met Gaai Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp026",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Gaai Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "HopUpupa epops",
+   "GaaiGarrulus glandarius"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Hop Gaai Kenmerk Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Hop Gaai Kenmerk Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Hop Gaai Kenmerk Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld. Meer gecontroleerde kenmerken",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Snavel en vleugel Kenmerk Hop Gaai Kenmerk Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Vergelijk de snavel en vleugeltekening. De kuif van de Hop kan plat liggen. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Snavel en vleugel Kenmerk Hop Gaai Kenmerk Lange, licht neergebogen snavel, opvallende kuif en zwart-wit gebandeerde vleugels. Stevige snavel en een blauw-zwart gebandeerd vleugelveld. Vergelijk de snavel en vleugeltekening. De kuif van de Hop kan plat liggen. Hop heeft een lange, licht neergebogen snavel, een kuif en zwart-wit gebandeerde vleugels. Gaai heeft een stevigere snavel en een blauw gebandeerd vleugelveld.",
+    "rijen": 2
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}
