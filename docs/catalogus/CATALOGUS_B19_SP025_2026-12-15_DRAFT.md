@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `af2ccef451f99bca2ff72ae08c0e3b86ab82a59f` (B18-afronding). Lokaal = remote = PR-head, werkboom schoon |
 | Omvang | Alleen sp025: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`, + 6 nieuwe bronsleutels, 3 bijgewerkt). sp022, sp024, `guideComparisons.js`, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` ongewijzigd |
-| Status | **B19-R1 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE** (§9). B19 (`d9fff12`) is onafhankelijk gecontroleerd; de eigenaar gaf akkoord op drie correcties. Catalogusacceptatie volgt na controle van R1. 25 technisch getoetst · 24 eigenaar geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B19-R1 `228c73a6ea914d6c37b74d0d8194f8a4bc5ae5e4` (eigenaar 15-12-2026, §10). Onafhankelijke eindcontrole geslaagd, CI 64/64. 25/597 geaccepteerd |
 
 ## 1. Bronnen (gelezen 15-12-2026)
 
@@ -191,4 +191,17 @@ Juveniel, Jaarling en profiel zeggen hetzelfde over de iris (ontwikkeling, aanvu
 
 **Vergelijkingen** Kauw ↔ Zwarte Kraai en Kauw ↔ Roek, beide richtingen: vastgelegde gegevens vóór = na. Pixels: 0–53 px met max 1–2/255 (antialiasing), behalve sp025 → sp024 op 390 px. Daar wijkt de **vóór**-opname af in het fotovak (16.918 px, gemiddeld 1,3/255, max 28; zelfde foto, geen verschuiving). De na-opname is pixelgelijk aan de eerdere opnames van `af2ccef` en `d9fff12` (B19 §6); het verschil is opnamevariatie in de vóór-run, geen inhoud.
 
-Tests en CI: zie PR #490 (B19-R1-rij) op de eind-SHA. Teller: 25 technisch getoetst · **24** eigenaar geaccepteerd. B19-3 blijft een apart voorstel.
+Tests en CI: zie PR #490 (B19-R1-rij) op de eind-SHA. Teller na R1: 25 technisch getoetst · 24 eigenaar geaccepteerd. Na §10: **25**. B19-3 blijft een apart voorstel.
+
+## 10. Eigenaarakkoord B19-R1 (15-12-2026)
+
+| | |
+|---|---|
+| Besluit | Eigenaar accepteert B19-R1 sp025 Kauw als **cataloguscheckpoint** op `228c73a6ea914d6c37b74d0d8194f8a4bc5ae5e4` |
+| Grondslag | Onafhankelijke eindcontrole geslaagd; GitHub 64/64 checks geslaagd op `228c73a` |
+| Gecontroleerd vóór vastleggen | Kop catalogustak = PR-head #490 = `228c73a`; writerclaim Claude actief, alleen deze tak; werkboom schoon |
+| Open | B19-1 t/m B19-7 en B01-8 blijven open |
+| B19-3 | Kauw ↔ Roek en de waardering van "grijs op de kop" blijven een apart besluit, niet gebouwd |
+| App | sp025 in de wachtrij voor de volgende geautoriseerde appintegratie (met sp023 en sp024). Geen appintegratie in deze ronde |
+| Teller | **25/597 eigenaar geaccepteerd** · 0 volledig geverifieerd · release HOLD |
+| Datawijziging | geen |

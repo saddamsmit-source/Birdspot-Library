@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 25,
   "technisch_getoetst": 25,
-  "eigenaar_geaccepteerd": 24,
+  "eigenaar_geaccepteerd": 25,
   "volgende_id": "sp026"
  },
  "batches": [
@@ -352,7 +352,7 @@
    "bereik": "sp025",
    "datum": "2026-12-15",
    "dossier": "docs/catalogus/CATALOGUS_B19_SP025_2026-12-15_DRAFT.md",
-   "status": "Onafhankelijk gecontroleerd; opgevolgd door B19-R1",
+   "status": "GEACCEPTEERD via B19-R1",
    "release": "HOLD",
    "basis": "af2ccef451f99bca2ff72ae08c0e3b86ab82a59f",
    "bewijs": "docs/catalogus/b19/",
@@ -363,11 +363,12 @@
    "bereik": "sp025",
    "datum": "2026-12-15",
    "dossier": "docs/catalogus/CATALOGUS_B19_SP025_2026-12-15_DRAFT.md §9",
-   "status": "KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 15-12-2026, na geslaagde onafhankelijke eindcontrole)",
    "release": "HOLD",
    "basis": "d9fff1299fedd0d1fecb9360fed88d56f4dbb427",
    "bewijs": "docs/catalogus/b19/r1/",
-   "ci": "zie PR-checks op de B19-R1-eind-SHA"
+   "ci": "64/64 op 228c73a6ea914d6c37b74d0d8194f8a4bc5ae5e4 (eerste run)",
+   "akkoord": "eigenaar 15-12-2026 op 228c73a6ea914d6c37b74d0d8194f8a4bc5ae5e4"
   }
  ],
  "soorten": {
@@ -1045,7 +1046,7 @@
     "B19-7",
     "B01-8"
    ],
-   "status_catalogus": "B19-R1 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE"
+   "status_catalogus": "GEACCEPTEERD (B19-R1, onafhankelijke eindcontrole geslaagd, eigenaarakkoord 15-12-2026)"
   }
  },
  "opgeloste_punten": [
@@ -1194,6 +1195,11 @@
    "datum": "2026-12-15",
    "punt": "B19-R1",
    "besluit": "Akkoord op drie correcties sp025 uit de onafhankelijke controle (iris als ontwikkeling + Jaarling-kleedcontrast; halsvlek wintergasten als aanwijzing; Sovon winter- en doortrekmaximum benoemd); catalogusacceptatie volgt na controle van R1; B19-3 blijft apart voorstel"
+  },
+  {
+   "datum": "2026-12-15",
+   "punt": "B19-afronding",
+   "besluit": "B19-R1 sp025 Kauw geaccepteerd als cataloguscheckpoint op 228c73a6ea914d6c37b74d0d8194f8a4bc5ae5e4 (onafhankelijke eindcontrole geslaagd, CI 64/64); open punten B19-1 t/m B19-7 en B01-8 blijven; B19-3 blijft apart besluit; sp025 in wachtrij voor de volgende geautoriseerde appintegratie"
   }
  ],
  "vast_testadres": {
@@ -1206,7 +1212,8 @@
  },
  "appintegratie_wachtrij": [
   "sp023",
-  "sp024"
+  "sp024",
+  "sp025"
  ],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023 en sp024 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024 en sp025 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
 }
