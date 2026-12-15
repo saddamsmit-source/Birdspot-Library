@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `1d5fd6f87cb8c8f37b5177b1c3086292bf6bb54a` (B19-afronding). Lokaal = remote = PR-head, werkboom schoon |
 | Omvang | Alleen sp026: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`; 5 nieuwe bronsleutels, 3 bijgewerkt). Vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` ongewijzigd |
-| Status | **B20-R1 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE** (§9). B20 (`90fbcac`) is onafhankelijk eindgecontroleerd; de eigenaar gaf akkoord op twee zichtbare tekstcorrecties. Catalogusacceptatie volgt na controle van R1. B20-1 en B20-7 blijven aparte besluiten. 26 technisch getoetst · 25 eigenaar geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B20-R1 `a916e24cf6c09e014280bb23cfe32a190a3d430a` (eigenaar 15-12-2026, §10). Onafhankelijke eindcontrole geslaagd, CI 64/64. 26/597 geaccepteerd |
 
 ## 1. Bronnen (gelezen 15-12-2026)
 
@@ -172,4 +172,18 @@ Teller: technisch getoetst **26** · eigenaar geaccepteerd 25 · 0 volledig geve
 
 **Vergelijkingen** Gaai ↔ Ekster, Pestvogel en Hop, beide richtingen: vastgelegde gegevens vóór = na. Pixels 0–60 px met max 2/255, behalve Gaai → Ekster op 320 px. Daar wijkt de **vóór**-opname af in het fotovak (10.503 px, max 20). De na-opname is pixelgelijk aan beide eerdere B20-opnames (vóór en na); het gaat dus om opnamevariatie in de worktree-run, zoals in B19-R1.
 
-Tests en CI: zie PR #490 (B20-R1-rij) op de eind-SHA. Teller: 26 technisch getoetst · **25** eigenaar geaccepteerd. B20-1 en B20-7 blijven aparte besluiten.
+Tests en CI: zie PR #490 (B20-R1-rij) op de eind-SHA. Teller na R1: 26 technisch getoetst · 25 eigenaar geaccepteerd. Na §10: **26**. B20-1 en B20-7 blijven aparte besluiten.
+
+## 10. Eigenaarakkoord B20-R1 (15-12-2026)
+
+| | |
+|---|---|
+| Besluit | Eigenaar accepteert B20-R1 sp026 Gaai als **cataloguscheckpoint** op `a916e24cf6c09e014280bb23cfe32a190a3d430a` |
+| Grondslag | Onafhankelijke eindcontrole geslaagd; GitHub 64/64 checks geslaagd op `a916e24` |
+| Gecontroleerd vóór vastleggen | Kop catalogustak = PR-head #490 = `a916e24`; writerclaim Claude actief, alleen deze tak; werkboom schoon |
+| Opgelost | B20-5 (critical-tekst Pestvogel/Hop) |
+| Open | B20-1, B20-2, B20-3, B20-4, B20-6, B20-7 en B01-8 blijven open |
+| Aparte besluiten | B20-1 (maatnorm voor smalle bronbanden) en B20-7 (geluidstekst tonen bij soorten met opname; ook sp025, B19-8) |
+| App | sp026 in de wachtrij voor de volgende geautoriseerde appintegratie (met sp023–sp025). Geen appintegratie in deze ronde |
+| Teller | **26/597 eigenaar geaccepteerd** · 0 volledig geverifieerd · release HOLD |
+| Datawijziging | geen |
