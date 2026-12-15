@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 26,
+  "behandeld": 27,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 26,
-  "technisch_getoetst": 26,
+  "behandeld_met_open_inhoudspunten": 27,
+  "technisch_getoetst": 27,
   "eigenaar_geaccepteerd": 26,
-  "volgende_id": "sp027"
+  "volgende_id": "sp028"
  },
  "batches": [
   {
@@ -392,6 +392,17 @@
    "bewijs": "docs/catalogus/b20/r1/",
    "ci": "64/64 op a916e24cf6c09e014280bb23cfe32a190a3d430a (job r15 1× herhaald na apt 403, daarna PASS)",
    "akkoord": "eigenaar 15-12-2026 op a916e24cf6c09e014280bb23cfe32a190a3d430a"
+  },
+  {
+   "id": "B21",
+   "bereik": "sp027",
+   "datum": "2026-12-15",
+   "dossier": "docs/catalogus/CATALOGUS_B21_SP027_2026-12-15_DRAFT.md",
+   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "96df84fc83c11d3c4f6ac7e5fc2f0c1e7b2cc479",
+   "bewijs": "docs/catalogus/b21/",
+   "ci": "zie PR-checks op de B21-eind-SHA"
   }
  ],
  "soorten": {
@@ -1099,6 +1110,35 @@
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD (B20-R1, onafhankelijke eindcontrole geslaagd, eigenaarakkoord 15-12-2026)"
+  },
+  "sp027": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2482492, Corvus corax ACCEPTED)",
+    "status": "Standvogel, jan–dec, schaars, Rode Lijst Gevoelig bevestigd (Sovon 240–280 paren 2024; geschat wintermaximum 800–1.000)",
+    "herkenning": "GECORRIGEERD (formaat Buizerd met grens zonder vergelijkingsvogel, snavel > helft bevederd, ruige keel, vingers, wig/ruitstaart, thermiek en rollen)",
+    "kleden": "Volwassen + similarSexes; Juveniel (geen glans, roze binnenkant bovensnavel, kortere bredere vleugels, rechte staart); Jaarling (ruigrens, in de hand)",
+    "maten": "lengte ca. 55–70 cm, gewicht ca. 850–1550 g (§1.1, guideReview.note); spanwijdte 115–130 ongewijzigd (B21-2)",
+    "leefgebied": "GECORRIGEERD (regio agrarisch; Zeeland vervalt; Sovon/VB-verspreiding en aantallen)",
+    "leefwijze": "nest, broedduur 18–21, jongen ca. 40 dagen, voedsel, gedrag, trek, roep gecorrigeerd; periode, eieren, broedsels bevestigd (B21-5)",
+    "geluid": "roep als aanvullend kenmerk; zichtbaar (geen opname)",
+    "kennisprofiel": "GEEN (geen gidsfoto, KB-01)",
+    "vergelijkingen": "Zwarte Kraai en Roek beide richtingen vóór = na (0 px); Raaf ↔ Roek zonder blok (B21-7), voorstel b21/VOORSTEL_VERGELIJKING_RAAF.md",
+    "kaart": "TESTED (maanden 12/12 binnen band; jaarlaag 3.937 tegen GBIF 4.003; vakken 1168 +194, 1104 -121, 1039 -87, 1103 +34; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B21-1",
+    "B21-2",
+    "B21-3",
+    "B21-4",
+    "B21-6",
+    "B21-7",
+    "B21-8",
+    "B21-9",
+    "B01-8"
+   ],
+   "status_catalogus": "TECHNISCH GETOETST (B21, wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [

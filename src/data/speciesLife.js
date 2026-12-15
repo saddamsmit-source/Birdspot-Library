@@ -382,17 +382,17 @@ export const LIFE = Object.freeze({
  "sp027": {
   "breeding": {
    "period": "feb–mei",
-   "nest": "Groot takkennest in een hoge boom of op een mast",
+   "nest": "Groot, breed en plat takkennest, vaak hoog in een boom (tot 30 m); in Nederland vooral in oude grove dennen, ook in douglassparren en op hoogspanningsmasten.",
    "eggs": "4–6",
-   "incubation": "20–21 dagen",
-   "fledging": "35–42 dagen",
+   "incubation": "18–21 dagen",
+   "fledging": "ca. 40 dagen",
    "broods": "1",
    "months": "feb-mei"
   },
-  "diet": "Aas, kleine zoogdieren, eieren en afval",
-  "behaviour": "Paart voor het leven; spectaculaire vliegspelen met rugvlucht",
-  "migration": "Standvogel; teruggekeerd na uitzetting, vooral op de Veluwe en in Drenthe",
-  "voice": "Diep resonerend \"kroonk-kroonk\""
+  "diet": "Alleseter met voorkeur voor eiwitrijk dierlijk voedsel: aas, gewervelde dieren tot konijnformaat, insecten, zaden en vruchten. Aas van jacht en wintersterfte is belangrijk om de winter door te komen. Legt voedselvoorraden aan.",
+  "behaviour": "Paren blijven levenslang samen en zijn in de broedtijd territoriaal; niet-broedende vogels leven in groepen en overnachten samen. Op voedselrijke plekken verzamelen zich soms tientallen Raven. Baltsvluchten met bijna volledige rollen; zweeft vaak hoog op thermiek.",
+  "migration": "Standvogel; foerageertochten tot zo’n 30 km. Niet-broedende vogels zwerven rond, maar worden zelden verder dan enkele tientallen kilometers van bekende broedgebieden gezien. Na vervolging begin twintigste eeuw als broedvogel verdwenen; tussen 1969 en 1992 zijn 196 Raven uitgezet, met de eerste broedgevallen in 1976.",
+  "voice": "Laag, hees en rollend “kroa” of “kronk”, vaak twee of drie keer herhaald; ook droge, klakkende geluiden. Dieper en voller dan het “kraa” van de Zwarte Kraai en vaak al van ver te horen. Een aanvullend kenmerk: bevestig de soort ook aan formaat, snavel en staart."
  },
  "sp028": {
   "breeding": null,
