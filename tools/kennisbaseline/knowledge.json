@@ -401,10 +401,10 @@
       "register": "NL07",
       "label": "Vogelbescherming — Gaai",
       "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/gaai",
-      "edition": "online soortpagina, geraadpleegd 10-11-2026",
+      "edition": "online soortpagina, live gelezen 15-12-2026 (eerder 10-11-2026)",
       "scope": "Nederland",
-      "confirms": "maten, blauw vleugelveld, baardstreep, witte stuit in vlucht, geluid en imitaties, leefgebied, eikels verstoppen, broedgegevens, invasies, aantallen, trend",
-      "checked": "2026-11-10",
+      "confirms": "beigebruin, licht gestreepte kruin, lichte keel en onderkant, lichtblauw vleugelveld met fijne zwarte bandering, brede zwarte baardstreep, zwarte staart en witte stuit, stevige donkere snavel; 32–36 cm, spanwijdte 50–60 cm, geen gewicht; broedt in bossen, kleinschalig boerenland, parken en tuinen, ontbreekt alleen in gebieden zonder bomen; vooral insecten, aangevuld met eieren en jongen van zangvogels, winter eikels, beukennootjes, mais, fruit, verstopt eikels; broedt half april tot in juni, meestal 1 legsel met 5–7 eieren, broedduur 16–21 dagen, takjesnest komvormig tussen stam en dikke tak met mos, jongen 19–21 dagen in het nest, zelfstandig na 6–8 weken; schuwe bosvogel, nu ook in steden, alarmroep als indringer-alarm, in het broedseizoen opvallend stil; Nederlandse Gaaien blijven nabij broedgebied, najaarsinvasies uit Oost-, Midden- of Noord-Europa gemiddeld eens in de acht jaar; hees schreeuwend, zang gevarieerd met veel imitaties; 47.000–68.000 paren, winter 150.000–250.000, doortrek 50.000–200.000; sinds 1975 toename, vanaf 1990 geen significante veranderingen; lijkt op Pestvogel en Hop",
+      "checked": "2026-12-15",
       "certainty": "hoog",
       "publisher": "Vogelbescherming Nederland"
     },
@@ -4505,10 +4505,10 @@
       "register": "NL01",
       "label": "Sovon — Gaai",
       "url": "https://stats.sovon.nl/stats/soort/15390",
-      "edition": "Online soortpagina",
+      "edition": "online soortpagina, live gelezen 15-12-2026 (eerder 15-11-2026)",
       "scope": "Nederland",
-      "confirms": "Broedparen in 2018–2020 en landelijke broedtrend",
-      "checked": "2026-11-15",
+      "confirms": "broedpopulatie 47.000–68.000 paren (2018–2020), wintermaximum 150.000–250.000 (2012/13–2014/15), doortrek 50.000–200.000 (2007/08–2011/12), Rode Lijst '-'; trend broedvogels vanaf 1990 significante toename <5%/jr, laatste 12 jaar geen significante verandering; niet-broedvogels vanaf 1980 en laatste 12 jaar geen significante verandering; eileg half april tot in juni, één legsel, meestal 4–6 eieren, broedduur 16–21 dagen, nestjongen 19–22 dagen, zelfstandig na 6–8 weken; talrijkst in bosrijke gebieden, ook kleinschalig boerenland en groen stedelijk gebied, ontbreekt vooral in boomloze landschappen; sinds ca. 1975 uitbreiding over West- en Noord-Nederland door houtwallen en bos; standvogel met hoogste dichtheden in het oosten; lange najaarsvluchten voor eikels; onregelmatige invasies uit Oost-, Midden- of Noord-Europa met piek in oktober (1972, 1983, 1996, 2004, 2010, 2012, 2019, 2021); staat van instandhouding gunstig",
+      "checked": "2026-12-15",
       "certainty": "hoog",
       "publisher": "Sovon Vogelonderzoek Nederland"
     },
@@ -4538,10 +4538,10 @@
       "register": "nieuwe soortreferentie",
       "label": "Blasco-Zumeta & Heinze — Eurasian Jay",
       "url": "https://blascozumeta.wimbitek.com/specie_files/15390_ENG_Garrulus_glandarius_aranzadi.pdf",
-      "edition": "Online soortprofiel",
+      "edition": "pdf; Sexing en Ageing p. 1, beelden p. 2; gelezen 15-12-2026 via blascozumeta.com (eerder 15-11-2026)",
       "scope": "Europa",
-      "confirms": "Jeugdkleed, kruintekening en uiterlijke overeenkomst van de geslachten",
-      "checked": "2026-11-15",
+      "confirms": "geslachten gelijk in kleed, man iets groter met veel overlap; juveniel lijkt op adult, kruin weinig gestreept, pluizig vers kleed; tweede jaar (eerste herfst/tweede voorjaar): buitenste grote dekveer 7–9 zwarte bandjes, onregelmatig gespatieerd, behouden jeugddekveren korter, 5e staartpen ronde punt; adult: 9–12 regelmatige bandjes, handpendekveren met hetzelfde patroon, 5e staartpen vrij recht; p. 2: ruiomvang, bandering handpendekveren adult tegen juveniel, juveniel (31-VII), 2e jaar (13-I), staartpenpunt",
+      "checked": "2026-12-15",
       "certainty": "hoog",
       "publisher": "Javier Blasco-Zumeta & Gerd-Michael Heinze"
     },
@@ -5765,6 +5765,61 @@
       "checked": "2026-12-15",
       "certainty": "hoog",
       "publisher": "Dutch Birding Association"
+    },
+    "BTO_GAAI": {
+      "register": "nieuwe soortreferentie",
+      "label": "BTO BirdFacts — Jay",
+      "url": "https://www.bto.org/understanding-birds/birdfacts/jay",
+      "edition": "online, live gelezen 15-12-2026",
+      "scope": "Groot-Brittannië, biometrie en soortkenmerken",
+      "confirms": "roze kleed en blauw-zwarte vleugelbandering; verende vlucht waarin de witte stuit goed opvalt; zittend verrassend moeilijk te zien; raspende roep vaak de beste aanwijzing; gewicht volwassen 166,8 ± 14 g (144–189, 5e–95e percentiel, n=1113), man 172 g (146–197, n=116), vrouw 164 g (143,4–187, n=234), juveniel 162,8 g (139–184, n=417); vleugel man 184,8 mm, vrouw 179,8 mm; legsel 4–5 (2–7), broedduur ca. 18 dagen (16–19,5), uitvliegen 20–22,5 dagen (18–25), 1 legsel",
+      "checked": "2026-12-15",
+      "certainty": "hoog",
+      "publisher": "British Trust for Ornithology"
+    },
+    "RSPB_GAAI": {
+      "register": "nieuwe soortreferentie",
+      "label": "RSPB — Jay",
+      "url": "https://www.rspb.org.uk/birds-and-wildlife/jay",
+      "edition": "online, opgeslagen kopie gelezen 15-12-2026",
+      "scope": "Groot-Brittannië",
+      "confirms": "rozebruin kleed met witte stuit en helder blauw gestreept vleugelveld, dikke zwarte baardstreep, vrij lange zwarte staart; 34–35 cm; schreeuwende roep vaak bij verplaatsing, let dan op de witte stuit tussen de bomen; schuw, blijft dicht bij dekking; eikels als hoofdvoedsel, ook rupsen, kevers, eieren en kleine vogels",
+      "checked": "2026-12-15",
+      "certainty": "hoog",
+      "publisher": "RSPB"
+    },
+    "OIS_GAAI": {
+      "register": "nieuwe soortreferentie",
+      "label": "Oiseaux.net — Eurasian Jay",
+      "url": "https://oiseaux.net/birds/eurasian.jay.html",
+      "edition": "online, gelezen 15-12-2026 (samenvatting via ophaalhulpmiddel en zoekindex)",
+      "scope": "Europa",
+      "confirms": "32–36 cm, 140–190 g, geen spanwijdte; bij gesloten vleugel vooral een helder blauw veld vooraan; vleugel grotendeels zwart, vooral in vlucht zichtbaar; witte stuit en onderstaartdekveren, in vlucht een duidelijke witte vlek aan de basis van de zwarte staart; zwart gestreepte voorhoofdveren die worden opgezet; blauwwitte iris; geen geslachtsverschil; roep luid hees 'krreehh'; bijna volmaakte imitaties, vooral van de Buizerd; legsel 5–7, broedduur 16–17 dagen",
+      "checked": "2026-12-15",
+      "certainty": "middel",
+      "publisher": "Oiseaux.net"
+    },
+    "ODJ_GAAI": {
+      "register": "nieuwe soortreferentie",
+      "label": "Oiseaux des jardins (LPO/MNHN) — fiche Geai des chênes",
+      "url": "https://cdnfiles2.biolovision.net/www.oiseauxdesjardins.fr/pdffiles/news/Fiche_especeGDC-7509.pdf",
+      "edition": "pdf, geen datum; zoekindex 15-12-2026",
+      "scope": "Frankrijk",
+      "confirms": "140–190 g, 34 cm, spanwijdte 55 cm",
+      "checked": "2026-12-15",
+      "certainty": "middel",
+      "publisher": "Oiseaux des jardins"
+    },
+    "BLKL_GAAI_2022": {
+      "register": "nieuwe soortreferentie",
+      "label": "De Blauwe Klauwier 48 (2022) — broedcodetabel",
+      "url": "https://natuurtijdschriften.nl/pub/1020435/BLKL2022048001008.pdf",
+      "edition": "De Blauwe Klauwier 48 (1), 2022; zoekindex 15-12-2026",
+      "scope": "Nederland (inventarisatiepraktijk)",
+      "confirms": "Buizerd: 'Let op imitaties door Gaai!'; Gaai: zang een mengeling van fluit- en keelgeluiden, zelden te horen; luide schorre roep en imitaties van Buizerd",
+      "checked": "2026-12-15",
+      "certainty": "middel",
+      "publisher": "Vogelwerkgroep De Blauwe Klauwier"
     }
   },
   "sp021": {
@@ -10434,36 +10489,46 @@
     "summary": {
       "text": "Beigebruine kraaiachtige met lichtblauw, zwart gebandeerd vleugelveld, brede zwarte baardstreep en in vlucht een opvallende witte stuit.",
       "sources": [
-        "VB_GAAI"
+        "VB_GAAI",
+        "RSPB_GAAI",
+        "BTO_GAAI"
       ]
     },
     "keyMarks": [
       {
-        "text": "Lichtblauw vleugelveld met fijne zwarte bandering.",
+        "text": "Lichtblauw vleugelveld met fijne zwarte bandering; bij gesloten vleugel het opvallendste kenmerk.",
         "reliability": "ondersteunend",
         "sources": [
-          "VB_GAAI"
+          "VB_GAAI",
+          "RSPB_GAAI",
+          "OIS_GAAI"
         ]
       },
       {
         "text": "Brede zwarte baardstreep, lichtgestreepte kruin.",
         "reliability": "ondersteunend",
         "sources": [
-          "VB_GAAI"
+          "VB_GAAI",
+          "RSPB_GAAI"
         ]
       },
       {
-        "text": "Witte stuit en zwarte staart, vooral in vlucht.",
+        "text": "Witte stuit en zwarte staart, vooral in vlucht en van achteren.",
         "reliability": "ondersteunend",
         "sources": [
-          "VB_GAAI"
+          "VB_GAAI",
+          "BTO_GAAI",
+          "RSPB_GAAI",
+          "OIS_GAAI"
         ]
       },
       {
-        "text": "Hese, schreeuwende roep.",
+        "text": "Hese, schreeuwende roep; vaak eerst gehoord, zittend lastig te zien.",
         "reliability": "ondersteunend",
         "sources": [
-          "VB_GAAI"
+          "VB_GAAI",
+          "BTO_GAAI",
+          "RSPB_GAAI"
         ]
       }
     ],
@@ -10518,14 +10583,23 @@
     "detail": [
       {
         "topic": "geslacht",
-        "text": "Mannetje en vrouwtje lijken op elkaar.",
+        "text": "Mannetje en vrouwtje hebben hetzelfde kleed. Mannetjes zijn gemiddeld iets groter en zwaarder, maar de maten overlappen sterk; in het veld niet te onderscheiden.",
+        "sources": [
+          "BZH_GAAI",
+          "BTO_GAAI",
+          "OIS_GAAI"
+        ]
+      },
+      {
+        "topic": "leeftijd",
+        "text": "Jonge Gaaien lijken sterk op volwassen vogels. De kruin is minder gestreept en het kleed vers en pluizig; alleen dichtbij te zien.",
         "sources": [
           "BZH_GAAI"
         ]
       },
       {
         "topic": "leeftijd",
-        "text": "Jonge Gaaien lijken al op volwassen vogels. De kruin is vaak minder gestreept en het kleed kan zachter ogen.",
+        "text": "Eerste herfst tot tweede voorjaar: het blauwe vleugelveld heeft onregelmatiger zwarte dwarsbandjes en de buitenste grote dekveer minder bandjes (7–9 tegen 9–12 bij volwassen vogels); behouden jeugddekveren zijn korter. Beschreven voor vogels in de hand; in het veld alleen dichtbij of op een scherpe foto bruikbaar, als aanvullend kenmerk.",
         "sources": [
           "BZH_GAAI"
         ]
@@ -10534,27 +10608,59 @@
     "voice": [
       {
         "kind": "roep",
-        "text": "Hees en schreeuwend.",
+        "text": "Luide, hese schreeuw, vaak bij het wegvliegen of als alarm; veel andere dieren reageren erop.",
         "sources": [
-          "VB_GAAI"
+          "VB_GAAI",
+          "RSPB_GAAI",
+          "OIS_GAAI"
         ]
       },
       {
         "kind": "zang",
-        "text": "Gevarieerd, met veel imitaties.",
+        "text": "Zachte, gevarieerde zang met veel imitaties, zelden te horen. Bootst vooral de miauwende roep van de Buizerd na; een 'Buizerd' vanuit dekking in het bos kan een Gaai zijn.",
         "sources": [
-          "VB_GAAI"
+          "VB_GAAI",
+          "OIS_GAAI",
+          "BLKL_GAAI_2022"
         ]
       }
     ],
     "basis": {
       "size": {
-        "text": "Vogelbescherming noemt 32–36 cm lengte en 50–60 cm spanwijdte. The Wildlife Trusts geeft 34 cm en 55 cm als typische veldwaarden.",
+        "text": "Vogelbescherming noemt 32–36 cm lengte en 50–60 cm spanwijdte; RSPB 34–35 cm; Oiseaux.net 32–36 cm. Volwassen vogels wegen volgens BTO 144–189 g (5e–95e percentiel).",
         "sources": [
           "VB_GAAI",
-          "TWT_GAAI"
+          "RSPB_GAAI",
+          "OIS_GAAI",
+          "BTO_GAAI"
         ]
-      }
+      },
+      "biometrics": [
+        {
+          "field": "weight",
+          "unit": "g",
+          "display": "ca. 140–190 g",
+          "values": [
+            {
+              "source": "BTO_GAAI",
+              "min": 144,
+              "max": 189,
+              "note": "5e–95e percentiel, n=1113 volwassen"
+            },
+            {
+              "source": "OIS_GAAI",
+              "min": 140,
+              "max": 190
+            },
+            {
+              "source": "ODJ_GAAI",
+              "min": 140,
+              "max": 190
+            }
+          ],
+          "note": "Indicatie voor volwassen vogels. Gemiddelde 141,3–189,7 → ca. 140–190 g (stap 10 g). Een Nederlandse meetreeks ontbreekt."
+        }
+      ]
     },
     "habitat": [
       {
@@ -10563,19 +10669,27 @@
         "sources": [
           "VB_GAAI"
         ]
+      },
+      {
+        "kind": "voorkeur",
+        "text": "Talrijkst in bosrijke streken, met de hoogste dichtheden in het oosten; ontbreekt vooral in boomloze landschappen. Sinds ongeveer 1975 uitgebreid over West- en Noord-Nederland.",
+        "sources": [
+          "SOV_GAAI"
+        ]
       }
     ],
     "status": [
       {
         "kind": "voorkomen",
-        "text": "Nederlandse Gaaien zijn jaarrond aanwezig. In het najaar zijn er soms invasies uit Oost-, Midden- of Noord-Europa.",
+        "text": "Nederlandse Gaaien zijn jaarrond aanwezig. In het najaar zijn er onregelmatig invasies uit Oost-, Midden- of Noord-Europa, gemiddeld eens in de acht jaar, met een piek in oktober.",
         "sources": [
-          "SOV_GAAI"
+          "SOV_GAAI",
+          "VB_GAAI"
         ]
       },
       {
         "kind": "aantal",
-        "text": "47.000–68.000 broedparen (2018–2020).",
+        "text": "Broedpopulatie 47.000–68.000 paren (2018–2020); geschat wintermaximum: 150.000–250.000 vogels (2012/13–2014/15).",
         "sources": [
           "SOV_GAAI"
         ]
@@ -10604,9 +10718,52 @@
         ]
       }
     ],
-    "discrepancies": [],
+    "discrepancies": [
+      {
+        "sources": [
+          "VB_GAAI",
+          "SOV_GAAI",
+          "BTO_GAAI",
+          "OIS_GAAI"
+        ],
+        "field": "Legsel",
+        "source": "Vogelbescherming 5–7; Sovon meestal 4–6; BTO 4–5 (2–7); Oiseaux.net 5–7.",
+        "app": "'5–7' uit Vogelbescherming behouden."
+      },
+      {
+        "sources": [
+          "VB_GAAI",
+          "SOV_GAAI",
+          "BTO_GAAI"
+        ],
+        "field": "Nestjongperiode",
+        "source": "Vogelbescherming 19–21 dagen; Sovon 19–22; BTO 20–22,5 (18–25).",
+        "app": "19–21 dagen behouden."
+      },
+      {
+        "sources": [
+          "VB_GAAI",
+          "RSPB_GAAI",
+          "OIS_GAAI"
+        ],
+        "field": "Lengte",
+        "source": "Vogelbescherming 32–36 cm; RSPB 34–35; Oiseaux.net 32–36. Volgens §1.1 geeft het gemiddelde 32,7–35,7 → 'ca. 35–35 cm', een nietszeggende band.",
+        "app": "32–36 cm uit Vogelbescherming behouden; besluit open."
+      },
+      {
+        "sources": [
+          "SOV_GAAI",
+          "VB_GAAI"
+        ],
+        "field": "Trend",
+        "source": "Sovon-index: broedvogels vanaf 1990 significante toename, laatste 12 jaar geen verandering. Vogelbescherming: vanaf 1990 geen significante aantalsveranderingen.",
+        "app": "Sovon-indexlabels getoond."
+      }
+    ],
     "open": [
-      "Een afzonderlijk opnamevoorbeeld van de zachte zang met imitaties staat open."
+      "Een afzonderlijk opnamevoorbeeld van de zachte zang met imitaties staat open.",
+      "Lengte: §1.1 geeft een band zonder bereik; spanwijdte heeft maar één uitgever met een bereik (Vogelbescherming 50–60 cm).",
+      "Kleedkenmerken van het tweede jaar zijn beschreven voor vogels in de hand; geen veldbron over zichtbaarheid op afstand."
     ]
   },
   "sp065": {

@@ -367,17 +367,17 @@ export const LIFE = Object.freeze({
  "sp026": {
   "breeding": {
    "period": "apr–jun",
-   "nest": "Komvormig takjesnest in een boom of struik",
+   "nest": "Komvormig nest van takjes, vaak tussen de stam en een dikke tak, binnenin bekleed met onder meer mos.",
    "eggs": "5–7",
    "incubation": "16–21 dagen",
    "fledging": "19–21 dagen",
    "broods": "1",
    "months": "apr-jun"
   },
-  "diet": "Eikels (verstopt als wintervoorraad), insecten, eieren en jonge vogels",
-  "behaviour": "Plant bossen aan door eikels te begraven; schuw",
-  "migration": "Standvogel; in sommige najaren grote invasies uit het oosten",
-  "voice": "Krassend \"schrèèk\" als alarm; imiteert ook buizerds"
+  "diet": "In de broedtijd vooral insecten, aangevuld met eieren en jongen van zangvogels. In herfst en winter vooral eikels, beukennootjes, maïs en fruit; verstopt in het najaar eikels in de grond als wintervoorraad.",
+  "behaviour": "Van oorsprong een schuwe bosvogel, nu ook in steden; blijft meestal dicht bij dekking. Waarschuwt met een luide alarmroep waar veel andere dieren op reageren. In het broedseizoen opvallend stil.",
+  "migration": "Nederlandse Gaaien blijven in de buurt van hun broedgebied, maar maken in het najaar lange vluchten om eikels te verzamelen en te verstoppen. Onregelmatig, gemiddeld eens in de acht jaar, komen er in het najaar invasies uit Oost-, Midden- of Noord-Europa, met een piek in oktober.",
+  "voice": "Kenmerkend is een luide, hese schreeuw (“schrèèk”), vaak bij het wegvliegen of als alarm. De zachte zang is gevarieerd en vol imitaties, maar zelden te horen. Bootst geregeld andere geluiden na, vooral de miauwende roep van de Buizerd: hoor je een Buizerd vanuit dekking in het bos, controleer dan of het geen Gaai is."
  },
  "sp027": {
   "breeding": {

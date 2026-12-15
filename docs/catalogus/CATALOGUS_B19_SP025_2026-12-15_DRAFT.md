@@ -149,6 +149,7 @@ Vergelijkingen sp025↔sp022 en sp025↔sp024 in beide richtingen: vastgelegde g
 | B19-5 | Oiseaux.net alleen als samenvatting; ANWB NOT TESTED; LPO Choucas-deel via zoekindex | volledige lezing |
 | B19-6 | Kaart: vakken 1168 (+674) en 1037 (−389) | onder B01-8 |
 | B19-7 | Ondersoorten alleen als tekst; halsvlek variabel en overlappend (Offereins 2003), alleen als aanwijzing | eigenaarbesluit |
+| B19-8 | **Toegevoegd in B20.** De roeptekst van sp025 is niet zichtbaar: de app toont de geluidstekst alleen bij soorten zonder opname, en de Kauw heeft een opname ("Contactroep"). §6 "Zang en roep nieuw" is daarom onjuist; de data zijn juist | eigenaarbesluit over app-gedrag (B20-7) |
 
 Teller: technisch getoetst **25** · eigenaar geaccepteerd 24 · 0 volledig geverifieerd. Volgende ID: sp026 Gaai.
 

@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 25,
+  "behandeld": 26,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 25,
-  "technisch_getoetst": 25,
+  "behandeld_met_open_inhoudspunten": 26,
+  "technisch_getoetst": 26,
   "eigenaar_geaccepteerd": 25,
-  "volgende_id": "sp026"
+  "volgende_id": "sp027"
  },
  "batches": [
   {
@@ -369,6 +369,17 @@
    "bewijs": "docs/catalogus/b19/r1/",
    "ci": "64/64 op 228c73a6ea914d6c37b74d0d8194f8a4bc5ae5e4 (eerste run)",
    "akkoord": "eigenaar 15-12-2026 op 228c73a6ea914d6c37b74d0d8194f8a4bc5ae5e4"
+  },
+  {
+   "id": "B20",
+   "bereik": "sp026",
+   "datum": "2026-12-15",
+   "dossier": "docs/catalogus/CATALOGUS_B20_SP026_2026-12-15_DRAFT.md",
+   "status": "KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "1d5fd6f87cb8c8f37b5177b1c3086292bf6bb54a",
+   "bewijs": "docs/catalogus/b20/",
+   "ci": "zie PR-checks op de B20-eind-SHA"
   }
  ],
  "soorten": {
@@ -1034,7 +1045,8 @@
     "vergelijkingen": "sp025↔sp022 en sp025↔sp024 beide richtingen vóór = na; per leeftijd en kijkhoek in dossier §4; Kauw ↔ Roek voorstel B19-3",
     "kaart": "PARTIALLY TESTED (12/12 maanden binnen de band; GBIF 52.238 tegen 52.235; vakken 1168 +674, 1037 -389, 1100 +55, 1102 -119; B01-8)",
     "schermcheck": "PASS lokaal 320/390",
-    "anwb": "NOT TESTED"
+    "anwb": "NOT TESTED",
+    "schermcheck_correctie": "B19-8 (B20): roeptekst niet zichtbaar omdat sp025 een opname heeft (app toont geluidstekst alleen zonder opnamen); B19 §6 'Zang en roep nieuw' onjuist; data juist"
    },
    "open": [
     "B19-1",
@@ -1044,9 +1056,38 @@
     "B19-5",
     "B19-6",
     "B19-7",
-    "B01-8"
+    "B01-8",
+    "B19-8"
    ],
    "status_catalogus": "GEACCEPTEERD (B19-R1, onafhankelijke eindcontrole geslaagd, eigenaarakkoord 15-12-2026)"
+  },
+  "sp026": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 5229493, Garrulus glandarius ACCEPTED)",
+    "status": "Standvogel, ook doortrekker, jan–dec, Algemeen bevestigd (Sovon 47.000–68.000 paren 2018–2020; geschat wintermaximum 150.000–250.000; doortrek 50.000–200.000)",
+    "herkenning": "GECORRIGEERD (blauw veld bij gesloten vleugel, stuit/staart in vlucht van achteren, baardstreep, kruin; zittend lastig, vaak eerst gehoord)",
+    "kleden": "Volwassen + similarSexes; Juveniel (kruin, pluizig); Jaarling ingevuld (bandjes blauw veld, in de hand)",
+    "maten": "gewicht ca. 140–190 g (§1.1 + basis.biometrics); lengte 32–36 en spanwijdte 50–60 ongewijzigd (B20-1, B20-2)",
+    "leefgebied": "GECORRIGEERD (regio agrarisch toegevoegd; Sovon-verspreiding, uitbreiding sinds 1975, aantallen met 'geschat')",
+    "leefwijze": "nest, voedsel, gedrag, trek, roep gecorrigeerd; periode, legsel, broedduur, jongen, broedsels bevestigd",
+    "geluid": "roep, zang en Buizerd-imitatie vastgelegd; niet zichtbaar door app-gedrag bij opnamen (B20-7)",
+    "kennisprofiel": "BIJGEWERKT; critical en similar ongewijzigd",
+    "vergelijkingen": "Ekster, Pestvogel, Hop beide richtingen vóór = na; Ekster-vluchtpaar verborgen (F3)",
+    "kaart": "PARTIALLY TESTED (geen maandlaag, B20-6; jaarlaag 25.781 tegen GBIF 25.786; vakken 1168 +327, 1102 -151, 1037 -110, 1100 -20; B01-8)",
+    "schermcheck": "PASS lokaal 320/390 (geluidstekst niet zichtbaar, B20-7)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B20-1",
+    "B20-2",
+    "B20-3",
+    "B20-4",
+    "B20-5",
+    "B20-6",
+    "B20-7",
+    "B01-8"
+   ],
+   "status_catalogus": "B20 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE"
   }
  },
  "opgeloste_punten": [
