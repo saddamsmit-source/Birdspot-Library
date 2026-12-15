@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `653dcef7a600ee106d0b65fd20c04704133d2ba5` (B17-afronding; sp024-data gelijk aan `80bdcbb`). Lokaal = remote = PR-head, werkboom schoon |
 | Omvang | Alleen sp024: `species.js` (record) en Leefwijze (`species_life.json` → `speciesLife.js` via `build_life.py`). Geen kennisprofiel (KB-01: geen gidsfoto). sp022, vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` ongewijzigd |
-| Status | **B18-R1 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE** (§10). B18 (`c7367cd`) is onafhankelijk eindgecontroleerd; de eigenaar gaf akkoord op drie tekstcorrecties. Catalogusacceptatie volgt na controle van R1. 24 technisch getoetst · 23 eigenaar geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B18-R1 `21c85c1a5ef6a88a88f93f3e057eb2ac602abbf3` (eigenaar 15-12-2026, §11). Onafhankelijke eindcontrole geslaagd, CI 64/64. 24/597 geaccepteerd |
 
 ## 1. Bronnen (gelezen 14-12-2026)
 
@@ -167,4 +167,17 @@ Teller: technisch getoetst **24** · eigenaar geaccepteerd 23 · 0 volledig geve
 
 Tests en CI: zie PR #490 (B18-R1-rij) op de eind-SHA.
 
-Teller: 24 technisch getoetst · **23** eigenaar geaccepteerd. B18-5 blijft een apart voorstel.
+Teller na R1: 24 technisch getoetst · 23 eigenaar geaccepteerd. Na §11: **24**. B18-5 blijft een apart voorstel.
+
+## 11. Eigenaarakkoord B18-R1 (15-12-2026)
+
+| | |
+|---|---|
+| Besluit | Eigenaar accepteert B18-R1 sp024 Roek als **cataloguscheckpoint** op `21c85c1a5ef6a88a88f93f3e057eb2ac602abbf3` |
+| Grondslag | Onafhankelijke eindcontrole geslaagd; GitHub 64/64 checks geslaagd op `21c85c1` |
+| Gecontroleerd vóór vastleggen | Kop catalogustak = PR-head #490 = `21c85c1`; writerclaim Claude actief, alleen deze tak; werkboom schoon |
+| Open | B18-1 t/m B18-8 en B01-8 blijven open, inclusief het bronverschil over de toonhoogte van de roep (B18-3) |
+| B18-5 | Vergelijkingsblok Roek ↔ Zwarte Kraai blijft een apart voorstel, niet gebouwd |
+| App | sp024 in de wachtrij voor de volgende geautoriseerde appintegratie (met sp023). Geen appintegratie in deze ronde |
+| Teller | **24/597 eigenaar geaccepteerd** · 0 volledig geverifieerd · release HOLD |
+| Datawijziging | geen |
