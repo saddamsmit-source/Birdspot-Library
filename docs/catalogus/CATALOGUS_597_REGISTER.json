@@ -329,11 +329,22 @@
    "bereik": "sp024",
    "datum": "2026-12-14",
    "dossier": "docs/catalogus/CATALOGUS_B18_SP024_2026-12-14_DRAFT.md",
-   "status": "KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE",
+   "status": "Onafhankelijk eindgecontroleerd; opgevolgd door B18-R1",
    "release": "HOLD",
    "basis": "653dcef7a600ee106d0b65fd20c04704133d2ba5",
    "bewijs": "docs/catalogus/b18/",
    "ci": "zie PR-checks op de B18-eind-SHA"
+  },
+  {
+   "id": "B18-R1",
+   "bereik": "sp024",
+   "datum": "2026-12-15",
+   "dossier": "docs/catalogus/CATALOGUS_B18_SP024_2026-12-14_DRAFT.md §10",
+   "status": "KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "c7367cd71d8b5e4850185657f350a8d6cd727a4a",
+   "bewijs": "docs/catalogus/b18/r1/",
+   "ci": "zie PR-checks op de B18-R1-eind-SHA"
   }
  ],
  "soorten": {
@@ -962,11 +973,11 @@
     "identiteit": "VERIFIED (GBIF 2482513, Corvus frugilegus ACCEPTED)",
     "status": "Standvogel, ook wintergast, jan–dec, Algemeen bevestigd (Sovon 57.000–59.500 paren 2025; winter 150.000–175.000; doortrek 50.000–200.000)",
     "herkenning": "GECORRIGEERD (glans, kale grijswitte basis volwassen, snavel, kop, broek; jonge vogel zonder kale basis tot laat in de eerste winter of vroeg voorjaar; staart in vlucht)",
-    "kleden": "Volwassen gecorrigeerd + similarSexes; Juveniel drietoets snavel/kop/dijen; Jaarling ingevuld (kale basis kj2, bruinige slagpennen)",
+    "kleden": "Volwassen gecorrigeerd + similarSexes; Juveniel drietoets snavel/kop/dijen; Jaarling ingevuld (kale basis kj2, bruinige slagpennen); R1: bruinige slagpennen als aanvullend kenmerk, aprilvoorbeeld één vogel",
     "maten": "Lengte 44–46 cm ongewijzigd (B18-1); spanwijdte ca. 80–95 cm (VB, LPO Alsace, Oiseaux.net); gewicht ca. 420–520 g (BTO n=442 + LPO Alsace; oud 280–490 zonder bron)",
     "leefgebied": "GECORRIGEERD ('heel Nederland' vervallen; provincies, bebouwd gebied, westen schaars, aantallen met periode); filters ongewijzigd",
-    "leefwijze": "GECORRIGEERD (nest, legsel 'Meestal 3–5', nestjongen 32–35 dagen Sovon, voedsel, gedrag, trek, roep); broedperiode open (B18-2)",
-    "roep": "GECORRIGEERD naar VB/eBird (lichter, nasaler); conflict LPO Alsace open (B18-3)",
+    "leefwijze": "GECORRIGEERD (nest, legsel 'Meestal 3–5', nestjongen 32–35 dagen Sovon, voedsel, gedrag, trek, roep); broedperiode open (B18-2); R1: overwintering meestal nabij broedplaats, mogelijke uitzondering deel onvolwassen vogels (Sovon), geregeld Oost-Engeland (VB)",
+    "roep": "GECORRIGEERD (R1): rauw, nasaal, minder rollend; relatieve toonhoogte open (VB lichter tegen volledige LPO-fiche lager, B18-3)",
     "vergelijkingen": "Roek ↔ Zwarte Kraai beide richtingen vóór = na (terugval, sp022-similar); per leeftijd en kijkhoek in dossier §4; nieuw blok voorstel B18-5",
     "kaart": "PARTIALLY TESTED (12/12 maanden binnen de band; GBIF 5.223 tegen jaarlaag 5.189; vakken 1295/786/1168/1488 wijken licht af, vak 1295 maandlaag -124; B01-8)",
     "kennisprofiel": "NIET TOEGESTAAN (KB-01: geen gidsfoto); trend en historie alleen in het dossier",
@@ -984,7 +995,7 @@
     "B18-8",
     "B01-8"
    ],
-   "status_catalogus": "B18 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE"
+   "status_catalogus": "B18-R1 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE"
   }
  },
  "opgeloste_punten": [
@@ -1118,6 +1129,11 @@
    "datum": "2026-12-14",
    "punt": "B17-afronding",
    "besluit": "B17-R2 sp023 Bonte Kraai geaccepteerd als cataloguscheckpoint op 80bdcbb1c47585efde5ea413ee609702919a6aa8 (onafhankelijke eindcontrole geslaagd, CI 64/64); B17-11 gesloten; overige open punten blijven; sp023 kan mee met de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-15",
+   "punt": "B18-R1",
+   "besluit": "Akkoord op drie tekstcorrecties sp024 (Jaarling, Trek, Zang en roep) uit de onafhankelijke eindcontrole; catalogusacceptatie volgt na controle van R1; B18-5 blijft apart voorstel"
   }
  ],
  "vast_testadres": {

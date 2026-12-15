@@ -346,8 +346,8 @@ export const LIFE = Object.freeze({
   },
   "diet": "Vooral bodemdiertjes zoals emelten en regenwormen, daarnaast zaaigoed en graan, aas en eetbaar afval. Zoekt in groepen voedsel op grasland en akkers.",
   "behaviour": "Zeer sociaal: broedt in kolonies en zoekt het grootste deel van het jaar in groepen voedsel. ’s Winters gezamenlijke slaapplaatsen, vaak samen met Kauwen. Loopt met een stijve gang en prikt met de snavel in de grond. Na het uitvliegen worden de jongen nog enkele weken gevoerd.",
-  "migration": "Grotendeels standvogel; Nederlandse broedvogels overwinteren vlak bij hun broedplaats. Vogels uit Noord- en Oost-Europa trekken ’s winters zuidwaarts; najaarstrek vooral in oktober en november, voorjaarstrek vooral in februari en maart. De instroom van wintergasten is sinds ongeveer 1995 afgenomen.",
-  "voice": "Rauw “kraah”, lichter en nasaler dan bij de Zwarte Kraai, met minder zware, rollende klanken. Helpt om Roeken in gemengde groepen op te merken."
+  "migration": "Grotendeels standvogel. Nederlandse Roeken overwinteren meestal dicht bij hun broedplaats, mogelijk met uitzondering van een deel van de onvolwassen vogels, en geregeld ook in Oost-Engeland. Vogels uit Noord- en Oost-Europa trekken ’s winters zuidwaarts; najaarstrek vooral in oktober en november, voorjaarstrek vooral in februari en maart. De instroom van wintergasten is sinds ongeveer 1995 afgenomen.",
+  "voice": "Rauw en nasaal “kraah”, minder rollend dan bij de Zwarte Kraai. Helpt om Roeken in gemengde groepen op te merken."
  },
  "sp025": {
   "breeding": {

@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `653dcef7a600ee106d0b65fd20c04704133d2ba5` (B17-afronding; sp024-data gelijk aan `80bdcbb`). Lokaal = remote = PR-head, werkboom schoon |
 | Omvang | Alleen sp024: `species.js` (record) en Leefwijze (`species_life.json` → `speciesLife.js` via `build_life.py`). Geen kennisprofiel (KB-01: geen gidsfoto). sp022, vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` ongewijzigd |
-| Status | **KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE.** 24 technisch getoetst · 23 eigenaar geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **B18-R1 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE** (§10). B18 (`c7367cd`) is onafhankelijk eindgecontroleerd; de eigenaar gaf akkoord op drie tekstcorrecties. Catalogusacceptatie volgt na controle van R1. 24 technisch getoetst · 23 eigenaar geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Bronnen (gelezen 14-12-2026)
 
@@ -18,7 +18,7 @@
 | BTO_ROEK | BTO BirdFacts Rook | VK | live |
 | RSPB_ROEK | RSPB Rook | VK | live |
 | BG_ROEK_ZKR | BirdGuides "June ID tips: juvenile Rook and Carrion Crow" | West-Europa | opgeslagen kopie, geen auteur of datum; foto's 21-4-2005 (Letland) en 29-7-2008 (Liverpool) |
-| LPO_ALS | LPO Alsace, fiche "Corvidés (1/3)", médiation faune sauvage, aug. 2019 (pdf) | Frankrijk | **PARTIALLY TESTED**: alleen zoekfragment (maten, kenmerken, roep) |
+| LPO_ALS | LPO, fiche "Corvidés (1/3)", Médiation faune sauvage, S. Bornier, aug. 2019 (pdf op alsace.lpo.fr) | Frankrijk | B18: zoekfragment; **R1: volledige fiche gelezen** (15-12-2026), onafhankelijk ook door de eindcontrole |
 | FR_CH | Kanton Fribourg (fr.ch/document/76281), tweetalige determinatiekaart, geen uitgever of datum op het document | Zwitserland | gelezen (kort fragment + samenvatting) |
 | OIS_ROEK | Oiseaux.net, Rook / Corbeau freux | Europa | gelezen; **leesuitkomsten wijken af** voor lengte en gewicht (zie §3) |
 | EBIRD_ROEK | eBird/Merlin, Rook en Carrion Crow (soortteksten) | algemeen | **PARTIALLY TESTED**: zoekfragmenten |
@@ -39,7 +39,7 @@ Legenda: **B** bevestigd · **C** gecorrigeerd · **O** open.
 | `size.weight` | 280–490 g (geen bron) | **ca. 420–520 g** | §1.1: BTO_ROEK volwassen 370–527 g (gem. 452,3 ± 53,3, n=442, VK) en LPO_ALS 460–520 g. Gemiddelde 415–523,5 → stap 10. **Uitgesloten:** OIS_ROEK (zoekindex 380–520, volledige lezing ca. 486–520: onverenigbaar). Zichtbaar gewicht is een indicatie voor volwassen vogels |
 | `plumage.adult_m` (Herkenning · Volwassen) + badge | "Gitzwart met paarse glans; naakte grauwe snavelbasis (kenmerkend voor volwassen)" | Geheel zwart met paarse tot blauwe glans; kale grijswitte huid rond de snavelbasis, neusgaten niet bevederd; snavel lang, recht, spits, grijzig; ruige afhangende buikveren en lang bevederde dijen; man en vrouw zelfde kleed, mannetjes gemiddeld zwaarder en langvleugeliger, maten overlappen. Badge "Man en vrouw lijken op elkaar" (`guideReview.similarSexes`) | RSPB_ROEK, OIS_ROEK, BTO_ROEK_ID, VB_ROEK, FR_CH (neusgaten). Geslacht: BTO_ROEK (VK): mannetjes zwaarder en langvleugeliger; gewicht man 425–550 g (n=113), vrouw 360–514 g (n=90). OIS_ROEK: mannetjes iets groter |
 | `plumage.juv` (Herkenning · Juveniel) | "Verend snavelbasis; lijkt op Zwarte Kraai" | Basis bevederd, snavel zwart; drie kenmerken samen toetsen, het best van opzij: snavel, kop, dijen (zie §4); bruine tint in vleugels en staart wijst bij beide soorten op een jonge vogel; één kenmerk is niet genoeg; dijen het best naast een Zwarte Kraai | BTO_ROEK_ID, BG_ROEK_ZKR, RSPB_ROEK (juveniel geheel zwarte snavel), EBIRD_ROEK, FR_CH, OIS_ROEK |
-| `plumage.jaarling` (Herkenning · Jaarling, nieuw zichtbaar) | leeg | kj2: kale basis ontstaat pas laat in de eerste winter of vroeg voorjaar; in april kan de basis nog bevederd zijn, bruinige slagpennen verraden dan de leeftijd | BTO_ROEK_ID ("second calendar year"), BG_ROEK_ZKR ("late winter or early spring"; foto juveniel Letland 21-4-2005 met bruine slagpennen), EBIRD_ROEK ("late in its first winter"). April-voorbeeld: één foto |
+| `plumage.jaarling` (Herkenning · Jaarling, nieuw zichtbaar) | leeg | kj2: kale basis ontstaat pas laat in de eerste winter of vroeg voorjaar; een jonge Roek kan in april nog een bevederde basis hebben; bruinige slagpennen **kunnen** op een jonge vogel wijzen (R1) | BTO_ROEK_ID ("second calendar year"), BG_ROEK_ZKR ("late winter or early spring"), EBIRD_ROEK ("late in its first winter"). Het aprilvoorbeeld is **één vogel** (BG-foto, Letland, 21-4-2005); de slagpenkleur is een **aanvullend** kenmerk, geen leeftijdsbewijs |
 | `distribution` (Waar · Leefgebied) | "Agrarisch land heel Nederland; broedt koloniaal in bomengroepen" | Kolonies; ca. 80% van de broedvogels in Gelderland, Drenthe, Overijssel, Noord-Brabant en Friesland, westen schaars; meer dan driekwart in bebouwd gebied, agrarisch broedgebied sterk achteruit; foerageert op grasland en akkers; 's winters ook westelijker; Sovon 57.000–59.500 paren (2025), wintermaximum 150.000–175.000 (2012/13–2014/15). "Heel Nederland" vervalt | SOV_ROEK (provincies, bebouwd gebied, westen schaars, aantallen met periode); VB_ROEK (winter westelijker, foerageren op grasland) |
 | `guideReview` | ontbrak | bronnen, notitie maten, `dimensions` = lengte, spanwijdte, gewicht (alle drie zichtbaar), `similarSexes` | bestaand veld, zelfde vorm als sp016–sp023 |
 | Leefwijze `period` | mrt–mei | **ongewijzigd** (O, B18-2) | SOV_ROEK: eileg eind maart–eind april. Geen bron noemt de eindmaand van de broedperiode; mei is met 16–18 + 32–35 dagen mogelijk te kort |
@@ -50,8 +50,8 @@ Legenda: **B** bevestigd · **C** gecorrigeerd · **O** open.
 | Leefwijze `broods` | 1 | **B** | SOV_ROEK (vervolglegsels na mislukking regelmatig), BTO 1, OIS 1 |
 | Leefwijze `diet` | "Regenwormen en insectenlarven uit grasland, graan" | Vooral bodemdiertjes zoals emelten en regenwormen; zaaigoed en graan, aas en eetbaar afval; zoekt in groepen voedsel op grasland en akkers | VB_ROEK (emelten, aas, zaaigoed, afval), OIS_ROEK (regenwormen, emelten, zaad en graan), BTO_ROEK |
 | Leefwijze `behaviour` | "Altijd in groepen; broedt in luidruchtige kolonies" | Zeer sociaal; kolonies, groepen het grootste deel van het jaar; 's winters gezamenlijke slaapplaatsen, vaak met Kauwen; stijve gang, prikt in de grond; jongen na uitvliegen nog enkele weken gevoerd. "Altijd" vervalt | RSPB_ROEK, BTO_ROEK, VB_ROEK, OIS_ROEK, SOV_ROEK |
-| Leefwijze `migration` | "Standvogel; in de winter grote groepen uit Oost-Europa" | Grotendeels standvogel; NL-broedvogels overwinteren vlak bij de broedplaats; N- en O-Europese vogels trekken 's winters zuidwaarts; najaarstrek vooral okt–nov, voorjaarstrek vooral feb–mrt; instroom wintergasten sinds ca. 1995 afgenomen | VB_ROEK (trekmaanden); SOV_ROEK (NL-broedvogels, instroom sinds ca. 1995; trekstromen maart en oktober kleiner) |
-| Leefwijze `voice` (Herkenning · Zang en roep) | 'Lager en voller "kaah" dan Zwarte Kraai' | Rauw "kraah", lichter en nasaler dan bij de Zwarte Kraai, met minder zware, rollende klanken; helpt Roeken in gemengde groepen op te merken | VB_ROEK (lichter, minder zwaar rollend, nasaler), EBIRD_ROEK (hoger, minder rollend), BG_ROEK_ZKR (roep helpt in gemengde groepen). **Conflict:** LPO_ALS "cris plus graves" (B18-3) |
+| Leefwijze `migration` | "Standvogel; in de winter grote groepen uit Oost-Europa" | Grotendeels standvogel; Nederlandse Roeken overwinteren meestal dicht bij de broedplaats, mogelijk met uitzondering van een deel van de onvolwassen vogels, en geregeld ook in Oost-Engeland (R1); N- en O-Europese vogels trekken 's winters zuidwaarts; najaarstrek vooral okt–nov, voorjaarstrek vooral feb–mrt; instroom wintergasten sinds ca. 1995 afgenomen | SOV_ROEK (overwintering nabij de broedplaats, mogelijke uitzondering deel onvolwassen vogels; instroom sinds ca. 1995); VB_ROEK (Oost-Engeland, trekmaanden) |
+| Leefwijze `voice` (Herkenning · Zang en roep) | 'Lager en voller "kaah" dan Zwarte Kraai' | Rauw en nasaal "kraah", minder rollend dan bij de Zwarte Kraai; helpt Roeken in gemengde groepen op te merken. Relatieve toonhoogte weggelaten (R1, B18-3) | VB_ROEK (nasaler, minder zware rollende klanken), EBIRD_ROEK (minder rollend), BG_ROEK_ZKR (gemengde groepen) |
 | Kennisprofiel | geen | **geen** | KB-01: geen gidsfoto. Trend en historie alleen hier (§5) |
 
 ## 3. Bronverschillen (alleen dossier)
@@ -61,7 +61,7 @@ Legenda: **B** bevestigd · **C** gecorrigeerd · **O** open.
 | Lengte | LPO_ALS 44–46; VB 47 (één waarde); OIS wisselende lezing. Bestaande waarde blijft (B18-1) |
 | Gewicht | BTO volwassen 370–527 (n=442); LPO_ALS 460–520 (gebruikt); OIS uitgesloten (onverenigbare lezingen); oude 280–490 zonder bron. Wikipedia 280–340 niet gebruikt |
 | Jongen | Sovon 32–35 (gebruikt); VB 30–36; BTO 32–34 (30–36) |
-| Roep | VB en eBird: lichter/hoger; LPO_ALS: lager. Gebruikt VB (bronhiërarchie 1) + eBird; B18-3 open |
+| Roep | Klankkleur: VB en eBird nasaal/minder rollend (gebruikt). Toonhoogte: VB "lichter", eBird "higher pitched", LPO-fiche "cris plus graves": **open** (B18-3), niet in de app |
 | Staart in vlucht | VB "waaiervormig", BG "spatelvormig en afgerond", RSPB "licht wigvormig". App: "afgerond, waaiervormig" |
 | Snavelbasis jong | BG: veren "ruiger" dan bij Zwarte Kraai; eBird: "meer uitgebreide bevedering"; OIS: bovensnavel "geborsteld zoals bij de Zwarte Kraai". Verschil in nadruk; in de app alleen "ruigere veren" als onderdeel van de drietoets |
 | Broedtrend | Sovon: vanaf 1985 significante afname (<5%/jr), laatste 12 jaar significante toename (<5%/jr); Sovon-tekst en VB: afname sinds ca. 2000. Niet tegenstrijdig met getoonde tekst; niet zichtbaar (geen profiel) |
@@ -139,11 +139,32 @@ Bestanden: `b18/{voor,na}/sp024-{overzicht,herkenning,leefwijze,waar}-{voor,na}-
 |---|---|---|
 | B18-1 | Lengte: één uitgever met bereik (LPO 44–46) tegen VB 47; Oiseaux.net wisselend gelezen | Oiseaux.net-paginabeeld of tweede uitgever |
 | B18-2 | Broedperiode mrt–mei: geen bron voor de eindmaand | Sovon/VB broedtijd |
-| B18-3 | Roep: VB en eBird lichter/hoger tegen LPO Alsace lager | volledige LPO-fiche, tweede geluidsbron |
+| B18-3 | Relatieve toonhoogte roep: VB beschrijft de roep als lichter (eBird: hoger); de volledige LPO-fiche "Corvidés (1/3)" (Médiation faune sauvage, LPO, S. Bornier, aug. 2019) is onafhankelijk gelezen en noemt juist lagere roepen ("cris plus graves"); Claude las dezelfde fiche op 15-12-2026 met dezelfde uitkomst. Toonhoogte open, uit de app-tekst gehaald | tweede onafhankelijke geluidsbron of spectrogramvergelijking |
 | B18-4 | Losse jonge vogel op afstand of alleen in vlucht: geen broncriterium | veld-ID-literatuur (Dutch Birding, Svensson) |
 | B18-5 | Vergelijkingsblok jonge Roek ↔ Zwarte Kraai alleen als voorstel | eigenaarbesluit (sluit aan op B16R1-2) |
-| B18-6 | LPO Alsace en eBird alleen als fragment; ANWB NOT TESTED; BirdGuides zonder auteur/datum | volledige lezing |
+| B18-6 | eBird alleen als fragment (LPO-fiche in R1 volledig gelezen); ANWB NOT TESTED; BirdGuides zonder auteur/datum | volledige lezing |
 | B18-7 | Kaart: vak 1295 en 786 maandlaag ≠ jaarlaag | onder B01-8 |
 | B18-8 | Kennisprofiel geblokkeerd door KB-01 (geen gidsfoto); trend en historie alleen in §5 | na gidsfoto |
 
 Teller: technisch getoetst **24** · eigenaar geaccepteerd 23 · 0 volledig geverifieerd. Volgende ID: sp025 Kauw.
+
+## 10. B18-R1 · drie tekstcorrecties (eigenaarakkoord 15-12-2026)
+
+| | |
+|---|---|
+| Basis | `c7367cd71d8b5e4850185657f350a8d6cd727a4a` = PR-head #490, writerclaim Claude actief, werkboom schoon |
+| Omvang | Alleen sp024: `plumage.jaarling` (`species.js`), Leefwijze `migration` en `voice` (`species_life.json` → `speciesLife.js`). sp022, vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, media, `APP_VERSION` ongewijzigd |
+
+| Veld (scherm) | B18 | R1 | Bron (gelezen 15-12-2026) |
+|---|---|---|---|
+| Jaarling (Herkenning) | "…Een jonge vogel kan in april nog een bevederde basis hebben; bruinig getinte slagpennen verraden dan de leeftijd." | "…Een jonge Roek kan in april nog een bevederde basis hebben; bruinige slagpennen kunnen op een jonge vogel wijzen." | BG_ROEK_ZKR: één vogel (21-4-2005); slagpenkleur aanvullend |
+| Trek (Leefwijze) | "…Nederlandse broedvogels overwinteren vlak bij hun broedplaats…" | "…Nederlandse Roeken overwinteren meestal dicht bij hun broedplaats, mogelijk met uitzondering van een deel van de onvolwassen vogels, en geregeld ook in Oost-Engeland…"; overige trekgegevens gelijk | SOV_ROEK (live); VB_ROEK (live) |
+| Zang en roep (Herkenning) | "Rauw "kraah", lichter en nasaler dan bij de Zwarte Kraai, met minder zware, rollende klanken…" | "Rauw en nasaal "kraah", minder rollend dan bij de Zwarte Kraai…" | VB_ROEK, LPO_ALS (volledig), EBIRD_ROEK; B18-3 |
+
+**597-vergelijking t.o.v. `c7367cd`** (`b18/r1/diff597.json`): soortrecords alleen sp024, veld `plumage.jaarling`; Leefwijze alleen sp024; kennisprofielen, vergelijkingsdata, suggesties (0/597; sp024 → Zwarte Kraai) en kaart gelijk.
+
+**Schermbewijs** (`b18/r1/{voor,na}`, zelfde script en route als §7, 320 en 390): na toont Jaarling, Trek en Zang en roep met de R1-tekst; vóór de B18-tekst. 0 paginafouten, geen overloop in Herkenning en Leefwijze. Overzicht en Waar pixelgelijk. Vergelijking Roek ↔ Zwarte Kraai in beide richtingen: vastgelegde gegevens vóór = na (zelfde eerste suggestie, rollen, 0 rijen); sp022 → sp024 pixelgelijk, sp024 → sp022 26 px (320) en 60 px (390) met max. 1–2/255 (antialiasing tabstrook, zelfde patroon als §7).
+
+Tests en CI: zie PR #490 (B18-R1-rij) op de eind-SHA.
+
+Teller: 24 technisch getoetst · **23** eigenaar geaccepteerd. B18-5 blijft een apart voorstel.
