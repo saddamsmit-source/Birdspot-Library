@@ -403,6 +403,17 @@
    "basis": "96df84fc83c11d3c4f6ac7e5fc2f0c1e7b2cc479",
    "bewijs": "docs/catalogus/b21/",
    "ci": "zie PR-checks op de B21-eind-SHA"
+  },
+  {
+   "id": "B21-R1",
+   "bereik": "sp027",
+   "datum": "2026-12-15",
+   "dossier": "docs/catalogus/CATALOGUS_B21_SP027_2026-12-15_DRAFT.md §9",
+   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "4d01dc2179f16c051789cffb7cde8a3b74de4c0a",
+   "bewijs": "docs/catalogus/b21/r1/",
+   "ci": "zie PR-checks op de B21-R1-eind-SHA"
   }
  ],
  "soorten": {
@@ -1115,8 +1126,8 @@
    "uitkomst": {
     "identiteit": "VERIFIED (GBIF 2482492, Corvus corax ACCEPTED)",
     "status": "Standvogel, jan–dec, schaars, Rode Lijst Gevoelig bevestigd (Sovon 240–280 paren 2024; geschat wintermaximum 800–1.000)",
-    "herkenning": "GECORRIGEERD (formaat Buizerd met grens zonder vergelijkingsvogel, snavel > helft bevederd, ruige keel, vingers, wig/ruitstaart, thermiek en rollen)",
-    "kleden": "Volwassen + similarSexes; Juveniel (geen glans, roze binnenkant bovensnavel, kortere bredere vleugels, rechte staart); Jaarling (ruigrens, in de hand)",
+    "herkenning": "GECORRIGEERD (formaat Buizerd met grens zonder vergelijkingsvogel, snavel > helft bevederd, ruige keel, vingers, wig/ruitstaart, thermiek en rollen); R1: staartvorm afhankelijk van houding en kijkhoek, samen beoordelen met vleugels, snavel en roep",
+    "kleden": "Volwassen + similarSexes; Juveniel (geen glans, roze binnenkant bovensnavel, kortere bredere vleugels; R1: staart vaak korter en vierkanter, aanvullend); Jaarling (ruigrens, in de hand)",
     "maten": "lengte ca. 55–70 cm, gewicht ca. 850–1550 g (§1.1, guideReview.note); spanwijdte 115–130 ongewijzigd (B21-2)",
     "leefgebied": "GECORRIGEERD (regio agrarisch; Zeeland vervalt; Sovon/VB-verspreiding en aantallen)",
     "leefwijze": "nest, broedduur 18–21, jongen ca. 40 dagen, voedsel, gedrag, trek, roep gecorrigeerd; periode, eieren, broedsels bevestigd (B21-5)",
@@ -1136,9 +1147,10 @@
     "B21-7",
     "B21-8",
     "B21-9",
+    "B21-10",
     "B01-8"
    ],
-   "status_catalogus": "TECHNISCH GETOETST (B21, wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "TECHNISCH GETOETST (B21-R1, wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [
