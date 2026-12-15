@@ -5732,6 +5732,39 @@
       "checked": "2026-12-15",
       "certainty": "middel",
       "publisher": "Nederlandse Ornithologische Unie (Limosa)"
+    },
+    "BTO_KAUW_BT": {
+      "register": "nieuwe soortreferentie",
+      "label": "BTO Bird Table 70 — Jackdaw (J. Pakenham, zomer 2012)",
+      "url": "https://www.bto.org/sites/default/files/shared_documents/gbw/associated_files/bird-table-70-jackdaw-article.pdf",
+      "edition": "Bird Table 70, zomer 2012, p. 18–19; gelezen 15-12-2026",
+      "scope": "Groot-Brittannië",
+      "confirms": "zilverwitte iris ontwikkelt zich met de leeftijd: jonge vogels blauwig, daarna dofbruin, daarna langzaam doffig wit, op een leeftijd van een jaar of ouder zilverwit (p. 18); jonge vogels uniformer, minder contrast tussen zwart en grijs",
+      "checked": "2026-12-15",
+      "certainty": "hoog",
+      "publisher": "British Trust for Ornithology"
+    },
+    "BZH_KAUW": {
+      "register": "nieuwe soortreferentie",
+      "label": "Blasco-Zumeta & Heinze — Western Jackdaw (Coloeus monedula)",
+      "url": "https://blascozumeta.wimbitek.com/specie_files/15600_ENG_Coloeus_monedula_aranzadi.pdf",
+      "edition": "pdf; Ageing p. 1, vergelijkingsbeelden p. 2; gelezen 15-12-2026 via blascozumeta.com (wimbitek-adres onbereikbaar voor het ophaalhulpmiddel)",
+      "scope": "Spanje, in de hand",
+      "confirms": "geslachten gelijk, man gemiddeld groter met veel overlap; juveniel: vers kleed, grijzige kruin met weinig contrast tot de nek, afgeronde punt buitenste staartpen; eerste herfst/tweede voorjaar: doffe zwartbruine juveniele vleugel- en staartveren tegen geruide glanzend zwarte kleine dekveren en lichaamsveren, versleten slag- en staartpennen; volwassen: vers glanzend zwart zonder ruigrens, gevorkte punt buitenste staartpen, donkere kruin contrasterend met de nek; p. 2 beelden kop/iris, staart en borst per leeftijd (juveniel 28-VI, 2e jaar 11-III, adult 12-VI)",
+      "checked": "2026-12-15",
+      "certainty": "hoog",
+      "publisher": "Javier Blasco-Zumeta & Gerd-Michael Heinze (Aranzadi)"
+    },
+    "DB_KAUW_2003": {
+      "register": "nieuwe soortreferentie",
+      "label": "Offereins 2003 — Identification of eastern subspecies of Western Jackdaw and occurrence in the Netherlands",
+      "url": "https://www.dutchbirding.nl/journal/pdf/DB_2003_25_4.pdf",
+      "edition": "Dutch Birding 25 (4): 209–220, 2003; gelezen 15-12-2026 (eerste deel van het nummer)",
+      "scope": "Nederland en Noord-/Oost-Europa",
+      "confirms": "halsvlek en kraag bij monedula variabel (van vage grijze vlek tot bijna zuiver wit, kraag diffuus) en nooit zo scherp als bij soemmerringii; beide ondersoorten clinaal met brede overgangszone; vrouwtjes en eerstewinters soemmerringii kunnen op monedula lijken; vlek/kraag kan ontbreken (broedtijd, vrouwtjes, eerstewinters, versleten kleed); alleen adulte mannetjes in vers kleed duidelijk te scheiden; fel zonlicht en houding beïnvloeden de kraag; Nederlandse broedvogels spermologus: in de winter geen lichte kraag of halsvlek, in het voorjaar door slijtage soms een smalle lichte lijn",
+      "checked": "2026-12-15",
+      "certainty": "hoog",
+      "publisher": "Dutch Birding Association"
     }
   },
   "sp021": {
@@ -12691,14 +12724,20 @@
     ],
     "detail": [
       {
-        "text": "Jonge Kauwen zijn doffer en bruiner, met zwakker, minder contrastrijk grijs op de nek. Hun iris is donkerder dan bij volwassen vogels: bronnen beschrijven die als donker of als blauw tot blauwgrijs. Volwassen vogels hebben een zilverwitte tot lichtgrijze iris.",
+        "text": "Jonge Kauwen zijn doffer en bruiner, met zwakker, minder contrastrijk grijs op nek en kruin. De iris ontwikkelt zich met de leeftijd: bij jonge vogels kan die blauwig zijn, daarna dofbruin, en wordt hij geleidelijk lichter tot het zilverwit van volwassen vogels. Gebruik de iriskleur als aanvullende aanwijzing, niet als exacte leeftijd.",
         "sources": [
+          "BTO_KAUW_BT",
           "RSPB_KAUW",
           "BTO_KAUW",
           "MNHN_KAUW",
-          "OIS_KAUW",
-          "ODJ_KAUW",
-          "LPO_KAUW"
+          "BZH_KAUW"
+        ],
+        "topic": "leeftijd"
+      },
+      {
+        "text": "Eerste herfst tot tweede voorjaar: behouden doffe, zwartbruine vleugel- en staartveren kunnen contrasteren met vernieuwde, glanzend zwarte kleine vleugeldekveren en lichaamsveren; slag- en staartpennen zijn vaak versleten. Volwassen vogels hebben een vers, glanzend zwart kleed zonder ruigrens. Aanvullend kenmerk, alleen bij goed zicht.",
+        "sources": [
+          "BZH_KAUW"
         ],
         "topic": "leeftijd"
       },
@@ -12708,16 +12747,17 @@
           "RSPB_KAUW",
           "ODJ_KAUW",
           "BTO_KAUW",
-          "MNHN_KAUW"
+          "MNHN_KAUW",
+          "BZH_KAUW"
         ],
         "topic": "geslacht"
       },
       {
-        "text": "Wintergasten uit Scandinavië en Oost-Europa kunnen een lichtere nek hebben. Oost-Europese vogels tonen vaak een witte halvemaanvormige vlek op de halszijde, die bij Nederlandse broedvogels ontbreekt. Het verschil met Scandinavische vogels is subtiel.",
+        "text": "Wintergasten uit Scandinavië en Oost-Europa kunnen een lichtere nek hebben. Sommige wintergasten hebben een lichte of witte halsvlek. Dat kenmerk varieert, overlapt tussen Noordse en Russische Kauwen en kan bij vrouwtjes, eerstejaars en in versleten kleed ontbreken; zonlicht en houding beïnvloeden hoe het oogt. Gebruik de halsvlek alleen als aanwijzing. Nederlandse broedvogels hebben in de winter geen lichte halsvlek; in het voorjaar kan door slijtage een smalle lichte lijn verschijnen.",
         "sources": [
+          "DB_KAUW_2003",
           "VOOUS_KAUW_1960",
-          "SOV_KAUW",
-          "OIS_KAUW"
+          "SOV_KAUW"
         ],
         "topic": "kleed"
       }
@@ -12772,7 +12812,7 @@
       },
       {
         "kind": "aantal",
-        "text": "100.000–150.000 broedparen (2018–2020); 300.000–500.000 overwinteraars (2012/13–2014/15).",
+        "text": "Broedpopulatie 100.000–150.000 paren (2018–2020); geschat wintermaximum: 300.000–500.000 vogels (2012/13–2014/15).",
         "sources": [
           "SOV_KAUW"
         ]
@@ -12855,14 +12895,16 @@
       {
         "sources": [
           "BTO_KAUW",
+          "BTO_KAUW_BT",
           "RSPB_KAUW",
           "MNHN_KAUW",
           "OIS_KAUW",
-          "LPO_KAUW"
+          "LPO_KAUW",
+          "ODJ_KAUW"
         ],
         "field": "Iriskleur",
-        "source": "Volwassen: BTO zilvergeel, RSPB licht blauwgrijs, MNHN en Oiseaux.net wit, LPO lichtgrijs. Jong: BTO blauw, MNHN blauwgrijs, Oiseaux.net blauwig, RSPB donkerder, Oiseaux des jardins donker.",
-        "app": "'zilverwit tot lichtgrijs' bij volwassen vogels; bij jonge vogels 'donkerder, donker of blauw tot blauwgrijs'."
+        "source": "Volwassen: BTO zilvergeel, RSPB licht blauwgrijs, MNHN en Oiseaux.net wit, LPO lichtgrijs. Jong: BTO blauw, MNHN blauwgrijs, Oiseaux.net blauwig, RSPB donkerder, Oiseaux des jardins donker. BTO Bird Table beschrijft een ontwikkeling: blauwig, dan dofbruin, dan langzaam lichter tot zilverwit op een leeftijd van een jaar of ouder.",
+        "app": "Volwassen 'zilverwit tot lichtgrijs'; bij jonge vogels de ontwikkeling blauwig → dofbruin → geleidelijk lichter, als aanvullende aanwijzing zonder exacte leeftijd."
       },
       {
         "sources": [
@@ -12872,11 +12914,21 @@
         "field": "Trend",
         "source": "Sovon-index: broedvogels significante afname vanaf 2007. Sovon-tekst: landelijke stand al tientallen jaren vrijwel stabiel. Vogelbescherming: vanaf 1990 geen significante verandering, eerder afnemend.",
         "app": "Sovon-indexlabels getoond; tekstverschil hier vermeld."
+      },
+      {
+        "sources": [
+          "DB_KAUW_2003",
+          "VOOUS_KAUW_1960"
+        ],
+        "field": "Halsvlek wintergasten",
+        "source": "Voous 1960: witte halvemaanvlek bij Oost-Europese vogels (Erp, 1948–1949), bij Scandinavische zelden. Offereins 2003: variabel en overlappend tussen monedula en soemmerringii, kan ontbreken bij vrouwtjes, eerstewinters en versleten kleed; alleen adulte mannetjes in vers kleed duidelijk te scheiden.",
+        "app": "'Sommige wintergasten hebben een lichte of witte halsvlek'; alleen als aanwijzing, geen ondersoortbepaling."
       }
     ],
     "open": [
       "Een close-up met meer detail van de jonge vogel en een afzonderlijke alarmroep kunnen de kaart verder aanvullen.",
-      "Iriskleur en kleed in het tweede kalenderjaar: geen bron gevonden, Jaarling blijft leeg."
+      "Iris: de ontwikkeling is beschreven (BTO Bird Table), maar zonder maanden of leeftijdsgrenzen per stadium; Blasco-Zumeta & Heinze tonen de iris per leeftijd alleen in beeld (p. 2), zonder tekst.",
+      "Kleedcontrast eerste herfst tot tweede voorjaar: beschreven voor vogels in de hand (Blasco-Zumeta & Heinze); geen veldbron over zichtbaarheid op afstand of in vlucht."
     ]
   },
   "sp054": {

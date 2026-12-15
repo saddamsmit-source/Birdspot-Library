@@ -352,11 +352,22 @@
    "bereik": "sp025",
    "datum": "2026-12-15",
    "dossier": "docs/catalogus/CATALOGUS_B19_SP025_2026-12-15_DRAFT.md",
-   "status": "KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE",
+   "status": "Onafhankelijk gecontroleerd; opgevolgd door B19-R1",
    "release": "HOLD",
    "basis": "af2ccef451f99bca2ff72ae08c0e3b86ab82a59f",
    "bewijs": "docs/catalogus/b19/",
    "ci": "zie PR-checks op de B19-eind-SHA"
+  },
+  {
+   "id": "B19-R1",
+   "bereik": "sp025",
+   "datum": "2026-12-15",
+   "dossier": "docs/catalogus/CATALOGUS_B19_SP025_2026-12-15_DRAFT.md §9",
+   "status": "KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "d9fff1299fedd0d1fecb9360fed88d56f4dbb427",
+   "bewijs": "docs/catalogus/b19/r1/",
+   "ci": "zie PR-checks op de B19-R1-eind-SHA"
   }
  ],
  "soorten": {
@@ -1014,9 +1025,9 @@
     "identiteit": "VERIFIED (GBIF 6100954, Coloeus monedula ACCEPTED; NL-broedvogel spermologus, wintergasten monedula/soemmerringii)",
     "status": "Standvogel, ook wintergast, jan–dec, Algemeen bevestigd (Sovon 100.000–150.000 paren 2018–2020; winter 300.000–500.000; doortrek 200.000–1.000.000)",
     "herkenning": "GECORRIGEERD (kap, grijze nek/wangen, lichte iris volwassen, korte snavel, vleugelslag, op afstand zwart)",
-    "kleden": "Volwassen gecorrigeerd + similarSexes + ondersoorten; Juveniel: bruinig, zwakker grijs, iris donker of blauwgrijs (bronverschil); Jaarling leeg (B19-1)",
+    "kleden": "Volwassen + similarSexes; wintergasten: 'sommige met lichte of witte halsvlek' (variabel, alleen aanwijzing); Juveniel: iris blauwig → dofbruin → geleidelijk lichter, aanvullend zonder exacte leeftijd; Jaarling ingevuld (kleedcontrast eerste herfst–tweede voorjaar, Blasco-Zumeta & Heinze) (R1)",
     "maten": "ca. 30–35 cm, ca. 65–75 cm, ca. 220–270 g (norm §1.1; oud gewicht 136–265 zonder bron)",
-    "leefgebied": "GECORRIGEERD ('kliffen' vervallen; Sovon-verspreiding en aantallen met periode)",
+    "leefgebied": "GECORRIGEERD ('kliffen' vervallen; Sovon-verspreiding en aantallen met periode); R1: geschat wintermaximum en geschat doortrekmaximum benoemd",
     "leefwijze": "nest, voedsel, gedrag, trek, roep gecorrigeerd; periode, legsel, broedduur, jongen, broedsels bevestigd",
     "kennisprofiel": "BIJGEWERKT (kenmerken, critical-voorwaarden, leeftijd/geslacht/ondersoorten, roep, maten, habitat, trend gecorrigeerd, 6 bronverschillen); critical-kern en similar ongewijzigd",
     "vergelijkingen": "sp025↔sp022 en sp025↔sp024 beide richtingen vóór = na; per leeftijd en kijkhoek in dossier §4; Kauw ↔ Roek voorstel B19-3",
@@ -1034,7 +1045,7 @@
     "B19-7",
     "B01-8"
    ],
-   "status_catalogus": "B19 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE"
+   "status_catalogus": "B19-R1 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE"
   }
  },
  "opgeloste_punten": [
@@ -1178,6 +1189,11 @@
    "datum": "2026-12-15",
    "punt": "B18-afronding",
    "besluit": "B18-R1 sp024 Roek geaccepteerd als cataloguscheckpoint op 21c85c1a5ef6a88a88f93f3e057eb2ac602abbf3 (onafhankelijke eindcontrole geslaagd, CI 64/64); open punten B18-1 t/m B18-8 en B01-8 blijven, incl. roepconflict B18-3; B18-5 blijft apart voorstel; sp024 in wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-15",
+   "punt": "B19-R1",
+   "besluit": "Akkoord op drie correcties sp025 uit de onafhankelijke controle (iris als ontwikkeling + Jaarling-kleedcontrast; halsvlek wintergasten als aanwijzing; Sovon winter- en doortrekmaximum benoemd); catalogusacceptatie volgt na controle van R1; B19-3 blijft apart voorstel"
   }
  ],
  "vast_testadres": {

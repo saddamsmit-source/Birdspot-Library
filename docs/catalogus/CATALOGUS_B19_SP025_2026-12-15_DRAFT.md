@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `af2ccef451f99bca2ff72ae08c0e3b86ab82a59f` (B18-afronding). Lokaal = remote = PR-head, werkboom schoon |
 | Omvang | Alleen sp025: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`, + 6 nieuwe bronsleutels, 3 bijgewerkt). sp022, sp024, `guideComparisons.js`, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` ongewijzigd |
-| Status | **KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE.** 25 technisch getoetst · 24 eigenaar geaccepteerd · 0 volledig geverifieerd · release HOLD |
+| Status | **B19-R1 KANDIDAAT TER ONAFHANKELIJKE EINDCONTROLE** (§9). B19 (`d9fff12`) is onafhankelijk gecontroleerd; de eigenaar gaf akkoord op drie correcties. Catalogusacceptatie volgt na controle van R1. 25 technisch getoetst · 24 eigenaar geaccepteerd · 0 volledig geverifieerd · release HOLD |
 
 ## 1. Bronnen (gelezen 15-12-2026)
 
@@ -142,12 +142,53 @@ Vergelijkingen sp025↔sp022 en sp025↔sp024 in beide richtingen: vastgelegde g
 
 | ID | Punt | Eerstvolgende controle |
 |---|---|---|
-| B19-1 | Jaarling (kj2): geen bron voor iris en kleed; verloop van de jonge iris (donker → blauwgrijs) niet per maand bekend | ringersliteratuur (Svensson, Blasco-Zumeta) |
+| B19-1 | **Bijgewerkt in R1.** Iris: ontwikkeling blauwig → dofbruin → geleidelijk lichter (BTO Bird Table p. 18), zonder maanden of leeftijdsgrenzen per stadium; Blasco-Zumeta & Heinze tonen de iris per leeftijd alleen in beeld (p. 2). Kleedcontrast eerste herfst–tweede voorjaar (Blasco-Zumeta & Heinze p. 1) is beschreven voor vogels in de hand; geen veldbron over zichtbaarheid op afstand of in vlucht | veldliteratuur over ruigrenzen bij kraaiachtigen |
 | B19-2 | Trend: Sovon-index tegen Sovon-tekst en VB | Sovon-toelichting |
 | B19-3 | Vergelijkingsblok Kauw ↔ Roek en sterkere betrouwbaarheid "grijs op de kop" (MNHN: diagnostisch zittend) alleen als voorstel | eigenaarbesluit |
 | B19-4 | Tegenlichtzin in `guideComparisons.js` zonder bron | bron of tekstbesluit |
 | B19-5 | Oiseaux.net alleen als samenvatting; ANWB NOT TESTED; LPO Choucas-deel via zoekindex | volledige lezing |
 | B19-6 | Kaart: vakken 1168 (+674) en 1037 (−389) | onder B01-8 |
-| B19-7 | Ondersoorten (Noordse/Russische Kauw) alleen als tekst; geen eigen herkenningskaart | eigenaarbesluit |
+| B19-7 | Ondersoorten alleen als tekst; halsvlek variabel en overlappend (Offereins 2003), alleen als aanwijzing | eigenaarbesluit |
 
 Teller: technisch getoetst **25** · eigenaar geaccepteerd 24 · 0 volledig geverifieerd. Volgende ID: sp026 Gaai.
+
+## 9. B19-R1 · drie correcties (eigenaarakkoord 15-12-2026)
+
+| | |
+|---|---|
+| Basis | `d9fff1299fedd0d1fecb9360fed88d56f4dbb427` = PR-head #490 (geen nieuwere kop), writerclaim Claude actief, werkboom schoon |
+| Omvang | Alleen sp025: `plumage.juv`, `plumage.jaarling`, `plumage.adult_m`, `distribution`, `guideReview` (3 bronnen erbij) en kennisprofiel (`detail`, `status` aantal, `discrepancies`, `open`, 3 nieuwe bronsleutels). Leefwijze, vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, media, `APP_VERSION` ongewijzigd |
+
+### 9.1 Bronnen R1 (15-12-2026)
+
+| Code | Bron en vindplaats | Leesstatus |
+|---|---|---|
+| BTO_KAUW_BT | J. Pakenham, "Jackdaw", BTO Bird Table 70 (zomer 2012), p. 18 | gelezen: iris jong blauwig, dan dofbruin, dan langzaam doffig wit, zilverwit op een leeftijd van een jaar of ouder; jonge vogels uniformer met minder contrast |
+| BZH_KAUW | Blasco-Zumeta & Heinze, Western Jackdaw, Ageing p. 1, beelden p. 2 | gelezen via blascozumeta.com (zelfde bestandsnaam; het wimbitek-adres gaf "robots.txt onbereikbaar"). Drie leeftijdsgroepen; eerste herfst/tweede voorjaar: doffe zwartbruine juveniele vleugel- en staartveren tegen geruide glanzend zwarte kleine dekveren en lichaamsveren, versleten slag- en staartpennen; volwassen zonder ruigrens. P. 2: kop/iris, staart en borst per leeftijd (juveniel 28-VI, 2e jaar 11-III, adult 12-VI), zonder tekst over de iris |
+| DB_KAUW_2003 | R. Offereins, Dutch Birding 25 (4): 209–220 (2003) | gelezen (eerste deel van het nummer-pdf): halsvlek en kraag bij monedula variabel, clinaal met soemmerringii, kan ontbreken bij vrouwtjes, eerstewinters en versleten kleed; alleen adulte mannetjes in vers kleed duidelijk te scheiden; zonlicht en houding beïnvloeden de kraag; Nederlandse spermologus in de winter zonder lichte halsvlek |
+
+### 9.2 Wijzigingen
+
+| Veld (scherm) | B19 | R1 | Bron |
+|---|---|---|---|
+| Juveniel (Herkenning) | "Iris donkerder dan bij volwassen vogels: bronnen beschrijven die als donker of als blauw tot blauwgrijs." | "De iris ontwikkelt zich: bij jonge Kauwen kan die blauwig zijn, daarna dofbruin, en wordt hij geleidelijk lichter. Gebruik de iriskleur als aanvullende aanwijzing, niet als exacte leeftijd." Overige zinnen gelijk | BTO_KAUW_BT |
+| Jaarling (Herkenning, nieuw zichtbaar) | leeg | eerste herfst tot tweede voorjaar: behouden doffe, zwartbruine vleugel- en staartveren tegen vernieuwde, glanzend zwarte kleine vleugeldekveren en lichaamsveren; slag- en staartpennen vaak versleten; aanvullend kenmerk bij goed zicht; iris geleidelijk lichter, geen exacte leeftijd | BZH_KAUW p. 1; BTO_KAUW_BT |
+| Volwassen (Herkenning) | "…Oost-Europese vogels vaak met een witte halvemaanvlek op de halszijde." | "Sommige wintergasten hebben een lichte of witte halsvlek." | DB_KAUW_2003 |
+| Waar · verspreiding | "…300.000–500.000 overwinteraars (2012/13–2014/15) en 200.000–1.000.000 doortrekkers (2007/08–2011/12)" | "…geschat wintermaximum: 300.000–500.000 vogels (2012/13–2014/15); geschat doortrekmaximum: 200.000–1.000.000 vogels (2007/08–2011/12)"; broedpopulatie gelijk | SOV_KAUW |
+| Profiel `detail` leeftijd | bronverschil iris | ontwikkeling iris + nieuw tweede leeftijdsitem (kleedcontrast, volwassen zonder ruigrens) | BTO_KAUW_BT, BZH_KAUW |
+| Profiel `detail` kleed | witte halvemaanvlek bij Oost-Europese vogels | "Sommige wintergasten hebben een lichte of witte halsvlek"; varieert, overlapt tussen Noordse en Russische Kauwen, kan ontbreken; alleen als aanwijzing; NL-broedvogels in de winter zonder halsvlek | DB_KAUW_2003, VOOUS_KAUW_1960, SOV_KAUW |
+| Profiel `status` aantal (Waar) | "…300.000–500.000 overwinteraars (2012/13–2014/15)" | "Broedpopulatie 100.000–150.000 paren (2018–2020); geschat wintermaximum: 300.000–500.000 vogels (2012/13–2014/15)." Trendteksten gelijk | SOV_KAUW |
+| Profiel `discrepancies` | 6 | iriskleur aangevuld met de ontwikkeling; nieuw: halsvlek wintergasten (Voous tegen Offereins) | |
+| Profiel `open` | jaarling zonder bron | resterende bewijsgrenzen iris en kleedcontrast (B19-1) | |
+
+Juveniel, Jaarling en profiel zeggen hetzelfde over de iris (ontwikkeling, aanvullend, geen exacte leeftijd).
+
+### 9.3 Controle
+
+**597-vergelijking t.o.v. `d9fff12`** (`b19/r1/diff597.json`): soortrecords alleen sp025 (`plumage.adult_m`, `plumage.juv`, `plumage.jaarling`, `guideReview`, `distribution`); kennisprofielen alleen sp025; Leefwijze, vergelijkingsdata, suggesties (0/597; sp025 → Zwarte Kraai) en kaart gelijk. `build_knowledge.py --check`: 108 profielen, 524 bronnen.
+
+**Schermbewijs** (`b19/r1/{voor,na}`, zelfde script en route als §6, 320 en 390): na toont de R1-tekst in Juveniel, Jaarling, Volwassen, Meer kenmerken en Waar (verspreiding en profielaantal); "halvemaan" komt niet meer voor. Overzicht verschilt alleen door het label "Jaarling" in de lijst met kleden; Leefwijze is gelijk. 0 paginafouten. Geen nieuwe overloop: de horizontale schuifstroken in Overzicht en Waar zijn vóór en na gelijk.
+
+**Vergelijkingen** Kauw ↔ Zwarte Kraai en Kauw ↔ Roek, beide richtingen: vastgelegde gegevens vóór = na. Pixels: 0–53 px met max 1–2/255 (antialiasing), behalve sp025 → sp024 op 390 px. Daar wijkt de **vóór**-opname af in het fotovak (16.918 px, gemiddeld 1,3/255, max 28; zelfde foto, geen verschuiving). De na-opname is pixelgelijk aan de eerdere opnames van `af2ccef` en `d9fff12` (B19 §6); het verschil is opnamevariatie in de vóór-run, geen inhoud.
+
+Tests en CI: zie PR #490 (B19-R1-rij) op de eind-SHA. Teller: 25 technisch getoetst · **24** eigenaar geaccepteerd. B19-3 blijft een apart voorstel.
