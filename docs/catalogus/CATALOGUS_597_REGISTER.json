@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 27,
   "technisch_getoetst": 27,
-  "eigenaar_geaccepteerd": 26,
+  "eigenaar_geaccepteerd": 27,
   "volgende_id": "sp028"
  },
  "batches": [
@@ -398,7 +398,7 @@
    "bereik": "sp027",
    "datum": "2026-12-15",
    "dossier": "docs/catalogus/CATALOGUS_B21_SP027_2026-12-15_DRAFT.md",
-   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD via B21-R1",
    "release": "HOLD",
    "basis": "96df84fc83c11d3c4f6ac7e5fc2f0c1e7b2cc479",
    "bewijs": "docs/catalogus/b21/",
@@ -409,11 +409,12 @@
    "bereik": "sp027",
    "datum": "2026-12-15",
    "dossier": "docs/catalogus/CATALOGUS_B21_SP027_2026-12-15_DRAFT.md §9",
-   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 16-12-2026, na geslaagde onafhankelijke eindcontrole)",
    "release": "HOLD",
    "basis": "4d01dc2179f16c051789cffb7cde8a3b74de4c0a",
    "bewijs": "docs/catalogus/b21/r1/",
-   "ci": "zie PR-checks op de B21-R1-eind-SHA"
+   "ci": "64/64 op bfbe2abbeceba101f7bed65b947fa6eac05370b6 (geen herhaalde jobs)",
+   "akkoord": "eigenaar 16-12-2026"
   }
  ],
  "soorten": {
@@ -1150,7 +1151,7 @@
     "B21-10",
     "B01-8"
    ],
-   "status_catalogus": "TECHNISCH GETOETST (B21-R1, wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B21-R1, eigenaar 16-12-2026)"
   }
  },
  "opgeloste_punten": [
@@ -1315,6 +1316,11 @@
    "datum": "2026-12-15",
    "punt": "B20-afronding",
    "besluit": "B20-R1 sp026 Gaai geaccepteerd als cataloguscheckpoint op a916e24cf6c09e014280bb23cfe32a190a3d430a (onafhankelijke eindcontrole geslaagd, CI 64/64); B20-5 opgelost; overige open punten blijven; B20-1 (maatnorm) en B20-7 (geluidstekst bij opnamen, ook sp025) blijven aparte besluiten; sp026 in wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-16",
+   "punt": "B21-afronding",
+   "besluit": "B21-R1 sp027 Raaf geaccepteerd als cataloguscheckpoint op bfbe2abbeceba101f7bed65b947fa6eac05370b6 (onafhankelijke eindcontrole geslaagd, CI 64/64); open punten blijven, waaronder B21-2 (maatbeslissing), B21-10 (bronlijst soortkaart) en de afzonderlijke vergelijkingsvoorstellen (B21-7, B21-8); sp027 in wachtrij voor de volgende geautoriseerde appintegratie"
   }
  ],
  "vast_testadres": {
@@ -1329,7 +1335,8 @@
   "sp023",
   "sp024",
   "sp025",
-  "sp026"
+  "sp026",
+  "sp027"
  ],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025 en sp026 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026 en sp027 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
 }

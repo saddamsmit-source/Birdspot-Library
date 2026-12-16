@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `96df84fc83c11d3c4f6ac7e5fc2f0c1e7b2cc479` (B20-afronding). Lokaal = remote = PR-head, werkboom schoon |
 | Omvang | Alleen sp027: `species.js` (record) en Leefwijze (`species_life.json` → `speciesLife.js`). Geen kennisprofiel (sp027 heeft geen gidsfoto, KB-01). Vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` ongewijzigd |
-| Status | **TECHNISCH GETOETST · B21-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§9). Teller blijft 26/597 eigenaar geaccepteerd; release HOLD |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B21-R1 `bfbe2abbeceba101f7bed65b947fa6eac05370b6` (eigenaar 16-12-2026, §10). Onafhankelijke eindcontrole geslaagd, CI 64/64. 27/597 geaccepteerd |
 
 ## 1. Bronnen (gelezen 15-12-2026)
 
@@ -168,3 +168,15 @@ Bronnen R1 (gelezen 15-12-2026): VB Raaf en VB Zwarte Kraai (live), raptormonito
 | CI | zie PR-checks op de R1-eind-SHA |
 
 Open punten na R1: B21-1 en B21-2 bijgewerkt (§8). B21-6 aangevuld (rood/roze). Nieuw: B21-10 (R1-bronnen nog niet in `guideReview.sources`). Overige ongewijzigd. Teller blijft 26/597 eigenaar geaccepteerd.
+
+## 10. Eigenaarakkoord B21-R1 (16-12-2026)
+
+| | |
+|---|---|
+| Besluit | Eigenaar accepteert B21-R1 sp027 Raaf als **cataloguscheckpoint** op `bfbe2abbeceba101f7bed65b947fa6eac05370b6` |
+| Grondslag | Onafhankelijke eindcontrole geslaagd; GitHub 64/64 checks geslaagd op `bfbe2ab` |
+| Gecontroleerd vóór vastleggen | Kop catalogustak = PR-head #490 = `bfbe2ab`; writerclaim Claude actief, alleen deze tak; werkboom schoon |
+| Open | B21-1, B21-2 (maatbeslissing spanwijdte), B21-3, B21-4, B21-6, B21-7 en B21-8 (afzonderlijke vergelijkingsvoorstellen), B21-9, B21-10 (bronlijst op de soortkaart) en B01-8 blijven open |
+| App | sp027 in de wachtrij voor de volgende geautoriseerde appintegratie (met sp023–sp026). Geen appintegratie in deze ronde |
+| Teller | **27/597 eigenaar geaccepteerd** · 0 volledig geverifieerd · release HOLD |
+| Datawijziging | geen |
