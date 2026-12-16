@@ -426,6 +426,17 @@
    "basis": "deeec74ec1748b5926ca331d7700c717ae12a34f",
    "bewijs": "docs/catalogus/b22/",
    "ci": "zie PR-checks op de B22-eind-SHA"
+  },
+  {
+   "id": "B22-R1",
+   "bereik": "sp028",
+   "datum": "2026-12-16",
+   "dossier": "docs/catalogus/CATALOGUS_B22_SP028_2026-12-16_DRAFT.md §9",
+   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "87474c4b7e4b8c43e527ff6ca17bb7e02da18ada",
+   "bewijs": "docs/catalogus/b22/r1/",
+   "ci": "zie PR-checks op de B22-R1-eind-SHA"
   }
  ],
  "soorten": {
@@ -1166,13 +1177,13 @@
   },
   "sp028": {
    "uitkomst": {
-    "identiteit": "VERIFIED (GBIF 2482613, Nucifraga caryocatactes ACCEPTED); nameEN gecorrigeerd naar Northern Nutcracker (IOC 14.1)",
+    "identiteit": "VERIFIED (GBIF 2482613, Nucifraga caryocatactes ACCEPTED); nameEN Northern Nutcracker (IOC v15.1; wijziging in English Name Updates v14.2, primair gecontroleerd in R1)",
     "status": "Schaarse gast, sep–nov, zeldzaam, geen broedvogel, geen Rode Lijst bevestigd (Sovon doortrek max. 1–100, winter max. 0–1); invasiebegin bronconflict (B22-3)",
     "herkenning": "GECORRIGEERD (Gaai-formaat, druppels, egale kruin en vleugels, snavel, witte onderstaart, staartband, vlucht tegenover Gaai, Spreeuw-verwarring)",
     "kleden": "Volwassen + similarSexes + ondersoorten (dik-/dunsnavel, veld moeilijk); Juveniel (rij op grote dekveren, niet altijd); Jaarling (staartpentoppen, dekveren, in de hand)",
     "maten": "lengte ca. 30–35 cm, gewicht ca. 150–220 g (§1.1); spanwijdte 49–53 ongewijzigd (B22-2)",
     "leefgebied": "GECORRIGEERD (regio's stedelijk en duinen; invasiegeschiedenis, Sovon-aantallen)",
-    "leefwijze": "voedsel, gedrag, trek en roep gecorrigeerd; geen broedvelden (geen broedvogel)",
+    "leefwijze": "voedsel, gedrag, trek en roep gecorrigeerd; geen broedvelden (geen broedvogel); R1: trekzin 'invasies beginnen meestal in oktober' (Sovon)",
     "geluid": "roep als ondersteunend kenmerk; zichtbaar (geen opname)",
     "kennisprofiel": "GEEN (geen gidsfoto, KB-01)",
     "vergelijkingen": "geen suggesties in beide richtingen; Gaai en Spreeuw via kiezer vóór = na; voorstel b22/VOORSTEL_VERGELIJKING_NOTENKRAKER.md",
@@ -1191,7 +1202,7 @@
     "B22-8",
     "B22-9"
    ],
-   "status_catalogus": "TECHNISCH GETOETST (B22, wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "TECHNISCH GETOETST (B22-R1, wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [

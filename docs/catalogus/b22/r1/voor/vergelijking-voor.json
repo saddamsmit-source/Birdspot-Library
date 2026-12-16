@@ -1,0 +1,482 @@
+{
+ "sp028>sp026-320": {
+  "route": "soortkaart Notenkraker: knop \"Vergelijk met… Kies een tweede soort\" → soortkiezer (geen eerste suggestie) → kiezer: Gaai",
+  "eerste_suggestie_id": "",
+  "eerste_suggestie": "Vergelijk met… Kies een tweede soort",
+  "kiezer_top8": [
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223",
+   "sp428"
+  ],
+  "getoonde_soorten": [
+   "NotenkrakerNucifraga caryocatactes",
+   "GaaiGarrulus glandarius"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp026>sp028-320": {
+  "route": "soortkaart Gaai: knop \"Vergelijk met Pestvogel Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Notenkraker",
+  "eerste_suggestie_id": "sp287",
+  "eerste_suggestie": "Vergelijk met Pestvogel Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp256",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "GaaiGarrulus glandarius",
+   "NotenkrakerNucifraga caryocatactes"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp028>sp112-320": {
+  "route": "soortkaart Notenkraker: knop \"Vergelijk met… Kies een tweede soort\" → soortkiezer (geen eerste suggestie) → kiezer: Spreeuw",
+  "eerste_suggestie_id": "",
+  "eerste_suggestie": "Vergelijk met… Kies een tweede soort",
+  "kiezer_top8": [
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223",
+   "sp428"
+  ],
+  "getoonde_soorten": [
+   "NotenkrakerNucifraga caryocatactes",
+   "SpreeuwSturnus vulgaris"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp112>sp028-320": {
+  "route": "soortkaart Spreeuw: knop \"Foto ontbreekt Vergelijk met Merel Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Notenkraker",
+  "eerste_suggestie_id": "sp045",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Merel Foto’s",
+  "kiezer_top8": [
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223",
+   "sp428"
+  ],
+  "getoonde_soorten": [
+   "SpreeuwSturnus vulgaris",
+   "NotenkrakerNucifraga caryocatactes"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp028>sp026-390": {
+  "route": "soortkaart Notenkraker: knop \"Vergelijk met… Kies een tweede soort\" → soortkiezer (geen eerste suggestie) → kiezer: Gaai",
+  "eerste_suggestie_id": "",
+  "eerste_suggestie": "Vergelijk met… Kies een tweede soort",
+  "kiezer_top8": [
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223",
+   "sp428"
+  ],
+  "getoonde_soorten": [
+   "NotenkrakerNucifraga caryocatactes",
+   "GaaiGarrulus glandarius"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp026>sp028-390": {
+  "route": "soortkaart Gaai: knop \"Vergelijk met Pestvogel Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Notenkraker",
+  "eerste_suggestie_id": "sp287",
+  "eerste_suggestie": "Vergelijk met Pestvogel Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp256",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "GaaiGarrulus glandarius",
+   "NotenkrakerNucifraga caryocatactes"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp028>sp112-390": {
+  "route": "soortkaart Notenkraker: knop \"Vergelijk met… Kies een tweede soort\" → soortkiezer (geen eerste suggestie) → kiezer: Spreeuw",
+  "eerste_suggestie_id": "",
+  "eerste_suggestie": "Vergelijk met… Kies een tweede soort",
+  "kiezer_top8": [
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223",
+   "sp428"
+  ],
+  "getoonde_soorten": [
+   "NotenkrakerNucifraga caryocatactes",
+   "SpreeuwSturnus vulgaris"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp112>sp028-390": {
+  "route": "soortkaart Spreeuw: knop \"Foto ontbreekt Vergelijk met Merel Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Notenkraker",
+  "eerste_suggestie_id": "sp045",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Merel Foto’s",
+  "kiezer_top8": [
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223",
+   "sp428"
+  ],
+  "getoonde_soorten": [
+   "SpreeuwSturnus vulgaris",
+   "NotenkrakerNucifraga caryocatactes"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Voor deze weergave zijn geen gecontroleerde verschillen vastgelegd.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

@@ -7,7 +7,7 @@
 | Basis | `deeec74ec1748b5926ca331d7700c717ae12a34f` (B21-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Soortnaam | Register `volgende_id` sp028 = **Notenkraker** (*Nucifraga caryocatactes*) op de actuele kop; bevestigd |
 | Omvang | Alleen sp028: `species.js` (record) en Leefwijze (`species_life.json` → `speciesLife.js`). Geen kennisprofiel (geen gidsfoto, KB-01). Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE**. Teller blijft 27/597 eigenaar geaccepteerd; release HOLD |
+| Status | **TECHNISCH GETOETST · B22-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§9). Teller blijft 27/597 eigenaar geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 16-12-2026)
 
@@ -16,7 +16,8 @@
 | VB_NOT | Vogelbescherming, soortpagina Notenkraker | Nederland | live |
 | SOV_NOT | Sovon, stats.sovon.nl/stats/soort/15570 (incl. bericht 12-10-2026) | Nederland; broedbiologie uit Duitsland | live |
 | SOVN_2008 | Boele & Van Winden 2008, "Notenkrakerinvasie laat op zich wachten", SOVON-Nieuws 21(4) | Nederland, 1900–2008 | live |
-| IOC | IOC World Bird List, update diary (14.1: "split of Southern Nutcracker from Northern (Spotted) Nutcracker") | wereld | zoekindex (fragment) |
+| IOC | IOC World Bird List, officiële tabel **English Name Updates** (worldbirdnames.org/new/updates/english-names/): "Change English name of *Nucifraga caryocatactes* from Spotted Nutcracker to Northern Nutcracker with the split of Southern Nutcracker *Nucifraga hemispila*", in de tabel v14.2; tabel v15.1 bevat geen nieuwe wijziging, dus naam in v15.1 = Northern Nutcracker | wereld | **live, primaire publicatie (R1)**; B22 verwees eerst naar de update diary (zoekindex) en noemde ten onrechte 14.1 |
+| VV_1969 | Veenhuizen & Verver 1969, "Na morinelplevier en bijeneter nu ook de notenkraker: tenminste één paar broedende notenkrakers", *Het Vogeljaar* 17(3): 73–74 (natuurtijdschriften.nl/pub/542412) | Nederland, 1969 | live (R1) |
 | BL | BirdLife Datazone, Northern Nutcracker en Southern Nutcracker | wereld | zoekindex |
 | OIS_NOT | Oiseaux.net, Northern Nutcracker | Europa (FR) | samenvatting via ophaalhulpmiddel |
 | BAR_MAAT | Barthel 2023, Ber. Vogelwarte Hiddensee 25: 53–67 (maten Saksen/Thüringen, *N. c. caryocatactes*) | Midden-Europa, in de hand | live |
@@ -34,7 +35,7 @@ Legenda: **B** = bevestigd · **C** = gecorrigeerd · **O** = open.
 | Veld (scherm) | Oud | Nieuw | Bron (populatie · leeftijd/periode) |
 |---|---|---|---|
 | `nameSci`, `family`, `nameNL` | *Nucifraga caryocatactes* · Kraaien · Notenkraker | **B** | GBIF; Sovon; VB |
-| `nameEN` | Spotted Nutcracker | **Northern Nutcracker** | IOC 14.1 (2024): Southern Nutcracker (*N. hemispila*) afgesplitst; Sovon en BirdLife gebruiken "Northern Nutcracker". *N. caryocatactes* blijft de soort die Nederland bereikt |
+| `nameEN` | Spotted Nutcracker | **Northern Nutcracker** | IOC World Bird List v15.1; wijziging bij de afsplitsing van Southern Nutcracker (*N. hemispila*) in de tabel English Name Updates (v14.2) (R1). Sovon en BirdLife gebruiken ook "Northern Nutcracker". *N. caryocatactes* blijft de soort die Nederland bereikt |
 | `category`, `status`, `months`, `frequency`, `breeding`, `redList` | schaarsegast · "Schaarse gast · september–november" · sep–nov · zeldzaam · nee · geen | **B** (zie B22-3 voor het begin van de invasies) | VB en SOV: buiten invasies zeer zeldzaam; doortrek max. 1–100, winter max. 0–1; geen broedvogel; geen Rode Lijst-vermelding |
 | `regions` | bos | **bos, stedelijk, duinen** | VB: tijdens invasies ook in tuinen en parken. SOVN_2008: trekkers vooral in de westelijke helft (duingebied) |
 | `fieldmarks` (Snel herkennen) | "Donkerbruin met witte stippen, witte onderstuit." | Gaai-formaat; chocoladebruin met dichte witte druppels; kruin en vleugels egaal donkerbruin, op afstand bijna zwart; lange, krachtige, spitse zwarte snavel; witte onderstaartdekveren; zwarte staart met witte eindband, van onderen zwart-wit. In vlucht: langere vleugels en kortere staart dan een Gaai, rustiger vlucht. Kan op afstand aan een gespikkelde Spreeuw doen denken, maar is veel groter | VB (formaat Gaai, kruin en vleugels egaal, anaalstreek wit, staart van onderen zwart-wit, verwarring met Spreeuw); OIS (op afstand zwart; staart zwart met witte top; vlucht tegenover Gaai); VW_CH (brede witte eindband). Spreeuw in de app ca. 20–22 cm |
@@ -126,14 +127,50 @@ Route en script als B21 (`b22/script/capture.py`). Vóór = `deeec74` (worktree)
 
 | ID | Punt | Eerstvolgende controle |
 |---|---|---|
-| B22-1 | Engelse naam gewijzigd naar IOC-naam (Northern Nutcracker). IOC-bron alleen via zoekindex (update diary); BirdLife en Sovon bevestigen de naam | volledige IOC-lijst lezen |
+| B22-1 | Engelse naam Northern Nutcracker. **Primaire IOC-publicatie rechtstreeks gecontroleerd (R1)**: de tabel English Name Updates vermeldt de wijziging Spotted → Northern Nutcracker bij de afsplitsing van Southern Nutcracker onder **v14.2**; de tabel v15.1 bevat geen nieuwe wijziging. Bronvermelding: "IOC v15.1" (geldende naam) met verwijzing naar de tabel (wijziging v14.2). Het eerdere "14.1" was onjuist | — (vastgelegd; eigenaar kan de versievermelding aanscherpen) |
 | B22-2 | Spanwijdte 49–53 cm behouden: alleen VB geeft een bereik (OIS 55, één waarde) | tweede primaire uitgever; maatnorm B20-1 |
-| B22-3 | Begin van de invasies: VB "vanaf eind juli–augustus, piek oktober–november"; Sovon "meestal vanaf oktober, afnemend na begin november" (1968 al juli–augustus). `months` sep–nov en status ongewijzigd; beide visies staan in de Trek-tekst | eigenaarbesluit `months` |
+| B22-3 | Begin van de invasies: VB "vanaf eind juli–augustus, piek oktober–november"; Sovon "Meestal echter beginnen invasies in oktober en lopen ze na begin november langzaam af" (1968/69 al juli, piek augustus). Trekzin sinds R1: "invasies beginnen meestal in oktober". `months` sep–nov en status ongewijzigd | eigenaarbesluit `months` (apart) |
 | B22-4 | Broedgegevens wijken onderling af: broedduur VB 16–18, Sovon (D) 17–19, VW_CH 18–21, OIS 16–18 (tabel 18) dagen; nestjongen VB 23, Sovon 22–28, VW_CH 23–25 dagen. Geen broedvogel; niet in de app | — (vastgelegd) |
-| B22-5 | Broedplaats 1969: Sovon-soortpagina "Udenhout", SOVN_2008 "Ulvenhout". App noemt geen plaats | Sovon navragen |
+| B22-5 | Broedgeval 1969. **Oorspronkelijk nestverslag** (Veenhuizen & Verver 1969, *Het Vogeljaar* 17(3): 73–74): nest in de Staatsboswachterij **Ulvenhout**. Sovon-Nieuws 21(4) 2008 (Boele & Van Winden): "nestvondst Ulvenhout NB". De huidige Sovon-soortpagina noemt **Udenhout** ("waarvan dat bij Udenhout (NB) het best gedocumenteerd is"). Twee bronnen, waaronder het oorspronkelijke verslag, noemen Ulvenhout; de plaatsnaam blijft weg van de soortkaart (alleen "incidenteel gebroed (1969)") | Sovon melden (mogelijke verschrijving) |
 | B22-6 | Kaart: 0 records binnen de filters 2020–2025, dus geen kaart; de najaarstrek van 2026 valt erbuiten | kaartherbouw met nieuwe periode (eigenaarbesluit) |
 | B22-7 | Jaarlingkenmerken alleen bekend uit de hand (Midden-Europese vogels); veldbruikbaarheid onbekend | veldliteratuur |
 | B22-8 | Geen vergelijkingsblok en geen suggestie met Gaai of Spreeuw | voorstel `b22/VOORSTEL_VERGELIJKING_NOTENKRAKER.md` |
 | B22-9 | OIS alleen als samenvatting; IOC, BirdLife en NABU alleen via zoekindex; ANWB NOT TESTED | volledige lezing |
 
 Teller: technisch getoetst **28** · eigenaar geaccepteerd 27 · 0 volledig geverifieerd. Volgende ID: sp029 Koolmees.
+
+## 9. Revisie B22-R1 (16-12-2026)
+
+Opdracht eigenaar: broncorrectie, trekzin en dossieraanvulling uit de onafhankelijke B22-eindcontrole. Herstelpunt `87474c4b7e4b8c43e527ff6ca17bb7e02da18ada` (lokaal = remote = PR-head; geen eerdere revisie op de tak).
+
+| Veld | B22 | B22-R1 | Bron |
+|---|---|---|---|
+| `guideReview.sources` (IOC) | "IOC World Bird List — update diary (14.1: …)" → update-diary | "IOC World Bird List v15.1 — English Name Updates (Spotted → Northern Nutcracker bij afsplitsing Southern Nutcracker; tabel v14.2)" → worldbirdnames.org/new/updates/english-names/ | IOC English Name Updates (live) |
+| `guideReview.note` | "Engelse naam volgens IOC 14.1 (afsplitsing Southern Nutcracker)." | "Engelse naam volgens IOC World Bird List v15.1; de wijziging van Spotted naar Northern Nutcracker bij de afsplitsing van Southern Nutcracker staat in de officiële tabel English Name Updates (versie 14.2)." | idem |
+| Leefwijze `migration` | "… in de meeste jaren beginnen ze pas in oktober en nemen ze na begin november af (Sovon)" | "… invasies beginnen meestal in oktober en nemen na begin november af (Sovon)". Ongewijzigd: grote invasies vanaf eind juli–augustus merkbaar (VB) | SOV_NOT ("Meestal echter beginnen invasies in oktober en lopen ze na begin november langzaam af"), VB_NOT |
+
+**Versie.** De eigenaar vroeg om IOC 15.1. De primaire tabel zet de naamswijziging onder **v14.2**, en de tabel v15.1 bevat geen Nutcracker-rij. Daarom noemt de bronvermelding v15.1 als geldende lijst en v14.2 als plaats van de wijziging (B22-1). Zo klopt de verwijzing met de publicatie.
+
+**Zichtbaarheid IOC-verwijzing.** `guideReview.sources` en `guideReview.note` worden niet in de app getoond: alleen `similarSexes` en `dimensions` worden gebruikt (`detailSections.js`). Geen enkel scherm bevat "IOC", vóór noch na. De verwijzing staat in de data en in dit dossier.
+
+Bronnen R1 (live gelezen 16-12-2026):
+- IOC English Name Updates
+- Veenhuizen & Verver 1969 (natuurtijdschriften.nl/pub/542412)
+- Sovon-Nieuws 04-08 (pub.sovon.nl/static/publicaties/Sovon_Nieuws_04-08_.pdf)
+- Sovon-soortpagina 15570
+- VB Notenkraker
+
+| Controle | Uitkomst |
+|---|---|
+| 597-vergelijking t.o.v. `87474c4` (`b22/r1/diff597.json`) | 597 = 597. Soortrecords: alleen sp028, veld `guideReview` (IOC-bron en notitie). Leefwijze: alleen sp028 (`migration`). Kennisprofielen, vergelijkingsdata, suggesties (0/597) en kaart gelijk |
+| Schermen 320/390 (`b22/r1/voor`, `b22/r1/na`) | Leefwijze: gecorrigeerde trekzin zichtbaar. Overzicht, Herkenning en Waar: vóór = na. 0 paginafouten; overloopmeting vóór = na (geen document- of paneeloverloop) |
+| Vergelijkingen | Notenkraker ↔ Gaai en Notenkraker ↔ Spreeuw, beide richtingen, 320/390: vastgelegde gegevens gelijk. Pixelgelijk: 5 van 8. sp028 → sp026 (320 en 390) en sp028 → sp112 (320): verschil alleen in de rolknoppenbalk, visueel identiek (opnamevariantie, zoals B22) |
+| Generatoren | `build_life.py`: alleen sp028. `build_knowledge.py --check` OK |
+| Node | 76/76 PASS |
+| Browser | 14/14 PASS bij de eerste run, geen herhalingen |
+| CI | zie PR-checks op de R1-eind-SHA |
+
+Open punten na R1:
+- B22-1 en B22-5 aangevuld; B22-3 blijft een apart besluit.
+- Overige punten ongewijzigd.
+- Teller blijft 27/597 eigenaar geaccepteerd.
