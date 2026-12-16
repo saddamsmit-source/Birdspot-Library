@@ -1,0 +1,64 @@
+{
+ "soort": "sp028 Nucifraga caryocatactes",
+ "taxon": {
+  "gbif_key": 2482613,
+  "status": "ACCEPTED",
+  "match": "EXACT, confidence 100",
+  "naam": "Nucifraga caryocatactes (Linnaeus, 1758)",
+  "bron": "api.gbif.org/v1/species/match (16-12-2026)"
+ },
+ "filters": {
+  "datasetKey": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "country": "NL",
+  "year": "2020,2025",
+  "hasGeospatialIssue": false
+ },
+ "peildata": {
+  "jaarrond": "2026-11-08",
+  "maand": "2026-12-03",
+  "gbif_herhaling": "2026-12-16"
+ },
+ "drempel": {
+  "jaarlaag": "build_distribution: totaal >=15 en >=3 vakken met >=5 waarnemingen",
+  "maandlaag": "vakken met 1-4 afgeschermd"
+ },
+ "app": {
+  "jaarlaag": "geen (sp028 ontbreekt in DISTRIBUTION)",
+  "maandlaag": "geen (sp028 ontbreekt in MONTH_MAPS en EXTRA_MONTH_MAPS)",
+  "weergave": "Waar: 'Kaartgegevens zijn nog niet beschikbaar.'"
+ },
+ "jaarrond": {
+  "gbif_totaal_taxonKey": 0,
+  "gbif_totaal_scientificName_hasCoordinate": 0
+ },
+ "maanden": {
+  "gbif_facet": "leeg (0 in alle maanden)"
+ },
+ "vakcontrole": "niet van toepassing: geen vakken in de app en 0 GBIF-records binnen de filters",
+ "context_buiten_filter": {
+  "alle_datasets_NL_2020_2025": {
+   "totaal": 1,
+   "jaren": {
+    "2024": 1
+   }
+  },
+  "ebird_dataset_NL_alle_jaren": {
+   "totaal": 100,
+   "jaren": {
+    "2018": 50,
+    "2019": 28,
+    "1968": 9,
+    "2008": 4,
+    "1992": 3,
+    "1991": 2,
+    "1996": 2,
+    "1957": 1,
+    "2001": 1
+   }
+  },
+  "opmerking": "Sovon meldt op 12-10-2026 een opvallende najaarstrek; valt buiten de periode 2020–2025 van de kaart"
+ },
+ "oordeel": "Kaartweergave 'niet beschikbaar' klopt met de bronfilters: 0 records 2020–2025 in de eBird-dataset. Geen B01-8-vakafwijking mogelijk. Geen kaartdata of -logica gewijzigd.",
+ "kaartdata_gewijzigd": false,
+ "privacy": "alleen geaggregeerde totalen"
+}
