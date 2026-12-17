@@ -5834,6 +5834,28 @@ const DATA = {
    "checked": "2026-12-15",
    "certainty": "middel",
    "publisher": "Göteborgs universitet"
+  },
+  "OIS_KOOL": {
+   "register": "EU · Frankrijk",
+   "label": "Oiseaux.net — Mésange charbonnière (Great Tit)",
+   "publisher": "Oiseaux.net",
+   "url": "https://oiseaux.net/birds/great.tit.html",
+   "scope": "Frankrijk en Europa",
+   "confirms": "lengte 12–14 cm, spanwijdte 23–26 cm, gewicht 16–21 g; vrouwtje smallere, onregelmatigere buikstreep; juveniel matte kop, gelige wangen, buikstreep nauwelijks aangegeven; zang 'tsi tu'/'tsi tsi tu', veel roepen; buiten de broedtijd gemengde groepen",
+   "edition": "online soortpagina, gelezen 17-12-2026",
+   "checked": "2026-12-17",
+   "certainty": "middel"
+  },
+  "BTO_KOOL": {
+   "register": "EU · Verenigd Koninkrijk",
+   "label": "BTO BirdFacts — Great Tit",
+   "publisher": "British Trust for Ornithology",
+   "url": "https://www.bto.org/understanding-birds/birdfacts/great-tit",
+   "scope": "Verenigd Koninkrijk",
+   "confirms": "gewicht gemiddeld 18,6 g (volwassen en juveniel); legsel meestal 7–9 (2–16); broedduur 13–14 dagen; nestjongen 18–21 dagen; mannetje bredere buikstreep",
+   "edition": "online soortpagina, gelezen 17-12-2026",
+   "checked": "2026-12-17",
+   "certainty": "hoog"
   }
  },
  "profiles": {
@@ -14734,10 +14756,18 @@ const DATA = {
      "reliability": "ondersteunend"
     },
     {
-     "text": "Juveniel met doffere kap en vaak gelig getinte wangen.",
+     "text": "Juveniel met doffe, matzwarte kap, gelig getinte wangen en een zwakke buikstreep.",
      "sources": [
-      "CLO_KOOL",
-      "BZH_KOOL"
+      "BZH_KOOL",
+      "OIS_KOOL"
+     ],
+     "reliability": "ondersteunend"
+    },
+    {
+     "text": "Witte buitenste staartpennen, in vlucht zichtbaar; geen andere mees heeft die.",
+     "sources": [
+      "VB_KOOL",
+      "VB_ZWARTE_MEES"
      ],
      "reliability": "ondersteunend"
     }
@@ -14795,57 +14825,90 @@ const DATA = {
     },
     {
      "topic": "leeftijd",
-     "text": "Jonge Koolmezen hebben vaak gelig getinte wangen en een doffere kop dan volwassen vogels. Bij twijfel blijft het geslacht open.",
+     "text": "Jonge Koolmezen hebben een doffe kop, gelige wangen zonder volledige zwarte onderrand en een zwakke buikstreep; ze zijn niet op het kleed te seksen. Eerste herfst tot tweede voorjaar: ruigrens in de grote dekveren en handpendekveren met grijze randen (in de hand).",
      "sources": [
-      "BZH_KOOL"
+      "BZH_KOOL",
+      "OIS_KOOL",
+      "OTT_KOOL"
      ]
     }
    ],
    "voice": [
     {
-     "text": "Ritmische zang met veel varianten. De soort heeft uiteenlopende roepen.",
+     "text": "Eenvoudige, ritmische zangstrofe van twee of drie lettergrepen, in veel variaties. Zeer veel verschillende roepen.",
      "sources": [
-      "VB_KOOL"
+      "VB_KOOL",
+      "OIS_KOOL"
      ],
      "kind": "zang"
     }
    ],
    "basis": {
     "size": {
-     "text": "Vogelbescherming noemt 13,5–15 cm lengte. RSPB geeft 14 cm en een spanwijdte van 24 cm als typische waarden.",
+     "text": "Vogelbescherming noemt 13,5–15 cm lengte; Oiseaux.net en Blasco-Zumeta & Heinze 12–14 cm. Oiseaux.net geeft een spanwijdte van 23–26 cm en 16–21 g; BTO meet gemiddeld 18,6 g (volwassen en juveniel). RSPB noemt 14 cm en 24 cm als typische waarden.",
      "sources": [
       "VB_KOOL",
+      "OIS_KOOL",
+      "BZH_KOOL",
+      "BTO_KOOL",
       "RSPB_KOOL"
      ]
-    }
+    },
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 13–14 cm",
+      "values": [
+       {
+        "source": "VB_KOOL",
+        "min": 13.5,
+        "max": 15
+       },
+       {
+        "source": "OIS_KOOL",
+        "min": 12,
+        "max": 14
+       },
+       {
+        "source": "BZH_KOOL",
+        "min": 12,
+        "max": 14
+       }
+      ],
+      "note": "Gemiddelde 12,5–14,3 → ca. 13–14 cm. Een Nederlandse meetreeks ontbreekt."
+     }
+    ]
    },
    "habitat": [
     {
-     "text": "Bossen, parken en tuinen met bomen en nestgelegenheid.",
+     "text": "Heel Nederland behalve grote open gebieden zonder bomen en struiken; het dichtst in bosrijke gebieden met oud loofbos, ook in kleine bosjes, parken en tuinen met nestgelegenheid.",
      "sources": [
-      "VB_KOOL"
+      "VB_KOOL",
+      "SOV_KOOLMEES"
      ],
      "kind": "nederland"
     }
    ],
    "status": [
     {
-     "text": "Nederlandse broedvogels blijven jaarrond. In de winter komen ook vogels uit Noord- en Oost-Europa.",
+     "text": "Nederlandse broedvogels blijven jaarrond, bijna allemaal dicht bij hun geboorteplek. In het najaar trekken vogels uit Oost-Europa en Scandinavië door, soms in grote aantallen.",
      "sources": [
-      "VB_KOOL"
+      "VB_KOOL",
+      "SOV_KOOLMEES"
      ],
      "kind": "voorkomen"
     },
     {
      "kind": "aantal",
-     "text": "400.000–700.000 broedparen (2018–2020).",
+     "text": "400.000–700.000 broedparen (2018–2020); geschat wintermaximum 1.000.000–2.000.000 vogels (2012/13–2014/15) en doortrekmaximum 200.000–1.000.000 (2007/08–2011/12).",
      "sources": [
       "SOV_KOOLMEES"
      ]
     },
     {
      "kind": "trend",
-     "text": "Het aantal broedvogels nam toe sinds 1990 en ook in de laatste twaalf meetjaren.",
+     "text": "Het aantal broedvogels nam toe sinds 1990 en ook in de laatste twaalf meetjaren. Het aantal wintervogels nam af sinds 1980 en in de laatste twaalf jaar (Punt Transect Tellingen).",
      "sources": [
       "SOV_KOOLMEES"
      ]

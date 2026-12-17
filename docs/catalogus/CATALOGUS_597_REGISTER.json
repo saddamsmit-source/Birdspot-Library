@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 28,
+  "behandeld": 29,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 28,
-  "technisch_getoetst": 28,
+  "behandeld_met_open_inhoudspunten": 29,
+  "technisch_getoetst": 29,
   "eigenaar_geaccepteerd": 28,
-  "volgende_id": "sp029"
+  "volgende_id": "sp030"
  },
  "batches": [
   {
@@ -438,6 +438,17 @@
    "bewijs": "docs/catalogus/b22/r1/",
    "ci": "64/64 op 8ef495f6a7c6f5891de67d6219548c27b5046fb0 (species-data 1× herhaald, bekende flake)",
    "akkoord": "eigenaar 17-12-2026"
+  },
+  {
+   "id": "B23",
+   "bereik": "sp029",
+   "datum": "2026-12-17",
+   "dossier": "docs/catalogus/CATALOGUS_B23_SP029_2026-12-17_DRAFT.md",
+   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "92529e599fded1a83f2ffdb33f57cc9e9fffea06",
+   "bewijs": "docs/catalogus/b23/",
+   "ci": "zie PR-checks op de B23-eind-SHA"
   }
  ],
  "soorten": {
@@ -1204,6 +1215,35 @@
     "B22-9"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B22-R1, eigenaar 17-12-2026)"
+  },
+  "sp029": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 9705453, Parus major ACCEPTED)",
+    "status": "Standvogel, ook wintergast, jaarrond, algemeen, broedvogel, geen Rode Lijst bevestigd (Sovon 400.000–700.000 paren; winter max. 1–2 mln; doortrek max. 0,2–1 mln)",
+    "herkenning": "GECORRIGEERD (kop en keel, wang, middenstreep, vleugelstreep, witte buitenste staartpennen; Pimpelmees en Zwarte Mees benoemd)",
+    "kleden": "Man (buikstreep veldbruikbaar; glans en halsband vooral in de hand); Vrouw (tussenvormen enkele procenten); Juveniel (niet te seksen); Jaarling nieuw (ruigrens, in de hand)",
+    "maten": "lengte ca. 13–14 cm (§1.1, basis.biometrics); spanwijdte en gewicht verborgen en ongewijzigd (B23-2)",
+    "leefgebied": "GECORRIGEERD (Sovon/VB-verspreiding en aantallen)",
+    "leefwijze": "periode, nest, voedsel, gedrag, trek en zang gecorrigeerd; eieren, broedduur, nestjongen, broedsels bevestigd (B23-3)",
+    "geluid": "zangtekst gecorrigeerd maar niet zichtbaar (opnamen; B20-7, B23-4)",
+    "kennisprofiel": "BIJGEWERKT (keyMarks, detail, basis.size/biometrics, status, habitat, voice; bronnen OIS_KOOL en BTO_KOOL nieuw)",
+    "vergelijkingen": "Pimpelmees en Zwarte Mees beide richtingen vóór = na; voorstel b23/VOORSTEL_VERGELIJKING_KOOLMEES.md",
+    "kaart": "TESTED (jaartotaal 60.004 = GBIF; geen maandlaag; vakken 1168 +714, 1037 -358, 1102 -335, 1100 -1; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B23-1",
+    "B23-2",
+    "B23-3",
+    "B23-4",
+    "B23-5",
+    "B23-6",
+    "B23-7",
+    "B23-8",
+    "B01-8"
+   ],
+   "status_catalogus": "TECHNISCH GETOETST (B23, wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [

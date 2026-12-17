@@ -403,18 +403,18 @@ export const LIFE = Object.freeze({
  },
  "sp029": {
   "breeding": {
-   "period": "Vanaf eind april",
-   "nest": "Boomholte of nestkast, bekleed met mos en zacht materiaal.",
+   "period": "Eileg begin april tot begin juni, piek eind april–begin mei",
+   "nest": "Meestal in een boomholte, soms in een muur of rots; gebruikt graag nestkasten. Het vrouwtje bouwt het nest van mos, gras, haar, wol en veertjes.",
    "eggs": "8–13",
    "incubation": "13–15 dagen",
    "fledging": "18–21 dagen",
    "broods": "1–2",
    "months": "apr-jun"
   },
-  "diet": "Rupsen en kleine insecten, ook beukennootjes en zaden.",
-  "behaviour": "Foerageert in bomen en bezoekt in de winter voedertafels.",
-  "migration": "Nederlandse broedvogels blijven. In sommige winters komen noordelijke vogels erbij.",
-  "voice": "Ritmische zang met veel variaties; uiteenlopende roepen."
+  "diet": "In de broedtijd vooral rupsen en andere kleine insecten; jongen krijgen vooral rupsen. In de winter vooral zaden zoals beukennootjes; bezoekt voedertafels voor pinda’s en zonnebloempitten.",
+  "behaviour": "In de broedtijd territoriaal. Buiten de broedtijd vaak in gemengde groepen met andere mezen, boomklevers en boomkruipers. Foerageert in bomen en op de grond en hangt soms ondersteboven aan takken.",
+  "migration": "Nederlandse broedvogels blijven bijna allemaal dicht bij hun geboorteplek. In het najaar trekken vogels uit Oost-Europa en Scandinavië door, soms in grote aantallen, van half september tot half november met een piek half oktober. De voorjaarstrek (half februari tot half april) valt nauwelijks op.",
+  "voice": "Zang: eenvoudige, ritmische strofe van twee of drie lettergrepen (‘tie-tuu’, ‘tsie-tsie-tuu’), vaak lang herhaald en in veel variaties. Zeer veel verschillende roepen, waaronder een vinkachtig ‘pink’."
  },
  "sp030": {
   "breeding": {

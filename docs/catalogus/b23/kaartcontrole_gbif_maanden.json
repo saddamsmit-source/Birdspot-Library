@@ -1,0 +1,73 @@
+{
+ "soort": "sp029 Parus major",
+ "taxon": {
+  "gbif_key": 9705453,
+  "status": "ACCEPTED",
+  "naam": "Parus major Linnaeus, 1758",
+  "bron": "api.gbif.org/v1/species/9705453 (opgeslagen kopie 14-12-2026)"
+ },
+ "filters": {
+  "datasetKey": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "country": "NL",
+  "year": "2020,2025",
+  "hasGeospatialIssue": false
+ },
+ "peildata": {
+  "jaarrond": "2026-11-08",
+  "maand": "2026-12-03",
+  "gbif_herhaling": "2026-12-17"
+ },
+ "app": {
+  "jaarlaag": "90 vakken (>=5), som 60.004",
+  "maandlaag": "geen (sp029 ontbreekt in MONTH_MAPS en EXTRA_MONTH_MAPS)",
+  "broedkaart": "BREEDING_MAPS sp029: vakken 782 (163) en 1168 (419) broedparen; bron NIOO-KNAW/SPI-Birds via GBIF, broedseizoen 2023 (niet opnieuw getoetst, andere bron)"
+ },
+ "jaarrond": {
+  "som_app": 60004,
+  "gbif_totaal": 60004,
+  "gbif_maandsom": 60004,
+  "verschil": 0
+ },
+ "maanden": {
+  "app": "geen maandlaag",
+  "gbif": {
+   "1": 5496,
+   "2": 5226,
+   "3": 6869,
+   "4": 7886,
+   "5": 7009,
+   "6": 3888,
+   "7": 3219,
+   "8": 3070,
+   "9": 3914,
+   "10": 4895,
+   "11": 4018,
+   "12": 4514
+  }
+ },
+ "steekproefvakken": {
+  "1037": {
+   "jaarrond": 5552,
+   "gbif_nu": 5194,
+   "verschil_live_min_jaar": -358
+  },
+  "1168": {
+   "jaarrond": 4077,
+   "gbif_nu": 4791,
+   "verschil_live_min_jaar": 714
+  },
+  "1100": {
+   "jaarrond": 3648,
+   "gbif_nu": 3647,
+   "verschil_live_min_jaar": -1
+  },
+  "1102": {
+   "jaarrond": 3621,
+   "gbif_nu": 3286,
+   "verschil_live_min_jaar": -335
+  }
+ },
+ "oordeel": "Jaartotaal sluit exact (60.004). Geen maandlaag in de app; GBIF-maandtotalen apart gerapporteerd (piek april 7.886). Vakken (live min jaarlaag): 1037 −358, 1168 +714, 1100 −1, 1102 −335 (B01-8, zelfde patroon als sp021–sp027). Geen kaartdata of -logica gewijzigd.",
+ "kaartdata_gewijzigd": false,
+ "privacy": "alleen geaggregeerde vaktotalen"
+}
