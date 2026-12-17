@@ -420,16 +420,16 @@ export const LIFE = Object.freeze({
   "breeding": {
    "period": "eind mrt–jul",
    "nest": "Boomholte of nestkast.",
-   "eggs": "gemiddeld 10",
+   "eggs": "meestal 7–13, gemiddeld ca. 10",
    "incubation": "13–15 dagen",
    "fledging": "15–23 dagen; daarna nog 2–3 weken gevoerd",
    "broods": "meestal 1, soms 2",
    "months": "mrt-jul"
   },
-  "diet": "Vooral insecten, larven en spinnen; in de winter ook zaden en aangeboden voer.",
-  "behaviour": "Zoekt acrobatisch op dunne takken; peutert in de winter ook insecten uit rietstengels.",
-  "migration": "Meestal standvogel. Een deel zwerft weg; in het najaar komen ook vogels uit Noord- en Oost-Europa.",
-  "voice": "Zang: hoge, vaak aflopende triller; meerdere varianten."
+  "diet": "In de broedtijd vooral insecten, larven (rupsen), spinnen en andere geleedpotigen. In de winter veel zaden, onder meer van berk, lariks, haagbeuk en Spaanse aak, en pinda’s.",
+  "behaviour": "Zoekt acrobatisch voedsel op dunne takken en twijgen, vaak hoog in de boom; peutert in de winter ook insecten uit rietstengels. Altijd alert: alarmeert vaak als eerste bij katten of roofvogels.",
+  "migration": "Meestal standvogel; sommige vogels zwerven naar België en Frankrijk. Doortrekkers en overwinteraars uit Scandinavië en het Oostzeegebied komen tussen half september en half november, met een piek half oktober; op stuwingspunten soms honderden per dag. De voorjaarstrek (februari–april) is beperkt.",
+  "voice": "Zang: heldere, meestal aflopende triller, die per regio varieert. Daarnaast diverse roepen."
  },
  "sp031": {
   "breeding": {

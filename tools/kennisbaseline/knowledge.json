@@ -5853,6 +5853,28 @@
       "edition": "online soortpagina, gelezen 17-12-2026",
       "checked": "2026-12-17",
       "certainty": "hoog"
+    },
+    "BTO_PIMPEL": {
+      "register": "EU · Verenigd Koninkrijk",
+      "label": "BTO BirdFacts — Blue Tit",
+      "publisher": "British Trust for Ornithology",
+      "url": "https://www.bto.org/learn/about-birds/birdfacts/blue-tit",
+      "scope": "Verenigd Koninkrijk",
+      "confirms": "gewicht volwassen 5e–95e percentiel 9,7–12,2 g (gemiddeld 10,9 g, n=77.569), juveniel 9,6–12 g; legsel meestal 8–10 (2–16); broedduur 13–14 dagen; nestjongen 18–21 dagen; geslachten gelijk, mannetje gemiddeld iets feller",
+      "edition": "online soortpagina, gelezen 17-12-2026",
+      "checked": "2026-12-17",
+      "certainty": "hoog"
+    },
+    "OTT_PIMPEL_LEEFTIJD": {
+      "register": "nieuwe soortreferentie",
+      "label": "Ringers' DigiGuide (Ottenby) — Blue Tit, ageing",
+      "publisher": "Ottenby Bird Observatory",
+      "url": "https://ringersdigiguide.ottenby.se/species/cyanistes-caeruleus/",
+      "scope": "Europa (Zweden), in de hand",
+      "confirms": "postjuveniele rui: lichaam, kleine en middelste dekveren en de meeste grote dekveren (86% alle grote dekveren, Ottenby 2011–2013, n=1516); vaak ook tertials en middelste staartpennen",
+      "edition": "online soortpagina, gelezen 17-12-2026",
+      "checked": "2026-12-17",
+      "certainty": "hoog"
     }
   },
   "sp021": {
@@ -14960,6 +14982,14 @@
           "BZH_PIMPEL"
         ],
         "reliability": "ondersteunend"
+      },
+      {
+        "text": "Zwartblauwe kinvlek, donkere halsband en één witte vleugelstreep.",
+        "sources": [
+          "VB_PIMPEL",
+          "BZH_PIMPEL"
+        ],
+        "reliability": "ondersteunend"
       }
     ],
     "caution": {
@@ -15013,16 +15043,17 @@
         "topic": "geslacht"
       },
       {
-        "text": "Juvenielen hebben een doffere kruin en bleekgele wangen.",
+        "text": "Juvenielen hebben een doffe, blauwgrijze kruin en bleekgele wangen; ze zijn niet op het kleed te seksen. Eerste herfst tot tweede voorjaar: ruigrens tussen de vernieuwde, diepblauwe grote dekveren en de behouden, dofblauwgrijze handpendekveren; de grote dekveren worden meestal allemaal vernieuwd (in de hand, aanvullend).",
         "sources": [
-          "BZH_PIMPEL"
+          "BZH_PIMPEL",
+          "OTT_PIMPEL_LEEFTIJD"
         ],
         "topic": "leeftijd"
       }
     ],
     "voice": [
       {
-        "text": "Heldere zang met een vaak aflopende triller. Het patroon varieert.",
+        "text": "Heldere zang met een meestal aflopende triller; het patroon varieert per regio. Daarnaast diverse roepen.",
         "sources": [
           "VB_PIMPEL"
         ],
@@ -15031,40 +15062,64 @@
     ],
     "basis": {
       "size": {
-        "text": "Vogelbescherming noemt 10,5–12 cm lengte. The Wildlife Trusts geeft 12 cm lengte en 18 cm spanwijdte als typische veldwaarden.",
+        "text": "Vogelbescherming noemt 10,5–12 cm lengte; Blasco-Zumeta & Heinze 11–12 cm. The Wildlife Trusts geeft 12 cm lengte en 18 cm spanwijdte als typische veldwaarden. BTO geeft voor 77.569 volwassen vogels een 5e–95e percentiel van 9,7–12,2 g (VK).",
         "sources": [
           "VB_PIMPEL",
-          "WT_PIMPEL"
+          "BZH_PIMPEL",
+          "WT_PIMPEL",
+          "BTO_PIMPEL"
         ]
-      }
+      },
+      "biometrics": [
+        {
+          "field": "length",
+          "unit": "cm",
+          "display": "ca. 11–12 cm",
+          "values": [
+            {
+              "source": "VB_PIMPEL",
+              "min": 10.5,
+              "max": 12
+            },
+            {
+              "source": "BZH_PIMPEL",
+              "min": 11,
+              "max": 12
+            }
+          ],
+          "note": "Gemiddelde 10,75–12 → ca. 11–12 cm. Een Nederlandse meetreeks ontbreekt."
+        }
+      ]
     },
     "habitat": [
       {
-        "text": "Loofbossen, parken en tuinen. In de winter ook rietkragen.",
+        "text": "Ontbreekt vrijwel nergens waar bomen staan; het talrijkst in oud loofbos op de hoge gronden, ook in dorpen, steden, parken en tuinen. In de winter ook in rietkragen.",
         "sources": [
-          "VB_PIMPEL"
+          "VB_PIMPEL",
+          "SOV_PIMPELMEES"
         ],
         "kind": "nederland"
       }
     ],
     "status": [
       {
-        "text": "Jaarrond in Nederland. In het najaar komen ook vogels uit Scandinavië en het Oostzeegebied.",
+        "text": "Jaarrond in Nederland. Tussen half september en half november komen doortrekkers en overwinteraars uit Scandinavië en het Oostzeegebied, met een piek half oktober.",
         "sources": [
-          "VB_PIMPEL"
+          "VB_PIMPEL",
+          "SOV_PIMPELMEES"
         ],
         "kind": "voorkomen"
       },
       {
         "kind": "aantal",
-        "text": "250.000–400.000 broedparen (2018–2020).",
+        "text": "250.000–400.000 broedparen (2018–2020); geschat wintermaximum 500.000–2.000.000 vogels (2012/13–2014/15) en doortrekmaximum 200.000–1.000.000 (2007/08–2011/12).",
         "sources": [
           "SOV_PIMPELMEES"
         ]
       },
       {
         "kind": "trend",
-        "text": "Het aantal broedvogels nam toe sinds 1990 en ook in de laatste twaalf meetjaren.",
+        "text": "Het aantal broedvogels nam toe sinds 1990 en ook in de laatste twaalf meetjaren. Het aantal wintervogels nam toe sinds 1980, zonder duidelijke verandering in de laatste twaalf jaar.",
         "sources": [
           "SOV_PIMPELMEES"
         ]
@@ -15072,7 +15127,7 @@
     ],
     "life": [
       {
-        "text": "Zoekt vaak voedsel op dunne takken. In de broedtijd eet de soort vooral insecten en andere geleedpotigen.",
+        "text": "Zoekt vaak voedsel op dunne takken. In de broedtijd vooral insecten, rupsen, spinnen en andere geleedpotigen; in de winter veel zaden en pinda’s.",
         "sources": [
           "VB_PIMPEL"
         ],

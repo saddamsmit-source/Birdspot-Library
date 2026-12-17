@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 29,
+  "behandeld": 30,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 29,
-  "technisch_getoetst": 29,
+  "behandeld_met_open_inhoudspunten": 30,
+  "technisch_getoetst": 30,
   "eigenaar_geaccepteerd": 29,
-  "volgende_id": "sp030"
+  "volgende_id": "sp031"
  },
  "batches": [
   {
@@ -461,6 +461,17 @@
    "bewijs": "docs/catalogus/b23/r1/",
    "ci": "64/64 op 446ba3dd8de97e4500fec78b17b7148249c199cd (r2b 1× herhaald, negatieve controle op 87bcdf9)",
    "akkoord": "eigenaar 17-12-2026"
+  },
+  {
+   "id": "B24",
+   "bereik": "sp030",
+   "datum": "2026-12-17",
+   "dossier": "docs/catalogus/CATALOGUS_B24_SP030_2026-12-17_DRAFT.md",
+   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "4683720d0996f2414ab3942fdf8128b9da9f1b5c",
+   "bewijs": "docs/catalogus/b24/",
+   "ci": "zie PR-checks op de B24-eind-SHA"
   }
  ],
  "soorten": {
@@ -1256,6 +1267,34 @@
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B23-R1, eigenaar 17-12-2026)"
+  },
+  "sp030": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2487879, Cyanistes caeruleus ACCEPTED)",
+    "status": "Standvogel, ook doortrekker en wintergast, jaarrond, algemeen, broedvogel, geen Rode Lijst bevestigd (Sovon 250.000–400.000 paren; winter max. 0,5–2 mln; doortrek max. 0,2–1 mln)",
+    "herkenning": "GECORRIGEERD (petje, oogstreep, kinvlek, halsband, onderzijde zonder middenstreep, vleugelstreep; Koolmees-verschil)",
+    "kleden": "Volwassen (gemiddelde geslachtsverschillen, overlap vooral 1e/2e jaar, veld niet betrouwbaar; similarSexes blijft); Juveniel (niet te seksen, rui meestal okt klaar); Jaarling nieuw (ruigrens, staart; in de hand)",
+    "maten": "lengte ca. 11–12 cm (§1.1, basis.biometrics); spanwijdte en gewicht verborgen en ongewijzigd; bronvermelding BTO 9,7–12,2 g (B24-2)",
+    "leefgebied": "GECORRIGEERD (Sovon/VB-verspreiding en aantallen)",
+    "leefwijze": "eieren, voedsel, gedrag, trek en zang gecorrigeerd; periode, broedduur, nestjongen, broedsels, nest bevestigd (B24-3)",
+    "geluid": "zangtekst gecorrigeerd maar niet zichtbaar (opnamen; B20-7, B24-4)",
+    "kennisprofiel": "BIJGEWERKT (keyMarks, detail leeftijd, basis.size/biometrics, habitat, status, life, voice; bronnen BTO_PIMPEL en OTT_PIMPEL_LEEFTIJD nieuw)",
+    "vergelijkingen": "Pimpelmees ↔ Koolmees beide richtingen vóór = na; voorstel b24/VOORSTEL_VERGELIJKING_PIMPELMEES.md",
+    "kaart": "TESTED (maanden 12/12 binnen band; jaarlaag 52.578 tegen GBIF 52.579; vakken 1168 +604, 1037 -288, 1100 +11, 1102 -3; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B24-1",
+    "B24-2",
+    "B24-3",
+    "B24-4",
+    "B24-5",
+    "B24-6",
+    "B24-7",
+    "B01-8"
+   ],
+   "status_catalogus": "TECHNISCH GETOETST (B24, wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [
