@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `4683720d0996f2414ab3942fdf8128b9da9f1b5c` (B23-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp030: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`) en kennisprofiel (`knowledge.json` → `speciesKnowledge.js`, plus nieuwe bronsleutels BTO_PIMPEL en OTT_PIMPEL_LEEFTIJD). Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE**. Teller blijft 29/597 eigenaar geaccepteerd; release HOLD |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B24 `57b031ddbb51de73218c860bd9e9b8a6ed8c4b35` (eigenaar 17-12-2026, §9). Onafhankelijke eindcontrole geslaagd, CI 64/64. 30/597 geaccepteerd |
 
 ## 1. Bronnen (gelezen 17-12-2026)
 
@@ -131,3 +131,15 @@ Route en script als B23 (`b24/script/capture.py`). Vóór = `4683720` (worktree)
 | B01-8 | Vakafwijkingen 1168 (+604), 1037 (−288) | kaartherbouw |
 
 Teller: technisch getoetst **30** · eigenaar geaccepteerd 29 · 0 volledig geverifieerd. Volgende ID: sp031.
+
+## 9. Eigenaarakkoord B24 (17-12-2026)
+
+| | |
+|---|---|
+| Besluit | Eigenaar accepteert B24 sp030 Pimpelmees als **cataloguscheckpoint** op `57b031ddbb51de73218c860bd9e9b8a6ed8c4b35` |
+| Grondslag | Onafhankelijke eindcontrole geslaagd; GitHub 64/64 checks geslaagd op `57b031d` |
+| Gecontroleerd vóór vastleggen | Kop catalogustak = PR-head #490 = `57b031d`; writerclaim Claude actief, alleen deze tak; werkboom schoon |
+| Open (gedocumenteerd) | B24-4 verborgen zangtekst (B20-7); B24-1 en B24-2 maatbeslissing (B20-1); B24-6 afzonderlijk vergelijkingsvoorstel (met B23-7); verder B24-3, B24-5, B24-7 en B01-8 |
+| App | sp030 in de wachtrij voor de volgende geautoriseerde appintegratie (met sp023–sp029). Geen appintegratie in deze ronde |
+| Teller | **30/597 eigenaar geaccepteerd** · 0 volledig geverifieerd · release HOLD |
+| Datawijziging | geen |

@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 30,
   "technisch_getoetst": 30,
-  "eigenaar_geaccepteerd": 29,
+  "eigenaar_geaccepteerd": 30,
   "volgende_id": "sp031"
  },
  "batches": [
@@ -467,11 +467,12 @@
    "bereik": "sp030",
    "datum": "2026-12-17",
    "dossier": "docs/catalogus/CATALOGUS_B24_SP030_2026-12-17_DRAFT.md",
-   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 17-12-2026, na geslaagde onafhankelijke eindcontrole)",
    "release": "HOLD",
    "basis": "4683720d0996f2414ab3942fdf8128b9da9f1b5c",
    "bewijs": "docs/catalogus/b24/",
-   "ci": "zie PR-checks op de B24-eind-SHA"
+   "ci": "64/64 op 57b031ddbb51de73218c860bd9e9b8a6ed8c4b35 (geen herhaalde jobs)",
+   "akkoord": "eigenaar 17-12-2026"
   }
  ],
  "soorten": {
@@ -1294,7 +1295,7 @@
     "B24-7",
     "B01-8"
    ],
-   "status_catalogus": "TECHNISCH GETOETST (B24, wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B24, eigenaar 17-12-2026)"
   }
  },
  "opgeloste_punten": [
@@ -1474,6 +1475,11 @@
    "datum": "2026-12-17",
    "punt": "B23-afronding",
    "besluit": "B23-R1 sp029 Koolmees geaccepteerd als cataloguscheckpoint op 446ba3dd8de97e4500fec78b17b7148249c199cd (onafhankelijke eindcontrole geslaagd, CI 64/64). Gedocumenteerde open punten blijven: maatbeslissing (B23-1, B23-2, B20-1), zichtbaarheid zangtekst (B23-4, B20-7), afzonderlijk vergelijkingsvoorstel (B23-7). sp029 in wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-17",
+   "punt": "B24-afronding",
+   "besluit": "B24 sp030 Pimpelmees geaccepteerd als cataloguscheckpoint op 57b031ddbb51de73218c860bd9e9b8a6ed8c4b35 (onafhankelijke eindcontrole geslaagd, CI 64/64). Gedocumenteerde open punten blijven: verborgen zangtekst (B24-4, B20-7), maatbeslissing (B24-1, B24-2, B20-1), afzonderlijk vergelijkingsvoorstel (B24-6). sp030 in wachtrij voor de volgende geautoriseerde appintegratie"
   }
  ],
  "vast_testadres": {
@@ -1491,7 +1497,8 @@
   "sp026",
   "sp027",
   "sp028",
-  "sp029"
+  "sp029",
+  "sp030"
  ],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028 en sp029 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029 en sp030 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
 }
