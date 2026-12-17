@@ -449,6 +449,17 @@
    "basis": "92529e599fded1a83f2ffdb33f57cc9e9fffea06",
    "bewijs": "docs/catalogus/b23/",
    "ci": "zie PR-checks op de B23-eind-SHA"
+  },
+  {
+   "id": "B23-R1",
+   "bereik": "sp029",
+   "datum": "2026-12-17",
+   "dossier": "docs/catalogus/CATALOGUS_B23_SP029_2026-12-17_DRAFT.md §9",
+   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "6fa576dab58e185eee245d0bd375a05b32005254",
+   "bewijs": "docs/catalogus/b23/r1/",
+   "ci": "zie PR-checks op de B23-R1-eind-SHA"
   }
  ],
  "soorten": {
@@ -1221,8 +1232,8 @@
     "identiteit": "VERIFIED (GBIF 9705453, Parus major ACCEPTED)",
     "status": "Standvogel, ook wintergast, jaarrond, algemeen, broedvogel, geen Rode Lijst bevestigd (Sovon 400.000–700.000 paren; winter max. 1–2 mln; doortrek max. 0,2–1 mln)",
     "herkenning": "GECORRIGEERD (kop en keel, wang, middenstreep, vleugelstreep, witte buitenste staartpennen; Pimpelmees en Zwarte Mees benoemd)",
-    "kleden": "Man (buikstreep veldbruikbaar; glans en halsband vooral in de hand); Vrouw (tussenvormen enkele procenten); Juveniel (niet te seksen); Jaarling nieuw (ruigrens, in de hand)",
-    "maten": "lengte ca. 13–14 cm (§1.1, basis.biometrics); spanwijdte en gewicht verborgen en ongewijzigd (B23-2)",
+    "kleden": "Man (buikstreep veldbruikbaar; glans en halsband vooral in de hand); Vrouw (na de jeugdrui, bij goed zicht op borst en buik; tussenvormen enkele procenten); Juveniel (niet te seksen); Jaarling (ruigrens blauwgerande grote dekveren tegen grijsgerande handpendekveren; soms ruigrens binnen de grote dekveren; in de hand)",
+    "maten": "lengte ca. 13–14 cm (§1.1, basis.biometrics); spanwijdte en gewicht verborgen en ongewijzigd; bronvermelding BTO 16,6–20,8 g (5e–95e percentiel, n=42.606 volwassen) en OIS 16–21 g (B23-2, maatbeslissing open)",
     "leefgebied": "GECORRIGEERD (Sovon/VB-verspreiding en aantallen)",
     "leefwijze": "periode, nest, voedsel, gedrag, trek en zang gecorrigeerd; eieren, broedduur, nestjongen, broedsels bevestigd (B23-3)",
     "geluid": "zangtekst gecorrigeerd maar niet zichtbaar (opnamen; B20-7, B23-4)",
@@ -1243,7 +1254,7 @@
     "B23-8",
     "B01-8"
    ],
-   "status_catalogus": "TECHNISCH GETOETST (B23, wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "TECHNISCH GETOETST (B23-R1, wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [

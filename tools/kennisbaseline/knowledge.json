@@ -5847,9 +5847,9 @@
       "register": "EU · Verenigd Koninkrijk",
       "label": "BTO BirdFacts — Great Tit",
       "publisher": "British Trust for Ornithology",
-      "url": "https://www.bto.org/understanding-birds/birdfacts/great-tit",
+      "url": "https://www.bto.org/learn/about-birds/birdfacts/great-tit",
       "scope": "Verenigd Koninkrijk",
-      "confirms": "gewicht gemiddeld 18,6 g (volwassen en juveniel); legsel meestal 7–9 (2–16); broedduur 13–14 dagen; nestjongen 18–21 dagen; mannetje bredere buikstreep",
+      "confirms": "gewicht volwassen 5e–95e percentiel 16,6–20,8 g (gemiddeld 18,6 g, n=42.606); legsel meestal 7–9 (2–16); broedduur 13–14 dagen; nestjongen 18–21 dagen; mannetje bredere buikstreep",
       "edition": "online soortpagina, gelezen 17-12-2026",
       "checked": "2026-12-17",
       "certainty": "hoog"
@@ -14811,7 +14811,7 @@
     ],
     "detail": [
       {
-        "text": "Mannetje: brede zwarte middenstreep die tussen de poten uitloopt in een brede zwarte vlek, brede zwarte halszijband en glanzende kap. Vrouwtje: smallere streep zonder brede achterbuikvlek, smallere halszijband en mattere kap. Betrouwbaar pas na de eerste rui; enkele procenten blijven tussenvorm en worden niet gesekst.",
+        "text": "Mannetje: brede zwarte middenstreep die tussen de poten uitloopt in een brede zwarte vlek, brede zwarte halszijband en glanzende kap. Vrouwtje: smallere streep zonder brede achterbuikvlek, smallere halszijband en mattere kap. Bruikbaar na de jeugdrui, bij goed zicht op borst en buik; enkele procenten blijven tussenvorm en worden niet gesekst.",
         "sources": [
           "VB_KOOL",
           "OTT_KOOL",
@@ -14821,7 +14821,7 @@
       },
       {
         "topic": "leeftijd",
-        "text": "Jonge Koolmezen hebben een doffe kop, gelige wangen zonder volledige zwarte onderrand en een zwakke buikstreep; ze zijn niet op het kleed te seksen. Eerste herfst tot tweede voorjaar: ruigrens in de grote dekveren en handpendekveren met grijze randen (in de hand).",
+        "text": "Jonge Koolmezen hebben een doffe kop, gelige wangen zonder volledige zwarte onderrand en een zwakke buikstreep; ze zijn niet op het kleed te seksen. Eerste herfst tot tweede voorjaar: ruigrens tussen de vernieuwde, blauwgerande grote dekveren en de behouden, grijsgerande handpendekveren; de grote dekveren worden meestal allemaal vernieuwd, soms ontstaat een ruigrens binnen die groep (in de hand, aanvullend).",
         "sources": [
           "BZH_KOOL",
           "OIS_KOOL",
@@ -14841,7 +14841,7 @@
     ],
     "basis": {
       "size": {
-        "text": "Vogelbescherming noemt 13,5–15 cm lengte; Oiseaux.net en Blasco-Zumeta & Heinze 12–14 cm. Oiseaux.net geeft een spanwijdte van 23–26 cm en 16–21 g; BTO meet gemiddeld 18,6 g (volwassen en juveniel). RSPB noemt 14 cm en 24 cm als typische waarden.",
+        "text": "Vogelbescherming noemt 13,5–15 cm lengte; Oiseaux.net en Blasco-Zumeta & Heinze 12–14 cm. Oiseaux.net geeft een spanwijdte van 23–26 cm en 16–21 g; BTO geeft voor 42.606 volwassen vogels een 5e–95e percentiel van 16,6–20,8 g (VK). RSPB noemt 14 cm en 24 cm als typische waarden.",
         "sources": [
           "VB_KOOL",
           "OIS_KOOL",

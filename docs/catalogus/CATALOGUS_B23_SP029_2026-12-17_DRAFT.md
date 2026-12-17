@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `92529e599fded1a83f2ffdb33f57cc9e9fffea06` (B22-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp029: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`) en kennisprofiel (`knowledge.json` → `speciesKnowledge.js`, plus bronsleutels OIS_KOOL en BTO_KOOL). Vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` ongewijzigd |
-| Status | **TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE**. Teller blijft 28/597 eigenaar geaccepteerd; release HOLD |
+| Status | **TECHNISCH GETOETST · B23-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§9). Teller blijft 28/597 eigenaar geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 17-12-2026)
 
@@ -34,7 +34,7 @@ Legenda: **B** = bevestigd · **C** = gecorrigeerd · **O** = open.
 | `category`, `status`, `statusExtra`, `months`, `frequency`, `breeding`, `redList`, `regions` | standvogel · "Standvogel, ook wintergast · jaarrond" · wintergast · jan–dec · algemeen · ja · geen · bos, stedelijk, agrarisch | **B** | VB ("uiterst talrijke broedvogel", jaarrond, doortrekker en wintergast in zeer groot aantal; overal behalve grote open gebieden); SOV (Rode Lijst: streepje) |
 | `fieldmarks` | "Gele buik met zwarte lengtestreep, zwarte kop en witte wangen." | glanzend zwarte kop en keel, grote witte wang; gele onderzijde met zwarte middenstreep; mosgroene rug, blauwgrijze vleugel met één witte vleugelstreep; **wit in buitenste staartpennen, in vlucht; geen andere mees heeft dat**; tegenover Pimpelmees (blauw petje, oogstreep, geen middenstreep) en Zwarte Mees (kleiner, bleker, witte nekvlek, twee vleugelstrepen, geen middenstreep) | VB_KOOL, VB_PIMPEL, VB_ZWARTE_MEES ("Geen wit in buitenste staartpennen, zoals koolmees wel heeft"; "een stuk kleiner en veel bleker") |
 | `size.length` | 13,5–15 cm | **ca. 13–14 cm** | §1.1: VB 13,5–15, OIS 12–14, BZH 12–14 → 12,5–14,3 → ca. 13–14 (profiel `basis.biometrics`, KV-13/KV-14) |
-| `size.wingspan`, `size.weight` | 22–25 cm · 14–22 g (verborgen: `dimensions` alleen lengte) | **ongewijzigd en verborgen** (O, B23-2) | alleen OIS geeft een bereik (23–26 cm, 16–21 g); BTO alleen gemiddelden (18,6 g); RSPB-pagina zonder maten |
+| `size.wingspan`, `size.weight` | 22–25 cm · 14–22 g (verborgen: `dimensions` alleen lengte) | **ongewijzigd en verborgen** (O, B23-2) | OIS 23–26 cm en 16–21 g; BTO 16,6–20,8 g (5e–95e percentiel, n=42.606 volwassen, VK; gecorrigeerd in R1, §9); RSPB-pagina zonder maten |
 | `plumage.adult_m` | buikstreep met zwarte vlek tussen de poten; rug, vleugelstreep | + kop en keel glanzend blauwzwart; brede zwarte halszijband; **veldbruikbaar: de brede buikstreep bij zicht op borst én buik**; kapglans en halsband subtieler, vooral in de hand | VB, BTO en RSPB (streep breder bij mannetjes); OTT (halszijband, glans, achterbuikvlek); BZH (kop helder blauwzwart, brede band) |
 | `plumage.adult_f` | smallere streep, geen vlek; alleen volwassen; tussenvormen | + smallere halsband, mattere kap; pas na de jeugdrui; **enkele procenten tussenvormen blijven ongeseksd** | OTT, BZH, OIS (smaller en onregelmatiger) |
 | `plumage.juv` | "Doffere kap en vaak gelig getinte wangen." | matzwarte kap, gelige wang zonder volledige zwarte onderrand, zwakke buikstreep; niet op het kleed te seksen | BZH ("yellowish cheek patch without complete black border along lower edge"; "Juveniles cannot be sexed"), OIS (buikstreep nauwelijks aangegeven), OTT |
@@ -124,7 +124,7 @@ Route en script als B22 (`b23/script/capture.py`). Vóór = `92529e5` (worktree)
 | ID | Punt | Eerstvolgende controle |
 |---|---|---|
 | B23-1 | Lengte nu ca. 13–14 cm (§1.1, drie uitgevers); VB alleen 13,5–15. Smalle band, raakt maatnorm B20-1 | eigenaarbesluit B20-1 |
-| B23-2 | Spanwijdte 22–25 cm en gewicht 14–22 g: herkomst onbekend, verborgen via `dimensions`; alleen OIS geeft bereiken (23–26 cm, 16–21 g), BTO alleen gemiddelden | tweede uitgever met bereik |
+| B23-2 | Spanwijdte 22–25 cm en gewicht 14–22 g: herkomst onbekend, verborgen via `dimensions`. Bronvermeldingen: OIS 23–26 cm en 16–21 g; **BTO: 5e–95e percentiel 16,6–20,8 g voor 42.606 volwassen vogels** (VK, levende vogels uit de ringdatabank; gemiddeld 18,6 g). Gecorrigeerd in R1: de eerdere melding 'BTO geeft alleen gemiddelden' was onjuist. De keuze welk gewicht de soortkaart toont, valt onder de open maatbeslissing | eigenaarbesluit maatnorm (B20-1) |
 | B23-3 | Legsel: VB 8–13 (soms 7–15), Sovon meestal 6–12, BTO 7–9 (2–16), OIS meestal 5–12 (tot 18). App houdt VB | eigenaarbesluit |
 | B23-4 | Gewijzigde zangtekst niet zichtbaar door opnamen (B20-7) | besluit B20-7 |
 | B23-5 | Geslacht: in het veld alleen de buikstreep bruikbaar (enkele procenten tussenvormen); kapglans en halsband vooral in de hand | veldliteratuur |
@@ -134,3 +134,29 @@ Route en script als B22 (`b23/script/capture.py`). Vóór = `92529e5` (worktree)
 | B01-8 | Vakafwijkingen 1168 (+714), 1037 (−358), 1102 (−335) | kaartherbouw |
 
 Teller: technisch getoetst **29** · eigenaar geaccepteerd 28 · 0 volledig geverifieerd. Volgende ID: sp030.
+
+## 9. Revisie B23-R1 (17-12-2026)
+
+Opdracht eigenaar: twee correcties uit de onafhankelijke B23-eindcontrole. Herstelpunt `6fa576dab58e185eee245d0bd375a05b32005254` (lokaal = remote = PR-head; geen eerdere revisie op de tak).
+
+| Veld (scherm) | B23 | B23-R1 | Bron |
+|---|---|---|---|
+| `plumage.jaarling` (Herkenning · Jaarling) | "ruigrens tussen vernieuwde grote dekveren met blauwe randen en niet-geruide juveniele veren; handpendekveren met grijze randen …" | ruigrens tussen de vernieuwde, blauwgerande grote dekveren en de behouden, grijsgerande handpendekveren; grote dekveren meestal allemaal vernieuwd, soms blijven de buitenste één tot drie staan (ruigrens binnen de groep); contrast niet altijd makkelijk te zien; volwassen zonder ruigrens; in de hand, aanvullend | BZH ("moult limit between moulted greater coverts, with bluish edges, and juvenile primary coverts, with greyish edges"; postjuveniele rui "inner greater coverts (usually all)"); OTT ageing ("most often" alle GC; "outermost 1-3 GC are occasionally left unmoulted"; contrast "not always easy to detect") |
+| `plumage.adult_f` (Herkenning · Vrouwtje) | "Alleen bij volwassen vogels (na de jeugdrui) met zicht op de buik; …" | "Na de jeugdrui, bij goed zicht op borst en buik; enkele procenten zijn tussenvormen en blijven ongeseksd." Geldt nu ook voor eerstejaars na de jeugdrui | OTT sexing, BZH |
+| Profiel `detail` leeftijd | "ruigrens in de grote dekveren en handpendekveren met grijze randen (in de hand)" | zelfde correctie als Jaarling; bron OTT_KOOL toegevoegd | BZH, OTT |
+| Profiel `detail` geslacht | "Betrouwbaar pas na de eerste rui; …" | "Bruikbaar na de jeugdrui, bij goed zicht op borst en buik; …" | OTT, BZH |
+| `guideReview.note`, profiel `basis.size`, bron BTO_KOOL | "BTO geeft alleen gemiddelden" / "BTO meet gemiddeld 18,6 g" | BTO 5e–95e percentiel 16,6–20,8 g, n=42.606 volwassen (VK); BTO-URL bijgewerkt naar bto.org/learn/about-birds/birdfacts/great-tit; Ottenby-ageingpagina toegevoegd aan `guideReview.sources` | BTO (live 17-12-2026) |
+
+**Niet gewijzigd:** maten op de soortkaart (spanwijdte en gewicht blijven verborgen en ongewijzigd, B23-2), Leefwijze, vergelijkingsdata en suggesties.
+
+| Controle | Uitkomst |
+|---|---|
+| 597-vergelijking t.o.v. `6fa576d` (`b23/r1/diff597.json`) | 597 = 597. Soortrecords: alleen sp029 (`plumage.adult_f`, `plumage.jaarling`, `guideReview`). Kennisprofielen: alleen sp029. Leefwijze, vergelijkingsdata, suggesties (0/597) en kaart gelijk |
+| Schermen 320/390 (`b23/r1/voor`, `b23/r1/na`) | Herkenning: nieuwe Jaarling-tekst en "Na de jeugdrui, bij goed zicht op borst en buik" zichtbaar; Meer kenmerken (geslacht, leeftijd) bijgewerkt; oude zinnen niet meer aanwezig. Overzicht, Leefwijze en Waar vóór = na. 0 paginafouten; overloopmeting vóór = na |
+| Vergelijkingen | Koolmees ↔ Pimpelmees en Koolmees ↔ Zwarte Mees, beide richtingen, 320/390: vastgelegde gegevens gelijk; 5 van 8 pixelgelijk, 3 met een vlak van ≤ 10 × 11 px en kleurverschil 1/255 (anti-aliasing) |
+| Generatoren | `build_knowledge.py --check`: 108 profielen, 532 bronnen, gelijk; KV-13/KV-14 groen |
+| Node | 76/76 PASS |
+| Browser | 13/14 PASS bij de eerste run. `aviandra_month_map` faalde op de bekende flake (r. 106, scroll-assertie na Vogelfotografie → terug), daarna nog 4×; de 5e herhaling slaagde. Dezelfde assertie faalt ook op basis `6fa576d` (2 van 3 runs), dus niet veroorzaakt door R1. Na instrumentatie: offsets vóór en na terugkeer gelijk op alle breedtes (320–1366) |
+| CI | zie PR-checks op de R1-eind-SHA |
+
+Open punten na R1: B23-2 gecorrigeerd en blijft open (maatbeslissing). Overige punten ongewijzigd. Teller blijft 28/597.
