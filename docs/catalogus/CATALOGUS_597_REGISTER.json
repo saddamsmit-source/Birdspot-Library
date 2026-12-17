@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 29,
   "technisch_getoetst": 29,
-  "eigenaar_geaccepteerd": 28,
+  "eigenaar_geaccepteerd": 29,
   "volgende_id": "sp030"
  },
  "batches": [
@@ -444,7 +444,7 @@
    "bereik": "sp029",
    "datum": "2026-12-17",
    "dossier": "docs/catalogus/CATALOGUS_B23_SP029_2026-12-17_DRAFT.md",
-   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD via B23-R1",
    "release": "HOLD",
    "basis": "92529e599fded1a83f2ffdb33f57cc9e9fffea06",
    "bewijs": "docs/catalogus/b23/",
@@ -455,11 +455,12 @@
    "bereik": "sp029",
    "datum": "2026-12-17",
    "dossier": "docs/catalogus/CATALOGUS_B23_SP029_2026-12-17_DRAFT.md §9",
-   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 17-12-2026, na geslaagde onafhankelijke eindcontrole)",
    "release": "HOLD",
    "basis": "6fa576dab58e185eee245d0bd375a05b32005254",
    "bewijs": "docs/catalogus/b23/r1/",
-   "ci": "zie PR-checks op de B23-R1-eind-SHA"
+   "ci": "64/64 op 446ba3dd8de97e4500fec78b17b7148249c199cd (r2b 1× herhaald, negatieve controle op 87bcdf9)",
+   "akkoord": "eigenaar 17-12-2026"
   }
  ],
  "soorten": {
@@ -1254,7 +1255,7 @@
     "B23-8",
     "B01-8"
    ],
-   "status_catalogus": "TECHNISCH GETOETST (B23-R1, wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B23-R1, eigenaar 17-12-2026)"
   }
  },
  "opgeloste_punten": [
@@ -1429,6 +1430,11 @@
    "datum": "2026-12-17",
    "punt": "B22-afronding",
    "besluit": "B22-R1 sp028 Notenkraker geaccepteerd als cataloguscheckpoint op 8ef495f6a7c6f5891de67d6219548c27b5046fb0 (onafhankelijke eindcontrole geslaagd, CI 64/64). B22-1: officiële IOC-tabel plaatst de naamswijziging onder v14.2, Northern Nutcracker geldt ook in v15.1. Gedocumenteerde open punten blijven: maandinstelling (B22-3), kaartbeperking (B22-6), Ulvenhout tegen Udenhout (B22-5). sp028 in wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-17",
+   "punt": "B23-afronding",
+   "besluit": "B23-R1 sp029 Koolmees geaccepteerd als cataloguscheckpoint op 446ba3dd8de97e4500fec78b17b7148249c199cd (onafhankelijke eindcontrole geslaagd, CI 64/64). Gedocumenteerde open punten blijven: maatbeslissing (B23-1, B23-2, B20-1), zichtbaarheid zangtekst (B23-4, B20-7), afzonderlijk vergelijkingsvoorstel (B23-7). sp029 in wachtrij voor de volgende geautoriseerde appintegratie"
   }
  ],
  "vast_testadres": {
@@ -1445,7 +1451,8 @@
   "sp025",
   "sp026",
   "sp027",
-  "sp028"
+  "sp028",
+  "sp029"
  ],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027 en sp028 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028 en sp029 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
 }

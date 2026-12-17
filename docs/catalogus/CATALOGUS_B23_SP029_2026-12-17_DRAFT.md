@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `92529e599fded1a83f2ffdb33f57cc9e9fffea06` (B22-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp029: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`) en kennisprofiel (`knowledge.json` → `speciesKnowledge.js`, plus bronsleutels OIS_KOOL en BTO_KOOL). Vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` ongewijzigd |
-| Status | **TECHNISCH GETOETST · B23-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§9). Teller blijft 28/597 eigenaar geaccepteerd; release HOLD |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B23-R1 `446ba3dd8de97e4500fec78b17b7148249c199cd` (eigenaar 17-12-2026, §10). Onafhankelijke eindcontrole geslaagd, CI 64/64. 29/597 geaccepteerd |
 
 ## 1. Bronnen (gelezen 17-12-2026)
 
@@ -160,3 +160,15 @@ Opdracht eigenaar: twee correcties uit de onafhankelijke B23-eindcontrole. Herst
 | CI | zie PR-checks op de R1-eind-SHA |
 
 Open punten na R1: B23-2 gecorrigeerd en blijft open (maatbeslissing). Overige punten ongewijzigd. Teller blijft 28/597.
+
+## 10. Eigenaarakkoord B23-R1 (17-12-2026)
+
+| | |
+|---|---|
+| Besluit | Eigenaar accepteert B23-R1 sp029 Koolmees als **cataloguscheckpoint** op `446ba3dd8de97e4500fec78b17b7148249c199cd` |
+| Grondslag | Onafhankelijke eindcontrole geslaagd; GitHub 64/64 checks geslaagd op `446ba3d` |
+| Gecontroleerd vóór vastleggen | Kop catalogustak = PR-head #490 = `446ba3d`; writerclaim Claude actief, alleen deze tak; werkboom schoon |
+| Open (gedocumenteerd) | B23-1 en B23-2 (maatbeslissing, samen met B20-1); B23-4 (zichtbaarheid zangtekst, B20-7); B23-7 (afzonderlijk vergelijkingsvoorstel); verder B23-3, B23-5, B23-6, B23-8 en B01-8 |
+| App | sp029 in de wachtrij voor de volgende geautoriseerde appintegratie (met sp023–sp028). Geen appintegratie in deze ronde |
+| Teller | **29/597 eigenaar geaccepteerd** · 0 volledig geverifieerd · release HOLD |
+| Datawijziging | geen |
