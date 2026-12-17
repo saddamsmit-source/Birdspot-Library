@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 30,
+  "behandeld": 31,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 30,
-  "technisch_getoetst": 30,
+  "behandeld_met_open_inhoudspunten": 31,
+  "technisch_getoetst": 31,
   "eigenaar_geaccepteerd": 30,
-  "volgende_id": "sp031"
+  "volgende_id": "sp032"
  },
  "batches": [
   {
@@ -473,6 +473,17 @@
    "bewijs": "docs/catalogus/b24/",
    "ci": "64/64 op 57b031ddbb51de73218c860bd9e9b8a6ed8c4b35 (geen herhaalde jobs)",
    "akkoord": "eigenaar 17-12-2026"
+  },
+  {
+   "id": "B25",
+   "bereik": "sp031",
+   "datum": "2026-12-17",
+   "dossier": "docs/catalogus/CATALOGUS_B25_SP031_2026-12-17_DRAFT.md",
+   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "5aefc77c4d5b4a59fde4605e824002eaa430103c",
+   "bewijs": "docs/catalogus/b25/",
+   "ci": "zie PR-checks op de B25-eind-SHA"
   }
  ],
  "soorten": {
@@ -1296,6 +1307,35 @@
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B24, eigenaar 17-12-2026)"
+  },
+  "sp031": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2487866, Poecile montanus ACCEPTED)",
+    "status": "Standvogel, jaarrond, broedvogel, Rode Lijst Gevoelig bevestigd (Sovon 7.500–12.000 paren; winter max. 30.000–45.000; sterke afname); frequency schaars met kanttekening (B25-5)",
+    "herkenning": "GECORRIGEERD (matte kap, witte wang zonder scherpe overgang, vage kinvlek, armpennenbaan, geen snavelvlek, roep; combinatie en onzekerheid)",
+    "kleden": "Volwassen (geen veldverschil tussen geslachten); Juveniel (doffe kap tot ca. eind sept, zoals Glanskop); Jaarling leeg (B25-3)",
+    "maten": "ongewijzigd; BTO-gewicht als bronvermelding (B25-2)",
+    "leefgebied": "GECORRIGEERD (VB/Sovon; regio agrarisch toegevoegd)",
+    "leefwijze": "nest, voedsel, gedrag, trek en roep gecorrigeerd; broedgegevens bevestigd",
+    "geluid": "roeptekst gecorrigeerd maar niet zichtbaar (alleen zangopname; B20-7, B25-4)",
+    "kennisprofiel": "BIJGEWERKT (summary, caution, critical met percentages, detail, habitat, status, life, voice; bron BTO_MATGLANS_RM nieuw)",
+    "vergelijkingen": "Matkop ↔ Glanskop beide richtingen vóór = na (0 px); voorstel b25/VOORSTEL_VERGELIJKING_MATKOP.md",
+    "kaart": "TESTED (maanden 12/12 binnen band; jaarlaag 1.362 tegen GBIF 1.406; vakken 1039 -47, 1168 +26, 1295 -22, 1229 +1; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B25-1",
+    "B25-2",
+    "B25-3",
+    "B25-4",
+    "B25-5",
+    "B25-6",
+    "B25-7",
+    "B25-8",
+    "B01-8"
+   ],
+   "status_catalogus": "TECHNISCH GETOETST (B25, wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [

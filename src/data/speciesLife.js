@@ -434,16 +434,16 @@ export const LIFE = Object.freeze({
  "sp031": {
   "breeding": {
    "period": "vanaf begin apr",
-   "nest": "Zelf uitgehakte holte in zacht, vermolmd hout, ook in een rottende paal.",
+   "nest": "Het vrouwtje hakt zelf een holte uit in zacht, rottend hout, vaak in oude palen van hekken en afrasteringen; gebruikt zelden een nestkast.",
    "eggs": "7–9",
    "incubation": "13–15 dagen",
    "fledging": "17–20 dagen; daarna nog enige tijd gevoerd",
    "broods": "1"
   },
-  "diet": "Insecten en andere ongewervelden; in de winter ook zaden en vruchten.",
-  "behaviour": "Blijft in de omgeving van het broedgebied; zoekt voedsel in bomen en struiken.",
-  "migration": "Standvogel; in de winter soms in lokale groepjes.",
-  "voice": "Roep: nasaal dèh-dèh, vaak na korte tsi-tsi. Zang: heldere, enigszins langgerekte tjii-tonen."
+  "diet": "Vooral insecten zoals vliegen, gaasvliegen, bijen, wespen, mieren, kevers, bladluizen, vlinders en rupsen. Buiten het broedseizoen ook zaden en vruchten; komt niet vaak op een voedertafel.",
+  "behaviour": "Het territorium is gemiddeld zo’n 7,5 hectare, groot voor een mees. Het mannetje voert het broedende vrouwtje en verdedigt het territorium. In de winter vormen buren territoriale groepjes die samen voedsel zoeken.",
+  "migration": "Standvogel; de verspreiding binnen en buiten het broedseizoen is vrijwel gelijk. Zwerven gebeurt vooral in de herfst.",
+  "voice": "Roep: luid, nasaal en langgerekt ‘dèèh-dèèh-dèèh’, vaak voorafgegaan door een kort ‘tsi-tsi’; nooit het explosieve ‘psie-tjeh’ van de Glanskop. Zang: helder ‘tjii-tjii-tjii’."
  },
  "sp032": {
   "breeding": {
