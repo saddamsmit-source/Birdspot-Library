@@ -7,7 +7,7 @@
 | Basis | `deeec74ec1748b5926ca331d7700c717ae12a34f` (B21-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Soortnaam | Register `volgende_id` sp028 = **Notenkraker** (*Nucifraga caryocatactes*) op de actuele kop; bevestigd |
 | Omvang | Alleen sp028: `species.js` (record) en Leefwijze (`species_life.json` → `speciesLife.js`). Geen kennisprofiel (geen gidsfoto, KB-01). Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **TECHNISCH GETOETST · B22-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§9). Teller blijft 27/597 eigenaar geaccepteerd; release HOLD |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B22-R1 `8ef495f6a7c6f5891de67d6219548c27b5046fb0` (eigenaar 17-12-2026, §10). Onafhankelijke eindcontrole geslaagd, CI 64/64. 28/597 geaccepteerd |
 
 ## 1. Bronnen (gelezen 16-12-2026)
 
@@ -127,7 +127,7 @@ Route en script als B21 (`b22/script/capture.py`). Vóór = `deeec74` (worktree)
 
 | ID | Punt | Eerstvolgende controle |
 |---|---|---|
-| B22-1 | Engelse naam Northern Nutcracker. **Primaire IOC-publicatie rechtstreeks gecontroleerd (R1)**: de tabel English Name Updates vermeldt de wijziging Spotted → Northern Nutcracker bij de afsplitsing van Southern Nutcracker onder **v14.2**; de tabel v15.1 bevat geen nieuwe wijziging. Bronvermelding: "IOC v15.1" (geldende naam) met verwijzing naar de tabel (wijziging v14.2). Het eerdere "14.1" was onjuist | — (vastgelegd; eigenaar kan de versievermelding aanscherpen) |
+| B22-1 | Engelse naam Northern Nutcracker. **Primaire IOC-publicatie rechtstreeks gecontroleerd (R1).** De officiële tabel English Name Updates plaatst de naamswijziging Spotted → Northern Nutcracker (bij de afsplitsing van Southern Nutcracker) onder **v14.2**; de naam Northern Nutcracker geldt ook in **v15.1** (tabel v15.1 zonder nieuwe wijziging). Vastgelegd bij eigenaarakkoord 17-12-2026 | — (vastgelegd) |
 | B22-2 | Spanwijdte 49–53 cm behouden: alleen VB geeft een bereik (OIS 55, één waarde) | tweede primaire uitgever; maatnorm B20-1 |
 | B22-3 | Begin van de invasies: VB "vanaf eind juli–augustus, piek oktober–november"; Sovon "Meestal echter beginnen invasies in oktober en lopen ze na begin november langzaam af" (1968/69 al juli, piek augustus). Trekzin sinds R1: "invasies beginnen meestal in oktober". `months` sep–nov en status ongewijzigd | eigenaarbesluit `months` (apart) |
 | B22-4 | Broedgegevens wijken onderling af: broedduur VB 16–18, Sovon (D) 17–19, VW_CH 18–21, OIS 16–18 (tabel 18) dagen; nestjongen VB 23, Sovon 22–28, VW_CH 23–25 dagen. Geen broedvogel; niet in de app | — (vastgelegd) |
@@ -174,3 +174,16 @@ Open punten na R1:
 - B22-1 en B22-5 aangevuld; B22-3 blijft een apart besluit.
 - Overige punten ongewijzigd.
 - Teller blijft 27/597 eigenaar geaccepteerd.
+
+## 10. Eigenaarakkoord B22-R1 (17-12-2026)
+
+| | |
+|---|---|
+| Besluit | Eigenaar accepteert B22-R1 sp028 Notenkraker als **cataloguscheckpoint** op `8ef495f6a7c6f5891de67d6219548c27b5046fb0` |
+| Grondslag | Onafhankelijke eindcontrole geslaagd; GitHub 64/64 checks geslaagd op `8ef495f` |
+| Gecontroleerd vóór vastleggen | Kop catalogustak = PR-head #490 = `8ef495f`; writerclaim Claude actief, alleen deze tak; werkboom schoon |
+| B22-1 | De officiële IOC-tabel plaatst de naamswijziging onder v14.2; Northern Nutcracker geldt ook in v15.1 (vastgelegd, §8) |
+| Open (gedocumenteerd) | B22-3 maandinstelling sep–nov; B22-6 kaartbeperking (0 records binnen de filters 2020–2025); B22-5 Ulvenhout (nestverslag 1969, Sovon-Nieuws 2008) tegen Udenhout (Sovon-soortpagina); verder B22-2, B22-4, B22-7, B22-8 en B22-9 |
+| App | sp028 in de wachtrij voor de volgende geautoriseerde appintegratie (met sp023–sp027). Geen appintegratie in deze ronde |
+| Teller | **28/597 eigenaar geaccepteerd** · 0 volledig geverifieerd · release HOLD |
+| Datawijziging | geen |

@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 28,
   "technisch_getoetst": 28,
-  "eigenaar_geaccepteerd": 27,
+  "eigenaar_geaccepteerd": 28,
   "volgende_id": "sp029"
  },
  "batches": [
@@ -421,7 +421,7 @@
    "bereik": "sp028",
    "datum": "2026-12-16",
    "dossier": "docs/catalogus/CATALOGUS_B22_SP028_2026-12-16_DRAFT.md",
-   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD via B22-R1",
    "release": "HOLD",
    "basis": "deeec74ec1748b5926ca331d7700c717ae12a34f",
    "bewijs": "docs/catalogus/b22/",
@@ -432,11 +432,12 @@
    "bereik": "sp028",
    "datum": "2026-12-16",
    "dossier": "docs/catalogus/CATALOGUS_B22_SP028_2026-12-16_DRAFT.md §9",
-   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 17-12-2026, na geslaagde onafhankelijke eindcontrole)",
    "release": "HOLD",
    "basis": "87474c4b7e4b8c43e527ff6ca17bb7e02da18ada",
    "bewijs": "docs/catalogus/b22/r1/",
-   "ci": "zie PR-checks op de B22-R1-eind-SHA"
+   "ci": "64/64 op 8ef495f6a7c6f5891de67d6219548c27b5046fb0 (species-data 1× herhaald, bekende flake)",
+   "akkoord": "eigenaar 17-12-2026"
   }
  ],
  "soorten": {
@@ -1177,7 +1178,7 @@
   },
   "sp028": {
    "uitkomst": {
-    "identiteit": "VERIFIED (GBIF 2482613, Nucifraga caryocatactes ACCEPTED); nameEN Northern Nutcracker (IOC v15.1; wijziging in English Name Updates v14.2, primair gecontroleerd in R1)",
+    "identiteit": "VERIFIED (GBIF 2482613, Nucifraga caryocatactes ACCEPTED); nameEN Northern Nutcracker: officiële IOC-tabel plaatst de wijziging onder v14.2, naam geldt ook in v15.1",
     "status": "Schaarse gast, sep–nov, zeldzaam, geen broedvogel, geen Rode Lijst bevestigd (Sovon doortrek max. 1–100, winter max. 0–1); invasiebegin bronconflict (B22-3)",
     "herkenning": "GECORRIGEERD (Gaai-formaat, druppels, egale kruin en vleugels, snavel, witte onderstaart, staartband, vlucht tegenover Gaai, Spreeuw-verwarring)",
     "kleden": "Volwassen + similarSexes + ondersoorten (dik-/dunsnavel, veld moeilijk); Juveniel (rij op grote dekveren, niet altijd); Jaarling (staartpentoppen, dekveren, in de hand)",
@@ -1202,7 +1203,7 @@
     "B22-8",
     "B22-9"
    ],
-   "status_catalogus": "TECHNISCH GETOETST (B22-R1, wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B22-R1, eigenaar 17-12-2026)"
   }
  },
  "opgeloste_punten": [
@@ -1372,6 +1373,11 @@
    "datum": "2026-12-16",
    "punt": "B21-afronding",
    "besluit": "B21-R1 sp027 Raaf geaccepteerd als cataloguscheckpoint op bfbe2abbeceba101f7bed65b947fa6eac05370b6 (onafhankelijke eindcontrole geslaagd, CI 64/64); open punten blijven, waaronder B21-2 (maatbeslissing), B21-10 (bronlijst soortkaart) en de afzonderlijke vergelijkingsvoorstellen (B21-7, B21-8); sp027 in wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-17",
+   "punt": "B22-afronding",
+   "besluit": "B22-R1 sp028 Notenkraker geaccepteerd als cataloguscheckpoint op 8ef495f6a7c6f5891de67d6219548c27b5046fb0 (onafhankelijke eindcontrole geslaagd, CI 64/64). B22-1: officiële IOC-tabel plaatst de naamswijziging onder v14.2, Northern Nutcracker geldt ook in v15.1. Gedocumenteerde open punten blijven: maandinstelling (B22-3), kaartbeperking (B22-6), Ulvenhout tegen Udenhout (B22-5). sp028 in wachtrij voor de volgende geautoriseerde appintegratie"
   }
  ],
  "vast_testadres": {
@@ -1387,7 +1393,8 @@
   "sp024",
   "sp025",
   "sp026",
-  "sp027"
+  "sp027",
+  "sp028"
  ],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026 en sp027 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027 en sp028 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
 }
