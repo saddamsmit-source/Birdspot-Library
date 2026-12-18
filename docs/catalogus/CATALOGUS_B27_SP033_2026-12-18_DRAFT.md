@@ -1,0 +1,108 @@
+# Cataloguscontrole 597 · B27 · sp033 Kuifmees (*Lophophanes cristatus*)
+
+| | |
+|---|---|
+| Opdracht | Eigenaar 18-12-2026: B26-R2 afronden en de volgende soort uit het register (sp033) volgens cataloguswerkwijze §7.1. Geen nieuwe vergelijkingsblokken, kaartdata, kaartlogica of media |
+| Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
+| Basis | `c4e0cffac42780f68c86b29c3efc5178c9e6be17` (B26-afronding). Lokaal = remote = PR-head; werkboom schoon |
+| Omvang | Alleen sp033: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Bronregister: alleen de vier Kuifmees-sleutels (metadata). Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
+| Status | **KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE**. Teller blijft 32/597 eigenaar geaccepteerd; release HOLD |
+
+## 1. Bronnen (gelezen 18-12-2026)
+
+| Code | Bron | Reikwijdte | Leesstatus |
+|---|---|---|---|
+| VB_KUIFMEES | Vogelbescherming, Kuifmees | Nederland | live |
+| SOV_KUIFMEES | Sovon, stats.sovon.nl/stats/soort/14540 | Nederland | live |
+| BZH_KUIFMEES | Blasco-Zumeta & Heinze, 14540 Crested Tit (identificatie, sexing, ageing, rui) | Europa, in de hand | live |
+| BTO BirdFacts Crested Tit | gewicht, broedgegevens, VK-status | VK (Schotland) | live (alleen in `guideReview` en dit dossier) |
+| RSPB_KUIFMEES | RSPB, Crested Tit | **VK (Schotland)** | live; lengte en spanwijdte staan niet meer in de paginatekst |
+| GBIF | species/2487883: *Lophophanes cristatus* (Linnaeus, 1758), ACCEPTED, Paridae | taxonomie | live |
+| ANWB | — | — | **NOT TESTED** (B01-1) |
+
+## 2. Claims per veld (oud → nieuw)
+
+Legenda: **B** = bevestigd · **C** = gecorrigeerd · **O** = open.
+
+| Veld (scherm) | Oud | Nieuw | Bron · vindplaats · populatie / bewijsgrens |
+|---|---|---|---|
+| `nameSci`, `family`, `category`, `status`, `months`, `breeding` | *Lophophanes cristatus* · Mezen · standvogel · "Standvogel · jaarrond" · jan–dec · ja | **B** | GBIF 2487883 (ACCEPTED, Paridae); SOV "echte standvogel", "zelden buiten het broedgebied"; VB |
+| `nameEN` | European Crested Tit | **B** (niet opnieuw tegen IOC getoetst) | — |
+| `redList` | geen | **B** | SOV Rode Lijst-veld "-"; VB: niet op de Rode Lijst, wel op de **Oranje lijst** van Nederlandse broedvogels (niet getoond, B27-5) |
+| `frequency` | vrij-algemeen | **B** | VB: vrij talrijke broedvogel; 13.000–17.000 paren |
+| `regions` | bos | **C: bos, duinen** | SOV: buiten de hoge zandgronden "alleen in de Hollandse duinen" |
+| `fieldmarks` (Overzicht · Snel herkennen) | kleine mees, spitse zwart-witte kuif, zwarte lijn achter lichte wang, donkere keel | **C**: grijsbruin; spitse, zwart-wit geschubde kuif; lichte wang met gebogen zwarte lijn; zwarte keel; kuif kan plat liggen → wangtekening; man en vrouw gelijk; jonge vogels kortere kuif | VB (bruine bovendelen, zwart-witte kop, opzetbare driehoekige kuif, "geen verschil tussen mannetje en vrouwtje"); BZH ("black throat", kuifveren zwart met witte rand, juveniel "short crest"). Grens: platliggende kuif volgt uit "opzetbaar" (VB) en de bestaande vergelijkingstip |
+| `size.length` | ca. 11–12 cm | **B** | §1.1: VB 10,5–12 + BZH 11–12 → gemiddeld 10,75–12 → ca. 11–12 cm |
+| `size.wingspan`, `size.weight` | 17–20 cm · 9–13 g (verborgen) | **ongewijzigd, O** (B27-2) | VB en BZH geven geen spanwijdte of gewicht; BTO 11,5 g (levende vogels, VK); RSPB-waarden niet meer op de pagina |
+| `plumage.adult_m` + badge | hetzelfde veldkleed | **C**: hetzelfde kleed (kuif, wang met zwarte boog, zwarte keel); alleen uiterste vleugelmaten in de hand wijzen op het geslacht. Badge "Man en vrouw lijken op elkaar" blijft | BZH: "sexes alike"; vleugel man > 63 mm, vrouw < 59 mm, alleen bij uitersten. Grens: in de hand |
+| `plumage.juv` | "doorgaans" korte kuif, bruingrijze iris, spitse staartpunten | **C**: korte kuif als veldkenmerk; iris en spitse staartpennen **in de hand** | BZH juveniel: vers kleed, spitse staartpunten, bruingrijze iris, korte kuif. Grens: iris en staart alleen in de hand |
+| `plumage.jaarling` | leeg | **C (nieuw)**: spitse staartpennen, tegen eind herfst meestal gesleten; iris tot ca. februari meestal bruinig; ruigrens als een deel van de grote dekveren is vernieuwd; adult afgerond, roodachtige iris, lange kuif. **In de hand, aanvullend** | BZH eerste jaar / tweede kalenderjaar en adult. Grens: alleen in de hand |
+| `distribution` (Waar) | bossen met veel dennen; naaldbomen en **gemengd bos** met dood hout | **C**: standvogel van naaldbos, vooral door dennen gedomineerd; min of meer gesloten areaal op de hogere zandgronden, daarbuiten alleen Hollandse duinen; verspreiding al tientallen jaren gelijk; 13.000–17.000 broedparen (2018–2020); wintermaximum 40.000–50.000 (2012/13–2014/15). "Gemengd bos" vervalt (geen bron) | SOV (verspreiding, aantallen, "volledig gebonden aan naaldbos, vooral dennen"); VB ("door dennen gedomineerde naaldbossen zijn favoriet"; 13.000–17.000 paren) |
+| `guideReview` | 3 bronnen, 12-11-2026 | 4 bronnen (+ BTO BirdFacts), notitie (lengte, BTO-gewicht, in de hand), datum 18-12-2026; `similarSexes` en `dimensions` ongewijzigd | — |
+| `photoTip` | zijaanzicht, kuif, zwarte boog | **B** | sluit aan op VB/BZH |
+| Leefwijze `period`, `months` | half apr–jul · apr–jul | **B** (O, B27-3) | VB: "half april tot juli". SOV: eileg eind maart–half juni, piek half april–half mei |
+| Leefwijze `eggs` | meestal 4–8 | **C: meestal 4–8, soms tot 11** | VB. SOV doorgaans 5–8; BTO 5–6 (5–8, VK) (B27-3) |
+| Leefwijze `incubation`, `fledging`, `broods` | 13–18 d · 16–22 d (+23–25 d gevoerd) · 1–2 | **B** (O, B27-3) | VB. SOV 15–17 d en 19–21 d; BTO 13–16 d en 20–25 d (VK); 1–2 broedsels bij alle drie |
+| Leefwijze `nest` | holte in zacht dood hout, vaak berk; vrouwtje hakt | **C**: zelf uitgehakte holte in zacht, vermolmd hout, vaak in een dode berk; vrouwtje hakt; soms nestkast | VB (dode berken, hout "zacht genoeg", vrouwtje hakt uit); SOV (vermolmd hout, "soms in een nestkast") |
+| Leefwijze `diet` | ongewervelden; winter zaden naaldbomen en bessen | **C**: bessen gespecificeerd als meidoorn en lijsterbes | VB |
+| Leefwijze `behaviour` | druk door takken en boomtoppen; winter met andere mezen | **C**: zoekt voedsel klimmend langs stammen en hangend aan takken, vooral in naaldbomen; legt in herfst en winter voorraden aan; winter in groepsterritoria. "Sluit zich bij andere mezen aan" vervalt (niet in de bronnen gevonden) | RSPB en BTO (foerageren, voedselvoorraad; VK-bronnen, gedrag niet regiogebonden); SOV (groepsterritoria in de winter) |
+| Leefwijze `migration` | standvogel; jongen zwerven na het broeden | **C**: echte standvogel, zelden buiten het broedgebied; alleen jonge vogels vormen in nazomer en winter zwervende groepjes | VB ("Alleen jonge vogels vormen in de winter zwervende groepjes"); SOV |
+| Leefwijze `voice` | trillende brr-dr-dr-roep met hoge zi-tonen | **C**: roep scherp trillend; zang = schelle, ratelende roepjes 'brr-dr-dr-dr' en hoog 'zi-zi-zu-zi' | VB (de klanknabootsingen staan bij de zang, niet bij de roep). **Niet zichtbaar** (B27-4) |
+| Profiel `summary`, `caution`, `detail` (geslacht, leeftijd) | — | afgestemd op het record; leeftijd en geslacht als in-de-handkenmerken benoemd | BZH, VB |
+| Profiel `habitat`, `status` (voorkomen, **aantal**, **trend**), `life`, `voice`, `basis.size` | habitat "naald- en gemengd bos"; status alleen voorkomen; size-tekst met RSPB-waarden | habitat naaldbos/dennen; aantal en trend nieuw (SOV broedvogeltrend sinds 1990 en laatste 12 jaar: "geen significante aantalsverandering"; na een toename tot ca. 1985 "neigingen tot afname"); size-tekst alleen met VB en BZH | SOV, VB, BZH. `keyMarks`, `critical`, `similar` ongewijzigd |
+| Bronregister | RSPB_KUIFMEES scope "Nederland" | **C**: register "EU · Verenigd Koninkrijk", scope "Verenigd Koninkrijk (Schotland)", editie met hercontrole; `checked` 18-12-2026 voor de vier Kuifmees-sleutels | BTO en RSPB: soort in het VK beperkt tot Noord-Schotland |
+
+## 3. Bestaande vergelijkingen (beide richtingen, 320/390)
+
+| Paar | Route | Inhoud | Oordeel |
+|---|---|---|---|
+| sp033 → sp031 | eerste suggestie Matkop | Kruin / Wang; tip juveniele korte kuif | juist, in lijn met de nieuwe tekst |
+| sp031 → sp033 | "Wijzig soort" → Kuifmees | idem | idem |
+| sp033 → sp032 | "Wijzig soort" → Glanskop | Kruin / Wang; tip platte kuif | juist |
+| sp032 → sp033 | "Wijzig soort" → Kuifmees | idem | idem |
+
+- Vastgelegde vergelijkingsgegevens vóór = na in alle acht opnamen (`b27/voor|na/vergelijking-*.json`).
+- Schermen: 7 van 8 pixelgelijk. sp033 → sp031 op 390 px wijkt alleen af in de rolknoppenbalk, maximaal 2/255 kleurverschil (anti-aliasing, zoals in B26).
+- Geen nieuw vergelijkingsblok. Het profiel noemt in `critical` "gespikkelde kuif" naast "geschubde kuif" in het record; dat is geen inhoudelijke tegenspraak en blijft staan.
+
+## 4. Schermbewijs (lokaal Chromium, 320 en 390)
+
+Route: Soorten → zoeken "Kuifmees" → lijstrij sp033 → soortkaart → tab (`b27/script/capture.py`; opent ook de accordeons onder Leefwijze). Vóór = `c4e0cff` (worktree), na = kandidaat.
+
+| Scherm | Na (320 en 390) |
+|---|---|
+| Overzicht | nieuwe Snel herkennen (geschubde kuif, platte kuif → wang, man = vrouw, jonge vogel korte kuif); lengte ca. 11–12 cm ongewijzigd |
+| Herkenning | Volwassen (geslacht in de hand), Juveniel (iris en staart in de hand), **Jaarling nieuw**; Meer kenmerken met nieuwe Let op en detail; Zang en roep: alleen zangopname, geen tekst (B20-7) |
+| Leefwijze | eieren, nest, voedsel, gedrag, trek nieuw; Status en trend met aantal en trend nieuw |
+| Waar | nieuwe verspreidingstekst; leefgebied + Duinen; kaart gelijk |
+| Onzichtbaar | "brr-dr" en "zi-zi" op geen scherm, vóór noch na (B27-4); bronlabels en `guideReview` niet getoond (B26-6) |
+| Overloop / fouten | 0 paginafouten vóór en na; overloopmeting vóór = na op alle tabbladen |
+
+## 5. Kaart
+
+Buiten deze ronde: kaartdata en -logica ongewijzigd (597-diff: kaart gelijk). Geen nieuwe GBIF-controle uitgevoerd; volgt bij de kaartherbouw (B01-8).
+
+## 6. Controles
+
+| Controle | Uitkomst |
+|---|---|
+| 597-vergelijking t.o.v. `c4e0cff` (`b27/diff597.json`) | 597 = 597. Soortrecords: alleen sp033 (`regions`, `fieldmarks`, `plumage.adult_m`, `plumage.juv`, `plumage.jaarling`, `guideReview.date/sources/note`, `distribution`). Leefwijze en kennisprofielen: alleen sp033. Bronregister: VB_KUIFMEES, BZH_KUIFMEES, SOV_KUIFMEES, RSPB_KUIFMEES. Vergelijkingsdata, suggesties (0/597) en kaart gelijk |
+| Generatoren | `build_knowledge.py --check`: 108 profielen, 535 bronnen, gelijk. `build_life.py`: alleen sp033 |
+| Node | 76/76 PASS |
+| Browser | 14/14 PASS. Bij de laatste zes tests liepen per vergissing twee reeksen tegelijk (alle PASS, behalve één `aviandra_month_map`-run). `aviandra_month_map` faalde daarna nog twee keer los op de bekende flake (r. 106, scroll-assertie; ook op basiscommits, B23-R1) en slaagde bij de derde losse herhaling |
+| CI | zie PR-checks op de B27-eind-SHA |
+
+## 7. Open punten B27
+
+| ID | Punt | Eerstvolgende controle |
+|---|---|---|
+| B27-1 | Gedrag (foerageren, voedselvoorraad) steunt op VK-bronnen (RSPB, BTO); geen Nederlandse bron voor dit onderdeel | NL-bron |
+| B27-2 | Spanwijdte 17–20 cm en gewicht 9–13 g: niet in VB of BZH; RSPB-waarden niet meer op de pagina; verborgen. BTO 11,5 g (VK) als bronvermelding | maatbesluit B20-1 |
+| B27-3 | Broedgegevens: eileg VB half april–juli tegen SOV eind maart–half juni; eieren VB 4–8 (tot 11), SOV 5–8, BTO 5–6 (5–8); broedduur VB 13–18, SOV 15–17, BTO 13–16; nestjongen VB 16–22, SOV 19–21, BTO 20–25. App houdt VB | eigenaarbesluit |
+| B27-4 | Roep- en zangtekst niet zichtbaar door de zangopname (B20-7) | besluit B20-7 |
+| B27-5 | VB noemt de Oranje lijst; de app kent daarvoor geen veld | ontwerpbesluit |
+| B27-6 | `nameEN` niet opnieuw tegen IOC getoetst | volgende taxonomiecontrole |
+| B27-7 | Leesstatus: ANWB NOT TESTED | — |
+| B01-8 | Kaart in deze ronde niet opnieuw tegen GBIF getoetst | kaartherbouw |
+
+Teller: technisch getoetst **33** · eigenaar geaccepteerd 32 · 0 volledig geverifieerd. Volgende ID: sp034.

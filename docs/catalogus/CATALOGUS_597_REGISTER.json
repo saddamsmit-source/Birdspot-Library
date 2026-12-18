@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 32,
+  "behandeld": 33,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 32,
-  "technisch_getoetst": 32,
+  "behandeld_met_open_inhoudspunten": 33,
+  "technisch_getoetst": 33,
   "eigenaar_geaccepteerd": 32,
-  "volgende_id": "sp033"
+  "volgende_id": "sp034"
  },
  "batches": [
   {
@@ -533,6 +533,17 @@
    "bewijs": "docs/catalogus/b26/r2/",
    "ci": "64/64 op 232b57aed6fcc525f1202c8887d3a249f7fd159a (herhaalde jobs: browser 1× herstart na time-out splash-knop in test_signature_phase2; species-data 2× herstart na instabiele thumbnail-assert sp092 in test_personal_guide; beide losstaand van de gewijzigde data)",
    "akkoord": "eigenaar 18-12-2026"
+  },
+  {
+   "id": "B27",
+   "bereik": "sp033",
+   "datum": "2026-12-18",
+   "dossier": "docs/catalogus/CATALOGUS_B27_SP033_2026-12-18_DRAFT.md",
+   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "c4e0cffac42780f68c86b29c3efc5178c9e6be17",
+   "bewijs": "docs/catalogus/b27/",
+   "ci": "zie PR-checks op de B27-eind-SHA"
   }
  ],
  "soorten": {
@@ -1414,6 +1425,34 @@
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B26-R2 op 232b57aed6fcc525f1202c8887d3a249f7fd159a, eigenaar 18-12-2026)"
+  },
+  "sp033": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2487883, Lophophanes cristatus ACCEPTED, Paridae)",
+    "status": "Echte standvogel, jaarrond, broedvogel, niet op de Rode Lijst (VB: Oranje lijst, B27-5); Sovon 13.000–17.000 paren (2018–2020), winter max. 40.000–50.000; trend sinds 1990 en laatste 12 jaar geen significante verandering; frequency vrij-algemeen bevestigd",
+    "herkenning": "GECORRIGEERD (grijsbruin, geschubde kuif, wang met zwarte boog, zwarte keel; platte kuif → wangtekening; man = vrouw; jonge vogel korte kuif)",
+    "kleden": "Volwassen (geslacht alleen via uiterste vleugelmaten in de hand); Juveniel (korte kuif in het veld; iris en staart in de hand); Jaarling nieuw (in de hand)",
+    "maten": "lengte ca. 11–12 cm bevestigd (§1.1); spanwijdte en gewicht verborgen, BTO 11,5 g als bronvermelding (B27-2)",
+    "leefgebied": "GECORRIGEERD (naaldbos/dennen; hogere zandgronden en Hollandse duinen; regio duinen toegevoegd; 'gemengd bos' vervallen)",
+    "leefwijze": "eieren, nest, voedsel, gedrag, trek en geluid gecorrigeerd; periode, broedduur, nestjongen en broedsels bevestigd (B27-3)",
+    "geluid": "roep en zang gecorrigeerd maar niet zichtbaar (alleen zangopname; B20-7, B27-4)",
+    "kennisprofiel": "BIJGEWERKT (summary, caution, detail, habitat, status met aantal en trend, life, voice, basis.size); keyMarks, critical en similar ongewijzigd; RSPB_KUIFMEES scope naar VK (Schotland)",
+    "vergelijkingen": "Kuifmees ↔ Matkop en Kuifmees ↔ Glanskop beide richtingen: data vóór = na; 7/8 schermen pixelgelijk, 1 rolbalk 2/255",
+    "kaart": "NIET OPNIEUW GETOETST (buiten deze opdracht; data en logica ongewijzigd; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B27-1",
+    "B27-2",
+    "B27-3",
+    "B27-4",
+    "B27-5",
+    "B27-6",
+    "B27-7",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B27, wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [

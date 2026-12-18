@@ -2781,7 +2781,7 @@
       "edition": "Online bron",
       "scope": "Nederland",
       "confirms": "Herkenning, geluid, leefgebied en leefwijze",
-      "checked": "2026-11-12",
+      "checked": "2026-12-18",
       "certainty": "hoog",
       "publisher": "Vogelbescherming Nederland"
     },
@@ -2792,7 +2792,7 @@
       "edition": "Online bron",
       "scope": "Europa",
       "confirms": "Veldkenmerken, leeftijd, geslacht en lengte",
-      "checked": "2026-11-12",
+      "checked": "2026-12-18",
       "certainty": "hoog",
       "publisher": "Blasco-Zumeta & Heinze"
     },
@@ -2803,7 +2803,7 @@
       "edition": "Online bron",
       "scope": "Nederland",
       "confirms": "Verspreiding en seizoensvoorkomen",
-      "checked": "2026-11-12",
+      "checked": "2026-12-18",
       "certainty": "hoog",
       "publisher": "Sovon Vogelonderzoek Nederland"
     },
@@ -4282,13 +4282,13 @@
       "publisher": "British Birds"
     },
     "RSPB_KUIFMEES": {
-      "register": "NL07",
+      "register": "EU · Verenigd Koninkrijk",
       "label": "RSPB — Kuifmees",
       "url": "https://www.rspb.org.uk/birds-and-wildlife/crested-tit/",
-      "edition": "online bron, geraadpleegd 14-11-2026",
-      "scope": "Nederland",
+      "edition": "online bron, geraadpleegd 14-11-2026; op 18-12-2026 opnieuw opgevraagd: lengte en spanwijdte staan niet meer in de paginatekst (B27)",
+      "scope": "Verenigd Koninkrijk (Schotland)",
       "confirms": "lengte 11,5 cm en spanwijdte 17–20 cm; koptekening",
-      "checked": "2026-11-14",
+      "checked": "2026-12-18",
       "certainty": "hoog",
       "publisher": "RSPB"
     },
@@ -20937,7 +20937,7 @@
   },
   "sp033": {
     "summary": {
-      "text": "Kleine mees met een spitse zwart-witte kuif, een gebogen zwarte lijn achter de lichte wang en een donkere keel.",
+      "text": "Kleine grijsbruine mees met een spitse, zwart-wit geschubde kuif, een lichte wang met een gebogen zwarte lijn erachter en een zwarte keel.",
       "sources": [
         "VB_KUIFMEES",
         "BZH_KUIFMEES"
@@ -20970,9 +20970,10 @@
       }
     ],
     "caution": {
-      "text": "Een korte kuif kan bij een jonge vogel passen. Controleer de kuifhouding, de iris en waar zichtbaar de staartpunten voordat je leeftijd toekent.",
+      "text": "Een korte kuif past bij een jonge vogel, maar ook een volwassen vogel kan de kuif plat houden. Iris en staartpunten zijn alleen bij vogels in de hand bruikbaar voor de leeftijd; ken in het veld geen leeftijd toe op de kuif alleen.",
       "sources": [
-        "BZH_KUIFMEES"
+        "BZH_KUIFMEES",
+        "VB_KUIFMEES"
       ]
     },
     "critical": [
@@ -21007,14 +21008,15 @@
     ],
     "detail": [
       {
-        "text": "Mannetje en vrouwtje hebben hetzelfde veldkleed. De lichte wang, zwarte wangboog en kuif zijn bij beide zichtbaar.",
+        "text": "Mannetje en vrouwtje hebben hetzelfde kleed. Alleen uiterste vleugelmaten in de hand wijzen op het geslacht.",
         "sources": [
-          "BZH_KUIFMEES"
+          "BZH_KUIFMEES",
+          "VB_KUIFMEES"
         ],
         "topic": "geslacht"
       },
       {
-        "text": "In vers juveniel kleed is de kuif korter, de iris bruingrijs en zijn de staartpunten spitser dan bij volwassen vogels.",
+        "text": "Een juveniel heeft een korte kuif. In de hand: bruingrijze iris en spitse staartpennen; eerstejaars houden tot ongeveer februari meestal een bruinige iris en soms een ruigrens in de grote dekveren. Volwassen vogels hebben afgeronde staartpennen, een roodachtige iris en een lange kuif.",
         "sources": [
           "BZH_KUIFMEES"
         ],
@@ -21023,7 +21025,7 @@
     ],
     "voice": [
       {
-        "text": "De roep klinkt scherp en trillend, vaak als een korte ratel.",
+        "text": "De roep klinkt scherp en trillend. De zang combineert schelle, ratelende roepjes: ‘brr-dr-dr-dr’ en een hoog ‘zi-zi-zu-zi’.",
         "sources": [
           "VB_KUIFMEES"
         ],
@@ -21052,9 +21054,8 @@
         }
       ],
       "size": {
-        "text": "RSPB vermeldt 11,5 cm lengte en 17–20 cm spanwijdte. De twee bronwaarden voor de lengteraming staan hieronder.",
+        "text": "De lengteraming volgt uit de twee bronwaarden hieronder: Vogelbescherming 10,5–12 cm en Blasco-Zumeta & Heinze 11–12 cm.",
         "sources": [
-          "RSPB_KUIFMEES",
           "VB_KUIFMEES",
           "BZH_KUIFMEES"
         ]
@@ -21062,7 +21063,7 @@
     },
     "habitat": [
       {
-        "text": "Vooral in dennenrijke naaldbossen en gemengde bossen met veel naaldbomen.",
+        "text": "Volledig gebonden aan naaldbos, vooral door dennen gedomineerd bos. Een min of meer gesloten verspreiding op de hogere zandgronden; daarbuiten alleen in de Hollandse duinen.",
         "sources": [
           "VB_KUIFMEES",
           "SOV_KUIFMEES"
@@ -21072,33 +21073,51 @@
     ],
     "status": [
       {
-        "text": "Nederlandse broedvogel die het hele jaar in geschikt bos voorkomt.",
+        "text": "Echte standvogel die het hele jaar in het broedgebied blijft en er zelden buiten komt.",
         "sources": [
           "VB_KUIFMEES",
           "SOV_KUIFMEES"
         ],
         "kind": "voorkomen"
+      },
+      {
+        "text": "13.000–17.000 broedparen (2018–2020); geschat wintermaximum 40.000–50.000 vogels (2012/13–2014/15). Niet op de Rode Lijst.",
+        "sources": [
+          "SOV_KUIFMEES",
+          "VB_KUIFMEES"
+        ],
+        "kind": "aantal"
+      },
+      {
+        "text": "Sinds 1990 en over de laatste twaalf jaar geen significante verandering in het aantal broedvogels. Na een toename tot ongeveer 1985 groeit het aantal niet verder, met neigingen tot afname.",
+        "sources": [
+          "SOV_KUIFMEES",
+          "VB_KUIFMEES"
+        ],
+        "kind": "trend"
       }
     ],
     "life": [
       {
-        "text": "Eet vooral insecten en andere ongewervelden en in de winter ook zaden van naaldbomen.",
+        "text": "Eet vooral insecten en andere ongewervelden; in de winter ook zaden van naaldbomen en bessen van meidoorn en lijsterbes.",
         "sources": [
           "VB_KUIFMEES"
         ],
         "kind": "voedsel"
       },
       {
-        "text": "Het vrouwtje hakt vaak een nestholte uit in zacht, vermolmd hout.",
+        "text": "Het vrouwtje hakt een nestholte uit in zacht, vermolmd hout, vaak in een dode berk; soms in een nestkast. Eén tot twee broedsels.",
         "sources": [
-          "VB_KUIFMEES"
+          "VB_KUIFMEES",
+          "SOV_KUIFMEES"
         ],
         "kind": "broeden"
       },
       {
-        "text": "Volwassen vogels blijven doorgaans in hun broedgebied. Jonge vogels kunnen na de broedtijd en in de winter rondzwerven.",
+        "text": "Echte standvogel. Alleen jonge vogels vormen in de nazomer en winter zwervende groepjes.",
         "sources": [
-          "VB_KUIFMEES"
+          "VB_KUIFMEES",
+          "SOV_KUIFMEES"
         ],
         "kind": "trek"
       }
