@@ -1,0 +1,22 @@
+{
+ "390": {
+  "bos": {
+   "sp021_rijen": 1,
+   "chip_actief": "true"
+  },
+  "stedelijk": {
+   "sp021_rijen": 1,
+   "chip_actief": "true"
+  }
+ },
+ "320": {
+  "bos": {
+   "sp021_rijen": 1,
+   "chip_actief": "true"
+  },
+  "stedelijk": {
+   "sp021_rijen": 1,
+   "chip_actief": "true"
+  }
+ }
+}

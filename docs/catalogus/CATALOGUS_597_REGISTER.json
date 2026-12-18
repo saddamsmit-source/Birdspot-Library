@@ -1,0 +1,1759 @@
+{
+ "spoor": "Cataloguscontrole 597 (eigenaaropdracht 07-12-2026); los van F3-R01…R47 en F3-REV2",
+ "basis": {
+  "versie": "1.27.179",
+  "sha": "9a9019143dd6a8fc8082ab2020f9196051b8f8f7",
+  "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
+ },
+ "tellers": {
+  "behandeld": 34,
+  "totaal": 597,
+  "inhoudelijk_geverifieerd": 0,
+  "behandeld_met_open_inhoudspunten": 34,
+  "technisch_getoetst": 34,
+  "eigenaar_geaccepteerd": 33,
+  "volgende_id": "sp035"
+ },
+ "batches": [
+  {
+   "id": "B01",
+   "bereik": "sp001–sp004",
+   "datum": "2026-12-07",
+   "dossier": "docs/catalogus/CATALOGUS_B01_SP001-SP004_2026-12-07_DRAFT.md",
+   "status": "GEACCEPTEERD ALS WERKCHECKPOINT",
+   "revisie": "R1 · 07-12-2026",
+   "akkoord": "eigenaar 07-12-2026 12:10 op 9a6e6e70a00f8ddc9f41971afd5be56a13a86e8a",
+   "release": "HOLD",
+   "ci": "50/50 GitHub-checks geslaagd op 9a6e6e70a00f8ddc9f41971afd5be56a13a86e8a"
+  },
+  {
+   "id": "B02",
+   "bereik": "sp005–sp007",
+   "datum": "2026-12-07",
+   "dossier": "docs/catalogus/CATALOGUS_B02_SP005-SP007_2026-12-07_DRAFT.md",
+   "status": "GEACCEPTEERD ALS WERKCHECKPOINT",
+   "revisie": "R1 · 07-12-2026",
+   "akkoord": "eigenaar 07-12-2026 15:10 op 6aa21153795ca3526603eff3f88b3cd8a6813226",
+   "ci": "64/64 GitHub-checks geslaagd op 6aa21153795ca3526603eff3f88b3cd8a6813226",
+   "release": "HOLD"
+  },
+  {
+   "id": "B03",
+   "bereik": "sp008–sp009",
+   "datum": "2026-12-07",
+   "dossier": "docs/catalogus/CATALOGUS_B03_SP008-SP009_2026-12-07_DRAFT.md",
+   "status": "GEACCEPTEERD ALS WERKCHECKPOINT",
+   "release": "HOLD",
+   "behandelt": [
+    "B02-7",
+    "B02-9"
+   ],
+   "revisie": "R1 · 07-12-2026",
+   "akkoord": "eigenaar 07-12-2026 18:28 op dca9065bb5feb934bfcf67f0f9e76dc593a2d151",
+   "ci": "64/64 GitHub-checks geslaagd op dca9065bb5feb934bfcf67f0f9e76dc593a2d151",
+   "na_akkoord": "B03-5 gesloten (LfU Bayern, LBV)"
+  },
+  {
+   "id": "B04",
+   "bereik": "sp010",
+   "datum": "2026-12-07",
+   "dossier": "docs/catalogus/CATALOGUS_B04_SP010_2026-12-07_DRAFT.md",
+   "status": "GEACCEPTEERD ALS WERKCHECKPOINT",
+   "release": "HOLD",
+   "revisie": "R1 · 08-12-2026",
+   "akkoord": "eigenaar 08-12-2026 op f259f18663c33fda012e9118cbf36c3fb9f33301",
+   "ci": "64/64 GitHub-checks geslaagd op f259f18663c33fda012e9118cbf36c3fb9f33301 (incl. r2b)",
+   "open": [
+    "B04-4 (bredere lijstcontrole)"
+   ],
+   "naar_B05": [
+    "B04-10",
+    "B04-12"
+   ]
+  },
+  {
+   "id": "B05",
+   "bereik": "sp011",
+   "datum": "2026-12-08",
+   "dossier": "docs/catalogus/CATALOGUS_B05_SP011_2026-12-08_DRAFT.md",
+   "status": "GEACCEPTEERD ALS WERKCHECKPOINT",
+   "release": "HOLD",
+   "behandelt": [
+    "B04-10",
+    "B04-12"
+   ],
+   "revisie": "R1 · 08-12-2026",
+   "akkoord": "eigenaar 08-12-2026 op 5aa10c08aaec5c17d19f92ee235e99f68882171f",
+   "ci": "64/64 GitHub-checks geslaagd op 5aa10c08aaec5c17d19f92ee235e99f68882171f",
+   "na_akkoord": "B05-4 lokale steekproefgemiddelden Doñana (Palomino 2016, tabel 1, naar Sergio et al. 2007); jaarling iris derde kalenderjaar"
+  },
+  {
+   "id": "B06",
+   "bereik": "sp012",
+   "datum": "2026-12-08",
+   "dossier": "docs/catalogus/CATALOGUS_B06_SP012_2026-12-08_DRAFT.md",
+   "status": "GEACCEPTEERD als werkcheckpoint",
+   "release": "HOLD",
+   "basis": "b62b90f",
+   "revisie": "R1 · 08-12-2026",
+   "ci_b06": "64/64 op a2932c026aac53de24aecc1a983f10b53dbae9a6",
+   "behandelt": [
+    "B06-1",
+    "B06-2",
+    "B06-3",
+    "B06-4",
+    "B06-5",
+    "B06-6",
+    "B06-8"
+   ],
+   "akkoord": "08-12-2026 · eigenaar",
+   "ci": "64/64 op 4c10fda1e68666378c898caebc6c49194650f112"
+  },
+  {
+   "id": "B07",
+   "bereik": "sp013",
+   "datum": "2026-12-08",
+   "dossier": "docs/catalogus/CATALOGUS_B07_SP013_2026-12-08_DRAFT.md",
+   "status": "GEACCEPTEERD als werkcheckpoint",
+   "release": "HOLD",
+   "basis": "4c10fda1e68666378c898caebc6c49194650f112",
+   "revisie": "R1 · 08-12-2026",
+   "ci_b07": "64/64 op 57e673c5312f13a1998eac82174144a5ec409cdf",
+   "akkoord": "09-12-2026 · eigenaar, na onafhankelijke controle B07-R1",
+   "ci": "64/64 op e37343aefad0aeb0a77e37bf394052edb7670995",
+   "afronding": "e37343a: twee bronpreciseringen (volwassen subterminale band; vrouwtjes-hoeroep Bijlsma)"
+  },
+  {
+   "id": "B08",
+   "bereik": "sp014",
+   "datum": "2026-12-09",
+   "dossier": "docs/catalogus/CATALOGUS_B08_SP014_2026-12-09_DRAFT.md",
+   "status": "GEACCEPTEERD als werkcheckpoint",
+   "release": "HOLD",
+   "basis": "e37343aefad0aeb0a77e37bf394052edb7670995",
+   "akkoord": "09-12-2026 · eigenaar, na onafhankelijke controle",
+   "werkcheckpoint": "6574c346d5fb465dc8312bf0ff19ba9740b0cfa6",
+   "afronding": "erven/dorpsranden (BIJ12 §1.4), legselformulering, kaartduiding 1039/1103"
+  },
+  {
+   "id": "B09",
+   "bereik": "sp015",
+   "datum": "2026-12-09",
+   "dossier": "docs/catalogus/CATALOGUS_B09_SP015_2026-12-09_DRAFT.md",
+   "status": "GEACCEPTEERD — werkcheckpoint e401f22066276bfeecfa9a9b99388f4e66299dc8 (B09-R1)",
+   "release": "HOLD",
+   "basis": "6574c346d5fb465dc8312bf0ff19ba9740b0cfa6",
+   "revisie": "R1 · 09-12-2026",
+   "ci_b09": "64/64 op b8b9c5300b4cb5594d931722581d75e8b96631c7",
+   "ci_r1": "64/64 op e401f22 na één herhaling van mobile-field-qa"
+  },
+  {
+   "id": "B10",
+   "bereik": "sp016",
+   "datum": "2026-12-09",
+   "dossier": "docs/catalogus/CATALOGUS_B10_SP016_2026-12-09_DRAFT.md",
+   "status": "GEACCEPTEERD — werkcheckpoint 18b63ea56e6d73a1c10920c7f585fb9178ea661c (afronding in B11, dossier §12)",
+   "release": "HOLD",
+   "basis": "e401f22066276bfeecfa9a9b99388f4e66299dc8",
+   "ci": "64/64 op 18b63ea na één herhaling van de offlinecheck (live)"
+  },
+  {
+   "id": "B11",
+   "bereik": "sp017",
+   "datum": "2026-12-09",
+   "dossier": "docs/catalogus/CATALOGUS_B11_SP017_2026-12-09_DRAFT.md",
+   "status": "GEACCEPTEERD — werkcheckpoint na afronding (B11 §12)",
+   "release": "HOLD",
+   "basis": "18b63ea56e6d73a1c10920c7f585fb9178ea661c",
+   "revisie": "R1 · 09-12-2026",
+   "ci_b11": "64/64 op 39973ce17140be5d03706007ee09736461bc1580 (species-data 1× herhaald)",
+   "ci_r1": "64/64 op db567b2 bij de eerste run"
+  },
+  {
+   "id": "B12",
+   "bereik": "sp018",
+   "datum": "2026-12-09",
+   "dossier": "docs/catalogus/CATALOGUS_B12_SP018_2026-12-09_DRAFT.md",
+   "status": "GEACCEPTEERD — werkcheckpoint na afronding (B12 §13)",
+   "release": "HOLD",
+   "basis": "9e9facb618ac0080b936cbeedd56bab87a9b1e8e",
+   "revisie": "R1 · 09-12-2026",
+   "ci_b12": "64/64 op 9f8dfeef06dc6cca471f401b0a69362cdb522ead bij de eerste run",
+   "ci_r1": "64/64 op 39a4e35 na één herhaling van species-data",
+   "ci_afronding": "64/64 op 2f9548a025f3f18701936aef63947fecc9b525b0 bij de eerste run"
+  },
+  {
+   "id": "B13",
+   "bereik": "sp019",
+   "datum": "2026-12-09",
+   "dossier": "docs/catalogus/CATALOGUS_B13_SP019_2026-12-09_DRAFT.md",
+   "status": "GEACCEPTEERD — werkcheckpoint na afronding",
+   "release": "HOLD",
+   "basis": "2f9548a025f3f18701936aef63947fecc9b525b0",
+   "ci": "64/64 op 9fcd20a3ec3702e5f6e0d0d1774df1fb54f67297 na één herhaling van species-data",
+   "r1": {
+    "datum": "2026-12-10",
+    "basis": "9fcd20a3ec3702e5f6e0d0d1774df1fb54f67297",
+    "status": "KANDIDAAT TER ONAFHANKELIJKE CONTROLE",
+    "bewijs": "docs/catalogus/b13/r1/"
+   },
+   "afronding": {
+    "datum": "2026-12-10",
+    "basis": "ad8e888967cb3404a64d05661d6f232cb55aeb44",
+    "ci_r1": "64/64 op ad8e888 na één herhaling (browserinstallatie runner)",
+    "besluit": "B13R1-1: spanwijdte 40–42 cm als rechtstreeks LPO-bronbereik, alleen sp019",
+    "fotografie": "VERIFIED 320/390 (docs/catalogus/b13/afronding/)"
+   }
+  },
+  {
+   "id": "B14",
+   "bereik": "sp020",
+   "datum": "2026-12-10",
+   "dossier": "docs/catalogus/CATALOGUS_B14_SP020_2026-12-10_DRAFT.md",
+   "status": "GEACCEPTEERD — werkcheckpoint na afronding",
+   "release": "HOLD",
+   "basis": "b2c302a5b01d5d6f4ee8bab35fb8f17caccf9aae",
+   "ci": "64/64 op 8bcdaaa6e693ecb5e4725f770288c4b76076c0dd na drie herhalingen (browserinstallatie runner)",
+   "r1": {
+    "datum": "2026-12-10",
+    "basis": "8bcdaaa6e693ecb5e4725f770288c4b76076c0dd",
+    "status": "KANDIDAAT TER ONAFHANKELIJKE CONTROLE",
+    "bewijs": "docs/catalogus/b14/r1/",
+    "besluiten": [
+     "B14-2 spanwijdte 33–34 cm rechtstreeks VB-bronbereik (alleen sp020)",
+     "B14-5 frequentie Schaars via statusroute (alleen sp020, geen nieuwe klassegrenzen)"
+    ]
+   },
+   "afronding": {
+    "datum": "2026-12-10",
+    "basis": "a23b3a9f8524a94bfb0f878f54379c98b0b4c660",
+    "ci_r1": "64/64 op a23b3a9; drie runnerjobs 1× herhaald (browserinstallatie), 0 inhoudelijke CI-fouten",
+    "besluiten": [
+     "B14-5 frequentie Schaars (alleen sp020)",
+     "B14-2 spanwijdte 33–34 cm rechtstreeks VB-bronbereik (alleen sp020)"
+    ]
+   }
+  },
+  {
+   "id": "B15",
+   "bereik": "sp021",
+   "datum": "2026-12-10",
+   "dossier": "docs/catalogus/CATALOGUS_B15_SP021_2026-12-10_DRAFT.md",
+   "status": "GEACCEPTEERD — cataloguscheckpoint na afronding",
+   "release": "HOLD",
+   "basis": "e6ec392ff99b6d11403d9c505ece4a685db3e99f",
+   "ci": "63/64 op d260c8064760dc8335247c24622c86f45fbc0383; soortkaart 360 px dark 2× installatiefout",
+   "r1": {
+    "datum": "2026-12-10",
+    "basis": "d260c8064760dc8335247c24622c86f45fbc0383",
+    "status": "KANDIDAAT TER ONAFHANKELIJKE CONTROLE",
+    "bewijs": "docs/catalogus/b15/r1/",
+    "besluiten": [
+     "B15-3 filter bos verwijderd (alleen sp021)",
+     "B15-5 gewicht ca. 180–270 g akkoord, NL-reeks ontbreekt",
+     "B15-6 fototip eigenaartekst",
+     "B15-4 Grote Bonte Specht blijft voorstel"
+    ]
+   },
+   "afronding": {
+    "datum": "2026-12-10",
+    "basis": "a7b8044e6a809e6c045f0f3dd139458e750ff22d",
+    "ci_r1": "64/64 op a7b8044 bij de eerste run",
+    "besluiten": [
+     "B15-3 bos verwijderd",
+     "B15-5 gewicht akkoord",
+     "B15-6 fototip",
+     "B15-4 voorstel"
+    ],
+    "appintegratie": "sp021 bij volgende geautoriseerde appintegratie (ontbreekt nog)",
+    "ci_afronding": "64/64 op 6dcdc2b6205a2e6d77d5663a73ef496742657276 na één herhaling van F1 123/140 (playwright-installatie exit 100)"
+   }
+  },
+  {
+   "id": "B16",
+   "bereik": "sp022",
+   "datum": "2026-12-10",
+   "dossier": "docs/catalogus/CATALOGUS_B16_SP022_2026-12-10_DRAFT.md",
+   "status": "GEACCEPTEERD via B16-R1",
+   "release": "HOLD",
+   "basis": "6dcdc2b6205a2e6d77d5663a73ef496742657276",
+   "ci": "64/64 op 6737dc0 na 1× herhaling van 3 jobs (2× installatie, 1× kaarttest-flake)",
+   "bewijs": "docs/catalogus/b16/"
+  },
+  {
+   "id": "B16-R1",
+   "bereik": "sp022",
+   "datum": "2026-12-14",
+   "dossier": "docs/catalogus/CATALOGUS_B16_SP022_2026-12-10_DRAFT.md §14",
+   "status": "GEACCEPTEERD — onafhankelijk gecontroleerd (14-12-2026) en batch geaccepteerd voor privé-uitrol",
+   "release": "HOLD",
+   "basis": "6737dc0575c09b353f189695462700b1674a8dba",
+   "ci": "64/64 op 8212f77 bij de eerste run (incl. r2b)",
+   "bewijs": "docs/catalogus/b16/r1/"
+  },
+  {
+   "id": "B17",
+   "bereik": "sp023",
+   "datum": "2026-12-14",
+   "dossier": "docs/catalogus/CATALOGUS_B17_SP023_2026-12-14_REVIEW.md",
+   "status": "GEACCEPTEERD via B17-R2",
+   "release": "HOLD",
+   "basis": "704a9c3c5afe25eec0531a92b1dd44799d2602b9",
+   "vaste_app": "1.27.225 · 33b51951f96ca92c6d7d293b2bb9c0bdd3339da9 · dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej"
+  },
+  {
+   "id": "B17-R1",
+   "bereik": "sp023",
+   "datum": "2026-12-14",
+   "dossier": "docs/catalogus/CATALOGUS_B17_SP023_2026-12-14_REVIEW.md §7",
+   "status": "Onafhankelijk eindgecontroleerd; opgevolgd door B17-R2",
+   "release": "HOLD",
+   "basis": "16a24dd4da22cec2b7865575cfccbea943b32437",
+   "bewijs": "docs/catalogus/b17/r1/",
+   "ci": "zie PR-checks op de B17-R1-eind-SHA"
+  },
+  {
+   "id": "B17-R2",
+   "bereik": "sp023",
+   "datum": "2026-12-14",
+   "dossier": "docs/catalogus/CATALOGUS_B17_SP023_2026-12-14_REVIEW.md §8",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 14-12-2026, na geslaagde onafhankelijke eindcontrole)",
+   "release": "HOLD",
+   "basis": "f716fd58ea023783330096216cb05e8eb8003a9d",
+   "bewijs": "docs/catalogus/b17/r2/",
+   "ci": "64/64 op 80bdcbb1c47585efde5ea413ee609702919a6aa8 (mobile-field-qa 1× herhaald, daarna PASS)",
+   "akkoord": "eigenaar 14-12-2026 op 80bdcbb1c47585efde5ea413ee609702919a6aa8"
+  },
+  {
+   "id": "B18",
+   "bereik": "sp024",
+   "datum": "2026-12-14",
+   "dossier": "docs/catalogus/CATALOGUS_B18_SP024_2026-12-14_DRAFT.md",
+   "status": "GEACCEPTEERD via B18-R1",
+   "release": "HOLD",
+   "basis": "653dcef7a600ee106d0b65fd20c04704133d2ba5",
+   "bewijs": "docs/catalogus/b18/",
+   "ci": "zie PR-checks op de B18-eind-SHA"
+  },
+  {
+   "id": "B18-R1",
+   "bereik": "sp024",
+   "datum": "2026-12-15",
+   "dossier": "docs/catalogus/CATALOGUS_B18_SP024_2026-12-14_DRAFT.md §10",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 15-12-2026, na geslaagde onafhankelijke eindcontrole)",
+   "release": "HOLD",
+   "basis": "c7367cd71d8b5e4850185657f350a8d6cd727a4a",
+   "bewijs": "docs/catalogus/b18/r1/",
+   "ci": "64/64 op 21c85c1a5ef6a88a88f93f3e057eb2ac602abbf3 (eerste run)",
+   "akkoord": "eigenaar 15-12-2026 op 21c85c1a5ef6a88a88f93f3e057eb2ac602abbf3"
+  },
+  {
+   "id": "B19",
+   "bereik": "sp025",
+   "datum": "2026-12-15",
+   "dossier": "docs/catalogus/CATALOGUS_B19_SP025_2026-12-15_DRAFT.md",
+   "status": "GEACCEPTEERD via B19-R1",
+   "release": "HOLD",
+   "basis": "af2ccef451f99bca2ff72ae08c0e3b86ab82a59f",
+   "bewijs": "docs/catalogus/b19/",
+   "ci": "zie PR-checks op de B19-eind-SHA"
+  },
+  {
+   "id": "B19-R1",
+   "bereik": "sp025",
+   "datum": "2026-12-15",
+   "dossier": "docs/catalogus/CATALOGUS_B19_SP025_2026-12-15_DRAFT.md §9",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 15-12-2026, na geslaagde onafhankelijke eindcontrole)",
+   "release": "HOLD",
+   "basis": "d9fff1299fedd0d1fecb9360fed88d56f4dbb427",
+   "bewijs": "docs/catalogus/b19/r1/",
+   "ci": "64/64 op 228c73a6ea914d6c37b74d0d8194f8a4bc5ae5e4 (eerste run)",
+   "akkoord": "eigenaar 15-12-2026 op 228c73a6ea914d6c37b74d0d8194f8a4bc5ae5e4"
+  },
+  {
+   "id": "B20",
+   "bereik": "sp026",
+   "datum": "2026-12-15",
+   "dossier": "docs/catalogus/CATALOGUS_B20_SP026_2026-12-15_DRAFT.md",
+   "status": "GEACCEPTEERD via B20-R1",
+   "release": "HOLD",
+   "basis": "1d5fd6f87cb8c8f37b5177b1c3086292bf6bb54a",
+   "bewijs": "docs/catalogus/b20/",
+   "ci": "zie PR-checks op de B20-eind-SHA"
+  },
+  {
+   "id": "B20-R1",
+   "bereik": "sp026",
+   "datum": "2026-12-15",
+   "dossier": "docs/catalogus/CATALOGUS_B20_SP026_2026-12-15_DRAFT.md §9",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 15-12-2026, na geslaagde onafhankelijke eindcontrole)",
+   "release": "HOLD",
+   "basis": "90fbcac9f08248557e293cce26e270a6afb98313",
+   "bewijs": "docs/catalogus/b20/r1/",
+   "ci": "64/64 op a916e24cf6c09e014280bb23cfe32a190a3d430a (job r15 1× herhaald na apt 403, daarna PASS)",
+   "akkoord": "eigenaar 15-12-2026 op a916e24cf6c09e014280bb23cfe32a190a3d430a"
+  },
+  {
+   "id": "B21",
+   "bereik": "sp027",
+   "datum": "2026-12-15",
+   "dossier": "docs/catalogus/CATALOGUS_B21_SP027_2026-12-15_DRAFT.md",
+   "status": "GEACCEPTEERD via B21-R1",
+   "release": "HOLD",
+   "basis": "96df84fc83c11d3c4f6ac7e5fc2f0c1e7b2cc479",
+   "bewijs": "docs/catalogus/b21/",
+   "ci": "zie PR-checks op de B21-eind-SHA"
+  },
+  {
+   "id": "B21-R1",
+   "bereik": "sp027",
+   "datum": "2026-12-15",
+   "dossier": "docs/catalogus/CATALOGUS_B21_SP027_2026-12-15_DRAFT.md §9",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 16-12-2026, na geslaagde onafhankelijke eindcontrole)",
+   "release": "HOLD",
+   "basis": "4d01dc2179f16c051789cffb7cde8a3b74de4c0a",
+   "bewijs": "docs/catalogus/b21/r1/",
+   "ci": "64/64 op bfbe2abbeceba101f7bed65b947fa6eac05370b6 (geen herhaalde jobs)",
+   "akkoord": "eigenaar 16-12-2026"
+  },
+  {
+   "id": "B22",
+   "bereik": "sp028",
+   "datum": "2026-12-16",
+   "dossier": "docs/catalogus/CATALOGUS_B22_SP028_2026-12-16_DRAFT.md",
+   "status": "GEACCEPTEERD via B22-R1",
+   "release": "HOLD",
+   "basis": "deeec74ec1748b5926ca331d7700c717ae12a34f",
+   "bewijs": "docs/catalogus/b22/",
+   "ci": "zie PR-checks op de B22-eind-SHA"
+  },
+  {
+   "id": "B22-R1",
+   "bereik": "sp028",
+   "datum": "2026-12-16",
+   "dossier": "docs/catalogus/CATALOGUS_B22_SP028_2026-12-16_DRAFT.md §9",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 17-12-2026, na geslaagde onafhankelijke eindcontrole)",
+   "release": "HOLD",
+   "basis": "87474c4b7e4b8c43e527ff6ca17bb7e02da18ada",
+   "bewijs": "docs/catalogus/b22/r1/",
+   "ci": "64/64 op 8ef495f6a7c6f5891de67d6219548c27b5046fb0 (species-data 1× herhaald, bekende flake)",
+   "akkoord": "eigenaar 17-12-2026"
+  },
+  {
+   "id": "B23",
+   "bereik": "sp029",
+   "datum": "2026-12-17",
+   "dossier": "docs/catalogus/CATALOGUS_B23_SP029_2026-12-17_DRAFT.md",
+   "status": "GEACCEPTEERD via B23-R1",
+   "release": "HOLD",
+   "basis": "92529e599fded1a83f2ffdb33f57cc9e9fffea06",
+   "bewijs": "docs/catalogus/b23/",
+   "ci": "zie PR-checks op de B23-eind-SHA"
+  },
+  {
+   "id": "B23-R1",
+   "bereik": "sp029",
+   "datum": "2026-12-17",
+   "dossier": "docs/catalogus/CATALOGUS_B23_SP029_2026-12-17_DRAFT.md §9",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 17-12-2026, na geslaagde onafhankelijke eindcontrole)",
+   "release": "HOLD",
+   "basis": "6fa576dab58e185eee245d0bd375a05b32005254",
+   "bewijs": "docs/catalogus/b23/r1/",
+   "ci": "64/64 op 446ba3dd8de97e4500fec78b17b7148249c199cd (r2b 1× herhaald, negatieve controle op 87bcdf9)",
+   "akkoord": "eigenaar 17-12-2026"
+  },
+  {
+   "id": "B24",
+   "bereik": "sp030",
+   "datum": "2026-12-17",
+   "dossier": "docs/catalogus/CATALOGUS_B24_SP030_2026-12-17_DRAFT.md",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 17-12-2026, na geslaagde onafhankelijke eindcontrole)",
+   "release": "HOLD",
+   "basis": "4683720d0996f2414ab3942fdf8128b9da9f1b5c",
+   "bewijs": "docs/catalogus/b24/",
+   "ci": "64/64 op 57b031ddbb51de73218c860bd9e9b8a6ed8c4b35 (geen herhaalde jobs)",
+   "akkoord": "eigenaar 17-12-2026"
+  },
+  {
+   "id": "B25",
+   "bereik": "sp031",
+   "datum": "2026-12-17",
+   "dossier": "docs/catalogus/CATALOGUS_B25_SP031_2026-12-17_DRAFT.md",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 18-12-2026)",
+   "release": "HOLD",
+   "basis": "5aefc77c4d5b4a59fde4605e824002eaa430103c",
+   "bewijs": "docs/catalogus/b25/",
+   "ci": "64/64 op a6ca1ca1d7d0f35fd6a6dedd626acfa0adf043a7 (geen herhaalde jobs)",
+   "akkoord": "eigenaar 18-12-2026"
+  },
+  {
+   "id": "B26",
+   "bereik": "sp032",
+   "datum": "2026-12-18",
+   "dossier": "docs/catalogus/CATALOGUS_B26_SP032_2026-12-18_DRAFT.md",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 18-12-2026, na onafhankelijke eindcontrole van B26-R2 op 232b57aed6fcc525f1202c8887d3a249f7fd159a)",
+   "release": "HOLD",
+   "basis": "b574b8fe4194b881e5d4cf540bc6914fbaff87be",
+   "bewijs": "docs/catalogus/b26/",
+   "ci": "zie PR-checks op de B26-eind-SHA",
+   "akkoord": "eigenaar 18-12-2026"
+  },
+  {
+   "id": "B26-R1",
+   "bereik": "sp032",
+   "datum": "2026-12-18",
+   "dossier": "docs/catalogus/CATALOGUS_B26_SP032_2026-12-18_DRAFT.md §10",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 18-12-2026, na onafhankelijke eindcontrole van B26-R2 op 232b57aed6fcc525f1202c8887d3a249f7fd159a)",
+   "release": "HOLD",
+   "basis": "9d7a310c6dfd8d96c0437d4a45efce164b574b7a",
+   "bewijs": "docs/catalogus/b26/r1/",
+   "ci": "zie PR-checks op de eind-SHA van de levering",
+   "akkoord": "eigenaar 18-12-2026"
+  },
+  {
+   "id": "B25-trendcorrectie",
+   "bereik": "sp031",
+   "datum": "2026-12-18",
+   "dossier": "docs/catalogus/CATALOGUS_B25_SP031_2026-12-17_DRAFT.md §10",
+   "status": "GEACCEPTEERD als aanvulling op eigenaarakkoord B25 (a6ca1ca); meegenomen in de eindcontrole van B26-R2 (eigenaar 18-12-2026)",
+   "release": "HOLD",
+   "basis": "66d930c304fdbc94280b095677ab9b85a2cbef50",
+   "bewijs": "docs/catalogus/b25/trend/",
+   "ci": "zie PR-checks op de eind-SHA van de levering",
+   "akkoord": "eigenaar 18-12-2026"
+  },
+  {
+   "id": "B26-R2",
+   "bereik": "sp032 (en bronlabel sp031)",
+   "datum": "2026-12-18",
+   "dossier": "docs/catalogus/CATALOGUS_B26_SP032_2026-12-18_DRAFT.md §11",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 18-12-2026, na onafhankelijke eindcontrole van B26-R2 op 232b57aed6fcc525f1202c8887d3a249f7fd159a)",
+   "release": "HOLD",
+   "basis": "839e564842a76175c85218632b0a4f5a5652015e",
+   "bewijs": "docs/catalogus/b26/r2/",
+   "ci": "64/64 op 232b57aed6fcc525f1202c8887d3a249f7fd159a (herhaalde jobs: browser 1× herstart na time-out splash-knop in test_signature_phase2; species-data 2× herstart na instabiele thumbnail-assert sp092 in test_personal_guide; beide losstaand van de gewijzigde data)",
+   "akkoord": "eigenaar 18-12-2026"
+  },
+  {
+   "id": "B27",
+   "bereik": "sp033",
+   "datum": "2026-12-18",
+   "dossier": "docs/catalogus/CATALOGUS_B27_SP033_2026-12-18_DRAFT.md",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 18-12-2026, na onafhankelijke eindcontrole van B27-R2 op 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be)",
+   "release": "HOLD",
+   "basis": "c4e0cffac42780f68c86b29c3efc5178c9e6be17",
+   "bewijs": "docs/catalogus/b27/",
+   "ci": "63/64 op 8e8cb51; species-data r.149 (B27-8), 4 pogingen",
+   "akkoord": "eigenaar 18-12-2026"
+  },
+  {
+   "id": "B27-R1",
+   "bereik": "sp033",
+   "datum": "2026-12-18",
+   "dossier": "docs/catalogus/CATALOGUS_B27_SP033_2026-12-18_DRAFT.md#8",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 18-12-2026, na onafhankelijke eindcontrole van B27-R2 op 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be)",
+   "release": "HOLD",
+   "basis": "8e8cb5135a379b604473ca5f08f69722905f3f30",
+   "bewijs": "docs/catalogus/b27/r1/",
+   "wijziging": "sp033 distribution: broedgebied hogere zandgronden vrijwel aaneengesloten; daarbuiten Hollandse duinen en enkele geïsoleerde plekken elders (Sovon, Voorkomen → Broedtijd)",
+   "ci": "63/64 op f4a3bcc; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50376013486/job/155435811348",
+   "akkoord": "eigenaar 18-12-2026"
+  },
+  {
+   "id": "B27-R2",
+   "bereik": "sp033",
+   "datum": "2026-12-18",
+   "dossier": "docs/catalogus/CATALOGUS_B27_SP033_2026-12-18_DRAFT.md#9",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 18-12-2026, na onafhankelijke eindcontrole van B27-R2 op 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be)",
+   "release": "HOLD",
+   "basis": "f4a3bcc12cf3de68a81f58bd3f696a6870b6fd3f",
+   "bewijs": "docs/catalogus/b27/r2/",
+   "wijziging": "B27-9: kennisprofiel sp033 habitat — buiten de hogere zandgronden broedt de Kuifmees in de Hollandse duinen en op enkele geïsoleerde plekken elders (Sovon, Beschrijving voorkomen → Broedtijd); zichtbaar onder Waar → Leefgebied in detail",
+   "ci": "63/64 op 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50395215604/job/155483313153; uitzondering alleen voor catalogusacceptatie van deze commit",
+   "akkoord": "eigenaar 18-12-2026"
+  },
+  {
+   "id": "B28",
+   "bereik": "sp034",
+   "datum": "2026-12-19",
+   "dossier": "docs/catalogus/CATALOGUS_B28_SP034_2026-12-19_DRAFT.md",
+   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "a9bfa76d6955a3a7db191054f3fa69f154bfabe4",
+   "bewijs": "docs/catalogus/b28/",
+   "ci": "zie PR-checks op de B28-eind-SHA; CI-uitzondering van B27-R2 geldt hier niet"
+  }
+ ],
+ "soorten": {
+  "sp001": {
+   "uitkomst": {
+    "identiteit": "VERIFIED",
+    "herkenning": "GECORRIGEERD",
+    "maten": "GECORRIGEERD (3 bronnen)",
+    "kleden": "AANGEVULD",
+    "leefgebied": "AANGEVULD (regio agrarisch)",
+    "status": "VERIFIED (CDNA cat. C per 2027)",
+    "vergelijkingen": "AANGEVULD (↔ sp004)",
+    "kaart": "PARTIALLY TESTED (bandbreedte maandtotalen 12/12; vakniveau afwijkingen door tegelbinning, B01-8)",
+    "kennisprofiel": "VOORSTEL GEBLOKKEERD (KB-01)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B01-1",
+    "B01-2",
+    "B01-3",
+    "B01-4",
+    "B01-7",
+    "B01-10",
+    "B01-8"
+   ],
+   "fotoDossier": "§5 sp001",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026"
+  },
+  "sp002": {
+   "uitkomst": {
+    "identiteit": "VERIFIED",
+    "herkenning": "AANGESCHERPT",
+    "maten": "GECORRIGEERD (spanwijdte, gewicht)",
+    "kleden": "AANGESCHERPT",
+    "status": "AANGEVULD (Sovon)",
+    "vergelijkingen": "CONCREET GEMAAKT (↔ sp004)",
+    "kaart": "PARTIALLY TESTED (bandbreedte maandtotalen 12/12; vakniveau afwijkingen door tegelbinning, B01-8)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B01-1",
+    "B01-8",
+    "B01-10"
+   ],
+   "fotoDossier": "§5 sp002",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026"
+  },
+  "sp003": {
+   "uitkomst": {
+    "identiteit": "VERIFIED",
+    "herkenning": "AANGEVULD",
+    "maten": "GECORRIGEERD (lengte, spanwijdte)",
+    "kleden": "AANGEVULD (juveniel)",
+    "status": "AANGEVULD (Sovon)",
+    "vergelijkingen": "CONCREET GEMAAKT (↔ sp004)",
+    "kaart": "PARTIALLY TESTED (bandbreedte maandtotalen 12/12; vakniveau afwijkingen door tegelbinning, B01-8)",
+    "anwb": "NOT TESTED",
+    "leefwijze": "VERIFIED broedduur/nestjongen (VB + Sovon); BTO als context"
+   },
+   "open": [
+    "B01-1",
+    "B01-6",
+    "B01-7",
+    "B01-10",
+    "B01-8"
+   ],
+   "fotoDossier": "§5 sp003",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026"
+  },
+  "sp004": {
+   "uitkomst": {
+    "identiteit": "VERIFIED",
+    "herkenning": "DETERMINATIEFOUT GECORRIGEERD (juveniel niet egaal)",
+    "maten": "GECORRIGEERD (lengte)",
+    "kleden": "AANGEVULD",
+    "status": "TREND GECORRIGEERD (Sovon broedvogel vanaf 1990, winter vanaf 1980); overwegend standvogel",
+    "leefwijze": "Broedduur 13–15 en nestjongen 16–19 dagen (Sovon NL); BTO-verschil open",
+    "vergelijkingen": "Halsband als volwassen kenmerk; staart tegen Zomertortel voor volwassen vogels van onderen (helpt); juvenielen open",
+    "kaart": "PARTIALLY TESTED (bandbreedte maandtotalen 12/12; vakniveau afwijkingen door tegelbinning, B01-8)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B01-1",
+    "B01-7",
+    "B01-8",
+    "B01-9",
+    "B01-10",
+    "B01-11"
+   ],
+   "afhankelijkheid": [
+    "sp197"
+   ],
+   "fotoDossier": "§5 sp004",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026"
+  },
+  "sp005": {
+   "uitkomst": {
+    "identiteit": "VERIFIED",
+    "kleurvormen": "AANGEVULD",
+    "leeftijd_rui": "AANGEVULD; R1 rui-start 2kj gescheiden van leeftijdskenmerken herfst 2kj–voorjaar 3kj",
+    "silhouet": "GECORRIGEERD (staarthoeken neutraal)",
+    "ruigpootbuizerd": "UITGEWERKT (helpt, combinatie)",
+    "wespendief": "UITGEWERKT",
+    "status": "AANGEVULD (Sovon)",
+    "broedbiologie": "VB; Sovon-verschil open",
+    "kaart": "PARTIALLY TESTED (bandbreedte 12/12; vakniveau B01-8)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B02-1",
+    "B02-2",
+    "B01-8",
+    "B01-10"
+   ],
+   "fotoDossier": "B02 §4 sp005",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026 (B02-R1)"
+  },
+  "sp006": {
+   "uitkomst": {
+    "identiteit": "VERIFIED",
+    "geslacht_leeftijd": "AANGESCHERPT",
+    "sperwer_havik": "CONCREET PER LEEFTIJD/GESLACHT",
+    "status": "TREND AANGEVULD (Sovon)",
+    "broedbiologie": "legsel Sovon 4–6; broedduur-verschil open",
+    "kaart": "PARTIALLY TESTED (bandbreedte 12/12; vakniveau B01-8)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B02-1",
+    "B02-3",
+    "B02-4",
+    "B02-7",
+    "B01-8",
+    "B01-10"
+   ],
+   "fotoDossier": "B02 §4 sp006",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026 (B02-R1)"
+  },
+  "sp007": {
+   "uitkomst": {
+    "identiteit": "Appnaam Accipiter gentilis; Sovon/IOC Astur gentilis – Eurasian Goshawk (B02-5 open)",
+    "leeftijd_geslacht": "AANGEVULD; R1 wenkbrauw juveniel zwak, jongen niet in het veld op grootte te sexen",
+    "havik_sperwer": "CONCREET PER LEEFTIJD/GESLACHT",
+    "leefgebied": "REGIO STEDELIJK + AGRARISCH",
+    "status": "AANGEVULD (Sovon)",
+    "broedbiologie": "VB; Sovon-verschil open",
+    "kaart": "Kaartloze referentietoestand behouden; brondekking NOT TESTED",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B02-1",
+    "B02-4",
+    "B02-5",
+    "B02-6",
+    "B02-8",
+    "B01-10",
+    "B03-4"
+   ],
+   "fotoDossier": "B02 §4 sp007",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026 (B02-R1)"
+  },
+  "sp008": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 9616058)",
+    "herkenning": "AANGEVULD (geslacht, leeftijd per veergroep)",
+    "kleden": "AANGEVULD",
+    "status": "TREND NAAR SOVON (live 07-12-2026: winter laatste 12 jaar afname); Rode Lijst Kwetsbaar (2017)",
+    "leefwijze": "Sovon NL: broedduur 27–32, nestjongenperiode 27–32 dagen; VB-waarden in dossier",
+    "vergelijkingen": "Slechtvalk per leeftijd; Sperwer concreet (B02-7)",
+    "kaart": "PARTIALLY TESTED (bandbreedte maandtotalen 12/12; vakniveau B01-8)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B03-1",
+    "B03-2",
+    "B03-3",
+    "B01-8"
+   ],
+   "fotoDossier": "B03 §4 sp008",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026 18:28"
+  },
+  "sp009": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2481047)",
+    "herkenning": "AANGEVULD (juveniel snavelwas/oogring, baardstreep per leeftijd)",
+    "kleden": "AANGEVULD",
+    "leefgebied": "VERIFIED regio agrarisch (VB Leefgebied: open boerenland); B03-6 gesloten",
+    "status": "TREND GECORRIGEERD (Sovon vanaf 1980)",
+    "vergelijkingen": "Havik per leeftijd (B02-9); juveniel paar: snavelwas, oog, kop als aanvulling; alleen volledig gelezen Europese bronnen",
+    "kaart": "PARTIALLY TESTED (bandbreedte maandtotalen 12/12; vakniveau B01-8)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B03-1",
+    "B03-7",
+    "B01-8"
+   ],
+   "fotoDossier": "B03 §4 sp009",
+   "eigenaar": "geaccepteerd als werkcheckpoint 07-12-2026 18:28"
+  },
+  "sp010": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 5229168)",
+    "herkenning": "HERSCHREVEN (species.js; geen kennisprofiel, KB-01)",
+    "maten": "GECORRIGEERD (spanwijdte VB/ON; gewicht 840–1400 g LIFE EUROKITE, R1)",
+    "kleden": "AANGEVULD (volwassen, jong met handpenvenster; geslachten gelijk, maten overlappen)",
+    "leefgebied": "GECORRIGEERD (halfopen landschap met bos en open terrein; tag heide, vindbaarheid B04-6)",
+    "leefwijze": "BIJGEWERKT R1 (VB+BTO broedbiologie, Sovon-afwijking B04-11; trek Sovon/VB)",
+    "status": "Sovon gelezen 08-12-2026 (59 paar 2025, ++ sinds 1980 en 12 jaar, geen Rode Lijst-waarde); lijstmaanden open (B04-4)",
+    "vergelijkingen": "Zwarte Wouw: drie tekstparen met tablabel kleed · kijkhoek; jong paar herschreven (R1); suggestie beide richtingen (B04-7); schermbeperking B04-12",
+    "kaart": "PARTIALLY TESTED (maandtotalen 12/12; steekproef vier vakken, B01-8)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B04-1",
+    "B04-3",
+    "B04-4",
+    "B04-7",
+    "B04-9",
+    "B01-8"
+   ],
+   "fotoDossier": "B04 §4"
+  },
+  "sp011": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 5229167)",
+    "herkenning": "HERSCHREVEN (species.js; geen kennisprofiel, KB-01): volwassen, jong, tweede kalenderjaar; zit en vlucht",
+    "maten": "GECORRIGEERD (55–60 cm, 135–155 cm; gewicht 630–940 g mannetjes; Doñana-gemiddelden man 796,1 g, vrouw 914,7 g als lokale steekproef; B05-4 open)",
+    "kleden": "AANGEVULD (volwassen, jong; jaarling voorjaar en najaar tweede kalenderjaar, R1; geslachten gelijk)",
+    "leefgebied": "AANGEVULD (bos toegevoegd, VB; B05-3)",
+    "leefwijze": "GECORRIGEERD (Sovon broedwaarden; VB zelfstandigheid, trek, geluid; voedsel R1 volgens VB en Naturalis BRIS)",
+    "status": "Zeldzame standvogel gecorrigeerd naar zeldzame broedvogel en voorjaarsdoortrekker; lijstvelden ongewijzigd, samenhangend",
+    "vergelijkingen": "Rode Wouw: drie tekstparen beide richtingen; B04-12 opgelost met rijlabel; weergaveherhaling B05-6",
+    "kaart": "PARTIALLY TESTED (maandtotalen 12/12; maandlaag 4/4 vakken; jaarrond 1/4, B05-5)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B05-1",
+    "B05-2",
+    "B05-3",
+    "B05-4",
+    "B05-5",
+    "B05-6",
+    "B01-8"
+   ],
+   "fotoDossier": "B05 §8"
+  },
+  "sp012": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2497921)",
+    "herkenning": "HERSCHREVEN (species.js; geen kennisprofiel, KB-01): gezichtssluier, zwarte ogen, geen oorpluimen, zit en vlucht, jachttijd; spelfouten bovenside/gezichtsschijf hersteld; R1: lange, brede, afgeronde vleugels en korte staart (NHM)",
+    "maten": "GECORRIGEERD (ca. 33–39 cm; spanwijdte 82–99 cm volgens VB; gewicht ca. 300–400 g volgens De Jong/SKWN p. 8, R1; BTO 280–420 g als Britse brongegevens; B06-1 open per geslacht en ondersoort)",
+    "kleden": "AANGEVULD (man/vrouw met overlap volgens Blasco-Zumeta; ondersoortvariatie apart van leeftijd; jong zonder ruigrens; jaarling tweede kalenderjaar)",
+    "leefgebied": "GECORRIGEERD R1: stedelijk verwijderd (agrarisch, polder); incidenteel in steden blijft in distribution",
+    "leefwijze": "GECORRIGEERD (Sovon/VB nest, legsel, broedsels; VB voedsel, gedrag, trek); R1: nestjongenperiode ≈ 40 d, vliegvlug ≈ 60 d, zelfstandig vanaf week 10 (Sovon, De Jong); eileg en uitloop tot december in broods; geluid volwassen/jongen gesplitst (BTO, De Jong); periode feb–okt behouden",
+    "status": "Standvogel jaarrond bevestigd; lijstvelden ongewijzigd, samenhangend; distribution volgens Sovon 2025",
+    "vergelijkingen": "R1: tekstpaar Velduil (sp255), volwassen in vlucht, drie rijen, beide richtingen; eerste suggestie wederzijds",
+    "kaart": "PARTIALLY TESTED (maandtotalen 12/12; maandlaag 4/4 vakken; jaarrond 0/4, B06-7)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B06-1",
+    "B06-7",
+    "B06-9",
+    "B06-10",
+    "B06-11",
+    "B01-8"
+   ],
+   "fotoDossier": "B06 §7"
+  },
+  "sp013": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 9282206)",
+    "herkenning": "HERSCHREVEN (species.js; geen kennisprofiel, KB-01): kop, ogen, kleurvormen, witte druppels, vlucht, rust tegen stam",
+    "maten": "GECORRIGEERD R1 (ca. 40–42 cm en ca. 93–98 cm volgens VB; ANWB/Kosmos 37–43 en 81–96 als bronverschil B07-1; gewicht ca. 385–620 g Dunning met overlap per geslacht)",
+    "kleden": "AANGEVULD, R1 gecorrigeerd (donkere smalle onderbroken band vóór de veertop; staartpunten apart; handpendekveren 2–3, meestal 3; jaarling-contrast)",
+    "leefgebied": "AANGEVULD (agrarisch, duinen; context Sovon/VB; B07-5 gesloten)",
+    "leefwijze": "GECORRIGEERD R1 (legsel 3–5, broedduur 28–29 d Sovon; nest 29–35 d, vliegvlug 6–7 w, bedelen vanaf nestverlaten; jongen binnen 10 km; roepdip als waarneming van één paar)",
+    "status": "Standvogel jaarrond; trend Sovon significante toename sinds 1990 en laatste 12 jaar (B07-3 gesloten)",
+    "vergelijkingen": "NIEUW tekstpaar Ransuil (sp015), volwassen zit en vlucht; eerste suggestie wederzijds",
+    "kaart": "PARTIALLY TESTED (maand 12/12, 3/4 vakken; vak 1168 −9 over 6 maanden B07-6; jaarrond 4/4 afwijkend, B01-8)",
+    "anwb": "DEELS (Kosmos-inkijkfragment Bosuil gelezen)",
+    "taal": "NOT TESTED op catalogustak (B07-9)"
+   },
+   "open": [
+    "B07-1",
+    "B07-2",
+    "B07-4",
+    "B07-6",
+    "B07-7",
+    "B07-8",
+    "B07-9",
+    "B06-11",
+    "B01-8"
+   ],
+   "fotoDossier": "B07 §7"
+  },
+  "sp014": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2497266)",
+    "herkenning": "HERSCHREVEN (species.js; geen kennisprofiel, KB-01): kop, ogen, wenkbrauwen, poten, stippen, vlucht, dagzichtbaarheid",
+    "maten": "GECORRIGEERD (ca. 21–23 cm en 54–58 cm VB/STONE; gewicht ca. 150–260 g STONE, was 130–200 g; BTO en Dunning als bronverschil)",
+    "kleden": "AANGEVULD (vrouwtje en jaarling waren leeg; geslacht niet in het veld; juveniele kruin; ruigrens grote dekveren; handkenmerken)",
+    "leefgebied": "GECORRIGEERD (filters agrarisch, rivierengebied; erven en dorpsranden in de tekst volgens BIJ12 §1.4; B08-3 gesloten)",
+    "leefwijze": "GECORRIGEERD (periode apr–aug; nest, legsel, broedduur 24–28 d, nest 30–35 d / vliegvlug 38–46 d / ca. 5 weken verzorgd, voedsel, gedrag, plaatstrouw, geluid)",
+    "status": "Standvogel jaarrond, Rode Lijst Kwetsbaar bevestigd; trend Sovon per periode",
+    "vergelijkingen": "NIEUW tekstpaar Dwergooruil (sp474), volwassen zit en vlucht; eerste suggestie wederzijds",
+    "kaart": "PARTIALLY TESTED (maand 12/12, 3/4 vakken; 1168 −16; jaarrond 4/4 afwijkend, 1039/1103 vaktoewijzing; B01-8)",
+    "anwb": "NOT TESTED",
+    "taal": "NOT TESTED op catalogustak"
+   },
+   "open": [
+    "B08-1",
+    "B08-2",
+    "B08-4",
+    "B08-5",
+    "B08-6",
+    "B08-7",
+    "B08-8",
+    "B06-11",
+    "B01-8"
+   ],
+   "fotoDossier": "B08 §7"
+  },
+  "sp015": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2497306)",
+    "herkenning": "HERSCHREVEN (species.js; KB-01): oorpluimen (in vlucht meestal niet zichtbaar), ogen, gezichtssluier, boven-/onderzijde, houding bij verstoring",
+    "maten": "GECORRIGEERD (ca. 35–37 cm; spanwijdte ca. 90–100 cm VB, B09-1; gewicht ca. 180–340 g Dunning, was 178–435 g)",
+    "kleden": "AANGEVULD (vrouwtje en jaarling waren leeg; geslacht per kenmerk met zichtbaarheid; juveniel en rui per kenmerk)",
+    "leefgebied": "ONGEWIJZIGD (bos, agrarisch, heide; B09-4)",
+    "leefwijze": "GECORRIGEERD (R1: nest met voorkeur naaldbomen, ook loofbomen; jaagt vooral 's nachts, soms overdag, op trek overdag)",
+    "status": "Standvogel en wintergast, Rode Lijst Kwetsbaar bevestigd; trend Sovon per periode; winterroest op landschapsniveau ('populieren' zonder bron vervangen)",
+    "vergelijkingen": "Bosuil–Ransuil behouden; Ransuil–Velduil R1: rij vleugeltop van onderen (gebandeerd vs egaal zwart), witte achterrand bovenvleugel in tip; eerste suggesties ongewijzigd",
+    "kaart": "PARTIALLY TESTED (maand 12/12; 2/5 vakken; vakparen 1102/1166 en 1039/1103; B01-8)",
+    "anwb": "NOT TESTED",
+    "taal": "NOT TESTED op catalogustak"
+   },
+   "open": [
+    "B09-1",
+    "B09-2",
+    "B09-3",
+    "B09-4",
+    "B09-5",
+    "B09-6",
+    "B09-7",
+    "B09-8",
+    "B06-11",
+    "B01-8"
+   ],
+   "fotoDossier": "B09 §7"
+  },
+  "sp016": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2477968)",
+    "herkenning": "AANGEVULD: fieldmarks onderstaart diep rood, bij jongen doffer; keyMarks en quickPrimary ongewijzigd (F3)",
+    "maten": "ONGEWIJZIGD, per bron vastgelegd (lengte en spanwijdte volgens norm §1.1; gewicht B10-1)",
+    "kleden": "AANGEVULD (nekvlek tegen kruin concreet; juveniel onderstaart en detailfotokenmerken; jaarling was leeg)",
+    "leefgebied": "AANGEVULD (Boerenland, B10-8; verspreiding Sovon)",
+    "leefwijze": "GECORRIGEERD (eileg half april–eind mei; nest ongeveer helft nieuw, voorkeur loofbomen; 'noten' en 'zachter hout' zonder bron verwijderd; ouderzorg; trek; roffel tegen roep); afronding B11: voorkeur zachte houtsoorten zoals berk (VB), frequentie nieuwe holte volgens Sovon",
+    "status": "Standvogel, geen Rode Lijst; trend broed- en wintervogels per meetperiode (Sovon)",
+    "vergelijkingen": "Jong Grote–Middelste: onderstaart dof rood, jeugdrui, kijkhoek in tip; vluchtvergelijk kijkhoek in tip; overige paren ongewijzigd; eerste suggesties ongewijzigd",
+    "kaart": "PARTIALLY TESTED (totaal exact 32181; maand 12/12; 0/6 vakken exact; geen verifieerbare aanvulling; B10-10, B01-8)",
+    "anwb": "NOT TESTED",
+    "taal": "NOT TESTED op catalogustak"
+   },
+   "open": [
+    "B10-1",
+    "B10-2",
+    "B10-3",
+    "B10-4",
+    "B10-5",
+    "B10-6",
+    "B10-7",
+    "B10-8",
+    "B10-10",
+    "B10-11",
+    "B06-11",
+    "B01-8"
+   ],
+   "fotoDossier": "B10 §7"
+  },
+  "sp017": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 9015784)",
+    "herkenning": "fieldmarks terug naar 'over de rug' (R1); keyMarks en quickPrimary ongewijzigd (F3)",
+    "maten": "ONGEWIJZIGD, per bron vastgelegd (lengte en spanwijdte norm §1.1; gewicht B11-3)",
+    "kleden": "GECORRIGEERD R1 (vrouwtje wit-zwarte kruin, soms roze punten; man rode kruin; juveniel variatie in rood, iris, witte puntvlekjes buitenste handpennen; jaarling ruigrens; HBW/OB-details geschrapt); afronding: vrouwtje zonder absolute formulering, jaarling zonder maand",
+    "leefgebied": "R1: ook op landgoederen (VB) en in verboste moerassen (Sovon); labels ongewijzigd (B11-8)",
+    "leefwijze": "GECORRIGEERD (eileg half april–half mei; nest; voedsel; 'voeren' wordt 'begeleiden' 14–28 dagen; roep met seizoen)",
+    "status": "Standvogel, geen Rode Lijst; broedtrend per meetperiode (Sovon); geen wintertrend",
+    "vergelijkingen": "R1: vrouwtjespaar en Kleine–Middelste zonder absolute 'geen rood'; eerste suggesties ongewijzigd; rolcontrole B11-7",
+    "kaart": "PARTIALLY TESTED (totaal 1635 tegen 1584, drempel 5; maand 12/12; 1/6 vakken consistent; B11-9, B01-8)",
+    "anwb": "NOT TESTED",
+    "taal": "NOT TESTED op catalogustak"
+   },
+   "open": [
+    "B11-1",
+    "B11-2",
+    "B11-3",
+    "B11-4",
+    "B11-5",
+    "B11-6",
+    "B11-7",
+    "B11-8",
+    "B11-9",
+    "B11-10",
+    "B11-11",
+    "B11-12",
+    "B11-13",
+    "B10-7",
+    "B06-11",
+    "B01-8"
+   ],
+   "fotoDossier": "B11 §7"
+  },
+  "sp018": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2477872)",
+    "herkenning": "R1: vlucht relatief (rechtere, minder golvende slagvlucht); keyMarks/quickPrimary ongewijzigd (F3)",
+    "maten": "Gewicht ca. 230–370 g (MNHN + LPO Tarn, norm §1.1), nu zichtbaar; lengte en spanwijdte ongewijzigd",
+    "kleden": "GECORRIGEERD R1 (jong man minder rood, nauwelijks tot voorhoofd; jong vrouw achterkruin; jaarling ruigrens per veergroep met voorbehoud volwassen; iris aanvullend)",
+    "leefgebied": "GECORRIGEERD (zandgronden Oost- en Zuid-Nederland, bosgrootte; nestbomen apart; stobben)",
+    "leefwijze": "GECORRIGEERD (eileg april–begin mei; nestjongen 27–28; nieuwe holte volgens Sovon; ouderzorg tot een maand; dispersie; roepen per situatie, balts, roffel); R1: eileg doorgaans april–begin mei, uitersten 27 maart–21 mei (Van Manen 2012)",
+    "status": "Standvogel, geen Rode Lijst; broedtrend per periode, wintervogels geen trend (Sovon); bronverschil populatie VB",
+    "vergelijkingen": "R1: vluchtpaar Vluchtwijze en tip relatief; zit/vlucht-kopregels idem (niet zichtbaar bij rows); suggesties ongewijzigd; B12-7",
+    "kaart": "PARTIALLY TESTED (totaal 2562 tegen 2540, drempel 5; maand 12/12; 0/6 vakken exact; B12-11, B01-8)",
+    "anwb": "NOT TESTED",
+    "taal": "NOT TESTED op catalogustak"
+   },
+   "open": [
+    "B12-1",
+    "B12-2",
+    "B12-3",
+    "B12-4",
+    "B12-6",
+    "B12-7",
+    "B12-8",
+    "B12-9",
+    "B12-10",
+    "B12-11",
+    "B12-12",
+    "B12-13",
+    "B01-8",
+    "B12-5a",
+    "B12-5b"
+   ],
+   "fotoDossier": "B12 §8"
+  },
+  "sp019": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2478523)",
+    "herkenning": "GECORRIGEERD (geelgroene stuit, grondfoerageren, vlucht met rug en stuit); keyMarks/quickPrimary ongewijzigd (F3)",
+    "maten": "Lengte ca. 30–35 cm (§1.1, VB + LPO; getoond, KV-13/14 PASS). Spanwijdte 40–42 cm getoond als rechtstreeks LPO-bronbereik (eigenaarbesluit B13R1-1; WT 41 cm; §1.1 zou ca. 40–40 cm geven). Gewicht niet getoond: BTO-percentiel en LPO-band niet combineerbaar (§1.1-7), één veldgidsuitgever; 150–250 g onbevestigd (B13-2)",
+    "kleden": "GECORRIGEERD (man kruin, oogmasker, baardstreep met rode kern; vrouw baardstreep zwart; juveniel geslachtsvoorbehoud; jaarling ingevuld, Jenni via ChatGPT); R1: juveniel zonder egaal oogmasker; jaarling vleugelkenmerken na jeugdrui (lichte vlekjes behouden handpendekveren, contrast buitenste armpennen/grote dekveren, variatie binnenste armpennen) en apart ruigrens handpendekveren = mogelijk volwassen (Jenni p. 50–54, onafhankelijk gelezen door ChatGPT; Claude BLOCKED)",
+    "leefgebied": "GECORRIGEERD (Sovon-omschrijving; R1: stadsparken en sportparken (VB), randen grote bossen, herbezetting na 1975–2000 en terugkeer rivierengebied (Sovon)); filters ongewijzigd; B13-6 afgedekt",
+    "leefwijze": "GECORRIGEERD (eileg half april–half mei naast VB maart–juni; legsel 5–8 naast 4–6; nest oud hol/levende loofboom; voedsel; familie 3–7 weken; standvogel; roep per situatie)",
+    "status": "Standvogel; broed- en wintertrend per periode (Sovon); Rode Lijst-af sinds 2017 (VB)",
+    "vergelijkingen": "Groene-kant Zwarte–Groene Koptekening/Roep en Wielewaal-marks; suggesties ongewijzigd; tekstpaar Wielewaal niet zichtbaar (B13-4); rol Juveniel B13-5; R1: Koptekening Groene-kant en Wielewaal-marks koppelen oogmasker aan volwassen vogels",
+    "kaart": "PARTIALLY TESTED (totaal 10187 tegen 10157, maand 12/12; 0/6 vakken exact; B13-11, B01-8)",
+    "anwb": "NOT TESTED",
+    "taal": "NOT TESTED op catalogustak"
+   },
+   "open": [
+    "B13-1",
+    "B13-2",
+    "B13-4",
+    "B13-5",
+    "B13-7",
+    "B13-10",
+    "B13-11",
+    "B13-12",
+    "B01-8"
+   ],
+   "fotoDossier": "B13 §8",
+   "status_catalogus": "GEACCEPTEERD (eigenaarakkoord 10-12-2026, werkcheckpoint B13-afronding)",
+   "afgedekt_r1": [
+    "B13-3 (lengte)",
+    "B13-6",
+    "B13-8 en B13-9 (via B13-1, PARTIALLY VERIFIED)"
+   ],
+   "sporen": {
+    "app": [
+     "B13-4",
+     "B13-5"
+    ],
+    "kaart": [
+     "B13-11",
+     "B01-8"
+    ]
+   }
+  },
+  "sp020": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 8773033)",
+    "herkenning": "GECORRIGEERD (zijhalsstreep niet verbonden met achterhoofd, grote witte schoudervlek); keyMarks/quickPrimary ongewijzigd (F3)",
+    "maten": "Lengte ca. 21–23 cm (§1.1: VB 22–24 + RLP A238 20–22; Vogelwarte historisch); spanwijdte 33–34 cm als rechtstreeks VB-bronbereik (eigenaarbesluit B14-2); gewicht 50–85 g verborgen en onbevestigd (B14-4)",
+    "kleden": "GECORRIGEERD (gedeelde kaart Volwassen met geslachtsvoorbehoud; juveniel overlap rood; jaarling ingevuld; adult_f bewust leeg om roltoewijzing te behouden; Jenni p. 60–62 via ChatGPT, Claude BLOCKED); R1: man gemiddeld groter en intenser rood dan vrouw, overlap; jaarling + uitlijning lichte vlekken armpennen (Jenni via ChatGPT)",
+    "leefgebied": "GECORRIGEERD (Sovon: vrij oude, vaak open loofbossen, hard- en zachthout, ruwe stammen en dood hout; sinds 1996 jaarlijks, oost en zuid, westwaarts); filter bos ongewijzigd",
+    "leefwijze": "GECORRIGEERD (eileg, nest hergebruik vaak, 250 m, gedrag horizontale en ook wel dunne takken (R1-correctie, VB live), dispersie vanaf augustus, roep en roffel met luistercontext)",
+    "status": "Standvogel jan–dec, broedt; 1.900–2.400 paren (2020–2022); broed- en wintertrend; frequentie Schaars via statusroute (eigenaarbesluit B14-5)",
+    "vergelijkingen": "Kleine↔Middelste rij Rood op de kop (ook jonge vogels) en tip met kijkhoek; Grote↔Middelste en vlucht ongewijzigd; suggesties ongewijzigd; rolweergave B14-6",
+    "kaart": "PARTIALLY TESTED (GBIF 1517 tegen 1481; maand 12/12; 2/5 vakken sluiten; B14-7, B01-8)",
+    "anwb": "NOT TESTED",
+    "taal": "NOT TESTED op catalogustak"
+   },
+   "open": [
+    "B14-1",
+    "B14-4",
+    "B14-6",
+    "B14-7",
+    "B14-8",
+    "B01-8"
+   ],
+   "fotoDossier": "B14 §8",
+   "status_catalogus": "GEACCEPTEERD (eigenaarakkoord 10-12-2026, werkcheckpoint B14-afronding)",
+   "afgedekt_r1": [
+    "B14-2 (besluit)",
+    "B14-3",
+    "B14-5 (besluit)",
+    "B14-1 verwerkt via ChatGPT-lezing (PARTIALLY VERIFIED)"
+   ],
+   "sporen": {
+    "app": [
+     "B14-6"
+    ],
+    "kaart": [
+     "B14-7",
+     "B01-8"
+    ]
+   }
+  },
+  "sp021": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 5229490)",
+    "herkenning": "GECORRIGEERD (bouw, snavel, witte buik en schoudervelden, lange staart, glans bij goed licht, witte handvleugel); keyMarks ongewijzigd",
+    "maten": "Lengte ca. 45–50 cm en spanwijdte ca. 50–60 cm ongewijzigd (+LPO); gewicht 200–250 g zonder bron vervangen door ca. 180–270 g (MME beide geslachten + LPO), tegel was al zichtbaar; eigenaarakkoord gewicht (B15-5), NL-reeks ontbreekt",
+    "kleden": "GECORRIGEERD (Volwassen met geslachtsoverlap; juveniel glans/staart/iris/huid/P9–P10; jaarling ingevuld met duimvleugel, staart, P9–P10 en variatie; adult_f leeg) — Blasco-Zumeta & Heinze, LPO; R1: jaarling ook behouden handpendekveren en slagpennen, staart behalve middelste veren",
+    "leefgebied": "GECORRIGEERD (broedhabitat halfopen, stedelijke bebouwing, in bossen hooguit randen; winterslaapplaatsen apart); filter bos verwijderd (eigenaarbesluit B15-3)",
+    "leefwijze": "GECORRIGEERD (eileg vooral april; nest met verborgen ingang en doornstruiken; dieet met bron; 6 weken bij/in de buurt van ouders; jeugdbendes; roep 4–8 droge tonen; 'tsjak-tsjak' en 'slim en nieuwsgierig' zonder bron vervangen)",
+    "status": "Standvogel jan–dec, Algemeen; 47.000–68.000 paren (2018–2020); broed- en wintertrend",
+    "vergelijkingen": "Gaai↔Ekster (verborgen) ongewijzigd; Grote Bonte Specht verschillen in critical/similar, geen suggestie (B15-4)",
+    "kaart": "PARTIALLY TESTED (totaal 52.261 tegen 52.258; maand 12/12; vakken ±300–400 door vaktoewijzing; B15-7, B01-8)",
+    "anwb": "NOT TESTED",
+    "taal": "NOT TESTED op catalogustak"
+   },
+   "open": [
+    "B15-1",
+    "B15-4",
+    "B15-7",
+    "B15-8",
+    "B01-8"
+   ],
+   "fotoDossier": "B15 §8",
+   "status_catalogus": "GEACCEPTEERD (eigenaarakkoord 10-12-2026, cataloguscheckpoint B15-afronding)",
+   "afgedekt_r1": [
+    "B15-2",
+    "B15-3 (besluit)",
+    "B15-5 (besluit)",
+    "B15-6 (besluit)"
+   ]
+  },
+  "sp022": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 9409796)",
+    "herkenning": "GECORRIGEERD (geheel zwart incl. snavel, oog en poten; licht gebogen snavel met bevederde basis; roep in reeksen); keyMarks ongewijzigd",
+    "maten": "Lengte ca. 45–50 cm en spanwijdte ca. 90–100 cm ongewijzigd (+LPO, BZH, OIS); gewicht 370–650 g zonder bron vervangen door ca. 410–610 g (BTO n=51 + LPO; OIS uitgesloten); eigenaarbesluit gevraagd (B16-1); B16-R1: BTO 5e–95e percentiel n=51 volwassen vastgelegd, indicatie voor volwassen vogels",
+    "kleden": "GECORRIGEERD (Volwassen met glans/slijtage, zonder ruigrens, geslacht alleen extreme vleugellengte; juveniel glansloos, grijzige iris, rode/roze mondholte; jaarling ingevuld met ruigrens slagpennen/staart en roze bovensnavel in de hand; adult_f leeg; 'paarse' glans zonder bron vervallen) — Blasco-Zumeta & Heinze, LPO, Oiseaux.net",
+    "leefgebied": "GECORRIGEERD (bosranden toegevoegd; in bossen meestal alleen aan de rand); filters ongewijzigd",
+    "leefwijze": "GECORRIGEERD (nestmateriaal; legsel 'Meestal 4 (3–5)'; dieet; ca. vijf weken voeren na uitvliegen; territoriaal, groepen en gezamenlijke slaapplaatsen; zwervende jongen; roep in reeksen); B16-R1 legsel 'Meestal 4 eieren, doorgaans 3–6' (VB + Sovon)",
+    "status": "Standvogel jan–dec, Algemeen; 57.000–96.000 paren (2018–2020); wintermaximum 200.000–400.000; wintertrend vanaf 1980 afname <5%/jr; laatste 12 jaar betwist en niet getoond (B16R1-1)",
+    "vergelijkingen": "B16-R1: jonge Roek drie-kenmerkentoets (snavel, kopprofiel, dijen) en Raaf in vlucht (staart, vleugelverhouding) in critical/similar/detail; nieuwe blokken voorstel B16R1-2; Kauw-paar en suggesties ongewijzigd",
+    "kaart": "PARTIALLY TESTED (GBIF-maandsom 70.265; Aviandra-jaarlaag 70.264; 5/5 onderzochte vakken wijken af, mogelijk vaktoewijzing; B01-8 open)",
+    "hybriden": "NOT TESTED (bestaan bevestigd door RSPB/BTO, geen kenmerken gelezen; B16-5)",
+    "anwb": "NOT TESTED",
+    "mme": "BLOCKED (client_error)",
+    "taal": "NOT TESTED op catalogustak",
+    "geslacht": "GECORRIGEERD B16-R1: geen vleugelgrenzen in zichtbare tekst; vleugellengte alleen niet betrouwbaar (Lequitte-Charransol e.a. 2022, tabel 2; Blasco-Zumeta in dossier)",
+    "fotografie": "photoTip toegevoegd (eigenaartekst B16-R1)"
+   },
+   "open": [
+    "B16R1-1",
+    "B16R1-2",
+    "B16-1",
+    "B16-2",
+    "B16-5",
+    "B16-7",
+    "B16-8",
+    "B16-9",
+    "B01-8"
+   ],
+   "fotoDossier": "B16 §8",
+   "status_catalogus": "GEACCEPTEERD (B16-R1, onafhankelijke review 14-12-2026, batchacceptatie eigenaar)"
+  },
+  "sp023": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2482515, Corvus cornix ACCEPTED; BOU-split 2002, BirdLife niet)",
+    "status": "wintergast bevestigd (Sovon 2–4 broedparen 2025; winter 50–80; doortrek 1–100)",
+    "maanden": "OPEN B17-1",
+    "maten": "ca. 45–50 cm en ca. 85–100 cm (VB + IAA, §1.1); gewicht 370–600 g verborgen via guideReview; Oiseaux.net 48–54 cm apart",
+    "kleden": "Volwassen en Juveniel gecorrigeerd; Jaarling leeg (B17-2)",
+    "leefwijze": "Sovon 3–6 eieren, 17–22 dagen, 30–36 dagen; nest, dieet, gedrag, trek en roep volgens VB/Sovon",
+    "hybriden": "controlepunten bij goed zicht: onderstaartdekveren en in vlucht kleine/middelste ondervleugeldekveren (Duquet 2012); dijbevedering uit de actieve check gehaald (B17-R2, B17-8); tweede detailbron OPEN B17-5",
+    "schermcheck": "PASS lokaal 320/390 (R1 en R2; R2: Herkenning/Volwassen en Waar/Leefgebied, beide vergelijkingsrichtingen vóór = na)",
+    "herkenning": "GECORRIGEERD B17-R1, bijgesteld B17-R2 (dijbevedering niet meer als controlepunt; onderstaart en ondervleugel behouden; 'hybride niet uitgesloten' behouden)",
+    "leefgebied": "Waar: zeer schaarse wintergast en incidentele broedvogel; broedgevallen vooral op de Waddeneilanden; landelijk broedcijfer apart: Sovon 2–4 paren (2025) (B17-R2); 'oosten' vervallen; filters ongewijzigd",
+    "kennisprofiel": "NIET TOEGESTAAN (KB-01: geen gidsfoto); historie en trend alleen in het dossier (B17-10)",
+    "vergelijking": "beide richtingen alleen terugvalweergave, geen blok (B17-9/B16-4)",
+    "bronvindplaats_duquet": "B17-11 GESLOTEN: gedrukte p. 60 van Duquet 2012 onafhankelijk bevestigd op het paginabeeld"
+   },
+   "open": [
+    "B17-1",
+    "B17-2",
+    "B17-5",
+    "B17-6",
+    "B17-7",
+    "B17-8",
+    "B17-9",
+    "B17-10",
+    "B16-4"
+   ],
+   "status_catalogus": "GEACCEPTEERD (B17-R2, onafhankelijke eindcontrole geslaagd, eigenaarakkoord 14-12-2026)"
+  },
+  "sp024": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2482513, Corvus frugilegus ACCEPTED)",
+    "status": "Standvogel, ook wintergast, jan–dec, Algemeen bevestigd (Sovon 57.000–59.500 paren 2025; winter 150.000–175.000; doortrek 50.000–200.000)",
+    "herkenning": "GECORRIGEERD (glans, kale grijswitte basis volwassen, snavel, kop, broek; jonge vogel zonder kale basis tot laat in de eerste winter of vroeg voorjaar; staart in vlucht)",
+    "kleden": "Volwassen gecorrigeerd + similarSexes; Juveniel drietoets snavel/kop/dijen; Jaarling ingevuld (kale basis kj2, bruinige slagpennen); R1: bruinige slagpennen als aanvullend kenmerk, aprilvoorbeeld één vogel",
+    "maten": "Lengte 44–46 cm ongewijzigd (B18-1); spanwijdte ca. 80–95 cm (VB, LPO Alsace, Oiseaux.net); gewicht ca. 420–520 g (BTO n=442 + LPO Alsace; oud 280–490 zonder bron)",
+    "leefgebied": "GECORRIGEERD ('heel Nederland' vervallen; provincies, bebouwd gebied, westen schaars, aantallen met periode); filters ongewijzigd",
+    "leefwijze": "GECORRIGEERD (nest, legsel 'Meestal 3–5', nestjongen 32–35 dagen Sovon, voedsel, gedrag, trek, roep); broedperiode open (B18-2); R1: overwintering meestal nabij broedplaats, mogelijke uitzondering deel onvolwassen vogels (Sovon), geregeld Oost-Engeland (VB)",
+    "roep": "GECORRIGEERD (R1): rauw, nasaal, minder rollend; relatieve toonhoogte open (VB lichter tegen volledige LPO-fiche lager, B18-3)",
+    "vergelijkingen": "Roek ↔ Zwarte Kraai beide richtingen vóór = na (terugval, sp022-similar); per leeftijd en kijkhoek in dossier §4; nieuw blok voorstel B18-5",
+    "kaart": "PARTIALLY TESTED (12/12 maanden binnen de band; GBIF 5.223 tegen jaarlaag 5.189; vakken 1295/786/1168/1488 wijken licht af, vak 1295 maandlaag -124; B01-8)",
+    "kennisprofiel": "NIET TOEGESTAAN (KB-01: geen gidsfoto); trend en historie alleen in het dossier",
+    "schermcheck": "PASS lokaal 320/390 (Overzicht, Herkenning, Leefwijze, Waar, beide vergelijkingsrichtingen)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B18-1",
+    "B18-2",
+    "B18-3",
+    "B18-4",
+    "B18-5",
+    "B18-6",
+    "B18-7",
+    "B18-8",
+    "B01-8"
+   ],
+   "status_catalogus": "GEACCEPTEERD (B18-R1, onafhankelijke eindcontrole geslaagd, eigenaarakkoord 15-12-2026)"
+  },
+  "sp025": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 6100954, Coloeus monedula ACCEPTED; NL-broedvogel spermologus, wintergasten monedula/soemmerringii)",
+    "status": "Standvogel, ook wintergast, jan–dec, Algemeen bevestigd (Sovon 100.000–150.000 paren 2018–2020; winter 300.000–500.000; doortrek 200.000–1.000.000)",
+    "herkenning": "GECORRIGEERD (kap, grijze nek/wangen, lichte iris volwassen, korte snavel, vleugelslag, op afstand zwart)",
+    "kleden": "Volwassen + similarSexes; wintergasten: 'sommige met lichte of witte halsvlek' (variabel, alleen aanwijzing); Juveniel: iris blauwig → dofbruin → geleidelijk lichter, aanvullend zonder exacte leeftijd; Jaarling ingevuld (kleedcontrast eerste herfst–tweede voorjaar, Blasco-Zumeta & Heinze) (R1)",
+    "maten": "ca. 30–35 cm, ca. 65–75 cm, ca. 220–270 g (norm §1.1; oud gewicht 136–265 zonder bron)",
+    "leefgebied": "GECORRIGEERD ('kliffen' vervallen; Sovon-verspreiding en aantallen met periode); R1: geschat wintermaximum en geschat doortrekmaximum benoemd",
+    "leefwijze": "nest, voedsel, gedrag, trek, roep gecorrigeerd; periode, legsel, broedduur, jongen, broedsels bevestigd",
+    "kennisprofiel": "BIJGEWERKT (kenmerken, critical-voorwaarden, leeftijd/geslacht/ondersoorten, roep, maten, habitat, trend gecorrigeerd, 6 bronverschillen); critical-kern en similar ongewijzigd",
+    "vergelijkingen": "sp025↔sp022 en sp025↔sp024 beide richtingen vóór = na; per leeftijd en kijkhoek in dossier §4; Kauw ↔ Roek voorstel B19-3",
+    "kaart": "PARTIALLY TESTED (12/12 maanden binnen de band; GBIF 52.238 tegen 52.235; vakken 1168 +674, 1037 -389, 1100 +55, 1102 -119; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED",
+    "schermcheck_correctie": "B19-8 (B20): roeptekst niet zichtbaar omdat sp025 een opname heeft (app toont geluidstekst alleen zonder opnamen); B19 §6 'Zang en roep nieuw' onjuist; data juist"
+   },
+   "open": [
+    "B19-1",
+    "B19-2",
+    "B19-3",
+    "B19-4",
+    "B19-5",
+    "B19-6",
+    "B19-7",
+    "B01-8",
+    "B19-8"
+   ],
+   "status_catalogus": "GEACCEPTEERD (B19-R1, onafhankelijke eindcontrole geslaagd, eigenaarakkoord 15-12-2026)"
+  },
+  "sp026": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 5229493, Garrulus glandarius ACCEPTED)",
+    "status": "Standvogel, ook doortrekker, jan–dec, Algemeen bevestigd (Sovon 47.000–68.000 paren 2018–2020; geschat wintermaximum 150.000–250.000; doortrek 50.000–200.000)",
+    "herkenning": "GECORRIGEERD (blauw veld bij gesloten vleugel, stuit/staart in vlucht van achteren, baardstreep, kruin; zittend lastig, vaak eerst gehoord)",
+    "kleden": "Volwassen + similarSexes; Juveniel; Jaarling: kenmerken bij vogels in de hand, 7–9 tegen 9–12 bandjes (negen bij beide), kortere jeugddekveren alleen naast vernieuwde, foto kan helpen, geen leeftijdsbepaling op afstand (R1)",
+    "maten": "gewicht ca. 140–190 g (§1.1 + basis.biometrics); lengte 32–36 en spanwijdte 50–60 ongewijzigd (B20-1, B20-2)",
+    "leefgebied": "GECORRIGEERD (regio agrarisch toegevoegd; Sovon-verspreiding, uitbreiding sinds 1975, aantallen met 'geschat')",
+    "leefwijze": "nest, voedsel, gedrag, trek, roep gecorrigeerd; periode, legsel, broedduur, jongen, broedsels bevestigd",
+    "geluid": "roep, zang en Buizerd-imitatie vastgelegd; niet zichtbaar door app-gedrag bij opnamen (B20-7)",
+    "kennisprofiel": "BIJGEWERKT; critical en similar ongewijzigd; R1: critical.other per soort expliciet (B20-5 opgelost), GU_GAAI toegevoegd",
+    "vergelijkingen": "Ekster, Pestvogel, Hop beide richtingen vóór = na; Ekster-vluchtpaar verborgen (F3)",
+    "kaart": "PARTIALLY TESTED (geen maandlaag, B20-6; jaarlaag 25.781 tegen GBIF 25.786; vakken 1168 +327, 1102 -151, 1037 -110, 1100 -20; B01-8)",
+    "schermcheck": "PASS lokaal 320/390 (geluidstekst niet zichtbaar, B20-7)",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B20-1",
+    "B20-2",
+    "B20-3",
+    "B20-4",
+    "B20-6",
+    "B20-7",
+    "B01-8"
+   ],
+   "status_catalogus": "GEACCEPTEERD (B20-R1, onafhankelijke eindcontrole geslaagd, eigenaarakkoord 15-12-2026)"
+  },
+  "sp027": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2482492, Corvus corax ACCEPTED)",
+    "status": "Standvogel, jan–dec, schaars, Rode Lijst Gevoelig bevestigd (Sovon 240–280 paren 2024; geschat wintermaximum 800–1.000)",
+    "herkenning": "GECORRIGEERD (formaat Buizerd met grens zonder vergelijkingsvogel, snavel > helft bevederd, ruige keel, vingers, wig/ruitstaart, thermiek en rollen); R1: staartvorm afhankelijk van houding en kijkhoek, samen beoordelen met vleugels, snavel en roep",
+    "kleden": "Volwassen + similarSexes; Juveniel (geen glans, roze binnenkant bovensnavel, kortere bredere vleugels; R1: staart vaak korter en vierkanter, aanvullend); Jaarling (ruigrens, in de hand)",
+    "maten": "lengte ca. 55–70 cm, gewicht ca. 850–1550 g (§1.1, guideReview.note); spanwijdte 115–130 ongewijzigd (B21-2)",
+    "leefgebied": "GECORRIGEERD (regio agrarisch; Zeeland vervalt; Sovon/VB-verspreiding en aantallen)",
+    "leefwijze": "nest, broedduur 18–21, jongen ca. 40 dagen, voedsel, gedrag, trek, roep gecorrigeerd; periode, eieren, broedsels bevestigd (B21-5)",
+    "geluid": "roep als aanvullend kenmerk; zichtbaar (geen opname)",
+    "kennisprofiel": "GEEN (geen gidsfoto, KB-01)",
+    "vergelijkingen": "Zwarte Kraai en Roek beide richtingen vóór = na (0 px); Raaf ↔ Roek zonder blok (B21-7), voorstel b21/VOORSTEL_VERGELIJKING_RAAF.md",
+    "kaart": "TESTED (maanden 12/12 binnen band; jaarlaag 3.937 tegen GBIF 4.003; vakken 1168 +194, 1104 -121, 1039 -87, 1103 +34; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B21-1",
+    "B21-2",
+    "B21-3",
+    "B21-4",
+    "B21-6",
+    "B21-7",
+    "B21-8",
+    "B21-9",
+    "B21-10",
+    "B01-8"
+   ],
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B21-R1, eigenaar 16-12-2026)"
+  },
+  "sp028": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2482613, Nucifraga caryocatactes ACCEPTED); nameEN Northern Nutcracker: officiële IOC-tabel plaatst de wijziging onder v14.2, naam geldt ook in v15.1",
+    "status": "Schaarse gast, sep–nov, zeldzaam, geen broedvogel, geen Rode Lijst bevestigd (Sovon doortrek max. 1–100, winter max. 0–1); invasiebegin bronconflict (B22-3)",
+    "herkenning": "GECORRIGEERD (Gaai-formaat, druppels, egale kruin en vleugels, snavel, witte onderstaart, staartband, vlucht tegenover Gaai, Spreeuw-verwarring)",
+    "kleden": "Volwassen + similarSexes + ondersoorten (dik-/dunsnavel, veld moeilijk); Juveniel (rij op grote dekveren, niet altijd); Jaarling (staartpentoppen, dekveren, in de hand)",
+    "maten": "lengte ca. 30–35 cm, gewicht ca. 150–220 g (§1.1); spanwijdte 49–53 ongewijzigd (B22-2)",
+    "leefgebied": "GECORRIGEERD (regio's stedelijk en duinen; invasiegeschiedenis, Sovon-aantallen)",
+    "leefwijze": "voedsel, gedrag, trek en roep gecorrigeerd; geen broedvelden (geen broedvogel); R1: trekzin 'invasies beginnen meestal in oktober' (Sovon)",
+    "geluid": "roep als ondersteunend kenmerk; zichtbaar (geen opname)",
+    "kennisprofiel": "GEEN (geen gidsfoto, KB-01)",
+    "vergelijkingen": "geen suggesties in beide richtingen; Gaai en Spreeuw via kiezer vóór = na; voorstel b22/VOORSTEL_VERGELIJKING_NOTENKRAKER.md",
+    "kaart": "TESTED (geen jaar- of maandlaag; GBIF 0 binnen filters 2020–2025; app 'nog niet beschikbaar' klopt; geen vakcontrole mogelijk)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B22-1",
+    "B22-2",
+    "B22-3",
+    "B22-4",
+    "B22-5",
+    "B22-6",
+    "B22-7",
+    "B22-8",
+    "B22-9"
+   ],
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B22-R1, eigenaar 17-12-2026)"
+  },
+  "sp029": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 9705453, Parus major ACCEPTED)",
+    "status": "Standvogel, ook wintergast, jaarrond, algemeen, broedvogel, geen Rode Lijst bevestigd (Sovon 400.000–700.000 paren; winter max. 1–2 mln; doortrek max. 0,2–1 mln)",
+    "herkenning": "GECORRIGEERD (kop en keel, wang, middenstreep, vleugelstreep, witte buitenste staartpennen; Pimpelmees en Zwarte Mees benoemd)",
+    "kleden": "Man (buikstreep veldbruikbaar; glans en halsband vooral in de hand); Vrouw (na de jeugdrui, bij goed zicht op borst en buik; tussenvormen enkele procenten); Juveniel (niet te seksen); Jaarling (ruigrens blauwgerande grote dekveren tegen grijsgerande handpendekveren; soms ruigrens binnen de grote dekveren; in de hand)",
+    "maten": "lengte ca. 13–14 cm (§1.1, basis.biometrics); spanwijdte en gewicht verborgen en ongewijzigd; bronvermelding BTO 16,6–20,8 g (5e–95e percentiel, n=42.606 volwassen) en OIS 16–21 g (B23-2, maatbeslissing open)",
+    "leefgebied": "GECORRIGEERD (Sovon/VB-verspreiding en aantallen)",
+    "leefwijze": "periode, nest, voedsel, gedrag, trek en zang gecorrigeerd; eieren, broedduur, nestjongen, broedsels bevestigd (B23-3)",
+    "geluid": "zangtekst gecorrigeerd maar niet zichtbaar (opnamen; B20-7, B23-4)",
+    "kennisprofiel": "BIJGEWERKT (keyMarks, detail, basis.size/biometrics, status, habitat, voice; bronnen OIS_KOOL en BTO_KOOL nieuw)",
+    "vergelijkingen": "Pimpelmees en Zwarte Mees beide richtingen vóór = na; voorstel b23/VOORSTEL_VERGELIJKING_KOOLMEES.md",
+    "kaart": "TESTED (jaartotaal 60.004 = GBIF; geen maandlaag; vakken 1168 +714, 1037 -358, 1102 -335, 1100 -1; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B23-1",
+    "B23-2",
+    "B23-3",
+    "B23-4",
+    "B23-5",
+    "B23-6",
+    "B23-7",
+    "B23-8",
+    "B01-8"
+   ],
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B23-R1, eigenaar 17-12-2026)"
+  },
+  "sp030": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2487879, Cyanistes caeruleus ACCEPTED)",
+    "status": "Standvogel, ook doortrekker en wintergast, jaarrond, algemeen, broedvogel, geen Rode Lijst bevestigd (Sovon 250.000–400.000 paren; winter max. 0,5–2 mln; doortrek max. 0,2–1 mln)",
+    "herkenning": "GECORRIGEERD (petje, oogstreep, kinvlek, halsband, onderzijde zonder middenstreep, vleugelstreep; Koolmees-verschil)",
+    "kleden": "Volwassen (gemiddelde geslachtsverschillen, overlap vooral 1e/2e jaar, veld niet betrouwbaar; similarSexes blijft); Juveniel (niet te seksen, rui meestal okt klaar); Jaarling nieuw (ruigrens, staart; in de hand)",
+    "maten": "lengte ca. 11–12 cm (§1.1, basis.biometrics); spanwijdte en gewicht verborgen en ongewijzigd; bronvermelding BTO 9,7–12,2 g (B24-2)",
+    "leefgebied": "GECORRIGEERD (Sovon/VB-verspreiding en aantallen)",
+    "leefwijze": "eieren, voedsel, gedrag, trek en zang gecorrigeerd; periode, broedduur, nestjongen, broedsels, nest bevestigd (B24-3)",
+    "geluid": "zangtekst gecorrigeerd maar niet zichtbaar (opnamen; B20-7, B24-4)",
+    "kennisprofiel": "BIJGEWERKT (keyMarks, detail leeftijd, basis.size/biometrics, habitat, status, life, voice; bronnen BTO_PIMPEL en OTT_PIMPEL_LEEFTIJD nieuw)",
+    "vergelijkingen": "Pimpelmees ↔ Koolmees beide richtingen vóór = na; voorstel b24/VOORSTEL_VERGELIJKING_PIMPELMEES.md",
+    "kaart": "TESTED (maanden 12/12 binnen band; jaarlaag 52.578 tegen GBIF 52.579; vakken 1168 +604, 1037 -288, 1100 +11, 1102 -3; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B24-1",
+    "B24-2",
+    "B24-3",
+    "B24-4",
+    "B24-5",
+    "B24-6",
+    "B24-7",
+    "B01-8"
+   ],
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B24, eigenaar 17-12-2026)"
+  },
+  "sp031": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2487866, Poecile montanus ACCEPTED)",
+    "status": "Standvogel, jaarrond, broedvogel, Rode Lijst Gevoelig bevestigd (Sovon 7.500–12.000 paren; winter max. 30.000–45.000; afname sinds 1990 <5%/jaar, laatste 12 jaar >5%/jaar (Sovon, geraadpleegd 18-12-2026; trendcorrectie)); frequency schaars met kanttekening (B25-5)",
+    "herkenning": "GECORRIGEERD (matte kap, witte wang zonder scherpe overgang, vage kinvlek, armpennenbaan, geen snavelvlek, roep; combinatie en onzekerheid)",
+    "kleden": "Volwassen (geen veldverschil tussen geslachten); Juveniel (doffe kap tot ca. eind sept, zoals Glanskop); Jaarling leeg (B25-3)",
+    "maten": "ongewijzigd; BTO-gewicht als bronvermelding (B25-2)",
+    "leefgebied": "GECORRIGEERD (VB/Sovon; regio agrarisch toegevoegd)",
+    "leefwijze": "nest, voedsel, gedrag, trek en roep gecorrigeerd; broedgegevens bevestigd",
+    "geluid": "roeptekst gecorrigeerd maar niet zichtbaar (alleen zangopname; B20-7, B25-4)",
+    "kennisprofiel": "BIJGEWERKT (summary, caution, critical met percentages, detail, habitat, status, life, voice; bron BTO_MATGLANS_RM nieuw)",
+    "vergelijkingen": "Matkop ↔ Glanskop beide richtingen vóór = na (0 px); voorstel b25/VOORSTEL_VERGELIJKING_MATKOP.md",
+    "kaart": "TESTED (maanden 12/12 binnen band; jaarlaag 1.362 tegen GBIF 1.406; vakken 1039 -47, 1168 +26, 1295 -22, 1229 +1; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B25-1",
+    "B25-2",
+    "B25-3",
+    "B25-4",
+    "B25-5",
+    "B25-6",
+    "B25-8",
+    "B01-8"
+   ],
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B25, eigenaar 18-12-2026)"
+  },
+  "sp032": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2487843, Poecile palustris ACCEPTED)",
+    "status": "Standvogel, jaarrond, broedvogel, geen Rode Lijst bevestigd (Sovon 14.000–17.000 paren; winter max. 40.000–50.000); frequency schaars met kanttekening (B26-5)",
+    "herkenning": "GECORRIGEERD en afgestemd op Matkop (roep, snavelvlek, wangcontrast, vleugel; kap en kinvlek onbetrouwbaar; juvenielen, slecht licht, stille vogels); R1: vleugel 'meestal egaal, maar kan enig licht contrast tonen'; Matkop-zijde 'meestal geen lichte vlek aan de bovensnavelbasis'; R2: vleugel 'kan egaal ogen of een lichte baan tonen', roep geeft meer houvast",
+    "kleden": "Volwassen (geslacht alleen via uiterste vleugelmaten in de hand); Juveniel (doffe kap tot ca. eind sept; staartpennen in de hand); Jaarling nieuw (in de hand)",
+    "maten": "ongewijzigd; BTO-gewicht als bronvermelding (B26-2)",
+    "leefgebied": "GECORRIGEERD (Sovon/VB; regio duinen toegevoegd)",
+    "leefwijze": "voedsel, gedrag, trek en roep gecorrigeerd; broedgegevens bevestigd (B26-3)",
+    "geluid": "roeptekst gecorrigeerd maar niet zichtbaar (alleen zangopname; B20-7, B26-4)",
+    "kennisprofiel": "BIJGEWERKT (summary, keyMarks, caution, critical, detail, habitat, status, life, voice)",
+    "bron_BB_MATGLANS": "B25-7 opgelost (scope Verenigd Koninkrijk); B26-9 opgelost in R2: titel 'Separation of Willow Tit and Marsh Tit in Britain: a review' (R.K. Broughton, BB 102: 604–616, 2009) in BB_MATGLANS en guideReview-labels sp031/sp032; labels niet zichtbaar in de app (B26-6)",
+    "vergelijkingen": "Glanskop ↔ Matkop beide richtingen vóór = na; voorstel b26/VOORSTEL_VERGELIJKING_GLANSKOP.md",
+    "kaart": "TESTED (maanden 12/12 binnen band; jaarlaag 3.508 tegen GBIF 3.544; vakken 1103 -69, 1104 -54, 1102 -20, 1100 0; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B26-1",
+    "B26-2",
+    "B26-3",
+    "B26-4",
+    "B26-5",
+    "B26-6",
+    "B26-7",
+    "B26-8",
+    "B01-8"
+   ],
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B26-R2 op 232b57aed6fcc525f1202c8887d3a249f7fd159a, eigenaar 18-12-2026)"
+  },
+  "sp033": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2487883, Lophophanes cristatus ACCEPTED, Paridae)",
+    "status": "Echte standvogel, jaarrond, broedvogel, niet op de Rode Lijst (VB: Oranje lijst, B27-5); Sovon 13.000–17.000 paren (2018–2020), winter max. 40.000–50.000; trend sinds 1990 en laatste 12 jaar geen significante verandering; frequency vrij-algemeen bevestigd",
+    "herkenning": "GECORRIGEERD (grijsbruin, geschubde kuif, wang met zwarte boog, zwarte keel; platte kuif → wangtekening; man = vrouw; jonge vogel korte kuif)",
+    "kleden": "Volwassen (geslacht alleen via uiterste vleugelmaten in de hand); Juveniel (korte kuif in het veld; iris en staart in de hand); Jaarling nieuw (in de hand)",
+    "maten": "lengte ca. 11–12 cm bevestigd (§1.1); spanwijdte en gewicht verborgen, BTO 11,5 g als bronvermelding (B27-2)",
+    "leefgebied": "GECORRIGEERD (naaldbos/dennen; hogere zandgronden en Hollandse duinen; regio duinen toegevoegd; 'gemengd bos' vervallen; R1: daarbuiten ook enkele geïsoleerde plekken elders, Sovon)",
+    "leefwijze": "eieren, nest, voedsel, gedrag, trek en geluid gecorrigeerd; periode, broedduur, nestjongen en broedsels bevestigd (B27-3)",
+    "geluid": "roep en zang gecorrigeerd maar niet zichtbaar (alleen zangopname; B20-7, B27-4)",
+    "kennisprofiel": "BIJGEWERKT (summary, caution, detail, habitat, status met aantal en trend, life, voice, basis.size); keyMarks, critical en similar ongewijzigd; RSPB_KUIFMEES scope naar VK (Schotland); R2: habitat aangevuld met Hollandse duinen en geïsoleerde plekken elders (Sovon)",
+    "vergelijkingen": "Kuifmees ↔ Matkop en Kuifmees ↔ Glanskop beide richtingen: data vóór = na; 7/8 schermen pixelgelijk, 1 rolbalk 2/255",
+    "kaart": "NIET OPNIEUW GETOETST (buiten deze opdracht; data en logica ongewijzigd; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B27-1",
+    "B27-2",
+    "B27-3",
+    "B27-4",
+    "B27-5",
+    "B27-6",
+    "B27-7",
+    "B27-8",
+    "B01-8"
+   ],
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B27-R2 op 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be, eigenaar 18-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
+   "ci_b27_8": {
+    "fout": "tests/test_personal_guide.py r.149: thumbnail sp092 Kuifeend zonder /assets/species/-src na hertekenen",
+    "kandidaat_8e8cb51": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50345912047/job/155334823493 (4 pogingen FAIL)",
+    "documentatiecommit_c4e0cff": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50335046830/job/155272540340 (FAIL, geen soortdata)",
+    "besluit": "testherstel en eventuele CI-uitzondering: aparte eigenaarbesluiten",
+    "kandidaat_f4a3bcc": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50376013486/job/155435811348",
+    "kandidaat_4c2dd00": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50395215604/job/155483313153",
+    "uitzondering": "63/64 alleen voor catalogusacceptatie van 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be (eigenaar 18-12-2026); testherstel open"
+   }
+  },
+  "sp034": {
+   "uitkomst": {
+    "identiteit": "BEVESTIGD met open punt (GBIF 2495000 Aegithalos caudatus, Aegithalidae, status DOUBTFUL; B28-1)",
+    "status": "Standvogel, jaarrond, broedvogel, niet op de Rode Lijst; Sovon 20.000–25.000 paren (2018–2020), winter 50.000–100.000; trend sinds 1990 geen significante verandering, laatste 12 jaar significante afname <5%/jaar",
+    "herkenning": "GECORRIGEERD (zwart-witte staart langer dan het lijf, kleine snavel, witte kop met brede zwarte zijkruinstrepen, roze tinten; man = vrouw; juveniel masker; witkop bewijst geen ondersoort)",
+    "kleden": "Volwassen (zelfde kleed); Juveniel (masker, bruine bovendelen, kortere middelste staartpennen); Jaarling nieuw (na volledige rui begin oktober niet te onderscheiden)",
+    "maten": "lengte ca. 13–15 cm bevestigd (§1.1); spanwijdte en gewicht verborgen, BTO 7–8,7 g (B28-2)",
+    "leefgebied": "GECORRIGEERD (bossen, parken, landgoederen en tuinen met bomen en struiken; west/noord lang beperkt tot duinen, moerasbos en stedelijk gebied; regio duinen toegevoegd)",
+    "leefwijze": "nest, nestjongen, voedsel, gedrag, trek en geluid gecorrigeerd; periode, eieren, broedduur en broedsels bevestigd (B28-3)",
+    "geluid": "tekst gecorrigeerd naar VB; niet zichtbaar (B28-4)",
+    "kennisprofiel": "BIJGEWERKT (summary, keyMarks[2], caution-bronnen, detail, voice, basis.size, habitat, status met aantal en trend, life); critical en similar ongewijzigd; RSPB_STAARTMEES scope naar VK; BTO_STAARTMEES nieuw",
+    "vergelijkingen": "Staartmees ↔ Zwarte Mees beide richtingen: data vóór = na; schermen ≤ 1/255",
+    "kaart": "NIET OPNIEUW GETOETST (buiten deze opdracht; data en logica ongewijzigd; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B28-1",
+    "B28-2",
+    "B28-3",
+    "B28-4",
+    "B28-5",
+    "B28-6",
+    "B28-7",
+    "B28-8",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B28, wacht op onafhankelijke eindcontrole)"
+  }
+ },
+ "opgeloste_punten": [
+  "B01-5 (R1)",
+  "B04-2 (R1)",
+  "B04-5 (R1)",
+  "B04-6 (besluit)",
+  "B04-11 (besluit)",
+  "B09-9 (BirdGuides 'From above', onafhankelijk gecontroleerd door ChatGPT; Claude client_error)",
+  "B10-9 (onafhankelijke live broncontrole Vogelbescherming, ChatGPT)",
+  "B10-5 deels (flank- en buikstrepen bevestigd; overlap onderstaartkleur open)",
+  "B17-11 (gedrukte p. 60 Duquet 2012 onafhankelijk bevestigd op het paginabeeld; eindcontrole B17-R2)",
+  "B20-5 (critical-tekst Pestvogel/Hop ondubbelzinnig per soort; B20-R1)",
+  "B25-7 (bronsleutel BB_MATGLANS: scope Verenigd Koninkrijk, Britse vogels; label, register en editie gecorrigeerd; B26)",
+  "B26-9 (titel BB_MATGLANS en guideReview-labels sp031/sp032: 'Separation of Willow Tit and Marsh Tit in Britain: a review'; B26-R2)",
+  "B27-9 (sp033 kennisprofiel habitat: 'geïsoleerde plekken elders' toegevoegd volgens Sovon Broedtijd; B27-R2, 18-12-2026)"
+ ],
+ "eigenaarbesluiten": [
+  {
+   "datum": "2026-12-07",
+   "punt": "B01-1",
+   "besluit": "ANWB blijft NOT TESTED; voorlopig verder met daadwerkelijk geraadpleegde bronnen; ontbrekende passages per soort registreren"
+  },
+  {
+   "datum": "2026-12-07",
+   "punt": "B01-2",
+   "besluit": "Stadsduif-profiel blijft voorstel; KB-01 en H3-01 blijven gelden"
+  },
+  {
+   "datum": "2026-12-07",
+   "punt": "B01-7",
+   "besluit": "Bestaande frequentieklassen volgen; nieuwe klassedefinitie vraagt apart besluit"
+  },
+  {
+   "datum": "2026-12-07",
+   "punt": "B01-8",
+   "besluit": "Open; coördinaatgebaseerde herbouw apart voorleggen"
+  },
+  {
+   "datum": "2026-12-07",
+   "punt": "B02-R1",
+   "besluit": "Geaccepteerd als werkcheckpoint met open punten; B01-8 en B02-5 blijven afzonderlijke besluiten"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B04-R1",
+   "besluit": "Geaccepteerd als werkcheckpoint op f259f18 (CI 64/64)"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B04-4",
+   "besluit": "Lijst houdt voorlopig mrt-okt; soorttekst noemt trek tot november en schaarse winteraanwezigheid; bredere lijstcontrole open"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B04-6",
+   "besluit": "Heide akkoord naast Bos en Agrarisch"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B04-11",
+   "besluit": "VB+BTO bronbasis broedwaarden; Sovon als bronverschil; passages verklaren meetwijze niet"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B04-12",
+   "besluit": "Context bovenste vergelijkingstabel meenemen in B05"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B05-R1",
+   "besluit": "Geaccepteerd als werkcheckpoint op 5aa10c0 (CI 64/64)"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B05-4",
+   "besluit": "Doñana-gemiddelden (man 796,1 g n=38; vrouw 914,7 g n=51) registreren als lokale steekproefgemiddelden; appbereik blijft mannetjes; open voor representatief vrouwtjesbereik"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B06-R1",
+   "besluit": "Geaccepteerd als werkcheckpoint op 4c10fda (CI 64/64); verder met B07 vanaf sp013"
+  },
+  {
+   "datum": "2026-12-08",
+   "punt": "B07-R1",
+   "besluit": "Gerichte revisie sp013: Sovon voor legsel, broedduur, trend en plaatstrouw; VB-maten; jeugdtekening en jaarling volgens Blasco-Zumeta/BTO; labels Boerenland en Duinen behouden; Velduil alleen bij volledig onderbouwde passages"
+  },
+  {
+   "datum": "2026-12-09",
+   "punt": "B07 (incl. R1 en afronding)",
+   "besluit": "Geaccepteerd als werkcheckpoint op e37343a (CI 64/64); verder met B08 sp014"
+  },
+  {
+   "datum": "2026-12-09",
+   "punt": "B08 (incl. afronding)",
+   "besluit": "Geaccepteerd als werkcheckpoint op 6574c34; verder met B09 sp015"
+  },
+  {
+   "datum": "2026-12-09",
+   "punt": "B09-R1",
+   "besluit": "Vier gerichte correcties sp015: vleugeltop per kijkhoek (Ransuil gebandeerd, Velduil egaal zwart), witte achterrand naar tip als bovenvleugelkenmerk Velduil, dagactiviteit genuanceerd, nestboomvoorkeur naaldbomen; kaartsamenvatting 1102/1166 exact"
+  },
+  {
+   "datum": "2026-12-09",
+   "punt": "B09-R1",
+   "besluit": "Geaccepteerd als werkcheckpoint op e401f22; B09-9 opgelost met BirdGuides-passage; verder met B10 sp016"
+  },
+  {
+   "datum": "2026-12-09",
+   "punt": "B10",
+   "besluit": "Geaccepteerd als werkcheckpoint op 18b63ea; nest sp016 met voorkeur zachte houtsoorten (VB) en frequentie volgens Sovon; kaart zonder verifieerbare aanvulling; B10-7 naar appspoor; verder met B11 sp017"
+  },
+  {
+   "datum": "2026-12-09",
+   "punt": "B11-R1",
+   "besluit": "Gerichte revisie sp017: kleedkenmerken alleen op volledig gelezen passages (BZ, VB, RSPB); HBW_KBS en OB_KBS uit actieve bronnen; vrouwtjesformulering niet absoluut; leefgebied landgoederen (VB) en verboste moerassen (Sovon); filters ongewijzigd"
+  },
+  {
+   "datum": "2026-12-09",
+   "punt": "B11-afronding",
+   "besluit": "Vrouwtje brongetrouw ('kruin wit en zwart, soms met enkele roze of roodachtige veertoppen'); jaarling zonder maand, na de gedeeltelijke jeugdrui; bronverschil BZ november tegen Jenni et al. juni–september/begin oktober; F3-tekst bij B11-1; B11 daarna geaccepteerd werkcheckpoint"
+  },
+  {
+   "datum": "2026-12-09",
+   "punt": "B12-R1",
+   "besluit": "Gerichte revisie sp018: jong mannetje minder rood (nauwelijks tot voorhoofd), jong vrouwtje achterkruin; ruigrens volwassen mogelijk (Jenni et al.); behouden dekveren bruiner/doffer; iris als aanvullend kenmerk met tweede bron; vlucht relatief; eileg doorgaans april–begin mei, uitersten 27 maart–21 mei (Van Manen 2012)"
+  },
+  {
+   "datum": "2026-12-09",
+   "punt": "B12-afronding",
+   "besluit": "Jaarling: contrast vernieuwde/behouden dekveren met variatie, ruigrens tussen handpendekveren onderling apart als aanwijzing volwassen; eileg: 27 maart–21 mei als geschat legbegin NL nestonderzoek 1995–2010; B12 daarna geaccepteerd werkcheckpoint"
+  },
+  {
+   "datum": "2026-12-14",
+   "punt": "B17-afronding",
+   "besluit": "B17-R2 sp023 Bonte Kraai geaccepteerd als cataloguscheckpoint op 80bdcbb1c47585efde5ea413ee609702919a6aa8 (onafhankelijke eindcontrole geslaagd, CI 64/64); B17-11 gesloten; overige open punten blijven; sp023 kan mee met de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-15",
+   "punt": "B18-R1",
+   "besluit": "Akkoord op drie tekstcorrecties sp024 (Jaarling, Trek, Zang en roep) uit de onafhankelijke eindcontrole; catalogusacceptatie volgt na controle van R1; B18-5 blijft apart voorstel"
+  },
+  {
+   "datum": "2026-12-15",
+   "punt": "B18-afronding",
+   "besluit": "B18-R1 sp024 Roek geaccepteerd als cataloguscheckpoint op 21c85c1a5ef6a88a88f93f3e057eb2ac602abbf3 (onafhankelijke eindcontrole geslaagd, CI 64/64); open punten B18-1 t/m B18-8 en B01-8 blijven, incl. roepconflict B18-3; B18-5 blijft apart voorstel; sp024 in wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-15",
+   "punt": "B19-R1",
+   "besluit": "Akkoord op drie correcties sp025 uit de onafhankelijke controle (iris als ontwikkeling + Jaarling-kleedcontrast; halsvlek wintergasten als aanwijzing; Sovon winter- en doortrekmaximum benoemd); catalogusacceptatie volgt na controle van R1; B19-3 blijft apart voorstel"
+  },
+  {
+   "datum": "2026-12-15",
+   "punt": "B19-afronding",
+   "besluit": "B19-R1 sp025 Kauw geaccepteerd als cataloguscheckpoint op 228c73a6ea914d6c37b74d0d8194f8a4bc5ae5e4 (onafhankelijke eindcontrole geslaagd, CI 64/64); open punten B19-1 t/m B19-7 en B01-8 blijven; B19-3 blijft apart besluit; sp025 in wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-15",
+   "punt": "B20-R1",
+   "besluit": "Akkoord op twee zichtbare tekstcorrecties sp026 (Jaarling/Meer kenmerken: kenmerken in de hand, 7–9 tegen 9–12 met overlap op negen, kortere jeugddekveren alleen naast vernieuwde; critical-tekst Pestvogel/Hop ondubbelzinnig); Universiteit van Göteborg als tweede bronvermelding spanwijdte (54–58 cm, Zweedse context), app 50–60 cm; catalogusacceptatie na controle R1; B20-1 en B20-7 aparte besluiten"
+  },
+  {
+   "datum": "2026-12-15",
+   "punt": "B20-afronding",
+   "besluit": "B20-R1 sp026 Gaai geaccepteerd als cataloguscheckpoint op a916e24cf6c09e014280bb23cfe32a190a3d430a (onafhankelijke eindcontrole geslaagd, CI 64/64); B20-5 opgelost; overige open punten blijven; B20-1 (maatnorm) en B20-7 (geluidstekst bij opnamen, ook sp025) blijven aparte besluiten; sp026 in wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-16",
+   "punt": "B21-afronding",
+   "besluit": "B21-R1 sp027 Raaf geaccepteerd als cataloguscheckpoint op bfbe2abbeceba101f7bed65b947fa6eac05370b6 (onafhankelijke eindcontrole geslaagd, CI 64/64); open punten blijven, waaronder B21-2 (maatbeslissing), B21-10 (bronlijst soortkaart) en de afzonderlijke vergelijkingsvoorstellen (B21-7, B21-8); sp027 in wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-17",
+   "punt": "B22-afronding",
+   "besluit": "B22-R1 sp028 Notenkraker geaccepteerd als cataloguscheckpoint op 8ef495f6a7c6f5891de67d6219548c27b5046fb0 (onafhankelijke eindcontrole geslaagd, CI 64/64). B22-1: officiële IOC-tabel plaatst de naamswijziging onder v14.2, Northern Nutcracker geldt ook in v15.1. Gedocumenteerde open punten blijven: maandinstelling (B22-3), kaartbeperking (B22-6), Ulvenhout tegen Udenhout (B22-5). sp028 in wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-17",
+   "punt": "B23-afronding",
+   "besluit": "B23-R1 sp029 Koolmees geaccepteerd als cataloguscheckpoint op 446ba3dd8de97e4500fec78b17b7148249c199cd (onafhankelijke eindcontrole geslaagd, CI 64/64). Gedocumenteerde open punten blijven: maatbeslissing (B23-1, B23-2, B20-1), zichtbaarheid zangtekst (B23-4, B20-7), afzonderlijk vergelijkingsvoorstel (B23-7). sp029 in wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-17",
+   "punt": "B24-afronding",
+   "besluit": "B24 sp030 Pimpelmees geaccepteerd als cataloguscheckpoint op 57b031ddbb51de73218c860bd9e9b8a6ed8c4b35 (onafhankelijke eindcontrole geslaagd, CI 64/64). Gedocumenteerde open punten blijven: verborgen zangtekst (B24-4, B20-7), maatbeslissing (B24-1, B24-2, B20-1), afzonderlijk vergelijkingsvoorstel (B24-6). sp030 in wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-18",
+   "punt": "B25-afronding",
+   "besluit": "B25 sp031 Matkop geaccepteerd als cataloguscheckpoint op a6ca1ca1d7d0f35fd6a6dedd626acfa0adf043a7 (CI 64/64; geen R1, op vraag bevestigd door eigenaar). Open punten blijven; B25-7 wordt in B26 gecorrigeerd. sp031 in wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-18",
+   "punt": "B26-afronding",
+   "besluit": "B26 sp032 Glanskop (met R1 en R2) geaccepteerd als cataloguscheckpoint op 232b57aed6fcc525f1202c8887d3a249f7fd159a na onafhankelijke eindcontrole van B26-R2 (CI 64/64). De trendcorrectie Matkop (839e564) en de bronlabelcorrectie sp031 (B26-9) blijven geaccepteerd. Gedocumenteerde open punten B26-1 t/m B26-8 en B01-8 blijven open. sp032 in de wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-18",
+   "punt": "B27-afronding",
+   "besluit": "B27 sp033 Kuifmees (met R1 en R2) geaccepteerd als cataloguscheckpoint op 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be na onafhankelijke eindcontrole. CI 63/64 toegestaan uitsluitend voor de catalogusacceptatie van deze commit; species-data-fout test_personal_guide r.149 blijft open als B27-8 (testherstel apart besluit). B27-9 opgelost. sp033 in de wachtrij voor de volgende geautoriseerde appintegratie"
+  }
+ ],
+ "vast_testadres": {
+  "peildatum": "2026-12-14T15:51:00Z",
+  "versie": "1.27.225",
+  "sha": "33b51951f96ca92c6d7d293b2bb9c0bdd3339da9",
+  "deployment": "dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej (READY)",
+  "catalogusdata": "sp001–sp022 gelijk aan catalogus (T6 PASS, #511 comment 7704224908)",
+  "schermgedrag": "T6 PASS door uitroluitvoerder; Samsung-update door eigenaar bevestigd, offline/gegevensbehoud op toestel niet gemeten"
+ },
+ "appintegratie_wachtrij": [
+  "sp023",
+  "sp024",
+  "sp025",
+  "sp026",
+  "sp027",
+  "sp028",
+  "sp029",
+  "sp030",
+  "sp031",
+  "sp032",
+  "sp033"
+ ],
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032 en sp033 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
+}

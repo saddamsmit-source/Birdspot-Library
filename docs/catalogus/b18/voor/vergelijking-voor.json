@@ -1,0 +1,206 @@
+{
+ "sp024>sp022-320": {
+  "route": "soortkaart Roek: knop \"Foto ontbreekt Vergelijk met Zwarte Kraai Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp022",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zwarte Kraai Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "RoekCorvus frugilegus",
+   "Zwarte KraaiCorvus corone"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp022>sp024-320": {
+  "route": "soortkaart Zwarte Kraai: knop \"Vergelijk met Roek Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp024",
+  "eerste_suggestie": "Vergelijk met Roek Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Zwarte KraaiCorvus corone",
+   "RoekCorvus frugilegus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp024>sp022-390": {
+  "route": "soortkaart Roek: knop \"Foto ontbreekt Vergelijk met Zwarte Kraai Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp022",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zwarte Kraai Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "RoekCorvus frugilegus",
+   "Zwarte KraaiCorvus corone"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp022>sp024-390": {
+  "route": "soortkaart Zwarte Kraai: knop \"Vergelijk met Roek Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp024",
+  "eerste_suggestie": "Vergelijk met Roek Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Zwarte KraaiCorvus corone",
+   "RoekCorvus frugilegus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

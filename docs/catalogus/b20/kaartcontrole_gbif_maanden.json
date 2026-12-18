@@ -1,0 +1,102 @@
+{
+ "soort": "sp026 Garrulus glandarius",
+ "taxon": {
+  "gbif_key": 5229493,
+  "status": "ACCEPTED",
+  "naam": "Garrulus glandarius (Linnaeus, 1758)",
+  "bron": "api.gbif.org/v1/species/5229493 (opgeslagen kopie 2026-11-01)"
+ },
+ "filters": {
+  "datasetKey": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "country": "NL",
+  "year": "2020,2025",
+  "hasGeospatialIssue": false
+ },
+ "peildata": {
+  "jaarrond": "2026-11-08",
+  "maand": "geen maandlaag voor sp026",
+  "gbif_herhaling": "2026-12-15"
+ },
+ "maandlaag": "ONTBREEKT: sp026 staat niet in MONTH_MAPS of EXTRA_MONTH_MAPS; Waar toont alleen de jaarrondkaart (noMonths). Maandtotalen hieronder alleen als GBIF-referentie, zonder band",
+ "jaarrond": {
+  "vakken": 89,
+  "som": 25781,
+  "gbif_totaal": 25786,
+  "gbif_maandsom": 25786
+ },
+ "gbif_maanden": [
+  {
+   "maand": 1,
+   "gbif": 2348
+  },
+  {
+   "maand": 2,
+   "gbif": 1908
+  },
+  {
+   "maand": 3,
+   "gbif": 2566
+  },
+  {
+   "maand": 4,
+   "gbif": 3072
+  },
+  {
+   "maand": 5,
+   "gbif": 2560
+  },
+  {
+   "maand": 6,
+   "gbif": 1662
+  },
+  {
+   "maand": 7,
+   "gbif": 1367
+  },
+  {
+   "maand": 8,
+   "gbif": 1241
+  },
+  {
+   "maand": 9,
+   "gbif": 2227
+  },
+  {
+   "maand": 10,
+   "gbif": 2713
+  },
+  {
+   "maand": 11,
+   "gbif": 2084
+  },
+  {
+   "maand": 12,
+   "gbif": 2038
+  }
+ ],
+ "steekproefvakken": {
+  "1037": {
+   "jaarrond": 2044,
+   "gbif_nu": 1934,
+   "verschil_jaar_min_live": 110
+  },
+  "1100": {
+   "jaarrond": 1940,
+   "gbif_nu": 1920,
+   "verschil_jaar_min_live": 20
+  },
+  "1168": {
+   "jaarrond": 1805,
+   "gbif_nu": 2132,
+   "verschil_jaar_min_live": -327
+  },
+  "1102": {
+   "jaarrond": 1601,
+   "gbif_nu": 1450,
+   "verschil_jaar_min_live": 151
+  }
+ },
+ "oordeel": "Jaarlaag 25.781 tegen GBIF 25.786 (verschil 5). Geen maandlaag, dus geen maandbandcontrole mogelijk. Steekproefvakken: 1037 -110 (jaar hoger), 1100 -20, 1168 +327 (live hoger), 1102 -151. Zelfde patroon als sp021–sp025 (vaktoewijzing bbox tegen kaartgenerator); onder B01-8. Ontbrekende maandlaag geregistreerd als B20-6. Geen kaartdata of -logica gewijzigd.",
+ "kaartdata_gewijzigd": false,
+ "privacy": "alleen geaggregeerde vaktotalen, geen locaties of waarnemingen"
+}

@@ -1,0 +1,178 @@
+{
+ "soort": "sp031 Poecile montanus",
+ "taxon": {
+  "gbif_key": 2487866,
+  "status": "ACCEPTED",
+  "naam": "Poecile montanus (Conrad von Baldenstein, 1827)",
+  "bron": "api.gbif.org/v1/species/2487866 (opgeslagen kopie 24-11-2026)"
+ },
+ "filters": {
+  "datasetKey": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "country": "NL",
+  "year": "2020,2025",
+  "hasGeospatialIssue": false
+ },
+ "peildata": {
+  "jaarrond": "2026-11-08",
+  "maand": "2026-12-03",
+  "gbif_herhaling": "2026-12-17"
+ },
+ "jaarrond": {
+  "vakken": 41,
+  "som_app": 1362,
+  "gbif_totaal": 1406,
+  "gbif_maandsom": 1406,
+  "verschil_gbif_min_app": 44
+ },
+ "maanden": [
+  {
+   "maand": 1,
+   "gbif": 140,
+   "band": [
+    124,
+    190
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 2,
+   "gbif": 146,
+   "band": [
+    124,
+    205
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 3,
+   "gbif": 206,
+   "band": [
+    186,
+    252
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 4,
+   "gbif": 155,
+   "band": [
+    128,
+    212
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 5,
+   "gbif": 116,
+   "band": [
+    91,
+    163
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 6,
+   "gbif": 93,
+   "band": [
+    79,
+    163
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 7,
+   "gbif": 67,
+   "band": [
+    56,
+    113
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 8,
+   "gbif": 87,
+   "band": [
+    72,
+    123
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 9,
+   "gbif": 86,
+   "band": [
+    69,
+    141
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 10,
+   "gbif": 97,
+   "band": [
+    79,
+    157
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 11,
+   "gbif": 86,
+   "band": [
+    72,
+    135
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 12,
+   "gbif": 127,
+   "band": [
+    112,
+    184
+   ],
+   "binnen_band": true
+  }
+ ],
+ "steekproefvakken": {
+  "1039": {
+   "jaarrond": 314,
+   "gbif_nu": 267,
+   "verschil_live_min_jaar": -47,
+   "maandband_som": [
+    314,
+    314
+   ]
+  },
+  "1229": {
+   "jaarrond": 136,
+   "gbif_nu": 137,
+   "verschil_live_min_jaar": 1,
+   "maandband_som": [
+    137,
+    137
+   ]
+  },
+  "1168": {
+   "jaarrond": 94,
+   "gbif_nu": 120,
+   "verschil_live_min_jaar": 26,
+   "maandband_som": [
+    91,
+    103
+   ]
+  },
+  "1295": {
+   "jaarrond": 89,
+   "gbif_nu": 67,
+   "verschil_live_min_jaar": -22,
+   "maandband_som": [
+    64,
+    76
+   ]
+  }
+ },
+ "oordeel": "12/12 maanden binnen de band. Jaarlaag 1.362 (>=5 per vak) tegen GBIF 1.406 (+44: vakken onder de drempel). Vakken (live min jaarlaag): 1039 −47, 1229 +1, 1168 +26, 1295 −22 (B01-8). Geen kaartdata of -logica gewijzigd.",
+ "kaartdata_gewijzigd": false,
+ "privacy": "alleen geaggregeerde vaktotalen"
+}

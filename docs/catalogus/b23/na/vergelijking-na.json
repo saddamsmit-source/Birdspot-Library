@@ -1,0 +1,428 @@
+{
+ "sp029>sp030-320": {
+  "route": "soortkaart Koolmees: knop \"Foto ontbreekt Vergelijk met Pimpelmees Foto’s, geluid en 3D\"",
+  "eerste_suggestie_id": "sp030",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Pimpelmees Foto’s, geluid en 3D",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KoolmeesParus major",
+   "PimpelmeesCyanistes caeruleus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Koolmees Pimpelmees Kruin Zwart Blauw Wang Witte wangvlek Wit met donkere oogstreep Buik Geel met zwarte lengtestreep Geel Vergelijk kap, oogstreep en onderzijde. Bekijk de plaats van de donkere strepen op kop en borst.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Koolmees Pimpelmees Kruin Zwart Blauw Wang Witte wangvlek Wit met donkere oogstreep Buik Geel met zwarte lengtestreep Geel Vergelijk kap, oogstreep en onderzijde. Bekijk de plaats van de donkere strepen op kop en borst.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "De vluchtfoto’s tonen verschillende kijkrichtingen. De buikstreep is hierdoor niet direct te vergelijken. Vergelijk kap, oogstreep en onderzijde. Bekijk de plaats van de donkere strepen op kop en borst.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Koolmees Pimpelmees Kruin Doffe, donkere kap Doffe grijsblauwe kruin Wang Lichtgeel met donkere kap en keel Vaak lichtgeel met donkere oogstreep Onderzijde Soms een donkere lengtestreep Gele borst De wangen kunnen bij beide geel zijn. Kijk naar de kap, de keel en de lijn door het oog. Vergelijk kap, oogstreep en onderzijde. Bekijk de plaats van de donkere strepen op kop en borst.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Koolmees Pimpelmees Kruin Zwart Blauw Wang Witte wangvlek Wit met donkere oogstreep Buik Geel met zwarte lengtestreep Geel Kijk naar de hele koptekening en de buikstreep. Bij jonge vogels van beide soorten kan de wang gelig zijn. Vergelijk kap, oogstreep en onderzijde. Bekijk de plaats van de donkere strepen op kop en borst.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp030>sp029-320": {
+  "route": "soortkaart Pimpelmees: knop \"Foto ontbreekt Vergelijk met Koolmees Foto’s, geluid en 3D\"",
+  "eerste_suggestie_id": "sp029",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Koolmees Foto’s, geluid en 3D",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "PimpelmeesCyanistes caeruleus",
+   "KoolmeesParus major"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Pimpelmees Koolmees Kruin Blauw Zwart Wang Wit met donkere oogstreep Witte wangvlek Buik Geel Geel met zwarte lengtestreep Bekijk de plaats van de donkere strepen op kop en borst. Vergelijk kap, oogstreep en onderzijde.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Pimpelmees Koolmees Kruin Blauw Zwart Wang Wit met donkere oogstreep Witte wangvlek Buik Geel Geel met zwarte lengtestreep Bekijk de plaats van de donkere strepen op kop en borst. Vergelijk kap, oogstreep en onderzijde.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "De vluchtfoto’s tonen verschillende kijkrichtingen. De buikstreep is hierdoor niet direct te vergelijken. Bekijk de plaats van de donkere strepen op kop en borst. Vergelijk kap, oogstreep en onderzijde.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Pimpelmees Koolmees Kruin Doffe grijsblauwe kruin Doffe, donkere kap Wang Vaak lichtgeel met donkere oogstreep Lichtgeel met donkere kap en keel Onderzijde Gele borst Soms een donkere lengtestreep De wangen kunnen bij beide geel zijn. Kijk naar de kap, de keel en de lijn door het oog. Bekijk de plaats van de donkere strepen op kop en borst. Vergelijk kap, oogstreep en onderzijde.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Pimpelmees Koolmees Kruin Blauw Zwart Wang Wit met donkere oogstreep Witte wangvlek Buik Geel Geel met zwarte lengtestreep Kijk naar de hele koptekening en de buikstreep. Bij jonge vogels van beide soorten kan de wang gelig zijn. Bekijk de plaats van de donkere strepen op kop en borst. Vergelijk kap, oogstreep en onderzijde.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp029>sp174-320": {
+  "route": "soortkaart Koolmees: knop \"Foto ontbreekt Vergelijk met Pimpelmees Foto’s, geluid en 3D\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Zwarte Mees",
+  "eerste_suggestie_id": "sp030",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Pimpelmees Foto’s, geluid en 3D",
+  "kiezer_top8": [
+   "sp174",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "KoolmeesParus major",
+   "Zwarte MeesPeriparus ater"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Koolmees Zwarte Mees Nek Geen vergelijkbare witte nekvlek Opvallende lichte nekvlek Vleugel Eén lichte band Twee lichte bandjes Onderzijde Geel met donkere middenstreep Bleek, zonder doorlopende donkere middenstreep Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Koolmees Zwarte Mees Nek Geen vergelijkbare witte nekvlek Opvallende lichte nekvlek Vleugel Eén lichte band Twee lichte bandjes Onderzijde Geel met donkere middenstreep Bleek, zonder doorlopende donkere middenstreep Bekijk de nek schuin van achteren. Op een frontale foto is de nekvlek soms verborgen. Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Koolmees Zwarte Mees Nek Geen vergelijkbare witte nekvlek Opvallende lichte nekvlek Vleugel Eén lichte band Twee lichte bandjes Onderzijde Geel met donkere middenstreep Bleek, zonder doorlopende donkere middenstreep Bekijk de nek schuin van achteren. Op een frontale foto is de nekvlek soms verborgen. Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Koolmees Zwarte Mees Nek Geen vergelijkbare witte nekvlek Opvallende lichte nekvlek Vleugel Eén lichte band Twee lichte bandjes Onderzijde Geel met donkere middenstreep Bleek, zonder doorlopende donkere middenstreep Bekijk de nek schuin van achteren. Op een frontale foto is de nekvlek soms verborgen. Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Koolmees Zwarte Mees Nek Geen vergelijkbare witte nekvlek Opvallende lichte nekvlek Vleugel Eén lichte band Twee lichte bandjes Onderzijde Geel met donkere middenstreep Bleek, zonder doorlopende donkere middenstreep Bekijk de nek schuin van achteren. Op een frontale foto is de nekvlek soms verborgen. Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp174>sp029-320": {
+  "route": "soortkaart Zwarte Mees: knop \"Foto ontbreekt Vergelijk met Koolmees Foto’s\"",
+  "eerste_suggestie_id": "sp029",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Koolmees Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Zwarte MeesPeriparus ater",
+   "KoolmeesParus major"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zwarte Mees Koolmees Nek Opvallende lichte nekvlek Geen vergelijkbare witte nekvlek Vleugel Twee lichte bandjes Eén lichte band Onderzijde Bleek, zonder doorlopende donkere middenstreep Geel met donkere middenstreep Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Nek en vleugel Kenmerk Zwarte Mees Koolmees Nek Opvallende lichte nekvlek Geen vergelijkbare witte nekvlek Vleugel Twee lichte bandjes Eén lichte band Onderzijde Bleek, zonder doorlopende donkere middenstreep Geel met donkere middenstreep Bekijk de nek schuin van achteren. Op een frontale foto is de nekvlek soms verborgen. Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Nek en vleugel Kenmerk Zwarte Mees Koolmees Nek Opvallende lichte nekvlek Geen vergelijkbare witte nekvlek Vleugel Twee lichte bandjes Eén lichte band Onderzijde Bleek, zonder doorlopende donkere middenstreep Geel met donkere middenstreep Bekijk de nek schuin van achteren. Op een frontale foto is de nekvlek soms verborgen. Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Nek en vleugel Kenmerk Zwarte Mees Koolmees Nek Opvallende lichte nekvlek Geen vergelijkbare witte nekvlek Vleugel Twee lichte bandjes Eén lichte band Onderzijde Bleek, zonder doorlopende donkere middenstreep Geel met donkere middenstreep Bekijk de nek schuin van achteren. Op een frontale foto is de nekvlek soms verborgen. Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   },
+   {
+    "rol": "Nek en vleugel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zwarte Mees Koolmees Nek Opvallende lichte nekvlek Geen vergelijkbare witte nekvlek Vleugel Twee lichte bandjes Eén lichte band Onderzijde Bleek, zonder doorlopende donkere middenstreep Geel met donkere middenstreep Bekijk de nek schuin van achteren. Op een frontale foto is de nekvlek soms verborgen. Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp029>sp030-390": {
+  "route": "soortkaart Koolmees: knop \"Foto ontbreekt Vergelijk met Pimpelmees Foto’s, geluid en 3D\"",
+  "eerste_suggestie_id": "sp030",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Pimpelmees Foto’s, geluid en 3D",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KoolmeesParus major",
+   "PimpelmeesCyanistes caeruleus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Koolmees Pimpelmees Kruin Zwart Blauw Wang Witte wangvlek Wit met donkere oogstreep Buik Geel met zwarte lengtestreep Geel Vergelijk kap, oogstreep en onderzijde. Bekijk de plaats van de donkere strepen op kop en borst.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Koolmees Pimpelmees Kruin Zwart Blauw Wang Witte wangvlek Wit met donkere oogstreep Buik Geel met zwarte lengtestreep Geel Vergelijk kap, oogstreep en onderzijde. Bekijk de plaats van de donkere strepen op kop en borst.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "De vluchtfoto’s tonen verschillende kijkrichtingen. De buikstreep is hierdoor niet direct te vergelijken. Vergelijk kap, oogstreep en onderzijde. Bekijk de plaats van de donkere strepen op kop en borst.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Koolmees Pimpelmees Kruin Doffe, donkere kap Doffe grijsblauwe kruin Wang Lichtgeel met donkere kap en keel Vaak lichtgeel met donkere oogstreep Onderzijde Soms een donkere lengtestreep Gele borst De wangen kunnen bij beide geel zijn. Kijk naar de kap, de keel en de lijn door het oog. Vergelijk kap, oogstreep en onderzijde. Bekijk de plaats van de donkere strepen op kop en borst.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Koolmees Pimpelmees Kruin Zwart Blauw Wang Witte wangvlek Wit met donkere oogstreep Buik Geel met zwarte lengtestreep Geel Kijk naar de hele koptekening en de buikstreep. Bij jonge vogels van beide soorten kan de wang gelig zijn. Vergelijk kap, oogstreep en onderzijde. Bekijk de plaats van de donkere strepen op kop en borst.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp030>sp029-390": {
+  "route": "soortkaart Pimpelmees: knop \"Foto ontbreekt Vergelijk met Koolmees Foto’s, geluid en 3D\"",
+  "eerste_suggestie_id": "sp029",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Koolmees Foto’s, geluid en 3D",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "PimpelmeesCyanistes caeruleus",
+   "KoolmeesParus major"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Pimpelmees Koolmees Kruin Blauw Zwart Wang Wit met donkere oogstreep Witte wangvlek Buik Geel Geel met zwarte lengtestreep Bekijk de plaats van de donkere strepen op kop en borst. Vergelijk kap, oogstreep en onderzijde.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Pimpelmees Koolmees Kruin Blauw Zwart Wang Wit met donkere oogstreep Witte wangvlek Buik Geel Geel met zwarte lengtestreep Bekijk de plaats van de donkere strepen op kop en borst. Vergelijk kap, oogstreep en onderzijde.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "De vluchtfoto’s tonen verschillende kijkrichtingen. De buikstreep is hierdoor niet direct te vergelijken. Bekijk de plaats van de donkere strepen op kop en borst. Vergelijk kap, oogstreep en onderzijde.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Pimpelmees Koolmees Kruin Doffe grijsblauwe kruin Doffe, donkere kap Wang Vaak lichtgeel met donkere oogstreep Lichtgeel met donkere kap en keel Onderzijde Gele borst Soms een donkere lengtestreep De wangen kunnen bij beide geel zijn. Kijk naar de kap, de keel en de lijn door het oog. Bekijk de plaats van de donkere strepen op kop en borst. Vergelijk kap, oogstreep en onderzijde.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Pimpelmees Koolmees Kruin Blauw Zwart Wang Wit met donkere oogstreep Witte wangvlek Buik Geel Geel met zwarte lengtestreep Kijk naar de hele koptekening en de buikstreep. Bij jonge vogels van beide soorten kan de wang gelig zijn. Bekijk de plaats van de donkere strepen op kop en borst. Vergelijk kap, oogstreep en onderzijde.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp029>sp174-390": {
+  "route": "soortkaart Koolmees: knop \"Foto ontbreekt Vergelijk met Pimpelmees Foto’s, geluid en 3D\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Zwarte Mees",
+  "eerste_suggestie_id": "sp030",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Pimpelmees Foto’s, geluid en 3D",
+  "kiezer_top8": [
+   "sp174",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "KoolmeesParus major",
+   "Zwarte MeesPeriparus ater"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Koolmees Zwarte Mees Nek Geen vergelijkbare witte nekvlek Opvallende lichte nekvlek Vleugel Eén lichte band Twee lichte bandjes Onderzijde Geel met donkere middenstreep Bleek, zonder doorlopende donkere middenstreep Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Koolmees Zwarte Mees Nek Geen vergelijkbare witte nekvlek Opvallende lichte nekvlek Vleugel Eén lichte band Twee lichte bandjes Onderzijde Geel met donkere middenstreep Bleek, zonder doorlopende donkere middenstreep Bekijk de nek schuin van achteren. Op een frontale foto is de nekvlek soms verborgen. Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Koolmees Zwarte Mees Nek Geen vergelijkbare witte nekvlek Opvallende lichte nekvlek Vleugel Eén lichte band Twee lichte bandjes Onderzijde Geel met donkere middenstreep Bleek, zonder doorlopende donkere middenstreep Bekijk de nek schuin van achteren. Op een frontale foto is de nekvlek soms verborgen. Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Koolmees Zwarte Mees Nek Geen vergelijkbare witte nekvlek Opvallende lichte nekvlek Vleugel Eén lichte band Twee lichte bandjes Onderzijde Geel met donkere middenstreep Bleek, zonder doorlopende donkere middenstreep Bekijk de nek schuin van achteren. Op een frontale foto is de nekvlek soms verborgen. Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Koolmees Zwarte Mees Nek Geen vergelijkbare witte nekvlek Opvallende lichte nekvlek Vleugel Eén lichte band Twee lichte bandjes Onderzijde Geel met donkere middenstreep Bleek, zonder doorlopende donkere middenstreep Bekijk de nek schuin van achteren. Op een frontale foto is de nekvlek soms verborgen. Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp174>sp029-390": {
+  "route": "soortkaart Zwarte Mees: knop \"Foto ontbreekt Vergelijk met Koolmees Foto’s\"",
+  "eerste_suggestie_id": "sp029",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Koolmees Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Zwarte MeesPeriparus ater",
+   "KoolmeesParus major"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zwarte Mees Koolmees Nek Opvallende lichte nekvlek Geen vergelijkbare witte nekvlek Vleugel Twee lichte bandjes Eén lichte band Onderzijde Bleek, zonder doorlopende donkere middenstreep Geel met donkere middenstreep Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Nek en vleugel Kenmerk Zwarte Mees Koolmees Nek Opvallende lichte nekvlek Geen vergelijkbare witte nekvlek Vleugel Twee lichte bandjes Eén lichte band Onderzijde Bleek, zonder doorlopende donkere middenstreep Geel met donkere middenstreep Bekijk de nek schuin van achteren. Op een frontale foto is de nekvlek soms verborgen. Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Nek en vleugel Kenmerk Zwarte Mees Koolmees Nek Opvallende lichte nekvlek Geen vergelijkbare witte nekvlek Vleugel Twee lichte bandjes Eén lichte band Onderzijde Bleek, zonder doorlopende donkere middenstreep Geel met donkere middenstreep Bekijk de nek schuin van achteren. Op een frontale foto is de nekvlek soms verborgen. Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Nek en vleugel Kenmerk Zwarte Mees Koolmees Nek Opvallende lichte nekvlek Geen vergelijkbare witte nekvlek Vleugel Twee lichte bandjes Eén lichte band Onderzijde Bleek, zonder doorlopende donkere middenstreep Geel met donkere middenstreep Bekijk de nek schuin van achteren. Op een frontale foto is de nekvlek soms verborgen. Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   },
+   {
+    "rol": "Nek en vleugel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zwarte Mees Koolmees Nek Opvallende lichte nekvlek Geen vergelijkbare witte nekvlek Vleugel Twee lichte bandjes Eén lichte band Onderzijde Bleek, zonder doorlopende donkere middenstreep Geel met donkere middenstreep Bekijk de nek schuin van achteren. Op een frontale foto is de nekvlek soms verborgen. Beide hebben een donkere kop en lichte wang. Kijk of je ook de witte nekvlek en twee vleugelbandjes ziet.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

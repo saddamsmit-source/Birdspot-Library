@@ -1,0 +1,84 @@
+{
+ "sp023": {
+  "390": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": false,
+    "herkenning.adult_m": false,
+    "herkenning.juv": false,
+    "status.nest": false,
+    "status.diet": false,
+    "status.behaviour": false,
+    "status.migration": false,
+    "waar.distribution": false,
+    "maten.length": false,
+    "maten.wingspan": false
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "texts": {
+    "overzicht": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Bonte Kraai Corvus cornix · Hooded Crow Wintergast KRAAIEN Vergelijk met… Kies een tweede soort Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Grijs lichaam, zwarte kop/vleugels/staart. Herkenningskenmerken Lengte 45–47 cm Spanwijdte 93–104 cm Gewicht 370–600 g Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Juveniel Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+    "maten": "Lengte 45–47 cm Spanwijdte 93–104 cm Gewicht 370–600 g Broedperiode apr – jun",
+    "herkenning": "Verenkleed en vlucht Volwassen Zwarte kop, keel, vleugels en staart; grijs lichaam en buik + Eigen foto · Volwassen Juveniel Matter; minder contrasterend grijs + Eigen foto · Juveniel Eigen gidsfoto’s In vlucht + Eigen foto · In vlucht Zang en roep ZANG EN ROEP Rauw \"kraa\", als de Zwarte Kraai Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+    "status": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · januari, februari, maart, april, oktober, november, december Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Wintergast Hoe vaak Zeldzaam Broeden Broedt soms BROEDEN apr–jun Eieren 4–6 Broedduur 18–20 dagen Jongen in nest 28–35 dagen Broedsels per jaar 1 Takkennest in een boom Voedsel Alleseter: aas, afval, schelpdieren en eieren Gedrag Langs de kust; vormt soms gemengde paren met de Zwarte Kraai Trek Wintergast uit Scandinavië en Oost-Europa (okt–mrt); zeer zelden broedvogel",
+    "waar": "Bonte Kraai Corvus cornix Wintergast Verspreiding in Nederland · jaarrond Jaarrondkaart Maandgegevens zijn nog niet beschikbaar. Nederland · 2020–2025 Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Alle seizoenen samen. Ook in een leeg vak kan de soort voorkomen. Vaak bezochte plekken kunnen meer openbare meldingen hebben. Bron en kaartdekking Openbare meldingen per vak · Nederland · 2020–2025 · vakken van circa 24 km Teken Openbare meldingen per vak 0–4 · geen stip 5–24 25–99 100–499 500 of meer Grotere stippen gaan van geel naar rood bij meer meldingen. Elke stip staat midden in het vak. Alle seizoenen samen. Ook in een leeg vak kan de soort voorkomen. Vaak bezochte plekken kunnen meer openbare meldingen hebben. EOD – eBird Observation Dataset via GBIF · CC BY 4.0 · Natural Earth (publiek domein) Leefgebied Boerenland Kust Polder Overwinteraar en doortrekker; broedt nauwelijks; meer in het noorden en oosten Toon op de kaart"
+   },
+   "fails": [
+    "overzicht.fieldmarks",
+    "herkenning.adult_m",
+    "herkenning.juv",
+    "status.nest",
+    "status.diet",
+    "status.behaviour",
+    "status.migration",
+    "waar.distribution",
+    "maten.length",
+    "maten.wingspan"
+   ]
+  },
+  "320": {
+   "route": "Soorten → zoeken → lijstrij → soortkaart",
+   "checks": {
+    "overzicht.fieldmarks": false,
+    "herkenning.adult_m": false,
+    "herkenning.juv": false,
+    "status.nest": false,
+    "status.diet": false,
+    "status.behaviour": false,
+    "status.migration": false,
+    "waar.distribution": false,
+    "maten.length": false,
+    "maten.wingspan": false
+   },
+   "lijstrij": 1,
+   "herkenning_overflow": false,
+   "status_overflow": false,
+   "waar_overflow": false,
+   "texts": {
+    "overzicht": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Bonte Kraai Corvus cornix · Hooded Crow Wintergast KRAAIEN Vergelijk met… Kies een tweede soort Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Grijs lichaam, zwarte kop/vleugels/staart. Herkenningskenmerken Lengte 45–47 cm Spanwijdte 93–104 cm Gewicht 370–600 g Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Juveniel Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+    "maten": "Lengte 45–47 cm Spanwijdte 93–104 cm Gewicht 370–600 g Broedperiode apr – jun",
+    "herkenning": "Verenkleed en vlucht Volwassen Zwarte kop, keel, vleugels en staart; grijs lichaam en buik + Eigen foto · Volwassen Juveniel Matter; minder contrasterend grijs + Eigen foto · Juveniel Eigen gidsfoto’s In vlucht + Eigen foto · In vlucht Zang en roep ZANG EN ROEP Rauw \"kraa\", als de Zwarte Kraai Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+    "status": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · januari, februari, maart, april, oktober, november, december Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Wintergast Hoe vaak Zeldzaam Broeden Broedt soms BROEDEN apr–jun Eieren 4–6 Broedduur 18–20 dagen Jongen in nest 28–35 dagen Broedsels per jaar 1 Takkennest in een boom Voedsel Alleseter: aas, afval, schelpdieren en eieren Gedrag Langs de kust; vormt soms gemengde paren met de Zwarte Kraai Trek Wintergast uit Scandinavië en Oost-Europa (okt–mrt); zeer zelden broedvogel",
+    "waar": "Bonte Kraai Corvus cornix Wintergast Verspreiding in Nederland · jaarrond Jaarrondkaart Maandgegevens zijn nog niet beschikbaar. Nederland · 2020–2025 Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Alle seizoenen samen. Ook in een leeg vak kan de soort voorkomen. Vaak bezochte plekken kunnen meer openbare meldingen hebben. Bron en kaartdekking Openbare meldingen per vak · Nederland · 2020–2025 · vakken van circa 24 km Teken Openbare meldingen per vak 0–4 · geen stip 5–24 25–99 100–499 500 of meer Grotere stippen gaan van geel naar rood bij meer meldingen. Elke stip staat midden in het vak. Alle seizoenen samen. Ook in een leeg vak kan de soort voorkomen. Vaak bezochte plekken kunnen meer openbare meldingen hebben. EOD – eBird Observation Dataset via GBIF · CC BY 4.0 · Natural Earth (publiek domein) Leefgebied Boerenland Kust Polder Overwinteraar en doortrekker; broedt nauwelijks; meer in het noorden en oosten Toon op de kaart"
+   },
+   "fails": [
+    "overzicht.fieldmarks",
+    "herkenning.adult_m",
+    "herkenning.juv",
+    "status.nest",
+    "status.diet",
+    "status.behaviour",
+    "status.migration",
+    "waar.distribution",
+    "maten.length",
+    "maten.wingspan"
+   ]
+  }
+ },
+ "_errors": {
+  "390": [],
+  "320": []
+ }
+}

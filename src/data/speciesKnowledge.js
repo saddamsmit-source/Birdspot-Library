@@ -8,10 +8,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Ekster",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/ekster",
-   "edition": "online soortpagina, geraadpleegd 10-11-2026",
+   "edition": "online soortpagina, live gelezen 10-12-2026",
    "scope": "Nederland",
-   "confirms": "kleedpatroon, glans, witte handvleugel, maten, geluid, aantallen en trend (Sovon-cijfers 2018–2020 en 2012/13–2014/15), broedgegevens",
-   "checked": "2026-11-10",
+   "confirms": "zwart-wit met lange staart; groen-paarse-blauwe glanslaag; bijna geheel witte handvleugel in vlucht; 46–50 cm, spanwijdte 52–60 cm; krassende en schorre geluiden, zachte zang, imitatie; open gebieden met verspreid staande bomen, mijdt boomloos land en dicht bos, vaak dicht bij mensen in tuinen, stadsparken en boerenland; jager-verzamelaar, voedsel bijna altijd op de grond (ongewervelden, kleine zoogdieren, eieren en jongen, hagedissen, bessen, zaden, afval, verkeersslachtoffers); groot overdekt nest met verborgen ingang in vork van hoge boom; 1 broedsel van 5–7 eieren, 17–24 dagen, 22–30 dagen, ongeveer 6 weken in de buurt van de ouders; eileg eind maart tot in juni, vooral april; buiten de broedtijd in groepen, jeugdbendes tot het derde levensjaar; talrijke broedvogel; lijkt op Grote Bonte Specht (niet uitgelegd); geluidsvoorbeelden 'Roep', 'Zang', 'Roep', 'Bedelroep jong' (zonder vermelding van opnemer, licentie of bron)",
+   "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -52,10 +52,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Havik vs. sperwer",
    "url": "https://www.vogelbescherming.nl/actueel/bericht/havik-vs-sperwer",
-   "edition": "online artikel, geraadpleegd 10-11-2026",
+   "edition": "online artikel, geplaatst 03-02-2026, opnieuw gelezen 07-12-2026",
    "scope": "Nederland",
-   "confirms": "grootte, vleugel- en staartvorm, kop in vlucht, vliegstijl, onderzijde jonge vogels, roep, onbetrouwbare kenmerken",
-   "checked": "2026-11-10",
+   "confirms": "grootte (havikvrouw ongeveer buizerd, sperwerman niet veel groter dan kauw; sperwervrouw en havikman in vlucht makkelijk verward), uitstekende kop Havik, korte rechthoekige vleugels Sperwer tegen langere puntiger vleugels Havik, staartpunt afgerond (Havik) tegen recht afgesneden hoeken (Sperwer), brede heupen Havik, sperwervrouw scherper getekende onderkant dan havikman, volwassen sperwerman blauwgrijs met oranjerode wangen en flanken, stevige poten en snavel van de Havik in zit, jong: Sperwer gebandeerd, Havik lengtestrepen, vliegstijl, roep",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -63,10 +63,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Sperwer",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/sperwer",
-   "edition": "online soortpagina, geraadpleegd 10-11-2026",
+   "edition": "online soortpagina, opnieuw gelezen 07-12-2026 (bewaarde kopie 02-12-2026)",
    "scope": "Nederland",
-   "confirms": "bouw, poten, onderzijde, vliegbeeld, roep, aantallen 2018–2020, trend, Oranje lijst, broeden, voedsel",
-   "checked": "2026-11-10",
+   "confirms": "lengte 28–40 cm, spanwijdte 56–78 cm; licht van onderen, grijs van boven, breed gebandeerde staart, onderzijde altijd gebandeerd ook bij jongen; lange dunne gele poten; vrij korte brede vleugels, lange staart met scherpe hoeken, kop steekt weinig uit; enkele snelle slagen en glijden, cirkelt op thermiek; roepen; leefgebied (vrouwtjes buiten de broedtijd vaker in open land); voedsel; broeden eind april–juni, broedduur 32–34 dagen, meestal 3–4 jongen, uitvliegen na 26–30 dagen; aantallen broed/winter/doortrek (Sovon); trend; Oranje lijst; trek augustus–november en maart–april; verwarringssoorten Torenvalk en Havik",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -74,10 +74,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Vogels herkennen: sperwer man of vrouw?",
    "url": "https://www.vogelbescherming.nl/actueel/bericht/vogels-herkennen-sperwer-man-of-vrouw",
-   "edition": "online artikel, geraadpleegd 10-11-2026",
+   "edition": "online artikel, 26 februari 2026 (G. Ottens), opnieuw gelezen 07-12-2026",
    "scope": "Nederland",
-   "confirms": "verschillen man/vrouw (bovenzijde, wangen, onderzijde, wenkbrauw, iris, gewicht) en jonge vogels, rui",
-   "checked": "2026-11-10",
+   "confirms": "mannetje: blauwgrijs van boven, bruinoranje-wit gebandeerde onderzijde, oranje keel en wangen, geen witte wenkbrauw, iris vaak oranje tot rood, ongeveer half zo zwaar als het vrouwtje; vrouwtje: bruingrijs zonder blauwe tint, zwart-wit gebandeerd, witte wenkbrauw, donkere wangen, gele iris; jong: lastig te sexen, lijkt op vrouwtje incl. wenkbrauw, bruiner met roestkleurige randen, onderzijde met meer V-vormige vlekken; rui rond één jaar, vanaf de tweede herfst als volwassen",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -85,10 +85,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Torenvalk",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/torenvalk",
-   "edition": "online soortpagina, geraadpleegd 10-11-2026",
+   "edition": "online soortpagina, opnieuw gelezen 07-12-2026 (eerder 10-11-2026)",
    "scope": "Nederland",
    "confirms": "man/vrouw-kleed, bidden, silhouet, gelijkende soorten, roep, aantallen 2018–2020, Rode Lijst, trend en oorzaak, broeden",
-   "checked": "2026-11-10",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -96,10 +96,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Buizerd",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/buizerd",
-   "edition": "online soortpagina, geraadpleegd 10-11-2026",
+   "edition": "online soortpagina, opnieuw gelezen 07-12-2026",
    "scope": "Nederland",
-   "confirms": "kleurvariatie, kop, vleugels, staart, vliegbeeld, gelijkende soorten, roep, aantallen, broeden",
-   "checked": "2026-11-10",
+   "confirms": "lengte 40–52 cm, spanwijdte 109–136 cm; kleed zeer variabel van donkerbruin tot bijna wit, lichte vogels vaak voor Ruigpootbuizerd aangezien; brede, weinig uitstekende kop, brede vleugels, vrij korte afgeronde staart met smalle banden; snelle, ondiepe, wat stijve slagen, zweeft in ondiepe V; miauwende roep; leefgebied; voedsel; broeden april–mei, één legsel van meestal 2–4 eieren, broedduur 33–38 dagen vanaf eerste ei, uitvliegen na 50–60 dagen, daarna 6–8 weken gevoerd; aantallen (Sovon); trend; trek (Noorse en Zweedse wintergasten, najaarstrek vooral oktober in het zuidoosten); verwarringssoorten Ruigpootbuizerd, Wespendief, Visarend, Zeearend, Bruine Kiekendief",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -107,10 +107,10 @@ const DATA = {
    "register": "nieuw (specialistisch determinatieartikel, buiten register v1.2)",
    "label": "BirdGuides — Common and European Honey Buzzards photo ID guide",
    "url": "https://www.birdguides.com/articles/common-and-european-honey-buzzards-photo-id-guide",
-   "edition": "online artikel, geraadpleegd 10-11-2026",
+   "edition": "online artikel, opnieuw gelezen 07-12-2026",
    "scope": "Groot-Brittannië / Europa",
-   "confirms": "kop, vleugelvorm en zweefhouding, vleugelslag, staart, ondervleugel, kleedvariatie, juvenielen, iris, geluid, onbetrouwbare kenmerken",
-   "checked": "2026-11-10",
+   "confirms": "Buizerd: donkerste vogels lijken op Bruine Kiekendief, lichtste op Ruigpootbuizerd; meestal middenbruin met donker borstschild boven een lichtere halfronde band; lichte vogels bijna wit op kop, onderlichaam en ondervleugel met kleinere polsvlekken; donkere, vaak kommavormige polsvlekken; volwassen brede donkere vleugelachterrand (vager bij juvenielen) en brede donkere staarteindband (ontbreekt bij juvenielen); iris juveniel licht, volwassen donker; korte, brede, hoekige staart korter dan de vleugelbreedte; snelle, stijve slagen; zweeft met opgeheven vleugels. Wespendief: smaller lichaam, langere vleugels met ingesnoerde basis, langere staart met afgeronde hoeken minstens zo lang als de vleugelbreedte, smallere uitstekende kop; soepele slagen, zweeft vlak en glijdt met licht hangende vleugels; juveniel met donkere buitenste handpennen, ovale polsvlekken, regelmatig gebandeerde staart, donker oog met gele washuid en snavelbasis, iets kortere vleugels en daardoor buizerdachtiger",
+   "checked": "2026-12-07",
    "certainty": "middel-hoog",
    "publisher": "BirdGuides"
   },
@@ -228,10 +228,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Houtduif",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/houtduif",
-   "edition": "online soortpagina, geraadpleegd 10-11-2026",
+   "edition": "online soortpagina, opnieuw gelezen 07-12-2026",
    "scope": "Nederland",
-   "confirms": "maten, witte halsvlek (niet bij juvenielen), witte vleugelband, geluid, leefgebied, voedsel, broedgegevens, trek, aantallen en trend (Sovon), bescherming en bejaagbaarheid",
-   "checked": "2026-11-10",
+   "confirms": "lengte 40–42 cm, spanwijdte 68–77 cm, witte halsvlek (niet bij juvenielen), witte vleugelstreep in vlucht, laag zwaar gekoer, luid vleugelklappen bij opvliegen, leefgebied, voedsel, broedgegevens (tot 3 legsels, 16–17 dagen broeden, 28–29 dagen in nest, vliegvlug na 35 dagen), aantallen broed/winter/doortrek (Sovon), trend, bescherming en jacht, trek, verwarringssoorten",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -239,10 +239,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Holenduif",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/holenduif",
-   "edition": "online soortpagina, geraadpleegd 10-11-2026",
+   "edition": "online soortpagina, opnieuw gelezen 07-12-2026 (bewaarde kopie 31-10-2026)",
    "scope": "Nederland",
-   "confirms": "maten, geen witte vleugelband, groene halsglans, twee zwarte vleugelstrepen, brede zwarte staartband, compacte vlucht, geluid, leefgebied, voedsel, broedgegevens, trek, aantallen en trend",
-   "checked": "2026-11-10",
+   "confirms": "lengte 28–32 cm, spanwijdte 60–66 cm, geen witte banen op bovenvleugel, groenglanzende halsvlek, grijze ondervleugel, twee zwarte strepen en donkere achterrand op lichte bovenvleugel, brede zwarte eindband op staart, compacte directe vlucht, gekoer, leefgebied, voedsel, broedgegevens, aantallen, trend, bescherming, trek, verwarringssoorten",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -250,10 +250,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Turkse tortel",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/turkse-tortel",
-   "edition": "online soortpagina, geraadpleegd 10-11-2026",
+   "edition": "online soortpagina, opnieuw gelezen 07-12-2026 (bewaarde kopie 01-12-2026)",
    "scope": "Nederland",
-   "confirms": "lengte, beigegrijs kleed, zwart-witte halsband, donkerrode iris, lichte vleugelvelden en staartranden in vlucht, geluid, leefgebied, voedsel, broedgegevens, standvogel, aantallen en trend",
-   "checked": "2026-11-10",
+   "confirms": "lengte 31–33 cm, licht beigegrijs kleed, zwart-witte halsband, donkerrode iris, lichte vleugelvelden en lichte buitenste staartpennen in vlucht, meestal in paren, driedelig gekoer (vrouwtje hoger en zachter), onzuivere roep bij opwinding, leefgebied, voedsel, broedperiode half februari–november, 2–5 legsels, aantallen en trend (Sovon), standvogel, verwarringssoorten Houtduif, Holenduif, Zomertortel",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -261,10 +261,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Zomertortel",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/zomertortel",
-   "edition": "online soortpagina, geraadpleegd 10-11-2026",
+   "edition": "online soortpagina, opnieuw gelezen 07-12-2026",
    "scope": "Nederland",
-   "confirms": "zwart-wit gestreepte halsvlek, roodbruine bovendelen met zwarte vlekken, wigvormige staart met witte eindband, rode oogring",
-   "checked": "2026-11-10",
+   "confirms": "zwart-wit gestreepte halsvlek (\"meerdere zwart-witte strepen op de hals\"), roodbruine bovendelen met zwarte vlekken, getrapte ruitvormige staart met witte eindband, rode oogring; lengte 25–27 cm; broedduur 13–16 dagen, 18–23 dagen op het nest, vliegvlug na 25–30 dagen; staart niet apart van boven en onder beschreven; juveniel niet beschreven",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -294,10 +294,10 @@ const DATA = {
    "register": "nieuw (buiten register v1.2)",
    "label": "Cornell Lab, All About Birds — Common Wood-Pigeon Identification",
    "url": "https://www.allaboutbirds.org/guide/Common_Wood-Pigeon/id",
-   "edition": "online identificatiepagina, geraadpleegd 10-11-2026",
+   "edition": "online identificatiepagina, opnieuw gelezen 07-12-2026",
    "scope": "wereldwijd",
-   "confirms": "halsvlek bij volwassenen, ontbreekt bij juvenielen in nazomer en herfst; brede witte vleugelband in vlucht; staart breed zwart afgezet; lengte 41–45 cm",
-   "checked": "2026-11-10",
+   "confirms": "halsvlek bij volwassenen, ontbreekt bij juvenielen in nazomer en herfst; brede witte vleugelband in vlucht; staart breed zwart afgezet (lezing 10-11-2026); lengte 41–45 cm; gewicht 284–690 g; spanwijdte niet vermeld",
+   "checked": "2026-12-07",
    "certainty": "middel-hoog",
    "publisher": "Cornell Lab of Ornithology"
   },
@@ -327,10 +327,10 @@ const DATA = {
    "register": "nieuw (buiten register v1.2)",
    "label": "Blasco-Zumeta & Heinze — Eurasian Collared Dove (ageing and sexing)",
    "url": "https://www.blascozumeta.com/specie_files/06840_ENG_Streptopelia_decaocto_aranzadi.pdf",
-   "edition": "online determinatieblad, geen datum vermeld, geraadpleegd 10-11-2026",
+   "edition": "online ageing-and-sexing-fiche (PDF), opnieuw gelezen 07-12-2026",
    "scope": "leeftijds- en geslachtsbepaling",
-   "confirms": "juvenielen zonder of met vage halsband en bruine iris; volwassenen scherpe zwarte halsband en robijnrode iris; geslacht vaak niet op kleed te bepalen",
-   "checked": "2026-11-10",
+   "confirms": "juveniel: bovendelen en vleugeldekveren met lichte crèmekleurige randen, geen of vage zwarte halsband, bruine iris, grijze of roze poten; volwassen: zonder die randen, scherpe zwarte halsband, robijnrode iris, rode poten; geslachten deels via kop- en nekkleur, veel vogels niet te sexen; rui volwassenen maart–oktober",
+   "checked": "2026-12-07",
    "certainty": "middel-hoog",
    "publisher": "Blasco-Zumeta & Heinze"
   },
@@ -349,10 +349,10 @@ const DATA = {
    "register": "nieuw (buiten register v1.2)",
    "label": "birdspot.co.uk — Turtle Dove Identification Guide",
    "url": "https://www.birdspot.co.uk/bird-identification/turtle-dove",
-   "edition": "online determinatiepagina, 7 april 2024 (bijgewerkt 19 april 2025), geraadpleegd 10-11-2026",
+   "edition": "online determinatiepagina, 7 april 2024 (bijgewerkt 19 april 2025), geraadpleegd 10-11-2026; opnieuw gelezen 07-12-2026",
    "scope": "Groot-Brittannië",
-   "confirms": "zwart-wit gestreepte halsvlek; juvenielen doffer en zonder halsvlek; kastanjebruine bovenvleugel met geschubd patroon",
-   "checked": "2026-11-10",
+   "confirms": "zwart-wit gestreepte halsvlek; juvenielen doffer en zonder halsvlek; kastanjebruine bovenvleugel met geschubd patroon; onderstaart zwart en wit; juvenielen doffer en bruiner, zonder gestreepte halsvlek",
+   "checked": "2026-12-07",
    "certainty": "middel",
    "publisher": "birdspot.co.uk (los van Aviandra)"
   },
@@ -360,10 +360,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Havik",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/havik",
-   "edition": "online soortpagina, geraadpleegd 10-11-2026",
+   "edition": "online soortpagina, opnieuw gelezen 07-12-2026",
    "scope": "Nederland",
-   "confirms": "maten, bouw, juvenielen bruin en van onderen gestreept, gelijkende soorten, geluid, leefgebied, voedsel, broedgegevens, standvogel, aantallen en trend, bescherming",
-   "checked": "2026-11-10",
+   "confirms": "lengte 46–63 cm, spanwijdte 89–122 cm; volwassen donkergrijs van boven, licht van onderen met opvallende wenkbrauw, fijne bandering pas van dichtbij zichtbaar, stevige gele poten, vrouwtje groter; jong bruin van boven en gestreept van onderen; grote sperwer met ver uitstekende kop, zware borst, korte afgeronde staart en relatief lange puntige vleugels; geluid; leefgebied incl. parken en steeds vaker steden, in de winter ook open terrein; voedsel; broeden eind maart–mei, meestal 3–4 eieren, broedduur 32–38 dagen, uitvliegen na 34–41 dagen; aantallen; trend; bescherming; trek; verwarringssoorten Blauwe Kiekendief, Sperwer, Buizerd, Wespendief",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -371,10 +371,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Slechtvalk",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/slechtvalk",
-   "edition": "online soortpagina, geraadpleegd 10-11-2026",
+   "edition": "online soortpagina, opnieuw gelezen 07-12-2026 (eerder 10-11-2026)",
    "scope": "Nederland",
-   "confirms": "maten, kopkap en baardstreep, jongen bruin en gestreept, gelijkende soorten, geluid, broedplaatsen, jacht, broedgegevens, trek, aantallen 2025, trend, Rode Lijst-status",
-   "checked": "2026-11-10",
+   "confirms": "maten, kopkap en baardstreep, jongen bruin en gestreept, gelijkende soorten, geluid, broedplaatsen, jacht, broedgegevens, trek, aantallen 2025, trend, Rode Lijst-status; leefgebied letterlijk: in Nederland in steden (kantoorgebouwen, torens) \"en in open boerenland in hoogspanningsmasten\"; buiten de broedtijd \"meestal in open landschappen, in boerenland, uiterwaarden op kwelders\"; jonge vogels bruin van boven en bruin gestreept van onderen (geen beschrijving van baardstreep of snavelwas bij jongen)",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -393,10 +393,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Grote bonte vs. middelste bonte (specht)",
    "url": "https://www.vogelbescherming.nl/actueel/bericht/grote-bonte-vs-middelste-bonte-specht",
-   "edition": "online artikel, 15 juli 2020, geraadpleegd 10-11-2026",
+   "edition": "online artikel (G. Ottens), 15 juli 2020, gelezen 10-12-2026",
    "scope": "Nederland",
-   "confirms": "rode kap per leeftijd/geslacht, koppatroon (halsstreep verbonden met achterhoofd), flanken, roep, juveniele grote bonte als valkuil",
-   "checked": "2026-11-10",
+   "confirms": "rode kap per leeftijd/geslacht, koppatroon (halsstreep verbonden met achterhoofd), flanken, roep, juveniele grote bonte als valkuil; nasaal gaaiachtig kwèè-kwèè-kwèè uniek; Middelste iets kleiner; bij volwassen vogels volstaat de kop",
+   "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -404,10 +404,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Gaai",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/gaai",
-   "edition": "online soortpagina, geraadpleegd 10-11-2026",
+   "edition": "online soortpagina, live gelezen 15-12-2026 (eerder 10-11-2026)",
    "scope": "Nederland",
-   "confirms": "maten, blauw vleugelveld, baardstreep, witte stuit in vlucht, geluid en imitaties, leefgebied, eikels verstoppen, broedgegevens, invasies, aantallen, trend",
-   "checked": "2026-11-10",
+   "confirms": "beigebruin, licht gestreepte kruin, lichte keel en onderkant, lichtblauw vleugelveld met fijne zwarte bandering, brede zwarte baardstreep, zwarte staart en witte stuit, stevige donkere snavel; 32–36 cm, spanwijdte 50–60 cm, geen gewicht; broedt in bossen, kleinschalig boerenland, parken en tuinen, ontbreekt alleen in gebieden zonder bomen; vooral insecten, aangevuld met eieren en jongen van zangvogels, winter eikels, beukennootjes, mais, fruit, verstopt eikels; broedt half april tot in juni, meestal 1 legsel met 5–7 eieren, broedduur 16–21 dagen, takjesnest komvormig tussen stam en dikke tak met mos, jongen 19–21 dagen in het nest, zelfstandig na 6–8 weken; schuwe bosvogel, nu ook in steden, alarmroep als indringer-alarm, in het broedseizoen opvallend stil; Nederlandse Gaaien blijven nabij broedgebied, najaarsinvasies uit Oost-, Midden- of Noord-Europa gemiddeld eens in de acht jaar; hees schreeuwend, zang gevarieerd met veel imitaties; 47.000–68.000 paren, winter 150.000–250.000, doortrek 50.000–200.000; sinds 1975 toename, vanaf 1990 geen significante veranderingen; lijkt op Pestvogel en Hop",
+   "checked": "2026-12-15",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -525,10 +525,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Buizerd vs. Ruigpootbuizerd",
    "url": "https://www.vogelbescherming.nl/actueel/bericht/buizerd-vs-ruigpootbuizerd",
-   "edition": "online artikel, 18 februari 2022, geraadpleegd 10-11-2026",
+   "edition": "online artikel, 18 februari 2022 (G. Ottens), opnieuw gelezen 07-12-2026",
    "scope": "Nederland",
-   "confirms": "staartcontrast, buikschild, polsvlekken, bevederde poten, vleugelslag, bidden, kop; buizerd zeer variabel, combinatie van kenmerken nodig",
-   "checked": "2026-11-10",
+   "confirms": "staart: Buizerd in elke leeftijd en elk geslacht gebandeerd zonder sterk wit-zwart contrast; Ruigpootbuizerd jong en vrouwtje bijna witte staart met één duidelijke donkere eindband, mannetje meerdere eindbanden; buik: Buizerd vaak donker van onder met lichte borstband, Ruigpootbuizerd jong/vrouwtje opvallend donker buikschild met lichte borst en kop, volwassen egaal donker buikschild; grote polsvlekken Ruigpootbuizerd; poten bevederd tot de tenen (Ruigpootbuizerd) tegen broek zonder sokken (Buizerd); vleugelslag Buizerd sneller en stijver, Ruigpootbuizerd soepel; bidden bij beide; combinatie van kenmerken nodig",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -569,10 +569,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming Nederland — Zwarte Kraai",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/zwarte-kraai",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online soortpagina, live gelezen 10-12-2026 (eerder 11-11-2026)",
    "scope": "Nederland",
-   "confirms": "kleed, bouw, geluid, lengte en spanwijdte, broeden, leefgebied en voedsel",
-   "checked": "2026-11-11",
+   "confirms": "helemaal zwart ook snavel en poten; hoekige staart (Raaf wigvormig); Raaf groter; laag indringend krassen en diverse roepen; 44–51 cm, spanwijdte 84–100 cm, geen gewicht; akkers, bos, parken, stedelijk gebied, weiden, broedt in (half)open landschap met bomen, soms hoogspanningsmasten, hoogste dichtheden in kleinschalig cultuurlandschap; alleseter (kadavers, zwerfafval, insecten, zaden, noten, houdt in de lente nesten in de gaten); nest van twijgen en takken met modder, zacht bekleed; meestal 4 eieren, 1 legsel, broedduur 17–22 dagen, 30–36 dagen in het nest, daarna ca. vijf weken gevoed; broedt eind maart tot juni; buiten het broedseizoen in groepen, ook niet-territoriale vogels; 57.000–96.000 paren (2018–2020); geen tekst over glans, jonge vogels, slaapplaatsen of hybriden; meestal zo'n 4 eieren; in bossen broedt hij meestal alleen aan de rand",
+   "checked": "2026-12-11",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -580,10 +580,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming Nederland — Kauw",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kauw",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online soortpagina, live gelezen 15-12-2026 (eerder 11-11-2026)",
    "scope": "Nederland",
-   "confirms": "kleed, bouw, vliegstijl, roep, maten, broeden, leefgebied en voedsel",
-   "checked": "2026-11-11",
+   "confirms": "kleine kraaiachtige, zwartgrijs met lichtgrijze nek en achterhoofd, opvallend lichte iris, stevige relatief korte donkere snavel, vrij lange staart; 30–34 cm, spanwijdte 64–73 cm, geen gewicht; snellere vleugelslagen dan Zwarte Kraai en Roek, dichtere groepen; zeer gevarieerd geluid, meest kenmerkend explosief 'ka!'; broedt april tot in juni, meestal één nest van 3–8 eieren (meestal 4), broedduur 17–19 dagen, jongen 30–35 dagen op het nest en ca. 4 weken na uitvliegen gevoerd; holten (bomen, oude Zwarte Spechtnesten, uilenkasten, muurgaten, onder dakpannen, schoorstenen, soms konijnenholen), losse kolonies; leefgebied bebouwd gebied, kleinschalig cultuurlandschap, schaars in bossen en open duinen Waddeneilanden, winter grote groepen op het platteland; alleseter, vooral op de grond; pikorde, levenslange paarband; NL-broedvogels jaarrond, Scandinavische en Oost-Europese vogels vanaf oktober, vertrek maart–april, dagtrekker vaak met Roeken, als trekvogel sterk afgenomen; trend vanaf 1990 geen significante verandering, eerder afnemend; aantallen volgens Sovon",
+   "checked": "2026-12-15",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -635,10 +635,10 @@ const DATA = {
    "register": "nieuwe soortreferentie",
    "label": "RSPB — Jackdaw",
    "url": "https://www.rspb.org.uk/birds-and-wildlife/jackdaw",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online soortpagina, live gelezen 15-12-2026 (eerder 11-11-2026)",
    "scope": "Groot-Brittannië, soortkenmerken",
-   "confirms": "kleed, oogkleur, leeftijd en overeenkomst tussen de geslachten",
-   "checked": "2026-11-11",
+   "confirms": "kleine zwarte kraai met zilverige glans op het achterhoofd, grijze 'kap' rond het achterhoofd met zwarte kruin, lichte blauwgrijze ogen, korte stompe snavel; geslachten gelijk, jongen bruiner met donkerder ogen; kleiner dan kraaien en Roeken; harde 'tchack'; alleseter; nestelt april–juni, één legsel; sneller in de vlucht dan grotere kraaiachtigen, buitelende vluchten; slaapplaatsen soms met Roeken",
+   "checked": "2026-12-15",
    "certainty": "hoog",
    "publisher": "RSPB"
   },
@@ -2784,7 +2784,7 @@ const DATA = {
    "edition": "Online bron",
    "scope": "Nederland",
    "confirms": "Herkenning, geluid, leefgebied en leefwijze",
-   "checked": "2026-11-12",
+   "checked": "2026-12-18",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -2795,7 +2795,7 @@ const DATA = {
    "edition": "Online bron",
    "scope": "Europa",
    "confirms": "Veldkenmerken, leeftijd, geslacht en lengte",
-   "checked": "2026-11-12",
+   "checked": "2026-12-18",
    "certainty": "hoog",
    "publisher": "Blasco-Zumeta & Heinze"
   },
@@ -2806,7 +2806,7 @@ const DATA = {
    "edition": "Online bron",
    "scope": "Nederland",
    "confirms": "Verspreiding en seizoensvoorkomen",
-   "checked": "2026-11-12",
+   "checked": "2026-12-18",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -2927,7 +2927,7 @@ const DATA = {
    "edition": "Online bron",
    "scope": "Nederland",
    "confirms": "Herkenning, geluid, leefgebied en leefwijze",
-   "checked": "2026-11-12",
+   "checked": "2026-12-19",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -2938,7 +2938,7 @@ const DATA = {
    "edition": "Online bron",
    "scope": "Europa",
    "confirms": "Veldkenmerken, leeftijd, geslacht en lengte",
-   "checked": "2026-11-12",
+   "checked": "2026-12-19",
    "certainty": "hoog",
    "publisher": "Blasco-Zumeta & Heinze"
   },
@@ -2949,7 +2949,7 @@ const DATA = {
    "edition": "Online bron",
    "scope": "Nederland",
    "confirms": "Verspreiding en seizoensvoorkomen",
-   "checked": "2026-11-12",
+   "checked": "2026-12-19",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -3813,23 +3813,23 @@ const DATA = {
   },
   "JENNI_ZWARTE_SPECHT": {
    "register": "EU",
-   "label": "Jenni e.a. — Moult, ageing and sexing of woodpeckers (2025)",
-   "url": "https://www.tandfonline.com/doi/full/10.1080/03078698.2025.2573475",
-   "edition": "onderzoekspublicatie 2025, Black Woodpecker sexingsectie gelezen 12-11-2026",
+   "label": "Jenni e.a. — Moult, ageing and sexing of European Hoopoe, Bee-eater, Kingfisher and woodpeckers (Ringing & Migration, 2026)",
+   "url": "https://doi.org/10.1080/03078698.2025.2573475",
+   "edition": "Ringing & Migration (2026), soortsectie Black Woodpecker p. 65–66 (Moult, Ageing, Sexing, fig. 113–116); onafhankelijk gelezen door ChatGPT 09-12-2026; door Claude niet bereikbaar (client_error). Eerder: sexingsectie gelezen 12-11-2026",
    "scope": "Europees; leeftijd/geslacht",
-   "confirms": "rode kruin bij man vanaf snavel tot achterhoofd, vrouw rood achter op kruin, juvenielen niet altijd op gewone foto betrouwbaar op leeftijd/geslacht te bepalen",
-   "checked": "2026-11-12",
+   "confirms": "jonge mannetjes minder rood dan volwassen, reikt nauwelijks tot voorhoofd; jonge vrouwtjes rood beperkt tot achterkruin; volwassen kunnen oude handpendekveren behouden, ruigrens binnen handpendekveren kan op volwassen wijzen; behouden juveniele dekveren bruiner of doffer; iris volwassen geelwit, pas uitgevlogen jong licht blauwgrijs, verandert in eerste weken",
+   "checked": "2026-12-09",
    "certainty": "hoog voor aangehaalde kenmerken; figuren niet zelfstandig geaudit",
    "publisher": "onderzoekers Jenni e.a. / wetenschappelijke publicatie"
   },
   "VB_STADSDUIF": {
-   "register": "F2 · duiven",
+   "register": "NL07",
    "label": "Vogelbescherming — Stadsduif",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/stadsduif",
-   "edition": "Online bron",
+   "edition": "online soortpagina, opnieuw gelezen 07-12-2026",
    "scope": "Nederland",
-   "confirms": "Sterke kleurvariatie bij Stadsduif",
-   "checked": "2026-11-14",
+   "confirms": "lengte 30–35 cm, sterk variabel kleed (wild type tot geheel wit of glanzend grijsgroen), groepen, zeer laag ritmisch gekoer, leefgebied en nestplaats op gebouwen, voedsel, broedgegevens (2–4 legsels, tot 7; 17 dagen broeden; 35–37 dagen tot uitvliegen), standvogel, aantallen (Sovon), juridische status en verwarringssoorten Houtduif, Holenduif, Turkse tortel",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -3870,10 +3870,10 @@ const DATA = {
    "register": "F2 · duiven",
    "label": "Cornell Lab — Eurasian Collared-Dove Identification",
    "url": "https://www.allaboutbirds.org/guide/Eurasian_Collared-Dove/id",
-   "edition": "Online bron",
+   "edition": "online identificatiepagina, opnieuw gelezen 07-12-2026",
    "scope": "Noord-Amerika, geïntroduceerde populatie",
-   "confirms": "Donkere handpennen, grijze onderstaartdekveren en drielettergrepig gekoer",
-   "checked": "2026-11-14",
+   "confirms": "Donkere handpennen, grijze onderstaartdekveren en drielettergrepig gekoer (F2-lezing); maten Noord-Amerikaanse populatie: lengte 29–30 cm, gewicht 140–180 g, spanwijdte 35 cm; recht afgesneden staart",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Cornell Lab of Ornithology"
   },
@@ -3881,10 +3881,10 @@ const DATA = {
    "register": "nieuw (biometrie Turkse Tortel)",
    "label": "Oiseaux.net — Turkse Tortel",
    "url": "https://www.oiseaux.net/en/oiseaux/eurasian.collared.dove.html",
-   "edition": "online soortfiche, rubriek Morphology, geraadpleegd 14-11-2026",
+   "edition": "online soortfiche, rubriek Morphology, opnieuw gelezen 07-12-2026",
    "scope": "Europese soortbeschrijving; meetpopulatie niet gespecificeerd",
-   "confirms": "Spanwijdte 47–55 cm, gewicht 150–225 g",
-   "checked": "2026-11-14",
+   "confirms": "Lengte 30–32 cm, spanwijdte 47–55 cm, gewicht 150–225 g; juveniel met duidelijk lichtbruin geranden bovendelen en dekveren, zonder halve halsband, bruine iris; staartpennen behalve het middelste paar onderaan zwart aan de basis en wit aan het einde; lichte ondervleugel in vlucht",
+   "checked": "2026-12-07",
    "certainty": "voldoende voor veldgidsband",
    "publisher": "Oiseaux.net"
   },
@@ -3949,9 +3949,9 @@ const DATA = {
    "publisher": "Sociedad de Ciencias Aranzadi",
    "url": "https://www.blascozumeta.com/specie_files/02870_ENG_Buteo_buteo_aranzadi.pdf",
    "scope": "Europa; veld- en ringkenmerken",
-   "confirms": "variabel kleed, vergelijkbare verenkleden van beide geslachten, leeftijd en iris",
-   "edition": "Online gecontroleerd 14-11-2026",
-   "checked": "2026-11-14",
+   "confirms": "kleed zeer variabel van donker tot zeer licht; juveniel lichtbruine iris, dekveren bruin met lichte randen, onderzijde in de lengte gestreept, smalle eindband; na-juveniele rui: lichaamsveren vanaf november, staart- en slagpennen vanaf maart–april in het tweede jaar, waarbij twee tot vijf buitenste handpennen en enkele armpennen onvervangen blijven; herfst tweede/voorjaar derde jaar: na volledige rui als volwassen maar met tussenliggende, vaak tweekleurige iris; na onvolledige rui oude jeugdpennen korter, puntiger en verbleekt, onderzijde met jeugdstrepen gemengd met volwassen dwarsbanden; herfst derde/voorjaar vierde jaar zeldzaam met nog één of twee oude buitenste handpennen; volwassen egaal donkerbruine iris en dekveren, dwars gebandeerd, brede eindband; rui volwassenen meestal volledig, klaar in oktober; geslachten gelijk, te veel grootte-overlap om te sexen",
+   "edition": "online ageing-and-sexing-fiche (PDF), opnieuw gelezen 07-12-2026",
+   "checked": "2026-12-07",
    "certainty": "hoog"
   },
   "BZ_WESPD": {
@@ -3993,9 +3993,9 @@ const DATA = {
    "publisher": "Vogelbescherming Nederland",
    "url": "https://www.vogelbescherming.nl/actueel/bericht/vogels-herkennen-buizerd-vs-wespendief",
    "scope": "Nederland",
-   "confirms": "vleugelvorm, kop, staartverhouding en overlap bij jonge vogels",
-   "edition": "Online gecontroleerd 14-11-2026",
-   "checked": "2026-11-14",
+   "confirms": "Wespendief: kop steekt meer uit en wordt in vlucht vaak opgericht; mannetje egaal grijze kop; Buizerd brede evenwijdige vleugels in ondiepe V, Wespendief langere rondere roeispaanvormige vleugels, bij cirkelen iets omlaag, langzamere soepelere slag; Buizerd korte staart, Wespendief staart even lang of langer dan vleugelbreedte met donkere eindband en één of twee banden dicht bij het lichaam, ook van boven zichtbaar; ondervleugel Wespendief zwaar gestreept met meestal twee polsvlekken; jonge Wespendief S-vormige vleugelachterrand en meer buizerdachtig; kleur van beide van bijna wit tot chocoladebruin",
+   "edition": "online artikel, 26 juni 2023 (G. Ottens), opnieuw gelezen 07-12-2026",
+   "checked": "2026-12-07",
    "certainty": "hoog"
   },
   "NAT_SPERWER": {
@@ -4037,9 +4037,9 @@ const DATA = {
    "publisher": "British Trust for Ornithology",
    "url": "https://www.bto.org/learn/about-birds/birdfacts/sparrowhawk",
    "scope": "Groot-Brittannië; ringgegevens",
-   "confirms": "gewicht volwassen mannetjes en vrouwtjes, met steekproefinformatie",
-   "edition": "Online gecontroleerd 14-11-2026",
-   "checked": "2026-11-14",
+   "confirms": "gewicht volwassen mannetjes 151 g en vrouwtjes 266 g (gemiddelden); legsel typisch 4–5 eieren; broedduur typisch 33 dagen; uitvliegen typisch 26,5–30,5 dagen; één broedsel; gemiddelde eerste legdatum 11 mei (Verenigd Koninkrijk)",
+   "edition": "online BirdFacts-pagina, opnieuw gelezen 07-12-2026",
+   "checked": "2026-12-07",
    "certainty": "hoog"
   },
   "BZ_HAVIK": {
@@ -4048,20 +4048,20 @@ const DATA = {
    "publisher": "Sociedad de Ciencias Aranzadi",
    "url": "https://www.blascozumeta.com/specie_files/02670_Accipiter_gentilis_E.pdf",
    "scope": "Europa; veld- en ringkenmerken",
-   "confirms": "kleedvariatie, geslacht en leeftijd",
-   "edition": "Online gecontroleerd 14-11-2026",
-   "checked": "2026-11-14",
+   "confirms": "juveniel: lichte onderzijde met donkere lengtestrepen, bruine bovendelen met lichte randen, lichtgele iris, slechts zwakke wenkbrauw; tweede herfst/derde voorjaar: grijsbruin met resterende versleten jeugdveren, borst met 3–4 brede bruine dwarslijnen, iris geel tot geeloranje; volwassen: egaal bruingrijs of leibruin, borst met 4–5 smalle grijsbruine lijnen, oranje tot rode iris, duidelijke witte wenkbrauw; mannetje blauwgrijs met donkergrijze oorstreek, vrouwtje bruinig met lichtere oorstreek, vrouwtje groter; jongen alleen op grootte te sexen (afhankelijk van herkomst); rui volwassenen meestal klaar in september; letterlijk: juveniel \"brown streaked head with only a slight supercilium\", volwassen \"clear white supercilium\"; jongen \"plumage of both sexes alike but can be sexed by size\", met de kanttekening dat de geografische herkomst bekend moet zijn om zonder fouten op grootte te sexen; lengte man 48–61 cm, vrouw 58–64 cm",
+   "edition": "online ageing-and-sexing-fiche (PDF), opnieuw gelezen 07-12-2026",
+   "checked": "2026-12-07",
    "certainty": "hoog"
   },
   "BZ_TOREN": {
    "register": "F2 · roofvogels",
    "label": "Blasco-Zumeta & Heinze — Torenvalk",
    "publisher": "Sociedad de Ciencias Aranzadi",
-   "url": "https://blascozumeta.wimbitek.com/specie_files/03040_ENG_Falco_tinnunculus_aranzadi.pdf",
+   "url": "https://www.blascozumeta.com/specie_files/03040_ENG_Falco_tinnunculus_aranzadi.pdf",
    "scope": "Europa; veld- en ringkenmerken",
-   "confirms": "kleedvariatie, geslacht en leeftijd, waaronder veertoppen in juveniel kleed",
-   "edition": "Online gecontroleerd 14-11-2026",
-   "checked": "2026-11-14",
+   "confirms": "volwassen mannetje: grijze kop met fijne donkere strepen, stuit en bovenstaartdekveren egaal grijs, staart meestal zonder banden; volwassen vrouwtje: bruine kop met zwarte strepen, staart, bovenstaartdekveren en stuit gebandeerd, vaak met grijze zweem; juveniel lijkt op vrouwtje, zeer vers kleed zonder ruigrenzen, lichte toppen van de handpendekveren vormen een lijn, armpennen met brede lichte toppen, buitenste staartpennen met halvemaanvormige zwarte band voor de punt (volwassen vrouwtje: recht afgesneden); eerste winter/tweede voorjaar: nieuwe volwassen veren naast versleten jeugdveren, bij mannetjes stuit met blauwe nieuwe en roodbruine jeugdveren; volwassen: handpendekveren zonder lichte toppen, armpennen met smalle lichte toppen; volledige rui na de broedtijd meestal klaar in oktober, postjuveniele rui (lichaam, schouders, soms kleine en middelste dekveren) klaar in november; gelijkende soorten: Sperwer (grijze bovendelen, gele of oranje iris) en Kleine Torenvalk",
+   "edition": "online ageing-and-sexing-fiche (PDF), opnieuw gelezen 07-12-2026; het eerdere wimbitek-adres was niet bereikbaar",
+   "checked": "2026-12-07",
    "certainty": "hoog"
   },
   "VB_BOOMVALK": {
@@ -4189,10 +4189,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Middelste Bonte Specht",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/middelste-bonte-specht",
-   "edition": "online bron, geraadpleegd 14-11-2026",
-   "scope": "Europa",
-   "confirms": "Herkenning, territoriale roep, roffel, leefgebied, lengte en spanwijdte",
-   "checked": "2026-11-14",
+   "edition": "online soortpagina, live gelezen 10-12-2026 (eerdere lezing via opgeslagen kopie 20-11-2026 miste de zin over dunne takken)",
+   "scope": "Nederland",
+   "confirms": "rode pet in alle kleden, niet met zwart afgezet; wit gezicht met geïsoleerd oog; zalmroze broek en flankstreepjes; grote witte schoudervlek; iets kleiner dan Grote Bonte Specht; klagende territoriale roep als havik of gaai; roffelt zelden, twee à drie keer kort; 22–24 cm, spanwijdte 33–34 cm; oud loofbos met ruwe bast (oude eiken); insecten, rupsen, bessen en noten; hergebruikt vaak de nestholte in hard- of zachthouten loofbomen; nesten binnen 250 m; 5–6 eieren, 11–14 dagen, 20–23 dagen; eind april–begin juni; vooral oost en zuid, breidt westwaarts uit; trekt niet, jongen zwerven uit; Leefgebied (live 10-12-2026): zoekt voedsel vaak op de horizontale en ook wel dunne takken; open plekken in het bos; status 'zeer schaarse broedvogel | jaarrond aanwezig'",
+   "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -4202,8 +4202,8 @@ const DATA = {
    "url": "https://www.vogelwarte.ch/en/birds-of-switzerland/middle-spotted-woodpecker/",
    "edition": "online bron, geraadpleegd 14-11-2026",
    "scope": "Europa",
-   "confirms": "lengte, spanwijdte, gewicht en habitat",
-   "checked": "2026-11-14",
+   "confirms": "historisch bewijs: lengte 20–22 cm, spanwijdte 33–34 cm en gewicht (gelezen 14-11-2026); op 10-12-2026 niet meer zichtbaar in de opgehaalde pagina; habitat: vooral voormalige middenbossen met veel oude eiken; korte, vrij zwakke snavel; roffelt weinig; klagende roep in de broedtijd",
+   "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Schweizerische Vogelwarte"
   },
@@ -4211,21 +4211,21 @@ const DATA = {
    "register": "NL07",
    "label": "MME — Ekster",
    "url": "https://mme.hu/en/magyarorszagmadarai/madaradatbazis-picpic",
-   "edition": "online bron, geraadpleegd 14-11-2026",
+   "edition": "online soortpagina, gelezen 10-12-2026",
    "scope": "Europa",
-   "confirms": "lengte 44–46 cm, spanwijdte 52–60 cm",
-   "checked": "2026-11-14",
+   "confirms": "lengte 44–46 cm, spanwijdte 52–60 cm; gewicht mannetje 210–272 g, vrouwtje 182–214 g",
+   "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "MME BirdLife Hungary"
   },
   "BZH_EKSTER": {
    "register": "NL07",
    "label": "Blasco-Zumeta en Heinze — Ekster",
-   "url": "https://blascozumeta.wimbitek.com/specie_files/15490_ENG_Pica_pica_aranzadi.pdf",
-   "edition": "online bron, geraadpleegd 14-11-2026",
+   "url": "https://www.blascozumeta.com/specie_files/15490_ENG_Pica_pica_aranzadi.pdf",
+   "edition": "soortfiche 15490 (pdf), p. 1 Moult en Ageing, gelezen 10-12-2026",
    "scope": "Europa",
-   "confirms": "jeugdkenmerken, ruigrens en leeftijds- en geslachtsbeleid",
-   "checked": "2026-11-14",
+   "confirms": "geslachten gelijk; alleen extreme vleugellengtes helpen (man >198 mm, vrouw <178 mm), veel vogels niet te seksen door overlap; volledige rui na het broeden; gedeeltelijke jeugdrui (lichaam, kleine, middelste en enkele binnenste grote dekveren, soms alle; soms ook tertiairen en middelste staartveren), meestal klaar in oktober; jong: grote donkere vlek op 9e–10e handpen, blauwgrijze iris en blauwgrijze kale huid rond het oog; 1e kj/2e kj: ruigrens tussen vernieuwde glanzende vleugelveren en behouden doffere juveniele duimvleugel, handpendekveren en slagpennen, versleten doffe staart, 9e–10e handpen als juveniel; volwassen: glanzend zonder ruigrens, kleine donkere vlek op 9e–10e handpen, donkere iris, geen kale huid; totale lengte 40–51 cm, staart 16–20 cm",
+   "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Sociedad de Ciencias Aranzadi"
   },
@@ -4274,35 +4274,35 @@ const DATA = {
    "publisher": "The Wildlife Trusts"
   },
   "BB_MATGLANS": {
-   "register": "NL07",
-   "label": "Broughton (2009) — Matkop en Glanskop in Britain",
+   "register": "EU · Verenigd Koninkrijk",
+   "label": "R.K. Broughton (2009) — Separation of Willow Tit and Marsh Tit in Britain: a review, British Birds 102: 604–616",
    "url": "https://britishbirds.co.uk/sites/default/files/V102_N11_P604-616_A001.pdf",
-   "edition": "online bron, geraadpleegd 14-11-2026",
-   "scope": "Nederland",
-   "confirms": "rol van roep, snavelvlek, beperkingen van kapglans en vleugelveld; jeugdkenmerken",
-   "checked": "2026-11-14",
+   "edition": "British Birds 102 (november 2009): 604–616; volledig gelezen 17-12-2026 via een kopie van het artikel; titel en auteur gecontroleerd 18-12-2026 (B26-R2)",
+   "scope": "Verenigd Koninkrijk (Britse vogels; veld, foto en in de hand)",
+   "confirms": "roep als sterkste veldkenmerk; snavelvlek bij 97% van de Glanskoppen, afwezig bij 96% van de Matkoppen; wangcontrast 94% tegen 87%; vleugelcontrast bij 59% van de Glanskoppen; kapglans en bef onbetrouwbaar; juvenielen tot eind september doffe kap; niet elke vogel is te determineren",
+   "checked": "2026-12-18",
    "certainty": "hoog",
    "publisher": "British Birds"
   },
   "RSPB_KUIFMEES": {
-   "register": "NL07",
+   "register": "EU · Verenigd Koninkrijk",
    "label": "RSPB — Kuifmees",
    "url": "https://www.rspb.org.uk/birds-and-wildlife/crested-tit/",
-   "edition": "online bron, geraadpleegd 14-11-2026",
-   "scope": "Nederland",
+   "edition": "online bron, geraadpleegd 14-11-2026; op 18-12-2026 opnieuw opgevraagd: lengte en spanwijdte staan niet meer in de paginatekst (B27)",
+   "scope": "Verenigd Koninkrijk (Schotland)",
    "confirms": "lengte 11,5 cm en spanwijdte 17–20 cm; koptekening",
-   "checked": "2026-11-14",
+   "checked": "2026-12-18",
    "certainty": "hoog",
    "publisher": "RSPB"
   },
   "RSPB_STAARTMEES": {
-   "register": "NL07",
+   "register": "EU · Verenigd Koninkrijk",
    "label": "RSPB — Staartmees",
    "url": "https://www.rspb.org.uk/birds-and-wildlife/long-tailed-tit",
-   "edition": "online bron, geraadpleegd 14-11-2026",
-   "scope": "Nederland",
+   "edition": "online bron, geraadpleegd 14-11-2026; op 19-12-2026 opnieuw opgevraagd: lengte en spanwijdte staan niet in de paginatekst, alleen een staartlengte van ca. 9 cm (B28)",
+   "scope": "Verenigd Koninkrijk",
    "confirms": "lengte 14 cm, spanwijdte 16–19 cm, groepsgedrag",
-   "checked": "2026-11-14",
+   "checked": "2026-12-19",
    "certainty": "hoog",
    "publisher": "RSPB"
   },
@@ -4398,10 +4398,10 @@ const DATA = {
    "register": "NL01",
    "label": "Sovon — Slechtvalk",
    "url": "https://stats.sovon.nl/stats/soort/3200",
-   "edition": "Online soortpagina",
+   "edition": "online soortpagina, opnieuw gelezen 07-12-2026",
    "scope": "Nederland",
-   "confirms": "Broedparen in 2025, winteraantallen, landelijke broed- en niet-broedtrend",
-   "checked": "2026-11-15",
+   "confirms": "150–180 broedparen (2025); max. 500–650 in de winter (2016/17–2020/21); broedvogel vanaf 1980 significante toename >5% per jaar (minimaal verdubbeling in 15 jaar), laatste 12 jaar geen significante verandering; niet-broedvogel vanaf 1989 significante toename <5% per jaar, laatste 12 jaar significante afname <5% per jaar; geen Rode Lijst-categorie; staat van instandhouding broed- en niet-broedvogel gunstig; voorjaarstrek eind februari–mei, najaarstrek eind augustus–november; broedt in het hele land, meeste paren in nestkasten op hoge gebouwen in of nabij stedelijk gebied, de rest op oude kraaiennesten in hoogspanningsmasten, in bomen of op de grond uitzonderlijk; sinds 2012 meer dan 100 paren; bedelende jongen blijven soms maandenlang bij de nestplaats; broedbiologie niet in de paginatekst",
+   "checked": "2026-12-07",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -4444,8 +4444,8 @@ const DATA = {
    "url": "https://stats.sovon.nl/stats/soort/8560",
    "edition": "Online soortpagina",
    "scope": "Nederland",
-   "confirms": "Jaarrond aanwezig, broedparen in 2018–2020 en landelijke broedtrend",
-   "checked": "2026-11-15",
+   "confirms": "Jaarrond aanwezig, broedparen in 2018–2020 en landelijke broedtrend; 1975–2000 verdwenen uit grote aaneengesloten bosgebieden op de zandgronden, jaren later weer opgevuld; sterke toename Deltagebied en terugkeer rivierengebied; grote bosgebieden vaak alleen langs randen of rond kaalslagen bezet",
+   "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -4455,8 +4455,8 @@ const DATA = {
    "url": "https://stats.sovon.nl/stats/soort/8830",
    "edition": "Online soortpagina",
    "scope": "Nederland",
-   "confirms": "Jaarrond aanwezig, broedparen in 2020–2022 en landelijke broedtrend",
-   "checked": "2026-11-15",
+   "confirms": "1.900–2.400 broedparen (2020–2022); broed sinds 1980 en laatste 12 jaar toename >5%/jr; winter sinds 1991 >5%/jr, laatste 12 jaar <5%/jr; wintermaximum 1.500–2.500 (2012/13–2014/15); vrij oude, vaak vrij open loofbossen (hard- en zachthout), ruwe stammen en dood staand hout; in de 20e eeuw zeldzaam, sinds 1996 jaarlijks broedvogel; eileg eind april–begin juni, 5–6 eieren, 11–14 dagen, 20–23 dagen, 1 broedsel; nesten soms binnen 250 m; jongen zwerven vanaf augustus uit; waarnemingen ver buiten broedgebied schaars",
+   "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -4466,8 +4466,8 @@ const DATA = {
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/groene-specht",
    "edition": "Online soortpagina",
    "scope": "Nederland",
-   "confirms": "Koptekening, jeugdkleed, stuitkleur, vlucht, geluid, leefgebied en voedsel",
-   "checked": "2026-11-15",
+   "confirms": "Koptekening, jeugdkleed, stuitkleur, vlucht, geluid, leefgebied en voedsel; leefgebied: kleinschalig cultuurlandschap met oude bomen en duinen, steeds vaker in polders in recreatiebossen, stadsparken en sportparken; nest in oude loofbomen; vergrassing en verruiging nadelig voor mieren",
+   "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -4477,8 +4477,8 @@ const DATA = {
    "url": "https://stats.sovon.nl/stats/soort/15490",
    "edition": "Online soortpagina",
    "scope": "Nederland",
-   "confirms": "Broedpopulatie 2018–2020 en landelijke broedtrend",
-   "checked": "2026-11-15",
+   "confirms": "47.000–68.000 broedparen (2018–2020); wintermaximum 150.000–250.000 (2012/13–2014/15); broed sinds 1990 afname <5%/jr, laatste 12 jaar geen significante verandering; winter sinds 1980 en laatste 12 jaar afname <5%/jr; halfopen landschap met singels en uitgegroeide hagen, bijna overal behalve boomloze landschappen en grote bossen; landelijke stand sinds 1995 'bijzonder stabiel'; eileg eind maart tot in juni, vooral april; 5–7 eieren, 17–24, 22–30 dagen; jongen na uitvliegen nog ongeveer 6 weken met ouders bijeen; winterslaapplaatsen met soms tientallen vogels in dichte bosjes of bomenlanen; nestelt in halfopen landschap met dichte forse doornstruiken of hoge bomen, ook in hoogspanningsmasten, tegenwoordig weinig meer in bossen (hooguit in randen), des te meer in stedelijke bebouwing; op de hoge gronden sinds 1990 afgenomen, vooral in bosrijke gebieden",
+   "checked": "2026-12-10",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -4486,10 +4486,10 @@ const DATA = {
    "register": "NL01",
    "label": "Sovon — Zwarte Kraai",
    "url": "https://stats.sovon.nl/stats/soort/15671",
-   "edition": "Online soortpagina",
+   "edition": "online soortpagina (Euring 15671) zonder versiedatum; twee keer gelezen 11-12-2026 (ook 10-12-2026). Wintergrafiek 1979–2015; PTT-reeks december 1986 – december 2025",
    "scope": "Nederland",
-   "confirms": "Broedpopulatie 2018–2020 en landelijke broedtrend",
-   "checked": "2026-11-15",
+   "confirms": "broedpopulatie 57.000–96.000 paren (2018–2020); geschat wintermaximum 200.000–400.000 (2012/13–2014/15); broedvogels sinds 1990 en laatste 12 jaar geen significante verandering; niet-broedvogels (PTT december) vanaf 1980 'significante afname, <5% per jaar (-)'; laatste 12 jaar bij lezing door Claude 'geen significante aantalsverandering (0)', bij de onafhankelijke controle significante afname: betwist, niet getoond; standvogel, sommige jonge vogels zwerven, gerichte bewegingen vooral half maart–begin mei; hoogste dichtheden in kleinschalig boerenland; sterke uitbreiding sinds ca. 1975; Rode Lijst: geen status; geen tekst over slaapplaatsen of hybriden; legsel 'meestal 3-6 eieren', broedduur 17-22 dagen, eileg begin april tot eind mei, vooral april",
+   "checked": "2026-12-11",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -4497,10 +4497,10 @@ const DATA = {
    "register": "NL01",
    "label": "Sovon — Kauw",
    "url": "https://stats.sovon.nl/stats/soort/15600",
-   "edition": "Online soortpagina",
+   "edition": "online soortpagina, live gelezen 15-12-2026 (eerder 15-11-2026)",
    "scope": "Nederland",
-   "confirms": "Broedpopulatie 2018–2020 en landelijke broedtrend",
-   "checked": "2026-11-15",
+   "confirms": "broedpopulatie 100.000–150.000 paren (2018–2020), wintermaximum 300.000–500.000 (2012/13–2014/15), doortrek 200.000–1.000.000 (2007/08–2011/12), Rode Lijst '-'; trend broedvogels vanaf 2007 en laatste 12 jaar significante afname <5%/jr; niet-broedvogels vanaf 1980 geen significante verandering, laatste 12 jaar significante afname <5%/jr; eileg eind maart–eind mei, één legsel, meestal 4–7 eieren, broedduur 16–19 dagen, nestjongen 30–35 dagen, tot 4 weken gevoerd; door het hele land, talrijkst in oudere stadswijken en kleinschalig boerenland, grote bossen gemeden, sinds ca. 1975 uitbreiding Zeeland en Flevoland, tekst: landelijke stand al tientallen jaren vrijwel stabiel; eigen Kauwen blijven vrijwel allemaal in NL, doortrek oostelijke en noordelijke vogels vooral tweede helft oktober, voorjaarstrek vooral maart en eerste helft april, sommige overwinteraars lijken op Noordse of Russische Kauwen (subtiel, aantal lijkt af te nemen)",
+   "checked": "2026-12-15",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -4508,10 +4508,10 @@ const DATA = {
    "register": "NL01",
    "label": "Sovon — Gaai",
    "url": "https://stats.sovon.nl/stats/soort/15390",
-   "edition": "Online soortpagina",
+   "edition": "online soortpagina, live gelezen 15-12-2026 (eerder 15-11-2026)",
    "scope": "Nederland",
-   "confirms": "Broedparen in 2018–2020 en landelijke broedtrend",
-   "checked": "2026-11-15",
+   "confirms": "broedpopulatie 47.000–68.000 paren (2018–2020), wintermaximum 150.000–250.000 (2012/13–2014/15), doortrek 50.000–200.000 (2007/08–2011/12), Rode Lijst '-'; trend broedvogels vanaf 1990 significante toename <5%/jr, laatste 12 jaar geen significante verandering; niet-broedvogels vanaf 1980 en laatste 12 jaar geen significante verandering; eileg half april tot in juni, één legsel, meestal 4–6 eieren, broedduur 16–21 dagen, nestjongen 19–22 dagen, zelfstandig na 6–8 weken; talrijkst in bosrijke gebieden, ook kleinschalig boerenland en groen stedelijk gebied, ontbreekt vooral in boomloze landschappen; sinds ca. 1975 uitbreiding over West- en Noord-Nederland door houtwallen en bos; standvogel met hoogste dichtheden in het oosten; lange najaarsvluchten voor eikels; onregelmatige invasies uit Oost-, Midden- of Noord-Europa met piek in oktober (1972, 1983, 1996, 2004, 2010, 2012, 2019, 2021); staat van instandhouding gunstig",
+   "checked": "2026-12-15",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -4541,10 +4541,10 @@ const DATA = {
    "register": "nieuwe soortreferentie",
    "label": "Blasco-Zumeta & Heinze — Eurasian Jay",
    "url": "https://blascozumeta.wimbitek.com/specie_files/15390_ENG_Garrulus_glandarius_aranzadi.pdf",
-   "edition": "Online soortprofiel",
+   "edition": "pdf; Sexing en Ageing p. 1, beelden p. 2; gelezen 15-12-2026 via blascozumeta.com (eerder 15-11-2026)",
    "scope": "Europa",
-   "confirms": "Jeugdkleed, kruintekening en uiterlijke overeenkomst van de geslachten",
-   "checked": "2026-11-15",
+   "confirms": "geslachten gelijk in kleed, man iets groter met veel overlap; juveniel lijkt op adult, kruin weinig gestreept, pluizig vers kleed; tweede jaar (eerste herfst/tweede voorjaar): buitenste grote dekveer 7–9 zwarte bandjes, onregelmatig gespatieerd, behouden jeugddekveren korter, 5e staartpen ronde punt; adult: 9–12 regelmatige bandjes, handpendekveren met hetzelfde patroon, 5e staartpen vrij recht; p. 2: ruiomvang, bandering handpendekveren adult tegen juveniel, juveniel (31-VII), 2e jaar (13-I), staartpenpunt",
+   "checked": "2026-12-15",
    "certainty": "hoog",
    "publisher": "Javier Blasco-Zumeta & Gerd-Michael Heinze"
   },
@@ -5075,6 +5075,831 @@ const DATA = {
    "label": "Vogelbescherming — Engelse kwikstaart",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/engelse-kwikstaart",
    "confirms": "mannetje groengele kop, gele onderdelen; vrouwtjes en jongen van de drie vormen valer en lastiger; uiterst schaarse broedvogel, vooral Bollenstreek"
+  },
+  "CL_RP": {
+   "register": "nieuw (catalogus B01)",
+   "label": "Cornell Lab, All About Birds — Rock Pigeon Identification",
+   "url": "https://www.allaboutbirds.org/guide/Rock_Pigeon/id",
+   "edition": "online identificatiepagina, geraadpleegd 07-12-2026",
+   "scope": "wereldwijd, vooral verwilderde populaties in Noord-Amerika",
+   "checked": "2026-12-07",
+   "certainty": "middel-hoog",
+   "publisher": "Cornell Lab of Ornithology",
+   "confirms": "lengte 30–36 cm, gewicht 265–380 g, spanwijdte 50–67 cm; kleine kop, korte poten, brede puntige vleugels en brede, afgeronde staart"
+  },
+  "ON_RD": {
+   "register": "nieuw (catalogus B01)",
+   "label": "Oiseaux.net — Rock Dove",
+   "url": "https://www.oiseaux.net/birds/rock.dove.html",
+   "edition": "online soortfiche, rubriek Morphology, geraadpleegd 07-12-2026",
+   "scope": "Europese soortbeschrijving; meetpopulatie niet gespecificeerd",
+   "checked": "2026-12-07",
+   "certainty": "voldoende voor veldgidsband",
+   "publisher": "Oiseaux.net",
+   "confirms": "lengte 31–34 cm, spanwijdte 63–70 cm, gewicht genoteerd als \"354.2 à 300 g\" (grenzen in omgekeerde volgorde)"
+  },
+  "ON_SD": {
+   "register": "nieuw (catalogus B01)",
+   "label": "Oiseaux.net — Stock Dove",
+   "url": "https://www.oiseaux.net/birds/stock.dove.html",
+   "edition": "online soortfiche, rubriek Morphology, geraadpleegd 07-12-2026",
+   "scope": "Europese soortbeschrijving; meetpopulatie niet gespecificeerd",
+   "checked": "2026-12-07",
+   "certainty": "voldoende voor veldgidsband",
+   "publisher": "Oiseaux.net",
+   "confirms": "lengte 32–34 cm, spanwijdte 63–69 cm, gewicht één waarde (290,8 g); juveniel doffer en egaler, zonder halsglans en roze borst, snavel en poten bleker; korte zwarte vleugelstreep op grote dekveren; in vlucht lichtgrijze dekveren en handpenbasis met zwarte handpenpunten"
+  },
+  "ON_WP": {
+   "register": "nieuw (catalogus B01)",
+   "label": "Oiseaux.net — Common Wood Pigeon",
+   "url": "https://www.oiseaux.net/birds/common.wood.pigeon.html",
+   "edition": "online soortfiche, rubriek Morphology, geraadpleegd 07-12-2026",
+   "scope": "Europese soortbeschrijving; meetpopulatie niet gespecificeerd",
+   "checked": "2026-12-07",
+   "certainty": "voldoende voor veldgidsband",
+   "publisher": "Oiseaux.net",
+   "confirms": "lengte 41–45 cm, spanwijdte 75–80 cm, gewicht 450–520 g; juveniel zonder witte halsvlek en halsglans, iris en snavel grijs; geslachten vrijwel gelijk, mannetje gemiddeld grotere witte halsvlek en fellere borst"
+  },
+  "BTO_RD": {
+   "register": "nieuw (catalogus B01)",
+   "label": "BTO BirdFacts — Rock Dove (Feral Pigeon)",
+   "url": "https://www.bto.org/understanding-birds/birdfacts/rock-dove",
+   "edition": "online BirdFacts-pagina, geraadpleegd 07-12-2026",
+   "scope": "Verenigd Koninkrijk; biometrie uit Britse ringgegevens",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "publisher": "British Trust for Ornithology",
+   "confirms": "wild type: dieprood oog, lichtgrijs kleed, twee zwarte vleugelstrepen en witte stuit; Rotsduif is de voorouder van de Stadsduif; vleugellengte 218–241 mm en gewicht 299–441 g (5e–95e percentiel, volwassen vogels); 2 eieren, broedduur 16–19 dagen, uitvliegen na 35–37 dagen, 5 of meer broedsels; BOU-categorie A en C4"
+  },
+  "RSPB_RD": {
+   "register": "nieuw (catalogus B01)",
+   "label": "RSPB — Rock Dove / Feral Pigeon",
+   "url": "https://www.rspb.org.uk/birds-and-wildlife/rock-dove-feral-pigeon",
+   "edition": "online soortpagina, geraadpleegd 07-12-2026",
+   "scope": "Groot-Brittannië",
+   "checked": "2026-12-07",
+   "certainty": "middel-hoog",
+   "publisher": "RSPB",
+   "confirms": "kleiner dan Houtduif; lichtgrijs lichaam, brede zwarte vleugelstrepen, roze borst en metaalglanzende halsvlek bij het wilde type; Stadsduiven in alle tinten, van blauwer tot zwarter; een geheel witte duif is een Stadsduif"
+  },
+  "BTO_WP": {
+   "register": "nieuw (catalogus B01)",
+   "label": "BTO BirdFacts — Woodpigeon",
+   "url": "https://www.bto.org/understanding-birds/birdfacts/woodpigeon",
+   "edition": "online BirdFacts-pagina, geraadpleegd 07-12-2026",
+   "scope": "Verenigd Koninkrijk; biometrie en broedgegevens uit Britse ring- en nestkaartgegevens",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "publisher": "British Trust for Ornithology",
+   "confirms": "gewicht 400–612,5 g (5e–95e percentiel volwassen vogels); 2 eieren, broedduur 17 dagen, uitvliegen 33–34 dagen, 1–2 broedsels; kan het hele jaar nestelen, piek in de zomer; gemiddelde eerste legdatum 30 april (22 februari–20 augustus)"
+  },
+  "BTO_SD": {
+   "register": "nieuw (catalogus B01)",
+   "label": "BTO BirdFacts — Stock Dove",
+   "url": "https://www.bto.org/understanding-birds/birdfacts/stock-dove",
+   "edition": "online BirdFacts-pagina, geraadpleegd 07-12-2026 (bewaarde kopie 06-12-2026)",
+   "scope": "Verenigd Koninkrijk; biometrie en broedgegevens uit Britse ring- en nestkaartgegevens",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "publisher": "British Trust for Ornithology",
+   "confirms": "kleiner dan Houtduif zonder wit in de vleugel; twee nette zwarte lijnen op de gesloten vleugel en donkere vleugelranden in vlucht; gewicht 245–387 g (5e–95e percentiel); broedduur typisch 21–22 dagen en uitvliegen 28–29 dagen volgens nestkaartgegevens; gemiddelde eerste legdatum 4 juni (6 april–24 augustus)"
+  },
+  "BTO_CD": {
+   "register": "nieuw (catalogus B01)",
+   "label": "BTO BirdFacts — Collared Dove",
+   "url": "https://www.bto.org/understanding-birds/birdfacts/collared-dove",
+   "edition": "online BirdFacts-pagina, geraadpleegd 07-12-2026",
+   "scope": "Verenigd Koninkrijk; biometrie en broedgegevens uit Britse ring- en nestkaartgegevens",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "publisher": "British Trust for Ornithology",
+   "confirms": "gewicht 172–236 g (5e–95e percentiel volwassen vogels); 2 eieren, broedduur typisch 16–17 dagen (14–18,5), uitvliegen typisch 17–19 dagen (14–21,5); kan bij gunstig weer in elke maand nestelen"
+  },
+  "SOV_STADSDUIF": {
+   "register": "NL Sovon",
+   "label": "Sovon — Stadsduif (soortpagina en trends)",
+   "url": "https://stats.sovon.nl/stats/soort/6658",
+   "edition": "online soortpagina, geraadpleegd 07-12-2026",
+   "scope": "Nederland",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "publisher": "Sovon Vogelonderzoek Nederland",
+   "confirms": "Columba livia forma domestica; 9.000–18.000 broedparen (2018–2020); max. 25.000–75.000 in de winter (2012/13–2014/15); broedvogel significant afgenomen (<5% per jaar) vanaf 2007 en over de laatste 12 jaar; geen Rode Lijst-status; nestelt in oude binnenstadswijken, bij grote bedrijfsgebouwen, in intensieve veehouderij en bij veevoederbedrijven; blijft buiten de broedtijd meestal nabij de broedplaats"
+  },
+  "SOV_HOUTDUIF": {
+   "register": "NL Sovon",
+   "label": "Sovon — Houtduif (soortpagina en trends)",
+   "url": "https://stats.sovon.nl/stats/soort/6700",
+   "edition": "online soortpagina, geraadpleegd 07-12-2026 (bewaarde kopie 18-10-2026)",
+   "scope": "Nederland",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "publisher": "Sovon Vogelonderzoek Nederland",
+   "confirms": "290.000–580.000 broedparen (2018–2020); max. 1–2 miljoen in de winter; max. 200.000–1.000.000 doortrekkers (2007/08–2011/12); broedvogel afgenomen vanaf 1990 maar toegenomen over de laatste 12 jaar; winter: sterke afname (>5% per jaar) over de laatste 12 jaar; geen Rode Lijst-status; najaarstrek half oktober–half november vooral ten zuidoosten van de lijn Enschede–Eindhoven, voorjaarstrek kleiner en vooral in maart; hoogste broeddichtheid in kleinschalig agrarisch gebied en steden"
+  },
+  "SOV_HOLENDUIF": {
+   "register": "NL Sovon",
+   "label": "Sovon — Holenduif (soortpagina en trends)",
+   "url": "https://stats.sovon.nl/stats/soort/6680",
+   "edition": "online soortpagina, geraadpleegd 07-12-2026",
+   "scope": "Nederland",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "publisher": "Sovon Vogelonderzoek Nederland",
+   "confirms": "broedvogel significant toegenomen (<5% per jaar) vanaf 1990 en over de laatste 12 jaar (grafiek; de begeleidende tekst noemt de stand stabiel); winteraantallen toegenomen sinds 1980; staat van instandhouding gunstig; hoogste dichtheid op zandgronden in kleinschalig akkerbouwlandschap, laag in grote kleipolders en open veenweidegebied; buiten de broedtijd korte zwerfbewegingen, doortrek half oktober–half november en vooral maart, in de winter op graan- en maisstoppels; broedbiologie (Telrichtlijnen): vrijwel altijd 2 eieren, drie soms vier of vijf broedsels, eileg vooral eind maart–augustus, broedduur 16–17 dagen, nestjongenperiode rond 24 dagen, jongen met 37–40 dagen zelfstandig"
+  },
+  "SOV_TT": {
+   "register": "NL Sovon",
+   "label": "Sovon — Turkse Tortel (soortpagina en trends)",
+   "url": "https://stats.sovon.nl/stats/soort/6840",
+   "edition": "online soortpagina, geraadpleegd 07-12-2026",
+   "scope": "Nederland",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "publisher": "Sovon Vogelonderzoek Nederland",
+   "confirms": "broedvogel significant afgenomen (<5% per jaar) vanaf 1990 en over de laatste 12 jaar; niet-broedvogel (PTT) significant afgenomen vanaf 1980 en over de laatste 12 jaar; staat van instandhouding als broedvogel ongunstig; eerste broedgevallen 1950 op de Noord-Veluwe; hoogste dichtheden in groene stadswijken en dorpen; zwaartepunt verschoven naar het westen; buiten de broedtijd merendeels echte standvogels, doortrek nauwelijks te verwachten (Breskens enkele honderden per jaar), mogelijke trekbewegingen maart–april en half september–begin november; broedbiologie (Telrichtlijnen): vrijwel altijd 2 eieren, twee tot vier broedsels, eileg eind februari–half oktober met piek eind maart–half mei, broedduur 13–15 dagen, nestjongenperiode 16–19 dagen, jongen daarna nog 5–7 dagen bij het nest"
+  },
+  "CDNA_CATC": {
+   "register": "NL formele lijst (CDNA)",
+   "label": "Dutch Avifauna (CDNA) — Lijst van soorten in categorie C",
+   "url": "https://www.dutchavifauna.nl/news/2142/lijst_van_soorten_in_categorie_c",
+   "edition": "nieuwsbericht 20-10-2026 (E.B. Ebels), geraadpleegd 07-12-2026",
+   "scope": "Nederlandse lijst",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "publisher": "Commissie Dwaalgasten Nederlandse Avifauna",
+   "confirms": "Rotsduif / Rock Dove Columba livia ('Stadsduif') wordt vanaf 1 januari 2027 opgenomen in categorie C (gevestigde broedpopulatie van niet-wilde oorsprong); CDNA beheert de Nederlandse lijst in opdracht van DBA en NOU"
+  },
+  "ON_ETD": {
+   "register": "nieuw (catalogus B01-R1)",
+   "label": "Oiseaux.net — European Turtle Dove",
+   "url": "https://www.oiseaux.net/birds/european.turtle.dove.html",
+   "edition": "online soortfiche, geraadpleegd 07-12-2026",
+   "scope": "Europese soortbeschrijving",
+   "checked": "2026-12-07",
+   "certainty": "middel-hoog",
+   "publisher": "Oiseaux.net",
+   "confirms": "staart wit gerand, goed zichtbaar als die gespreid is in vlucht (patroon van onderen en breedte van het wit niet beschreven); juveniel donkerder en bruiner, dekveren fijn lichtbruin gerand, zonder de twee halsvlekken; lengte 27–29 cm; kleiner en slanker dan Turkse Tortel"
+  },
+  "RSPB_ETD": {
+   "register": "nieuw (catalogus B01-R1)",
+   "label": "RSPB — Turtle dove",
+   "url": "https://www.rspb.org.uk/birds-and-wildlife/turtle-dove",
+   "edition": "online soortpagina, geraadpleegd 07-12-2026",
+   "scope": "Groot-Brittannië",
+   "checked": "2026-12-07",
+   "certainty": "middel-hoog",
+   "publisher": "RSPB",
+   "confirms": "zwarte staart met witte rand; kleiner en donkerder dan Turkse Tortel; zwart-witte halstekening, rode oogring, zwart en oranjebruin geschubde rug en vleugels; juvenielen niet beschreven"
+  },
+  "SOV_BUIZ": {
+   "register": "NL Sovon",
+   "publisher": "Sovon Vogelonderzoek Nederland",
+   "scope": "Nederland",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "label": "Sovon — Buizerd (soortpagina en trends)",
+   "url": "https://stats.sovon.nl/stats/soort/2870",
+   "edition": "online soortpagina, geraadpleegd 07-12-2026",
+   "confirms": "11.500–20.000 broedparen (2018–2020); max. 30.000–50.000 in de winter; max. 10.000–50.000 doortrekkers; broedvogel significant toegenomen vanaf 1990 en over de laatste 12 jaar; winter vanaf 1980 geen significante verandering, laatste 12 jaar significant afgenomen; staat van instandhouding gunstig; geen Rode Lijst-status; broedt door het hele land; volwassen vogels blijven jaarrond in het territorium, jongen vestigen zich op enkele tientallen kilometers; wintergasten uit Noord-Duitsland, Denemarken en Zweden; najaarstrek piekt in oktober, voorjaarstrek vooral maart; broedbiologie: eileg eind maart–eind april, meestal 2–3 eieren, broedduur 33–35 dagen, nestjongenperiode 6–7 weken, één broedsel"
+  },
+  "SOV_SPERWER": {
+   "register": "NL Sovon",
+   "publisher": "Sovon Vogelonderzoek Nederland",
+   "scope": "Nederland",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "label": "Sovon — Sperwer (soortpagina en trends)",
+   "url": "https://stats.sovon.nl/stats/soort/2690",
+   "edition": "online soortpagina, geraadpleegd 07-12-2026",
+   "confirms": "2.250–2.700 broedparen (2018–2020); max. 10.000–15.000 in de winter; max. 2.000–10.000 doortrekkers; broedvogel vanaf 1990 geen significante verandering, laatste 12 jaar significant afgenomen; winter vanaf 1980 en laatste 12 jaar significant afgenomen; staat van instandhouding zeer ongunstig; geen Rode Lijst-status; rond 1970 ongeveer 250 paren; volwassen vogels standvogel, jongen soms ver naar het zuidwesten; voorjaarstrek half maart–half april, najaarstrek oktober–begin november; broedbiologie: eileg half april–half mei, meestal 4–6 eieren, broedduur 37–40 dagen, nestjongenperiode 25–30 dagen, één broedsel"
+  },
+  "SOV_HAVIK": {
+   "register": "NL Sovon",
+   "publisher": "Sovon Vogelonderzoek Nederland",
+   "scope": "Nederland",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "label": "Sovon — Havik (soortpagina en trends)",
+   "url": "https://stats.sovon.nl/stats/soort/2670",
+   "edition": "online soortpagina, geraadpleegd 07-12-2026 (bewaarde kopie 20-10-2026)",
+   "confirms": "1.950–2.400 broedparen (2018–2020); max. 5.000–7.500 in de winter; broedvogel significant toegenomen vanaf 1990, laatste 12 jaar significant afgenomen; winter vanaf 1980 geen significante verandering, laatste 12 jaar significant afgenomen; staat van instandhouding gunstig; geen Rode Lijst-status; broedt in alle bosrijke streken en grote stadsparken; rond 1970 hooguit 100 paren op de hoge zandgronden, sinds ca. 1995 toename in West- en Noord-Nederland en afname op de hoge zandgronden; blijft in de omgeving van de broedplaats, gerichte doortrek niet of nauwelijks; broedbiologie: eileg half maart–eind april, meestal 2–4 eieren, broedduur 37–39 dagen, nestjongenperiode rond 44 dagen, één broedsel; soortkop: \"Astur gentilis - Eurasian Goshawk\""
+  },
+  "SOV_TOREN": {
+   "register": "NL Sovon",
+   "publisher": "Sovon Vogelonderzoek Nederland",
+   "scope": "Nederland",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "label": "Sovon — Torenvalk (soortpagina en trends)",
+   "url": "https://stats.sovon.nl/stats/soort/3040",
+   "edition": "online soortpagina, live gelezen 07-12-2026 (pagina zonder bijwerkdatum; meest recente nieuwsbericht 27-07-2026: broedvogeltrends bijgewerkt t/m 2025). Eerder in B03 alleen een bewaarde kopie van 08-09-2026 met winter laatste 12 jaar \"geen significante verandering\"",
+   "confirms": "3.800–7.700 broedparen (2018–2020); max. 10.000–20.000 in de winter (2012/13–2014/15); max. 2.000–10.000 doortrekkers (2007/08–2011/12); broedvogel vanaf 1990 significante afname <5% per jaar, laatste 12 jaar geen significante verandering; niet-broedvogel (PTT, december) vanaf 1980 significante afname <5% per jaar, laatste 12 jaar significante afname <5% per jaar; Rode Lijst: Kwetsbaar (2017); staat van instandhouding broedvogel zeer ongunstig, niet-broedvogel matig ongunstig; wintervogels: eigen broedvogels plus vogels uit omringende landen en Noord-Europa; voorjaarstrek vooral half maart–half april, najaarstrek augustus–oktober; winteraantallen schommelen met sneeuw en muizenstand; broedbiologie: eileg begin april–half mei, 4–6 eieren, broedduur 27–32 dagen, nestjongenperiode 27–32 dagen, jongen na uitvliegen nog minstens 2–4 weken gevoerd, één broedsel; broedt in heel Nederland in open landschap, vaak in nestkasten; daling rond 1960 door bestrijdingsmiddelen, daarna herstel; sinds ca. 1990 gestage afname met korte pieken in muizenrijke jaren"
+  },
+  "BZ_SLECHT": {
+   "register": "nieuw (catalogus B03)",
+   "label": "Blasco-Zumeta & Heinze — Slechtvalk (Fauna de Pina de Ebro, nr. 150)",
+   "publisher": "Sociedad de Ciencias Aranzadi",
+   "url": "https://monteriza.aranzadi.eus/wp-content/uploads/aves/150.falco-peregrinus.pdf",
+   "scope": "Europa (Spanje); determinatie- en ringkenmerken; Spaanstalig",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "edition": "online soortfiche (PDF), geraadpleegd 07-12-2026",
+   "confirms": "determinatiesleutel (alle leeftijden): grote valk >38 cm, donkere kop met goed getekende baardstreep; geslacht: mannetjes meestal minder donker dan vrouwtjes, maar op zichzelf geen bruikbaar kenmerk; vleugel man <300 mm, vrouw >320 mm; juveniel: bruine rugveren met smalle lichte rand, okerkleurige borst met donkerbruine vlekken, snavelwas, oogring en poten blauwgrijs; volwassen: blauwgrijze rugveren, borst fijn dwars gestreept, snavelwas, oogring en poten geel; tweede herfst/derde voorjaar: bruine jeugdveren op rug of vleugeldekveren tussen nieuwe grijze volwassen veren; gelijkende soort Boomvalk (kleiner, roodbruine broek)"
+  },
+  "ON_PER": {
+   "register": "nieuw (catalogus B03)",
+   "label": "Oiseaux.net — Peregrine Falcon",
+   "publisher": "Oiseaux.net",
+   "url": "https://www.oiseaux.net/birds/peregrine.falcon.html",
+   "scope": "Europese soortbeschrijving; meetpopulatie niet gespecificeerd",
+   "checked": "2026-12-07",
+   "certainty": "voldoende voor veldgidsband",
+   "edition": "online soortfiche, rubriek Morphology; WebFetch toonde een bewaarde kopie van 27-11-2026, geraadpleegd 07-12-2026",
+   "confirms": "vogels jonger dan een jaar: kop min of meer donkerbruin of roodachtig, rug vrij egaal bruin (pas uitgevlogen jongen met bleekgele randen aan de dekveren), onderzijde bleekgeel met bruine druppelvlekken; snavelwas en oogring bij jongen blauwig, bij volwassen vogels maïsgeel; poten blauwig of groengeel, in de maanden na het uitvliegen doffer geel; brede zwarte bakkebaardvormige vlek (soort algemeen); lengte 34–50 cm, spanwijdte 95–115 cm"
+  },
+  "ON_HAVIK": {
+   "register": "nieuw (catalogus B03)",
+   "label": "Oiseaux.net — Eurasian Goshawk",
+   "publisher": "Oiseaux.net",
+   "url": "https://www.oiseaux.net/birds/eurasian.goshawk.html",
+   "scope": "Europese soortbeschrijving",
+   "checked": "2026-12-07",
+   "certainty": "voldoende voor veldgidsband",
+   "edition": "online soortfiche, rubriek Morphology, geraadpleegd 07-12-2026",
+   "confirms": "juveniel: duidelijke roomkleurige wenkbrauw op bruine kop, talrijke donkerbruine strepen over de borst, lichtgele iris, citroengele snavelwas; in rust reiken de vleugelpunten hooguit tot halverwege de staart; staart naar verhouding iets korter dan bij Sperwer en licht afgerond"
+  },
+  "RSPB_PER": {
+   "register": "nieuw (catalogus B03)",
+   "label": "RSPB — Peregrine Falcon",
+   "publisher": "RSPB",
+   "url": "https://www.rspb.org.uk/birds-and-wildlife/peregrine-falcon",
+   "scope": "Verenigd Koninkrijk",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "edition": "online soortpagina, geraadpleegd 07-12-2026",
+   "confirms": "brede driehoekige vleugels die scherp in een punt uitlopen; korte, recht afgesneden staart, soms gespreid bij zweven; witte keel en wangen met donker masker en baardstreep; zwarte ogen met gele oogring; gele poten en snavelbasis; vrouwtjes groter, verder gelijk; juvenielen lichtgele onderzijde met donkere strepen in plaats van banden"
+  },
+  "LFU_WF": {
+   "register": "nieuw (catalogus B03-5)",
+   "label": "LfU Bayern — Wanderfalke (Steckbrief)",
+   "publisher": "Bayerisches Landesamt für Umwelt",
+   "url": "https://www.lfu.bayern.de/natur/artenhilfsprogramme_voegel/wanderfalke/steckbrief/index.htm",
+   "scope": "Duitsland (Beieren); Europese populatie",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "edition": "online soortprofiel (Artenhilfsprogramm); WebFetch toonde een bewaarde kopie zonder datum, geraadpleegd 07-12-2026",
+   "confirms": "volwassen: van boven leigrijs tot grijsbruin, van onderen fijn dwars gebandeerd op lichte grond, opvallende baardstreep; jong: van boven bruin, van onderen donker gedruppeld, baardstreep herkenbaar maar vervaagd (\"Bartstreif erkennbar, aber verwaschen\")"
+  },
+  "LBV_WF": {
+   "register": "nieuw (catalogus B03-5)",
+   "label": "LBV — Wanderfalke (Artenporträt)",
+   "publisher": "Landesbund für Vogel- und Naturschutz in Bayern",
+   "url": "https://www.lbv.de/ratgeber/naturwissen/artenportraits/detail/wanderfalke/",
+   "scope": "Duitsland (Beieren); Europese populatie",
+   "checked": "2026-12-07",
+   "certainty": "hoog",
+   "edition": "online soortportret, geraadpleegd 07-12-2026",
+   "confirms": "volwassen leigrijs met licht gebandeerde onderzijde en kenmerkende baardstreep op de wangen, kin, hals en borst wit; jong donkerder en bruiner, baardstreep minder duidelijk afgetekend (\"weniger deutlich abgesetzt\"), borst duidelijk gedruppeld in plaats van dwars gebandeerd; man 38–45 cm, vrouw 46–51 cm, vrouwtje bijna buizerdgroot"
+  },
+  "BZ_GBS": {
+   "register": "F3 · leeftijd en rui",
+   "label": "Blasco-Zumeta & Heinze — Great Spotted Woodpecker (ageing and sexing)",
+   "publisher": "Javier Blasco-Zumeta en Gerd-Michael Heinze (Aranzadi)",
+   "url": "https://www.blascozumeta.com/specie_files/08760_ENG_Dendrocopos_major_aranzadi.pdf",
+   "scope": "Europa (Iberisch materiaal)",
+   "confirms": "geslacht volwassen (rode nekvlek / egaal blauwzwart achterhoofd), juveniel (rode kruin zwart omrand, zwart achterhoofd, dof rode onderstaartdekveren, witte top buitenste handpennen, spitse staartpunten), jeugdrui en vleugelcontrast eerste jaar",
+   "edition": "online soortfiche (pdf), geraadpleegd 09-12-2026",
+   "checked": "2026-12-09",
+   "certainty": "hoog"
+  },
+  "RSPB_GBS": {
+   "register": "F2 · spechten",
+   "label": "RSPB — Great Spotted Woodpecker",
+   "publisher": "RSPB",
+   "url": "https://www.rspb.org.uk/birds-and-wildlife/great-spotted-woodpecker",
+   "scope": "Groot-Brittannië",
+   "confirms": "roffel ongeveer een seconde, roep 'tchick', juveniel met rode kruin",
+   "edition": "online soortpagina, geraadpleegd 09-12-2026",
+   "checked": "2026-12-09",
+   "certainty": "hoog"
+  },
+  "BTO_GBS": {
+   "register": "F2 · spechten",
+   "label": "BTO BirdFacts — Great Spotted Woodpecker",
+   "publisher": "British Trust for Ornithology",
+   "url": "https://www.bto.org/understanding-birds/birdfacts/great-spotted-woodpecker",
+   "scope": "Groot-Brittannië (ringgegevens)",
+   "confirms": "gewicht volwassen 78,7 g (71–87 g, n=2113), legsel 4–6, broedduur 14–16 dagen, nestjongen 19,5–23,5 dagen",
+   "edition": "online soortpagina, geraadpleegd 09-12-2026",
+   "checked": "2026-12-09",
+   "certainty": "hoog"
+  },
+  "BZ_KBS": {
+   "register": "F3 · leeftijd en rui",
+   "label": "Blasco-Zumeta & Heinze — Lesser Spotted Woodpecker (08870, Sexing, Ageing, Moult)",
+   "publisher": "Javier Blasco-Zumeta en Gerd-Michael Heinze (Aranzadi)",
+   "url": "https://www.blascozumeta.com/specie_files/08870_ENG_Dryobates_minor_aranzadi.pdf",
+   "scope": "Europa; herkomst van het materiaal niet vermeld op de fiche (Spaanse auteurs)",
+   "confirms": "14–15 cm; man rode kruin; vrouw wit-zwarte kruin, soms veren met roodachtige of roze punt; juvenielen alleen in uitgesproken gevallen op geslacht (man grote rode kruin, vrouw kleine of geen rode vlek); heel jonge mannetjes soms zonder rode kruinveren; juveniel witte puntvlekjes buitenste handpennen, iris dof bruingrijs of kastanjebruin; 1e kj herfst/2e kj voorjaar ruigrens behouden juveniele handpendekveren tegen geruide dekveren; volwassen soms bruinige handpendekveer; jeugdrui gedeeltelijk, meestal klaar in november",
+   "edition": "online soortfiche (pdf, Engels), volledig gelezen 09-12-2026",
+   "checked": "2026-12-09",
+   "certainty": "hoog"
+  },
+  "BTO_KBS": {
+   "register": "F2 · spechten",
+   "label": "BTO BirdFacts — Lesser Spotted Woodpecker",
+   "publisher": "British Trust for Ornithology",
+   "url": "https://www.bto.org/understanding-birds/birdfacts/lesser-spotted-woodpecker",
+   "scope": "Groot-Brittannië (ringgegevens)",
+   "confirms": "gewicht volwassen 20,7 g (19–22,5 g, n=59); juveniel 20,5 g",
+   "edition": "online soortpagina, geraadpleegd 09-12-2026",
+   "checked": "2026-12-09",
+   "certainty": "hoog"
+  },
+  "BZ_ZS": {
+   "register": "F3 · leeftijd en rui",
+   "label": "Blasco-Zumeta & Heinze — Black Woodpecker (08630, Identification, Sexing, Ageing, Moult)",
+   "publisher": "Javier Blasco-Zumeta en Gerd-Michael Heinze (Aranzadi)",
+   "url": "https://blascozumeta.com/specie_files/08630_ENG_Dryocopus_martius_aranzadi.pdf",
+   "scope": "Europa; herkomst van het materiaal niet vermeld op de fiche",
+   "confirms": "45–48 cm; geslacht bij jong en volwassen aan omvang rood (man hele kruin, vrouw achterkruin); juveniel matter zwart, rood minder fel, 10e handpen brede top, rechte of bolle binnenvlag, 16–28 mm voorbij handpendekveren; 1e kj herfst/2e kj voorjaar ruigrens; volwassen glanzend blauwzwart zonder ruigrens, 10e handpen smalle top, 3–17 mm voorbij dekveren; jeugdrui gedeeltelijk (lichaam, handpennen, kleine en middelste dekveren, staart), meestal klaar begin november",
+   "edition": "online soortfiche (pdf, Engels), volledig gelezen 09-12-2026",
+   "checked": "2026-12-09",
+   "certainty": "hoog"
+  },
+  "MNHN_ZS": {
+   "register": "EU · Frankrijk",
+   "label": "Cahiers d'Habitat « Oiseaux » — Pic noir (MEEDDAT–MNHN)",
+   "publisher": "Ministère (MEEDDAT) en Muséum national d'Histoire naturelle",
+   "url": "https://inpn.mnhn.fr/docs-web/docs/download/440892",
+   "scope": "Frankrijk",
+   "confirms": "man rood van voorhoofd tot nek, vrouw alleen nek; jongen bij uitvliegen bruinig, snavel korter en dikker; snavel wittig met donkere punt en rug; iris lichtgeel; 44–48 cm; 200–380 g; vlucht van ver als Zwarte Kraai maar onregelmatiger vleugelslag; roffel 1,5–2,5 s; eileg april–mei, 2–5 eieren, broedduur 12 dagen, uitvliegen 27–28 (tot 31) dagen, ouders verdelen jongen, zelfstandig eind juli of augustus; jongen zwerven tientallen kilometers",
+   "edition": "fiche projet (pdf), opgeslagen kopie, gelezen 09-12-2026",
+   "checked": "2026-12-09",
+   "certainty": "hoog"
+  },
+  "LPO_ZS": {
+   "register": "EU · Frankrijk",
+   "label": "LPO Tarn — Le Pic noir (P. Delgado)",
+   "publisher": "LPO Tarn",
+   "url": "https://tarn.lpo.fr/wp-content/uploads/2020/06/Le-Pic-noir-2.pdf",
+   "scope": "Frankrijk",
+   "confirms": "lengte 45–57 cm, spanwijdte 64–68 cm, gewicht 255–360 g; man rode kruin, vrouw alleen achterkant kop",
+   "edition": "soortfiche (pdf), gelezen 09-12-2026",
+   "checked": "2026-12-09",
+   "certainty": "middel"
+  },
+  "VANMANEN_ZS": {
+   "register": "NL · onderzoek",
+   "label": "Van Manen (2012) — Broedbiologie van de Zwarte Specht in Nederland",
+   "publisher": "Limosa 85: 161–170 (NOU / Sovon)",
+   "url": "https://pub.sovon.nl/static/publicaties/Limosa_85-4_2012_161-170_Vanmanen.pdf",
+   "scope": "Nederland, nesten 1995–2010 (vooral Drenthe, Salland, Veluwe)",
+   "confirms": "legbegin 27 maart–21 mei (gemiddeld 15 april, N=149); meeste paren begonnen rond 10 april met uitloop tot begin mei (p. 163, fig. 2)",
+   "edition": "artikel (pdf), gelezen door Claude en onafhankelijk door ChatGPT 09-12-2026",
+   "checked": "2026-12-09",
+   "certainty": "hoog"
+  },
+  "JENNI_GROENE_SPECHT": {
+   "register": "EU",
+   "label": "Jenni e.a. — Moult, ageing and sexing of European Hoopoe, Bee-eater, Kingfisher and woodpeckers (Ringing & Migration, 2026)",
+   "publisher": "Ringing & Migration (BTO / Taylor & Francis)",
+   "url": "https://doi.org/10.1080/03078698.2025.2573475",
+   "scope": "Europees; leeftijd en geslacht",
+   "confirms": "jong mannetje in volledig jeugdkleed kan gekleurde veertoppen in de baardstreep hebben of missen; zodra vernieuwde veren in de baardstreep verschijnen wordt het geslachtsonderscheid betrouwbaarder; in volledig jeugdkleed ontbreekt het egale zwarte oogmasker van volwassen vogels; na de gedeeltelijke jeugdrui duidelijke lichte vlekjes op behouden juveniele handpendekveren en contrast tussen doffere, behouden buitenste armpennen en vernieuwde groene grote dekveren, met variatie in de rui van de binnenste armpennen; een mix van oude en vernieuwde handpendekveren kan op een volwassen vogel wijzen",
+   "edition": "soortsectie European Green Woodpecker p. 50–54 (Ageing criteria, Sexing criteria, fig. 84–91); onafhankelijk gelezen door ChatGPT; door Claude niet bereikbaar op 09-12-2026 en 10-12-2026 (client_error via DOI en ResearchGate)",
+   "checked": "2026-12-10",
+   "certainty": "middel (niet door Claude zelf gelezen)"
+  },
+  "BTO_GROENE_SPECHT": {
+   "register": "F2 · spechten",
+   "label": "BTO BirdFacts — Green Woodpecker",
+   "publisher": "British Trust for Ornithology",
+   "url": "https://www.bto.org/understanding-birds/birdfacts/green-woodpecker",
+   "scope": "Groot-Brittannië (ringgegevens)",
+   "confirms": "gewicht volwassen 188,9 ± 11,5 g; 171–206 g is het 5e–95e percentiel (n=439, ringgegevens); juveniel 180,8 g (156–204 g, n=394); legsel 4–6 (gem. 4,93); broedduur 18–20 dagen; nestjongen 20,5–23,5 dagen",
+   "edition": "online soortpagina (Biometrics), gelezen 10-12-2026",
+   "checked": "2026-12-10",
+   "certainty": "hoog"
+  },
+  "RSPB_GROENE_SPECHT": {
+   "register": "F2 · spechten",
+   "label": "RSPB — Green Woodpecker",
+   "publisher": "RSPB",
+   "url": "https://www.rspb.org.uk/birds-and-wildlife/green-woodpecker",
+   "scope": "Groot-Brittannië",
+   "confirms": "heldergele stuit; man zwarte baardstreep met rode kern, vrouw zwart; juvenielen gevlekt en gestreept over het hele lichaam; golvende vlucht; lachroep 'yaffle'; vooral mieren met eieren, larven en poppen",
+   "edition": "online soortpagina, gelezen 09-12-2026",
+   "checked": "2026-12-09",
+   "certainty": "hoog"
+  },
+  "LPO_GROENE_SPECHT": {
+   "register": "EU · Frankrijk",
+   "label": "LPO — Pic vert (fiche espèce)",
+   "publisher": "Ligue pour la Protection des Oiseaux (LPO)",
+   "url": "https://www.lpo.fr/decouvrir-la-nature/fiches-especes/fiches-especes/oiseaux/pics/pic-vert",
+   "scope": "Frankrijk",
+   "confirms": "lengte 30–36 cm, spanwijdte 40–42 cm, gewicht 180–220 g (bandbreedte zonder steekproef of meetmethode); man rode vlek in de zwarte baardstreep, vrouw geheel zwart; jong sterk gevlekt; bossen, boomgaarden en grote parken",
+   "edition": "online soortfiche, gelezen 10-12-2026",
+   "checked": "2026-12-10",
+   "certainty": "middel"
+  },
+  "WT_GROENE_SPECHT": {
+   "register": "EU · Groot-Brittannië",
+   "label": "The Wildlife Trusts — Green Woodpecker",
+   "publisher": "The Wildlife Trusts",
+   "url": "https://www.wildlifetrusts.org/wildlife-explorer/birds/woodpeckers-cuckoo-kingfisher-and-waxwing/green-woodpecker",
+   "scope": "Groot-Brittannië",
+   "confirms": "lengte 31–33 cm, spanwijdte 41 cm; gewicht '490g' evident onjuist en niet gebruikt",
+   "edition": "online soortpagina, gelezen 09-12-2026",
+   "checked": "2026-12-09",
+   "certainty": "middel"
+  },
+  "JENNI_MBS": {
+   "register": "EU",
+   "label": "Jenni e.a. — Moult, ageing and sexing of European Hoopoe, Bee-eater, Kingfisher and woodpeckers (Ringing & Migration, 2026)",
+   "publisher": "Ringing & Migration (BTO / Taylor & Francis)",
+   "url": "https://doi.org/10.1080/03078698.2025.2573475",
+   "scope": "Europees; leeftijd en geslacht",
+   "confirms": "rood op de kruin bij beide volwassen geslachten en bij juvenielen; verschillen in omvang en intensiteit van het rood, met overlap; na de jeugdrui contrast tussen behouden juveniele handpendekveren en omringende vernieuwde dekveren; rode kruin bij mannetjes gemiddeld groter en intenser dan bij vrouwtjes, met overlap; regelmatige uitlijning van lichte vlekken over de armpennen kan op een jonge vogel wijzen, bij volwassen vaak onregelmatig; vernieuwing van de dekveren varieert",
+   "edition": "soortsectie Middle Spotted Woodpecker p. 60–62 (Moult, Ageing, Sexing, fig. 104–106); onafhankelijk gelezen door ChatGPT; door Claude niet bereikbaar op 10-12-2026 (client_error via ResearchGate, twee pogingen)",
+   "checked": "2026-12-10",
+   "certainty": "middel (niet door Claude zelf gelezen)"
+  },
+  "LPO_MBS": {
+   "register": "EU · Frankrijk",
+   "label": "LPO — Pic mar (fiche espèce)",
+   "publisher": "Ligue pour la Protection des Oiseaux (LPO)",
+   "url": "https://www.lpo.fr/decouvrir-la-nature/fiches-especes/fiches-especes/oiseaux/pics/pic-mar",
+   "scope": "Frankrijk",
+   "confirms": "geslachten in het veld niet te onderscheiden; kruin vrijwel geheel rood; minder zwart en meer wit in het gezicht; smalle flankstreepjes; onderstaart verwaterd rood tot roze, niet vermiljoen als bij Grote Bonte Specht; geen maten",
+   "edition": "online soortfiche (LPO Île-de-France), gelezen 10-12-2026",
+   "checked": "2026-12-10",
+   "certainty": "middel"
+  },
+  "VB_TIP_BONTE_SPECHTEN": {
+   "register": "NL07",
+   "label": "Vogelbescherming — Herkenningstips bonte spechten (Tuinvogeltelling)",
+   "publisher": "Vogelbescherming Nederland",
+   "url": "https://www.vogelbescherming.nl/tuinvogeltelling/herkenningstips/?tip=5",
+   "scope": "Nederland",
+   "confirms": "Middelste vooral in het oosten, relatief zeldzaam, zelden in tuinen; hele petje rood en zalmroze broek; zoekt graag horizontale takken op, waar hij onderaan hangt of bovenop scharrelt",
+   "edition": "online herkenningstip, gelezen 10-12-2026",
+   "checked": "2026-12-10",
+   "certainty": "hoog"
+  },
+  "RLP_A238_MBS": {
+   "register": "EU · Duitsland",
+   "label": "LfU Rheinland-Pfalz — Natura 2000-soortfiche A238 Mittelspecht (Dendrocopos medius)",
+   "publisher": "Landesamt für Umwelt Rheinland-Pfalz (LfU)",
+   "url": "https://natura2000-bwp-sb.naturschutz.rlp.de/steckbrief_arten.php?sba_code=A238",
+   "scope": "Duitsland (Rheinland-Pfalz)",
+   "confirms": "lengte 20–22 cm; grote witte schoudervlekken en geheel rode kruin; jongen met blekere kruin; roffelt zelden; geen spanwijdte of gewicht. Gebruikt de oudere wetenschappelijke naam Dendrocopos medius voor dezelfde soort (nu Dendrocoptes medius)",
+   "edition": "Steckbrief zur Art A238 der Vogelschutz-Richtlinie, Stand 17.02.2016, gelezen 10-12-2026",
+   "checked": "2026-12-10",
+   "certainty": "hoog"
+  },
+  "LPO_EKSTER": {
+   "register": "EU · Frankrijk",
+   "label": "LPO — Pie bavarde (fiche espèce)",
+   "publisher": "Ligue pour la Protection des Oiseaux (LPO)",
+   "url": "https://www.lpo.fr/decouvrir-la-nature/fiches-especes/fiches-especes/oiseaux/corvides/pie-bavarde",
+   "scope": "Frankrijk",
+   "confirms": "lengte 40–51 cm, spanwijdte 52–60 cm, gewicht 180–275 g; kleed bij beide geslachten gelijk; jong met kortere staart, zwart met minder glans, wit licht roestig, lichte oogrand; vleugels en staart metallisch blauwgroen; peri-urbaan, agrarisch, ook bossen, parken en tuinen; meest gehoorde roep een snelle reeks van 4–8 droge tonen",
+   "edition": "online soortfiche, gelezen 10-12-2026 (geen datum op de pagina)",
+   "checked": "2026-12-10",
+   "certainty": "middel"
+  },
+  "BZH_ZKR": {
+   "register": "NL07",
+   "label": "Blasco-Zumeta en Heinze — Zwarte Kraai",
+   "url": "https://www.blascozumeta.com/specie_files/15670_ENG_Corvus_corone_aranzadi.pdf",
+   "edition": "soortfiche 15670 (pdf), Sexing, Moult en Ageing, gelezen 10-12-2026",
+   "scope": "Europa; ring- en veldkenmerken",
+   "confirms": "geslachten gelijk van kleed; alleen extreme vleugellengtes helpen (man >335 mm, vrouw <300 mm); volledige rui na het broeden, meestal klaar in oktober; gedeeltelijke jeugdrui (lichaam, alle kleine en middelste dekveren, meestal enkele binnenste grote dekveren, soms geen of alle; vaak middelste staartveren; soms tertiairen), klaar in oktober; juveniel: vers kleed, zwart zonder glans, binnenkant bovensnavel roze; 1e kj herfst/2e kj voorjaar: doffe zwartbruine juveniele vleugel- en staartveren tegen geruide glanzend zwarte veren, versleten slagpennen en staart, binnenkant bovensnavel met roze delen; volwassen: vers glanzend zwart op vleugel en staart zonder ruigrens, binnenkant bovensnavel geheel donker; totale lengte 43–47 cm; geen gewicht; handpendekveren en iris niet als apart kenmerk",
+   "checked": "2026-12-10",
+   "certainty": "hoog",
+   "publisher": "Sociedad de Ciencias Aranzadi"
+  },
+  "LPO_ZKR": {
+   "register": "EU · Frankrijk",
+   "label": "LPO — Corneille noire (fiche espèce)",
+   "publisher": "Ligue pour la Protection des Oiseaux (LPO)",
+   "url": "https://www.lpo.fr/decouvrir-la-nature/fiches-especes/fiches-especes/oiseaux/corneille-noire",
+   "scope": "Frankrijk",
+   "confirms": "44–51 cm, spanwijdte 93–104 cm, gewicht 400–600 g; geslachten gelijk; juveniel met grijs oog en rode mondholte; verschilt van Roek door veren aan de snavelbasis, meer gebogen snavel, blauwgroene glans; Bonte Kraai met grijs lichaam; krachtige 'aaaarrh'; open en halfopen land en agrarisch gebied; vooral plantaardig voedsel, ook insecten, wormen en soms aas; legsel 3–5 eieren in april, nest hoog in een boom; broedend territoriaal, daarbuiten groepen en gezamenlijke slaapplaatsen in bomen, jonge vogels en vogels zonder territorium in groepen; geen tekst over hybriden",
+   "edition": "online soortfiche, gelezen 10-12-2026 (geen datum op de pagina)",
+   "checked": "2026-12-10",
+   "certainty": "middel"
+  },
+  "OIS_ZKR": {
+   "register": "EU · Frankrijk",
+   "label": "Oiseaux.net — Corneille noire",
+   "publisher": "Oiseaux.net",
+   "url": "https://www.oiseaux.net/oiseaux/corneille.noire.html",
+   "scope": "Frankrijk en Europa",
+   "confirms": "alles zwart incl. snavel, oog en poten; vers kleed glanzend, versleten doffer en bruiner; geslachten gelijk; juveniel losser kleed, grijzer oog, rode mondholte bij het voeren; Raaf groter met zwaardere snavel en langere wigvormige staart; Roek gelijk van formaat, volwassen met grijze snavel en kale basis, jonge Roek grootste verwarringsbron; 48–53 cm, spanwijdte 92–100 cm, gewicht 570–600 g; luid schor 'aaaah', vaak in reeksen; legsel 3–5 (meestal 4), broedduur ca. 17–22 dagen, jongen vliegen uit na ca. 6 weken, geen tweede legsel; buiten de broedtijd groepen en gezamenlijke slaapplaatsen in bomen, vaak gemengd met andere kraaiachtigen; geen tekst over jaarling of hybriden",
+   "edition": "online soortpagina, gelezen 10-12-2026 (geen datum op de pagina)",
+   "checked": "2026-12-10",
+   "certainty": "middel"
+  },
+  "BTO_ZKR": {
+   "register": "L13",
+   "label": "BTO BirdFacts — Carrion Crow",
+   "publisher": "British Trust for Ornithology",
+   "url": "https://www.bto.org/understanding-birds/birdfacts/carrion-crow",
+   "scope": "Verenigd Koninkrijk; ringgegevens",
+   "confirms": "gewicht volwassen gemiddeld 508,7 ± 65,3 g; 5e–95e percentiel 410–610 g; n=51, juveniel gemiddeld 429,2 g; vleugel 309,3 ± 20,9 mm; eerste broedjaar 2; legsel 3–4, broedduur 18–20 dagen, uitvliegen 28,5–29,5 dagen, 1 broedsel; geheel zwart kleed en snavel onderscheidt van Bonte Kraai en Roek; vaker alleen dan Roek; hybriden met Bonte Kraai waar de soorten overlappen; geen kenmerken van hybriden",
+   "edition": "online BirdFacts, gelezen 10-12-2026; percentiellabel bevestigd 11-12-2026",
+   "checked": "2026-12-11",
+   "certainty": "hoog"
+  },
+  "BTO_ROEK_ID": {
+   "register": "L13",
+   "label": "BTO — Identifying Rooks",
+   "publisher": "British Trust for Ornithology",
+   "url": "https://bto.org/cy/node/55452",
+   "scope": "Verenigd Koninkrijk",
+   "confirms": "volwassen Roek met kale grijswitte huid rond de snavelbasis; jonge Roek krijgt die pas in het tweede kalenderjaar en lijkt dan op Zwarte Kraai; Roek met rechtere, spitsere snavel, Zwarte Kraai met dikkere, stompere en meer gebogen snavel; Roek met plat voorhoofd, piekende kruin, ruige buikveren en bevederde dijen",
+   "edition": "online pagina; opgeslagen kopie gelezen 10-12-2026, oorspronkelijke datum onbekend",
+   "checked": "2026-12-10",
+   "certainty": "middel"
+  },
+  "BTO_KRAAIEN_ID": {
+   "register": "L13",
+   "label": "BTO Bird Table 111 — Crow identification",
+   "publisher": "British Trust for Ornithology",
+   "url": "https://www.bto.org/sites/default/files/crow_id.pdf",
+   "scope": "Verenigd Koninkrijk",
+   "confirms": "Zwarte Kraai: egaal zwart glanzend kleed, donkere poten en snavel, bevederde snavelbasis, in vlucht licht afgeronde staart en brede vleugels; stadsjongen soms met lichtere vleugelveren door slechte voeding; Roek in vlucht lange afgeronde staart; Raaf in vlucht wigvormige staart; Bonte Kraai zelfde formaat en bouw met lichte 'kap' over onderzijde en rug",
+   "edition": "Bird Table nr. 111, herfst 2022, p. 18–19 (pdf), gelezen 10-12-2026",
+   "checked": "2026-12-10",
+   "certainty": "hoog"
+  },
+  "BG_ROEK_ZKR": {
+   "register": "nieuw",
+   "label": "BirdGuides — June ID tips: juvenile Rook and Carrion Crow",
+   "publisher": "BirdGuides",
+   "url": "https://www.birdguides.com/articles/june-id-tips-juvenile-rook-and-carrion-crow/",
+   "scope": "West-Europa",
+   "confirms": "jonge Roek: dunnere, spitsere snavel, ruigere veren op de snavelbasis, steiler voorhoofd en hogere kruin, bevederde dijen ('broek'), staart vaak meer spatelvormig en afgerond, in vlucht smallere vleugel met bijna rechte achterrand en slappere vlucht, kale basis pas laat in de winter of vroeg in het voorjaar; jonge Zwarte Kraai met kale dijen en nette bevedering op de snavelbasis; bruinere tint wijst bij beide soorten op een jonge vogel; geen auteur of datum op de pagina",
+   "edition": "online artikel; opgeslagen kopie gelezen 10-12-2026, geen auteur of datum; URL /articles/identification/… op 11-12-2026 BLOCKED (client_error)",
+   "checked": "2026-12-10",
+   "certainty": "middel"
+  },
+  "LCJ_ZKR_2022": {
+   "register": "nieuw",
+   "label": "Lequitte-Charransol, Le Saux & Jiguet 2022 — Sexing first-calendar-year Carrion Crows from biometrics",
+   "publisher": "Ringing & Migration (Taylor & Francis); pdf via CRBPO/MNHN",
+   "url": "https://crbpo.mnhn.fr/IMG/pdf/lequitte-charransol_2022_ring_migr_sex_dimorphism_corvus_corone.pdf",
+   "edition": "artikel 2022, DOI 10.1080/03078698.2022.2098369; pdf gelezen 11-12-2026",
+   "scope": "Parijs (Jardin des Plantes) 2016–2021; vogels in hun eerste kalenderjaar; 93 met DNA (CHD) gesekst",
+   "confirms": "tabel 2 vleugellengte DNA-gesekst: vrouwtjes 304,0 ± 10,7 mm (277–330), mannetjes 318,6 ± 9,6 mm (290–337); literatuur (Demongin 2013) vrouwtjes 283–335, mannetjes 298–345; bereiken overlappen sterk; discriminantfunctie met alleen vleugellengte 78% juist, met vier maten 88%",
+   "checked": "2026-12-11",
+   "certainty": "hoog"
+  },
+  "VB_ZKR_RAAF": {
+   "register": "NL01",
+   "label": "Vogelbescherming — Zwarte kraai vs. raaf",
+   "publisher": "Vogelbescherming Nederland",
+   "url": "https://www.vogelbescherming.nl/actueel/bericht/zwarte-kraai-vs-raaf",
+   "edition": "bericht van Gert Ottens, 6 maart 2020; gelezen 11-12-2026",
+   "scope": "Nederland",
+   "confirms": "Zwarte Kraai duidelijk kleiner dan Raaf; Raaf met enorme, zware snavel, lange ruitvormige staart, lange relatief smalle vleugels; Zwarte Kraai kortere en bredere vleugels; Raaf rustigere, diepere vleugelslag en zweeft vaker; kopprofiel rond en plat bij Zwarte Kraai, puntige kruin bij Roek",
+   "checked": "2026-12-11",
+   "certainty": "hoog"
+  },
+  "BTO_KAUW": {
+   "register": "nieuwe soortreferentie",
+   "label": "BTO BirdFacts — Jackdaw",
+   "url": "https://www.bto.org/understanding-birds/birdfacts/jackdaw",
+   "edition": "online, live gelezen 15-12-2026",
+   "scope": "Groot-Brittannië, biometrie en soortkenmerken",
+   "confirms": "zwart met contrasterende lichtgrijze nek; iris zilvergeel bij volwassen vogels, blauw bij jonge vogels; gewicht volwassen 231,8 ± 21 g (196–265, n=764), man 241,8 g (210–270, n=195), vrouw 225,5 g (198–251, n=211), jong 210 g (151–259, n=83); vleugel man 238 mm, vrouw 229,8 mm; legsel 4–5 (2–9), broedduur ca. 20 dagen (16–23,5), uitvliegen 31,5–32,5 dagen (28–34,5), 1 legsel; standvogel, winter aangevuld met Noord-Europese vogels; 'chack-chack' bij slaapplaatsen",
+   "checked": "2026-12-15",
+   "certainty": "hoog",
+   "publisher": "British Trust for Ornithology"
+  },
+  "LPO_KAUW": {
+   "register": "nieuwe soortreferentie",
+   "label": "LPO — Corvidés (1/3), Médiation faune sauvage (S. Bornier, aug. 2019)",
+   "url": "https://alsace.lpo.fr/images/stories/Articles/docLPO/FM_Corvides2019.pdf",
+   "edition": "pdf, laatst bijgewerkt augustus 2019; Choucas-deel via zoekindex (letterlijke tekst) 15-12-2026",
+   "scope": "Frankrijk",
+   "confirms": "Choucas des tours 33–34 cm, spanwijdte 67–74 cm, 220–270 g; nest in boom- of gebouwholte; 4–6 eieren april–juli; korte krachtige zwarte snavel; iris lichtgrijs",
+   "checked": "2026-12-15",
+   "certainty": "middel",
+   "publisher": "Ligue pour la Protection des Oiseaux"
+  },
+  "MNHN_KAUW": {
+   "register": "nieuwe soortreferentie",
+   "label": "MEEDDAT/MNHN — Cahiers d'Habitat Oiseaux: Choucas des tours",
+   "url": "https://inpn.mnhn.fr/docs-web/docs/download/440856",
+   "edition": "pdf, geen datum; opgeslagen kopie gelezen 15-12-2026",
+   "scope": "Frankrijk",
+   "confirms": "30–31 cm; 224–257 g (man 224–257, vrouw 193–250); kap, snavel en poten zwart, zijkop en achterhals asgrijs, iris wit; jongen: zwart en grijs bruinig getint, iris blauwgrijs; drie ondersoorten in Frankrijk; bij zittende vogels is het ontbreken van grijs op de kop bij Roek en Zwarte Kraai diagnostisch; in vlucht scheiden formaat, spanwijdte en roep",
+   "checked": "2026-12-15",
+   "certainty": "middel",
+   "publisher": "Muséum national d'Histoire naturelle"
+  },
+  "OIS_KAUW": {
+   "register": "nieuwe soortreferentie",
+   "label": "Oiseaux.net — Western Jackdaw",
+   "url": "https://oiseaux.net/birds/western.jackdaw.html",
+   "edition": "online, gelezen 15-12-2026 (samenvatting via ophaalhulpmiddel)",
+   "scope": "Europa",
+   "confirms": "34–39 cm, spanwijdte 64–73 cm, 220–270 g; kleinste inheemse zwarte kraaiachtige, op afstand zwart; volwassen spermologus grijze kop- en halszijden en witte iris; jongen doffer met blauwige iris; monedula iets lichter met aanzet tot witte halskraag, soemmerringii nog lichter met duidelijke witte halve kraag; kraast niet zoals Zwarte Kraai en Roek, roep 'kiak'; acrobatische vlucht; slaapplaatsen soms met Roeken; 3–8 eieren, broedduur 17–19 dagen",
+   "checked": "2026-12-15",
+   "certainty": "middel",
+   "publisher": "Oiseaux.net"
+  },
+  "ODJ_KAUW": {
+   "register": "nieuwe soortreferentie",
+   "label": "Oiseaux des jardins (LPO/MNHN) — fiche Choucas des tours",
+   "url": "https://cdnfiles1.biolovision.net/www.oiseauxdesjardins.fr/userfiles/Fichesespces/FicheespceCDT.pdf",
+   "edition": "pdf, geen datum; teksten B. Tranchand en A. Audevard; gelezen 15-12-2026",
+   "scope": "Frankrijk",
+   "confirms": "licht oog en grijze nek, Zwarte Kraai geheel zwart; man en vrouw gelijk; jong lastiger maar veel kleiner dan andere kraaiachtigen, iris donker, geheel donker zonder de grijze overgang van volwassen vogels; 220–270 g, 33 cm, 67–74 cm",
+   "checked": "2026-12-15",
+   "certainty": "middel",
+   "publisher": "Oiseaux des jardins"
+  },
+  "VOOUS_KAUW_1960": {
+   "register": "nieuwe soortreferentie",
+   "label": "Voous 1960 — Oosteuropese Kauwen in Nederland, Limosa 33: 128–133",
+   "url": "https://natuurtijdschriften.nl/pub/1027695/LIM1960033004003.pdf",
+   "edition": "Limosa 33 (3–4), 1960, p. 128–133; gelezen 15-12-2026",
+   "scope": "Nederland, wintergasten 1948–1949",
+   "confirms": "soemmeringii t.o.v. Nederlandse broedvogels: lichtere grijze nek die scherper contrasteert, halvemaanvormige witte vlek op de halszijde (ontbreekt bij Nederlandse broedvogels), lichtere onderzijde; Scandinavische monedula ook zeer lichte nek, witte halsvlek daar zelden; eerstejaars lastiger",
+   "checked": "2026-12-15",
+   "certainty": "middel",
+   "publisher": "Nederlandse Ornithologische Unie (Limosa)"
+  },
+  "BTO_KAUW_BT": {
+   "register": "nieuwe soortreferentie",
+   "label": "BTO Bird Table 70 — Jackdaw (J. Pakenham, zomer 2012)",
+   "url": "https://www.bto.org/sites/default/files/shared_documents/gbw/associated_files/bird-table-70-jackdaw-article.pdf",
+   "edition": "Bird Table 70, zomer 2012, p. 18–19; gelezen 15-12-2026",
+   "scope": "Groot-Brittannië",
+   "confirms": "zilverwitte iris ontwikkelt zich met de leeftijd: jonge vogels blauwig, daarna dofbruin, daarna langzaam doffig wit, op een leeftijd van een jaar of ouder zilverwit (p. 18); jonge vogels uniformer, minder contrast tussen zwart en grijs",
+   "checked": "2026-12-15",
+   "certainty": "hoog",
+   "publisher": "British Trust for Ornithology"
+  },
+  "BZH_KAUW": {
+   "register": "nieuwe soortreferentie",
+   "label": "Blasco-Zumeta & Heinze — Western Jackdaw (Coloeus monedula)",
+   "url": "https://blascozumeta.wimbitek.com/specie_files/15600_ENG_Coloeus_monedula_aranzadi.pdf",
+   "edition": "pdf; Ageing p. 1, vergelijkingsbeelden p. 2; gelezen 15-12-2026 via blascozumeta.com (wimbitek-adres onbereikbaar voor het ophaalhulpmiddel)",
+   "scope": "Spanje, in de hand",
+   "confirms": "geslachten gelijk, man gemiddeld groter met veel overlap; juveniel: vers kleed, grijzige kruin met weinig contrast tot de nek, afgeronde punt buitenste staartpen; eerste herfst/tweede voorjaar: doffe zwartbruine juveniele vleugel- en staartveren tegen geruide glanzend zwarte kleine dekveren en lichaamsveren, versleten slag- en staartpennen; volwassen: vers glanzend zwart zonder ruigrens, gevorkte punt buitenste staartpen, donkere kruin contrasterend met de nek; p. 2 beelden kop/iris, staart en borst per leeftijd (juveniel 28-VI, 2e jaar 11-III, adult 12-VI)",
+   "checked": "2026-12-15",
+   "certainty": "hoog",
+   "publisher": "Javier Blasco-Zumeta & Gerd-Michael Heinze (Aranzadi)"
+  },
+  "DB_KAUW_2003": {
+   "register": "nieuwe soortreferentie",
+   "label": "Offereins 2003 — Identification of eastern subspecies of Western Jackdaw and occurrence in the Netherlands",
+   "url": "https://www.dutchbirding.nl/journal/pdf/DB_2003_25_4.pdf",
+   "edition": "Dutch Birding 25 (4): 209–220, 2003; gelezen 15-12-2026 (eerste deel van het nummer)",
+   "scope": "Nederland en Noord-/Oost-Europa",
+   "confirms": "halsvlek en kraag bij monedula variabel (van vage grijze vlek tot bijna zuiver wit, kraag diffuus) en nooit zo scherp als bij soemmerringii; beide ondersoorten clinaal met brede overgangszone; vrouwtjes en eerstewinters soemmerringii kunnen op monedula lijken; vlek/kraag kan ontbreken (broedtijd, vrouwtjes, eerstewinters, versleten kleed); alleen adulte mannetjes in vers kleed duidelijk te scheiden; fel zonlicht en houding beïnvloeden de kraag; Nederlandse broedvogels spermologus: in de winter geen lichte kraag of halsvlek, in het voorjaar door slijtage soms een smalle lichte lijn",
+   "checked": "2026-12-15",
+   "certainty": "hoog",
+   "publisher": "Dutch Birding Association"
+  },
+  "BTO_GAAI": {
+   "register": "nieuwe soortreferentie",
+   "label": "BTO BirdFacts — Jay",
+   "url": "https://www.bto.org/understanding-birds/birdfacts/jay",
+   "edition": "online, live gelezen 15-12-2026",
+   "scope": "Groot-Brittannië, biometrie en soortkenmerken",
+   "confirms": "roze kleed en blauw-zwarte vleugelbandering; verende vlucht waarin de witte stuit goed opvalt; zittend verrassend moeilijk te zien; raspende roep vaak de beste aanwijzing; gewicht volwassen 166,8 ± 14 g (144–189, 5e–95e percentiel, n=1113), man 172 g (146–197, n=116), vrouw 164 g (143,4–187, n=234), juveniel 162,8 g (139–184, n=417); vleugel man 184,8 mm, vrouw 179,8 mm; legsel 4–5 (2–7), broedduur ca. 18 dagen (16–19,5), uitvliegen 20–22,5 dagen (18–25), 1 legsel",
+   "checked": "2026-12-15",
+   "certainty": "hoog",
+   "publisher": "British Trust for Ornithology"
+  },
+  "RSPB_GAAI": {
+   "register": "nieuwe soortreferentie",
+   "label": "RSPB — Jay",
+   "url": "https://www.rspb.org.uk/birds-and-wildlife/jay",
+   "edition": "online, opgeslagen kopie gelezen 15-12-2026",
+   "scope": "Groot-Brittannië",
+   "confirms": "rozebruin kleed met witte stuit en helder blauw gestreept vleugelveld, dikke zwarte baardstreep, vrij lange zwarte staart; 34–35 cm; schreeuwende roep vaak bij verplaatsing, let dan op de witte stuit tussen de bomen; schuw, blijft dicht bij dekking; eikels als hoofdvoedsel, ook rupsen, kevers, eieren en kleine vogels",
+   "checked": "2026-12-15",
+   "certainty": "hoog",
+   "publisher": "RSPB"
+  },
+  "OIS_GAAI": {
+   "register": "nieuwe soortreferentie",
+   "label": "Oiseaux.net — Eurasian Jay",
+   "url": "https://oiseaux.net/birds/eurasian.jay.html",
+   "edition": "online, gelezen 15-12-2026 (samenvatting via ophaalhulpmiddel en zoekindex)",
+   "scope": "Europa",
+   "confirms": "32–36 cm, 140–190 g, geen spanwijdte; bij gesloten vleugel vooral een helder blauw veld vooraan; vleugel grotendeels zwart, vooral in vlucht zichtbaar; witte stuit en onderstaartdekveren, in vlucht een duidelijke witte vlek aan de basis van de zwarte staart; zwart gestreepte voorhoofdveren die worden opgezet; blauwwitte iris; geen geslachtsverschil; roep luid hees 'krreehh'; bijna volmaakte imitaties, vooral van de Buizerd; legsel 5–7, broedduur 16–17 dagen",
+   "checked": "2026-12-15",
+   "certainty": "middel",
+   "publisher": "Oiseaux.net"
+  },
+  "ODJ_GAAI": {
+   "register": "nieuwe soortreferentie",
+   "label": "Oiseaux des jardins (LPO/MNHN) — fiche Geai des chênes",
+   "url": "https://cdnfiles2.biolovision.net/www.oiseauxdesjardins.fr/pdffiles/news/Fiche_especeGDC-7509.pdf",
+   "edition": "pdf, geen datum; zoekindex 15-12-2026",
+   "scope": "Frankrijk",
+   "confirms": "140–190 g, 34 cm, spanwijdte 55 cm",
+   "checked": "2026-12-15",
+   "certainty": "middel",
+   "publisher": "Oiseaux des jardins"
+  },
+  "BLKL_GAAI_2022": {
+   "register": "nieuwe soortreferentie",
+   "label": "De Blauwe Klauwier 48 (2022) — broedcodetabel",
+   "url": "https://natuurtijdschriften.nl/pub/1020435/BLKL2022048001008.pdf",
+   "edition": "De Blauwe Klauwier 48 (1), 2022; zoekindex 15-12-2026",
+   "scope": "Nederland (inventarisatiepraktijk)",
+   "confirms": "Buizerd: 'Let op imitaties door Gaai!'; Gaai: zang een mengeling van fluit- en keelgeluiden, zelden te horen; luide schorre roep en imitaties van Buizerd",
+   "checked": "2026-12-15",
+   "certainty": "middel",
+   "publisher": "Vogelwerkgroep De Blauwe Klauwier"
+  },
+  "GU_GAAI": {
+   "register": "nieuwe soortreferentie",
+   "label": "Universiteit van Göteborg — Birds (soortenoverzicht, nr. 82 Jay/Nötskrika)",
+   "url": "https://www.gu.se/sites/default/files/2022-09/Birds.pdf#page=104",
+   "edition": "pdf (2022-09), zonder titelpagina of jaartal in de tekst; gelezen 15-12-2026",
+   "scope": "Zweden",
+   "confirms": "lichaamslengte 32–35 cm, spanwijdte 54–58 cm, gewicht 140–185 g; teksten H. Aronsson en S. Faurby; maten overgenomen uit Collins Bird Guide, NatureGate, BirdID (Nord University) of Wikipedia (secundaire compilatie)",
+   "checked": "2026-12-15",
+   "certainty": "middel",
+   "publisher": "Göteborgs universitet"
+  },
+  "OIS_KOOL": {
+   "register": "EU · Frankrijk",
+   "label": "Oiseaux.net — Mésange charbonnière (Great Tit)",
+   "publisher": "Oiseaux.net",
+   "url": "https://oiseaux.net/birds/great.tit.html",
+   "scope": "Frankrijk en Europa",
+   "confirms": "lengte 12–14 cm, spanwijdte 23–26 cm, gewicht 16–21 g; vrouwtje smallere, onregelmatigere buikstreep; juveniel matte kop, gelige wangen, buikstreep nauwelijks aangegeven; zang 'tsi tu'/'tsi tsi tu', veel roepen; buiten de broedtijd gemengde groepen",
+   "edition": "online soortpagina, gelezen 17-12-2026",
+   "checked": "2026-12-17",
+   "certainty": "middel"
+  },
+  "BTO_KOOL": {
+   "register": "EU · Verenigd Koninkrijk",
+   "label": "BTO BirdFacts — Great Tit",
+   "publisher": "British Trust for Ornithology",
+   "url": "https://www.bto.org/learn/about-birds/birdfacts/great-tit",
+   "scope": "Verenigd Koninkrijk",
+   "confirms": "gewicht volwassen 5e–95e percentiel 16,6–20,8 g (gemiddeld 18,6 g, n=42.606); legsel meestal 7–9 (2–16); broedduur 13–14 dagen; nestjongen 18–21 dagen; mannetje bredere buikstreep",
+   "edition": "online soortpagina, gelezen 17-12-2026",
+   "checked": "2026-12-17",
+   "certainty": "hoog"
+  },
+  "BTO_PIMPEL": {
+   "register": "EU · Verenigd Koninkrijk",
+   "label": "BTO BirdFacts — Blue Tit",
+   "publisher": "British Trust for Ornithology",
+   "url": "https://www.bto.org/learn/about-birds/birdfacts/blue-tit",
+   "scope": "Verenigd Koninkrijk",
+   "confirms": "gewicht volwassen 5e–95e percentiel 9,7–12,2 g (gemiddeld 10,9 g, n=77.569), juveniel 9,6–12 g; legsel meestal 8–10 (2–16); broedduur 13–14 dagen; nestjongen 18–21 dagen; geslachten gelijk, mannetje gemiddeld iets feller",
+   "edition": "online soortpagina, gelezen 17-12-2026",
+   "checked": "2026-12-17",
+   "certainty": "hoog"
+  },
+  "OTT_PIMPEL_LEEFTIJD": {
+   "register": "nieuwe soortreferentie",
+   "label": "Ringers' DigiGuide (Ottenby) — Blue Tit, ageing",
+   "publisher": "Ottenby Bird Observatory",
+   "url": "https://ringersdigiguide.ottenby.se/species/cyanistes-caeruleus/",
+   "scope": "Europa (Zweden), in de hand",
+   "confirms": "postjuveniele rui: lichaam, kleine en middelste dekveren en de meeste grote dekveren (86% alle grote dekveren, Ottenby 2011–2013, n=1516); vaak ook tertials en middelste staartpennen",
+   "edition": "online soortpagina, gelezen 17-12-2026",
+   "checked": "2026-12-17",
+   "certainty": "hoog"
+  },
+  "BTO_MATGLANS_RM": {
+   "register": "EU · Verenigd Koninkrijk",
+   "label": "BTO Ringers’ Manual — Separating Marsh and Willow Tits",
+   "publisher": "British Trust for Ornithology",
+   "url": "https://ociweb.bto.org/sites/default/files/u17/downloads/about/resources/separating.pdf",
+   "scope": "Verenigd Koninkrijk, in de hand",
+   "confirms": "Matkop: lichte baan op binnenste armpennen en tertials, geen witte rand aan de snavelsnede, kap verder in de nek, bef minder scherp en groter, wang beige tot vuilwit, flanken rijker beige; vleugellengte en staartverschil alleen niet betrouwbaar",
+   "edition": "online pdf, gelezen 17-12-2026",
+   "checked": "2026-12-17",
+   "certainty": "hoog"
+  },
+  "BTO_STAARTMEES": {
+   "register": "EU · Verenigd Koninkrijk",
+   "label": "BTO BirdFacts — Long-tailed Tit",
+   "url": "https://www.bto.org/understanding-birds/birdfacts/long-tailed-tit",
+   "edition": "online bron, geraadpleegd 19-12-2026 (B28)",
+   "scope": "Verenigd Koninkrijk",
+   "confirms": "gewicht en vleugellengte (ringgegevens), legsel, broedduur, nestjongenperiode, coöperatief broeden, familiegroepen, nestbouw van korstmos en spinrag met veren",
+   "checked": "2026-12-19",
+   "certainty": "hoog",
+   "publisher": "British Trust for Ornithology"
   }
  },
  "profiles": {
@@ -5121,25 +5946,29 @@ const DATA = {
      "feature": "Kleedpatroon en staart",
      "where": "Hele vogel, zittend of vliegend",
      "this": "Strak zwart-wit met lange, glanzende staart",
-     "other": "De bron noemt de Grote Bonte Specht als soort die erop kan lijken; die vergelijking is in de bron niet uitgewerkt.",
+     "other": "Grote Bonte Specht is veel kleiner (ca. 22–25 cm tegen ca. 45–50 cm), heeft een rode onderstaart en zoekt voedsel vooral tegen verticale stammen. De Ekster heeft een lange staart en een witte buik en zoekt bijna altijd op de grond.",
      "vs": [
       "sp016"
      ],
      "reliability": "ondersteunend",
-     "conditions": "Bij elk redelijk zicht",
+     "conditions": "Ook bij een korte zwart-witwaarneming: let op formaat en staartlengte, en of de vogel op de grond of tegen een stam zit",
      "exceptions": "Geen genoemd in de geraadpleegde bron",
      "supporting": "Schorre roep; witte handvleugel in vlucht",
      "sources": [
-      "VB_EKSTER"
+      "VB_EKSTER",
+      "VB_GBS",
+      "VB_TIP_BONTE_SPECHTEN"
      ]
     }
    ],
    "similar": [
     {
      "id": "sp016",
-     "why": "Door de bron als gelijkende soort genoemd (zwart-wit); in de praktijk weinig verwarring",
+     "why": "Door de bron als gelijkende soort genoemd (zwart-wit). Bij een korte zwart-witwaarneming: de specht is veel kleiner, heeft een rode onderstaart en zit vooral tegen stammen; de Ekster heeft een lange staart en zoekt op de grond.",
      "sources": [
-      "VB_EKSTER"
+      "VB_EKSTER",
+      "VB_GBS",
+      "VB_TIP_BONTE_SPECHTEN"
      ]
     },
     {
@@ -5154,9 +5983,10 @@ const DATA = {
    "detail": [
     {
      "topic": "bouw",
-     "text": "Stevige donkere snavel en donkere poten.",
+     "text": "Stevige donkere snavel en donkere poten. De lange staart (16–20 cm) telt mee in de totale lengte.",
      "sources": [
-      "VB_EKSTER"
+      "VB_EKSTER",
+      "BZH_EKSTER"
      ]
     },
     {
@@ -5167,8 +5997,25 @@ const DATA = {
      ]
     },
     {
+     "topic": "geslacht",
+     "text": "Mannetje en vrouwtje hebben hetzelfde kleed. Mannetjes zijn gemiddeld iets groter en zwaarder, maar door overlap is het geslacht van de meeste vogels niet te bepalen.",
+     "sources": [
+      "BZH_EKSTER",
+      "LPO_EKSTER",
+      "MME_EKSTER"
+     ]
+    },
+    {
      "topic": "leeftijd",
-     "text": "Een jonge Ekster heeft een blauwgrijze iris en vaak zichtbare blauwgrijze huid rond het oog.",
+     "text": "Een jonge Ekster heeft een blauwgrijze iris en vaak zichtbare blauwgrijze huid rond het oog; het zwart glanst minder en de staart is korter. Volwassen vogels hebben een donkere iris en geen kale huid rond het oog.",
+     "sources": [
+      "BZH_EKSTER",
+      "LPO_EKSTER"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Na de gedeeltelijke jeugdrui, als aanvullend kenmerk op een scherpe vleugelfoto of in de hand: een ruigrens tussen vernieuwde glanzende vleugelveren en de behouden, doffere duimvleugel, handpendekveren en slagpennen. De staart is versleten en dof, behalve eventueel vernieuwde middelste staartveren; de buitenste twee handpennen lijken nog op die van jonge vogels. Hoe ver de jeugdrui gaat, varieert.",
      "sources": [
       "BZH_EKSTER"
      ]
@@ -5177,9 +6024,10 @@ const DATA = {
    "voice": [
     {
      "kind": "roep",
-     "text": "Veel schorre, krassende geluiden.",
+     "text": "Grote variatie aan krassende en schorre roepen; de meest gehoorde roep is een snelle reeks van 4 tot 8 droge tonen.",
      "sources": [
-      "VB_EKSTER"
+      "VB_EKSTER",
+      "LPO_EKSTER"
      ]
     },
     {
@@ -5188,14 +6036,22 @@ const DATA = {
      "sources": [
       "VB_EKSTER"
      ]
+    },
+    {
+     "kind": "bedelroep",
+     "text": "Jonge vogels bedelen; Vogelbescherming geeft een geluidsvoorbeeld 'Bedelroep jong'.",
+     "sources": [
+      "VB_EKSTER"
+     ]
     }
    ],
    "basis": {
     "size": {
-     "text": "Lengte ca. 45–50 cm, spanwijdte ca. 50–60 cm.",
+     "text": "Lengte ca. 45–50 cm (inclusief staart), spanwijdte ca. 50–60 cm, gewicht ca. 180–270 g.",
      "sources": [
       "VB_EKSTER",
-      "MME_EKSTER"
+      "MME_EKSTER",
+      "LPO_EKSTER"
      ]
     },
     "biometrics": [
@@ -5213,9 +6069,14 @@ const DATA = {
         "source": "MME_EKSTER",
         "min": 44,
         "max": 46
+       },
+       {
+        "source": "LPO_EKSTER",
+        "min": 40,
+        "max": 51
        }
       ],
-      "note": "Afgeronde veldindicatie uit twee soortbeschrijvingen. De bronwaarden blijven zichtbaar."
+      "note": "Totale lengte inclusief de lange staart (Blasco-Zumeta & Heinze: staart 16–20 cm). Gemiddelde van Vogelbescherming 46–50, MME 44–46 en LPO 40–51: 43,3–49 → ca. 45–50 cm (stap 5 cm)."
      },
      {
       "field": "wingspan",
@@ -5231,9 +6092,32 @@ const DATA = {
         "source": "MME_EKSTER",
         "min": 52,
         "max": 60
+       },
+       {
+        "source": "LPO_EKSTER",
+        "min": 52,
+        "max": 60
        }
       ],
-      "note": "Afgeronde veldindicatie uit twee soortbeschrijvingen. De bronwaarden blijven zichtbaar."
+      "note": "Vogelbescherming, MME en LPO geven alle 52–60 cm → ca. 50–60 cm (stap 5 cm)."
+     },
+     {
+      "field": "weight",
+      "unit": "g",
+      "display": "ca. 180–270 g",
+      "values": [
+       {
+        "source": "MME_EKSTER",
+        "min": 182,
+        "max": 272
+       },
+       {
+        "source": "LPO_EKSTER",
+        "min": 180,
+        "max": 275
+       }
+      ],
+      "note": "MME geeft gewicht per geslacht (man 210–272 g, vrouw 182–214 g); hier als één bereik over beide geslachten genomen (§1.1 punt 7: eerlijk breder bereik met toelichting). LPO 180–275 g voor beide geslachten. Geen Nederlandse bron. Gemiddelde 181–273,5 → ca. 180–270 g (stap 10 g). Eerdere 200–250 g zonder herleidbare bron vervangen."
      }
     ]
    },
@@ -5259,28 +6143,105 @@ const DATA = {
      "sources": [
       "SOV_EKSTER"
      ]
+    },
+    {
+     "kind": "trend",
+     "text": "Wintervogels: significante afname van minder dan 5% per jaar, zowel sinds 1980 als in de laatste twaalf jaar.",
+     "sources": [
+      "SOV_EKSTER"
+     ]
     }
    ],
    "life": [
     {
      "kind": "broeden",
-     "text": "Eileg van eind maart tot juni, vooral in april; één broedsel van meestal 5–7 eieren, broedduur 17–24 dagen, jongen 22–30 dagen in het nest.",
+     "text": "Eileg van eind maart tot in juni, vooral in april; één broedsel van meestal 5–7 eieren, broedduur 17–24 dagen, jongen 22–30 dagen in het nest. Na het uitvliegen blijven de jongen nog ongeveer 6 weken bij of in de buurt van de ouders.",
+     "sources": [
+      "VB_EKSTER",
+      "SOV_EKSTER"
+     ]
+    },
+    {
+     "kind": "nest",
+     "text": "Groot nest, meestal in een vork hoog in een boom, ook in dichte doornstruiken; van boven overdekt met een verborgen ingang.",
+     "sources": [
+      "VB_EKSTER",
+      "SOV_EKSTER"
+     ]
+    },
+    {
+     "kind": "voedsel",
+     "text": "Zoekt voedsel bijna altijd op de grond: vooral insecten en andere ongewervelden, ook kleine zoogdieren, eieren en jongen van kleinere vogels, hagedissen, bessen en zaden; in de stad ook voedselresten.",
      "sources": [
       "VB_EKSTER"
      ]
     },
     {
-     "kind": "nest",
-     "text": "Groot nest, meestal in een vork hoog in een boom, van boven overdekt met een verscholen ingang.",
+     "kind": "gedrag",
+     "text": "Buiten de broedtijd vaak in groepen; jonge vogels leven tot hun derde jaar in 'jeugdbendes'.",
      "sources": [
       "VB_EKSTER"
      ]
     }
    ],
-   "habitat": [],
-   "discrepancies": [],
+   "habitat": [
+    {
+     "topic": "leefgebied",
+     "text": "Broedt in halfopen landschap met singels, uitgegroeide hagen, dichte doornstruiken of hoge bomen, en steeds meer in stedelijke bebouwing, tuinen en stadsparken. In bossen tegenwoordig weinig meer, hooguit aan de randen; mijdt boomloos land en uitgestrekt bos.",
+     "sources": [
+      "SOV_EKSTER",
+      "VB_EKSTER"
+     ]
+    },
+    {
+     "topic": "winterslaapplaats",
+     "text": "In de winter bezoeken soms tientallen Eksters gemeenschappelijke slaapplaatsen, vaak in dichte bosjes of bomenlanen.",
+     "sources": [
+      "SOV_EKSTER"
+     ]
+    }
+   ],
+   "discrepancies": [
+    {
+     "sources": [
+      "VB_EKSTER",
+      "MME_EKSTER",
+      "LPO_EKSTER",
+      "BZH_EKSTER"
+     ],
+     "field": "Lengte",
+     "source": "Vogelbescherming 46–50 cm; MME 44–46 cm; LPO en Blasco-Zumeta & Heinze 40–51 cm (staart 16–20 cm).",
+     "app": "ca. 45–50 cm volgens §1.1 uit VB, MME en LPO; de ruimere band van LPO verandert de afronding niet."
+    },
+    {
+     "sources": [
+      "MME_EKSTER",
+      "LPO_EKSTER"
+     ],
+     "field": "Gewicht",
+     "source": "MME: mannetje 210–272 g, vrouwtje 182–214 g. LPO: 180–275 g. Vogelbescherming en Blasco-Zumeta & Heinze geven geen gewicht.",
+     "app": "ca. 180–270 g getoond; eigenaarakkoord 10-12-2026 (B15-5) op deze weergave uit de Franse LPO-band en de Hongaarse MME-waarden per geslacht. Een Nederlandse meetreeks ontbreekt nog."
+    },
+    {
+     "sources": [
+      "SOV_EKSTER"
+     ],
+     "field": "Trend",
+     "source": "Sovon: broedvogels sinds 1990 significante afname (<5%/jr), laatste 12 jaar geen significante verandering; elders op de pagina 'sinds 1995 bijzonder stabiel'.",
+     "app": "Beide uitspraken met hun periode; geen eigen samenvatting."
+    },
+    {
+     "sources": [
+      "SOV_EKSTER",
+      "VB_EKSTER"
+     ],
+     "field": "Habitatfilter bos",
+     "source": "Sovon: broedt 'tegenwoordig weinig meer in bossen (hooguit in randen), des te meer in stedelijke bebouwing'; ontbreekt in uitgestrekte bossen; winterslaapplaatsen in dichte bosjes of bomenlanen. Vogelbescherming: mijdt dicht bos.",
+     "app": "Eigenaarbesluit 10-12-2026 (B15-3), alleen voor sp021: filter 'bos' verwijderd; stedelijk en agrarisch behouden. Bosranden en winterslaapplaatsen staan in de tekst."
+    }
+   ],
    "open": [
-    "Gewicht en een afzonderlijk voorbeeld van de zachte zang blijven open."
+    "Een Nederlandse gewichtsreeks ontbreekt. Geluid: Vogelbescherming toont een voorbeeld 'Bedelroep jong'; beluistering door Claude NOT TESTED en gebruiksrechten onbekend. Geen opname in de app opgenomen."
    ]
   },
   "sp057": {
@@ -6104,7 +7065,7 @@ const DATA = {
     1
    ],
    "caution": {
-    "text": "Een bruine kop en gebandeerde staart wijzen niet automatisch op een vrouwtje: jonge vogels lijken sterk op volwassen vrouwtjes. Bij goed zicht helpen vers ogende veren en brede lichte toppen aan de binnenste slagpennen; kop of staart alleen geeft op afstand weinig zekerheid.",
+    "text": "Een bruine kop en gebandeerde staart wijzen niet automatisch op een vrouwtje: jonge vogels lijken sterk op volwassen vrouwtjes. Bij goed zicht helpen vers ogende veren, een lijn van lichte toppen op de handpendekveren en brede lichte toppen aan de armpennen; kop of staart alleen geeft op afstand weinig zekerheid.",
     "sources": [
      "VB_TOREN",
      "BZ_TOREN"
@@ -6119,7 +7080,7 @@ const DATA = {
      "vs": [],
      "reliability": "doorslaggevend",
      "conditions": "Volwassen vogels, goed zicht op kop of staart",
-     "exceptions": "Jonge vogels lijken op vrouwtjes. Ook volwassen vrouwtjes kunnen grijs tonen. Beoordeel het patroon van kop, rug en staart samen.",
+     "exceptions": "Jonge vogels lijken op vrouwtjes. Ook volwassen vrouwtjes kunnen grijs tonen op stuit en staart. Een jong mannetje heeft in de eerste winter en het tweede voorjaar vaak een stuit met grijsblauwe nieuwe en roodbruine jeugdveren. Beoordeel het patroon van kop, rug en staart samen.",
      "supporting": "Rugkleur",
      "sources": [
       "VB_TOREN",
@@ -6169,7 +7130,7 @@ const DATA = {
      "feature": "Bouw, kop en staart",
      "where": "Silhouet en kop",
      "this": "Slank gebouwd met lange staart; mannetje met grijze kop, vrouwtje en jonge vogels met bruine kop",
-     "other": "Slechtvalk: zware borst, zwarte kopkap met brede baardstreep, spitse vleugels met brede basis en een vrij korte staart",
+     "other": "Slechtvalk: zware borst, spitse vleugels met brede basis en een vrij korte staart; volwassen met zwarte kopkap en brede baardstreep, jonge vogels met een herkenbare, maar minder scherp afgetekende baardstreep",
      "vs": [
       "sp009"
      ],
@@ -6179,7 +7140,9 @@ const DATA = {
      "supporting": "Jachtwijze: Torenvalk bidt, Slechtvalk jaagt met een stootduik of achtervolging",
      "sources": [
       "VB_TOREN",
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "LFU_WF",
+      "LBV_WF"
      ]
     }
    ],
@@ -6195,10 +7158,12 @@ const DATA = {
     },
     {
      "id": "sp009",
-     "why": "Slechtvalk is zwaarder gebouwd, met brede donkere baardstreep, spitse vleugels met brede basis en een vrij korte staart.",
+     "why": "Slechtvalk is zwaarder gebouwd, met spitse vleugels met brede basis en een vrij korte staart; volwassen met brede donkere baardstreep, jong met een herkenbare, maar minder scherp afgetekende baardstreep.",
      "sources": [
       "VB_TOREN",
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "LFU_WF",
+      "LBV_WF"
      ]
     },
     {
@@ -6227,7 +7192,16 @@ const DATA = {
      ]
     },
     {
-     "text": "Een juveniel lijkt op een volwassen vrouwtje. Let op vers ogende veren en brede lichte toppen aan de binnenste slagpennen als die scherp zichtbaar zijn. Staart of kop alleen geeft op afstand vaak te weinig zekerheid.",
+     "topic": "geslacht",
+     "text": "Volwassen mannetje: grijze kop met fijne donkere strepen, egaal grijze stuit en bovenstaart en een grijze staart, meestal zonder banden, met brede zwarte eindband. Volwassen vrouwtje: bruine kop met zwarte strepen; stuit, bovenstaartdekveren en staart gebandeerd, vaak met een grijze zweem.",
+     "sources": [
+      "BZ_TOREN",
+      "VB_TOREN",
+      "EB_KES"
+     ]
+    },
+    {
+     "text": "Een juveniel lijkt op een volwassen vrouwtje. Bij scherp zicht: een lijn van lichte toppen op de handpendekveren, brede lichte toppen aan de armpennen en een halvemaanvormige zwarte band vlak voor de punt van de buitenste staartpennen (bij het volwassen vrouwtje recht afgesneden). In de eerste winter en het tweede voorjaar staan nieuwe volwassen veren naast versleten jeugdveren. Staart of kop alleen geeft op afstand vaak te weinig zekerheid.",
      "sources": [
       "BZ_TOREN"
      ],
@@ -6310,32 +7284,36 @@ const DATA = {
     },
     {
      "kind": "rodelijst",
-     "text": "Staat sinds 2017 op de Nederlandse Rode Lijst.",
+     "text": "Kwetsbaar op de Nederlandse Rode Lijst (2017).",
      "sources": [
-      "VB_TOREN"
+      "VB_TOREN",
+      "SOV_TOREN"
      ]
     },
     {
      "kind": "aantal",
-     "text": "3.800–7.700 broedparen (2018–2020); maximaal 10.000–20.000 overwinteraars (2012/13–2014/15).",
+     "text": "3.800–7.700 broedparen (2018–2020); maximaal 10.000–20.000 vogels in de winter (2012/13–2014/15) en 2.000–10.000 doortrekkers (2007/08–2011/12).",
      "sources": [
-      "VB_TOREN"
+      "VB_TOREN",
+      "SOV_TOREN"
      ]
     },
     {
      "kind": "trend",
-     "text": "Afname sinds 1990, de laatste jaren versneld; genoemde oorzaak is intensiever graslandgebruik met minder veldmuizen.",
+     "text": "Als broedvogel sinds 1990 significant afgenomen; de laatste 12 jaar geen significante verandering. In de winter sinds 1980 én de laatste 12 jaar significant afgenomen. Genoemde oorzaak: intensiever graslandgebruik met minder veldmuizen. Staat van instandhouding broedvogel zeer ongunstig.",
      "sources": [
-      "VB_TOREN"
+      "VB_TOREN",
+      "SOV_TOREN"
      ]
     }
    ],
    "life": [
     {
      "kind": "broeden",
-     "text": "April–juli, meestal 4–6 eieren, zelden twee legsels; broedduur 27–31 dagen, vooral door het vrouwtje. Jongen vliegen na 27–35 dagen uit en worden daarna nog weken gevoerd.",
+     "text": "Eileg begin april–half mei; meestal 4–6 eieren, zelden twee legsels. Broedduur 27–32 dagen, vooral door het vrouwtje; nestjongenperiode 27–32 dagen. Na het uitvliegen worden de jongen nog minstens 2–4 weken gevoerd.",
      "sources": [
-      "VB_TOREN"
+      "VB_TOREN",
+      "SOV_TOREN"
      ]
     },
     {
@@ -6346,9 +7324,29 @@ const DATA = {
      ]
     }
    ],
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "sources": [
+      "VB_TOREN",
+      "SOV_TOREN"
+     ],
+     "field": "Trend",
+     "source": "Vogelbescherming: afname sinds 1990, de laatste jaren versneld. Sovon (live 07-12-2026): broedvogel vanaf 1990 significante afname, laatste 12 jaar geen significante verandering; winter vanaf 1980 en laatste 12 jaar significante afname. De bewaarde Sovon-kopie van 08-09-2026 gaf voor de winter de laatste 12 jaar nog geen significante verandering.",
+     "app": "Sovon-trendcijfers (live pagina); de versnelling van Vogelbescherming wordt niet overgenomen."
+    },
+    {
+     "sources": [
+      "VB_TOREN",
+      "SOV_TOREN"
+     ],
+     "field": "Broedbiologie",
+     "source": "Vogelbescherming: broedduur 27–31 dagen, uitvliegen na 27–35 dagen, zelden twee legsels. Sovon: broedduur 27–32 dagen, nestjongenperiode 27–32 dagen, één broedsel.",
+     "app": "Sovon-waarden voor Nederland: broedduur 27–32 dagen en nestjongenperiode 27–32 dagen, elk met eigen betekenis. Vogelbescherming (27–31 en uitvliegen na 27–35 dagen) blijft in het dossier; legselaantal van Vogelbescherming."
+    }
+   ],
    "open": [
-    "Voor Boomvalk en Smelleken is er nu een tekstvergelijking. Fotovergelijking wacht op passende gidsbeelden van deze soorten."
+    "Voor Boomvalk en Smelleken is er nu een tekstvergelijking. Fotovergelijking wacht op passende gidsbeelden van deze soorten.",
+    "ANWB Vogelgids van Europa: soortpassage Torenvalk (geslachten, leeftijden, vlucht, verschil met Boomvalk, Smelleken en Sperwer) niet ingezien (NOT TESTED)."
    ]
   },
   "sp094": {
@@ -6609,7 +7607,7 @@ const DATA = {
     2
    ],
    "caution": {
-    "text": "Grootte is onbetrouwbaar: een sperwervrouwtje en een havikmannetje lijken in vlucht sterk op elkaar. Ook het kleed van beide soorten lijkt veel op elkaar.",
+    "text": "Grootte is onbetrouwbaar: een sperwervrouw en een havikman worden in vlucht makkelijk verward. Vergelijk dan kop, staartpunt, vleugelvorm, heupen en hoe scherp de onderzijde gebandeerd is.",
     "sources": [
      "VB_HVS"
     ]
@@ -6750,29 +7748,69 @@ const DATA = {
       "VB_HVS",
       "VB_TOREN"
      ]
+    },
+    {
+     "feature": "Onderzijde volwassen (sperwervrouw tegen havikman)",
+     "where": "Borst en buik, van onderen of bij een zittende vogel",
+     "this": "Volwassen vrouwtje: scherp, grof zwart-wit gebandeerd.",
+     "other": "Volwassen Havik: fijne bandering die pas van dichtbij goed te zien is.",
+     "vs": [
+      "sp007"
+     ],
+     "reliability": "ondersteunend",
+     "conditions": "Volwassen vogels, goed licht, onderzijde zichtbaar",
+     "exceptions": "Volwassen vogels van beide soorten zijn dwars gebandeerd; tegenlicht en afstand maken het verschil onzeker.",
+     "supporting": "Kop, staartpunt, heupen",
+     "sources": [
+      "VB_HVS",
+      "VB_HAVIK",
+      "VB_SPERWER_MV"
+     ]
+    },
+    {
+     "feature": "Wenkbrauw",
+     "where": "Kop van opzij",
+     "this": "Vrouwtje en jong: witte wenkbrauw; volwassen mannetje: geen witte wenkbrauw.",
+     "other": "Havik: volwassen een duidelijke witte wenkbrauw, jong slechts een zwakke.",
+     "vs": [
+      "sp007"
+     ],
+     "reliability": "onbetrouwbaar-alleen",
+     "conditions": "Kop goed zichtbaar",
+     "exceptions": "Een wenkbrauw komt bij beide soorten voor; nooit alleen gebruiken.",
+     "supporting": "Bouw, poten, staartpunt",
+     "sources": [
+      "VB_SPERWER_MV",
+      "BZ_HAVIK",
+      "VB_HAVIK"
+     ]
     }
    ],
    "similar": [
     {
      "id": "sp007",
-     "why": "Grootste verwarringsrisico; bestaande vergelijkingen in Aviandra",
+     "why": "Vergelijk vogels van dezelfde leeftijd. Jong tegen jong: Sperwer dwars gebandeerd of met V-vormige vlekken, Havik lengtestrepen. Een volwassen sperwervrouw is bijna zo groot als een havikman: kijk dan naar de kop (Havik steekt verder uit), de staartpunt (Sperwer recht afgesneden, Havik afgerond), de vleugels (Havik langer en puntiger) en de bandering (sperwervrouw scherper). Een volwassen sperwerman is blauwgrijs met oranjerode wangen en flanken.",
      "sources": [
       "VB_HVS",
-      "VB_SPERWER"
+      "VB_SPERWER_MV",
+      "BZ_SPA",
+      "VB_HAVIK"
      ]
     },
     {
      "id": "sp008",
-     "why": "Door de bron genoemd; bestaande vluchtvergelijking in Aviandra",
+     "why": "Torenvalk bidt vaak boven open terrein, heeft relatief puntige vleugels en jonge vogels hebben lengtestrepen op de borst. Sperwer heeft korte, brede vleugels, jaagt laag met een paar snelle slagen en een glijvlucht en is ook als jonge vogel dwars gebandeerd.",
      "sources": [
-      "VB_SPERWER"
+      "VB_SPERWER",
+      "VB_TOREN",
+      "VB_HVS"
      ]
     }
    ],
    "detail": [
     {
      "topic": "geslacht",
-     "text": "Mannetje: blauwgrijze bovenzijde, oranje wangen en keel, bruinoranje dwarsgebandeerde onderzijde, geen witte wenkbrauw, iris meestal oranje tot rood.",
+     "text": "Mannetje: blauwgrijze bovenzijde, oranje wangen en keel, bruinoranje dwarsgebandeerde onderzijde, geen witte wenkbrauw, iris meestal oranje tot rood; ongeveer zo groot als een Turkse Tortel.",
      "sources": [
       "BZ_SPA",
       "VB_SPERWER",
@@ -6886,23 +7924,26 @@ const DATA = {
     },
     {
      "kind": "aantal",
-     "text": "2.250–2.700 broedparen (2018–2020); maximaal 10.000–15.000 overwinteraars.",
+     "text": "2.250–2.700 broedparen (2018–2020); maximaal 10.000–15.000 vogels in de winter (2012/13–2014/15) en 2.000–10.000 doortrekkers (2007/08–2011/12).",
      "sources": [
+      "SOV_SPERWER",
       "VB_SPERWER"
      ]
     },
     {
      "kind": "trend",
-     "text": "Sterke toename sinds de jaren zeventig, sinds 2000 weer afnemend.",
+     "text": "Sterke toename na de jaren zeventig. Als broedvogel sinds 1990 geen significante verandering, maar de laatste 12 jaar een significante afname; in de winter sinds 1980 en de laatste 12 jaar significant afgenomen. Staat van instandhouding zeer ongunstig.",
      "sources": [
-      "VB_SPERWER"
+      "VB_SPERWER",
+      "SOV_SPERWER"
      ]
     },
     {
      "kind": "bescherming",
-     "text": "Staat op de Oranje lijst van Vogelbescherming (geen officiële Rode Lijst-status).",
+     "text": "Staat op de Oranje lijst van Vogelbescherming (geen officiële Rode Lijst-status); nesten jaarrond beschermd.",
      "sources": [
-      "VB_SPERWER"
+      "VB_SPERWER",
+      "SOV_SPERWER"
      ]
     }
    ],
@@ -6927,6 +7968,14 @@ const DATA = {
      "sources": [
       "VB_SPERWER"
      ]
+    },
+    {
+     "kind": "trek",
+     "text": "Nederlandse broedvogels zijn grotendeels standvogel. Noordelijke vogels trekken door, vooral in oktober–begin november en van half maart tot half april.",
+     "sources": [
+      "VB_SPERWER",
+      "SOV_SPERWER"
+     ]
     }
    ],
    "discrepancies": [
@@ -6938,9 +7987,23 @@ const DATA = {
      "field": "Gewicht volwassen vrouwtje",
      "source": "BTO: gemiddeld 266 g (248 volwassen vrouwtjes). Naturalis: gemiddeld 325 g (Dunning, 1993).",
      "app": "Ca. 265 g op basis van de Britse ringsteekproef van BTO."
+    },
+    {
+     "sources": [
+      "VB_SPERWER",
+      "BTO_SPERWER",
+      "SOV_SPERWER"
+     ],
+     "field": "Broedduur en legsel",
+     "source": "Vogelbescherming: broedduur 32–34 dagen per ei. BTO (Verenigd Koninkrijk): typisch 33 dagen, 4–5 eieren. Sovon (telrichtlijnen): broedduur 37–40 dagen, meestal 4–6 eieren.",
+     "app": "Broedduur Vogelbescherming (bevestigd door BTO); legsel Sovon (Nederland). Sovon-broedduur blijft als open verschil staan; mogelijk duur van het hele legsel."
     }
    ],
-   "open": []
+   "open": [
+    "Broedduur Sovon 37–40 dagen tegen Vogelbescherming 32–34 en BTO 33 dagen.",
+    "Onderstaartdekveren en andere zitkenmerken voor sperwervrouw tegen havikman niet in een gelezen bron beschreven.",
+    "ANWB Vogelgids van Europa: soortpassage Sperwer (geslachten, leeftijden, vlucht, verschil met Havik) niet ingezien (NOT TESTED)."
+   ]
   },
   "sp005": {
    "summary": {
@@ -7006,8 +8069,8 @@ const DATA = {
     {
      "feature": "Staartbasis en bandering",
      "where": "Onderzijde van de gespreide staart",
-     "this": "Meestal meerdere fijne dwarsbanden over een groot deel van de staart",
-     "other": "Ruigpootbuizerd: bij lichte vogels vormt de witte basis een duidelijk contrast met de donkere band(en) richting de punt",
+     "this": "Meestal meerdere fijne dwarsbanden over de hele staart; volwassen met een bredere donkere eindband. Nooit een sterk wit-zwart contrast.",
+     "other": "Ruigpootbuizerd: jong en vrouwtje een bijna witte staart met één duidelijke donkere eindband; mannetje met meerdere donkere eindbanden.",
      "vs": [
       "sp253"
      ],
@@ -7018,30 +8081,32 @@ const DATA = {
      "sources": [
       "VB_BVR",
       "NAT_RPBUZ",
-      "BTO_RPBUZ"
+      "BTO_RPBUZ",
+      "BZ_BUZ"
      ]
     },
     {
      "feature": "Kop",
      "where": "Kop in vlucht",
-     "this": "Kort, breed en stomp",
-     "other": "Wespendief: smaller en uitstekend, doet aan een koekoek denken",
+     "this": "Kort, breed en stomp; steekt weinig uit.",
+     "other": "Wespendief: smallere kop die verder uitsteekt en in vlucht vaak opgericht wordt, alsof de vogel over de schouder kijkt.",
      "vs": [
       "sp248"
      ],
      "reliability": "ondersteunend",
      "conditions": "Vliegende vogel",
-     "exceptions": "Jonge wespendieven zijn minder uitgesproken",
+     "exceptions": "Jonge wespendieven in het najaar hebben iets kortere vleugels en lijken meer op een buizerd; gebruik de kop samen met staart en vleugelvorm.",
      "supporting": "Vleugelhouding, staart",
      "sources": [
-      "BG_BUZZ"
+      "BG_BUZZ",
+      "VB_BW"
      ]
     },
     {
      "feature": "Vleugelhouding en -slag",
      "where": "Silhouet tijdens zweven en vliegen",
-     "this": "Zweeft in ondiepe V; snelle, stijve slagen",
-     "other": "Wespendief: zweeft met vlakke vleugels, glijdt met licht hangende vleugels; soepelere slagen",
+     "this": "Brede, evenwijdige vleugels; zweeft in een ondiepe V; snelle, stijve slagen.",
+     "other": "Wespendief: langere, rondere vleugels met ingesnoerde basis; zweeft vlak en houdt ze bij het cirkelen en glijden iets omlaag; langzamere, soepelere slagen.",
      "vs": [
       "sp248"
      ],
@@ -7051,39 +8116,44 @@ const DATA = {
      "supporting": "Kop, staart",
      "sources": [
       "BG_BUZZ",
-      "VB_BUIZ"
+      "VB_BUIZ",
+      "VB_BW"
      ]
     },
     {
      "feature": "Staart",
      "where": "Staart van onderen",
-     "this": "Kort, korter dan de vleugelbreedte; volwassen met een brede donkere band vlak voor de punt",
-     "other": "Wespendief: langer en met afgeronde hoeken; mannetje met brede eindband en twee smalle banden bij de basis",
+     "this": "Kort, korter dan de vleugelbreedte; volwassen met een brede donkere eindband boven fijnere banden.",
+     "other": "Wespendief: even lang of langer dan de vleugelbreedte, met een donkere eindband en één of twee duidelijke banden dicht bij het lichaam, ook van boven zichtbaar.",
      "vs": [
       "sp248"
      ],
      "reliability": "ondersteunend",
      "conditions": "Goed zicht van onderen",
-     "exceptions": "Jonge buizerds missen de brede band",
+     "exceptions": "Jonge buizerds missen de brede eindband; jonge wespendieven hebben een regelmatig gebandeerde staart.",
      "supporting": "Ondervleugel",
      "sources": [
-      "BG_BUZZ"
+      "BG_BUZZ",
+      "VB_BW",
+      "BZ_BUZ"
      ]
     },
     {
      "feature": "Iris",
      "where": "Oog, van dichtbij",
-     "this": "Volwassen: donker; jonge vogels: licht",
-     "other": "Volwassen Wespendief: geel oog",
+     "this": "Volwassen: donker. Juveniel: lichtbruin. Van de herfst van het tweede tot het voorjaar van het derde kalenderjaar vaak tweekleurig.",
+     "other": "Wespendief: volwassen geel oog; jonge vogels een donker oog met gele washuid en gele snavelbasis.",
      "vs": [
       "sp248"
      ],
      "reliability": "ondersteunend",
      "conditions": "Alleen van dichtbij of op een scherpe foto",
-     "exceptions": "Jonge buizerds hebben een lichte iris",
+     "exceptions": "De iriskleur is omgekeerd per leeftijd: een licht oog wijst bij Buizerd op een jonge vogel. Alleen bruikbaar van dichtbij of op een scherpe foto.",
      "supporting": "Snavel en washuid",
      "sources": [
-      "BG_BUZZ"
+      "BG_BUZZ",
+      "BZ_BUZ",
+      "VB_BW"
      ]
     },
     {
@@ -7120,23 +8190,77 @@ const DATA = {
       "BG_BUZZ",
       "VB_BUIZ"
      ]
+    },
+    {
+     "feature": "Poten",
+     "where": "Loopbeen, bij een zittende vogel of met hangende poten in vlucht",
+     "this": "Bevedering stopt boven de voet: wel een broek, geen sokken.",
+     "other": "Ruigpootbuizerd: loopbeen bevederd tot aan de tenen.",
+     "vs": [
+      "sp253"
+     ],
+     "reliability": "ondersteunend",
+     "conditions": "Poten goed zichtbaar",
+     "exceptions": "In normale vlucht zijn de poten ingetrokken en niet te beoordelen.",
+     "supporting": "Staart, buikschild en vleugelslag",
+     "sources": [
+      "VB_BVR",
+      "NAT_RPBUZ"
+     ]
+    },
+    {
+     "feature": "Onderzijde en polsvlekken",
+     "where": "Buik, borst en ondervleugel van onderen",
+     "this": "Vaak donker van onder met een lichte, halfronde borstband; meestal kommavormige polsvlekken, kleiner bij lichte vogels.",
+     "other": "Ruigpootbuizerd: jong en vrouwtje met een opvallend donker buikschild onder een lichte borst en kop; volwassen een egaal donker buikschild; grote polsvlekken.",
+     "vs": [
+      "sp253"
+     ],
+     "reliability": "ondersteunend",
+     "conditions": "Vogel van onderen, vooral lichte vogels",
+     "exceptions": "Buizerds variëren van bijna wit tot donkerbruin; een donkere buik komt bij beide voor. Pas een combinatie met staart en poten maakt het onderscheid sterker.",
+     "supporting": "Staartpatroon",
+     "sources": [
+      "VB_BVR",
+      "BG_BUZZ",
+      "BTO_RPBUZ"
+     ]
+    },
+    {
+     "feature": "Vleugelslag",
+     "where": "Actieve vlucht",
+     "this": "Snel en stijf.",
+     "other": "Ruigpootbuizerd: opvallend soepel; bidt vaak, maar Buizerd bidt ook.",
+     "vs": [
+      "sp253"
+     ],
+     "reliability": "ondersteunend",
+     "conditions": "Vogel enige tijd volgen",
+     "exceptions": "Bidden komt bij beide voor en onderscheidt niet.",
+     "supporting": "Staart en onderzijde",
+     "sources": [
+      "VB_BVR",
+      "BG_BUZZ"
+     ]
     }
    ],
    "similar": [
     {
      "id": "sp248",
-     "why": "Bouw en vliegbeeld zijn de sleutel; kleur overlapt",
+     "why": "Kijk eerst naar kop en staart. Wespendief heeft een smallere, verder uitstekende kop en een staart die minstens zo lang is als de vleugelbreedte, met een donkere eindband en één of twee banden dicht bij het lichaam. Buizerd is compacter met korte staart en zweeft in een ondiepe V; Wespendief zweeft vlak. Jonge wespendieven lijken meer op een buizerd en kleur overlapt in alle vormen.",
      "sources": [
+      "VB_BW",
       "BG_BUZZ",
-      "VB_BUIZ"
+      "VB_WD"
      ]
     },
     {
      "id": "sp253",
-     "why": "Vergelijk de verdeling van wit en de bandering over de hele staart. Kijk ook naar de vleugelslag.",
+     "why": "Vooral lichte buizerds lijken op Ruigpootbuizerd. Kijk naar de staart van onderen (Ruigpootbuizerd bijna wit met donkere eindband, Buizerd overal fijn gebandeerd), het buikschild en de poten (Ruigpootbuizerd bevederd tot de tenen). Pas een combinatie van kenmerken maakt het zeker.",
      "sources": [
       "VB_BVR",
-      "NAT_RPBUZ"
+      "NAT_RPBUZ",
+      "BG_BUZZ"
      ]
     },
     {
@@ -7150,17 +8274,34 @@ const DATA = {
    ],
    "detail": [
     {
-     "topic": "kleed",
-     "text": "Vaak middenbruin met een donker 'schild' op de bovenborst boven een lichtere band.",
+     "topic": "variatie",
+     "text": "Meestal middenbruin met een donker borstschild boven een lichtere halfronde band en donkere, vaak kommavormige polsvlekken. Lichte vogels zijn bijna wit op kop, onderzijde en ondervleugel, met kleinere polsvlekken; de donkerste vogels kunnen op Bruine Kiekendief lijken.",
      "sources": [
+      "BG_BUZZ",
+      "VB_BUIZ",
+      "BZ_BUZ"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Juveniel: lichtbruine iris, onderzijde in de lengte gestreept, dekveren met lichte randen, een smalle eindband in de staart en een vage donkere vleugelachterrand. Volwassen: donkere iris, dwars gebandeerde onderzijde, brede donkere staarteindband en brede donkere vleugelachterrand.",
+     "sources": [
+      "BZ_BUZ",
       "BG_BUZZ"
      ]
     },
     {
      "topic": "leeftijd",
-     "text": "Jonge vogels: lichte iris, vage achterrand van de vleugel en geen brede donkere band in de staart.",
+     "text": "Rui van jonge vogels: lichaamsveren vanaf november; staart- en slagpennen vanaf maart–april van het tweede kalenderjaar. Die rui is vaak onvolledig: dan blijven twee tot vijf buitenste handpennen en enkele armpennen oud. Herfst tweede tot voorjaar derde kalenderjaar: na een volledige rui als volwassen, maar met een tussenliggende, vaak tweekleurige iris; na een onvolledige rui met oude jeugdpennen die korter, puntiger en verbleekt zijn; op de onderzijde blijven soms jeugdstrepen tussen volwassen dwarsbanden zichtbaar. Een enkele vogel houdt tot in het derde jaar nog één of twee oude buitenste handpennen. Volwassen vogels ruien na de broedtijd, meestal klaar in oktober.",
      "sources": [
-      "BG_BUZZ"
+      "BZ_BUZ"
+     ]
+    },
+    {
+     "topic": "geslacht",
+     "text": "Mannetje en vrouwtje hebben hetzelfde kleed. Vrouwtjes zijn gemiddeld groter, maar de overlap is te groot om losse vogels op grootte te sexen.",
+     "sources": [
+      "BZ_BUZ"
      ]
     }
    ],
@@ -7232,47 +8373,58 @@ const DATA = {
    "status": [
     {
      "kind": "voorkomen",
-     "text": "Vrij algemene broedvogel, het hele jaar aanwezig.",
+     "text": "Vrij algemene broedvogel, het hele jaar aanwezig; broedt door het hele land.",
      "sources": [
-      "VB_BUIZ"
+      "VB_BUIZ",
+      "SOV_BUIZ"
      ]
     },
     {
      "kind": "aantal",
      "text": "11.500–20.000 broedparen (2018–2020); maximaal 30.000–50.000 in de winter (2012/13–2014/15); 10.000–50.000 doortrekkers (2007/08–2011/12).",
      "sources": [
+      "SOV_BUIZ",
       "VB_BUIZ"
      ]
     },
     {
      "kind": "trend",
-     "text": "Sterke toename als broedvogel sinds de jaren zeventig, vooral in laag Nederland; de wintergetallen dalen de laatste jaren.",
+     "text": "Sterke toename als broedvogel sinds de jaren zeventig, vooral in laag Nederland; ook sinds 1990 en de laatste 12 jaar significant toegenomen. In de winter sinds 1980 geen significante verandering, de laatste 12 jaar een significante afname.",
      "sources": [
-      "VB_BUIZ"
+      "VB_BUIZ",
+      "SOV_BUIZ"
      ]
     }
    ],
    "life": [
     {
+     "kind": "voedsel",
+     "text": "Opportunistisch: vooral woelmuizen en jonge konijnen, ook regenwormen, kevers, amfibieën, jonge vogels en aas. Jaagt vanaf een lage uitkijkpost.",
+     "sources": [
+      "VB_BUIZ"
+     ]
+    },
+    {
      "kind": "broeden",
-     "text": "Vooral april–mei, meestal 2–4 eieren.",
+     "text": "Vooral april–mei; één legsel van meestal 2–4 eieren; broedduur 33–38 dagen vanaf het eerste ei; jongen vliegen na 50–60 dagen uit en worden daarna nog 6–8 weken gevoerd.",
      "sources": [
       "VB_BUIZ"
      ]
     },
     {
      "kind": "nest",
-     "text": "Groot takkennest, meestal hoog in een boom nabij een bosrand; vaak jaren hergebruikt en opgeknapt.",
+     "text": "Groot takkennest, meestal hoog in een boom nabij een bosrand; een paar heeft vaak meerdere nesten en wisselt per jaar.",
      "sources": [
       "VB_BUIZ"
      ]
     },
     {
-     "text": "Nederlandse broedvogels blijven veelal in eigen land. In de winter komen daar noordelijke vogels bij.",
+     "kind": "trek",
+     "text": "Nederlandse broedvogels blijven veelal in eigen land; volwassen vogels jaarrond in hun territorium. In de winter komen vogels uit Noord-Duitsland en Scandinavië; de najaarstrek piekt in oktober, de voorjaarstrek vooral in maart.",
      "sources": [
-      "VB_BUIZ"
-     ],
-     "kind": "trek"
+      "VB_BUIZ",
+      "SOV_BUIZ"
+     ]
     }
    ],
    "discrepancies": [
@@ -7284,9 +8436,21 @@ const DATA = {
       "VB_BUIZ",
       "BG_BUZZ"
      ]
+    },
+    {
+     "sources": [
+      "VB_BUIZ",
+      "SOV_BUIZ"
+     ],
+     "field": "Broedbiologie",
+     "source": "Vogelbescherming: april–mei, 2–4 eieren, broedduur 33–38 dagen, uitvliegen na 50–60 dagen. Sovon (telrichtlijnen): eileg eind maart–eind april, 2–3 eieren, broedduur 33–35 dagen, nestjongenperiode 6–7 weken.",
+     "app": "Vogelbeschermingwaarden (Nederland); de Sovon-waarden vallen deels binnen die bereiken. Verschil in nestjongenperiode blijft open."
     }
    ],
-   "open": []
+   "open": [
+    "Nestjongenperiode Vogelbescherming 50–60 dagen tegen Sovon 6–7 weken.",
+    "ANWB Vogelgids van Europa: soortpassage Buizerd (kleurvormen, leeftijden, vlucht, verschil met Ruigpootbuizerd en Wespendief) niet ingezien (NOT TESTED)."
+   ]
   },
   "sp002": {
    "summary": {
@@ -7400,8 +8564,13 @@ const DATA = {
     },
     {
      "id": "sp004",
-     "why": "Bestaande vluchtvergelijking in Aviandra",
-     "sources": []
+     "why": "Turkse Tortel is veel kleiner en slanker, licht beigegrijs en zonder wit in de vleugel; volwassen vogels hebben een smalle zwarte halsband. In vlucht toont de Turkse Tortel lichte vleugelvelden en een staart die van onderen zwart is aan de basis en wit aan het einde; de Houtduif heeft een brede witte vleugelband.",
+     "sources": [
+      "VB_TT",
+      "VB_HOUT",
+      "ON_CD",
+      "CL_WP"
+     ]
     }
    ],
    "detail": [
@@ -7414,17 +8583,20 @@ const DATA = {
     },
     {
      "topic": "leeftijd",
-     "text": "Juvenielen zonder witte halsvlek en zonder lichte iris; de witte vleugelband hebben ze al wel.",
+     "text": "Juvenielen missen de witte halsvlek en de halsglans; hun iris is grijs en oogt op afstand donker. De witte vleugelband hebben ze al wel.",
      "sources": [
       "VB_HVH",
-      "CL_WP"
+      "CL_WP",
+      "ON_WP",
+      "BTO_DUIVEN"
      ]
     },
     {
      "topic": "geslacht",
-     "text": "Mannetje en vrouwtje zijn in de geraadpleegde bronnen niet op kleed te onderscheiden; Aviandra toont daarom geen geslachtsfoto's.",
+     "text": "Mannetje en vrouwtje zijn in het veld vrijwel niet te onderscheiden. Mannetjes hebben gemiddeld een grotere witte halsvlek en een fellere borst, maar dat verschil overlapt; Aviandra toont daarom geen geslachtsfoto’s.",
      "sources": [
-      "VB_HOUT"
+      "VB_HOUT",
+      "ON_WP"
      ]
     },
     {
@@ -7443,14 +8615,22 @@ const DATA = {
       "VB_HVH"
      ],
      "kind": "zang"
+    },
+    {
+     "text": "Bij het opvliegen luid vleugelgeklapper doordat de vleugels boven en onder het lichaam tegen elkaar slaan.",
+     "sources": [
+      "VB_HOUT"
+     ],
+     "kind": "vleugelgeluid"
     }
    ],
    "basis": {
     "size": {
-     "text": "Lengte ca. 40–45 cm (afgeronde middenband uit twee bronnen), spanwijdte 68–77 cm.",
+     "text": "Lengte ca. 40–45 cm, spanwijdte ca. 70–80 cm en gewicht ca. 370–610 g: afgeronde veldgidsbanden uit twee bronnen.",
      "sources": [
       "VB_HOUT",
-      "CL_WP"
+      "CL_WP",
+      "ON_WP"
      ]
     },
     "biometrics": [
@@ -7471,6 +8651,42 @@ const DATA = {
        }
       ],
       "note": "Afgeronde middenband, niet de volledige variatie."
+     },
+     {
+      "field": "wingspan",
+      "unit": "cm",
+      "display": "ca. 70–80 cm",
+      "values": [
+       {
+        "source": "VB_HOUT",
+        "min": 68,
+        "max": 77
+       },
+       {
+        "source": "ON_WP",
+        "min": 75,
+        "max": 80
+       }
+      ],
+      "note": "Twee veldgidsbanden van verschillende uitgevers. Afgeronde middenband, niet de volledige variatie."
+     },
+     {
+      "field": "weight",
+      "unit": "g",
+      "display": "ca. 370–610 g",
+      "values": [
+       {
+        "source": "CL_WP",
+        "min": 284,
+        "max": 690
+       },
+       {
+        "source": "ON_WP",
+        "min": 450,
+        "max": 520
+       }
+      ],
+      "note": "Twee veldgidsbanden. De BTO-ringgegevens (5e–95e percentiel) staan als afwijkende meetmethode onder discrepancies."
      }
     ]
    },
@@ -7485,23 +8701,26 @@ const DATA = {
    ],
    "status": [
     {
-     "text": "Talrijke broedvogel en standvogel; in de winter aangevuld met vogels uit Duitsland en Scandinavië.",
+     "text": "Zeer talrijke broedvogel en standvogel; in de winter en op doortrek aangevuld met vogels uit Duitsland en Scandinavië.",
      "sources": [
-      "VB_HOUT"
+      "VB_HOUT",
+      "SOV_HOUTDUIF"
      ],
      "kind": "voorkomen"
     },
     {
-     "text": "290.000–580.000 broedparen (2018–2020); maximaal 1–2 miljoen vogels in de winter (2012/13–2014/15).",
+     "text": "290.000–580.000 broedparen (2018–2020); maximaal 1–2 miljoen vogels in de winter (2012/13–2014/15) en 200.000–1.000.000 doortrekkers (2007/08–2011/12).",
      "sources": [
+      "SOV_HOUTDUIF",
       "VB_HOUT"
      ],
      "kind": "aantal"
     },
     {
-     "text": "Sinds de jaren zeventig minstens een derde afgenomen, vooral door veranderingen in de landbouw.",
+     "text": "Sinds de jaren zeventig minstens een derde afgenomen, vooral door veranderingen in de landbouw. Als broedvogel sinds 1990 afgenomen, maar de laatste 12 jaar weer toegenomen; de winteraantallen namen de laatste 12 jaar sterk af.",
      "sources": [
-      "VB_HOUT"
+      "VB_HOUT",
+      "SOV_HOUTDUIF"
      ],
      "kind": "trend"
     },
@@ -7515,28 +8734,53 @@ const DATA = {
    ],
    "life": [
     {
-     "text": "Vooral plantaardig: zaden, knoppen, bladeren en achtergebleven graan.",
+     "text": "Vooral plantaardig: zaden, knoppen, bladeren en achtergebleven graan; in herfst en winter soms massaal eikels.",
      "sources": [
       "VB_HOUT"
      ],
      "kind": "voedsel"
     },
     {
-     "text": "Kan bijna het hele jaar broeden, tot drie legsels van meestal twee eieren; broedduur 16–17 dagen, jongen 28–29 dagen in het nest.",
+     "text": "Kan bijna het hele jaar broeden, vooral in voorjaar en zomer; tot drie legsels van meestal twee eieren, broedduur 16–17 dagen, jongen 28–29 dagen in het nest en na ca. 35 dagen volledig vliegvlug.",
      "sources": [
-      "VB_HOUT"
+      "VB_HOUT",
+      "BTO_WP"
      ],
      "kind": "broeden"
     },
     {
-     "text": "Grotendeels standvogel; een klein deel trekt naar Frankrijk en Spanje.",
+     "text": "Grotendeels standvogel; een klein deel trekt naar Frankrijk en Spanje. De najaarstrek van noordelijke vogels piekt van half oktober tot half november, vooral in het zuidoosten van het land.",
      "sources": [
-      "VB_HOUT"
+      "VB_HOUT",
+      "SOV_HOUTDUIF"
      ],
      "kind": "trek"
     }
    ],
-   "open": []
+   "open": [
+    "ANWB Vogelgids van Europa: soortpassage niet ingezien (NOT TESTED)."
+   ],
+   "discrepancies": [
+    {
+     "sources": [
+      "BTO_WP",
+      "CL_WP",
+      "ON_WP"
+     ],
+     "field": "Gewicht volwassen vogels",
+     "source": "BTO-ringgegevens: 400–612,5 g (5e–95e percentiel). Veldgidsbanden: Cornell 284–690 g, Oiseaux.net 450–520 g.",
+     "app": "Ca. 370–610 g uit de twee veldgidsbanden; de vorige waarde 300–615 g had geen vastgelegde bron."
+    },
+    {
+     "sources": [
+      "VB_HOUT",
+      "BTO_WP"
+     ],
+     "field": "Broedduur en nestjongperiode",
+     "source": "Vogelbescherming: broedduur 16–17 dagen, 28–29 dagen in het nest, vliegvlug na 35 dagen. BTO: broedduur 17 dagen, uitvliegen 33–34 dagen.",
+     "app": "Vogelbeschermingwaarden; BTO meet het uitvliegen in Britse nestkaarten en valt tussen beide Vogelbeschermingmomenten."
+    }
+   ]
   },
   "sp003": {
    "summary": {
@@ -7650,8 +8894,13 @@ const DATA = {
     },
     {
      "id": "sp004",
-     "why": "Bestaande vluchtvergelijking in Aviandra",
-     "sources": []
+     "why": "Turkse Tortel is slanker en licht beigegrijs, met een donkerrood oog en een lange staart die van onderen zwart is aan de basis en wit aan het einde; volwassen vogels hebben een smalle zwarte halsband. Holenduif is blauwgrijs met een groen glanzende halsvlek, donker oog en een korte staart met brede zwarte eindband.",
+     "sources": [
+      "VB_TT",
+      "ON_CD",
+      "VB_HOLEN",
+      "VB_5D"
+     ]
     }
    ],
    "detail": [
@@ -7677,6 +8926,14 @@ const DATA = {
       "VB_HOLEN",
       "VB_5D"
      ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Juvenielen zijn doffer en egaler: zonder groene halsglans en roze borst, met blekere snavel en poten. Het ontbreken van wit in de vleugel geldt ook voor jonge vogels.",
+     "sources": [
+      "ON_SD",
+      "VB_HOLEN"
+     ]
     }
    ],
    "voice": [
@@ -7691,11 +8948,50 @@ const DATA = {
    ],
    "basis": {
     "size": {
-     "text": "Lengte 28–32 cm, spanwijdte 60–66 cm; ongeveer zo groot als een stadsduif.",
+     "text": "Lengte ca. 30–35 cm en spanwijdte ca. 60–70 cm: afgeronde veldgidsbanden uit twee bronnen; ongeveer zo groot als een stadsduif.",
      "sources": [
-      "VB_HOLEN"
+      "VB_HOLEN",
+      "ON_SD"
      ]
-    }
+    },
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 30–35 cm",
+      "values": [
+       {
+        "source": "VB_HOLEN",
+        "min": 28,
+        "max": 32
+       },
+       {
+        "source": "ON_SD",
+        "min": 32,
+        "max": 34
+       }
+      ],
+      "note": "Twee veldgidsbanden van verschillende uitgevers. Afgeronde middenband, niet de volledige variatie."
+     },
+     {
+      "field": "wingspan",
+      "unit": "cm",
+      "display": "ca. 60–70 cm",
+      "values": [
+       {
+        "source": "VB_HOLEN",
+        "min": 60,
+        "max": 66
+       },
+       {
+        "source": "ON_SD",
+        "min": 63,
+        "max": 69
+       }
+      ],
+      "note": "Twee veldgidsbanden van verschillende uitgevers. Afgeronde middenband, niet de volledige variatie."
+     }
+    ]
    },
    "habitat": [
     {
@@ -7706,18 +9002,20 @@ const DATA = {
      "kind": "voorkeur"
     },
     {
-     "text": "Grootste aantallen in Noord-Brabant, Gelderland, Overijssel en Drenthe.",
+     "text": "Hoogste dichtheden op de zandgronden in kleinschalig akkerbouwlandschap, vooral Noord-Brabant, Gelderland, Overijssel en Drenthe; schaars in grote kleipolders en open veenweidegebied. In de winter vaak op graan- en maisstoppels.",
      "sources": [
-      "VB_HOLEN"
+      "VB_HOLEN",
+      "SOV_HOLENDUIF"
      ],
      "kind": "nederland"
     }
    ],
    "status": [
     {
-     "text": "Algemene broedvogel, het hele jaar aanwezig; in de winter vogels uit het noorden.",
+     "text": "Talrijke broedvogel, het hele jaar aanwezig; in de winter en op doortrek vogels uit Scandinavië en Duitsland.",
      "sources": [
-      "VB_HOLEN"
+      "VB_HOLEN",
+      "SOV_HOLENDUIF"
      ],
      "kind": "voorkomen"
     },
@@ -7729,9 +9027,10 @@ const DATA = {
      "kind": "aantal"
     },
     {
-     "text": "Sinds de jaren zeventig sterk toegenomen na het verdwijnen van giftige zaaizaadontsmetting; de groei vlakt af.",
+     "text": "Sinds de jaren zeventig sterk toegenomen na het verdwijnen van giftige zaaizaadontsmetting; ook sinds 1990 en de laatste 12 jaar nog significant toegenomen, al vlakt de groei af.",
      "sources": [
-      "VB_HOLEN"
+      "VB_HOLEN",
+      "SOV_HOLENDUIF"
      ],
      "kind": "trend"
     }
@@ -7745,9 +9044,10 @@ const DATA = {
      "kind": "voedsel"
     },
     {
-     "text": "Twee tot drie legsels van meestal twee eieren; broedduur 16–17 dagen, jongen ongeveer 24 dagen in het nest.",
+     "text": "Twee of drie legsels per jaar, soms vier of vijf, van vrijwel altijd twee eieren; eileg vooral van eind maart tot in augustus. Broedduur 16–17 dagen, jongen ongeveer 24 dagen in het nest en na 37–40 dagen zelfstandig.",
      "sources": [
-      "VB_HOLEN"
+      "VB_HOLEN",
+      "SOV_HOLENDUIF"
      ],
      "kind": "broeden"
     },
@@ -7759,21 +9059,54 @@ const DATA = {
      "kind": "nest"
     },
     {
-     "text": "Grotendeels standvogel; zwerft in de winter in groepen.",
+     "text": "Standvogel en zwerver; noordelijke vogels trekken door van half oktober tot half november en vooral in maart.",
      "sources": [
-      "VB_HOLEN"
+      "VB_HOLEN",
+      "SOV_HOLENDUIF"
      ],
      "kind": "trek"
     }
    ],
-   "discrepancies": [],
-   "open": []
+   "discrepancies": [
+    {
+     "sources": [
+      "VB_HOLEN",
+      "SOV_HOLENDUIF",
+      "BTO_SD"
+     ],
+     "field": "Broedduur en nestjongenperiode",
+     "source": "Vogelbescherming en Sovon (Nederland): broedduur 16–17 dagen, nestjongenperiode rond 24 dagen. BTO (Verenigd Koninkrijk, nestkaarten): broedduur typisch 21–22 dagen (17,5–26,5), uitvliegen 28–29 dagen (21–33).",
+     "app": "Nederlandse waarden van Vogelbescherming en Sovon. De BTO-waarden gelden voor Britse nestkaarten met een op de pagina niet uitgelegde meetdefinitie en blijven alleen als context in het dossier."
+    },
+    {
+     "sources": [
+      "SOV_HOLENDUIF"
+     ],
+     "field": "Trend broedvogel",
+     "source": "Sovon-grafiek: significante toename sinds 1990; de begeleidende Sovon-tekst noemt de stand sinds 1990 stabiel.",
+     "app": "Toename volgens de trendberekening, met de afvlakking die Vogelbescherming noemt."
+    },
+    {
+     "sources": [
+      "VB_HOLEN",
+      "SOV_HOLENDUIF"
+     ],
+     "field": "Aantal legsels",
+     "source": "Vogelbescherming: twee of drie, soms vier of vijf. Sovon: drie, soms vier of vijf.",
+     "app": "Vogelbeschermingformulering; klein verschil in de ondergrens."
+    }
+   ],
+   "open": [
+    "Gewicht: Oiseaux.net geeft één waarde en BTO alleen ringgegevens; geen tweede veldgidsband.",
+    "ANWB Vogelgids van Europa: soortpassage niet ingezien (NOT TESTED)."
+   ]
   },
   "sp004": {
    "summary": {
-    "text": "Slanke, licht beigegrijze duif met een smalle zwarte halsband en donkerrood oog. Leeft dicht bij mensen.",
+    "text": "Slanke, licht beigegrijze duif met een donkerrood oog; volwassen vogels hebben een smalle zwarte halsband. Leeft dicht bij mensen.",
     "sources": [
-     "VB_TT"
+     "VB_TT",
+     "BZ_CD"
     ]
    },
    "keyMarks": [
@@ -7786,11 +9119,12 @@ const DATA = {
      ]
     },
     {
-     "text": "Egaal licht beigegrijs, zonder geschubde rug.",
+     "text": "Volwassen: egaal licht beigegrijs, zonder geschubde rug.",
      "reliability": "ondersteunend",
      "sources": [
       "VB_TT",
-      "VB_ZT"
+      "VB_ZT",
+      "BZ_CD"
      ]
     },
     {
@@ -7815,50 +9149,57 @@ const DATA = {
     3
    ],
    "caution": {
-    "text": "Jonge vogels hebben geen of een vage halsband en een bruin oog; let dan op de egale, ongeschubde bovendelen.",
+    "text": "Jonge vogels hebben geen of een vage halsband, een bruin oog en lichte crèmekleurige randjes op rug en vleugeldekveren. Jonge Zomertortels missen ook hun halstekening en hebben eveneens lichte randjes; bij jonge vogels is het onderscheid op kleed onzeker.",
     "sources": [
      "BZ_CD",
-     "VB_ZT"
+     "ON_CD",
+     "ON_ETD",
+     "BS_TD"
     ]
    },
    "critical": [
     {
      "feature": "Hals en bovendelen",
      "where": "Halszijde en vleugeldekveren, zittende vogel",
-     "this": "Eén smalle zwarte halsband; bovendelen egaal beigegrijs",
-     "other": "Zomertortel: zwart-wit gestreepte halsvlek en roodbruine, geschubde bovendelen; kleiner en slanker",
+     "this": "Volwassen: één smalle zwarte halsband; bovendelen egaal beigegrijs.",
+     "other": "Volwassen Zomertortel: zwart-wit gestreepte halsvlek en roodbruine bovendelen met zwarte vlekken; kleiner en slanker.",
      "vs": [
       "sp197"
      ],
      "reliability": "doorslaggevend",
      "conditions": "Volwassen vogels, hals en rug goed zichtbaar",
-     "exceptions": "Juvenielen van beide soorten missen de halstekening (Turkse Tortel geen of vage halsband, Zomertortel geen gestreepte vlek); gebruik dan de bovendelen: egaal beigegrijs tegen roodbruin geschubd",
+     "exceptions": "Jonge vogels van beide soorten missen de halstekening en hebben lichte randjes op de dekveren. De geraadpleegde bronnen geven voor juvenielen geen betrouwbaar kleedverschil: laat de determinatie dan open.",
      "supporting": "Grootte (Zomertortel is de kleinste duif), geluid, leefgebied",
      "sources": [
       "VB_TT",
       "VB_ZT",
       "BZ_CD",
       "EB_ETD",
-      "BS_TD"
+      "BS_TD",
+      "ON_CD",
+      "ON_ETD"
      ],
-     "diagnostic": "Volwassen: zwarte halsband (VB, Blasco-Zumeta) tegen gestreepte halsvlek met geschubde roodbruine rug (VB, eBird, birdspot.co.uk); juvenielen alleen via de bovendelen."
+     "diagnostic": "Volwassen: zwarte halsband en egale bovendelen (VB, Blasco-Zumeta) tegen gestreepte halsvlek met roodbruine, zwart gevlekte rug (VB, eBird, birdspot.co.uk). Juvenielen niet via dit kenmerk: Blasco-Zumeta en Oiseaux.net beschrijven lichte randen bij jonge Turkse Tortels, Oiseaux.net en birdspot.co.uk het ontbreken van de halsvlek bij jonge Zomertortels."
     },
     {
      "feature": "Staart in vlucht",
-     "where": "Staart van onderen of bij landen",
-     "this": "Lichte buitenste staartpennen; staart grijs met witte randen",
-     "other": "Zomertortel: wigvormige staart met witte eindband",
+     "where": "Gespreide staart van onderen, in vlucht of bij het landen",
+     "this": "Volwassen: recht afgesneden staart; van onderen zwart aan de basis en wit aan het einde (behalve het middelste paar).",
+     "other": "Volwassen Zomertortel: getrapte, ruitvormige staart; donker met een witte rand of eindband.",
      "vs": [
       "sp197"
      ],
      "reliability": "ondersteunend",
-     "conditions": "Vogel in vlucht of landend",
-     "exceptions": "Uitgewerkte vergelijking van beide staartpatronen ontbreekt in één bron",
-     "supporting": "Lichte vleugelvelden in vlucht",
+     "conditions": "Volwassen vogels; staart gespreid en van onderen te zien",
+     "exceptions": "De bronnen kwantificeren de breedte van het wit bij Zomertortel niet en beschrijven de staart van jonge vogels niet. Gebruik het staartbeeld alleen samen met hals, rug en formaat; bij twijfel open laten.",
+     "supporting": "Zomertortel is kleiner en slanker",
      "sources": [
-      "VB_TT",
+      "ON_CD",
+      "CL_TURKSETORTEL",
       "VB_ZT",
-      "BZ_CD"
+      "RSPB_ETD",
+      "ON_ETD",
+      "BS_TD"
      ]
     },
     {
@@ -7884,11 +9225,15 @@ const DATA = {
    "similar": [
     {
      "id": "sp197",
-     "why": "Zomertortel is kleiner, met gestreepte halsvlek en geschubde roodbruine rug",
+     "why": "Bij volwassen vogels: Zomertortel is kleiner en slanker, met een zwart-wit gestreepte halsvlek, roodbruine bovendelen met zwarte vlekken en een getrapte staart met witte rand. Turkse Tortel heeft een smalle zwarte halsband, egale beigegrijze bovendelen en een recht afgesneden staart. Jonge vogels van beide soorten missen de halstekening en zijn op kleed niet zeker te scheiden.",
      "sources": [
       "VB_TT",
       "VB_ZT",
-      "EB_ETD"
+      "EB_ETD",
+      "ON_ETD",
+      "ON_CD",
+      "CL_TURKSETORTEL",
+      "BS_TD"
      ]
     },
     {
@@ -7902,25 +9247,48 @@ const DATA = {
     },
     {
      "id": "sp002",
-     "why": "Door de bron genoemd; Houtduif is veel groter en grijzer",
+     "why": "Houtduif is veel groter en blauwgrijs, met een brede witte band over de vleugel en bij volwassenen een witte halsvlek. Turkse Tortel is slank en licht beigegrijs, zonder wit in de vleugel; volwassen vogels hebben een smalle zwarte halsband.",
      "sources": [
-      "VB_TT"
+      "VB_TT",
+      "VB_HOUT",
+      "CL_WP"
+     ]
+    },
+    {
+     "id": "sp003",
+     "why": "Holenduif is blauwgrijs met een groen glanzende halsvlek, donker oog en een korte staart met brede zwarte eindband. Turkse Tortel is licht beigegrijs met een donkerrood oog en een lange staart die van onderen wit eindigt; volwassen vogels hebben een zwarte halsband.",
+     "sources": [
+      "VB_TT",
+      "VB_HOLEN",
+      "ON_CD"
+     ]
+    },
+    {
+     "id": "sp001",
+     "why": "Een stadsduif is gedrongener met een brede afgeronde staart; het wilde type is grijs met twee zwarte vleugelstrepen en een witte stuit. Turkse Tortel is slank en licht beigegrijs met een lange staart; volwassen vogels hebben een smalle zwarte halsband.",
+     "sources": [
+      "VB_TT",
+      "CL_RP",
+      "RSPB_RD",
+      "BTO_RD"
      ]
     }
    ],
    "detail": [
     {
      "topic": "leeftijd",
-     "text": "Juveniel: geen of vage halsband en bruine iris; volwassen: scherpe zwarte halsband en robijnrode iris.",
+     "text": "Juveniel: geen of een vage halsband, bruine iris, grijze of roze poten en lichte crèmekleurige randen op rug en vleugeldekveren. Volwassen: scherpe zwarte halsband, robijnrode iris en rode poten. In de herfst geboren vogels zien er vroeg in hun tweede kalenderjaar al volwassen uit.",
      "sources": [
-      "BZ_CD"
+      "BZ_CD",
+      "ON_CD"
      ]
     },
     {
      "topic": "geslacht",
-     "text": "Kleine verschillen in kop- en nekkleur, maar veel vogels zijn op kleed niet te sexen; Aviandra toont geen geslachtsfoto's.",
+     "text": "Mannetjes hebben gemiddeld een grijsrozere kruin en nek, vrouwtjes een grijsbruinere; veel vogels zijn op kleed niet te sexen. Het vrouwtje koert hoger en zachter. Aviandra toont geen geslachtsfoto’s.",
      "sources": [
-      "BZ_CD"
+      "BZ_CD",
+      "VB_TT"
      ]
     },
     {
@@ -7950,7 +9318,7 @@ const DATA = {
    ],
    "basis": {
     "size": {
-     "text": "Lengte 31–33 cm. Spanwijdte ca. 45–55 cm en gewicht ca. 150–220 g zijn afgeronde veldgidsbanden.",
+     "text": "Lengte ca. 30–35 cm, spanwijdte ca. 45–55 cm en gewicht ca. 150–220 g zijn afgeronde veldgidsbanden.",
      "sources": [
       "VB_TT",
       "ON_CD",
@@ -7958,6 +9326,32 @@ const DATA = {
      ]
     },
     "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 30–35 cm",
+      "values": [
+       {
+        "source": "VB_TT",
+        "min": 31,
+        "max": 33
+       },
+       {
+        "source": "ON_CD",
+        "min": 30,
+        "max": 32
+       }
+      ],
+      "excluded": [
+       {
+        "source": "CL_TURKSETORTEL",
+        "min": 29,
+        "max": 30,
+        "reason": "Maat van de geïntroduceerde Noord-Amerikaanse populatie; andere populatie dan de Europese bronnen (Kwaliteitsnorm §1.1 punt 7)."
+       }
+      ],
+      "note": "Twee Europese veldgidsbanden van verschillende uitgevers. Afgeronde middenband, niet de volledige variatie."
+     },
      {
       "field": "wingspan",
       "unit": "cm",
@@ -8007,9 +9401,10 @@ const DATA = {
    ],
    "status": [
     {
-     "text": "Standvogel; sinds het eerste broedgeval in 1950 over heel Nederland verspreid.",
+     "text": "Overwegend standvogel; sinds het eerste broedgeval in 1950 over heel Nederland verspreid.",
      "sources": [
-      "VB_TT"
+      "VB_TT",
+      "SOV_TT"
      ],
      "kind": "voorkomen"
     },
@@ -8021,9 +9416,9 @@ const DATA = {
      "kind": "aantal"
     },
     {
-     "text": "Landelijk stabiel; toename in steden in Laag-Nederland, afname in Hoog-Nederland.",
+     "text": "Als broedvogel significant afgenomen sinds 1990 en buiten de broedtijd sinds 1980, beide met minder dan 5% per jaar en ook over de laatste 12 jaar. Het zwaartepunt is verschoven van de zandgronden naar het westen.",
      "sources": [
-      "VB_TT"
+      "SOV_TT"
      ],
      "kind": "trend"
     }
@@ -8037,9 +9432,10 @@ const DATA = {
      "kind": "voedsel"
     },
     {
-     "text": "Broedt van half februari tot november, 2–5 legsels per jaar van meestal twee eieren.",
+     "text": "Broedt van half februari tot november; eieren worden vooral van eind februari tot half oktober gelegd. Twee tot vijf legsels per jaar van vrijwel altijd twee eieren; broedduur 13–15 dagen, jongen 16–19 dagen in het nest.",
      "sources": [
-      "VB_TT"
+      "VB_TT",
+      "SOV_TT"
      ],
      "kind": "broeden"
     },
@@ -8049,10 +9445,60 @@ const DATA = {
       "VB_TT"
      ],
      "kind": "nest"
+    },
+    {
+     "text": "Overwegend standvogel. Doortrek is volgens Sovon nauwelijks te verwachten; mogelijke trekbewegingen vallen vooral in maart–april en van half september tot begin november.",
+     "sources": [
+      "SOV_TT"
+     ],
+     "kind": "trek"
     }
    ],
-   "discrepancies": [],
-   "open": []
+   "discrepancies": [
+    {
+     "sources": [
+      "VB_TT",
+      "SOV_TT"
+     ],
+     "field": "Trend broedvogel",
+     "source": "Vogelbescherming: landelijk stabiel, toename in steden in Laag-Nederland en afname in Hoog-Nederland (Meetnet Urbane Soorten 2006–2012). Sovon-trendberekening: significante afname vanaf 1990 en over de laatste 12 jaar.",
+     "app": "Sovon is leidend voor trends (Kwaliteitsnorm §2.1); de oudere stedelijke toename staat alleen in dit dossier."
+    },
+    {
+     "sources": [
+      "SOV_TT",
+      "BTO_CD"
+     ],
+     "field": "Broedduur en nestjongenperiode",
+     "source": "Sovon (Nederland, telrichtlijnen): broedduur 13–15 dagen, nestjongenperiode 16–19 dagen. BTO (Verenigd Koninkrijk, nestkaarten): broedduur typisch 16–17 dagen (14–18,5), uitvliegen typisch 17–19 dagen (14–21,5).",
+     "app": "Sovon-waarden voor Nederland. Het verschil in broedduur met BTO blijft open; meetmethode Sovon niet op de pagina vermeld."
+    },
+    {
+     "sources": [
+      "VB_TT",
+      "SOV_TT"
+     ],
+     "field": "Aantal legsels en broedperiode",
+     "source": "Vogelbescherming: 2–5 legsels, broedseizoen half februari–november. Sovon: twee tot vier broedsels, eileg eind februari–half oktober.",
+     "app": "Broedperiode tot november: eileg tot half oktober plus broedduur en nestjongenperiode loopt door in november. Legsels 2–5 volgens Vogelbescherming; Sovon noemt maximaal vier."
+    },
+    {
+     "sources": [
+      "BTO_CD",
+      "ON_CD",
+      "ELO_CD",
+      "CL_TURKSETORTEL"
+     ],
+     "field": "Gewicht en spanwijdte",
+     "source": "BTO-ringgegevens: 172–236 g (5e–95e percentiel). Cornell (Noord-Amerika): 140–180 g en spanwijdte 35 cm.",
+     "app": "Europese veldgidsbanden ca. 150–220 g en ca. 45–55 cm; BTO en Cornell niet meegerekend (andere meetmethode of populatie)."
+    }
+   ],
+   "open": [
+    "Breedte van de witte staartrand bij Zomertortel en een kleedverschil tussen jonge Turkse Tortels en jonge Zomertortels zijn in de gelezen bronnen niet beschreven (afhankelijkheid sp197).",
+    "Broedduur Sovon 13–15 tegen BTO 16–17 dagen: bronverschil open.",
+    "ANWB Vogelgids van Europa: soortpassage niet ingezien (NOT TESTED)."
+   ]
   },
   "sp007": {
    "summary": {
@@ -8080,10 +9526,11 @@ const DATA = {
      ]
     },
     {
-     "text": "Duidelijke lichte wenkbrauwstreep, stevige gele poten.",
+     "text": "Volwassen: duidelijke witte wenkbrauwstreep; stevige gele poten. Bij jonge vogels is de wenkbrauw slechts zwak.",
      "reliability": "ondersteunend",
      "sources": [
-      "VB_HAVIK"
+      "VB_HAVIK",
+      "BZ_HAVIK"
      ]
     },
     {
@@ -8245,26 +9692,53 @@ const DATA = {
      "reliability": "ondersteunend",
      "feature": "Kop, vleugels en staart (jonge vogels)",
      "where": "Kop en silhouet",
-     "this": "Duidelijke lichte wenkbrauwstreep; kop steekt ver uit; afgeronde staartpunt",
-     "other": "Jonge Slechtvalk: brede donkere baardstreep, spitse vleugels met brede basis en een vrij korte staart",
+     "this": "Citroengele snavelwas en lichtgele iris; lichte wenkbrauw, bij jonge vogels zwak tot duidelijk (bronnen verschillen); kop steekt ver uit; afgeronde staartpunt.",
+     "other": "Jonge Slechtvalk: blauwgrijze snavelwas en oogring en een herkenbare, maar minder scherp afgetekende baardstreep; spitse vleugels met brede basis en een vrij korte staart",
      "vs": [
       "sp009"
      ],
      "conditions": "Jonge vogels, kop of silhouet goed zichtbaar",
-     "exceptions": "Jonge vogels van beide soorten zijn bruin en in de lengte gestreept; de streping onderscheidt ze niet",
-     "supporting": "Jachtwijze",
+     "exceptions": "Jonge vogels van beide soorten zijn bruin en in de lengte gestreept; de streping onderscheidt ze niet. De wenkbrauw van een jonge Havik is volgens de bronnen zwak tot duidelijk en dus alleen een aanvulling.",
+     "supporting": "Silhouet en jachtwijze",
      "sources": [
       "VB_HAVIK",
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "BZ_HAVIK",
+      "ON_HAVIK",
+      "BZ_SLECHT",
+      "ON_PER",
+      "LFU_WF",
+      "LBV_WF"
+     ]
+    },
+    {
+     "feature": "Onderzijde volwassen (havikman tegen sperwervrouw)",
+     "where": "Borst en buik, van onderen of bij een zittende vogel",
+     "this": "Volwassen: fijne grijze dwarsbanden die pas van dichtbij goed te zien zijn.",
+     "other": "Volwassen sperwervrouw: scherp, grof zwart-wit gebandeerd.",
+     "vs": [
+      "sp006"
+     ],
+     "reliability": "ondersteunend",
+     "conditions": "Volwassen vogels, goed licht, onderzijde zichtbaar",
+     "exceptions": "Volwassen vogels van beide soorten zijn dwars gebandeerd; tegenlicht en afstand maken het verschil onzeker.",
+     "supporting": "Kop, staartpunt, heupen",
+     "sources": [
+      "VB_HVS",
+      "VB_HAVIK",
+      "BZ_HAVIK"
      ]
     }
    ],
    "similar": [
     {
      "id": "sp006",
-     "why": "Sperwer is kleiner en tengerder, met rechte staarthoeken",
+     "why": "Vergelijk vogels van dezelfde leeftijd. Jong tegen jong: Havik lengtestrepen, Sperwer dwarsbanden of V-vormige vlekken. Een havikman is bijna zo groot als een sperwervrouw: Havik heeft dan een verder uitstekende kop, afgeronde staartpunt, langere en puntiger vleugels, brede heupen en een fijnere bandering. Grootte alleen is onbetrouwbaar.",
      "sources": [
-      "VB_HVS"
+      "VB_HVS",
+      "VB_HAVIK",
+      "BZ_HAVIK",
+      "BZ_SPA"
      ]
     },
     {
@@ -8291,20 +9765,28 @@ const DATA = {
    ],
    "detail": [
     {
-     "text": "Volwassen mannetjes zijn van boven vaak blauwer grijs. Vrouwtjes zijn doorgaans groter en vaker bruingrijs. Kleur varieert per vogel. Bij juvenielen lijken de kleden van beide geslachten sterk op elkaar.",
+     "topic": "geslacht",
+     "text": "Volwassen mannetje: blauwgrijze bovendelen en donkergrijze oorstreek. Volwassen vrouwtje: bruiniger bovendelen, lichtere oorstreek en groter. Jonge mannetjes en vrouwtjes hebben hetzelfde kleed. Volgens Blasco-Zumeta zijn ze op grootte te sexen, maar alleen als de herkomst bekend is; de lengtes overlappen (man 48–61 cm, vrouw 58–64 cm). Een geschatte grootte in het veld is daarom onvoldoende voor een zekere geslachtsbepaling.",
      "sources": [
+      "BZ_HAVIK",
       "VB_HAVIK",
-      "NAT_HAVIK",
-      "BZ_HAVIK"
-     ],
-     "topic": "geslacht"
+      "VB_HVS"
+     ]
     },
     {
      "topic": "leeftijd",
-     "text": "Jong: bruin van boven, van onderen gestreept; volwassen: donkergrijs van boven, licht en fijn gebandeerd van onderen.",
+     "text": "Juveniel: bruin van boven met lichte veerranden, licht van onderen met donkere lengtestrepen, een zwakke lichte wenkbrauw en lichtgele iris. Volwassen: grijs van boven, fijne grijze dwarsbanden, duidelijke witte wenkbrauw en oranje tot rode iris.",
      "sources": [
+      "BZ_HAVIK",
       "VB_HAVIK",
       "VB_HVS"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "In de tweede herfst grijsbruin met nog versleten jeugdveren, bredere bruine dwarsbanden op de borst en een gele tot geeloranje iris. Volwassen vogels ruien na de broedtijd, meestal klaar in september.",
+     "sources": [
+      "BZ_HAVIK"
      ]
     }
    ],
@@ -8367,18 +9849,27 @@ const DATA = {
    "habitat": [
     {
      "kind": "voorkeur",
-     "text": "Bos met geschikte nestbomen naast open terrein om te jagen; steeds vaker ook in de stad.",
+     "text": "Bos met geschikte nestbomen naast open terrein om te jagen; broedt ook in grote stadsparken en jaagt steeds vaker in de stad. In de winter ook op open terrein zoals kwelders.",
      "sources": [
-      "VB_HAVIK"
+      "VB_HAVIK",
+      "SOV_HAVIK"
+     ]
+    },
+    {
+     "kind": "nederland",
+     "text": "Rond 1970 hooguit 100 paren op de hoge zandgronden; sinds ongeveer 1995 toename in West- en Noord-Nederland en afname op de hoge zandgronden.",
+     "sources": [
+      "SOV_HAVIK"
      ]
     }
    ],
    "status": [
     {
      "kind": "voorkomen",
-     "text": "Standvogel, jaarrond aanwezig.",
+     "text": "Vrij schaarse broedvogel en standvogel, jaarrond aanwezig.",
      "sources": [
-      "VB_HAVIK"
+      "VB_HAVIK",
+      "SOV_HAVIK"
      ]
     },
     {
@@ -8390,9 +9881,10 @@ const DATA = {
     },
     {
      "kind": "trend",
-     "text": "Sterk toegenomen sinds de jaren zestig, sinds 2010 licht afgenomen.",
+     "text": "Sterk toegenomen sinds de jaren zestig. Als broedvogel sinds 1990 significant toegenomen, maar de laatste 12 jaar significant afgenomen, vooral in Hoog-Nederland. In de winter sinds 1980 geen significante verandering, de laatste 12 jaar een afname.",
      "sources": [
-      "VB_HAVIK"
+      "VB_HAVIK",
+      "SOV_HAVIK"
      ]
     },
     {
@@ -8417,11 +9909,42 @@ const DATA = {
      "sources": [
       "VB_HAVIK"
      ]
+    },
+    {
+     "kind": "trek",
+     "text": "Standvogel die in de omgeving van de broedplaats blijft; gerichte doortrek is er niet of nauwelijks.",
+     "sources": [
+      "SOV_HAVIK",
+      "VB_HAVIK"
+     ]
     }
    ],
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "sources": [
+      "VB_HAVIK",
+      "SOV_HAVIK"
+     ],
+     "field": "Broedbiologie",
+     "source": "Vogelbescherming: meestal 3–4 eieren, broedduur 32–38 dagen, uitvliegen na 34–41 dagen. Sovon (telrichtlijnen): meestal 2–4 eieren, broedduur 37–39 dagen, nestjongenperiode rond 44 dagen.",
+     "app": "Vogelbeschermingwaarden; Sovon-broedduur valt deels binnen het bereik, de nestjongenperiode niet."
+    },
+    {
+     "sources": [
+      "BZ_HAVIK",
+      "ON_HAVIK"
+     ],
+     "field": "Wenkbrauw jonge Havik",
+     "source": "Blasco-Zumeta: juveniel met slechts een zwakke wenkbrauw (volwassen duidelijk wit). Oiseaux.net: juveniel met een duidelijke roomkleurige wenkbrauw.",
+     "app": "Zwakke lichte wenkbrauw (eigenaarakkoord B02-R1); verschil open (B03-4)."
+    }
+   ],
    "open": [
-    "Leeftijd en geslacht van de algemene vluchtfoto zijn niet beschreven bij de bron. De kaart toont deze foto met een neutraal label."
+    "Naam: Sovon (soortpagina 2670) en IOC gebruiken Astur gentilis – Eurasian Goshawk; de app en vogellijst-nederland.json gebruiken Accipiter gentilis – Northern Goshawk. Open (B02-5) voor een gezamenlijke controle van soortlijst, statussen en kaartkoppelingen.",
+    "Leeftijd en geslacht van de algemene vluchtfoto zijn niet beschreven bij de bron. De kaart toont deze foto met een neutraal label.",
+    "Nestjongenperiode Vogelbescherming 34–41 dagen tegen Sovon rond 44 dagen.",
+    "ANWB Vogelgids van Europa: soortpassage Havik (geslachten, leeftijden, vlucht, verschil met Sperwer) niet ingezien (NOT TESTED).",
+    "Soortkaart: kaartloze referentietoestand behouden; de GBIF-brondekking voor de Havik is in B02 niet getoetst (NOT TESTED)."
    ]
   },
   "sp009": {
@@ -8433,10 +9956,14 @@ const DATA = {
    },
    "keyMarks": [
     {
-     "text": "Zwarte kopkap en brede baardstreep.",
+     "text": "Volwassen: zwarte kopkap en brede baardstreep. Jong: bruine kop met een herkenbare, maar minder scherp afgetekende baardstreep en blauwgrijze snavelwas.",
      "reliability": "ondersteunend",
      "sources": [
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "LFU_WF",
+      "LBV_WF",
+      "BZ_SLECHT",
+      "ON_PER"
      ]
     },
     {
@@ -8486,25 +10013,31 @@ const DATA = {
     {
      "feature": "Kop, vleugels en staart (tegenover Havik)",
      "where": "Kop en silhouet",
-     "this": "Zwarte kopkap met brede donkere baardstreep; spitse vleugels met brede basis en een vrij korte staart",
-     "other": "Havik: duidelijke lichte wenkbrauwstreep, kop steekt ver uit, brede 'heupen' en een langere staart met afgeronde punt",
+     "this": "Volwassen: zwarte kopkap met brede donkere baardstreep. Jong: blauwgrijze snavelwas en oogring en een herkenbare, maar minder scherp afgetekende baardstreep. Spitse vleugels met brede basis en een vrij korte staart",
+     "other": "Havik: jong citroengele snavelwas en lichtgele iris; de wenkbrauw is volwassen duidelijk wit en bij jonge vogels zwak tot duidelijk (bronnen verschillen). Kop steekt ver uit, brede 'heupen' en een langere staart met afgeronde punt",
      "vs": [
       "sp007"
      ],
      "reliability": "ondersteunend",
-     "conditions": "Kop of silhouet goed zichtbaar",
-     "exceptions": "Jonge vogels van beide soorten zijn bruin en in de lengte gestreept; de streping onderscheidt ze niet. Formaat zonder referentie is lastig.",
+     "conditions": "Kop of silhouet goed zichtbaar; leeftijd meewegen",
+     "exceptions": "Jonge vogels van beide soorten zijn bruin en in de lengte gestreept; de streping onderscheidt ze niet. Gebruik de wenkbrauw van een jonge Havik alleen als aanvulling. Formaat zonder referentie is lastig.",
      "supporting": "Jachtwijze: stootduik of volhardende achtervolging; Havik vliegt langzamer en krachtiger, behalve tijdens een achtervolging",
      "sources": [
       "VB_SLECHT",
       "VB_HAVIK",
-      "VB_HVS"
+      "VB_HVS",
+      "BZ_HAVIK",
+      "ON_HAVIK",
+      "BZ_SLECHT",
+      "ON_PER",
+      "LFU_WF",
+      "LBV_WF"
      ]
     },
     {
      "feature": "Bouw en staart (tegenover Torenvalk)",
      "where": "Silhouet en kop",
-     "this": "Zware borst, brede baardstreep met kopkap, vrij korte staart",
+     "this": "Zware borst en vrij korte staart; volwassen met kopkap en brede baardstreep",
      "other": "Torenvalk: slanker, lange staart; bidt veel boven open terrein",
      "vs": [
       "sp008"
@@ -8547,7 +10080,7 @@ const DATA = {
     },
     {
      "id": "sp008",
-     "why": "Torenvalk is slanker, met lange staart, en bidt veel; Slechtvalk heeft een zware borst, brede baardstreep en een vrij korte staart.",
+     "why": "Torenvalk is slanker, met lange staart, en bidt veel; Slechtvalk heeft een zware borst, een vrij korte staart en als volwassen vogel een brede baardstreep.",
      "sources": [
       "VB_SLECHT",
       "VB_TOREN"
@@ -8563,27 +10096,36 @@ const DATA = {
     },
     {
      "id": "sp007",
-     "why": "Havik heeft een lichte wenkbrauwstreep, een kop die ver uitsteekt en een langere, afgeronde staart.",
+     "why": "Jonge Havik heeft een citroengele snavelwas en lichtgele iris; de wenkbrauw is volwassen duidelijk wit en bij jonge vogels zwak tot duidelijk (bronnen verschillen). Verder steekt de kop ver uit en is de staart langer en afgerond.",
      "sources": [
       "VB_SLECHT",
       "VB_HAVIK",
-      "VB_HVS"
+      "VB_HVS",
+      "BZ_HAVIK",
+      "ON_HAVIK"
      ]
     }
    ],
    "detail": [
     {
      "topic": "geslacht",
-     "text": "Het vrouwtje is forser dan het mannetje; geen kleurverschil beschreven. Aviandra toont geen geslachtslabels.",
+     "text": "Het vrouwtje is duidelijk forser dan het mannetje. Mannetjes zijn gemiddeld iets minder donker, maar dat is op zichzelf geen bruikbaar kenmerk. Aviandra toont geen geslachtslabels.",
      "sources": [
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "RSPB_PER",
+      "BZ_SLECHT"
      ]
     },
     {
      "topic": "leeftijd",
-     "text": "Jonge vogels bruin van boven en bruin gestreept van onderen.",
+     "text": "Jonge vogels zijn bruin van boven met smalle lichte veerranden en hebben een okerkleurige onderzijde met donkere lengtestrepen of druppelvlekken. De baardstreep is herkenbaar, maar minder scherp afgetekend dan bij volwassen vogels. Snavelwas en oogring zijn blauwgrijs, bij volwassen vogels geel. In de tweede herfst zitten soms nog bruine jeugdveren tussen de grijze volwassen veren op rug of vleugeldekveren.",
      "sources": [
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "BZ_SLECHT",
+      "ON_PER",
+      "RSPB_PER",
+      "LFU_WF",
+      "LBV_WF"
      ]
     },
     {
@@ -8653,9 +10195,10 @@ const DATA = {
    "habitat": [
     {
      "kind": "nederland",
-     "text": "Broedt in steden (gebouwen, torens) en op hoogspanningsmasten; buiten de broedtijd in open landschap.",
+     "text": "Broedt in steden, vooral in nestkasten op hoge gebouwen, en in open boerenland op oude kraaiennesten in hoogspanningsmasten; broeden in bomen of op de grond is uitzonderlijk. Buiten de broedtijd meestal in open landschap: boerenland, uiterwaarden en kwelders.",
      "sources": [
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "SOV_SLECHTVALK"
      ]
     }
    ],
@@ -8670,7 +10213,7 @@ const DATA = {
     },
     {
      "kind": "trend",
-     "text": "Het aantal broedvogels is sinds 1990 sterk toegenomen. In de laatste twaalf meetjaren was er geen duidelijke verandering in de broedtrend en namen de aantallen buiten het broedseizoen af. Vogelgriep is een waarschijnlijke oorzaak van de afname in recente winters.",
+     "text": "Het aantal broedvogels is sinds 1980 sterk toegenomen (minimaal een verdubbeling in 15 jaar). In de laatste twaalf meetjaren was er geen significante verandering in de broedtrend. Buiten het broedseizoen namen de aantallen vanaf 1989 toe, maar de laatste twaalf jaar af; vogelgriep is een waarschijnlijke oorzaak van de afname in recente winters. Staat van instandhouding gunstig.",
      "sources": [
       "VB_SLECHT",
       "SOV_SLECHTVALK"
@@ -8678,9 +10221,10 @@ const DATA = {
     },
     {
      "kind": "rodelijst",
-     "text": "Sinds 2017 niet meer op de Rode Lijst van broedvogels.",
+     "text": "Sinds 2017 niet meer op de Rode Lijst van broedvogels; Sovon vermeldt geen Rode Lijst-categorie.",
      "sources": [
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "SOV_SLECHTVALK"
      ]
     }
    ],
@@ -8694,14 +10238,18 @@ const DATA = {
     },
     {
      "kind": "broeden",
-     "text": "Bouwt geen eigen nest; één legsel van 2–4 eieren, broedduur 29–32 dagen, jongen vliegvlug na 35–42 dagen.",
+     "text": "Bouwt geen eigen nest; één legsel van 2–4 eieren, broedduur 29–32 dagen, jongen vliegvlug na 35–42 dagen. Bedelende jongen blijven soms maandenlang bij de nestplaats.",
      "sources": [
-      "VB_SLECHT"
+      "VB_SLECHT",
+      "SOV_SLECHTVALK"
      ]
     }
    ],
    "discrepancies": [],
-   "open": []
+   "open": [
+    "ANWB Vogelgids van Europa: soortpassage Slechtvalk (leeftijden, vlucht, verschil met Havik, Boomvalk en Torenvalk) niet ingezien (NOT TESTED).",
+    "Lichtere wenkbrauw bij jonge Slechtvalk: alleen gezien in een zoekfragment van Cornell (All About Birds), pagina niet volledig gelezen. Niet in de actieve uitleg."
+   ]
   },
   "sp016": {
    "summary": {
@@ -8790,13 +10338,14 @@ const DATA = {
      ],
      "reliability": "ondersteunend",
      "conditions": "Onderzijde goed zichtbaar, voldoende licht",
-     "exceptions": "Bij tegenlicht of een ongunstige hoek vallen flankstrepen en de kleur van de onderstaart weg.",
+     "exceptions": "Bij tegenlicht of een ongunstige hoek vallen flankstrepen en de kleur van de onderstaart weg. Jonge Grote Bonte Spechten hebben een doffer rode onderstaart dan volwassen vogels.",
      "supporting": "Koppatroon en rugtekening",
      "sources": [
       "VB_GBS",
       "VB_GBS_MBS",
       "VB_MBS",
-      "VB_KLEINE_BONTE_SPECHT"
+      "VB_KLEINE_BONTE_SPECHT",
+      "BZ_GBS"
      ]
     },
     {
@@ -8823,10 +10372,11 @@ const DATA = {
    "similar": [
     {
      "id": "sp020",
-     "why": "Een jonge Grote Bonte Specht met rood petje lijkt erop; het koppatroon, de onderstaart en de flanken beslissen.",
+     "why": "Een jonge Grote Bonte Specht met rood petje lijkt erop; koppatroon en flanken beslissen. De onderstaart is bij jonge vogels doffer rood en daardoor minder onderscheidend.",
      "sources": [
       "VB_GBS_MBS",
-      "VB_MBS"
+      "VB_MBS",
+      "BZ_GBS"
      ]
     },
     {
@@ -8841,18 +10391,27 @@ const DATA = {
    "detail": [
     {
      "topic": "geslacht",
-     "text": "Mannetje met rode vlek op het achterhoofd, vrouwtje zonder.",
+     "text": "Mannetje met rode vlek op het achterhoofd, vrouwtje met een egaal blauwzwart achterhoofd zonder rood.",
      "sources": [
       "VB_GBS",
-      "VB_GBS_MBS"
+      "VB_GBS_MBS",
+      "BZ_GBS"
      ]
     },
     {
      "topic": "leeftijd",
-     "text": "Pas uitgevlogen jongen hebben een volledig rode kruin.",
+     "text": "Pas uitgevlogen jongen hebben een volledig rode kruin met zwarte rand, een zwart achterhoofd en een dof rode onderstaart.",
      "sources": [
       "VB_GBS",
-      "VB_GBS_MBS"
+      "VB_GBS_MBS",
+      "BZ_GBS"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Na de jeugdrui, meestal voltooid in november, lijken jonge vogels op volwassen vogels. Tot het volgende voorjaar is alleen op een scherpe detailfoto contrast te zien tussen diepzwarte en doffere, juveniele vleugeldekveren.",
+     "sources": [
+      "BZ_GBS"
      ]
     }
    ],
@@ -8866,9 +10425,10 @@ const DATA = {
     },
     {
      "kind": "roffel",
-     "text": "Luid en vrij kort.",
+     "text": "Luid en vrij kort, ongeveer een seconde. Roffelt al vroeg in het voorjaar om het territorium af te bakenen.",
      "sources": [
-      "VB_GBS"
+      "VB_GBS",
+      "RSPB_GBS"
      ]
     }
    ],
@@ -8923,9 +10483,10 @@ const DATA = {
    "habitat": [
     {
      "kind": "voorkeur",
-     "text": "Overal met bomen: bos, park en tuin; vooral loof- en gemengd bos.",
+     "text": "Overal met bomen: bos, park en tuin; vooral loof- en gemengd bos. Ook boerenland met lanen en bosjes.",
      "sources": [
-      "VB_GBS"
+      "VB_GBS",
+      "SOV_GROTE_BONTE_SPECHT"
      ]
     }
    ],
@@ -8940,9 +10501,8 @@ const DATA = {
     },
     {
      "kind": "trend",
-     "text": "Het aantal broedvogels neemt sinds 1990 toe.",
+     "text": "Het aantal broedvogels neemt sinds 1990 toe, ook in de laatste 12 jaar. Wintervogels namen sinds 1980 toe, maar de laatste 12 jaar af.",
      "sources": [
-      "VB_GBS",
       "SOV_GROTE_BONTE_SPECHT"
      ]
     }
@@ -8957,49 +10517,99 @@ const DATA = {
     },
     {
      "kind": "broeden",
-     "text": "Eén legsel van 5–7 eieren vanaf april; broedduur 10–12 dagen, jongen 20–23 dagen in het nest.",
+     "text": "Eén legsel van meestal 5–7 eieren; eileg half april tot eind mei. Broedduur 10–12 dagen, jongen 20–23 dagen in het nest en daarna nog ongeveer 10 dagen gevoerd.",
      "sources": [
-      "VB_GBS"
+      "VB_GBS",
+      "SOV_GROTE_BONTE_SPECHT"
      ]
     }
    ],
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "sources": [
+      "VB_GBS",
+      "WT_GBS",
+      "DK_GBS",
+      "BZ_GBS"
+     ],
+     "field": "Lengte",
+     "source": "Vogelbescherming 23–26 cm; The Wildlife Trusts 21–23 cm; RSPB-veldgids 22–23 cm; Blasco-Zumeta & Heinze 20–25 cm.",
+     "app": "ca. 22–25 cm volgens kwaliteitsnorm §1.1 (gemiddelde van Vogelbescherming en The Wildlife Trusts); ongewijzigd."
+    },
+    {
+     "sources": [
+      "BTO_GBS"
+     ],
+     "field": "Gewicht",
+     "source": "BTO (Groot-Brittannië, ringgegevens): volwassen 78,7 g, 71–87 g (n=2113); juvenielen 76,9 g. Geen Nederlandse bron gevonden.",
+     "app": "70–98 g blijft staan: één uitgever met een andere populatie is volgens §1 geen grond om te wijzigen."
+    },
+    {
+     "sources": [
+      "VB_GBS",
+      "SOV_GROTE_BONTE_SPECHT",
+      "BTO_GBS"
+     ],
+     "field": "Broedduur en legsel",
+     "source": "Vogelbescherming en Sovon: broedduur 10–12 dagen; Vogelbescherming legsel meestal 5–7. BTO (Groot-Brittannië): broedduur 14–16 dagen, legsel 4–6.",
+     "app": "Nederlandse waarden van Vogelbescherming en Sovon."
+    },
+    {
+     "sources": [
+      "SOV_GROTE_BONTE_SPECHT",
+      "VB_GBS"
+     ],
+     "field": "Nieuwe nestholte",
+     "source": "Sovon: in ongeveer de helft van de gevallen een nieuw hol, kan ook jarenlang in een oud hol broeden. Vogelbescherming: gebruikt jaarlijks een nieuwe nestplek; voorkeur voor zachte houtsoorten zoals berk.",
+     "app": "Frequentie volgens Sovon; houtvoorkeur van Vogelbescherming opgenomen."
+    }
+   ],
    "open": []
   },
   "sp026": {
    "summary": {
     "text": "Beigebruine kraaiachtige met lichtblauw, zwart gebandeerd vleugelveld, brede zwarte baardstreep en in vlucht een opvallende witte stuit.",
     "sources": [
-     "VB_GAAI"
+     "VB_GAAI",
+     "RSPB_GAAI",
+     "BTO_GAAI"
     ]
    },
    "keyMarks": [
     {
-     "text": "Lichtblauw vleugelveld met fijne zwarte bandering.",
+     "text": "Lichtblauw vleugelveld met fijne zwarte bandering; bij gesloten vleugel het opvallendste kenmerk.",
      "reliability": "ondersteunend",
      "sources": [
-      "VB_GAAI"
+      "VB_GAAI",
+      "RSPB_GAAI",
+      "OIS_GAAI"
      ]
     },
     {
      "text": "Brede zwarte baardstreep, lichtgestreepte kruin.",
      "reliability": "ondersteunend",
      "sources": [
-      "VB_GAAI"
+      "VB_GAAI",
+      "RSPB_GAAI"
      ]
     },
     {
-     "text": "Witte stuit en zwarte staart, vooral in vlucht.",
+     "text": "Witte stuit en zwarte staart, vooral in vlucht en van achteren.",
      "reliability": "ondersteunend",
      "sources": [
-      "VB_GAAI"
+      "VB_GAAI",
+      "BTO_GAAI",
+      "RSPB_GAAI",
+      "OIS_GAAI"
      ]
     },
     {
-     "text": "Hese, schreeuwende roep.",
+     "text": "Hese, schreeuwende roep; vaak eerst gehoord, zittend lastig te zien.",
      "reliability": "ondersteunend",
      "sources": [
-      "VB_GAAI"
+      "VB_GAAI",
+      "BTO_GAAI",
+      "RSPB_GAAI"
      ]
     }
    ],
@@ -9009,7 +10619,7 @@ const DATA = {
      "feature": "Kleedpatroon",
      "where": "Hele vogel",
      "this": "Beigebruin met een blauw-zwart gebandeerd vleugelveld en een witte stuit.",
-     "other": "Pestvogel: zwart oogmasker en gele staartpunt. Hop: lange, neergebogen snavel en zwart-wit gebandeerde vleugels.",
+     "other": "Pestvogel heeft een zwart oogmasker en een gele staartpunt; Hop heeft een lange, neergebogen snavel en zwart-wit gebandeerde vleugels.",
      "vs": [
       "sp287",
       "sp256"
@@ -9054,14 +10664,23 @@ const DATA = {
    "detail": [
     {
      "topic": "geslacht",
-     "text": "Mannetje en vrouwtje lijken op elkaar.",
+     "text": "Mannetje en vrouwtje hebben hetzelfde kleed. Mannetjes zijn gemiddeld iets groter en zwaarder, maar de maten overlappen sterk; in het veld niet te onderscheiden.",
+     "sources": [
+      "BZH_GAAI",
+      "BTO_GAAI",
+      "OIS_GAAI"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Jonge Gaaien lijken sterk op volwassen vogels. De kruin is minder gestreept en het kleed vers en pluizig; alleen dichtbij te zien.",
      "sources": [
       "BZH_GAAI"
      ]
     },
     {
      "topic": "leeftijd",
-     "text": "Jonge Gaaien lijken al op volwassen vogels. De kruin is vaak minder gestreept en het kleed kan zachter ogen.",
+     "text": "Eerste herfst tot tweede voorjaar, beschreven bij vogels in de hand: de buitenste grote dekveer kan 7–9 zwarte bandjes hebben, tegenover 9–12 bij volwassen vogels; negen komt bij beide voor. De bandjes in het blauwe veld staan bij jonge vogels onregelmatiger. Kortere jeugddekveren zijn alleen een aanwijzing als behouden veren naast vernieuwde grote dekveren te zien zijn. Een scherpe foto kan helpen als de juiste veren zichtbaar zijn. Aanvullende aanwijzingen; geen leeftijdsbepaling op afstand.",
      "sources": [
       "BZH_GAAI"
      ]
@@ -9070,27 +10689,60 @@ const DATA = {
    "voice": [
     {
      "kind": "roep",
-     "text": "Hees en schreeuwend.",
+     "text": "Luide, hese schreeuw, vaak bij het wegvliegen of als alarm; veel andere dieren reageren erop.",
      "sources": [
-      "VB_GAAI"
+      "VB_GAAI",
+      "RSPB_GAAI",
+      "OIS_GAAI"
      ]
     },
     {
      "kind": "zang",
-     "text": "Gevarieerd, met veel imitaties.",
+     "text": "Zachte, gevarieerde zang met veel imitaties, zelden te horen. Bootst vooral de miauwende roep van de Buizerd na; een 'Buizerd' vanuit dekking in het bos kan een Gaai zijn.",
      "sources": [
-      "VB_GAAI"
+      "VB_GAAI",
+      "OIS_GAAI",
+      "BLKL_GAAI_2022"
      ]
     }
    ],
    "basis": {
     "size": {
-     "text": "Vogelbescherming noemt 32–36 cm lengte en 50–60 cm spanwijdte. The Wildlife Trusts geeft 34 cm en 55 cm als typische veldwaarden.",
+     "text": "Vogelbescherming noemt 32–36 cm lengte en 50–60 cm spanwijdte; RSPB 34–35 cm; Oiseaux.net 32–36 cm; Universiteit van Göteborg 32–35 cm en een spanwijdte van 54–58 cm (Zweedse context). Volwassen vogels wegen volgens BTO 144–189 g (5e–95e percentiel).",
      "sources": [
       "VB_GAAI",
-      "TWT_GAAI"
+      "RSPB_GAAI",
+      "OIS_GAAI",
+      "GU_GAAI",
+      "BTO_GAAI"
      ]
-    }
+    },
+    "biometrics": [
+     {
+      "field": "weight",
+      "unit": "g",
+      "display": "ca. 140–190 g",
+      "values": [
+       {
+        "source": "BTO_GAAI",
+        "min": 144,
+        "max": 189,
+        "note": "5e–95e percentiel, n=1113 volwassen"
+       },
+       {
+        "source": "OIS_GAAI",
+        "min": 140,
+        "max": 190
+       },
+       {
+        "source": "ODJ_GAAI",
+        "min": 140,
+        "max": 190
+       }
+      ],
+      "note": "Indicatie voor volwassen vogels. Gemiddelde 141,3–189,7 → ca. 140–190 g (stap 10 g). Een Nederlandse meetreeks ontbreekt."
+     }
+    ]
    },
    "habitat": [
     {
@@ -9099,19 +10751,27 @@ const DATA = {
      "sources": [
       "VB_GAAI"
      ]
+    },
+    {
+     "kind": "voorkeur",
+     "text": "Talrijkst in bosrijke streken, met de hoogste dichtheden in het oosten; ontbreekt vooral in boomloze landschappen. Sinds ongeveer 1975 uitgebreid over West- en Noord-Nederland.",
+     "sources": [
+      "SOV_GAAI"
+     ]
     }
    ],
    "status": [
     {
      "kind": "voorkomen",
-     "text": "Nederlandse Gaaien zijn jaarrond aanwezig. In het najaar zijn er soms invasies uit Oost-, Midden- of Noord-Europa.",
+     "text": "Nederlandse Gaaien zijn jaarrond aanwezig. In het najaar zijn er onregelmatig invasies uit Oost-, Midden- of Noord-Europa, gemiddeld eens in de acht jaar, met een piek in oktober.",
      "sources": [
-      "SOV_GAAI"
+      "SOV_GAAI",
+      "VB_GAAI"
      ]
     },
     {
      "kind": "aantal",
-     "text": "47.000–68.000 broedparen (2018–2020).",
+     "text": "Broedpopulatie 47.000–68.000 paren (2018–2020); geschat wintermaximum: 150.000–250.000 vogels (2012/13–2014/15).",
      "sources": [
       "SOV_GAAI"
      ]
@@ -9140,9 +10800,52 @@ const DATA = {
      ]
     }
    ],
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "sources": [
+      "VB_GAAI",
+      "SOV_GAAI",
+      "BTO_GAAI",
+      "OIS_GAAI"
+     ],
+     "field": "Legsel",
+     "source": "Vogelbescherming 5–7; Sovon meestal 4–6; BTO 4–5 (2–7); Oiseaux.net 5–7.",
+     "app": "'5–7' uit Vogelbescherming behouden."
+    },
+    {
+     "sources": [
+      "VB_GAAI",
+      "SOV_GAAI",
+      "BTO_GAAI"
+     ],
+     "field": "Nestjongperiode",
+     "source": "Vogelbescherming 19–21 dagen; Sovon 19–22; BTO 20–22,5 (18–25).",
+     "app": "19–21 dagen behouden."
+    },
+    {
+     "sources": [
+      "VB_GAAI",
+      "RSPB_GAAI",
+      "OIS_GAAI"
+     ],
+     "field": "Lengte",
+     "source": "Vogelbescherming 32–36 cm; RSPB 34–35; Oiseaux.net 32–36. Volgens §1.1 geeft het gemiddelde 32,7–35,7 → 'ca. 35–35 cm', een nietszeggende band.",
+     "app": "32–36 cm uit Vogelbescherming behouden; besluit open."
+    },
+    {
+     "sources": [
+      "SOV_GAAI",
+      "VB_GAAI"
+     ],
+     "field": "Trend",
+     "source": "Sovon-index: broedvogels vanaf 1990 significante toename, laatste 12 jaar geen verandering. Vogelbescherming: vanaf 1990 geen significante aantalsveranderingen.",
+     "app": "Sovon-indexlabels getoond."
+    }
+   ],
    "open": [
-    "Een afzonderlijk opnamevoorbeeld van de zachte zang met imitaties staat open."
+    "Een afzonderlijk opnamevoorbeeld van de zachte zang met imitaties staat open.",
+    "Lengte: §1.1 geeft een band zonder bereik. Spanwijdte: Vogelbescherming 50–60 cm en Universiteit van Göteborg 54–58 cm (Zweedse context, secundaire compilatie); 50–60 cm in de app behouden.",
+    "Kleedkenmerken van het tweede jaar zijn beschreven bij vogels in de hand; geen veldbron over zichtbaarheid op afstand (B20-3)."
    ]
   },
   "sp065": {
@@ -10785,10 +12488,11 @@ const DATA = {
   },
   "sp022": {
    "summary": {
-    "text": "Forse, geheel zwarte kraaiachtige met een krachtige zwarte snavel. Let voor het onderscheid van Roek ook op de leeftijd.",
+    "text": "Forse, geheel zwarte kraaiachtige met een krachtige, licht gebogen zwarte snavel met bevederde basis. Let voor het onderscheid van Roek ook op de leeftijd: een jonge Roek heeft nog een bevederde snavelbasis.",
     "sources": [
      "VB_ZKR",
-     "VB_ROEK",
+     "BTO_KRAAIEN_ID",
+     "BTO_ROEK_ID",
      "RSPB_ROEK"
     ]
    },
@@ -10827,22 +12531,28 @@ const DATA = {
      ],
      "reliability": "ondersteunend",
      "conditions": "Goed licht en een vrij zichtbare snavelbasis.",
-     "exceptions": "Een jonge Roek heeft nog geen bleke, kale basis.",
-     "supporting": "Let ook op de snavelvorm en het voorhoofd.",
+     "exceptions": "Een jonge Roek heeft tot laat in de winter of het voorjaar van het tweede kalenderjaar nog een bevederde snavelbasis. Toets dan drie kenmerken samen: snavelvorm (Roek dunner, rechter en spitser; Zwarte Kraai dikker, stomper en meer gebogen), kopprofiel (Roek steil voorhoofd en puntige kruin; Zwarte Kraai rond en plat) en dijen (Roek bevederd, Zwarte Kraai kaal).",
+     "supporting": "Eén kenmerk alleen is bij een jonge Roek niet genoeg.",
      "sources": [
       "VB_ZKR",
       "VB_ROEK",
-      "RSPB_ROEK"
+      "VB_ZKR_RAAF",
+      "RSPB_ROEK",
+      "BTO_ROEK_ID",
+      "BG_ROEK_ZKR"
      ]
     }
    ],
    "similar": [
     {
      "id": "sp024",
-     "why": "Vergelijk de snavelbasis en bouw, vooral bij volwassen vogels.",
+     "why": "Volwassen Roek heeft een bleke, kale snavelbasis. Bij een jonge Roek is de basis nog bevederd: toets dan snavelvorm, kopprofiel en dijbevedering samen.",
      "sources": [
       "VB_ROEK",
-      "RSPB_ROEK"
+      "VB_ZKR_RAAF",
+      "RSPB_ROEK",
+      "BTO_ROEK_ID",
+      "BG_ROEK_ZKR"
      ]
     },
     {
@@ -10855,36 +12565,82 @@ const DATA = {
     },
     {
      "id": "sp027",
-     "why": "Bij goed zicht op de staart in vlucht toont een Raaf een wigvormige staart. Bij de Zwarte Kraai is de staartrand hoekiger.",
+     "why": "Een Raaf is duidelijk groter met een enorme, zware snavel. In vlucht heeft een Raaf een lange, ruitvormige staart en lange, relatief smalle vleugels; de Zwarte Kraai heeft een staart met hoekige tot licht afgeronde rand en kortere, bredere vleugels.",
      "sources": [
-      "VB_ZKR"
+      "VB_ZKR_RAAF",
+      "VB_ZKR",
+      "BTO_KRAAIEN_ID"
      ]
     }
    ],
    "detail": [
     {
-     "text": "Mannetje en vrouwtje lijken op elkaar. Ook jonge vogels kunnen er sterk op lijken.",
+     "topic": "geslacht",
+     "text": "Mannetje en vrouwtje hebben hetzelfde kleed en zijn in het veld niet te onderscheiden. Mannetjes zijn gemiddeld iets groter, maar de vleugellengtes overlappen sterk: vleugellengte alleen geeft geen betrouwbare geslachtsbepaling.",
      "sources": [
+      "LCJ_ZKR_2022",
+      "BZH_ZKR",
+      "LPO_ZKR",
       "RSPB_ZKR"
-     ],
-     "topic": "geslacht"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Een jonge Zwarte Kraai is zwart zonder glans, met losser kleed, een grijzige iris en een rode tot roze mondholte die bij het bedelen goed te zien is. Volwassen vogels zijn glanzend zwart met een donker oog.",
+     "sources": [
+      "BZH_ZKR",
+      "LPO_ZKR",
+      "OIS_ZKR"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Na de gedeeltelijke jeugdrui, tot het voorjaar van het tweede kalenderjaar: vernieuwde glanzend zwarte lichaams- en dekveren tegen behouden doffe, bruinzwarte en versleten slagpennen en staartveren. Dichtbij bij goed licht of op een scherpe foto zichtbaar; in de hand ook roze delen aan de binnenkant van de bovensnavel. Volwassen vogels hebben geen ruigrens.",
+     "sources": [
+      "BZH_ZKR",
+      "BG_ROEK_ZKR"
+     ]
+    },
+    {
+     "topic": "kleed",
+     "text": "Vers kleed glanst blauwgroen; door slijtage wordt het zwart doffer en bruiner. Stadsjongen hebben soms lichtere vleugelveren door slechte voeding. Een bruine tint zegt dus niet altijd iets over de leeftijd.",
+     "sources": [
+      "OIS_ZKR",
+      "LPO_ZKR",
+      "BTO_KRAAIEN_ID"
+     ]
+    },
+    {
+     "topic": "vlucht",
+     "text": "Kortere, bredere vleugels dan een Raaf en een hoekige tot licht afgeronde staart; vliegt recht en vrij laag met trage vleugelslagen. Een Raaf heeft een lange, ruitvormige staart, lange, smallere vleugels en een diepere vleugelslag. Een jonge Roek heeft smallere vleugels met een bijna rechte achterrand.",
+     "sources": [
+      "BTO_KRAAIEN_ID",
+      "RSPB_ZKR",
+      "VB_ZKR",
+      "VB_ZKR_RAAF",
+      "BG_ROEK_ZKR"
+     ]
     }
    ],
    "voice": [
     {
-     "text": "Lage, krassende roep.",
+     "text": "Laag, indringend en schor gekras, vaak een paar keer achter elkaar; daarnaast diverse andere roepen.",
      "sources": [
-      "VB_ZKR"
+      "VB_ZKR",
+      "OIS_ZKR",
+      "LPO_ZKR"
      ],
      "kind": "roep"
     }
    ],
    "basis": {
     "size": {
-     "text": "Indicatieve lengte ca. 45–50 cm en spanwijdte ca. 90–100 cm.",
+     "text": "Indicatieve lengte ca. 45–50 cm, spanwijdte ca. 90–100 cm en gewicht van volwassen vogels ca. 410–610 g.",
      "sources": [
       "VB_ZKR",
-      "RSPB_CORVIDS"
+      "RSPB_CORVIDS",
+      "LPO_ZKR",
+      "BTO_ZKR"
      ]
     },
     "biometrics": [
@@ -10902,8 +12658,24 @@ const DATA = {
         "source": "RSPB_CORVIDS",
         "min": 45,
         "max": 47
+       },
+       {
+        "source": "LPO_ZKR",
+        "min": 44,
+        "max": 51
+       },
+       {
+        "source": "BZH_ZKR",
+        "min": 43,
+        "max": 47
+       },
+       {
+        "source": "OIS_ZKR",
+        "min": 48,
+        "max": 53
        }
-      ]
+      ],
+      "note": "Gemiddelde van Vogelbescherming 44–51, RSPB 45–47, LPO 44–51, Blasco-Zumeta & Heinze 43–47 en Oiseaux.net 48–53: 44,8–49,8 → ca. 45–50 cm (stap 5 cm); weergave ongewijzigd."
      },
      {
       "field": "wingspan",
@@ -10919,23 +12691,62 @@ const DATA = {
         "source": "RSPB_CORVIDS",
         "min": 93,
         "max": 104
+       },
+       {
+        "source": "LPO_ZKR",
+        "min": 93,
+        "max": 104
+       },
+       {
+        "source": "OIS_ZKR",
+        "min": 92,
+        "max": 100
        }
-      ]
+      ],
+      "note": "Gemiddelde van Vogelbescherming 84–100, RSPB 93–104, LPO 93–104 en Oiseaux.net 92–100: 90,5–102 → ca. 90–100 cm (stap 5 cm); weergave ongewijzigd."
+     },
+     {
+      "field": "weight",
+      "unit": "g",
+      "display": "ca. 410–610 g",
+      "values": [
+       {
+        "source": "BTO_ZKR",
+        "min": 410,
+        "max": 610,
+        "note": "5e–95e percentiel, n=51 volwassen"
+       },
+       {
+        "source": "LPO_ZKR",
+        "min": 400,
+        "max": 600
+       }
+      ],
+      "excluded": [
+       {
+        "source": "OIS_ZKR",
+        "min": 570,
+        "max": 600,
+        "reason": "Smal bereik zonder steekproef of geslacht; ligt grotendeels boven het BTO-gemiddelde van 509 g uit ringgegevens (n=51)."
+       }
+      ],
+      "note": "Indicatie voor volwassen vogels. BTO geeft 410–610 g als 5e–95e percentiel van 51 volwassen vogels (gemiddeld 508,7 g; juvenielen gemiddeld 429,2 g); LPO 400–600 g. Gemiddelde 405–605 → ca. 410–610 g (stap 10 g). Een Nederlandse meetreeks ontbreekt. Eerdere 370–650 g zonder herleidbare bron vervangen."
      }
     ]
    },
    "habitat": [
     {
-     "text": "Komt in Nederland voor in open en halfopen land, aan bosranden, in parken en in bebouwd gebied.",
+     "text": "Komt in heel Nederland voor: akkers, weiden, parken, bosranden en bebouwd gebied. Broedt in (half)open landschap met bomen; in bossen meestal alleen aan de rand. De hoogste dichtheden liggen in kleinschalig boerenland.",
      "sources": [
-      "VB_ZKR"
+      "VB_ZKR",
+      "SOV_ZWARTE_KRAAI"
      ],
      "kind": "nederland"
     }
    ],
    "status": [
     {
-     "text": "Een algemene broedvogel die jaarrond aanwezig is in Nederland.",
+     "text": "Een talrijke broedvogel die het hele jaar aanwezig is. Nederlandse vogels zijn standvogels; sommige jonge vogels zwerven wat rond.",
      "sources": [
       "VB_ZKR",
       "SOV_ZWARTE_KRAAI"
@@ -10944,14 +12755,22 @@ const DATA = {
     },
     {
      "kind": "aantal",
-     "text": "57.000–96.000 broedparen (2018–2020).",
+     "text": "57.000–96.000 broedparen (2018–2020). Geschat wintermaximum 200.000–400.000 vogels (2012/13–2014/15).",
+     "sources": [
+      "SOV_ZWARTE_KRAAI",
+      "VB_ZKR"
+     ]
+    },
+    {
+     "kind": "trend",
+     "text": "Broedvogels: geen significante verandering sinds 1990 en in de laatste twaalf jaar.",
      "sources": [
       "SOV_ZWARTE_KRAAI"
      ]
     },
     {
      "kind": "trend",
-     "text": "Sinds 1990 en in de laatste twaalf meetjaren is geen duidelijke verandering in het aantal broedvogels aangetoond.",
+     "text": "Wintervogels: significante afname van minder dan 5% per jaar sinds 1980.",
      "sources": [
       "SOV_ZWARTE_KRAAI"
      ]
@@ -10959,28 +12778,117 @@ const DATA = {
    ],
    "life": [
     {
-     "text": "Nestelt doorgaans hoog in bomen en soms in hoogspanningsmasten.",
+     "text": "Broedt van eind maart tot juni; één legsel van meestal 4 eieren, doorgaans 3–6; broedduur 17–22 dagen, jongen 30–36 dagen in het nest en daarna nog ongeveer vijf weken gevoerd.",
      "sources": [
-      "VB_ZKR"
+      "VB_ZKR",
+      "SOV_ZWARTE_KRAAI"
      ],
      "kind": "broeden"
     },
     {
-     "text": "Alleseter die onder meer insecten, zaden en aas benut.",
+     "text": "Vrij groot nest van twijgen en takken, verstevigd met modder en zacht bekleed; hoog in een boom, soms in een hoogspanningsmast.",
      "sources": [
-      "VB_ZKR"
+      "VB_ZKR",
+      "LPO_ZKR"
+     ],
+     "kind": "nest"
+    },
+    {
+     "text": "Alleseter: aas, zwerfafval, insecten, zaden en noten; in het voorjaar ook eieren en jongen van andere vogels.",
+     "sources": [
+      "VB_ZKR",
+      "LPO_ZKR",
+      "OIS_ZKR"
      ],
      "kind": "voedsel"
+    },
+    {
+     "text": "Broedparen zijn territoriaal. Buiten het broedseizoen, en bij vogels zonder territorium, vaak in groepen; slaapt dan gezamenlijk in bomen, geregeld met andere kraaiachtigen.",
+     "sources": [
+      "VB_ZKR",
+      "LPO_ZKR",
+      "OIS_ZKR"
+     ],
+     "kind": "gedrag"
     }
    ],
-   "discrepancies": []
+   "discrepancies": [
+    {
+     "sources": [
+      "VB_ZKR",
+      "BTO_ZKR",
+      "OIS_ZKR"
+     ],
+     "field": "Nestjongperiode",
+     "source": "Vogelbescherming: 30–36 dagen in het nest. BTO: uitvliegen na 28,5–29,5 dagen. Oiseaux.net: ca. 6 weken.",
+     "app": "30–36 dagen uit de Nederlandse bron behouden; Britse en Franse waarden hier vermeld."
+    },
+    {
+     "sources": [
+      "VB_ZKR",
+      "BTO_ZKR"
+     ],
+     "field": "Broedduur",
+     "source": "Vogelbescherming: 17–22 dagen. BTO: 18–20 dagen.",
+     "app": "17–22 dagen uit de Nederlandse bron behouden."
+    },
+    {
+     "sources": [
+      "VB_ZKR",
+      "SOV_ZWARTE_KRAAI",
+      "LPO_ZKR",
+      "OIS_ZKR",
+      "BTO_ZKR"
+     ],
+     "field": "Legsel",
+     "source": "Vogelbescherming: meestal zo'n 4. Sovon: meestal 3–6. LPO: 3–5. Oiseaux.net: 3–5, meestal 4. BTO: 3–4.",
+     "app": "'Meestal 4 eieren, doorgaans 3–6' uit de Nederlandse bronnen (eigenaarbesluit B16-R1)."
+    },
+    {
+     "sources": [
+      "VB_ZKR",
+      "BTO_KRAAIEN_ID"
+     ],
+     "field": "Staartvorm",
+     "source": "Vogelbescherming: hoekige staart. BTO: in vlucht licht afgeronde staart.",
+     "app": "'hoekig tot licht afgerond'; in beide gevallen niet wigvormig zoals bij Raaf."
+    },
+    {
+     "sources": [
+      "BTO_ZKR",
+      "LPO_ZKR",
+      "OIS_ZKR"
+     ],
+     "field": "Gewicht",
+     "source": "BTO 410–610 g (n=51); LPO 400–600 g; Oiseaux.net 570–600 g.",
+     "app": "ca. 410–610 g uit BTO en LPO; Oiseaux.net uitgesloten met reden."
+    },
+    {
+     "sources": [
+      "BZH_ZKR",
+      "LCJ_ZKR_2022"
+     ],
+     "field": "Geslacht",
+     "source": "Blasco-Zumeta & Heinze: alleen extreme vleugellengte (man >335 mm, vrouw <300 mm). Lequitte-Charransol e.a. 2022 (DNA, eerste kalenderjaar, Parijs): bereiken overlappen sterk, vleugellengte alleen 78% juist.",
+     "app": "Geen vleugelgrenzen in de app; alleen dat vleugellengte alleen geen betrouwbare geslachtsbepaling geeft."
+    },
+    {
+     "sources": [
+      "SOV_ZWARTE_KRAAI"
+     ],
+     "field": "Wintertrend laatste 12 jaar",
+     "source": "Lezing Claude (10 en 11-12-2026): geen significante aantalsverandering. Onafhankelijke controle: significante afname <5% per jaar.",
+     "app": "Betwist; niet getoond. Alleen de trend vanaf 1980 is zichtbaar."
+    }
+   ]
   },
   "sp025": {
    "summary": {
     "text": "Compacte kraaiachtige met een relatief korte snavel. Bij volwassen vogels vallen vaak de lichte iris en het grijze achterhoofd op.",
     "sources": [
      "VB_KAUW",
-     "RSPB_KAUW"
+     "RSPB_KAUW",
+     "BTO_KAUW"
     ]
    },
    "keyMarks": [
@@ -10988,7 +12896,9 @@ const DATA = {
      "text": "Grijze nek en grijs achterhoofd bij volwassen vogels.",
      "sources": [
       "VB_KAUW",
-      "RSPB_KAUW"
+      "RSPB_KAUW",
+      "BTO_KAUW",
+      "MNHN_KAUW"
      ],
      "reliability": "ondersteunend"
     },
@@ -10996,14 +12906,25 @@ const DATA = {
      "text": "Opvallend lichte iris bij volwassen vogels.",
      "sources": [
       "VB_KAUW",
-      "RSPB_KAUW"
+      "RSPB_KAUW",
+      "BTO_KAUW",
+      "MNHN_KAUW"
      ],
      "reliability": "ondersteunend"
     },
     {
      "text": "Compacte bouw en relatief korte, donkere snavel.",
      "sources": [
-      "VB_KAUW"
+      "VB_KAUW",
+      "RSPB_KAUW"
+     ],
+     "reliability": "ondersteunend"
+    },
+    {
+     "text": "Snellere vleugelslagen dan Zwarte Kraai en Roek, vaak in dichtere groepen.",
+     "sources": [
+      "VB_KAUW",
+      "RSPB_KAUW"
      ],
      "reliability": "ondersteunend"
     }
@@ -11018,13 +12939,15 @@ const DATA = {
       "sp022"
      ],
      "reliability": "ondersteunend",
-     "conditions": "Goed zicht op de kop en voldoende licht.",
-     "exceptions": "Jonge Kauwen zijn bruiner en hebben donkerdere ogen.",
+     "conditions": "Goed zicht op de kop en voldoende licht. Op afstand oogt de Kauw geheel zwart.",
+     "exceptions": "Jonge Kauwen zijn bruiner, met zwakker grijs op de nek en een donkerdere iris.",
      "supporting": "Let op de korte snavel en het compacte silhouet.",
      "sources": [
       "VB_KAUW",
       "VB_ZKR",
-      "RSPB_KAUW"
+      "RSPB_KAUW",
+      "MNHN_KAUW",
+      "OIS_KAUW"
      ]
     }
    ],
@@ -11040,35 +12963,64 @@ const DATA = {
    ],
    "detail": [
     {
-     "text": "Juvenielen zijn doorgaans bruiner en hebben een donkerder iris dan volwassen vogels.",
+     "text": "Jonge Kauwen zijn doffer en bruiner, met zwakker, minder contrastrijk grijs op nek en kruin. De iris ontwikkelt zich met de leeftijd: bij jonge vogels kan die blauwig zijn, daarna dofbruin, en wordt hij geleidelijk lichter tot het zilverwit van volwassen vogels. Gebruik de iriskleur als aanvullende aanwijzing, niet als exacte leeftijd.",
      "sources": [
-      "RSPB_KAUW"
+      "BTO_KAUW_BT",
+      "RSPB_KAUW",
+      "BTO_KAUW",
+      "MNHN_KAUW",
+      "BZH_KAUW"
      ],
      "topic": "leeftijd"
     },
     {
-     "text": "Mannetje en vrouwtje lijken op elkaar.",
+     "text": "Eerste herfst tot tweede voorjaar: behouden doffe, zwartbruine vleugel- en staartveren kunnen contrasteren met vernieuwde, glanzend zwarte kleine vleugeldekveren en lichaamsveren; slag- en staartpennen zijn vaak versleten. Volwassen vogels hebben een vers, glanzend zwart kleed zonder ruigrens. Aanvullend kenmerk, alleen bij goed zicht.",
      "sources": [
-      "RSPB_KAUW"
+      "BZH_KAUW"
+     ],
+     "topic": "leeftijd"
+    },
+    {
+     "text": "Mannetje en vrouwtje hebben hetzelfde kleed. Mannetjes zijn gemiddeld iets zwaarder en langvleugeliger, maar de maten overlappen sterk.",
+     "sources": [
+      "RSPB_KAUW",
+      "ODJ_KAUW",
+      "BTO_KAUW",
+      "MNHN_KAUW",
+      "BZH_KAUW"
      ],
      "topic": "geslacht"
+    },
+    {
+     "text": "Wintergasten uit Scandinavië en Oost-Europa kunnen een lichtere nek hebben. Sommige wintergasten hebben een lichte of witte halsvlek. Dat kenmerk varieert, overlapt tussen Noordse en Russische Kauwen en kan bij vrouwtjes, eerstejaars en in versleten kleed ontbreken; zonlicht en houding beïnvloeden hoe het oogt. Gebruik de halsvlek alleen als aanwijzing. Nederlandse broedvogels hebben in de winter geen lichte halsvlek; in het voorjaar kan door slijtage een smalle lichte lijn verschijnen.",
+     "sources": [
+      "DB_KAUW_2003",
+      "VOOUS_KAUW_1960",
+      "SOV_KAUW"
+     ],
+     "topic": "kleed"
     }
    ],
    "voice": [
     {
-     "text": "Korte, scherpe contactroep, vaak weergegeven als “ka”.",
+     "text": "Zeer gevarieerd. Meest kenmerkend is een korte, harde, explosieve roep, weergegeven als “ka!” of “tsjak”. Kraast niet zoals Zwarte Kraai en Roek.",
      "sources": [
-      "VB_KAUW"
+      "VB_KAUW",
+      "RSPB_KAUW",
+      "OIS_KAUW"
      ],
      "kind": "contactroep"
     }
    ],
    "basis": {
     "size": {
-     "text": "Vogelbescherming noemt 30–34 cm lengte en 64–73 cm spanwijdte. Kent Wildlife Trust noemt 33–34 cm en een spanwijdte van 70 cm.",
+     "text": "Lengte ca. 30–35 cm (Vogelbescherming 30–34, LPO 33–34, MNHN 30–31, Oiseaux.net 34–39). Spanwijdte ca. 65–75 cm (Vogelbescherming 64–73, LPO 67–74). Volwassen vogels wegen volgens BTO 196–265 g.",
      "sources": [
       "VB_KAUW",
-      "KWT_KAUW"
+      "LPO_KAUW",
+      "MNHN_KAUW",
+      "OIS_KAUW",
+      "BTO_KAUW"
      ]
     }
    },
@@ -11077,6 +13029,13 @@ const DATA = {
      "text": "Veel in bebouwd gebied, ook in kleinschalig cultuurlandschap en bij geschikte holten elders.",
      "sources": [
       "VB_KAUW"
+     ],
+     "kind": "nederland"
+    },
+    {
+     "text": "Broedt door het hele land, het talrijkst in oudere stadswijken en kleinschalig boerenland; grote aaneengesloten bossen worden gemeden.",
+     "sources": [
+      "SOV_KAUW"
      ],
      "kind": "nederland"
     }
@@ -11092,14 +13051,21 @@ const DATA = {
     },
     {
      "kind": "aantal",
-     "text": "100.000–150.000 broedparen (2018–2020).",
+     "text": "Broedpopulatie 100.000–150.000 paren (2018–2020); geschat wintermaximum: 300.000–500.000 vogels (2012/13–2014/15).",
      "sources": [
       "SOV_KAUW"
      ]
     },
     {
      "kind": "trend",
-     "text": "Het aantal broedvogels nam af sinds 1990 en ook in de laatste twaalf meetjaren.",
+     "text": "Broedvogels: significante afname vanaf 2007 en in de laatste twaalf jaar (minder dan 5% per jaar).",
+     "sources": [
+      "SOV_KAUW"
+     ]
+    },
+    {
+     "kind": "trend",
+     "text": "Niet-broedvogels: geen significante verandering vanaf 1980, wel een significante afname in de laatste twaalf jaar (minder dan 5% per jaar).",
      "sources": [
       "SOV_KAUW"
      ]
@@ -11121,9 +13087,87 @@ const DATA = {
      "kind": "voedsel"
     }
    ],
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "sources": [
+      "VB_KAUW",
+      "LPO_KAUW",
+      "MNHN_KAUW",
+      "OIS_KAUW"
+     ],
+     "field": "Lengte",
+     "source": "Vogelbescherming 30–34 cm; LPO 33–34; MNHN 30–31; Oiseaux.net 34–39.",
+     "app": "ca. 30–35 cm volgens §1.1 (gemiddeld 32–34,5)."
+    },
+    {
+     "sources": [
+      "BTO_KAUW",
+      "LPO_KAUW",
+      "MNHN_KAUW",
+      "OIS_KAUW"
+     ],
+     "field": "Gewicht",
+     "source": "BTO volwassen 196–265 g (n=764); LPO 220–270; MNHN 224–257 (vrouw 193–250); Oiseaux.net 220–270. Oude app-waarde 136–265 g zonder bron.",
+     "app": "ca. 220–270 g; geldt voor volwassen vogels."
+    },
+    {
+     "sources": [
+      "VB_KAUW",
+      "SOV_KAUW",
+      "BTO_KAUW",
+      "OIS_KAUW"
+     ],
+     "field": "Legsel",
+     "source": "Vogelbescherming 3–8, meestal 4; Sovon meestal 4–7; BTO 4–5 (2–9); Oiseaux.net gem. 4 (3–8).",
+     "app": "'3–8, meestal 4' uit Vogelbescherming behouden."
+    },
+    {
+     "sources": [
+      "VB_KAUW",
+      "SOV_KAUW",
+      "BTO_KAUW"
+     ],
+     "field": "Broedduur",
+     "source": "Vogelbescherming 17–19 dagen; Sovon 16–19; BTO ca. 20 (16–23,5).",
+     "app": "17–19 dagen behouden."
+    },
+    {
+     "sources": [
+      "BTO_KAUW",
+      "BTO_KAUW_BT",
+      "RSPB_KAUW",
+      "MNHN_KAUW",
+      "OIS_KAUW",
+      "LPO_KAUW",
+      "ODJ_KAUW"
+     ],
+     "field": "Iriskleur",
+     "source": "Volwassen: BTO zilvergeel, RSPB licht blauwgrijs, MNHN en Oiseaux.net wit, LPO lichtgrijs. Jong: BTO blauw, MNHN blauwgrijs, Oiseaux.net blauwig, RSPB donkerder, Oiseaux des jardins donker. BTO Bird Table beschrijft een ontwikkeling: blauwig, dan dofbruin, dan langzaam lichter tot zilverwit op een leeftijd van een jaar of ouder.",
+     "app": "Volwassen 'zilverwit tot lichtgrijs'; bij jonge vogels de ontwikkeling blauwig → dofbruin → geleidelijk lichter, als aanvullende aanwijzing zonder exacte leeftijd."
+    },
+    {
+     "sources": [
+      "SOV_KAUW",
+      "VB_KAUW"
+     ],
+     "field": "Trend",
+     "source": "Sovon-index: broedvogels significante afname vanaf 2007. Sovon-tekst: landelijke stand al tientallen jaren vrijwel stabiel. Vogelbescherming: vanaf 1990 geen significante verandering, eerder afnemend.",
+     "app": "Sovon-indexlabels getoond; tekstverschil hier vermeld."
+    },
+    {
+     "sources": [
+      "DB_KAUW_2003",
+      "VOOUS_KAUW_1960"
+     ],
+     "field": "Halsvlek wintergasten",
+     "source": "Voous 1960: witte halvemaanvlek bij Oost-Europese vogels (Erp, 1948–1949), bij Scandinavische zelden. Offereins 2003: variabel en overlappend tussen monedula en soemmerringii, kan ontbreken bij vrouwtjes, eerstewinters en versleten kleed; alleen adulte mannetjes in vers kleed duidelijk te scheiden.",
+     "app": "'Sommige wintergasten hebben een lichte of witte halsvlek'; alleen als aanwijzing, geen ondersoortbepaling."
+    }
+   ],
    "open": [
-    "Een close-up met meer detail van de jonge vogel en een afzonderlijke alarmroep kunnen de kaart verder aanvullen."
+    "Een close-up met meer detail van de jonge vogel en een afzonderlijke alarmroep kunnen de kaart verder aanvullen.",
+    "Iris: de ontwikkeling is beschreven (BTO Bird Table), maar zonder maanden of leeftijdsgrenzen per stadium; Blasco-Zumeta & Heinze tonen de iris per leeftijd alleen in beeld (p. 2), zonder tekst.",
+    "Kleedcontrast eerste herfst tot tweede voorjaar: beschreven voor vogels in de hand (Blasco-Zumeta & Heinze); geen veldbron over zichtbaarheid op afstand of in vlucht."
    ]
   },
   "sp054": {
@@ -12756,10 +14800,18 @@ const DATA = {
      "reliability": "ondersteunend"
     },
     {
-     "text": "Juveniel met doffere kap en vaak gelig getinte wangen.",
+     "text": "Juveniel met doffe, matzwarte kap, gelig getinte wangen en een zwakke buikstreep.",
      "sources": [
-      "CLO_KOOL",
-      "BZH_KOOL"
+      "BZH_KOOL",
+      "OIS_KOOL"
+     ],
+     "reliability": "ondersteunend"
+    },
+    {
+     "text": "Witte buitenste staartpennen, in vlucht zichtbaar; geen andere mees heeft die.",
+     "sources": [
+      "VB_KOOL",
+      "VB_ZWARTE_MEES"
      ],
      "reliability": "ondersteunend"
     }
@@ -12807,7 +14859,7 @@ const DATA = {
    ],
    "detail": [
     {
-     "text": "Mannetje: brede zwarte middenstreep die tussen de poten uitloopt in een brede zwarte vlek, brede zwarte halszijband en glanzende kap. Vrouwtje: smallere streep zonder brede achterbuikvlek, smallere halszijband en mattere kap. Betrouwbaar pas na de eerste rui; enkele procenten blijven tussenvorm en worden niet gesekst.",
+     "text": "Mannetje: brede zwarte middenstreep die tussen de poten uitloopt in een brede zwarte vlek, brede zwarte halszijband en glanzende kap. Vrouwtje: smallere streep zonder brede achterbuikvlek, smallere halszijband en mattere kap. Bruikbaar na de jeugdrui, bij goed zicht op borst en buik; enkele procenten blijven tussenvorm en worden niet gesekst.",
      "sources": [
       "VB_KOOL",
       "OTT_KOOL",
@@ -12817,57 +14869,90 @@ const DATA = {
     },
     {
      "topic": "leeftijd",
-     "text": "Jonge Koolmezen hebben vaak gelig getinte wangen en een doffere kop dan volwassen vogels. Bij twijfel blijft het geslacht open.",
+     "text": "Jonge Koolmezen hebben een doffe kop, gelige wangen zonder volledige zwarte onderrand en een zwakke buikstreep; ze zijn niet op het kleed te seksen. Eerste herfst tot tweede voorjaar: ruigrens tussen de vernieuwde, blauwgerande grote dekveren en de behouden, grijsgerande handpendekveren; de grote dekveren worden meestal allemaal vernieuwd, soms ontstaat een ruigrens binnen die groep (in de hand, aanvullend).",
      "sources": [
-      "BZH_KOOL"
+      "BZH_KOOL",
+      "OIS_KOOL",
+      "OTT_KOOL"
      ]
     }
    ],
    "voice": [
     {
-     "text": "Ritmische zang met veel varianten. De soort heeft uiteenlopende roepen.",
+     "text": "Eenvoudige, ritmische zangstrofe van twee of drie lettergrepen, in veel variaties. Zeer veel verschillende roepen.",
      "sources": [
-      "VB_KOOL"
+      "VB_KOOL",
+      "OIS_KOOL"
      ],
      "kind": "zang"
     }
    ],
    "basis": {
     "size": {
-     "text": "Vogelbescherming noemt 13,5–15 cm lengte. RSPB geeft 14 cm en een spanwijdte van 24 cm als typische waarden.",
+     "text": "Vogelbescherming noemt 13,5–15 cm lengte; Oiseaux.net en Blasco-Zumeta & Heinze 12–14 cm. Oiseaux.net geeft een spanwijdte van 23–26 cm en 16–21 g; BTO geeft voor 42.606 volwassen vogels een 5e–95e percentiel van 16,6–20,8 g (VK). RSPB noemt 14 cm en 24 cm als typische waarden.",
      "sources": [
       "VB_KOOL",
+      "OIS_KOOL",
+      "BZH_KOOL",
+      "BTO_KOOL",
       "RSPB_KOOL"
      ]
-    }
+    },
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 13–14 cm",
+      "values": [
+       {
+        "source": "VB_KOOL",
+        "min": 13.5,
+        "max": 15
+       },
+       {
+        "source": "OIS_KOOL",
+        "min": 12,
+        "max": 14
+       },
+       {
+        "source": "BZH_KOOL",
+        "min": 12,
+        "max": 14
+       }
+      ],
+      "note": "Gemiddelde 12,5–14,3 → ca. 13–14 cm. Een Nederlandse meetreeks ontbreekt."
+     }
+    ]
    },
    "habitat": [
     {
-     "text": "Bossen, parken en tuinen met bomen en nestgelegenheid.",
+     "text": "Heel Nederland behalve grote open gebieden zonder bomen en struiken; het dichtst in bosrijke gebieden met oud loofbos, ook in kleine bosjes, parken en tuinen met nestgelegenheid.",
      "sources": [
-      "VB_KOOL"
+      "VB_KOOL",
+      "SOV_KOOLMEES"
      ],
      "kind": "nederland"
     }
    ],
    "status": [
     {
-     "text": "Nederlandse broedvogels blijven jaarrond. In de winter komen ook vogels uit Noord- en Oost-Europa.",
+     "text": "Nederlandse broedvogels blijven jaarrond, bijna allemaal dicht bij hun geboorteplek. In het najaar trekken vogels uit Oost-Europa en Scandinavië door, soms in grote aantallen.",
      "sources": [
-      "VB_KOOL"
+      "VB_KOOL",
+      "SOV_KOOLMEES"
      ],
      "kind": "voorkomen"
     },
     {
      "kind": "aantal",
-     "text": "400.000–700.000 broedparen (2018–2020).",
+     "text": "400.000–700.000 broedparen (2018–2020); geschat wintermaximum 1.000.000–2.000.000 vogels (2012/13–2014/15) en doortrekmaximum 200.000–1.000.000 (2007/08–2011/12).",
      "sources": [
       "SOV_KOOLMEES"
      ]
     },
     {
      "kind": "trend",
-     "text": "Het aantal broedvogels nam toe sinds 1990 en ook in de laatste twaalf meetjaren.",
+     "text": "Het aantal broedvogels nam toe sinds 1990 en ook in de laatste twaalf meetjaren. Het aantal wintervogels nam af sinds 1980 en in de laatste twaalf jaar (Punt Transect Tellingen).",
      "sources": [
       "SOV_KOOLMEES"
      ]
@@ -12920,6 +15005,14 @@ const DATA = {
     {
      "text": "Bij een juveniel zijn de wangen bleekgeel en is de kruin dof blauwgrijs.",
      "sources": [
+      "BZH_PIMPEL"
+     ],
+     "reliability": "ondersteunend"
+    },
+    {
+     "text": "Zwartblauwe kinvlek, donkere halsband en één witte vleugelstreep.",
+     "sources": [
+      "VB_PIMPEL",
       "BZH_PIMPEL"
      ],
      "reliability": "ondersteunend"
@@ -12976,16 +15069,17 @@ const DATA = {
      "topic": "geslacht"
     },
     {
-     "text": "Juvenielen hebben een doffere kruin en bleekgele wangen.",
+     "text": "Juvenielen hebben een doffe, blauwgrijze kruin en bleekgele wangen; ze zijn niet op het kleed te seksen. Eerste herfst tot tweede voorjaar: ruigrens tussen de vernieuwde, diepblauwe grote dekveren en de behouden, dofblauwgrijze handpendekveren; de grote dekveren worden meestal allemaal vernieuwd (in de hand, aanvullend).",
      "sources": [
-      "BZH_PIMPEL"
+      "BZH_PIMPEL",
+      "OTT_PIMPEL_LEEFTIJD"
      ],
      "topic": "leeftijd"
     }
    ],
    "voice": [
     {
-     "text": "Heldere zang met een vaak aflopende triller. Het patroon varieert.",
+     "text": "Heldere zang met een meestal aflopende triller; het patroon varieert per regio. Daarnaast diverse roepen.",
      "sources": [
       "VB_PIMPEL"
      ],
@@ -12994,40 +15088,64 @@ const DATA = {
    ],
    "basis": {
     "size": {
-     "text": "Vogelbescherming noemt 10,5–12 cm lengte. The Wildlife Trusts geeft 12 cm lengte en 18 cm spanwijdte als typische veldwaarden.",
+     "text": "Vogelbescherming noemt 10,5–12 cm lengte; Blasco-Zumeta & Heinze 11–12 cm. The Wildlife Trusts geeft 12 cm lengte en 18 cm spanwijdte als typische veldwaarden. BTO geeft voor 77.569 volwassen vogels een 5e–95e percentiel van 9,7–12,2 g (VK).",
      "sources": [
       "VB_PIMPEL",
-      "WT_PIMPEL"
+      "BZH_PIMPEL",
+      "WT_PIMPEL",
+      "BTO_PIMPEL"
      ]
-    }
+    },
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 11–12 cm",
+      "values": [
+       {
+        "source": "VB_PIMPEL",
+        "min": 10.5,
+        "max": 12
+       },
+       {
+        "source": "BZH_PIMPEL",
+        "min": 11,
+        "max": 12
+       }
+      ],
+      "note": "Gemiddelde 10,75–12 → ca. 11–12 cm. Een Nederlandse meetreeks ontbreekt."
+     }
+    ]
    },
    "habitat": [
     {
-     "text": "Loofbossen, parken en tuinen. In de winter ook rietkragen.",
+     "text": "Ontbreekt vrijwel nergens waar bomen staan; het talrijkst in oud loofbos op de hoge gronden, ook in dorpen, steden, parken en tuinen. In de winter ook in rietkragen.",
      "sources": [
-      "VB_PIMPEL"
+      "VB_PIMPEL",
+      "SOV_PIMPELMEES"
      ],
      "kind": "nederland"
     }
    ],
    "status": [
     {
-     "text": "Jaarrond in Nederland. In het najaar komen ook vogels uit Scandinavië en het Oostzeegebied.",
+     "text": "Jaarrond in Nederland. Tussen half september en half november komen doortrekkers en overwinteraars uit Scandinavië en het Oostzeegebied, met een piek half oktober.",
      "sources": [
-      "VB_PIMPEL"
+      "VB_PIMPEL",
+      "SOV_PIMPELMEES"
      ],
      "kind": "voorkomen"
     },
     {
      "kind": "aantal",
-     "text": "250.000–400.000 broedparen (2018–2020).",
+     "text": "250.000–400.000 broedparen (2018–2020); geschat wintermaximum 500.000–2.000.000 vogels (2012/13–2014/15) en doortrekmaximum 200.000–1.000.000 (2007/08–2011/12).",
      "sources": [
       "SOV_PIMPELMEES"
      ]
     },
     {
      "kind": "trend",
-     "text": "Het aantal broedvogels nam toe sinds 1990 en ook in de laatste twaalf meetjaren.",
+     "text": "Het aantal broedvogels nam toe sinds 1990 en ook in de laatste twaalf meetjaren. Het aantal wintervogels nam toe sinds 1980, zonder duidelijke verandering in de laatste twaalf jaar.",
      "sources": [
       "SOV_PIMPELMEES"
      ]
@@ -13035,7 +15153,7 @@ const DATA = {
    ],
    "life": [
     {
-     "text": "Zoekt vaak voedsel op dunne takken. In de broedtijd eet de soort vooral insecten en andere geleedpotigen.",
+     "text": "Zoekt vaak voedsel op dunne takken. In de broedtijd vooral insecten, rupsen, spinnen en andere geleedpotigen; in de winter veel zaden en pinda’s.",
      "sources": [
       "VB_PIMPEL"
      ],
@@ -18834,7 +20952,7 @@ const DATA = {
   },
   "sp033": {
    "summary": {
-    "text": "Kleine mees met een spitse zwart-witte kuif, een gebogen zwarte lijn achter de lichte wang en een donkere keel.",
+    "text": "Kleine grijsbruine mees met een spitse, zwart-wit geschubde kuif, een lichte wang met een gebogen zwarte lijn erachter en een zwarte keel.",
     "sources": [
      "VB_KUIFMEES",
      "BZH_KUIFMEES"
@@ -18867,9 +20985,10 @@ const DATA = {
     }
    ],
    "caution": {
-    "text": "Een korte kuif kan bij een jonge vogel passen. Controleer de kuifhouding, de iris en waar zichtbaar de staartpunten voordat je leeftijd toekent.",
+    "text": "Een korte kuif past bij een jonge vogel, maar ook een volwassen vogel kan de kuif plat houden. Iris en staartpunten zijn alleen bij vogels in de hand bruikbaar voor de leeftijd; ken in het veld geen leeftijd toe op de kuif alleen.",
     "sources": [
-     "BZH_KUIFMEES"
+     "BZH_KUIFMEES",
+     "VB_KUIFMEES"
     ]
    },
    "critical": [
@@ -18904,14 +21023,15 @@ const DATA = {
    ],
    "detail": [
     {
-     "text": "Mannetje en vrouwtje hebben hetzelfde veldkleed. De lichte wang, zwarte wangboog en kuif zijn bij beide zichtbaar.",
+     "text": "Mannetje en vrouwtje hebben hetzelfde kleed. Alleen uiterste vleugelmaten in de hand wijzen op het geslacht.",
      "sources": [
-      "BZH_KUIFMEES"
+      "BZH_KUIFMEES",
+      "VB_KUIFMEES"
      ],
      "topic": "geslacht"
     },
     {
-     "text": "In vers juveniel kleed is de kuif korter, de iris bruingrijs en zijn de staartpunten spitser dan bij volwassen vogels.",
+     "text": "Een juveniel heeft een korte kuif. In de hand: bruingrijze iris en spitse staartpennen; eerstejaars houden tot ongeveer februari meestal een bruinige iris en soms een ruigrens in de grote dekveren. Volwassen vogels hebben afgeronde staartpennen, een roodachtige iris en een lange kuif.",
      "sources": [
       "BZH_KUIFMEES"
      ],
@@ -18920,7 +21040,7 @@ const DATA = {
    ],
    "voice": [
     {
-     "text": "De roep klinkt scherp en trillend, vaak als een korte ratel.",
+     "text": "De roep klinkt scherp en trillend. De zang combineert schelle, ratelende roepjes: ‘brr-dr-dr-dr’ en een hoog ‘zi-zi-zu-zi’.",
      "sources": [
       "VB_KUIFMEES"
      ],
@@ -18949,9 +21069,8 @@ const DATA = {
      }
     ],
     "size": {
-     "text": "RSPB vermeldt 11,5 cm lengte en 17–20 cm spanwijdte. De twee bronwaarden voor de lengteraming staan hieronder.",
+     "text": "De lengteraming volgt uit de twee bronwaarden hieronder: Vogelbescherming 10,5–12 cm en Blasco-Zumeta & Heinze 11–12 cm.",
      "sources": [
-      "RSPB_KUIFMEES",
       "VB_KUIFMEES",
       "BZH_KUIFMEES"
      ]
@@ -18959,7 +21078,7 @@ const DATA = {
    },
    "habitat": [
     {
-     "text": "Vooral in dennenrijke naaldbossen en gemengde bossen met veel naaldbomen.",
+     "text": "Volledig gebonden aan naaldbos, vooral door dennen gedomineerd bos. Een min of meer gesloten verspreiding op de hogere zandgronden. Buiten de hogere zandgronden broedt de Kuifmees in de Hollandse duinen en op enkele geïsoleerde plekken elders.",
      "sources": [
       "VB_KUIFMEES",
       "SOV_KUIFMEES"
@@ -18969,33 +21088,51 @@ const DATA = {
    ],
    "status": [
     {
-     "text": "Nederlandse broedvogel die het hele jaar in geschikt bos voorkomt.",
+     "text": "Echte standvogel die het hele jaar in het broedgebied blijft en er zelden buiten komt.",
      "sources": [
       "VB_KUIFMEES",
       "SOV_KUIFMEES"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "13.000–17.000 broedparen (2018–2020); geschat wintermaximum 40.000–50.000 vogels (2012/13–2014/15). Niet op de Rode Lijst.",
+     "sources": [
+      "SOV_KUIFMEES",
+      "VB_KUIFMEES"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Sinds 1990 en over de laatste twaalf jaar geen significante verandering in het aantal broedvogels. Na een toename tot ongeveer 1985 groeit het aantal niet verder, met neigingen tot afname.",
+     "sources": [
+      "SOV_KUIFMEES",
+      "VB_KUIFMEES"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "text": "Eet vooral insecten en andere ongewervelden en in de winter ook zaden van naaldbomen.",
+     "text": "Eet vooral insecten en andere ongewervelden; in de winter ook zaden van naaldbomen en bessen van meidoorn en lijsterbes.",
      "sources": [
       "VB_KUIFMEES"
      ],
      "kind": "voedsel"
     },
     {
-     "text": "Het vrouwtje hakt vaak een nestholte uit in zacht, vermolmd hout.",
+     "text": "Het vrouwtje hakt een nestholte uit in zacht, vermolmd hout, vaak in een dode berk; soms in een nestkast. Eén tot twee broedsels.",
      "sources": [
-      "VB_KUIFMEES"
+      "VB_KUIFMEES",
+      "SOV_KUIFMEES"
      ],
      "kind": "broeden"
     },
     {
-     "text": "Volwassen vogels blijven doorgaans in hun broedgebied. Jonge vogels kunnen na de broedtijd en in de winter rondzwerven.",
+     "text": "Echte standvogel. Alleen jonge vogels vormen in de nazomer en winter zwervende groepjes.",
      "sources": [
-      "VB_KUIFMEES"
+      "VB_KUIFMEES",
+      "SOV_KUIFMEES"
      ],
      "kind": "trek"
     }
@@ -19496,7 +21633,7 @@ const DATA = {
   },
   "sp034": {
    "summary": {
-    "text": "Kleine, ronde vogel met een opvallend lange staart, korte snavel en lichte kop.",
+    "text": "Klein, rond vogeltje met een zwart-witte staart die langer is dan het lijf, een kleine snavel en een witte kop met brede zwarte zijkruinstrepen.",
     "sources": [
      "VB_STAARTMEES",
      "BZH_STAARTMEES"
@@ -19520,9 +21657,8 @@ const DATA = {
      "reliability": "ondersteunend"
     },
     {
-     "text": "Bij volwassen vogels vaak roze op flank of mantelzijden.",
+     "text": "Volwassen vogels hebben zwart-roze bovendelen en een roodachtige buik.",
      "sources": [
-      "VB_STAARTMEES",
       "BZH_STAARTMEES"
      ],
      "reliability": "ondersteunend"
@@ -19532,7 +21668,7 @@ const DATA = {
     "text": "Staartmezen kunnen een deels of vrijwel geheel witte kop hebben. Een witkoppig exemplaar bewijst niet vanzelf de noordelijke witkop-ondersoort; controleer volledige koptekening, herkomst en passend bronbewijs voordat je een ondersoort noemt.",
     "sources": [
      "VB_STAARTMEES",
-     "BZH_STAARTMEES"
+     "SOV_STAARTMEES"
     ]
    },
    "critical": [
@@ -19567,14 +21703,14 @@ const DATA = {
    ],
    "detail": [
     {
-     "text": "De volwassen kleden van mannetje en vrouwtje lijken op elkaar. De kop is licht, vaak met donkere strepen langs de kruin.",
+     "text": "Mannetje en vrouwtje hebben hetzelfde kleed.",
      "sources": [
       "BZH_STAARTMEES"
      ],
      "topic": "geslacht"
     },
     {
-     "text": "Jonge vogels hebben donkerdere kopzijden en minder roze dan volwassen vogels.",
+     "text": "Jonge vogels hebben een brede donkere maskertekening over oog en wang en bruine bovendelen; de middelste staartpennen zijn korter dan de naastliggende. Na de volledige rui, meestal klaar begin oktober, is de leeftijd niet meer op het kleed te bepalen.",
      "sources": [
       "BZH_STAARTMEES"
      ],
@@ -19582,16 +21718,16 @@ const DATA = {
     },
     {
      "topic": "variatie",
-     "text": "De in Nederland gewone koptekening kan lichter of donkerder zijn; ook binnen hetzelfde soortbeeld bestaan witkoppige vogels. Alleen een witte kop is onvoldoende om een noordelijke witkopstaartmees als ondersoort te bewijzen.",
+     "text": "In Nederland broeden veel Staartmezen met een (vrijwel) witte kop. De noordelijke Witkopstaartmees, met een geheel witte kop, verschijnt slechts bij uitzondering. Alleen een witte kop is onvoldoende om die ondersoort te bewijzen.",
      "sources": [
-      "VB_STAARTMEES",
-      "BZH_STAARTMEES"
+      "SOV_STAARTMEES",
+      "VB_STAARTMEES"
      ]
     }
    ],
    "voice": [
     {
-     "text": "Een reeks hoge, korte, scherpe contactroepjes, vaak in een groepje.",
+     "text": "Hoge, korte, scherpe en tsjirpende geluiden, vaak van een heel groepje.",
      "sources": [
       "VB_STAARTMEES"
      ],
@@ -19620,9 +21756,8 @@ const DATA = {
      }
     ],
     "size": {
-     "text": "RSPB vermeldt 14 cm lengte en 16–19 cm spanwijdte. Beide bronnen voor de lengteraming noemen 13–15 cm.",
+     "text": "De lengteraming volgt uit de twee bronwaarden hieronder: Vogelbescherming 13–15 cm, inclusief 7–9 cm staart, en Blasco-Zumeta & Heinze 13–15 cm.",
      "sources": [
-      "RSPB_STAARTMEES",
       "VB_STAARTMEES",
       "BZH_STAARTMEES"
      ]
@@ -19630,7 +21765,7 @@ const DATA = {
    },
    "habitat": [
     {
-     "text": "Bosranden, parken en tuinen met bomen én voldoende struiken.",
+     "text": "Bossen, parken, landgoederen en tuinen met voldoende bomen en struiken. Op de hogere gronden een gewone broedvogel; in het westen en noorden lang beperkt tot duinen, moerasbos en stedelijk gebied, waar de soort zich later uitbreidde.",
      "sources": [
       "VB_STAARTMEES",
       "SOV_STAARTMEES"
@@ -19640,33 +21775,52 @@ const DATA = {
    ],
    "status": [
     {
-     "text": "Nederlandse broedvogel die jaarrond aanwezig is. Buiten de broedtijd vaak in groepen.",
+     "text": "Nederlandse broedvogel die jaarrond aanwezig is. Buiten de broedtijd in familiegroepjes; dan soms ook in gebieden waar de soort niet broedt, vooral in oktober.",
      "sources": [
       "VB_STAARTMEES",
       "SOV_STAARTMEES"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "20.000–25.000 broedparen (2018–2020); in de winter 50.000–100.000 vogels (2012/13–2014/15). Niet op de Rode Lijst.",
+     "sources": [
+      "SOV_STAARTMEES",
+      "VB_STAARTMEES"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Sinds 1990 geen significante verandering in het aantal broedvogels; over de laatste twaalf jaar een significante afname van minder dan 5% per jaar. In de jaren negentig daalde de stand om onbekende reden; sindsdien schommelt die op een lager niveau.",
+     "sources": [
+      "SOV_STAARTMEES",
+      "VB_STAARTMEES"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "text": "Zoekt kleine insecten en rupsen op fijne twijgen. In de winter eet hij ook zaden.",
+     "text": "Eet insecten en rupsen, gezocht op de dunste takuiteinden. In de winter eet hij ook zaden en komt hij graag op vetbollen.",
      "sources": [
       "VB_STAARTMEES"
      ],
      "kind": "voedsel"
     },
     {
-     "text": "Bouwt in dicht struweel een gesloten bolvormig nest dat aan de buitenkant met korstmossen kan zijn bekleed.",
+     "text": "Bouwt in dicht struweel een gesloten bolnest van korstmos en spinrag, binnen bekleed met veren. Eén broedsel per jaar; andere Staartmezen helpen vaak bij het grootbrengen van de jongen.",
      "sources": [
-      "VB_STAARTMEES"
+      "VB_STAARTMEES",
+      "SOV_STAARTMEES",
+      "BTO_STAARTMEES"
      ],
      "kind": "broeden"
     },
     {
-     "text": "Nederlandse vogels blijven doorgaans in de omgeving en zwerven in de winter lokaal rond.",
+     "text": "Standvogel zonder seizoenstrek. Zwerft buiten de broedtijd in familiegroepjes, meestal binnen enkele kilometers van de geboorteplaats.",
      "sources": [
-      "VB_STAARTMEES"
+      "VB_STAARTMEES",
+      "SOV_STAARTMEES"
      ],
      "kind": "trek"
     }
@@ -19678,18 +21832,27 @@ const DATA = {
   },
   "sp032": {
    "summary": {
-    "text": "Mees met bruingrijze bovendelen, een zwarte kap en een lichte wang. De roep helpt bij onderscheid met Matkop.",
+    "text": "Grijsbruine mees met zwarte kap, kleine scherp begrensde kinvlek en witte wangen. De explosieve ‘psie-tjeh’-roep en een lichte vlek aan de bovensnavelbasis geven het beste onderscheid met Matkop.",
     "sources": [
      "VB_GLANSKOP",
-     "BZH_GLANSKOP"
+     "BB_MATGLANS"
     ]
    },
    "keyMarks": [
     {
-     "text": "Donkere kap en kleine donkere keelvlek.",
+     "text": "Zwarte kap en een kleine, scherp begrensde kinvlek.",
      "sources": [
       "VB_GLANSKOP",
-      "BZH_GLANSKOP"
+      "BZH_GLANSKOP",
+      "BTO_MATGLANS_RM"
+     ],
+     "reliability": "ondersteunend"
+    },
+    {
+     "text": "Witte wang scherp afgezet tegen een grijsbruine halszijde.",
+     "sources": [
+      "BB_MATGLANS",
+      "BTO_MATGLANS_RM"
      ],
      "reliability": "ondersteunend"
     },
@@ -19705,14 +21868,15 @@ const DATA = {
      "text": "Vaak een lichte vlek aan de basis van de bovensnavel.",
      "sources": [
       "VB_GLANSKOP",
-      "BZH_GLANSKOP"
+      "BB_MATGLANS"
      ],
      "reliability": "ondersteunend"
     }
    ],
    "caution": {
-    "text": "De kapglans is wisselend. Gebruik bij een jonge vogel of slecht zicht ook de roep en meerdere veldkenmerken.",
+    "text": "Kapglans en kinvlek zijn onbetrouwbaar, en een deel van de Glanskoppen toont toch enig vleugelcontrast. Jonge vogels hebben tot ongeveer eind september een doffe kap. Slecht licht verandert glans en contrast en maakt de snavelvlek onzichtbaar. Laat een stille of slecht geziene vogel onbepaald.",
     "sources": [
+     "BB_MATGLANS",
      "BZH_GLANSKOP"
     ]
    },
@@ -19720,20 +21884,21 @@ const DATA = {
     {
      "feature": "Snavelbasis en roep",
      "where": "Kop in scherp zijaanzicht en, indien gehoord, de contactroep",
-     "this": "Vaak lichte vlek aan de bovensnavelbasis en een korte dalende contactroep.",
-     "other": "Doorgaans donkere bovensnavelbasis en een nasaal langgerekt dèh.",
+     "this": "Explosieve, niezende ‘psie-tjeh’-roep; meestal een lichte vlek aan de bovensnavelbasis; witte wang scherp afgezet tegen een grijsbruine halszijde; vleugel meestal egaal.",
+     "other": "Nasale, langgerekte ‘dèèh’-roep; meestal geen lichte vlek aan de bovensnavelbasis; witte wang zonder scherpe overgang naar de beige halszijde; lichte baan op de armpennen.",
      "vs": [
       "sp031"
      ],
      "reliability": "ondersteunend",
-     "conditions": "Luister naar een duidelijke roepreeks. Bekijk de bovensnavelbasis van opzij bij egaal licht.",
-     "exceptions": "Kapglans verandert met het licht. Beide soorten kunnen als juveniel een doffe kap hebben. Vleugelveld en snavelbasis vragen goed zicht.",
-     "supporting": "Een egale vleugel ondersteunt Glanskop; kapglans op zichzelf is weinig bruikbaar.",
+     "conditions": "Luister naar een duidelijke roepreeks. Bekijk de bovensnavelbasis en de wang van opzij bij egaal licht, en de gesloten vleugel van opzij.",
+     "exceptions": "In Britse metingen had 97% van de Glanskoppen een lichte snavelvlek en ontbrak die bij 96% van de Matkoppen; 94% van de Glanskoppen had een scherp wangcontrast; 59% toonde enig vleugelcontrast. Kapglans en bef zijn onbetrouwbaar. Juvenielen van beide soorten hebben tot eind september een doffe kap en schone wangen.",
+     "supporting": "Een egale vleugel ondersteunt Glanskop; kapglans en de grootte van de kinvlek zijn op zichzelf onbruikbaar.",
      "sources": [
       "VB_GLANSKOP",
       "BZH_GLANSKOP",
       "VB_MATKOP",
-      "BB_MATGLANS"
+      "BB_MATGLANS",
+      "BTO_MATGLANS_RM"
      ]
     }
    ],
@@ -19749,25 +21914,28 @@ const DATA = {
    ],
    "detail": [
     {
-     "text": "Mannetje en vrouwtje hebben hetzelfde veldkleed, met zwarte kap en bef en een lichte wang.",
+     "text": "Mannetje en vrouwtje hebben hetzelfde kleed. Alleen uiterste vleugelmaten in de hand wijzen op het geslacht.",
      "sources": [
       "BZH_GLANSKOP"
      ],
      "topic": "geslacht"
     },
     {
-     "text": "Een juveniel heeft een doffere kap en bef en versere staartveren met spitsere punten.",
+     "text": "Een juveniel heeft een doffere kap en kinvlek; tot ongeveer eind september geldt dat ook voor jonge Matkoppen. In de hand: spitse staartpennen en meestal een ruigrens binnen de grote dekveren bij eerstejaars; volwassen vogels hebben afgeronde staartpennen.",
      "sources": [
-      "BZH_GLANSKOP"
+      "BZH_GLANSKOP",
+      "BB_MATGLANS"
      ],
      "topic": "leeftijd"
     }
    ],
    "voice": [
     {
-     "text": "De contactroep is vaak kort, explosief en dalend. Luister bij twijfel naar de volledige roepreeks.",
+     "text": "De contactroep is een explosief, niezend psie-tjeh; nooit de nasale, langgerekte dèèh-reeks van de Matkop. Luister bij twijfel naar de volledige roepreeks.",
      "sources": [
-      "VB_GLANSKOP"
+      "VB_GLANSKOP",
+      "VB_MATKOP",
+      "BB_MATGLANS"
      ],
      "kind": "roep"
     }
@@ -19796,7 +21964,7 @@ const DATA = {
    },
    "habitat": [
     {
-     "text": "Vooral ouder loofbos. In Nederland is de soort geregeld te vinden waar beuken staan.",
+     "text": "Karakteristiek voor opgaand loofbos; liefst grotere, gevarieerde oude loof- of gemengde bossen van minstens 4 hectare. Ruim verspreid in de Hollandse duinen en op de hogere zandgronden.",
      "sources": [
       "VB_GLANSKOP",
       "SOV_GLANSKOP"
@@ -19806,33 +21974,51 @@ const DATA = {
    ],
    "status": [
     {
-     "text": "Nederlandse standvogel die in geschikt bos het hele jaar aanwezig blijft.",
+     "text": "Echte standvogel die het hele jaar in het broedgebied blijft.",
      "sources": [
       "VB_GLANSKOP",
       "SOV_GLANSKOP"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "14.000–17.000 broedparen (2018–2020); geschat wintermaximum 40.000–50.000 vogels (2012/13–2014/15). Niet op de Rode Lijst.",
+     "sources": [
+      "SOV_GLANSKOP",
+      "VB_GLANSKOP"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Toename sinds 1990, de laatste twaalf jaar geen duidelijke verandering. Een schijnbare afname sinds 1975 komt deels door foute determinaties in oudere tellingen.",
+     "sources": [
+      "SOV_GLANSKOP",
+      "VB_GLANSKOP"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "text": "Eet in de zomer kleine ongewervelden en in de winter vooral zaden.",
+     "text": "Eet in de zomer kleine ongewervelden en in de winter vooral zaden; komt onregelmatig op de voedertafel en verstopt soms voedsel.",
      "sources": [
       "VB_GLANSKOP"
      ],
      "kind": "voedsel"
     },
     {
-     "text": "Broedt in boomholtes, vaak in rottend hout.",
+     "text": "Broedt in boomholtes, vaak in rottend hout; soms in een nestkast.",
      "sources": [
-      "VB_GLANSKOP"
+      "VB_GLANSKOP",
+      "SOV_GLANSKOP"
      ],
      "kind": "broeden"
     },
     {
-     "text": "Blijft vooral in de buurt van het broedgebied. Buiten de broedtijd komt plaatselijke dispersie voor.",
+     "text": "Echte standvogel; in de nazomer lokale verplaatsing, in de winter soms met groepjes verwante mezen.",
      "sources": [
-      "VB_GLANSKOP"
+      "VB_GLANSKOP",
+      "SOV_GLANSKOP"
      ],
      "kind": "trek"
     }
@@ -19844,10 +22030,10 @@ const DATA = {
   },
   "sp031": {
    "summary": {
-    "text": "Bruingrijze mees met zwarte kap en lichte wang. Een licht vleugelveld en een langgerekte nasale roep helpen bij herkenning.",
+    "text": "Grijsbruine mees met matzwarte kap, witte wangen en een vrij grote kinvlek. De nasale, langgerekte roep en een lichte baan op de armpennen geven het beste onderscheid met Glanskop.",
     "sources": [
      "VB_MATKOP",
-     "WT_MATKOP"
+     "BB_MATGLANS"
     ]
    },
    "keyMarks": [
@@ -19877,30 +22063,31 @@ const DATA = {
     }
    ],
    "caution": {
-    "text": "Kapglans en keelvlek zijn wisselend. Luister bij twijfel naar de roep en bekijk de snavelbasis en gevouwen vleugel.",
+    "text": "Kapglans en kinvlek zijn onbetrouwbaar: een deel van de Matkoppen heeft enige glans en de bef varieert met de houding. Licht en belichting veranderen glans en contrast; gesleten vogels kunnen een zwak vleugelveld hebben. Laat een vogel zonder roep en goed zicht onbepaald.",
     "sources": [
-     "VB_MATKOP",
-     "BTO_MATKOP"
+     "BB_MATGLANS",
+     "VB_MATKOP"
     ]
    },
    "critical": [
     {
      "feature": "Roep, vleugelveld en snavelbasis",
      "where": "Luister naar de contactroep en bekijk de kop en vleugel van opzij",
-     "this": "Nasale, langgerekte roep; vaak een licht vleugelveld en een donkere bovensnavelbasis.",
-     "other": "Korte, explosieve roep; vleugel meestal egaler en vaak een lichte vlek aan de bovensnavelbasis.",
+     "this": "Nasale, langgerekte roep; lichte baan op de armpennen; bovensnavel zonder lichte vlek; witte wang zonder scherpe overgang naar de beige halszijde.",
+     "other": "Explosieve ‘psie-tjeh’-roep; vleugel meestal egaler; meestal een lichte vlek aan de bovensnavelbasis; witte wang scherp afgezet tegen een grijsbruine halszijde.",
      "vs": [
       "sp032"
      ],
      "reliability": "ondersteunend",
-     "conditions": "Luister naar een duidelijke roepreeks. Bekijk de bovensnavelbasis van opzij bij egaal licht.",
-     "exceptions": "Kapglans verandert met het licht. Beide soorten kunnen als juveniel een doffe kap hebben. Vleugelveld en snavelbasis vragen goed zicht.",
+     "conditions": "Luister naar een duidelijke roepreeks. Bekijk de bovensnavelbasis en de wang van opzij bij egaal licht, en de gesloten vleugel van opzij.",
+     "exceptions": "In Britse metingen had 97% van de Glanskoppen een lichte snavelvlek en ontbrak die bij 96% van de Matkoppen; 59% van de Glanskoppen toonde enig vleugelcontrast. Kapglans en bef zijn onbetrouwbaar. Juvenielen van beide soorten hebben tot eind september een doffe kap en schone wangen. Gesleten Matkoppen kunnen geen vleugelveld tonen.",
      "supporting": "Matkop zit vaak in vochtiger jong bos.",
      "sources": [
       "VB_MATKOP",
       "WT_MATKOP",
       "VB_GLANSKOP",
-      "BB_MATGLANS"
+      "BB_MATGLANS",
+      "BTO_MATGLANS_RM"
      ]
     }
    ],
@@ -19916,16 +22103,17 @@ const DATA = {
    ],
    "detail": [
     {
-     "text": "Volwassen mannetjes en vrouwtjes hebben een vergelijkbaar veldkleed met donkere kap, lichte wang en bruingrijze rug.",
+     "text": "Mannetje en vrouwtje hebben hetzelfde kleed; de bronnen beschrijven geen bruikbaar veldverschil. Ook maten overlappen tussen de geslachten.",
      "sources": [
       "VB_MATKOP",
-      "WT_MATKOP"
+      "BTO_MATKOP"
      ],
      "topic": "geslacht"
     },
     {
-     "text": "De juvenielenfoto toont de doffe kap en lichte snavelhoeken van een pas uitgevlogen jong.",
+     "text": "Juvenielen van Matkop en Glanskop hebben tot ongeveer eind september een doffe kap en schone wangen tot de jeugdrui grotendeels klaar is. De juvenielenfoto toont ook lichte snavelhoeken van een pas uitgevlogen jong. Leeftijdskenmerken van eerstejaars in de hand zijn hier nog niet getoetst.",
      "sources": [
+      "BB_MATGLANS",
       "MATKOP_JEUGDFOTO"
      ],
      "topic": "leeftijd"
@@ -19933,9 +22121,11 @@ const DATA = {
    ],
    "voice": [
     {
-     "text": "Een langgerekte, nasale dèh-roep, soms voorafgegaan door kortere tonen.",
+     "text": "Luide, nasale en langgerekte dèèh-roep, vaak na een kort tsi-tsi; nooit de explosieve psie-tjeh van de Glanskop. Zang: helder tjii-tjii-tjii.",
      "sources": [
-      "VB_MATKOP"
+      "VB_MATKOP",
+      "VB_GLANSKOP",
+      "BB_MATGLANS"
      ],
      "kind": "roep"
     }
@@ -19964,7 +22154,7 @@ const DATA = {
    },
    "habitat": [
     {
-     "text": "Vochtig jong loofbos, moerasbos en opslag met wilgen, berken en zacht dood hout.",
+     "text": "Vooral op de hogere gronden in bossen, natuurgebieden en boerenland met houtwallen; talrijkst bij berken, wilgen en rotte stronken, zoals broekbos, heide met opslag en open jong loofbos. Vaak vochtiger dan de Glanskop.",
      "sources": [
       "VB_MATKOP",
       "SOV_MATKOP"
@@ -19974,33 +22164,51 @@ const DATA = {
    ],
    "status": [
     {
-     "text": "In Nederland standvogel. Matkop is het hele jaar in geschikt leefgebied te vinden.",
+     "text": "In Nederland standvogel; de verspreiding binnen en buiten het broedseizoen is vrijwel gelijk.",
      "sources": [
       "VB_MATKOP",
       "SOV_MATKOP"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "7.500–12.000 broedparen (2018–2020); geschat wintermaximum 30.000–45.000 vogels (2012/13–2014/15). Rode Lijst: gevoelig.",
+     "sources": [
+      "SOV_MATKOP",
+      "VB_MATKOP"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels nemen significant af: sinds 1990 met minder dan 5% per jaar, en over de laatste twaalf jaar met meer dan 5% per jaar (minstens een halvering in vijftien jaar). Oorzaken onduidelijk; verdroging, verruiging en mogelijk predatie door Grote Bonte Spechten worden genoemd.",
+     "sources": [
+      "SOV_MATKOP",
+      "VB_MATKOP"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "text": "Eet veel kleine insecten en andere ongewervelden. Buiten de broedtijd ook zaden en vruchten.",
+     "text": "Eet vooral insecten; buiten de broedtijd ook zaden en vruchten. Komt niet vaak op een voedertafel.",
      "sources": [
       "VB_MATKOP"
      ],
      "kind": "voedsel"
     },
     {
-     "text": "Hakt een nestholte uit in zacht, rottend hout, bijvoorbeeld in een dode stam.",
+     "text": "Het vrouwtje hakt een nestholte uit in zacht, rottend hout, vaak in oude palen; zelden in een nestkast.",
      "sources": [
-      "VB_MATKOP"
+      "VB_MATKOP",
+      "SOV_MATKOP"
      ],
      "kind": "broeden"
     },
     {
-     "text": "Blijft doorgaans in de buurt van het broedgebied. Buiten de broedtijd kunnen vogels lokaal in groepjes rondzwerven.",
+     "text": "Standvogel met een groot territorium; in de winter zoeken buren in territoriale groepjes samen voedsel. Zwerven gebeurt vooral in de herfst.",
      "sources": [
-      "VB_MATKOP"
+      "VB_MATKOP",
+      "SOV_MATKOP"
      ],
      "kind": "trek"
     }
@@ -23547,10 +25755,11 @@ const DATA = {
   },
   "sp017": {
    "summary": {
-    "text": "Kleine, musgrote bonte specht met opvallende dwarsbanden op de rug en zonder rode onderstaart. Het volwassen mannetje heeft een rode kruin; het vrouwtje mist dat rood.",
+    "text": "Kleine, musgrote bonte specht met opvallende dwarsbanden op de rug en zonder rode onderstaart. Het volwassen mannetje heeft een rode kruin; bij het vrouwtje is de kruin wit en zwart, soms met enkele roze of roodachtige veertoppen.",
     "sources": [
      "VB_KLEINE_BONTE_SPECHT",
-     "RSPB_KLEINE_BONTE_SPECHT"
+     "RSPB_KLEINE_BONTE_SPECHT",
+     "BZ_KBS"
     ]
    },
    "keyMarks": [
@@ -23659,32 +25868,39 @@ const DATA = {
    "detail": [
     {
      "topic": "geslacht",
-     "text": "Bij volwassen Kleine Bonte Spechten heeft het mannetje een rode kruin, het vrouwtje niet.",
+     "text": "Volwassen mannetje met een rode kruin. Bij het volwassen vrouwtje is de kruin wit en zwart, soms met enkele roze of roodachtige veertoppen.",
      "sources": [
       "VB_KLEINE_BONTE_SPECHT",
-      "RSPB_KLEINE_BONTE_SPECHT"
+      "RSPB_KLEINE_BONTE_SPECHT",
+      "BZ_KBS"
      ]
     },
     {
      "topic": "leeftijd",
-     "text": "Juvenielen kunnen afwijken van de volwassen vogels. Leg leeftijd niet alleen vast op grond van een eventuele rode kruin.",
+     "text": "Bij jonge vogels varieert het rood op de kruin. Alleen uitgesproken vogels zijn op geslacht te brengen: mannetje met veel rood, vrouwtje met weinig of geen. Heel jonge mannetjes kunnen nog geen rode kruinveren hebben.",
      "sources": [
-      "WT_KLEINE_BONTE_SPECHT",
-      "VB_GBS"
+      "BZ_KBS"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Na de gedeeltelijke jeugdrui lijken ze tot het voorjaar van het tweede kalenderjaar op volwassen vogels. Alleen op een scherpe detailfoto of in de hand is een ruigrens in de vleugeldekveren te zien.",
+     "sources": [
+      "BZ_KBS"
      ]
     }
    ],
    "voice": [
     {
      "kind": "roep",
-     "text": "Een hoge, snelle reeks herhaalde kie-tonen.",
+     "text": "Schel, hoog en snel kie-kie-ki-ki-ki, vooral in de broedtijd vanaf maart en in de nazomer; de rest van het jaar zwijgzaam.",
      "sources": [
       "VB_KLEINE_BONTE_SPECHT"
      ]
     },
     {
      "kind": "roffel",
-     "text": "Doorgaans langer en zachter dan bij de Grote Bonte Specht.",
+     "text": "Langer en zachter dan bij de Grote Bonte Specht, meer als een naaimachine.",
      "sources": [
       "VB_KLEINE_BONTE_SPECHT"
      ]
@@ -23693,10 +25909,11 @@ const DATA = {
    "habitat": [
     {
      "kind": "nederland",
-     "text": "Gebruikt loof- en gemengde bossen met dood of kwijnend hout; vaak hoog in takken en boomkronen.",
+     "text": "Gebruikt loof- en gemengde bossen met dood of kwijnend hout, ook op landgoederen en in verboste moerassen; vaak hoog in takken en boomkronen.",
      "sources": [
       "VB_KLEINE_BONTE_SPECHT",
-      "RSPB_KLEINE_BONTE_SPECHT"
+      "RSPB_KLEINE_BONTE_SPECHT",
+      "SOV_KLEINE_BONTE_SPECHT"
      ]
     }
    ],
@@ -23718,9 +25935,10 @@ const DATA = {
     },
     {
      "kind": "trend",
-     "text": "Het aantal broedvogels neemt sinds 1990 toe.",
+     "text": "Het aantal broedvogels neemt sinds 1990 toe, ook in de laatste 12 jaar. Vogelbescherming noemt regio’s waar het minder goed gaat.",
      "sources": [
-      "SOV_KLEINE_BONTE_SPECHT"
+      "SOV_KLEINE_BONTE_SPECHT",
+      "VB_KLEINE_BONTE_SPECHT"
      ]
     }
    ],
@@ -23731,6 +25949,14 @@ const DATA = {
      "sources": [
       "VB_KLEINE_BONTE_SPECHT",
       "RSPB_KLEINE_BONTE_SPECHT"
+     ]
+    },
+    {
+     "kind": "broeden",
+     "text": "Eén legsel van meestal 5–6 eieren; eileg half april tot half mei. Broedduur 10–11 dagen, jongen 21–25 dagen in het nest en daarna zo’n 14–28 dagen begeleid door de ouders.",
+     "sources": [
+      "SOV_KLEINE_BONTE_SPECHT",
+      "VB_KLEINE_BONTE_SPECHT"
      ]
     }
    ],
@@ -23781,7 +26007,34 @@ const DATA = {
      }
     ]
    },
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "sources": [
+      "BZ_KBS",
+      "RSPB_KLEINE_BONTE_SPECHT",
+      "VB_KLEINE_BONTE_SPECHT"
+     ],
+     "field": "Kruin vrouwtje",
+     "source": "Blasco-Zumeta & Heinze: wit-zwarte kruin, soms veren met roodachtige of roze punt. RSPB: geen rood. Vogelbescherming: helemaal geen rood.",
+     "app": "De kruin is wit en zwart, soms met enkele roze of roodachtige veertoppen (B11-afronding). Het vastgezette kenmerk 'lichte of zwarte kruin zonder rood' blijft staan (F3, B11-1)."
+    },
+    {
+     "sources": [
+      "BTO_KBS"
+     ],
+     "field": "Gewicht",
+     "source": "BTO (Groot-Brittannië): volwassen 20,7 g, 19–22,5 g (n=59).",
+     "app": "17–25 g blijft staan: één bron met een andere populatie is geen grond om te wijzigen (§1)."
+    },
+    {
+     "sources": [
+      "BZ_KBS"
+     ],
+     "field": "Timing jeugdrui",
+     "source": "Blasco-Zumeta & Heinze: gedeeltelijke jeugdrui meestal voltooid in november. Jenni et al. (Ringing & Migration, volgens onafhankelijke lezing door ChatGPT): juni–september met uitloop tot begin oktober; door Claude niet zelf gelezen.",
+     "app": "Geen maand in de app; de jaarlingtekst gaat uit van de periode na de gedeeltelijke jeugdrui."
+    }
+   ],
    "open": [
     "Een overtuigende foto van een zelfstandig herkenbaar juveniel ontbreekt in de gids.",
     "De bestaande foto bij de nestholte is geen voldoende scherpe vrijevluchtvergelijking; geen foto kunstmatig als vrije vlucht labelen.",
@@ -23875,17 +26128,36 @@ const DATA = {
    "detail": [
     {
      "topic": "geslacht",
-     "text": "Bij een goed zichtbare kruin draagt het mannetje rood vanaf de voorzijde tot achter op de kop. Het vrouwtje heeft rood op de achterkruin.",
+     "text": "Volwassen mannetje met rood over de hele kruin, van voorhoofd tot achterhoofd; vrouwtje alleen met rood op de achterkruin. Bij jonge mannetjes is het rood minder uitgebreid en reikt het nauwelijks tot het voorhoofd; bij jonge vrouwtjes blijft het op de achterkruin.",
      "sources": [
       "VB_ZWARTE_SPECHT",
       "NAT_ZWARTE_SPECHT",
+      "BZ_ZS",
+      "MNHN_ZS",
       "JENNI_ZWARTE_SPECHT"
      ]
     },
     {
      "topic": "leeftijd",
-     "text": "Bij jonge vogels is de rood-zwarte kruintekening variabeler en zijn volledige kleed- of ruikenmerken nodig voor een nauwkeurige leeftijdsbepaling. Een kopfoto alleen blijft beperkt bewijs.",
+     "text": "Jonge vogels zijn matter zwart, bij het uitvliegen min of meer bruinig, met minder fel rood. Alleen in de hand is de leeftijd ook af te lezen aan de vorm en lengte van de buitenste handpen.",
      "sources": [
+      "BZ_ZS",
+      "MNHN_ZS"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Na de gedeeltelijke jeugdrui contrasteren vernieuwde zwarte dekveren met behouden, doffere of bruinere juveniele dekveren (grote dekveren, handpendekveren); hoeveel er vernieuwd zijn, varieert. Apart daarvan wijst een ruigrens tussen de handpendekveren onderling, met oude naast nieuwere handpendekveren, op een volwassen vogel. Alleen bruikbaar op een scherpe detailfoto of in de hand.",
+     "sources": [
+      "BZ_ZS",
+      "JENNI_ZWARTE_SPECHT"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Aanvullend, alleen van dichtbij: iris van volwassen vogels geelwit tot lichtgeel; pas uitgevlogen jongen hebben een licht blauwgrijze iris die in de eerste weken naar de volwassen kleur verandert.",
+     "sources": [
+      "MNHN_ZS",
       "JENNI_ZWARTE_SPECHT"
      ]
     }
@@ -23893,7 +26165,7 @@ const DATA = {
    "voice": [
     {
      "kind": "vlucht",
-     "text": "In vlucht klinkt vaak een herhaalde, luide kru-kru-kru-reeks.",
+     "text": "In vlucht een luide, herhaalde kru-kru-kru-reeks.",
      "sources": [
       "VB_ZWARTE_SPECHT",
       "NAT_ZWARTE_SPECHT"
@@ -23901,7 +26173,7 @@ const DATA = {
     },
     {
      "kind": "zitroep",
-     "text": "Vanaf een zitplaats kan een langgerekte, klagende roep worden gehoord.",
+     "text": "In zit een ver dragende, klaaglijke kli-èèèhh.",
      "sources": [
       "VB_ZWARTE_SPECHT",
       "NAT_ZWARTE_SPECHT"
@@ -23909,7 +26181,14 @@ const DATA = {
     },
     {
      "kind": "roffel",
-     "text": "Lange, harde en zware roffel.",
+     "text": "Hard, lang en zwaar; langzamer dan bij de Grote Bonte Specht, als een mitrailleur.",
+     "sources": [
+      "VB_ZWARTE_SPECHT"
+     ]
+    },
+    {
+     "kind": "balts",
+     "text": "In nawinter en voorjaar, vooral op frisse ochtenden, een lachend baltsgeluid, minder rond dan dat van de Groene Specht; bij de balts ook kauwachtige geluiden.",
      "sources": [
       "VB_ZWARTE_SPECHT"
      ]
@@ -23918,10 +26197,10 @@ const DATA = {
    "habitat": [
     {
      "kind": "nederland",
-     "text": "Vooral grotere bossen met oude dikke bomen als nestplaats en houtmieren als belangrijke voedselbron.",
+     "text": "Vooral grote bossen (meer dan 100 ha) of kleinere bossen die daarmee verbonden zijn, op de zandgronden van Oost- en Zuid-Nederland. Naaldbos met beukenlanen en -percelen; nest meestal in een dikke beuk. Stobben met keverlarven en mierennesten zijn belangrijk.",
      "sources": [
-      "VB_ZWARTE_SPECHT",
-      "NAT_ZWARTE_SPECHT"
+      "SOV_ZWARTE_SPECHT",
+      "VB_ZWARTE_SPECHT"
      ]
     }
    ],
@@ -23942,7 +26221,7 @@ const DATA = {
     },
     {
      "kind": "trend",
-     "text": "Het aantal broedvogels nam sinds 1990 af. In de laatste twaalf meetjaren nam het toe.",
+     "text": "Broedvogels: sinds 1990 een significante afname, maar in de laatste 12 jaar een significante toename. Bij wintervogels is geen trend aantoonbaar.",
      "sources": [
       "SOV_ZWARTE_SPECHT"
      ]
@@ -23951,26 +26230,39 @@ const DATA = {
    "life": [
     {
      "kind": "voedsel",
-     "text": "Eet vooral mieren en insectenlarven die uit dood hout en boomstammen worden gehaald.",
+     "text": "Gespecialiseerd in houtmieren; eet ook larven van kevers uit dood hout en soms vruchten en zaden. Foerageert veel op stobben en in jong naaldhout.",
      "sources": [
       "VB_ZWARTE_SPECHT",
-      "NAT_ZWARTE_SPECHT"
+      "NAT_ZWARTE_SPECHT",
+      "SOV_ZWARTE_SPECHT"
      ]
     },
     {
      "kind": "broeden",
-     "text": "Hakt een nestholte in een dikke boom, vaak een oude beuk; bestaand dood hout en grote bomen zijn belangrijk.",
+     "text": "Eén legsel van meestal 3–5 eieren. Eileg doorgaans in april en begin mei; in Nederlands nestonderzoek (1995–2010) werd het legbegin geschat tussen 27 maart en 21 mei, bij de meeste paren rond 10 april. Broedduur 12–14 dagen, jongen 27–28 dagen in het nest en daarna tot ongeveer een maand gevoerd. Nest meestal in een dikke beuk.",
      "sources": [
+      "SOV_ZWARTE_SPECHT",
+      "VANMANEN_ZS",
+      "VB_ZWARTE_SPECHT"
+     ]
+    },
+    {
+     "kind": "trek",
+     "text": "Standvogel. Jonge vogels zwerven vanaf augustus; waarnemingen op meer dan enkele tientallen kilometers van bekende broedplaatsen zijn schaars.",
+     "sources": [
+      "SOV_ZWARTE_SPECHT",
       "VB_ZWARTE_SPECHT"
      ]
     }
    ],
    "basis": {
     "size": {
-     "text": "Lengte ca. 45–55 cm, spanwijdte ca. 65–70 cm.",
+     "text": "Lengte ca. 45–55 cm, spanwijdte ca. 65–70 cm, gewicht ca. 230–370 g.",
      "sources": [
       "VB_ZWARTE_SPECHT",
-      "ZTL_ZWARTE_SPECHT"
+      "ZTL_ZWARTE_SPECHT",
+      "MNHN_ZS",
+      "LPO_ZS"
      ]
     },
     "biometrics": [
@@ -24009,14 +26301,98 @@ const DATA = {
        }
       ],
       "note": "Afgeronde veldindicatie. Beide bronwaarden blijven zichtbaar."
+     },
+     {
+      "field": "weight",
+      "unit": "g",
+      "display": "ca. 230–370 g",
+      "values": [
+       {
+        "source": "MNHN_ZS",
+        "min": 200,
+        "max": 380
+       },
+       {
+        "source": "LPO_ZS",
+        "min": 255,
+        "max": 360
+       }
+      ],
+      "note": "Twee Franse uitgevers, geen Nederlandse bron. Geslacht, steekproef en meetmethode niet vermeld. Eerdere 250–370 g zonder herleidbare bron vervangen."
      }
     ]
    },
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "sources": [
+      "SOV_ZWARTE_SPECHT",
+      "VB_ZWARTE_SPECHT"
+     ],
+     "field": "Aantal broedparen",
+     "source": "Sovon: 700–1.100 broedparen (2018–2020). Vogelbescherming: populatie gestabiliseerd op ongeveer 1.100–1.600 paren, de laatste jaren iets afnemend; in de tabel ook 700–1.100 (2018–2020).",
+     "app": "Sovon 700–1.100 (2018–2020)."
+    },
+    {
+     "sources": [
+      "SOV_ZWARTE_SPECHT",
+      "VB_ZWARTE_SPECHT",
+      "VANMANEN_ZS",
+      "MNHN_ZS"
+     ],
+     "field": "Eileg en nestjongen",
+     "source": "Sovon: eileg april en begin mei; nestjongen 27–28 dagen. Van Manen (2012, NL 1995–2010): legbegin 27 maart–21 mei, meeste paren rond 10 april. Vogelbescherming: legtijd maart–mei; uitvliegen na 24–31 dagen. MNHN (Frankrijk): 27–28, tot 31 dagen.",
+     "app": "Gebruikelijke periode april–begin mei, uitersten 27 maart–21 mei; nestjongen Sovon, Vogelbescherming tussen haakjes. Maandveld broedperiode (mrt–mei) ongewijzigd."
+    },
+    {
+     "sources": [
+      "SOV_ZWARTE_SPECHT",
+      "VB_ZWARTE_SPECHT"
+     ],
+     "field": "Nieuwe nestholte",
+     "source": "Sovon: hakt regelmatig nieuwe holen, kan in levende bomen jaren achtereen een oude holte hergebruiken. Vogelbescherming: hakt elk jaar een nieuw nest.",
+     "app": "Frequentie volgens Sovon."
+    },
+    {
+     "sources": [
+      "BZ_ZS",
+      "MNHN_ZS",
+      "NAT_ZWARTE_SPECHT"
+     ],
+     "field": "Lengte",
+     "source": "Blasco-Zumeta & Heinze 45–48 cm; MNHN 44–48 cm; Naturalis 46 cm.",
+     "app": "ca. 45–55 cm volgens norm §1.1 (Vogelbescherming en Zootierliste); ongewijzigd."
+    },
+    {
+     "sources": [
+      "BZ_ZS",
+      "JENNI_ZWARTE_SPECHT"
+     ],
+     "field": "Ruigrens volwassen",
+     "source": "Blasco-Zumeta & Heinze: volwassen 'without moult limits'. Jenni et al.: volwassen vogels kunnen oude handpendekveren behouden; een ruigrens binnen de handpendekveren kan op een volwassen vogel wijzen.",
+     "app": "Voorbehoud van Jenni et al. opgenomen; 'volwassen vogels hebben geen ruigrens' geschrapt."
+    },
+    {
+     "sources": [
+      "VB_ZWARTE_SPECHT",
+      "NAT_ZWARTE_SPECHT"
+     ],
+     "field": "Vluchtwijze",
+     "source": "Vogelbescherming: 'flapperend in een rechte lijn en niet golvend zoals andere spechten'. Naturalis: 'less undulating than other woodpeckers'.",
+     "app": "Relatief: doorgaans een rechtere, minder golvende slagvlucht. Het F3-kenmerk 'Rechtlijnige, flapperende vlucht; veel minder golvend…' blijft staan."
+    },
+    {
+     "sources": [
+      "MNHN_ZS",
+      "JENNI_ZWARTE_SPECHT"
+     ],
+     "field": "Iris",
+     "source": "MNHN: iris lichtgeel. Jenni et al.: volwassen geelwit; pas uitgevlogen jong licht blauwgrijs, verandert in de eerste weken.",
+     "app": "Aanvullend kenmerk van dichtbij: volwassen geelwit tot lichtgeel; pas uitgevlogen jong licht blauwgrijs."
+    }
+   ],
    "open": [
     "Het juveniele gidsbeeld toont uitsluitend de kop; een afzonderlijk volledig jeugdkleedportret ontbreekt.",
-    "De vrouwtjesfoto toont de rode achterkruin schuin van achteren. Een scherp zijaanzicht met vrij zicht op de kop blijft een verbetering.",
-    "Gewicht vraagt nog een eigen vergelijking van twee passende bronnen."
+    "De vrouwtjesfoto toont de rode achterkruin schuin van achteren. Een scherp zijaanzicht met vrij zicht op de kop blijft een verbetering."
    ]
   },
   "sp019": {
@@ -24082,30 +26458,67 @@ const DATA = {
    "detail": [
     {
      "topic": "geslacht",
-     "text": "Bij volwassen mannetjes zit rood in de zwarte baardstreep. Bij vrouwtjes is die streep zwart.",
+     "text": "Bij volwassen mannetjes heeft de zwarte baardstreep een rode kern; bij vrouwtjes is die streep geheel zwart.",
      "sources": [
-      "VB_GROENE_SPECHT"
+      "VB_GROENE_SPECHT",
+      "RSPB_GROENE_SPECHT"
+     ]
+    },
+    {
+     "topic": "geslacht",
+     "text": "Bij een jonge vogel in volledig jeugdkleed is de baardstreep geen zeker kenmerk: een jong mannetje kan gekleurde veertoppen hebben of missen. Zodra vernieuwde veren in de baardstreep verschijnen, wordt het onderscheid betrouwbaarder.",
+     "sources": [
+      "JENNI_GROENE_SPECHT"
      ]
     },
     {
      "topic": "leeftijd",
-     "text": "Jonge vogels hebben een duidelijk gevlekte onderzijde en kop.",
+     "text": "Jonge vogels zijn zwaar gevlekt en gestreept over het hele lichaam, ook op kop en onderzijde.",
      "sources": [
-      "VB_GROENE_SPECHT"
+      "VB_GROENE_SPECHT",
+      "RSPB_GROENE_SPECHT"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "In volledig jeugdkleed ontbreekt het egale zwarte oogmasker van volwassen vogels.",
+     "sources": [
+      "JENNI_GROENE_SPECHT"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Na de gedeeltelijke jeugdrui, op een scherpe vleugelfoto of in de hand: de behouden juveniele handpendekveren hebben duidelijke lichte vlekjes, en de doffere, behouden buitenste armpennen steken af tegen de vernieuwde groene grote dekveren. Hoeveel binnenste armpennen vernieuwd zijn, varieert.",
+     "sources": [
+      "JENNI_GROENE_SPECHT"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Apart daarvan: een ruigrens binnen de handpendekveren, met oude naast vernieuwde handpendekveren, kan op een volwassen vogel wijzen. Alleen te beoordelen op een scherpe detailfoto of in de hand.",
+     "sources": [
+      "JENNI_GROENE_SPECHT"
      ]
     }
    ],
    "voice": [
     {
      "kind": "lachroep",
-     "text": "Een luide, lachende reeks, vooral te horen in de late winter en het voorjaar.",
+     "text": "Een lange, lachende en hinnikende reeks, vooral in de late winter en het voorjaar; vaak het eerste dat opvalt.",
+     "sources": [
+      "VB_GROENE_SPECHT"
+     ]
+    },
+    {
+     "kind": "opvliegen",
+     "text": "Bij opvliegen een korte variant van de lachroep.",
      "sources": [
       "VB_GROENE_SPECHT"
      ]
     },
     {
      "kind": "roffel",
-     "text": "Roffelt zelden.",
+     "text": "Roffelt niet vaak, en zwak.",
      "sources": [
       "VB_GROENE_SPECHT"
      ]
@@ -24114,9 +26527,16 @@ const DATA = {
    "habitat": [
     {
      "topic": "leefgebied",
-     "text": "Bosranden, duinen en kleinschalig landschap met oude bomen en open plekken om mieren te zoeken.",
+     "text": "Vooral kleinschalig cultuurlandschap met veel oude bomen en de duinen; tegenwoordig vooral kleine (loof)bossen en halfopen landschap, en steeds vaker recreatiebossen, stadsparken en sportparken in polders. Nodig zijn oude loofbomen voor het nest en open, niet verruigde grond met mieren. Grote bosgebieden zijn vaak alleen langs de randen of rond kaalslagen bezet. Ontbreekt in grootschalig open landschap. Zoekt voedsel op de grond.",
      "sources": [
       "VB_GROENE_SPECHT",
+      "SOV_GROENE_SPECHT"
+     ]
+    },
+    {
+     "topic": "ontwikkeling",
+     "text": "Tussen 1975 en 2000 verdween de soort uit grote aaneengesloten bosgebieden op de zandgronden; jaren later werden die weer bezet. In dezelfde periode nam hij sterk toe in het Deltagebied en keerde hij terug in het rivierengebied.",
+     "sources": [
       "SOV_GROENE_SPECHT"
      ]
     }
@@ -24138,17 +26558,35 @@ const DATA = {
     },
     {
      "kind": "trend",
-     "text": "Het aantal broedvogels nam toe sinds 1990 en in de laatste twaalf meetjaren.",
+     "text": "Broedvogels: significante toename sinds 1990 en in de laatste 12 jaar. Wintervogels: toename sinds 1980, in de laatste 12 jaar geen trend aantoonbaar. Sinds 2017 niet meer op de Rode Lijst.",
      "sources": [
-      "SOV_GROENE_SPECHT"
+      "SOV_GROENE_SPECHT",
+      "VB_GROENE_SPECHT"
      ]
     }
    ],
    "life": [
     {
      "kind": "voedsel",
-     "text": "Zoekt vooral mieren op de grond.",
+     "text": "Vooral grote mieren, met name rode bosmieren, en hun eieren, larven en poppen; meestal op de grond verzameld.",
      "sources": [
+      "VB_GROENE_SPECHT",
+      "RSPB_GROENE_SPECHT"
+     ]
+    },
+    {
+     "kind": "broeden",
+     "text": "Eén legsel van meestal 5–8 eieren; eileg half april tot half mei. Broedduur 14–15 dagen, jongen 23–27 dagen in het nest. Daarna blijft de familie nog 3–7 weken bijeen, of verdelen de ouders de jongen.",
+     "sources": [
+      "SOV_GROENE_SPECHT",
+      "VB_GROENE_SPECHT"
+     ]
+    },
+    {
+     "kind": "trek",
+     "text": "Uitgesproken standvogel; lijdt in strenge, sneeuwrijke winters grote verliezen.",
+     "sources": [
+      "SOV_GROENE_SPECHT",
       "VB_GROENE_SPECHT"
      ]
     }
@@ -24158,6 +26596,86 @@ const DATA = {
     "sources": [
      "VB_GROENE_SPECHT",
      "VB_ZWARTE_SPECHT"
+    ]
+   },
+   "discrepancies": [
+    {
+     "sources": [
+      "SOV_GROENE_SPECHT",
+      "VB_GROENE_SPECHT",
+      "BTO_GROENE_SPECHT"
+     ],
+     "field": "Legsel",
+     "source": "Sovon: meestal 5–8 eieren. Vogelbescherming: 4–6. BTO (Groot-Brittannië): typisch 4–6, gemiddeld 4,93.",
+     "app": "Sovon als hoofdwaarde, Vogelbescherming tussen haakjes."
+    },
+    {
+     "sources": [
+      "SOV_GROENE_SPECHT",
+      "VB_GROENE_SPECHT",
+      "BTO_GROENE_SPECHT"
+     ],
+     "field": "Broedduur en nestjongen",
+     "source": "Sovon en Vogelbescherming: broedduur 14–15 dagen, nestjongen 23–27 dagen. BTO (Groot-Brittannië): broedduur 18–20 dagen, nestjongen 20,5–23,5 dagen.",
+     "app": "Nederlandse waarden."
+    },
+    {
+     "sources": [
+      "SOV_GROENE_SPECHT",
+      "VB_GROENE_SPECHT"
+     ],
+     "field": "Broedperiode",
+     "source": "Sovon: eileg half april tot half mei. Vogelbescherming: broedt in de periode maart–juni.",
+     "app": "Beide in Leefwijze; maandveld mrt–jun (Vogelbescherming) ongewijzigd."
+    },
+    {
+     "sources": [
+      "BTO_GROENE_SPECHT",
+      "LPO_GROENE_SPECHT",
+      "WT_GROENE_SPECHT"
+     ],
+     "field": "Gewicht",
+     "source": "BTO (Groot-Brittannië, ringgegevens): volwassen 188,9 ± 11,5 g; 171–206 g is het 5e–95e percentiel van 439 volwassen vogels. LPO (Frankrijk): 180–220 g, een bandbreedte zonder steekproef of meetmethode. The Wildlife Trusts: '490g', evident onjuist. Vogelbescherming en RSPB geven geen gewicht.",
+     "app": "Niet getoond. Volgens §1.1 punt 7 worden een percentielband uit ringgegevens en een veldgidsband niet gecombineerd (zoals bij sp002); als veldgidsband blijft alleen LPO over, één uitgever. De bestaande 150–250 g is onbevestigd: geen herleidbare bron, blijft verborgen in de data."
+    },
+    {
+     "sources": [
+      "LPO_GROENE_SPECHT",
+      "WT_GROENE_SPECHT"
+     ],
+     "field": "Spanwijdte",
+     "source": "LPO: 40–42 cm. The Wildlife Trusts: 41 cm (valt binnen het LPO-bereik). RSPB vermeldt geen maten meer.",
+     "app": "40–42 cm getoond als rechtstreeks LPO-bronbereik, zonder circa-band. Eigenaarbesluit 10-12-2026 (B13R1-1), alleen voor sp019: de afronding van §1.1 (stap 5 cm vanaf 30 cm) zou van LPO 40–42 en WT 41 'ca. 40–40 cm' maken, een band zonder breedte."
+    }
+   ],
+   "basis": {
+    "size": {
+     "text": "Lengte ca. 30–35 cm, spanwijdte 40–42 cm. Gewicht niet getoond.",
+     "sources": [
+      "VB_GROENE_SPECHT",
+      "LPO_GROENE_SPECHT",
+      "WT_GROENE_SPECHT"
+     ]
+    },
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 30–35 cm",
+      "values": [
+       {
+        "source": "VB_GROENE_SPECHT",
+        "min": 30,
+        "max": 36
+       },
+       {
+        "source": "LPO_GROENE_SPECHT",
+        "min": 30,
+        "max": 36
+       }
+      ],
+      "note": "Twee uitgevers met dezelfde lichaamslengte (Nederland, Frankrijk). The Wildlife Trusts (31–33 cm) valt binnen deze band. Afronding volgens §1.1 (stap 5 cm vanaf 30 cm)."
+     }
     ]
    }
   },
@@ -24230,10 +26748,10 @@ const DATA = {
    ],
    "basis": {
     "size": {
-     "text": "Lengte ca. 21–23 cm. Beide bronpagina’s geven een spanwijdte van 33–34 cm.",
+     "text": "Lengte ca. 21–23 cm. Spanwijdte 33–34 cm volgens Vogelbescherming. Gewicht niet getoond.",
      "sources": [
       "VB_MBS",
-      "CH_MBS"
+      "RLP_A238_MBS"
      ]
     },
     "biometrics": [
@@ -24248,22 +26766,39 @@ const DATA = {
         "max": 24
        },
        {
-        "source": "CH_MBS",
+        "source": "RLP_A238_MBS",
         "min": 20,
         "max": 22
        }
       ],
-      "note": "Afgeronde veldindicatie uit twee soortbeschrijvingen. De bronwaarden blijven zichtbaar."
+      "note": "Gemiddelde van Vogelbescherming 22–24 cm en de Natura 2000-soortfiche A238 van Rheinland-Pfalz 20–22 cm (oudere naam Dendrocopos medius, zelfde soort): 21–23, stap 1 cm onder 30 cm.",
+      "excluded": [
+       {
+        "source": "CH_MBS",
+        "min": 20,
+        "max": 22,
+        "reason": "Historisch bewijs: gelezen 14-11-2026, op 10-12-2026 niet meer zichtbaar in de opgehaalde pagina; vervangen door de RLP-soortfiche met dezelfde waarde."
+       }
+      ]
      }
     ]
    },
    "habitat": [
     {
      "topic": "leefgebied",
-     "text": "Oud loofbos met veel oude eiken en ruwe bast.",
+     "text": "Vrij oude en vaak vrij open loofbossen, met hard- en zachthout. Ruwe stammen en dood staand hout zijn kenmerkend; grote voorkeur voor oude eiken. Komt zelden in tuinen.",
      "sources": [
+      "SOV_MIDDELSTE_BONTE_SPECHT",
       "VB_MBS",
-      "CH_MBS"
+      "VB_TIP_BONTE_SPECHTEN"
+     ]
+    },
+    {
+     "topic": "ontwikkeling",
+     "text": "In de twintigste eeuw zeldzaam in Nederland; broedt sinds 1996 elk jaar, vooral in het oosten en zuiden, en breidt zich westwaarts uit.",
+     "sources": [
+      "SOV_MIDDELSTE_BONTE_SPECHT",
+      "VB_MBS"
      ]
     }
    ],
@@ -24272,27 +26807,52 @@ const DATA = {
    ],
    "detail": [
     {
+     "topic": "geslacht",
+     "text": "Mannetje en vrouwtje hebben allebei een rode kruin. Bij mannetjes is het rood gemiddeld groter en intenser dan bij vrouwtjes, maar de geslachten overlappen; de kruin alleen is daarom meestal onvoldoende voor een zekere geslachtsbepaling in het veld.",
+     "sources": [
+      "JENNI_MBS",
+      "LPO_MBS"
+     ]
+    },
+    {
      "topic": "leeftijd",
      "text": "Middelste Bonte Specht heeft in alle kleden rood op de kruin. Zoek voor leeftijdsbepaling extra kenmerken in plaats van alleen de hoeveelheid rood.",
      "sources": [
       "VB_MBS",
       "VB_GBS_MBS"
      ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Ook jonge vogels hebben een rode kruin; omvang en intensiteit van het rood overlappen met die van volwassen vogels.",
+     "sources": [
+      "JENNI_MBS"
+     ]
+    },
+    {
+     "topic": "leeftijd",
+     "text": "Na de gedeeltelijke jeugdrui kan op een scherpe vleugelfoto of in de hand het contrast tussen behouden juveniele handpendekveren en de omringende vernieuwde dekveren op een jonge vogel wijzen. Aanvullend: een regelmatige uitlijning van de lichte vlekken over de armpennen wijst op een jonge vogel; bij volwassen vogels is die uitlijning vaak onregelmatig. De vernieuwing van de dekveren varieert; leeftijdsbepaling vraagt ervaring.",
+     "sources": [
+      "JENNI_MBS"
+     ]
     }
    ],
    "voice": [
     {
      "kind": "roep",
-     "text": "De territoriale roep klinkt klagend.",
+     "text": "De territoriale roep klinkt klagend, als havik of gaai, en is vooral in de broedtijd te horen. Een nasaal, gaaiachtig kwèè-kwèè-kwèè is volgens Vogelbescherming uniek en helpt dan bij de herkenning.",
      "sources": [
-      "VB_MBS"
+      "VB_MBS",
+      "VB_GBS_MBS",
+      "CH_MBS"
      ]
     },
     {
      "kind": "roffel",
-     "text": "Roffelt zelden. De roffel is kort.",
+     "text": "Roffelt zelden; dan twee à drie keer kort achter elkaar. Een roffel alleen helpt daarom weinig bij de herkenning.",
      "sources": [
-      "VB_MBS"
+      "VB_MBS",
+      "CH_MBS"
      ]
     }
    ],
@@ -24313,10 +26873,57 @@ const DATA = {
     },
     {
      "kind": "trend",
-     "text": "Het aantal broedvogels nam sterk toe sinds 1980 en in de laatste twaalf meetjaren.",
+     "text": "Broedvogels: sterke toename (meer dan 5% per jaar) sinds 1980 en in de laatste twaalf meetjaren.",
      "sources": [
       "SOV_MIDDELSTE_BONTE_SPECHT"
      ]
+    },
+    {
+     "kind": "trend",
+     "text": "Wintervogels: toename van meer dan 5% per jaar sinds 1991; in de laatste twaalf jaar een toename van minder dan 5% per jaar. Wintermaximum 1.500–2.500 vogels (2012/13–2014/15).",
+     "sources": [
+      "SOV_MIDDELSTE_BONTE_SPECHT"
+     ]
+    }
+   ],
+   "discrepancies": [
+    {
+     "sources": [
+      "VB_MBS",
+      "CH_MBS"
+     ],
+     "field": "Spanwijdte",
+     "source": "Vogelbescherming: 33–34 cm. Vogelwarte gaf op 14-11-2026 ook 33–34 cm; op 10-12-2026 waren in de opgehaalde pagina geen maten zichtbaar.",
+     "app": "33–34 cm getoond als rechtstreeks bronbereik van Vogelbescherming, zonder circa-band. Eigenaarbesluit 10-12-2026 (B14-2), alleen voor sp020: de reguliere afronding van §1.1 (stap 5 cm vanaf 30 cm) zou beide grenzen op 35 cm zetten."
+    },
+    {
+     "sources": [
+      "VB_MBS",
+      "LPO_MBS",
+      "CH_MBS"
+     ],
+     "field": "Gewicht",
+     "source": "Vogelbescherming en LPO geven geen gewicht. Vogelwarte noemde op 14-11-2026 een gewicht; op 10-12-2026 niet te herlezen.",
+     "app": "50–85 g blijft verborgen en is onbevestigd: geen herleidbare bron en geen twee uitgevers volgens §1.1."
+    },
+    {
+     "sources": [
+      "VB_MBS",
+      "RLP_A238_MBS",
+      "CH_MBS"
+     ],
+     "field": "Lengte",
+     "source": "Vogelbescherming: 22–24 cm. LfU Rheinland-Pfalz, soortfiche A238 (Dendrocopos medius, 2016): 20–22 cm. Vogelwarte: 20–22 cm, gelezen 14-11-2026 en nu alleen historisch bewijs.",
+     "app": "ca. 21–23 cm volgens §1.1 uit Vogelbescherming en de RLP-soortfiche (B14-3 gesloten)."
+    },
+    {
+     "sources": [
+      "VB_MBS",
+      "SOV_MIDDELSTE_BONTE_SPECHT"
+     ],
+     "field": "Frequentie",
+     "source": "Vogelbescherming noemt de soort een zeer schaarse broedvogel; Sovon: 1.900–2.400 broedparen (2020–2022).",
+     "app": "Eigenaarbesluit 10-12-2026 (B14-5), alleen voor sp020: frequentie Schaars via de statusroute (vogellijst-nederland.json → apply_status.py). Schaars is het gekozen bestaande Aviandra-label; het besluit stelt geen nieuwe grenzen voor de frequentieklassen vast."
     }
    ]
   },

@@ -1,0 +1,188 @@
+{
+ "soort": "sp020 Dendrocoptes medius",
+ "taxon": {
+  "gbif_key": 8773033,
+  "status": "ACCEPTED",
+  "opgeslagen_kopie": "2026-09-29"
+ },
+ "filters": {
+  "datasetKey": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "country": "NL",
+  "year": "2020,2025",
+  "hasGeospatialIssue": false
+ },
+ "peildata": {
+  "jaarrond": "2026-11-08",
+  "maand": "2026-12-03",
+  "gbif_herhaling": "2026-12-10"
+ },
+ "drempel": {
+  "jaarlaag": ">=5 per vak",
+  "maandlaag": "vakken met 1-4 afgeschermd; band = zichtbaar + afgeschermd x 1..4"
+ },
+ "jaarrond": {
+  "vakken": 33,
+  "som": 1481,
+  "gbif_totaal": 1517
+ },
+ "maanden": [
+  {
+   "maand": 1,
+   "gbif": 122,
+   "band": [
+    89,
+    164
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 2,
+   "gbif": 228,
+   "band": [
+    205,
+    259
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 3,
+   "gbif": 306,
+   "band": [
+    282,
+    345
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 4,
+   "gbif": 151,
+   "band": [
+    136,
+    178
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 5,
+   "gbif": 110,
+   "band": [
+    93,
+    156
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 6,
+   "gbif": 102,
+   "band": [
+    89,
+    146
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 7,
+   "gbif": 99,
+   "band": [
+    85,
+    148
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 8,
+   "gbif": 83,
+   "band": [
+    66,
+    129
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 9,
+   "gbif": 75,
+   "band": [
+    60,
+    111
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 10,
+   "gbif": 87,
+   "band": [
+    69,
+    114
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 11,
+   "gbif": 85,
+   "band": [
+    73,
+    118
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 12,
+   "gbif": 69,
+   "band": [
+    52,
+    103
+   ],
+   "binnen_band": true
+  }
+ ],
+ "steekproefvakken": {
+  "1295": {
+   "jaarrond": 157,
+   "gbif_nu": 138,
+   "verschil": 19,
+   "maandband": [
+    121,
+    127
+   ]
+  },
+  "1168": {
+   "jaarrond": 151,
+   "gbif_nu": 178,
+   "verschil": -27,
+   "maandband": [
+    149,
+    155
+   ]
+  },
+  "1232": {
+   "jaarrond": 134,
+   "gbif_nu": 135,
+   "verschil": -1,
+   "maandband": [
+    137,
+    137
+   ]
+  },
+  "1102": {
+   "jaarrond": 92,
+   "gbif_nu": 84,
+   "verschil": 8,
+   "maandband": [
+    80,
+    98
+   ]
+  },
+  "1488": {
+   "jaarrond": 87,
+   "gbif_nu": 87,
+   "verschil": 0,
+   "maandband": [
+    82,
+    91
+   ]
+  }
+ },
+ "oordeel": "12/12 maanden binnen de band. Vakken 1488 (0) en 1232 (-1) sluiten op GBIF nu; 1295 (+19), 1168 (-27) en 1102 (+8) zijn niet verklaard uit filters of drempel. Vak 1295: jaarrond 157 tegen maandband 121-127, terwijl de maandlaag een latere peildatum heeft. Geen datacorrectie; onder B01-8.",
+ "kaartdata_gewijzigd": false,
+ "privacy": "alleen geaggregeerde vaktotalen, geen locaties of waarnemingen"
+}

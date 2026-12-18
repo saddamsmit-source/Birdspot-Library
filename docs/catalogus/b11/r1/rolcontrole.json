@@ -1,0 +1,534 @@
+[
+ {
+  "richting": "sp017>sp016-390",
+  "rol": "Mannetje",
+  "tabelkop": "",
+  "tabellen": [
+   "G–K volwassen*",
+   "vlucht*"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp017-sp016-r0-390.png"
+ },
+ {
+  "richting": "sp017>sp016-390",
+  "rol": "Vrouwtje",
+  "tabelkop": "",
+  "tabellen": [
+   "G–K vrouwtje*",
+   "vlucht*"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": true,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": true
+  },
+  "scherm": "sp017-sp016-r1-390.png"
+ },
+ {
+  "richting": "sp017>sp016-390",
+  "rol": "In vlucht",
+  "tabelkop": "",
+  "tabellen": [
+   "vlucht*"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp017-sp016-r2-390.png"
+ },
+ {
+  "richting": "sp017>sp016-390",
+  "rol": "Juveniel",
+  "tabelkop": "Mannetje",
+  "tabellen": [
+   "G–K volwassen*",
+   "vlucht*"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp017-sp016-r3-390.png"
+ },
+ {
+  "richting": "sp016>sp017-390",
+  "rol": "Mannetje",
+  "tabelkop": "",
+  "tabellen": [
+   "G–K volwassen",
+   "vlucht"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp016-sp017-r0-390.png"
+ },
+ {
+  "richting": "sp016>sp017-390",
+  "rol": "Vrouwtje",
+  "tabelkop": "",
+  "tabellen": [
+   "G–K vrouwtje",
+   "vlucht"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": true,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": true
+  },
+  "scherm": "sp016-sp017-r1-390.png"
+ },
+ {
+  "richting": "sp016>sp017-390",
+  "rol": "In vlucht",
+  "tabelkop": "",
+  "tabellen": [
+   "vlucht"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp016-sp017-r2-390.png"
+ },
+ {
+  "richting": "sp016>sp017-390",
+  "rol": "Juveniel",
+  "tabelkop": "Mannetje",
+  "tabellen": [
+   "G–K volwassen",
+   "vlucht"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp016-sp017-r3-390.png"
+ },
+ {
+  "richting": "sp017>sp020-390",
+  "rol": "Portret",
+  "tabelkop": "",
+  "tabellen": [
+   "vlucht*",
+   "K–M volwassen"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": true,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp017-sp020-r0-390.png"
+ },
+ {
+  "richting": "sp017>sp020-390",
+  "rol": "Mannetje",
+  "tabelkop": "",
+  "tabellen": [
+   "vlucht*",
+   "K–M volwassen"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": true,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp017-sp020-r1-390.png"
+ },
+ {
+  "richting": "sp017>sp020-390",
+  "rol": "Vrouwtje",
+  "tabelkop": "Mannetje",
+  "tabellen": [
+   "vlucht*",
+   "K–M volwassen"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": true,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp017-sp020-r2-390.png"
+ },
+ {
+  "richting": "sp017>sp020-390",
+  "rol": "In vlucht",
+  "tabelkop": "",
+  "tabellen": [
+   "vlucht*"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp017-sp020-r3-390.png"
+ },
+ {
+  "richting": "sp017>sp020-390",
+  "rol": "Juveniel",
+  "tabelkop": "Voor deze weergave is geen gecontroleerd",
+  "tabellen": [
+   "vlucht*",
+   "K–M volwassen"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": true,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp017-sp020-r4-390.png"
+ },
+ {
+  "richting": "sp020>sp017-390",
+  "rol": "Portret",
+  "tabelkop": "",
+  "tabellen": [
+   "vlucht(M)",
+   "K–M volwassen"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": true,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp020-sp017-r0-390.png"
+ },
+ {
+  "richting": "sp020>sp017-390",
+  "rol": "Mannetje",
+  "tabelkop": "",
+  "tabellen": [
+   "vlucht(M)",
+   "K–M volwassen"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": true,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp020-sp017-r1-390.png"
+ },
+ {
+  "richting": "sp020>sp017-390",
+  "rol": "Vrouwtje",
+  "tabelkop": "Volwassen",
+  "tabellen": [
+   "vlucht(M)",
+   "K–M volwassen"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": true,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp020-sp017-r2-390.png"
+ },
+ {
+  "richting": "sp020>sp017-390",
+  "rol": "In vlucht",
+  "tabelkop": "",
+  "tabellen": [
+   "vlucht(M)"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp020-sp017-r3-390.png"
+ },
+ {
+  "richting": "sp020>sp017-390",
+  "rol": "Juveniel",
+  "tabelkop": "Voor deze weergave is geen gecontroleerd",
+  "tabellen": [
+   "vlucht(M)",
+   "K–M volwassen"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": true,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp020-sp017-r4-390.png"
+ },
+ {
+  "richting": "sp017>sp016-320",
+  "rol": "Mannetje",
+  "tabelkop": "",
+  "tabellen": [
+   "G–K volwassen*",
+   "vlucht*"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp017-sp016-r0-320.png"
+ },
+ {
+  "richting": "sp017>sp016-320",
+  "rol": "Vrouwtje",
+  "tabelkop": "",
+  "tabellen": [
+   "G–K vrouwtje*",
+   "vlucht*"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": true,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": true
+  },
+  "scherm": "sp017-sp016-r1-320.png"
+ },
+ {
+  "richting": "sp017>sp016-320",
+  "rol": "In vlucht",
+  "tabelkop": "",
+  "tabellen": [
+   "vlucht*"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp017-sp016-r2-320.png"
+ },
+ {
+  "richting": "sp017>sp016-320",
+  "rol": "Juveniel",
+  "tabelkop": "Mannetje",
+  "tabellen": [
+   "G–K volwassen*",
+   "vlucht*"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp017-sp016-r3-320.png"
+ },
+ {
+  "richting": "sp016>sp017-320",
+  "rol": "Mannetje",
+  "tabelkop": "",
+  "tabellen": [
+   "G–K volwassen",
+   "vlucht"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp016-sp017-r0-320.png"
+ },
+ {
+  "richting": "sp016>sp017-320",
+  "rol": "Vrouwtje",
+  "tabelkop": "",
+  "tabellen": [
+   "G–K vrouwtje",
+   "vlucht"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": true,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": true
+  },
+  "scherm": "sp016-sp017-r1-320.png"
+ },
+ {
+  "richting": "sp016>sp017-320",
+  "rol": "In vlucht",
+  "tabelkop": "",
+  "tabellen": [
+   "vlucht"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp016-sp017-r2-320.png"
+ },
+ {
+  "richting": "sp016>sp017-320",
+  "rol": "Juveniel",
+  "tabelkop": "Mannetje",
+  "tabellen": [
+   "G–K volwassen",
+   "vlucht"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp016-sp017-r3-320.png"
+ },
+ {
+  "richting": "sp017>sp020-320",
+  "rol": "Portret",
+  "tabelkop": "",
+  "tabellen": [
+   "vlucht*",
+   "K–M volwassen"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": true,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp017-sp020-r0-320.png"
+ },
+ {
+  "richting": "sp017>sp020-320",
+  "rol": "Mannetje",
+  "tabelkop": "",
+  "tabellen": [
+   "vlucht*",
+   "K–M volwassen"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": true,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp017-sp020-r1-320.png"
+ },
+ {
+  "richting": "sp017>sp020-320",
+  "rol": "Vrouwtje",
+  "tabelkop": "Mannetje",
+  "tabellen": [
+   "vlucht*",
+   "K–M volwassen"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": true,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp017-sp020-r2-320.png"
+ },
+ {
+  "richting": "sp017>sp020-320",
+  "rol": "In vlucht",
+  "tabelkop": "",
+  "tabellen": [
+   "vlucht*"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp017-sp020-r3-320.png"
+ },
+ {
+  "richting": "sp017>sp020-320",
+  "rol": "Juveniel",
+  "tabelkop": "Voor deze weergave is geen gecontroleerd",
+  "tabellen": [
+   "vlucht*",
+   "K–M volwassen"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": true,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp017-sp020-r4-320.png"
+ },
+ {
+  "richting": "sp020>sp017-320",
+  "rol": "Portret",
+  "tabelkop": "",
+  "tabellen": [
+   "vlucht(M)",
+   "K–M volwassen"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": true,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp020-sp017-r0-320.png"
+ },
+ {
+  "richting": "sp020>sp017-320",
+  "rol": "Mannetje",
+  "tabelkop": "",
+  "tabellen": [
+   "vlucht(M)",
+   "K–M volwassen"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": true,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp020-sp017-r1-320.png"
+ },
+ {
+  "richting": "sp020>sp017-320",
+  "rol": "Vrouwtje",
+  "tabelkop": "Volwassen",
+  "tabellen": [
+   "vlucht(M)",
+   "K–M volwassen"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": true,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp020-sp017-r2-320.png"
+ },
+ {
+  "richting": "sp020>sp017-320",
+  "rol": "In vlucht",
+  "tabelkop": "",
+  "tabellen": [
+   "vlucht(M)"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": false,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp020-sp017-r3-320.png"
+ },
+ {
+  "richting": "sp020>sp017-320",
+  "rol": "Juveniel",
+  "tabelkop": "Voor deze weergave is geen gecontroleerd",
+  "tabellen": [
+   "vlucht(M)",
+   "K–M volwassen"
+  ],
+  "nieuwe_tekst": {
+   "vrouwtjespaar nieuw": false,
+   "K–M rij nieuw": true,
+   "tip vrouwtje": false
+  },
+  "scherm": "sp020-sp017-r4-320.png"
+ }
+]

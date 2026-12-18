@@ -1,0 +1,178 @@
+{
+ "soort": "sp030 Cyanistes caeruleus",
+ "taxon": {
+  "gbif_key": 2487879,
+  "status": "ACCEPTED",
+  "naam": "Cyanistes caeruleus (Linnaeus, 1758)",
+  "bron": "api.gbif.org/v1/species/2487879 (opgeslagen kopie 09-10-2026)"
+ },
+ "filters": {
+  "datasetKey": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "country": "NL",
+  "year": "2020,2025",
+  "hasGeospatialIssue": false
+ },
+ "peildata": {
+  "jaarrond": "2026-11-08",
+  "maand": "2026-12-03",
+  "gbif_herhaling": "2026-12-17"
+ },
+ "jaarrond": {
+  "vakken": 91,
+  "som_app": 52578,
+  "gbif_totaal": 52579,
+  "gbif_maandsom": 52579,
+  "verschil_gbif_min_app": 1
+ },
+ "maanden": [
+  {
+   "maand": 1,
+   "gbif": 5126,
+   "band": [
+    5102,
+    5153
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 2,
+   "gbif": 4708,
+   "band": [
+    4677,
+    4734
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 3,
+   "gbif": 5807,
+   "band": [
+    5791,
+    5824
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 4,
+   "gbif": 6725,
+   "band": [
+    6706,
+    6745
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 5,
+   "gbif": 5387,
+   "band": [
+    5382,
+    5397
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 6,
+   "gbif": 3332,
+   "band": [
+    3293,
+    3353
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 7,
+   "gbif": 2763,
+   "band": [
+    2742,
+    2802
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 8,
+   "gbif": 2769,
+   "band": [
+    2744,
+    2792
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 9,
+   "gbif": 3408,
+   "band": [
+    3388,
+    3436
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 10,
+   "gbif": 4331,
+   "band": [
+    4308,
+    4347
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 11,
+   "gbif": 3797,
+   "band": [
+    3775,
+    3829
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 12,
+   "gbif": 4426,
+   "band": [
+    4403,
+    4445
+   ],
+   "binnen_band": true
+  }
+ ],
+ "steekproefvakken": {
+  "1037": {
+   "jaarrond": 4767,
+   "gbif_nu": 4479,
+   "verschil_live_min_jaar": -288,
+   "maandband_som": [
+    4767,
+    4767
+   ]
+  },
+  "1168": {
+   "jaarrond": 3670,
+   "gbif_nu": 4274,
+   "verschil_live_min_jaar": 604,
+   "maandband_som": [
+    3670,
+    3670
+   ]
+  },
+  "1100": {
+   "jaarrond": 3225,
+   "gbif_nu": 3236,
+   "verschil_live_min_jaar": 11,
+   "maandband_som": [
+    3225,
+    3225
+   ]
+  },
+  "1102": {
+   "jaarrond": 2871,
+   "gbif_nu": 2868,
+   "verschil_live_min_jaar": -3,
+   "maandband_som": [
+    2871,
+    2871
+   ]
+  }
+ },
+ "oordeel": "12/12 maanden binnen de band. Jaarlaag 52.578 tegen GBIF 52.579 (+1). Vakken (live min jaarlaag): 1037 −288, 1168 +604, 1100 +11, 1102 −3 (B01-8, zelfde patroon als sp021–sp029). Geen kaartdata of -logica gewijzigd.",
+ "kaartdata_gewijzigd": false,
+ "privacy": "alleen geaggregeerde vaktotalen"
+}

@@ -1,0 +1,119 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Notenkraker\" → lijstrij sp028 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {},
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Notenkraker Nucifraga caryocatactes · Northern Nutcracker Schaars KRAAIEN Vergelijk met… Kies een tweede soort Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Kraaiachtige van Gaai-formaat: chocoladebruin met dichte witte druppels; kruin en vleugels egaal donkerbruin, op afstand bijna zwart. Lange, krachtige, spitse zwarte snavel. Witte onderstaartdekveren en een zwarte staart met een witte eindband, van onderen zwart-wit. In vlucht: langere vleugels en een kortere staart dan een Gaai, en een rustiger, minder schokkerige vlucht. Kan op afstand aan een gespikkelde Spreeuw doen denken, maar is veel groter. Herkenningskenmerken Lengte ca. 30–35 cm Spanwijdte 49–53 cm Gewicht ca. 150–220 g Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Jaarling Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Notenkraker\" → lijstrij sp028 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Chocoladebruin met talrijke witte druppels en streepjes; kruin egaal donkerbruin; slagpennen en grote dekveren bijna zwart. Witte onderstaartdekveren; zwarte staart met witte eindband. Snavel en poten zwart, iris warmbruin. In Nederland kunnen twee ondersoorten opduiken: de Europese ‘diksnavel’ (caryocatactes) en de Siberische ‘dunsnavel’ (macrorhynchos), met een langere, slankere snavel die bijna zo lang is als de kop en gemiddeld een bredere witte staartband. In het veld zijn ze moeilijk tot niet te onderscheiden; foto’s helpen. + Eigen foto · Volwassen",
+   "juv": "Juveniel Lijkt sterk op de volwassen vogel. Een rij witte, vaak ankervormige vlekjes op de grote dekveren kan een smal vleugelstreepje vormen; die rij is niet altijd aanwezig, en wit aan de randen van vleugelveren komt ook bij volwassen vogels voor. + Eigen foto · Juveniel",
+   "jaarling": "Jaarling Tot de eerste volledige rui (eerste en tweede kalenderjaar): staartpennen met hoekige, spits toelopende toppen (volwassen: breed afgerond) en weinig of geen wit op de middelste staartpennen; rij witte vlekjes op de grote dekveren, bij twijfel ook de middelste dekveren. Beschreven bij vogels in de hand; tweedejaars vogels kunnen tussenvormen tonen. Aanvullend kenmerk. + Eigen foto · Jaarling",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Nasale, raspende triller “krrrèèèh”, vaak herhaald, soms met kauwachtige geluiden ertussen. Ruwer en schriller dan de roep van de Gaai. Geen echte zang."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Chocoladebruin met talrijke witte druppels en streepjes; kruin egaal donkerbruin; slagpennen en grote dekveren bijna zwart. Witte onderstaartdekveren; zwarte staart met witte eindband. Snavel en poten zwart, iris warmbruin. In Nederland kunnen twee ondersoorten opduiken: de Europese ‘diksnavel’ (caryocatactes) en de Siberische ‘dunsnavel’ (macrorhynchos), met een langere, slankere snavel die bijna zo lang is als de kop en gemiddeld een bredere witte staartband. In het veld zijn ze moeilijk tot niet te onderscheiden; foto’s helpen. + Eigen foto · Volwassen Juveniel Lijkt sterk op de volwassen vogel. Een rij witte, vaak ankervormige vlekjes op de grote dekveren kan een smal vleugelstreepje vormen; die rij is niet altijd aanwezig, en wit aan de randen van vleugelveren komt ook bij volwassen vogels voor. + Eigen foto · Juveniel Jaarling Tot de eerste volledige rui (eerste en tweede kalenderjaar): staartpennen met hoekige, spits toelopende toppen (volwassen: breed afgerond) en weinig of geen wit op de middelste staartpennen; rij witte vlekjes op de grote dekveren, bij twijfel ook de middelste dekveren. Beschreven bij vogels in de hand; tweedejaars vogels kunnen tussenvormen tonen. Aanvullend kenmerk. + Eigen foto · Jaarling Eigen gidsfoto’s Zang en roep ZANG EN ROEP Nasale, raspende triller “krrrèèèh”, vaak herhaald, soms met kauwachtige geluiden ertussen. Ruwer en schriller dan de roep van de Gaai. Geen echte zang. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Notenkraker\" → lijstrij sp028 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {},
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · september, oktober, november Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Schaars Hoe vaak Zeldzaam Broeden Broedt niet in NL Voedsel Vooral zaden van naaldbomen en hazelnoten, ook eikels, beukennootjes en vruchten. Tijdens invasies in Nederland ook insecten (graaft wespennesten uit, vangt hoornaars), wormen, kevers, rupsen en soms een muis of kikker. Gedrag Legt in de herfst voorraden aan, vooral hazelnoten, en vindt die later terug, ook onder sneeuw. In de broedtijd stil en onopvallend. Invasievogels zijn vaak weinig schuw en blijven soms weken op één plek. Trek Meestal standvogel. Bij voedseltekort invasies vanuit Scandinavië en Siberië. Grote invasies zijn vanaf eind juli–augustus te merken, met een piek in oktober–november (Vogelbescherming); invasies beginnen meestal in oktober en nemen na begin november af (Sovon). Dagtrekker; terugtrek wordt nauwelijks gezien.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Notenkraker\" → lijstrij sp028 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Stad en dorp Duinen Buiten invasiejaren zeer zeldzaam. Bij voedseltekort in de broedgebieden in Scandinavië en Siberië komen soms invasies: de grootste in 1968/69 (naar schatting meer dan 10.000 vogels), kleinere onder meer in 1954, 1977, 1985 en 1991. Dan verspreid over het land, trekkers vooral in het westen en in de duinen, ook in tuinen en parken; sommige vogels blijven lang op één plek. Sovon schat het maximum aantal doortrekkers op 1–100 (2007/08–2011/12) en overwinteraars op 0–1 (2012/13–2014/15). Na invasies incidenteel gebroed (1969); de dichtstbijzijnde broedgebieden liggen in de Ardennen en de Eifel."
+  },
+  "panel_text": "Notenkraker Nucifraga caryocatactes Schaars VERSPREIDING Kaartgegevens zijn nog niet beschikbaar. Leefgebied Bos Stad en dorp Duinen Buiten invasiejaren zeer zeldzaam. Bij voedseltekort in de broedgebieden in Scandinavië en Siberië komen soms invasies: de grootste in 1968/69 (naar schatting meer dan 10.000 vogels), kleinere onder meer in 1954, 1977, 1985 en 1991. Dan verspreid over het land, trekkers vooral in het westen en in de duinen, ook in tuinen en parken; sommige vogels blijven lang op één plek. Sovon schat het maximum aantal doortrekkers op 1–100 (2007/08–2011/12) en overwinteraars op 0–1 (2012/13–2014/15). Na invasies incidenteel gebroed (1969); de dichtstbijzijnde broedgebieden liggen in de Ardennen en de Eifel. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Notenkraker\" → lijstrij sp028 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {},
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Notenkraker Nucifraga caryocatactes · Northern Nutcracker Schaars KRAAIEN Vergelijk met… Kies een tweede soort Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Kraaiachtige van Gaai-formaat: chocoladebruin met dichte witte druppels; kruin en vleugels egaal donkerbruin, op afstand bijna zwart. Lange, krachtige, spitse zwarte snavel. Witte onderstaartdekveren en een zwarte staart met een witte eindband, van onderen zwart-wit. In vlucht: langere vleugels en een kortere staart dan een Gaai, en een rustiger, minder schokkerige vlucht. Kan op afstand aan een gespikkelde Spreeuw doen denken, maar is veel groter. Herkenningskenmerken Lengte ca. 30–35 cm Spanwijdte 49–53 cm Gewicht ca. 150–220 g Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Jaarling Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Notenkraker\" → lijstrij sp028 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Chocoladebruin met talrijke witte druppels en streepjes; kruin egaal donkerbruin; slagpennen en grote dekveren bijna zwart. Witte onderstaartdekveren; zwarte staart met witte eindband. Snavel en poten zwart, iris warmbruin. In Nederland kunnen twee ondersoorten opduiken: de Europese ‘diksnavel’ (caryocatactes) en de Siberische ‘dunsnavel’ (macrorhynchos), met een langere, slankere snavel die bijna zo lang is als de kop en gemiddeld een bredere witte staartband. In het veld zijn ze moeilijk tot niet te onderscheiden; foto’s helpen. + Eigen foto · Volwassen",
+   "juv": "Juveniel Lijkt sterk op de volwassen vogel. Een rij witte, vaak ankervormige vlekjes op de grote dekveren kan een smal vleugelstreepje vormen; die rij is niet altijd aanwezig, en wit aan de randen van vleugelveren komt ook bij volwassen vogels voor. + Eigen foto · Juveniel",
+   "jaarling": "Jaarling Tot de eerste volledige rui (eerste en tweede kalenderjaar): staartpennen met hoekige, spits toelopende toppen (volwassen: breed afgerond) en weinig of geen wit op de middelste staartpennen; rij witte vlekjes op de grote dekveren, bij twijfel ook de middelste dekveren. Beschreven bij vogels in de hand; tweedejaars vogels kunnen tussenvormen tonen. Aanvullend kenmerk. + Eigen foto · Jaarling",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Nasale, raspende triller “krrrèèèh”, vaak herhaald, soms met kauwachtige geluiden ertussen. Ruwer en schriller dan de roep van de Gaai. Geen echte zang."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Chocoladebruin met talrijke witte druppels en streepjes; kruin egaal donkerbruin; slagpennen en grote dekveren bijna zwart. Witte onderstaartdekveren; zwarte staart met witte eindband. Snavel en poten zwart, iris warmbruin. In Nederland kunnen twee ondersoorten opduiken: de Europese ‘diksnavel’ (caryocatactes) en de Siberische ‘dunsnavel’ (macrorhynchos), met een langere, slankere snavel die bijna zo lang is als de kop en gemiddeld een bredere witte staartband. In het veld zijn ze moeilijk tot niet te onderscheiden; foto’s helpen. + Eigen foto · Volwassen Juveniel Lijkt sterk op de volwassen vogel. Een rij witte, vaak ankervormige vlekjes op de grote dekveren kan een smal vleugelstreepje vormen; die rij is niet altijd aanwezig, en wit aan de randen van vleugelveren komt ook bij volwassen vogels voor. + Eigen foto · Juveniel Jaarling Tot de eerste volledige rui (eerste en tweede kalenderjaar): staartpennen met hoekige, spits toelopende toppen (volwassen: breed afgerond) en weinig of geen wit op de middelste staartpennen; rij witte vlekjes op de grote dekveren, bij twijfel ook de middelste dekveren. Beschreven bij vogels in de hand; tweedejaars vogels kunnen tussenvormen tonen. Aanvullend kenmerk. + Eigen foto · Jaarling Eigen gidsfoto’s Zang en roep ZANG EN ROEP Nasale, raspende triller “krrrèèèh”, vaak herhaald, soms met kauwachtige geluiden ertussen. Ruwer en schriller dan de roep van de Gaai. Geen echte zang. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Notenkraker\" → lijstrij sp028 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {},
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · september, oktober, november Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Schaars Hoe vaak Zeldzaam Broeden Broedt niet in NL Voedsel Vooral zaden van naaldbomen en hazelnoten, ook eikels, beukennootjes en vruchten. Tijdens invasies in Nederland ook insecten (graaft wespennesten uit, vangt hoornaars), wormen, kevers, rupsen en soms een muis of kikker. Gedrag Legt in de herfst voorraden aan, vooral hazelnoten, en vindt die later terug, ook onder sneeuw. In de broedtijd stil en onopvallend. Invasievogels zijn vaak weinig schuw en blijven soms weken op één plek. Trek Meestal standvogel. Bij voedseltekort invasies vanuit Scandinavië en Siberië. Grote invasies zijn vanaf eind juli–augustus te merken, met een piek in oktober–november (Vogelbescherming); invasies beginnen meestal in oktober en nemen na begin november af (Sovon). Dagtrekker; terugtrek wordt nauwelijks gezien.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Notenkraker\" → lijstrij sp028 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Stad en dorp Duinen Buiten invasiejaren zeer zeldzaam. Bij voedseltekort in de broedgebieden in Scandinavië en Siberië komen soms invasies: de grootste in 1968/69 (naar schatting meer dan 10.000 vogels), kleinere onder meer in 1954, 1977, 1985 en 1991. Dan verspreid over het land, trekkers vooral in het westen en in de duinen, ook in tuinen en parken; sommige vogels blijven lang op één plek. Sovon schat het maximum aantal doortrekkers op 1–100 (2007/08–2011/12) en overwinteraars op 0–1 (2012/13–2014/15). Na invasies incidenteel gebroed (1969); de dichtstbijzijnde broedgebieden liggen in de Ardennen en de Eifel."
+  },
+  "panel_text": "Notenkraker Nucifraga caryocatactes Schaars VERSPREIDING Kaartgegevens zijn nog niet beschikbaar. Leefgebied Bos Stad en dorp Duinen Buiten invasiejaren zeer zeldzaam. Bij voedseltekort in de broedgebieden in Scandinavië en Siberië komen soms invasies: de grootste in 1968/69 (naar schatting meer dan 10.000 vogels), kleinere onder meer in 1954, 1977, 1985 en 1991. Dan verspreid over het land, trekkers vooral in het westen en in de duinen, ook in tuinen en parken; sommige vogels blijven lang op één plek. Sovon schat het maximum aantal doortrekkers op 1–100 (2007/08–2011/12) en overwinteraars op 0–1 (2012/13–2014/15). Na invasies incidenteel gebroed (1969); de dichtstbijzijnde broedgebieden liggen in de Ardennen en de Eifel. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

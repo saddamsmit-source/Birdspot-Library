@@ -1,0 +1,293 @@
+{
+ "basis": "2f9548a025f3f18701936aef63947fecc9b525b0",
+ "routes": {
+  "sp019>sp018-390|Mannetje": {
+   "eerste_suggestie_voor": "Vergelijk met Zwarte Specht",
+   "eerste_suggestie_na": "Vergelijk met Zwarte Specht",
+   "rijen_voor": 6,
+   "rijen_na": 6,
+   "tabelkop_na": "",
+   "tabel_na": [
+    "Kenmerk\tGroene Specht\tZwarte Specht",
+    "Verenkleed\tOlijfgroene bovenzijde en lichtere onderzijde\tVrijwel geheel zwart",
+    "Koptekening\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+    "Roep\tLange lachende, hinnikende reeks in late winter en voorjaar; kort bij opvliegen\tKru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit; lachende baltsroep minder rond",
+    "",
+    "Bij beide kun je in nawinter en voorjaar een lachende roep horen; die van de Zwarte Specht klinkt minder rond. Kru-kru-kru in vlucht en een klaaglijke kli-èèèhh in zit wijzen op de Zwarte Specht. Controleer bij voldoende licht van opzij de koptekening en de kleur van het lichaam; in tegenlicht kan ook een Groene Specht donker lijken.",
+    ""
+   ],
+   "tabel_gewijzigd": true,
+   "rol_vs_tabel": "conform"
+  },
+  "sp019>sp018-390|Vrouwtje": {
+   "eerste_suggestie_voor": "Vergelijk met Zwarte Specht",
+   "eerste_suggestie_na": "Vergelijk met Zwarte Specht",
+   "rijen_voor": 6,
+   "rijen_na": 6,
+   "tabelkop_na": "",
+   "tabel_na": [
+    "",
+    "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar.",
+    "",
+    "Kenmerk\tGroene Specht\tZwarte Specht",
+    "Verenkleed\tOlijfgroene bovenzijde en lichtere onderzijde\tVrijwel geheel zwart",
+    "Koptekening\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+    "Roep\tLange lachende, hinnikende reeks in late winter en voorjaar; kort bij opvliegen\tKru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit; lachende baltsroep minder rond"
+   ],
+   "tabel_gewijzigd": true,
+   "rol_vs_tabel": "app-spoor: toont volwassen tabel"
+  },
+  "sp019>sp018-390|In vlucht": {
+   "eerste_suggestie_voor": "Vergelijk met Zwarte Specht",
+   "eerste_suggestie_na": "Vergelijk met Zwarte Specht",
+   "rijen_voor": 5,
+   "rijen_na": 5,
+   "tabelkop_na": "",
+   "tabel_na": [
+    "Kenmerk\tGroene Specht\tZwarte Specht",
+    "Rug en stuit\tGroene rug en opvallend geelgroene stuit\tVrijwel geheel zwart, ook op de stuit",
+    "Vluchtwijze\tDuidelijk golvend in doorvlucht\tDoorgaans een rechtere, minder golvende slagvlucht",
+    "",
+    "Kijk naar de stuit zodra de vogel draait. Bij tegenlicht valt kleur vaak weg. Beoordeel de vluchtwijze over meerdere vleugelslagen: de Zwarte Specht vliegt doorgaans rechter en minder golvend dan de Groene.",
+    "",
+    "Groene Specht kan in slecht licht donker lijken, maar toont andere rug- en stuitkleur en een diepere golvende vlucht."
+   ],
+   "tabel_gewijzigd": false,
+   "rol_vs_tabel": "conform"
+  },
+  "sp019>sp018-390|Juveniel": {
+   "eerste_suggestie_voor": "Vergelijk met Zwarte Specht",
+   "eerste_suggestie_na": "Vergelijk met Zwarte Specht",
+   "rijen_voor": 6,
+   "rijen_na": 6,
+   "tabelkop_na": "Mannetje",
+   "tabel_na": [
+    "",
+    "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar.",
+    "",
+    "Mannetje",
+    "",
+    "Kenmerk\tGroene Specht\tZwarte Specht",
+    "Verenkleed\tOlijfgroene bovenzijde en lichtere onderzijde\tVrijwel geheel zwart"
+   ],
+   "tabel_gewijzigd": false,
+   "rol_vs_tabel": "app-spoor: toont volwassen tabel"
+  },
+  "sp018>sp019-390|Mannetje": {
+   "eerste_suggestie_voor": "Vergelijk met Groene Specht",
+   "eerste_suggestie_na": "Vergelijk met Groene Specht",
+   "rijen_voor": 6,
+   "rijen_na": 6,
+   "tabelkop_na": "",
+   "tabel_na": [
+    "Kenmerk\tZwarte Specht\tGroene Specht",
+    "Verenkleed\tVrijwel geheel zwart\tOlijfgroene bovenzijde en lichtere onderzijde",
+    "Koptekening\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep",
+    "Roep\tKru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit; lachende baltsroep minder rond\tLange lachende, hinnikende reeks in late winter en voorjaar; kort bij opvliegen",
+    "",
+    "Bij beide kun je in nawinter en voorjaar een lachende roep horen; die van de Zwarte Specht klinkt minder rond. Kru-kru-kru in vlucht en een klaaglijke kli-èèèhh in zit wijzen op de Zwarte Specht. Controleer bij voldoende licht van opzij de koptekening en de kleur van het lichaam; in tegenlicht kan ook een Groene Specht donker lijken.",
+    ""
+   ],
+   "tabel_gewijzigd": true,
+   "rol_vs_tabel": "conform"
+  },
+  "sp018>sp019-390|Vrouwtje": {
+   "eerste_suggestie_voor": "Vergelijk met Groene Specht",
+   "eerste_suggestie_na": "Vergelijk met Groene Specht",
+   "rijen_voor": 6,
+   "rijen_na": 6,
+   "tabelkop_na": "",
+   "tabel_na": [
+    "",
+    "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar.",
+    "",
+    "Kenmerk\tZwarte Specht\tGroene Specht",
+    "Verenkleed\tVrijwel geheel zwart\tOlijfgroene bovenzijde en lichtere onderzijde",
+    "Koptekening\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep",
+    "Roep\tKru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit; lachende baltsroep minder rond\tLange lachende, hinnikende reeks in late winter en voorjaar; kort bij opvliegen"
+   ],
+   "tabel_gewijzigd": true,
+   "rol_vs_tabel": "app-spoor: toont volwassen tabel"
+  },
+  "sp018>sp019-390|In vlucht": {
+   "eerste_suggestie_voor": "Vergelijk met Groene Specht",
+   "eerste_suggestie_na": "Vergelijk met Groene Specht",
+   "rijen_voor": 5,
+   "rijen_na": 5,
+   "tabelkop_na": "",
+   "tabel_na": [
+    "Kenmerk\tZwarte Specht\tGroene Specht",
+    "Rug en stuit\tVrijwel geheel zwart, ook op de stuit\tGroene rug en opvallend geelgroene stuit",
+    "Vluchtwijze\tDoorgaans een rechtere, minder golvende slagvlucht\tDuidelijk golvend in doorvlucht",
+    "",
+    "Kijk naar de stuit zodra de vogel draait. Bij tegenlicht valt kleur vaak weg. Beoordeel de vluchtwijze over meerdere vleugelslagen: de Zwarte Specht vliegt doorgaans rechter en minder golvend dan de Groene.",
+    "",
+    "Groene Specht kan in slecht licht donker lijken, maar toont andere rug- en stuitkleur en een diepere golvende vlucht."
+   ],
+   "tabel_gewijzigd": false,
+   "rol_vs_tabel": "conform"
+  },
+  "sp018>sp019-390|Juveniel": {
+   "eerste_suggestie_voor": "Vergelijk met Groene Specht",
+   "eerste_suggestie_na": "Vergelijk met Groene Specht",
+   "rijen_voor": 6,
+   "rijen_na": 6,
+   "tabelkop_na": "Mannetje",
+   "tabel_na": [
+    "",
+    "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar.",
+    "",
+    "Mannetje",
+    "",
+    "Kenmerk\tZwarte Specht\tGroene Specht",
+    "Verenkleed\tVrijwel geheel zwart\tOlijfgroene bovenzijde en lichtere onderzijde"
+   ],
+   "tabel_gewijzigd": false,
+   "rol_vs_tabel": "app-spoor: toont volwassen tabel"
+  },
+  "sp019>sp018-320|Mannetje": {
+   "eerste_suggestie_voor": "Vergelijk met Zwarte Specht",
+   "eerste_suggestie_na": "Vergelijk met Zwarte Specht",
+   "rijen_voor": 6,
+   "rijen_na": 6,
+   "tabelkop_na": "",
+   "tabel_na": [
+    "Kenmerk\tGroene Specht\tZwarte Specht",
+    "Verenkleed\tOlijfgroene bovenzijde en lichtere onderzijde\tVrijwel geheel zwart",
+    "Koptekening\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+    "Roep\tLange lachende, hinnikende reeks in late winter en voorjaar; kort bij opvliegen\tKru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit; lachende baltsroep minder rond",
+    "",
+    "Bij beide kun je in nawinter en voorjaar een lachende roep horen; die van de Zwarte Specht klinkt minder rond. Kru-kru-kru in vlucht en een klaaglijke kli-èèèhh in zit wijzen op de Zwarte Specht. Controleer bij voldoende licht van opzij de koptekening en de kleur van het lichaam; in tegenlicht kan ook een Groene Specht donker lijken.",
+    ""
+   ],
+   "tabel_gewijzigd": true,
+   "rol_vs_tabel": "conform"
+  },
+  "sp019>sp018-320|Vrouwtje": {
+   "eerste_suggestie_voor": "Vergelijk met Zwarte Specht",
+   "eerste_suggestie_na": "Vergelijk met Zwarte Specht",
+   "rijen_voor": 6,
+   "rijen_na": 6,
+   "tabelkop_na": "",
+   "tabel_na": [
+    "",
+    "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar.",
+    "",
+    "Kenmerk\tGroene Specht\tZwarte Specht",
+    "Verenkleed\tOlijfgroene bovenzijde en lichtere onderzijde\tVrijwel geheel zwart",
+    "Koptekening\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood",
+    "Roep\tLange lachende, hinnikende reeks in late winter en voorjaar; kort bij opvliegen\tKru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit; lachende baltsroep minder rond"
+   ],
+   "tabel_gewijzigd": true,
+   "rol_vs_tabel": "app-spoor: toont volwassen tabel"
+  },
+  "sp019>sp018-320|In vlucht": {
+   "eerste_suggestie_voor": "Vergelijk met Zwarte Specht",
+   "eerste_suggestie_na": "Vergelijk met Zwarte Specht",
+   "rijen_voor": 5,
+   "rijen_na": 5,
+   "tabelkop_na": "",
+   "tabel_na": [
+    "Kenmerk\tGroene Specht\tZwarte Specht",
+    "Rug en stuit\tGroene rug en opvallend geelgroene stuit\tVrijwel geheel zwart, ook op de stuit",
+    "Vluchtwijze\tDuidelijk golvend in doorvlucht\tDoorgaans een rechtere, minder golvende slagvlucht",
+    "",
+    "Kijk naar de stuit zodra de vogel draait. Bij tegenlicht valt kleur vaak weg. Beoordeel de vluchtwijze over meerdere vleugelslagen: de Zwarte Specht vliegt doorgaans rechter en minder golvend dan de Groene.",
+    "",
+    "Groene Specht kan in slecht licht donker lijken, maar toont andere rug- en stuitkleur en een diepere golvende vlucht."
+   ],
+   "tabel_gewijzigd": false,
+   "rol_vs_tabel": "conform"
+  },
+  "sp019>sp018-320|Juveniel": {
+   "eerste_suggestie_voor": "Vergelijk met Zwarte Specht",
+   "eerste_suggestie_na": "Vergelijk met Zwarte Specht",
+   "rijen_voor": 6,
+   "rijen_na": 6,
+   "tabelkop_na": "Mannetje",
+   "tabel_na": [
+    "",
+    "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar.",
+    "",
+    "Mannetje",
+    "",
+    "Kenmerk\tGroene Specht\tZwarte Specht",
+    "Verenkleed\tOlijfgroene bovenzijde en lichtere onderzijde\tVrijwel geheel zwart"
+   ],
+   "tabel_gewijzigd": false,
+   "rol_vs_tabel": "app-spoor: toont volwassen tabel"
+  },
+  "sp018>sp019-320|Mannetje": {
+   "eerste_suggestie_voor": "Vergelijk met Groene Specht",
+   "eerste_suggestie_na": "Vergelijk met Groene Specht",
+   "rijen_voor": 6,
+   "rijen_na": 6,
+   "tabelkop_na": "",
+   "tabel_na": [
+    "Kenmerk\tZwarte Specht\tGroene Specht",
+    "Verenkleed\tVrijwel geheel zwart\tOlijfgroene bovenzijde en lichtere onderzijde",
+    "Koptekening\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep",
+    "Roep\tKru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit; lachende baltsroep minder rond\tLange lachende, hinnikende reeks in late winter en voorjaar; kort bij opvliegen",
+    "",
+    "Bij beide kun je in nawinter en voorjaar een lachende roep horen; die van de Zwarte Specht klinkt minder rond. Kru-kru-kru in vlucht en een klaaglijke kli-èèèhh in zit wijzen op de Zwarte Specht. Controleer bij voldoende licht van opzij de koptekening en de kleur van het lichaam; in tegenlicht kan ook een Groene Specht donker lijken.",
+    ""
+   ],
+   "tabel_gewijzigd": true,
+   "rol_vs_tabel": "conform"
+  },
+  "sp018>sp019-320|Vrouwtje": {
+   "eerste_suggestie_voor": "Vergelijk met Groene Specht",
+   "eerste_suggestie_na": "Vergelijk met Groene Specht",
+   "rijen_voor": 6,
+   "rijen_na": 6,
+   "tabelkop_na": "",
+   "tabel_na": [
+    "",
+    "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar.",
+    "",
+    "Kenmerk\tZwarte Specht\tGroene Specht",
+    "Verenkleed\tVrijwel geheel zwart\tOlijfgroene bovenzijde en lichtere onderzijde",
+    "Koptekening\tMannetje: rood van voorhoofd tot achterhoofd; vrouwtje: alleen de achterkruin rood\tRode kruin en zwart oogmasker; mannetje met rood in de baardstreep",
+    "Roep\tKru-kru-kru in vlucht, klaaglijke kli-èèèhh in zit; lachende baltsroep minder rond\tLange lachende, hinnikende reeks in late winter en voorjaar; kort bij opvliegen"
+   ],
+   "tabel_gewijzigd": true,
+   "rol_vs_tabel": "app-spoor: toont volwassen tabel"
+  },
+  "sp018>sp019-320|In vlucht": {
+   "eerste_suggestie_voor": "Vergelijk met Groene Specht",
+   "eerste_suggestie_na": "Vergelijk met Groene Specht",
+   "rijen_voor": 5,
+   "rijen_na": 5,
+   "tabelkop_na": "",
+   "tabel_na": [
+    "Kenmerk\tZwarte Specht\tGroene Specht",
+    "Rug en stuit\tVrijwel geheel zwart, ook op de stuit\tGroene rug en opvallend geelgroene stuit",
+    "Vluchtwijze\tDoorgaans een rechtere, minder golvende slagvlucht\tDuidelijk golvend in doorvlucht",
+    "",
+    "Kijk naar de stuit zodra de vogel draait. Bij tegenlicht valt kleur vaak weg. Beoordeel de vluchtwijze over meerdere vleugelslagen: de Zwarte Specht vliegt doorgaans rechter en minder golvend dan de Groene.",
+    "",
+    "Groene Specht kan in slecht licht donker lijken, maar toont andere rug- en stuitkleur en een diepere golvende vlucht."
+   ],
+   "tabel_gewijzigd": false,
+   "rol_vs_tabel": "conform"
+  },
+  "sp018>sp019-320|Juveniel": {
+   "eerste_suggestie_voor": "Vergelijk met Groene Specht",
+   "eerste_suggestie_na": "Vergelijk met Groene Specht",
+   "rijen_voor": 6,
+   "rijen_na": 6,
+   "tabelkop_na": "Mannetje",
+   "tabel_na": [
+    "",
+    "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar.",
+    "",
+    "Mannetje",
+    "",
+    "Kenmerk\tZwarte Specht\tGroene Specht",
+    "Verenkleed\tVrijwel geheel zwart\tOlijfgroene bovenzijde en lichtere onderzijde"
+   ],
+   "tabel_gewijzigd": false,
+   "rol_vs_tabel": "app-spoor: toont volwassen tabel"
+  }
+ }
+}

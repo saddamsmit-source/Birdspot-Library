@@ -1,0 +1,129 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Roek\" → lijstrij sp024 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {},
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Roek Corvus frugilegus · Rook Standvogel Broedvogel KRAAIEN Foto ontbreekt Vergelijk met Zwarte Kraai Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Zwart met paarse glans, naakte grauwe snavelbasis. Herkenningskenmerken Lengte 44–46 cm Spanwijdte 81–99 cm Gewicht 280–490 g Broedperiode maa – mei Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Juveniel Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Roek\" → lijstrij sp024 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Gitzwart met paarse glans; naakte grauwe snavelbasis (kenmerkend voor volwassen) + Eigen foto · Volwassen",
+   "juv": "Juveniel Verend snavelbasis; lijkt op Zwarte Kraai + Eigen foto · Juveniel",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Lager en voller \"kaah\" dan Zwarte Kraai"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Gitzwart met paarse glans; naakte grauwe snavelbasis (kenmerkend voor volwassen) + Eigen foto · Volwassen Juveniel Verend snavelbasis; lijkt op Zwarte Kraai + Eigen foto · Juveniel Eigen gidsfoto’s Zang en roep ZANG EN ROEP Lager en voller \"kaah\" dan Zwarte Kraai Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Roek\" → lijstrij sp024 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {},
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · maart, april, mei Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel ook wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN mrt–mei Eieren 3–5 Broedduur 16–18 dagen Jongen in nest 29–30 dagen Broedsels per jaar 1 Takkennest in een kolonie (roekerij) in hoge bomen Voedsel Regenwormen en insectenlarven uit grasland, graan Gedrag Altijd in groepen; broedt in luidruchtige kolonies Trek Standvogel; in de winter grote groepen uit Oost-Europa",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Roek\" → lijstrij sp024 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Boerenland Stad en dorp Polder Agrarisch land heel Nederland; broedt koloniaal in bomengroepen"
+  },
+  "panel_text": "Roek Corvus frugilegus Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Boerenland Stad en dorp Polder Agrarisch land heel Nederland; broedt koloniaal in bomengroepen Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Roek\" → lijstrij sp024 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {},
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen Gidsfoto ontbreekt + Eigen foto · Hoofdfoto Roek Corvus frugilegus · Rook Standvogel Broedvogel KRAAIEN Foto ontbreekt Vergelijk met Zwarte Kraai Herkenningskenmerken Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Zwart met paarse glans, naakte grauwe snavelbasis. Herkenningskenmerken Lengte 44–46 cm Spanwijdte 81–99 cm Gewicht 280–490 g Broedperiode maa – mei Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Juveniel Eigen gidsfoto’s Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Roek\" → lijstrij sp024 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Gitzwart met paarse glans; naakte grauwe snavelbasis (kenmerkend voor volwassen) + Eigen foto · Volwassen",
+   "juv": "Juveniel Verend snavelbasis; lijkt op Zwarte Kraai + Eigen foto · Juveniel",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Lager en voller \"kaah\" dan Zwarte Kraai"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Gitzwart met paarse glans; naakte grauwe snavelbasis (kenmerkend voor volwassen) + Eigen foto · Volwassen Juveniel Verend snavelbasis; lijkt op Zwarte Kraai + Eigen foto · Juveniel Eigen gidsfoto’s Zang en roep ZANG EN ROEP Lager en voller \"kaah\" dan Zwarte Kraai Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Roek\" → lijstrij sp024 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {},
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · maart, april, mei Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel ook wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN mrt–mei Eieren 3–5 Broedduur 16–18 dagen Jongen in nest 29–30 dagen Broedsels per jaar 1 Takkennest in een kolonie (roekerij) in hoge bomen Voedsel Regenwormen en insectenlarven uit grasland, graan Gedrag Altijd in groepen; broedt in luidruchtige kolonies Trek Standvogel; in de winter grote groepen uit Oost-Europa",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Roek\" → lijstrij sp024 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Boerenland Stad en dorp Polder Agrarisch land heel Nederland; broedt koloniaal in bomengroepen"
+  },
+  "panel_text": "Roek Corvus frugilegus Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Boerenland Stad en dorp Polder Agrarisch land heel Nederland; broedt koloniaal in bomengroepen Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

@@ -1,0 +1,242 @@
+[
+ {
+  "richting": "sp018>sp019-390",
+  "rol": "Mannetje",
+  "tabelkop": "",
+  "tabellen": [
+   "Zit-paar"
+  ],
+  "nieuwe_tekst": {
+   "kop": true,
+   "roep": true,
+   "tip": true,
+   "vlucht": false
+  },
+  "scherm": "sp018-sp019-r0-390.png"
+ },
+ {
+  "richting": "sp018>sp019-390",
+  "rol": "Vrouwtje",
+  "tabelkop": "",
+  "tabellen": [
+   "Zit-paar"
+  ],
+  "nieuwe_tekst": {
+   "kop": true,
+   "roep": true,
+   "tip": false,
+   "vlucht": false
+  },
+  "scherm": "sp018-sp019-r1-390.png"
+ },
+ {
+  "richting": "sp018>sp019-390",
+  "rol": "In vlucht",
+  "tabelkop": "",
+  "tabellen": [
+   "Vlucht"
+  ],
+  "nieuwe_tekst": {
+   "kop": false,
+   "roep": false,
+   "tip": false,
+   "vlucht": true
+  },
+  "scherm": "sp018-sp019-r2-390.png"
+ },
+ {
+  "richting": "sp018>sp019-390",
+  "rol": "Juveniel",
+  "tabelkop": "Mannetje",
+  "tabellen": [
+   "Zit-paar"
+  ],
+  "nieuwe_tekst": {
+   "kop": true,
+   "roep": true,
+   "tip": true,
+   "vlucht": false
+  },
+  "scherm": "sp018-sp019-r3-390.png"
+ },
+ {
+  "richting": "sp019>sp018-390",
+  "rol": "Mannetje",
+  "tabelkop": "",
+  "tabellen": [
+   "Zit-paar*"
+  ],
+  "nieuwe_tekst": {
+   "kop": true,
+   "roep": true,
+   "tip": true,
+   "vlucht": false
+  },
+  "scherm": "sp019-sp018-r0-390.png"
+ },
+ {
+  "richting": "sp019>sp018-390",
+  "rol": "Vrouwtje",
+  "tabelkop": "",
+  "tabellen": [
+   "Zit-paar*"
+  ],
+  "nieuwe_tekst": {
+   "kop": true,
+   "roep": true,
+   "tip": false,
+   "vlucht": false
+  },
+  "scherm": "sp019-sp018-r1-390.png"
+ },
+ {
+  "richting": "sp019>sp018-390",
+  "rol": "In vlucht",
+  "tabelkop": "",
+  "tabellen": [
+   "Vlucht*"
+  ],
+  "nieuwe_tekst": {
+   "kop": false,
+   "roep": false,
+   "tip": false,
+   "vlucht": true
+  },
+  "scherm": "sp019-sp018-r2-390.png"
+ },
+ {
+  "richting": "sp019>sp018-390",
+  "rol": "Juveniel",
+  "tabelkop": "Mannetje",
+  "tabellen": [
+   "Zit-paar*"
+  ],
+  "nieuwe_tekst": {
+   "kop": true,
+   "roep": true,
+   "tip": true,
+   "vlucht": false
+  },
+  "scherm": "sp019-sp018-r3-390.png"
+ },
+ {
+  "richting": "sp018>sp019-320",
+  "rol": "Mannetje",
+  "tabelkop": "",
+  "tabellen": [
+   "Zit-paar"
+  ],
+  "nieuwe_tekst": {
+   "kop": true,
+   "roep": true,
+   "tip": true,
+   "vlucht": false
+  },
+  "scherm": "sp018-sp019-r0-320.png"
+ },
+ {
+  "richting": "sp018>sp019-320",
+  "rol": "Vrouwtje",
+  "tabelkop": "",
+  "tabellen": [
+   "Zit-paar"
+  ],
+  "nieuwe_tekst": {
+   "kop": true,
+   "roep": true,
+   "tip": false,
+   "vlucht": false
+  },
+  "scherm": "sp018-sp019-r1-320.png"
+ },
+ {
+  "richting": "sp018>sp019-320",
+  "rol": "In vlucht",
+  "tabelkop": "",
+  "tabellen": [
+   "Vlucht"
+  ],
+  "nieuwe_tekst": {
+   "kop": false,
+   "roep": false,
+   "tip": false,
+   "vlucht": true
+  },
+  "scherm": "sp018-sp019-r2-320.png"
+ },
+ {
+  "richting": "sp018>sp019-320",
+  "rol": "Juveniel",
+  "tabelkop": "Mannetje",
+  "tabellen": [
+   "Zit-paar"
+  ],
+  "nieuwe_tekst": {
+   "kop": true,
+   "roep": true,
+   "tip": true,
+   "vlucht": false
+  },
+  "scherm": "sp018-sp019-r3-320.png"
+ },
+ {
+  "richting": "sp019>sp018-320",
+  "rol": "Mannetje",
+  "tabelkop": "",
+  "tabellen": [
+   "Zit-paar*"
+  ],
+  "nieuwe_tekst": {
+   "kop": true,
+   "roep": true,
+   "tip": true,
+   "vlucht": false
+  },
+  "scherm": "sp019-sp018-r0-320.png"
+ },
+ {
+  "richting": "sp019>sp018-320",
+  "rol": "Vrouwtje",
+  "tabelkop": "",
+  "tabellen": [
+   "Zit-paar*"
+  ],
+  "nieuwe_tekst": {
+   "kop": true,
+   "roep": true,
+   "tip": false,
+   "vlucht": false
+  },
+  "scherm": "sp019-sp018-r1-320.png"
+ },
+ {
+  "richting": "sp019>sp018-320",
+  "rol": "In vlucht",
+  "tabelkop": "",
+  "tabellen": [
+   "Vlucht*"
+  ],
+  "nieuwe_tekst": {
+   "kop": false,
+   "roep": false,
+   "tip": false,
+   "vlucht": true
+  },
+  "scherm": "sp019-sp018-r2-320.png"
+ },
+ {
+  "richting": "sp019>sp018-320",
+  "rol": "Juveniel",
+  "tabelkop": "Mannetje",
+  "tabellen": [
+   "Zit-paar*"
+  ],
+  "nieuwe_tekst": {
+   "kop": true,
+   "roep": true,
+   "tip": true,
+   "vlucht": false
+  },
+  "scherm": "sp019-sp018-r3-320.png"
+ }
+]

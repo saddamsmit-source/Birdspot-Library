@@ -1,0 +1,203 @@
+{
+ "_uitleg": "Bandbreedtecontrole maandtotalen sp011 (GBIF-maandfacet tussen zichtbaar + 1 en + 4 per afgeschermd vak) en vakniveau-steekproef. Filters als docs/catalogus/b01/kaartcontrole_gbif_maanden.json; hasCoordinate, occurrenceStatus en license weggelaten wegens URL-lengte (equivalent, zie B01). Raadpleging api.gbif.org via WebFetch op 08-12-2026.",
+ "bronmomenten": {
+  "jaarrondlaag": "08-11-2026",
+  "maandlaag": "03-12-2026",
+  "controle": "08-12-2026"
+ },
+ "gbifKeys": {
+  "sp011": {
+   "key": 5229167,
+   "naam": "Milvus migrans (Boddaert, 1783)",
+   "status": "ACCEPTED"
+  }
+ },
+ "filters": "taxonKey=5229167, country=NL, datasetKey=4fa7b334-ce0d-4e88-aaae-2e0c138d049e, year=2020,2025, hasGeospatialIssue=false",
+ "totaal2020_2025": {
+  "sp011": 294
+ },
+ "jaarrond_som": {
+  "sp011": 223
+ },
+ "maanden": {
+  "sp011": [
+   {
+    "maand": 1,
+    "gbif": 1,
+    "zichtbaar": 0,
+    "afgeschermdeVakken": 1,
+    "ondergrens": 1,
+    "bovengrens": 4,
+    "binnenBand": true
+   },
+   {
+    "maand": 2,
+    "gbif": 0,
+    "zichtbaar": 0,
+    "afgeschermdeVakken": 0,
+    "ondergrens": 0,
+    "bovengrens": 0,
+    "binnenBand": true
+   },
+   {
+    "maand": 3,
+    "gbif": 8,
+    "zichtbaar": 0,
+    "afgeschermdeVakken": 5,
+    "ondergrens": 5,
+    "bovengrens": 20,
+    "binnenBand": true
+   },
+   {
+    "maand": 4,
+    "gbif": 111,
+    "zichtbaar": 54,
+    "afgeschermdeVakken": 28,
+    "ondergrens": 82,
+    "bovengrens": 166,
+    "binnenBand": true
+   },
+   {
+    "maand": 5,
+    "gbif": 116,
+    "zichtbaar": 54,
+    "afgeschermdeVakken": 32,
+    "ondergrens": 86,
+    "bovengrens": 182,
+    "binnenBand": true
+   },
+   {
+    "maand": 6,
+    "gbif": 20,
+    "zichtbaar": 6,
+    "afgeschermdeVakken": 11,
+    "ondergrens": 17,
+    "bovengrens": 50,
+    "binnenBand": true
+   },
+   {
+    "maand": 7,
+    "gbif": 14,
+    "zichtbaar": 0,
+    "afgeschermdeVakken": 7,
+    "ondergrens": 7,
+    "bovengrens": 28,
+    "binnenBand": true
+   },
+   {
+    "maand": 8,
+    "gbif": 11,
+    "zichtbaar": 0,
+    "afgeschermdeVakken": 9,
+    "ondergrens": 9,
+    "bovengrens": 36,
+    "binnenBand": true
+   },
+   {
+    "maand": 9,
+    "gbif": 9,
+    "zichtbaar": 0,
+    "afgeschermdeVakken": 7,
+    "ondergrens": 7,
+    "bovengrens": 28,
+    "binnenBand": true
+   },
+   {
+    "maand": 10,
+    "gbif": 2,
+    "zichtbaar": 0,
+    "afgeschermdeVakken": 2,
+    "ondergrens": 2,
+    "bovengrens": 8,
+    "binnenBand": true
+   },
+   {
+    "maand": 11,
+    "gbif": 1,
+    "zichtbaar": 0,
+    "afgeschermdeVakken": 1,
+    "ondergrens": 1,
+    "bovengrens": 4,
+    "binnenBand": true
+   },
+   {
+    "maand": 12,
+    "gbif": 1,
+    "zichtbaar": 0,
+    "afgeschermdeVakken": 1,
+    "ondergrens": 1,
+    "bovengrens": 4,
+    "binnenBand": true
+   }
+  ]
+ },
+ "maandtotalen_binnen_band": {
+  "sp011": "12/12"
+ },
+ "vakniveau_intern": {
+  "sp011": {
+   "cellen": 58,
+   "ok": 20,
+   "onderDrempelConsistent": 35,
+   "afwijkend": [
+    {
+     "c": 975,
+     "year": 7,
+     "lo": 1,
+     "hi": 4
+    },
+    {
+     "c": 1039,
+     "year": "geen",
+     "lo": 9,
+     "hi": 12
+    },
+    {
+     "c": 1290,
+     "year": 15,
+     "lo": 11,
+     "hi": 14
+    }
+   ]
+  }
+ },
+ "steekproef_vier_vakken": [
+  {
+   "vak": 975,
+   "lat": "52.48278–52.69636",
+   "lon": "5.27344–5.62500",
+   "gbif": 2,
+   "jaarrond": 7,
+   "maanden": "1–4",
+   "oordeel": "maandlaag past; jaarrond te hoog"
+  },
+  {
+   "vak": 1039,
+   "lat": "52.26816–52.48278",
+   "lon": "5.27344–5.62500",
+   "gbif": 9,
+   "jaarrond": null,
+   "maanden": "9–12",
+   "oordeel": "maandlaag past; jaarrondvak ontbreekt"
+  },
+  {
+   "vak": 1290,
+   "lat": "51.39921–51.61802",
+   "lon": "3.51562–3.86719",
+   "gbif": 13,
+   "jaarrond": 15,
+   "maanden": "11–14",
+   "oordeel": "maandlaag past; jaarrond 2 te hoog"
+  },
+  {
+   "vak": 1488,
+   "lat": "50.73646–50.95843",
+   "lon": "5.62500–5.97656",
+   "gbif": 32,
+   "jaarrond": 32,
+   "maanden": "23–35",
+   "oordeel": "beide passen"
+  }
+ ],
+ "conclusie": "Maandlaag: 12/12 maandtotalen binnen de band en 4/4 onderzochte vakken passen bij de GBIF-coördinaten. Jaarrondlaag: in 3 van 4 onderzochte vakken afwijkend (te hoog, ontbrekend, te hoog); niet verklaard en geen correctie binnen de bestaande werkwijze aangetoond. Valt onder B01-8 (coördinaatgebaseerde herbouw)."
+}
