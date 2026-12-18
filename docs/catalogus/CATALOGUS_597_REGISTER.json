@@ -544,6 +544,18 @@
    "basis": "c4e0cffac42780f68c86b29c3efc5178c9e6be17",
    "bewijs": "docs/catalogus/b27/",
    "ci": "zie PR-checks op de B27-eind-SHA"
+  },
+  {
+   "id": "B27-R1",
+   "bereik": "sp033",
+   "datum": "2026-12-18",
+   "dossier": "docs/catalogus/CATALOGUS_B27_SP033_2026-12-18_DRAFT.md#8",
+   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "8e8cb5135a379b604473ca5f08f69722905f3f30",
+   "bewijs": "docs/catalogus/b27/r1/",
+   "wijziging": "sp033 distribution: broedgebied hogere zandgronden vrijwel aaneengesloten; daarbuiten Hollandse duinen en enkele geïsoleerde plekken elders (Sovon, Voorkomen → Broedtijd)",
+   "ci": "zie PR-checks op de B27-R1-eind-SHA"
   }
  ],
  "soorten": {
@@ -1433,7 +1445,7 @@
     "herkenning": "GECORRIGEERD (grijsbruin, geschubde kuif, wang met zwarte boog, zwarte keel; platte kuif → wangtekening; man = vrouw; jonge vogel korte kuif)",
     "kleden": "Volwassen (geslacht alleen via uiterste vleugelmaten in de hand); Juveniel (korte kuif in het veld; iris en staart in de hand); Jaarling nieuw (in de hand)",
     "maten": "lengte ca. 11–12 cm bevestigd (§1.1); spanwijdte en gewicht verborgen, BTO 11,5 g als bronvermelding (B27-2)",
-    "leefgebied": "GECORRIGEERD (naaldbos/dennen; hogere zandgronden en Hollandse duinen; regio duinen toegevoegd; 'gemengd bos' vervallen)",
+    "leefgebied": "GECORRIGEERD (naaldbos/dennen; hogere zandgronden en Hollandse duinen; regio duinen toegevoegd; 'gemengd bos' vervallen; R1: daarbuiten ook enkele geïsoleerde plekken elders, Sovon)",
     "leefwijze": "eieren, nest, voedsel, gedrag, trek en geluid gecorrigeerd; periode, broedduur, nestjongen en broedsels bevestigd (B27-3)",
     "geluid": "roep en zang gecorrigeerd maar niet zichtbaar (alleen zangopname; B20-7, B27-4)",
     "kennisprofiel": "BIJGEWERKT (summary, caution, detail, habitat, status met aantal en trend, life, voice, basis.size); keyMarks, critical en similar ongewijzigd; RSPB_KUIFMEES scope naar VK (Schotland)",
@@ -1450,9 +1462,17 @@
     "B27-5",
     "B27-6",
     "B27-7",
+    "B27-8",
+    "B27-9",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B27, wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B27-R1, wacht op onafhankelijke eindcontrole)",
+   "ci_b27_8": {
+    "fout": "tests/test_personal_guide.py r.149: thumbnail sp092 Kuifeend zonder /assets/species/-src na hertekenen",
+    "kandidaat_8e8cb51": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50345912047/job/155334823493 (4 pogingen FAIL)",
+    "documentatiecommit_c4e0cff": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50335046830/job/155272540340 (FAIL, geen soortdata)",
+    "besluit": "testherstel en eventuele CI-uitzondering: aparte eigenaarbesluiten"
+   }
   }
  },
  "opgeloste_punten": [

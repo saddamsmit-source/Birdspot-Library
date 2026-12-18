@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `c4e0cffac42780f68c86b29c3efc5178c9e6be17` (B26-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp033: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Bronregister: alleen de vier Kuifmees-sleutels (metadata). Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE**. Teller blijft 32/597 eigenaar geaccepteerd; release HOLD |
+| Status | **KANDIDAAT · TECHNISCH GETOETST · B27-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§8). Teller blijft 32/597 eigenaar geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 18-12-2026)
 
@@ -103,6 +103,28 @@ Buiten deze ronde: kaartdata en -logica ongewijzigd (597-diff: kaart gelijk). Ge
 | B27-5 | VB noemt de Oranje lijst; de app kent daarvoor geen veld | ontwerpbesluit |
 | B27-6 | `nameEN` niet opnieuw tegen IOC getoetst | volgende taxonomiecontrole |
 | B27-7 | Leesstatus: ANWB NOT TESTED | — |
+| B27-8 | CI `species-data`: `test_personal_guide.py` r. 149 (thumbnail sp092 Kuifeend) faalt; zie §8 | eigenaarbesluit testherstel / CI-uitzondering |
+| B27-9 | Profiel `habitat` mist "geïsoleerde plekken elders" (§8) | afzonderlijke revisie |
 | B01-8 | Kaart in deze ronde niet opnieuw tegen GBIF getoetst | kaartherbouw |
 
 Teller: technisch getoetst **33** · eigenaar geaccepteerd 32 · 0 volledig geverifieerd. Volgende ID: sp034.
+
+## 8. Revisie R1 (eigenaar 18-12-2026)
+
+| | |
+|---|---|
+| Opdracht | Eén correctie in sp033 `distribution` (Waar); rest van de tekst en de filters Bos en Duinen behouden |
+| Basis | `8e8cb5135a379b604473ca5f08f69722905f3f30`. Lokaal = remote = PR-head; writerclaim actief; werkboom schoon |
+| Oud | "Een min of meer gesloten verspreiding op de hogere zandgronden; daarbuiten alleen in de Hollandse duinen." |
+| Nieuw | "De Kuifmees heeft een vrijwel aaneengesloten broedgebied op de hogere zandgronden. Daarbuiten broedt de soort in de Hollandse duinen en op enkele geïsoleerde plekken elders." |
+| Bron | Sovon, stats.sovon.nl/stats/soort/14540, Beschrijving voorkomen → Broedtijd: "Buiten een min of meer gesloten areaal op de hoge zandgronden komt de soort alleen voor in de Hollandse duinen en op geïsoleerde plekken elders." (gelezen 18-12-2026). Populatie: Nederlandse broedvogels. In B27 was het slot "en op geïsoleerde plekken elders" weggevallen |
+| 597-vergelijking t.o.v. `8e8cb51` (`b27/r1/diff597.json`) | 597 = 597. Soortrecords: alleen sp033, veld `distribution`. Leefwijze, kennisprofielen, bronregister, vergelijkingsdata, suggesties en kaart gelijk |
+| Schermbewijs (`b27/r1/voor`, `b27/r1/na`) | Route: Soorten → zoeken "Kuifmees" → lijstrij sp033 → Waar, 320 en 390 px. Nieuwe zinnen zichtbaar, oude zin weg; filters Bos + Duinen gelijk. Overzicht, Herkenning en Leefwijze: paneeltekst en kaarten vóór = na. Vergelijkingen in beide richtingen: data gelijk, schermen pixelgelijk of ≤ 2/255. Pixelverschillen in twee volledige Leefwijze-opnamen komen door nog niet geladen lazy-thumbnails (vierde galerijfoto en vergelijkingsicoon); tekst gelijk. 0 paginafouten; overloop vóór = na |
+| Niet gewijzigd | Profiel `habitat` sp033 houdt "daarbuiten alleen in de Hollandse duinen"; niet zichtbaar op de vastgelegde schermen, buiten deze revisie (B27-9) |
+| Node | 76/76 PASS |
+| Browser | 14 tests in één sequentiële reeks: 13 PASS bij de eerste run. `aviandra_month_map` faalde 6× op de bekende flake (r. 106, scrollpositie Vogelfotografie in de **Boerenzwaluw**-dialoog; sp033 komt in die stap niet voor) en slaagde bij de 7e losse herhaling. Op basis `8e8cb51` slaagde dezelfde test 2/2 in deze sessie; de flake trad eerder ook op basiscommits op (B23-R1) |
+| CI | zie PR-rij B27-R1 |
+
+Open punt **B27-8** · CI `species-data` faalt op `tests/test_personal_guide.py` r. 149: thumbnail sp092 Kuifeend heeft na hertekenen geen `/assets/species/`-src ("element(s) not found"). Bewijs: kandidaat B27 `8e8cb51`, 4 pogingen alle FAIL (https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50345912047/job/155334823493); documentatiecommit B26-afronding `c4e0cff`, zonder soortdata, FAIL (https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50335046830/job/155272540340). Op `232b57a` slaagde dezelfde job bij de derde poging; lokaal PASS. Testherstel en een eventuele uitzondering op de CI-eis zijn aparte eigenaarbesluiten. Uitslag op de R1-eind-SHA: zie PR-rij B27-R1.
+
+Nieuw open punt: **B27-9**, profiel `habitat` sp033 mist "geïsoleerde plekken elders" (zelfde Sovon-passage); afzonderlijke revisie nodig.

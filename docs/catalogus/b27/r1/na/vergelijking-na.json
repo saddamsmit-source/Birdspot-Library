@@ -1,0 +1,464 @@
+{
+ "sp033>sp031-320": {
+  "route": "soortkaart Kuifmees: knop \"Foto ontbreekt Vergelijk met Matkop Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp031",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Matkop Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KuifmeesLophophanes cristatus",
+   "MatkopPoecile montanus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kuifmees Matkop Kruin Zwart-wit getekend, soms plat gehouden Egaal zwart Wang Donkere boog achter de wang Lichte wang zonder donkere boog Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kuifmees Matkop Kruin Zwart-wit getekend, soms plat gehouden Egaal zwart Wang Donkere boog achter de wang Lichte wang zonder donkere boog Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Kuifmees Matkop Kruin Zwart-wit getekend, soms plat gehouden Egaal zwart Wang Donkere boog achter de wang Lichte wang zonder donkere boog Bij een juveniele Kuifmees kan de kuif kort zijn. Bekijk de wangboog en kuifveren samen. Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Kuifmees Matkop Kruin Zwart-wit getekend, soms plat gehouden Egaal zwart Wang Donkere boog achter de wang Lichte wang zonder donkere boog Bij een juveniele Kuifmees kan de kuif kort zijn. Bekijk de wangboog en kuifveren samen. Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Koptekening",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kuifmees Matkop Kruin Zwart-wit getekend, soms plat gehouden Egaal zwart Wang Donkere boog achter de wang Lichte wang zonder donkere boog Bij een juveniele Kuifmees kan de kuif kort zijn. Bekijk de wangboog en kuifveren samen. Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp031>sp033-320": {
+  "route": "soortkaart Matkop: knop \"Foto ontbreekt Vergelijk met Glanskop Foto’s, geluid en 3D\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kuifmees",
+  "eerste_suggestie_id": "sp032",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Glanskop Foto’s, geluid en 3D",
+  "kiezer_top8": [
+   "sp033",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "MatkopPoecile montanus",
+   "KuifmeesLophophanes cristatus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Matkop Kuifmees Kruin Egaal zwart Zwart-wit getekend, soms plat gehouden Wang Lichte wang zonder donkere boog Donkere boog achter de wang Bij een juveniele Kuifmees kan de kuif kort zijn. Bekijk de wangboog en kuifveren samen. Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Matkop Kuifmees Kruin Egaal zwart Zwart-wit getekend, soms plat gehouden Wang Lichte wang zonder donkere boog Donkere boog achter de wang Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Matkop Kuifmees Kruin Egaal zwart Zwart-wit getekend, soms plat gehouden Wang Lichte wang zonder donkere boog Donkere boog achter de wang Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Matkop Kuifmees Kruin Egaal zwart Zwart-wit getekend, soms plat gehouden Wang Lichte wang zonder donkere boog Donkere boog achter de wang Bij een juveniele Kuifmees kan de kuif kort zijn. Bekijk de wangboog en kuifveren samen. Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Matkop Kuifmees Kruin Egaal zwart Zwart-wit getekend, soms plat gehouden Wang Lichte wang zonder donkere boog Donkere boog achter de wang Bij een juveniele Kuifmees kan de kuif kort zijn. Bekijk de wangboog en kuifveren samen. Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp033>sp032-320": {
+  "route": "soortkaart Kuifmees: knop \"Foto ontbreekt Vergelijk met Matkop Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Glanskop",
+  "eerste_suggestie_id": "sp031",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Matkop Foto’s en geluid",
+  "kiezer_top8": [
+   "sp032",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "KuifmeesLophophanes cristatus",
+   "GlanskopPoecile palustris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kuifmees Glanskop Kruin Spitse zwart-wit getekende kuif Egale donkere kap zonder spitse kuif Wang Donkere boog achter de lichte wang Lichte wang zonder die donkere boog",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kuifmees Glanskop Kruin Spitse zwart-wit getekende kuif Egale donkere kap zonder spitse kuif Wang Donkere boog achter de lichte wang Lichte wang zonder die donkere boog",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Kuifmees Glanskop Kruin Spitse zwart-wit getekende kuif Egale donkere kap zonder spitse kuif Wang Donkere boog achter de lichte wang Lichte wang zonder die donkere boog Bekijk de kuifveren en wangtekening samen bij goed zicht. De kuif kan worden plat gehouden; let ook op de koptekening.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Kuifmees Glanskop Kruin Spitse zwart-wit getekende kuif Egale donkere kap zonder spitse kuif Wang Donkere boog achter de lichte wang Lichte wang zonder die donkere boog Bekijk de kuifveren en wangtekening samen bij goed zicht. De kuif kan worden plat gehouden; let ook op de koptekening.",
+    "rijen": 3
+   },
+   {
+    "rol": "Koptekening",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kuifmees Glanskop Kruin Spitse zwart-wit getekende kuif Egale donkere kap zonder spitse kuif Wang Donkere boog achter de lichte wang Lichte wang zonder die donkere boog Bekijk de kuifveren en wangtekening samen bij goed zicht. De kuif kan worden plat gehouden; let ook op de koptekening.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp032>sp033-320": {
+  "route": "soortkaart Glanskop: knop \"Foto ontbreekt Vergelijk met Matkop Foto’s, geluid en 3D\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kuifmees",
+  "eerste_suggestie_id": "sp031",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Matkop Foto’s, geluid en 3D",
+  "kiezer_top8": [
+   "sp033",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "GlanskopPoecile palustris",
+   "KuifmeesLophophanes cristatus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Glanskop Kuifmees Kruin Egale donkere kap zonder spitse kuif Spitse zwart-wit getekende kuif Wang Lichte wang zonder die donkere boog Donkere boog achter de lichte wang Bekijk de kuifveren en wangtekening samen bij goed zicht. De kuif kan worden plat gehouden; let ook op de koptekening.",
+    "rijen": 3
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Glanskop Kuifmees Kruin Egale donkere kap zonder spitse kuif Spitse zwart-wit getekende kuif Wang Lichte wang zonder die donkere boog Donkere boog achter de lichte wang",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Glanskop Kuifmees Kruin Egale donkere kap zonder spitse kuif Spitse zwart-wit getekende kuif Wang Lichte wang zonder die donkere boog Donkere boog achter de lichte wang",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Glanskop Kuifmees Kruin Egale donkere kap zonder spitse kuif Spitse zwart-wit getekende kuif Wang Lichte wang zonder die donkere boog Donkere boog achter de lichte wang Bekijk de kuifveren en wangtekening samen bij goed zicht. De kuif kan worden plat gehouden; let ook op de koptekening.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Glanskop Kuifmees Kruin Egale donkere kap zonder spitse kuif Spitse zwart-wit getekende kuif Wang Lichte wang zonder die donkere boog Donkere boog achter de lichte wang Bekijk de kuifveren en wangtekening samen bij goed zicht. De kuif kan worden plat gehouden; let ook op de koptekening.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp033>sp031-390": {
+  "route": "soortkaart Kuifmees: knop \"Foto ontbreekt Vergelijk met Matkop Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp031",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Matkop Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KuifmeesLophophanes cristatus",
+   "MatkopPoecile montanus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kuifmees Matkop Kruin Zwart-wit getekend, soms plat gehouden Egaal zwart Wang Donkere boog achter de wang Lichte wang zonder donkere boog Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kuifmees Matkop Kruin Zwart-wit getekend, soms plat gehouden Egaal zwart Wang Donkere boog achter de wang Lichte wang zonder donkere boog Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Kuifmees Matkop Kruin Zwart-wit getekend, soms plat gehouden Egaal zwart Wang Donkere boog achter de wang Lichte wang zonder donkere boog Bij een juveniele Kuifmees kan de kuif kort zijn. Bekijk de wangboog en kuifveren samen. Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Kuifmees Matkop Kruin Zwart-wit getekend, soms plat gehouden Egaal zwart Wang Donkere boog achter de wang Lichte wang zonder donkere boog Bij een juveniele Kuifmees kan de kuif kort zijn. Bekijk de wangboog en kuifveren samen. Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Koptekening",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kuifmees Matkop Kruin Zwart-wit getekend, soms plat gehouden Egaal zwart Wang Donkere boog achter de wang Lichte wang zonder donkere boog Bij een juveniele Kuifmees kan de kuif kort zijn. Bekijk de wangboog en kuifveren samen. Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp031>sp033-390": {
+  "route": "soortkaart Matkop: knop \"Foto ontbreekt Vergelijk met Glanskop Foto’s, geluid en 3D\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kuifmees",
+  "eerste_suggestie_id": "sp032",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Glanskop Foto’s, geluid en 3D",
+  "kiezer_top8": [
+   "sp033",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "MatkopPoecile montanus",
+   "KuifmeesLophophanes cristatus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Matkop Kuifmees Kruin Egaal zwart Zwart-wit getekend, soms plat gehouden Wang Lichte wang zonder donkere boog Donkere boog achter de wang Bij een juveniele Kuifmees kan de kuif kort zijn. Bekijk de wangboog en kuifveren samen. Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Matkop Kuifmees Kruin Egaal zwart Zwart-wit getekend, soms plat gehouden Wang Lichte wang zonder donkere boog Donkere boog achter de wang Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Matkop Kuifmees Kruin Egaal zwart Zwart-wit getekend, soms plat gehouden Wang Lichte wang zonder donkere boog Donkere boog achter de wang Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Matkop Kuifmees Kruin Egaal zwart Zwart-wit getekend, soms plat gehouden Wang Lichte wang zonder donkere boog Donkere boog achter de wang Bij een juveniele Kuifmees kan de kuif kort zijn. Bekijk de wangboog en kuifveren samen. Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Matkop Kuifmees Kruin Egaal zwart Zwart-wit getekend, soms plat gehouden Wang Lichte wang zonder donkere boog Donkere boog achter de wang Bij een juveniele Kuifmees kan de kuif kort zijn. Bekijk de wangboog en kuifveren samen. Een bruingrijze mees kan bij vluchtig zicht op Matkop lijken. Bekijk kuif en wang samen.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp033>sp032-390": {
+  "route": "soortkaart Kuifmees: knop \"Foto ontbreekt Vergelijk met Matkop Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Glanskop",
+  "eerste_suggestie_id": "sp031",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Matkop Foto’s en geluid",
+  "kiezer_top8": [
+   "sp032",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "KuifmeesLophophanes cristatus",
+   "GlanskopPoecile palustris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kuifmees Glanskop Kruin Spitse zwart-wit getekende kuif Egale donkere kap zonder spitse kuif Wang Donkere boog achter de lichte wang Lichte wang zonder die donkere boog",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kuifmees Glanskop Kruin Spitse zwart-wit getekende kuif Egale donkere kap zonder spitse kuif Wang Donkere boog achter de lichte wang Lichte wang zonder die donkere boog",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Kuifmees Glanskop Kruin Spitse zwart-wit getekende kuif Egale donkere kap zonder spitse kuif Wang Donkere boog achter de lichte wang Lichte wang zonder die donkere boog Bekijk de kuifveren en wangtekening samen bij goed zicht. De kuif kan worden plat gehouden; let ook op de koptekening.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Kuifmees Glanskop Kruin Spitse zwart-wit getekende kuif Egale donkere kap zonder spitse kuif Wang Donkere boog achter de lichte wang Lichte wang zonder die donkere boog Bekijk de kuifveren en wangtekening samen bij goed zicht. De kuif kan worden plat gehouden; let ook op de koptekening.",
+    "rijen": 3
+   },
+   {
+    "rol": "Koptekening",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kuifmees Glanskop Kruin Spitse zwart-wit getekende kuif Egale donkere kap zonder spitse kuif Wang Donkere boog achter de lichte wang Lichte wang zonder die donkere boog Bekijk de kuifveren en wangtekening samen bij goed zicht. De kuif kan worden plat gehouden; let ook op de koptekening.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp032>sp033-390": {
+  "route": "soortkaart Glanskop: knop \"Foto ontbreekt Vergelijk met Matkop Foto’s, geluid en 3D\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kuifmees",
+  "eerste_suggestie_id": "sp031",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Matkop Foto’s, geluid en 3D",
+  "kiezer_top8": [
+   "sp033",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "GlanskopPoecile palustris",
+   "KuifmeesLophophanes cristatus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Glanskop Kuifmees Kruin Egale donkere kap zonder spitse kuif Spitse zwart-wit getekende kuif Wang Lichte wang zonder die donkere boog Donkere boog achter de lichte wang Bekijk de kuifveren en wangtekening samen bij goed zicht. De kuif kan worden plat gehouden; let ook op de koptekening.",
+    "rijen": 3
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Glanskop Kuifmees Kruin Egale donkere kap zonder spitse kuif Spitse zwart-wit getekende kuif Wang Lichte wang zonder die donkere boog Donkere boog achter de lichte wang",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Glanskop Kuifmees Kruin Egale donkere kap zonder spitse kuif Spitse zwart-wit getekende kuif Wang Lichte wang zonder die donkere boog Donkere boog achter de lichte wang",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Glanskop Kuifmees Kruin Egale donkere kap zonder spitse kuif Spitse zwart-wit getekende kuif Wang Lichte wang zonder die donkere boog Donkere boog achter de lichte wang Bekijk de kuifveren en wangtekening samen bij goed zicht. De kuif kan worden plat gehouden; let ook op de koptekening.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Koptekening Kenmerk Glanskop Kuifmees Kruin Egale donkere kap zonder spitse kuif Spitse zwart-wit getekende kuif Wang Lichte wang zonder die donkere boog Donkere boog achter de lichte wang Bekijk de kuifveren en wangtekening samen bij goed zicht. De kuif kan worden plat gehouden; let ook op de koptekening.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}
