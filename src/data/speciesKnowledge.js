@@ -22133,7 +22133,7 @@ const DATA = {
      "kind": "aantal"
     },
     {
-     "text": "Sterke afname: sinds 1990 en in de laatste twaalf jaar ruim 5% per jaar, minstens een halvering in vijftien jaar. Oorzaken onduidelijk; verdroging, verruiging en mogelijk predatie door Grote Bonte Spechten worden genoemd.",
+     "text": "Broedvogels nemen significant af: sinds 1990 met minder dan 5% per jaar, en over de laatste twaalf jaar met meer dan 5% per jaar (minstens een halvering in vijftien jaar). Oorzaken onduidelijk; verdroging, verruiging en mogelijk predatie door Grote Bonte Spechten worden genoemd.",
      "sources": [
       "SOV_MATKOP",
       "VB_MATKOP"

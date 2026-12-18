@@ -507,6 +507,17 @@
    "basis": "9d7a310c6dfd8d96c0437d4a45efce164b574b7a",
    "bewijs": "docs/catalogus/b26/r1/",
    "ci": "zie PR-checks op de eind-SHA van de levering"
+  },
+  {
+   "id": "B25-trendcorrectie",
+   "bereik": "sp031",
+   "datum": "2026-12-18",
+   "dossier": "docs/catalogus/CATALOGUS_B25_SP031_2026-12-17_DRAFT.md §10",
+   "status": "AANVULLING OP EIGENAARAKKOORD B25 (a6ca1ca); wacht op onafhankelijke eindcontrole samen met B26-R1",
+   "release": "HOLD",
+   "basis": "66d930c304fdbc94280b095677ab9b85a2cbef50",
+   "bewijs": "docs/catalogus/b25/trend/",
+   "ci": "zie PR-checks op de eind-SHA van de levering"
   }
  ],
  "soorten": {
@@ -1334,7 +1345,7 @@
   "sp031": {
    "uitkomst": {
     "identiteit": "VERIFIED (GBIF 2487866, Poecile montanus ACCEPTED)",
-    "status": "Standvogel, jaarrond, broedvogel, Rode Lijst Gevoelig bevestigd (Sovon 7.500–12.000 paren; winter max. 30.000–45.000; sterke afname); frequency schaars met kanttekening (B25-5)",
+    "status": "Standvogel, jaarrond, broedvogel, Rode Lijst Gevoelig bevestigd (Sovon 7.500–12.000 paren; winter max. 30.000–45.000; afname sinds 1990 <5%/jaar, laatste 12 jaar >5%/jaar (Sovon, geraadpleegd 18-12-2026; trendcorrectie)); frequency schaars met kanttekening (B25-5)",
     "herkenning": "GECORRIGEERD (matte kap, witte wang zonder scherpe overgang, vage kinvlek, armpennenbaan, geen snavelvlek, roep; combinatie en onzekerheid)",
     "kleden": "Volwassen (geen veldverschil tussen geslachten); Juveniel (doffe kap tot ca. eind sept, zoals Glanskop); Jaarling leeg (B25-3)",
     "maten": "ongewijzigd; BTO-gewicht als bronvermelding (B25-2)",

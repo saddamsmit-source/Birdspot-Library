@@ -147,3 +147,25 @@ Teller: technisch getoetst **31** · eigenaar geaccepteerd 30 · 0 volledig geve
 | App | sp031 in de wachtrij voor de volgende geautoriseerde appintegratie (met sp023–sp030). Geen appintegratie in deze ronde |
 | Teller | **31/597 eigenaar geaccepteerd** · 0 volledig geverifieerd · release HOLD |
 | Datawijziging | geen |
+
+## 10. Aanvulling op het eigenaarakkoord · trendcorrectie (18-12-2026)
+
+Opdracht eigenaar (18-12-2026), afzonderlijke commit na B26-R1. Dit is een aanvulling op het akkoord op `a6ca1ca` (§9); akkoord en wachtrijstatus van sp031 blijven staan.
+
+**Bron.** Sovon, stats.sovon.nl/stats/soort/14420, geraadpleegd op **18-12-2026**. Broedvogelindex (Meetnet Broedvogels):
+- sinds 1990: "significante afname, <5% per jaar (-)";
+- laatste 12 jaar: "significante afname, >5% per jaar (--, minimaal halvering in 15 jaar)".
+
+| Veld (scherm) | Oud (B25) | Nieuw | Toelichting |
+|---|---|---|---|
+| `distribution` (Waar) | "Het aantal is in 25 jaar ongeveer gehalveerd, het sterkst in laagveengebieden en de Noordoostpolder." | "Het aantal broedvogels neemt af: sinds 1990 met minder dan 5% per jaar en over de laatste twaalf jaar met meer dan 5% per jaar. De afname is het sterkst in laagveengebieden en de Noordoostpolder." | De ongedateerde halveringszin is vervangen door de twee Sovon-perioden |
+| Profiel `status` trend (Leefwijze · Status en trend) | "Sterke afname: sinds 1990 en in de laatste twaalf jaar ruim 5% per jaar, minstens een halvering in vijftien jaar. …" | "Broedvogels nemen significant af: sinds 1990 met minder dan 5% per jaar, en over de laatste twaalf jaar met meer dan 5% per jaar (minstens een halvering in vijftien jaar). …" | Oud gaf voor beide perioden ">5%", maar sinds 1990 is het "<5%"; de oorzakenzin is ongewijzigd |
+
+| Controle | Uitkomst |
+|---|---|
+| 597-vergelijking t.o.v. B26-R1 `66d930c` (`b25/trend/diff597.json`) | 597 = 597. Soortrecords: alleen sp031 `distribution`. Kennisprofielen: alleen sp031 (`status` trend). Leefwijze, vergelijkingsdata, suggesties (0/597) en kaart gelijk |
+| Schermen 320/390 (`b25/trend/voor`, `b25/trend/na`) | Waar: nieuwe trendzin zichtbaar, "in 25 jaar ongeveer gehalveerd" weg. Leefwijze, accordeon "Status en trend" geopend (het opnamescript opent dit accordeon nu ook): nieuwe trendtekst zichtbaar, "ruim 5% per jaar" weg. Overzicht en Herkenning vóór = na. 0 paginafouten; overloopmeting vóór = na |
+| Vergelijkingen | Matkop ↔ Glanskop, beide richtingen, 320/390: gegevens gelijk, alle schermen pixelgelijk (de vergelijking toont geen trendtekst) |
+| Tests en CI | op de eind-SHA van deze levering; zie PR-rij B25-trendcorrectie |
+
+Teller blijft 31/597; sp031 blijft geaccepteerd en in de wachtrij.
