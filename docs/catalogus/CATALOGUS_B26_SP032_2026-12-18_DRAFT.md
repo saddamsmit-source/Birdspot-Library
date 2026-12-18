@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `b574b8fe4194b881e5d4cf540bc6914fbaff87be` (B25-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | sp032: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Gedeelde bron: alleen BB_MATGLANS (metadata). Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **TECHNISCH GETOETST · B26-R2 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§11). Teller blijft 31/597 eigenaar geaccepteerd; release HOLD |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B26-R2 `232b57aed6fcc525f1202c8887d3a249f7fd159a` (eigenaar 18-12-2026, na onafhankelijke eindcontrole; §12). CI 64/64. 32/597 geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 18-12-2026)
 
@@ -203,9 +203,22 @@ Opdracht eigenaar: één commit met twee goedgekeurde correcties. Basis en herst
 | Generatoren | `build_knowledge.py --check`: 108 profielen, 535 bronnen, gelijk |
 | Node | 76/76 PASS |
 | Browser | 14/14 PASS bij de eerste run, geen herhalingen |
-| CI | zie PR-checks op de eind-SHA |
+| CI | 64/64 op `232b57aed6fcc525f1202c8887d3a249f7fd159a`. Herhaalde jobs: browser 1× (time-out op de splash-knop in `test_signature_phase2`) en species-data 2× (thumbnail-assert sp092 in `test_personal_guide` r. 149). Beide staan los van de gewijzigde data; de test slaagt lokaal en slaagde op `839e564` |
 
 Open punten na R2:
 - B26-9 opgelost.
 - B26-1 t/m B26-8 ongewijzigd.
 - Teller blijft 31/597.
+
+## 12. Eigenaarakkoord B26 (18-12-2026)
+
+| | |
+|---|---|
+| Besluit | Eigenaar accepteert B26 sp032 Glanskop, inclusief R1 en R2, als **cataloguscheckpoint** op `232b57aed6fcc525f1202c8887d3a249f7fd159a` na de onafhankelijke eindcontrole van B26-R2 |
+| Grondslag | GitHub 64/64 checks geslaagd op `232b57aed6fcc525f1202c8887d3a249f7fd159a` (herhaalde jobs zie §11) |
+| Gecontroleerd vóór vastleggen | Lokaal = remote = PR-head #490 = `232b57aed6fcc525f1202c8887d3a249f7fd159a`; writerclaim Claude actief, alleen deze tak; werkboom schoon |
+| Behouden | Trendcorrectie Matkop op `839e564` (B25 §10) en bronlabelcorrectie sp031 (B26-9) blijven geaccepteerd; de soorttekst van sp031 is ongewijzigd |
+| Open (gedocumenteerd) | B26-1 t/m B26-8 en B01-8 blijven open |
+| App | sp032 in de wachtrij voor de volgende geautoriseerde appintegratie (met sp023–sp031). Geen appintegratie in deze ronde |
+| Teller | **32/597 eigenaar geaccepteerd** · 0 volledig geverifieerd · release HOLD |
+| Datawijziging | geen |

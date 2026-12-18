@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 32,
   "technisch_getoetst": 32,
-  "eigenaar_geaccepteerd": 31,
+  "eigenaar_geaccepteerd": 32,
   "volgende_id": "sp033"
  },
  "batches": [
@@ -491,44 +491,48 @@
    "bereik": "sp032",
    "datum": "2026-12-18",
    "dossier": "docs/catalogus/CATALOGUS_B26_SP032_2026-12-18_DRAFT.md",
-   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 18-12-2026, na onafhankelijke eindcontrole van B26-R2 op 232b57aed6fcc525f1202c8887d3a249f7fd159a)",
    "release": "HOLD",
    "basis": "b574b8fe4194b881e5d4cf540bc6914fbaff87be",
    "bewijs": "docs/catalogus/b26/",
-   "ci": "zie PR-checks op de B26-eind-SHA"
+   "ci": "zie PR-checks op de B26-eind-SHA",
+   "akkoord": "eigenaar 18-12-2026"
   },
   {
    "id": "B26-R1",
    "bereik": "sp032",
    "datum": "2026-12-18",
    "dossier": "docs/catalogus/CATALOGUS_B26_SP032_2026-12-18_DRAFT.md §10",
-   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 18-12-2026, na onafhankelijke eindcontrole van B26-R2 op 232b57aed6fcc525f1202c8887d3a249f7fd159a)",
    "release": "HOLD",
    "basis": "9d7a310c6dfd8d96c0437d4a45efce164b574b7a",
    "bewijs": "docs/catalogus/b26/r1/",
-   "ci": "zie PR-checks op de eind-SHA van de levering"
+   "ci": "zie PR-checks op de eind-SHA van de levering",
+   "akkoord": "eigenaar 18-12-2026"
   },
   {
    "id": "B25-trendcorrectie",
    "bereik": "sp031",
    "datum": "2026-12-18",
    "dossier": "docs/catalogus/CATALOGUS_B25_SP031_2026-12-17_DRAFT.md §10",
-   "status": "AANVULLING OP EIGENAARAKKOORD B25 (a6ca1ca); wacht op onafhankelijke eindcontrole samen met B26-R1",
+   "status": "GEACCEPTEERD als aanvulling op eigenaarakkoord B25 (a6ca1ca); meegenomen in de eindcontrole van B26-R2 (eigenaar 18-12-2026)",
    "release": "HOLD",
    "basis": "66d930c304fdbc94280b095677ab9b85a2cbef50",
    "bewijs": "docs/catalogus/b25/trend/",
-   "ci": "zie PR-checks op de eind-SHA van de levering"
+   "ci": "zie PR-checks op de eind-SHA van de levering",
+   "akkoord": "eigenaar 18-12-2026"
   },
   {
    "id": "B26-R2",
    "bereik": "sp032 (en bronlabel sp031)",
    "datum": "2026-12-18",
    "dossier": "docs/catalogus/CATALOGUS_B26_SP032_2026-12-18_DRAFT.md §11",
-   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 18-12-2026, na onafhankelijke eindcontrole van B26-R2 op 232b57aed6fcc525f1202c8887d3a249f7fd159a)",
    "release": "HOLD",
    "basis": "839e564842a76175c85218632b0a4f5a5652015e",
    "bewijs": "docs/catalogus/b26/r2/",
-   "ci": "zie PR-checks op de B26-R2-eind-SHA"
+   "ci": "64/64 op 232b57aed6fcc525f1202c8887d3a249f7fd159a (herhaalde jobs: browser 1× herstart na time-out splash-knop in test_signature_phase2; species-data 2× herstart na instabiele thumbnail-assert sp092 in test_personal_guide; beide losstaand van de gewijzigde data)",
+   "akkoord": "eigenaar 18-12-2026"
   }
  ],
  "soorten": {
@@ -1409,7 +1413,7 @@
     "B26-8",
     "B01-8"
    ],
-   "status_catalogus": "TECHNISCH GETOETST (B26-R2, wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B26-R2 op 232b57aed6fcc525f1202c8887d3a249f7fd159a, eigenaar 18-12-2026)"
   }
  },
  "opgeloste_punten": [
@@ -1601,6 +1605,11 @@
    "datum": "2026-12-18",
    "punt": "B25-afronding",
    "besluit": "B25 sp031 Matkop geaccepteerd als cataloguscheckpoint op a6ca1ca1d7d0f35fd6a6dedd626acfa0adf043a7 (CI 64/64; geen R1, op vraag bevestigd door eigenaar). Open punten blijven; B25-7 wordt in B26 gecorrigeerd. sp031 in wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-18",
+   "punt": "B26-afronding",
+   "besluit": "B26 sp032 Glanskop (met R1 en R2) geaccepteerd als cataloguscheckpoint op 232b57aed6fcc525f1202c8887d3a249f7fd159a na onafhankelijke eindcontrole van B26-R2 (CI 64/64). De trendcorrectie Matkop (839e564) en de bronlabelcorrectie sp031 (B26-9) blijven geaccepteerd. Gedocumenteerde open punten B26-1 t/m B26-8 en B01-8 blijven open. sp032 in de wachtrij voor de volgende geautoriseerde appintegratie"
   }
  ],
  "vast_testadres": {
@@ -1620,7 +1629,8 @@
   "sp028",
   "sp029",
   "sp030",
-  "sp031"
+  "sp031",
+  "sp032"
  ],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030 en sp031 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031 en sp032 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
 }
