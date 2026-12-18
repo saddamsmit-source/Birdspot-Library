@@ -556,6 +556,18 @@
    "bewijs": "docs/catalogus/b27/r1/",
    "wijziging": "sp033 distribution: broedgebied hogere zandgronden vrijwel aaneengesloten; daarbuiten Hollandse duinen en enkele geïsoleerde plekken elders (Sovon, Voorkomen → Broedtijd)",
    "ci": "zie PR-checks op de B27-R1-eind-SHA"
+  },
+  {
+   "id": "B27-R2",
+   "bereik": "sp033",
+   "datum": "2026-12-18",
+   "dossier": "docs/catalogus/CATALOGUS_B27_SP033_2026-12-18_DRAFT.md#9",
+   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "f4a3bcc12cf3de68a81f58bd3f696a6870b6fd3f",
+   "bewijs": "docs/catalogus/b27/r2/",
+   "wijziging": "B27-9: kennisprofiel sp033 habitat — buiten de hogere zandgronden broedt de Kuifmees in de Hollandse duinen en op enkele geïsoleerde plekken elders (Sovon, Beschrijving voorkomen → Broedtijd); zichtbaar onder Waar → Leefgebied in detail",
+   "ci": "zie PR-checks op de B27-R2-eind-SHA"
   }
  ],
  "soorten": {
@@ -1448,7 +1460,7 @@
     "leefgebied": "GECORRIGEERD (naaldbos/dennen; hogere zandgronden en Hollandse duinen; regio duinen toegevoegd; 'gemengd bos' vervallen; R1: daarbuiten ook enkele geïsoleerde plekken elders, Sovon)",
     "leefwijze": "eieren, nest, voedsel, gedrag, trek en geluid gecorrigeerd; periode, broedduur, nestjongen en broedsels bevestigd (B27-3)",
     "geluid": "roep en zang gecorrigeerd maar niet zichtbaar (alleen zangopname; B20-7, B27-4)",
-    "kennisprofiel": "BIJGEWERKT (summary, caution, detail, habitat, status met aantal en trend, life, voice, basis.size); keyMarks, critical en similar ongewijzigd; RSPB_KUIFMEES scope naar VK (Schotland)",
+    "kennisprofiel": "BIJGEWERKT (summary, caution, detail, habitat, status met aantal en trend, life, voice, basis.size); keyMarks, critical en similar ongewijzigd; RSPB_KUIFMEES scope naar VK (Schotland); R2: habitat aangevuld met Hollandse duinen en geïsoleerde plekken elders (Sovon)",
     "vergelijkingen": "Kuifmees ↔ Matkop en Kuifmees ↔ Glanskop beide richtingen: data vóór = na; 7/8 schermen pixelgelijk, 1 rolbalk 2/255",
     "kaart": "NIET OPNIEUW GETOETST (buiten deze opdracht; data en logica ongewijzigd; B01-8)",
     "schermcheck": "PASS lokaal 320/390",
@@ -1463,10 +1475,9 @@
     "B27-6",
     "B27-7",
     "B27-8",
-    "B27-9",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B27-R1, wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B27-R2, wacht op onafhankelijke eindcontrole)",
    "ci_b27_8": {
     "fout": "tests/test_personal_guide.py r.149: thumbnail sp092 Kuifeend zonder /assets/species/-src na hertekenen",
     "kandidaat_8e8cb51": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50345912047/job/155334823493 (4 pogingen FAIL)",
@@ -1487,7 +1498,8 @@
   "B17-11 (gedrukte p. 60 Duquet 2012 onafhankelijk bevestigd op het paginabeeld; eindcontrole B17-R2)",
   "B20-5 (critical-tekst Pestvogel/Hop ondubbelzinnig per soort; B20-R1)",
   "B25-7 (bronsleutel BB_MATGLANS: scope Verenigd Koninkrijk, Britse vogels; label, register en editie gecorrigeerd; B26)",
-  "B26-9 (titel BB_MATGLANS en guideReview-labels sp031/sp032: 'Separation of Willow Tit and Marsh Tit in Britain: a review'; B26-R2)"
+  "B26-9 (titel BB_MATGLANS en guideReview-labels sp031/sp032: 'Separation of Willow Tit and Marsh Tit in Britain: a review'; B26-R2)",
+  "B27-9 (sp033 kennisprofiel habitat: 'geïsoleerde plekken elders' toegevoegd volgens Sovon Broedtijd; B27-R2, 18-12-2026)"
  ],
  "eigenaarbesluiten": [
   {

@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `c4e0cffac42780f68c86b29c3efc5178c9e6be17` (B26-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp033: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Bronregister: alleen de vier Kuifmees-sleutels (metadata). Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **KANDIDAAT · TECHNISCH GETOETST · B27-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§8). Teller blijft 32/597 eigenaar geaccepteerd; release HOLD |
+| Status | **KANDIDAAT · TECHNISCH GETOETST · B27-R2 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§9). Teller blijft 32/597 eigenaar geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 18-12-2026)
 
@@ -104,7 +104,7 @@ Buiten deze ronde: kaartdata en -logica ongewijzigd (597-diff: kaart gelijk). Ge
 | B27-6 | `nameEN` niet opnieuw tegen IOC getoetst | volgende taxonomiecontrole |
 | B27-7 | Leesstatus: ANWB NOT TESTED | — |
 | B27-8 | CI `species-data`: `test_personal_guide.py` r. 149 (thumbnail sp092 Kuifeend) faalt; zie §8 | eigenaarbesluit testherstel / CI-uitzondering |
-| B27-9 | Profiel `habitat` mist "geïsoleerde plekken elders" (§8) | afzonderlijke revisie |
+| B27-9 | ~~Profiel `habitat` mist "geïsoleerde plekken elders"~~ **opgelost in B27-R2** (§9) | — |
 | B01-8 | Kaart in deze ronde niet opnieuw tegen GBIF getoetst | kaartherbouw |
 
 Teller: technisch getoetst **33** · eigenaar geaccepteerd 32 · 0 volledig geverifieerd. Volgende ID: sp034.
@@ -128,3 +128,20 @@ Teller: technisch getoetst **33** · eigenaar geaccepteerd 32 · 0 volledig geve
 Open punt **B27-8** · CI `species-data` faalt op `tests/test_personal_guide.py` r. 149: thumbnail sp092 Kuifeend heeft na hertekenen geen `/assets/species/`-src ("element(s) not found"). Bewijs: kandidaat B27 `8e8cb51`, 4 pogingen alle FAIL (https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50345912047/job/155334823493); documentatiecommit B26-afronding `c4e0cff`, zonder soortdata, FAIL (https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50335046830/job/155272540340). Op `232b57a` slaagde dezelfde job bij de derde poging; lokaal PASS. Testherstel en een eventuele uitzondering op de CI-eis zijn aparte eigenaarbesluiten. Uitslag op de R1-eind-SHA: zie PR-rij B27-R1.
 
 Nieuw open punt: **B27-9**, profiel `habitat` sp033 mist "geïsoleerde plekken elders" (zelfde Sovon-passage); afzonderlijke revisie nodig.
+
+## 9. Revisie R2 (eigenaar 18-12-2026) · B27-9
+
+| | |
+|---|---|
+| Opdracht | Alleen B27-9: `knowledge.json` sp033 `habitat`; overige habitattekst behouden; `speciesKnowledge.js` via de bestaande generator |
+| Basis | `f4a3bcc12cf3de68a81f58bd3f696a6870b6fd3f`. Lokaal = remote = PR-head; writerclaim actief; werkboom schoon |
+| Oud | "Volledig gebonden aan naaldbos, vooral door dennen gedomineerd bos. Een min of meer gesloten verspreiding op de hogere zandgronden; daarbuiten alleen in de Hollandse duinen." |
+| Nieuw | "Volledig gebonden aan naaldbos, vooral door dennen gedomineerd bos. Een min of meer gesloten verspreiding op de hogere zandgronden. Buiten de hogere zandgronden broedt de Kuifmees in de Hollandse duinen en op enkele geïsoleerde plekken elders." Bronnen (VB_KUIFMEES, SOV_KUIFMEES) en `kind: nederland` ongewijzigd |
+| Bron | Sovon, https://stats.sovon.nl/stats/soort/14540, Beschrijving voorkomen → Broedtijd: "Buiten een min of meer gesloten areaal op de hoge zandgronden komt de soort alleen voor in de Hollandse duinen en op geïsoleerde plekken elders." (gelezen 18-12-2026; Nederlandse broedvogels) |
+| Generator | `build_knowledge.py`: 108 profielen, 535 bronnen; `--check` gelijk aan de bron |
+| 597-vergelijking t.o.v. `f4a3bcc` (`b27/r2/diff597.json`) | 597 = 597. Soortrecords gelijk (geen velden gewijzigd). Kennisprofielen: alleen sp033, veld `habitat` (`profielvelden_per_soort`, nieuw in dit script). Leefwijze, bronregister, vergelijkingsdata, suggesties en kaart gelijk |
+| Waar zichtbaar | Tab Waar → accordeon **"Leefgebied in detail"** → "In Nederland" (`whereDetails` in `knowledgeSections.js`). Standaard dichtgeklapt, dus pas zichtbaar na openen. Opnamescript `b27/r2/script/capture.py` opent die accordeon nu ook |
+| Schermcontrole 320/390 | Route: Soorten → zoeken "Kuifmees" → lijstrij sp033 → Waar. Na: nieuwe zin zichtbaar in "Leefgebied in detail", oude weg. Het verschil in de paneeltekst is precies deze vervanging. Accordeon "Leefgebied": R1-tekst en filters Bos + Duinen vóór = na. Overzicht, Herkenning en Leefwijze: tekst en kaarten vóór = na. Vergelijkingen in beide richtingen: data gelijk, schermen ≤ 2/255. Pixelverschillen in volledige Overzicht- en Leefwijze-opnamen komen van fotominiaturen die nog laden (zoals R1). 0 paginafouten; overloop vóór = na |
+| Node | 76/76 PASS |
+| Browser | 14/14 PASS bij de eerste run, geen herhalingen |
+| CI | zie PR-rij B27-R2 |

@@ -21067,7 +21067,7 @@ const DATA = {
    },
    "habitat": [
     {
-     "text": "Volledig gebonden aan naaldbos, vooral door dennen gedomineerd bos. Een min of meer gesloten verspreiding op de hogere zandgronden; daarbuiten alleen in de Hollandse duinen.",
+     "text": "Volledig gebonden aan naaldbos, vooral door dennen gedomineerd bos. Een min of meer gesloten verspreiding op de hogere zandgronden. Buiten de hogere zandgronden broedt de Kuifmees in de Hollandse duinen en op enkele geïsoleerde plekken elders.",
      "sources": [
       "VB_KUIFMEES",
       "SOV_KUIFMEES"
