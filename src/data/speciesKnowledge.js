@@ -2927,7 +2927,7 @@ const DATA = {
    "edition": "Online bron",
    "scope": "Nederland",
    "confirms": "Herkenning, geluid, leefgebied en leefwijze",
-   "checked": "2026-11-12",
+   "checked": "2026-12-19",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -2938,7 +2938,7 @@ const DATA = {
    "edition": "Online bron",
    "scope": "Europa",
    "confirms": "Veldkenmerken, leeftijd, geslacht en lengte",
-   "checked": "2026-11-12",
+   "checked": "2026-12-19",
    "certainty": "hoog",
    "publisher": "Blasco-Zumeta & Heinze"
   },
@@ -2949,7 +2949,7 @@ const DATA = {
    "edition": "Online bron",
    "scope": "Nederland",
    "confirms": "Verspreiding en seizoensvoorkomen",
-   "checked": "2026-11-12",
+   "checked": "2026-12-19",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -4296,13 +4296,13 @@ const DATA = {
    "publisher": "RSPB"
   },
   "RSPB_STAARTMEES": {
-   "register": "NL07",
+   "register": "EU · Verenigd Koninkrijk",
    "label": "RSPB — Staartmees",
    "url": "https://www.rspb.org.uk/birds-and-wildlife/long-tailed-tit",
-   "edition": "online bron, geraadpleegd 14-11-2026",
-   "scope": "Nederland",
+   "edition": "online bron, geraadpleegd 14-11-2026; op 19-12-2026 opnieuw opgevraagd: lengte en spanwijdte staan niet in de paginatekst, alleen een staartlengte van ca. 9 cm (B28)",
+   "scope": "Verenigd Koninkrijk",
    "confirms": "lengte 14 cm, spanwijdte 16–19 cm, groepsgedrag",
-   "checked": "2026-11-14",
+   "checked": "2026-12-19",
    "certainty": "hoog",
    "publisher": "RSPB"
   },
@@ -5889,6 +5889,17 @@ const DATA = {
    "edition": "online pdf, gelezen 17-12-2026",
    "checked": "2026-12-17",
    "certainty": "hoog"
+  },
+  "BTO_STAARTMEES": {
+   "register": "EU · Verenigd Koninkrijk",
+   "label": "BTO BirdFacts — Long-tailed Tit",
+   "url": "https://www.bto.org/understanding-birds/birdfacts/long-tailed-tit",
+   "edition": "online bron, geraadpleegd 19-12-2026 (B28)",
+   "scope": "Verenigd Koninkrijk",
+   "confirms": "gewicht en vleugellengte (ringgegevens), legsel, broedduur, nestjongenperiode, coöperatief broeden, familiegroepen, nestbouw van korstmos en spinrag met veren",
+   "checked": "2026-12-19",
+   "certainty": "hoog",
+   "publisher": "British Trust for Ornithology"
   }
  },
  "profiles": {
@@ -21622,7 +21633,7 @@ const DATA = {
   },
   "sp034": {
    "summary": {
-    "text": "Kleine, ronde vogel met een opvallend lange staart, korte snavel en lichte kop.",
+    "text": "Klein, rond vogeltje met een zwart-witte staart die langer is dan het lijf, een kleine snavel en een witte kop met brede zwarte zijkruinstrepen.",
     "sources": [
      "VB_STAARTMEES",
      "BZH_STAARTMEES"
@@ -21646,9 +21657,8 @@ const DATA = {
      "reliability": "ondersteunend"
     },
     {
-     "text": "Bij volwassen vogels vaak roze op flank of mantelzijden.",
+     "text": "Volwassen vogels hebben zwart-roze bovendelen en een roodachtige buik.",
      "sources": [
-      "VB_STAARTMEES",
       "BZH_STAARTMEES"
      ],
      "reliability": "ondersteunend"
@@ -21658,7 +21668,7 @@ const DATA = {
     "text": "Staartmezen kunnen een deels of vrijwel geheel witte kop hebben. Een witkoppig exemplaar bewijst niet vanzelf de noordelijke witkop-ondersoort; controleer volledige koptekening, herkomst en passend bronbewijs voordat je een ondersoort noemt.",
     "sources": [
      "VB_STAARTMEES",
-     "BZH_STAARTMEES"
+     "SOV_STAARTMEES"
     ]
    },
    "critical": [
@@ -21693,14 +21703,14 @@ const DATA = {
    ],
    "detail": [
     {
-     "text": "De volwassen kleden van mannetje en vrouwtje lijken op elkaar. De kop is licht, vaak met donkere strepen langs de kruin.",
+     "text": "Mannetje en vrouwtje hebben hetzelfde kleed.",
      "sources": [
       "BZH_STAARTMEES"
      ],
      "topic": "geslacht"
     },
     {
-     "text": "Jonge vogels hebben donkerdere kopzijden en minder roze dan volwassen vogels.",
+     "text": "Jonge vogels hebben een brede donkere maskertekening over oog en wang en bruine bovendelen; de middelste staartpennen zijn korter dan de naastliggende. Na de volledige rui, meestal klaar begin oktober, is de leeftijd niet meer op het kleed te bepalen.",
      "sources": [
       "BZH_STAARTMEES"
      ],
@@ -21708,16 +21718,16 @@ const DATA = {
     },
     {
      "topic": "variatie",
-     "text": "De in Nederland gewone koptekening kan lichter of donkerder zijn; ook binnen hetzelfde soortbeeld bestaan witkoppige vogels. Alleen een witte kop is onvoldoende om een noordelijke witkopstaartmees als ondersoort te bewijzen.",
+     "text": "In Nederland broeden veel Staartmezen met een (vrijwel) witte kop. De noordelijke Witkopstaartmees, met een geheel witte kop, verschijnt slechts bij uitzondering. Alleen een witte kop is onvoldoende om die ondersoort te bewijzen.",
      "sources": [
-      "VB_STAARTMEES",
-      "BZH_STAARTMEES"
+      "SOV_STAARTMEES",
+      "VB_STAARTMEES"
      ]
     }
    ],
    "voice": [
     {
-     "text": "Een reeks hoge, korte, scherpe contactroepjes, vaak in een groepje.",
+     "text": "Hoge, korte, scherpe en tsjirpende geluiden, vaak van een heel groepje.",
      "sources": [
       "VB_STAARTMEES"
      ],
@@ -21746,9 +21756,8 @@ const DATA = {
      }
     ],
     "size": {
-     "text": "RSPB vermeldt 14 cm lengte en 16–19 cm spanwijdte. Beide bronnen voor de lengteraming noemen 13–15 cm.",
+     "text": "De lengteraming volgt uit de twee bronwaarden hieronder: Vogelbescherming 13–15 cm, inclusief 7–9 cm staart, en Blasco-Zumeta & Heinze 13–15 cm.",
      "sources": [
-      "RSPB_STAARTMEES",
       "VB_STAARTMEES",
       "BZH_STAARTMEES"
      ]
@@ -21756,7 +21765,7 @@ const DATA = {
    },
    "habitat": [
     {
-     "text": "Bosranden, parken en tuinen met bomen én voldoende struiken.",
+     "text": "Bossen, parken, landgoederen en tuinen met voldoende bomen en struiken. Op de hogere gronden een gewone broedvogel; in het westen en noorden lang beperkt tot duinen, moerasbos en stedelijk gebied, waar de soort zich later uitbreidde.",
      "sources": [
       "VB_STAARTMEES",
       "SOV_STAARTMEES"
@@ -21766,33 +21775,52 @@ const DATA = {
    ],
    "status": [
     {
-     "text": "Nederlandse broedvogel die jaarrond aanwezig is. Buiten de broedtijd vaak in groepen.",
+     "text": "Nederlandse broedvogel die jaarrond aanwezig is. Buiten de broedtijd in familiegroepjes; dan soms ook in gebieden waar de soort niet broedt, vooral in oktober.",
      "sources": [
       "VB_STAARTMEES",
       "SOV_STAARTMEES"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "20.000–25.000 broedparen (2018–2020); in de winter 50.000–100.000 vogels (2012/13–2014/15). Niet op de Rode Lijst.",
+     "sources": [
+      "SOV_STAARTMEES",
+      "VB_STAARTMEES"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Sinds 1990 geen significante verandering in het aantal broedvogels; over de laatste twaalf jaar een significante afname van minder dan 5% per jaar. In de jaren negentig daalde de stand om onbekende reden; sindsdien schommelt die op een lager niveau.",
+     "sources": [
+      "SOV_STAARTMEES",
+      "VB_STAARTMEES"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "text": "Zoekt kleine insecten en rupsen op fijne twijgen. In de winter eet hij ook zaden.",
+     "text": "Eet insecten en rupsen, gezocht op de dunste takuiteinden. In de winter eet hij ook zaden en komt hij graag op vetbollen.",
      "sources": [
       "VB_STAARTMEES"
      ],
      "kind": "voedsel"
     },
     {
-     "text": "Bouwt in dicht struweel een gesloten bolvormig nest dat aan de buitenkant met korstmossen kan zijn bekleed.",
+     "text": "Bouwt in dicht struweel een gesloten bolnest van korstmos en spinrag, binnen bekleed met veren. Eén broedsel per jaar; andere Staartmezen helpen vaak bij het grootbrengen van de jongen.",
      "sources": [
-      "VB_STAARTMEES"
+      "VB_STAARTMEES",
+      "SOV_STAARTMEES",
+      "BTO_STAARTMEES"
      ],
      "kind": "broeden"
     },
     {
-     "text": "Nederlandse vogels blijven doorgaans in de omgeving en zwerven in de winter lokaal rond.",
+     "text": "Standvogel zonder seizoenstrek. Zwerft buiten de broedtijd in familiegroepjes, meestal binnen enkele kilometers van de geboorteplaats.",
      "sources": [
-      "VB_STAARTMEES"
+      "VB_STAARTMEES",
+      "SOV_STAARTMEES"
      ],
      "kind": "trek"
     }

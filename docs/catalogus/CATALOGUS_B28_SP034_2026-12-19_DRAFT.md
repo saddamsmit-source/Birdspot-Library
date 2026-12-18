@@ -1,0 +1,107 @@
+# Cataloguscontrole 597 · B28 · sp034 Staartmees (*Aegithalos caudatus*)
+
+| | |
+|---|---|
+| Opdracht | Eigenaar 18-12-2026: B27-R2 afronden en B28 starten voor alleen sp034 volgens cataloguswerkwijze §7.1. Geen nieuwe vergelijkingsblokken, kaartdata, kaartlogica of media |
+| Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
+| Basis | `a9bfa76d6955a3a7db191054f3fa69f154bfabe4` (B27-afronding). Lokaal = remote = PR-head; werkboom schoon |
+| Omvang | Alleen sp034: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Bronregister: de vier Staartmees-sleutels (metadata) en nieuw `BTO_STAARTMEES`. Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
+| Status | **KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE B28**. Teller blijft 33/597 eigenaar geaccepteerd; release HOLD |
+
+## 1. Bronnen (gelezen 19-12-2026)
+
+| Code | Bron | Reikwijdte | Leesstatus |
+|---|---|---|---|
+| VB_STAARTMEES | Vogelbescherming, Staartmees | Nederland | live |
+| SOV_STAARTMEES | Sovon, stats.sovon.nl/stats/soort/14370 (Beschrijving voorkomen; Aantallen; Trend; Broedbiologie) | Nederland | live |
+| BZH_STAARTMEES | Blasco-Zumeta & Heinze, 14379 Long-tailed Tit (identificatie, sexing, ageing, rui) | Europa | live |
+| BTO_STAARTMEES (nieuw) | BTO BirdFacts Long-tailed Tit | VK | opgeslagen kopie, 18-12-2026 |
+| RSPB_STAARTMEES | RSPB, Long-tailed Tit | **VK** | opgeslagen kopie; lengte en spanwijdte staan niet in de paginatekst (alleen staart ca. 9 cm) |
+| GBIF | species/2495000: *Aegithalos caudatus* (Linnaeus, 1758), Aegithalidae, status **DOUBTFUL** (B28-1) | taxonomie | live |
+| ANWB | — | — | **NOT TESTED** |
+
+Leesgrens: VB, Sovon, BZH, BTO en RSPB zijn gelezen via WebFetch-samenvattingen met korte letterlijke fragmenten. Er zijn geen volledige paginateksten geciteerd.
+
+## 2. Claims per veld (oud → nieuw)
+
+Legenda: **B** = bevestigd · **C** = gecorrigeerd · **O** = open.
+
+| Veld (scherm) | Oud | Nieuw | Bron · vindplaats · populatie / bewijsgrens |
+|---|---|---|---|
+| `nameSci`, `family`, `nameEN` | *Aegithalos caudatus* · Staartmezen · Long-tailed Tit | **B** (GBIF-status O) | GBIF 2495000 (Aegithalidae); GBIF markeert de naam als DOUBTFUL (B28-1). IOC niet opnieuw getoetst (B28-6) |
+| `category`, `status`, `months`, `breeding` | standvogel · jaarrond · jan–dec · ja | **B** | SOV "Broedvogel - jaarrond aanwezig", standvogel; VB "geen seizoenstrek" |
+| `redList` | geen | **B** | SOV Rode Lijst-veld "-" |
+| `frequency` | vrij-algemeen | **B** | SOV/VB 20.000–25.000 paren (2018–2020) |
+| `regions` | bos, struweel, stedelijk | **C: + duinen** | SOV Broedtijd: in west en noord lang "beperkt tot de duinen, moerasbos en stedelijk gebied" |
+| `fieldmarks` (Overzicht · Snel herkennen) | klein, rond, lange staart, korte snavel, lichte kop | **C**: zwart-witte staart langer dan het lijf; kleine snavel; witte kop met brede zwarte zijkruinstrepen tot de donkere rug; roze tinten op bovendelen en buik; man = vrouw; juveniel donker masker; witte kop bewijst geen Witkopstaartmees | VB ("witte kop met brede zwarte zijkruinstrepen", staart "langer dan het lijf", "kleine puntsnavel"); BZH (zwart-witte staart langer dan het lichaam, zwart-roze bovendelen, roodachtige buik, sexes alike, juveniel "broad dark mask"); SOV (witkop slechts bij uitzondering) |
+| `size.length` | ca. 13–15 cm | **B** | §1.1: VB 13–15 (inclusief 7–9 cm staart) + BZH 13–15 (staart 7–9) → ca. 13–15 cm |
+| `size.wingspan`, `size.weight` | 16–19 cm · 6–9 g (verborgen) | **ongewijzigd, O** (B28-2) | VB en BZH geven geen spanwijdte of gewicht; RSPB-spanwijdte niet meer op de pagina; BTO 7–8,7 g (5e–95e percentiel, n = 9.928, volwassen vogels, VK) |
+| `plumage.adult_m` + badge | kleden lijken op elkaar; lichte kop met strepen | **C**: hetzelfde kleed; witte kop met brede zwarte zijkruinstrepen, zwart-roze bovendelen, lichte onderzijde met roodachtige buik. Badge blijft | BZH (sexing: zelfde kleed; adult: geen masker, zwart-roze bovendelen); VB (kop) |
+| `plumage.juv` | donkere kopzijden, bruinere bovendelen, minder roze | **C**: brede donkere maskertekening over oog en wang, bruine i.p.v. zwart-roze bovendelen; middelste staartpennen korter dan de naastliggende (in de hand of op een scherpe foto) | BZH juveniel. Grens: staartpennen alleen bij goed zicht of in de hand |
+| `plumage.jaarling` | leeg | **C (nieuw)**: na de volledige rui na de jeugd (meestal klaar begin oktober) niet meer op het kleed van een volwassen vogel te onderscheiden | BZH: "Complete postbreeding and postjuvenile moults, usually finished in early October"; daarna leeftijd niet op kleed te bepalen |
+| `distribution` (Waar) | bossen, parken, tuinen en landgoederen met bomen én struiken, verspreid door Nederland | **C**: standvogel van bossen, parken, landgoederen en tuinen met voldoende bomen en struiken; op de hogere gronden gewone broedvogel; in west en noord lang beperkt tot duinen, moerasbos en stedelijk gebied, daar uitgebreid in de laatste decennia van de 20e eeuw door groeiende steden en bosaanplant; 20.000–25.000 broedparen (2018–2020); 50.000–100.000 in de winter (2012/13–2014/15) | VB (leefgebied, aantallen); SOV (Beschrijving voorkomen → Broedtijd; Aantallen) |
+| `guideReview` | 3 bronnen, 12-11-2026 | 4 bronnen (+ BTO), notitie (lengte, BTO-gewicht, geslacht en leeftijd BZH), datum 19-12-2026 | — |
+| `photoTip` | hele staart; jonge vogel donkere wangen, minder roze rug | **B** | BZH juveniel |
+| Leefwijze `period`, `months`, `eggs`, `incubation`, `broods` | eind mrt–mei · mrt–mei · 8–12 · 12–14 d · 1 | **B** (O, B28-3) | VB en SOV (eileg eind maart–half mei, piek april; meestal 8–12 eieren; 12–14 d; één broedsel). BTO (VK): 6–8 eieren, 15–18 d |
+| Leefwijze `fledging` | 18–19 d; daarna minstens 2 weken gevoerd | **C: 18–19 dagen** | VB, SOV. "Minstens 2 weken gevoerd" niet in de bronnen gevonden en vervallen. BTO (VK) 15,5–16,5 d (B28-3) |
+| Leefwijze `nest` | gesloten bol van mos en korstmos, kleine ingang, tussen struiken | **C**: gesloten bolnest van korstmos en spinrag, binnen bekleed met veel veren, meestal in dicht struweel | VB ("bolvormig nest van korstmossen" in "dichte struwelen"); BTO (korstmos en spinrag, tot 1.500 veren, VK). "Mos" en "kleine ingang" niet in de bronnen gevonden |
+| Leefwijze `diet` | kleine insecten en larven; winter zaden | **C**: insecten en rupsen op de dunste takuiteinden; winter ook zaden en graag vetbollen | VB |
+| Leefwijze `behaviour` | dunne takken; groepjes via hoge roepjes in contact | **C**: dunste takuiteinden; buiten het broedseizoen familiegroepjes die op achterblijvers wachten, in de winter soms met andere kleine vogels; andere Staartmezen helpen vaak bij het grootbrengen van de jongen. "Contact via hoge roepjes" vervalt (niet in de bronnen gevonden) | VB (groepen, wachten op achterblijver); SOV (familiegroepjes); BTO (coöperatief broeden, gemengde groepen in de winter; VK) |
+| Leefwijze `migration` | standvogel; zwerft enkele km | **C** (aangevuld): standvogel zonder seizoenstrek; zwerft buiten de broedtijd in familiegroepjes, meestal binnen enkele km van de geboorteplaats | VB, SOV |
+| Leefwijze `voice` | hoge, korte roepjes en scherpe tsjirpende trillertjes | **C**: "Hoge, korte, scherpe en tsjirpende geluiden." "Trillertjes" vervalt | VB. **Niet zichtbaar**: geluidspaneel toont alleen de opname met de melding dat soort en geluidstype nog niet onafhankelijk zijn bevestigd (B28-4) |
+| Profiel `summary`, `keyMarks[2]`, `caution` (bronnen), `detail`, `voice`, `basis.size`, `habitat`, `status` (+ aantal, trend), `life` | zie vorige versie | afgestemd op het record. Trend volgens SOV: sinds 1990 "geen significante aantalsverandering", laatste 12 jaar "significante afname, <5% per jaar"; daling in de jaren 90, sindsdien schommelend op lager niveau (SOV, VB). `basis.size` zonder RSPB. `keyMarks[0..1]`, `critical`, `similar`, `open` ongewijzigd | SOV, VB, BZH, BTO |
+| Bronregister | RSPB_STAARTMEES scope "Nederland" | **C**: register EU · VK, scope VK, editie met hercontrole; `checked` 19-12-2026 voor VB, SOV, BZH en RSPB; **nieuw BTO_STAARTMEES** (VK) | — |
+
+## 3. Bestaande vergelijking (beide richtingen, 320/390)
+
+| Paar | Route | Inhoud | Oordeel |
+|---|---|---|---|
+| sp034 → sp174 | eerste suggestie Zwarte Mees | Staart / Kop; tip zijaanzicht | juist; past bij de nieuwe tekst |
+| sp174 → sp034 | eerste suggestie Koolmees → "Wijzig soort" → Staartmees | idem | idem |
+
+- Vastgelegde data vóór = na in alle vier opnamen; schermen maximaal 1/255 verschil.
+- Geen nieuw vergelijkingsblok. De vergelijkingsknop toont "Foto ontbreekt"; dat is een bestaande mediaregel buiten deze ronde.
+
+## 4. Schermbewijs (lokaal Chromium, 320 en 390)
+
+Route: Soorten → zoeken "Staartmees" → lijstrij sp034 → soortkaart → tab (`b28/script/capture.py`; opent ook de accordeons onder Leefwijze en Waar). Vóór = `a9bfa76`, na = kandidaat.
+
+| Scherm | Na (320 en 390) |
+|---|---|
+| Overzicht | nieuwe Snel herkennen; lengte ca. 13–15 cm ongewijzigd |
+| Herkenning | Volwassen en Juveniel nieuw; **Jaarling nieuw** (rui begin oktober, daarna niet te onderscheiden); Meer kenmerken nieuw; Zang en roep ongewijzigd (alleen opname met melding) |
+| Leefwijze | nest, voedsel, gedrag, trek nieuw; nestjongen 18–19 dagen; Status en trend met Aantal en Trend nieuw |
+| Waar | nieuwe verspreidingstekst; leefgebied + Duinen; Leefgebied in detail nieuw; kaart gelijk |
+| Onzichtbaar | stemtekst ("tsjirpende") vóór en na op geen scherm; bronlabels en `guideReview` niet getoond |
+| Overloop / fouten | 0 paginafouten; overloop vóór = na op alle tabbladen |
+
+## 5. Kaart
+
+Buiten deze ronde: data en logica ongewijzigd (597-diff: kaart gelijk). De kaart gebruikt GBIF-sleutel 2495000 (status DOUBTFUL, B28-1). Geen nieuwe GBIF-telling uitgevoerd (B01-8).
+
+## 6. Controles
+
+| Controle | Uitkomst |
+|---|---|
+| 597-vergelijking t.o.v. `a9bfa76` (`b28/diff597.json`) | 597 = 597. Soortrecords: alleen sp034 (`regions`, `fieldmarks`, `plumage.adult_m`, `plumage.juv`, `plumage.jaarling`, `guideReview.date/sources/note`, `distribution`). Leefwijze: alleen sp034. Kennisprofielen: alleen sp034 (`summary`, `keyMarks`, `caution`, `detail`, `voice`, `basis`, `habitat`, `status`, `life`). Bronregister: VB, BZH, SOV, RSPB, BTO (Staartmees). Vergelijkingsdata, suggesties (0/597) en kaart gelijk |
+| Generatoren | `build_knowledge.py --check`: 108 profielen, 536 bronnen, gelijk. `build_life.py`: 301 soorten |
+| Node | 76/76 PASS |
+| Browser | 14/14 PASS. `aviandra_month_map` faalde in de reeks op de bekende flake (r. 106, Boerenzwaluw-dialoog) en slaagde bij de eerste losse herhaling |
+| CI | zie PR-rij B28 |
+
+## 7. Open punten B28
+
+| ID | Punt | Eerstvolgende controle |
+|---|---|---|
+| B28-1 | GBIF backbone markeert *Aegithalos caudatus* (2495000) als DOUBTFUL; naam en kaartsleutel ongewijzigd | taxonomiecontrole IOC/GBIF |
+| B28-2 | Spanwijdte 16–19 cm en gewicht 6–9 g: niet in VB of BZH; verborgen. BTO 7–8,7 g (VK) als bronvermelding | maatbesluit B20-1 |
+| B28-3 | Broedgegevens: VB/SOV 8–12 eieren, 12–14 d broeden, 18–19 d nestjongen; BTO (VK) 6–8, 15–18 d, 15,5–16,5 d. App houdt VB/SOV aan | eigenaarbesluit |
+| B28-4 | Stemtekst niet zichtbaar; geluidspaneel toont alleen de opname met de melding dat soort en geluidstype niet onafhankelijk zijn bevestigd (B20-7) | besluit B20-7 / audiocontrole |
+| B28-5 | Witkopstaartmees: VB "regelmatig" en invasie 2010/2011; SOV "slechts bij uitzondering". App volgt SOV en noemt geen frequentie | eigenaarbesluit |
+| B28-6 | `nameEN` en wetenschappelijke naam niet opnieuw tegen IOC getoetst | taxonomiecontrole |
+| B28-7 | Leesstatus: ANWB NOT TESTED | — |
+| B28-8 | Gedragsdetails (coöperatief broeden, gemengde wintergroepen) en nestmateriaal (spinrag, veren) alleen uit VK-bron (BTO) | NL-bron |
+| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): uitslag op B28-eind-SHA in PR-rij B28 | testherstel apart besluit |
+| B01-8 | Kaart niet opnieuw tegen GBIF getoetst | kaartherbouw |
+
+Teller: technisch getoetst **34** · eigenaar geaccepteerd 33 · 0 volledig geverifieerd. Volgende ID: sp035.
