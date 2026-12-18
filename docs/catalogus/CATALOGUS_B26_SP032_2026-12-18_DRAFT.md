@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `b574b8fe4194b881e5d4cf540bc6914fbaff87be` (B25-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | sp032: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Gedeelde bron: alleen BB_MATGLANS (metadata). Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **TECHNISCH GETOETST · B26-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§10). Teller blijft 31/597 eigenaar geaccepteerd; release HOLD |
+| Status | **TECHNISCH GETOETST · B26-R2 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§11). Teller blijft 31/597 eigenaar geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 18-12-2026)
 
@@ -136,7 +136,7 @@ Route en script als B25 (`b26/script/capture.py`). Vóór = `b574b8f` (worktree)
 | B26-6 | Bronlabels, scope en `guideReview.sources` zijn nergens in de app zichtbaar; de Britse context staat alleen in de tekst | ontwerpbesluit (voorstel) |
 | B26-7 | Jaar- en maandlaag verschillen binnen de app in vak 1102 en 1103 | kaartherbouw (B01-8) |
 | B26-8 | Leesstatus: ANWB NOT TESTED | — |
-| B26-9 | Bronlabel BB_MATGLANS en `guideReview`-labels (sp031, sp032) noemen "Identification of Marsh Tit and Willow Tit"; artikeltitel is "Separation of Willow Tit and Marsh Tit in Britain: a review" (R1) | aparte labelcorrectie |
+| B26-9 | **Opgelost in R2** (§11): titel bij BB_MATGLANS en de `guideReview`-labels van sp031 en sp032 gecorrigeerd naar "Separation of Willow Tit and Marsh Tit in Britain: a review" (R.K. Broughton, *British Birds* 102: 604–616, 2009) | — |
 | B01-8 | Vakafwijkingen 1103 (−69), 1104 (−54), 1102 (−20) | kaartherbouw |
 
 B25-7 is opgelost in deze ronde (§4).
@@ -173,4 +173,39 @@ Het voorstel voor een nieuw vergelijkingsblok blijft apart (`b26/VOORSTEL_VERGEL
 Open punten na R1:
 - B26-9 nieuw (bronlabel BB_MATGLANS).
 - Overige punten ongewijzigd.
+- Teller blijft 31/597.
+
+## 11. Revisie B26-R2 (18-12-2026)
+
+Opdracht eigenaar: één commit met twee goedgekeurde correcties. Basis en herstelpunt `839e564842a76175c85218632b0a4f5a5652015e` (lokaal = remote = PR-head; writerclaim actief; werkboom schoon).
+
+| Veld | Oud (op 839e564) | Nieuw |
+|---|---|---|
+| sp032 `fieldmarks` (Overzicht · Snel herkennen) | "…grijsbruine halszijde; de vleugel oogt meestal egaal, maar kan enig licht contrast tonen. Tegenover Matkop: meestal een lichte vlek aan de bovensnavelbasis en vooral de explosieve, niezende ‘psie-tjeh’-roep. …" | "…grijsbruine halszijde. De vleugel kan egaal ogen of een lichte baan tonen. De roep geeft meer houvast: tegenover Matkop een explosief, niezend ‘psie-tjeh’. Daarnaast heeft de Glanskop meestal een lichte vlek aan de bovensnavelbasis. …" De zin na de vleugelzin is aangepast, omdat de roep anders twee keer als kenmerk werd genoemd; de inhoud (roep, snavelvlek) is gelijk |
+| sp032 `guideReview.sources` (label) | "Broughton (2009) — Identification of Marsh Tit and Willow Tit, British Birds 102: 604–616 (Britse vogels)" | "R.K. Broughton (2009) — Separation of Willow Tit and Marsh Tit in Britain: a review, British Birds 102: 604–616 (Britse vogels)" |
+| sp031 `guideReview.sources` (label) — enige wijziging sp031 | "Broughton (2009) — Identification of Marsh Tit and Willow Tit, British Birds 102: 604–616" | "R.K. Broughton (2009) — Separation of Willow Tit and Marsh Tit in Britain: a review, British Birds 102: 604–616" |
+| Bron BB_MATGLANS (`label`, `edition`) | label met "Identification of …"; editie zonder titelcontrole | label met de juiste titel en auteur; editie aangevuld met "titel en auteur gecontroleerd 18-12-2026 (B26-R2)". Scope "Verenigd Koninkrijk (Britse vogels …)" ongewijzigd |
+
+**Bronpassage.** De eerste pagina van het artikel toont de titel "Separation of Willow Tit and Marsh Tit in Britain: a review", de auteur "Richard K. Broughton" en de regel "© British Birds 102 • November 2009 • 604–616". Gelezen in de volledige kopie die ook in B25 is gebruikt (naturamediterraneo.com). De door de eigenaar genoemde CiteSeerX-kopie gaf twee keer een ophaalfout en is daarom niet gelezen.
+
+**Behouden:**
+- de Britse onderzoekscontext en de percentages in Meer kenmerken (59% vleugelcontrast bij Glanskop, 96% zonder snavelvlek bij Matkop);
+- de snavelzin uit R1 ("meestal geen lichte vlek aan de bovensnavelbasis");
+- de geaccepteerde soorttekst van sp031 en de trendcorrectie op `839e564`.
+
+| Controle | Uitkomst |
+|---|---|
+| 597-vergelijking t.o.v. `839e564` (`b26/r2/diff597.json`, uitgebreid met bronregister en velden per soort) | 597 = 597. Soortrecords: sp031 (`guideReview.sources`) en sp032 (`fieldmarks`, `guideReview.sources`). Bronregister: alleen BB_MATGLANS. Leefwijze, kennisprofielen, vergelijkingsdata, suggesties (0/597) en kaart gelijk |
+| Glanskop 320/390 (route Soorten → zoeken "Glanskop" → lijstrij sp032 → soortkaart; `b26/r2/voor`, `b26/r2/na`) | Overzicht: nieuwe vleugelzin zichtbaar, "meestal egaal, maar kan enig licht contrast tonen" weg. Herkenning · Meer kenmerken: inhoud identiek vóór en na (59%, 96%, snavelzin R1). Leefwijze en Waar vóór = na. 0 paginafouten; overloopmeting vóór = na |
+| Bronlabels | "Separation" en "Identification" staan op geen scherm, vóór noch na; labels worden in de app niet getoond (B26-6) |
+| Matkop sp031 (zelfde route, alle tabbladen inclusief Status en trend, 320/390; `b26/r2/sp031/`) | paneelteksten en kaarten vóór = na; 0 paginafouten |
+| Vergelijkingen Matkop ↔ Glanskop, beide richtingen, 320/390 | vastgelegde gegevens gelijk. 3 van 4 schermen pixelgelijk; sp032 → sp031 390 wijkt alleen af in de rolknoppenbalk (2/255, anti-aliasing, zoals R1) |
+| Generatoren | `build_knowledge.py --check`: 108 profielen, 535 bronnen, gelijk |
+| Node | 76/76 PASS |
+| Browser | 14/14 PASS bij de eerste run, geen herhalingen |
+| CI | zie PR-checks op de eind-SHA |
+
+Open punten na R2:
+- B26-9 opgelost.
+- B26-1 t/m B26-8 ongewijzigd.
 - Teller blijft 31/597.
