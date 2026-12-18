@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 33,
   "technisch_getoetst": 33,
-  "eigenaar_geaccepteerd": 32,
+  "eigenaar_geaccepteerd": 33,
   "volgende_id": "sp034"
  },
  "batches": [
@@ -539,35 +539,38 @@
    "bereik": "sp033",
    "datum": "2026-12-18",
    "dossier": "docs/catalogus/CATALOGUS_B27_SP033_2026-12-18_DRAFT.md",
-   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 18-12-2026, na onafhankelijke eindcontrole van B27-R2 op 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be)",
    "release": "HOLD",
    "basis": "c4e0cffac42780f68c86b29c3efc5178c9e6be17",
    "bewijs": "docs/catalogus/b27/",
-   "ci": "zie PR-checks op de B27-eind-SHA"
+   "ci": "63/64 op 8e8cb51; species-data r.149 (B27-8), 4 pogingen",
+   "akkoord": "eigenaar 18-12-2026"
   },
   {
    "id": "B27-R1",
    "bereik": "sp033",
    "datum": "2026-12-18",
    "dossier": "docs/catalogus/CATALOGUS_B27_SP033_2026-12-18_DRAFT.md#8",
-   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 18-12-2026, na onafhankelijke eindcontrole van B27-R2 op 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be)",
    "release": "HOLD",
    "basis": "8e8cb5135a379b604473ca5f08f69722905f3f30",
    "bewijs": "docs/catalogus/b27/r1/",
    "wijziging": "sp033 distribution: broedgebied hogere zandgronden vrijwel aaneengesloten; daarbuiten Hollandse duinen en enkele geïsoleerde plekken elders (Sovon, Voorkomen → Broedtijd)",
-   "ci": "zie PR-checks op de B27-R1-eind-SHA"
+   "ci": "63/64 op f4a3bcc; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50376013486/job/155435811348",
+   "akkoord": "eigenaar 18-12-2026"
   },
   {
    "id": "B27-R2",
    "bereik": "sp033",
    "datum": "2026-12-18",
    "dossier": "docs/catalogus/CATALOGUS_B27_SP033_2026-12-18_DRAFT.md#9",
-   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 18-12-2026, na onafhankelijke eindcontrole van B27-R2 op 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be)",
    "release": "HOLD",
    "basis": "f4a3bcc12cf3de68a81f58bd3f696a6870b6fd3f",
    "bewijs": "docs/catalogus/b27/r2/",
    "wijziging": "B27-9: kennisprofiel sp033 habitat — buiten de hogere zandgronden broedt de Kuifmees in de Hollandse duinen en op enkele geïsoleerde plekken elders (Sovon, Beschrijving voorkomen → Broedtijd); zichtbaar onder Waar → Leefgebied in detail",
-   "ci": "zie PR-checks op de B27-R2-eind-SHA"
+   "ci": "63/64 op 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50395215604/job/155483313153; uitzondering alleen voor catalogusacceptatie van deze commit",
+   "akkoord": "eigenaar 18-12-2026"
   }
  ],
  "soorten": {
@@ -1477,12 +1480,15 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B27-R2, wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B27-R2 op 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be, eigenaar 18-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
     "fout": "tests/test_personal_guide.py r.149: thumbnail sp092 Kuifeend zonder /assets/species/-src na hertekenen",
     "kandidaat_8e8cb51": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50345912047/job/155334823493 (4 pogingen FAIL)",
     "documentatiecommit_c4e0cff": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50335046830/job/155272540340 (FAIL, geen soortdata)",
-    "besluit": "testherstel en eventuele CI-uitzondering: aparte eigenaarbesluiten"
+    "besluit": "testherstel en eventuele CI-uitzondering: aparte eigenaarbesluiten",
+    "kandidaat_f4a3bcc": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50376013486/job/155435811348",
+    "kandidaat_4c2dd00": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50395215604/job/155483313153",
+    "uitzondering": "63/64 alleen voor catalogusacceptatie van 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be (eigenaar 18-12-2026); testherstel open"
    }
   }
  },
@@ -1681,6 +1687,11 @@
    "datum": "2026-12-18",
    "punt": "B26-afronding",
    "besluit": "B26 sp032 Glanskop (met R1 en R2) geaccepteerd als cataloguscheckpoint op 232b57aed6fcc525f1202c8887d3a249f7fd159a na onafhankelijke eindcontrole van B26-R2 (CI 64/64). De trendcorrectie Matkop (839e564) en de bronlabelcorrectie sp031 (B26-9) blijven geaccepteerd. Gedocumenteerde open punten B26-1 t/m B26-8 en B01-8 blijven open. sp032 in de wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-18",
+   "punt": "B27-afronding",
+   "besluit": "B27 sp033 Kuifmees (met R1 en R2) geaccepteerd als cataloguscheckpoint op 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be na onafhankelijke eindcontrole. CI 63/64 toegestaan uitsluitend voor de catalogusacceptatie van deze commit; species-data-fout test_personal_guide r.149 blijft open als B27-8 (testherstel apart besluit). B27-9 opgelost. sp033 in de wachtrij voor de volgende geautoriseerde appintegratie"
   }
  ],
  "vast_testadres": {
@@ -1701,7 +1712,8 @@
   "sp029",
   "sp030",
   "sp031",
-  "sp032"
+  "sp032",
+  "sp033"
  ],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031 en sp032 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032 en sp033 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
 }

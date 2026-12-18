@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `c4e0cffac42780f68c86b29c3efc5178c9e6be17` (B26-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp033: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Bronregister: alleen de vier Kuifmees-sleutels (metadata). Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **KANDIDAAT · TECHNISCH GETOETST · B27-R2 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§9). Teller blijft 32/597 eigenaar geaccepteerd; release HOLD |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B27-R2 `4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be` (eigenaar 18-12-2026, na onafhankelijke eindcontrole; §10). CI 63/64 met eenmalige uitzondering voor deze commit (B27-8). 33/597 geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 18-12-2026)
 
@@ -123,7 +123,7 @@ Teller: technisch getoetst **33** · eigenaar geaccepteerd 32 · 0 volledig geve
 | Niet gewijzigd | Profiel `habitat` sp033 houdt "daarbuiten alleen in de Hollandse duinen"; niet zichtbaar op de vastgelegde schermen, buiten deze revisie (B27-9) |
 | Node | 76/76 PASS |
 | Browser | 14 tests in één sequentiële reeks: 13 PASS bij de eerste run. `aviandra_month_map` faalde 6× op de bekende flake (r. 106, scrollpositie Vogelfotografie in de **Boerenzwaluw**-dialoog; sp033 komt in die stap niet voor) en slaagde bij de 7e losse herhaling. Op basis `8e8cb51` slaagde dezelfde test 2/2 in deze sessie; de flake trad eerder ook op basiscommits op (B23-R1) |
-| CI | zie PR-rij B27-R1 |
+| CI | 63/64 op `f4a3bcc`; `species-data` faalt op r. 149 (B27-8), na herstel van een GitHub-infrastructuurstoring: https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50376013486/job/155435811348 |
 
 Open punt **B27-8** · CI `species-data` faalt op `tests/test_personal_guide.py` r. 149: thumbnail sp092 Kuifeend heeft na hertekenen geen `/assets/species/`-src ("element(s) not found"). Bewijs: kandidaat B27 `8e8cb51`, 4 pogingen alle FAIL (https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50345912047/job/155334823493); documentatiecommit B26-afronding `c4e0cff`, zonder soortdata, FAIL (https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50335046830/job/155272540340). Op `232b57a` slaagde dezelfde job bij de derde poging; lokaal PASS. Testherstel en een eventuele uitzondering op de CI-eis zijn aparte eigenaarbesluiten. Uitslag op de R1-eind-SHA: zie PR-rij B27-R1.
 
@@ -144,4 +144,18 @@ Nieuw open punt: **B27-9**, profiel `habitat` sp033 mist "geïsoleerde plekken e
 | Schermcontrole 320/390 | Route: Soorten → zoeken "Kuifmees" → lijstrij sp033 → Waar. Na: nieuwe zin zichtbaar in "Leefgebied in detail", oude weg. Het verschil in de paneeltekst is precies deze vervanging. Accordeon "Leefgebied": R1-tekst en filters Bos + Duinen vóór = na. Overzicht, Herkenning en Leefwijze: tekst en kaarten vóór = na. Vergelijkingen in beide richtingen: data gelijk, schermen ≤ 2/255. Pixelverschillen in volledige Overzicht- en Leefwijze-opnamen komen van fotominiaturen die nog laden (zoals R1). 0 paginafouten; overloop vóór = na |
 | Node | 76/76 PASS |
 | Browser | 14/14 PASS bij de eerste run, geen herhalingen |
-| CI | zie PR-rij B27-R2 |
+| CI | 63/64 op `4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be`; `species-data` faalt op `test_personal_guide.py` r. 149 (B27-8): https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50395215604/job/155483313153 |
+
+## 10. Eigenaarakkoord B27 (18-12-2026)
+
+| | |
+|---|---|
+| Besluit | Eigenaar accepteert B27 sp033 Kuifmees, inclusief R1 en R2, als **cataloguscheckpoint** op `4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be` na de onafhankelijke eindcontrole van B27-R2 |
+| Gecontroleerd vóór vastleggen | Lokaal = remote = PR-head #490 = `4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be`; writerclaim Claude actief, alleen deze tak; werkboom schoon |
+| CI-uitzondering | GitHub 63/64 op `4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be`. De eigenaar staat 63/64 **uitsluitend toe voor de catalogusacceptatie van deze commit**. De uitzondering geldt niet voor latere commits, appintegratie of release |
+| B27-8 (open) | `species-data` faalt op `tests/test_personal_guide.py` r. 149 (thumbnail sp092 Kuifeend). Runs: `c4e0cff` https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50335046830/job/155272540340 · `8e8cb51` (4×) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50345912047/job/155334823493 · `f4a3bcc` https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50376013486/job/155435811348 · `4c2dd00` https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50395215604/job/155483313153. Testherstel blijft open (apart besluit) |
+| B27-9 | Opgelost in B27-R2 (§9) |
+| Open (gedocumenteerd) | B27-1 t/m B27-8 en B01-8 |
+| App | sp033 in de wachtrij voor de volgende geautoriseerde appintegratie (met sp023–sp032). Geen appintegratie in deze ronde |
+| Teller | **33/597 eigenaar geaccepteerd** · 0 volledig geverifieerd · release HOLD |
+| Datawijziging | geen |
