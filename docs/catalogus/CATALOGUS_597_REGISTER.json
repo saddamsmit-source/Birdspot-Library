@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 31,
   "technisch_getoetst": 31,
-  "eigenaar_geaccepteerd": 30,
+  "eigenaar_geaccepteerd": 31,
   "volgende_id": "sp032"
  },
  "batches": [
@@ -479,11 +479,12 @@
    "bereik": "sp031",
    "datum": "2026-12-17",
    "dossier": "docs/catalogus/CATALOGUS_B25_SP031_2026-12-17_DRAFT.md",
-   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 18-12-2026)",
    "release": "HOLD",
    "basis": "5aefc77c4d5b4a59fde4605e824002eaa430103c",
    "bewijs": "docs/catalogus/b25/",
-   "ci": "zie PR-checks op de B25-eind-SHA"
+   "ci": "64/64 op a6ca1ca1d7d0f35fd6a6dedd626acfa0adf043a7 (geen herhaalde jobs)",
+   "akkoord": "eigenaar 18-12-2026"
   }
  ],
  "soorten": {
@@ -1335,7 +1336,7 @@
     "B25-8",
     "B01-8"
    ],
-   "status_catalogus": "TECHNISCH GETOETST (B25, wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B25, eigenaar 18-12-2026)"
   }
  },
  "opgeloste_punten": [
@@ -1520,6 +1521,11 @@
    "datum": "2026-12-17",
    "punt": "B24-afronding",
    "besluit": "B24 sp030 Pimpelmees geaccepteerd als cataloguscheckpoint op 57b031ddbb51de73218c860bd9e9b8a6ed8c4b35 (onafhankelijke eindcontrole geslaagd, CI 64/64). Gedocumenteerde open punten blijven: verborgen zangtekst (B24-4, B20-7), maatbeslissing (B24-1, B24-2, B20-1), afzonderlijk vergelijkingsvoorstel (B24-6). sp030 in wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-18",
+   "punt": "B25-afronding",
+   "besluit": "B25 sp031 Matkop geaccepteerd als cataloguscheckpoint op a6ca1ca1d7d0f35fd6a6dedd626acfa0adf043a7 (CI 64/64; geen R1, op vraag bevestigd door eigenaar). Open punten blijven; B25-7 wordt in B26 gecorrigeerd. sp031 in wachtrij voor de volgende geautoriseerde appintegratie"
   }
  ],
  "vast_testadres": {
@@ -1538,7 +1544,8 @@
   "sp027",
   "sp028",
   "sp029",
-  "sp030"
+  "sp030",
+  "sp031"
  ],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029 en sp030 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030 en sp031 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
 }

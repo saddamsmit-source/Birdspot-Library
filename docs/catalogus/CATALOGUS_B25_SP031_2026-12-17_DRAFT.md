@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `5aefc77c4d5b4a59fde4605e824002eaa430103c` (B24-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp031: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`) en kennisprofiel (`knowledge.json` → `speciesKnowledge.js`, plus nieuwe bronsleutel BTO_MATGLANS_RM). Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE**. Teller blijft 30/597 eigenaar geaccepteerd; release HOLD |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B25 `a6ca1ca1d7d0f35fd6a6dedd626acfa0adf043a7` (eigenaar 18-12-2026, §9). CI 64/64. 31/597 geaccepteerd |
 
 ## 1. Bronnen (gelezen 17-12-2026)
 
@@ -135,3 +135,15 @@ Route en script als B24 (`b25/script/capture.py`). Vóór = `5aefc77` (worktree)
 | B01-8 | Vakafwijkingen 1039 (−47), 1168 (+26), 1295 (−22) | kaartherbouw |
 
 Teller: technisch getoetst **31** · eigenaar geaccepteerd 30 · 0 volledig geverifieerd. Volgende ID: sp032 Glanskop.
+
+## 9. Eigenaarakkoord B25 (18-12-2026)
+
+| | |
+|---|---|
+| Besluit | Eigenaar accepteert B25 sp031 Matkop als **cataloguscheckpoint** op `a6ca1ca1d7d0f35fd6a6dedd626acfa0adf043a7` (bevestigd 18-12-2026). De B26-opdracht noemde "B25-R1", maar er bestaat geen R1; de eigenaar bevestigde op vraag dat B25 op `a6ca1ca` geaccepteerd is |
+| Grondslag | GitHub 64/64 checks geslaagd op `a6ca1ca` |
+| Gecontroleerd vóór vastleggen | Kop catalogustak = PR-head #490 = `a6ca1ca`; writerclaim Claude actief, alleen deze tak; werkboom schoon |
+| Open (gedocumenteerd) | B25-1 t/m B25-6, B25-8 en B01-8 blijven open; B25-7 (scope BB_MATGLANS) wordt in B26 gecorrigeerd |
+| App | sp031 in de wachtrij voor de volgende geautoriseerde appintegratie (met sp023–sp030). Geen appintegratie in deze ronde |
+| Teller | **31/597 eigenaar geaccepteerd** · 0 volledig geverifieerd · release HOLD |
+| Datawijziging | geen |
