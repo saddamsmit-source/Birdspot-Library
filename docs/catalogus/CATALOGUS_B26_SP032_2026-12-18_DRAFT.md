@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `b574b8fe4194b881e5d4cf540bc6914fbaff87be` (B25-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | sp032: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Gedeelde bron: alleen BB_MATGLANS (metadata). Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE**. Teller blijft 31/597 eigenaar geaccepteerd; release HOLD |
+| Status | **TECHNISCH GETOETST · B26-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§10). Teller blijft 31/597 eigenaar geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 18-12-2026)
 
@@ -136,8 +136,41 @@ Route en script als B25 (`b26/script/capture.py`). Vóór = `b574b8f` (worktree)
 | B26-6 | Bronlabels, scope en `guideReview.sources` zijn nergens in de app zichtbaar; de Britse context staat alleen in de tekst | ontwerpbesluit (voorstel) |
 | B26-7 | Jaar- en maandlaag verschillen binnen de app in vak 1102 en 1103 | kaartherbouw (B01-8) |
 | B26-8 | Leesstatus: ANWB NOT TESTED | — |
+| B26-9 | Bronlabel BB_MATGLANS en `guideReview`-labels (sp031, sp032) noemen "Identification of Marsh Tit and Willow Tit"; artikeltitel is "Separation of Willow Tit and Marsh Tit in Britain: a review" (R1) | aparte labelcorrectie |
 | B01-8 | Vakafwijkingen 1103 (−69), 1104 (−54), 1102 (−20) | kaartherbouw |
 
 B25-7 is opgelost in deze ronde (§4).
 
 Teller: technisch getoetst **32** · eigenaar geaccepteerd 31 · 0 volledig geverifieerd. Volgende ID: sp033.
+
+## 10. Revisie B26-R1 (18-12-2026)
+
+Opdracht eigenaar: twee herkenningsteksten van sp032 aanscherpen. Herstelpunt `9d7a310c6dfd8d96c0437d4a45efce164b574b7a` (lokaal = remote = PR-head; geen eerdere revisie op de tak).
+
+| Veld (scherm) | B26 | B26-R1 | Bron |
+|---|---|---|---|
+| `fieldmarks` (Overzicht · Snel herkennen) | "…; bruinige vleugel zonder lichte baan. … Kapglans en kinvlek zijn onbetrouwbaar en een deel van de Glanskoppen toont toch enig vleugelcontrast." | "…; de vleugel oogt meestal egaal, maar kan enig licht contrast tonen. … Kapglans en kinvlek zijn onbetrouwbaar." De tweede zin over vleugelcontrast vervalt; die is nu opgenomen in de nieuwe vleugelzin | BB_MATGLANS: 59% van de Glanskoppen toonde enig vleugelcontrast (Britse steekproef) |
+| Profiel `critical[0].other` (Herkenning · Meer kenmerken, Matkop-zijde) | "…; bovensnavel zonder lichte vlek; …" | "…; meestal geen lichte vlek aan de bovensnavelbasis; …" | BB_MATGLANS: de vlek ontbrak bij 96% van de Matkoppen (Britse steekproef) |
+
+**Ongewijzigd:**
+- de roep als sterkste kenmerk (`critical.this`, Snel herkennen);
+- de voorwaarde "zijaanzicht bij egaal licht" (`critical.conditions`);
+- de percentages met Britse context (`critical.exceptions`: "In Britse metingen…");
+- de bronscope BB_MATGLANS (B25-7, B26).
+
+Het voorstel voor een nieuw vergelijkingsblok blijft apart (`b26/VOORSTEL_VERGELIJKING_GLANSKOP.md`).
+
+**Bevinding bronlabel (B26-9).** De artikelpagina van British Birds geeft als titel "Separation of Willow Tit and Marsh Tit in Britain: a review" (BB 102: 604–616, 2009). Het label van BB_MATGLANS en de `guideReview`-labels van sp031 en sp032 noemen "Identification of Marsh Tit and Willow Tit". Dat label is in R1 niet aangepast, omdat de commit tot twee teksten beperkt blijft. Labels zijn in de app niet zichtbaar (B26-6).
+
+| Controle | Uitkomst |
+|---|---|
+| 597-vergelijking t.o.v. `9d7a310` (`b26/r1/diff597.json`) | 597 = 597. Soortrecords: alleen sp032 `fieldmarks`. Kennisprofielen: alleen sp032 (`critical[0].other`). Leefwijze, vergelijkingsdata, suggesties (0/597) en kaart gelijk |
+| Schermen 320/390 (`b26/r1/voor`, `b26/r1/na`) | Overzicht: "de vleugel oogt meestal egaal, maar kan enig licht contrast tonen" zichtbaar, "vleugel zonder lichte baan" weg. Herkenning · Meer kenmerken: "meestal geen lichte vlek aan de bovensnavelbasis" zichtbaar, "bovensnavel zonder lichte vlek" weg; 59% en 96% blijven staan. Leefwijze en Waar vóór = na. 0 paginafouten; overloopmeting vóór = na |
+| Vergelijkingen | Glanskop ↔ Matkop, beide richtingen, 320/390: vastgelegde gegevens gelijk. 3 van 4 schermen pixelgelijk; sp031 → sp032 390 alleen in de rolknoppenbalk (2/255, anti-aliasing, zoals B26). Geen zichtbare doorwerking van de tekstcorrectie in de vergelijking: die toont geen profiel- of Snel-herkennentekst |
+| Generatoren | `build_knowledge.py --check` OK |
+| Tests en CI | op de eind-SHA van deze levering; zie PR-rij B26-R1 |
+
+Open punten na R1:
+- B26-9 nieuw (bronlabel BB_MATGLANS).
+- Overige punten ongewijzigd.
+- Teller blijft 31/597.

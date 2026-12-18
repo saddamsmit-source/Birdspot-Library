@@ -21838,7 +21838,7 @@ const DATA = {
      "feature": "Snavelbasis en roep",
      "where": "Kop in scherp zijaanzicht en, indien gehoord, de contactroep",
      "this": "Explosieve, niezende ‘psie-tjeh’-roep; meestal een lichte vlek aan de bovensnavelbasis; witte wang scherp afgezet tegen een grijsbruine halszijde; vleugel meestal egaal.",
-     "other": "Nasale, langgerekte ‘dèèh’-roep; bovensnavel zonder lichte vlek; witte wang zonder scherpe overgang naar de beige halszijde; lichte baan op de armpennen.",
+     "other": "Nasale, langgerekte ‘dèèh’-roep; meestal geen lichte vlek aan de bovensnavelbasis; witte wang zonder scherpe overgang naar de beige halszijde; lichte baan op de armpennen.",
      "vs": [
       "sp031"
      ],

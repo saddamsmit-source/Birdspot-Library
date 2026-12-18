@@ -496,6 +496,17 @@
    "basis": "b574b8fe4194b881e5d4cf540bc6914fbaff87be",
    "bewijs": "docs/catalogus/b26/",
    "ci": "zie PR-checks op de B26-eind-SHA"
+  },
+  {
+   "id": "B26-R1",
+   "bereik": "sp032",
+   "datum": "2026-12-18",
+   "dossier": "docs/catalogus/CATALOGUS_B26_SP032_2026-12-18_DRAFT.md §10",
+   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "9d7a310c6dfd8d96c0437d4a45efce164b574b7a",
+   "bewijs": "docs/catalogus/b26/r1/",
+   "ci": "zie PR-checks op de eind-SHA van de levering"
   }
  ],
  "soorten": {
@@ -1352,7 +1363,7 @@
    "uitkomst": {
     "identiteit": "VERIFIED (GBIF 2487843, Poecile palustris ACCEPTED)",
     "status": "Standvogel, jaarrond, broedvogel, geen Rode Lijst bevestigd (Sovon 14.000–17.000 paren; winter max. 40.000–50.000); frequency schaars met kanttekening (B26-5)",
-    "herkenning": "GECORRIGEERD en afgestemd op Matkop (roep, snavelvlek, wangcontrast, vleugel; kap en kinvlek onbetrouwbaar; juvenielen, slecht licht, stille vogels)",
+    "herkenning": "GECORRIGEERD en afgestemd op Matkop (roep, snavelvlek, wangcontrast, vleugel; kap en kinvlek onbetrouwbaar; juvenielen, slecht licht, stille vogels); R1: vleugel 'meestal egaal, maar kan enig licht contrast tonen'; Matkop-zijde 'meestal geen lichte vlek aan de bovensnavelbasis'",
     "kleden": "Volwassen (geslacht alleen via uiterste vleugelmaten in de hand); Juveniel (doffe kap tot ca. eind sept; staartpennen in de hand); Jaarling nieuw (in de hand)",
     "maten": "ongewijzigd; BTO-gewicht als bronvermelding (B26-2)",
     "leefgebied": "GECORRIGEERD (Sovon/VB; regio duinen toegevoegd)",
@@ -1374,9 +1385,10 @@
     "B26-6",
     "B26-7",
     "B26-8",
-    "B01-8"
+    "B01-8",
+    "B26-9"
    ],
-   "status_catalogus": "TECHNISCH GETOETST (B26, wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "TECHNISCH GETOETST (B26-R1, wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [
