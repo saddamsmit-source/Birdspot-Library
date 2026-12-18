@@ -4274,13 +4274,13 @@ const DATA = {
    "publisher": "The Wildlife Trusts"
   },
   "BB_MATGLANS": {
-   "register": "NL07",
-   "label": "Broughton (2009) — Matkop en Glanskop in Britain",
+   "register": "EU · Verenigd Koninkrijk",
+   "label": "Broughton (2009) — Identification of Marsh Tit and Willow Tit, British Birds 102: 604–616",
    "url": "https://britishbirds.co.uk/sites/default/files/V102_N11_P604-616_A001.pdf",
-   "edition": "online bron, geraadpleegd 14-11-2026",
-   "scope": "Nederland",
-   "confirms": "rol van roep, snavelvlek, beperkingen van kapglans en vleugelveld; jeugdkenmerken",
-   "checked": "2026-11-14",
+   "edition": "British Birds 102 (2009): 604–616; volledig gelezen 17-12-2026 via een kopie van het artikel",
+   "scope": "Verenigd Koninkrijk (Britse vogels; veld, foto en in de hand)",
+   "confirms": "roep als sterkste veldkenmerk; snavelvlek bij 97% van de Glanskoppen, afwezig bij 96% van de Matkoppen; wangcontrast 94% tegen 87%; vleugelcontrast bij 59% van de Glanskoppen; kapglans en bef onbetrouwbaar; juvenielen tot eind september doffe kap; niet elke vogel is te determineren",
+   "checked": "2026-12-18",
    "certainty": "hoog",
    "publisher": "British Birds"
   },
@@ -21785,18 +21785,27 @@ const DATA = {
   },
   "sp032": {
    "summary": {
-    "text": "Mees met bruingrijze bovendelen, een zwarte kap en een lichte wang. De roep helpt bij onderscheid met Matkop.",
+    "text": "Grijsbruine mees met zwarte kap, kleine scherp begrensde kinvlek en witte wangen. De explosieve ‘psie-tjeh’-roep en een lichte vlek aan de bovensnavelbasis geven het beste onderscheid met Matkop.",
     "sources": [
      "VB_GLANSKOP",
-     "BZH_GLANSKOP"
+     "BB_MATGLANS"
     ]
    },
    "keyMarks": [
     {
-     "text": "Donkere kap en kleine donkere keelvlek.",
+     "text": "Zwarte kap en een kleine, scherp begrensde kinvlek.",
      "sources": [
       "VB_GLANSKOP",
-      "BZH_GLANSKOP"
+      "BZH_GLANSKOP",
+      "BTO_MATGLANS_RM"
+     ],
+     "reliability": "ondersteunend"
+    },
+    {
+     "text": "Witte wang scherp afgezet tegen een grijsbruine halszijde.",
+     "sources": [
+      "BB_MATGLANS",
+      "BTO_MATGLANS_RM"
      ],
      "reliability": "ondersteunend"
     },
@@ -21812,14 +21821,15 @@ const DATA = {
      "text": "Vaak een lichte vlek aan de basis van de bovensnavel.",
      "sources": [
       "VB_GLANSKOP",
-      "BZH_GLANSKOP"
+      "BB_MATGLANS"
      ],
      "reliability": "ondersteunend"
     }
    ],
    "caution": {
-    "text": "De kapglans is wisselend. Gebruik bij een jonge vogel of slecht zicht ook de roep en meerdere veldkenmerken.",
+    "text": "Kapglans en kinvlek zijn onbetrouwbaar, en een deel van de Glanskoppen toont toch enig vleugelcontrast. Jonge vogels hebben tot ongeveer eind september een doffe kap. Slecht licht verandert glans en contrast en maakt de snavelvlek onzichtbaar. Laat een stille of slecht geziene vogel onbepaald.",
     "sources": [
+     "BB_MATGLANS",
      "BZH_GLANSKOP"
     ]
    },
@@ -21827,20 +21837,21 @@ const DATA = {
     {
      "feature": "Snavelbasis en roep",
      "where": "Kop in scherp zijaanzicht en, indien gehoord, de contactroep",
-     "this": "Vaak lichte vlek aan de bovensnavelbasis en een korte dalende contactroep.",
-     "other": "Doorgaans donkere bovensnavelbasis en een nasaal langgerekt dèh.",
+     "this": "Explosieve, niezende ‘psie-tjeh’-roep; meestal een lichte vlek aan de bovensnavelbasis; witte wang scherp afgezet tegen een grijsbruine halszijde; vleugel meestal egaal.",
+     "other": "Nasale, langgerekte ‘dèèh’-roep; bovensnavel zonder lichte vlek; witte wang zonder scherpe overgang naar de beige halszijde; lichte baan op de armpennen.",
      "vs": [
       "sp031"
      ],
      "reliability": "ondersteunend",
-     "conditions": "Luister naar een duidelijke roepreeks. Bekijk de bovensnavelbasis van opzij bij egaal licht.",
-     "exceptions": "Kapglans verandert met het licht. Beide soorten kunnen als juveniel een doffe kap hebben. Vleugelveld en snavelbasis vragen goed zicht.",
-     "supporting": "Een egale vleugel ondersteunt Glanskop; kapglans op zichzelf is weinig bruikbaar.",
+     "conditions": "Luister naar een duidelijke roepreeks. Bekijk de bovensnavelbasis en de wang van opzij bij egaal licht, en de gesloten vleugel van opzij.",
+     "exceptions": "In Britse metingen had 97% van de Glanskoppen een lichte snavelvlek en ontbrak die bij 96% van de Matkoppen; 94% van de Glanskoppen had een scherp wangcontrast; 59% toonde enig vleugelcontrast. Kapglans en bef zijn onbetrouwbaar. Juvenielen van beide soorten hebben tot eind september een doffe kap en schone wangen.",
+     "supporting": "Een egale vleugel ondersteunt Glanskop; kapglans en de grootte van de kinvlek zijn op zichzelf onbruikbaar.",
      "sources": [
       "VB_GLANSKOP",
       "BZH_GLANSKOP",
       "VB_MATKOP",
-      "BB_MATGLANS"
+      "BB_MATGLANS",
+      "BTO_MATGLANS_RM"
      ]
     }
    ],
@@ -21856,25 +21867,28 @@ const DATA = {
    ],
    "detail": [
     {
-     "text": "Mannetje en vrouwtje hebben hetzelfde veldkleed, met zwarte kap en bef en een lichte wang.",
+     "text": "Mannetje en vrouwtje hebben hetzelfde kleed. Alleen uiterste vleugelmaten in de hand wijzen op het geslacht.",
      "sources": [
       "BZH_GLANSKOP"
      ],
      "topic": "geslacht"
     },
     {
-     "text": "Een juveniel heeft een doffere kap en bef en versere staartveren met spitsere punten.",
+     "text": "Een juveniel heeft een doffere kap en kinvlek; tot ongeveer eind september geldt dat ook voor jonge Matkoppen. In de hand: spitse staartpennen en meestal een ruigrens binnen de grote dekveren bij eerstejaars; volwassen vogels hebben afgeronde staartpennen.",
      "sources": [
-      "BZH_GLANSKOP"
+      "BZH_GLANSKOP",
+      "BB_MATGLANS"
      ],
      "topic": "leeftijd"
     }
    ],
    "voice": [
     {
-     "text": "De contactroep is vaak kort, explosief en dalend. Luister bij twijfel naar de volledige roepreeks.",
+     "text": "De contactroep is een explosief, niezend psie-tjeh; nooit de nasale, langgerekte dèèh-reeks van de Matkop. Luister bij twijfel naar de volledige roepreeks.",
      "sources": [
-      "VB_GLANSKOP"
+      "VB_GLANSKOP",
+      "VB_MATKOP",
+      "BB_MATGLANS"
      ],
      "kind": "roep"
     }
@@ -21903,7 +21917,7 @@ const DATA = {
    },
    "habitat": [
     {
-     "text": "Vooral ouder loofbos. In Nederland is de soort geregeld te vinden waar beuken staan.",
+     "text": "Karakteristiek voor opgaand loofbos; liefst grotere, gevarieerde oude loof- of gemengde bossen van minstens 4 hectare. Ruim verspreid in de Hollandse duinen en op de hogere zandgronden.",
      "sources": [
       "VB_GLANSKOP",
       "SOV_GLANSKOP"
@@ -21913,33 +21927,51 @@ const DATA = {
    ],
    "status": [
     {
-     "text": "Nederlandse standvogel die in geschikt bos het hele jaar aanwezig blijft.",
+     "text": "Echte standvogel die het hele jaar in het broedgebied blijft.",
      "sources": [
       "VB_GLANSKOP",
       "SOV_GLANSKOP"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "14.000–17.000 broedparen (2018–2020); geschat wintermaximum 40.000–50.000 vogels (2012/13–2014/15). Niet op de Rode Lijst.",
+     "sources": [
+      "SOV_GLANSKOP",
+      "VB_GLANSKOP"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Toename sinds 1990, de laatste twaalf jaar geen duidelijke verandering. Een schijnbare afname sinds 1975 komt deels door foute determinaties in oudere tellingen.",
+     "sources": [
+      "SOV_GLANSKOP",
+      "VB_GLANSKOP"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "text": "Eet in de zomer kleine ongewervelden en in de winter vooral zaden.",
+     "text": "Eet in de zomer kleine ongewervelden en in de winter vooral zaden; komt onregelmatig op de voedertafel en verstopt soms voedsel.",
      "sources": [
       "VB_GLANSKOP"
      ],
      "kind": "voedsel"
     },
     {
-     "text": "Broedt in boomholtes, vaak in rottend hout.",
+     "text": "Broedt in boomholtes, vaak in rottend hout; soms in een nestkast.",
      "sources": [
-      "VB_GLANSKOP"
+      "VB_GLANSKOP",
+      "SOV_GLANSKOP"
      ],
      "kind": "broeden"
     },
     {
-     "text": "Blijft vooral in de buurt van het broedgebied. Buiten de broedtijd komt plaatselijke dispersie voor.",
+     "text": "Echte standvogel; in de nazomer lokale verplaatsing, in de winter soms met groepjes verwante mezen.",
      "sources": [
-      "VB_GLANSKOP"
+      "VB_GLANSKOP",
+      "SOV_GLANSKOP"
      ],
      "kind": "trek"
     }

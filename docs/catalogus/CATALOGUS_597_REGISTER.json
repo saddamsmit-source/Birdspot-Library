@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 31,
+  "behandeld": 32,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 31,
-  "technisch_getoetst": 31,
+  "behandeld_met_open_inhoudspunten": 32,
+  "technisch_getoetst": 32,
   "eigenaar_geaccepteerd": 31,
-  "volgende_id": "sp032"
+  "volgende_id": "sp033"
  },
  "batches": [
   {
@@ -485,6 +485,17 @@
    "bewijs": "docs/catalogus/b25/",
    "ci": "64/64 op a6ca1ca1d7d0f35fd6a6dedd626acfa0adf043a7 (geen herhaalde jobs)",
    "akkoord": "eigenaar 18-12-2026"
+  },
+  {
+   "id": "B26",
+   "bereik": "sp032",
+   "datum": "2026-12-18",
+   "dossier": "docs/catalogus/CATALOGUS_B26_SP032_2026-12-18_DRAFT.md",
+   "status": "TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "b574b8fe4194b881e5d4cf540bc6914fbaff87be",
+   "bewijs": "docs/catalogus/b26/",
+   "ci": "zie PR-checks op de B26-eind-SHA"
   }
  ],
  "soorten": {
@@ -1332,11 +1343,40 @@
     "B25-4",
     "B25-5",
     "B25-6",
-    "B25-7",
     "B25-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B25, eigenaar 18-12-2026)"
+  },
+  "sp032": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2487843, Poecile palustris ACCEPTED)",
+    "status": "Standvogel, jaarrond, broedvogel, geen Rode Lijst bevestigd (Sovon 14.000–17.000 paren; winter max. 40.000–50.000); frequency schaars met kanttekening (B26-5)",
+    "herkenning": "GECORRIGEERD en afgestemd op Matkop (roep, snavelvlek, wangcontrast, vleugel; kap en kinvlek onbetrouwbaar; juvenielen, slecht licht, stille vogels)",
+    "kleden": "Volwassen (geslacht alleen via uiterste vleugelmaten in de hand); Juveniel (doffe kap tot ca. eind sept; staartpennen in de hand); Jaarling nieuw (in de hand)",
+    "maten": "ongewijzigd; BTO-gewicht als bronvermelding (B26-2)",
+    "leefgebied": "GECORRIGEERD (Sovon/VB; regio duinen toegevoegd)",
+    "leefwijze": "voedsel, gedrag, trek en roep gecorrigeerd; broedgegevens bevestigd (B26-3)",
+    "geluid": "roeptekst gecorrigeerd maar niet zichtbaar (alleen zangopname; B20-7, B26-4)",
+    "kennisprofiel": "BIJGEWERKT (summary, keyMarks, caution, critical, detail, habitat, status, life, voice)",
+    "bron_BB_MATGLANS": "B25-7 opgelost: scope Verenigd Koninkrijk, label en editie gecorrigeerd; bronlabels nergens zichtbaar in de app (B26-6)",
+    "vergelijkingen": "Glanskop ↔ Matkop beide richtingen vóór = na; voorstel b26/VOORSTEL_VERGELIJKING_GLANSKOP.md",
+    "kaart": "TESTED (maanden 12/12 binnen band; jaarlaag 3.508 tegen GBIF 3.544; vakken 1103 -69, 1104 -54, 1102 -20, 1100 0; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B26-1",
+    "B26-2",
+    "B26-3",
+    "B26-4",
+    "B26-5",
+    "B26-6",
+    "B26-7",
+    "B26-8",
+    "B01-8"
+   ],
+   "status_catalogus": "TECHNISCH GETOETST (B26, wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [
@@ -1349,7 +1389,8 @@
   "B10-9 (onafhankelijke live broncontrole Vogelbescherming, ChatGPT)",
   "B10-5 deels (flank- en buikstrepen bevestigd; overlap onderstaartkleur open)",
   "B17-11 (gedrukte p. 60 Duquet 2012 onafhankelijk bevestigd op het paginabeeld; eindcontrole B17-R2)",
-  "B20-5 (critical-tekst Pestvogel/Hop ondubbelzinnig per soort; B20-R1)"
+  "B20-5 (critical-tekst Pestvogel/Hop ondubbelzinnig per soort; B20-R1)",
+  "B25-7 (bronsleutel BB_MATGLANS: scope Verenigd Koninkrijk, Britse vogels; label, register en editie gecorrigeerd; B26)"
  ],
  "eigenaarbesluiten": [
   {

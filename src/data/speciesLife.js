@@ -454,10 +454,10 @@ export const LIFE = Object.freeze({
    "fledging": "18–19 dagen; daarna ongeveer 15 dagen gevoerd",
    "broods": "meestal 1, soms 2"
   },
-  "diet": "In de zomer insecten en andere ongewervelden; in de winter veel zaden.",
-  "behaviour": "Legt voedselvoorraden aan en houdt zich graag op in ouder loofbos.",
-  "migration": "Standvogel; vooral jonge vogels zwerven na de broedtijd lokaal uit.",
-  "voice": "Roep: explosief, niezend pstie-toe. Zang: snel herhaalde, metaalachtige tiu-tonen; er bestaat ook een brabbelende variant."
+  "diet": "In de zomer insecten en andere ongewervelden, in de winter vooral zaden. Komt onregelmatig op de voedertafel en is daar niet kieskeurig.",
+  "behaviour": "Verstopt af en toe voedsel als wintervoorraad. Sluit zich in de winter soms aan bij groepjes verwante mezen.",
+  "migration": "Echte standvogel die het hele jaar in het broedgebied blijft; in de nazomer komt lokale verplaatsing voor. Waarnemingen tientallen kilometers van bekende broedplaatsen zijn zeer bijzonder.",
+  "voice": "Roep: explosief, niezend ‘psie-tjeh’, vaak een paar keer herhaald; nooit de nasale, langgerekte ‘dèèh’-reeks van de Matkop. Zang: metaalachtig ‘tiu-tiu-tiu-tiu’; er is ook een ratelender zangtype."
  },
  "sp033": {
   "breeding": {

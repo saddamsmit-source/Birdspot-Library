@@ -1,0 +1,178 @@
+{
+ "soort": "sp032 Poecile palustris",
+ "taxon": {
+  "gbif_key": 2487843,
+  "status": "ACCEPTED",
+  "naam": "Poecile palustris (Linnaeus, 1758)",
+  "bron": "api.gbif.org/v1/species/2487843 (opgeslagen kopie 06-12-2026)"
+ },
+ "filters": {
+  "datasetKey": "4fa7b334-ce0d-4e88-aaae-2e0c138d049e",
+  "country": "NL",
+  "year": "2020,2025",
+  "hasGeospatialIssue": false
+ },
+ "peildata": {
+  "jaarrond": "2026-11-08",
+  "maand": "2026-12-03",
+  "gbif_herhaling": "2026-12-18"
+ },
+ "jaarrond": {
+  "vakken": 38,
+  "som_app": 3508,
+  "gbif_totaal": 3544,
+  "gbif_maandsom": 3544,
+  "verschil_gbif_min_app": 36
+ },
+ "maanden": [
+  {
+   "maand": 1,
+   "gbif": 406,
+   "band": [
+    380,
+    440
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 2,
+   "gbif": 377,
+   "band": [
+    362,
+    398
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 3,
+   "gbif": 426,
+   "band": [
+    410,
+    458
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 4,
+   "gbif": 313,
+   "band": [
+    294,
+    339
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 5,
+   "gbif": 257,
+   "band": [
+    240,
+    288
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 6,
+   "gbif": 148,
+   "band": [
+    133,
+    175
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 7,
+   "gbif": 166,
+   "band": [
+    137,
+    206
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 8,
+   "gbif": 215,
+   "band": [
+    191,
+    254
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 9,
+   "gbif": 251,
+   "band": [
+    239,
+    296
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 10,
+   "gbif": 322,
+   "band": [
+    315,
+    357
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 11,
+   "gbif": 287,
+   "band": [
+    277,
+    328
+   ],
+   "binnen_band": true
+  },
+  {
+   "maand": 12,
+   "gbif": 376,
+   "band": [
+    358,
+    400
+   ],
+   "binnen_band": true
+  }
+ ],
+ "steekproefvakken": {
+  "1100": {
+   "jaarrond": 420,
+   "gbif_nu": 420,
+   "verschil_live_min_jaar": 0,
+   "maandband_som": [
+    420,
+    420
+   ]
+  },
+  "1102": {
+   "jaarrond": 352,
+   "gbif_nu": 332,
+   "verschil_live_min_jaar": -20,
+   "maandband_som": [
+    326,
+    326
+   ]
+  },
+  "1104": {
+   "jaarrond": 335,
+   "gbif_nu": 281,
+   "verschil_live_min_jaar": -54,
+   "maandband_som": [
+    335,
+    335
+   ]
+  },
+  "1103": {
+   "jaarrond": 275,
+   "gbif_nu": 206,
+   "verschil_live_min_jaar": -69,
+   "maandband_som": [
+    283,
+    283
+   ]
+  }
+ },
+ "oordeel": "12/12 maanden binnen de band. Jaarlaag 3.508 (>=5 per vak) tegen GBIF 3.544 (+36, vakken onder de drempel). Vakken (live min jaarlaag): 1100 0, 1102 −20, 1104 −54, 1103 −69 (B01-8). Binnen de app wijken jaar- en maandlaag af in 1102 (352 tegen 326) en 1103 (275 tegen 283). Geen kaartdata of -logica gewijzigd.",
+ "kaartdata_gewijzigd": false,
+ "privacy": "alleen geaggregeerde vaktotalen"
+}
