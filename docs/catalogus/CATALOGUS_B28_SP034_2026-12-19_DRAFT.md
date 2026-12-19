@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `a9bfa76d6955a3a7db191054f3fa69f154bfabe4` (B27-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp034: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Bronregister: de vier Staartmees-sleutels (metadata) en nieuw `BTO_STAARTMEES`. Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE B28**. Teller blijft 33/597 eigenaar geaccepteerd; release HOLD |
+| Status | **KANDIDAAT · TECHNISCH GETOETST · B28-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§8). Teller blijft 33/597 eigenaar geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 19-12-2026)
 
@@ -87,7 +87,7 @@ Buiten deze ronde: data en logica ongewijzigd (597-diff: kaart gelijk). De kaart
 | Generatoren | `build_knowledge.py --check`: 108 profielen, 536 bronnen, gelijk. `build_life.py`: 301 soorten |
 | Node | 76/76 PASS |
 | Browser | 14/14 PASS. `aviandra_month_map` faalde in de reeks op de bekende flake (r. 106, Boerenzwaluw-dialoog) en slaagde bij de eerste losse herhaling |
-| CI | zie PR-rij B28 |
+| CI | 63/64 op `c814e70`; `species-data` r. 149 (B27-8): https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50413156109/job/155552384523 |
 
 ## 7. Open punten B28
 
@@ -101,7 +101,29 @@ Buiten deze ronde: data en logica ongewijzigd (597-diff: kaart gelijk). De kaart
 | B28-6 | `nameEN` en wetenschappelijke naam niet opnieuw tegen IOC getoetst | taxonomiecontrole |
 | B28-7 | Leesstatus: ANWB NOT TESTED | — |
 | B28-8 | Gedragsdetails (coöperatief broeden, gemengde wintergroepen) en nestmateriaal (spinrag, veren) alleen uit VK-bron (BTO) | NL-bron |
-| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): uitslag op B28-eind-SHA in PR-rij B28 | testherstel apart besluit |
+| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): ook op `c814e70` (run 50413156109/job/155552384523) | testherstel apart besluit |
+| B28-9 | Profiel `summary` (Meer kenmerken, eerste regel) noemt nog "een witte kop met brede zwarte zijkruinstrepen" zonder ruimte voor witkoppige vogels; buiten R1 (§8) | afzonderlijke revisie |
 | B01-8 | Kaart niet opnieuw tegen GBIF getoetst | kaartherbouw |
 
 Teller: technisch getoetst **34** · eigenaar geaccepteerd 33 · 0 volledig geverifieerd. Volgende ID: sp035.
+
+## 8. Revisie R1 (eigenaar 19-12-2026)
+
+| | |
+|---|---|
+| Opdracht | Alleen twee goedgekeurde correcties voor sp034: (1) herkenning, (2) broeden |
+| Basis | `c814e70cfedb4cd166a0967a39927fa594c2ce30`. Lokaal = remote = PR-head; writerclaim actief; werkboom schoon |
+| Bronpassages | Sovon (stats.sovon.nl/stats/soort/14370), Beschrijving voorkomen → **Buiten broedtijd**: Witkopstaartmees "verschijnt slechts bij uitzondering in ons land"; groepjes met alleen witkoppen zijn zeldzaam. Daaruit volgt dat witkoppige vogels in gemengde groepen voorkomen (NL, buiten broedtijd). Sovon → **Broedbiologie**: "Eén broedsel per jaar, meestal 8-12 eieren", 12–14 d broeden, 18–19 d in het nest; "jongen worden na uitvliegen nog minstens 2 weken gevoerd" (NL). RSPB → **Where do Long-tailed Tits nest?**: "They build a delicate domed structure using moss and cobwebs", in dichte struiken zoals gaspeldoorn en braam (**Britse context**). Gelezen 19-12-2026; RSPB via opgeslagen kopie |
+| 1 · `fieldmarks` (Snel herkennen) | OUD: "Witte kop met brede zwarte zijkruinstrepen die doorlopen naar de donkere rug; roze tinten op bovendelen en buik." NIEUW: "Lichte kop; bij veel Nederlandse vogels lopen brede zwarte zijkruinstrepen door naar de donkere rug, maar er komen ook vogels met een (vrijwel) geheel witte kop voor. Roze tinten op bovendelen en buik." Witkop-waarschuwing en overige kenmerken ongewijzigd |
+| 1 · `plumage.adult_m` (Volwassen) | OUD: "…witte kop met brede zwarte zijkruinstrepen, zwart-roze bovendelen…" NIEUW: "…lichte kop, bij veel Nederlandse vogels met brede zwarte zijkruinstrepen en soms (vrijwel) geheel wit, zwart-roze bovendelen…" |
+| 1 · profiel `keyMarks[1]` (Meer kenmerken) | OUD: "Lichte kop met bij veel Nederlandse vogels donkere zijkruinstrepen." NIEUW: "Lichte kop, bij veel Nederlandse vogels met brede donkere zijkruinstrepen; er komen ook vogels met een (vrijwel) geheel witte kop voor." Bronnen + SOV_STAARTMEES. `caution` (witkop onvoldoende als ondersoortbewijs) ongewijzigd |
+| 2 · Leefwijze `fledging` (Jongen in nest) | OUD: "18–19 dagen". NIEUW: "18–19 dagen in het nest; na het uitvliegen nog minstens twee weken gevoerd" (Sovon). In B28 was het voeren ten onrechte als bronloos geschrapt |
+| 2 · Leefwijze `nest` | OUD: "Gesloten bolnest van korstmos en spinrag…". NIEUW: "Gesloten bolnest van mos, korstmos en spinrag…". Mos volgens RSPB (Britse context) |
+| 2 · profiel `life` (broeden) | Gelijkgetrokken: "…bolnest van mos, korstmos en spinrag… Eén broedsel per jaar. De jongen zitten 18–19 dagen in het nest en worden na het uitvliegen nog minstens twee weken gevoerd; andere Staartmezen helpen vaak mee." Bronnen + RSPB_STAARTMEES |
+| Bronregister | RSPB_STAARTMEES: `confirms` = nestbouw (mos en spinrag, dicht struweel; Britse context); editie aangevuld. Scope VK, GBIF-sleutel 2495000 en B28-1 ongewijzigd |
+| 597-vergelijking t.o.v. `c814e70` (`b28/r1/diff597.json`) | 597 = 597. Soortrecord sp034: `fieldmarks`, `plumage.adult_m`. Leefwijze sp034: `nest`, `fledging`. Profiel sp034: `keyMarks`, `life`. Bronregister: RSPB_STAARTMEES. Vergelijkingsdata, suggesties en kaart gelijk |
+| Schermbewijs 320/390 (`b28/r1/voor`, `b28/r1/na`) | Route: Soorten → zoeken "Staartmees" → lijstrij sp034. Snel herkennen, Volwassen, Meer kenmerken (kernkenmerk) en Broeden (Leefwijze: "Jongen in nest" + accordeon) tonen de nieuwe tekst op beide breedtes. Waar vóór = na. Vergelijking Staartmees ↔ Zwarte Mees in beide richtingen: data gelijk, schermen ≤ 1/255. 0 paginafouten; overloop vóór = na |
+| Niet gewijzigd | Profiel `summary` (eerste regel van Meer kenmerken) noemt nog "een witte kop met brede zwarte zijkruinstrepen"; viel niet onder de opdracht → B28-9 |
+| Node | 76/76 PASS |
+| Browser | 14/14 PASS bij de eerste run, geen herhalingen |
+| CI | zie PR-rij B28-R1 |

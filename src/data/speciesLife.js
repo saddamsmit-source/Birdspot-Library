@@ -477,10 +477,10 @@ export const LIFE = Object.freeze({
  "sp034": {
   "breeding": {
    "period": "eind mrt–mei",
-   "nest": "Gesloten bolnest van korstmos en spinrag, binnen bekleed met veel veren, meestal in dicht struweel.",
+   "nest": "Gesloten bolnest van mos, korstmos en spinrag, binnen bekleed met veel veren, meestal in dicht struweel.",
    "eggs": "8–12",
    "incubation": "12–14 dagen",
-   "fledging": "18–19 dagen",
+   "fledging": "18–19 dagen in het nest; na het uitvliegen nog minstens twee weken gevoerd",
    "broods": "1",
    "months": "mrt-mei"
   },

@@ -581,7 +581,19 @@
    "release": "HOLD",
    "basis": "a9bfa76d6955a3a7db191054f3fa69f154bfabe4",
    "bewijs": "docs/catalogus/b28/",
-   "ci": "zie PR-checks op de B28-eind-SHA; CI-uitzondering van B27-R2 geldt hier niet"
+   "ci": "63/64 op c814e70; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50413156109/job/155552384523"
+  },
+  {
+   "id": "B28-R1",
+   "bereik": "sp034",
+   "datum": "2026-12-19",
+   "dossier": "docs/catalogus/CATALOGUS_B28_SP034_2026-12-19_DRAFT.md#8",
+   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "c814e70cfedb4cd166a0967a39927fa594c2ce30",
+   "bewijs": "docs/catalogus/b28/r1/",
+   "wijziging": "Herkenning: zijkruinstrepen als kenmerk van veel Nederlandse vogels, ruimte voor witkoppige vogels (Sovon Buiten broedtijd); Broeden: na uitvliegen nog minstens twee weken gevoerd (Sovon Broedbiologie), mos als nestmateriaal (RSPB, Britse context)",
+   "ci": "zie PR-checks op de B28-R1-eind-SHA"
   }
  ],
  "soorten": {
@@ -1506,11 +1518,11 @@
    "uitkomst": {
     "identiteit": "BEVESTIGD met open punt (GBIF 2495000 Aegithalos caudatus, Aegithalidae, status DOUBTFUL; B28-1)",
     "status": "Standvogel, jaarrond, broedvogel, niet op de Rode Lijst; Sovon 20.000–25.000 paren (2018–2020), winter 50.000–100.000; trend sinds 1990 geen significante verandering, laatste 12 jaar significante afname <5%/jaar",
-    "herkenning": "GECORRIGEERD (zwart-witte staart langer dan het lijf, kleine snavel, witte kop met brede zwarte zijkruinstrepen, roze tinten; man = vrouw; juveniel masker; witkop bewijst geen ondersoort)",
+    "herkenning": "GECORRIGEERD (zwart-witte staart langer dan het lijf, kleine snavel, witte kop met brede zwarte zijkruinstrepen, roze tinten; man = vrouw; juveniel masker; witkop bewijst geen ondersoort); R1: zijkruinstrepen bij veel Nederlandse vogels, ook (vrijwel) witkoppige vogels",
     "kleden": "Volwassen (zelfde kleed); Juveniel (masker, bruine bovendelen, kortere middelste staartpennen); Jaarling nieuw (na volledige rui begin oktober niet te onderscheiden)",
     "maten": "lengte ca. 13–15 cm bevestigd (§1.1); spanwijdte en gewicht verborgen, BTO 7–8,7 g (B28-2)",
     "leefgebied": "GECORRIGEERD (bossen, parken, landgoederen en tuinen met bomen en struiken; west/noord lang beperkt tot duinen, moerasbos en stedelijk gebied; regio duinen toegevoegd)",
-    "leefwijze": "nest, nestjongen, voedsel, gedrag, trek en geluid gecorrigeerd; periode, eieren, broedduur en broedsels bevestigd (B28-3)",
+    "leefwijze": "nest, nestjongen, voedsel, gedrag, trek en geluid gecorrigeerd; periode, eieren, broedduur en broedsels bevestigd (B28-3); R1: nest met mos (RSPB, VK), jongen na uitvliegen nog minstens twee weken gevoerd (Sovon)",
     "geluid": "tekst gecorrigeerd naar VB; niet zichtbaar (B28-4)",
     "kennisprofiel": "BIJGEWERKT (summary, keyMarks[2], caution-bronnen, detail, voice, basis.size, habitat, status met aantal en trend, life); critical en similar ongewijzigd; RSPB_STAARTMEES scope naar VK; BTO_STAARTMEES nieuw",
     "vergelijkingen": "Staartmees ↔ Zwarte Mees beide richtingen: data vóór = na; schermen ≤ 1/255",
@@ -1527,9 +1539,13 @@
     "B28-6",
     "B28-7",
     "B28-8",
+    "B28-9",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B28, wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B28-R1, wacht op onafhankelijke eindcontrole)",
+   "ci_b27_8": {
+    "kandidaat_c814e70": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50413156109/job/155552384523"
+   }
   }
  },
  "opgeloste_punten": [

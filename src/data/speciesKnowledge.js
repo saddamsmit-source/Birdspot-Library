@@ -4299,9 +4299,9 @@ const DATA = {
    "register": "EU · Verenigd Koninkrijk",
    "label": "RSPB — Staartmees",
    "url": "https://www.rspb.org.uk/birds-and-wildlife/long-tailed-tit",
-   "edition": "online bron, geraadpleegd 14-11-2026; op 19-12-2026 opnieuw opgevraagd: lengte en spanwijdte staan niet in de paginatekst, alleen een staartlengte van ca. 9 cm (B28)",
+   "edition": "online bron, geraadpleegd 14-11-2026; op 19-12-2026 opnieuw opgevraagd: lengte en spanwijdte staan niet in de paginatekst, alleen een staartlengte van ca. 9 cm (B28); nestpassage \"Where do Long-tailed Tits nest?\" gelezen 19-12-2026 (B28-R1)",
    "scope": "Verenigd Koninkrijk",
-   "confirms": "lengte 14 cm, spanwijdte 16–19 cm, groepsgedrag",
+   "confirms": "nestbouw: koepelvormig nest van mos en spinrag in dicht struweel zoals gaspeldoorn en braam (Britse context)",
    "checked": "2026-12-19",
    "certainty": "hoog",
    "publisher": "RSPB"
@@ -21649,10 +21649,11 @@ const DATA = {
      "reliability": "ondersteunend"
     },
     {
-     "text": "Lichte kop met bij veel Nederlandse vogels donkere zijkruinstrepen.",
+     "text": "Lichte kop, bij veel Nederlandse vogels met brede donkere zijkruinstrepen; er komen ook vogels met een (vrijwel) geheel witte kop voor.",
      "sources": [
       "VB_STAARTMEES",
-      "BZH_STAARTMEES"
+      "BZH_STAARTMEES",
+      "SOV_STAARTMEES"
      ],
      "reliability": "ondersteunend"
     },
@@ -21808,11 +21809,12 @@ const DATA = {
      "kind": "voedsel"
     },
     {
-     "text": "Bouwt in dicht struweel een gesloten bolnest van korstmos en spinrag, binnen bekleed met veren. Eén broedsel per jaar; andere Staartmezen helpen vaak bij het grootbrengen van de jongen.",
+     "text": "Bouwt in dicht struweel een gesloten bolnest van mos, korstmos en spinrag, binnen bekleed met veren. Eén broedsel per jaar. De jongen zitten 18–19 dagen in het nest en worden na het uitvliegen nog minstens twee weken gevoerd; andere Staartmezen helpen vaak mee.",
      "sources": [
       "VB_STAARTMEES",
       "SOV_STAARTMEES",
-      "BTO_STAARTMEES"
+      "BTO_STAARTMEES",
+      "RSPB_STAARTMEES"
      ],
      "kind": "broeden"
     },
