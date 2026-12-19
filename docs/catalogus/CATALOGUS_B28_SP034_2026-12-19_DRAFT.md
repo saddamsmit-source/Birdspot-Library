@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `a9bfa76d6955a3a7db191054f3fa69f154bfabe4` (B27-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp034: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Bronregister: de vier Staartmees-sleutels (metadata) en nieuw `BTO_STAARTMEES`. Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **KANDIDAAT · TECHNISCH GETOETST · B28-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§8). Teller blijft 33/597 eigenaar geaccepteerd; release HOLD |
+| Status | **KANDIDAAT · TECHNISCH GETOETST · B28-R2 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§9). Teller blijft 33/597 eigenaar geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 19-12-2026)
 
@@ -101,8 +101,8 @@ Buiten deze ronde: data en logica ongewijzigd (597-diff: kaart gelijk). De kaart
 | B28-6 | `nameEN` en wetenschappelijke naam niet opnieuw tegen IOC getoetst | taxonomiecontrole |
 | B28-7 | Leesstatus: ANWB NOT TESTED | — |
 | B28-8 | Gedragsdetails (coöperatief broeden, gemengde wintergroepen) en nestmateriaal (spinrag, veren) alleen uit VK-bron (BTO) | NL-bron |
-| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): ook op `c814e70` (run 50413156109/job/155552384523) | testherstel apart besluit |
-| B28-9 | Profiel `summary` (Meer kenmerken, eerste regel) noemt nog "een witte kop met brede zwarte zijkruinstrepen" zonder ruimte voor witkoppige vogels; buiten R1 (§8) | afzonderlijke revisie |
+| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): ook op `c814e70` (run 50413156109/job/155552384523) en `26a3a29` (run 50522298689/job/155890135336); R2-run in PR-rij B28-R2 | testherstel apart besluit |
+| B28-9 | ~~Profiel `summary` noemt nog "een witte kop met brede zwarte zijkruinstrepen"~~ **opgelost in B28-R2** (§9) | — |
 | B01-8 | Kaart niet opnieuw tegen GBIF getoetst | kaartherbouw |
 
 Teller: technisch getoetst **34** · eigenaar geaccepteerd 33 · 0 volledig geverifieerd. Volgende ID: sp035.
@@ -126,4 +126,20 @@ Teller: technisch getoetst **34** · eigenaar geaccepteerd 33 · 0 volledig geve
 | Niet gewijzigd | Profiel `summary` (eerste regel van Meer kenmerken) noemt nog "een witte kop met brede zwarte zijkruinstrepen"; viel niet onder de opdracht → B28-9 |
 | Node | 76/76 PASS |
 | Browser | 14/14 PASS bij de eerste run, geen herhalingen |
-| CI | zie PR-rij B28-R1 |
+| CI | 63/64 op `26a3a29`; `species-data` r. 149 (B27-8): https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50522298689/job/155890135336 |
+
+## 9. Revisie R2 (eigenaar 19-12-2026) · B28-9
+
+| | |
+|---|---|
+| Opdracht | Alleen B28-9: `knowledge.json` sp034 `summary`; overige kenmerken en de witkop-waarschuwing (`caution`) behouden; `speciesKnowledge.js` via de bestaande generator |
+| Basis | `26a3a295e126cb3028edd04a04d3b09635a49fd9`. Lokaal = remote = PR-head; writerclaim actief; werkboom schoon |
+| Oud | "Klein, rond vogeltje met een zwart-witte staart die langer is dan het lijf, een kleine snavel en een witte kop met brede zwarte zijkruinstrepen." |
+| Nieuw | "Klein, rond vogeltje met een zwart-witte staart die langer is dan het lijf en een kleine snavel. De kop is licht. Veel Nederlandse Staartmezen hebben brede donkere zijkruinstrepen. Er komen ook vogels met een vrijwel geheel witte kop voor." Bronnen + SOV_STAARTMEES |
+| Bron | Sovon, https://stats.sovon.nl/stats/soort/14370, Beschrijving voorkomen → Buiten broedtijd: "Overigens broeden heel wat witkoppige Staartmezen bij ons"; de Witkopstaartmees "verschijnt slechts bij uitzondering in ons land"; groepen van uitsluitend witkoppige vogels zijn zeldzaam. Gelezen 19-12-2026; NL |
+| Generator | `build_knowledge.py`: 108 profielen, 536 bronnen; `--check` gelijk aan de bron |
+| 597-vergelijking t.o.v. `26a3a29` (`b28/r2/diff597.json`) | 597 = 597. Kennisprofiel sp034: alleen `summary`. Soortrecords, Leefwijze, bronregister, vergelijkingsdata, suggesties en kaart gelijk. R1-correcties (herkenning, broeden) blijven staan |
+| Schermbewijs 320/390 (`b28/r2/voor`, `b28/r2/na`) | Route: Soorten → zoeken "Staartmees" → lijstrij sp034 → Herkenning → Meer kenmerken. Na: nieuwe samenvatting zichtbaar, oude formulering weg. De samenvatting sluit aan op het kernkenmerk eronder ("Lichte kop, bij veel Nederlandse vogels met brede donkere zijkruinstrepen; er komen ook vogels met een (vrijwel) geheel witte kop voor"). Overige kaarten en tabbladen vóór = na. Vergelijking Staartmees ↔ Zwarte Mees in beide richtingen: data gelijk. 0 paginafouten; overloop vóór = na |
+| Node | 76/76 PASS |
+| Browser | 14/14 PASS. `aviandra_month_map` faalde in de reeks op de bekende flake (r. 106, Boerenzwaluw-dialoog) en slaagde bij de eerste losse herhaling |
+| CI | zie PR-rij B28-R2 |

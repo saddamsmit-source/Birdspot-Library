@@ -593,7 +593,19 @@
    "basis": "c814e70cfedb4cd166a0967a39927fa594c2ce30",
    "bewijs": "docs/catalogus/b28/r1/",
    "wijziging": "Herkenning: zijkruinstrepen als kenmerk van veel Nederlandse vogels, ruimte voor witkoppige vogels (Sovon Buiten broedtijd); Broeden: na uitvliegen nog minstens twee weken gevoerd (Sovon Broedbiologie), mos als nestmateriaal (RSPB, Britse context)",
-   "ci": "zie PR-checks op de B28-R1-eind-SHA"
+   "ci": "63/64 op 26a3a29; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50522298689/job/155890135336"
+  },
+  {
+   "id": "B28-R2",
+   "bereik": "sp034",
+   "datum": "2026-12-19",
+   "dossier": "docs/catalogus/CATALOGUS_B28_SP034_2026-12-19_DRAFT.md#9",
+   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "26a3a295e126cb3028edd04a04d3b09635a49fd9",
+   "bewijs": "docs/catalogus/b28/r2/",
+   "wijziging": "B28-9: kennisprofiel sp034 summary — kop licht; veel Nederlandse Staartmezen met brede donkere zijkruinstrepen; ook vrijwel witkoppige vogels (Sovon, Buiten broedtijd)",
+   "ci": "zie PR-checks op de B28-R2-eind-SHA"
   }
  ],
  "soorten": {
@@ -1524,7 +1536,7 @@
     "leefgebied": "GECORRIGEERD (bossen, parken, landgoederen en tuinen met bomen en struiken; west/noord lang beperkt tot duinen, moerasbos en stedelijk gebied; regio duinen toegevoegd)",
     "leefwijze": "nest, nestjongen, voedsel, gedrag, trek en geluid gecorrigeerd; periode, eieren, broedduur en broedsels bevestigd (B28-3); R1: nest met mos (RSPB, VK), jongen na uitvliegen nog minstens twee weken gevoerd (Sovon)",
     "geluid": "tekst gecorrigeerd naar VB; niet zichtbaar (B28-4)",
-    "kennisprofiel": "BIJGEWERKT (summary, keyMarks[2], caution-bronnen, detail, voice, basis.size, habitat, status met aantal en trend, life); critical en similar ongewijzigd; RSPB_STAARTMEES scope naar VK; BTO_STAARTMEES nieuw",
+    "kennisprofiel": "BIJGEWERKT (summary, keyMarks[2], caution-bronnen, detail, voice, basis.size, habitat, status met aantal en trend, life); critical en similar ongewijzigd; RSPB_STAARTMEES scope naar VK; BTO_STAARTMEES nieuw; R2: summary afgestemd op kernkenmerk (witkoppige vogels, Sovon)",
     "vergelijkingen": "Staartmees ↔ Zwarte Mees beide richtingen: data vóór = na; schermen ≤ 1/255",
     "kaart": "NIET OPNIEUW GETOETST (buiten deze opdracht; data en logica ongewijzigd; B01-8)",
     "schermcheck": "PASS lokaal 320/390",
@@ -1539,12 +1551,12 @@
     "B28-6",
     "B28-7",
     "B28-8",
-    "B28-9",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B28-R1, wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B28-R2, wacht op onafhankelijke eindcontrole)",
    "ci_b27_8": {
-    "kandidaat_c814e70": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50413156109/job/155552384523"
+    "kandidaat_c814e70": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50413156109/job/155552384523",
+    "kandidaat_26a3a29": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50522298689/job/155890135336"
    }
   }
  },
@@ -1561,7 +1573,8 @@
   "B20-5 (critical-tekst Pestvogel/Hop ondubbelzinnig per soort; B20-R1)",
   "B25-7 (bronsleutel BB_MATGLANS: scope Verenigd Koninkrijk, Britse vogels; label, register en editie gecorrigeerd; B26)",
   "B26-9 (titel BB_MATGLANS en guideReview-labels sp031/sp032: 'Separation of Willow Tit and Marsh Tit in Britain: a review'; B26-R2)",
-  "B27-9 (sp033 kennisprofiel habitat: 'geïsoleerde plekken elders' toegevoegd volgens Sovon Broedtijd; B27-R2, 18-12-2026)"
+  "B27-9 (sp033 kennisprofiel habitat: 'geïsoleerde plekken elders' toegevoegd volgens Sovon Broedtijd; B27-R2, 18-12-2026)",
+  "B28-9 (sp034 kennisprofiel summary: lichte kop, zijkruinstrepen bij veel Nederlandse vogels, ook vrijwel witkoppige vogels; B28-R2, 19-12-2026)"
  ],
  "eigenaarbesluiten": [
   {

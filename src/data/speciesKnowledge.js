@@ -21633,10 +21633,11 @@ const DATA = {
   },
   "sp034": {
    "summary": {
-    "text": "Klein, rond vogeltje met een zwart-witte staart die langer is dan het lijf, een kleine snavel en een witte kop met brede zwarte zijkruinstrepen.",
+    "text": "Klein, rond vogeltje met een zwart-witte staart die langer is dan het lijf en een kleine snavel. De kop is licht. Veel Nederlandse Staartmezen hebben brede donkere zijkruinstrepen. Er komen ook vogels met een vrijwel geheel witte kop voor.",
     "sources": [
      "VB_STAARTMEES",
-     "BZH_STAARTMEES"
+     "BZH_STAARTMEES",
+     "SOV_STAARTMEES"
     ]
    },
    "keyMarks": [
