@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `5528cc236446f6b5d74f6b06ed2e59f8b9368854` (B28-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp035: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Bronregister: VB_VINK en BZH_VINK (`checked`), nieuw SOV_VINK en BTO_VINK. Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE B29**. Teller blijft 34/597 eigenaar geaccepteerd; release HOLD |
+| Status | **KANDIDAAT · TECHNISCH GETOETST · B29-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§8). Teller blijft 34/597 eigenaar geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 20-12-2026)
 
@@ -94,15 +94,15 @@ Buiten deze ronde: data en logica ongewijzigd (597-diff: kaart gelijk). Geen nie
 | Generatoren | `build_knowledge.py --check`: 108 profielen, 538 bronnen, gelijk. `build_life.py`: 301 soorten |
 | Node | 76/76 PASS. Een eerste run gaf 75/76: `test_guide_poses.mjs` r. 241 eist "Twee lichte vleugelstrepen" in `fieldmarks`. De tekst is daarop aangepast (niet de test); daarna zijn de na-opnamen en de 597-diff opnieuw gemaakt |
 | Browser | 14/14 PASS bij de eerste run op de definitieve stand, geen herhalingen. In een eerste reeks faalde `test_species_detail.py` r. 118 (H2-01) op de gewijzigde `breeding`-tekst; die wijziging is teruggedraaid (B29-11), daarna zijn de 597-diff, de na-opnamen en de volledige reeks opnieuw gedraaid |
-| CI | zie PR-rij B29 |
+| CI | 63/64 op `1893232`; `species-data` r. 149 (B27-8): https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50610410760/job/156165273752 |
 
 ## 7. Open punten B29
 
 | ID | Punt | Eerstvolgende controle |
 |---|---|---|
-| B29-1 | Gewicht 18–29 g staat **zichtbaar** in Overzicht zonder bron; VB/BZH geven geen gewicht, BTO (VK) 21,8 ± 3,6 g | maatbesluit B20-1 |
+| B29-1 | Gewicht 18–29 g: **verborgen in B29-R1** (§8). BTO: 19–25,2 g (5e–95e percentiel, n = 69.727 volwassen vogels, VK). Maatbesluit blijft open | maatbesluit B20-1 |
 | B29-2 | Spanwijdte-tweede bron RSPB (24,5–28,5 cm) niet opnieuw gelezen | volgende bronronde |
-| B29-3 | "Groen-bruine rug" (Mannetje) niet in de gelezen bronnen; ongewijzigd | NL- of handboekbron |
+| B29-3 | ~~"Groen-bruine rug" niet in de gelezen bronnen~~ **opgelost in B29-R1**: "roodbruine rug en olijfgroene stuit" (Naturalis) | — |
 | B29-4 | Snavelkleur per seizoen (blauwgrijs broedkleed, licht winter) niet in de gelezen bronnen; ongewijzigd | handboekbron |
 | B29-5 | Broedperiode: VB half maart–half juli, SOV eileg begin april–begin juni; app houdt "apr–jul" | eigenaarbesluit |
 | B29-6 | Regio `agrarisch` niet apart bevestigd (SOV: alle landschappen met bomen) | eigenaarbesluit |
@@ -110,9 +110,27 @@ Buiten deze ronde: data en logica ongewijzigd (597-diff: kaart gelijk). Geen nie
 | B29-8 | Klank "vink-vink" niet in VB; stemtekst niet zichtbaar (B20-7) | audiocontrole / B20-7 |
 | B29-9 | `nameEN` niet opnieuw tegen IOC getoetst | taxonomiecontrole |
 | B29-10 | Leesstatus: ANWB NOT TESTED | — |
-| B29-11 | `plumage.breeding` zegt "roze-oranje borst" tegenover "roze- tot oranjerode borst en wangen" elders; wijzigen vraagt aanpassing van `tools/species/seasonal_plumage.json` (vastgelegd in H2-01) | eigenaarbesluit |
-| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): uitslag op B29-eind-SHA in PR-rij B29 | testherstel apart besluit |
+| B29-11 | ~~`plumage.breeding` zegt "roze-oranje borst"~~ **opgelost in B29-R1** via `seasonal_plumage.json` + `apply_plumage.py`; H2-01 intact | — |
+| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): ook op `1893232` (run 50610410760/job/156165273752); R1-uitslag in PR-rij B29-R1 | testherstel apart besluit |
 | B01-8 | Kaart niet opnieuw tegen GBIF getoetst | kaartherbouw |
 | Profiel `open` | Vink/Keep zonder geverifieerd gidsfoto-paar (bestaand, ongewijzigd) | media |
 
 Teller: technisch getoetst **35** · eigenaar geaccepteerd 34 · 0 volledig geverifieerd. Volgende ID: sp036.
+
+## 8. Revisie R1 (eigenaar 20-12-2026) · B29-3, B29-11, B29-1
+
+| | |
+|---|---|
+| Opdracht | Drie goedgekeurde correcties voor sp035; overige kleedkenmerken behouden |
+| Basis | `1893232dd5480e0126b45de125adabbe3ca70f92`. Lokaal = remote = PR-head; writerclaim actief; werkboom schoon |
+| Bronbewijs | **Naturalis**, Birds of Europe 3.1: *Fringilla coelebs* (Chaffinch), Field characters (https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=131018): "Male has bluish grey head with pinkish brown sides, warm rufous brown mantle and back, olive-green rump" (Europa, volwassen mannetje). **BTO** BirdFacts Chaffinch (https://www.bto.org/learn/about-birds/birdfacts/chaffinch), Body weight (live birds, ringing data): adults "21.8±3.6 g" "(19-25.2 g, N=69727)" (5e–95e percentiel; Britse volwassen vogels). Beide gelezen 20-12-2026; BTO via opgeslagen kopie |
+| 1 · B29-3 `plumage.adult_m` (Mannetje) | OUD: "…; groen-bruine rug; …" NIEUW: "…; roodbruine rug en olijfgroene stuit; …". Overige kenmerken ongewijzigd |
+| 2 · B29-11 `plumage.breeding` (Broedkleed) | OUD: "Mannetje met blauwgrijze kruin en nek en roze-oranje borst; blauwgrijze snavel". NIEUW: "Mannetje met blauwgrijze kruin en nek en roze- tot oranjerode borst en wangen; blauwgrijze snavel". Gewijzigd in `tools/species/seasonal_plumage.json` en toegepast met `python tools/species/apply_plumage.py` ("1 verenkleed-records bijgewerkt"). Test H2-01 ongewijzigd en PASS. Snavelkleur blijft open (B29-4). `winter` ongewijzigd |
+| 3 · B29-1 gewicht (Overzicht) | Verborgen via de bestaande instelling `guideReview.dimensions` = ['length', 'wingspan'] (`dimensionTiles`, detailSections.js r. 419–422). Nieuw `guideReview` voor sp035: datum 20-12-2026; `similarSexes: false` (gelijk aan het vorige gedrag zonder `guideReview`, dus geen badge "Man en vrouw lijken op elkaar"); vijf bronnen (VB, BZH, Sovon, Naturalis, BTO); notitie met het BTO-percentiel. `size.weight` blijft in de data staan. Maatbesluit open |
+| 597-vergelijking t.o.v. `1893232` (`b29/r1/diff597.json`) | 597 = 597. Soortrecord sp035: `plumage.adult_m`, `plumage.breeding`, `guideReview.date/similarSexes/dimensions/sources/note`. Daarnaast `tools/species/seasonal_plumage.json` (alleen de sp035-invoer). Leefwijze, kennisprofielen, bronregister, vergelijkingsdata, suggesties en kaart gelijk |
+| Schermbewijs 320/390 (`b29/r1/voor`, `b29/r1/na`) | Route: Soorten → zoeken "Vink" → lijstrij sp035. **Overzicht**: tegel "Gewicht 18–29 g" weg, "Lengte ca. 14–16 cm" en "Spanwijdte ca. 25–28 cm" blijven. De paneeltekst verschilt alleen in die tegel. **Herkenning**: Mannetje toont "roodbruine rug en olijfgroene stuit"; Broedkleed toont "roze- tot oranjerode borst en wangen", gelijk aan Snel herkennen en Mannetje. Geen badge vóór en na. Leefwijze en Waar vóór = na. Vergelijkingen (8 richtingen × 2 breedtes): data gelijk, schermen ≤ 1/255. 0 paginafouten; overloop vóór = na |
+| WebFetch-instelling | `.claude/settings.local.json` met de vijf domeinregels in `permissions.allow`; buiten de repo gehouden via `.git/info/exclude` (niet gecommit). Sovon-Vinkpagina geopend zonder blokkade. Blijvend zolang deze cloudwerkruimte bestaat; niet gegarandeerd in een nieuwe sessie of omgeving |
+| Generator | `apply_plumage.py`: 1 verenkleed-record bijgewerkt. `build_knowledge.py --check`: 108 profielen, 538 bronnen, gelijk aan de bron; geen profielwijziging |
+| Node | 76/76 PASS. De eerste run gaf 75/76: `test_vercelignore_runtime.mjs` meldt de lokale, niet-gecommitte `.claude`-map (WebFetch-instelling). Herhaald met die map tijdelijk opzij: 76/76; daarna teruggezet. CI ziet de map niet |
+| Browser | 14/14 PASS bij de eerste run, inclusief `test_species_detail.py` (H2-01) |
+| CI | zie PR-rij B29-R1 |
