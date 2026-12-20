@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `5528cc236446f6b5d74f6b06ed2e59f8b9368854` (B28-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp035: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Bronregister: VB_VINK en BZH_VINK (`checked`), nieuw SOV_VINK en BTO_VINK. Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **KANDIDAAT · TECHNISCH GETOETST · B29-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§8). Teller blijft 34/597 eigenaar geaccepteerd; release HOLD |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B29-R1 `a123918f6ad01ed57f2c96dd2fb7f01f59bb585a` (eigenaar 20-12-2026, na onafhankelijke eindcontrole; §9). CI 63/64 met eenmalige uitzondering voor deze commit (B27-8). 35/597 geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 20-12-2026)
 
@@ -111,7 +111,7 @@ Buiten deze ronde: data en logica ongewijzigd (597-diff: kaart gelijk). Geen nie
 | B29-9 | `nameEN` niet opnieuw tegen IOC getoetst | taxonomiecontrole |
 | B29-10 | Leesstatus: ANWB NOT TESTED | — |
 | B29-11 | ~~`plumage.breeding` zegt "roze-oranje borst"~~ **opgelost in B29-R1** via `seasonal_plumage.json` + `apply_plumage.py`; H2-01 intact | — |
-| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): ook op `1893232` (run 50610410760/job/156165273752); R1-uitslag in PR-rij B29-R1 | testherstel apart besluit |
+| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): ook op `1893232` (run 50610410760/job/156165273752) en `a123918` (run 50625205286/job/156211523083) | testherstel apart besluit |
 | B01-8 | Kaart niet opnieuw tegen GBIF getoetst | kaartherbouw |
 | Profiel `open` | Vink/Keep zonder geverifieerd gidsfoto-paar (bestaand, ongewijzigd) | media |
 
@@ -133,4 +133,17 @@ Teller: technisch getoetst **35** · eigenaar geaccepteerd 34 · 0 volledig geve
 | Generator | `apply_plumage.py`: 1 verenkleed-record bijgewerkt. `build_knowledge.py --check`: 108 profielen, 538 bronnen, gelijk aan de bron; geen profielwijziging |
 | Node | 76/76 PASS. De eerste run gaf 75/76: `test_vercelignore_runtime.mjs` meldt de lokale, niet-gecommitte `.claude`-map (WebFetch-instelling). Herhaald met die map tijdelijk opzij: 76/76; daarna teruggezet. CI ziet de map niet |
 | Browser | 14/14 PASS bij de eerste run, inclusief `test_species_detail.py` (H2-01) |
-| CI | zie PR-rij B29-R1 |
+| CI | 63/64 op `a123918f6ad01ed57f2c96dd2fb7f01f59bb585a`; `species-data` r. 149 (B27-8): https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50625205286/job/156211523083 |
+
+## 9. Eigenaarakkoord B29 (20-12-2026)
+
+| | |
+|---|---|
+| Besluit | Eigenaar accepteert B29 sp035 Vink, inclusief R1, als **cataloguscheckpoint** op `a123918f6ad01ed57f2c96dd2fb7f01f59bb585a` na de onafhankelijke eindcontrole van B29-R1 |
+| Gecontroleerd vóór vastleggen | Lokaal = remote = PR-head #490 = `a123918f6ad01ed57f2c96dd2fb7f01f59bb585a`; writerclaim Claude actief, alleen deze tak; werkboom schoon |
+| CI-uitzondering | GitHub 63/64 op `a123918f6ad01ed57f2c96dd2fb7f01f59bb585a`. De eigenaar staat 63/64 **eenmalig en uitsluitend toe voor de catalogusacceptatie van deze commit**. De uitzondering geldt niet voor latere commits, appintegratie of release |
+| B27-8 (open) | `species-data` faalt op `tests/test_personal_guide.py` r. 149 (thumbnail sp092 Kuifeend). B29-runs: `1893232` https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50610410760/job/156165273752 · `a123918` https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50625205286/job/156211523083. Testherstel blijft open (apart besluit) |
+| Opgelost | B29-3 (Mannetje: roodbruine rug en olijfgroene stuit) en B29-11 (Broedkleed: roze- tot oranjerode borst en wangen), beide in B29-R1 (§8) |
+| B29-1 (open) | Gewicht verborgen; het maatbesluit zelf blijft open (B20-1) |
+| Open (gedocumenteerd) | B29-1, B29-2, B29-4 t/m B29-10, B27-8 en B01-8 |
+| App | sp035 in de wachtrij voor de volgende geautoriseerde appintegratie (met sp023–sp034). Geen appintegratie in deze ronde |

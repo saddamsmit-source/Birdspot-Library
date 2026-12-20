@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 35,
   "technisch_getoetst": 35,
-  "eigenaar_geaccepteerd": 34,
+  "eigenaar_geaccepteerd": 35,
   "volgende_id": "sp036"
  },
  "batches": [
@@ -615,23 +615,25 @@
    "bereik": "sp035",
    "datum": "2026-12-20",
    "dossier": "docs/catalogus/CATALOGUS_B29_SP035_2026-12-20_DRAFT.md",
-   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 20-12-2026, na onafhankelijke eindcontrole van B29-R1 op a123918f6ad01ed57f2c96dd2fb7f01f59bb585a)",
    "release": "HOLD",
    "basis": "5528cc236446f6b5d74f6b06ed2e59f8b9368854",
    "bewijs": "docs/catalogus/b29/",
-   "ci": "63/64 op 1893232; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50610410760/job/156165273752"
+   "ci": "63/64 op 1893232; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50610410760/job/156165273752",
+   "akkoord": "eigenaar 20-12-2026"
   },
   {
    "id": "B29-R1",
    "bereik": "sp035",
    "datum": "2026-12-20",
    "dossier": "docs/catalogus/CATALOGUS_B29_SP035_2026-12-20_DRAFT.md#8",
-   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 20-12-2026, na onafhankelijke eindcontrole van B29-R1 op a123918f6ad01ed57f2c96dd2fb7f01f59bb585a)",
    "release": "HOLD",
    "basis": "1893232dd5480e0126b45de125adabbe3ca70f92",
    "bewijs": "docs/catalogus/b29/r1/",
    "wijziging": "B29-3 Mannetje: roodbruine rug en olijfgroene stuit (Naturalis); B29-11 Broedkleed: roze- tot oranjerode borst en wangen (seasonal_plumage.json + apply_plumage.py); B29-1 gewicht verborgen via guideReview.dimensions ['length','wingspan'] (BTO 19–25,2 g, 5e–95e percentiel, n=69.727, VK)",
-   "ci": "zie PR-checks op de B29-R1-eind-SHA"
+   "ci": "63/64 op a123918f6ad01ed57f2c96dd2fb7f01f59bb585a; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50625205286/job/156211523083; eenmalige uitzondering alleen voor catalogusacceptatie van deze commit",
+   "akkoord": "eigenaar 20-12-2026"
   }
  ],
  "soorten": {
@@ -1616,9 +1618,11 @@
     "B29-10",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B29-R1, wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B29-R1 op a123918f6ad01ed57f2c96dd2fb7f01f59bb585a, eigenaar 20-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
-    "kandidaat_1893232": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50610410760/job/156165273752"
+    "kandidaat_1893232": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50610410760/job/156165273752",
+    "kandidaat_a123918": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50625205286/job/156211523083",
+    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van a123918f6ad01ed57f2c96dd2fb7f01f59bb585a (eigenaar 20-12-2026); testherstel open"
    }
   }
  },
@@ -1830,6 +1834,11 @@
    "datum": "2026-12-20",
    "punt": "B28-afronding",
    "besluit": "B28 sp034 Staartmees (met R1 en R2) geaccepteerd als cataloguscheckpoint op aaf5a136d20916ddb28cd96e8e95ce1081b62244 na onafhankelijke eindcontrole. CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van deze commit; species-data-fout test_personal_guide r.149 blijft open als B27-8 (testherstel apart besluit). B28-9 opgelost. sp034 in de wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-20",
+   "punt": "B29-afronding",
+   "besluit": "B29 sp035 Vink (met R1) geaccepteerd als cataloguscheckpoint op a123918f6ad01ed57f2c96dd2fb7f01f59bb585a na onafhankelijke eindcontrole. CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van deze commit; species-data-fout test_personal_guide r.149 blijft open als B27-8 (testherstel apart besluit). B29-3 en B29-11 opgelost; B29-1 blijft open als maatbesluit. sp035 in de wachtrij voor de volgende geautoriseerde appintegratie"
   }
  ],
  "vast_testadres": {
@@ -1852,7 +1861,8 @@
   "sp031",
   "sp032",
   "sp033",
-  "sp034"
+  "sp034",
+  "sp035"
  ],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032, sp033 en sp034 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032, sp033, sp034 en sp035 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
 }
