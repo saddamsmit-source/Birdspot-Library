@@ -1659,10 +1659,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming Nederland — Groenling",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/groenling",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "Online geraadpleegd 20-12-2026 (B30)",
    "scope": "Nederland",
-   "confirms": "herkenning, geslacht, jeugdkleed, lengte, habitat en zang",
-   "checked": "2026-11-11",
+   "confirms": "herkenning, geslacht, jeugdkleed, lengte, habitat, voedsel, nest, broedbiologie, trek, aantallen, trend en zang",
+   "checked": "2026-12-20",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -1714,10 +1714,10 @@ const DATA = {
    "register": "nieuwe soortreferentie",
    "label": "Javier Blasco-Zumeta & Gerd-Michael Heinze — European Greenfinch",
    "url": "https://www.blascozumeta.com/specie_files/16490_ENG_Chloris_chloris_aranzadi.pdf",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "Online geraadpleegd 20-12-2026 (B30)",
    "scope": "Europa",
-   "confirms": "lengte, leeftijd, geslacht, vleugel- en staarttekening",
-   "checked": "2026-11-11",
+   "confirms": "lengte, leeftijd, geslacht, rui, vleugel- en staarttekening",
+   "checked": "2026-12-20",
    "certainty": "hoog",
    "publisher": "Javier Blasco-Zumeta & Gerd-Michael Heinze"
   },
@@ -1747,10 +1747,10 @@ const DATA = {
    "register": "nieuwe soortreferentie",
    "label": "Magyar Madártani és Természetvédelmi Egyesület — European Greenfinch",
    "url": "https://www.mme.hu/en/magyarorszagmadarai/madaradatbazis-carchl",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "Online geraadpleegd 20-12-2026 (B30)",
    "scope": "Hongarije",
-   "confirms": "spanwijdte",
-   "checked": "2026-11-11",
+   "confirms": "spanwijdte (gewichtswaarden op de pagina niet bruikbaar)",
+   "checked": "2026-12-20",
    "certainty": "hoog",
    "publisher": "Magyar Madártani és Természetvédelmi Egyesület"
   },
@@ -5919,6 +5919,28 @@ const DATA = {
    "edition": "online bron, geraadpleegd 20-12-2026 (B29)",
    "scope": "Verenigd Koninkrijk",
    "confirms": "gewicht en vleugellengte (ringgegevens), legsel, broedduur, nestjongenperiode, gemengde wintergroepen met andere vinken",
+   "checked": "2026-12-20",
+   "certainty": "hoog",
+   "publisher": "British Trust for Ornithology"
+  },
+  "SOV_GROENLING": {
+   "register": "NL01",
+   "label": "Sovon — Groenling",
+   "url": "https://stats.sovon.nl/stats/soort/16490",
+   "edition": "online bron, geraadpleegd 20-12-2026 (B30)",
+   "scope": "Nederland",
+   "confirms": "verspreiding broedtijd en buiten broedtijd, aantallen, broedvogel- en wintertrend, broedbiologie, trek",
+   "checked": "2026-12-20",
+   "certainty": "hoog",
+   "publisher": "Sovon Vogelonderzoek Nederland"
+  },
+  "BTO_GROENLING": {
+   "register": "EU · Verenigd Koninkrijk",
+   "label": "BTO BirdFacts — Greenfinch",
+   "url": "https://www.bto.org/learn/about-birds/birdfacts/greenfinch",
+   "edition": "online bron, geraadpleegd 20-12-2026 (B30)",
+   "scope": "Verenigd Koninkrijk",
+   "confirms": "gewicht en vleugellengte (ringgegevens), legsel, broedduur, nestjongenperiode",
    "checked": "2026-12-20",
    "certainty": "hoog",
    "publisher": "British Trust for Ornithology"
@@ -17110,7 +17132,7 @@ const DATA = {
   },
   "sp036": {
    "summary": {
-    "text": "Fors gebouwde vink met dikke, kegelvormige snavel en geel langs de vleugelpennen en aan de buitenstaart.",
+    "text": "Fors gebouwde vink met een stevige, lichte kegelsnavel en geel langs de handpennen en aan de buitenste staartpennen.",
     "sources": [
      "VB_GROENLING",
      "BZH_GROENLING"
@@ -17126,7 +17148,7 @@ const DATA = {
      "reliability": "ondersteunend"
     },
     {
-     "text": "Geel langs de buitenste vleugelpennen. Ook geel aan de buitenstaart.",
+     "text": "Geel langs de handpennen. Ook geel aan de buitenste staartpennen.",
      "sources": [
       "VB_GROENLING",
       "BZH_GROENLING"
@@ -17134,7 +17156,7 @@ const DATA = {
      "reliability": "ondersteunend"
     },
     {
-     "text": "Mannetje doorgaans groener en geler. Vrouwtje grijsgroen. Juveniel sterker gestreept.",
+     "text": "Mannetje helder groen met het meeste geel. Vrouwtje grijsgroen en doffer. Juveniel grijzer dan het vrouwtje en meer gestreept.",
      "sources": [
       "VB_GROENLING",
       "BZH_GROENLING"
@@ -17194,7 +17216,7 @@ const DATA = {
    ],
    "detail": [
     {
-     "text": "Een juveniel is grijzer en toont duidelijke donkere streping.",
+     "text": "Juvenielen lijken op een vrouwtje, maar zijn grijzer en doffer en boven en onder gestreept. Eerstejaars hebben tot het tweede voorjaar spitse staartpennen en vaak een ruigrens in de grote vleugeldekveren; hun handpendekveren hebben weinig of geen groene rand en geen grijze punt. Volwassen vogels hebben geen ruigrens en handpendekveren met een groene rand en grijze punt. Dit vraagt zicht op de veren of een vogel in de hand.",
      "sources": [
       "VB_GROENLING",
       "BZH_GROENLING"
@@ -17202,7 +17224,7 @@ const DATA = {
      "topic": "leeftijd"
     },
     {
-     "text": "Mannetjes zijn gemiddeld helderder. Voor nauwkeurige geslachtsbepaling helpen details van de slagpennen en staart.",
+     "text": "Mannetjes zijn gemiddeld helderder geel en groen. Bij het mannetje zijn de buitenvlaggen van de 6e tot 8e handpen bijna geheel geel en reikt het geel op de buitenste staartpennen tot de schacht; bij het vrouwtje is alleen de buitenste helft geel en reikt het staartgeel niet tot de schacht. Deze kenmerken werken ook bij juvenielen, maar vragen een vogel in de hand.",
      "sources": [
       "BZH_GROENLING"
      ],
@@ -17249,20 +17271,38 @@ const DATA = {
    },
    "habitat": [
     {
-     "text": "Halfopen landschap met dichte struiken, ook parken en tuinen.",
+     "text": "Broedt vooral in groene wijken van dorpen en steden en in halfopen landschap, plaatselijk in kleinschalig boerenland en jonge aanplant; mijdt zeer open gebied en aaneengesloten bos. Buiten de broedtijd op voedselrijke plekken in open boerenland, ook op akkers en braakliggende terreinen.",
      "sources": [
-      "VB_GROENLING"
+      "VB_GROENLING",
+      "SOV_GROENLING"
      ],
      "kind": "nederland"
     }
    ],
    "status": [
     {
-     "text": "Broedvogel in Nederland. De soort is het hele jaar te zien.",
+     "text": "Algemene Nederlandse broedvogel die het hele jaar te zien is; merendeels standvogel. Ook wintergast en doortrekker, onder meer uit Scandinavië.",
      "sources": [
-      "VB_GROENLING"
+      "VB_GROENLING",
+      "SOV_GROENLING"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "58.000–90.000 broedparen (2018–2020); in de winter maximaal 200.000–400.000 vogels (2012/13–2014/15) en als doortrekker 200.000–1.000.000 (2007/08–2011/12). Niet op de Rode Lijst.",
+     "sources": [
+      "SOV_GROENLING",
+      "VB_GROENLING"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1990 een significante toename van minder dan 5% per jaar, de laatste twaalf jaar een significante afname van minder dan 5% per jaar. Wintervogels: sinds 1980 een significante afname van minder dan 5% per jaar, de laatste twaalf jaar een significante afname van meer dan 5% per jaar (minimaal een halvering in 15 jaar). Sovon noemt de parasitaire ziekte trichomonose (Het Geel) als waarschijnlijke oorzaak van de daling sinds 2015; dat verband is niet bewezen.",
+     "sources": [
+      "SOV_GROENLING",
+      "VB_GROENLING"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
@@ -17272,6 +17312,22 @@ const DATA = {
       "VB_GROENLING"
      ],
      "kind": "voedsel"
+    },
+    {
+     "text": "Bouwt een komvormig nest in dicht (doornig) struikgewas of in een boom, vaak een conifeer. Meestal 4–5 eieren; broedduur 11–14 dagen, de jongen blijven 14–17 dagen in het nest; twee, soms drie broedsels.",
+     "sources": [
+      "VB_GROENLING",
+      "SOV_GROENLING"
+     ],
+     "kind": "broeden"
+    },
+    {
+     "text": "Merendeels standvogel; een deel trekt in het najaar naar het zuiden. Scandinavische vogels overwinteren in Nederland. Najaarstrek met een piek half oktober, voorjaarstrek van half maart tot begin mei.",
+     "sources": [
+      "VB_GROENLING",
+      "SOV_GROENLING"
+     ],
+     "kind": "trek"
     }
    ],
    "discrepancies": [],

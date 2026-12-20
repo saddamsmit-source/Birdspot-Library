@@ -1,0 +1,422 @@
+{
+ "sp036>sp038-320": {
+  "route": "soortkaart Groenling: knop \"Foto ontbreekt Vergelijk met Sijs Foto’s\"",
+  "eerste_suggestie_id": "sp038",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Sijs Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GroenlingChloris chloris",
+   "SijsSpinus spinus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Groenling Sijs Snavel Breed en krachtig Dunner en puntiger Kop Geelgroen zonder zwarte kruin Zwarte kruin en kin bij volwassen mannetje Geel in vleugel Langs buitenste vleugelpennen Duidelijke dwarsband Gebruik bij volwassen mannetjes kop, snavel en vleugel samen; op afstand lijkt geelgroen bij beide soorten aanwezig. Voor vrouwtjes open de aparte rustvergelijking. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Groenling Sijs Snavel Breed en stevig Fijn en puntig Vleugel en flank Gele vleugelrand en meestal egalere flank Gele band en donkere flankstrepen Bekijk de snavel en flank samen. Een jonge Groenling kan ook gestreept zijn. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Groenling Sijs Kenmerk Stevige snavel en forsere bouw. Kleinere, fijnere snavel en een gele vleugelband. Kenmerk Het geel valt op langs de buitenste vleugelpennen. Het mannetje op de foto heeft een zwarte kruin. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Groenling Sijs Snavel Breed en krachtig Dunner en puntiger Kop Geelgroen zonder zwarte kruin Zwarte kruin en kin bij volwassen mannetje Geel in vleugel Langs buitenste vleugelpennen Duidelijke dwarsband Gebruik bij volwassen mannetjes kop, snavel en vleugel samen; op afstand lijkt geelgroen bij beide soorten aanwezig. Voor vrouwtjes open de aparte rustvergelijking. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp038>sp036-320": {
+  "route": "soortkaart Sijs: knop \"Foto ontbreekt Vergelijk met Groenling Foto’s\"",
+  "eerste_suggestie_id": "sp036",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Groenling Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "SijsSpinus spinus",
+   "GroenlingChloris chloris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Sijs Groenling Snavel Dunner en puntiger Breed en krachtig Kop Zwarte kruin en kin bij volwassen mannetje Geelgroen zonder zwarte kruin Geel in vleugel Duidelijke dwarsband Langs buitenste vleugelpennen Gebruik bij volwassen mannetjes kop, snavel en vleugel samen; op afstand lijkt geelgroen bij beide soorten aanwezig. Voor vrouwtjes open de aparte rustvergelijking. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Sijs Groenling Snavel Fijn en puntig Breed en stevig Vleugel en flank Gele band en donkere flankstrepen Gele vleugelrand en meestal egalere flank Bekijk de snavel en flank samen. Een jonge Groenling kan ook gestreept zijn. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Sijs Groenling Kenmerk Kleinere, fijnere snavel en een gele vleugelband. Stevige snavel en forsere bouw. Kenmerk Het mannetje op de foto heeft een zwarte kruin. Het geel valt op langs de buitenste vleugelpennen. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Sijs Groenling Snavel Dunner en puntiger Breed en krachtig Kop Zwarte kruin en kin bij volwassen mannetje Geelgroen zonder zwarte kruin Geel in vleugel Duidelijke dwarsband Langs buitenste vleugelpennen Gebruik bij volwassen mannetjes kop, snavel en vleugel samen; op afstand lijkt geelgroen bij beide soorten aanwezig. Voor vrouwtjes open de aparte rustvergelijking. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp036>sp035-320": {
+  "route": "soortkaart Groenling: knop \"Foto ontbreekt Vergelijk met Sijs Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Vink",
+  "eerste_suggestie_id": "sp038",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Sijs Foto’s",
+  "kiezer_top8": [
+   "sp035",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "GroenlingChloris chloris",
+   "VinkFringilla coelebs"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp035>sp036-320": {
+  "route": "soortkaart Vink: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Groenling",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s en geluid",
+  "kiezer_top8": [
+   "sp181",
+   "sp036",
+   "sp040",
+   "sp041",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161"
+  ],
+  "getoonde_soorten": [
+   "VinkFringilla coelebs",
+   "GroenlingChloris chloris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp036>sp038-390": {
+  "route": "soortkaart Groenling: knop \"Foto ontbreekt Vergelijk met Sijs Foto’s\"",
+  "eerste_suggestie_id": "sp038",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Sijs Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GroenlingChloris chloris",
+   "SijsSpinus spinus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Groenling Sijs Snavel Breed en krachtig Dunner en puntiger Kop Geelgroen zonder zwarte kruin Zwarte kruin en kin bij volwassen mannetje Geel in vleugel Langs buitenste vleugelpennen Duidelijke dwarsband Gebruik bij volwassen mannetjes kop, snavel en vleugel samen; op afstand lijkt geelgroen bij beide soorten aanwezig. Voor vrouwtjes open de aparte rustvergelijking. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Groenling Sijs Snavel Breed en stevig Fijn en puntig Vleugel en flank Gele vleugelrand en meestal egalere flank Gele band en donkere flankstrepen Bekijk de snavel en flank samen. Een jonge Groenling kan ook gestreept zijn. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Groenling Sijs Kenmerk Stevige snavel en forsere bouw. Kleinere, fijnere snavel en een gele vleugelband. Kenmerk Het geel valt op langs de buitenste vleugelpennen. Het mannetje op de foto heeft een zwarte kruin. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Groenling Sijs Snavel Breed en krachtig Dunner en puntiger Kop Geelgroen zonder zwarte kruin Zwarte kruin en kin bij volwassen mannetje Geel in vleugel Langs buitenste vleugelpennen Duidelijke dwarsband Gebruik bij volwassen mannetjes kop, snavel en vleugel samen; op afstand lijkt geelgroen bij beide soorten aanwezig. Voor vrouwtjes open de aparte rustvergelijking. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp038>sp036-390": {
+  "route": "soortkaart Sijs: knop \"Foto ontbreekt Vergelijk met Groenling Foto’s\"",
+  "eerste_suggestie_id": "sp036",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Groenling Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "SijsSpinus spinus",
+   "GroenlingChloris chloris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Sijs Groenling Snavel Dunner en puntiger Breed en krachtig Kop Zwarte kruin en kin bij volwassen mannetje Geelgroen zonder zwarte kruin Geel in vleugel Duidelijke dwarsband Langs buitenste vleugelpennen Gebruik bij volwassen mannetjes kop, snavel en vleugel samen; op afstand lijkt geelgroen bij beide soorten aanwezig. Voor vrouwtjes open de aparte rustvergelijking. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Sijs Groenling Snavel Fijn en puntig Breed en stevig Vleugel en flank Gele band en donkere flankstrepen Gele vleugelrand en meestal egalere flank Bekijk de snavel en flank samen. Een jonge Groenling kan ook gestreept zijn. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Sijs Groenling Kenmerk Kleinere, fijnere snavel en een gele vleugelband. Stevige snavel en forsere bouw. Kenmerk Het mannetje op de foto heeft een zwarte kruin. Het geel valt op langs de buitenste vleugelpennen. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Sijs Groenling Snavel Dunner en puntiger Breed en krachtig Kop Zwarte kruin en kin bij volwassen mannetje Geelgroen zonder zwarte kruin Geel in vleugel Duidelijke dwarsband Langs buitenste vleugelpennen Gebruik bij volwassen mannetjes kop, snavel en vleugel samen; op afstand lijkt geelgroen bij beide soorten aanwezig. Voor vrouwtjes open de aparte rustvergelijking. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp036>sp035-390": {
+  "route": "soortkaart Groenling: knop \"Foto ontbreekt Vergelijk met Sijs Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Vink",
+  "eerste_suggestie_id": "sp038",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Sijs Foto’s",
+  "kiezer_top8": [
+   "sp035",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "GroenlingChloris chloris",
+   "VinkFringilla coelebs"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Groenling Vink Vleugel Gele rand langs de slagpennen; geen twee witte vinkstrepen Twee lichte, meestal witte vleugelstrepen Snavel Dikker en breder aan de basis Kegelvormig en doorgaans minder fors Kleed Vaak groengrijs; geel ook bij doffe vogels Overwegend grijsbruin Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp035>sp036-390": {
+  "route": "soortkaart Vink: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Groenling",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s en geluid",
+  "kiezer_top8": [
+   "sp181",
+   "sp036",
+   "sp040",
+   "sp041",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161"
+  ],
+  "getoonde_soorten": [
+   "VinkFringilla coelebs",
+   "GroenlingChloris chloris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Vink Groenling Vleugel Twee lichte, meestal witte vleugelstrepen Gele rand langs de slagpennen; geen twee witte vinkstrepen Snavel Kegelvormig en doorgaans minder fors Dikker en breder aan de basis Kleed Overwegend grijsbruin Vaak groengrijs; geel ook bij doffe vogels Vergelijk hetzelfde vrouwtjeskleed en zicht op vleugel én snavel. Verschillen in belichting en seizoen veranderen hoe bruin of groen een vogel lijkt. Jonge vogels kunnen subtieler zijn; één kleur is niet voldoende. Vrouwtje Groenling draagt geel langs de vleugelrand en heeft een zwaardere kegelsnavel dan het vrouwtje Vink met twee witte vleugelstrepen. Vrouwtje Vink heeft twee witte vleugelstrepen en een lichtere snavelbouw; Groenling heeft geel aan de vleugelrand en een bredere snavel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

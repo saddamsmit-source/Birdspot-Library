@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 35,
+  "behandeld": 36,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 35,
-  "technisch_getoetst": 35,
+  "behandeld_met_open_inhoudspunten": 36,
+  "technisch_getoetst": 36,
   "eigenaar_geaccepteerd": 35,
-  "volgende_id": "sp036"
+  "volgende_id": "sp037"
  },
  "batches": [
   {
@@ -634,6 +634,17 @@
    "wijziging": "B29-3 Mannetje: roodbruine rug en olijfgroene stuit (Naturalis); B29-11 Broedkleed: roze- tot oranjerode borst en wangen (seasonal_plumage.json + apply_plumage.py); B29-1 gewicht verborgen via guideReview.dimensions ['length','wingspan'] (BTO 19–25,2 g, 5e–95e percentiel, n=69.727, VK)",
    "ci": "63/64 op a123918f6ad01ed57f2c96dd2fb7f01f59bb585a; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50625205286/job/156211523083; eenmalige uitzondering alleen voor catalogusacceptatie van deze commit",
    "akkoord": "eigenaar 20-12-2026"
+  },
+  {
+   "id": "B30",
+   "bereik": "sp036",
+   "datum": "2026-12-20",
+   "dossier": "docs/catalogus/CATALOGUS_B30_SP036_2026-12-20_DRAFT.md",
+   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "e7a7a1fc17da7994c80c50553f4b1c27daeefa6b",
+   "bewijs": "docs/catalogus/b30/",
+   "ci": "zie PR-checks op de B30-eind-SHA"
   }
  ],
  "soorten": {
@@ -1623,6 +1634,44 @@
     "kandidaat_1893232": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50610410760/job/156165273752",
     "kandidaat_a123918": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50625205286/job/156211523083",
     "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van a123918f6ad01ed57f2c96dd2fb7f01f59bb585a (eigenaar 20-12-2026); testherstel open"
+   }
+  },
+  "sp036": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 5845582 Chloris chloris (Linnaeus, 1758), ACCEPTED, EXACT, Fringillidae; filter Animalia/Aves nodig wegens homoniem plantengeslacht)",
+    "status": "Merendeels standvogel, ook wintergast en doortrekker; niet op de Rode Lijst; Sovon 58.000–90.000 paren (2018–2020), winter max. 200.000–400.000, doortrek 200.000–1.000.000; broedvogels sinds 1990 significante toename <5%/jaar, laatste 12 jaar significante afname <5%/jaar; wintervogels sinds 1980 significante afname <5%/jaar, laatste 12 jaar >5%/jaar; trichomonose als waarschijnlijke (niet bewezen) oorzaak sinds 2015",
+    "herkenning": "GECORRIGEERD (stevige lichte kegelsnavel, forse bouw, geel langs de handpennen en aan de buitenste staartpennen; man helder groen, vrouw grijsgroen met doffer geel; juveniel grijzer dan het vrouwtje en meer gestreept)",
+    "overlap": "geel 'langs de handpennen en aan de buitenste staartpennen', snavel 'stevig/licht' en juveniel 'grijzer dan het vrouwtje en meer gestreept' gelijkgetrokken in fieldmarks, kleden, summary, keyMarks en detail; leeftijds- en geslachtscriteria BZH gelijk in jaarling en detail; test_guide_poses r.243–244 intact",
+    "kleden": "Mannetje (snavel licht i.p.v. roze, B30-4; grijze dekveren open, B30-3), Vrouwtje, Juveniel gecorrigeerd; Jaarling nieuw (in de hand); breeding/winter leeg",
+    "maten": "lengte ca. 14–16 cm bevestigd; spanwijdte 24–28 cm ongewijzigd (B30-2); gewicht 22–34 g zichtbaar en ongewijzigd (BTO 24,7–30,9 g, VK; B30-1)",
+    "leefgebied": "GECORRIGEERD (groene wijken, kleinschalig boerenland, jonge aanplant; mijdt zeer open gebied en aaneengesloten bos; akkers alleen buiten de broedtijd)",
+    "leefwijze": "eieren, broedduur, nestjongen (+ gezin 2–3 weken), broedsels, nest, voedsel, gedrag, trek en geluid gecorrigeerd; periode bevestigd met open punt (B30-5); klimop, grotere zaden en baltsvlucht vervallen (B30-6)",
+    "geluid": "tekst gecorrigeerd naar VB; niet zichtbaar (B20-7, B30-8)",
+    "kennisprofiel": "BIJGEWERKT (summary, keyMarks[1–2], detail leeftijd en geslacht, habitat, status met aantal en trend, life met broeden en trek); keyMarks[0], caution, critical, similar, voice en basis ongewijzigd; SOV_GROENLING en BTO_GROENLING nieuw",
+    "vergelijkingen": "Groenling ↔ Sijs en Groenling ↔ Vink in beide richtingen: rollen, soorten, eerste suggestie en kiezer vóór = na",
+    "kaart": "NIET OPNIEUW GETOETST (buiten deze opdracht; data en logica ongewijzigd; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B30-1",
+    "B30-2",
+    "B30-3",
+    "B30-4",
+    "B30-5",
+    "B30-6",
+    "B30-7",
+    "B30-8",
+    "B30-9",
+    "B30-10",
+    "B30-11",
+    "B30-12",
+    "B27-8",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B30, wacht op onafhankelijke eindcontrole)",
+   "ci_b27_8": {
+    "afronding_e7a7a1f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50673739651/job/156363436330"
    }
   }
  },
