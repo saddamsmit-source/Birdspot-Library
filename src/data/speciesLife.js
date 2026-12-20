@@ -506,13 +506,13 @@ export const LIFE = Object.freeze({
  },
  "sp036": {
   "breeding": {
-   "period": "apr–aug",
+   "period": "eind maart tot in augustus",
    "nest": "Komvormig nest in dicht (doornig) struikgewas of in een boom, vaak een conifeer; erven, tuinen en boomgaarden zijn favoriet",
    "eggs": "Meestal 4–5",
    "incubation": "11–14 dagen",
    "fledging": "14–17 dagen; het gezin blijft na het uitvliegen nog 2–3 weken bijeen",
    "broods": "2, soms 3",
-   "months": "apr-aug"
+   "months": "mrt-aug"
   },
   "diet": "Zaden en bessen, onder meer zonnebloempitten en rozenbottels van hondsroos",
   "behaviour": "Niet erg territoriaal; broedt soms in losse kolonies en verdedigt dan alleen het nest. Komt graag op voedertafels. Buiten de broedtijd in groepen op voedselrijke plekken en op gezamenlijke slaapplaatsen in bosjes",

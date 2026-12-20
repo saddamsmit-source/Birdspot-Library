@@ -644,7 +644,19 @@
    "release": "HOLD",
    "basis": "e7a7a1fc17da7994c80c50553f4b1c27daeefa6b",
    "bewijs": "docs/catalogus/b30/",
-   "ci": "zie PR-checks op de B30-eind-SHA"
+   "ci": "63/64 op 37d14b2; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50682982552/job/156392562934"
+  },
+  {
+   "id": "B30-R1",
+   "bereik": "sp036",
+   "datum": "2026-12-20",
+   "dossier": "docs/catalogus/CATALOGUS_B30_SP036_2026-12-20_DRAFT.md#8",
+   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "37d14b2c773a0f3561ae06dffd03eb85bd167e8b",
+   "bewijs": "docs/catalogus/b30/r1/",
+   "wijziging": "B30-3 Mannetje: grijze tertials en geel aan de buitenste staartpennen (Naturalis); Jaarling en profiel leeftijd: sommige jonge vogels ruien volledig, ontbreken van ruigrens alleen onvoldoende (BZH); B30-5 broedperiode 'eind maart tot in augustus', months mrt-aug (Sovon, VB); B30-1 gewicht verborgen via guideReview.dimensions ['length','wingspan'] (BTO 24,7–30,9 g, 5e–95e percentiel, n=96.718)",
+   "ci": "zie PR-checks op de B30-R1-eind-SHA"
   }
  ],
  "soorten": {
@@ -1642,12 +1654,12 @@
     "status": "Merendeels standvogel, ook wintergast en doortrekker; niet op de Rode Lijst; Sovon 58.000–90.000 paren (2018–2020), winter max. 200.000–400.000, doortrek 200.000–1.000.000; broedvogels sinds 1990 significante toename <5%/jaar, laatste 12 jaar significante afname <5%/jaar; wintervogels sinds 1980 significante afname <5%/jaar, laatste 12 jaar >5%/jaar; trichomonose als waarschijnlijke (niet bewezen) oorzaak sinds 2015",
     "herkenning": "GECORRIGEERD (stevige lichte kegelsnavel, forse bouw, geel langs de handpennen en aan de buitenste staartpennen; man helder groen, vrouw grijsgroen met doffer geel; juveniel grijzer dan het vrouwtje en meer gestreept)",
     "overlap": "geel 'langs de handpennen en aan de buitenste staartpennen', snavel 'stevig/licht' en juveniel 'grijzer dan het vrouwtje en meer gestreept' gelijkgetrokken in fieldmarks, kleden, summary, keyMarks en detail; leeftijds- en geslachtscriteria BZH gelijk in jaarling en detail; test_guide_poses r.243–244 intact",
-    "kleden": "Mannetje (snavel licht i.p.v. roze, B30-4; grijze dekveren open, B30-3), Vrouwtje, Juveniel gecorrigeerd; Jaarling nieuw (in de hand); breeding/winter leeg",
-    "maten": "lengte ca. 14–16 cm bevestigd; spanwijdte 24–28 cm ongewijzigd (B30-2); gewicht 22–34 g zichtbaar en ongewijzigd (BTO 24,7–30,9 g, VK; B30-1)",
+    "kleden": "Mannetje (R1: grijze tertials, geel aan de buitenste staartpennen; snavel licht i.p.v. roze, B30-4), Vrouwtje, Juveniel gecorrigeerd; Jaarling nieuw (in de hand; R1: volledige rui bij sommige jonge vogels); breeding/winter leeg",
+    "maten": "lengte ca. 14–16 cm en spanwijdte 24–28 cm zichtbaar (B30-2); gewicht verborgen in R1 (BTO 24,7–30,9 g, 5e–95e percentiel, n=96.718; maatbesluit open, B30-1)",
     "leefgebied": "GECORRIGEERD (groene wijken, kleinschalig boerenland, jonge aanplant; mijdt zeer open gebied en aaneengesloten bos; akkers alleen buiten de broedtijd)",
-    "leefwijze": "eieren, broedduur, nestjongen (+ gezin 2–3 weken), broedsels, nest, voedsel, gedrag, trek en geluid gecorrigeerd; periode bevestigd met open punt (B30-5); klimop, grotere zaden en baltsvlucht vervallen (B30-6)",
+    "leefwijze": "eieren, broedduur, nestjongen (+ gezin 2–3 weken), broedsels, nest, voedsel, gedrag, trek en geluid gecorrigeerd; R1: periode 'eind maart tot in augustus' (Sovon, VB), maandbalk maart–augustus; klimop, grotere zaden en baltsvlucht vervallen (B30-6)",
     "geluid": "tekst gecorrigeerd naar VB; niet zichtbaar (B20-7, B30-8)",
-    "kennisprofiel": "BIJGEWERKT (summary, keyMarks[1–2], detail leeftijd en geslacht, habitat, status met aantal en trend, life met broeden en trek); keyMarks[0], caution, critical, similar, voice en basis ongewijzigd; SOV_GROENLING en BTO_GROENLING nieuw",
+    "kennisprofiel": "BIJGEWERKT (summary, keyMarks[1–2], detail leeftijd en geslacht, habitat, status met aantal en trend, life met broeden en trek); keyMarks[0], caution, critical, similar, voice en basis ongewijzigd; SOV_GROENLING en BTO_GROENLING nieuw; R1: detail leeftijd aangevuld met volledige rui",
     "vergelijkingen": "Groenling ↔ Sijs en Groenling ↔ Vink in beide richtingen: rollen, soorten, eerste suggestie en kiezer vóór = na",
     "kaart": "NIET OPNIEUW GETOETST (buiten deze opdracht; data en logica ongewijzigd; B01-8)",
     "schermcheck": "PASS lokaal 320/390",
@@ -1656,9 +1668,7 @@
    "open": [
     "B30-1",
     "B30-2",
-    "B30-3",
     "B30-4",
-    "B30-5",
     "B30-6",
     "B30-7",
     "B30-8",
@@ -1666,12 +1676,15 @@
     "B30-10",
     "B30-11",
     "B30-12",
+    "B30-13",
+    "B30-14",
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B30, wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B30-R1, wacht op onafhankelijke eindcontrole)",
    "ci_b27_8": {
-    "afronding_e7a7a1f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50673739651/job/156363436330"
+    "afronding_e7a7a1f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50673739651/job/156363436330",
+    "kandidaat_37d14b2": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50682982552/job/156392562934"
    }
   }
  },

@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `e7a7a1fc17da7994c80c50553f4b1c27daeefa6b` (B29-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp036: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Bronregister: VB_GROENLING, BZH_GROENLING en MME_GROENLING (`checked`), nieuw SOV_GROENLING en BTO_GROENLING. Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE B30**. Teller blijft 35/597 eigenaar geaccepteerd; release HOLD |
+| Status | **KANDIDAAT · TECHNISCH GETOETST · B30-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§8). Teller blijft 35/597 eigenaar geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 20-12-2026)
 
@@ -103,25 +103,47 @@ Buiten deze ronde. De 597-diff toont dat kaartdata en kaartlogica ongewijzigd zi
 | Generatoren | `build_life.py`: 301 soorten. `build_knowledge.py`: 108 profielen, 540 bronnen; `--check` gelijk aan de bron |
 | Node | 76/76 PASS bij de eerste run (geen lokale `.claude`-map in deze werkruimte) |
 | Browser | 14/14 PASS bij de eerste run, zonder herhalingen: kennisbaseline_browser, soortaudit_browser, species_data, species_detail, shared_species_detail, species_catalog_baseline, guide_search_update, lookalike_r11, f3_rev2_r01, species_redesign, season_filter, aviandra_month_map, fot_wee_ux en guide_3d_comparison. **Extra:** `test_lookalike_r09_browser.py` (Groenling-paren) faalt op het Huismus-paneel (`.sd-cmp-panel` met sp043, verwacht 1, gevonden 0). Die test faalt met dezelfde assertie ook op de basis `e7a7a1f`, dus de fout bestond al en ligt buiten deze ronde (B30-12). Testartefacten (`tests/screenshots`, `docs/fotokwaliteit/soortaudit/browser.json`) zijn teruggezet |
-| CI | zie PR-rij B30 |
+| CI | 63/64 op `37d14b2`; `species-data` r. 149 (B27-8): https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50682982552/job/156392562934 |
 
 ## 7. Open punten B30
 
 | ID | Punt | Eerstvolgende controle |
 |---|---|---|
-| B30-1 | Gewicht 22–34 g blijft zichtbaar en ongewijzigd. BTO: 27,7 ± 4,1 g, 5e–95e percentiel 24,7–30,9 g (n = 96.718 volwassen vogels, VK). MME (84–96 / 81–96 g) is onbruikbaar; VB en BZH geven geen gewicht | maatbesluit B20-1 |
+| B30-1 | Gewicht 22–34 g: **verborgen in B30-R1** (§8); maatbesluit blijft open. BTO: 27,7 ± 4,1 g, 5e–95e percentiel 24,7–30,9 g (n = 96.718 volwassen vogels, VK). MME (84–96 / 81–96 g) is onbruikbaar; VB en BZH geven geen gewicht | maatbesluit B20-1 |
 | B30-2 | Spanwijdte 24–28 cm (zonder "ca."), alleen MME gelezen; RSPB 26 cm niet opnieuw gelezen | volgende bronronde |
-| B30-3 | "Grijze vleugeldekveren" (Mannetje) staat niet in de gelezen bronnen; alleen taalkundig gecorrigeerd | handboekbron |
+| B30-3 | ~~"Grijze vleugeldekveren" (Mannetje) staat niet in de gelezen bronnen~~ **opgelost in B30-R1**: "grijze tertials" (Naturalis) | — |
 | B30-4 | Snavel: "roze" vervangen door "licht" (BZH "pale"), passend bij `keyMarks[0]` en de fotobeschrijving. Een roze tint staat niet in de gelezen bronnen | handboekbron (als roze terug moet) |
-| B30-5 | Broedperiode: VB en SOV eind maart–augustus; de app houdt "apr–aug" (maandbalk vanaf april) | eigenaarbesluit (zoals B29-5) |
-| B30-6 | "Klimop" (nest), "grotere zaden" (voedsel) en "baltsvlucht met trage vleugelslagen" (gedrag) staan niet in VB, SOV, BZH of BTO en zijn uit Leefwijze gehaald. Nestmateriaal is onbekend | bron die deze claims noemt |
+| B30-5 | ~~Broedperiode: de app hield "apr–aug"~~ **opgelost in B30-R1**: "eind maart tot in augustus" (SOV, VB); maandbalk maart–augustus | — |
+| B30-6 | "Klimop" (nest), "grotere zaden" (voedsel) en "baltsvlucht met trage vleugelslagen" (gedrag) staan niet in VB, SOV, BZH of BTO en zijn uit Leefwijze gehaald. Nestmateriaal is onbekend. **B30-R1:** Naturalis (Field characters) noemt wel een cirkelende zangvlucht van het mannetje met "remarkably slow wing beats"; de baltsvlucht is niet teruggezet (niet goedgekeurd) | eigenaarbesluit (baltsvlucht); bron (klimop, grotere zaden) |
 | B30-7 | Regio `struweel` alleen indirect (VB nest in dicht struikgewas); `agrarisch` bevestigd (SOV kleinschalig boerenland) | eigenaarbesluit |
 | B30-8 | Roep en alarmroep niet beschreven in VB; stemtekst niet zichtbaar (B20-7) | audiocontrole / B20-7 |
 | B30-9 | Europese Kanarie (VB) en Citroensijs (BZH) zijn genoemde verwarringssoorten zonder vergelijkingsblok of profielverwijzing (bewust buiten deze ronde) | vergelijkingsronde |
 | B30-10 | `nameEN` niet opnieuw tegen IOC getoetst | taxonomiecontrole |
 | B30-11 | Leesstatus: ANWB NOT TESTED | — |
-| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): ook op de B29-afronding `e7a7a1f` (run 50673739651/job/156363436330); B30-uitslag in PR-rij B30 | testherstel apart besluit |
+| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): ook op `e7a7a1f` (run 50673739651/job/156363436330) en `37d14b2` (run 50682982552/job/156392562934); R1-uitslag in PR-rij B30-R1 | testherstel apart besluit |
+| B30-13 | Naturalis beschrijft de juveniel als "brown with little green and strongly streaked"; VB als "grijzer dan vrouwtje en meer gestreept". De app volgt VB; de tekst is ongewijzigd | eigenaarbesluit |
+| B30-14 | De Overzicht-tegel toont de broedperiode als maandbereik ("maa – aug") uit `breeding.months`; de letterlijke tekst "eind maart tot in augustus" staat onder Leefwijze → Broeden. "Eind maart" op Overzicht vraagt een wijziging in de appweergave (buiten deze ronde) | eigenaarbesluit (weergave) |
 | B30-12 | `tests/test_lookalike_r09_browser.py` faalt lokaal op het Huismus-paneel, ook op de basis `e7a7a1f` (bestond al; geen onderdeel van de vaste 14 browsertests) | testherstel apart besluit |
 | B01-8 | Kaart niet opnieuw tegen GBIF getoetst | kaartherbouw |
 
-Teller: technisch getoetst **36** · eigenaar geaccepteerd 35 · 0 volledig geverifieerd. Volgende ID: sp037.
+Teller: technisch getoetst **36** · eigenaar geaccepteerd 35 · 0 volledig geverifieerd. Volgende ID: sp037 (Putter).
+
+## 8. Revisie R1 (eigenaar 20-12-2026) · B30-3, B30-5, B30-1
+
+| | |
+|---|---|
+| Opdracht | Drie goedgekeurde correcties voor sp036 in één commit; overige velden behouden |
+| Basis | `37d14b2c773a0f3561ae06dffd03eb85bd167e8b`. Lokaal = remote = PR-head; writerclaim actief; werkboom schoon |
+| Bronbewijs | **Naturalis**, Birds of Europe: *Carduelis chloris* (Greenfinch), Field characters (https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?id=131024): "Male with unstreaked green mantle, grey tertials, dark flight feathers and tail with much yellow"; "rather heavy pale conical bill" (Europa, volwassen mannetje). **Blasco-Zumeta & Heinze** 16490, Moult: postjuveniele rui vaak gedeeltelijk; bij sommige vogels uitgebreid tot alle grote dekveren, alula en tertials, "becoming in some a complete moult"; Ageing: eerstejaars met spitse staartpennen en handpendekveren met "little or no green edge and without grey tip", adult/postjuveniel zonder ruigrens. **Sovon**, Broedbiologie (https://stats.sovon.nl/stats/soort/16490): "Eileg van eind maart tot in augustus, met piek in tweede helft april en hele maand mei". **Vogelbescherming**, Broeden: "Broedt van eind maart tot in augustus". **BTO** BirdFacts Greenfinch (https://www.bto.org/learn/about-birds/birdfacts/greenfinch), biometrie: alle volwassen vogels 27,7 ± 4,1 g; 5e–95e percentiel 24,7–30,9 g, n = 96.718; gewogen levende vogels uit de BTO-ringregeling (Brits-Iers; de pagina noemt het gebied niet apart bij de gewichten) |
+| 1 · B30-3 `plumage.adult_m` (Mannetje) | OUD: "Helder geelgroen; opvallende gele randen langs de handpennen en gele buitenste staartpennen; grijze vleugeldekveren; stevige lichte snavel". NIEUW: "Helder geelgroen; opvallende gele randen langs de handpennen en **geel aan de buitenste staartpennen**; **grijze tertials**; stevige lichte snavel". De lichte kegelsnavel blijft |
+| 1 · `plumage.jaarling` (Jaarling) en profiel `detail[0]` (Meer kenmerken → leeftijd) | Toegevoegd in beide: "Sommige jonge vogels ruien volledig; het ontbreken van een ruigrens is daarom op zichzelf onvoldoende om een vogel als volwassen te herkennen." De beperking blijft staan: "In de hand, aanvullend" (Jaarling) en "Dit vraagt zicht op de veren of een vogel in de hand" (profiel) |
+| 2 · B30-5 Leefwijze `period` + `months` | `tools/species/species_life.json`: `period` "apr–aug" → "eind maart tot in augustus"; expliciet `months` "mrt-aug". Dat veld wordt al gebruikt bij soorten met een tekstperiode, zoals sp021 en sp030, omdat `build_life.py` geen tekst omzet. Gegenereerd met `python3 tools/species/build_life.py` (301 soorten). Eieren, broedduur, nestjongen, broedsels en nest ongewijzigd |
+| 3 · B30-1 gewicht (Overzicht) | Verborgen via de bestaande instelling `guideReview.dimensions` = ['length', 'wingspan'] (`dimensionTiles`, detailSections.js), zoals bij de Vink (B29-R1). Nieuw `guideReview` voor sp036: datum 20-12-2026; `similarSexes: false` (gelijk aan het vorige gedrag zonder `guideReview`: geen badge "Man en vrouw lijken op elkaar"); vijf bronnen (VB, BZH, Sovon, Naturalis, BTO); notitie met het BTO-bereik. `size.weight` blijft in de data ("22–34 g"). Het maatbesluit blijft open (B20-1) |
+| 597-vergelijking t.o.v. `37d14b2` (`b30/r1/diff597.json`) | 597 = 597. Soortrecord sp036: `plumage.adult_m`, `plumage.jaarling`, `guideReview.date/similarSexes/dimensions/sources/note`. Leefwijze sp036 (`period`, `months`). Profiel sp036: `detail`. Bronregister, vergelijkingsdata, suggesties (0/597) en kaart gelijk |
+| Schermbewijs 320/390 (`b30/r1/voor`, `b30/r1/na`) | Route: Soorten → zoeken "Groenling" → lijstrij sp036 (`b30/r1/script/capture.py`). **Overzicht**: de tegels gaan van "Lengte ca. 14–16 cm · Spanwijdte 24–28 cm · Gewicht 22–34 g · Broedperiode apr – aug" naar "Lengte ca. 14–16 cm · Spanwijdte 24–28 cm · Broedperiode maa – aug". De paneeltekst verschilt alleen in die tegels; geen badge "Man en vrouw lijken op elkaar". **Herkenning**: Mannetje toont "geel aan de buitenste staartpennen; grijze tertials; stevige lichte snavel". Jaarling en Meer kenmerken (leeftijd) tonen de zin over volledige rui. Overige kaarten zijn vóór = na. **Leefwijze → Broeden**: "apr–aug" → "eind maart tot in augustus"; de broedtegels (eieren, broedduur, jongen in nest, broedsels) zijn vóór = na; de maandbalk toont nu "Gebruikelijke broedperiode · maart, april, mei, juni, juli, augustus". Overzicht en Leefwijze tonen daarmee dezelfde periode, maart t/m augustus. De Overzicht-tegel geeft alleen maanden weer (B30-14). **Waar**: vóór = na. 0 paginafouten; geen overloop |
+| Vergelijkingen | Groenling ↔ Sijs en Groenling ↔ Vink in beide richtingen op 320/390: rollen, getoonde soorten, eerste suggestie en kiezer zijn vóór = na |
+| WebFetch | Geen lokale instelling in deze werkruimte (`.claude/` ontbreekt). De eerder in deze sessie toegestane hosts werkten zonder nieuwe vraag: www.blascozumeta.com, stats.sovon.nl, www.vogelbescherming.nl, www.bto.org. Nieuw host: **birds-europe.linnaeus.naturalis.nl** (Naturalis), geopend zonder blokkade. De URL is gevonden via WebSearch |
+| Generator | `build_life.py`: 301 soorten. `build_knowledge.py --check`: 108 profielen, 540 bronnen, gelijk aan de bron |
+| Node | 76/76 PASS bij de eerste run |
+| Browser | 13/14 PASS in één sequentiële reeks: kennisbaseline_browser, soortaudit_browser, species_data, species_detail, shared_species_detail, species_catalog_baseline, guide_search_update, lookalike_r11, f3_rev2_r01, species_redesign, season_filter, fot_wee_ux en guide_3d_comparison. `aviandra_month_map` faalde op de bekende flake (r. 106: scrollpositie na Vogelfotografie → terug), in de reeks én bij één losse herhaling; op de basis `37d14b2` slaagde een losse run. De test opent sp036 niet (standaardsoort, sp026, sp007, sp029, sp130, sp030, sp067, sp031) en de 597-diff toont voor die soorten geen wijziging. Er is geen verband met deze ronde; het staat open als bekende flake (zie B23, B26–B28). CI draait dezelfde test in `species-data`. Testartefacten zijn teruggezet |
+| CI | zie PR-rij B30-R1 |

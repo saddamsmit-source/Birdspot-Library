@@ -17216,7 +17216,7 @@ const DATA = {
    ],
    "detail": [
     {
-     "text": "Juvenielen lijken op een vrouwtje, maar zijn grijzer en doffer en boven en onder gestreept. Eerstejaars hebben tot het tweede voorjaar spitse staartpennen en vaak een ruigrens in de grote vleugeldekveren; hun handpendekveren hebben weinig of geen groene rand en geen grijze punt. Volwassen vogels hebben geen ruigrens en handpendekveren met een groene rand en grijze punt. Dit vraagt zicht op de veren of een vogel in de hand.",
+     "text": "Juvenielen lijken op een vrouwtje, maar zijn grijzer en doffer en boven en onder gestreept. Eerstejaars hebben tot het tweede voorjaar spitse staartpennen en vaak een ruigrens in de grote vleugeldekveren; hun handpendekveren hebben weinig of geen groene rand en geen grijze punt. Volwassen vogels hebben geen ruigrens en handpendekveren met een groene rand en grijze punt. Sommige jonge vogels ruien volledig; het ontbreken van een ruigrens is daarom op zichzelf onvoldoende om een vogel als volwassen te herkennen. Dit vraagt zicht op de veren of een vogel in de hand.",
      "sources": [
       "VB_GROENLING",
       "BZH_GROENLING"
