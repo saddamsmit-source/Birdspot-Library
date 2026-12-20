@@ -1,0 +1,83 @@
+{
+ "aantal_voor": 597,
+ "aantal_na": 597,
+ "soortrecords_gewijzigd": [
+  "sp035"
+ ],
+ "leefwijze_gelijk": false,
+ "leefwijze_gewijzigd": [
+  "sp035"
+ ],
+ "kennisprofielen_gelijk": false,
+ "kennisprofielen_gewijzigd": [
+  "sp035"
+ ],
+ "profielvelden_per_soort": {
+  "sp035": [
+   "summary",
+   "keyMarks",
+   "detail",
+   "habitat",
+   "status",
+   "life"
+  ]
+ },
+ "vergelijkingsdata_gelijk": true,
+ "suggesties_gewijzigd": [],
+ "suggesties_fout": null,
+ "kaart_gelijk": true,
+ "sp022_suggesties": [
+  "sp024",
+  "sp025",
+  "sp027"
+ ],
+ "sp024_suggesties": [
+  "sp022"
+ ],
+ "sp025_suggesties": [
+  "sp022"
+ ],
+ "sp032_suggesties_voor": [
+  "sp031",
+  "sp033"
+ ],
+ "sp032_suggesties": [
+  "sp031",
+  "sp033"
+ ],
+ "sp031_suggesties": [
+  "sp032",
+  "sp033"
+ ],
+ "sp031_suggesties_voor": [
+  "sp032",
+  "sp033"
+ ],
+ "bronregister_gewijzigd": [
+  "VB_VINK",
+  "BZH_VINK",
+  "SOV_VINK",
+  "BTO_VINK"
+ ],
+ "velden_per_soort": {
+  "sp035": [
+   "fieldmarks",
+   "plumage.adult_m",
+   "plumage.adult_f",
+   "plumage.juv",
+   "plumage.jaarling",
+   "distribution"
+  ]
+ },
+ "leefwijzevelden_per_soort": {
+  "sp035": [
+   "behaviour",
+   "diet",
+   "fledging",
+   "incubation",
+   "migration",
+   "nest",
+   "voice"
+  ]
+ }
+}

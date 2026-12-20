@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 34,
+  "behandeld": 35,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 34,
-  "technisch_getoetst": 34,
+  "behandeld_met_open_inhoudspunten": 35,
+  "technisch_getoetst": 35,
   "eigenaar_geaccepteerd": 34,
-  "volgende_id": "sp035"
+  "volgende_id": "sp036"
  },
  "batches": [
   {
@@ -609,6 +609,17 @@
    "wijziging": "B28-9: kennisprofiel sp034 summary — kop licht; veel Nederlandse Staartmezen met brede donkere zijkruinstrepen; ook vrijwel witkoppige vogels (Sovon, Buiten broedtijd)",
    "ci": "63/64 op aaf5a136d20916ddb28cd96e8e95ce1081b62244; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50529725106/job/155913278433; eenmalige uitzondering alleen voor catalogusacceptatie van deze commit",
    "akkoord": "eigenaar 20-12-2026"
+  },
+  {
+   "id": "B29",
+   "bereik": "sp035",
+   "datum": "2026-12-20",
+   "dossier": "docs/catalogus/CATALOGUS_B29_SP035_2026-12-20_DRAFT.md",
+   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "5528cc236446f6b5d74f6b06ed2e59f8b9368854",
+   "bewijs": "docs/catalogus/b29/",
+   "ci": "zie PR-checks op de B29-eind-SHA; CI-uitzondering van B28-R2 geldt hier niet"
   }
  ],
  "soorten": {
@@ -1563,6 +1574,39 @@
     "kandidaat_aaf5a13": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50529725106/job/155913278433",
     "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van aaf5a136d20916ddb28cd96e8e95ce1081b62244 (eigenaar 20-12-2026); testherstel open"
    }
+  },
+  "sp035": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2494422 Fringilla coelebs Linnaeus, 1758, ACCEPTED, Fringillidae)",
+    "status": "Standvogel, ook wintergast en doortrekker; niet op de Rode Lijst; Sovon 400.000–500.000 paren (2018–2020), winter max. 1–2 miljoen, doortrek >1 miljoen; broedvogeltrend sinds 1990 en laatste 12 jaar significante toename <5%/jaar; wintertrend sinds 1980 significante afname, laatste 12 jaar geen significante verandering",
+    "herkenning": "GECORRIGEERD (twee lichte vleugelstrepen, witte buitenste staartpennen, korte kegelsnavel; man blauwgrijze kruin en nek, roze- tot oranjerode borst en wangen, winter doffer; vrouwtje lijkt op vrouwtje Huismus)",
+    "overlap": "borstkleur in fieldmarks, adult_m, summary en keyMarks gelijkgetrokken ('roze- tot oranjerode borst en wangen'); breeding/winter ongewijzigd via seasonal_plumage.json (B29-11); 'twee lichte vleugelstrepen' overal gelijk (test_guide_poses r.241); nest Leefwijze = profiel",
+    "kleden": "Mannetje, Vrouwtje, Juveniel (geslacht niet zeker), Jaarling nieuw (ruigrens, staartpunten; in de hand); Broedkleed/Winterkleed ongewijzigd (snavelkleur B29-4, borstformulering B29-11)",
+    "maten": "lengte ca. 14–16 cm en spanwijdte ca. 25–28 cm bevestigd; gewicht 18–29 g zichtbaar zonder bron (B29-1)",
+    "leefgebied": "GECORRIGEERD (allerlei landschappen met bomen; dichtheid hoogst in bosrijke gebieden op de hoge gronden; 'akkers' als broedhabitat vervallen)",
+    "leefwijze": "broedduur, nestjongen (+ familie 20–35 d), nest, voedsel, gedrag, trek en geluid gecorrigeerd; periode, eieren en broedsels bevestigd (B29-5)",
+    "geluid": "tekst gecorrigeerd naar VB; niet zichtbaar (B20-7, B29-8)",
+    "kennisprofiel": "BIJGEWERKT (summary, keyMarks[1], detail[1], habitat, status met aantal en trend, life); caution, critical, similar, voice en basis ongewijzigd; SOV_VINK en BTO_VINK nieuw",
+    "vergelijkingen": "Vink ↔ Huismus, Groenling, Goudvink, Appelvink in beide richtingen: data vóór = na; schermen ≤ 1/255",
+    "kaart": "NIET OPNIEUW GETOETST (buiten deze opdracht; data en logica ongewijzigd; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B29-1",
+    "B29-2",
+    "B29-3",
+    "B29-4",
+    "B29-5",
+    "B29-6",
+    "B29-7",
+    "B29-8",
+    "B29-9",
+    "B29-10",
+    "B29-11",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B29, wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [

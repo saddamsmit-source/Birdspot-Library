@@ -1155,7 +1155,7 @@ const DATA = {
    "edition": "Online geraadpleegd 11-11-2026",
    "scope": "Nederland",
    "confirms": "herkenning, geslacht, vleugelstrepen, maten en zang",
-   "checked": "2026-11-11",
+   "checked": "2026-12-20",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -1706,7 +1706,7 @@ const DATA = {
    "edition": "Online geraadpleegd 11-11-2026",
    "scope": "Europa",
    "confirms": "lengte, leeftijd, geslacht, kleed en vergelijkbare soorten",
-   "checked": "2026-11-11",
+   "checked": "2026-12-20",
    "certainty": "hoog",
    "publisher": "Javier Blasco-Zumeta & Gerd-Michael Heinze"
   },
@@ -5898,6 +5898,28 @@ const DATA = {
    "scope": "Verenigd Koninkrijk",
    "confirms": "gewicht en vleugellengte (ringgegevens), legsel, broedduur, nestjongenperiode, coöperatief broeden, familiegroepen, nestbouw van korstmos en spinrag met veren",
    "checked": "2026-12-19",
+   "certainty": "hoog",
+   "publisher": "British Trust for Ornithology"
+  },
+  "SOV_VINK": {
+   "register": "NL01",
+   "label": "Sovon — Vink",
+   "url": "https://stats.sovon.nl/stats/soort/16360/",
+   "edition": "online bron, geraadpleegd 20-12-2026 (B29)",
+   "scope": "Nederland",
+   "confirms": "verspreiding broedtijd en buiten broedtijd, aantallen, broedvogel- en wintertrend, broedbiologie",
+   "checked": "2026-12-20",
+   "certainty": "hoog",
+   "publisher": "Sovon Vogelonderzoek Nederland"
+  },
+  "BTO_VINK": {
+   "register": "EU · Verenigd Koninkrijk",
+   "label": "BTO BirdFacts — Chaffinch",
+   "url": "https://www.bto.org/understanding-birds/birdfacts/chaffinch",
+   "edition": "online bron, geraadpleegd 20-12-2026 (B29)",
+   "scope": "Verenigd Koninkrijk",
+   "confirms": "gewicht en vleugellengte (ringgegevens), legsel, broedduur, nestjongenperiode, gemengde wintergroepen met andere vinken",
+   "checked": "2026-12-20",
    "certainty": "hoog",
    "publisher": "British Trust for Ornithology"
   }
@@ -16847,7 +16869,7 @@ const DATA = {
   },
   "sp035": {
    "summary": {
-    "text": "Let bij beide geslachten op twee lichte vleugelstrepen. Bij een mannetje vallen de blauwgrijze kruin en rozerode borst op.",
+    "text": "Let bij beide geslachten op de twee lichte vleugelstrepen en de witte buitenste staartpennen. Een mannetje in broedkleed heeft een blauwgrijze kruin en nek en een roze- tot oranjerode borst en wangen.",
     "sources": [
      "VB_VINK",
      "BZH_VINK"
@@ -16863,7 +16885,7 @@ const DATA = {
      "reliability": "ondersteunend"
     },
     {
-     "text": "Mannetje in broedkleed met blauwgrijze kruin en rozerode borst en wangen.",
+     "text": "Mannetje in broedkleed met blauwgrijze kruin en nek en roze- tot oranjerode borst en wangen; in de winter doffer.",
      "sources": [
       "VB_VINK",
       "BZH_VINK"
@@ -16965,7 +16987,7 @@ const DATA = {
      "topic": "variatie"
     },
     {
-     "text": "Juvenielen lijken op vrouwtjes en hebben vers verenkleed. Voor nauwkeurige leeftijdsbepaling is zicht op de veren nodig.",
+     "text": "Juvenielen lijken op vrouwtjes, met vers verenkleed en spitse staartpunten; hun geslacht is op het kleed niet zeker te bepalen. Eerstejaars hebben tot het tweede voorjaar een ruigrens in de vleugel; volwassen vogels niet, en hun staartpunten zijn meer afgerond. Dit vraagt zicht op de veren of een vogel in de hand.",
      "sources": [
       "BZH_VINK"
      ],
@@ -17023,9 +17045,10 @@ const DATA = {
    },
    "habitat": [
     {
-     "text": "Bossen, boomrijke tuinen en parken.",
+     "text": "Broedt in allerlei landschappen zolang er bomen zijn: bossen, parken, tuinen en groene wijken. De dichtheid is het hoogst in de bosrijke gebieden op de hoge gronden; meer in het oosten van het land.",
      "sources": [
-      "VB_VINK"
+      "VB_VINK",
+      "SOV_VINK"
      ],
      "kind": "nederland"
     }
@@ -17037,15 +17060,47 @@ const DATA = {
       "VB_VINK"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "400.000–500.000 broedparen (2018–2020); in de winter maximaal 1–2 miljoen vogels (2012/13–2014/15) en als doortrekker meer dan 1 miljoen (2007/08–2011/12). Niet op de Rode Lijst.",
+     "sources": [
+      "SOV_VINK",
+      "VB_VINK"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1990 en over de laatste twaalf jaar een significante toename van minder dan 5% per jaar. Wintervogels: sinds 1980 een significante afname van minder dan 5% per jaar, de laatste twaalf jaar geen significante verandering. In de twintigste eeuw nam de stand sterk toe door grootschalige bosaanplant.",
+     "sources": [
+      "SOV_VINK",
+      "VB_VINK"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "text": "Eet onder meer zaden en zachte plantendelen.",
+     "text": "Eet zaden en zachte plantendelen, in het najaar veel beukennootjes op de grond; in het broedseizoen insecten.",
      "sources": [
       "VB_VINK"
      ],
      "kind": "voedsel"
+    },
+    {
+     "text": "Bouwt een komnest van mos en gras, bekleed met dierenhaar en veren, goed verborgen tegen een dikke tak of diep in een struik. Meestal 4–5 eieren; één tot twee broedsels, maar een tweede broedsel is eerder uitzondering dan regel.",
+     "sources": [
+      "VB_VINK",
+      "SOV_VINK"
+     ],
+     "kind": "broeden"
+    },
+    {
+     "text": "De meeste Nederlandse Vinken blijven het hele jaar; een deel trekt naar het zuiden. Vogels uit Noord- en Noordoost-Europa trekken overdag in groepen door, van half september tot eind november en vooral in oktober.",
+     "sources": [
+      "VB_VINK",
+      "SOV_VINK"
+     ],
+     "kind": "trek"
     }
    ],
    "discrepancies": [],
