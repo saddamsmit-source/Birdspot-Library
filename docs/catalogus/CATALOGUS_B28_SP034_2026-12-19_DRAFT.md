@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `a9bfa76d6955a3a7db191054f3fa69f154bfabe4` (B27-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp034: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Bronregister: de vier Staartmees-sleutels (metadata) en nieuw `BTO_STAARTMEES`. Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **KANDIDAAT · TECHNISCH GETOETST · B28-R2 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§9). Teller blijft 33/597 eigenaar geaccepteerd; release HOLD |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B28-R2 `aaf5a136d20916ddb28cd96e8e95ce1081b62244` (eigenaar 20-12-2026, na onafhankelijke eindcontrole; §10). CI 63/64 met eenmalige uitzondering voor deze commit (B27-8). 34/597 geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 19-12-2026)
 
@@ -101,7 +101,7 @@ Buiten deze ronde: data en logica ongewijzigd (597-diff: kaart gelijk). De kaart
 | B28-6 | `nameEN` en wetenschappelijke naam niet opnieuw tegen IOC getoetst | taxonomiecontrole |
 | B28-7 | Leesstatus: ANWB NOT TESTED | — |
 | B28-8 | Gedragsdetails (coöperatief broeden, gemengde wintergroepen) en nestmateriaal (spinrag, veren) alleen uit VK-bron (BTO) | NL-bron |
-| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): ook op `c814e70` (run 50413156109/job/155552384523) en `26a3a29` (run 50522298689/job/155890135336); R2-run in PR-rij B28-R2 | testherstel apart besluit |
+| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): ook op `c814e70` (run 50413156109/job/155552384523) en `26a3a29` (run 50522298689/job/155890135336); en `aaf5a13` (run 50529725106/job/155913278433) | testherstel apart besluit |
 | B28-9 | ~~Profiel `summary` noemt nog "een witte kop met brede zwarte zijkruinstrepen"~~ **opgelost in B28-R2** (§9) | — |
 | B01-8 | Kaart niet opnieuw tegen GBIF getoetst | kaartherbouw |
 
@@ -142,4 +142,18 @@ Teller: technisch getoetst **34** · eigenaar geaccepteerd 33 · 0 volledig geve
 | Schermbewijs 320/390 (`b28/r2/voor`, `b28/r2/na`) | Route: Soorten → zoeken "Staartmees" → lijstrij sp034 → Herkenning → Meer kenmerken. Na: nieuwe samenvatting zichtbaar, oude formulering weg. De samenvatting sluit aan op het kernkenmerk eronder ("Lichte kop, bij veel Nederlandse vogels met brede donkere zijkruinstrepen; er komen ook vogels met een (vrijwel) geheel witte kop voor"). Overige kaarten en tabbladen vóór = na. Vergelijking Staartmees ↔ Zwarte Mees in beide richtingen: data gelijk. 0 paginafouten; overloop vóór = na |
 | Node | 76/76 PASS |
 | Browser | 14/14 PASS. `aviandra_month_map` faalde in de reeks op de bekende flake (r. 106, Boerenzwaluw-dialoog) en slaagde bij de eerste losse herhaling |
-| CI | zie PR-rij B28-R2 |
+| CI | 63/64 op `aaf5a136d20916ddb28cd96e8e95ce1081b62244`; `species-data` r. 149 (B27-8): https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50529725106/job/155913278433 |
+
+## 10. Eigenaarakkoord B28 (20-12-2026)
+
+| | |
+|---|---|
+| Besluit | Eigenaar accepteert B28 sp034 Staartmees, inclusief R1 en R2, als **cataloguscheckpoint** op `aaf5a136d20916ddb28cd96e8e95ce1081b62244` na de onafhankelijke eindcontrole van B28-R2 |
+| Gecontroleerd vóór vastleggen | Lokaal = remote = PR-head #490 = `aaf5a136d20916ddb28cd96e8e95ce1081b62244`; writerclaim Claude actief, alleen deze tak; werkboom schoon |
+| CI-uitzondering | GitHub 63/64 op `aaf5a136d20916ddb28cd96e8e95ce1081b62244`. De eigenaar staat 63/64 **eenmalig en uitsluitend toe voor de catalogusacceptatie van deze commit**. De uitzondering geldt niet voor latere commits, appintegratie of release |
+| B27-8 (open) | `species-data` faalt op `tests/test_personal_guide.py` r. 149 (thumbnail sp092 Kuifeend). B28-runs: `c814e70` https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50413156109/job/155552384523 · `26a3a29` https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50522298689/job/155890135336 · `aaf5a13` https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50529725106/job/155913278433. Testherstel blijft open (apart besluit) |
+| B28-9 | Opgelost in B28-R2 (§9) |
+| Open (gedocumenteerd) | B28-1 t/m B28-8, B27-8 en B01-8 |
+| App | sp034 in de wachtrij voor de volgende geautoriseerde appintegratie (met sp023–sp033). Geen appintegratie in deze ronde |
+| Teller | **34/597 eigenaar geaccepteerd** · 0 volledig geverifieerd · release HOLD |
+| Datawijziging | geen |

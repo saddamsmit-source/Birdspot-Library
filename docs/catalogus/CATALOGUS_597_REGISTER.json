@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 34,
   "technisch_getoetst": 34,
-  "eigenaar_geaccepteerd": 33,
+  "eigenaar_geaccepteerd": 34,
   "volgende_id": "sp035"
  },
  "batches": [
@@ -577,35 +577,38 @@
    "bereik": "sp034",
    "datum": "2026-12-19",
    "dossier": "docs/catalogus/CATALOGUS_B28_SP034_2026-12-19_DRAFT.md",
-   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 20-12-2026, na onafhankelijke eindcontrole van B28-R2 op aaf5a136d20916ddb28cd96e8e95ce1081b62244)",
    "release": "HOLD",
    "basis": "a9bfa76d6955a3a7db191054f3fa69f154bfabe4",
    "bewijs": "docs/catalogus/b28/",
-   "ci": "63/64 op c814e70; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50413156109/job/155552384523"
+   "ci": "63/64 op c814e70; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50413156109/job/155552384523",
+   "akkoord": "eigenaar 20-12-2026"
   },
   {
    "id": "B28-R1",
    "bereik": "sp034",
    "datum": "2026-12-19",
    "dossier": "docs/catalogus/CATALOGUS_B28_SP034_2026-12-19_DRAFT.md#8",
-   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 20-12-2026, na onafhankelijke eindcontrole van B28-R2 op aaf5a136d20916ddb28cd96e8e95ce1081b62244)",
    "release": "HOLD",
    "basis": "c814e70cfedb4cd166a0967a39927fa594c2ce30",
    "bewijs": "docs/catalogus/b28/r1/",
    "wijziging": "Herkenning: zijkruinstrepen als kenmerk van veel Nederlandse vogels, ruimte voor witkoppige vogels (Sovon Buiten broedtijd); Broeden: na uitvliegen nog minstens twee weken gevoerd (Sovon Broedbiologie), mos als nestmateriaal (RSPB, Britse context)",
-   "ci": "63/64 op 26a3a29; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50522298689/job/155890135336"
+   "ci": "63/64 op 26a3a29; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50522298689/job/155890135336",
+   "akkoord": "eigenaar 20-12-2026"
   },
   {
    "id": "B28-R2",
    "bereik": "sp034",
    "datum": "2026-12-19",
    "dossier": "docs/catalogus/CATALOGUS_B28_SP034_2026-12-19_DRAFT.md#9",
-   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 20-12-2026, na onafhankelijke eindcontrole van B28-R2 op aaf5a136d20916ddb28cd96e8e95ce1081b62244)",
    "release": "HOLD",
    "basis": "26a3a295e126cb3028edd04a04d3b09635a49fd9",
    "bewijs": "docs/catalogus/b28/r2/",
    "wijziging": "B28-9: kennisprofiel sp034 summary — kop licht; veel Nederlandse Staartmezen met brede donkere zijkruinstrepen; ook vrijwel witkoppige vogels (Sovon, Buiten broedtijd)",
-   "ci": "zie PR-checks op de B28-R2-eind-SHA"
+   "ci": "63/64 op aaf5a136d20916ddb28cd96e8e95ce1081b62244; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50529725106/job/155913278433; eenmalige uitzondering alleen voor catalogusacceptatie van deze commit",
+   "akkoord": "eigenaar 20-12-2026"
   }
  ],
  "soorten": {
@@ -1553,10 +1556,12 @@
     "B28-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B28-R2, wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B28-R2 op aaf5a136d20916ddb28cd96e8e95ce1081b62244, eigenaar 20-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
     "kandidaat_c814e70": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50413156109/job/155552384523",
-    "kandidaat_26a3a29": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50522298689/job/155890135336"
+    "kandidaat_26a3a29": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50522298689/job/155890135336",
+    "kandidaat_aaf5a13": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50529725106/job/155913278433",
+    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van aaf5a136d20916ddb28cd96e8e95ce1081b62244 (eigenaar 20-12-2026); testherstel open"
    }
   }
  },
@@ -1761,6 +1766,11 @@
    "datum": "2026-12-18",
    "punt": "B27-afronding",
    "besluit": "B27 sp033 Kuifmees (met R1 en R2) geaccepteerd als cataloguscheckpoint op 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be na onafhankelijke eindcontrole. CI 63/64 toegestaan uitsluitend voor de catalogusacceptatie van deze commit; species-data-fout test_personal_guide r.149 blijft open als B27-8 (testherstel apart besluit). B27-9 opgelost. sp033 in de wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-20",
+   "punt": "B28-afronding",
+   "besluit": "B28 sp034 Staartmees (met R1 en R2) geaccepteerd als cataloguscheckpoint op aaf5a136d20916ddb28cd96e8e95ce1081b62244 na onafhankelijke eindcontrole. CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van deze commit; species-data-fout test_personal_guide r.149 blijft open als B27-8 (testherstel apart besluit). B28-9 opgelost. sp034 in de wachtrij voor de volgende geautoriseerde appintegratie"
   }
  ],
  "vast_testadres": {
@@ -1782,7 +1792,8 @@
   "sp030",
   "sp031",
   "sp032",
-  "sp033"
+  "sp033",
+  "sp034"
  ],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032 en sp033 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032, sp033 en sp034 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
 }
