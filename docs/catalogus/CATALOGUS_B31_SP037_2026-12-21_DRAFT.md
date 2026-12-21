@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `682671f599e0fa7b64c3deaa02bd6521d2310b61` (B30-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp037: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Bronregister: VB_PUTTER en BZH_PUTTER (`checked`), nieuw SOV_PUTTER, NAT_PUTTER, BTO_PUTTER en MME_PUTTER. Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **KANDIDAAT · TECHNISCH GETOETST · B31-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§8). Teller blijft 36/597 eigenaar geaccepteerd; release HOLD |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B31-R1 `85a8458544878f5b5465716a615970fb66ab408d` (eigenaar 21-12-2026, na onafhankelijke eindcontrole; §9). CI 63/64 met eenmalige uitzondering voor deze commit (B27-8). 37/597 geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 21-12-2026)
 
@@ -121,7 +121,7 @@ Buiten deze ronde. De 597-diff toont dat kaartdata en kaartlogica ongewijzigd zi
 | B31-10 | `nameEN` niet tegen IOC getoetst | taxonomiecontrole |
 | B31-11 | VB_SIJS (in `critical.other`: "andere koptekening en meestal meer zichtbare flankstreping") niet opnieuw gelezen | toets bij Sijs (sp038) |
 | B31-12 | Leesstatus: ANWB NOT TESTED | — |
-| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): ook op `682671f` (run 50776556206/job/156692032300) en `9992e39` (run 50781441035/job/156708566024); R1-uitslag in PR-rij B31-R1 | testherstel apart besluit |
+| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): ook op `682671f` (run 50776556206/job/156692032300), `9992e39` (run 50781441035/job/156708566024) en `85a8458` (run 50808847020/job/156801441616) | testherstel apart besluit |
 | B30-12 | `tests/test_lookalike_r09_browser.py` faalt lokaal op het Huismus-paneel (bestaand) | testherstel apart besluit |
 | B01-8 | Kaart niet opnieuw tegen GBIF getoetst | kaartherbouw |
 
@@ -147,4 +147,16 @@ Na B31-R1 open: B31-4 t/m B31-7, B31-9 t/m B31-12, B27-8, B30-12 en B01-8.
 | Generator | `build_life.py`: 301 soorten. `build_knowledge.py --check`: 108 profielen, 544 bronnen, gelijk aan de bron |
 | Node | 76/76 PASS bij de eerste run |
 | Browser | 14/14 PASS. 13 bij de eerste run in één sequentiële reeks: kennisbaseline_browser, soortaudit_browser, species_data, species_detail, shared_species_detail, species_catalog_baseline, guide_search_update, lookalike_r11, f3_rev2_r01, species_redesign, season_filter, fot_wee_ux en guide_3d_comparison. `aviandra_month_map` faalde in de reeks op de bekende flake (r. 106: scrollpositie na Vogelfotografie; opent sp037 niet) en slaagde bij één losse herhaling. Testartefacten zijn teruggezet |
-| CI | zie PR-rij B31-R1 |
+| CI | 63/64 op `85a8458544878f5b5465716a615970fb66ab408d`: `species-data` r. 149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50808847020/job/156801441616; overige 63 geslaagd zonder herhaling |
+
+## 9. Eigenaarakkoord B31 (21-12-2026)
+
+| | |
+|---|---|
+| Besluit | Eigenaar accepteert B31 sp037 Putter, inclusief R1, als **cataloguscheckpoint** op `85a8458544878f5b5465716a615970fb66ab408d` na de onafhankelijke eindcontrole van B31-R1 |
+| Gecontroleerd vóór vastleggen | Lokaal = remote = PR-head #490 = `85a8458544878f5b5465716a615970fb66ab408d`; writerclaim Claude actief, alleen deze tak; werkboom schoon |
+| CI-uitzondering | GitHub 63/64 op `85a8458544878f5b5465716a615970fb66ab408d`. De eigenaar staat 63/64 **eenmalig en uitsluitend toe voor de catalogusacceptatie van deze commit**. De uitzondering geldt niet voor latere commits, appintegratie of release |
+| B27-8 (open) | `species-data` faalt op `tests/test_personal_guide.py` r. 149 (thumbnail sp092 Kuifeend). B31-runs: `9992e39` https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50781441035/job/156708566024 · `85a8458` https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50808847020/job/156801441616. Testherstel blijft open (apart besluit) |
+| Opgelost | B31-1 (spanwijdte 21–26 cm, MME), B31-2 (gewicht 14–19 g zichtbaar, MME voor beide geslachten), B31-3 (broedduur 11–13 dagen, Sovon) en B31-8 (Putter ↔ Sijs: "zonder rood masker", "brede gele vleugelband"), alle in B31-R1 (§8) |
+| Open (behouden) | B31-4, B31-5, B31-6, B31-7, B31-9, B31-10, B31-11, B31-12, B27-8, B30-12 en B01-8 |
+| App | sp037 in de wachtrij voor de volgende geautoriseerde appintegratie (met sp023–sp036). Geen appintegratie in deze ronde |

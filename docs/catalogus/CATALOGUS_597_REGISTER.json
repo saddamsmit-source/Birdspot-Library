@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 37,
   "technisch_getoetst": 37,
-  "eigenaar_geaccepteerd": 36,
+  "eigenaar_geaccepteerd": 37,
   "volgende_id": "sp038"
  },
  "batches": [
@@ -665,23 +665,25 @@
    "bereik": "sp037",
    "datum": "2026-12-21",
    "dossier": "docs/catalogus/CATALOGUS_B31_SP037_2026-12-21_DRAFT.md",
-   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 21-12-2026, na onafhankelijke eindcontrole van B31-R1 op 85a8458544878f5b5465716a615970fb66ab408d)",
    "release": "HOLD",
    "basis": "682671f599e0fa7b64c3deaa02bd6521d2310b61",
    "bewijs": "docs/catalogus/b31/",
-   "ci": "63/64 op 9992e39; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50781441035/job/156708566024; mobile-field-qa 1× herhaald → geslaagd"
+   "ci": "63/64 op 9992e39; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50781441035/job/156708566024; mobile-field-qa 1× herhaald → geslaagd",
+   "akkoord": "eigenaar 21-12-2026"
   },
   {
    "id": "B31-R1",
    "bereik": "sp037",
    "datum": "2026-12-21",
    "dossier": "docs/catalogus/CATALOGUS_B31_SP037_2026-12-21_DRAFT.md#8",
-   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 21-12-2026, na onafhankelijke eindcontrole van B31-R1 op 85a8458544878f5b5465716a615970fb66ab408d)",
    "release": "HOLD",
    "basis": "9992e3986d655315806a780a5b8e3cc38bba5b6c",
    "bewijs": "docs/catalogus/b31/r1/",
    "wijziging": "B31-3 broedduur 11–13 dagen (Sovon; VB 9–12, BTO 12–14 in dossier); B31-1 spanwijdte 21–26 cm (MME); B31-2 gewicht 14–19 g zichtbaar met MME als bron voor beide geslachten (BTO 14–18 g 5e–95e percentiel, n=22.144, in dossier); B31-8 Putter ↔ Sijs: 'zonder rood masker' en 'brede gele vleugelband' (5 velden in 2 blokken)",
-   "ci": "zie PR-checks op de B31-R1-eind-SHA"
+   "ci": "63/64 op 85a8458544878f5b5465716a615970fb66ab408d; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50808847020/job/156801441616; eenmalige uitzondering alleen voor catalogusacceptatie van deze commit",
+   "akkoord": "eigenaar 21-12-2026"
   }
  ],
  "soorten": {
@@ -1744,9 +1746,11 @@
     "B30-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B31-R1, wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B31-R1 op 85a8458544878f5b5465716a615970fb66ab408d, eigenaar 21-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
-    "kandidaat_9992e39": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50781441035/job/156708566024"
+    "kandidaat_9992e39": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50781441035/job/156708566024",
+    "kandidaat_85a8458": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50808847020/job/156801441616",
+    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 85a8458544878f5b5465716a615970fb66ab408d (eigenaar 21-12-2026); testherstel open"
    }
   }
  },
@@ -1968,6 +1972,11 @@
    "datum": "2026-12-21",
    "punt": "B30-afronding",
    "besluit": "B30 sp036 Groenling (met R1) geaccepteerd als cataloguscheckpoint op 64e4b9eb3594d3deb136d5a55feb35c089dc525d na onafhankelijke eindcontrole. CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van deze commit; species-data-fout test_personal_guide r.149 blijft open als B27-8 (testherstel apart besluit). B30-3 en B30-5 opgelost; B30-1 blijft open als maatbesluit; B30-14 vastgelegd als weergavepunt (Overzicht \"maa – aug\", Leefwijze \"eind maart tot in augustus\"); B30-6 en B30-13 bewaard met het Naturalis-bronbewijs. sp036 in de wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-21",
+   "punt": "B31-afronding",
+   "besluit": "B31 sp037 Putter (met R1) geaccepteerd als cataloguscheckpoint op 85a8458544878f5b5465716a615970fb66ab408d na onafhankelijke eindcontrole. CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van deze commit; species-data-fout test_personal_guide r.149 blijft open als B27-8 (testherstel apart besluit). B31-1, B31-2, B31-3 en B31-8 opgelost; overige open punten behouden. sp037 in de wachtrij voor de volgende geautoriseerde appintegratie"
   }
  ],
  "vast_testadres": {
@@ -1992,7 +2001,8 @@
   "sp033",
   "sp034",
   "sp035",
-  "sp036"
+  "sp036",
+  "sp037"
  ],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032, sp033, sp034, sp035 en sp036 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032, sp033 t/m sp037 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
 }
