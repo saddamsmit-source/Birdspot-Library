@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `e7a7a1fc17da7994c80c50553f4b1c27daeefa6b` (B29-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp036: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Bronregister: VB_GROENLING, BZH_GROENLING en MME_GROENLING (`checked`), nieuw SOV_GROENLING en BTO_GROENLING. Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **KANDIDAAT · TECHNISCH GETOETST · B30-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§8). Teller blijft 35/597 eigenaar geaccepteerd; release HOLD |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B30-R1 `64e4b9eb3594d3deb136d5a55feb35c089dc525d` (eigenaar 21-12-2026, na onafhankelijke eindcontrole; §9). CI 63/64 met eenmalige uitzondering voor deze commit (B27-8). 36/597 geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 20-12-2026)
 
@@ -120,9 +120,9 @@ Buiten deze ronde. De 597-diff toont dat kaartdata en kaartlogica ongewijzigd zi
 | B30-9 | Europese Kanarie (VB) en Citroensijs (BZH) zijn genoemde verwarringssoorten zonder vergelijkingsblok of profielverwijzing (bewust buiten deze ronde) | vergelijkingsronde |
 | B30-10 | `nameEN` niet opnieuw tegen IOC getoetst | taxonomiecontrole |
 | B30-11 | Leesstatus: ANWB NOT TESTED | — |
-| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): ook op `e7a7a1f` (run 50673739651/job/156363436330) en `37d14b2` (run 50682982552/job/156392562934); R1-uitslag in PR-rij B30-R1 | testherstel apart besluit |
+| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): ook op `e7a7a1f` (run 50673739651/job/156363436330), `37d14b2` (run 50682982552/job/156392562934) en `64e4b9e` (run 50690739815/job/156417208286) | testherstel apart besluit |
 | B30-13 | Naturalis beschrijft de juveniel als "brown with little green and strongly streaked"; VB als "grijzer dan vrouwtje en meer gestreept". De app volgt VB; de tekst is ongewijzigd | eigenaarbesluit |
-| B30-14 | De Overzicht-tegel toont de broedperiode als maandbereik ("maa – aug") uit `breeding.months`; de letterlijke tekst "eind maart tot in augustus" staat onder Leefwijze → Broeden. "Eind maart" op Overzicht vraagt een wijziging in de appweergave (buiten deze ronde) | eigenaarbesluit (weergave) |
+| B30-14 | **Weergavepunt** (vastgelegd bij acceptatie 21-12-2026): Overzicht toont de broedperiode als "maa – aug" (maandbereik uit `breeding.months`), Leefwijze toont "eind maart tot in augustus" (`period`). Dezelfde periode op maandniveau; "eind maart" op Overzicht vraagt een wijziging in de appweergave | eigenaarbesluit (weergave) |
 | B30-12 | `tests/test_lookalike_r09_browser.py` faalt lokaal op het Huismus-paneel, ook op de basis `e7a7a1f` (bestond al; geen onderdeel van de vaste 14 browsertests) | testherstel apart besluit |
 | B01-8 | Kaart niet opnieuw tegen GBIF getoetst | kaartherbouw |
 
@@ -146,4 +146,21 @@ Teller: technisch getoetst **36** · eigenaar geaccepteerd 35 · 0 volledig geve
 | Generator | `build_life.py`: 301 soorten. `build_knowledge.py --check`: 108 profielen, 540 bronnen, gelijk aan de bron |
 | Node | 76/76 PASS bij de eerste run |
 | Browser | 13/14 PASS in één sequentiële reeks: kennisbaseline_browser, soortaudit_browser, species_data, species_detail, shared_species_detail, species_catalog_baseline, guide_search_update, lookalike_r11, f3_rev2_r01, species_redesign, season_filter, fot_wee_ux en guide_3d_comparison. `aviandra_month_map` faalde op de bekende flake (r. 106: scrollpositie na Vogelfotografie → terug), in de reeks én bij één losse herhaling; op de basis `37d14b2` slaagde een losse run. De test opent sp036 niet (standaardsoort, sp026, sp007, sp029, sp130, sp030, sp067, sp031) en de 597-diff toont voor die soorten geen wijziging. Er is geen verband met deze ronde; het staat open als bekende flake (zie B23, B26–B28). CI draait dezelfde test in `species-data`. Testartefacten zijn teruggezet |
-| CI | zie PR-rij B30-R1 |
+| CI | 63/64 op `64e4b9eb3594d3deb136d5a55feb35c089dc525d`: `species-data` r. 149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50690739815/job/156417208286; `aviandra_month_map` in CI geslaagd; `guide-photos` één keer herhaald na `playwright install` exit 100 (infrastructuur) → geslaagd (job 156420223094) |
+
+## 9. Eigenaarakkoord B30 (21-12-2026)
+
+| | |
+|---|---|
+| Besluit | Eigenaar accepteert B30 sp036 Groenling, inclusief R1, als **cataloguscheckpoint** op `64e4b9eb3594d3deb136d5a55feb35c089dc525d` na de onafhankelijke eindcontrole van B30-R1 |
+| Gecontroleerd vóór vastleggen | Lokaal = remote = PR-head #490 = `64e4b9eb3594d3deb136d5a55feb35c089dc525d`; writerclaim Claude actief, alleen deze tak; werkboom schoon |
+| CI-uitzondering | GitHub 63/64 op `64e4b9eb3594d3deb136d5a55feb35c089dc525d`. De eigenaar staat 63/64 **eenmalig en uitsluitend toe voor de catalogusacceptatie van deze commit**. De uitzondering geldt niet voor latere commits, appintegratie of release |
+| B27-8 (open) | `species-data` faalt op `tests/test_personal_guide.py` r. 149 (thumbnail sp092 Kuifeend). B30-runs: `37d14b2` https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50682982552/job/156392562934 · `64e4b9e` https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50690739815/job/156417208286. Testherstel blijft open (apart besluit) |
+| Opgelost | B30-3 (Mannetje: "grijze tertials", Naturalis) en B30-5 (broedperiode "eind maart tot in augustus", Sovon en VB), beide in B30-R1 (§8) |
+| B30-1 (open) | Gewicht verborgen; het maatbesluit zelf blijft open (B20-1). BTO: 24,7–30,9 g (5e–95e percentiel, n = 96.718) |
+| B30-14 (weergavepunt) | Overzicht "maa – aug", Leefwijze "eind maart tot in augustus" (§7) |
+| B30-6 (bewaard) | Naturalis, Birds of Europe, Field characters (nsr_taxon id=131024): "Song flight of male circling, with remarkably slow wing beats". De baltsvlucht is niet teruggezet in Leefwijze; "klimop" en "grotere zaden" blijven zonder bron |
+| B30-13 (bewaard) | Naturalis, Field characters: "Juvenile brown with little green and strongly streaked" tegen VB "grijzer dan vrouwtje en meer gestreept". De app volgt VB; de tekst is ongewijzigd |
+| Bronbewijs | Het Naturalis-bewijs voor B30-6 en B30-13 is hier vastgelegd zoals het in B30-R1 aan de eindcontrole is aangeleverd (§8). De tekst van de eindcontrole zelf staat niet in de repo |
+| Open (gedocumenteerd) | B30-1, B30-2, B30-4, B30-6 t/m B30-14, B27-8 en B01-8 |
+| App | sp036 in de wachtrij voor de volgende geautoriseerde appintegratie (met sp023–sp035). Geen appintegratie in deze ronde |

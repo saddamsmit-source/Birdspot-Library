@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 36,
   "technisch_getoetst": 36,
-  "eigenaar_geaccepteerd": 35,
+  "eigenaar_geaccepteerd": 36,
   "volgende_id": "sp037"
  },
  "batches": [
@@ -640,23 +640,25 @@
    "bereik": "sp036",
    "datum": "2026-12-20",
    "dossier": "docs/catalogus/CATALOGUS_B30_SP036_2026-12-20_DRAFT.md",
-   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 21-12-2026, na onafhankelijke eindcontrole van B30-R1 op 64e4b9eb3594d3deb136d5a55feb35c089dc525d)",
    "release": "HOLD",
    "basis": "e7a7a1fc17da7994c80c50553f4b1c27daeefa6b",
    "bewijs": "docs/catalogus/b30/",
-   "ci": "63/64 op 37d14b2; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50682982552/job/156392562934"
+   "ci": "63/64 op 37d14b2; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50682982552/job/156392562934",
+   "akkoord": "eigenaar 21-12-2026"
   },
   {
    "id": "B30-R1",
    "bereik": "sp036",
    "datum": "2026-12-20",
    "dossier": "docs/catalogus/CATALOGUS_B30_SP036_2026-12-20_DRAFT.md#8",
-   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 21-12-2026, na onafhankelijke eindcontrole van B30-R1 op 64e4b9eb3594d3deb136d5a55feb35c089dc525d)",
    "release": "HOLD",
    "basis": "37d14b2c773a0f3561ae06dffd03eb85bd167e8b",
    "bewijs": "docs/catalogus/b30/r1/",
    "wijziging": "B30-3 Mannetje: grijze tertials en geel aan de buitenste staartpennen (Naturalis); Jaarling en profiel leeftijd: sommige jonge vogels ruien volledig, ontbreken van ruigrens alleen onvoldoende (BZH); B30-5 broedperiode 'eind maart tot in augustus', months mrt-aug (Sovon, VB); B30-1 gewicht verborgen via guideReview.dimensions ['length','wingspan'] (BTO 24,7–30,9 g, 5e–95e percentiel, n=96.718)",
-   "ci": "zie PR-checks op de B30-R1-eind-SHA"
+   "ci": "63/64 op 64e4b9eb3594d3deb136d5a55feb35c089dc525d; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50690739815/job/156417208286; guide-photos 1× herhaald na playwright install exit 100 → geslaagd; eenmalige uitzondering alleen voor catalogusacceptatie van deze commit",
+   "akkoord": "eigenaar 21-12-2026"
   }
  ],
  "soorten": {
@@ -1681,10 +1683,12 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B30-R1, wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B30-R1 op 64e4b9eb3594d3deb136d5a55feb35c089dc525d, eigenaar 21-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
     "afronding_e7a7a1f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50673739651/job/156363436330",
-    "kandidaat_37d14b2": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50682982552/job/156392562934"
+    "kandidaat_37d14b2": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50682982552/job/156392562934",
+    "kandidaat_64e4b9e": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50690739815/job/156417208286",
+    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 64e4b9eb3594d3deb136d5a55feb35c089dc525d (eigenaar 21-12-2026); testherstel open"
    }
   }
  },
@@ -1901,6 +1905,11 @@
    "datum": "2026-12-20",
    "punt": "B29-afronding",
    "besluit": "B29 sp035 Vink (met R1) geaccepteerd als cataloguscheckpoint op a123918f6ad01ed57f2c96dd2fb7f01f59bb585a na onafhankelijke eindcontrole. CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van deze commit; species-data-fout test_personal_guide r.149 blijft open als B27-8 (testherstel apart besluit). B29-3 en B29-11 opgelost; B29-1 blijft open als maatbesluit. sp035 in de wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-21",
+   "punt": "B30-afronding",
+   "besluit": "B30 sp036 Groenling (met R1) geaccepteerd als cataloguscheckpoint op 64e4b9eb3594d3deb136d5a55feb35c089dc525d na onafhankelijke eindcontrole. CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van deze commit; species-data-fout test_personal_guide r.149 blijft open als B27-8 (testherstel apart besluit). B30-3 en B30-5 opgelost; B30-1 blijft open als maatbesluit; B30-14 vastgelegd als weergavepunt (Overzicht \"maa – aug\", Leefwijze \"eind maart tot in augustus\"); B30-6 en B30-13 bewaard met het Naturalis-bronbewijs. sp036 in de wachtrij voor de volgende geautoriseerde appintegratie"
   }
  ],
  "vast_testadres": {
@@ -1924,7 +1933,8 @@
   "sp032",
   "sp033",
   "sp034",
-  "sp035"
+  "sp035",
+  "sp036"
  ],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032, sp033, sp034 en sp035 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032, sp033, sp034, sp035 en sp036 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
 }
