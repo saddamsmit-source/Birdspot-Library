@@ -427,16 +427,17 @@
   "voice": "Zang met kanarieachtige trillers en een nasaal, langgerekt \"tsjwèèè\""
  },
  "sp037": {
-  "period": "mei–aug",
-  "nest": "Klein komnestje hoog aan het uiteinde van een tak",
-  "eggs": "4–6",
+  "period": "april tot begin augustus",
+  "months": "apr-aug",
+  "nest": "Klein komnest van grassprieten, mos en veertjes, gebouwd door het vrouwtje; ver van de stam aan de buitenste dunne twijgen van een boomkruin, verstopt tussen de bladeren en meestal lager dan 10 meter; soms in een heg of struik",
+  "eggs": "4–6, meestal 4–5",
   "incubation": "12–14 dagen",
-  "fledging": "13–16 dagen",
-  "broods": "2–3",
-  "diet": "Zaden van distels, kaardebollen en berken",
-  "behaviour": "In groepjes op distels en elzen; acrobatisch",
-  "migration": "Standvogel; deels trekvogel naar het zuidwesten",
-  "voice": "Vrolijk tjilpend \"stiglit\""
+  "fledging": "13–18 dagen; de ouders voeren daarna nog ongeveer 10 dagen bij en het gezin blijft zo'n drie weken bijeen",
+  "broods": "2, soms 3",
+  "diet": "Vooral rijpe en onrijpe zaden van distels, teunisbloemen, zonnebloemen en paardenbloemen; in de winter ook van els en lariks. Insecten, vooral voor de jongen. Bezoekt af en toe voedertafels",
+  "behaviour": "In de broedtijd meestal territoriaal, met een broedterritorium van ongeveer 250 m²; paartjes vormen zich met een baltsritueel in grotere wintergroepen. Buiten de broedtijd in groepen op ruderale ruigten, vaak met andere vinkachtigen. Golvende, 'dansende' vlucht",
+  "migration": "Gedeeltelijk standvogel, gedeeltelijk korte-afstandstrekker; een deel van de Nederlandse broedvogels trekt zuidwestwaarts, vrouwtjes en jongen verder dan mannetjes, en buitenlandse vogels vullen het winterbestand aan. Dagtrekker: najaarstrek van half september tot eind november met een piek half oktober, voorjaarstrek van begin maart tot half mei",
+  "voice": "Hoog, tinkelend en kwetterend; roep een vloeiend \"tswit-wit-wit-wit\" of \"steegeleet\"; zang een kanarieachtig gekwetter met roepjes ertussen, ook in vlucht"
  },
  "sp038": {
   "period": "apr–jul",

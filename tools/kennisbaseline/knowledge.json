@@ -1667,10 +1667,10 @@
       "register": "NL07",
       "label": "Vogelbescherming Nederland — Putter",
       "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/putter",
-      "edition": "Online geraadpleegd 11-11-2026",
+      "edition": "Online geraadpleegd 21-12-2026 (B31)",
       "scope": "Nederland",
-      "confirms": "herkenning, vluchtroep, lengte, habitat en voedsel",
-      "checked": "2026-11-11",
+      "confirms": "herkenning, lengte, habitat, voedsel, nest, broedbiologie, gedrag, trek, aantallen, trend en geluid",
+      "checked": "2026-12-21",
       "certainty": "hoog",
       "publisher": "Vogelbescherming Nederland"
     },
@@ -1722,10 +1722,10 @@
       "register": "nieuwe soortreferentie",
       "label": "Javier Blasco-Zumeta & Gerd-Michael Heinze — Goldfinch",
       "url": "https://www.blascozumeta.com/specie_files/16530_ENG_Carduelis_carduelis_aranzadi.pdf",
-      "edition": "Online geraadpleegd 11-11-2026",
+      "edition": "Online geraadpleegd 21-12-2026 (B31)",
       "scope": "Europa",
-      "confirms": "lengte, jeugdkleed en overlap van de geslachtskenmerken",
-      "checked": "2026-11-11",
+      "confirms": "lengte, jeugdkleed, leeftijd, geslacht met overlap, rui",
+      "checked": "2026-12-21",
       "certainty": "hoog",
       "publisher": "Javier Blasco-Zumeta & Gerd-Michael Heinze"
     },
@@ -5941,6 +5941,50 @@
       "checked": "2026-12-20",
       "certainty": "hoog",
       "publisher": "British Trust for Ornithology"
+    },
+    "SOV_PUTTER": {
+      "register": "NL01",
+      "label": "Sovon — Putter",
+      "url": "https://stats.sovon.nl/stats/soort/16530",
+      "edition": "online bron, geraadpleegd 21-12-2026 (B31)",
+      "scope": "Nederland",
+      "confirms": "verspreiding broedtijd en buiten broedtijd, aantallen, broedvogel- en wintertrend, broedbiologie, trek",
+      "checked": "2026-12-21",
+      "certainty": "hoog",
+      "publisher": "Sovon Vogelonderzoek Nederland"
+    },
+    "NAT_PUTTER": {
+      "register": "Naturalis (Linnaeus, Birds of Europe)",
+      "label": "Naturalis — Carduelis carduelis (Birds of Europe)",
+      "url": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?id=131025",
+      "edition": "online soortpagina, geraadpleegd 21-12-2026 (B31)",
+      "scope": "Europa",
+      "confirms": "jeugdkleed, nestplaats, habitat, voedsel, vlucht, roep en zang",
+      "checked": "2026-12-21",
+      "certainty": "middel-hoog",
+      "publisher": "Naturalis"
+    },
+    "BTO_PUTTER": {
+      "register": "EU · Verenigd Koninkrijk",
+      "label": "BTO BirdFacts — Goldfinch",
+      "url": "https://www.bto.org/learn/about-birds/birdfacts/goldfinch",
+      "edition": "online bron, geraadpleegd 21-12-2026 (B31)",
+      "scope": "Verenigd Koninkrijk",
+      "confirms": "gewicht en vleugellengte (ringgegevens), legsel, broedduur, nestjongenperiode",
+      "checked": "2026-12-21",
+      "certainty": "hoog",
+      "publisher": "British Trust for Ornithology"
+    },
+    "MME_PUTTER": {
+      "register": "EU · Hongarije",
+      "label": "MME — Tengelic (Carduelis carduelis)",
+      "url": "https://www.mme.hu/en/magyarorszagmadarai/madaradatbazis-carcar",
+      "edition": "online bron, geraadpleegd 21-12-2026 (B31)",
+      "scope": "Hongarije",
+      "confirms": "lengte, spanwijdte, gewicht",
+      "checked": "2026-12-21",
+      "certainty": "middel",
+      "publisher": "MME BirdLife Hungary"
     }
   },
   "sp021": {
@@ -17331,7 +17375,7 @@
   },
   "sp037": {
     "summary": {
-      "text": "Volwassen Putter met rood gezicht en zwart-witte kop. De brede gele band op de donkere vleugel helpt ook bij een juveniel.",
+      "text": "Volwassen Putter met een rood gezicht binnen een zwart-witte kop en een brede gele vleugelband op de zwarte vleugel. Een juveniel mist het rode gezicht, maar heeft dezelfde vleugelband en zwart-witte staart.",
       "sources": [
         "VB_PUTTER",
         "BZH_PUTTER"
@@ -17347,7 +17391,7 @@
         "reliability": "ondersteunend"
       },
       {
-        "text": "Brede gele vleugelband op een donkere vleugel.",
+        "text": "Brede gele vleugelband op een zwarte vleugel.",
         "sources": [
           "VB_PUTTER",
           "BZH_PUTTER"
@@ -17355,9 +17399,10 @@
         "reliability": "ondersteunend"
       },
       {
-        "text": "Verse juvenielen hebben een grijsbruine kop en missen het volwassen rode masker.",
+        "text": "Verse juvenielen hebben een grijsbruine, fijn gestreepte kop en missen het rood, zwart en wit van de volwassen kop.",
         "sources": [
-          "BZH_PUTTER"
+          "BZH_PUTTER",
+          "NAT_PUTTER"
         ],
         "reliability": "ondersteunend"
       }
@@ -17401,14 +17446,15 @@
     ],
     "detail": [
       {
-        "text": "Een verse juveniel heeft al een gele vleugelband. De kop is nog grijsbruin.",
+        "text": "Een verse juveniel heeft al de gele vleugelband en zwart-witte staart, maar een grijsbruine, gestreepte kop en staartpennen met spitse punten. Eerstejaars hebben tot het tweede voorjaar meestal een ruigrens in de grote vleugeldekveren: vernieuwde glanzend zwarte binnenste dekveren met gele toppen naast doffere oude buitenste met witachtige toppen. Volwassen vogels hebben alle vleugelveren even oud en staartpennen met afgeronde punten. Sommige jonge vogels ruien volledig; het ontbreken van een ruigrens is daarom op zichzelf onvoldoende om een vogel als volwassen te herkennen. Dit vraagt zicht op de veren of een vogel in de hand.",
         "sources": [
-          "BZH_PUTTER"
+          "BZH_PUTTER",
+          "NAT_PUTTER"
         ],
         "topic": "leeftijd"
       },
       {
-        "text": "Bij mannetjes reikt het rode masker vaak verder achter het oog. Kopkleur, veren rond de snavel en dekveren helpen samen bij beoordeling.",
+        "text": "Bij mannetjes reikt het rode masker vaak duidelijk achter het oog en zijn de borsteltjes boven de snavelbasis en de kleine vleugeldekveren zwart. Bij vrouwtjes reikt het masker maar net achter het oog, zijn de borsteltjes grijs of grijszwart en hebben de kleine vleugeldekveren meestal brede grijsbruine toppen. De kenmerken overlappen, zodat niet elke vogel te seksen is; juvenielen zijn op kleed niet te seksen.",
         "sources": [
           "BZH_PUTTER"
         ],
@@ -17417,7 +17463,7 @@
     ],
     "voice": [
       {
-        "text": "Hoge, tinkelende en kwetterende roep, ook in vlucht.",
+        "text": "Hoog, tinkelend en kwetterend; gevarieerde zang, ook in vlucht.",
         "sources": [
           "VB_PUTTER"
         ],
@@ -17448,29 +17494,66 @@
     },
     "habitat": [
       {
-        "text": "Ruigtes met zaaddragende planten, boomgaarden en parken.",
+        "text": "Broedt in groene stadswijken, dorpen, buitenwijken en tuinen en in halfopen boerenland met erf- en wegbeplanting of boomgaarden; voorkeur voor droge, schrale plekken met zaaddragende kruiden, zoals spoortaluds. In trektijd en winter in lariks- en elzenbossen en op voedselrijke plekken in open boerenland.",
         "sources": [
-          "VB_PUTTER"
+          "VB_PUTTER",
+          "SOV_PUTTER",
+          "NAT_PUTTER"
         ],
         "kind": "nederland"
       }
     ],
     "status": [
       {
-        "text": "Broedvogel in Nederland. Ook in het winterhalfjaar aanwezig.",
+        "text": "Broedvogel in heel Nederland, het meest in Laag-Nederland. Gedeeltelijk standvogel, gedeeltelijk korte-afstandstrekker; in de winter aangevuld met buitenlandse vogels.",
         "sources": [
-          "VB_PUTTER"
+          "VB_PUTTER",
+          "SOV_PUTTER"
         ],
         "kind": "voorkomen"
+      },
+      {
+        "text": "46.000–58.000 broedparen (2018–2020); in de winter maximaal 100.000–200.000 vogels (2012/13–2014/15) en als doortrekker 50.000–200.000 (2007/08–2011/12). Niet op de Rode Lijst.",
+        "sources": [
+          "SOV_PUTTER",
+          "VB_PUTTER"
+        ],
+        "kind": "aantal"
+      },
+      {
+        "text": "Broedvogels: sinds 1990 een significante toename van meer dan 5% per jaar (minimaal een verdubbeling in 15 jaar), de laatste twaalf jaar een significante toename van minder dan 5% per jaar. Wintervogels: sinds 1980 een significante toename van minder dan 5% per jaar, de laatste twaalf jaar geen significante verandering. Sovon noemt geen oorzaak; de uitbreiding naar het oosten loopt sinds 1975.",
+        "sources": [
+          "SOV_PUTTER",
+          "VB_PUTTER"
+        ],
+        "kind": "trend"
       }
     ],
     "life": [
       {
-        "text": "Eet vooral zaden, onder meer van distels en andere composieten.",
+        "text": "Eet vooral rijpe en onrijpe zaden van distels, teunisbloemen, zonnebloemen en paardenbloemen; in de winter ook van els en lariks. Voor de jongen vooral insecten.",
         "sources": [
-          "VB_PUTTER"
+          "VB_PUTTER",
+          "NAT_PUTTER"
         ],
         "kind": "voedsel"
+      },
+      {
+        "text": "Het vrouwtje bouwt een klein komnest aan de buitenste dunne twijgen van een boomkruin, ver van de stam en meestal lager dan 10 meter. Meestal 4–5 eieren; de jongen blijven 13–18 dagen in het nest; twee, soms drie broedsels. Eileg van eind april tot begin augustus.",
+        "sources": [
+          "VB_PUTTER",
+          "SOV_PUTTER",
+          "NAT_PUTTER"
+        ],
+        "kind": "broeden"
+      },
+      {
+        "text": "Een deel van de Nederlandse broedvogels trekt zuidwestwaarts, vrouwtjes en jongen verder dan mannetjes. Dagtrekker: najaarstrek van half september tot eind november met een piek half oktober, voorjaarstrek van begin maart tot half mei.",
+        "sources": [
+          "VB_PUTTER",
+          "SOV_PUTTER"
+        ],
+        "kind": "trek"
       }
     ],
     "discrepancies": [],

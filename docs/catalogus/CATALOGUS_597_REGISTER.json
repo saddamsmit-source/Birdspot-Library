@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 36,
+  "behandeld": 37,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 36,
-  "technisch_getoetst": 36,
+  "behandeld_met_open_inhoudspunten": 37,
+  "technisch_getoetst": 37,
   "eigenaar_geaccepteerd": 36,
-  "volgende_id": "sp037"
+  "volgende_id": "sp038"
  },
  "batches": [
   {
@@ -659,6 +659,17 @@
    "wijziging": "B30-3 Mannetje: grijze tertials en geel aan de buitenste staartpennen (Naturalis); Jaarling en profiel leeftijd: sommige jonge vogels ruien volledig, ontbreken van ruigrens alleen onvoldoende (BZH); B30-5 broedperiode 'eind maart tot in augustus', months mrt-aug (Sovon, VB); B30-1 gewicht verborgen via guideReview.dimensions ['length','wingspan'] (BTO 24,7–30,9 g, 5e–95e percentiel, n=96.718)",
    "ci": "63/64 op 64e4b9eb3594d3deb136d5a55feb35c089dc525d; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50690739815/job/156417208286; guide-photos 1× herhaald na playwright install exit 100 → geslaagd; eenmalige uitzondering alleen voor catalogusacceptatie van deze commit",
    "akkoord": "eigenaar 21-12-2026"
+  },
+  {
+   "id": "B31",
+   "bereik": "sp037",
+   "datum": "2026-12-21",
+   "dossier": "docs/catalogus/CATALOGUS_B31_SP037_2026-12-21_DRAFT.md",
+   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "682671f599e0fa7b64c3deaa02bd6521d2310b61",
+   "bewijs": "docs/catalogus/b31/",
+   "ci": "zie PR-checks op de B31-eind-SHA"
   }
  ],
  "soorten": {
@@ -1690,6 +1701,43 @@
     "kandidaat_64e4b9e": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50690739815/job/156417208286",
     "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 64e4b9eb3594d3deb136d5a55feb35c089dc525d (eigenaar 21-12-2026); testherstel open"
    }
+  },
+  "sp037": {
+   "uitkomst": {
+    "identiteit": "VERIFIED (GBIF 2494686 Carduelis carduelis (Linnaeus, 1758), ACCEPTED, EXACT, Fringillidae)",
+    "status": "Gedeeltelijk standvogel, gedeeltelijk korte-afstandstrekker, ook wintergast en doortrekker; niet op de Rode Lijst; Sovon 46.000–58.000 paren (2018–2020), winter max. 100.000–200.000, doortrek 50.000–200.000; broedvogels sinds 1990 significante toename >5%/jaar, laatste 12 jaar <5%/jaar; wintervogels sinds 1980 toename <5%/jaar, laatste 12 jaar geen significante verandering",
+    "herkenning": "GECORRIGEERD (rood gezicht binnen zwart-witte kop, brede gele vleugelband op zwarte vleugel, witte stuit, zwarte staart met witte vlekken; juveniel zonder rood gezicht maar met de gele vleugelband)",
+    "overlap": "volwassen kop/vleugel, geslachtscriteria (masker, neusborstels, kleine dekveren, overlap), juvenielkenmerken en leeftijdscriteria gelijkgetrokken in fieldmarks, kleden, summary, keyMarks en detail; caution, critical en similar ongewijzigd en in lijn",
+    "kleden": "Mannetje, Vrouwtje (BZH-geslachtscriteria met overlap), Juveniel gecorrigeerd; Jaarling nieuw (in de hand; volledige rui bij sommige jonge vogels); breeding/winter leeg",
+    "maten": "lengte ca. 11–13 cm bevestigd; spanwijdte 21–25 cm ongewijzigd (alleen MME 21–26, B31-1); gewicht 14–19 g zichtbaar en ongewijzigd (MME 14–19; BTO 14–18 g 5e–95e percentiel, VK; B31-2)",
+    "leefgebied": "GECORRIGEERD (heel Nederland, meest in Laag-Nederland; groene stadswijken, boerenland met beplanting of boomgaarden; droge schrale plekken; buiten de broedtijd lariks- en elzenbossen en open boerenland)",
+    "leefwijze": "periode 'april tot begin augustus' (VB; SOV eileg eind april) met months apr-aug; eieren, nestjongen (+ nazorg), broedsels, nest, voedsel, gedrag, trek en geluid gecorrigeerd; broedduur strijdig en ongewijzigd (B31-3); kaardebollen, berken en acrobatisch vervallen (B31-4)",
+    "geluid": "Leefwijze-tekst naar VB en Naturalis (niet zichtbaar, B20-7); profiel-voice 'ook in vlucht' bij de zang geplaatst (VB)",
+    "kennisprofiel": "BIJGEWERKT (summary, keyMarks[1–2], detail leeftijd en geslacht, voice, habitat, status met aantal en trend, life met voedsel, broeden en trek); keyMarks[0], caution, critical, similar en basis ongewijzigd; SOV_PUTTER, NAT_PUTTER, BTO_PUTTER, MME_PUTTER nieuw",
+    "vergelijkingen": "Putter ↔ Sijs in beide richtingen: rollen, soorten, eerste suggestie en kiezer vóór = na; taalfouten 'vleugelbaan' en 'zonder rode masker' in vergelijkingsdata open (B31-8)",
+    "kaart": "NIET OPNIEUW GETOETST (buiten deze opdracht; data en logica ongewijzigd; B01-8)",
+    "schermcheck": "PASS lokaal 320/390",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B31-1",
+    "B31-2",
+    "B31-3",
+    "B31-4",
+    "B31-5",
+    "B31-6",
+    "B31-7",
+    "B31-8",
+    "B31-9",
+    "B31-10",
+    "B31-11",
+    "B31-12",
+    "B27-8",
+    "B30-12",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B31, wacht op onafhankelijke eindcontrole)",
+   "ci_b27_8": {}
   }
  },
  "opgeloste_punten": [
