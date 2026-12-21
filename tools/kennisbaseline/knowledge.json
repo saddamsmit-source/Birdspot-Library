@@ -1678,10 +1678,10 @@
       "register": "NL07",
       "label": "Vogelbescherming — Sijs",
       "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/sijs",
-      "edition": "Online bron",
+      "edition": "Online geraadpleegd 21-12-2026 (B32)",
       "scope": "Nederland",
-      "confirms": "Herkenning, geluid, leefgebied en leefwijze",
-      "checked": "2026-11-12",
+      "confirms": "herkenning, lengte, habitat, voedsel, nest, broedbiologie, trek, aantallen, trend en geluid",
+      "checked": "2026-12-21",
       "certainty": "hoog",
       "publisher": "Vogelbescherming Nederland"
     },
@@ -3119,21 +3119,21 @@
       "register": "EU07",
       "label": "Blasco-Zumeta & Heinze — Sijs",
       "url": "https://www.blascozumeta.com/specie_files/16540_ENG_Spinus_spinus_aranzadi.pdf",
-      "edition": "Online bron",
+      "edition": "Online geraadpleegd 21-12-2026 (B32)",
       "scope": "Europa",
-      "confirms": "Lengte, herkenning, geslacht en leeftijd",
-      "checked": "2026-11-12",
+      "confirms": "lengte, geslacht, leeftijd, rui en gelijkende soorten",
+      "checked": "2026-12-21",
       "certainty": "hoog",
       "publisher": "Blasco-Zumeta & Heinze"
     },
     "SOV_SIJS": {
       "register": "NL01",
       "label": "Sovon — Sijs",
-      "url": "https://stats.sovon.nl/stats/soort/16540/",
-      "edition": "Online bron",
+      "url": "https://stats.sovon.nl/stats/soort/16540",
+      "edition": "online bron, geraadpleegd 21-12-2026 (B32)",
       "scope": "Nederland",
-      "confirms": "Verspreiding en seizoensvoorkomen",
-      "checked": "2026-11-12",
+      "confirms": "verspreiding broedtijd en buiten broedtijd, aantallen, broedvogel- en wintertrend, broedbiologie, trek",
+      "checked": "2026-12-21",
       "certainty": "hoog",
       "publisher": "Sovon Vogelonderzoek Nederland"
     },
@@ -5982,6 +5982,39 @@
       "edition": "Online geraadpleegd 21-12-2026 (B31-R1)",
       "scope": "Hongarije",
       "confirms": "lengte 12 cm; spanwijdte 21–26 cm; gewicht 14–19 g, apart vermeld voor mannetje en vrouwtje (beide 14–19 g)",
+      "checked": "2026-12-21",
+      "certainty": "middel",
+      "publisher": "MME BirdLife Hungary"
+    },
+    "NAT_SIJS": {
+      "register": "Naturalis (Linnaeus, Birds of Europe)",
+      "label": "Naturalis — Carduelis spinus (Birds of Europe)",
+      "url": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=131026",
+      "edition": "online soortpagina, geraadpleegd 21-12-2026 (B32)",
+      "scope": "Europa",
+      "confirms": "veldkenmerken mannetje, vrouwtje en juveniel, snavel, staart, gedrag, roep, zang, habitat, voedsel",
+      "checked": "2026-12-21",
+      "certainty": "middel-hoog",
+      "publisher": "Naturalis"
+    },
+    "BTO_SIJS": {
+      "register": "EU · Verenigd Koninkrijk",
+      "label": "BTO BirdFacts — Siskin",
+      "url": "https://www.bto.org/learn/about-birds/birdfacts/siskin",
+      "edition": "online bron, geraadpleegd 21-12-2026 (B32)",
+      "scope": "Verenigd Koninkrijk",
+      "confirms": "gewicht en vleugellengte (ringgegevens), legsel, broedduur, nestjongenperiode",
+      "checked": "2026-12-21",
+      "certainty": "hoog",
+      "publisher": "British Trust for Ornithology"
+    },
+    "MME_SIJS": {
+      "register": "EU · Hongarije",
+      "label": "MME — Csíz (Carduelis spinus)",
+      "url": "https://mme.hu/en/magyarorszagmadarai/madaradatbazis-carspi",
+      "edition": "online bron, geraadpleegd 21-12-2026 (B32)",
+      "scope": "Hongarije",
+      "confirms": "lengte 12 cm; spanwijdte 20–23 cm; gewicht 11–18 g, apart vermeld voor mannetje en vrouwtje (beide 11–18 g)",
       "checked": "2026-12-21",
       "certainty": "middel",
       "publisher": "MME BirdLife Hungary"
@@ -22751,10 +22784,11 @@
   },
   "sp038": {
     "summary": {
-      "text": "Kleine vink met fijne snavel, gestreepte flanken en geel op vleugel en staart. Volwassen mannetjes hebben meestal een zwarte kruin.",
+      "text": "Kleine vink met een fijne, spitse snavel, een gele vleugelstreep op de zwarte vleugel en geel aan stuit en staartzijden. Mannetjes hebben een zwarte kruin en kin; vrouwtjes en juvenielen zijn grijsgroener en sterker gestreept.",
       "sources": [
         "VB_SIJS",
-        "BZH_SIJS"
+        "BZH_SIJS",
+        "NAT_SIJS"
       ]
     },
     "keyMarks": [
@@ -22767,18 +22801,19 @@
         "reliability": "ondersteunend"
       },
       {
-        "text": "Geel op de gevouwen vleugel en bij de staartbasis.",
+        "text": "Gele vleugelstreep op de zwarte vleugel en geel aan stuit en staartzijden.",
         "sources": [
           "VB_SIJS",
-          "BZH_SIJS"
+          "NAT_SIJS"
         ],
         "reliability": "ondersteunend"
       },
       {
-        "text": "Donkere lengtestrepen op de flanken, opvallend bij vrouwtjes en juvenielen.",
+        "text": "Donkere lengtestrepen op de flanken, opvallend bij vrouwtjes en nog sterker bij juvenielen.",
         "sources": [
           "VB_SIJS",
-          "BZH_SIJS"
+          "BZH_SIJS",
+          "NAT_SIJS"
         ],
         "reliability": "ondersteunend"
       }
@@ -22840,33 +22875,35 @@
     ],
     "detail": [
       {
-        "text": "Volwassen mannetjes hebben meestal een zwarte kruin en keelvlek, met heldergele accenten.",
+        "text": "Mannetjes hebben een zwarte kruin en meestal een zwarte kin (in de herfst met grijze veertoppen), een ongestreepte gele borst en stuit en buitenste staartpennen met een brede gele basis en zwarte top.",
         "sources": [
+          "BZH_SIJS",
           "VB_SIJS",
-          "BZH_SIJS"
+          "NAT_SIJS"
         ],
         "topic": "geslacht"
       },
       {
-        "text": "Jonge vogels hebben een gestreepte kop en onderzijde. De volwassen zwarte kruin van het mannetje ontbreekt.",
+        "text": "Juvenielen zijn nog sterker gestreept dan vrouwtjes en hebben minder geel. Eerstejaars hebben tot het tweede voorjaar meestal een ruigrens in de grote vleugeldekveren, tussen nieuwere, donkere binnenste en oudere, bleke buitenste jeugdveren; de basis van de binnenste handpennen is witachtig geel en niet geruide staartpennen zijn versleten en spits. Volwassen vogels hebben geen ruigrens, een diepgele basis van de binnenste handpennen en afgeronde staartpennen. Sommige jonge vogels ruien volledig; het ontbreken van een ruigrens is daarom op zichzelf onvoldoende om een vogel als volwassen te herkennen. Dit vraagt zicht op de veren of een vogel in de hand.",
         "sources": [
-          "VB_SIJS",
-          "BZH_SIJS"
+          "BZH_SIJS",
+          "NAT_SIJS"
         ],
         "topic": "leeftijd"
       },
       {
-        "text": "Volwassen vrouwtjes missen de zwarte kap van het mannetje. De lichtgroene tot grijzige onderzijde heeft duidelijke donkere strepen.",
+        "text": "Vrouwtjes hebben geen zwart op de kop maar een grijsgroene, donker gestreepte kruin, een geelachtig witte, bruin gestreepte borst en stuit en buitenste staartpennen die grotendeels donker zijn met kleine gele vlekken. Ze zijn grijsgroener en sterker gestreept op bovendelen, borst en flanken.",
         "sources": [
-          "VB_SIJS",
-          "BZH_SIJS"
+          "BZH_SIJS",
+          "NAT_SIJS",
+          "VB_SIJS"
         ],
         "topic": "geslacht"
       }
     ],
     "voice": [
       {
-        "text": "Hoge, korte contactroepjes, vaak ook van overtrekkende groepjes.",
+        "text": "Bekendste roep een hoog \"plié-è\"; zang snel en brabbelend, met imitaties van andere vogels.",
         "sources": [
           "VB_SIJS"
         ],
@@ -22897,43 +22934,62 @@
     },
     "habitat": [
       {
-        "text": "In de winter vooral bij elzen en berken in bos, parken en open polderland. Broedt vooral bij naaldbomen.",
+        "text": "Broedt in naaldbossen met veel sparren en lariksen, het meest op de Veluwe en in Drenthe. Buiten de broedtijd door het hele land in bosrijke streken, stedelijk groen, tuinen en parken en beplanting in boerenland, in polders vooral in elzensingels en vaak bij elzen en berken. Mijdt grote open landschappen.",
         "sources": [
           "VB_SIJS",
-          "SOV_SIJS"
+          "SOV_SIJS",
+          "NAT_SIJS"
         ],
         "kind": "nederland"
       }
     ],
     "status": [
       {
-        "text": "In Nederland vooral talrijk als doortrekker en wintergast. Het aantal broedvogels wisselt per jaar.",
+        "text": "In Nederland vooral talrijk als doortrekker en wintergast uit Noord- en Oost-Europa; schaarse, sterk wisselende broedvogel.",
         "sources": [
           "VB_SIJS",
           "SOV_SIJS"
         ],
         "kind": "voorkomen"
+      },
+      {
+        "text": "300–600 broedparen (2018–2020); in de winter maximaal 100.000–300.000 vogels (2012/13–2014/15) en als doortrekker 50.000–200.000 (2007/08–2011/12). In gunstige zaadjaren zoals 1989 en 1992 tot enkele duizenden broedparen. Niet op de Rode Lijst.",
+        "sources": [
+          "SOV_SIJS",
+          "VB_SIJS"
+        ],
+        "kind": "aantal"
+      },
+      {
+        "text": "Broedvogels: sinds 1990 een significante toename van minder dan 5% per jaar, de laatste twaalf jaar geen significante verandering. Wintervogels: sinds 1980 een significante afname van minder dan 5% per jaar, ook de laatste twaalf jaar. Sovon noemt geen oorzaak; het broedaantal hangt af van de zaadzetting van de naaldbomen en de wintergetallen van het voedselaanbod.",
+        "sources": [
+          "SOV_SIJS"
+        ],
+        "kind": "trend"
       }
     ],
     "life": [
       {
-        "text": "Eet kleine zaden, vooral van elzen, berken en naaldbomen. Hangt geregeld ondersteboven aan elzenproppen.",
+        "text": "Eet vooral zaden uit sparappels, elzenproppen en berkenkatjes, ook van lariks; in de zomer ook insecten. Hangt bij het eten in berken en elzen vaak ondersteboven, zoals mezen.",
         "sources": [
-          "VB_SIJS"
+          "VB_SIJS",
+          "NAT_SIJS"
         ],
         "kind": "voedsel"
       },
       {
-        "text": "Maakt een klein komnest in een boom, vaak hoog in een naaldboom.",
+        "text": "Het nest van takjes en mos ligt op een zijtak van een naaldboom, soms in de top, tot ongeveer 20 meter hoog en goed naar boven afgeschermd. Meestal 4–5 eieren; broedduur 11–14 dagen, de jongen blijven 13–16 dagen in het nest; één tot twee broedsels. Eileg van eind maart tot juni, incidenteel tot augustus.",
         "sources": [
-          "VB_SIJS"
+          "VB_SIJS",
+          "SOV_SIJS"
         ],
         "kind": "broeden"
       },
       {
-        "text": "In herfst en winter kunnen veel vogels uit noordelijke en oostelijke broedgebieden Nederland aandoen. Aantallen wisselen sterk.",
+        "text": "Doortrek vooral van eind september tot half november met een piek half oktober; voorjaarstrek van februari tot april. Invasies kunnen zich al in mei of juni aankondigen; de aantallen wisselen sterk met het voedselaanbod.",
         "sources": [
-          "VB_SIJS"
+          "VB_SIJS",
+          "SOV_SIJS"
         ],
         "kind": "trek"
       }

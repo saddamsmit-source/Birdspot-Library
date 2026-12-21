@@ -1,0 +1,380 @@
+{
+ "sp038>sp036-320": {
+  "route": "soortkaart Sijs: knop \"Foto ontbreekt Vergelijk met Groenling Foto’s\"",
+  "eerste_suggestie_id": "sp036",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Groenling Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "SijsSpinus spinus",
+   "GroenlingChloris chloris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Sijs Groenling Snavel Dunner en puntiger Breed en krachtig Kop Zwarte kruin en kin bij volwassen mannetje Geelgroen zonder zwarte kruin Geel in vleugel Duidelijke dwarsband Langs buitenste vleugelpennen Gebruik bij volwassen mannetjes kop, snavel en vleugel samen; op afstand lijkt geelgroen bij beide soorten aanwezig. Voor vrouwtjes open de aparte rustvergelijking. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Sijs Groenling Snavel Fijn en puntig Breed en stevig Vleugel en flank Gele band en donkere flankstrepen Gele vleugelrand en meestal egalere flank Bekijk de snavel en flank samen. Een jonge Groenling kan ook gestreept zijn. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Sijs Groenling Kenmerk Kleinere, fijnere snavel en een gele vleugelband. Stevige snavel en forsere bouw. Kenmerk Het mannetje op de foto heeft een zwarte kruin. Het geel valt op langs de buitenste vleugelpennen. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Sijs Groenling Snavel Dunner en puntiger Breed en krachtig Kop Zwarte kruin en kin bij volwassen mannetje Geelgroen zonder zwarte kruin Geel in vleugel Duidelijke dwarsband Langs buitenste vleugelpennen Gebruik bij volwassen mannetjes kop, snavel en vleugel samen; op afstand lijkt geelgroen bij beide soorten aanwezig. Voor vrouwtjes open de aparte rustvergelijking. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp036>sp038-320": {
+  "route": "soortkaart Groenling: knop \"Foto ontbreekt Vergelijk met Sijs Foto’s\"",
+  "eerste_suggestie_id": "sp038",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Sijs Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GroenlingChloris chloris",
+   "SijsSpinus spinus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Groenling Sijs Snavel Breed en krachtig Dunner en puntiger Kop Geelgroen zonder zwarte kruin Zwarte kruin en kin bij volwassen mannetje Geel in vleugel Langs buitenste vleugelpennen Duidelijke dwarsband Gebruik bij volwassen mannetjes kop, snavel en vleugel samen; op afstand lijkt geelgroen bij beide soorten aanwezig. Voor vrouwtjes open de aparte rustvergelijking. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Groenling Sijs Snavel Breed en stevig Fijn en puntig Vleugel en flank Gele vleugelrand en meestal egalere flank Gele band en donkere flankstrepen Bekijk de snavel en flank samen. Een jonge Groenling kan ook gestreept zijn. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Groenling Sijs Kenmerk Stevige snavel en forsere bouw. Kleinere, fijnere snavel en een gele vleugelband. Kenmerk Het geel valt op langs de buitenste vleugelpennen. Het mannetje op de foto heeft een zwarte kruin. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Groenling Sijs Snavel Breed en krachtig Dunner en puntiger Kop Geelgroen zonder zwarte kruin Zwarte kruin en kin bij volwassen mannetje Geel in vleugel Langs buitenste vleugelpennen Duidelijke dwarsband Gebruik bij volwassen mannetjes kop, snavel en vleugel samen; op afstand lijkt geelgroen bij beide soorten aanwezig. Voor vrouwtjes open de aparte rustvergelijking. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp038>sp037-320": {
+  "route": "soortkaart Sijs: knop \"Foto ontbreekt Vergelijk met Groenling Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Putter",
+  "eerste_suggestie_id": "sp036",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Groenling Foto’s",
+  "kiezer_top8": [
+   "sp037",
+   "sp300",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "SijsSpinus spinus",
+   "PutterCarduelis carduelis"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Sijs Putter Kop Zwarte kruin en kin bij dit mannetje Rood masker met zwart-wit Vleugel Gele vleugelstreep op zwarte vleugel Brede gele vleugelband op zwarte vleugel Bouw Kleinere, fijnere snavel Stevigere, spits-driehoekige snavel Begin bij kop en snavel op de rustfoto’s. Het rode masker van Putter ontbreekt bij jonge vogels. Jonge Putters missen het rode masker, maar hebben een brede gele vleugelband op een zwarte vleugel en een spitse zaadsnavel. Bij een jonge Putter helpen de brede vleugelband en de staarttekening, bij een volwassen Putter ook het rode gezicht. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Sijs Putter Kop Zwarte kruin en kin bij dit mannetje Rood masker met zwart-wit Vleugel Gele vleugelstreep op zwarte vleugel Brede gele vleugelband op zwarte vleugel Bouw Kleinere, fijnere snavel Stevigere, spits-driehoekige snavel Begin bij kop en snavel op de rustfoto’s. Het rode masker van Putter ontbreekt bij jonge vogels. Jonge Putters missen het rode masker, maar hebben een brede gele vleugelband op een zwarte vleugel en een spitse zaadsnavel. Bij een jonge Putter helpen de brede vleugelband en de staarttekening, bij een volwassen Putter ook het rode gezicht. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Sijs Putter Kenmerk Gele vleugelband en fijnere bouw. Brede gele vleugelband. Kenmerk Het mannetje op de foto heeft een zwarte kruin. Bij volwassen vogels valt ook het rode gezicht op. Jonge Putters missen het rode masker, maar hebben een brede gele vleugelband op een zwarte vleugel en een spitse zaadsnavel. Bij een jonge Putter helpen de brede vleugelband en de staarttekening, bij een volwassen Putter ook het rode gezicht. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Sijs Putter Kop Bruinig en duidelijk gestreept Grijsbruin, zonder rood masker Vleugel Gele streep met donkere tekening Brede gele vleugelband op donkere vleugel Snavel Fijner en smaller Spitse zaadsnavel Bij jonge vogels is kleur alleen niet voldoende. Gebruik een duidelijk zijaanzicht van snavel, vleugel én flank, en luister indien mogelijk. Jonge Putters missen het rode masker, maar hebben een brede gele vleugelband op een zwarte vleugel en een spitse zaadsnavel. Bij een jonge Putter helpen de brede vleugelband en de staarttekening, bij een volwassen Putter ook het rode gezicht. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp037>sp038-320": {
+  "route": "soortkaart Putter: knop \"Foto ontbreekt Vergelijk met Sijs Foto’s\"",
+  "eerste_suggestie_id": "sp038",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Sijs Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "PutterCarduelis carduelis",
+   "SijsSpinus spinus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Putter Sijs Kop Rood masker met zwart-wit Zwarte kruin en kin bij dit mannetje Vleugel Brede gele vleugelband op zwarte vleugel Gele vleugelstreep op zwarte vleugel Bouw Stevigere, spits-driehoekige snavel Kleinere, fijnere snavel Begin bij kop en snavel op de rustfoto’s. Het rode masker van Putter ontbreekt bij jonge vogels. Bij een jonge Putter helpen de brede vleugelband en de staarttekening, bij een volwassen Putter ook het rode gezicht. Jonge Putters missen het rode masker, maar hebben een brede gele vleugelband op een zwarte vleugel en een spitse zaadsnavel. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Putter Sijs Kop Rood masker met zwart-wit Zwarte kruin en kin bij dit mannetje Vleugel Brede gele vleugelband op zwarte vleugel Gele vleugelstreep op zwarte vleugel Bouw Stevigere, spits-driehoekige snavel Kleinere, fijnere snavel Begin bij kop en snavel op de rustfoto’s. Het rode masker van Putter ontbreekt bij jonge vogels. Bij een jonge Putter helpen de brede vleugelband en de staarttekening, bij een volwassen Putter ook het rode gezicht. Jonge Putters missen het rode masker, maar hebben een brede gele vleugelband op een zwarte vleugel en een spitse zaadsnavel. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Putter Sijs Kenmerk Brede gele vleugelband. Gele vleugelband en fijnere bouw. Kenmerk Bij volwassen vogels valt ook het rode gezicht op. Het mannetje op de foto heeft een zwarte kruin. Bij een jonge Putter helpen de brede vleugelband en de staarttekening, bij een volwassen Putter ook het rode gezicht. Jonge Putters missen het rode masker, maar hebben een brede gele vleugelband op een zwarte vleugel en een spitse zaadsnavel. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Putter Sijs Kop Grijsbruin, zonder rood masker Bruinig en duidelijk gestreept Vleugel Brede gele vleugelband op donkere vleugel Gele streep met donkere tekening Snavel Spitse zaadsnavel Fijner en smaller Bij jonge vogels is kleur alleen niet voldoende. Gebruik een duidelijk zijaanzicht van snavel, vleugel én flank, en luister indien mogelijk. Bij een jonge Putter helpen de brede vleugelband en de staarttekening, bij een volwassen Putter ook het rode gezicht. Jonge Putters missen het rode masker, maar hebben een brede gele vleugelband op een zwarte vleugel en een spitse zaadsnavel. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp038>sp036-390": {
+  "route": "soortkaart Sijs: knop \"Foto ontbreekt Vergelijk met Groenling Foto’s\"",
+  "eerste_suggestie_id": "sp036",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Groenling Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "SijsSpinus spinus",
+   "GroenlingChloris chloris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Sijs Groenling Snavel Dunner en puntiger Breed en krachtig Kop Zwarte kruin en kin bij volwassen mannetje Geelgroen zonder zwarte kruin Geel in vleugel Duidelijke dwarsband Langs buitenste vleugelpennen Gebruik bij volwassen mannetjes kop, snavel en vleugel samen; op afstand lijkt geelgroen bij beide soorten aanwezig. Voor vrouwtjes open de aparte rustvergelijking. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Sijs Groenling Snavel Fijn en puntig Breed en stevig Vleugel en flank Gele band en donkere flankstrepen Gele vleugelrand en meestal egalere flank Bekijk de snavel en flank samen. Een jonge Groenling kan ook gestreept zijn. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Sijs Groenling Kenmerk Kleinere, fijnere snavel en een gele vleugelband. Stevige snavel en forsere bouw. Kenmerk Het mannetje op de foto heeft een zwarte kruin. Het geel valt op langs de buitenste vleugelpennen. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Sijs Groenling Snavel Dunner en puntiger Breed en krachtig Kop Zwarte kruin en kin bij volwassen mannetje Geelgroen zonder zwarte kruin Geel in vleugel Duidelijke dwarsband Langs buitenste vleugelpennen Gebruik bij volwassen mannetjes kop, snavel en vleugel samen; op afstand lijkt geelgroen bij beide soorten aanwezig. Voor vrouwtjes open de aparte rustvergelijking. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp036>sp038-390": {
+  "route": "soortkaart Groenling: knop \"Foto ontbreekt Vergelijk met Sijs Foto’s\"",
+  "eerste_suggestie_id": "sp038",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Sijs Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GroenlingChloris chloris",
+   "SijsSpinus spinus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Groenling Sijs Snavel Breed en krachtig Dunner en puntiger Kop Geelgroen zonder zwarte kruin Zwarte kruin en kin bij volwassen mannetje Geel in vleugel Langs buitenste vleugelpennen Duidelijke dwarsband Gebruik bij volwassen mannetjes kop, snavel en vleugel samen; op afstand lijkt geelgroen bij beide soorten aanwezig. Voor vrouwtjes open de aparte rustvergelijking. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Groenling Sijs Snavel Breed en stevig Fijn en puntig Vleugel en flank Gele vleugelrand en meestal egalere flank Gele band en donkere flankstrepen Bekijk de snavel en flank samen. Een jonge Groenling kan ook gestreept zijn. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Groenling Sijs Kenmerk Stevige snavel en forsere bouw. Kleinere, fijnere snavel en een gele vleugelband. Kenmerk Het geel valt op langs de buitenste vleugelpennen. Het mannetje op de foto heeft een zwarte kruin. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Groenling Sijs Snavel Breed en krachtig Dunner en puntiger Kop Geelgroen zonder zwarte kruin Zwarte kruin en kin bij volwassen mannetje Geel in vleugel Langs buitenste vleugelpennen Duidelijke dwarsband Gebruik bij volwassen mannetjes kop, snavel en vleugel samen; op afstand lijkt geelgroen bij beide soorten aanwezig. Voor vrouwtjes open de aparte rustvergelijking. Vergelijk bij vrouwtjes de brede snavel van Groenling met de fijne Sijssnavel, de flankstrepen en de plaats van het geel op de vleugel. Vrouwtjes zijn beide groengeel. De snavelbouw en plaats van het geel helpen bij het onderscheid. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp038>sp037-390": {
+  "route": "soortkaart Sijs: knop \"Foto ontbreekt Vergelijk met Groenling Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Putter",
+  "eerste_suggestie_id": "sp036",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Groenling Foto’s",
+  "kiezer_top8": [
+   "sp037",
+   "sp300",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "SijsSpinus spinus",
+   "PutterCarduelis carduelis"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Sijs Putter Kop Zwarte kruin en kin bij dit mannetje Rood masker met zwart-wit Vleugel Gele vleugelstreep op zwarte vleugel Brede gele vleugelband op zwarte vleugel Bouw Kleinere, fijnere snavel Stevigere, spits-driehoekige snavel Begin bij kop en snavel op de rustfoto’s. Het rode masker van Putter ontbreekt bij jonge vogels. Jonge Putters missen het rode masker, maar hebben een brede gele vleugelband op een zwarte vleugel en een spitse zaadsnavel. Bij een jonge Putter helpen de brede vleugelband en de staarttekening, bij een volwassen Putter ook het rode gezicht. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Sijs Putter Kop Zwarte kruin en kin bij dit mannetje Rood masker met zwart-wit Vleugel Gele vleugelstreep op zwarte vleugel Brede gele vleugelband op zwarte vleugel Bouw Kleinere, fijnere snavel Stevigere, spits-driehoekige snavel Begin bij kop en snavel op de rustfoto’s. Het rode masker van Putter ontbreekt bij jonge vogels. Jonge Putters missen het rode masker, maar hebben een brede gele vleugelband op een zwarte vleugel en een spitse zaadsnavel. Bij een jonge Putter helpen de brede vleugelband en de staarttekening, bij een volwassen Putter ook het rode gezicht. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Sijs Putter Kenmerk Gele vleugelband en fijnere bouw. Brede gele vleugelband. Kenmerk Het mannetje op de foto heeft een zwarte kruin. Bij volwassen vogels valt ook het rode gezicht op. Jonge Putters missen het rode masker, maar hebben een brede gele vleugelband op een zwarte vleugel en een spitse zaadsnavel. Bij een jonge Putter helpen de brede vleugelband en de staarttekening, bij een volwassen Putter ook het rode gezicht. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Sijs Putter Kop Bruinig en duidelijk gestreept Grijsbruin, zonder rood masker Vleugel Gele streep met donkere tekening Brede gele vleugelband op donkere vleugel Snavel Fijner en smaller Spitse zaadsnavel Bij jonge vogels is kleur alleen niet voldoende. Gebruik een duidelijk zijaanzicht van snavel, vleugel én flank, en luister indien mogelijk. Jonge Putters missen het rode masker, maar hebben een brede gele vleugelband op een zwarte vleugel en een spitse zaadsnavel. Bij een jonge Putter helpen de brede vleugelband en de staarttekening, bij een volwassen Putter ook het rode gezicht. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp037>sp038-390": {
+  "route": "soortkaart Putter: knop \"Foto ontbreekt Vergelijk met Sijs Foto’s\"",
+  "eerste_suggestie_id": "sp038",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Sijs Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "PutterCarduelis carduelis",
+   "SijsSpinus spinus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Putter Sijs Kop Rood masker met zwart-wit Zwarte kruin en kin bij dit mannetje Vleugel Brede gele vleugelband op zwarte vleugel Gele vleugelstreep op zwarte vleugel Bouw Stevigere, spits-driehoekige snavel Kleinere, fijnere snavel Begin bij kop en snavel op de rustfoto’s. Het rode masker van Putter ontbreekt bij jonge vogels. Bij een jonge Putter helpen de brede vleugelband en de staarttekening, bij een volwassen Putter ook het rode gezicht. Jonge Putters missen het rode masker, maar hebben een brede gele vleugelband op een zwarte vleugel en een spitse zaadsnavel. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Putter Sijs Kop Rood masker met zwart-wit Zwarte kruin en kin bij dit mannetje Vleugel Brede gele vleugelband op zwarte vleugel Gele vleugelstreep op zwarte vleugel Bouw Stevigere, spits-driehoekige snavel Kleinere, fijnere snavel Begin bij kop en snavel op de rustfoto’s. Het rode masker van Putter ontbreekt bij jonge vogels. Bij een jonge Putter helpen de brede vleugelband en de staarttekening, bij een volwassen Putter ook het rode gezicht. Jonge Putters missen het rode masker, maar hebben een brede gele vleugelband op een zwarte vleugel en een spitse zaadsnavel. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Putter Sijs Kenmerk Brede gele vleugelband. Gele vleugelband en fijnere bouw. Kenmerk Bij volwassen vogels valt ook het rode gezicht op. Het mannetje op de foto heeft een zwarte kruin. Bij een jonge Putter helpen de brede vleugelband en de staarttekening, bij een volwassen Putter ook het rode gezicht. Jonge Putters missen het rode masker, maar hebben een brede gele vleugelband op een zwarte vleugel en een spitse zaadsnavel. Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Putter Sijs Kop Grijsbruin, zonder rood masker Bruinig en duidelijk gestreept Vleugel Brede gele vleugelband op donkere vleugel Gele streep met donkere tekening Snavel Spitse zaadsnavel Fijner en smaller Bij jonge vogels is kleur alleen niet voldoende. Gebruik een duidelijk zijaanzicht van snavel, vleugel én flank, en luister indien mogelijk. Bij een jonge Putter helpen de brede vleugelband en de staarttekening, bij een volwassen Putter ook het rode gezicht. Jonge Putters missen het rode masker, maar hebben een brede gele vleugelband op een zwarte vleugel en een spitse zaadsnavel. Meer gecontroleerde kenmerken",
+    "rijen": 7
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}
