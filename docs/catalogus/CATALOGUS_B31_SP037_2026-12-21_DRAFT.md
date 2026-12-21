@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `682671f599e0fa7b64c3deaa02bd6521d2310b61` (B30-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp037: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Bronregister: VB_PUTTER en BZH_PUTTER (`checked`), nieuw SOV_PUTTER, NAT_PUTTER, BTO_PUTTER en MME_PUTTER. Ongewijzigd: vergelijkingsdata, suggesties, kaart, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE B31**. Teller blijft 36/597 eigenaar geaccepteerd; release HOLD |
+| Status | **KANDIDAAT · TECHNISCH GETOETST · B31-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§8). Teller blijft 36/597 eigenaar geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 21-12-2026)
 
@@ -103,26 +103,48 @@ Buiten deze ronde. De 597-diff toont dat kaartdata en kaartlogica ongewijzigd zi
 | Generatoren | `build_life.py`: 301 soorten. `build_knowledge.py`: 108 profielen, 544 bronnen; `--check` gelijk aan de bron |
 | Node | 76/76 PASS bij de eerste run, waaronder `test_lookalike_r10` (Putter ↔ Sijs wederzijds) |
 | Browser | 14/14 PASS bij de eerste run, in één sequentiële reeks zonder herhalingen: kennisbaseline_browser, soortaudit_browser (o.a. Putter/Sijs-juvenielpaar), species_data, species_detail, shared_species_detail, species_catalog_baseline, guide_search_update, lookalike_r11, f3_rev2_r01, species_redesign, season_filter, aviandra_month_map, fot_wee_ux en guide_3d_comparison. Testartefacten (`tests/screenshots`, `docs/fotokwaliteit/soortaudit/browser.json`) zijn teruggezet |
-| CI | zie PR-rij B31 |
+| CI | 63/64 op `9992e39`: `species-data` r. 149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50781441035/job/156708566024; `mobile-field-qa` één keer herhaald (startpagina-hero) → geslaagd (job 156714560960) |
 
 ## 7. Open punten B31
 
 | ID | Punt | Eerstvolgende controle |
 |---|---|---|
-| B31-1 | Spanwijdte 21–25 cm (zonder "ca."), alleen MME (21–26 cm, Hongarije); geen tweede uitgever | volgende bronronde / maatbesluit B20-1 |
-| B31-2 | Gewicht 14–19 g blijft zichtbaar: MME 14–19 g (HU); BTO 15,8 ± 1,2 g, 5e–95e percentiel 14–18 g (n = 22.144, VK). Verschillende maten | maatbesluit B20-1 |
-| B31-3 | Broedduur strijdig: VB 9–12 d, SOV 11–13 d, BTO 12–14 d (VK); de app houdt 12–14 dagen | eigenaarbesluit |
+| B31-1 | ~~Spanwijdte 21–25 cm~~ **opgelost in B31-R1**: 21–26 cm volgens MME (enige uitgever met spanwijdte; Hongarije) | — |
+| B31-2 | **Afgehandeld in B31-R1**: gewicht 14–19 g blijft zichtbaar, met MME als bron voor mannetje en vrouwtje (beide 14–19 g). BTO 14–18 g (5e–95e percentiel, n = 22.144) staat alleen in het dossier (§8) | — |
+| B31-3 | ~~Broedduur strijdig~~ **opgelost in B31-R1**: 11–13 dagen volgens Sovon; VB 9–12 d en BTO 12–14 d vastgelegd (§8) | — |
 | B31-4 | "Kaardebollen", "berken" (voedsel) en "acrobatisch" (gedrag) staan niet in VB, SOV, BZH, Naturalis of BTO en zijn uit Leefwijze gehaald | bron die deze claims noemt |
 | B31-5 | Broedperiode: VB "april tot begin augustus" (getoond), SOV eileg "eind april tot begin augustus" (in `life.broeden`). Overzicht toont maandbereik "apr – aug" (zelfde weergavegrens als B30-14) | eigenaarbesluit (weergave) |
 | B31-6 | Geslachtskenmerken (neusborstels, kleine dekveren) vragen dichtbij zicht of de hand; de overlap staat in de teksten | — |
 | B31-7 | Regio `struweel` alleen indirect (Naturalis nest "sometimes in hedges and bushes"); `stedelijk` en `agrarisch` bevestigd (SOV) | eigenaarbesluit |
-| B31-8 | Taalfouten in de bestaande vergelijkingsdata Putter ↔ Sijs: "vleugelbaan" (moet "vleugelband") en "zonder rode masker" (moet "zonder rood masker"). Niet gewijzigd, want vergelijkingsblokken vallen buiten deze ronde | vergelijkingsronde (eigenaarbesluit) |
+| B31-8 | ~~Taalfouten in de vergelijkingsdata Putter ↔ Sijs~~ **opgelost in B31-R1**: "zonder rood masker" en overal "brede gele vleugelband" voor het Putter-kenmerk (§8) | — |
 | B31-9 | VB noemt ook Vink, Appelvink en Keep als soorten die op de Putter lijken; daarvoor bestaat geen vergelijkingsblok | vergelijkingsronde |
 | B31-10 | `nameEN` niet tegen IOC getoetst | taxonomiecontrole |
 | B31-11 | VB_SIJS (in `critical.other`: "andere koptekening en meestal meer zichtbare flankstreping") niet opnieuw gelezen | toets bij Sijs (sp038) |
 | B31-12 | Leesstatus: ANWB NOT TESTED | — |
-| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail); B31-uitslag in PR-rij B31 | testherstel apart besluit |
+| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): ook op `682671f` (run 50776556206/job/156692032300) en `9992e39` (run 50781441035/job/156708566024); R1-uitslag in PR-rij B31-R1 | testherstel apart besluit |
 | B30-12 | `tests/test_lookalike_r09_browser.py` faalt lokaal op het Huismus-paneel (bestaand) | testherstel apart besluit |
 | B01-8 | Kaart niet opnieuw tegen GBIF getoetst | kaartherbouw |
 
 Teller: technisch getoetst **37** · eigenaar geaccepteerd 36 · 0 volledig geverifieerd. Volgende ID: sp038 (Sijs).
+
+Na B31-R1 open: B31-4 t/m B31-7, B31-9 t/m B31-12, B27-8, B30-12 en B01-8.
+
+## 8. Revisie R1 (eigenaar 21-12-2026) · B31-3, B31-1/2, B31-8
+
+| | |
+|---|---|
+| Opdracht | Drie goedgekeurde correcties voor sp037 in één commit; overige velden, rollen, volgorde en suggesties behouden |
+| Basis | `9992e3986d655315806a780a5b8e3cc38bba5b6c`. Lokaal = remote = PR-head; writerclaim actief; werkboom schoon |
+| Bronbewijs (opnieuw gelezen 21-12-2026) | **Sovon**, Broedbiologie (https://stats.sovon.nl/stats/soort/16530): "Eileg van eind april tot begin augustus. Twee tot drie broedsels per jaar, meestal 4-5 eieren"; broedduur 11–13 dagen; nestjongenperiode 13–18 dagen; gezin ongeveer drie weken bijeen (Nederland). **Vogelbescherming**, Broeden: "De eieren worden in 9-12 dagen uitgebroed"; "4-6 eieren"; uitvliegen na 13–18 dagen. **BTO** BirdFacts Goldfinch (https://www.bto.org/learn/about-birds/birdfacts/goldfinch): incubatie "12-14 days" (gemiddeld 13,55 ± 1,99; 10–17,5); gewicht volwassen vogels 15,8 ± 1,2 g, 5e–95e percentiel 14–18 g, n = 22.144 (vrouw 13,6–17,3 g, n = 7.930; man 14,3–18,1 g, n = 12.823). Volgens BTO "from live birds", op basis van BTO-ringgegevens (Brits-Ierse ringregeling; de pagina noemt het gebied niet apart). **MME**, madáradatbázis carcar (https://mme.hu/magyarorszagmadarai/madaradatbazis-carcar): "Szárnyfesztávolság (cm) 21-26"; "Hím tömege (g) 14-19" en "Tojó tömege (g) 14-19" (Hongarije) |
+| 1 · B31-3 Leefwijze `incubation` (Leefwijze → Broeden) | "12–14 dagen" → **"11–13 dagen"** (Sovon). Afwijkend en alleen in het dossier: VB 9–12 dagen, BTO 12–14 dagen (VK). Bewerkt in `tools/species/species_life.json`, gegenereerd met `python3 tools/species/build_life.py` (301 soorten). Eieren, nestjongen, broedsels en periode ongewijzigd |
+| 2 · B31-1 `size.wingspan` (Overzicht) | "21–25 cm" → **"21–26 cm"** (MME). Een enkele uitgever, dus geen KV-13-gemiddelde en geen `basis.biometrics`-regel voor spanwijdte; de bestaande lengteregel (VB + BZH) blijft. Zonder "ca.", omdat het MME-bereik letterlijk is overgenomen |
+| 2 · B31-2 `size.weight` (Overzicht) | **Ongewijzigd zichtbaar** "14–19 g". Bron vastgelegd in het bronregister: MME_PUTTER `confirms` = "lengte 12 cm; spanwijdte 21–26 cm; gewicht 14–19 g, apart vermeld voor mannetje en vrouwtje (beide 14–19 g)". BTO 14–18 g (5e–95e percentiel, n = 22.144) staat alleen in dit dossier. Geen `guideReview` toegevoegd, zodat de zichtbare maten en de badge ongewijzigd blijven |
+| 3 · B31-8 vergelijking Putter ↔ Sijs (`guideComparisons.js`) | Alleen Putter-teksten in twee bestaande blokken. **Mannetjes in rust**: marks "…brede gele vleugel**baan** op de gevouwen vleugel" → "vleugel**band**"; rij Vleugel "Brede gele band op zwarte vleugel" → "Brede gele **vleugelband** op zwarte vleugel". **Juvenielen in rust**: rij Kop "Grijsbruin, zonder **rode** masker" → "zonder **rood** masker"; rij Vleugel "Brede gele band op donkere vleugel" → "Brede gele **vleugelband** op donkere vleugel"; marks "zonder volwassen **rode** masker" → "zonder volwassen **rood** masker" (dezelfde taalfout in de juveniele kenmerktekst, die in het paneel niet zichtbaar is). In vlucht ("Brede gele vleugelband") was al juist. De Sijs-teksten, labels, foto's, rollen en tips zijn ongewijzigd. Het Kuifeend/Tafeleend-blok gebruikt "vleugelbaan" terecht en is niet aangeraakt |
+| Vergelijkingsdiff (`b31/r1/vergelijkingsdiff.json`, `b31/r1/script/cmpdiff.mjs`) | 211 = 211 blokken; volgorde en labels gelijk; gewijzigd alleen "Putter en Sijs · mannetjes in rust" (2 velden) en "Putter en Sijs · juvenielen in rust" (3 velden), structuur gelijk (soorten, kleden, foto's, rijlabels, tips) |
+| 597-vergelijking t.o.v. `9992e39` (`b31/r1/diff597.json`) | 597 = 597. Soortrecord sp037: alleen `size` (wingspan). Leefwijze sp037 (incubation). Profielen ongewijzigd. Bronregister alleen MME_PUTTER. Suggesties 0/597, kaart gelijk. Vergelijkingsdata: alleen de vijf velden hierboven |
+| Schermbewijs 320/390 (`b31/r1/voor`, `b31/r1/na`, inclusief `*-juveniel.png`) | Route: Soorten → zoeken "Putter" → lijstrij sp037 (`b31/r1/script/capture.py`). **Overzicht**: "Spanwijdte 21–25 cm" → "21–26 cm"; "Gewicht 14–19 g" blijft; het enige paneelverschil is die waarde. **Leefwijze → Broeden**: "Broedduur 12–14 dagen" → "11–13 dagen"; het enige paneelverschil is die waarde. **Herkenning en Waar**: vóór = na. **Vergelijking** Putter → Sijs (eerste suggestie) en Sijs → Putter ("Wijzig soort" → kiezer), beide breedtes. Mannetje en Vrouwtje: "band" → "vleugelband". Juveniel: "rode" → "rood" en "band" → "vleugelband". In vlucht: geen verschil. Rollen (Mannetje, Vrouwtje, In vlucht, Juveniel), rijaantallen, getoonde soorten, eerste suggestie en kiezer-top-8 vóór = na. 0 paginafouten; geen overloop |
+| WebFetch | Geen lokale instelling (`.claude/` ontbreekt). Alle hosts werkten zonder nieuwe vraag, ook mme.hu (zonder `www`/`en`) |
+| Generator | `build_life.py`: 301 soorten. `build_knowledge.py --check`: 108 profielen, 544 bronnen, gelijk aan de bron |
+| Node | 76/76 PASS bij de eerste run |
+| Browser | 14/14 PASS. 13 bij de eerste run in één sequentiële reeks: kennisbaseline_browser, soortaudit_browser, species_data, species_detail, shared_species_detail, species_catalog_baseline, guide_search_update, lookalike_r11, f3_rev2_r01, species_redesign, season_filter, fot_wee_ux en guide_3d_comparison. `aviandra_month_map` faalde in de reeks op de bekende flake (r. 106: scrollpositie na Vogelfotografie; opent sp037 niet) en slaagde bij één losse herhaling. Testartefacten zijn teruggezet |
+| CI | zie PR-rij B31-R1 |

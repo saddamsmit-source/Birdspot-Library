@@ -524,7 +524,7 @@ export const LIFE = Object.freeze({
    "period": "april tot begin augustus",
    "nest": "Klein komnest van grassprieten, mos en veertjes, gebouwd door het vrouwtje; ver van de stam aan de buitenste dunne twijgen van een boomkruin, verstopt tussen de bladeren en meestal lager dan 10 meter; soms in een heg of struik",
    "eggs": "4–6, meestal 4–5",
-   "incubation": "12–14 dagen",
+   "incubation": "11–13 dagen",
    "fledging": "13–18 dagen; de ouders voeren daarna nog ongeveer 10 dagen bij en het gezin blijft zo'n drie weken bijeen",
    "broods": "2, soms 3",
    "months": "apr-aug"

@@ -669,7 +669,19 @@
    "release": "HOLD",
    "basis": "682671f599e0fa7b64c3deaa02bd6521d2310b61",
    "bewijs": "docs/catalogus/b31/",
-   "ci": "zie PR-checks op de B31-eind-SHA"
+   "ci": "63/64 op 9992e39; species-data r.149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50781441035/job/156708566024; mobile-field-qa 1× herhaald → geslaagd"
+  },
+  {
+   "id": "B31-R1",
+   "bereik": "sp037",
+   "datum": "2026-12-21",
+   "dossier": "docs/catalogus/CATALOGUS_B31_SP037_2026-12-21_DRAFT.md#8",
+   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "9992e3986d655315806a780a5b8e3cc38bba5b6c",
+   "bewijs": "docs/catalogus/b31/r1/",
+   "wijziging": "B31-3 broedduur 11–13 dagen (Sovon; VB 9–12, BTO 12–14 in dossier); B31-1 spanwijdte 21–26 cm (MME); B31-2 gewicht 14–19 g zichtbaar met MME als bron voor beide geslachten (BTO 14–18 g 5e–95e percentiel, n=22.144, in dossier); B31-8 Putter ↔ Sijs: 'zonder rood masker' en 'brede gele vleugelband' (5 velden in 2 blokken)",
+   "ci": "zie PR-checks op de B31-R1-eind-SHA"
   }
  ],
  "soorten": {
@@ -1709,25 +1721,21 @@
     "herkenning": "GECORRIGEERD (rood gezicht binnen zwart-witte kop, brede gele vleugelband op zwarte vleugel, witte stuit, zwarte staart met witte vlekken; juveniel zonder rood gezicht maar met de gele vleugelband)",
     "overlap": "volwassen kop/vleugel, geslachtscriteria (masker, neusborstels, kleine dekveren, overlap), juvenielkenmerken en leeftijdscriteria gelijkgetrokken in fieldmarks, kleden, summary, keyMarks en detail; caution, critical en similar ongewijzigd en in lijn",
     "kleden": "Mannetje, Vrouwtje (BZH-geslachtscriteria met overlap), Juveniel gecorrigeerd; Jaarling nieuw (in de hand; volledige rui bij sommige jonge vogels); breeding/winter leeg",
-    "maten": "lengte ca. 11–13 cm bevestigd; spanwijdte 21–25 cm ongewijzigd (alleen MME 21–26, B31-1); gewicht 14–19 g zichtbaar en ongewijzigd (MME 14–19; BTO 14–18 g 5e–95e percentiel, VK; B31-2)",
+    "maten": "lengte ca. 11–13 cm bevestigd; R1: spanwijdte 21–26 cm (MME); gewicht 14–19 g zichtbaar, MME voor man en vrouw (BTO 14–18 g 5e–95e percentiel, VK-ringgegevens, in dossier)",
     "leefgebied": "GECORRIGEERD (heel Nederland, meest in Laag-Nederland; groene stadswijken, boerenland met beplanting of boomgaarden; droge schrale plekken; buiten de broedtijd lariks- en elzenbossen en open boerenland)",
-    "leefwijze": "periode 'april tot begin augustus' (VB; SOV eileg eind april) met months apr-aug; eieren, nestjongen (+ nazorg), broedsels, nest, voedsel, gedrag, trek en geluid gecorrigeerd; broedduur strijdig en ongewijzigd (B31-3); kaardebollen, berken en acrobatisch vervallen (B31-4)",
+    "leefwijze": "periode 'april tot begin augustus' (VB; SOV eileg eind april) met months apr-aug; eieren, nestjongen (+ nazorg), broedsels, nest, voedsel, gedrag, trek en geluid gecorrigeerd; R1: broedduur 11–13 dagen (Sovon; VB 9–12, BTO 12–14 in dossier); kaardebollen, berken en acrobatisch vervallen (B31-4)",
     "geluid": "Leefwijze-tekst naar VB en Naturalis (niet zichtbaar, B20-7); profiel-voice 'ook in vlucht' bij de zang geplaatst (VB)",
     "kennisprofiel": "BIJGEWERKT (summary, keyMarks[1–2], detail leeftijd en geslacht, voice, habitat, status met aantal en trend, life met voedsel, broeden en trek); keyMarks[0], caution, critical, similar en basis ongewijzigd; SOV_PUTTER, NAT_PUTTER, BTO_PUTTER, MME_PUTTER nieuw",
-    "vergelijkingen": "Putter ↔ Sijs in beide richtingen: rollen, soorten, eerste suggestie en kiezer vóór = na; taalfouten 'vleugelbaan' en 'zonder rode masker' in vergelijkingsdata open (B31-8)",
+    "vergelijkingen": "Putter ↔ Sijs in beide richtingen: rollen, soorten, eerste suggestie en kiezer vóór = na; R1: 'zonder rood masker' en 'brede gele vleugelband' (5 velden in 2 blokken; structuur gelijk)",
     "kaart": "NIET OPNIEUW GETOETST (buiten deze opdracht; data en logica ongewijzigd; B01-8)",
     "schermcheck": "PASS lokaal 320/390",
     "anwb": "NOT TESTED"
    },
    "open": [
-    "B31-1",
-    "B31-2",
-    "B31-3",
     "B31-4",
     "B31-5",
     "B31-6",
     "B31-7",
-    "B31-8",
     "B31-9",
     "B31-10",
     "B31-11",
@@ -1736,8 +1744,10 @@
     "B30-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B31, wacht op onafhankelijke eindcontrole)",
-   "ci_b27_8": {}
+   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B31-R1, wacht op onafhankelijke eindcontrole)",
+   "ci_b27_8": {
+    "kandidaat_9992e39": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50781441035/job/156708566024"
+   }
   }
  },
  "opgeloste_punten": [

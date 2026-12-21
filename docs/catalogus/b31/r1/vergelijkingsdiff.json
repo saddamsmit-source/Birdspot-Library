@@ -1,0 +1,44 @@
+{
+ "blokken_voor": 211,
+ "blokken_na": 211,
+ "volgorde_labels_gelijk": true,
+ "gewijzigd": [
+  {
+   "label": "Putter en Sijs · mannetjes in rust",
+   "structuur_gelijk": true,
+   "velden": [
+    {
+     "veld": "birds[0].marks (sp037)",
+     "voor": "Zwart-witte kop met rood masker, en een brede gele vleugelbaan op de gevouwen vleugel.",
+     "na": "Zwart-witte kop met rood masker, en een brede gele vleugelband op de gevouwen vleugel."
+    },
+    {
+     "veld": "rows[1] Vleugel [0]",
+     "voor": "Brede gele band op zwarte vleugel",
+     "na": "Brede gele vleugelband op zwarte vleugel"
+    }
+   ]
+  },
+  {
+   "label": "Putter en Sijs · juvenielen in rust",
+   "structuur_gelijk": true,
+   "velden": [
+    {
+     "veld": "birds[0].marks (sp037)",
+     "voor": "Jonge Putter met grijsbruine kop zonder volwassen rode masker, maar al een brede gele vleugelband.",
+     "na": "Jonge Putter met grijsbruine kop zonder volwassen rood masker, maar al een brede gele vleugelband."
+    },
+    {
+     "veld": "rows[0] Kop [0]",
+     "voor": "Grijsbruin, zonder rode masker",
+     "na": "Grijsbruin, zonder rood masker"
+    },
+    {
+     "veld": "rows[1] Vleugel [0]",
+     "voor": "Brede gele band op donkere vleugel",
+     "na": "Brede gele vleugelband op donkere vleugel"
+    }
+   ]
+  }
+ ]
+}
