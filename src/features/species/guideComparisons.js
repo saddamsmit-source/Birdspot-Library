@@ -117,7 +117,7 @@ export const GUIDE_COMPARISONS = [
       {id: 'sp043', source: 'huismus', plumage: 'adult_f', marks: 'Bruin, opvallende lichte wenkbrauw en bruin gestreepte rug.'},
     ],
     rows: [
-      {label: 'Gevouwen vleugel', values: ['Twee lichte vleugelstrepen', 'Mannetje met één witte vleugelstreep']},
+      {label: 'Gevouwen vleugel', values: ['Twee lichte vleugelstrepen', 'Lichte vleugelstreep, vaak weinig opvallend']},
       {label: 'Kop', values: ['Meestal egaler grijsbruin', 'Vaak duidelijker lichte wenkbrauw']},
       {label: 'Rug en staart', values: ['Meestal egalere rug; witte buitenstaartveren', 'Bruiner en gestreept op de rug']},
     ],

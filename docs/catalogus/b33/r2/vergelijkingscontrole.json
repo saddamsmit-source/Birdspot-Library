@@ -1,0 +1,520 @@
+{
+ "basis": "5dadcf9a543bde20165971a89644c633bcd5c304",
+ "oud": "Mannetje met één witte vleugelstreep",
+ "nieuw": "Lichte vleugelstreep, vaak weinig opvallend",
+ "oude_zin_in_na": 0,
+ "trajecten": [
+  {
+   "traject": "sp043>sp044-320",
+   "rol": "Mannetje",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp044-320",
+   "rol": "Vrouwtje",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp044-320",
+   "rol": "In vlucht",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp044-320",
+   "rol": "Juveniel",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp044-320",
+   "rol": "Mannetje · paar 2",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp044-320",
+   "rol": "Vrouwtje · paar 2",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp044>sp043-320",
+   "rol": "Mannetje",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp044>sp043-320",
+   "rol": "Vrouwtje",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp044>sp043-320",
+   "rol": "In vlucht",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp044>sp043-320",
+   "rol": "Juveniel",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp044>sp043-320",
+   "rol": "Kruin en wang",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp044>sp043-320",
+   "rol": "In rust",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp035-320",
+   "rol": "Mannetje",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp035-320",
+   "rol": "Vrouwtje",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp035-320",
+   "rol": "In vlucht",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp035-320",
+   "rol": "Juveniel",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp035-320",
+   "rol": "Vrouwtje · paar 2",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp035>sp043-320",
+   "rol": "Mannetje",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp035>sp043-320",
+   "rol": "Vrouwtje",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp035>sp043-320",
+   "rol": "In vlucht",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp035>sp043-320",
+   "rol": "Juveniel",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp035>sp043-320",
+   "rol": "Vrouwtje · paar 2",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp054-320",
+   "rol": "Mannetje",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp054-320",
+   "rol": "Vrouwtje",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp054-320",
+   "rol": "In vlucht",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp054-320",
+   "rol": "Juveniel",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp054-320",
+   "rol": "Vrouwtje · paar 2",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp054>sp043-320",
+   "rol": "Mannetje",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp054>sp043-320",
+   "rol": "Vrouwtje",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp054>sp043-320",
+   "rol": "In vlucht",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp054>sp043-320",
+   "rol": "Juveniel",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp054>sp043-320",
+   "rol": "Volwassen in rust",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp044-390",
+   "rol": "Mannetje",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp044-390",
+   "rol": "Vrouwtje",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp044-390",
+   "rol": "In vlucht",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp044-390",
+   "rol": "Juveniel",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp044-390",
+   "rol": "Mannetje · paar 2",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp044-390",
+   "rol": "Vrouwtje · paar 2",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp044>sp043-390",
+   "rol": "Mannetje",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp044>sp043-390",
+   "rol": "Vrouwtje",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp044>sp043-390",
+   "rol": "In vlucht",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp044>sp043-390",
+   "rol": "Juveniel",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp044>sp043-390",
+   "rol": "Kruin en wang",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp044>sp043-390",
+   "rol": "In rust",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp035-390",
+   "rol": "Mannetje",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp035-390",
+   "rol": "Vrouwtje",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp035-390",
+   "rol": "In vlucht",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp035-390",
+   "rol": "Juveniel",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp035-390",
+   "rol": "Vrouwtje · paar 2",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp035>sp043-390",
+   "rol": "Mannetje",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp035>sp043-390",
+   "rol": "Vrouwtje",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp035>sp043-390",
+   "rol": "In vlucht",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp035>sp043-390",
+   "rol": "Juveniel",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp035>sp043-390",
+   "rol": "Vrouwtje · paar 2",
+   "gewijzigd": true,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": true,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp054-390",
+   "rol": "Mannetje",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp054-390",
+   "rol": "Vrouwtje",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp054-390",
+   "rol": "In vlucht",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp054-390",
+   "rol": "Juveniel",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp043>sp054-390",
+   "rol": "Vrouwtje · paar 2",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp054>sp043-390",
+   "rol": "Mannetje",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp054>sp043-390",
+   "rol": "Vrouwtje",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp054>sp043-390",
+   "rol": "In vlucht",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp054>sp043-390",
+   "rol": "Juveniel",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  },
+  {
+   "traject": "sp054>sp043-390",
+   "rol": "Volwassen in rust",
+   "gewijzigd": false,
+   "alleen_deze_cel": true,
+   "nieuw_zichtbaar": false,
+   "fouten": []
+  }
+ ]
+}

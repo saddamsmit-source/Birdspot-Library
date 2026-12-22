@@ -1,0 +1,13 @@
+{
+ "blokken_voor": 211,
+ "blokken_na": 211,
+ "labels_gelijk": true,
+ "wijzigingen": [
+  {
+   "blok": "Vink en Huismus · vrouwtjes in rust",
+   "veld": "rows[0] 'Gevouwen vleugel' kolom 1 (sp043)",
+   "voor": "Mannetje met één witte vleugelstreep",
+   "na": "Lichte vleugelstreep, vaak weinig opvallend"
+  }
+ ]
+}

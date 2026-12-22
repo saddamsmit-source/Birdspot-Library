@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `19d570c3be0d29152bec1a2f0a10f152d6e5e6ad` (B32-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp039–sp043: `species.js` (records), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofielen (`knowledge.json` → `speciesKnowledge.js`), bronregister (11 nieuwe sleutels, 2 bijgewerkt). Ongewijzigd: vergelijkingsdata, suggesties, kaart, `guideReview`, `seasonal_plumage.json`, statusvelden, media, ontwerp, appwerking, tests, generatoren en `APP_VERSION` |
-| Status | **KANDIDAAT B33-R1** voor alle vijf soorten (gerichte correcties op basis `cec3e45`, §13); wacht op onafhankelijke eindcontrole B33-R1. 38/597 geaccepteerd; appintegratie en uitrol HOLD |
+| Status | **KANDIDAAT B33-R2** voor alle vijf soorten (B33-R1 §13 op basis `cec3e45`; B33-R2 §14 op basis `5dadcf9`); wacht op onafhankelijke eindcontrole B33-R2. 38/597 geaccepteerd; B34, #511, appintegratie en uitrol HOLD |
 
 ## 1. Bronnen (gelezen 22-12-2026)
 
@@ -359,7 +359,9 @@ Vink-kolommen ("Twee lichte strepen", "Twee lichte vleugelstrepen"), blokstructu
 - 597-diff (`b33/r1/diff597.json`, tegen `cec3e45`): 597 = 597; records alleen sp039 (`size`), sp042 (`size`, `distribution`), sp043 (`size`); Leefwijze gelijk; profielen alleen `open` van sp039, sp042, sp043; bronregister + MME_KNEU, MME_ROODMUS, MME_HUISMUS; suggesties ongewijzigd; kaart gelijk; `vergelijkingsdata_gelijk` false (zie hieronder).
 - Vergelijkingsdiff (`b33/r1/vergelijkingsdiff.json`, script `b33/script/cmpdiff.mjs`): 211 = 211 blokken, labels gelijk, precies drie velden gewijzigd: Huismus-kolom rij 0 in "Vink en Huismus · vrouwtjes in rust"; Appelvink `marks` en Appelvink-kolom rij Vleugel in "Appelvink en Vink · mannetje". Geen structuurwijziging.
 
-### 13.4 Schermbewijs (`b33/r1/{voor,na}`, 320/390, zelfde route en schermtoestand)
+### 13.4 Schermbewijs (320/390, zelfde route en schermtoestand)
+
+Sinds B33-R2 staan de 208 PNG's van deze ronde verliesvrij in `b33/r1/schermbewijs-r1.zip` (manifest met SHA-256 per bestand: `b33/r1/schermbewijs-r1-manifest.json`; controle: §14.4). Veldbewijzen en vergelijkingen blijven leesbaar in `b33/r1/{voor,na}/*.json`; de losse PNG's staan nog op checkpoint `5dadcf9`.
 
 | Soort | Fouten / overflow ná | Gewijzigde panelen | Ná |
 |---|---|---|---|
@@ -390,7 +392,7 @@ Overige vergelijkingstrajecten (Kneu ↔ Roodmus, Goudvink ↔ Vink, Huismus ↔
 | B33-8 | **Deels afgehandeld**: maten (MME) en peilperiode; open blijven BZH niet gezocht en voedsel knoppen/insecten vervallen; maandtegel mei–jun is eigenaarbesluit |
 | B33-9 | **Deels afgehandeld**: maten (MME); stofbaden vervallen blijft open |
 | B33-10 | **Afgehandeld** voor de twee genoemde teksten |
-| B33-17 (nieuw) | Huismus ↔ Vink: de nieuwe tekst "Mannetje met één witte vleugelstreep" staat in het blok "vrouwtjes in rust" en verschijnt ook onder de rol Vrouwtje. Uitgevoerd zoals opgedragen; bij eindcontrole bevestigen of dit blok zo moet blijven |
+| B33-17 (nieuw) | Huismus ↔ Vink: de nieuwe tekst "Mannetje met één witte vleugelstreep" staat in het blok "vrouwtjes in rust" en verschijnt ook onder de rol Vrouwtje. Uitgevoerd zoals opgedragen; bij eindcontrole bevestigen of dit blok zo moet blijven  **→ Afgehandeld in B33-R2 (§14).** |
 | B33-18 (nieuw) | Appelvink ↔ Vink: rij Vleugel in "juvenielen in rust" ("Brede lichte band") en blok "vrouwtjes in rust" ("Breed licht veld", marks "lichte vleugelband") niet gewijzigd; geen juveniel- of vrouwtjesspecifieke bron voor "wit" gelezen |
 | B33-2, B33-3, B33-4, B33-5, B33-6, B33-7, B33-11, B33-12, B33-13, B33-14, B33-15, B33-16 | Blijven open (B33-15 en B33-16 op eigenaarbesluit ongemoeid) |
 | B27-8, B30-12, B32-13, B32-14, B01-8 | Blijven open |
@@ -398,3 +400,60 @@ Overige vergelijkingstrajecten (Kneu ↔ Roodmus, Goudvink ↔ Vink, Huismus ↔
 ### 13.7 CI
 
 CI op de B33-R1-eind-SHA staat in de PR-rij "B33-R1" (een vervolgcommit zou de eind-SHA verschuiven).
+
+## 14. B33-R2 · Huismus-vergelijking en CI (eigenaar 22-12-2026)
+
+Basis en herstelpunt: `5dadcf9a543bde20165971a89644c633bcd5c304` (B33-R1). Alleen B33-17 hersteld, schermbewijs gebundeld en CI opnieuw getoetst. Alle andere B33-R1-correcties ongewijzigd.
+
+### 14.1 Correctie B33-17
+
+| Bestand · blok · cel | Oud (B33-R1) | Nieuw | Bron · vindplaats · bewijsgrens |
+|---|---|---|---|
+| `src/features/species/guideComparisons.js` · "Vink en Huismus · vrouwtjes in rust" · rij "Gevouwen vleugel" · Huismus-kolom | Mannetje met één witte vleugelstreep | **Lichte vleugelstreep, vaak weinig opvallend** | Blasco-Zumeta & Heinze, Huismus 15910 (https://www.blascozumeta.com/specie_files/15910_ENG_Passer_domesticus_aranzadi.pdf), Sexing → figuur "Pattern of wing coverts" (volwassen vogels, gespreide vleugel, boven mannetje, onder vrouwtje); Identification noemt bij het vrouwtje toppen van de middelste dekveren "no very white". De tekst beschrijft geen aparte vleugelstreep; de bewijsgrens is figuur plus die opmerking. Missouri Department of Conservation, House Sparrow (https://mdc.mo.gov/discover-nature/field-guide/house-sparrow): vrouwtje "single white wing bar or spot is often indistinct"; mannetje vaak een zichtbare enkele witte streep. Noord-Amerikaanse context (geïntroduceerde populatie, zelfde soort) |
+
+Vink-kolom ("Twee lichte vleugelstrepen"), overige rijen, rollen, suggesties en alle andere vergelijkingen ongewijzigd. Geen registersleutel toegevoegd: vergelijkingsblokken dragen geen bronsleutels; de bronnen staan in dit dossier.
+
+### 14.2 Diffbewijs (`b33/r2/`)
+
+- `diff597.json` (tegen `5dadcf9`): 597 = 597; `soortrecords_gewijzigd` [] en `velden_per_soort` {}; Leefwijze, kennisprofielen en bronregister gelijk; suggesties ongewijzigd; kaart gelijk; alleen `vergelijkingsdata_gelijk` false.
+- `vergelijkingsdiff.json`: 211 = 211 blokken, labels gelijk, **precies één cel** gewijzigd (blok "Vink en Huismus · vrouwtjes in rust", rij 0, kolom sp043).
+
+### 14.3 Schermbewijs Huismus ↔ Vink (`b33/r2/`)
+
+Route Soorten → zoeken → soortkaart; 320 en 390; beide richtingen; alle rollen geopend, inclusief Vrouwtje en het alternatieve paar "Vrouwtje · paar 2". Veldbewijs en vergelijkingen leesbaar in `b33/r2/{voor,na}/sp043-*.json`; PNG's in `b33/r2/schermbewijs-r2.zip` (manifest `schermbewijs-r2-manifest.json`, 56 bestanden).
+
+| Controle (`b33/r2/vergelijkingscontrole.json`) | Uitkomst |
+|---|---|
+| Oude zin in ná-tekst (alle trajecten, rollen, breedtes) | **0** keer |
+| Gewijzigde roltrajecten | 20: Huismus → Vink en Vink → Huismus × 320/390 × rollen Mannetje, Vrouwtje, In vlucht, Juveniel, Vrouwtje · paar 2 |
+| Wijziging beperkt tot deze cel | ja, voor alle 20 (ná = vóór met alleen de zin vervangen) |
+| Huismus ↔ Ringmus, Huismus ↔ Heggenmus | vóór = ná |
+| Soortkaartpanelen Huismus (Overzicht, Herkenning, Leefwijze, Waar) | vóór = ná; 0 fouten; geen document- of paneeloverflow |
+
+### 14.4 Bundeling schermbewijs B33-R1 en B33-R2
+
+| ZIP | Bestanden | Bytes | Controle (`b33/r2/zipcontrole.json`) |
+|---|---|---|---|
+| `b33/r1/schermbewijs-r1.zip` | 208 PNG + MANIFEST.json | 47.935.430 | `testzip` OK; manifest in ZIP = los manifest; uitgepakt en per bestand byte- en SHA-256-gelijk aan `git show 5dadcf9:<pad>`; set gelijk aan de PNG-set op `5dadcf9` |
+| `b33/r2/schermbewijs-r2.zip` | 56 PNG + MANIFEST.json | 12.014.963 | `testzip` OK; per bestand gelijk aan de werkbestanden vóór verwijdering |
+
+ZIP_STORED met vaste tijdstempel (script `b33/script/bundle.py`). Losse PNG's van B33-R1 verwijderd; het oude checkpoint `5dadcf9` blijft herstelpunt. PR-diff vóór push lokaal geteld tegen merge-base `9a90191`: **2.929 bestanden** (was 3.124). Geen workflow- of testaanpassingen.
+
+### 14.5 Lokale regressie
+
+| Controle | Uitkomst |
+|---|---|
+| Node `tests/*.mjs` | 80/80 PASS |
+| `build_knowledge.py --check` | OK, 108 profielen, 561 bronnen |
+| Vaste browserset (14) | 13/14 direct PASS; `aviandra_month_map` r.106 FAIL, 1e herhaling PASS (B33-13) |
+| f3_rev2_r11, f3_rev2_r14 | PASS |
+| lookalike_r09, r10, r12 browser | FAIL, identiek op basis `5dadcf9` (panelen sp043, sp038, sp044) |
+| Testartefacten | hersteld; persoonlijke instellingen buiten de commit |
+
+### 14.6 Open punten na B33-R2
+
+B33-17 afgehandeld. Open blijven: B33-15, B33-16, B33-18 (op eigenaarbesluit), en B33-2, B33-3, B33-4, B33-5, B33-6, B33-7, B33-8 (rest), B33-9 (rest), B33-11, B33-12, B33-13, B33-14, B27-8, B30-12, B32-13, B32-14, B01-8.
+
+### 14.7 CI
+
+CI op de B33-R2-eind-SHA staat in de PR-rij "B33-R2" en het register (een vervolgcommit zou de eind-SHA verschuiven).
