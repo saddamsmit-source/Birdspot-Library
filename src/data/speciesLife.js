@@ -536,7 +536,7 @@ export const LIFE = Object.freeze({
  },
  "sp038": {
   "breeding": {
-   "period": "maart tot juni, incidenteel tot augustus",
+   "period": "vanaf eind maart tot in juni, incidenteel tot in augustus",
    "nest": "Nest van takjes en mos op een zijtak van een naaldboom, soms in de top, tot ongeveer 20 meter hoog en altijd goed naar boven afgeschermd; moeilijk te zien",
    "eggs": "Meestal 4–5",
    "incubation": "11–14 dagen",
@@ -545,7 +545,7 @@ export const LIFE = Object.freeze({
    "months": "mrt-jun"
   },
   "diet": "Zaden uit sparappels, elzenproppen en berkenkatjes, ook van lariks; in de zomer ook insecten. In tuinen zaden, pinda's en vetbollen",
-  "behaviour": "Buiten de broedtijd in groepen in bomen en op de grond, vaak samen met andere vinkachtigen, vooral barmsijzen; groepen maken een warrelende indruk. Hangt bij het eten in berken en elzen vaak ondersteboven, zoals mezen. Broedt in Nederland solitair",
+  "behaviour": "Buiten de broedtijd in groepen in bomen en op de grond, vaak samen met andere vinkachtigen, vooral barmsijzen; groepen maken een warrelende indruk. Hangt bij het eten in berken en elzen vaak ondersteboven, zoals mezen. Broedt in Nederland doorgaans solitair",
   "migration": "Doortrekker en wintergast uit Noord- en Oost-Europa: najaarstrek vooral van eind september tot half november met een piek half oktober, voorjaarstrek van februari tot april. Bij voedselgebrek in het noorden kunnen invasies zich al in mei of juni aankondigen; de aantallen wisselen sterk. Kleine, wisselende broedpopulatie",
   "voice": "Bekendste roep een hoog \"plié-è\"; ook \"tsee zi\" en \"tsoe ie\". Zang snel en brabbelend met nasale tonen en imitaties van andere vogels, vaak in groepjes vanuit boomtoppen"
  },

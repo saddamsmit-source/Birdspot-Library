@@ -22788,7 +22788,7 @@ const DATA = {
   },
   "sp038": {
    "summary": {
-    "text": "Kleine vink met een fijne, spitse snavel, een gele vleugelstreep op de zwarte vleugel en geel aan stuit en staartzijden. Mannetjes hebben een zwarte kruin en kin; vrouwtjes en juvenielen zijn grijsgroener en sterker gestreept.",
+    "text": "Kleine vink met een fijne, spitse snavel, een gele vleugelstreep op de zwarte vleugel en geel aan stuit en staartzijden. Mannetjes hebben een zwarte kruin en meestal een zwarte kin; vrouwtjes zijn grijsgroener en sterker gestreept; juvenielen zijn nog sterker gestreept, met minder geel en een vaak bleke gele vleugelstreep.",
     "sources": [
      "VB_SIJS",
      "BZH_SIJS",
@@ -22888,7 +22888,7 @@ const DATA = {
      "topic": "geslacht"
     },
     {
-     "text": "Juvenielen zijn nog sterker gestreept dan vrouwtjes en hebben minder geel. Eerstejaars hebben tot het tweede voorjaar meestal een ruigrens in de grote vleugeldekveren, tussen nieuwere, donkere binnenste en oudere, bleke buitenste jeugdveren; de basis van de binnenste handpennen is witachtig geel en niet geruide staartpennen zijn versleten en spits. Volwassen vogels hebben geen ruigrens, een diepgele basis van de binnenste handpennen en afgeronde staartpennen. Sommige jonge vogels ruien volledig; het ontbreken van een ruigrens is daarom op zichzelf onvoldoende om een vogel als volwassen te herkennen. Dit vraagt zicht op de veren of een vogel in de hand.",
+     "text": "Juvenielen zijn nog sterker gestreept dan vrouwtjes, met minder geel en een vaak bleke gele vleugelstreep. Eerstejaars hebben tot het tweede voorjaar meestal een ruigrens in de grote vleugeldekveren, tussen nieuwere, donkere binnenste en oudere, bleke buitenste jeugdveren; de basis van de binnenste handpennen is witachtig geel en niet geruide staartpennen zijn versleten en spits. Volwassen vogels hebben geen ruigrens, een diepgele basis van de binnenste handpennen en afgeronde staartpennen. Sommige jonge vogels ruien volledig; het ontbreken van een ruigrens is daarom op zichzelf onvoldoende om een vogel als volwassen te herkennen. Dit vraagt zicht op de veren of een vogel in de hand.",
      "sources": [
       "BZH_SIJS",
       "NAT_SIJS"
@@ -22982,7 +22982,7 @@ const DATA = {
      "kind": "voedsel"
     },
     {
-     "text": "Het nest van takjes en mos ligt op een zijtak van een naaldboom, soms in de top, tot ongeveer 20 meter hoog en goed naar boven afgeschermd. Meestal 4–5 eieren; broedduur 11–14 dagen, de jongen blijven 13–16 dagen in het nest; één tot twee broedsels. Eileg van eind maart tot juni, incidenteel tot augustus.",
+     "text": "Het nest van takjes en mos ligt op een zijtak van een naaldboom, soms in de top, tot ongeveer 20 meter hoog en goed naar boven afgeschermd. Meestal 4–5 eieren; broedduur 11–14 dagen, de jongen blijven 13–16 dagen in het nest; één tot twee broedsels. Eileg vanaf eind maart tot in juni, incidenteel tot in augustus.",
      "sources": [
       "VB_SIJS",
       "SOV_SIJS"

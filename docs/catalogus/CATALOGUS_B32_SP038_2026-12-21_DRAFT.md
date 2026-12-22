@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `734a56f353669e3acf6f8988921837e2509aee7e` (B31-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp038: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Bronregister: VB_SIJS, BZH_SIJS en SOV_SIJS (`checked`), nieuw NAT_SIJS, BTO_SIJS en MME_SIJS. Ongewijzigd: vergelijkingsdata, suggesties, kaart, `guideReview`, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE B32**. Teller blijft 37/597 eigenaar geaccepteerd; release HOLD |
+| Status | **KANDIDAAT · TECHNISCH GETOETST · B32-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§8). Teller blijft 37/597 eigenaar geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 21-12-2026)
 
@@ -119,11 +119,11 @@ Buiten deze ronde. De 597-diff toont dat kaartdata en kaartlogica ongewijzigd zi
 |---|---|---|
 | B32-1 | Spanwijdte 20–23 cm verborgen; alleen MME (Hongarije) geeft een spanwijdte | maatbesluit B20-1 |
 | B32-2 | Gewicht verborgen; de datawaarde "10–18 g" komt niet overeen met MME 11–18 g (man en vrouw) of BTO 11,4–14,9 g (5e–95e percentiel, VK) | maatbesluit B20-1 |
-| B32-3 | "Geel op vleugel en staart" bij de juveniel staat niet letterlijk in de gelezen bronnen (Naturalis: "with less yellow") | bron |
+| B32-3 | Juveniele staart: "geel op vleugel en staart" is in B32-R1 uit de soortteksten gehaald (§8). Alleen birdspot.co.uk noemt geel aan de basis van de buitenste staartpennen bij juvenielen; dat is te weinig leeftijdsspecifiek bewijs. Vleugel nu "vaak bleke gele vleugelstreep" | leeftijdsspecifieke bron |
 | B32-4 | BZH zegt niet of de geslachtscriteria ook bij juvenielen werken en beschrijft geen jeugdkleed (Aragón) | bron |
 | B32-5 | Broedperiode: Overzicht toont maandbereik "maa – jun" (weergavegrens zoals B30-14); "incidenteel tot augustus" staat alleen in de Leefwijze-tekst | eigenaarbesluit (weergave) |
 | B32-6 | Leefgebiedfilter alleen "bos"; SOV en VB noemen buiten de broedtijd ook stedelijk groen, tuinen en parken, beplanting in boerenland en elzensingels | eigenaarbesluit |
-| B32-7 | Strijdig of niet overgenomen: VB "soms in kolonieverband tot ongeveer twintig paar" tegen SOV "In Nederland solitair"; VB "laatste tien jaar lichte toename" tegen SOV "geen significante aantalsverandering" (12 jaar) | eigenaarbesluit |
+| B32-7 | Strijdig of niet overgenomen: VB "soms in kolonieverband tot ongeveer twintig paar" tegen SOV "in Nederland solitair, mogelijk met uitzondering van incidenteel voorkomende piekjaren" (R1: Gedrag nu "doorgaans solitair"); VB "laatste tien jaar lichte toename" tegen SOV "geen significante aantalsverandering" (12 jaar) | eigenaarbesluit |
 | B32-8 | `keyMarks[0]` "compact lichaam" staat niet letterlijk in de bronnen (ongewijzigd) | bron |
 | B32-9 | `nameEN` niet tegen IOC getoetst | taxonomiecontrole |
 | B32-10 | VB_EUROKANARIE niet opnieuw gelezen (in `caution` en `similar`) | toets bij Europese Kanarie (sp300) |
@@ -136,3 +136,45 @@ Buiten deze ronde. De 597-diff toont dat kaartdata en kaartlogica ongewijzigd zi
 | B01-8 | Kaart niet opnieuw tegen GBIF getoetst | kaartherbouw |
 
 Teller: technisch getoetst **38** · eigenaar geaccepteerd 37 · 0 volledig geverifieerd. Volgende ID: sp039 (Kneu).
+
+## 8. Revisie R1 (eigenaar 22-12-2026)
+
+| | |
+|---|---|
+| Opdracht | Drie goedgekeurde correcties voor sp038: (1) mannetje, (2) juveniel, (3) broeden en gedrag |
+| Basis | `1055e2d3cbc883d9143140ec7560f45cafe75b16`. Bij de start stond lokaal op `a123918` (oude werkruimte); remote en PR-head stonden op `1055e2d`. Lokaal is een voorouder: fast-forward zonder verlies, daarna lokaal = remote = PR-head. Writerclaim actief; werkboom schoon |
+
+### Bronbewijs (gelezen 22-12-2026)
+
+| Bron | Vindplaats | Passage | Populatie / grens |
+|---|---|---|---|
+| Naturalis, Birds of Europe, *Carduelis spinus* (NAT_SIJS) | https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=131026 → **Field characters** | "Male easy to identify by green and yellow plumage, black head and chin, and yellow wing bar, rump and sides of tail base." · "Juvenile even more streaked and with less yellow." | Europa. Noemt de vleugelstreep alleen bij het mannetje; geen kleurnuance voor juvenielen |
+| birdspot.co.uk, Siskin Identification Guide | https://www.birdspot.co.uk/bird-identification/siskin → **What do Siskins look like?**, alinea juvenielen | "Juvenile siskins are similar to females but are duller overall." · "The wing bars are pale." | VK, niet-gespecialiseerde gidssite. Dezelfde alinea noemt geel aan de basis van de buitenste staartpennen; die claim is niet overgenomen (B32-3). Identificatiebron voor de bleke juveniele vleugelstreep |
+| BirdGuides, Eurasian Siskin, European Serin and Citril Finch photo ID guide | birdguides.com/articles/eurasian-siskin-european-serin-and-citril-finch-photo-id-guide | **niet bereikbaar** via WebFetch (client_error); zoekfragment noemt juvenielen "much paler and browner … narrow wing-bars", maar het fragment is niet aan een soortparagraaf te koppelen | niet gebruikt |
+| Sovon (SOV_SIJS) | https://stats.sovon.nl/stats/soort/16540 → **Broedbiologie** | "Eileg van eind maart tot in juni, incidenteel tot in augustus." · "In het buitenland soms in kleine los-vaste kolonies, maar in Nederland solitair," "mogelijk met uitzondering van incidenteel voorkomende piekjaren." | Nederland. **Mogelijke uitzondering in piekjaren** vastgelegd; aantallen hangen af van de zaadzetting van naaldbomen (tot enkele duizenden paren in 1989 en 1992) |
+
+### Wijzigingen
+
+| Veld (scherm) | Oud | Nieuw |
+|---|---|---|
+| 1 · `fieldmarks` (Snel herkennen) | "…Mannetje geelgroen met zwarte kruin en kin; … juveniel nog sterker gestreept en minder geel." | "…Mannetje geelgroen met zwarte kruin en meestal een zwarte kin; … juveniel sterker gestreept dan het vrouwtje, met minder geel en een vaak bleke gele vleugelstreep." |
+| 1+2 · profiel `summary` (Meer kenmerken) | "Mannetjes hebben een zwarte kruin en kin; vrouwtjes en juvenielen zijn grijsgroener en sterker gestreept." | "Mannetjes hebben een zwarte kruin en meestal een zwarte kin; vrouwtjes zijn grijsgroener en sterker gestreept; juvenielen zijn nog sterker gestreept, met minder geel en een vaak bleke gele vleugelstreep." |
+| — · `plumage.adult_m` (Mannetje) | ongewijzigd: "…zwarte kruin en meestal een zwarte kin (in de herfst met grijze veertoppen)…" | Snel herkennen en samenvatting sluiten hierop aan; de nuance over grijze veertoppen staat in Mannetje en `detail[0]` |
+| 2 · `plumage.juv` (Juveniel) | "Nog sterker gestreept dan het vrouwtje, op kop en onderzijde, en met minder geel; wel geel op vleugel en staart." | "Sterker gestreept dan het vrouwtje, op kop en onderzijde, met minder geel en een vaak bleke gele vleugelstreep." Staartclaim vervallen |
+| 2 · profiel `detail[1]` (leeftijd) | "Juvenielen zijn nog sterker gestreept dan vrouwtjes en hebben minder geel. …" | "Juvenielen zijn nog sterker gestreept dan vrouwtjes, met minder geel en een vaak bleke gele vleugelstreep. …"; rest ongewijzigd |
+| 3 · Leefwijze `period` (Broeden) | "maart tot juni, incidenteel tot augustus" | "vanaf eind maart tot in juni, incidenteel tot in augustus". `months` "mrt-jun" ongewijzigd → overzichtstegel blijft "maa – jun" |
+| 3 · profiel `life` (broeden) | "…Eileg van eind maart tot juni, incidenteel tot augustus." | "…Eileg vanaf eind maart tot in juni, incidenteel tot in augustus." |
+| 3 · Leefwijze `behaviour` (Gedrag) | "…Broedt in Nederland solitair" | "…Broedt in Nederland doorgaans solitair" |
+
+Samenhang juveniel: Snel herkennen, Juveniel, `summary` en `detail[1]` noemen nu alle drie dat de jonge vogel sterker gestreept is, minder geel heeft en een vaak bleke gele vleugelstreep. Geen van die velden noemt nog geel in de juveniele staart. `keyMarks[1]` ("geel aan stuit en staartzijden") en de eerste zin van Snel herkennen beschrijven de soort, niet de juveniel, en zijn ongewijzigd. Het bestaande vergelijkingsblok "Putter en Sijs · juvenielen in rust" ("Gele streep met donkere tekening") bevat geen staartclaim en is ongewijzigd.
+
+### Controle
+
+| | |
+|---|---|
+| 597-vergelijking t.o.v. `1055e2d` (`b32/r1/diff597.json`) | 597 = 597. Soortrecord sp038: `fieldmarks`, `plumage.juv`. Leefwijze sp038: `period`, `behaviour`. Profiel sp038: `summary`, `detail`, `life`. Bronregister ongewijzigd. Vergelijkingsdata gelijk, suggesties 0/597, kaart gelijk |
+| Schermbewijs 320/390 (`b32/r1/voor`, `b32/r1/na`) | Route: Soorten → zoeken "Sijs" → lijstrij sp038. Snel herkennen, Juveniel, Meer kenmerken, Broeden (tekst + accordeon) en Gedrag tonen de nieuwe tekst op beide breedtes. Mannetje is vóór = na en sluit aan. Overzichtstegel "Broedperiode maa – jun" blijft. De oude formuleringen staan op geen scherm meer. Waar vóór = na. Sijs ↔ Groenling en Sijs ↔ Putter in beide richtingen (8 opnamen): data gelijk, schermen ≤ 2/255. 0 paginafouten; overloop vóór = na |
+| Generatoren | `build_life.py`: 301 soorten. `build_knowledge.py`: 108 profielen, 547 bronnen; `--check` gelijk aan de bron |
+| Node | 76/76 PASS (lokale `.claude/`-map tijdens de reeks opzij gezet; zie B29-R1) |
+| Browser | 14/14 PASS. `aviandra_month_map` faalde in de reeks op de bekende flake (r. 106, `verify_month_and_return`) en slaagde bij de eerste losse herhaling |
+| CI | zie PR-rij B32-R1 |

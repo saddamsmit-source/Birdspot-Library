@@ -695,6 +695,18 @@
    "basis": "734a56f353669e3acf6f8988921837e2509aee7e",
    "bewijs": "docs/catalogus/b32/",
    "ci": "zie PR-checks op de B32-eind-SHA"
+  },
+  {
+   "id": "B32-R1",
+   "bereik": "sp038",
+   "datum": "2026-12-22",
+   "dossier": "docs/catalogus/CATALOGUS_B32_SP038_2026-12-21_DRAFT.md#8",
+   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "release": "HOLD",
+   "basis": "1055e2d3cbc883d9143140ec7560f45cafe75b16",
+   "bewijs": "docs/catalogus/b32/r1/",
+   "wijziging": "Mannetje: Snel herkennen en samenvatting 'zwarte kruin en meestal een zwarte kin' (Naturalis); Juveniel: sterker gestreept dan het vrouwtje, minder geel, vaak bleke gele vleugelstreep (Naturalis, birdspot.co.uk), staartclaim vervallen; Broeden: 'vanaf eind maart tot in juni, incidenteel tot in augustus', Gedrag 'doorgaans solitair' (Sovon, piekjaren-uitzondering in dossier)",
+   "ci": "zie PR-checks op de B32-R1-eind-SHA"
   }
  ],
  "soorten": {
@@ -1768,7 +1780,7 @@
    "uitkomst": {
     "identiteit": "VERIFIED (GBIF 6092830 Spinus spinus (Linnaeus, 1758), ACCEPTED, EXACT, Fringillidae)",
     "status": "Vooral doortrekker en wintergast uit Noord- en Oost-Europa, schaarse wisselende broedvogel; niet op de Rode Lijst; Sovon 300–600 paren (2018–2020), winter max. 100.000–300.000, doortrek 50.000–200.000; broedvogels sinds 1990 significante toename <5%/jaar, laatste 12 jaar geen significante verandering; wintervogels sinds 1980 en laatste 12 jaar significante afname <5%/jaar",
-    "herkenning": "GECORRIGEERD (fijne spitse snavel, gele vleugelstreep op zwarte vleugel, geel aan stuit en staartzijden, kort gevorkt staartje; man geelgroen met zwarte kruin en kin, vrouw grijsgroener zonder zwart en sterker gestreept, juveniel nog sterker gestreept en minder geel)",
+    "herkenning": "GECORRIGEERD (fijne spitse snavel, gele vleugelstreep op zwarte vleugel, geel aan stuit en staartzijden, kort gevorkt staartje; man geelgroen met zwarte kruin en kin, vrouw grijsgroener zonder zwart en sterker gestreept, juveniel nog sterker gestreept en minder geel); R1: mannetje meestal zwarte kin in Snel herkennen en samenvatting; juveniel vaak bleke gele vleugelstreep, staartclaim vervallen",
     "overlap": "vleugel/staart ('gele vleugelstreep', aansluitend op B31-R1 'brede gele vleugelband' voor Putter), geslachtscriteria BZH, juveniel (Naturalis) en leeftijdscriteria gelijkgetrokken in fieldmarks, kleden, summary, keyMarks en detail; caution, critical, similar en vergelijkingsblokken ongewijzigd en in lijn",
     "kleden": "Mannetje en Vrouwtje (BZH-geslachtscriteria), Juveniel gecorrigeerd (geel op vleugel en staart open, B32-3); Jaarling nieuw (in de hand; volledige rui bij sommige jonge vogels); breeding/winter leeg",
     "maten": "lengte ca. 11–12 cm bevestigd; spanwijdte 20–23 cm en gewicht 10–18 g verborgen en ongewijzigd (MME 20–23 cm en 11–18 g; BTO 11,4–14,9 g 5e–95e percentiel VK; B32-1/2)",
@@ -1800,7 +1812,7 @@
     "B32-14",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B32, wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B32-R1, wacht op onafhankelijke eindcontrole)",
    "ci_b27_8": {
     "afronding_734a56f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50911492699/job/157157065768"
    }
