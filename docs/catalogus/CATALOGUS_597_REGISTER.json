@@ -719,7 +719,7 @@
    "release": "HOLD",
    "basis": "19d570c3be0d29152bec1a2f0a10f152d6e5e6ad",
    "bewijs": "docs/catalogus/b33/",
-   "ci": "zie PR-checks op de B33-eind-SHA"
+   "ci": "63/64 op 8761c4abf641b66aed82d8629c6ba6b7f5e7acbe; species-data: month_map PASS, test_personal_guide.py:149 FAIL (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110; geen uitzondering vastgelegd"
   }
  ],
  "soorten": {
@@ -1850,13 +1850,17 @@
     "B33-1",
     "B33-2",
     "B33-3",
+    "B33-16",
     "B33-14",
     "B33-12",
     "B33-13",
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)",
+   "ci_b27_8": {
+    "kandidaat_8761c4a": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110"
+   }
   },
   "sp040": {
    "uitkomst": {
@@ -1880,7 +1884,10 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)",
+   "ci_b27_8": {
+    "kandidaat_8761c4a": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110"
+   }
   },
   "sp041": {
    "uitkomst": {
@@ -1900,13 +1907,17 @@
     "B33-7",
     "B33-10",
     "B33-11",
+    "B33-15",
     "B33-14",
     "B33-12",
     "B33-13",
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)",
+   "ci_b27_8": {
+    "kandidaat_8761c4a": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110"
+   }
   },
   "sp042": {
    "uitkomst": {
@@ -1929,7 +1940,10 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)",
+   "ci_b27_8": {
+    "kandidaat_8761c4a": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110"
+   }
   },
   "sp043": {
    "uitkomst": {
@@ -1953,7 +1967,10 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)",
+   "ci_b27_8": {
+    "kandidaat_8761c4a": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110"
+   }
   }
  },
  "opgeloste_punten": [

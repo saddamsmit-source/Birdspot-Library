@@ -203,6 +203,121 @@ Kleedkaarten per soort vóór = ná (geen kaart toegevoegd of verdwenen). De chi
 | B33-14 | alle | ANWB-gids niet geraadpleegd |
 | B27-8, B30-12, B32-13, B01-8 | — | blijven open |
 
-## 9. CI
+| B33-15 | Appelvink | Leefwijze-trek zegt nu "standvogel en deels trekvogel" (VB), de statusbadge blijft "Standvogel" en `status.voorkomen` zegt "deels standvogel". Niet strijdig, wel drie formuleringen; statusveld alleen via `apply_status.py` |
+| B33-16 | Kneu | Leefwijze-roep "tjet-tjet" en Herkenning-roep (profiel `voice`) niet tegen een geluidsopname getoetst; geen media toegevoegd |
 
-Wordt na push ingevuld in PR #490 (rij B33) en in het register.
+## 9. CI op de B33-eind-SHA
+
+| SHA | Uitkomst | Details |
+|---|---|---|
+| `8761c4abf641b66aed82d8629c6ba6b7f5e7acbe` | **63/64** | `species-data` FAIL op `tests/test_personal_guide.py:149` (Kuifeend sp092, thumbnail niet gevonden; B27-8): https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110. In dezelfde job slaagt `test_aviandra_month_map.py` (alle zes viewports PASS). Overige 63 checks PASS, incl. r2b en de gedeelde soortkaart 430 px light/dark |
+
+Er is geen CI-uitzondering vastgelegd. De uitzondering voor 46e4930 geldt alleen voor die commit; testherstel en een eventuele uitzondering voor B33 vragen een apart besluit.
+
+## 10. Volledige bronnotities per soort (22-12-2026)
+
+Wat de bronnen zeggen, ook als het niet in de app is overgenomen. Eigen samenvatting, geen brontekst.
+
+### 10.1 Kneu
+
+| Bron | Bevinding |
+|---|---|
+| VB | Man warmbruine rug, karmijnrode borst en 'baret', na de broedtijd meer roodbruin, grijs achterhoofd. Vrouwtje zwak gestreepte borst en kruin, bruingrijs achterhoofd. Jong als vrouwtje. Grijze kegelvormige snavel. 13–14 cm |
+| VB (broeden, voedsel) | Zaden van kruiden en grassen, koolzaad, lijnzaad. Nest laag tot middelhoog in struweel, vaak doornig. 4–6 eieren; broedduur 12–13 d; nestjongen 12–17 d; 2–3 broedsels; half april–eind juli (meestal eind april–half juni) |
+| VB (leefgebied, aantallen, trek) | Halfopen landschap; talrijkst in duinen en akkerbouwgebied met hagen. 33.000–55.000 paren (2018–2020); winter 25.000–40.000; doortrek 50.000–200.000. Rode Lijst. Trek via Zuidwest-Frankrijk naar Spanje en Marokko; najaar half september–eind oktober (piek half oktober), voorjaar half maart–begin mei (piek half april) |
+| Sovon 16600 | Broedtijd: in grote delen van het land. Winter: niet dik gezaaid, vooral agrarisch cultuurland. Broedtrend sinds 1990 significante afname < 5%/jaar, laatste 12 jaar geen significante verandering. Wintertrend sinds 1980 afname, laatste 12 jaar geen trend aantoonbaar. Rode Lijst Gevoelig. Eileg half april–eind juli; meestal 4–6 eieren; 12–13 d; 12–17 d; 2–3 broedsels |
+| BZH 16600 | 12–14 cm. Geslacht: wit op de buitenvlag van P1–3 reikt bij het mannetje tot de schacht of < 0,5 mm ervan, bij het vrouwtje > 0,5 mm; winterrood van het mannetje verborgen onder bleke veerranden; juvenielen met hetzelfde vleugelcriterium te sexen. Leeftijd: juveniel als vrouwtje met vers kleed; eerstejaars ruigrens in grote dekveren of staart (spits en versleten tegen afgerond); volwassen zonder ruigrens. Rui: gedeeltelijke postjuveniele rui (soms volledig), tot november |
+| Naturalis 131027 | Mannetje scharlaken voorhoofd en borst, kastanjebruine mantel, grijzige kopzijden, zwarte slag- en staartpennen; donkergrijze snavel; gevorkte staart. Vrouwtje bruin gestreept. Juveniel onopvallend, met witte vleugelvlekken die andere kleine vinken uitsluiten behalve Frater. Roep 'knut knut' |
+| BTO Linnet | Gewicht volwassen 18,8 ± 1,5 g; 5e–95e percentiel 16,5–21,4 g (n = 9.714). Legsel typisch 4–5 (gem. 4,71; 2–7). Broedduur 12–14 d (gem. 12,84). Nestjongen 13–14 d (gem. 13,21; n = 4.237). Broedsels 2 (3). Alleen VK |
+| GBIF | *Linaria cannabina* (Linnaeus, 1758), usageKey 8104397, ACCEPTED, EXACT, Fringillidae |
+
+### 10.2 Goudvink
+
+| Bron | Bevinding |
+|---|---|
+| VB | Man helder roodroze buik en wangen; beide geslachten zwarte kap; vrouwtje beigegrijs; juveniel als vrouwtje met grijsbruine kop zonder kap. Witte stuit, witte vleugelstreep, korte zware zwarte snavel. 14,5–16 cm |
+| VB (leefwijze) | Roep zacht fluitend. Bessen (meidoorn, liguster, kamperfoelie, braam, bitterzoet). Eind april–juli; meestal 2 (soms 3) broedsels van 4–6 eieren; broedduur 13–14 d; nest van gras, mos, bladeren en takjes, gebouwd door het vrouwtje; nestjongen 16–18 d |
+| VB (aantallen) | Naald-, gemengd en loofbos, parken. 9.000–11.000 paren; winter 20.000–30.000. Nauwelijks trek; kleine invasies van Noordse Goudvinken |
+| Sovon 17100 | Gevarieerde biotoop (moerassig en droog bos, jonge sparren, braam); buiten de broedtijd breder verspreid. Broedtrend sinds 1990 toename < 5%/jaar, laatste 12 jaar afname < 5%/jaar. Wintertrend sinds 1980 afname, laatste 12 jaar significante afname > 5%/jaar. Rode Lijst "-". Eileg begin april–half juli (piek half april–half mei); twee broedsels, meestal 4–6 eieren; 13–14 d; 16–18 d |
+| Naturalis 131043 | Mannetje karmijnrode onderzijde, zwarte kap en snavel, zwarte vleugels met witte vleugelstreep, zwarte staart, witte stuit, grijze rug. Vrouwtje gelijk, maar rood vervangen door bruinbeige |
+| BTO Bullfinch | Gewicht man 22,2 ± 1,7 g (19,9–25,1; n = 5.639); vrouw 23,0 ± 1,9 g (20,4–26,2; n = 4.158). Alleen VK; gewicht is in de app verborgen |
+| BZH 17100 | SERVER_ERROR, niet gelezen |
+| GBIF | *Pyrrhula pyrrhula* (Linnaeus, 1758), usageKey 2494543, ACCEPTED, EXACT, Fringillidae |
+
+### 10.3 Appelvink
+
+| Bron | Bevinding |
+|---|---|
+| VB | Forse vinkachtige met kegelvormige snavel, dikke kop en 'stierennek'; overwegend roestbruin; brede witte vleugelstrepen; diepblauwe, gekrulde toppen van de slagpennen; witte eindband aan korte staart; snavel van het mannetje in het voorjaar staalblauw. 16–18 cm, spanwijdte 29–33 cm |
+| VB (leefwijze) | Kersenpitten. Nest hoog tegen de stam in klimop. Meestal 4–5 eieren; 11–13 d; 11–13 d; meestal één, soms twee broedsels; begin mei–midden augustus. Luide, explosieve tik |
+| VB (aantallen) | Dichte, hoge loof- en gemengde bossen en parken. 16.000–20.000 paren; winter 6.000–12.000; doortrek 10.000–50.000. Stabiel tot lichte toename. In strenge winters naar België en Frankrijk |
+| Sovon 17170 | Verspreiding valt samen met grotere bossen; overwintert in eigen land of trekt zuidwaarts. Broedtrend sinds 1990 en laatste 12 jaar toename. Wintertrend sinds 1980 toename, laatste 12 jaar geen significante verandering. Rode Lijst "-". Eileg half april–begin juni, soms tot begin juli; één broedsel, meestal 3–6 eieren; 11–13 d; 11–13 d; nest in bomen op 5 m of hoger |
+| Naturalis 131045 | Snavel grijsblauw in de broedtijd, hoornkleurig in de winter. Vrouwtje valer met grijs vleugelpaneel. Juveniel geelbeige met bruinige bandering, gelige keel. Roep 'pzik-pzik' |
+| BZH 17170 | 17–18 cm; zwarte lijn rond de snavel, zwarte bef; stuit beige, onderzijde grijs-wijnrood. Man: helder kastanjebruine kop, glanzend zwarte buitenvlag buitenste armpennen, witte vlek binnenvlag buitenste staartpen 17–28 mm. Vrouw: valere kop, dofgrijze buitenste armpennen, staartvlek 9–21 mm. Juveniel: gelige kop, hals en borst, donker gespikkelde onderzijde, geen bef. Eerstejaars: spitse versleten staartpennen, ruigrens in grote dekveren, duimvleugel of tertials; P5-breedte man 3,5–5,8 mm, vrouw 3–4 mm; weinig of geen glans op P7–8. Volwassen: geen ruigrens, frisse recht afgesneden staart; P5 man 5–7,2 mm, vrouw 4–7,2 mm; P7 altijd diepe glans. Rui: volledige postnuptiale rui tot oktober; gedeeltelijke postjuveniele rui (lichaam, kleine en middelste dekveren, meestal alle grote dekveren), klaar in november |
+| GBIF | *Coccothraustes coccothraustes* (Linnaeus, 1758), usageKey 2494329, ACCEPTED, EXACT, Fringillidae |
+
+### 10.4 Roodmus
+
+| Bron | Bevinding |
+|---|---|
+| VB | Volwassen mannetje rood op kop, borst en stuit, lichte buik; vrouwtje en onvolwassen vogels weinig kenmerkend; jonge vogels met twee beige vleugelstrepen; korte dikke grijze snavel. 13,5–15 cm |
+| VB (leefwijze) | Vooral zaden (koolzaad); foerageert op de grond. Vrouwtje maakt een goed verborgen, slordig nestje op 1–2 m in struiken. 4–6 eieren; 11–14 d; nestjongen 10–13 d, daarna nog ongeveer twee weken gevoerd; één legsel; broedt vanaf (eind) mei tot augustus |
+| VB (geluid, aantallen, trek) | Zang 'pleased to meet you'; roep stijgend 'tjuuiiehh'. Open gebied met verspreide bomen en struiken, vooral duinen. 10–20 paren (2018–2020); piek in de jaren negentig, daarna afname. Rode Lijst. Komt laat aan; volwassen vogels vertrekken vóór de jongen; overwintert in India en Zuidoost-Azië, trekt 's nachts |
+| Sovon 16790 | Overwintert vrijwel geheel in India en Zuidoost-Azië. Eerste broedgeval 1987. 10–20 paren. Onvoldoende gegevens voor trendanalyse. Rode Lijst Gevoelig. Eileg eind mei–eind juni, vooral de eerste helft van juni; meestal 4–6 eieren; 11–13 d; 10–13 d; één broedsel |
+| Naturalis 131039 | Mannetje rood op kop, keel, borst en stuit; bovendelen bruin met twee lichte vleugelstrepen; buik wit; gevorkte staart; dikke donkere kegelsnavel. Vrouwtje zonder rood, bruin gestreept op olijf |
+| RSPB | Mannetjes ouder dan één jaar scharlakenrood |
+| GBIF | *Carpodacus erythrinus* (Pallas, 1770), usageKey 2494459, ACCEPTED, EXACT, Fringillidae |
+
+### 10.5 Huismus
+
+| Bron | Bevinding |
+|---|---|
+| VB | Man grijs petje met roodbruine zijden, grijze wangen, brede witte vleugelstrepen, donkergrijze kegelsnavel. Vrouwtje eenvormig lichtbruin met wenkbrauwstreep achter het oog. 14–16 cm. Getsjilp |
+| VB (leefwijze) | Voedsel o.a. insecten in de broedtijd. Eind maart–in augustus; 2–3 legsels van 4–6 eieren; nest onder dakpannen of in gaten, van takjes, stro, veertjes en hondenhaar; broedduur 11–12 d; nestjongen ongeveer 17 d |
+| VB (gedrag, aantallen) | Rommelige menselijke omgeving, dorpen en oudere buitenwijken; los kolonieverband. 600.000–1.000.000 paren; winter 2–3 miljoen. Afname > 50%, daarna stabilisatie en enig herstel. Rode Lijst. Uitgesproken standvogel |
+| Sovon 15910 | Algemene broedvogel in dorpen en steden; blijft binnen enkele honderden meters. Broedtrend sinds 1990 afname, laatste 12 jaar toename. Rode Lijst Gevoelig. Eileg eind maart–begin augustus; 2–3 (soms 4) broedsels; 4–6 eieren; 11–12 d; ongeveer 17 d |
+| Naturalis 131004 | Mannetje donkergrijze kruin, roodbruine nek, zwarte bef, lichtgrijze wangen, witte vleugelstreep. Vrouwtje en juveniel gelijkend maar doffer. Mannetje in de winter doffer; bef in alle seizoenen. Sociaal. Roep 'cheep' |
+| BZH 15910 | Man kastanjebruine en grijze kop, zwarte bef, intens kastanjebruine kleine dekveren; vrouw doffer, geen zwart op keel en borst, lichtbruine kleine dekveren; vrouwtjes van Huismus en Spaanse Mus vaak lastig te scheiden. Sommige juveniele mannetjes al een donkere keelvlek vóór de rui. Leeftijd: juveniel als vrouwtje met lossere veren en minder uitgesproken kleuren; eerstejaars man middelste dekveren proximaal zwart, distaal wit, smalle bruine rand duimvleugel, in de winter grijsbruine kruin met donkergrijze teugel; volwassen man middelste dekveren grotendeels wit, brede roestrand duimvleugel, in de winter grijze kruin met zwarte teugel. Kopkleurverschillen slijten weg in voorjaar en zomer; vrouwtjes na de rui niet op kleed te verouderen. Geen schedel- of snavelkenmerken. Rui: volledige postnuptiale en postjuveniele rui, meestal klaar begin november |
+| GBIF | *Passer domesticus* (Linnaeus, 1758), usageKey 5231190, ACCEPTED, EXACT, Passeridae |
+
+## 11. Testlog kandidaat (lokaal, 22-12-2026)
+
+| Test | Uitkomst | Duur |
+|---|---|---|
+| kennisbaseline_browser | PASS | 27 s |
+| soortaudit_browser | PASS | 361 s |
+| species_data | PASS | 7 s |
+| species_detail | PASS | 39 s |
+| shared_species_detail | PASS | 122 s |
+| species_catalog_baseline | PASS | 164 s |
+| guide_search_update | PASS | 9 s |
+| lookalike_r11_browser | PASS | 13 s |
+| f3_rev2_r01_browser | PASS | 43 s |
+| species_redesign | PASS | 41 s |
+| season_filter | PASS | 7 s |
+| aviandra_month_map | FAIL r.106 (`verify_month_and_return`, Boerenzwaluw, afwijking > 2 px); herhaling 1–3 FAIL, herhaling 4 PASS | 45 s |
+| aviandra_month_map op basis 19d570c | run 1 PASS, run 2 FAIL (zelfde regel), run 3 PASS, run 4 PASS | — |
+| fot_wee_ux | PASS | 31 s |
+| guide_3d_comparison | PASS | 61 s |
+| f3_rev2_r11_browser | PASS | 25 s |
+| f3_rev2_r14_browser | PASS | 33 s |
+| lookalike_r12_browser | FAIL: vergelijkingspaneel sp044 niet gevonden; identiek op basis | 8 s |
+| lookalike_r10_browser | FAIL: vergelijkingspaneel sp038 niet gevonden; identiek op basis | 8 s |
+| lookalike_r09_browser | FAIL: vergelijkingspaneel sp043 niet gevonden; identiek op basis | 7 s |
+| Node `tests/*.mjs` | 80/80 PASS | — |
+
+## 12. Procesbevindingen tijdens B33
+
+| Punt | Bevinding | Gevolg |
+|---|---|---|
+| Opnamescript | Eerste versie gaf een SyntaxError (meerregelige docstring verkeerd vervangen); opnieuw opgebouwd vanuit het B32-R1-script | Geen bewijs verloren; alle vóór-opnames daarna geslaagd |
+| Testrunner | Gekopieerde runner schreef eerst naar de B32-R1-logmap; gestopt en opnieuw gestart met B33-paden | Geen gevolgen voor repo of B32-dossier |
+| Omgeving | De cloudomgeving herstartte tijdens de browsersuite; achtergrondrun gestopt. Werkboom, `/tmp/b33` en worktree bleven intact; suite opnieuw in de voorgrond gedraaid | Volledige suite alsnog uitgevoerd (§11) |
+| Kennisprofiel Kneu | Eerste herschrijving van `open` verwijderde de verwijzing naar `docs/data/vogellijst-nederland.json`; `test_lookalike_r10.mjs` faalde ("Status review must stay an open point") | Tekst hersteld met de verwijzing; test PASS. Pin vastgelegd |
+| Register | Eerste update schreef met indent 2 (bestand gebruikt indent 1), waardoor de diff ~4.300 regels werd | Teruggezet vóór commit; opnieuw geschreven met indent 1 (137 regels erbij, 4 gewijzigd) |
+| Opmaak `species_life.json` | Nieuwe `months` kwam eerst achteraan in het object | Herschikt direct na `period`, zoals bij sp038 |
+| WebFetch | GBIF-verzoeken eerst geblokkeerd (wachtend toestemmingsverzoek); later geslaagd. BZH Goudvink SERVER_ERROR | Identiteit alle 5 geverifieerd; BZH Goudvink open (B33-4) |
+| Netwerk | Tijdens opnames en tests weigerde de proxy cdnjs.cloudflare.com (HTTP 403) | Opnames 0 fouten; tests hierdoor niet aantoonbaar beïnvloed |
+| Overflowmeting | `children`-lijst (tabbalk, galerij) staat vóór en ná gelijk; document en paneel zonder overflow | Geen lay-outregressie |
+| Visuele controle | Kneu Herkenning 320 en Appelvink Leefwijze 390 bekeken: nieuwe teksten, tegels en kennisprofiel zichtbaar, geen overlap. Appelvink-fotobijschrift zegt nog "lichte vleugelband" (B33-11); trekformulering in drie varianten (B33-15) | Open punten |
+| Persoonlijke instellingen | `.claude/settings.local.json` tijdens tests buiten de repo gezet en daarna teruggezet; git-excluded | Niet gecommit |
