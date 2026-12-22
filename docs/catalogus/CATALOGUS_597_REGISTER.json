@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 38,
+  "behandeld": 43,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 38,
-  "technisch_getoetst": 38,
+  "behandeld_met_open_inhoudspunten": 43,
+  "technisch_getoetst": 43,
   "eigenaar_geaccepteerd": 38,
-  "volgende_id": "sp039"
+  "volgende_id": "sp044"
  },
  "batches": [
   {
@@ -709,6 +709,17 @@
    "wijziging": "Mannetje: Snel herkennen en samenvatting 'zwarte kruin en meestal een zwarte kin' (Naturalis); Juveniel: sterker gestreept dan het vrouwtje, minder geel, vaak bleke gele vleugelstreep (Naturalis, birdspot.co.uk), staartclaim vervallen; Broeden: 'vanaf eind maart tot in juni, incidenteel tot in augustus', Gedrag 'doorgaans solitair' (Sovon, piekjaren-uitzondering in dossier)",
    "ci": "63/64 op 46e49307ce3629e5ba8499f10d9fa1c40e58b6da; species-data: month_map PASS, test_personal_guide.py:149 FAIL (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51014039020/job/157497207376; live PASS; eenmalige uitzondering alleen voor catalogusacceptatie van deze commit",
    "akkoord": "eigenaar 22-12-2026"
+  },
+  {
+   "id": "B33",
+   "bereik": "sp039–sp043",
+   "datum": "2026-12-22",
+   "dossier": "docs/catalogus/CATALOGUS_B33_SP039-SP043_2026-12-22_DRAFT.md",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B33)",
+   "release": "HOLD",
+   "basis": "19d570c3be0d29152bec1a2f0a10f152d6e5e6ad",
+   "bewijs": "docs/catalogus/b33/",
+   "ci": "zie PR-checks op de B33-eind-SHA"
   }
  ],
  "soorten": {
@@ -1821,6 +1832,128 @@
     "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 46e49307ce3629e5ba8499f10d9fa1c40e58b6da (eigenaar 22-12-2026); testherstel open"
    },
    "ci_b32_14": "live PASS op 46e49307ce3629e5ba8499f10d9fa1c40e58b6da; F09-observatie op 734a56f blijft open (B32-14)"
+  },
+  "sp039": {
+   "uitkomst": {
+    "herkenning": "GECORRIGEERD (warmbruine rug, wit in de vleugel, rood na de broedtijd doffer; kleden mannetje/vrouwtje/juveniel; taalfout adult_m)",
+    "maten": "lengte ca. 13–14 cm (VB + BZH, basis.biometrics); spanwijdte en gewicht zichtbaar en open (B33-1)",
+    "leefwijze": "periode half april–eind juli (months apr-jul); broedduur 12–13, nestjongen 12–17; nest, voedsel, trek gecorrigeerd",
+    "kennisprofiel": "summary, detail (BZH-handcriteria geslacht en leeftijd), status met aantal en trend, open bijgewerkt",
+    "status": "Rode Lijst Gevoelig; 33.000–55.000 paren; statusveld standvogel open (B33-2)",
+    "identiteit": "VERIFIED (GBIF Linaria cannabina (Linnaeus, 1758), usageKey 8104397, ACCEPTED, EXACT)",
+    "vergelijkingen": "bestaande trajecten in beide richtingen vóór = ná (0 fouten); data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B33-1",
+    "B33-2",
+    "B33-3",
+    "B33-14",
+    "B33-12",
+    "B33-13",
+    "B27-8",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp040": {
+   "uitkomst": {
+    "herkenning": "GECORRIGEERD (zwarte snavel, witte vleugelstreep, juveniel zonder kap; mannetje grijze rug)",
+    "maten": "lengte ca. 15–16 cm bevestigd; gewicht verborgen",
+    "leefwijze": "periode begin april–half juli (months apr-jul); eieren 4–6, broedduur 13–14, nestjongen 16–18, broedsels 2 soms 3, nest, voedsel, trek",
+    "kennisprofiel": "summary, detail[0], life[1], status met aantal en trend, open",
+    "status": "9.000–11.000 paren; niet op Rode Lijst",
+    "identiteit": "VERIFIED (GBIF Pyrrhula pyrrhula (Linnaeus, 1758), usageKey 2494543, ACCEPTED, EXACT)",
+    "vergelijkingen": "bestaande trajecten in beide richtingen vóór = ná (0 fouten); data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B33-4",
+    "B33-5",
+    "B33-14",
+    "B33-12",
+    "B33-13",
+    "B27-8",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp041": {
+   "uitkomst": {
+    "herkenning": "GECORRIGEERD (roestbruin, witte vleugelbanden, seizoenssnavel; BZH-kleden man/vrouw/juveniel)",
+    "maten": "lengte ca. 17–18 cm bevestigd",
+    "leefwijze": "periode Sovon-eileg (months apr-jun); nestjongen 11–13, broedsels 1 soms 2, nest ≥ 5 m, trek",
+    "kennisprofiel": "summary, detail (geslacht, leeftijd, seizoen), status met aantal en trend, open",
+    "status": "16.000–20.000 paren; frequentie 'schaars' open (B33-6)",
+    "identiteit": "VERIFIED (GBIF Coccothraustes coccothraustes (Linnaeus, 1758), usageKey 2494329, ACCEPTED, EXACT)",
+    "vergelijkingen": "bestaande trajecten in beide richtingen vóór = ná (0 fouten); data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B33-6",
+    "B33-7",
+    "B33-10",
+    "B33-11",
+    "B33-14",
+    "B33-12",
+    "B33-13",
+    "B27-8",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp042": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD (ongewijzigd; pins intact)",
+    "maten": "ongewijzigd, KV-13 open (B33-8)",
+    "leefwijze": "periode eind mei–eind juni (months mei-jun); broedduur 11–13; nest, voedsel, trek",
+    "kennisprofiel": "detail mannetje, status met aantal en trend, life nieuw, open",
+    "status": "10–20 paren (in distribution); Sovon onvoldoende gegevens voor trend",
+    "identiteit": "VERIFIED (GBIF Carpodacus erythrinus (Pallas, 1770), usageKey 2494459, ACCEPTED, EXACT)",
+    "vergelijkingen": "bestaande trajecten in beide richtingen vóór = ná (0 fouten); data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B33-8",
+    "B33-14",
+    "B33-12",
+    "B33-13",
+    "B27-8",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp043": {
+   "uitkomst": {
+    "herkenning": "GECORRIGEERD (lichtgrijze wangen, witte vleugelstreep bij mannetje)",
+    "maten": "ongewijzigd, KV-13 open (B33-9)",
+    "leefwijze": "periode eind maart–begin augustus (months mrt-aug); broedduur 11–12, nestjongen ca. 17, broedsels 2–3 soms 4; nest, gedrag (stofbad vervallen), trek",
+    "kennisprofiel": "detail (geslacht, leeftijd, seizoen), status met aantal en trend, life, open",
+    "status": "600.000–1.000.000 paren; Rode Lijst Gevoelig",
+    "identiteit": "VERIFIED (GBIF Passer domesticus (Linnaeus, 1758), usageKey 5231190, ACCEPTED, EXACT)",
+    "vergelijkingen": "bestaande trajecten in beide richtingen vóór = ná (0 fouten); data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B33-9",
+    "B33-10",
+    "B33-14",
+    "B33-12",
+    "B33-13",
+    "B27-8",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [

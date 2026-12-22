@@ -551,77 +551,77 @@ export const LIFE = Object.freeze({
  },
  "sp039": {
   "breeding": {
-   "period": "apr–aug",
-   "nest": "Komnest laag in een doornstruik of haag",
+   "period": "half april tot eind juli, meestal eind april tot half juni",
+   "nest": "Komnest laag tot middelhoog in struweel, vaak een doornstruik of haag",
    "eggs": "4–6",
-   "incubation": "12–14 dagen",
-   "fledging": "11–17 dagen",
+   "incubation": "12–13 dagen",
+   "fledging": "12–17 dagen",
    "broods": "2–3",
-   "months": "apr-aug"
+   "months": "apr-jul"
   },
-  "diet": "Zaden van kruiden en onkruiden",
+  "diet": "Zaden van kruiden en grassen, zoals koolzaad en lijnzaad",
   "behaviour": "In groepen in ruigtes, duinen en akkerranden",
-  "migration": "Standvogel en deels trekvogel",
+  "migration": "Deels trekvogel: veel Nederlandse broedvogels trekken via Zuidwest-Frankrijk naar Spanje en Marokko; ook wintergasten en doortrekkers",
   "voice": "Melodieus twitterende zang; roep \"tjet-tjet\""
  },
  "sp040": {
   "breeding": {
-   "period": "apr–aug",
-   "nest": "Losse kom van twijgjes in een dichte struik of jonge boom",
-   "eggs": "4–5",
-   "incubation": "12–14 dagen",
-   "fledging": "15–17 dagen",
-   "broods": "2",
-   "months": "apr-aug"
+   "period": "begin april tot half juli, vooral half april tot half mei",
+   "nest": "Nest van takjes, gras, mos en bladeren in een dichte struik of jonge boom; gebouwd door het vrouwtje",
+   "eggs": "4–6",
+   "incubation": "13–14 dagen",
+   "fledging": "16–18 dagen",
+   "broods": "2, soms 3",
+   "months": "apr-jul"
   },
-  "diet": "Knoppen, zaden en bessen",
+  "diet": "Knoppen, zaden en bessen, zoals van meidoorn, liguster en braam",
   "behaviour": "Rustig en onopvallend, meestal in paren",
-  "migration": "Standvogel; Noordse Goudvinken soms in de winter",
+  "migration": "Standvogel met nauwelijks trek; Noordse Goudvinken soms in de winter",
   "voice": "Zacht fluitend \"djuu\""
  },
  "sp041": {
   "breeding": {
-   "period": "apr–jun",
-   "nest": "Komnest hoog in een boom",
+   "period": "half april tot begin juni, soms tot begin juli",
+   "nest": "Komnest hoog in een boom, meestal 5 m of hoger",
    "eggs": "4–5",
    "incubation": "11–13 dagen",
-   "fledging": "12–14 dagen",
-   "broods": "1",
+   "fledging": "11–13 dagen",
+   "broods": "1, soms 2",
    "months": "apr-jun"
   },
   "diet": "Harde zaden en pitten van kers, haagbeuk en beuk",
   "behaviour": "Schuw, vaak hoog in de kruinen; kraakt kersenpitten",
-  "migration": "Standvogel",
+  "migration": "Standvogel en deels trekvogel; in strenge winters trekken vogels naar België en Frankrijk",
   "voice": "Scherp \"tsik\""
  },
  "sp042": {
   "breeding": {
-   "period": "mei–jul",
-   "nest": "Losse kom laag in een struik of ruigte",
+   "period": "eind mei tot eind juni, vooral de eerste helft van juni",
+   "nest": "Slordig, goed verborgen nestje op 1–2 m hoogte in een struik; gebouwd door het vrouwtje",
    "eggs": "4–6",
-   "incubation": "11–12 dagen",
+   "incubation": "11–13 dagen",
    "fledging": "10–13 dagen",
    "broods": "1",
-   "months": "mei-jul"
+   "months": "mei-jun"
   },
-  "diet": "Zaden, knoppen en insecten",
+  "diet": "Vooral zaden, zoals koolzaad; zoekt ook op de grond naar voedsel",
   "behaviour": "Zingt vanaf een hoge tak in ruige, natte struwelen",
-  "migration": "Zomergast; komt in mei, vertrekt in augustus naar Zuid-Azië",
+  "migration": "Zomergast; komt laat aan, volwassen vogels vertrekken vóór de jongen en overwinteren in India en Zuidoost-Azië",
   "voice": "Fluitend \"wie-dje-wie-djoe\" (\"pleased to meet you\")"
  },
  "sp043": {
   "breeding": {
-   "period": "apr–aug",
-   "nest": "Slordig nest onder dakpannen, in holtes en klimop",
+   "period": "eind maart tot begin augustus",
+   "nest": "Slordig nest van takjes, stro en veertjes onder dakpannen, in holtes en klimop",
    "eggs": "4–6",
-   "incubation": "11–14 dagen",
-   "fledging": "14–16 dagen",
-   "broods": "2–3",
-   "months": "apr-aug"
+   "incubation": "11–12 dagen",
+   "fledging": "ca. 17 dagen",
+   "broods": "2–3, soms 4",
+   "months": "mrt-aug"
   },
   "diet": "Zaden, graan, kruimels en in de broedtijd insecten",
-  "behaviour": "Leeft in groepjes bij huizen; neemt stofbaden",
-  "migration": "Standvogel; zeer plaatstrouw",
+  "behaviour": "Broedt in los kolonieverband; leeft in groepjes bij huizen",
+  "migration": "Uitgesproken standvogel; zeer plaatstrouw",
   "voice": "Tjilpen \"tsjilp\""
  },
  "sp044": {
