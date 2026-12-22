@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `734a56f353669e3acf6f8988921837e2509aee7e` (B31-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp038: `species.js` (record), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofiel (`knowledge.json` → `speciesKnowledge.js`). Bronregister: VB_SIJS, BZH_SIJS en SOV_SIJS (`checked`), nieuw NAT_SIJS, BTO_SIJS en MME_SIJS. Ongewijzigd: vergelijkingsdata, suggesties, kaart, `guideReview`, ontwerp, appwerking, schema, tests, generatoren, media en `APP_VERSION` |
-| Status | **KANDIDAAT · TECHNISCH GETOETST · B32-R1 WACHT OP ONAFHANKELIJKE EINDCONTROLE** (§8). Teller blijft 37/597 eigenaar geaccepteerd; release HOLD |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B32-R1 `46e49307ce3629e5ba8499f10d9fa1c40e58b6da` (eigenaar 22-12-2026, na onafhankelijke eindcontrole; §9). CI 63/64 met eenmalige uitzondering voor deze commit (B27-8). 38/597 geaccepteerd; release HOLD |
 
 ## 1. Bronnen (gelezen 21-12-2026)
 
@@ -129,7 +129,7 @@ Buiten deze ronde. De 597-diff toont dat kaartdata en kaartlogica ongewijzigd zi
 | B32-10 | VB_EUROKANARIE niet opnieuw gelezen (in `caution` en `similar`) | toets bij Europese Kanarie (sp300) |
 | B32-11 | VB noemt Kleine en Grote Barmsijs als verwarringssoorten; geen vergelijkingsblok | vergelijkingsronde |
 | B32-12 | Leesstatus: ANWB NOT TESTED | — |
-| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): ook op `734a56f` (run 50911492699/job/157157065768); B32-uitslag in PR-rij B32 | testherstel apart besluit |
+| B27-8 | CI `species-data` r. 149 (Kuifeend-thumbnail): ook op `734a56f` (run 50911492699/job/157157065768) en `46e4930` (run 51014039020/job/157497207376) | testherstel apart besluit |
 | B30-12 | `tests/test_lookalike_r09_browser.py` faalt lokaal op het Huismus-paneel (bestaand) | testherstel apart besluit |
 | B32-13 | `tests/test_lookalike_r10_browser.py` faalt lokaal in `open_pair` (r. 25: oud `.sd-cmp-panel`-paneel in Herkenning niet gevonden), ook op de basis `734a56f` (bestond al; geen onderdeel van de vaste 14 browsertests) | testherstel apart besluit |
 | B32-14 | CI op de B31-afronding `734a56f` (alleen documentatie): behalve `species-data` r. 149 (B27-8) faalde ook `live` ("Birdspot feature reconciliation (live URL)", gepubliceerde site 1.27.31). Eerste run: de live-URL opende niet binnen 90 s (F00) → één keer herhaald: lokale checkout 14 PASS / 0 FAIL; live-URL 9 PASS / 5 FAIL, met F09 ("Vergelijken in beide richtingen", "Element is not attached to the DOM") naast de verwachte F01, F03, F04 en F11. Run 50911492124/job/157162727632. De job slaagde op `a123918` en `85a8458`. Geen uitzondering vastgelegd | eigenaarbesluit (CI live-URL) |
@@ -177,4 +177,18 @@ Samenhang juveniel: Snel herkennen, Juveniel, `summary` en `detail[1]` noemen nu
 | Generatoren | `build_life.py`: 301 soorten. `build_knowledge.py`: 108 profielen, 547 bronnen; `--check` gelijk aan de bron |
 | Node | 76/76 PASS (lokale `.claude/`-map tijdens de reeks opzij gezet; zie B29-R1) |
 | Browser | 14/14 PASS. `aviandra_month_map` faalde in de reeks op de bekende flake (r. 106, `verify_month_and_return`) en slaagde bij de eerste losse herhaling |
-| CI | zie PR-rij B32-R1 |
+| CI | 63/64 op `46e49307ce3629e5ba8499f10d9fa1c40e58b6da`. `species-data`: maandkaarttest (r. 106) PASS in CI; `test_personal_guide.py:149` bereikt en FAIL op de Kuifeend-thumbnail (B27-8): https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51014039020/job/157497207376. `live` (gepubliceerde site) PASS. Geen herstarts |
+
+## 9. Eigenaarakkoord B32 (22-12-2026)
+
+| | |
+|---|---|
+| Besluit | Eigenaar accepteert B32 sp038 Sijs, inclusief R1, als **cataloguscheckpoint** op `46e49307ce3629e5ba8499f10d9fa1c40e58b6da` na de onafhankelijke eindcontrole van B32-R1 |
+| Gecontroleerd vóór vastleggen | Lokaal = remote = PR-head #490 = `46e49307ce3629e5ba8499f10d9fa1c40e58b6da`; writerclaim Claude actief, alleen deze tak; werkboom schoon |
+| CI-uitzondering | GitHub 63/64 op `46e49307ce3629e5ba8499f10d9fa1c40e58b6da`. De eigenaar staat 63/64 **eenmalig en uitsluitend toe voor de catalogusacceptatie van deze commit**. De uitzondering geldt niet voor latere commits, appintegratie of release |
+| CI-uitslag | `species-data`: de maandkaarttest (`test_aviandra_month_map.py`, r. 106) **slaagde**; `test_personal_guide.py:149` is daarna bereikt en faalde op de Kuifeend-thumbnail (B27-8). Controle op de gepubliceerde site (`live`, Birdspot feature reconciliation) **slaagde**. De eerdere F09-observatie op `734a56f` blijft onder B32-14 |
+| B27-8 (open) | Run https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51014039020/job/157497207376 toegevoegd. Testherstel blijft open (apart besluit) |
+| Open (gedocumenteerd) | B32-1 t/m B32-14, B27-8, B30-12 en B01-8 |
+| App | sp038 in de wachtrij voor de volgende geautoriseerde appintegratie (met sp023–sp037). Geen appintegratie in deze ronde |
+| Teller | **38/597 eigenaar geaccepteerd** · 0 volledig geverifieerd · release HOLD |
+| Datawijziging | geen |

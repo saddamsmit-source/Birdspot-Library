@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 38,
   "technisch_getoetst": 38,
-  "eigenaar_geaccepteerd": 37,
+  "eigenaar_geaccepteerd": 38,
   "volgende_id": "sp039"
  },
  "batches": [
@@ -690,23 +690,25 @@
    "bereik": "sp038",
    "datum": "2026-12-21",
    "dossier": "docs/catalogus/CATALOGUS_B32_SP038_2026-12-21_DRAFT.md",
-   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 22-12-2026, na onafhankelijke eindcontrole van B32-R1 op 46e49307ce3629e5ba8499f10d9fa1c40e58b6da)",
    "release": "HOLD",
    "basis": "734a56f353669e3acf6f8988921837e2509aee7e",
    "bewijs": "docs/catalogus/b32/",
-   "ci": "zie PR-checks op de B32-eind-SHA"
+   "ci": "zie PR-checks op de B32-eind-SHA",
+   "akkoord": "eigenaar 22-12-2026"
   },
   {
    "id": "B32-R1",
    "bereik": "sp038",
    "datum": "2026-12-22",
    "dossier": "docs/catalogus/CATALOGUS_B32_SP038_2026-12-21_DRAFT.md#8",
-   "status": "KANDIDAAT · TECHNISCH GETOETST · WACHT OP ONAFHANKELIJKE EINDCONTROLE",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 22-12-2026, na onafhankelijke eindcontrole van B32-R1 op 46e49307ce3629e5ba8499f10d9fa1c40e58b6da)",
    "release": "HOLD",
    "basis": "1055e2d3cbc883d9143140ec7560f45cafe75b16",
    "bewijs": "docs/catalogus/b32/r1/",
    "wijziging": "Mannetje: Snel herkennen en samenvatting 'zwarte kruin en meestal een zwarte kin' (Naturalis); Juveniel: sterker gestreept dan het vrouwtje, minder geel, vaak bleke gele vleugelstreep (Naturalis, birdspot.co.uk), staartclaim vervallen; Broeden: 'vanaf eind maart tot in juni, incidenteel tot in augustus', Gedrag 'doorgaans solitair' (Sovon, piekjaren-uitzondering in dossier)",
-   "ci": "zie PR-checks op de B32-R1-eind-SHA"
+   "ci": "63/64 op 46e49307ce3629e5ba8499f10d9fa1c40e58b6da; species-data: month_map PASS, test_personal_guide.py:149 FAIL (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51014039020/job/157497207376; live PASS; eenmalige uitzondering alleen voor catalogusacceptatie van deze commit",
+   "akkoord": "eigenaar 22-12-2026"
   }
  ],
  "soorten": {
@@ -1812,10 +1814,13 @@
     "B32-14",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT · TECHNISCH GETOETST (B32-R1, wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B32-R1 op 46e49307ce3629e5ba8499f10d9fa1c40e58b6da, eigenaar 22-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
-    "afronding_734a56f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50911492699/job/157157065768"
-   }
+    "afronding_734a56f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50911492699/job/157157065768",
+    "kandidaat_46e4930": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51014039020/job/157497207376",
+    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 46e49307ce3629e5ba8499f10d9fa1c40e58b6da (eigenaar 22-12-2026); testherstel open"
+   },
+   "ci_b32_14": "live PASS op 46e49307ce3629e5ba8499f10d9fa1c40e58b6da; F09-observatie op 734a56f blijft open (B32-14)"
   }
  },
  "opgeloste_punten": [
@@ -2041,6 +2046,11 @@
    "datum": "2026-12-21",
    "punt": "B31-afronding",
    "besluit": "B31 sp037 Putter (met R1) geaccepteerd als cataloguscheckpoint op 85a8458544878f5b5465716a615970fb66ab408d na onafhankelijke eindcontrole. CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van deze commit; species-data-fout test_personal_guide r.149 blijft open als B27-8 (testherstel apart besluit). B31-1, B31-2, B31-3 en B31-8 opgelost; overige open punten behouden. sp037 in de wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-22",
+   "punt": "B32-afronding",
+   "besluit": "B32 sp038 Sijs (met R1) geaccepteerd als cataloguscheckpoint op 46e49307ce3629e5ba8499f10d9fa1c40e58b6da na onafhankelijke eindcontrole. CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van deze commit; month_map en live slaagden op deze SHA; species-data-fout test_personal_guide.py:149 blijft open als B27-8 (testherstel apart besluit); F09 blijft onder B32-14. sp038 in de wachtrij voor de volgende geautoriseerde appintegratie"
   }
  ],
  "vast_testadres": {
@@ -2066,7 +2076,8 @@
   "sp034",
   "sp035",
   "sp036",
-  "sp037"
+  "sp037",
+  "sp038"
  ],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032, sp033 t/m sp037 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032, sp033 t/m sp038 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
 }
