@@ -117,7 +117,7 @@ export const GUIDE_COMPARISONS = [
       {id: 'sp043', source: 'huismus', plumage: 'adult_f', marks: 'Bruin, opvallende lichte wenkbrauw en bruin gestreepte rug.'},
     ],
     rows: [
-      {label: 'Gevouwen vleugel', values: ['Twee lichte vleugelstrepen', 'Geen vergelijkbare twee witte banden']},
+      {label: 'Gevouwen vleugel', values: ['Twee lichte vleugelstrepen', 'Mannetje met één witte vleugelstreep']},
       {label: 'Kop', values: ['Meestal egaler grijsbruin', 'Vaak duidelijker lichte wenkbrauw']},
       {label: 'Rug en staart', values: ['Meestal egalere rug; witte buitenstaartveren', 'Bruiner en gestreept op de rug']},
     ],
@@ -2380,12 +2380,12 @@ export const GUIDE_COMPARISONS = [
   {
     label: 'Appelvink en Vink · mannetje',
     birds: [
-      {id: 'sp041', source: 'appelvink', plumage: 'adult_m', marks: 'Zware driehoekige snavel, grote kop en brede lichte vleugelband.'},
+      {id: 'sp041', source: 'appelvink', plumage: 'adult_m', marks: 'Zware driehoekige snavel, grote kop en brede witte vleugelband.'},
       {id: 'sp035', source: 'vink', plumage: 'adult_m', marks: 'Kleinere kegelsnavel, slankere kop en twee lichte vleugelstrepen.'},
     ],
     rows: [
       {label: 'Snavel', values: ['Zeer fors en driehoekig', 'Korte, kleinere kegel']},
-      {label: 'Vleugel', values: ['Brede lichte band', 'Twee lichte strepen']},
+      {label: 'Vleugel', values: ['Brede witte vleugelband', 'Twee lichte strepen']},
     ],
     tip: 'De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht.',
   },

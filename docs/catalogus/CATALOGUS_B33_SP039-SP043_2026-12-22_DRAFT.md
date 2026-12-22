@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `19d570c3be0d29152bec1a2f0a10f152d6e5e6ad` (B32-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp039–sp043: `species.js` (records), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofielen (`knowledge.json` → `speciesKnowledge.js`), bronregister (11 nieuwe sleutels, 2 bijgewerkt). Ongewijzigd: vergelijkingsdata, suggesties, kaart, `guideReview`, `seasonal_plumage.json`, statusvelden, media, ontwerp, appwerking, tests, generatoren en `APP_VERSION` |
-| Status | **KANDIDAAT** voor alle vijf soorten; wacht op onafhankelijke eindcontrole B33. 38/597 geaccepteerd; appintegratie en uitrol HOLD |
+| Status | **KANDIDAAT B33-R1** voor alle vijf soorten (gerichte correcties op basis `cec3e45`, §13); wacht op onafhankelijke eindcontrole B33-R1. 38/597 geaccepteerd; appintegratie en uitrol HOLD |
 
 ## 1. Bronnen (gelezen 22-12-2026)
 
@@ -321,3 +321,80 @@ Wat de bronnen zeggen, ook als het niet in de app is overgenomen. Eigen samenvat
 | Overflowmeting | `children`-lijst (tabbalk, galerij) staat vóór en ná gelijk; document en paneel zonder overflow | Geen lay-outregressie |
 | Visuele controle | Kneu Herkenning 320 en Appelvink Leefwijze 390 bekeken: nieuwe teksten, tegels en kennisprofiel zichtbaar, geen overlap. Appelvink-fotobijschrift zegt nog "lichte vleugelband" (B33-11); trekformulering in drie varianten (B33-15) | Open punten |
 | Persoonlijke instellingen | `.claude/settings.local.json` tijdens tests buiten de repo gezet en daarna teruggezet; git-excluded | Niet gecommit |
+
+## 13. B33-R1 · gerichte correcties (eigenaar 22-12-2026)
+
+Basis, herstelpunt en 597-diff-basis: `cec3e45eab5f56f2a7f00e21747c1d206ac6101b`. Alleen de onderstaande correcties; overige B33-inhoud ongewijzigd.
+
+### 13.1 Bronnen (gelezen 22-12-2026)
+
+| Code | Bron | Bevinding |
+|---|---|---|
+| MME_KNEU (nieuw) | MME BirdLife Hungary, https://mme.hu/en/magyarorszagmadarai/madaradatbazis-carcan (soortgegevens: Testhossz, Szárnyfesztávolság, Testtömeg) | Lengte 13–14 cm; spanwijdte 21–26 cm; gewicht mannetje 17–22 g, vrouwtje 15–21 g |
+| MME_ROODMUS (nieuw) | MME, https://mme.hu/en/magyarorszagmadarai/madaradatbazis-carery | Lengte 14–15 cm; spanwijdte 24–27 cm; gewicht mannetje 20–25 g, vrouwtje 19–27 g |
+| MME_HUISMUS (nieuw) | MME, https://mme.hu/en/magyarorszagmadarai/madaradatbazis-pasdom | Lengte 14–15 cm; spanwijdte 21–26 cm; gewicht mannetje en vrouwtje 24–38 g |
+| SOV_ROODMUS | Sovon, https://stats.sovon.nl/stats/soort/16790 (Aantallen) | 10–20 broedparen, peilperiode 2018–2020 |
+
+MME is één uitgever (Hongarije, `certainty` middel). De waarden zijn zichtbaar op eigenaarbesluit B33-R1; een tweede uitgever volgens KV-13 ontbreekt en staat als restpunt in het profiel-`open`. Er is geen `basis.biometrics` toegevoegd, omdat KV-13 daar twee uitgevers vraagt.
+
+### 13.2 Wijzigingen (oud → nieuw)
+
+| Soort | Veld (scherm) | Oud | Nieuw | Bron |
+|---|---|---|---|---|
+| sp039 Kneu | `size.wingspan` (Overzicht) | 21–25 cm | **21–26 cm** | MME_KNEU |
+| sp039 Kneu | `size.weight` (Overzicht) | 15–22 g | **15–22 g (ongewijzigd)**: gecombineerd bereik van mannetje 17–22 g en vrouwtje 15–21 g | MME_KNEU |
+| sp042 Roodmus | `size.wingspan` · `size.weight` (Overzicht) | 22–26 cm · 18–27 g | **24–27 cm · 19–27 g** (gewicht omvat mannetje 20–25 g en vrouwtje 19–27 g) | MME_ROODMUS |
+| sp042 Roodmus | `distribution` (Waar) | "(10–20 paren)" | **"(10–20 broedparen, 2018–2020)"**; pin "Hollandse kust" behouden | SOV_ROODMUS |
+| sp042 Roodmus | Leefwijze `months` | mei-jun | **ongewijzigd** (maandtegel eileg, eigenaarbesluit) | Sovon |
+| sp043 Huismus | `size.wingspan` · `size.weight` (Overzicht) | 21–25 cm · 24–40 g | **21–26 cm · 24–38 g** | MME_HUISMUS |
+| sp041 Appelvink | `guideComparisons.js` blok "Appelvink en Vink · mannetje": rij Vleugel (Appelvink-kolom) | Brede lichte band | **Brede witte vleugelband** | VB_APPELVINK ("brede witte vleugelstrepen"); soortkaart `fieldmarks` |
+| sp041 Appelvink | idem, `birds[0].marks` | "… en brede lichte vleugelband." | **"… en brede witte vleugelband."** | idem |
+| sp043 Huismus | `guideComparisons.js` blok "Vink en Huismus · vrouwtjes in rust": rij Gevouwen vleugel (Huismus-kolom) | Geen vergelijkbare twee witte banden | **Mannetje met één witte vleugelstreep** | VB_HMUS, NAT_HUISMUS |
+| sp039, sp042, sp043 | Profiel `open` | KV-13-punt | Biometrie-punt herschreven naar MME-basis met restpunt tweede uitgever | — |
+
+Vink-kolommen ("Twee lichte strepen", "Twee lichte vleugelstrepen"), blokstructuur, rollen en suggesties ongewijzigd. Goudvink (sp040) inhoudelijk ongewijzigd; alleen meegenomen in de regressie (B33-5 blijft open: VB "meestal 2, soms 3", Sovon "twee").
+
+### 13.3 Diffbewijs
+
+- 597-diff (`b33/r1/diff597.json`, tegen `cec3e45`): 597 = 597; records alleen sp039 (`size`), sp042 (`size`, `distribution`), sp043 (`size`); Leefwijze gelijk; profielen alleen `open` van sp039, sp042, sp043; bronregister + MME_KNEU, MME_ROODMUS, MME_HUISMUS; suggesties ongewijzigd; kaart gelijk; `vergelijkingsdata_gelijk` false (zie hieronder).
+- Vergelijkingsdiff (`b33/r1/vergelijkingsdiff.json`, script `b33/script/cmpdiff.mjs`): 211 = 211 blokken, labels gelijk, precies drie velden gewijzigd: Huismus-kolom rij 0 in "Vink en Huismus · vrouwtjes in rust"; Appelvink `marks` en Appelvink-kolom rij Vleugel in "Appelvink en Vink · mannetje". Geen structuurwijziging.
+
+### 13.4 Schermbewijs (`b33/r1/{voor,na}`, 320/390, zelfde route en schermtoestand)
+
+| Soort | Fouten / overflow ná | Gewijzigde panelen | Ná |
+|---|---|---|---|
+| sp039 | 0 / nee | Overzicht 320, 390 | Lengte ca. 13–14 cm · Spanwijdte 21–26 cm · Gewicht 15–22 g |
+| sp040 | 0 / nee | geen | ongewijzigd (regressie) |
+| sp041 | 0 / nee | geen paneel; vergelijking | Appelvink ↔ Vink, beide richtingen, 320 en 390: rollen Mannetje, In vlucht en Mannetje · paar 2 tonen "Brede witte vleugelband" naast "Twee lichte strepen" |
+| sp042 | 0 / nee | Overzicht en Waar, 320, 390 | Spanwijdte 24–27 cm · Gewicht 19–27 g · Broedperiode mei – jun; Waar: "Zeldzame broedvogel (10–20 broedparen, 2018–2020) …" |
+| sp043 | 0 / nee | Overzicht 320, 390; vergelijking | Spanwijdte 21–26 cm · Gewicht 24–38 g; Huismus ↔ Vink, beide richtingen, 320 en 390: rollen Mannetje, Vrouwtje, In vlucht, Juveniel en Vrouwtje · paar 2 tonen "Mannetje met één witte vleugelstreep" naast "Twee lichte vleugelstrepen" |
+
+Overige vergelijkingstrajecten (Kneu ↔ Roodmus, Goudvink ↔ Vink, Huismus ↔ Ringmus/Heggenmus) vóór = ná.
+
+### 13.5 Controles op de kandidaat
+
+| Controle | Uitkomst |
+|---|---|
+| `build_knowledge.py --check` | OK, 108 profielen, 561 bronnen |
+| Node `tests/*.mjs` | 80/80 PASS |
+| Vaste browserset (14) | 13/14 direct PASS; `aviandra_month_map` r.106 FAIL, eerste herhaling PASS (B33-13) |
+| f3_rev2_r11, f3_rev2_r14 | PASS |
+| lookalike_r09, r10, r12 browser | FAIL, identiek op basis `cec3e45` (panelen sp043, sp038, sp044; B30-12, B32-13, B33-12) |
+| Testartefacten | hersteld; persoonlijke instellingen buiten de commit |
+
+### 13.6 Open punten na B33-R1
+
+| Code | Status |
+|---|---|
+| B33-1 | **Afgehandeld** (MME, eigenaarbesluit); restpunt tweede uitgever KV-13 in profiel |
+| B33-8 | **Deels afgehandeld**: maten (MME) en peilperiode; open blijven BZH niet gezocht en voedsel knoppen/insecten vervallen; maandtegel mei–jun is eigenaarbesluit |
+| B33-9 | **Deels afgehandeld**: maten (MME); stofbaden vervallen blijft open |
+| B33-10 | **Afgehandeld** voor de twee genoemde teksten |
+| B33-17 (nieuw) | Huismus ↔ Vink: de nieuwe tekst "Mannetje met één witte vleugelstreep" staat in het blok "vrouwtjes in rust" en verschijnt ook onder de rol Vrouwtje. Uitgevoerd zoals opgedragen; bij eindcontrole bevestigen of dit blok zo moet blijven |
+| B33-18 (nieuw) | Appelvink ↔ Vink: rij Vleugel in "juvenielen in rust" ("Brede lichte band") en blok "vrouwtjes in rust" ("Breed licht veld", marks "lichte vleugelband") niet gewijzigd; geen juveniel- of vrouwtjesspecifieke bron voor "wit" gelezen |
+| B33-2, B33-3, B33-4, B33-5, B33-6, B33-7, B33-11, B33-12, B33-13, B33-14, B33-15, B33-16 | Blijven open (B33-15 en B33-16 op eigenaarbesluit ongemoeid) |
+| B27-8, B30-12, B32-13, B32-14, B01-8 | Blijven open |
+
+### 13.7 CI
+
+CI op de B33-R1-eind-SHA staat in de PR-rij "B33-R1" (een vervolgcommit zou de eind-SHA verschuiven).

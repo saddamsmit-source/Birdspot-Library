@@ -1,0 +1,26 @@
+{
+ "blokken_voor": 211,
+ "blokken_na": 211,
+ "labels_gelijk": true,
+ "wijzigingen": [
+  {
+   "blok": "Vink en Huismus · vrouwtjes in rust",
+   "veld": "rows[0] 'Gevouwen vleugel' kolom 1 (sp043)",
+   "voor": "Geen vergelijkbare twee witte banden",
+   "na": "Mannetje met één witte vleugelstreep"
+  },
+  {
+   "blok": "Appelvink en Vink · mannetje",
+   "veld": "birds[0].marks",
+   "soort": "sp041",
+   "voor": "Zware driehoekige snavel, grote kop en brede lichte vleugelband.",
+   "na": "Zware driehoekige snavel, grote kop en brede witte vleugelband."
+  },
+  {
+   "blok": "Appelvink en Vink · mannetje",
+   "veld": "rows[1] 'Vleugel' kolom 0 (sp041)",
+   "voor": "Brede lichte band",
+   "na": "Brede witte vleugelband"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "aantal_voor": 597,
+ "aantal_na": 597,
+ "soortrecords_gewijzigd": [
+  "sp039",
+  "sp042",
+  "sp043"
+ ],
+ "leefwijze_gelijk": true,
+ "leefwijze_gewijzigd": [],
+ "kennisprofielen_gelijk": false,
+ "kennisprofielen_gewijzigd": [
+  "sp043",
+  "sp039",
+  "sp042"
+ ],
+ "profielvelden_per_soort": {
+  "sp043": [
+   "open"
+  ],
+  "sp039": [
+   "open"
+  ],
+  "sp042": [
+   "open"
+  ]
+ },
+ "vergelijkingsdata_gelijk": false,
+ "suggesties_gewijzigd": [],
+ "suggesties_fout": null,
+ "kaart_gelijk": true,
+ "sp022_suggesties": [
+  "sp024",
+  "sp025",
+  "sp027"
+ ],
+ "sp024_suggesties": [
+  "sp022"
+ ],
+ "sp025_suggesties": [
+  "sp022"
+ ],
+ "sp032_suggesties_voor": [
+  "sp031",
+  "sp033"
+ ],
+ "sp032_suggesties": [
+  "sp031",
+  "sp033"
+ ],
+ "sp031_suggesties": [
+  "sp032",
+  "sp033"
+ ],
+ "sp031_suggesties_voor": [
+  "sp032",
+  "sp033"
+ ],
+ "bronregister_gewijzigd": [
+  "MME_KNEU",
+  "MME_ROODMUS",
+  "MME_HUISMUS"
+ ],
+ "velden_per_soort": {
+  "sp039": [
+   "size"
+  ],
+  "sp042": [
+   "size",
+   "distribution"
+  ],
+  "sp043": [
+   "size"
+  ]
+ }
+}

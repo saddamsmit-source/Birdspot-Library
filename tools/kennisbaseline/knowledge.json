@@ -6139,6 +6139,39 @@
       "checked": "2026-12-22",
       "certainty": "hoog",
       "publisher": "Blasco-Zumeta & Heinze"
+    },
+    "MME_KNEU": {
+      "register": "EU · Hongarije",
+      "label": "MME — Kenderike (Carduelis cannabina)",
+      "url": "https://mme.hu/en/magyarorszagmadarai/madaradatbazis-carcan",
+      "edition": "online bron, geraadpleegd 22-12-2026 (B33-R1)",
+      "scope": "Hongarije",
+      "confirms": "lengte 13–14 cm; spanwijdte 21–26 cm; gewicht mannetje 17–22 g, vrouwtje 15–21 g",
+      "checked": "2026-12-22",
+      "certainty": "middel",
+      "publisher": "MME BirdLife Hungary"
+    },
+    "MME_ROODMUS": {
+      "register": "EU · Hongarije",
+      "label": "MME — Karmazsinpirók (Carpodacus erythrinus)",
+      "url": "https://mme.hu/en/magyarorszagmadarai/madaradatbazis-carery",
+      "edition": "online bron, geraadpleegd 22-12-2026 (B33-R1)",
+      "scope": "Hongarije",
+      "confirms": "lengte 14–15 cm; spanwijdte 24–27 cm; gewicht mannetje 20–25 g, vrouwtje 19–27 g",
+      "checked": "2026-12-22",
+      "certainty": "middel",
+      "publisher": "MME BirdLife Hungary"
+    },
+    "MME_HUISMUS": {
+      "register": "EU · Hongarije",
+      "label": "MME — Házi veréb (Passer domesticus)",
+      "url": "https://mme.hu/en/magyarorszagmadarai/madaradatbazis-pasdom",
+      "edition": "online bron, geraadpleegd 22-12-2026 (B33-R1)",
+      "scope": "Hongarije",
+      "confirms": "lengte 14–15 cm; spanwijdte 21–26 cm; gewicht mannetje en vrouwtje 24–38 g",
+      "checked": "2026-12-22",
+      "certainty": "middel",
+      "publisher": "MME BirdLife Hungary"
     }
   },
   "sp021": {
@@ -15608,7 +15641,7 @@
     "discrepancies": [],
     "open": [
       "Stofbaden (vorige Leefwijze) niet in de geraadpleegde bronnen teruggevonden en daarom weggelaten.",
-      "Biometrie: alleen Vogelbescherming (14–16 cm) gecontroleerd; spanwijdte en gewicht in species.js niet met twee uitgevers volgens KV-13 bevestigd."
+      "Lengte 14–16 cm volgt Vogelbescherming (MME 14–15 cm); spanwijdte 21–26 cm en gewicht 24–38 g volgen MME BirdLife Hungary (eigenaarbesluit B33-R1). Een tweede uitgever volgens KV-13 ontbreekt nog."
     ]
   },
   "sp045": {
@@ -27651,7 +27684,7 @@
       }
     ],
     "open": [
-      "Spanwijdte (21–25 cm) en gewicht (15–22 g) in species.js niet met twee uitgevers volgens KV-13 bevestigd; BTO geeft 16,5–21,4 g (5e–95e percentiel, n=9.714), een tweede uitgever ontbreekt. Verbergen vraagt een eigenaarbesluit.",
+      "Spanwijdte 21–26 cm en gewicht 15–22 g volgen MME BirdLife Hungary (eigenaarbesluit B33-R1; gewicht gecombineerd uit mannetje 17–22 g en vrouwtje 15–21 g). BTO geeft 16,5–21,4 g (5e–95e percentiel, VK). Een tweede uitgever volgens KV-13 ontbreekt nog.",
       "Status 'Standvogel, ook wintergast · jaarrond' en filtercategorie in docs/data/vogellijst-nederland.json wijken af van VB/Sovon: veel Nederlandse broedvogels trekken naar Zuidwest-Europa. Brongedragen herziening, inclusief wintergasten uit Noord-Europa en het effect op seizoensfilters, vraagt een apart besluit.",
       "Roep 'tjet-tjet' (app) en 'knut knut' (Naturalis) zijn verschillende klanknabootsingen; geen geregistreerde opname gecontroleerd.",
       "ANWB-gids en eBird-seizoenspatroon niet geraadpleegd.",
@@ -27838,7 +27871,7 @@
     ],
     "discrepancies": [],
     "open": [
-      "Biometrie niet met twee uitgevers volgens KV-13 gecontroleerd.",
+      "Spanwijdte 24–27 cm en gewicht 19–27 g volgen MME BirdLife Hungary (eigenaarbesluit B33-R1; gewicht omvat mannetje 20–25 g en vrouwtje 19–27 g). Een tweede uitgever volgens KV-13 ontbreekt nog.",
       "Geen foto van vrouwtje, juveniel of vrije vlucht in de app; geen geregistreerde zang of roep.",
       "Voedsel 'knoppen en insecten' uit de vorige Leefwijze niet in VB/Sovon teruggevonden en daarom weggelaten; geen tweede bron gezocht."
     ],

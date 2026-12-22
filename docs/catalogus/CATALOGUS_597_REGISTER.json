@@ -720,6 +720,18 @@
    "basis": "19d570c3be0d29152bec1a2f0a10f152d6e5e6ad",
    "bewijs": "docs/catalogus/b33/",
    "ci": "63/64 op 8761c4abf641b66aed82d8629c6ba6b7f5e7acbe; species-data: month_map PASS, test_personal_guide.py:149 FAIL (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110; geen uitzondering vastgelegd"
+  },
+  {
+   "id": "B33-R1",
+   "bereik": "sp039–sp043",
+   "datum": "2026-12-22",
+   "dossier": "docs/catalogus/CATALOGUS_B33_SP039-SP043_2026-12-22_DRAFT.md#13",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B33-R1)",
+   "release": "HOLD",
+   "basis": "cec3e45eab5f56f2a7f00e21747c1d206ac6101b",
+   "bewijs": "docs/catalogus/b33/r1/",
+   "wijziging": "Kneu spanwijdte 21–26 cm (MME; gewicht 15–22 g gecombineerd uit man 17–22 en vrouw 15–21); Roodmus spanwijdte 24–27 cm, gewicht 19–27 g (MME; man 20–25, vrouw 19–27), Waar '10–20 broedparen, 2018–2020' (Sovon 16790), maandtegel mei–jun behouden; Huismus spanwijdte 21–26 cm, gewicht 24–38 g (MME); vergelijking Appelvink ↔ Vink · mannetje 'Brede witte vleugelband' (rij en marks); Huismus ↔ Vink · vrouwtjes 'Mannetje met één witte vleugelstreep'",
+   "ci": "zie PR-rij B33-R1"
   }
  ],
  "soorten": {
@@ -1844,10 +1856,10 @@
     "vergelijkingen": "bestaande trajecten in beide richtingen vóór = ná (0 fouten); data ongewijzigd",
     "kaart": "ongewijzigd",
     "schermcheck": "320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
-    "anwb": "NOT TESTED"
+    "anwb": "NOT TESTED",
+    "maten_r1": "spanwijdte 21–26 cm en gewicht 15–22 g volgens MME (man 17–22, vrouw 15–21); lengte ca. 13–14 cm (VB + BZH)"
    },
    "open": [
-    "B33-1",
     "B33-2",
     "B33-3",
     "B33-16",
@@ -1857,7 +1869,7 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "KANDIDAAT B33-R1 (wacht op onafhankelijke eindcontrole)",
    "ci_b27_8": {
     "kandidaat_8761c4a": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110"
    }
@@ -1873,7 +1885,8 @@
     "vergelijkingen": "bestaande trajecten in beide richtingen vóór = ná (0 fouten); data ongewijzigd",
     "kaart": "ongewijzigd",
     "schermcheck": "320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
-    "anwb": "NOT TESTED"
+    "anwb": "NOT TESTED",
+    "r1": "inhoudelijk ongewijzigd; meegenomen in regressie; B33-5 bronverschil broedsels (VB 2 soms 3, Sovon twee) open"
    },
    "open": [
     "B33-4",
@@ -1884,7 +1897,7 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "KANDIDAAT B33-R1 (wacht op onafhankelijke eindcontrole)",
    "ci_b27_8": {
     "kandidaat_8761c4a": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110"
    }
@@ -1900,21 +1913,22 @@
     "vergelijkingen": "bestaande trajecten in beide richtingen vóór = ná (0 fouten); data ongewijzigd",
     "kaart": "ongewijzigd",
     "schermcheck": "320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
-    "anwb": "NOT TESTED"
+    "anwb": "NOT TESTED",
+    "vergelijkingen_r1": "Appelvink ↔ Vink · mannetje: 'Brede witte vleugelband' (rij Vleugel en marks); juveniel- en vrouwtjesblok ongewijzigd (B33-18)"
    },
    "open": [
     "B33-6",
     "B33-7",
-    "B33-10",
     "B33-11",
     "B33-15",
+    "B33-18",
     "B33-14",
     "B33-12",
     "B33-13",
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "KANDIDAAT B33-R1 (wacht op onafhankelijke eindcontrole)",
    "ci_b27_8": {
     "kandidaat_8761c4a": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110"
    }
@@ -1930,7 +1944,9 @@
     "vergelijkingen": "bestaande trajecten in beide richtingen vóór = ná (0 fouten); data ongewijzigd",
     "kaart": "ongewijzigd",
     "schermcheck": "320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
-    "anwb": "NOT TESTED"
+    "anwb": "NOT TESTED",
+    "maten_r1": "spanwijdte 24–27 cm, gewicht 19–27 g volgens MME (man 20–25, vrouw 19–27)",
+    "leefgebied_r1": "Waar: '10–20 broedparen, 2018–2020' (Sovon 16790); maandtegel mei–jun behouden"
    },
    "open": [
     "B33-8",
@@ -1940,7 +1956,7 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "KANDIDAAT B33-R1 (wacht op onafhankelijke eindcontrole)",
    "ci_b27_8": {
     "kandidaat_8761c4a": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110"
    }
@@ -1956,18 +1972,20 @@
     "vergelijkingen": "bestaande trajecten in beide richtingen vóór = ná (0 fouten); data ongewijzigd",
     "kaart": "ongewijzigd",
     "schermcheck": "320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
-    "anwb": "NOT TESTED"
+    "anwb": "NOT TESTED",
+    "maten_r1": "spanwijdte 21–26 cm, gewicht 24–38 g volgens MME",
+    "vergelijkingen_r1": "Huismus ↔ Vink · vrouwtjes: 'Mannetje met één witte vleugelstreep' (B33-17)"
    },
    "open": [
     "B33-9",
-    "B33-10",
+    "B33-17",
     "B33-14",
     "B33-12",
     "B33-13",
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B33 (wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "KANDIDAAT B33-R1 (wacht op onafhankelijke eindcontrole)",
    "ci_b27_8": {
     "kandidaat_8761c4a": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110"
    }
@@ -1989,7 +2007,9 @@
   "B27-9 (sp033 kennisprofiel habitat: 'geïsoleerde plekken elders' toegevoegd volgens Sovon Broedtijd; B27-R2, 18-12-2026)",
   "B28-9 (sp034 kennisprofiel summary: lichte kop, zijkruinstrepen bij veel Nederlandse vogels, ook vrijwel witkoppige vogels; B28-R2, 19-12-2026)",
   "B29-3 (sp035 Mannetje: roodbruine rug en olijfgroene stuit, Naturalis; B29-R1, 20-12-2026)",
-  "B29-11 (sp035 Broedkleed: roze- tot oranjerode borst en wangen via seasonal_plumage.json; B29-R1, 20-12-2026)"
+  "B29-11 (sp035 Broedkleed: roze- tot oranjerode borst en wangen via seasonal_plumage.json; B29-R1, 20-12-2026)",
+  "B33-1 (sp039 Kneu: spanwijdte 21–26 cm en gewicht 15–22 g volgens MME BirdLife Hungary, eigenaarbesluit; tweede uitgever KV-13 als restpunt; B33-R1, 22-12-2026)",
+  "B33-10 (sp041/sp043: Appelvink ↔ Vink · mannetje 'Brede witte vleugelband'; Huismus ↔ Vink · vrouwtjes 'Mannetje met één witte vleugelstreep'; vervolg B33-17/B33-18; B33-R1, 22-12-2026)"
  ],
  "eigenaarbesluiten": [
   {
