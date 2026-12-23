@@ -816,7 +816,7 @@
    "release": "HOLD",
    "basis": "77e20f031f45fb2c3e33b638be985b549b23d375",
    "wijziging": "B33-13: meten na stabiele kaart, zelfde grens 2 px; B27-8: offline met service worker en controle op echt geladen thumbnail; geen app-code of catalogusdata",
-   "open": "B33-13 en B27-8 open tot eindcontrole; B27-9 (late laadfout wist eigen thumbnail) appvoorstel, besluit Kevin",
+   "open": "B33-13 en B27-8 open tot eindcontrole; TH-1 (late laadfout wist eigen thumbnail) appvoorstel, besluit Kevin",
    "ci": "zie PR-rij Testherstel"
   }
  ],

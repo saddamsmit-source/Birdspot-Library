@@ -59,11 +59,13 @@ Lokaal (Chromium 159) trad de fout niet op, ook niet met CPU-vertraging, geheuge
 | Persoonlijke gids, CI, paren tegelijk (https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51440487492/job/158956243422) | 5 PASS, **7 FAIL** (r.149: poging 1, 2, 3, 7, 8, 9, 12) | 12 PASS, 0 FAIL |
 | Persoonlijke gids, lokaal | fout treedt niet op in Chromium 159 | 6 PASS, 0 FAIL |
 
+Volledige CI op `910ce43` (zelfde tests en workflow als de eind-SHA): 64/64; species-data met alle stappen geslaagd: https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51443446927/job/158966479031. CI op de eind-SHA: zie PR-rij "Testherstel".
+
 Bewijsgrens B33-13: in deze CI-reeks faalde ook de basis niet. Eerdere CI-fouten: runs 51379309187 (2×) en 51408651266. Een kleine reeks sluit een restkans niet uit.
 
 De diagnose- en vergelijkingsjobs stonden tijdelijk in de workflow op `0c4be18` en `9385f5f` en zijn verwijderd. Geen tests overgeslagen, geen asserties versoepeld, geen retries of vaste sleeps toegevoegd.
 
-## 4. Apart gevonden appfout · B27-9 · voorstel, niet uitgevoerd
+## 4. Apart gevonden appfout · TH-1 · voorstel, niet uitgevoerd
 
 | | |
 |---|---|
