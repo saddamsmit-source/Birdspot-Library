@@ -806,6 +806,18 @@
    "ci": "63/64 op f3c8c1fa2e2ad4b31594772e04b044f388e8357d: alle 51 workflows gestart, 64 checks, niet gestart 0, geen herstart; species-data FAIL test_personal_guide.py:149 Kuifeend-thumbnail (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51396646111/job/158804874223; test_aviandra_month_map.py (B33-13) in dezelfde job PASS; 12 latere stappen in CI overgeslagen; r2b PASS https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51396645362/job/158804871577",
    "ci_uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); niet voor andere commits, appintegratie of B36",
    "lokaal_overgeslagen_stappen": "12/12 PASS lokaal op de inhoud van deze SHA (apart bewijs, vervangt CI niet)"
+  },
+  {
+   "id": "TESTHERSTEL-B33-13-B27-8",
+   "bereik": "tests/test_aviandra_month_map.py, tests/test_personal_guide.py, species-data-workflow",
+   "datum": "2026-12-23",
+   "dossier": "docs/catalogus/TESTHERSTEL_B33-13_B27-8_2026-12-23_DRAFT.md",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole testherstel)",
+   "release": "HOLD",
+   "basis": "77e20f031f45fb2c3e33b638be985b549b23d375",
+   "wijziging": "B33-13: meten na stabiele kaart, zelfde grens 2 px; B27-8: offline met service worker en controle op echt geladen thumbnail; geen app-code of catalogusdata",
+   "open": "B33-13 en B27-8 open tot eindcontrole; B27-9 (late laadfout wist eigen thumbnail) appvoorstel, besluit Kevin",
+   "ci": "zie PR-rij Testherstel"
   }
  ],
  "soorten": {
@@ -2638,6 +2650,11 @@
    "datum": "2026-12-23",
    "punt": "B35-afronding",
    "besluit": "B35 inclusief R1 en R2, sp049 Grote Lijster t/m sp053 Roodborsttapuit, geaccepteerd als cataloguscheckpoint op f3c8c1fa2e2ad4b31594772e04b044f388e8357d na onafhankelijke eindcontrole. CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); geldt niet voor andere commits, appintegratie of B36. 12 door B27-8 overgeslagen CI-stappen afzonderlijk lokaal 12/12 PASS. B27-8 en B33-13 blijven open voor afzonderlijk testherstel. B35-10 blijft een open bronvraag; gewicht en spanwijdte Blauwborst verborgen. B35-12 blijft open (ANWB, juveniel kleed). Overige open punten blijven open. sp049–sp053 in de wachtrij voor de volgende geautoriseerde appintegratie. B36, #511, appintegratie en uitrol HOLD"
+  },
+  {
+   "datum": "2026-12-23",
+   "punt": "Testherstel B33-13 en B27-8",
+   "besluit": "Akkoord om beide CI-fouten te onderzoeken en de tests gericht te herstellen vóór B36, zonder overslaan, versoepelen, retries of vaste sleeps. Echte appfouten apart voorleggen. B35-uitzondering geldt hier niet. B36, #511, appintegratie en uitrol HOLD"
   }
  ],
  "vast_testadres": {

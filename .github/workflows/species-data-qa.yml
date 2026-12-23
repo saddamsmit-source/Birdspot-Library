@@ -111,39 +111,3 @@ jobs:
             tests/screenshots/species_groups_az*.png
             tests/screenshots/species_picker_groups_az*.png
           if-no-files-found: ignore
-  ab-maandkaart:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install Chromium
-        run: |
-          python -m pip install -r tests/requirements.txt
-          python -m playwright install --with-deps chromium
-      - name: Tijdelijke vergelijking basis en kandidaat
-        run: |
-          git fetch -q --depth 1 origin 77e20f031f45fb2c3e33b638be985b549b23d375
-          git worktree add -q --detach ../basis FETCH_HEAD
-          one() { if (cd "$1" && timeout 170 python tests/test_aviandra_month_map.py > "/tmp/$2.log" 2>&1); then echo "UITSLAG $2 PASS"; else echo "UITSLAG $2 FAIL $(grep -oE 'test_aviandra_month_map.py\", line [0-9]+|AssertionError.*|TimeoutError' "/tmp/$2.log" | tail -2 | tr '\n' ' ')"; fi; }
-          for i in $(seq 1 8); do one ../basis "basis_$i" & one . "kandidaat_$i" & wait; done
-  ab-gids:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install Chromium
-        run: |
-          python -m pip install -r tests/requirements.txt
-          python -m playwright install --with-deps chromium
-      - name: Tijdelijke vergelijking basis en kandidaat
-        run: |
-          git fetch -q --depth 1 origin 77e20f031f45fb2c3e33b638be985b549b23d375
-          git worktree add -q --detach ../basis FETCH_HEAD
-          one() { if (cd "$1" && timeout 100 python tests/test_personal_guide.py > "/tmp/$2.log" 2>&1); then echo "UITSLAG $2 PASS"; else echo "UITSLAG $2 FAIL $(grep -oE 'test_personal_guide.py\", line [0-9]+|AssertionError.*|TimeoutError' "/tmp/$2.log" | tail -2 | tr '\n' ' ')"; fi; }
-          for i in $(seq 1 12); do one ../basis "basis_$i" & one . "kandidaat_$i" & wait; done
