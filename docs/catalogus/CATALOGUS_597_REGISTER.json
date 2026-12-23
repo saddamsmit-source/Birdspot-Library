@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 48,
   "technisch_getoetst": 48,
-  "eigenaar_geaccepteerd": 43,
+  "eigenaar_geaccepteerd": 48,
   "volgende_id": "sp049"
  },
  "batches": [
@@ -718,7 +718,7 @@
    "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 23-12-2026, na onafhankelijke eindcontrole van B33-R2 op 2bb1acd15d7548761778281d619d325065928e06)",
    "release": "HOLD",
    "basis": "19d570c3be0d29152bec1a2f0a10f152d6e5e6ad",
-   "bewijs": "docs/catalogus/b33/",
+   "bewijs": "docs/catalogus/b33/ (PNG's in schermbewijs-b33.zip + manifest sinds de B34-afronding; losse PNG's op 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e)",
    "ci": "63/64 op 8761c4abf641b66aed82d8629c6ba6b7f5e7acbe; species-data: month_map PASS, test_personal_guide.py:149 FAIL (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110; geen uitzondering vastgelegd"
   },
   {
@@ -750,7 +750,7 @@
    "bereik": "sp044–sp048",
    "datum": "2026-12-23",
    "dossier": "docs/catalogus/CATALOGUS_B34_SP044-SP048_2026-12-23_DRAFT.md",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B34)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 23-12-2026, na onafhankelijke eindcontrole van B34-R1 op 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e)",
    "release": "HOLD",
    "basis": "1da3602259b648f06d5ba85436942e056029c3fd",
    "bewijs": "docs/catalogus/b34/ (PNG's in schermbewijs-b34.zip + manifest; veldbewijzen en diffs leesbaar)",
@@ -761,12 +761,12 @@
    "bereik": "sp046 (status); bewijsregel B34-dossier",
    "datum": "2026-12-23",
    "dossier": "docs/catalogus/CATALOGUS_B34_SP044-SP048_2026-12-23_DRAFT.md#8",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B34-R1)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 23-12-2026, na onafhankelijke eindcontrole van B34-R1 op 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e)",
    "release": "HOLD",
    "basis": "97ef9ba5801693881d13f9c2b9873fadf384d3ff",
    "bewijs": "docs/catalogus/b34/r1/",
    "wijziging": "Zanglijster zichtbare status 'Deels trekvogel, ook doortrekker' via status_tekst → statusLabel (apply_status.py; alleen sp046); categorie en filters ongewijzigd; kopchip, kaartcontext en homecarrousel volgen category (B34-21); bewijsregel §5 gecorrigeerd",
-   "ci": "zie PR-rij B34-R1"
+   "ci": "64/64 op 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e: alle 51 workflows gestart, 64 checks, 64 PASS, niet gestart 0; species-data PASS https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164; r2b PASS https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287381411/job/158429699672; geen CI-uitzondering"
   }
  ],
  "soorten": {
@@ -2055,11 +2055,15 @@
     "B34-3",
     "B34-4",
     "B34-20",
-    "B34-19",
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B34-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B34-R1 op 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e, eigenaar 23-12-2026; CI 64/64, geen uitzondering)",
+   "ci_b27_8": {
+    "kandidaat_97ef9ba": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570",
+    "geslaagd_1f2fbe4": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164",
+    "stand": "trad niet op bij 1f2fbe4; testherstel open"
+   }
   },
   "sp045": {
    "uitkomst": {
@@ -2079,11 +2083,15 @@
     "B34-6",
     "B34-7",
     "B34-20",
-    "B34-19",
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B34-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B34-R1 op 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e, eigenaar 23-12-2026; CI 64/64, geen uitzondering)",
+   "ci_b27_8": {
+    "kandidaat_97ef9ba": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570",
+    "geslaagd_1f2fbe4": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164",
+    "stand": "trad niet op bij 1f2fbe4; testherstel open"
+   }
   },
   "sp046": {
    "uitkomst": {
@@ -2105,11 +2113,16 @@
     "B34-10",
     "B34-21",
     "B34-20",
-    "B34-19",
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B34-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B34-R1 op 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e, eigenaar 23-12-2026; CI 64/64, geen uitzondering)",
+   "ci_b27_8": {
+    "kandidaat_97ef9ba": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570",
+    "geslaagd_1f2fbe4": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164",
+    "stand": "trad niet op bij 1f2fbe4; testherstel open"
+   },
+   "appopdracht_b34_21": "docs/catalogus/APPOPDRACHT_STATUSLABEL_B34-21_2026-12-23_CONCEPT.md (vastgelegd, niet gestart; besluit Kevin)"
   },
   "sp047": {
    "uitkomst": {
@@ -2131,11 +2144,15 @@
     "B34-14",
     "B34-18",
     "B34-20",
-    "B34-19",
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B34-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B34-R1 op 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e, eigenaar 23-12-2026; CI 64/64, geen uitzondering)",
+   "ci_b27_8": {
+    "kandidaat_97ef9ba": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570",
+    "geslaagd_1f2fbe4": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164",
+    "stand": "trad niet op bij 1f2fbe4; testherstel open"
+   }
   },
   "sp048": {
    "uitkomst": {
@@ -2155,11 +2172,15 @@
     "B34-16",
     "B34-17",
     "B34-20",
-    "B34-19",
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B34-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B34-R1 op 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e, eigenaar 23-12-2026; CI 64/64, geen uitzondering)",
+   "ci_b27_8": {
+    "kandidaat_97ef9ba": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570",
+    "geslaagd_1f2fbe4": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164",
+    "stand": "trad niet op bij 1f2fbe4; testherstel open"
+   }
   }
  },
  "opgeloste_punten": [
@@ -2181,7 +2202,8 @@
   "B29-11 (sp035 Broedkleed: roze- tot oranjerode borst en wangen via seasonal_plumage.json; B29-R1, 20-12-2026)",
   "B33-1 (sp039 Kneu: spanwijdte 21–26 cm en gewicht 15–22 g volgens MME BirdLife Hungary, eigenaarbesluit; tweede uitgever KV-13 als restpunt; B33-R1, 22-12-2026)",
   "B33-10 (sp041/sp043: Appelvink ↔ Vink · mannetje 'Brede witte vleugelband'; Huismus ↔ Vink · vrouwtjes 'Mannetje met één witte vleugelstreep'; vervolg B33-17/B33-18; B33-R1, 22-12-2026)",
-  "B33-17 (sp043 Huismus ↔ Vink · vrouwtjes in rust: 'Lichte vleugelstreep, vaak weinig opvallend' (BZH 15910, MDC); B33-R2, 22-12-2026)"
+  "B33-17 (sp043 Huismus ↔ Vink · vrouwtjes in rust: 'Lichte vleugelstreep, vaak weinig opvallend' (BZH 15910, MDC); B33-R2, 22-12-2026)",
+  "B34-19 (PR-diff: 208 PNG's van B33 verliesvrij in b33/schermbewijs-b33.zip + SHA-256-manifest; PR-diff 2.970 → 2.766 bestanden; B34-afronding, 23-12-2026)"
  ],
  "eigenaarbesluiten": [
   {
@@ -2398,6 +2420,11 @@
    "datum": "2026-12-23",
    "punt": "B33-afronding",
    "besluit": "B33 inclusief R1 en R2, sp039 Kneu t/m sp043 Huismus, geaccepteerd als cataloguscheckpoint op 2bb1acd15d7548761778281d619d325065928e06 na onafhankelijke eindcontrole. Alle 51 workflows gestart; 63 van 64 checks geslaagd. CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van deze SHA; species-data-fout test_personal_guide.py:149 (Kuifeend-thumbnail) blijft open als B27-8, testherstel apart besluit. B33-17 afgehandeld; B33-15, B33-16, B33-18 en overige open punten blijven open. sp039–sp043 in de wachtrij voor de volgende geautoriseerde appintegratie"
+  },
+  {
+   "datum": "2026-12-23",
+   "punt": "B34-afronding",
+   "besluit": "B34 inclusief R1, sp044 Ringmus t/m sp048 Koperwiek, geaccepteerd als cataloguscheckpoint op 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e na onafhankelijke eindcontrole. CI 64/64 op deze SHA; geen CI-uitzondering. B34-21 blijft open: soortenlijst en Leefwijze tonen 'Deels trekvogel, ook doortrekker', kopchip 'Standvogel', filtercategorie gelijk; onderzoek naar consistente weergave via statusLabel (Zanglijster en 13 andere soorten) vastgelegd als aparte appopdracht, niet gestart. B27-8 en overige open punten blijven open. B34-19 afgehandeld door bundeling van B33-schermbewijs. sp044–sp048 in de wachtrij voor de volgende geautoriseerde appintegratie. B35, #511, appintegratie en uitrol HOLD"
   }
  ],
  "vast_testadres": {
@@ -2429,7 +2456,12 @@
   "sp040",
   "sp041",
   "sp042",
-  "sp043"
+  "sp043",
+  "sp044",
+  "sp045",
+  "sp046",
+  "sp047",
+  "sp048"
  ],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032, sp033 t/m sp043 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032, sp033 t/m sp048 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
 }

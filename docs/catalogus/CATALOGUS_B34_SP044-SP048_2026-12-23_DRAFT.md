@@ -7,7 +7,7 @@
 | Basis | `1da3602259b648f06d5ba85436942e056029c3fd` (B33-afronding; B33 geaccepteerd op `2bb1acd`). Lokaal = remote = PR-head; werkboom schoon |
 | Soorten en volgorde | Uit het register (`tellers.volgende_id` = sp044) en `species.js`: sp044 Ringmus, sp045 Merel, sp046 Zanglijster, sp047 Kramsvogel, sp048 Koperwiek |
 | Omvang | Alleen sp044–sp048: `species.js`, Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofielen (`knowledge.json` → `speciesKnowledge.js`), bronregister (10 nieuw, 15 bijgewerkt). Ongewijzigd: vergelijkingsdata (0 cellen), suggesties, kaart, `guideReview`, statusvelden, media, audio, tests, generatoren, `APP_VERSION` |
-| Status | **KANDIDAAT B34-R1** voor alle vijf (B34 op basis `1da3602`; B34-R1 §8 op basis `97ef9ba`); wacht op onafhankelijke eindcontrole B34-R1. Teller blijft 43/597 eigenaar-geaccepteerd tot het B34-akkoord. B35, #511, APP_VERSION, appintegratie, merge, deployment, vaste alias en publieke vrijgave buiten scope |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B34-R1 `1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e` (eigenaar 23-12-2026, na onafhankelijke eindcontrole; §9), inclusief B34 en B34-R1. CI 64/64, geen uitzondering. 48/597 geaccepteerd; B35, #511, APP_VERSION, appintegratie, merge, deployment, vaste alias en publieke vrijgave HOLD |
 
 ## 1. Bronnen
 
@@ -193,9 +193,9 @@ Route Soorten → zoeken → soortkaart; Overzicht, Herkenning (accordeons open)
 | B34-16 | Koperwiek | Wintertrend Sovon laatste 12 jaar stabiel, VB "neemt af" |
 | B34-17 | Koperwiek | Maanden sep–mei (test-pin) tegen Sovon (aankomst eind sept/begin okt, voorjaarstrek tot half april) |
 | B34-18 | Kramsvogel (UI) | Tegellabel "Verspreiding" breekt op 320 px midden in het woord; vóór = ná; lay-out buiten catalogusscope |
-| B34-19 | — | PR-diff 2.960 van 3.000: een volgende ronde met schermbewijs vraagt eerst extra bundeling (bijv. B33-PNG's in `b33/voor`, `b33/na`), anders starten padgefilterde workflows niet |
+| B34-19 | — | **Afgehandeld (§9.3).** PR-diff 2.960 van 3.000: een volgende ronde met schermbewijs vraagt eerst extra bundeling (bijv. B33-PNG's in `b33/voor`, `b33/na`), anders starten padgefilterde workflows niet |
 | B34-20 | alle | ANWB niet geraadpleegd; audio niet getoetst (bestaande NOT TESTED-status Merel/Ringmus ongemoeid) |
-| B34-21 (nieuw) | Zanglijster | Kopchip van de soortkaart, kaartcontext onder Waar en homecarrousel lezen `category` en tonen nog "Standvogel" (carrousel: "Standvogel, ook doortrekker"); besluitpunt, zie §8.4 |
+| B34-21 (nieuw) | Zanglijster | Kopchip van de soortkaart, kaartcontext onder Waar en homecarrousel lezen `category` en tonen nog "Standvogel" (carrousel: "Standvogel, ook doortrekker"); besluitpunt, zie §8.4. **Blijft open**; aparte appopdracht vastgelegd (§9.2) |
 | Overgeërfd | — | B27-8, B30-12, B32-13, B33-12, B33-13, B01-8 |
 
 ## 8. B34-R1 · statuscorrectie Zanglijster en bewijsregel (eigenaar 23-12-2026)
@@ -252,4 +252,41 @@ Tekst en categorie zijn niet gekoppeld voor statustegel en lijstbadge, wel voor 
 - `build_knowledge.py --check` OK (108/571). Node 80/80 PASS.
 - Vaste browserset 14/14 PASS (`aviandra_month_map` r.106 eerste run FAIL, eerste herhaling PASS; B33-13). f3_rev2_r12, r13, r14 PASS. lookalike_r09, r10, r12 FAIL, identiek op basis `97ef9ba` (panelen sp043, sp038, sp044). Testartefacten hersteld.
 - PR-diff vóór push lokaal: 2.970 bestanden.
-- CI op de B34-R1-eind-SHA: zie PR-rij "B34-R1" en register (een vervolgcommit zou de eind-SHA verschuiven).
+- CI op de B34-R1-eind-SHA `1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e`: **64/64**, alle 51 workflows gestart, niet gestart 0. `species-data` PASS (https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164), r2b PASS (https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287381411/job/158429699672).
+
+## 9. Eigenaarakkoord B34 en afronding (23-12-2026)
+
+### 9.1 Akkoord
+
+| | |
+|---|---|
+| Besluit | Kevin accepteert B34 inclusief B34-R1, sp044 Ringmus, sp045 Merel, sp046 Zanglijster, sp047 Kramsvogel en sp048 Koperwiek, als cataloguscheckpoint op exact `1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e` |
+| Onafhankelijke eindcontrole | B34-R1, volgens de eigenaaropdracht van 23-12-2026. Het controleverslag zelf staat niet in de repo |
+| CI | 64/64 op deze SHA, alle 51 workflows gestart (§8.5). **Geen CI-uitzondering** van toepassing |
+| Teller en wachtrij | 48/597 eigenaar-geaccepteerd; sp044–sp048 toegevoegd aan de appintegratiewachtrij (sp023–sp048); volgende soort sp049 |
+| Open punten | Alle punten uit §7 blijven open, behalve B34-19. Ook B27-8 (testherstel, apart besluit), B30-12, B32-13, B33-12, B33-13 en B01-8 blijven open |
+| Release | B35, #511, APP_VERSION, appintegratie, merge, deployment en vaste alias HOLD |
+
+### 9.2 B34-21 blijft open
+
+De nieuwe Zanglijsterstatus staat in de soortenlijst en in Leefwijze. De kopchip toont nog "Standvogel" en de filtercategorie blijft gelijk. Ook de kaartcontext onder Waar, de homecarrousel en de maandbalk volgen `category`; bij de maandbalk geldt dat voor de kleur én voor het begin van het aria-label ("Standvogel"). Dat laatste ontbrak in §8.3.
+
+Het onderzoek naar een consistente weergave via `statusLabel`, voor Zanglijster en de 13 andere soorten met zo'n label, is vastgelegd als aparte appopdracht: `docs/catalogus/APPOPDRACHT_STATUSLABEL_B34-21_2026-12-23_CONCEPT.md`. Status: niet gestart.
+
+### 9.3 B34-19 afgehandeld: bundeling B33-schermbewijs
+
+| | |
+|---|---|
+| Gebundeld | 208 PNG's uit `b33/voor` (104) en `b33/na` (104) in `b33/schermbewijs-b33.zip`, met manifest `b33/schermbewijs-b33-manifest.json` (SHA-256 per bestand); bestaand script `b33/script/bundle.py` |
+| Uitpakcontrole | `b33/zipcontrole.json`: `testzip` OK, manifest in ZIP = los manifest, alle 208 bestanden uitgepakt en byte- en SHA-256-gelijk aan `git show 1f2fbe4:<pad>`, bestandenset gelijk |
+| Direct leesbaar gebleven | 20 JSON-bestanden (veldbewijzen en vergelijkingen) in `b33/voor` en `b33/na`, en `b33/diff597.json` |
+| PR-diff | 2.970 → **2.766** bestanden (−208 PNG, +3 bundelbestanden, +1 appopdracht), geteld tegen merge-base `9a90191` |
+| Ruimte | 234 bestanden tot de grens van 3.000. Ter vergelijking: B34 en B34-R1 voegden samen 41 bestanden toe met gebundeld schermbewijs. Bundelen en tellen vóór de push blijft nodig; 208 losse PNG's zouden bijna alle ruimte gebruiken |
+
+### 9.4 Controles bij de afronding
+
+- Alleen bestanden onder `docs/catalogus/` gewijzigd; geen app-, data-, test- of workflowbestanden.
+- Node `tests/*.mjs`: 76/76 PASS. Eerdere dossiers noemen 80/80; op `1da3602`, `97ef9ba` en `1f2fbe4` staan 76 `.mjs`-bestanden in `tests/`. Het verschil is niet herleid en de oude vermeldingen zijn niet aangepast.
+- Browserset niet lokaal herhaald, omdat de commit alleen documentatie en bewijs raakt.
+
+CI op de afrondings-SHA staat in de PR-rij "B34-afronding" (een vervolgcommit zou de SHA verschuiven).

@@ -471,3 +471,7 @@ B33-17 afgehandeld. Open blijven: B33-15, B33-16, B33-18 (op eigenaarbesluit), e
 | Open punten | B33-17 afgehandeld (B33-R2). B33-15, B33-16 en B33-18 blijven open, evenals B33-2, B33-3, B33-4, B33-5, B33-6, B33-7, B33-8 (rest), B33-9 (rest), B33-11, B33-12, B33-13, B33-14, B27-8, B30-12, B32-13, B32-14, B01-8 |
 | Teller en wachtrij | 43/597 eigenaar-geaccepteerd; sp039–sp043 toegevoegd aan de appintegratiewachtrij (sp023–sp043) |
 | Release | Appintegratie, uitrol, #511, APP_VERSION, merge, deployment en vaste alias blijven buiten scope (HOLD) |
+
+## 16. Bundeling schermbewijs B33 (23-12-2026, bij de B34-afronding)
+
+De 208 PNG's uit `b33/voor` en `b33/na` staan verliesvrij in `b33/schermbewijs-b33.zip` (manifest: `b33/schermbewijs-b33-manifest.json`; controle: `b33/zipcontrole.json`, 208 van 208 identiek aan `1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e`). Veldbewijzen, vergelijkingen en diffs blijven direct leesbaar. De losse PNG's blijven terug te halen op die SHA. Inhoud en akkoord van B33 zijn ongewijzigd. Aanleiding: B34-19 (dossier B34 §9.3).
