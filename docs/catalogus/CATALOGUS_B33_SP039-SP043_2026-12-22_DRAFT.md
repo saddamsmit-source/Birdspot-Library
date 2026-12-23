@@ -6,7 +6,7 @@
 | Tak / PR | `claude/aviandra-catalogus-b01-20261207` · #490 (concept) · writerclaim Claude actief |
 | Basis | `19d570c3be0d29152bec1a2f0a10f152d6e5e6ad` (B32-afronding). Lokaal = remote = PR-head; werkboom schoon |
 | Omvang | Alleen sp039–sp043: `species.js` (records), Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofielen (`knowledge.json` → `speciesKnowledge.js`), bronregister (11 nieuwe sleutels, 2 bijgewerkt). Ongewijzigd: vergelijkingsdata, suggesties, kaart, `guideReview`, `seasonal_plumage.json`, statusvelden, media, ontwerp, appwerking, tests, generatoren en `APP_VERSION` |
-| Status | **KANDIDAAT B33-R2** voor alle vijf soorten (B33-R1 §13 op basis `cec3e45`; B33-R2 §14 op basis `5dadcf9`); wacht op onafhankelijke eindcontrole B33-R2. 38/597 geaccepteerd; B34, #511, appintegratie en uitrol HOLD |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B33-R2 `2bb1acd15d7548761778281d619d325065928e06` (eigenaar 23-12-2026, na onafhankelijke eindcontrole; §15), inclusief B33-R1 en B33-R2. CI 63/64 met eenmalige uitzondering uitsluitend voor deze catalogusacceptatie (B27-8). 43/597 geaccepteerd; appintegratie en uitrol HOLD |
 
 ## 1. Bronnen (gelezen 22-12-2026)
 
@@ -456,4 +456,18 @@ B33-17 afgehandeld. Open blijven: B33-15, B33-16, B33-18 (op eigenaarbesluit), e
 
 ### 14.7 CI
 
-CI op de B33-R2-eind-SHA staat in de PR-rij "B33-R2" en het register (een vervolgcommit zou de eind-SHA verschuiven).
+| SHA | Uitkomst | Details |
+|---|---|---|
+| `2bb1acd15d7548761778281d619d325065928e06` | **63/64** | Alle 51 workflows gestart, 64 checks, niet gestart: 0. 63 PASS, waaronder r2b (https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51101873657/job/157798891723) en de gedeelde soortkaart 320–430 light/dark. `species-data` FAIL op `tests/test_personal_guide.py:149` (Kuifeend-thumbnail, B27-8): https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51101873856/job/157798892082; `test_aviandra_month_map.py` slaagt in dezelfde job |
+
+## 15. Eigenaarakkoord B33 (23-12-2026)
+
+| | |
+|---|---|
+| Besluit | Kevin accepteert B33 inclusief B33-R1 en B33-R2, sp039 Kneu, sp040 Goudvink, sp041 Appelvink, sp042 Roodmus en sp043 Huismus, als cataloguscheckpoint op exact `2bb1acd15d7548761778281d619d325065928e06`, na onafhankelijke eindcontrole |
+| CI | Alle 51 workflows gestart; 63 van 64 checks geslaagd. `species-data` faalde op `test_personal_guide.py:149`, de bekende Kuifeend-thumbnail (B27-8): https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51101873856/job/157798892082 |
+| Uitzondering | CI 63/64 eenmalig toegestaan **uitsluitend** voor de catalogusacceptatie van `2bb1acd15d7548761778281d619d325065928e06`. Geldt niet voor andere commits, niet voor appintegratie en niet voor B34 |
+| B27-8 | Run toegevoegd; testherstel blijft een apart eigenaarbesluit |
+| Open punten | B33-17 afgehandeld (B33-R2). B33-15, B33-16 en B33-18 blijven open, evenals B33-2, B33-3, B33-4, B33-5, B33-6, B33-7, B33-8 (rest), B33-9 (rest), B33-11, B33-12, B33-13, B33-14, B27-8, B30-12, B32-13, B32-14, B01-8 |
+| Teller en wachtrij | 43/597 eigenaar-geaccepteerd; sp039–sp043 toegevoegd aan de appintegratiewachtrij (sp023–sp043) |
+| Release | Appintegratie, uitrol, #511, APP_VERSION, merge, deployment en vaste alias blijven buiten scope (HOLD) |
