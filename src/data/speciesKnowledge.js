@@ -1771,8 +1771,8 @@ const DATA = {
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/roodborst",
    "edition": "Online bron",
    "scope": "Nederland",
-   "confirms": "Volwassen en juveniel kleed, zang en roep, lengte, Nederlands voorkomen en habitat",
-   "checked": "2026-11-12",
+   "confirms": "herkenning, lengte 12,5–14 cm, broeden, trek, aantallen, trend (B35)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -2849,8 +2849,8 @@ const DATA = {
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/grote-lijster",
    "edition": "Online bron",
    "scope": "Nederland",
-   "confirms": "Herkenning, geluid, leefgebied en leefwijze",
-   "checked": "2026-11-12",
+   "confirms": "herkenning, lengte 27–28 cm, geluid, voedsel, broeden, trek, aantallen (B35)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -2860,8 +2860,8 @@ const DATA = {
    "url": "https://www.blascozumeta.com/specie_files/12020_Turdus_viscivorus_E.pdf",
    "edition": "Online bron",
    "scope": "Europa",
-   "confirms": "Veldkenmerken, leeftijd, geslacht en lengte",
-   "checked": "2026-11-12",
+   "confirms": "lengte 26–27 cm, ondervleugel, geslacht, leeftijd, rui (B35)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Blasco-Zumeta & Heinze"
   },
@@ -2871,8 +2871,8 @@ const DATA = {
    "url": "https://stats.sovon.nl/stats/soort/12020/",
    "edition": "Online bron",
    "scope": "Nederland",
-   "confirms": "Verspreiding en seizoensvoorkomen",
-   "checked": "2026-11-12",
+   "confirms": "aantallen, trends, Rode Lijst Kwetsbaar, broedbiologie, verspreiding, trek (B35)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -3003,8 +3003,8 @@ const DATA = {
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/zwarte-roodstaart",
    "edition": "Online bron",
    "scope": "Nederland",
-   "confirms": "Herkenning, geluid, leefgebied en leefwijze",
-   "checked": "2026-11-12",
+   "confirms": "herkenning, lengte 13–14,5 cm, broeden, trek, aantallen, trend (B35)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -3223,8 +3223,8 @@ const DATA = {
    "url": "https://www.blascozumeta.com/specie_files/11210_Phoenicurus_ochruros_E.pdf",
    "edition": "Online bron",
    "scope": "Europa",
-   "confirms": "Lengte, herkenning en leeftijdskleden",
-   "checked": "2026-11-12",
+   "confirms": "lengte 13–15 cm, geslacht, eerstejaars mannetjes, leeftijd, rui (B35)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Blasco-Zumeta & Heinze"
   },
@@ -3234,8 +3234,8 @@ const DATA = {
    "url": "https://stats.sovon.nl/stats/soort/11210/",
    "edition": "Online bron",
    "scope": "Nederland",
-   "confirms": "Verspreiding en seizoensvoorkomen",
-   "checked": "2026-11-12",
+   "confirms": "aantallen, broedtrend, broedbiologie, verspreiding, trek (B35)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -3245,8 +3245,8 @@ const DATA = {
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/roodborsttapuit",
    "edition": "Online bron",
    "scope": "Nederland",
-   "confirms": "Herkenning, geluid, leefgebied en leefwijze",
-   "checked": "2026-11-16",
+   "confirms": "herkenning, lengte 11,5–13 cm, geluid, broeden, trek, aantallen (B35)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -3256,8 +3256,8 @@ const DATA = {
    "url": "https://www.blascozumeta.com/specie_files/11393_ENG_Saxicola_rubicola_aranzadi.pdf",
    "edition": "Online bron",
    "scope": "Europa",
-   "confirms": "Lengte, leeftijdskleden en onderscheid met Paapje",
-   "checked": "2026-11-16",
+   "confirms": "lengte 13–15 cm, geslacht, leeftijd, rui, onderscheid met Paapje (B35)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Blasco-Zumeta & Heinze"
   },
@@ -3267,8 +3267,8 @@ const DATA = {
    "url": "https://stats.sovon.nl/stats/soort/11390/",
    "edition": "Online bron",
    "scope": "Nederland",
-   "confirms": "Verspreiding en seizoensvoorkomen",
-   "checked": "2026-11-16",
+   "confirms": "aantallen, trends, broedbiologie, verspreiding, trek (B35; opgeslagen kopie van 09-10-2026)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -6285,6 +6285,17 @@ const DATA = {
    "checked": "2026-12-23",
    "certainty": "middel",
    "publisher": "MME BirdLife Hungary"
+  },
+  "SOV_ROODBORST": {
+   "register": "NL01",
+   "label": "Sovon — Roodborst",
+   "url": "https://stats.sovon.nl/stats/soort/10990",
+   "edition": "online bron, opgeslagen kopie van 22-10-2026, geraadpleegd 23-12-2026 (B35)",
+   "scope": "Nederland",
+   "confirms": "aantallen, broedvogel- en wintertrend, broedbiologie, verspreiding, trek",
+   "checked": "2026-12-23",
+   "certainty": "hoog",
+   "publisher": "Sovon Vogelonderzoek Nederland"
   }
  },
  "profiles": {
@@ -18204,8 +18215,9 @@ const DATA = {
    },
    "habitat": [
     {
-     "text": "Bossen met ondergroei, parken en tuinen.",
+     "text": "Broedt bijna overal waar bomen staan, ook in steden. De dichtheid is het hoogst in bossen met een goed ontwikkelde struik- en kruidlaag en lager in dennenbos met weinig ondergroei, boerenland en dicht bebouwd gebied.",
      "sources": [
+      "SOV_ROODBORST",
       "VB_ROODBORST"
      ],
      "kind": "nederland"
@@ -18218,6 +18230,21 @@ const DATA = {
       "VB_ROODBORST"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "300.000–430.000 broedparen (2018–2020); in de winter 500.000–1.000.000 vogels (2012/13–2014/15) en als doortrekker 200.000–1.000.000 (2007/08–2011/12). Niet op de Rode Lijst.",
+     "sources": [
+      "SOV_ROODBORST",
+      "VB_ROODBORST"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1990 en in de laatste twaalf jaar een toename van minder dan 5% per jaar, met tijdelijke dalingen na strenge winters. Wintervogels: sinds 1980 een toename, de laatste twaalf jaar een afname van minder dan 5% per jaar.",
+     "sources": [
+      "SOV_ROODBORST"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
@@ -18227,10 +18254,30 @@ const DATA = {
       "VB_ROODBORST"
      ],
      "kind": "voedsel"
+    },
+    {
+     "text": "Bouwt een goed verborgen nest op of laag boven de grond, soms tegen een muur of in klimplanten. Meestal twee broedsels van 5–7 eieren.",
+     "sources": [
+      "VB_ROODBORST",
+      "SOV_ROODBORST"
+     ],
+     "kind": "broeden"
+    },
+    {
+     "text": "Een deel van de Nederlandse broedvogels trekt van augustus tot november naar Spanje en Portugal. De najaarstrek is het sterkst van half september tot eind oktober; de meeste wintervogels zijn eind maart of april weer weg.",
+     "sources": [
+      "VB_ROODBORST",
+      "SOV_ROODBORST"
+     ],
+     "kind": "trek"
     }
    ],
    "discrepancies": [],
-   "open": []
+   "open": [
+    "Trend: Vogelbescherming noemt de stand sinds 1990 stabiel, Sovon een lichte toename; de app volgt Sovon.",
+    "Vogelbescherming en Sovon noemen naast wintergast ook doortrek in groot aantal; het statusveld noemt alleen 'ook wintergast'. Wijziging vraagt een apart besluit.",
+    "Het document van Blasco-Zumeta & Heinze was op 23-12-2026 niet bereikbaar; lengte, geslacht en leeftijd uit die bron steunen op de controle van 12-11-2026."
+   ]
   },
   "sp055": {
    "summary": {
@@ -22130,6 +22177,13 @@ const DATA = {
       "BZH_GROTE_LIJSTER"
      ],
      "topic": "leeftijd"
+    },
+    {
+     "text": "Eerstejaars vogels tonen een ruigrens tussen nieuwe binnenste en oude juveniele grote dekveren en hebben puntige staartpennen; bij volwassen vogels ontbreekt de ruigrens en zijn de staartpennen afgerond. De vorm van de lichte toppen op de grote dekveren varieert sterk.",
+     "sources": [
+      "BZH_GROTE_LIJSTER"
+     ],
+     "topic": "leeftijd"
     }
    ],
    "voice": [
@@ -22165,7 +22219,7 @@ const DATA = {
    },
    "habitat": [
     {
-     "text": "Loofbomen bij open grasland, bijvoorbeeld in parkachtig landschap en bosranden.",
+     "text": "Broedt in bossen, bosranden en boerenland met bosjes of bomenlanen en zoekt voedsel op open grasland. De dichtheden zijn het hoogst in kleinschalig landschap en op beboste hogere zandgronden; in grote boomloze gebieden in west en noord ontbreekt hij.",
      "sources": [
       "VB_GROTE_LIJSTER",
       "SOV_GROTE_LIJSTER"
@@ -22181,11 +22235,26 @@ const DATA = {
       "SOV_GROTE_LIJSTER"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "8.700–10.500 broedparen (2018–2020); in de winter 5.000–20.000 vogels (2012/13–2014/15) en als doortrekker 10.000–50.000 (2007/08–2011/12). Kwetsbaar op de Rode Lijst (2017).",
+     "sources": [
+      "SOV_GROTE_LIJSTER",
+      "VB_GROTE_LIJSTER"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1990 en ook in de laatste twaalf jaar een afname van minder dan 5% per jaar. Wintervogels: sinds 1980 en ook in de laatste twaalf jaar een afname van minder dan 5% per jaar.",
+     "sources": [
+      "SOV_GROTE_LIJSTER"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "text": "Zoekt regenwormen en andere ongewervelden in grasland. In herfst en winter eet hij ook bessen.",
+     "text": "Zoekt vooral regenwormen en ook slakken, kevers en andere ongewervelden in grasland. In herfst en winter eet hij ook bessen en zaden.",
      "sources": [
       "VB_GROTE_LIJSTER"
      ],
@@ -22199,15 +22268,21 @@ const DATA = {
      "kind": "broeden"
     },
     {
-     "text": "Een deel blijft in het broedgebied. Andere vogels trekken in het najaar weg; in voor- en najaar is er doortrek.",
+     "text": "Een deel blijft in het broedgebied. De najaarstrek begint half september; de voorjaarstrek loopt van eind februari (na een zachte winter) of half maart tot eind april.",
      "sources": [
-      "VB_GROTE_LIJSTER"
+      "VB_GROTE_LIJSTER",
+      "SOV_GROTE_LIJSTER"
      ],
      "kind": "trek"
     }
    ],
    "discrepancies": [],
-   "open": []
+   "open": [
+    "Broedplaats: Vogelbescherming noemt loofbomen, Sovon een lichte voorkeur voor naaldbos; de app noemt geen boomsoort.",
+    "Aantal broedsels: Vogelbescherming 'meestal twee', Sovon 'één of twee'; app toont '1–2'. Begin van het broeden: Vogelbescherming eind maart, Sovon eileg vanaf half maart; app volgt Sovon.",
+    "Einde van de najaarstrek: Vogelbescherming half november, Sovon noemt vooral de eerste helft van oktober; de app noemt alleen het begin.",
+    "De eerdere teksten over het verdedigen van een eigen bessenstruik en over maretak en lijsterbes zijn in de geraadpleegde bronnen niet teruggevonden en niet meer zichtbaar."
+   ]
   },
   "sp174": {
    "summary": {
@@ -24010,6 +24085,20 @@ const DATA = {
       "BZH_ZWARTE_ROODSTAART"
      ],
      "topic": "geslacht"
+    },
+    {
+     "text": "Na de jeugdrui lijken veel eerstejaars mannetjes nog op een vrouwtje. Van een vrouwtjesachtige vogel in de eerste herfst of het voorjaar daarna is het geslacht niet aan het kleed te bepalen.",
+     "sources": [
+      "BZH_ZWARTE_ROODSTAART"
+     ],
+     "topic": "geslacht"
+    },
+    {
+     "text": "Eerstejaars vogels tonen een contrast tussen nieuwe en oude bruinige vleugeldekveren; volwassen vogels hebben geen ruigrens in de vleugel.",
+     "sources": [
+      "BZH_ZWARTE_ROODSTAART"
+     ],
+     "topic": "leeftijd"
     }
    ],
    "voice": [
@@ -24045,7 +24134,7 @@ const DATA = {
    },
    "habitat": [
     {
-     "text": "Droge, open plekken met stenige structuren, zoals industriegebieden, nieuwbouw en boerenerven. In het oorspronkelijke leefgebied ook rotsachtig terrein.",
+     "text": "Broedt vrijwel overal op of bij gebouwen: industrieterreinen, grootschalige nieuwbouw, stedelijk gebied en moderne boerderijen, op droge en lichte plekken. De dichtheid is het hoogst in het oosten. Oorspronkelijk een vogel van het gebergte.",
      "sources": [
       "VB_ZWARTE_ROODSTAART",
       "SOV_ZWARTE_ROODSTAART"
@@ -24063,6 +24152,21 @@ const DATA = {
       "GIER_ZRST_2001"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "14.000–22.000 broedparen (2018–2020); in de winter 100–400 vogels (2012/13–2014/15) en als doortrekker 500–2.000 (2007/08–2011/12). Niet op de Rode Lijst.",
+     "sources": [
+      "SOV_ZWARTE_ROODSTAART",
+      "VB_ZWARTE_ROODSTAART"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1990 geen significante verandering, de laatste twaalf jaar een toename van minder dan 5% per jaar.",
+     "sources": [
+      "SOV_ZWARTE_ROODSTAART"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
@@ -24074,22 +24178,29 @@ const DATA = {
      "kind": "voedsel"
     },
     {
-     "text": "Broedt op beschutte richels en in holten van gebouwen, muren en andere stenige structuren.",
+     "text": "Broedt in holten, nissen en op beschutte richels van gebouwen en muren. Meestal 4–6 eieren; de eileg piekt in de eerste helft van mei.",
      "sources": [
-      "VB_ZWARTE_ROODSTAART"
+      "VB_ZWARTE_ROODSTAART",
+      "SOV_ZWARTE_ROODSTAART"
      ],
      "kind": "broeden"
     },
     {
-     "text": "Vogels uit Noordwest-Europa trekken vooral van augustus tot oktober naar Zuidwest-Europa en Noord-Afrika. In maart en april keren ze terug.",
+     "text": "Broedvogels komen tussen half maart en eind april aan en vertrekken vooral in september en oktober naar Zuidwest-Europa en Noord-Afrika. Een enkeling blijft tot december.",
      "sources": [
+      "SOV_ZWARTE_ROODSTAART",
       "VB_ZWARTE_ROODSTAART"
      ],
      "kind": "trek"
     }
    ],
    "discrepancies": [],
-   "open": []
+   "open": [
+    "Trend: Vogelbescherming noemt een sterke toename in de afgelopen decennia met afvlakking en een matige afname in het oosten, Sovon sinds 1990 geen significante verandering; de app volgt Sovon.",
+    "Aantal broedsels: Vogelbescherming 'meestal twee, soms drie', Sovon 'één of twee'; app toont '1–2, soms 3'. Eieren: Vogelbescherming 4–7, Sovon meestal 4–6 (app).",
+    "Beide bronnen noemen ook doortrek (500–2.000 vogels); het statusveld noemt alleen 'ook wintergast'. Wijziging vraagt een apart besluit.",
+    "De eerdere teksten over zang voor zonsopkomst en een geluid als knisperend papier zijn in de geraadpleegde bronnen niet teruggevonden en niet meer zichtbaar."
+   ]
   },
   "sp053": {
    "summary": {
@@ -24172,7 +24283,7 @@ const DATA = {
    ],
    "detail": [
     {
-     "text": "Het mannetje heeft in broedkleed een zwarte kop, witte zijhals en oranje borst.",
+     "text": "Het mannetje heeft in broedkleed een zwarte kop, witte zijhals en oranje borst, met een zuiver witte stuitvlek en een witte vleugelvlek.",
      "sources": [
       "VB_ROODBORSTTAPUIT",
       "BZH_ROODBORSTTAPUIT"
@@ -24188,12 +24299,19 @@ const DATA = {
      "topic": "leeftijd"
     },
     {
-     "text": "Het vrouwtje heeft een bruin getekende kop en rug, met een minder felle oranje borst dan het mannetje.",
+     "text": "Het vrouwtje heeft een bruin getekende kop en rug, met een minder felle oranje borst dan het mannetje. Ook zij heeft wit in de vleugel, maar geen witte stuitvlek.",
      "sources": [
       "VB_ROODBORSTTAPUIT",
       "BZH_ROODBORSTTAPUIT"
      ],
      "topic": "geslacht"
+    },
+    {
+     "text": "Eerstejaars vogels tonen een contrast tussen nieuwe donkere en oude bleekbruine vleugelveren; bij volwassen vogels ontbreekt die ruigrens.",
+     "sources": [
+      "BZH_ROODBORSTTAPUIT"
+     ],
+     "topic": "leeftijd"
     }
    ],
    "voice": [
@@ -24229,7 +24347,7 @@ const DATA = {
    },
    "habitat": [
     {
-     "text": "Structuurrijk open terrein met lage uitkijkposten, zoals heide, duin, ruige bermen en halfopen boerenland.",
+     "text": "Structuurrijk open tot halfopen terrein met lage uitkijkposten: heide, hoogveen, duin, ruige bermen, boerenland met greppels en braakliggend terrein aan stadsranden. Vooral op de hoge zandgronden, langs de kust, op de Waddeneilanden en in Zeeland.",
      "sources": [
       "VB_ROODBORSTTAPUIT",
       "SOV_ROODBORSTTAPUIT"
@@ -24245,6 +24363,21 @@ const DATA = {
       "SOV_ROODBORSTTAPUIT"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "18.000–22.000 broedparen (2018–2020); in de winter 200–1.000 vogels (2012/13–2014/15). Niet op de Rode Lijst.",
+     "sources": [
+      "SOV_ROODBORSTTAPUIT",
+      "VB_ROODBORSTTAPUIT"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1990 een toename van meer dan 5% per jaar, de laatste twaalf jaar van minder dan 5% per jaar, na een afname vanaf ongeveer 1975. Ook wintervogels nemen sinds 1983 toe.",
+     "sources": [
+      "SOV_ROODBORSTTAPUIT"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
@@ -24256,9 +24389,10 @@ const DATA = {
      "kind": "voedsel"
     },
     {
-     "text": "Bouwt een verborgen nest laag in dichte begroeiing, vlak bij de grond.",
+     "text": "Bouwt een verborgen nest laag in dichte begroeiing, op of vlak boven de grond en vaak op een talud. Twee tot drie broedsels; de eileg loopt van half maart tot eind juli.",
      "sources": [
-      "VB_ROODBORSTTAPUIT"
+      "VB_ROODBORSTTAPUIT",
+      "SOV_ROODBORSTTAPUIT"
      ],
      "kind": "broeden"
     },
@@ -24271,7 +24405,12 @@ const DATA = {
     }
    ],
    "discrepancies": [],
-   "open": []
+   "open": [
+    "Eieren: Vogelbescherming meestal 4–6, Sovon meestal 3–6; de app volgt Sovon.",
+    "Broedduur (14–15 dagen) staat alleen bij Vogelbescherming. Sovon noemt voor de nestjongen twee verschillende perioden (12–14 en 14–16 dagen); de app toont 13–16 dagen volgens Vogelbescherming.",
+    "Het is volgens Sovon onzeker of overwinterende vogels Nederlandse broedvogels zijn.",
+    "De eerdere tekst over het wippen met de staart is in de geraadpleegde bronnen niet teruggevonden en niet meer zichtbaar."
+   ]
   },
   "sp177": {
    "summary": {

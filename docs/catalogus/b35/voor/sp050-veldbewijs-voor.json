@@ -1,0 +1,151 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Roodborst\" → lijstrij sp050 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 13–14 cm Broedperiode apr – jul",
+   "broedperiode_tegel": "Broedperiode apr – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Roodborst Erithacus rubecula · European Robin Standvogel Broedvogel 1 / 3 VLIEGENVANGERS Portret Juveniel Opvliegend in besneeuwde struik Portret Roodborst in natuurlijke omgeving — Oranje gezicht en borst, bruine bovendelen; volledige vogel zingend op tak. Meer kenmerken Foto ontbreekt Vergelijk met Heggenmus Foto’s Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Volwassen mannetje en vrouwtje zien er hetzelfde uit: oranjerood gezicht en borst, bruine rug en lichte onderbuik. Juveniel is bruin met lichte vlekken en heeft nog geen oranjerode borst. Herkenningskenmerken Lengte ca. 13–14 cm Broedperiode apr – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Overige herkenningsfoto’s Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Roodborst\" → lijstrij sp050 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Oranjerode borst en gezicht, met bruine bovenzijde. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Bruin met lichte vlekjes, zonder oranje borst. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "other": "Overige herkenningsfoto’s Opvliegend in besneeuwde struik · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Kleine vogel met oranjerood gezicht en borst, een bruine rug en een lichte onderbuik. Bij volwassen vogels loopt het oranjerood van het gezicht door tot over de borst. Een juveniel is bruin met lichte vlekjes en mist de oranjerode borst van de volwassen vogel. De onderbuik is licht en de rug overwegend bruin. Let op Een pas uitgevlogen Roodborst mist de opvallende oranje borst. Kijk bij jonge vogels ook naar de lichte vlekken. Kritische determinatieverschillen 1 Borst en rug Helpt Waar kijken Voor- of zijaanzicht Deze soort Oranjerood gezicht en borst bij volwassen Roodborst. Heggenmus Blauwgrijze kop en borst, met een bruin gestreepte rug. Bruikbaar als Vergelijk volwassen vogels bij goed licht. Uitzonderingen Het juveniele kleed van de Roodborst heeft nog geen oranje borst. Maakt sterker Een zijaanzicht laat ook de tekening op de rug zien. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde zichtbare kleed. Laat het geslacht bij een losse veldfoto open.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Heldere, snel wisselende fluittonen in korte strofen. Roep Kort, tikkend contactgeluid."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Oranjerode borst en gezicht, met bruine bovenzijde. Portret · Naar foto + Eigen foto · Volwassen Juveniel Bruin met lichte vlekjes, zonder oranje borst. Juveniel · Naar foto + Eigen foto · Juveniel Overige herkenningsfoto’s Opvliegend in besneeuwde struik · Naar foto Eigen gidsfoto’s Meer kenmerken Kleine vogel met oranjerood gezicht en borst, een bruine rug en een lichte onderbuik. Bij volwassen vogels loopt het oranjerood van het gezicht door tot over de borst. Een juveniel is bruin met lichte vlekjes en mist de oranjerode borst van de volwassen vogel. De onderbuik is licht en de rug overwegend bruin. Let op Een pas uitgevlogen Roodborst mist de opvallende oranje borst. Kijk bij jonge vogels ook naar de lichte vlekken. Kritische determinatieverschillen 1 Borst en rug Helpt Waar kijken Voor- of zijaanzicht Deze soort Oranjerood gezicht en borst bij volwassen Roodborst. Heggenmus Blauwgrijze kop en borst, met een bruin gestreepte rug. Bruikbaar als Vergelijk volwassen vogels bij goed licht. Uitzonderingen Het juveniele kleed van de Roodborst heeft nog geen oranje borst. Maakt sterker Een zijaanzicht laat ook de tekening op de rug zien. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde zichtbare kleed. Laat het geslacht bij een losse veldfoto open. Zang en roep ZANG EN ROEP Zang Heldere, snel wisselende fluittonen in korte strofen. Roep Kort, tikkend contactgeluid. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Roodborst\" → lijstrij sp050 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Nederlandse broedvogel en wintergast. Ook vogels uit noordelijker streken overwinteren hier.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Foerageert vaak op de grond en eet vooral kleine ongewervelden.",
+   "broeden_periode": "April–juli",
+   "broeden_tegels": "Eieren 5–7 Broedduur 12–15 dagen Jongen in nest 13–15 dagen Broedsels per jaar 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel ook wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN April–juli Eieren 5–7 Broedduur 12–15 dagen Jongen in nest 13–15 dagen Broedsels per jaar 2 Nest van gras en bladeren, laag en goed verstopt. Voedsel Kleine ongewervelden, aangevuld met bessen en zaden. Gedrag Jaagt vaak vanaf een lage uitkijkpost. Verdedigt ook in de winter een territorium. Trek Een deel trekt zuidwestwaarts. Vogels uit noordelijker en oostelijker gebieden overwinteren hier. KENNISPROFIEL Status en trend Voorkomen Nederlandse broedvogel en wintergast. Ook vogels uit noordelijker streken overwinteren hier. Voedsel, broeden en trek Voedsel Foerageert vaak op de grond en eet vooral kleine ongewervelden.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Roodborst\" → lijstrij sp050 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Stad en dorp Struweel Bossen met ondergroei, parken en tuinen. In de winter ook in stadstuinen. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Bossen met ondergroei, parken en tuinen."
+  },
+  "panel_text": "Roodborst Erithacus rubecula Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Stad en dorp Struweel Bossen met ondergroei, parken en tuinen. In de winter ook in stadstuinen. Leefgebied in detail In Nederland Bossen met ondergroei, parken en tuinen. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Roodborst\" → lijstrij sp050 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 13–14 cm Broedperiode apr – jul",
+   "broedperiode_tegel": "Broedperiode apr – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Roodborst Erithacus rubecula · European Robin Standvogel Broedvogel 1 / 3 VLIEGENVANGERS Portret Juveniel Opvliegend in besneeuwde struik Portret Roodborst in natuurlijke omgeving — Oranje gezicht en borst, bruine bovendelen; volledige vogel zingend op tak. Meer kenmerken Foto ontbreekt Vergelijk met Heggenmus Foto’s Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Volwassen mannetje en vrouwtje zien er hetzelfde uit: oranjerood gezicht en borst, bruine rug en lichte onderbuik. Juveniel is bruin met lichte vlekken en heeft nog geen oranjerode borst. Herkenningskenmerken Lengte ca. 13–14 cm Broedperiode apr – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Overige herkenningsfoto’s Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Roodborst\" → lijstrij sp050 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Oranjerode borst en gezicht, met bruine bovenzijde. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Bruin met lichte vlekjes, zonder oranje borst. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "other": "Overige herkenningsfoto’s Opvliegend in besneeuwde struik · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Kleine vogel met oranjerood gezicht en borst, een bruine rug en een lichte onderbuik. Bij volwassen vogels loopt het oranjerood van het gezicht door tot over de borst. Een juveniel is bruin met lichte vlekjes en mist de oranjerode borst van de volwassen vogel. De onderbuik is licht en de rug overwegend bruin. Let op Een pas uitgevlogen Roodborst mist de opvallende oranje borst. Kijk bij jonge vogels ook naar de lichte vlekken. Kritische determinatieverschillen 1 Borst en rug Helpt Waar kijken Voor- of zijaanzicht Deze soort Oranjerood gezicht en borst bij volwassen Roodborst. Heggenmus Blauwgrijze kop en borst, met een bruin gestreepte rug. Bruikbaar als Vergelijk volwassen vogels bij goed licht. Uitzonderingen Het juveniele kleed van de Roodborst heeft nog geen oranje borst. Maakt sterker Een zijaanzicht laat ook de tekening op de rug zien. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde zichtbare kleed. Laat het geslacht bij een losse veldfoto open.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Heldere, snel wisselende fluittonen in korte strofen. Roep Kort, tikkend contactgeluid."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Oranjerode borst en gezicht, met bruine bovenzijde. Portret · Naar foto + Eigen foto · Volwassen Juveniel Bruin met lichte vlekjes, zonder oranje borst. Juveniel · Naar foto + Eigen foto · Juveniel Overige herkenningsfoto’s Opvliegend in besneeuwde struik · Naar foto Eigen gidsfoto’s Meer kenmerken Kleine vogel met oranjerood gezicht en borst, een bruine rug en een lichte onderbuik. Bij volwassen vogels loopt het oranjerood van het gezicht door tot over de borst. Een juveniel is bruin met lichte vlekjes en mist de oranjerode borst van de volwassen vogel. De onderbuik is licht en de rug overwegend bruin. Let op Een pas uitgevlogen Roodborst mist de opvallende oranje borst. Kijk bij jonge vogels ook naar de lichte vlekken. Kritische determinatieverschillen 1 Borst en rug Helpt Waar kijken Voor- of zijaanzicht Deze soort Oranjerood gezicht en borst bij volwassen Roodborst. Heggenmus Blauwgrijze kop en borst, met een bruin gestreepte rug. Bruikbaar als Vergelijk volwassen vogels bij goed licht. Uitzonderingen Het juveniele kleed van de Roodborst heeft nog geen oranje borst. Maakt sterker Een zijaanzicht laat ook de tekening op de rug zien. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde zichtbare kleed. Laat het geslacht bij een losse veldfoto open. Zang en roep ZANG EN ROEP Zang Heldere, snel wisselende fluittonen in korte strofen. Roep Kort, tikkend contactgeluid. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Roodborst\" → lijstrij sp050 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Nederlandse broedvogel en wintergast. Ook vogels uit noordelijker streken overwinteren hier.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Foerageert vaak op de grond en eet vooral kleine ongewervelden.",
+   "broeden_periode": "April–juli",
+   "broeden_tegels": "Eieren 5–7 Broedduur 12–15 dagen Jongen in nest 13–15 dagen Broedsels per jaar 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel ook wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN April–juli Eieren 5–7 Broedduur 12–15 dagen Jongen in nest 13–15 dagen Broedsels per jaar 2 Nest van gras en bladeren, laag en goed verstopt. Voedsel Kleine ongewervelden, aangevuld met bessen en zaden. Gedrag Jaagt vaak vanaf een lage uitkijkpost. Verdedigt ook in de winter een territorium. Trek Een deel trekt zuidwestwaarts. Vogels uit noordelijker en oostelijker gebieden overwinteren hier. KENNISPROFIEL Status en trend Voorkomen Nederlandse broedvogel en wintergast. Ook vogels uit noordelijker streken overwinteren hier. Voedsel, broeden en trek Voedsel Foerageert vaak op de grond en eet vooral kleine ongewervelden.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Roodborst\" → lijstrij sp050 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Stad en dorp Struweel Bossen met ondergroei, parken en tuinen. In de winter ook in stadstuinen. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Bossen met ondergroei, parken en tuinen."
+  },
+  "panel_text": "Roodborst Erithacus rubecula Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Stad en dorp Struweel Bossen met ondergroei, parken en tuinen. In de winter ook in stadstuinen. Leefgebied in detail In Nederland Bossen met ondergroei, parken en tuinen. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

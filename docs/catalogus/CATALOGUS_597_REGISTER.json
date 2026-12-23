@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 48,
+  "behandeld": 53,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 48,
-  "technisch_getoetst": 48,
+  "behandeld_met_open_inhoudspunten": 53,
+  "technisch_getoetst": 53,
   "eigenaar_geaccepteerd": 48,
-  "volgende_id": "sp049"
+  "volgende_id": "sp054"
  },
  "batches": [
   {
@@ -754,7 +754,8 @@
    "release": "HOLD",
    "basis": "1da3602259b648f06d5ba85436942e056029c3fd",
    "bewijs": "docs/catalogus/b34/ (PNG's in schermbewijs-b34.zip + manifest; veldbewijzen en diffs leesbaar)",
-   "ci": "63/64 op 97ef9ba5801693881d13f9c2b9873fadf384d3ff: 51 workflows gestart, 64 checks; species-data FAIL test_personal_guide.py:149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570"
+   "ci": "63/64 op 97ef9ba5801693881d13f9c2b9873fadf384d3ff: 51 workflows gestart, 64 checks; species-data FAIL test_personal_guide.py:149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570",
+   "afronding": "9ff9c707870d0a06079b440f50f41a4f7278f716"
   },
   {
    "id": "B34-R1",
@@ -767,6 +768,17 @@
    "bewijs": "docs/catalogus/b34/r1/",
    "wijziging": "Zanglijster zichtbare status 'Deels trekvogel, ook doortrekker' via status_tekst → statusLabel (apply_status.py; alleen sp046); categorie en filters ongewijzigd; kopchip, kaartcontext en homecarrousel volgen category (B34-21); bewijsregel §5 gecorrigeerd",
    "ci": "64/64 op 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e: alle 51 workflows gestart, 64 checks, 64 PASS, niet gestart 0; species-data PASS https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164; r2b PASS https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287381411/job/158429699672; geen CI-uitzondering"
+  },
+  {
+   "id": "B35",
+   "bereik": "sp049–sp053",
+   "datum": "2026-12-23",
+   "dossier": "docs/catalogus/CATALOGUS_B35_SP049-SP053_2026-12-23_DRAFT.md",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B35)",
+   "release": "HOLD",
+   "basis": "9ff9c707870d0a06079b440f50f41a4f7278f716",
+   "bewijs": "docs/catalogus/b35/ (PNG's in schermbewijs-b35.zip + manifest; veldbewijzen en diffs leesbaar)",
+   "ci": "zie PR-rij B35"
   }
  ],
  "soorten": {
@@ -2181,6 +2193,134 @@
     "geslaagd_1f2fbe4": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164",
     "stand": "trad niet op bij 1f2fbe4; testherstel open"
    }
+  },
+  "sp049": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD",
+    "maten": "lengte ca. 27–28 cm bevestigd; spanwijdte en gewicht verborgen, niet getoetst (B35-16)",
+    "leefwijze": "periode Sovon-eileg (mrt-jun); broedduur 13–15, nestjongen 12–15; nest, voedsel, gedrag, trek, geluid",
+    "kennisprofiel": "leeftijd, habitat, aantal + trend, voedsel, trek, open",
+    "status": "8.700–10.500 paren (2018–2020); Kwetsbaar; statusveld open (B35-3)",
+    "identiteit": "naam Turdus viscivorus gelijk aan VB en Sovon; GBIF NOT TESTED (B35-19)",
+    "vergelijkingen": "bestaande trajecten in beide richtingen, alle rollen, vóór = ná (0 fouten); vergelijkingsdata ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B35-1",
+    "B35-2",
+    "B35-3",
+    "B35-4",
+    "B35-16",
+    "B35-17",
+    "B35-18",
+    "B35-19",
+    "B27-8",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B35 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp050": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD",
+    "maten": "lengte ca. 13–14 cm bevestigd; spanwijdte en gewicht verborgen, niet getoetst (B35-16)",
+    "leefwijze": "broedgegevens bevestigd; voedsel en trek aangevuld",
+    "kennisprofiel": "habitat, aantal + trend, broeden, trek, open",
+    "status": "300.000–430.000 paren (2018–2020); statusveld open (B35-6)",
+    "identiteit": "naam Erithacus rubecula gelijk aan VB en Sovon; GBIF NOT TESTED (B35-19)",
+    "vergelijkingen": "bestaande trajecten in beide richtingen, alle rollen, vóór = ná (0 fouten); vergelijkingsdata ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B35-5",
+    "B35-6",
+    "B35-7",
+    "B35-16",
+    "B35-17",
+    "B35-18",
+    "B35-19",
+    "B27-8",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B35 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp051": {
+   "uitkomst": {
+    "herkenning": "AANGEVULD (eerstejaars mannetjes, BZH)",
+    "maten": "lengte ca. 13–15 cm bevestigd; spanwijdte en gewicht verborgen, niet getoetst (B35-16)",
+    "leefwijze": "periode Sovon-eileg (apr-jun); nestjongen 15–17; broedsels 1–2, soms 3; voedsel, gedrag, trek, geluid",
+    "kennisprofiel": "geslacht, leeftijd, habitat, aantal + trend, broeden, trek, open",
+    "status": "14.000–22.000 paren (2018–2020); statusveld open (B35-9)",
+    "identiteit": "naam Phoenicurus ochruros gelijk aan VB en Sovon; GBIF NOT TESTED (B35-19)",
+    "vergelijkingen": "bestaande trajecten in beide richtingen, alle rollen, vóór = ná (0 fouten); vergelijkingsdata ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B35-8",
+    "B35-9",
+    "B35-16",
+    "B35-17",
+    "B35-18",
+    "B35-19",
+    "B27-8",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B35 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp052": {
+   "uitkomst": {
+    "herkenning": "GECORRIGEERD (witte keelvlek, vrouwtje, juveniel, staart)",
+    "maten": "lengte 13–15 → ca. 13–14 cm (VB + BZH); spanwijdte 20–22 cm en gewicht 14–22 → 15–25 g alleen MME (B35-10)",
+    "leefwijze": "periode Sovon-eileg (apr-jun); eieren 4–7, broedduur 12–14; nest, voedsel, gedrag, trek, zang",
+    "kennisprofiel": "NIET TOEGESTAAN (KB-01: geen gidsfoto); aantallen en trend alleen in het dossier (B35-11)",
+    "status": "13.000–17.000 paren (2018–2020); zomergast mrt-sep bevestigd",
+    "identiteit": "naam Luscinia svecica gelijk aan VB en Sovon; GBIF NOT TESTED (B35-19)",
+    "vergelijkingen": "geen bestaande vergelijking of suggestie (B35-11)",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B35-10",
+    "B35-11",
+    "B35-12",
+    "B35-18",
+    "B35-19",
+    "B27-8",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B35 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp053": {
+   "uitkomst": {
+    "herkenning": "AANGEVULD (vrouwtje, vleugelwit, stuitvlek)",
+    "maten": "lengte ca. 12–14 cm bevestigd; spanwijdte en gewicht verborgen, niet getoetst (B35-16)",
+    "leefwijze": "periode Sovon-eileg (mrt-jul); eieren 3–6, broedduur 14–15; nest, voedsel, gedrag, trek, geluid",
+    "kennisprofiel": "geslacht, leeftijd, habitat, aantal + trend, broeden, open",
+    "status": "18.000–22.000 paren (2018–2020)",
+    "identiteit": "naam Saxicola rubicola gelijk aan VB en Sovon; GBIF NOT TESTED (B35-19)",
+    "vergelijkingen": "bestaande trajecten in beide richtingen, alle rollen, vóór = ná (0 fouten); vergelijkingsdata ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B35-13",
+    "B35-14",
+    "B35-15",
+    "B35-16",
+    "B35-17",
+    "B35-18",
+    "B35-19",
+    "B27-8",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B35 (wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [
@@ -2425,6 +2565,11 @@
    "datum": "2026-12-23",
    "punt": "B34-afronding",
    "besluit": "B34 inclusief R1, sp044 Ringmus t/m sp048 Koperwiek, geaccepteerd als cataloguscheckpoint op 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e na onafhankelijke eindcontrole. CI 64/64 op deze SHA; geen CI-uitzondering. B34-21 blijft open: soortenlijst en Leefwijze tonen 'Deels trekvogel, ook doortrekker', kopchip 'Standvogel', filtercategorie gelijk; onderzoek naar consistente weergave via statusLabel (Zanglijster en 13 andere soorten) vastgelegd als aparte appopdracht, niet gestart. B27-8 en overige open punten blijven open. B34-19 afgehandeld door bundeling van B33-schermbewijs. sp044–sp048 in de wachtrij voor de volgende geautoriseerde appintegratie. B35, #511, appintegratie en uitrol HOLD"
+  },
+  {
+   "datum": "2026-12-23",
+   "punt": "B35-start",
+   "besluit": "B35 sp049–sp053 goedgekeurd om te starten op 9ff9c70; kandidaat tot onafhankelijke eindcontrole en acceptatie. Geen CI-uitzondering. B34-21 blijft een aparte appopdracht; appintegratie en uitrol HOLD"
   }
  ],
  "vast_testadres": {
