@@ -3212,8 +3212,8 @@ const DATA = {
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/paapje",
    "edition": "Online bron",
    "scope": "Nederland",
-   "confirms": "Herkenning voor de vergelijking",
-   "checked": "2026-11-16",
+   "confirms": "wenkbrauw en witte staartbasis in alle kleden, onderscheid met Roodborsttapuit (B35-R1; opgeslagen kopie van 16-11-2026)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -6296,6 +6296,17 @@ const DATA = {
    "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
+  },
+  "RSPB_GROTE_LIJSTER": {
+   "register": "UK · RSPB",
+   "label": "RSPB — Mistle Thrush",
+   "url": "https://www.rspb.org.uk/birds-and-wildlife/mistle-thrush",
+   "edition": "online bron, geraadpleegd 23-12-2026 (B35-R1)",
+   "scope": "Verenigd Koninkrijk",
+   "confirms": "verdedigen van hulst of lijsterbes met bessen in de winter (Britse context)",
+   "checked": "2026-12-23",
+   "certainty": "middel",
+   "publisher": "RSPB"
   }
  },
  "profiles": {
@@ -22274,6 +22285,13 @@ const DATA = {
       "SOV_GROTE_LIJSTER"
      ],
      "kind": "trek"
+    },
+    {
+     "text": "Kan in de winter een hulst of lijsterbes met bessen verdedigen en jaagt daar andere vogels weg, zoals Merel en Koperwiek.",
+     "sources": [
+      "RSPB_GROTE_LIJSTER"
+     ],
+     "kind": "gedrag"
     }
    ],
    "discrepancies": [],
@@ -22281,7 +22299,7 @@ const DATA = {
     "Broedplaats: Vogelbescherming noemt loofbomen, Sovon een lichte voorkeur voor naaldbos; de app noemt geen boomsoort.",
     "Aantal broedsels: Vogelbescherming 'meestal twee', Sovon 'één of twee'; app toont '1–2'. Begin van het broeden: Vogelbescherming eind maart, Sovon eileg vanaf half maart; app volgt Sovon.",
     "Einde van de najaarstrek: Vogelbescherming half november, Sovon noemt vooral de eerste helft van oktober; de app noemt alleen het begin.",
-    "De eerdere teksten over het verdedigen van een eigen bessenstruik en over maretak en lijsterbes zijn in de geraadpleegde bronnen niet teruggevonden en niet meer zichtbaar."
+    "Het verdedigen van hulst of lijsterbes in de winter volgt de RSPB en beschrijft het Verenigd Koninkrijk; een Nederlandse bron ontbreekt. Maretak is niet teruggevonden en niet zichtbaar."
    ]
   },
   "sp174": {
@@ -24246,15 +24264,15 @@ const DATA = {
    "critical": [
     {
      "feature": "Wenkbrauw en staartbasis",
-     "where": "Bekijk de kop van opzij en let op de staart wanneer deze opent.",
-     "this": "Bij vrouwtjes doorgaans een zwakkere wenkbrauw. De staart heeft geen brede witte zijvelden aan de basis.",
-     "other": "Lichte wenkbrauw en wit aan de basis van de buitenste staartveren.",
+     "where": "Wenkbrauw: de kop van opzij, ook bij een zittende vogel. Staartbasis: de bovenkant van de staart in vlucht of als de staart opengaat.",
+     "this": "Bij vrouwtjes doorgaans een zwakkere wenkbrauw. De staart is bij het mannetje donker en bij het vrouwtje bruin, zonder witte basis. Het volwassen mannetje heeft wel een witte stuitvlek, boven de staart.",
+     "other": "In elk kleed een opvallende lichte wenkbrauw, bij het mannetje bijna wit en bij vrouwtje en onvolwassen vogels beigewit. In vlucht wit aan de staartbasis, ook in elk kleed.",
      "vs": [
       "sp286"
      ],
      "reliability": "ondersteunend",
-     "conditions": "Beoordeel de wenkbrauw en het staartpatroon samen bij goed zicht.",
-     "exceptions": "De staartbasis is in rust vaak bedekt. Juveniele vogels zijn lastiger te onderscheiden.",
+     "conditions": "De wenkbrauw helpt vooral bij bruine vogels die je van opzij ziet, ook in zit. De staartbasis helpt alleen als de staart zichtbaar opengaat, zoals in vlucht.",
+     "exceptions": "In rust is de staartbasis vaak bedekt. Verwar de witte stuitvlek van het mannetje Roodborsttapuit niet met een witte staartbasis. Juveniele vogels blijven lastiger.",
      "supporting": "Een rechtopstaande houding op een paaltje komt bij beide soorten voor.",
      "sources": [
       "VB_ROODBORSTTAPUIT",
@@ -24266,10 +24284,11 @@ const DATA = {
    "similar": [
     {
      "id": "sp286",
-     "why": "Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+     "why": "Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart.",
      "sources": [
+      "VB_PAAPJE",
       "VB_ROODBORSTTAPUIT",
-      "VB_PAAPJE"
+      "BZH_ROODBORSTTAPUIT"
      ]
     },
     {
@@ -24409,7 +24428,8 @@ const DATA = {
     "Eieren: Vogelbescherming meestal 4–6, Sovon meestal 3–6; de app volgt Sovon.",
     "Broedduur (14–15 dagen) staat alleen bij Vogelbescherming. Sovon noemt voor de nestjongen twee verschillende perioden (12–14 en 14–16 dagen); de app toont 13–16 dagen volgens Vogelbescherming.",
     "Het is volgens Sovon onzeker of overwinterende vogels Nederlandse broedvogels zijn.",
-    "De eerdere tekst over het wippen met de staart is in de geraadpleegde bronnen niet teruggevonden en niet meer zichtbaar."
+    "De eerdere tekst over het wippen met de staart is in de geraadpleegde bronnen niet teruggevonden en niet meer zichtbaar.",
+    "De geraadpleegde bronnen beschrijven bij jonge Roodborsttapuiten geen wenkbrauw, stuit of staartbasis; het onderscheid met een jong Paapje steunt daarom alleen op de kenmerken van het Paapje."
    ]
   },
   "sp177": {

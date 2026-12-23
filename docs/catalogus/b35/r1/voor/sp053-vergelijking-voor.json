@@ -1,0 +1,478 @@
+{
+ "sp053>sp286-320": {
+  "route": "soortkaart Roodborsttapuit: knop \"Vergelijk met Paapje Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp286",
+  "eerste_suggestie": "Vergelijk met Paapje Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "RoodborsttapuitSaxicola rubicola",
+   "PaapjeSaxicola rubetra"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Roodborsttapuit Saxicola rubicola Geen foto voor portret Paapje Saxicola rubetra Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp286>sp053-320": {
+  "route": "soortkaart Paapje: knop \"Foto ontbreekt Vergelijk met Roodborsttapuit Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp053",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Roodborsttapuit Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "PaapjeSaxicola rubetra",
+   "RoodborsttapuitSaxicola rubicola"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Paapje Saxicola rubetra i Roodborsttapuit Saxicola rubicola Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp053>sp050-320": {
+  "route": "soortkaart Roodborsttapuit: knop \"Vergelijk met Paapje Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Roodborst",
+  "eerste_suggestie_id": "sp286",
+  "eerste_suggestie": "Vergelijk met Paapje Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp050",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "RoodborsttapuitSaxicola rubicola",
+   "RoodborstErithacus rubecula"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Roodborsttapuit Roodborst Oranje Vooral op de borst, bruin gezicht Ook op het hele gezicht en de keel Vleugel Witte vleugelvlekjes bij het vrouwtje Effen bruine vleugel zonder dezelfde opvallende vlekjes De oranje borst alleen is onvoldoende. Kijk naar het gezicht en de gevouwen vleugel; deze vergelijking gebruikt bestaande rustfoto’s. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodborsttapuit Roodborst Oranje vlak Vooral op de borst Borst, keel en gezicht Kop en hals Zwarte kop en witte zijhals bij het mannetje in broedkleed Oranje gezicht met bruinige kruin Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodborsttapuit Roodborst Oranje Vooral op de borst, bruin gezicht Ook op het hele gezicht en de keel Vleugel Witte vleugelvlekjes bij het vrouwtje Effen bruine vleugel zonder dezelfde opvallende vlekjes Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Roodborsttapuit Roodborst Rode borst Ook hier geen volwassen oranje borst verwachten Ontbreekt bij jonge vogels Vleugels Lichte vlekjes en meer contrasterende dekveren Bruin met lichte spikkels Context Vaak op een zichtbare uitkijkpost in open terrein Vaak beschut bij bos of tuin Twee gespikkelde jonge vogels zijn niet altijd met één foto zeker te onderscheiden. Gebruik snavel, vleugel, hele bouw en eventueel oudervogels of geluid; leefgebied alleen is onvoldoende. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Roodborsttapuit Roodborst Rode borst Ook hier geen volwassen oranje borst verwachten Ontbreekt bij jonge vogels Vleugels Lichte vlekjes en meer contrasterende dekveren Bruin met lichte spikkels Context Vaak op een zichtbare uitkijkpost in open terrein Vaak beschut bij bos of tuin Twee gespikkelde jonge vogels zijn niet altijd met één foto zeker te onderscheiden. Gebruik snavel, vleugel, hele bouw en eventueel oudervogels of geluid; leefgebied alleen is onvoldoende. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Roodborsttapuit Roodborst Oranje vlak Vooral op de borst Borst, keel en gezicht Kop en hals Zwarte kop en witte zijhals bij het mannetje in broedkleed Oranje gezicht met bruinige kruin Kijk bij een oranje borst ook naar het gezicht en de zijhals. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Mannetje · paar 2 Portret i Roodborsttapuit Saxicola rubicola i Roodborst Erithacus rubecula Wijzig soort Open soortkaart Snel verschil Kenmerk Roodborsttapuit Roodborst Oranje Vooral op de borst, bruin gezicht Ook op het hele gezicht en de keel Vleugel Witte vleugelvlekjes bij het vrouwtje Effen bruine vleugel zonder dezelfde opvallende vlekjes De oranje borst alleen is onvoldoende. Kijk naar het gezicht en de gevouwen vleugel; deze vergelijking gebruikt bestaande rustfoto’s. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp050>sp053-320": {
+  "route": "soortkaart Roodborst: knop \"Foto ontbreekt Vergelijk met Heggenmus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Roodborsttapuit",
+  "eerste_suggestie_id": "sp054",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Heggenmus Foto’s",
+  "kiezer_top8": [
+   "sp053",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "RoodborstErithacus rubecula",
+   "RoodborsttapuitSaxicola rubicola"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodborst Roodborsttapuit Oranje vlak Borst, keel en gezicht Vooral op de borst Kop en hals Oranje gezicht met bruinige kruin Zwarte kop en witte zijhals bij het mannetje in broedkleed Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodborst Roodborsttapuit Oranje Ook op het hele gezicht en de keel Vooral op de borst, bruin gezicht Vleugel Effen bruine vleugel zonder dezelfde opvallende vlekjes Witte vleugelvlekjes bij het vrouwtje Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Roodborst Roodborsttapuit Rode borst Ontbreekt bij jonge vogels Ook hier geen volwassen oranje borst verwachten Vleugels Bruin met lichte spikkels Lichte vlekjes en meer contrasterende dekveren Context Vaak beschut bij bos of tuin Vaak op een zichtbare uitkijkpost in open terrein Twee gespikkelde jonge vogels zijn niet altijd met één foto zeker te onderscheiden. Gebruik snavel, vleugel, hele bouw en eventueel oudervogels of geluid; leefgebied alleen is onvoldoende. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Roodborst Roodborsttapuit Rode borst Ontbreekt bij jonge vogels Ook hier geen volwassen oranje borst verwachten Vleugels Bruin met lichte spikkels Lichte vlekjes en meer contrasterende dekveren Context Vaak beschut bij bos of tuin Vaak op een zichtbare uitkijkpost in open terrein Twee gespikkelde jonge vogels zijn niet altijd met één foto zeker te onderscheiden. Gebruik snavel, vleugel, hele bouw en eventueel oudervogels of geluid; leefgebied alleen is onvoldoende. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje en volwassen vogel in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Roodborst Roodborsttapuit Oranje Ook op het hele gezicht en de keel Vooral op de borst, bruin gezicht Vleugel Effen bruine vleugel zonder dezelfde opvallende vlekjes Witte vleugelvlekjes bij het vrouwtje De oranje borst alleen is onvoldoende. Kijk naar het gezicht en de gevouwen vleugel; deze vergelijking gebruikt bestaande rustfoto’s. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Roodborst Roodborsttapuit Oranje vlak Borst, keel en gezicht Vooral op de borst Kop en hals Oranje gezicht met bruinige kruin Zwarte kop en witte zijhals bij het mannetje in broedkleed Kijk bij een oranje borst ook naar het gezicht en de zijhals. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Vrouwtje en volwassen vogel in rust Volwassen Mannetje Geen foto voor mannetje Roodborst Erithacus rubecula i Roodborsttapuit Saxicola rubicola Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodborst Roodborsttapuit Oranje vlak Borst, keel en gezicht Vooral op de borst Kop en hals Oranje gezicht met bruinige kruin Zwarte kop en witte zijhals bij het mannetje in broedkleed Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp053>sp286-390": {
+  "route": "soortkaart Roodborsttapuit: knop \"Vergelijk met Paapje Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp286",
+  "eerste_suggestie": "Vergelijk met Paapje Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "RoodborsttapuitSaxicola rubicola",
+   "PaapjeSaxicola rubetra"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Roodborsttapuit Saxicola rubicola Geen foto voor portret Paapje Saxicola rubetra Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp286>sp053-390": {
+  "route": "soortkaart Paapje: knop \"Foto ontbreekt Vergelijk met Roodborsttapuit Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp053",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Roodborsttapuit Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "PaapjeSaxicola rubetra",
+   "RoodborsttapuitSaxicola rubicola"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Paapje Saxicola rubetra i Roodborsttapuit Saxicola rubicola Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Bij bruine vogels zijn wenkbrauw en staarttekening bruikbaarder dan de kleur van de borst alleen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp053>sp050-390": {
+  "route": "soortkaart Roodborsttapuit: knop \"Vergelijk met Paapje Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Roodborst",
+  "eerste_suggestie_id": "sp286",
+  "eerste_suggestie": "Vergelijk met Paapje Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp050",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "RoodborsttapuitSaxicola rubicola",
+   "RoodborstErithacus rubecula"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Roodborsttapuit Roodborst Oranje Vooral op de borst, bruin gezicht Ook op het hele gezicht en de keel Vleugel Witte vleugelvlekjes bij het vrouwtje Effen bruine vleugel zonder dezelfde opvallende vlekjes De oranje borst alleen is onvoldoende. Kijk naar het gezicht en de gevouwen vleugel; deze vergelijking gebruikt bestaande rustfoto’s. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodborsttapuit Roodborst Oranje vlak Vooral op de borst Borst, keel en gezicht Kop en hals Zwarte kop en witte zijhals bij het mannetje in broedkleed Oranje gezicht met bruinige kruin Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodborsttapuit Roodborst Oranje Vooral op de borst, bruin gezicht Ook op het hele gezicht en de keel Vleugel Witte vleugelvlekjes bij het vrouwtje Effen bruine vleugel zonder dezelfde opvallende vlekjes Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Roodborsttapuit Roodborst Rode borst Ook hier geen volwassen oranje borst verwachten Ontbreekt bij jonge vogels Vleugels Lichte vlekjes en meer contrasterende dekveren Bruin met lichte spikkels Context Vaak op een zichtbare uitkijkpost in open terrein Vaak beschut bij bos of tuin Twee gespikkelde jonge vogels zijn niet altijd met één foto zeker te onderscheiden. Gebruik snavel, vleugel, hele bouw en eventueel oudervogels of geluid; leefgebied alleen is onvoldoende. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Roodborsttapuit Roodborst Rode borst Ook hier geen volwassen oranje borst verwachten Ontbreekt bij jonge vogels Vleugels Lichte vlekjes en meer contrasterende dekveren Bruin met lichte spikkels Context Vaak op een zichtbare uitkijkpost in open terrein Vaak beschut bij bos of tuin Twee gespikkelde jonge vogels zijn niet altijd met één foto zeker te onderscheiden. Gebruik snavel, vleugel, hele bouw en eventueel oudervogels of geluid; leefgebied alleen is onvoldoende. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Roodborsttapuit Roodborst Oranje vlak Vooral op de borst Borst, keel en gezicht Kop en hals Zwarte kop en witte zijhals bij het mannetje in broedkleed Oranje gezicht met bruinige kruin Kijk bij een oranje borst ook naar het gezicht en de zijhals. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Mannetje · paar 2 Portret i Roodborsttapuit Saxicola rubicola i Roodborst Erithacus rubecula Wijzig soort Open soortkaart Snel verschil Kenmerk Roodborsttapuit Roodborst Oranje Vooral op de borst, bruin gezicht Ook op het hele gezicht en de keel Vleugel Witte vleugelvlekjes bij het vrouwtje Effen bruine vleugel zonder dezelfde opvallende vlekjes De oranje borst alleen is onvoldoende. Kijk naar het gezicht en de gevouwen vleugel; deze vergelijking gebruikt bestaande rustfoto’s. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp050>sp053-390": {
+  "route": "soortkaart Roodborst: knop \"Foto ontbreekt Vergelijk met Heggenmus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Roodborsttapuit",
+  "eerste_suggestie_id": "sp054",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Heggenmus Foto’s",
+  "kiezer_top8": [
+   "sp053",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "RoodborstErithacus rubecula",
+   "RoodborsttapuitSaxicola rubicola"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodborst Roodborsttapuit Oranje vlak Borst, keel en gezicht Vooral op de borst Kop en hals Oranje gezicht met bruinige kruin Zwarte kop en witte zijhals bij het mannetje in broedkleed Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodborst Roodborsttapuit Oranje Ook op het hele gezicht en de keel Vooral op de borst, bruin gezicht Vleugel Effen bruine vleugel zonder dezelfde opvallende vlekjes Witte vleugelvlekjes bij het vrouwtje Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Roodborst Roodborsttapuit Rode borst Ontbreekt bij jonge vogels Ook hier geen volwassen oranje borst verwachten Vleugels Bruin met lichte spikkels Lichte vlekjes en meer contrasterende dekveren Context Vaak beschut bij bos of tuin Vaak op een zichtbare uitkijkpost in open terrein Twee gespikkelde jonge vogels zijn niet altijd met één foto zeker te onderscheiden. Gebruik snavel, vleugel, hele bouw en eventueel oudervogels of geluid; leefgebied alleen is onvoldoende. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Roodborst Roodborsttapuit Rode borst Ontbreekt bij jonge vogels Ook hier geen volwassen oranje borst verwachten Vleugels Bruin met lichte spikkels Lichte vlekjes en meer contrasterende dekveren Context Vaak beschut bij bos of tuin Vaak op een zichtbare uitkijkpost in open terrein Twee gespikkelde jonge vogels zijn niet altijd met één foto zeker te onderscheiden. Gebruik snavel, vleugel, hele bouw en eventueel oudervogels of geluid; leefgebied alleen is onvoldoende. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje en volwassen vogel in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Roodborst Roodborsttapuit Oranje Ook op het hele gezicht en de keel Vooral op de borst, bruin gezicht Vleugel Effen bruine vleugel zonder dezelfde opvallende vlekjes Witte vleugelvlekjes bij het vrouwtje De oranje borst alleen is onvoldoende. Kijk naar het gezicht en de gevouwen vleugel; deze vergelijking gebruikt bestaande rustfoto’s. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Roodborst Roodborsttapuit Oranje vlak Borst, keel en gezicht Vooral op de borst Kop en hals Oranje gezicht met bruinige kruin Zwarte kop en witte zijhals bij het mannetje in broedkleed Kijk bij een oranje borst ook naar het gezicht en de zijhals. Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Vrouwtje en volwassen vogel in rust Volwassen Mannetje Geen foto voor mannetje Roodborst Erithacus rubecula i Roodborsttapuit Saxicola rubicola Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodborst Roodborsttapuit Oranje vlak Borst, keel en gezicht Vooral op de borst Kop en hals Oranje gezicht met bruinige kruin Zwarte kop en witte zijhals bij het mannetje in broedkleed Bij een oranje borst helpen de vorm van het oranje vlak en het kopprofiel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

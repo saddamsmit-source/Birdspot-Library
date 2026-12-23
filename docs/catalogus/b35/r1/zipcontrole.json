@@ -1,0 +1,12 @@
+{
+ "zip": "schermbewijs-b35-r1.zip",
+ "zip_bytes": 29257271,
+ "zip_sha256": "6a3254fe10cb2f52ea4302845034fab251bc7027e9c0b9827b67e71b8fa0ac2b",
+ "bestanden": 144,
+ "bytes": 29213865,
+ "referentie": "werkbestanden vóór verwijdering",
+ "testzip": "OK",
+ "manifest_in_zip_gelijk_aan_los_manifest": true,
+ "resultaat": "identiek",
+ "png_buiten_zip_na_verwijdering": 0
+}

@@ -755,7 +755,8 @@
    "basis": "1da3602259b648f06d5ba85436942e056029c3fd",
    "bewijs": "docs/catalogus/b34/ (PNG's in schermbewijs-b34.zip + manifest; veldbewijzen en diffs leesbaar)",
    "ci": "63/64 op 97ef9ba5801693881d13f9c2b9873fadf384d3ff: 51 workflows gestart, 64 checks; species-data FAIL test_personal_guide.py:149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570",
-   "afronding": "9ff9c707870d0a06079b440f50f41a4f7278f716"
+   "afronding": "9ff9c707870d0a06079b440f50f41a4f7278f716",
+   "ci_afronding": "63/64 op 9ff9c707870d0a06079b440f50f41a4f7278f716: 51 workflows gestart; species-data FAIL test_personal_guide.py:149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51311406870/job/158511248197; rb02 na één herstart PASS"
   },
   {
    "id": "B34-R1",
@@ -778,7 +779,19 @@
    "release": "HOLD",
    "basis": "9ff9c707870d0a06079b440f50f41a4f7278f716",
    "bewijs": "docs/catalogus/b35/ (PNG's in schermbewijs-b35.zip + manifest; veldbewijzen en diffs leesbaar)",
-   "ci": "zie PR-rij B35"
+   "ci": "63/64 op ffb7083856e47dd11f114f331e6685f62ba6c9f1: 51 workflows gestart, 64 checks; species-data FAIL test_personal_guide.py:149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614; 12 latere stappen overgeslagen, lokaal 12/12 PASS; r2b PASS; geen CI-uitzondering"
+  },
+  {
+   "id": "B35-R1",
+   "bereik": "sp049 (bessen), sp052 (maten), sp053 (vergelijking met Paapje)",
+   "datum": "2026-12-23",
+   "dossier": "docs/catalogus/CATALOGUS_B35_SP049-SP053_2026-12-23_DRAFT.md#9",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B35-R1)",
+   "release": "HOLD",
+   "basis": "ffb7083856e47dd11f114f331e6685f62ba6c9f1",
+   "bewijs": "docs/catalogus/b35/r1/",
+   "wijziging": "Blauwborst gewicht 15–25 terug naar 14–22 g (KV-13 niet gehaald; niet geverifieerd, besluit Kevin); Grote Lijster verdedigt hulst of lijsterbes (RSPB, VK); veldonderscheid Paapje: wenkbrauw en witte staartbasis, apart van de witte stuitvlek",
+   "ci": "zie PR-rij B35-R1"
   }
  ],
  "soorten": {
@@ -2198,7 +2211,7 @@
    "uitkomst": {
     "herkenning": "BEVESTIGD",
     "maten": "lengte ca. 27–28 cm bevestigd; spanwijdte en gewicht verborgen, niet getoetst (B35-16)",
-    "leefwijze": "periode Sovon-eileg (mrt-jun); broedduur 13–15, nestjongen 12–15; nest, voedsel, gedrag, trek, geluid",
+    "leefwijze": "periode Sovon-eileg (mrt-jun); broedduur 13–15, nestjongen 12–15; nest, voedsel, gedrag, trek, geluid; bessen verdedigen (RSPB, VK; B35-R1)",
     "kennisprofiel": "leeftijd, habitat, aantal + trend, voedsel, trek, open",
     "status": "8.700–10.500 paren (2018–2020); Kwetsbaar; statusveld open (B35-3)",
     "identiteit": "naam Turdus viscivorus gelijk aan VB en Sovon; GBIF NOT TESTED (B35-19)",
@@ -2209,7 +2222,6 @@
    },
    "open": [
     "B35-1",
-    "B35-2",
     "B35-3",
     "B35-4",
     "B35-16",
@@ -2219,7 +2231,10 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B35 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B35-R1 (wacht op onafhankelijke eindcontrole)",
+   "ci_b27_8": {
+    "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614"
+   }
   },
   "sp050": {
    "uitkomst": {
@@ -2245,7 +2260,10 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B35 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B35-R1 (wacht op onafhankelijke eindcontrole)",
+   "ci_b27_8": {
+    "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614"
+   }
   },
   "sp051": {
    "uitkomst": {
@@ -2270,12 +2288,15 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B35 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B35-R1 (wacht op onafhankelijke eindcontrole)",
+   "ci_b27_8": {
+    "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614"
+   }
   },
   "sp052": {
    "uitkomst": {
     "herkenning": "GECORRIGEERD (witte keelvlek, vrouwtje, juveniel, staart)",
-    "maten": "lengte 13–15 → ca. 13–14 cm (VB + BZH); spanwijdte 20–22 cm en gewicht 14–22 → 15–25 g alleen MME (B35-10)",
+    "maten": "lengte 13–15 → ca. 13–14 cm (VB + BZH); gewicht 14–22 g NIET GEVERIFIEERD (KV-13 niet gehaald, verruiming teruggedraaid in B35-R1); spanwijdte 20–22 cm alleen MME, Hume 2002 niet gelezen (B35-10)",
     "leefwijze": "periode Sovon-eileg (apr-jun); eieren 4–7, broedduur 12–14; nest, voedsel, gedrag, trek, zang",
     "kennisprofiel": "NIET TOEGESTAAN (KB-01: geen gidsfoto); aantallen en trend alleen in het dossier (B35-11)",
     "status": "13.000–17.000 paren (2018–2020); zomergast mrt-sep bevestigd",
@@ -2294,7 +2315,11 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B35 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B35-R1 (wacht op onafhankelijke eindcontrole)",
+   "ci_b27_8": {
+    "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614"
+   },
+   "besluit_nodig": "gewicht 14–22 g (B35-10)"
   },
   "sp053": {
    "uitkomst": {
@@ -2304,7 +2329,7 @@
     "kennisprofiel": "geslacht, leeftijd, habitat, aantal + trend, broeden, open",
     "status": "18.000–22.000 paren (2018–2020)",
     "identiteit": "naam Saxicola rubicola gelijk aan VB en Sovon; GBIF NOT TESTED (B35-19)",
-    "vergelijkingen": "bestaande trajecten in beide richtingen, alle rollen, vóór = ná (0 fouten); vergelijkingsdata ongewijzigd",
+    "vergelijkingen": "Paapje: concreet veldonderscheid in beide richtingen (B35-R1); overige trajecten vóór = ná; vergelijkingsdata ongewijzigd",
     "kaart": "ongewijzigd",
     "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
     "anwb": "NOT TESTED"
@@ -2312,7 +2337,6 @@
    "open": [
     "B35-13",
     "B35-14",
-    "B35-15",
     "B35-16",
     "B35-17",
     "B35-18",
@@ -2320,7 +2344,10 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B35 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B35-R1 (wacht op onafhankelijke eindcontrole)",
+   "ci_b27_8": {
+    "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614"
+   }
   }
  },
  "opgeloste_punten": [
@@ -2343,7 +2370,9 @@
   "B33-1 (sp039 Kneu: spanwijdte 21–26 cm en gewicht 15–22 g volgens MME BirdLife Hungary, eigenaarbesluit; tweede uitgever KV-13 als restpunt; B33-R1, 22-12-2026)",
   "B33-10 (sp041/sp043: Appelvink ↔ Vink · mannetje 'Brede witte vleugelband'; Huismus ↔ Vink · vrouwtjes 'Mannetje met één witte vleugelstreep'; vervolg B33-17/B33-18; B33-R1, 22-12-2026)",
   "B33-17 (sp043 Huismus ↔ Vink · vrouwtjes in rust: 'Lichte vleugelstreep, vaak weinig opvallend' (BZH 15910, MDC); B33-R2, 22-12-2026)",
-  "B34-19 (PR-diff: 208 PNG's van B33 verliesvrij in b33/schermbewijs-b33.zip + SHA-256-manifest; PR-diff 2.970 → 2.766 bestanden; B34-afronding, 23-12-2026)"
+  "B34-19 (PR-diff: 208 PNG's van B33 verliesvrij in b33/schermbewijs-b33.zip + SHA-256-manifest; PR-diff 2.970 → 2.766 bestanden; B34-afronding, 23-12-2026)",
+  "B35-2 (sp049: hulst of lijsterbes verdedigen in de winter volgens RSPB, Britse context; maretak niet zichtbaar; B35-R1, 23-12-2026)",
+  "B35-15 (sp053 ↔ sp286: wenkbrauw en witte staartbasis van Paapje, apart van de witte stuitvlek van het mannetje Roodborsttapuit; B35-R1, 23-12-2026)"
  ],
  "eigenaarbesluiten": [
   {

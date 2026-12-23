@@ -702,7 +702,7 @@ export const LIFE = Object.freeze({
    "months": "mrt-jun"
   },
   "diet": "Vooral regenwormen, ook slakken, kevers en andere ongewervelden; in herfst en winter ook bessen en zaden",
-  "behaviour": "Zoekt voedsel op open plekken in bos en op grasland; vanaf eind juni soms in groepen op voedselrijke plekken",
+  "behaviour": "Zoekt voedsel op open plekken in bos en op grasland; vanaf eind juni soms in groepen op voedselrijke plekken. Kan in de winter een hulst of lijsterbes vol bessen verdedigen tegen andere vogels",
   "migration": "Deels standvogel. Noord-Europese vogels trekken door naar Frankrijk, Spanje, Portugal en het Middellandse Zeegebied; najaarstrek vanaf half september, voorjaarstrek van eind februari tot eind april",
   "voice": "Roep een harde ratel; zang als Merel, maar luider, rollender en eenvoudiger, in korte strofen"
  },

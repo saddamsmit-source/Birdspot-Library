@@ -389,7 +389,7 @@ export const SPECIES = [
     statusExtra:'wintergast', months:'jan-dec', frequency:'vrij-algemeen', breeding:'ja', redList:null },
   { id:'sp052', nameNL:'Blauwborst',          nameEN:'Bluethroat',                nameSci:'Luscinia svecica',           family:'Vliegenvangers',  category:'zomergast', icon:'🐦', regions:['rietland','moeras','struweel'],
     fieldmarks:'Mannetje in broedkleed met blauwe keel en meestal een witte middenvlek; vrouwtje met witachtige keel en donkere borstband. Beide met lichte wenkbrauwstreep en roestrode staartbasis.',
-    size:{ length:'ca. 13–14 cm', wingspan:'20–22 cm', weight:'15–25 g' },
+    size:{ length:'ca. 13–14 cm', wingspan:'20–22 cm', weight:'14–22 g' },
     plumage:{ adult_m:'Broedkleed met diepblauwe keel en borst, daaronder een zwarte, een smalle witte en een roestbruine band. Nederlandse broedvogels hebben een witte middenvlek; zeldzame doortrekkers uit Scandinavië een roestrode. In het najaar is de keel meestal witachtig met wat blauw. Bovenzijde bruin, staartbasis roestrood met een brede donkere eindband.', adult_f:'Witachtige keel met een donkere borstband, soms met wat blauw of roestbruin. Lichte wenkbrauwstreep en roestrode staartbasis.', juv:'Lijkt op een jonge Roodborst, maar is veel donkerder en heeft een roodbruine staartbasis.', jaarling:null, breeding:null, winter:null, eclipse:null },
     distribution:'Verspreid door Laag-Nederland, vooral in moerassen met struikopslag en in boerenland met sloten. Op hogere gronden plaatselijk bij hoogveen, natte heide en beekdalen', status:'Zomergast · maart–september',
     statusExtra:null, months:'mrt-sep', frequency:'vrij-algemeen', breeding:'ja', redList:null },

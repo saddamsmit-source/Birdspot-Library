@@ -7,7 +7,7 @@
 | Basis | `9ff9c707870d0a06079b440f50f41a4f7278f716` (B34-afronding). Lokaal = remote = PR-kop; werkboom schoon |
 | Soorten | Uit register (`volgende_id` sp049) en `species.js`: sp049 Grote Lijster, sp050 Roodborst, sp051 Zwarte Roodstaart, sp052 Blauwborst, sp053 Roodborsttapuit |
 | Omvang | Alleen deze vijf: `species.js`, Leefwijze, kennisprofielen (niet sp052) en bronregister (1 nieuw, 10 bijgewerkt). Ongewijzigd: vergelijkingsdata, suggesties, kaart, `guideReview`, statusvelden, media, audio, tests, generatoren, `APP_VERSION` |
-| Status | **KANDIDAAT B35**; wacht op onafhankelijke eindcontrole en acceptatie door Kevin. Teller 48/597 geaccepteerd, 53 behandeld. #511, appintegratie, merge, deployment, vaste alias en publieke vrijgave HOLD |
+| Status | **KANDIDAAT B35-R1** (§9, basis `ffb7083`); wacht op onafhankelijke eindcontrole en acceptatie door Kevin. Teller 48/597 geaccepteerd, 53 behandeld. #511, appintegratie, merge, deployment, vaste alias en publieke vrijgave HOLD |
 
 ## 1. Bronnen
 
@@ -82,7 +82,7 @@ Aantallen hebben steeds deze perioden: broedparen 2018–2020, winter 2012/13–
 | `fieldmarks` | "Mannetje blauw keel met rood-witte vlek …" | **C**: meestal witte middenvlek; vrouwtje en gezamenlijke kenmerken toegevoegd | VB, Naturalis, BZH |
 | Lengte | 13–15 cm | **C: ca. 13–14 cm** | §1.1: VB en BZH 13–14 |
 | Spanwijdte 20–22 cm | — | **B**, alleen MME (O, B35-10) | MME |
-| Gewicht | 14–22 g | **C: 15–25 g** | alleen MME, geslachten samen (O, B35-10) |
+| Gewicht | 14–22 g | **C: 15–25 g** | alleen MME, geslachten samen (O, B35-10). **Teruggedraaid naar 14–22 g in B35-R1 (§9.1)** |
 | `plumage.adult_m`, `adult_f`, `juv` | "rode of witte middenvlek", "bovenside", "Gestreept bruin" | **C**: banden, witte vlek bij NL-broedvogels, najaarskeel; vrouwtje; juveniel als jonge Roodborst maar donkerder | VB, BZH, Naturalis (juveniel alleen Naturalis; O, B35-12) |
 | `distribution` | Noord- en Midden-NL | **C**: Laag-Nederland, op hogere gronden plaatselijk | Sovon |
 | Leefwijze | apr–jul · 5–6 · 13–14 · "dziep-dziep" · kale modder | **C**: eind april tot half juni (apr-jun) · 4–7 · 12–14; nest, voedsel, gedrag, trek en zang volgens bron | Sovon; VB (periode april–juli, eieren 3–7) |
@@ -143,7 +143,7 @@ Script `b35/script/capture.py <root> <voor|na> <outdir> <SID>`; vóór op een wo
 | lookalike_r09, r10, r12, r13, r14, r15 | FAIL, identiek op basis `9ff9c70`; r13–r15 nieuw geregistreerd (B35-17) |
 | Testartefacten | teruggezet |
 | PR-diff vóór push | 2.766 → **2.796** bestanden tegen merge-base `9a90191` (204 onder de grens van 3.000); 200 PNG's gebundeld |
-| CI op de eind-SHA | zie PR-rij "B35" |
+| CI op de eind-SHA `ffb7083` | 63/64, 51 workflows gestart; `species-data` FAIL `test_personal_guide.py:149` (B27-8), https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614; 12 latere stappen overgeslagen, lokaal 12/12 PASS |
 
 CI op de basis `9ff9c70` (B34-afronding): 63/64, 51 workflows gestart; `species-data` FAIL `test_personal_guide.py:149` (B27-8), https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51311406870/job/158511248197; `rb02` na één herstart PASS.
 
@@ -152,7 +152,7 @@ CI op de basis `9ff9c70` (B34-afronding): 63/64, 51 workflows gestart; `species-
 | Code | Soort | Punt |
 |---|---|---|
 | B35-1 | Grote Lijster | Broedplaats: VB loofbomen, Sovon lichte voorkeur naaldbos. Broedsels: VB meestal twee, Sovon één of twee. Start: VB eind maart, Sovon half maart |
-| B35-2 | Grote Lijster | Verdedigen van een bessenstruik en eten van maretak/lijsterbes niet teruggevonden; niet meer zichtbaar. ANWB-vraag |
+| B35-2 | Grote Lijster | **Afgehandeld in B35-R1 (§9.2)** met RSPB; maretak blijft niet zichtbaar. Eerder: verdedigen van een bessenstruik en eten van maretak/lijsterbes niet teruggevonden; niet meer zichtbaar. ANWB-vraag |
 | B35-3 | Grote Lijster | Statusveld "Standvogel" noemt geen doortrek (10.000–50.000); apart besluit |
 | B35-4 | Grote Lijster | Einde najaarstrek: VB half november; Sovon noemt vooral de eerste helft van oktober |
 | B35-5 | Roodborst | Trend sinds 1990: VB stabiel, Sovon lichte toename (app) |
@@ -160,12 +160,12 @@ CI op de basis `9ff9c70` (B34-afronding): 63/64, 51 workflows gestart; `species-
 | B35-7 | Roodborst | BZH niet bereikbaar; opnieuw lezen |
 | B35-8 | Zwarte Roodstaart | Trend, broedsels en eieren verschillen tussen VB en Sovon; app volgt Sovon, met "soms 3" van VB |
 | B35-9 | Zwarte Roodstaart | Statusveld noemt geen doortrek (500–2.000); zang voor zonsopkomst niet teruggevonden |
-| B35-10 | Blauwborst | Zichtbare spanwijdte en gewicht alleen MME; gewicht 14–22 → 15–25 g. Eigenaarbesluit of tweede uitgever (KV-13) |
+| B35-10 | Blauwborst | Zichtbare spanwijdte en gewicht alleen MME; gewicht 14–22 → 15–25 g. **B35-R1 (§9.1):** gewicht terug naar 14–22 g, niet geverifieerd, besluit Kevin; spanwijdte ongewijzigd, één zelf gelezen uitgever |
 | B35-11 | Blauwborst | Geen gidsfoto: geen kennisprofiel (KB-01) en geen vergelijkingen |
 | B35-12 | Blauwborst | Juveniel kleed alleen bij Naturalis. ANWB-vraag |
 | B35-13 | Roodborsttapuit | Eieren VB 4–6, Sovon 3–6 (app); broedduur alleen VB; Sovon tegenstrijdig over nestjongen |
 | B35-14 | Roodborsttapuit | Herkomst overwinteraars onzeker (Sovon); staartwippen niet teruggevonden |
-| B35-15 | Roodborsttapuit | Vergelijking met Paapje noemt in het vergelijkingsscherm geen concreet verschil; aanvullen vraagt een apart besluit |
+| B35-15 | Roodborsttapuit | **Afgehandeld in B35-R1 (§9.3).** Vergelijking met Paapje noemt in het vergelijkingsscherm geen concreet verschil; aanvullen vraagt een apart besluit |
 | B35-16 | sp049, 050, 051, 053 | Spanwijdte en gewicht staan in de data maar zijn in de app verborgen; deze ronde niet getoetst |
 | B35-17 | tests | lookalike_r13–r15_browser vinden een vergelijkingspaneel niet; identiek op basis (zelfde patroon als B33-12) |
 | B35-18 | alle | ANWB en audio NOT TESTED |
@@ -174,8 +174,73 @@ CI op de basis `9ff9c70` (B34-afronding): 63/64, 51 workflows gestart; `species-
 
 ## 8. Vragen aan Kevin: fysieke ANWB-gids
 
+**Sinds B35-R1 staat alleen vraag 1 open, beperkt tot het juveniele kleed van de Blauwborst (B35-12).** Vraag 2 en 3 zijn vervallen.
+
 Graag titel, editie, paginanummer en de exacte tekst of een foto van:
 
 1. **Blauwborst**: juveniel kleed, en lengte, spanwijdte en gewicht als die er staan (B35-10, B35-12).
 2. **Grote Lijster**: wintergedrag bij bessen, zoals het verdedigen van een struik of boom (B35-2).
 3. **Roodborsttapuit en Paapje**: het verschil tussen vrouwtjes en jonge vogels (B35-15).
+
+## 9. B35-R1 · drie gerichte correcties (eigenaar 23-12-2026)
+
+Basis en herstelpunt: `ffb7083856e47dd11f114f331e6685f62ba6c9f1`. Alleen B35-10, B35-2 en B35-15. De statusvelden (B35-3, B35-6, B35-9) blijven open. Bronnen gelezen op 23-12-2026 via WebFetch-samenvattingen.
+
+### 9.1 B35-10 · Blauwborst: gewicht en spanwijdte per maat getoetst aan KV-13
+
+KV-13 vraagt minstens twee waarden van verschillende uitgevers.
+
+| Bron | Gewicht | Spanwijdte | Telt voor KV-13 |
+|---|---|---|---|
+| MME BirdLife Hungary (`madaradatbazis-lussve`) | man 15–25 g, vrouw 15–22 g | 20–22 cm | ja, uitgever 1 |
+| BTO BirdFacts | gemiddelde ± SD met **5e–95e percentiel**: volwassen 14,1–20,4 g (N=63), man 14,3–21 g (36), vrouw 13,9–18,9 g (27), juveniel 13,5–25 g (53) | niet vermeld | nee: andere meetmaat, geen minimum–maximum |
+| Madeira Birds, met verwijzing "Hume, 2002" | 15–23 g | 20–22 cm | nee: overgenomen waarde, oorspronkelijke publicatie niet gelezen |
+| Hume, R. (2002), *RSPB Complete Birds of Britain and Europe*, Dorling Kindersley, Londen, 480 p. | **NOT TESTED** | **NOT TESTED** | nee: passage niet in te zien via Google Books |
+
+De titel van Hume volgt uit de literatuurlijst van Madeira Birds. In de zoekresultaten staat een volledige pdf van het boek op een cursusserver (opencourses.ionio.gr). Omdat niet vaststaat dat die kopie rechtmatig openbaar is, is hij niet geopend.
+
+| Maat | Uitkomst | Zichtbaar in de app |
+|---|---|---|
+| **Gewicht** | **Onvoldoende onderbouwd.** Eén bruikbare uitgever (MME). De verruiming naar 15–25 g voldoet niet aan KV-13 en is teruggedraaid | **14–22 g** (waarde van vóór B35). **Niet geverifieerd; gemarkeerd voor besluit Kevin** |
+| **Spanwijdte** | **Nog onvoldoende onderbouwd.** MME 20–22 cm; Hume noemt volgens Madeira Birds hetzelfde, maar is niet zelf gelezen. Geen tegenspraak | 20–22 cm, ongewijzigd. Wordt pas voldoende met de gelezen passage uit Hume (editie en pagina) |
+
+Rekenvoorbeeld voor het besluit: als Hume 15–23 g zelf wordt bevestigd, geeft §1.1 met MME (15–25 g, geslachten samen) ca. 15–24 g.
+
+### 9.2 B35-2 · Grote Lijster: bessen verdedigen
+
+| Veld | Nieuw | Bron · bewijsgrens |
+|---|---|---|
+| Leefwijze `behaviour` | + "Kan in de winter een hulst of lijsterbes vol bessen verdedigen tegen andere vogels" | RSPB, Mistle Thrush (`RSPB_GROTE_LIJSTER`, nieuw): bewaakt in de winter vaak hulst of lijsterbes en verjaagt onder meer Merel en Koperwiek. **Britse context**; geen Nederlandse bron |
+| Profiel `life` | + gedragsregel met Merel en Koperwiek als voorbeeld | idem |
+| Profiel `open` | bijgewerkt: Britse context; maretak niet teruggevonden en niet zichtbaar | — |
+
+### 9.3 B35-15 · Roodborsttapuit ↔ Paapje
+
+Aangepast in het kennisprofiel van sp053 (`similar.why` en het bestaande kritische kenmerk). Het vergelijkingsscherm toont die tekst in beide richtingen en bij elke rol. Geen nieuw vergelijkingsblok; `guideComparisons.js` is ongewijzigd.
+
+Nieuwe tekst: "Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in vlucht wit aan de staartbasis. Het mannetje Roodborsttapuit kan ook wit tonen, maar dat zit op de stuit, boven de donkere staart."
+
+| Kenmerk | Soort | Bruikbaar voor kleden | Kijkhoek | Bron · bewijsgrens |
+|---|---|---|---|---|
+| Opvallende lichte wenkbrauw | Paapje | alle; mannetje bijna wit, vrouwtje en onvolwassen beigewit | kop van opzij, ook in zit | VB Paapje (kopie van 16-11-2026); BZH 11393 (witte wenkbrauw). Kijkhoek is een afgeleide, geen broncitaat |
+| Witte staartbasis | Paapje | alle | in vlucht of bij opengaande staart; in rust vaak bedekt | VB Paapje ("in vlucht", alle kleden, verschil met Roodborsttapuit); BZH 11393. "Opengaande staart" stond al in het profiel |
+| Witte stuitvlek | Roodborsttapuit | alleen volwassen mannetje; ontbreekt bij het volwassen vrouwtje | bovenkant, boven de staart | VB Roodborsttapuit (kopie van 22-11-2026); BZH 11393. Zichtbaarheid in zit of vlucht staat niet in de bronnen |
+| Donkere/bruine staart zonder witte basis | Roodborsttapuit | volwassen mannetje donker, vrouwtje bruin | als Paapje | BZH 11393 |
+| Jonge Roodborsttapuit | — | **niet beschreven** in de bronnen voor wenkbrauw, stuit of staartbasis | — | vastgelegd in `open` van sp053 |
+
+### 9.4 Bewijs en controles
+
+- Schermbewijs 320/390, vóór op `ffb7083`, ná op de kandidaat: `b35/r1/{voor,na}/*.json`; 144 PNG's in `b35/r1/schermbewijs-b35-r1.zip` met manifest en `zipcontrole.json`. 0 paginafouten, geen overflow.
+- `b35/r1/vergelijkingscontrole.json`: sp053 ↔ sp286 in beide richtingen met de nieuwe tekst bij alle vijf rollen; rollen, suggesties en navigatie gelijk. Controlepaar sp053 ↔ sp050 volledig gelijk.
+- `b35/r1/diff597.json`: records alleen sp052 (`size`); Leefwijze alleen sp049; profielen alleen sp049 (`life`, `open`) en sp053 (`similar`, `critical`, `open`); suggesties en kaart gelijk.
+- `b35/r1/vergelijkingsdiff.json`: 211 = 211 blokken, 0 cellen. De nieuwe tekst zit in het profiel en staat daarom in `vergelijkingscontrole.json`.
+- `build_knowledge.py --check` OK (108 profielen, 573 bronnen). Node 76/76 PASS.
+- Vaste browserset 14/14 PASS (`aviandra_month_map` direct). f3_rev2_r12–r14 en lookalike_r43 PASS. lookalike_r09, r10, r12–r15 FAIL, identiek op basis `ffb7083` (B30-12, B32-13, B33-12, B35-17).
+- PR-diff vóór push: 2.819 bestanden (was 2.796; grens 3.000).
+- CI op de B35-R1-eind-SHA: zie PR-rij "B35-R1".
+
+### 9.5 Open na B35-R1
+
+- **Besluit Kevin:** gewicht Blauwborst (14–22 g, niet geverifieerd) en de tweede uitgever voor de spanwijdte (B35-10).
+- **ANWB-vraag:** alleen het juveniele kleed van de Blauwborst (B35-12).
+- Statusvelden B35-3, B35-6 en B35-9, en alle overige punten uit §7.
