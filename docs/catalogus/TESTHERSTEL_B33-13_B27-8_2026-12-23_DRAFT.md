@@ -4,7 +4,7 @@
 |---|---|
 | Opdracht | Eigenaar 23-12-2026: beide terugkerende CI-fouten onderzoeken en de tests gericht herstellen, vóór B36 |
 | Basis en herstelpunt | `77e20f031f45fb2c3e33b638be985b549b23d375` |
-| Status | **KANDIDAAT TESTHERSTEL**; wacht op onafhankelijke eindcontrole. B33-13 en B27-8 blijven tot die tijd open |
+| Status | **GEACCEPTEERD** op `082a027e79335a07f7eb6c842020894db91c593a` (eigenaar 24-12-2026, na onafhankelijke eindcontrole; §5). **B33-13 en B27-8 HERSTELD.** TH-1 blijft open |
 | Gewijzigd | `tests/test_aviandra_month_map.py`, `tests/test_personal_guide.py`, één regel in `.github/workflows/species-data-qa.yml`, dit dossier en het register. **Geen app-code, data of catalogusinhoud** |
 | Release | B36, #511, appintegratie en uitrol HOLD. Teller 53/597 |
 
@@ -59,7 +59,7 @@ Lokaal (Chromium 159) trad de fout niet op, ook niet met CPU-vertraging, geheuge
 | Persoonlijke gids, CI, paren tegelijk (https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51440487492/job/158956243422) | 5 PASS, **7 FAIL** (r.149: poging 1, 2, 3, 7, 8, 9, 12) | 12 PASS, 0 FAIL |
 | Persoonlijke gids, lokaal | fout treedt niet op in Chromium 159 | 6 PASS, 0 FAIL |
 
-Volledige CI op `910ce43` (zelfde tests en workflow als de eind-SHA): 64/64; species-data met alle stappen geslaagd: https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51443446927/job/158966479031. CI op de eind-SHA: zie PR-rij "Testherstel".
+Volledige CI op `910ce43` (zelfde tests en workflow als de eind-SHA): 64/64; species-data met alle stappen geslaagd: https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51443446927/job/158966479031. CI op de eind-SHA: zie §5.
 
 Bewijsgrens B33-13: in deze CI-reeks faalde ook de basis niet. Eerdere CI-fouten: runs 51379309187 (2×) en 51408651266. Een kleine reeks sluit een restkans niet uit.
 
@@ -76,3 +76,15 @@ De diagnose- en vergelijkingsjobs stonden tijdelijk in de workflow op `0c4be18` 
 | Relatie met B27-8 | Geen; in de CI-logs hoorde de fout steeds bij de actuele thumbnail |
 | Voorstel | In de foutafhandeling alleen de melding tonen als deze `<img>` nog in de container staat, plus een test op dit scenario |
 | Besluit | Kevin; raakt app-code en valt buiten deze opdracht |
+
+## 5. Eigenaarakkoord (24-12-2026)
+
+| | |
+|---|---|
+| Besluit | Kevin accepteert het testherstel. B33-13 (maandkaart) en B27-8 (persoonlijke gids) zijn hersteld op exact `082a027e79335a07f7eb6c842020894db91c593a` |
+| Onafhankelijke eindcontrole | Uitgevoerd op deze SHA, volgens de eigenaaropdracht van 24-12-2026. Het controleverslag zelf staat niet in de repo |
+| CI | **64/64**, alle 51 workflows gestart, geen herstart en geen uitzondering |
+| Species-data | PASS: https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51450665773/job/158991013880. Beide tests en alle eerder overgeslagen vervolgstappen zijn uitgevoerd en geslaagd: kaartcellen, foto-feedback-API, soortgroepen, showcase (2), kaart K1–K6 (5), profiel/back-up en profiel K7 |
+| Register | B27-8 gesloten bij 19 soorten, B33-13 bij 5 soorten; eerdere CI-uitzonderingen blijven als historie staan en gelden alleen voor hun eigen SHA |
+| Blijft open | **TH-1** als aparte appfout (§4); de bewijsgrens uit §3 blijft gelden |
+| Stand | 53/597 geaccepteerd. B36 begint bij sp054 na Kevins startopdracht. #511, appintegratie en uitrol HOLD |

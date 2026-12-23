@@ -812,12 +812,12 @@
    "bereik": "tests/test_aviandra_month_map.py, tests/test_personal_guide.py, species-data-workflow",
    "datum": "2026-12-23",
    "dossier": "docs/catalogus/TESTHERSTEL_B33-13_B27-8_2026-12-23_DRAFT.md",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole testherstel)",
+   "status": "GEACCEPTEERD · B33-13 en B27-8 HERSTELD (eigenaar 24-12-2026, na onafhankelijke eindcontrole op 082a027e79335a07f7eb6c842020894db91c593a)",
    "release": "HOLD",
    "basis": "77e20f031f45fb2c3e33b638be985b549b23d375",
    "wijziging": "B33-13: meten na stabiele kaart, zelfde grens 2 px; B27-8: offline met service worker en controle op echt geladen thumbnail; geen app-code of catalogusdata",
-   "open": "B33-13 en B27-8 open tot eindcontrole; TH-1 (late laadfout wist eigen thumbnail) appvoorstel, besluit Kevin",
-   "ci": "zie PR-rij Testherstel"
+   "open": "TH-1 (late laadfout wist eigen thumbnail): aparte appfout, voorstel niet uitgevoerd, besluit Kevin",
+   "ci": "64/64 op 082a027e79335a07f7eb6c842020894db91c593a: alle 51 workflows gestart, geen herstart, geen uitzondering; species-data PASS met alle stappen uitgevoerd https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51450665773/job/158991013880; r2b PASS https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51450666153/job/158991013940"
   }
  ],
  "soorten": {
@@ -1724,7 +1724,6 @@
     "B27-5",
     "B27-6",
     "B27-7",
-    "B27-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B27-R2 op 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be, eigenaar 18-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
@@ -1735,7 +1734,7 @@
     "besluit": "testherstel en eventuele CI-uitzondering: aparte eigenaarbesluiten",
     "kandidaat_f4a3bcc": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50376013486/job/155435811348",
     "kandidaat_4c2dd00": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50395215604/job/155483313153",
-    "uitzondering": "63/64 alleen voor catalogusacceptatie van 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be (eigenaar 18-12-2026); testherstel open"
+    "uitzondering": "63/64 alleen voor catalogusacceptatie van 4c2dd00e01cc0afe14d4a7b4835b1f865ffa79be (eigenaar 18-12-2026); testherstel afgerond op 082a027 (eigenaar 24-12-2026)"
    }
   },
   "sp034": {
@@ -1770,7 +1769,7 @@
     "kandidaat_c814e70": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50413156109/job/155552384523",
     "kandidaat_26a3a29": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50522298689/job/155890135336",
     "kandidaat_aaf5a13": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50529725106/job/155913278433",
-    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van aaf5a136d20916ddb28cd96e8e95ce1081b62244 (eigenaar 20-12-2026); testherstel open"
+    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van aaf5a136d20916ddb28cd96e8e95ce1081b62244 (eigenaar 20-12-2026); testherstel afgerond op 082a027 (eigenaar 24-12-2026)"
    }
   },
   "sp035": {
@@ -1806,7 +1805,7 @@
    "ci_b27_8": {
     "kandidaat_1893232": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50610410760/job/156165273752",
     "kandidaat_a123918": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50625205286/job/156211523083",
-    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van a123918f6ad01ed57f2c96dd2fb7f01f59bb585a (eigenaar 20-12-2026); testherstel open"
+    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van a123918f6ad01ed57f2c96dd2fb7f01f59bb585a (eigenaar 20-12-2026); testherstel afgerond op 082a027 (eigenaar 24-12-2026)"
    }
   },
   "sp036": {
@@ -1839,7 +1838,6 @@
     "B30-12",
     "B30-13",
     "B30-14",
-    "B27-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B30-R1 op 64e4b9eb3594d3deb136d5a55feb35c089dc525d, eigenaar 21-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
@@ -1847,7 +1845,7 @@
     "afronding_e7a7a1f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50673739651/job/156363436330",
     "kandidaat_37d14b2": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50682982552/job/156392562934",
     "kandidaat_64e4b9e": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50690739815/job/156417208286",
-    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 64e4b9eb3594d3deb136d5a55feb35c089dc525d (eigenaar 21-12-2026); testherstel open"
+    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 64e4b9eb3594d3deb136d5a55feb35c089dc525d (eigenaar 21-12-2026); testherstel afgerond op 082a027 (eigenaar 24-12-2026)"
    }
   },
   "sp037": {
@@ -1876,7 +1874,6 @@
     "B31-10",
     "B31-11",
     "B31-12",
-    "B27-8",
     "B30-12",
     "B01-8"
    ],
@@ -1884,7 +1881,7 @@
    "ci_b27_8": {
     "kandidaat_9992e39": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50781441035/job/156708566024",
     "kandidaat_85a8458": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50808847020/job/156801441616",
-    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 85a8458544878f5b5465716a615970fb66ab408d (eigenaar 21-12-2026); testherstel open"
+    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 85a8458544878f5b5465716a615970fb66ab408d (eigenaar 21-12-2026); testherstel afgerond op 082a027 (eigenaar 24-12-2026)"
    }
   },
   "sp038": {
@@ -1917,7 +1914,6 @@
     "B32-10",
     "B32-11",
     "B32-12",
-    "B27-8",
     "B30-12",
     "B32-13",
     "B32-14",
@@ -1927,7 +1923,7 @@
    "ci_b27_8": {
     "afronding_734a56f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/50911492699/job/157157065768",
     "kandidaat_46e4930": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51014039020/job/157497207376",
-    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 46e49307ce3629e5ba8499f10d9fa1c40e58b6da (eigenaar 22-12-2026); testherstel open"
+    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 46e49307ce3629e5ba8499f10d9fa1c40e58b6da (eigenaar 22-12-2026); testherstel afgerond op 082a027 (eigenaar 24-12-2026)"
    },
    "ci_b32_14": "live PASS op 46e49307ce3629e5ba8499f10d9fa1c40e58b6da; F09-observatie op 734a56f blijft open (B32-14)"
   },
@@ -1951,15 +1947,13 @@
     "B33-16",
     "B33-14",
     "B33-12",
-    "B33-13",
-    "B27-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B33-R2 op 2bb1acd15d7548761778281d619d325065928e06, eigenaar 23-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
     "kandidaat_8761c4a": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110",
     "kandidaat_2bb1acd": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51101873856/job/157798892082",
-    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 2bb1acd15d7548761778281d619d325065928e06 (eigenaar 23-12-2026); testherstel open"
+    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 2bb1acd15d7548761778281d619d325065928e06 (eigenaar 23-12-2026); testherstel afgerond op 082a027 (eigenaar 24-12-2026)"
    }
   },
   "sp040": {
@@ -1981,15 +1975,13 @@
     "B33-5",
     "B33-14",
     "B33-12",
-    "B33-13",
-    "B27-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B33-R2 op 2bb1acd15d7548761778281d619d325065928e06, eigenaar 23-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
     "kandidaat_8761c4a": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110",
     "kandidaat_2bb1acd": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51101873856/job/157798892082",
-    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 2bb1acd15d7548761778281d619d325065928e06 (eigenaar 23-12-2026); testherstel open"
+    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 2bb1acd15d7548761778281d619d325065928e06 (eigenaar 23-12-2026); testherstel afgerond op 082a027 (eigenaar 24-12-2026)"
    }
   },
   "sp041": {
@@ -2014,15 +2006,13 @@
     "B33-18",
     "B33-14",
     "B33-12",
-    "B33-13",
-    "B27-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B33-R2 op 2bb1acd15d7548761778281d619d325065928e06, eigenaar 23-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
     "kandidaat_8761c4a": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110",
     "kandidaat_2bb1acd": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51101873856/job/157798892082",
-    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 2bb1acd15d7548761778281d619d325065928e06 (eigenaar 23-12-2026); testherstel open"
+    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 2bb1acd15d7548761778281d619d325065928e06 (eigenaar 23-12-2026); testherstel afgerond op 082a027 (eigenaar 24-12-2026)"
    }
   },
   "sp042": {
@@ -2044,15 +2034,13 @@
     "B33-8",
     "B33-14",
     "B33-12",
-    "B33-13",
-    "B27-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B33-R2 op 2bb1acd15d7548761778281d619d325065928e06, eigenaar 23-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
     "kandidaat_8761c4a": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110",
     "kandidaat_2bb1acd": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51101873856/job/157798892082",
-    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 2bb1acd15d7548761778281d619d325065928e06 (eigenaar 23-12-2026); testherstel open"
+    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 2bb1acd15d7548761778281d619d325065928e06 (eigenaar 23-12-2026); testherstel afgerond op 082a027 (eigenaar 24-12-2026)"
    }
   },
   "sp043": {
@@ -2075,15 +2063,13 @@
     "B33-9",
     "B33-14",
     "B33-12",
-    "B33-13",
-    "B27-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B33-R2 op 2bb1acd15d7548761778281d619d325065928e06, eigenaar 23-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
     "kandidaat_8761c4a": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51042598005/job/157594258110",
     "kandidaat_2bb1acd": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51101873856/job/157798892082",
-    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 2bb1acd15d7548761778281d619d325065928e06 (eigenaar 23-12-2026); testherstel open"
+    "uitzondering": "63/64 eenmalig alleen voor catalogusacceptatie van 2bb1acd15d7548761778281d619d325065928e06 (eigenaar 23-12-2026); testherstel afgerond op 082a027 (eigenaar 24-12-2026)"
    }
   },
   "sp044": {
@@ -2106,14 +2092,13 @@
     "B34-3",
     "B34-4",
     "B34-20",
-    "B27-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B34-R1 op 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e, eigenaar 23-12-2026; CI 64/64, geen uitzondering)",
    "ci_b27_8": {
     "kandidaat_97ef9ba": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570",
     "geslaagd_1f2fbe4": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164",
-    "stand": "trad niet op bij 1f2fbe4; testherstel open",
+    "stand": "trad niet op bij 1f2fbe4; testherstel afgerond op 082a027 (eigenaar 24-12-2026)",
     "afronding_9ff9c70": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51311406870/job/158511248197"
    }
   },
@@ -2135,14 +2120,13 @@
     "B34-6",
     "B34-7",
     "B34-20",
-    "B27-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B34-R1 op 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e, eigenaar 23-12-2026; CI 64/64, geen uitzondering)",
    "ci_b27_8": {
     "kandidaat_97ef9ba": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570",
     "geslaagd_1f2fbe4": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164",
-    "stand": "trad niet op bij 1f2fbe4; testherstel open",
+    "stand": "trad niet op bij 1f2fbe4; testherstel afgerond op 082a027 (eigenaar 24-12-2026)",
     "afronding_9ff9c70": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51311406870/job/158511248197"
    }
   },
@@ -2166,14 +2150,13 @@
     "B34-10",
     "B34-21",
     "B34-20",
-    "B27-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B34-R1 op 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e, eigenaar 23-12-2026; CI 64/64, geen uitzondering)",
    "ci_b27_8": {
     "kandidaat_97ef9ba": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570",
     "geslaagd_1f2fbe4": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164",
-    "stand": "trad niet op bij 1f2fbe4; testherstel open",
+    "stand": "trad niet op bij 1f2fbe4; testherstel afgerond op 082a027 (eigenaar 24-12-2026)",
     "afronding_9ff9c70": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51311406870/job/158511248197"
    },
    "appopdracht_b34_21": "docs/catalogus/APPOPDRACHT_STATUSLABEL_B34-21_2026-12-23_CONCEPT.md (vastgelegd, niet gestart; besluit Kevin)"
@@ -2198,14 +2181,13 @@
     "B34-14",
     "B34-18",
     "B34-20",
-    "B27-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B34-R1 op 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e, eigenaar 23-12-2026; CI 64/64, geen uitzondering)",
    "ci_b27_8": {
     "kandidaat_97ef9ba": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570",
     "geslaagd_1f2fbe4": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164",
-    "stand": "trad niet op bij 1f2fbe4; testherstel open",
+    "stand": "trad niet op bij 1f2fbe4; testherstel afgerond op 082a027 (eigenaar 24-12-2026)",
     "afronding_9ff9c70": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51311406870/job/158511248197"
    }
   },
@@ -2227,14 +2209,13 @@
     "B34-16",
     "B34-17",
     "B34-20",
-    "B27-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B34-R1 op 1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e, eigenaar 23-12-2026; CI 64/64, geen uitzondering)",
    "ci_b27_8": {
     "kandidaat_97ef9ba": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570",
     "geslaagd_1f2fbe4": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164",
-    "stand": "trad niet op bij 1f2fbe4; testherstel open",
+    "stand": "trad niet op bij 1f2fbe4; testherstel afgerond op 082a027 (eigenaar 24-12-2026)",
     "afronding_9ff9c70": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51311406870/job/158511248197"
    }
   },
@@ -2259,14 +2240,13 @@
     "B35-17",
     "B35-18",
     "B35-19",
-    "B27-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B35-R2 op f3c8c1fa2e2ad4b31594772e04b044f388e8357d, eigenaar 23-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
     "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614",
     "kandidaat_f3c8c1f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51396646111/job/158804874223",
-    "uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); testherstel open"
+    "uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); testherstel afgerond op 082a027 (eigenaar 24-12-2026)"
    }
   },
   "sp050": {
@@ -2290,14 +2270,13 @@
     "B35-17",
     "B35-18",
     "B35-19",
-    "B27-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B35-R2 op f3c8c1fa2e2ad4b31594772e04b044f388e8357d, eigenaar 23-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
     "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614",
     "kandidaat_f3c8c1f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51396646111/job/158804874223",
-    "uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); testherstel open"
+    "uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); testherstel afgerond op 082a027 (eigenaar 24-12-2026)"
    }
   },
   "sp051": {
@@ -2320,14 +2299,13 @@
     "B35-17",
     "B35-18",
     "B35-19",
-    "B27-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B35-R2 op f3c8c1fa2e2ad4b31594772e04b044f388e8357d, eigenaar 23-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
     "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614",
     "kandidaat_f3c8c1f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51396646111/job/158804874223",
-    "uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); testherstel open"
+    "uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); testherstel afgerond op 082a027 (eigenaar 24-12-2026)"
    }
   },
   "sp052": {
@@ -2349,14 +2327,13 @@
     "B35-12",
     "B35-18",
     "B35-19",
-    "B27-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B35-R2 op f3c8c1fa2e2ad4b31594772e04b044f388e8357d, eigenaar 23-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
     "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614",
     "kandidaat_f3c8c1f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51396646111/job/158804874223",
-    "uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); testherstel open"
+    "uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); testherstel afgerond op 082a027 (eigenaar 24-12-2026)"
    },
    "besluit_nodig": "tweede uitgever voor gewicht en spanwijdte (B35-10); tot dan verborgen (eigenaar 23-12-2026)"
   },
@@ -2380,14 +2357,13 @@
     "B35-17",
     "B35-18",
     "B35-19",
-    "B27-8",
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B35-R2 op f3c8c1fa2e2ad4b31594772e04b044f388e8357d, eigenaar 23-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
     "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614",
     "kandidaat_f3c8c1f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51396646111/job/158804874223",
-    "uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); testherstel open"
+    "uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); testherstel afgerond op 082a027 (eigenaar 24-12-2026)"
    }
   }
  },
@@ -2413,7 +2389,9 @@
   "B33-17 (sp043 Huismus ↔ Vink · vrouwtjes in rust: 'Lichte vleugelstreep, vaak weinig opvallend' (BZH 15910, MDC); B33-R2, 22-12-2026)",
   "B34-19 (PR-diff: 208 PNG's van B33 verliesvrij in b33/schermbewijs-b33.zip + SHA-256-manifest; PR-diff 2.970 → 2.766 bestanden; B34-afronding, 23-12-2026)",
   "B35-2 (sp049: hulst of lijsterbes verdedigen in de winter volgens RSPB, Britse context; maretak niet zichtbaar; B35-R1, 23-12-2026)",
-  "B35-15 (sp053 ↔ sp286: wenkbrauw en witte staartbasis van Paapje, apart van de witte stuitvlek van het mannetje Roodborsttapuit; B35-R1, 23-12-2026)"
+  "B35-15 (sp053 ↔ sp286: wenkbrauw en witte staartbasis van Paapje, apart van de witte stuitvlek van het mannetje Roodborsttapuit; B35-R1, 23-12-2026)",
+  "B33-13 (maandkaarttest r.106 mat vóór het scrollherstel klaar was; wacht nu op een stabiele kaart, zelfde grens 2 px; hersteld op 082a027e79335a07f7eb6c842020894db91c593a, eigenaar 24-12-2026)",
+  "B27-8 (persoonlijke-gidstest r.149 kon offline zonder service worker geen gidsfoto laden; draait nu met worker en eist een echt geladen thumbnail; hersteld op 082a027e79335a07f7eb6c842020894db91c593a, eigenaar 24-12-2026)"
  ],
  "eigenaarbesluiten": [
   {
@@ -2655,6 +2633,11 @@
    "datum": "2026-12-23",
    "punt": "Testherstel B33-13 en B27-8",
    "besluit": "Akkoord om beide CI-fouten te onderzoeken en de tests gericht te herstellen vóór B36, zonder overslaan, versoepelen, retries of vaste sleeps. Echte appfouten apart voorleggen. B35-uitzondering geldt hier niet. B36, #511, appintegratie en uitrol HOLD"
+  },
+  {
+   "datum": "2026-12-24",
+   "punt": "Testherstel-afronding",
+   "besluit": "Testherstel geaccepteerd: B33-13 (maandkaart) en B27-8 (persoonlijke gids) hersteld op exact 082a027e79335a07f7eb6c842020894db91c593a na onafhankelijke eindcontrole. CI 64/64 zonder uitzondering; beide tests en alle eerder overgeslagen vervolgstappen uitgevoerd en geslaagd. TH-1 blijft open als aparte appfout. Teller 53/597. B36 begint bij sp054 na Kevins startopdracht; #511, appintegratie en uitrol HOLD"
   }
  ],
  "vast_testadres": {
