@@ -7,7 +7,7 @@
 | Basis | `9ff9c707870d0a06079b440f50f41a4f7278f716` (B34-afronding). Lokaal = remote = PR-kop; werkboom schoon |
 | Soorten | Uit register (`volgende_id` sp049) en `species.js`: sp049 Grote Lijster, sp050 Roodborst, sp051 Zwarte Roodstaart, sp052 Blauwborst, sp053 Roodborsttapuit |
 | Omvang | Alleen deze vijf: `species.js`, Leefwijze, kennisprofielen (niet sp052) en bronregister (1 nieuw, 10 bijgewerkt). Ongewijzigd: vergelijkingsdata, suggesties, kaart, `guideReview`, statusvelden, media, audio, tests, generatoren, `APP_VERSION` |
-| Status | **KANDIDAAT B35-R2** (§10, basis `b094b9c`; B35-R1 §9, basis `ffb7083`); wacht op onafhankelijke eindcontrole en acceptatie door Kevin. Teller 48/597 geaccepteerd, 53 behandeld. #511, appintegratie, merge, deployment, vaste alias en publieke vrijgave HOLD |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op B35-R2 `f3c8c1fa2e2ad4b31594772e04b044f388e8357d` (eigenaar 23-12-2026, na onafhankelijke eindcontrole; §11), inclusief B35, B35-R1 (§9) en B35-R2 (§10). CI 63/64 met eenmalige uitzondering uitsluitend voor deze catalogusacceptatie (B27-8). 53/597 geaccepteerd; B36, #511, appintegratie, merge, deployment, vaste alias en publieke vrijgave HOLD |
 
 ## 1. Bronnen
 
@@ -274,4 +274,20 @@ Basis en herstelpunt: `b094b9cb6098603b06f4cd07f2ed1eddbc362b08`. Kevin geeft ak
 - Node 76/76 PASS. Vaste browserset 14/14 PASS; `aviandra_month_map` 3/3 PASS. f3_rev2_r13 en r14 PASS. De bekende lookalike-uitvallers (r09, r10, r12–r15) zijn niet herhaald.
 - De stappen die CI bij B33-13 of B27-8 overslaat, lokaal 13/13 PASS.
 - PR-diff vóór push: 2.827 bestanden (was 2.819; grens 3.000).
-- CI op de B35-R2-eind-SHA: zie PR-rij "B35-R2". Testherstel van B33-13 en B27-8 blijft een apart besluit.
+- CI op de B35-R2-eind-SHA: zie §11. Testherstel van B33-13 en B27-8 blijft een apart besluit.
+
+## 11. Eigenaarakkoord B35 (23-12-2026)
+
+| | |
+|---|---|
+| Besluit | Kevin accepteert B35 inclusief B35-R1 en B35-R2, sp049 Grote Lijster, sp050 Roodborst, sp051 Zwarte Roodstaart, sp052 Blauwborst en sp053 Roodborsttapuit, als cataloguscheckpoint op exact `f3c8c1fa2e2ad4b31594772e04b044f388e8357d` |
+| Onafhankelijke eindcontrole | B35-R2, volgens de eigenaaropdracht van 23-12-2026. Het controleverslag zelf staat niet in de repo |
+| CI op deze SHA | **63/64**, alle 51 workflows gestart, geen herstart. `species-data` FAIL op `test_personal_guide.py:149` (Kuifeend, B27-8): https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51396646111/job/158804874223. De maandkaarttest (B33-13) slaagde in dezelfde job. Daarna zijn 12 stappen **in CI overgeslagen** |
+| Lokaal, afzonderlijk bewijs | De 12 overgeslagen stappen slaagden lokaal 12/12: kaartcellen, foto-feedback-API, soortgroepen, showcase (2), kaart K1–K6 (5), profiel/back-up, profiel K7. Dit vervangt de CI-uitslag niet |
+| Uitzondering | CI 63/64 eenmalig toegestaan **uitsluitend** voor de catalogusacceptatie van `f3c8c1fa2e2ad4b31594772e04b044f388e8357d`. Geldt niet voor andere commits, ook niet voor deze documentatiecommit, en niet voor appintegratie of B36 |
+| Testherstel | B27-8 en B33-13 blijven open; afzonderlijk eigenaarbesluit |
+| Open punten | B35-10 blijft een open bronvraag, met gewicht en spanwijdte van Blauwborst verborgen. B35-12 blijft open voor de ANWB-passage over het juveniele kleed. Alle overige punten uit §7 blijven open, behalve B35-2 en B35-15 (afgehandeld in B35-R1) |
+| Teller en wachtrij | 53/597 geaccepteerd, 53 behandeld; sp049–sp053 toegevoegd aan de appintegratiewachtrij (sp023–sp053); volgende soort sp054 |
+| Release | B36, #511, APP_VERSION, appintegratie, merge, deployment en vaste alias HOLD |
+
+De B27-8-run op `9ff9c70` stond sinds B35-R1 al bij ronde B34 in het register en is nu ook bij sp044–sp048 vastgelegd. CI op de afrondings-SHA staat in de PR-rij "B35-afronding".

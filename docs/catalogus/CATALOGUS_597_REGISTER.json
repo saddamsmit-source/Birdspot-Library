@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 53,
   "technisch_getoetst": 53,
-  "eigenaar_geaccepteerd": 48,
+  "eigenaar_geaccepteerd": 53,
   "volgende_id": "sp054"
  },
  "batches": [
@@ -775,7 +775,7 @@
    "bereik": "sp049–sp053",
    "datum": "2026-12-23",
    "dossier": "docs/catalogus/CATALOGUS_B35_SP049-SP053_2026-12-23_DRAFT.md",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B35)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 23-12-2026, na onafhankelijke eindcontrole van B35-R2 op f3c8c1fa2e2ad4b31594772e04b044f388e8357d)",
    "release": "HOLD",
    "basis": "9ff9c707870d0a06079b440f50f41a4f7278f716",
    "bewijs": "docs/catalogus/b35/ (PNG's in schermbewijs-b35.zip + manifest; veldbewijzen en diffs leesbaar)",
@@ -786,7 +786,7 @@
    "bereik": "sp049 (bessen), sp052 (maten), sp053 (vergelijking met Paapje)",
    "datum": "2026-12-23",
    "dossier": "docs/catalogus/CATALOGUS_B35_SP049-SP053_2026-12-23_DRAFT.md#9",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B35-R1)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 23-12-2026, na onafhankelijke eindcontrole van B35-R2 op f3c8c1fa2e2ad4b31594772e04b044f388e8357d)",
    "release": "HOLD",
    "basis": "ffb7083856e47dd11f114f331e6685f62ba6c9f1",
    "bewijs": "docs/catalogus/b35/r1/",
@@ -798,12 +798,14 @@
    "bereik": "sp052 (zichtbare maten)",
    "datum": "2026-12-23",
    "dossier": "docs/catalogus/CATALOGUS_B35_SP049-SP053_2026-12-23_DRAFT.md#10",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B35-R2)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (eigenaar 23-12-2026, na onafhankelijke eindcontrole van B35-R2 op f3c8c1fa2e2ad4b31594772e04b044f388e8357d)",
    "release": "HOLD",
    "basis": "b094b9cb6098603b06f4cd07f2ed1eddbc362b08",
    "bewijs": "docs/catalogus/b35/r2/",
    "wijziging": "Blauwborst: tegels Gewicht en Spanwijdte verborgen via guideReview.dimensions ['length']; waarden 14–22 g en 20–22 cm bewaard, bronstatus open (B35-10)",
-   "ci": "zie PR-rij B35-R2"
+   "ci": "63/64 op f3c8c1fa2e2ad4b31594772e04b044f388e8357d: alle 51 workflows gestart, 64 checks, niet gestart 0, geen herstart; species-data FAIL test_personal_guide.py:149 Kuifeend-thumbnail (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51396646111/job/158804874223; test_aviandra_month_map.py (B33-13) in dezelfde job PASS; 12 latere stappen in CI overgeslagen; r2b PASS https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51396645362/job/158804871577",
+   "ci_uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); niet voor andere commits, appintegratie of B36",
+   "lokaal_overgeslagen_stappen": "12/12 PASS lokaal op de inhoud van deze SHA (apart bewijs, vervangt CI niet)"
   }
  ],
  "soorten": {
@@ -2099,7 +2101,8 @@
    "ci_b27_8": {
     "kandidaat_97ef9ba": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570",
     "geslaagd_1f2fbe4": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164",
-    "stand": "trad niet op bij 1f2fbe4; testherstel open"
+    "stand": "trad niet op bij 1f2fbe4; testherstel open",
+    "afronding_9ff9c70": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51311406870/job/158511248197"
    }
   },
   "sp045": {
@@ -2127,7 +2130,8 @@
    "ci_b27_8": {
     "kandidaat_97ef9ba": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570",
     "geslaagd_1f2fbe4": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164",
-    "stand": "trad niet op bij 1f2fbe4; testherstel open"
+    "stand": "trad niet op bij 1f2fbe4; testherstel open",
+    "afronding_9ff9c70": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51311406870/job/158511248197"
    }
   },
   "sp046": {
@@ -2157,7 +2161,8 @@
    "ci_b27_8": {
     "kandidaat_97ef9ba": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570",
     "geslaagd_1f2fbe4": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164",
-    "stand": "trad niet op bij 1f2fbe4; testherstel open"
+    "stand": "trad niet op bij 1f2fbe4; testherstel open",
+    "afronding_9ff9c70": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51311406870/job/158511248197"
    },
    "appopdracht_b34_21": "docs/catalogus/APPOPDRACHT_STATUSLABEL_B34-21_2026-12-23_CONCEPT.md (vastgelegd, niet gestart; besluit Kevin)"
   },
@@ -2188,7 +2193,8 @@
    "ci_b27_8": {
     "kandidaat_97ef9ba": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570",
     "geslaagd_1f2fbe4": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164",
-    "stand": "trad niet op bij 1f2fbe4; testherstel open"
+    "stand": "trad niet op bij 1f2fbe4; testherstel open",
+    "afronding_9ff9c70": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51311406870/job/158511248197"
    }
   },
   "sp048": {
@@ -2216,7 +2222,8 @@
    "ci_b27_8": {
     "kandidaat_97ef9ba": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570",
     "geslaagd_1f2fbe4": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51287382443/job/158429702164",
-    "stand": "trad niet op bij 1f2fbe4; testherstel open"
+    "stand": "trad niet op bij 1f2fbe4; testherstel open",
+    "afronding_9ff9c70": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51311406870/job/158511248197"
    }
   },
   "sp049": {
@@ -2243,9 +2250,11 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B35-R2 (wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B35-R2 op f3c8c1fa2e2ad4b31594772e04b044f388e8357d, eigenaar 23-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
-    "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614"
+    "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614",
+    "kandidaat_f3c8c1f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51396646111/job/158804874223",
+    "uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); testherstel open"
    }
   },
   "sp050": {
@@ -2272,9 +2281,11 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B35-R2 (wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B35-R2 op f3c8c1fa2e2ad4b31594772e04b044f388e8357d, eigenaar 23-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
-    "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614"
+    "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614",
+    "kandidaat_f3c8c1f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51396646111/job/158804874223",
+    "uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); testherstel open"
    }
   },
   "sp051": {
@@ -2300,9 +2311,11 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B35-R2 (wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B35-R2 op f3c8c1fa2e2ad4b31594772e04b044f388e8357d, eigenaar 23-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
-    "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614"
+    "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614",
+    "kandidaat_f3c8c1f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51396646111/job/158804874223",
+    "uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); testherstel open"
    }
   },
   "sp052": {
@@ -2327,9 +2340,11 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B35-R2 (wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B35-R2 op f3c8c1fa2e2ad4b31594772e04b044f388e8357d, eigenaar 23-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
-    "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614"
+    "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614",
+    "kandidaat_f3c8c1f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51396646111/job/158804874223",
+    "uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); testherstel open"
    },
    "besluit_nodig": "tweede uitgever voor gewicht en spanwijdte (B35-10); tot dan verborgen (eigenaar 23-12-2026)"
   },
@@ -2356,9 +2371,11 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B35-R2 (wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B35-R2 op f3c8c1fa2e2ad4b31594772e04b044f388e8357d, eigenaar 23-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
-    "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614"
+    "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614",
+    "kandidaat_f3c8c1f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51396646111/job/158804874223",
+    "uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); testherstel open"
    }
   }
  },
@@ -2616,6 +2633,11 @@
    "datum": "2026-12-23",
    "punt": "B35-10 (zichtbaarheid)",
    "besluit": "Tegels Gewicht en Spanwijdte van Blauwborst (sp052) verborgen zolang B35-10 openstaat; lengte ca. 13–14 cm blijft zichtbaar; waarden blijven in de data met open bronstatus"
+  },
+  {
+   "datum": "2026-12-23",
+   "punt": "B35-afronding",
+   "besluit": "B35 inclusief R1 en R2, sp049 Grote Lijster t/m sp053 Roodborsttapuit, geaccepteerd als cataloguscheckpoint op f3c8c1fa2e2ad4b31594772e04b044f388e8357d na onafhankelijke eindcontrole. CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); geldt niet voor andere commits, appintegratie of B36. 12 door B27-8 overgeslagen CI-stappen afzonderlijk lokaal 12/12 PASS. B27-8 en B33-13 blijven open voor afzonderlijk testherstel. B35-10 blijft een open bronvraag; gewicht en spanwijdte Blauwborst verborgen. B35-12 blijft open (ANWB, juveniel kleed). Overige open punten blijven open. sp049–sp053 in de wachtrij voor de volgende geautoriseerde appintegratie. B36, #511, appintegratie en uitrol HOLD"
   }
  ],
  "vast_testadres": {
@@ -2652,7 +2674,12 @@
   "sp045",
   "sp046",
   "sp047",
-  "sp048"
+  "sp048",
+  "sp049",
+  "sp050",
+  "sp051",
+  "sp052",
+  "sp053"
  ],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032, sp033 t/m sp048 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032, sp033 t/m sp053 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
 }
