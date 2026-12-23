@@ -791,7 +791,19 @@
    "basis": "ffb7083856e47dd11f114f331e6685f62ba6c9f1",
    "bewijs": "docs/catalogus/b35/r1/",
    "wijziging": "Blauwborst gewicht 15–25 terug naar 14–22 g (KV-13 niet gehaald; niet geverifieerd, besluit Kevin); Grote Lijster verdedigt hulst of lijsterbes (RSPB, VK); veldonderscheid Paapje: wenkbrauw en witte staartbasis, apart van de witte stuitvlek",
-   "ci": "zie PR-rij B35-R1"
+   "ci": "63/64, 51 workflows gestart; species-data FAIL test_aviandra_month_map.py:106 (B33-13) in run https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51379309187/job/158744556211 en na één herstart opnieuw (job 158771342206); 13 latere stappen overgeslagen, waaronder test_personal_guide.py (B27-8 niet getoetst), lokaal 13/13 PASS; lokaal herhaald: kandidaat 5/7 FAIL, basis ffb7083 4/7 FAIL; r2b PASS; geen CI-uitzondering; op b094b9cb6098603b06f4cd07f2ed1eddbc362b08"
+  },
+  {
+   "id": "B35-R2",
+   "bereik": "sp052 (zichtbare maten)",
+   "datum": "2026-12-23",
+   "dossier": "docs/catalogus/CATALOGUS_B35_SP049-SP053_2026-12-23_DRAFT.md#10",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B35-R2)",
+   "release": "HOLD",
+   "basis": "b094b9cb6098603b06f4cd07f2ed1eddbc362b08",
+   "bewijs": "docs/catalogus/b35/r2/",
+   "wijziging": "Blauwborst: tegels Gewicht en Spanwijdte verborgen via guideReview.dimensions ['length']; waarden 14–22 g en 20–22 cm bewaard, bronstatus open (B35-10)",
+   "ci": "zie PR-rij B35-R2"
   }
  ],
  "soorten": {
@@ -2231,7 +2243,7 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B35-R1 (wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "KANDIDAAT B35-R2 (wacht op onafhankelijke eindcontrole)",
    "ci_b27_8": {
     "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614"
    }
@@ -2260,7 +2272,7 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B35-R1 (wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "KANDIDAAT B35-R2 (wacht op onafhankelijke eindcontrole)",
    "ci_b27_8": {
     "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614"
    }
@@ -2288,7 +2300,7 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B35-R1 (wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "KANDIDAAT B35-R2 (wacht op onafhankelijke eindcontrole)",
    "ci_b27_8": {
     "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614"
    }
@@ -2296,7 +2308,7 @@
   "sp052": {
    "uitkomst": {
     "herkenning": "GECORRIGEERD (witte keelvlek, vrouwtje, juveniel, staart)",
-    "maten": "lengte 13–15 → ca. 13–14 cm (VB + BZH); gewicht 14–22 g NIET GEVERIFIEERD (KV-13 niet gehaald, verruiming teruggedraaid in B35-R1); spanwijdte 20–22 cm alleen MME, Hume 2002 niet gelezen (B35-10)",
+    "maten": "lengte ca. 13–14 cm zichtbaar (VB + BZH); gewicht 14–22 g en spanwijdte 20–22 cm bewaard maar VERBORGEN sinds B35-R2, NIET GEVERIFIEERD (KV-13; B35-10)",
     "leefwijze": "periode Sovon-eileg (apr-jun); eieren 4–7, broedduur 12–14; nest, voedsel, gedrag, trek, zang",
     "kennisprofiel": "NIET TOEGESTAAN (KB-01: geen gidsfoto); aantallen en trend alleen in het dossier (B35-11)",
     "status": "13.000–17.000 paren (2018–2020); zomergast mrt-sep bevestigd",
@@ -2315,11 +2327,11 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B35-R1 (wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "KANDIDAAT B35-R2 (wacht op onafhankelijke eindcontrole)",
    "ci_b27_8": {
     "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614"
    },
-   "besluit_nodig": "gewicht 14–22 g (B35-10)"
+   "besluit_nodig": "tweede uitgever voor gewicht en spanwijdte (B35-10); tot dan verborgen (eigenaar 23-12-2026)"
   },
   "sp053": {
    "uitkomst": {
@@ -2344,7 +2356,7 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B35-R1 (wacht op onafhankelijke eindcontrole)",
+   "status_catalogus": "KANDIDAAT B35-R2 (wacht op onafhankelijke eindcontrole)",
    "ci_b27_8": {
     "kandidaat_ffb7083": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51366057279/job/158698440614"
    }
@@ -2599,6 +2611,11 @@
    "datum": "2026-12-23",
    "punt": "B35-start",
    "besluit": "B35 sp049–sp053 goedgekeurd om te starten op 9ff9c70; kandidaat tot onafhankelijke eindcontrole en acceptatie. Geen CI-uitzondering. B34-21 blijft een aparte appopdracht; appintegratie en uitrol HOLD"
+  },
+  {
+   "datum": "2026-12-23",
+   "punt": "B35-10 (zichtbaarheid)",
+   "besluit": "Tegels Gewicht en Spanwijdte van Blauwborst (sp052) verborgen zolang B35-10 openstaat; lengte ca. 13–14 cm blijft zichtbaar; waarden blijven in de data met open bronstatus"
   }
  ],
  "vast_testadres": {

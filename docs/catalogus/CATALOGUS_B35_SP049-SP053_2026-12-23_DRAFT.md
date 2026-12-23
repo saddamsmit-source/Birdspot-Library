@@ -7,7 +7,7 @@
 | Basis | `9ff9c707870d0a06079b440f50f41a4f7278f716` (B34-afronding). Lokaal = remote = PR-kop; werkboom schoon |
 | Soorten | Uit register (`volgende_id` sp049) en `species.js`: sp049 Grote Lijster, sp050 Roodborst, sp051 Zwarte Roodstaart, sp052 Blauwborst, sp053 Roodborsttapuit |
 | Omvang | Alleen deze vijf: `species.js`, Leefwijze, kennisprofielen (niet sp052) en bronregister (1 nieuw, 10 bijgewerkt). Ongewijzigd: vergelijkingsdata, suggesties, kaart, `guideReview`, statusvelden, media, audio, tests, generatoren, `APP_VERSION` |
-| Status | **KANDIDAAT B35-R1** (§9, basis `ffb7083`); wacht op onafhankelijke eindcontrole en acceptatie door Kevin. Teller 48/597 geaccepteerd, 53 behandeld. #511, appintegratie, merge, deployment, vaste alias en publieke vrijgave HOLD |
+| Status | **KANDIDAAT B35-R2** (§10, basis `b094b9c`; B35-R1 §9, basis `ffb7083`); wacht op onafhankelijke eindcontrole en acceptatie door Kevin. Teller 48/597 geaccepteerd, 53 behandeld. #511, appintegratie, merge, deployment, vaste alias en publieke vrijgave HOLD |
 
 ## 1. Bronnen
 
@@ -160,7 +160,7 @@ CI op de basis `9ff9c70` (B34-afronding): 63/64, 51 workflows gestart; `species-
 | B35-7 | Roodborst | BZH niet bereikbaar; opnieuw lezen |
 | B35-8 | Zwarte Roodstaart | Trend, broedsels en eieren verschillen tussen VB en Sovon; app volgt Sovon, met "soms 3" van VB |
 | B35-9 | Zwarte Roodstaart | Statusveld noemt geen doortrek (500–2.000); zang voor zonsopkomst niet teruggevonden |
-| B35-10 | Blauwborst | Zichtbare spanwijdte en gewicht alleen MME; gewicht 14–22 → 15–25 g. **B35-R1 (§9.1):** gewicht terug naar 14–22 g, niet geverifieerd, besluit Kevin; spanwijdte ongewijzigd, één zelf gelezen uitgever |
+| B35-10 | Blauwborst | Zichtbare spanwijdte en gewicht alleen MME; gewicht 14–22 → 15–25 g. **B35-R1 (§9.1):** gewicht terug naar 14–22 g, niet geverifieerd, besluit Kevin; spanwijdte ongewijzigd, één zelf gelezen uitgever. **B35-R2 (§10):** beide tegels verborgen zolang dit punt openstaat |
 | B35-11 | Blauwborst | Geen gidsfoto: geen kennisprofiel (KB-01) en geen vergelijkingen |
 | B35-12 | Blauwborst | Juveniel kleed alleen bij Naturalis. ANWB-vraag |
 | B35-13 | Roodborsttapuit | Eieren VB 4–6, Sovon 3–6 (app); broedduur alleen VB; Sovon tegenstrijdig over nestjongen |
@@ -237,10 +237,41 @@ Nieuwe tekst: "Paapje heeft in elk kleed een opvallende lichte wenkbrauw en in v
 - `build_knowledge.py --check` OK (108 profielen, 573 bronnen). Node 76/76 PASS.
 - Vaste browserset 14/14 PASS (`aviandra_month_map` direct). f3_rev2_r12–r14 en lookalike_r43 PASS. lookalike_r09, r10, r12–r15 FAIL, identiek op basis `ffb7083` (B30-12, B32-13, B33-12, B35-17).
 - PR-diff vóór push: 2.819 bestanden (was 2.796; grens 3.000).
-- CI op de B35-R1-eind-SHA: zie PR-rij "B35-R1".
+- CI op de B35-R1-eind-SHA `b094b9cb6098603b06f4cd07f2ed1eddbc362b08`: 63/64, 51 workflows gestart; species-data FAIL test_aviandra_month_map.py:106 (B33-13) in run https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51379309187/job/158744556211 en na één herstart opnieuw (job 158771342206); 13 latere stappen overgeslagen, waaronder test_personal_guide.py (B27-8 niet getoetst), lokaal 13/13 PASS; lokaal herhaald: kandidaat 5/7 FAIL, basis ffb7083 4/7 FAIL; r2b PASS; geen CI-uitzondering.
 
 ### 9.5 Open na B35-R1
 
-- **Besluit Kevin:** gewicht Blauwborst (14–22 g, niet geverifieerd) en de tweede uitgever voor de spanwijdte (B35-10).
+- **B35-10:** gewicht en spanwijdte Blauwborst; Kevin besloot in B35-R2 beide tegels te verbergen (§10).
 - **ANWB-vraag:** alleen het juveniele kleed van de Blauwborst (B35-12).
 - Statusvelden B35-3, B35-6 en B35-9, en alle overige punten uit §7.
+
+## 10. B35-R2 · maattegels Blauwborst verborgen (eigenaar 23-12-2026)
+
+Basis en herstelpunt: `b094b9cb6098603b06f4cd07f2ed1eddbc362b08`. Kevin geeft akkoord om bij sp052 de tegels Gewicht en Spanwijdte te verbergen zolang B35-10 openstaat.
+
+| | |
+|---|---|
+| Methode | Bestaand veld `guideReview.dimensions` in `species.js`, zoals bij sp023 (gewicht niet getoond). `dimensionTiles` toont alleen de genoemde maten. Geen code gewijzigd |
+| Wijziging | sp052 krijgt `guideReview` met `dimensions:['length']`, de geraadpleegde bronnen en een interne notitie. De app toont die notitie en bronnen niet |
+| Zichtbaar | Lengte **ca. 13–14 cm** |
+| Bewaard, niet zichtbaar | Spanwijdte 20–22 cm en gewicht 14–22 g in `size`; bronstatus **open** (B35-10). Verbergen is geen verificatie |
+| Behouden | Correcties Grote Lijster (§9.2) en Roodborsttapuit ↔ Paapje (§9.3) |
+| Blijft open | B35-10; B35-12 (ANWB-passage juveniele Blauwborst); overige punten uit §7 |
+
+### 10.1 Bewijs (`b35/r2/`, lokaal, route Soorten → zoeken → Blauwborst)
+
+| Breedte | Tegels vóór | Tegels ná | Hoogte tegelvak |
+|---|---|---|---|
+| 320 px | Lengte · Spanwijdte / Gewicht · Broedperiode | Lengte · Broedperiode (naast elkaar, elk 145 px) | 121 → 64 px |
+| 390 px | Lengte · Spanwijdte / Gewicht · Broedperiode | Lengte · Broedperiode (naast elkaar, elk 177 px) | 121 → 64 px |
+
+- Eén volle rij, geen lege plek en geen overloop. Posities per tegel staan in `voor/` en `na/` onder `tegelposities`. 0 paginafouten; Herkenning, Leefwijze en Waar vóór = ná.
+- `diff597.json` tegen `b094b9c`: alleen sp052, alleen `guideReview`; Leefwijze, profielen, bronregister, suggesties en kaart gelijk. `vergelijkingsdiff.json`: 211 = 211 blokken, 0 cellen.
+- 32 PNG's in `schermbewijs-b35-r2.zip` met manifest en `zipcontrole.json`.
+
+### 10.2 Controles
+
+- Node 76/76 PASS. Vaste browserset 14/14 PASS; `aviandra_month_map` 3/3 PASS. f3_rev2_r13 en r14 PASS. De bekende lookalike-uitvallers (r09, r10, r12–r15) zijn niet herhaald.
+- De stappen die CI bij B33-13 of B27-8 overslaat, lokaal 13/13 PASS.
+- PR-diff vóór push: 2.827 bestanden (was 2.819; grens 3.000).
+- CI op de B35-R2-eind-SHA: zie PR-rij "B35-R2". Testherstel van B33-13 en B27-8 blijft een apart besluit.
