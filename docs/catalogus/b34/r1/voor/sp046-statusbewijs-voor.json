@@ -1,0 +1,82 @@
+{
+ "320": {
+  "filters": {
+   "alle": {
+    "chip": true,
+    "zanglijster_zichtbaar": true,
+    "rij": "Zanglijster Turdus philomelos Lijsters Standvogel",
+    "resultaten": 1
+   },
+   "standvogel": {
+    "chip": true,
+    "zanglijster_zichtbaar": true,
+    "rij": "Zanglijster Turdus philomelos Lijsters Standvogel",
+    "resultaten": 1
+   },
+   "trekvogel": {
+    "chip": true,
+    "zanglijster_zichtbaar": true,
+    "rij": "Zanglijster Turdus philomelos Lijsters Ook doortrekker",
+    "resultaten": 1
+   },
+   "wintergast": {
+    "chip": true,
+    "zanglijster_zichtbaar": false,
+    "rij": null,
+    "resultaten": 0
+   },
+   "zomergast": {
+    "chip": true,
+    "zanglijster_zichtbaar": false,
+    "rij": null,
+    "resultaten": 0
+   }
+  },
+  "kopchips": [
+   "StandvogelBroedvogel"
+  ],
+  "statustegel": "Status Standvogel ook doortrekker",
+  "overflow_doc": false,
+  "errors": []
+ },
+ "390": {
+  "filters": {
+   "alle": {
+    "chip": true,
+    "zanglijster_zichtbaar": true,
+    "rij": "Zanglijster Turdus philomelos Lijsters Standvogel",
+    "resultaten": 1
+   },
+   "standvogel": {
+    "chip": true,
+    "zanglijster_zichtbaar": true,
+    "rij": "Zanglijster Turdus philomelos Lijsters Standvogel",
+    "resultaten": 1
+   },
+   "trekvogel": {
+    "chip": true,
+    "zanglijster_zichtbaar": true,
+    "rij": "Zanglijster Turdus philomelos Lijsters Ook doortrekker",
+    "resultaten": 1
+   },
+   "wintergast": {
+    "chip": true,
+    "zanglijster_zichtbaar": false,
+    "rij": null,
+    "resultaten": 0
+   },
+   "zomergast": {
+    "chip": true,
+    "zanglijster_zichtbaar": false,
+    "rij": null,
+    "resultaten": 0
+   }
+  },
+  "kopchips": [
+   "StandvogelBroedvogel"
+  ],
+  "statustegel": "Status Standvogel ook doortrekker",
+  "overflow_doc": false,
+  "errors": []
+ }
+}

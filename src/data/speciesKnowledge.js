@@ -16177,7 +16177,7 @@ const DATA = {
    "discrepancies": [],
    "open": [
     "Spanwijdte (33–36 cm) en gewicht (65–100 g) volgen alleen MME BirdLife Hungary; het eerdere gewicht 55–100 g had geen bron. Een tweede uitgever volgens KV-13 ontbreekt.",
-    "Status 'Standvogel, ook doortrekker' en categorie standvogel passen slecht bij Vogelbescherming: de meeste broedvogels trekken weg. Herziening via apply_status.py vraagt een apart besluit.",
+    "Zichtbare statustekst is 'Deels trekvogel, ook doortrekker' (Vogelbescherming: de meeste broedvogels trekken weg; Sovon: overwintering vooral in het westen en uiterste zuiden). Filtercategorie standvogel, kopchip, kaartcontext en homecarrousel volgen nog de categorie; herziening vraagt een apart besluit.",
     "Aantal broedsels: Vogelbescherming 'tot drie', Sovon 'twee'; app toont '2, soms 3'. Eieren: Vogelbescherming 3–5, Sovon meestal 4–5 (app)."
    ]
   },

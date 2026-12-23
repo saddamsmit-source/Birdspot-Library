@@ -754,7 +754,19 @@
    "release": "HOLD",
    "basis": "1da3602259b648f06d5ba85436942e056029c3fd",
    "bewijs": "docs/catalogus/b34/ (PNG's in schermbewijs-b34.zip + manifest; veldbewijzen en diffs leesbaar)",
-   "ci": "zie PR-rij B34"
+   "ci": "63/64 op 97ef9ba5801693881d13f9c2b9873fadf384d3ff: 51 workflows gestart, 64 checks; species-data FAIL test_personal_guide.py:149 (B27-8) https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51252643911/job/158315489570"
+  },
+  {
+   "id": "B34-R1",
+   "bereik": "sp046 (status); bewijsregel B34-dossier",
+   "datum": "2026-12-23",
+   "dossier": "docs/catalogus/CATALOGUS_B34_SP044-SP048_2026-12-23_DRAFT.md#8",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B34-R1)",
+   "release": "HOLD",
+   "basis": "97ef9ba5801693881d13f9c2b9873fadf384d3ff",
+   "bewijs": "docs/catalogus/b34/r1/",
+   "wijziging": "Zanglijster zichtbare status 'Deels trekvogel, ook doortrekker' via status_tekst → statusLabel (apply_status.py; alleen sp046); categorie en filters ongewijzigd; kopchip, kaartcontext en homecarrousel volgen category (B34-21); bewijsregel §5 gecorrigeerd",
+   "ci": "zie PR-rij B34-R1"
   }
  ],
  "soorten": {
@@ -2047,7 +2059,7 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B34 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B34-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp045": {
    "uitkomst": {
@@ -2071,7 +2083,7 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B34 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B34-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp046": {
    "uitkomst": {
@@ -2084,18 +2096,20 @@
     "vergelijkingen": "bestaande trajecten in beide richtingen, alle rollen, vóór = ná (0 fouten); vergelijkingsdata ongewijzigd",
     "kaart": "ongewijzigd",
     "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
-    "anwb": "NOT TESTED"
+    "anwb": "NOT TESTED",
+    "status_r1": "statustegel en lijstbadge 'Deels trekvogel, ook doortrekker' (VB, Sovon); category standvogel, statusExtra trekvogel, filteruitkomsten vóór = ná"
    },
    "open": [
     "B34-8",
     "B34-9",
     "B34-10",
+    "B34-21",
     "B34-20",
     "B34-19",
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B34 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B34-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp047": {
    "uitkomst": {
@@ -2121,7 +2135,7 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B34 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B34-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp048": {
    "uitkomst": {
@@ -2145,7 +2159,7 @@
     "B27-8",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B34 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B34-R1 (wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [

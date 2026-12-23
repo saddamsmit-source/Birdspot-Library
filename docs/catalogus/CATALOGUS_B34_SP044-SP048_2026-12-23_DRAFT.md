@@ -7,7 +7,7 @@
 | Basis | `1da3602259b648f06d5ba85436942e056029c3fd` (B33-afronding; B33 geaccepteerd op `2bb1acd`). Lokaal = remote = PR-head; werkboom schoon |
 | Soorten en volgorde | Uit het register (`tellers.volgende_id` = sp044) en `species.js`: sp044 Ringmus, sp045 Merel, sp046 Zanglijster, sp047 Kramsvogel, sp048 Koperwiek |
 | Omvang | Alleen sp044–sp048: `species.js`, Leefwijze (`species_life.json` → `speciesLife.js`), kennisprofielen (`knowledge.json` → `speciesKnowledge.js`), bronregister (10 nieuw, 15 bijgewerkt). Ongewijzigd: vergelijkingsdata (0 cellen), suggesties, kaart, `guideReview`, statusvelden, media, audio, tests, generatoren, `APP_VERSION` |
-| Status | **KANDIDAAT** voor alle vijf; wacht op onafhankelijke eindcontrole B34. Teller blijft 43/597 eigenaar-geaccepteerd tot het B34-akkoord. #511, APP_VERSION, appintegratie, merge, deployment, vaste alias en publieke vrijgave buiten scope |
+| Status | **KANDIDAAT B34-R1** voor alle vijf (B34 op basis `1da3602`; B34-R1 §8 op basis `97ef9ba`); wacht op onafhankelijke eindcontrole B34-R1. Teller blijft 43/597 eigenaar-geaccepteerd tot het B34-akkoord. B35, #511, APP_VERSION, appintegratie, merge, deployment, vaste alias en publieke vrijgave buiten scope |
 
 ## 1. Bronnen
 
@@ -154,7 +154,7 @@ Route Soorten → zoeken → soortkaart; Overzicht, Herkenning (accordeons open)
 | sp047 | 0 / nee | Lengte ca. 22–27 cm · Spanwijdte 39–42 cm · Gewicht **80–120 g** · Broedperiode **maa – jun** | alle vier |
 | sp048 | 0 / nee | Lengte **ca. 20–23 cm** · Spanwijdte 33–34 cm · Gewicht 50–75 g | Overzicht, Herkenning, Leefwijze |
 
-Kleedkaarten per soort vóór = ná. Visuele steekproef: Merel Herkenning 390 en Kramsvogel Leefwijze 320 tonen de nieuwe teksten zonder overlap. Op 320 px breekt het tegellabel "Verspreiding" bij de Kramsvogel midden in het woord af; dat is vóór en ná gelijk (B34-18).
+**Correctie B34-R1:** de set kleedkaarten per soort is vóór en ná gelijk, maar de kleedteksten zijn op 320 en 390 px gewijzigd bij Merel (mannetje, vrouwtje, juveniel), Zanglijster (juveniel) en Kramsvogel (juveniel); zie §2. De 48 vastgelegde vergelijkingstrajecten zijn vóór en ná gelijk. Visuele steekproef: Merel Herkenning 390 en Kramsvogel Leefwijze 320 tonen de nieuwe teksten zonder overlap. Op 320 px breekt het tegellabel "Verspreiding" bij de Kramsvogel midden in het woord af; dat is vóór en ná gelijk (B34-18).
 
 ## 6. Diff en controles
 
@@ -183,7 +183,7 @@ Kleedkaarten per soort vóór = ná. Visuele steekproef: Merel Herkenning 390 en
 | B34-6 | Merel | Lengte uit drie bereiken; Naturalis 25 cm niet meegeteld |
 | B34-7 | Merel | Spanwijdte 34–38 cm (VB = MME) niet in `basis.biometrics`, omdat de generator ≥ 30 cm op 5 cm afrondt (ca. 35–40 cm); vastgelegd als brontekst |
 | B34-8 | Zanglijster | Spanwijdte en gewicht alleen MME; gewicht 55 → 65 g |
-| B34-9 | Zanglijster | Status "Standvogel, ook doortrekker" en categorie standvogel tegen VB (meeste broedvogels trekken weg); `apply_status.py`, apart besluit |
+| B34-9 | Zanglijster | **Deels afgehandeld in B34-R1 (§8)**: zichtbare statustekst "Deels trekvogel, ook doortrekker". Filtercategorie standvogel ongewijzigd; zie B34-21 |
 | B34-10 | Zanglijster | Broedsels VB "tot drie" / Sovon twee; eieren VB 3–5 / Sovon meestal 4–5 |
 | B34-11 | Kramsvogel | Lengte ca. 22–27 cm tegen §1.1 ca. 24–26 cm; test pint /22–27/; eigenaarbesluit |
 | B34-12 | Kramsvogel | Spanwijdte en gewicht alleen MME; gewicht 130 → 120 g |
@@ -195,4 +195,61 @@ Kleedkaarten per soort vóór = ná. Visuele steekproef: Merel Herkenning 390 en
 | B34-18 | Kramsvogel (UI) | Tegellabel "Verspreiding" breekt op 320 px midden in het woord; vóór = ná; lay-out buiten catalogusscope |
 | B34-19 | — | PR-diff 2.960 van 3.000: een volgende ronde met schermbewijs vraagt eerst extra bundeling (bijv. B33-PNG's in `b33/voor`, `b33/na`), anders starten padgefilterde workflows niet |
 | B34-20 | alle | ANWB niet geraadpleegd; audio niet getoetst (bestaande NOT TESTED-status Merel/Ringmus ongemoeid) |
+| B34-21 (nieuw) | Zanglijster | Kopchip van de soortkaart, kaartcontext onder Waar en homecarrousel lezen `category` en tonen nog "Standvogel" (carrousel: "Standvogel, ook doortrekker"); besluitpunt, zie §8.4 |
 | Overgeërfd | — | B27-8, B30-12, B32-13, B33-12, B33-13, B01-8 |
+
+## 8. B34-R1 · statuscorrectie Zanglijster en bewijsregel (eigenaar 23-12-2026)
+
+Basis en herstelpunt: `97ef9ba5801693881d13f9c2b9873fadf384d3ff` (B34). Alleen B34-9 voor sp046 en de bewijsregel in §5; overige B34-inhoud ongewijzigd.
+
+### 8.1 Bronnen (opnieuw gelezen 23-12-2026)
+
+| Bron | Passage (samengevat) | Bewijsgrens |
+|---|---|---|
+| Vogelbescherming Zanglijster, onderdeel Trek (https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/zanglijster) | De meeste in Nederland broedende zanglijsters trekken vanaf september naar Frankrijk, Spanje en Zuid-Engeland; een deel van de doortrekkers overwintert, vooral in het westen en uiterste zuiden; terugtrek vanaf eind februari | Nederlandse broedpopulatie, kwalitatief ("de meeste") |
+| Sovon 12000, onderdelen Wintervoorkomen en Trek (https://stats.sovon.nl/stats/soort/12000) | Redelijke aantallen overwinteren in het westen en uiterste zuiden, vooral in parken en tuinen; wintermaximum 5.000–12.000 (2012/13–2014/15); overwinteraars bestaan waarschijnlijk deels uit eigen broedvogels; doortrek 50.000–200.000 (2007/08–2011/12) | Sovon beschrijft de trek van eigen broedvogels niet apart |
+
+### 8.2 Wijziging en route
+
+| Bestand | Oud | Nieuw |
+|---|---|---|
+| `docs/data/vogellijst-nederland.json` (Turdus philomelos) | geen `status_tekst` | `"status_tekst": "Deels trekvogel, ook doortrekker"` |
+| `src/data/species.js` via `apply_status.py` (sp046) | `status:'Standvogel, ook doortrekker · jaarrond'` | `status:'Deels trekvogel, ook doortrekker · jaarrond'`, `statusLabel:'Deels trekvogel, ook doortrekker'` |
+| `tools/kennisbaseline/knowledge.json` (sp046 `open`) | statuspunt B34-9 | bijgewerkt naar de nieuwe situatie (categorie en gekoppelde plekken open) |
+
+Dit is de bestaande route voor een leesbaar statuslabel naast de categorie (zelfde mechanisme als bij 13 andere soorten, onder meer Blauwe Reiger en Kwak). `apply_status.py` is idempotent: van de 597 soorten verandert alleen sp046. `category` (standvogel), `statusExtra` (trekvogel), `months` (jan-dec), `frequency`, `breeding` en `redList` blijven gelijk. Geen code-, filter- of testwijziging.
+
+### 8.3 Waar de status verschijnt (vóór → ná, 320 en 390, `b34/r1/{voor,na}/sp046-statusbewijs-*.json`)
+
+| Plek | Bron in de code | Vóór | Ná |
+|---|---|---|---|
+| Leefwijze · statustegel | `statusLabel` ‖ badge(`category`) + "ook" `statusExtra` | Standvogel, ook doortrekker | **Deels trekvogel, ook doortrekker** |
+| Soorten-lijst · badge (filter Alle en Standvogel) | `statusLabel` ‖ badge(`category`) | Standvogel | **Deels trekvogel, ook doortrekker** |
+| Soorten-lijst · badge (filter Doortrekker) | "Ook" + filtercategorie | Ook doortrekker | Ook doortrekker (ongewijzigd) |
+| Soortkaart · kopchip | badge(`category`) | Standvogel | Standvogel (gekoppeld, B34-21) |
+| Waar · kaartcontext | badge(`category`) | Standvogel | Standvogel (gekoppeld, B34-21) |
+| Home · carrousel (alleen als de soort daar verschijnt) | badge(`category`) + "ook" `statusExtra` | Standvogel, ook doortrekker | ongewijzigd (codecontrole, niet in beeld) |
+| Leefwijze · maandbalk en legenda | kleur volgt `category` | standvogel | ongewijzigd |
+| `status`-tekstveld | `apply_status.py` | Standvogel, ook doortrekker · jaarrond | Deels trekvogel, ook doortrekker · jaarrond (niet direct zichtbaar; test I1-04) |
+
+Schermen: `b34/r1/schermbewijs-b34-r1.zip` (12 PNG: lijstrij, kop en statustegel × 320/390 × vóór/ná; manifest met SHA-256, `zipcontrole.json` identiek). 0 paginafouten, geen documentoverflow.
+
+### 8.4 Filteruitkomsten en besluitpunt
+
+UI-controle (zoeken "Zanglijster", 320 en 390, vóór = ná): Alle ✓, Standvogel ✓, Doortrekker ✓ (badge "Ook doortrekker"), Wintergast ✗, Zomergast ✗; steeds één resultaat waar zichtbaar. Datacontrole `filteruitkomsten.json` (`matchesSpeciesStatus` over alle 597 soorten): per categorie dezelfde ID-sets vóór en ná (standvogel 106, trekvogel 80, zomergast 76, wintergast 124, schaarsegast 44, dwaalgast 244, exoot 18, ontsnapt 33, historisch 2); actieve filterchips gelijk.
+
+Tekst en categorie zijn niet gekoppeld voor statustegel en lijstbadge, wel voor kopchip, kaartcontext, homecarrousel en maandbalkkleur. Gevolgen per richting, ter besluitvorming:
+
+- **Categorie laten (huidig):** filters ongewijzigd; tegel en lijst zeggen "Deels trekvogel, ook doortrekker", kopchip en kaart "Standvogel".
+- **Categorie naar zomergast, met `extra_ook` standvogel en doortrekker:** Zomergast-filter +1 (76 → 77); Standvogel- en Doortrekker-filter behouden de soort via `statusAlso` (badge "Ook standvogel" of "Ook doortrekker"); kopchip, kaart en carrousel tonen "Zomergast"; maandbalk krijgt de zomergastkleur terwijl `months` jan-dec blijft.
+- **Categorie naar doortrekker (trekvogel), met `extra` standvogel:** filteraantallen gelijk; kopchip, kaart en carrousel tonen "Doortrekker"; in het Standvogel-filter wordt de badge "Ook standvogel".
+- **Codewijziging zodat kopchip, kaartcontext en carrousel `statusLabel` gebruiken:** filters ongewijzigd, maar ook de 13 andere soorten met `statusLabel` krijgen een langere kopchip (bijv. "Standvogel, ook doortrekker en wintergast"); dat is app-code en tests buiten de catalogusscope.
+
+### 8.5 Diff en controles
+
+- 597-diff (`b34/r1/diff597.json` tegen `97ef9ba`): 597 = 597; records alleen sp046 (`status`, `statusLabel`); profielen alleen sp046 (`open`); Leefwijze en bronregister gelijk; vergelijkingsdata gelijk; suggesties ongewijzigd; kaart gelijk.
+- Vergelijkingsdiff (`b34/r1/vergelijkingsdiff.json`): 211 = 211 blokken, labels gelijk, 0 cellen.
+- `build_knowledge.py --check` OK (108/571). Node 80/80 PASS.
+- Vaste browserset 14/14 PASS (`aviandra_month_map` r.106 eerste run FAIL, eerste herhaling PASS; B33-13). f3_rev2_r12, r13, r14 PASS. lookalike_r09, r10, r12 FAIL, identiek op basis `97ef9ba` (panelen sp043, sp038, sp044). Testartefacten hersteld.
+- PR-diff vóór push lokaal: 2.970 bestanden.
+- CI op de B34-R1-eind-SHA: zie PR-rij "B34-R1" en register (een vervolgcommit zou de eind-SHA verschuiven).
