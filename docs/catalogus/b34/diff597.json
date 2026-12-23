@@ -1,0 +1,185 @@
+{
+ "aantal_voor": 597,
+ "aantal_na": 597,
+ "soortrecords_gewijzigd": [
+  "sp044",
+  "sp045",
+  "sp046",
+  "sp047",
+  "sp048"
+ ],
+ "leefwijze_gelijk": false,
+ "leefwijze_gewijzigd": [
+  "sp044",
+  "sp045",
+  "sp046",
+  "sp047"
+ ],
+ "kennisprofielen_gelijk": false,
+ "kennisprofielen_gewijzigd": [
+  "sp045",
+  "sp046",
+  "sp047",
+  "sp048",
+  "sp044"
+ ],
+ "profielvelden_per_soort": {
+  "sp045": [
+   "summary",
+   "keyMarks",
+   "detail",
+   "basis",
+   "habitat",
+   "status",
+   "open"
+  ],
+  "sp046": [
+   "detail",
+   "basis",
+   "habitat",
+   "status",
+   "life",
+   "open"
+  ],
+  "sp047": [
+   "detail",
+   "habitat",
+   "status",
+   "discrepancies",
+   "open"
+  ],
+  "sp048": [
+   "detail",
+   "basis",
+   "status",
+   "discrepancies",
+   "open"
+  ],
+  "sp044": [
+   "detail",
+   "status",
+   "life",
+   "open"
+  ]
+ },
+ "vergelijkingsdata_gelijk": true,
+ "suggesties_gewijzigd": [],
+ "suggesties_fout": null,
+ "kaart_gelijk": true,
+ "sp022_suggesties": [
+  "sp024",
+  "sp025",
+  "sp027"
+ ],
+ "sp024_suggesties": [
+  "sp022"
+ ],
+ "sp025_suggesties": [
+  "sp022"
+ ],
+ "sp032_suggesties_voor": [
+  "sp031",
+  "sp033"
+ ],
+ "sp032_suggesties": [
+  "sp031",
+  "sp033"
+ ],
+ "sp031_suggesties": [
+  "sp032",
+  "sp033"
+ ],
+ "sp031_suggesties_voor": [
+  "sp032",
+  "sp033"
+ ],
+ "bronregister_gewijzigd": [
+  "VB_MEREL",
+  "VB_ZANGL",
+  "VB_KRAM",
+  "VB_KOPER",
+  "BZH_MEREL",
+  "BZH_ZANGL",
+  "BZH_KRAM",
+  "NAT_ZANGL",
+  "NAT_KRAM",
+  "SOV_KRAM",
+  "SOV_ZANGL",
+  "BZH_KOPER",
+  "VB_RINGMUS",
+  "BZH_RINGMUS",
+  "SOV_RINGMUS",
+  "NAT_RINGMUS",
+  "MME_RINGMUS",
+  "SOV_MEREL",
+  "NAT_MEREL",
+  "MME_MEREL",
+  "MME_ZANGL",
+  "MME_KRAM",
+  "SOV_KOPER",
+  "NAT_KOPER",
+  "MME_KOPER"
+ ],
+ "velden_per_soort": {
+  "sp044": [
+   "distribution"
+  ],
+  "sp045": [
+   "fieldmarks",
+   "size",
+   "plumage.adult_m",
+   "plumage.adult_f",
+   "plumage.juv",
+   "distribution"
+  ],
+  "sp046": [
+   "size",
+   "plumage.juv",
+   "distribution"
+  ],
+  "sp047": [
+   "size",
+   "plumage.juv",
+   "distribution"
+  ],
+  "sp048": [
+   "size"
+  ]
+ },
+ "leefwijzevelden_per_soort": {
+  "sp045": [
+   "broods",
+   "migration",
+   "months",
+   "nest",
+   "period"
+  ],
+  "sp046": [
+   "broods",
+   "migration",
+   "months",
+   "period"
+  ],
+  "sp047": [
+   "eggs",
+   "fledging",
+   "incubation",
+   "migration",
+   "months",
+   "nest",
+   "period"
+  ],
+  "sp044": [
+   "behaviour",
+   "broods",
+   "diet",
+   "eggs",
+   "fledging",
+   "incubation",
+   "migration",
+   "months",
+   "nest",
+   "period"
+  ]
+ }
+}

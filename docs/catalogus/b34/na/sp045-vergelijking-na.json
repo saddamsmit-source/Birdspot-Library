@@ -1,0 +1,446 @@
+{
+ "sp045>sp046-320": {
+  "route": "soortkaart Merel: knop \"Foto ontbreekt Vergelijk met Zanglijster Foto’s\"",
+  "eerste_suggestie_id": "sp046",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zanglijster Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "MerelTurdus merula",
+   "ZanglijsterTurdus philomelos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Merel Zanglijster Grondkleur borst Overwegend bruin Veel lichter/crème met contrasterende vlekken Borsttekening Minder regelmatige vlekking op bruine grond Vaak donkere, pijlpuntige vlekken Bouw Relatief groot, langere staart Compacter, kortere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Merel Zanglijster Borst en buik Bruin met een lichtere, getekende borst Licht met duidelijke donkere vlekken Staart Relatief lang Relatief kort Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Merel Zanglijster Grondkleur borst Overwegend bruin Veel lichter/crème met contrasterende vlekken Borsttekening Minder regelmatige vlekking op bruine grond Vaak donkere, pijlpuntige vlekken Bouw Relatief groot, langere staart Compacter, kortere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Merel Zanglijster Grondkleur borst Overwegend bruin Veel lichter/crème met contrasterende vlekken Borsttekening Minder regelmatige vlekking op bruine grond Vaak donkere, pijlpuntige vlekken Bouw Relatief groot, langere staart Compacter, kortere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Merel Zanglijster Borst en buik Bruin met een lichtere, getekende borst Licht met duidelijke donkere vlekken Staart Relatief lang Relatief kort Kijk bij een bruine vogel naar de grondkleur onder de vlekken. Ook een jonge Merel kan sterk gevlekt zijn. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp046>sp045-320": {
+  "route": "soortkaart Zanglijster: knop \"Foto ontbreekt Vergelijk met Grote Lijster Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Merel",
+  "eerste_suggestie_id": "sp049",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Lijster Foto’s",
+  "kiezer_top8": [
+   "sp047",
+   "sp045",
+   "sp048",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "ZanglijsterTurdus philomelos",
+   "MerelTurdus merula"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Zanglijster Merel Grondkleur borst Veel lichter/crème met contrasterende vlekken Overwegend bruin Borsttekening Vaak donkere, pijlpuntige vlekken Minder regelmatige vlekking op bruine grond Bouw Compacter, kortere staart Relatief groot, langere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Merel Borst en buik Licht met duidelijke donkere vlekken Bruin met een lichtere, getekende borst Staart Relatief kort Relatief lang Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Zanglijster Merel Grondkleur borst Veel lichter/crème met contrasterende vlekken Overwegend bruin Borsttekening Vaak donkere, pijlpuntige vlekken Minder regelmatige vlekking op bruine grond Bouw Compacter, kortere staart Relatief groot, langere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Merel Grondkleur borst Veel lichter/crème met contrasterende vlekken Overwegend bruin Borsttekening Vaak donkere, pijlpuntige vlekken Minder regelmatige vlekking op bruine grond Bouw Compacter, kortere staart Relatief groot, langere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Merel Borst en buik Licht met duidelijke donkere vlekken Bruin met een lichtere, getekende borst Staart Relatief kort Relatief lang Kijk bij een bruine vogel naar de grondkleur onder de vlekken. Ook een jonge Merel kan sterk gevlekt zijn. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp045>sp112-320": {
+  "route": "soortkaart Merel: knop \"Foto ontbreekt Vergelijk met Zanglijster Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Spreeuw",
+  "eerste_suggestie_id": "sp046",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zanglijster Foto’s",
+  "kiezer_top8": [
+   "sp112",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "MerelTurdus merula",
+   "SpreeuwSturnus vulgaris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Merel Spreeuw Kenmerk Langere staart. Korte staart en spitse snavel. Kenmerk Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Het donkere kleed heeft vaak metaalglans of lichte spikkels. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Merel Spreeuw Kenmerk Langere staart. Korte staart en spitse snavel. Kenmerk Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Het donkere kleed heeft vaak metaalglans of lichte spikkels. Vergelijk staartlengte en oogring. Tegenlicht kan de glans van een Spreeuw verhullen. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Merel Spreeuw Kenmerk Langere staart. Korte staart en spitse snavel. Kenmerk Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Het donkere kleed heeft vaak metaalglans of lichte spikkels. Vergelijk staartlengte en oogring. Tegenlicht kan de glans van een Spreeuw verhullen. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Merel Spreeuw Kenmerk Langere staart. Korte staart en spitse snavel. Kenmerk Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Het donkere kleed heeft vaak metaalglans of lichte spikkels. Vergelijk staartlengte en oogring. Tegenlicht kan de glans van een Spreeuw verhullen. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring.",
+    "rijen": 3
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Merel Spreeuw Kenmerk Langere staart. Korte staart en spitse snavel. Kenmerk Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Het donkere kleed heeft vaak metaalglans of lichte spikkels. Vergelijk staartlengte en oogring. Tegenlicht kan de glans van een Spreeuw verhullen. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp112>sp045-320": {
+  "route": "soortkaart Spreeuw: knop \"Foto ontbreekt Vergelijk met Merel Foto’s\"",
+  "eerste_suggestie_id": "sp045",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Merel Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "SpreeuwSturnus vulgaris",
+   "MerelTurdus merula"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Spreeuw Merel Kenmerk Korte staart en spitse snavel. Langere staart. Kenmerk Het donkere kleed heeft vaak metaalglans of lichte spikkels. Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Spreeuw Merel Kenmerk Korte staart en spitse snavel. Langere staart. Kenmerk Het donkere kleed heeft vaak metaalglans of lichte spikkels. Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Vergelijk staartlengte en oogring. Tegenlicht kan de glans van een Spreeuw verhullen. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Spreeuw Merel Kenmerk Korte staart en spitse snavel. Langere staart. Kenmerk Het donkere kleed heeft vaak metaalglans of lichte spikkels. Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Vergelijk staartlengte en oogring. Tegenlicht kan de glans van een Spreeuw verhullen. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Spreeuw Merel Kenmerk Korte staart en spitse snavel. Langere staart. Kenmerk Het donkere kleed heeft vaak metaalglans of lichte spikkels. Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Vergelijk staartlengte en oogring. Tegenlicht kan de glans van een Spreeuw verhullen. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels.",
+    "rijen": 3
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Spreeuw Merel Kenmerk Korte staart en spitse snavel. Langere staart. Kenmerk Het donkere kleed heeft vaak metaalglans of lichte spikkels. Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Vergelijk staartlengte en oogring. Tegenlicht kan de glans van een Spreeuw verhullen. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp045>sp046-390": {
+  "route": "soortkaart Merel: knop \"Foto ontbreekt Vergelijk met Zanglijster Foto’s\"",
+  "eerste_suggestie_id": "sp046",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zanglijster Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "MerelTurdus merula",
+   "ZanglijsterTurdus philomelos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Merel Zanglijster Grondkleur borst Overwegend bruin Veel lichter/crème met contrasterende vlekken Borsttekening Minder regelmatige vlekking op bruine grond Vaak donkere, pijlpuntige vlekken Bouw Relatief groot, langere staart Compacter, kortere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Merel Zanglijster Borst en buik Bruin met een lichtere, getekende borst Licht met duidelijke donkere vlekken Staart Relatief lang Relatief kort Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Merel Zanglijster Grondkleur borst Overwegend bruin Veel lichter/crème met contrasterende vlekken Borsttekening Minder regelmatige vlekking op bruine grond Vaak donkere, pijlpuntige vlekken Bouw Relatief groot, langere staart Compacter, kortere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Merel Zanglijster Grondkleur borst Overwegend bruin Veel lichter/crème met contrasterende vlekken Borsttekening Minder regelmatige vlekking op bruine grond Vaak donkere, pijlpuntige vlekken Bouw Relatief groot, langere staart Compacter, kortere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Merel Zanglijster Borst en buik Bruin met een lichtere, getekende borst Licht met duidelijke donkere vlekken Staart Relatief lang Relatief kort Kijk bij een bruine vogel naar de grondkleur onder de vlekken. Ook een jonge Merel kan sterk gevlekt zijn. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp046>sp045-390": {
+  "route": "soortkaart Zanglijster: knop \"Foto ontbreekt Vergelijk met Grote Lijster Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Merel",
+  "eerste_suggestie_id": "sp049",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grote Lijster Foto’s",
+  "kiezer_top8": [
+   "sp047",
+   "sp045",
+   "sp048",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "ZanglijsterTurdus philomelos",
+   "MerelTurdus merula"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Zanglijster Merel Grondkleur borst Veel lichter/crème met contrasterende vlekken Overwegend bruin Borsttekening Vaak donkere, pijlpuntige vlekken Minder regelmatige vlekking op bruine grond Bouw Compacter, kortere staart Relatief groot, langere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Zanglijster Merel Borst en buik Licht met duidelijke donkere vlekken Bruin met een lichtere, getekende borst Staart Relatief kort Relatief lang Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Zanglijster Merel Grondkleur borst Veel lichter/crème met contrasterende vlekken Overwegend bruin Borsttekening Vaak donkere, pijlpuntige vlekken Minder regelmatige vlekking op bruine grond Bouw Compacter, kortere staart Relatief groot, langere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Merel Grondkleur borst Veel lichter/crème met contrasterende vlekken Overwegend bruin Borsttekening Vaak donkere, pijlpuntige vlekken Minder regelmatige vlekking op bruine grond Bouw Compacter, kortere staart Relatief groot, langere staart Bij verse juvenielen kunnen patronen overlappen. Kijk naar volledige vogel, grondkleur en staart, niet naar één enkel vlekje. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Zanglijster Merel Borst en buik Licht met duidelijke donkere vlekken Bruin met een lichtere, getekende borst Staart Relatief kort Relatief lang Kijk bij een bruine vogel naar de grondkleur onder de vlekken. Ook een jonge Merel kan sterk gevlekt zijn. Bij een bruine Merel zijn borst en buik donkerder en is de staart relatief langer. Kijk bij een bruine vogel naar de grondkleur van de buik en de relatieve staartlengte.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp045>sp112-390": {
+  "route": "soortkaart Merel: knop \"Foto ontbreekt Vergelijk met Zanglijster Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Spreeuw",
+  "eerste_suggestie_id": "sp046",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zanglijster Foto’s",
+  "kiezer_top8": [
+   "sp112",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "MerelTurdus merula",
+   "SpreeuwSturnus vulgaris"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Merel Spreeuw Kenmerk Langere staart. Korte staart en spitse snavel. Kenmerk Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Het donkere kleed heeft vaak metaalglans of lichte spikkels. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Merel Spreeuw Kenmerk Langere staart. Korte staart en spitse snavel. Kenmerk Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Het donkere kleed heeft vaak metaalglans of lichte spikkels. Vergelijk staartlengte en oogring. Tegenlicht kan de glans van een Spreeuw verhullen. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Merel Spreeuw Kenmerk Langere staart. Korte staart en spitse snavel. Kenmerk Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Het donkere kleed heeft vaak metaalglans of lichte spikkels. Vergelijk staartlengte en oogring. Tegenlicht kan de glans van een Spreeuw verhullen. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Merel Spreeuw Kenmerk Langere staart. Korte staart en spitse snavel. Kenmerk Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Het donkere kleed heeft vaak metaalglans of lichte spikkels. Vergelijk staartlengte en oogring. Tegenlicht kan de glans van een Spreeuw verhullen. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring.",
+    "rijen": 3
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Merel Spreeuw Kenmerk Langere staart. Korte staart en spitse snavel. Kenmerk Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Het donkere kleed heeft vaak metaalglans of lichte spikkels. Vergelijk staartlengte en oogring. Tegenlicht kan de glans van een Spreeuw verhullen. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp112>sp045-390": {
+  "route": "soortkaart Spreeuw: knop \"Foto ontbreekt Vergelijk met Merel Foto’s\"",
+  "eerste_suggestie_id": "sp045",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Merel Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "SpreeuwSturnus vulgaris",
+   "MerelTurdus merula"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Spreeuw Merel Kenmerk Korte staart en spitse snavel. Langere staart. Kenmerk Het donkere kleed heeft vaak metaalglans of lichte spikkels. Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Spreeuw Merel Kenmerk Korte staart en spitse snavel. Langere staart. Kenmerk Het donkere kleed heeft vaak metaalglans of lichte spikkels. Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Vergelijk staartlengte en oogring. Tegenlicht kan de glans van een Spreeuw verhullen. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Spreeuw Merel Kenmerk Korte staart en spitse snavel. Langere staart. Kenmerk Het donkere kleed heeft vaak metaalglans of lichte spikkels. Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Vergelijk staartlengte en oogring. Tegenlicht kan de glans van een Spreeuw verhullen. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Spreeuw Merel Kenmerk Korte staart en spitse snavel. Langere staart. Kenmerk Het donkere kleed heeft vaak metaalglans of lichte spikkels. Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Vergelijk staartlengte en oogring. Tegenlicht kan de glans van een Spreeuw verhullen. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels.",
+    "rijen": 3
+   },
+   {
+    "rol": "Mannetje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Spreeuw Merel Kenmerk Korte staart en spitse snavel. Langere staart. Kenmerk Het donkere kleed heeft vaak metaalglans of lichte spikkels. Het mannetje is effen zwart, met een opvallende gele tot oranje oogring. Vergelijk staartlengte en oogring. Tegenlicht kan de glans van een Spreeuw verhullen. Een donkere Spreeuw kan op een Merel lijken. Vergelijk staart, glans en oogring. Een Spreeuw kan ook donker zijn en in de broedtijd een gele snavel hebben. Let op glans en eventuele lichte spikkels.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

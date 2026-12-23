@@ -1231,8 +1231,8 @@ const DATA = {
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/merel",
    "edition": "Online geraadpleegd 11-11-2026",
    "scope": "Nederland",
-   "confirms": "kleed, jeugdkleed, zang, leefgebied, broeden en maten",
-   "checked": "2026-11-11",
+   "confirms": "herkenning, lengte, spanwijdte, broeden, trek, aantallen, trend (B34)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -1242,8 +1242,8 @@ const DATA = {
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/zanglijster",
    "edition": "Online geraadpleegd 11-11-2026",
    "scope": "Nederland",
-   "confirms": "borstvlekken, zang, leefgebied en voedsel",
-   "checked": "2026-11-11",
+   "confirms": "herkenning, lengte, broeden, trek, aantallen, trend (B34)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -1253,8 +1253,8 @@ const DATA = {
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/kramsvogel",
    "edition": "Online geraadpleegd 11-11-2026",
    "scope": "Nederland",
-   "confirms": "kleed, vluchtkenmerken, leefgebied, maten en roep",
-   "checked": "2026-11-11",
+   "confirms": "herkenning, lengte, broeden, trek, aantallen, trend (B34)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -1275,8 +1275,8 @@ const DATA = {
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/koperwiek",
    "edition": "Online geraadpleegd 11-11-2026",
    "scope": "Nederland",
-   "confirms": "herkenning, vluchtroep, lengte, winterhabitat en Nederlandse broedstatus",
-   "checked": "2026-11-11",
+   "confirms": "herkenning, lengte, trek, aantallen, trend (B34)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -1308,8 +1308,8 @@ const DATA = {
    "url": "https://blascozumeta.com/specie_files/11870_Turdus_merula_E.pdf",
    "edition": "Online geraadpleegd 11-11-2026",
    "scope": "Europa",
-   "confirms": "juveniele veertekening, geslacht en snavelkleur",
-   "checked": "2026-11-11",
+   "confirms": "lengte 24–26 cm, geslacht, leeftijd, rui (B34)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Javier Blasco-Zumeta & Gerd-Michael Heinze"
   },
@@ -1319,8 +1319,8 @@ const DATA = {
    "url": "https://blascozumeta.com/specie_files/12000_ENG_Turdus_philomelos_aranzadi.pdf",
    "edition": "Online geraadpleegd 11-11-2026",
    "scope": "Europa",
-   "confirms": "lengte, ondervleugeldekveren, juveniel en gelijk verenkleed van beide geslachten",
-   "checked": "2026-11-11",
+   "confirms": "lengte, ondervleugel, geslacht, leeftijd, rui (B34)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Javier Blasco-Zumeta & Gerd-Michael Heinze"
   },
@@ -1330,8 +1330,8 @@ const DATA = {
    "url": "https://blascozumeta.com/specie_files/11980_ENG_Turdus_pilaris_aranzadi.pdf",
    "edition": "Online geraadpleegd 11-11-2026",
    "scope": "Europa",
-   "confirms": "overlap van geslachtskenmerken en rui",
-   "checked": "2026-11-11",
+   "confirms": "lengte 25–26 cm, geslacht, leeftijd, rui (B34)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Javier Blasco-Zumeta & Gerd-Michael Heinze"
   },
@@ -1341,8 +1341,8 @@ const DATA = {
    "url": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130874",
    "edition": "Online geraadpleegd 11-11-2026",
    "scope": "Europa",
-   "confirms": "ondervleugel, jeugdkleed, staart en voedsel",
-   "checked": "2026-11-11",
+   "confirms": "kleed, juveniel, ondervleugel, staart, voedsel (B34)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Naturalis Biodiversity Center"
   },
@@ -1352,8 +1352,8 @@ const DATA = {
    "url": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130873",
    "edition": "Online geraadpleegd 11-11-2026",
    "scope": "Europa",
-   "confirms": "kleurcontrast, juveniel, stuit en ondervleugel",
-   "checked": "2026-11-11",
+   "confirms": "kleed volwassen en juveniel, ondervleugel, roep (B34)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Naturalis Biodiversity Center"
   },
@@ -1374,8 +1374,8 @@ const DATA = {
    "url": "https://stats.sovon.nl/stats/soort/11980?language=dutch",
    "edition": "Online geraadpleegd 11-11-2026",
    "scope": "Nederland",
-   "confirms": "zeer schaarse broedvogel, wintergast, doortrekker en Rode Lijst",
-   "checked": "2026-11-11",
+   "confirms": "aantallen, trends, Rode Lijst Gevoelig, broedbiologie, verspreiding (B34)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -1385,8 +1385,8 @@ const DATA = {
    "url": "https://stats.sovon.nl/stats/soort/12000?language=dutch",
    "edition": "Online geraadpleegd 11-11-2026",
    "scope": "Nederland",
-   "confirms": "broedvogel, overwintering en doortrek",
-   "checked": "2026-11-11",
+   "confirms": "aantallen, trends, broedbiologie, verspreiding (B34)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -1396,8 +1396,8 @@ const DATA = {
    "url": "https://www.blascozumeta.com/specie_files/12010_ENG_Turdus_iliacus_aranzadi.pdf",
    "edition": "Online geraadpleegd 11-11-2026",
    "scope": "Europa",
-   "confirms": "geslacht, vergelijking met Zanglijster en Kramsvogel, rui",
-   "checked": "2026-11-11",
+   "confirms": "lengte 20–22 cm, geslacht, leeftijd, rui (B34)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Javier Blasco-Zumeta & Gerd-Michael Heinze"
   },
@@ -2816,8 +2816,8 @@ const DATA = {
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/ringmus",
    "edition": "Online bron",
    "scope": "Nederland",
-   "confirms": "Herkenning, geluid, leefgebied en leefwijze",
-   "checked": "2026-11-16",
+   "confirms": "herkenning, lengte 12,5–14 cm, broeden, trek, aantallen, trend (B34)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -2827,8 +2827,8 @@ const DATA = {
    "url": "https://www.blascozumeta.com/specie_files/15980_ENG_Passer_montanus_aranzadi.pdf",
    "edition": "Online bron",
    "scope": "Europa",
-   "confirms": "Veldkenmerken, leeftijd, geslacht en lengte",
-   "checked": "2026-11-12",
+   "confirms": "lengte, geslacht, leeftijd, rui (B34)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Blasco-Zumeta & Heinze"
   },
@@ -2838,8 +2838,8 @@ const DATA = {
    "url": "https://stats.sovon.nl/stats/soort/15980/",
    "edition": "Online bron",
    "scope": "Nederland",
-   "confirms": "Verspreiding en seizoensvoorkomen",
-   "checked": "2026-11-12",
+   "confirms": "aantallen, trends, Rode Lijst Gevoelig, broedbiologie, verspreiding (B34)",
+   "checked": "2026-12-23",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -6173,6 +6173,116 @@ const DATA = {
    "scope": "Hongarije",
    "confirms": "lengte 14–15 cm; spanwijdte 21–26 cm; gewicht mannetje en vrouwtje 24–38 g",
    "checked": "2026-12-22",
+   "certainty": "middel",
+   "publisher": "MME BirdLife Hungary"
+  },
+  "NAT_RINGMUS": {
+   "register": "EU",
+   "label": "Naturalis — Ringmus (Birds of Europe)",
+   "url": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=131006",
+   "edition": "online bron, geraadpleegd 23-12-2026 (B34)",
+   "scope": "Europa",
+   "confirms": "lengte 14 cm; geslachten gelijk; juveniel iets valer; nekring, wangvlek, bef",
+   "checked": "2026-12-23",
+   "certainty": "hoog",
+   "publisher": "Naturalis Biodiversity Center"
+  },
+  "MME_RINGMUS": {
+   "register": "EU · Hongarije",
+   "label": "MME — Mezei veréb (Passer montanus)",
+   "url": "https://mme.hu/en/magyarorszagmadarai/madaradatbazis-pasmon",
+   "edition": "online bron, geraadpleegd 23-12-2026 (B34)",
+   "scope": "Hongarije",
+   "confirms": "lengte 14 cm; spanwijdte 20–22 cm; gewicht man 19–29 g, vrouw 18–27 g",
+   "checked": "2026-12-23",
+   "certainty": "middel",
+   "publisher": "MME BirdLife Hungary"
+  },
+  "SOV_MEREL": {
+   "register": "NL01",
+   "label": "Sovon — Merel",
+   "url": "https://stats.sovon.nl/stats/soort/11870",
+   "edition": "online bron, geraadpleegd 23-12-2026 (B34)",
+   "scope": "Nederland",
+   "confirms": "aantallen, broedvogel- en wintertrend, broedbiologie, verspreiding",
+   "checked": "2026-12-23",
+   "certainty": "hoog",
+   "publisher": "Sovon Vogelonderzoek Nederland"
+  },
+  "NAT_MEREL": {
+   "register": "EU",
+   "label": "Naturalis — Merel (Birds of Europe)",
+   "url": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130872",
+   "edition": "online bron, geraadpleegd 23-12-2026 (B34)",
+   "scope": "Europa",
+   "confirms": "lengte 25 cm; kleed man, vrouw en juveniel; roep",
+   "checked": "2026-12-23",
+   "certainty": "hoog",
+   "publisher": "Naturalis Biodiversity Center"
+  },
+  "MME_MEREL": {
+   "register": "EU · Hongarije",
+   "label": "MME — Fekete rigó (Turdus merula)",
+   "url": "https://mme.hu/en/magyarorszagmadarai/madaradatbazis-turmer",
+   "edition": "online bron, geraadpleegd 23-12-2026 (B34)",
+   "scope": "Hongarije",
+   "confirms": "lengte 24–25 cm; spanwijdte 34–38 cm; gewicht 80–125 g",
+   "checked": "2026-12-23",
+   "certainty": "middel",
+   "publisher": "MME BirdLife Hungary"
+  },
+  "MME_ZANGL": {
+   "register": "EU · Hongarije",
+   "label": "MME — Énekes rigó (Turdus philomelos)",
+   "url": "https://mme.hu/en/magyarorszagmadarai/madaradatbazis-turphi",
+   "edition": "online bron, geraadpleegd 23-12-2026 (B34)",
+   "scope": "Hongarije",
+   "confirms": "lengte 23 cm; spanwijdte 33–36 cm; gewicht 65–100 g",
+   "checked": "2026-12-23",
+   "certainty": "middel",
+   "publisher": "MME BirdLife Hungary"
+  },
+  "MME_KRAM": {
+   "register": "EU · Hongarije",
+   "label": "MME — Fenyőrigó (Turdus pilaris)",
+   "url": "https://mme.hu/en/magyarorszagmadarai/madaradatbazis-turpil",
+   "edition": "online bron, geraadpleegd 23-12-2026 (B34)",
+   "scope": "Hongarije",
+   "confirms": "lengte 25–26 cm; spanwijdte 39–42 cm; gewicht 80–120 g",
+   "checked": "2026-12-23",
+   "certainty": "middel",
+   "publisher": "MME BirdLife Hungary"
+  },
+  "SOV_KOPER": {
+   "register": "NL01",
+   "label": "Sovon — Koperwiek",
+   "url": "https://stats.sovon.nl/stats/soort/12010",
+   "edition": "online bron, geraadpleegd 23-12-2026 (B34)",
+   "scope": "Nederland",
+   "confirms": "winteraantallen, doortrek, wintertrend, geen broedaanwijzingen, trekperioden",
+   "checked": "2026-12-23",
+   "certainty": "hoog",
+   "publisher": "Sovon Vogelonderzoek Nederland"
+  },
+  "NAT_KOPER": {
+   "register": "EU",
+   "label": "Naturalis — Koperwiek (Birds of Europe)",
+   "url": "https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130875",
+   "edition": "online bron, geraadpleegd 23-12-2026 (B34)",
+   "scope": "Europa",
+   "confirms": "lengte 21 cm; wenkbrauw, borst, oranjerode flanken en ondervleugel; roep",
+   "checked": "2026-12-23",
+   "certainty": "hoog",
+   "publisher": "Naturalis Biodiversity Center"
+  },
+  "MME_KOPER": {
+   "register": "EU · Hongarije",
+   "label": "MME — Szőlőrigó (Turdus iliacus)",
+   "url": "https://mme.hu/en/magyarorszagmadarai/madaradatbazis-turili",
+   "edition": "online bron, geraadpleegd 23-12-2026 (B34)",
+   "scope": "Hongarije",
+   "confirms": "lengte 21 cm; spanwijdte 33–34 cm; gewicht 50–75 g",
+   "checked": "2026-12-23",
    "certainty": "middel",
    "publisher": "MME BirdLife Hungary"
   }
@@ -15650,10 +15760,11 @@ const DATA = {
   },
   "sp045": {
    "summary": {
-    "text": "Bij de volwassen man vallen het zwarte kleed en de gele tot oranje snavel op. Het vrouwtje is bruin. Een juveniel lijkt op het vrouwtje en heeft vaak meer vlekjes op rug en vleugels.",
+    "text": "Bij de volwassen man vallen het zwarte kleed, de gele tot oranje snavel en de gele oogring op. Het vrouwtje is donkerbruin met een lichte keel. Een juveniel lijkt op het vrouwtje, maar is roodbruiner en sterker gevlekt, ook op rug en vleugels.",
     "sources": [
      "VB_MEREL",
-     "BZH_MEREL"
+     "BZH_MEREL",
+     "NAT_MEREL"
     ]
    },
    "keyMarks": [
@@ -15673,9 +15784,10 @@ const DATA = {
      "reliability": "ondersteunend"
     },
     {
-     "text": "Juveniel vaak warmer bruin met lichte vlekjes en strepen op rug en vleugels.",
+     "text": "Juveniel roodbruiner dan het vrouwtje, met lichte vlekjes en lichte toppen op rug en vleugeldekveren.",
      "sources": [
-      "BZH_MEREL"
+      "BZH_MEREL",
+      "NAT_MEREL"
      ],
      "reliability": "ondersteunend"
     },
@@ -15735,9 +15847,23 @@ const DATA = {
    ],
    "detail": [
     {
+     "text": "Jonge mannetjes hebben een donkerdere snavel dan oude; veel juvenielen zijn niet betrouwbaar op geslacht te brengen.",
+     "sources": [
+      "BZH_MEREL"
+     ],
+     "topic": "geslacht"
+    },
+    {
      "text": "In de herfst gaan jonge vogels meer op volwassen vogels lijken.",
      "sources": [
       "VB_MEREL",
+      "BZH_MEREL"
+     ],
+     "topic": "leeftijd"
+    },
+    {
+     "text": "Eerstejaars vogels tonen een ruigrens tussen nieuwe, donkere dekveren en bruinere, versleten juveniele slagpennen; de snavel blijft vaak tot ongeveer december donker. Volwassen vogels hebben geen ruigrens.",
+     "sources": [
       "BZH_MEREL"
      ],
      "topic": "leeftijd"
@@ -15754,18 +15880,45 @@ const DATA = {
     }
    ],
    "basis": {
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 24–27 cm",
+      "values": [
+       {
+        "source": "VB_MEREL",
+        "min": 23.5,
+        "max": 29
+       },
+       {
+        "source": "BZH_MEREL",
+        "min": 24,
+        "max": 26
+       },
+       {
+        "source": "MME_MEREL",
+        "min": 24,
+        "max": 25
+       }
+      ],
+      "note": "Afgeronde onder- en bovengrens op basis van de bronwaarden (§1.1)."
+     }
+    ],
     "size": {
-     "text": "Vogelbescherming geeft 23,5–29 cm lichaamslengte en 34–38 cm spanwijdte.",
+     "text": "Vogelbescherming en MME geven allebei 34–38 cm spanwijdte.",
      "sources": [
-      "VB_MEREL"
+      "VB_MEREL",
+      "MME_MEREL"
      ]
     }
    },
    "habitat": [
     {
-     "text": "Onder meer tuinen, parken, houtwallen en bossen.",
+     "text": "Broedt overal waar bomen of struiken staan; het talrijkst in groene woonwijken, agrarisch land met veel heggen, randen van gevarieerd loofbos en vochtige bossen met ondergroei.",
      "sources": [
-      "VB_MEREL"
+      "VB_MEREL",
+      "SOV_MEREL"
      ],
      "kind": "nederland"
     }
@@ -15777,6 +15930,22 @@ const DATA = {
       "VB_MEREL"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "500.000–900.000 broedparen (2018–2020); in de winter 2–3 miljoen vogels (2012/13–2014/15) en als doortrekker meer dan 1 miljoen (2007/08–2011/12). Niet op de Rode Lijst.",
+     "sources": [
+      "SOV_MEREL",
+      "VB_MEREL"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1990 een toename van minder dan 5% per jaar, de laatste twaalf jaar een afname van minder dan 5% per jaar. In 2017–2019 daalde de stand met bijna een derde, waarschijnlijk door het usutuvirus; vanaf 2020 licht herstel. Wintervogels: sinds 1980 een afname, de laatste twaalf jaar meer dan 5% per jaar.",
+     "sources": [
+      "SOV_MEREL",
+      "VB_MEREL"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
@@ -15791,7 +15960,9 @@ const DATA = {
    ],
    "discrepancies": [],
    "open": [
-    "De vluchtopname is echt, maar de staart is deels afgedekt en de vleugels zijn niet overal scherp. De foto staat als voorlopig."
+    "De vluchtopname is echt, maar de staart is deels afgedekt en de vleugels zijn niet overal scherp. De foto staat als voorlopig.",
+    "Broedperiode: Vogelbescherming noemt eind maart tot juli, Sovon eileg eind maart tot augustus; de app volgt Sovon (mrt–aug).",
+    "Lengte volgt het gemiddelde van Vogelbescherming (23,5–29), BZH (24–26) en MME (24–25); Naturalis geeft één waarde (25 cm)."
    ]
   },
   "sp046": {
@@ -15909,6 +16080,13 @@ const DATA = {
       "NAT_ZANGL"
      ],
      "topic": "leeftijd"
+    },
+    {
+     "text": "Eerstejaars vogels tonen een ruigrens tussen nieuwe binnenste grote dekveren met afgeronde lichte toppen en oude juveniele dekveren met driehoekige toppen; de juveniele staartpennen zijn zeer spits.",
+     "sources": [
+      "BZH_ZANGL"
+     ],
+     "topic": "leeftijd"
     }
    ],
    "voice": [
@@ -15922,17 +16100,32 @@ const DATA = {
     }
    ],
    "basis": {
-    "size": {
-     "text": "Blasco-Zumeta en Heinze geven 20–22 cm lichaamslengte.",
-     "sources": [
-      "BZH_ZANGL"
-     ]
-    }
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 20–22 cm",
+      "values": [
+       {
+        "source": "VB_ZANGL",
+        "min": 20,
+        "max": 22
+       },
+       {
+        "source": "BZH_ZANGL",
+        "min": 20,
+        "max": 22
+       }
+      ],
+      "note": "Beide bronnen geven hetzelfde bereik; Naturalis en MME geven één waarde (23 cm)."
+     }
+    ]
    },
    "habitat": [
     {
-     "text": "Bossen, parken en tuinen met bomen en lage begroeiing.",
+     "text": "Broedt bijna overal waar genoeg bomen en struiken staan; het talrijkst in gevarieerd loofbos, jonge aanplant en groene stadswijken. Op droge zandgronden veel minder.",
      "sources": [
+      "SOV_ZANGL",
       "VB_ZANGL",
       "NAT_ZANGL"
      ],
@@ -15946,6 +16139,22 @@ const DATA = {
       "SOV_ZANGL"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "100.000–170.000 broedparen (2018–2020); in de winter 5.000–12.000 vogels (2012/13–2014/15) en als doortrekker 50.000–200.000 (2007/08–2011/12). Niet op de Rode Lijst.",
+     "sources": [
+      "SOV_ZANGL",
+      "VB_ZANGL"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1990 een toename van minder dan 5% per jaar, de laatste twaalf jaar een afname van minder dan 5% per jaar; strenge winters veroorzaken tijdelijke dalingen. Wintervogels: sinds 1980 een afname, de laatste twaalf jaar geen significante verandering.",
+     "sources": [
+      "SOV_ZANGL",
+      "VB_ZANGL"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
@@ -15956,10 +16165,21 @@ const DATA = {
       "NAT_ZANGL"
      ],
      "kind": "voedsel"
+    },
+    {
+     "text": "De meeste Nederlandse broedvogels trekken vanaf september naar Frankrijk, Spanje en Zuid-Engeland; de terugtrek begint eind februari.",
+     "sources": [
+      "VB_ZANGL"
+     ],
+     "kind": "trek"
     }
    ],
    "discrepancies": [],
-   "open": []
+   "open": [
+    "Spanwijdte (33–36 cm) en gewicht (65–100 g) volgen alleen MME BirdLife Hungary; het eerdere gewicht 55–100 g had geen bron. Een tweede uitgever volgens KV-13 ontbreekt.",
+    "Status 'Standvogel, ook doortrekker' en categorie standvogel passen slecht bij Vogelbescherming: de meeste broedvogels trekken weg. Herziening via apply_status.py vraagt een apart besluit.",
+    "Aantal broedsels: Vogelbescherming 'tot drie', Sovon 'twee'; app toont '2, soms 3'. Eieren: Vogelbescherming 3–5, Sovon meestal 4–5 (app)."
+   ]
   },
   "sp047": {
    "summary": {
@@ -16065,6 +16285,13 @@ const DATA = {
       "BZH_KRAM"
      ],
      "topic": "geslacht"
+    },
+    {
+     "text": "Eerstejaars vogels tonen een ruigrens in de kastanjebruine binnenste grote dekveren; de behouden juveniele dekveren zijn korter en valer met resten van witte toppen, en de staartpennen zijn spits. Volwassen vogels hebben geen ruigrens en afgeronde staartpennen.",
+     "sources": [
+      "BZH_KRAM"
+     ],
+     "topic": "leeftijd"
     }
    ],
    "voice": [
@@ -16088,9 +16315,10 @@ const DATA = {
    },
    "habitat": [
     {
-     "text": "Zoekt in de winter onder meer voedsel op grasland en in boomgaarden.",
+     "text": "Zoekt in de winter onder meer voedsel op grasland, in boomgaarden en bij besdragende struiken in duinen en steden. Broedvogels zitten vooral in houtsingels, beekdalen, hoogstamboomgaarden en wilgenbossen.",
      "sources": [
-      "VB_KRAM"
+      "VB_KRAM",
+      "SOV_KRAM"
      ],
      "kind": "nederland"
     }
@@ -16103,6 +16331,21 @@ const DATA = {
       "VB_KRAM"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "10–25 broedparen (2018–2020), na een piek van 800–900 paren in de jaren tachtig; in de winter 200.000–500.000 vogels (2012/13–2014/15) en als doortrekker 200.000–1.000.000 (2007/08–2011/12). Als broedvogel op de Rode Lijst als Gevoelig.",
+     "sources": [
+      "SOV_KRAM",
+      "VB_KRAM"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1990 en de laatste twaalf jaar een afname van meer dan 5% per jaar (minstens een halvering in 15 jaar). Wintervogels: sinds 1980 en de laatste twaalf jaar een afname van minder dan 5% per jaar.",
+     "sources": [
+      "SOV_KRAM"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
@@ -16118,15 +16361,22 @@ const DATA = {
    "discrepancies": [
     {
      "field": "Lichaamslengte",
-     "app": "Bestaande kaartwaarde 25–27 cm.",
-     "source": "Vogelbescherming noemt 22–27 cm. Naturalis vermeldt één waarde van 26 cm. Twee vergelijkbare bronbereiken ontbreken.",
+     "app": "ca. 22–27 cm (Vogelbescherming), vastgelegd in de bestaande test test_guide_poses.mjs.",
+     "source": "BZH en MME geven 25–26 cm, Naturalis 26 cm. Gemiddeld volgens §1.1 zou dat ca. 24–26 cm opleveren.",
      "sources": [
       "VB_KRAM",
+      "BZH_KRAM",
+      "MME_KRAM",
       "NAT_KRAM"
      ]
     }
    ],
-   "open": []
+   "open": [
+    "Lengte: herziening naar ca. 24–26 cm (§1.1) vraagt een eigenaarbesluit, omdat test_guide_poses.mjs /22–27/ vastpint; tests blijven ongewijzigd.",
+    "Spanwijdte (39–42 cm) en gewicht (80–120 g) volgen alleen MME; het eerdere gewicht 80–130 g had geen tweede bron. Een tweede uitgever volgens KV-13 ontbreekt.",
+    "Status 'Wintergast · oktober–april' en maanden okt–apr: Vogelbescherming noemt najaarstrek vanaf september en voorjaarstrek tot begin mei. Herziening via apply_status.py vraagt een apart besluit.",
+    "Eieren: Vogelbescherming meestal 5–6, Sovon meestal 4–6 (app). Broedsels: Vogelbescherming 'vaak twee', Sovon één tot twee (app)."
+   ]
   },
   "sp048": {
    "summary": {
@@ -16232,6 +16482,13 @@ const DATA = {
       "BZH_KOPER"
      ],
      "topic": "vlucht"
+    },
+    {
+     "text": "Eerstejaars vogels tonen een ruigrens tussen vernieuwde en behouden juveniele grote dekveren met lichte toppen; niet-geruide tertials kunnen een lichte driehoekige top hebben en de staartpennen zijn spits. Volwassen vogels hebben gelijke dekveren zonder ruigrens en afgeronde staartpennen.",
+     "sources": [
+      "BZH_KOPER"
+     ],
+     "topic": "leeftijd"
     }
    ],
    "voice": [
@@ -16244,13 +16501,26 @@ const DATA = {
     }
    ],
    "basis": {
-    "size": {
-     "text": "Vogelbescherming geeft 19–23 cm lichaamslengte. Blasco-Zumeta en Heinze geven 20–22 cm.",
-     "sources": [
-      "VB_KOPER",
-      "BZH_KOPER"
-     ]
-    }
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 20–23 cm",
+      "values": [
+       {
+        "source": "VB_KOPER",
+        "min": 19,
+        "max": 23
+       },
+       {
+        "source": "BZH_KOPER",
+        "min": 20,
+        "max": 22
+       }
+      ],
+      "note": "Afgeronde onder- en bovengrens op basis van de bronwaarden (§1.1)."
+     }
+    ]
    },
    "habitat": [
     {
@@ -16269,6 +16539,22 @@ const DATA = {
       "SOV_KOPER_2023"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "Geen broedvogel; Sovon ziet geen broedaanwijzingen. In de winter 25.000–100.000 vogels (2012/13–2014/15) en als doortrekker 200.000–1.000.000 (2007/08–2011/12). Niet op de Rode Lijst.",
+     "sources": [
+      "SOV_KOPER",
+      "VB_KOPER"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Wintervogels: sinds 1980 een significante afname van minder dan 5% per jaar, de laatste twaalf jaar geen significante verandering. Vogelbescherming meldt een afname van overwinteraars, passend bij een Europese achteruitgang.",
+     "sources": [
+      "SOV_KOPER",
+      "VB_KOPER"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
@@ -16282,15 +16568,6 @@ const DATA = {
    ],
    "discrepancies": [
     {
-     "field": "Lichaamslengte",
-     "app": "19–23 cm, overeenkomstig de Nederlandse soortgids.",
-     "source": "Blasco-Zumeta en Heinze hanteren het smallere bereik 20–22 cm.",
-     "sources": [
-      "VB_KOPER",
-      "BZH_KOPER"
-     ]
-    },
-    {
      "field": "Nederlandse broedstatus",
      "app": "Aangepast naar Broedt niet in NL op basis van de soortgids. De territoriumwaarneming staat in het profiel.",
      "source": "Vogelbescherming classificeert de soort als geen Nederlandse broedvogel. Sovon vermeldt één territorium in 2023.",
@@ -16300,7 +16577,11 @@ const DATA = {
      ]
     }
    ],
-   "open": []
+   "open": [
+    "Spanwijdte (33–34 cm) en gewicht (50–75 g) alleen door MME bevestigd; een tweede uitgever volgens KV-13 ontbreekt.",
+    "Wintertrend: Sovon laatste twaalf jaar geen significante verandering, Vogelbescherming spreekt van een afname.",
+    "Maanden sep–mei: Sovon noemt aankomst eind september of begin oktober, voorjaarstrek tot half april en waarnemingen tussen half mei en begin september als zeer zeldzaam."
+   ]
   },
   "sp072": {
    "summary": {
@@ -21659,6 +21940,13 @@ const DATA = {
       "BZH_RINGMUS"
      ],
      "topic": "leeftijd"
+    },
+    {
+     "text": "Volwassen vogels hebben witte toppen aan de vleugeldekveren en zijn in de zomer versleten; na de volledige rui in de herfst is de leeftijd niet meer aan het kleed te zien.",
+     "sources": [
+      "BZH_RINGMUS"
+     ],
+     "topic": "leeftijd"
     }
    ],
    "voice": [
@@ -21710,6 +21998,21 @@ const DATA = {
       "SOV_RINGMUS"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "25.000–38.000 broedparen (2018–2020); in de winter 150.000–300.000 vogels (2012/13–2014/15) en als doortrekker 50.000–200.000 (2007/08–2011/12). Op de Rode Lijst als Gevoelig.",
+     "sources": [
+      "SOV_RINGMUS",
+      "VB_RINGMUS"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1990 een significante afname van minder dan 5% per jaar, de laatste twaalf jaar meer dan 5% per jaar (minstens een halvering in 15 jaar). Wintervogels: sinds 1980 en de laatste twaalf jaar een afname van meer dan 5% per jaar.",
+     "sources": [
+      "SOV_RINGMUS"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
@@ -21721,9 +22024,10 @@ const DATA = {
      "kind": "voedsel"
     },
     {
-     "text": "Broedt in holten, bijvoorbeeld in oude bomen of nestkasten.",
+     "text": "Broedt in holten, zoals boomholten, nestkasten en gebouwen, soms in de onderbouw van nesten van ooievaars, reigers of roofvogels; één tot drie broedsels per jaar.",
      "sources": [
-      "VB_RINGMUS"
+      "VB_RINGMUS",
+      "SOV_RINGMUS"
      ],
      "kind": "broeden"
     },
@@ -21736,7 +22040,11 @@ const DATA = {
     }
    ],
    "discrepancies": [],
-   "open": []
+   "open": [
+    "Gewicht (19–25 g) is verborgen; MME geeft 19–29 g (man) en 18–27 g (vrouw). Een tweede uitgever ontbreekt.",
+    "Vogelbescherming plaatst de soort algemeen op de Rode Lijst ('bedreigd of kwetsbaar'); Sovon geeft de categorie Gevoelig. De app volgt Sovon.",
+    "Broedgegevens: Vogelbescherming noemt 2–7 eieren, twee soms drie legsels en zowel 11–14 dagen als 'twee weken' broedduur; de app volgt Sovon (meestal 3–7 eieren, 11–14 dagen, één tot drie broedsels)."
+   ]
   },
   "sp049": {
    "summary": {
