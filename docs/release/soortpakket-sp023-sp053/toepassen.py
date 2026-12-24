@@ -7,8 +7,19 @@ app, repo = Path(sys.argv[1]), sys.argv[2]
 p = json.loads((Path(__file__).parent / 'pakket.json').read_text(encoding='utf-8'))
 sha = lambda b: hashlib.sha1(b).hexdigest()
 fout, plan = [], []
+def label(b, regels):
+    """IP-1: wijzigt alleen het onderwerplabel direct na de exact genoemde tekst."""
+    t = b.decode('utf-8')
+    for r in regels:
+        q, van = json.dumps(r['tekst'], ensure_ascii=False), f'"topic": "{r["van"]}"'
+        if t.count(q) != 1: raise SystemExit(f"STOP, niets geschreven: labeltekst {t.count(q)}x gevonden bij {r['soort']}")
+        i = t.index(q); j = t.find(van, i)
+        if j < 0 or '"text"' in t[i:j]: raise SystemExit(f"STOP, niets geschreven: label niet eenduidig bij {r['soort']}")
+        t = t[:j] + f'"topic": "{r["naar"]}"' + t[j + len(van):]
+    return t.encode('utf-8')
 for f, r in p['vervangen'].items():
     nieuw = subprocess.check_output(['git', '-C', repo, 'show', f"{p['catalogus_sha']}:{f}"])
+    if f in p.get('labels', {}): nieuw = label(nieuw, p['labels'][f])
     if sha(nieuw) != r['na_sha1']: fout.append(f'{f}: catalogusbron wijkt af')
     if not (app / f).exists(): fout.append(f'{f}: ontbreekt in de appboom'); continue
     h = sha((app / f).read_bytes())

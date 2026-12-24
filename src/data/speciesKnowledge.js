@@ -15702,7 +15702,7 @@ const DATA = {
      "sources": [
       "NAT_HUISMUS"
      ],
-     "topic": "seizoen"
+     "topic": "kleed"
     }
    ],
    "voice": [
@@ -23909,7 +23909,7 @@ const DATA = {
       "VB_APPELVINK",
       "NAT_APPELVINK"
      ],
-     "topic": "seizoen"
+     "topic": "bouw"
     }
    ],
    "voice": [
@@ -28064,7 +28064,7 @@ const DATA = {
       "VB_KNEU",
       "BZH_KNEU"
      ],
-     "topic": "seizoen"
+     "topic": "kleed"
     }
    ],
    "voice": [

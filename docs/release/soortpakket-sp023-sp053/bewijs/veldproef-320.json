@@ -124,8 +124,7 @@
   "controles": 35,
   "niet_zichtbaar": [
    "status",
-   "life.voice",
-   "profiel.detail.4"
+   "life.voice"
   ],
   "onterecht_zichtbaar": [],
   "paginafouten": [],
@@ -146,8 +145,7 @@
   "naam": "Appelvink",
   "controles": 30,
   "niet_zichtbaar": [
-   "life.voice",
-   "profiel.detail.4"
+   "life.voice"
   ],
   "onterecht_zichtbaar": [],
   "paginafouten": [],
@@ -168,8 +166,7 @@
   "naam": "Huismus",
   "controles": 32,
   "niet_zichtbaar": [
-   "life.voice",
-   "profiel.detail.3"
+   "life.voice"
   ],
   "onterecht_zichtbaar": [],
   "paginafouten": [],

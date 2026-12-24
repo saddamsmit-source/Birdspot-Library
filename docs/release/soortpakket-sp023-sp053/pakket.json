@@ -17,17 +17,19 @@
    }
   },
   "src/data/speciesKnowledge.js": {
-   "na_sha1": "da7640615ecf12d185cd2604460fe2f18fe53b27",
+   "na_sha1": "f8a8618123b6343039d64b3a26e01cec31355bea",
    "toegestaan_voor": {
     "live 1.27.233 / catalogus a916e24": "96c462000d52b6bfd2dac4273f3723a0fe131086",
-    "app 1.27.225 en 1.27.226": "7a1bccd48c285d61fb198448fd282ac94bdc8a14"
+    "app 1.27.225 en 1.27.226": "7a1bccd48c285d61fb198448fd282ac94bdc8a14",
+    "pakket eafe2ee, vóór IP-1": "da7640615ecf12d185cd2604460fe2f18fe53b27"
    }
   },
   "tools/kennisbaseline/knowledge.json": {
-   "na_sha1": "ac72e04887c3ee53eaa5778ca9b57a6007d9dbfb",
+   "na_sha1": "b73bebd82f670642ce26a93c7f78d2e20ceb1296",
    "toegestaan_voor": {
     "live 1.27.233 / catalogus a916e24": "2690185bcd59c75218d6ee7f4cd98cf1337b0b94",
-    "app 1.27.225 en 1.27.226": "8a21da6de809ba40f9c28311aff00d8e22da2e4f"
+    "app 1.27.225 en 1.27.226": "8a21da6de809ba40f9c28311aff00d8e22da2e4f",
+    "pakket eafe2ee, vóór IP-1": "ac72e04887c3ee53eaa5778ca9b57a6007d9dbfb"
    }
   },
   "tools/species/species_life.json": {
@@ -85,6 +87,48 @@
    {
     "oud": "{label: 'Vleugel', values: ['Brede lichte band', 'Twee lichte strepen']},",
     "nieuw": "{label: 'Vleugel', values: ['Brede witte vleugelband', 'Twee lichte strepen']},"
+   }
+  ]
+ },
+ "labels": {
+  "tools/kennisbaseline/knowledge.json": [
+   {
+    "soort": "sp039",
+    "tekst": "Buiten de broedtijd is het rood van het mannetje doffer en meer roodbruin, doordat bruine veerranden het grotendeels bedekken.",
+    "van": "seizoen",
+    "naar": "kleed"
+   },
+   {
+    "soort": "sp041",
+    "tekst": "De snavel is in de broedtijd staalblauw en in de winter hoornkleurig.",
+    "van": "seizoen",
+    "naar": "bouw"
+   },
+   {
+    "soort": "sp043",
+    "tekst": "In de winter is het mannetje valer, maar de zwarte bef blijft het hele jaar aanwezig.",
+    "van": "seizoen",
+    "naar": "kleed"
+   }
+  ],
+  "src/data/speciesKnowledge.js": [
+   {
+    "soort": "sp039",
+    "tekst": "Buiten de broedtijd is het rood van het mannetje doffer en meer roodbruin, doordat bruine veerranden het grotendeels bedekken.",
+    "van": "seizoen",
+    "naar": "kleed"
+   },
+   {
+    "soort": "sp041",
+    "tekst": "De snavel is in de broedtijd staalblauw en in de winter hoornkleurig.",
+    "van": "seizoen",
+    "naar": "bouw"
+   },
+   {
+    "soort": "sp043",
+    "tekst": "In de winter is het mannetje valer, maar de zwarte bef blijft het hele jaar aanwezig.",
+    "van": "seizoen",
+    "naar": "kleed"
    }
   ]
  }
