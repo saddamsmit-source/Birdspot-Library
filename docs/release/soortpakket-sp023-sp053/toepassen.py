@@ -1,0 +1,30 @@
+"""Past het geaccepteerde soortpakket sp023-sp053 toe op een appboom. Stopt vóór elke schrijfactie als de basis afwijkt.
+Gebruik (vanuit de catalogusrepo): python3 -I toepassen.py <appboom> <repo met catalogus_sha> [--schrijf]
+Zonder --schrijf alleen controle. Wijzigt geen APP_VERSION, appcode, media of tests."""
+import hashlib, json, subprocess, sys
+from pathlib import Path
+app, repo = Path(sys.argv[1]), sys.argv[2]
+p = json.loads((Path(__file__).parent / 'pakket.json').read_text(encoding='utf-8'))
+sha = lambda b: hashlib.sha1(b).hexdigest()
+fout, plan = [], []
+for f, r in p['vervangen'].items():
+    nieuw = subprocess.check_output(['git', '-C', repo, 'show', f"{p['catalogus_sha']}:{f}"])
+    if sha(nieuw) != r['na_sha1']: fout.append(f'{f}: catalogusbron wijkt af')
+    if not (app / f).exists(): fout.append(f'{f}: ontbreekt in de appboom'); continue
+    h = sha((app / f).read_bytes())
+    if h == r['na_sha1']: print('al gelijk   ', f); continue
+    naam = next((k for k, v in r['toegestaan_voor'].items() if v == h), None)
+    if not naam: fout.append(f'{f}: onbekende basis {h}; eerst per veld samenvoegen')
+    else: print('vervangen   ', f, '| basis:', naam); plan.append((app / f, nieuw))
+for f, regels in p['regels'].items():
+    t = (app / f).read_text(encoding='utf-8'); n = 0
+    for r in regels:
+        if t.count(r['oud']) == 1: t = t.replace(r['oud'], r['nieuw']); n += 1
+        elif t.count(r['nieuw']) >= 1 and r['oud'] not in t: pass
+        else: fout.append(f"{f}: regel niet eenduidig ({t.count(r['oud'])}x): {r['oud'][:80]}")
+    print('regels      ', f, n, 'van', len(regels)); plan.append((app / f, t.encode('utf-8')))
+if fout: print('STOP, niets geschreven:'); print('\n'.join(' - ' + x for x in fout)); sys.exit(1)
+if '--schrijf' in sys.argv:
+    for f, b in plan: f.write_bytes(b)
+    print('geschreven:', len(plan), 'bestanden')
+else: print('controle OK, niets geschreven')

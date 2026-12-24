@@ -1,0 +1,91 @@
+{
+ "catalogus_sha": "7de7ca450f930c79f4969ef31950f7446cba6975",
+ "live_catalogusstand": "a916e24cf6c09e014280bb23cfe32a190a3d430a",
+ "vervangen": {
+  "src/data/species.js": {
+   "na_sha1": "7b1dadbc3cf890bbbbbb72fa4f386f23bc2327d1",
+   "toegestaan_voor": {
+    "live 1.27.233 / catalogus a916e24": "d91e0e7e5b17adaedf8a021692379464ff10633c",
+    "app 1.27.225 en 1.27.226": "e8d147681f3c6a0fd3e4eea705714b9b6b4c5b03"
+   }
+  },
+  "src/data/speciesLife.js": {
+   "na_sha1": "d3f79cece924093cf56ec6fa166c06929287ac77",
+   "toegestaan_voor": {
+    "live 1.27.233 / catalogus a916e24": "479e6c5be2ef54e25557c10019fa6dbd1b47bae0",
+    "app 1.27.225 en 1.27.226": "b183fd7a596cb6ff86563f0a2d867efb3c44cac1"
+   }
+  },
+  "src/data/speciesKnowledge.js": {
+   "na_sha1": "da7640615ecf12d185cd2604460fe2f18fe53b27",
+   "toegestaan_voor": {
+    "live 1.27.233 / catalogus a916e24": "96c462000d52b6bfd2dac4273f3723a0fe131086",
+    "app 1.27.225 en 1.27.226": "7a1bccd48c285d61fb198448fd282ac94bdc8a14"
+   }
+  },
+  "tools/kennisbaseline/knowledge.json": {
+   "na_sha1": "ac72e04887c3ee53eaa5778ca9b57a6007d9dbfb",
+   "toegestaan_voor": {
+    "live 1.27.233 / catalogus a916e24": "2690185bcd59c75218d6ee7f4cd98cf1337b0b94",
+    "app 1.27.225 en 1.27.226": "8a21da6de809ba40f9c28311aff00d8e22da2e4f"
+   }
+  },
+  "tools/species/species_life.json": {
+   "na_sha1": "4a075a521a17c4db52bbc705a9202e76c23520b2",
+   "toegestaan_voor": {
+    "live 1.27.233 / catalogus a916e24": "1ed4ecc8a3589509976b25c5511b08946ebbf546",
+    "app 1.27.225 en 1.27.226": "17586cc8461e72ae1f8b0635ad1572175aeff4cc"
+   }
+  },
+  "tools/species/seasonal_plumage.json": {
+   "na_sha1": "c889b9d7d6e8ec84c0668a9dbc057db54328208b",
+   "toegestaan_voor": {
+    "live 1.27.233 / catalogus a916e24": "17d050383b63d5d548f02cf623fd7c45c89eea48",
+    "app 1.27.225 en 1.27.226": "17d050383b63d5d548f02cf623fd7c45c89eea48"
+   }
+  },
+  "docs/data/vogellijst-nederland.json": {
+   "na_sha1": "43b9ad4503c2817163fd8244bd85fd8ed8005f2f",
+   "toegestaan_voor": {
+    "live 1.27.233 / catalogus a916e24": "34dee0382bda7dd112ee782542e1c6fe0f67c098",
+    "app 1.27.225 en 1.27.226": "34dee0382bda7dd112ee782542e1c6fe0f67c098"
+   }
+  }
+ },
+ "regels": {
+  "src/features/species/guideComparisons.js": [
+   {
+    "oud": "{label: 'Gevouwen vleugel', values: ['Twee lichte vleugelstrepen', 'Geen vergelijkbare twee witte banden']},",
+    "nieuw": "{label: 'Gevouwen vleugel', values: ['Twee lichte vleugelstrepen', 'Lichte vleugelstreep, vaak weinig opvallend']},"
+   },
+   {
+    "oud": "{id: 'sp037', source: 'putter', plumage: 'adult_m', marks: 'Zwart-witte kop met rood masker, en een brede gele vleugelbaan op de gevouwen vleugel.'},",
+    "nieuw": "{id: 'sp037', source: 'putter', plumage: 'adult_m', marks: 'Zwart-witte kop met rood masker, en een brede gele vleugelband op de gevouwen vleugel.'},"
+   },
+   {
+    "oud": "{label: 'Vleugel', values: ['Brede gele band op zwarte vleugel', 'Gele vleugelstreep op zwarte vleugel']},",
+    "nieuw": "{label: 'Vleugel', values: ['Brede gele vleugelband op zwarte vleugel', 'Gele vleugelstreep op zwarte vleugel']},"
+   },
+   {
+    "oud": "{id: 'sp037', source: 'putter', plumage: 'juv', marks: 'Jonge Putter met grijsbruine kop zonder volwassen rode masker, maar al een brede gele vleugelband.'},",
+    "nieuw": "{id: 'sp037', source: 'putter', plumage: 'juv', marks: 'Jonge Putter met grijsbruine kop zonder volwassen rood masker, maar al een brede gele vleugelband.'},"
+   },
+   {
+    "oud": "{label: 'Kop', values: ['Grijsbruin, zonder rode masker', 'Bruinig en duidelijk gestreept']},",
+    "nieuw": "{label: 'Kop', values: ['Grijsbruin, zonder rood masker', 'Bruinig en duidelijk gestreept']},"
+   },
+   {
+    "oud": "{label: 'Vleugel', values: ['Brede gele band op donkere vleugel', 'Gele streep met donkere tekening']},",
+    "nieuw": "{label: 'Vleugel', values: ['Brede gele vleugelband op donkere vleugel', 'Gele streep met donkere tekening']},"
+   },
+   {
+    "oud": "{id: 'sp041', source: 'appelvink', plumage: 'adult_m', marks: 'Zware driehoekige snavel, grote kop en brede lichte vleugelband.'},",
+    "nieuw": "{id: 'sp041', source: 'appelvink', plumage: 'adult_m', marks: 'Zware driehoekige snavel, grote kop en brede witte vleugelband.'},"
+   },
+   {
+    "oud": "{label: 'Vleugel', values: ['Brede lichte band', 'Twee lichte strepen']},",
+    "nieuw": "{label: 'Vleugel', values: ['Brede witte vleugelband', 'Twee lichte strepen']},"
+   }
+  ]
+ }
+}

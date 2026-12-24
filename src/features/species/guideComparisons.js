@@ -117,7 +117,7 @@ export const GUIDE_COMPARISONS = [
       {id: 'sp043', source: 'huismus', plumage: 'adult_f', marks: 'Bruin, opvallende lichte wenkbrauw en bruin gestreepte rug.'},
     ],
     rows: [
-      {label: 'Gevouwen vleugel', values: ['Twee lichte vleugelstrepen', 'Geen vergelijkbare twee witte banden']},
+      {label: 'Gevouwen vleugel', values: ['Twee lichte vleugelstrepen', 'Lichte vleugelstreep, vaak weinig opvallend']},
       {label: 'Kop', values: ['Meestal egaler grijsbruin', 'Vaak duidelijker lichte wenkbrauw']},
       {label: 'Rug en staart', values: ['Meestal egalere rug; witte buitenstaartveren', 'Bruiner en gestreept op de rug']},
     ],
@@ -1903,12 +1903,12 @@ export const GUIDE_COMPARISONS = [
   {
     label: 'Putter en Sijs · mannetjes in rust',
     birds: [
-      {id: 'sp037', source: 'putter', plumage: 'adult_m', marks: 'Zwart-witte kop met rood masker, en een brede gele vleugelbaan op de gevouwen vleugel.'},
+      {id: 'sp037', source: 'putter', plumage: 'adult_m', marks: 'Zwart-witte kop met rood masker, en een brede gele vleugelband op de gevouwen vleugel.'},
       {id: 'sp038', source: 'sijs', plumage: 'adult_m', marks: 'Zwarte kruin en kin, groen-gele borst en een scherp afgetekende gele vleugelstreep.'},
     ],
     rows: [
       {label: 'Kop', values: ['Rood masker met zwart-wit', 'Zwarte kruin en kin bij dit mannetje']},
-      {label: 'Vleugel', values: ['Brede gele band op zwarte vleugel', 'Gele vleugelstreep op zwarte vleugel']},
+      {label: 'Vleugel', values: ['Brede gele vleugelband op zwarte vleugel', 'Gele vleugelstreep op zwarte vleugel']},
       {label: 'Bouw', values: ['Stevigere, spits-driehoekige snavel', 'Kleinere, fijnere snavel']},
     ],
     tip: 'Begin bij kop en snavel op de rustfoto’s. Het rode masker van Putter ontbreekt bij jonge vogels.',
@@ -1916,12 +1916,12 @@ export const GUIDE_COMPARISONS = [
   {
     label: 'Putter en Sijs · juvenielen in rust',
     birds: [
-      {id: 'sp037', source: 'putter', plumage: 'juv', marks: 'Jonge Putter met grijsbruine kop zonder volwassen rode masker, maar al een brede gele vleugelband.'},
+      {id: 'sp037', source: 'putter', plumage: 'juv', marks: 'Jonge Putter met grijsbruine kop zonder volwassen rood masker, maar al een brede gele vleugelband.'},
       {id: 'sp038', source: 'sijs', plumage: 'juv', marks: 'Jonge Sijs met gestreepte kop en onderzijde, gele vleugeltekening en fijnere snavel.'},
     ],
     rows: [
-      {label: 'Kop', values: ['Grijsbruin, zonder rode masker', 'Bruinig en duidelijk gestreept']},
-      {label: 'Vleugel', values: ['Brede gele band op donkere vleugel', 'Gele streep met donkere tekening']},
+      {label: 'Kop', values: ['Grijsbruin, zonder rood masker', 'Bruinig en duidelijk gestreept']},
+      {label: 'Vleugel', values: ['Brede gele vleugelband op donkere vleugel', 'Gele streep met donkere tekening']},
       {label: 'Snavel', values: ['Spitse zaadsnavel', 'Fijner en smaller']},
     ],
     tip: 'Bij jonge vogels is kleur alleen niet voldoende. Gebruik een duidelijk zijaanzicht van snavel, vleugel én flank, en luister indien mogelijk.',
@@ -2380,12 +2380,12 @@ export const GUIDE_COMPARISONS = [
   {
     label: 'Appelvink en Vink · mannetje',
     birds: [
-      {id: 'sp041', source: 'appelvink', plumage: 'adult_m', marks: 'Zware driehoekige snavel, grote kop en brede lichte vleugelband.'},
+      {id: 'sp041', source: 'appelvink', plumage: 'adult_m', marks: 'Zware driehoekige snavel, grote kop en brede witte vleugelband.'},
       {id: 'sp035', source: 'vink', plumage: 'adult_m', marks: 'Kleinere kegelsnavel, slankere kop en twee lichte vleugelstrepen.'},
     ],
     rows: [
       {label: 'Snavel', values: ['Zeer fors en driehoekig', 'Korte, kleinere kegel']},
-      {label: 'Vleugel', values: ['Brede lichte band', 'Twee lichte strepen']},
+      {label: 'Vleugel', values: ['Brede witte vleugelband', 'Twee lichte strepen']},
     ],
     tip: 'De kleur van de Appelvinksnavel kan per seizoen verschillen. Vergelijk de vorm in zijaanzicht.',
   },
