@@ -1,0 +1,217 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Fluiter\" → lijstrij sp058 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 11–13 cm Spanwijdte 19–24 cm Gewicht 8–13 g Broedperiode mei – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 11–13 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 19–24 cm",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Gewicht 8–13 g",
+      "x": 0,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode mei – jun",
+      "x": 150,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode mei – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Fluiter Phylloscopus sibilatrix · Wood Warbler Zomergast Broedvogel 1 / 2 BOSZANGERS Portret Fladderend bij blad Portret Fluiter — Volledige vogel op een takje. Geel gezicht en gele keel contrasteren met de lichte buik. Meer kenmerken Foto ontbreekt Vergelijk met Fitis Foto’s Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Mosgroene bovenzijde, citroengele keel en bovenborst, helderwitte buik en brede gele wenkbrauw. Ratelt snel in hoog loofbos. Herkenningskenmerken Lengte 11–13 cm Spanwijdte 19–24 cm Gewicht 8–13 g Broedperiode mei – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Overige herkenningsfoto’s Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Fluiter\" → lijstrij sp058 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken in het veld gelijk: mosgroen boven, citroengele keel en borst, wit op de buik. Portret · Naar foto + Eigen foto · Volwassen",
+   "other": "Overige herkenningsfoto’s Fladderend bij blad · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Mosgroen boszangertje met citroengele keel, bovenborst en wenkbrauw boven een helderwitte buik. Zingt in hoog loofbos. Citroengele keel, bovenborst, gezicht en wenkbrauw. Helderwitte buik die scherp afsteekt tegen de gele borst. Bovendelen mosgroen, vaak groener dan bij Fitis en Tjiftjaf. Let op Tjiftjaf en Fitis lijken in slecht licht op de Fluiter. Let op het contrast tussen gele borst en witte buik en luister naar de zang. Kritische determinatieverschillen 1 Kleurcontrast borst en buik Helpt Waar kijken Onderzijde van opzij of schuin van voren Deze soort Citroengele keel en bovenborst, scherp begrensd tegen een helderwitte buik. Fitis geelwitte keel en borst die geleidelijk overgaan in de buik, zonder scherp contrast. Bruikbaar als Goed licht en vrij zicht op keel, borst en buik. Uitzonderingen Tegenlicht en bladschaduw kunnen geel en wit vertekenen; jonge Fitissen zijn in het najaar vaak geel van onderen. Maakt sterker De zang (versnellende ratel of reeks fluittonen) bevestigt de soort beter dan één beeld. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde verenkleed.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Versnellende reeks tikken die eindigt in een ratel, als een munt die rondtolt. Zang Tweede zangtype: een reeks van vijf tot zes fluittonen. Roep Roep lijkt op één fluittoon uit de tweede zang, meestal enkelvoudig."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken in het veld gelijk: mosgroen boven, citroengele keel en borst, wit op de buik. Portret · Naar foto + Eigen foto · Volwassen Overige herkenningsfoto’s Fladderend bij blad · Naar foto Eigen gidsfoto’s Meer kenmerken Mosgroen boszangertje met citroengele keel, bovenborst en wenkbrauw boven een helderwitte buik. Zingt in hoog loofbos. Citroengele keel, bovenborst, gezicht en wenkbrauw. Helderwitte buik die scherp afsteekt tegen de gele borst. Bovendelen mosgroen, vaak groener dan bij Fitis en Tjiftjaf. Let op Tjiftjaf en Fitis lijken in slecht licht op de Fluiter. Let op het contrast tussen gele borst en witte buik en luister naar de zang. Kritische determinatieverschillen 1 Kleurcontrast borst en buik Helpt Waar kijken Onderzijde van opzij of schuin van voren Deze soort Citroengele keel en bovenborst, scherp begrensd tegen een helderwitte buik. Fitis geelwitte keel en borst die geleidelijk overgaan in de buik, zonder scherp contrast. Bruikbaar als Goed licht en vrij zicht op keel, borst en buik. Uitzonderingen Tegenlicht en bladschaduw kunnen geel en wit vertekenen; jonge Fitissen zijn in het najaar vaak geel van onderen. Maakt sterker De zang (versnellende ratel of reeks fluittonen) bevestigt de soort beter dan één beeld. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde verenkleed. Zang en roep ZANG EN ROEP Zang Versnellende reeks tikken die eindigt in een ratel, als een munt die rondtolt. Zang Tweede zangtype: een reeks van vijf tot zes fluittonen. Roep Roep lijkt op één fluittoon uit de tweede zang, meestal enkelvoudig. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Fluiter\" → lijstrij sp058 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Vrij schaarse broedvogel met 1500–2600 paren (2018–2020), vooral op de hoge gronden van Oost-, Midden- en Zuid-Nederland. Voorkomen Sinds 1990 significante afname; in de laatste twaalf jaar geen significante verandering.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Trek Lange-afstandstrekker die overwintert in West-Afrika ten zuiden van de Sahara; aankomst half april tot half mei, vertrek rond half september.",
+   "broeden_periode": "mei–jun",
+   "broeden_tegels": "Eieren 5–7 Broedduur 12–14 dagen Jongen in nest 11–13 dagen Broedsels per jaar 1"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · april, mei, juni, juli, augustus Gebruikelijke broedperiode · mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast Hoe vaak Schaars Broeden Broedt hier BROEDEN mei–jun Eieren 5–7 Broedduur 12–14 dagen Jongen in nest 11–13 dagen Broedsels per jaar 1 Bolnest op de grond tussen bladeren Voedsel Insecten en rupsen uit de kruinen Gedrag Leeft in beukenbos met weinig ondergroei; zingt in de ruimte onder de kruinen Trek Zomergast (apr–aug); overwintert in tropisch Afrika KENNISPROFIEL Status en trend Voorkomen Vrij schaarse broedvogel met 1500–2600 paren (2018–2020), vooral op de hoge gronden van Oost-, Midden- en Zuid-Nederland. Voorkomen Sinds 1990 significante afname; in de laatste twaalf jaar geen significante verandering. Voedsel, broeden en trek Trek Lange-afstandstrekker die overwintert in West-Afrika ten zuiden van de Sahara; aankomst half april tot half mei, vertrek rond half september.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Fluiter\" → lijstrij sp058 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Loofbossen op de Veluwe, Utrecht en Brabant; afnemend Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Hoog opgaand loofbos met open bosbodem, in Nederland vooral beukenbos, ook eiken- en gemengd bos."
+  },
+  "panel_text": "Fluiter Phylloscopus sibilatrix Zomergast VERSPREIDING Kaartgegevens zijn nog niet beschikbaar. Leefgebied Bos Loofbossen op de Veluwe, Utrecht en Brabant; afnemend Leefgebied in detail In Nederland Hoog opgaand loofbos met open bosbodem, in Nederland vooral beukenbos, ook eiken- en gemengd bos. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Fluiter\" → lijstrij sp058 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 11–13 cm Spanwijdte 19–24 cm Gewicht 8–13 g Broedperiode mei – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 11–13 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 19–24 cm",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Gewicht 8–13 g",
+      "x": 0,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode mei – jun",
+      "x": 182,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode mei – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Fluiter Phylloscopus sibilatrix · Wood Warbler Zomergast Broedvogel 1 / 2 BOSZANGERS Portret Fladderend bij blad Portret Fluiter — Volledige vogel op een takje. Geel gezicht en gele keel contrasteren met de lichte buik. Meer kenmerken Foto ontbreekt Vergelijk met Fitis Foto’s Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Mosgroene bovenzijde, citroengele keel en bovenborst, helderwitte buik en brede gele wenkbrauw. Ratelt snel in hoog loofbos. Herkenningskenmerken Lengte 11–13 cm Spanwijdte 19–24 cm Gewicht 8–13 g Broedperiode mei – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Overige herkenningsfoto’s Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Fluiter\" → lijstrij sp058 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken in het veld gelijk: mosgroen boven, citroengele keel en borst, wit op de buik. Portret · Naar foto + Eigen foto · Volwassen",
+   "other": "Overige herkenningsfoto’s Fladderend bij blad · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Mosgroen boszangertje met citroengele keel, bovenborst en wenkbrauw boven een helderwitte buik. Zingt in hoog loofbos. Citroengele keel, bovenborst, gezicht en wenkbrauw. Helderwitte buik die scherp afsteekt tegen de gele borst. Bovendelen mosgroen, vaak groener dan bij Fitis en Tjiftjaf. Let op Tjiftjaf en Fitis lijken in slecht licht op de Fluiter. Let op het contrast tussen gele borst en witte buik en luister naar de zang. Kritische determinatieverschillen 1 Kleurcontrast borst en buik Helpt Waar kijken Onderzijde van opzij of schuin van voren Deze soort Citroengele keel en bovenborst, scherp begrensd tegen een helderwitte buik. Fitis geelwitte keel en borst die geleidelijk overgaan in de buik, zonder scherp contrast. Bruikbaar als Goed licht en vrij zicht op keel, borst en buik. Uitzonderingen Tegenlicht en bladschaduw kunnen geel en wit vertekenen; jonge Fitissen zijn in het najaar vaak geel van onderen. Maakt sterker De zang (versnellende ratel of reeks fluittonen) bevestigt de soort beter dan één beeld. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde verenkleed.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Versnellende reeks tikken die eindigt in een ratel, als een munt die rondtolt. Zang Tweede zangtype: een reeks van vijf tot zes fluittonen. Roep Roep lijkt op één fluittoon uit de tweede zang, meestal enkelvoudig."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken in het veld gelijk: mosgroen boven, citroengele keel en borst, wit op de buik. Portret · Naar foto + Eigen foto · Volwassen Overige herkenningsfoto’s Fladderend bij blad · Naar foto Eigen gidsfoto’s Meer kenmerken Mosgroen boszangertje met citroengele keel, bovenborst en wenkbrauw boven een helderwitte buik. Zingt in hoog loofbos. Citroengele keel, bovenborst, gezicht en wenkbrauw. Helderwitte buik die scherp afsteekt tegen de gele borst. Bovendelen mosgroen, vaak groener dan bij Fitis en Tjiftjaf. Let op Tjiftjaf en Fitis lijken in slecht licht op de Fluiter. Let op het contrast tussen gele borst en witte buik en luister naar de zang. Kritische determinatieverschillen 1 Kleurcontrast borst en buik Helpt Waar kijken Onderzijde van opzij of schuin van voren Deze soort Citroengele keel en bovenborst, scherp begrensd tegen een helderwitte buik. Fitis geelwitte keel en borst die geleidelijk overgaan in de buik, zonder scherp contrast. Bruikbaar als Goed licht en vrij zicht op keel, borst en buik. Uitzonderingen Tegenlicht en bladschaduw kunnen geel en wit vertekenen; jonge Fitissen zijn in het najaar vaak geel van onderen. Maakt sterker De zang (versnellende ratel of reeks fluittonen) bevestigt de soort beter dan één beeld. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde verenkleed. Zang en roep ZANG EN ROEP Zang Versnellende reeks tikken die eindigt in een ratel, als een munt die rondtolt. Zang Tweede zangtype: een reeks van vijf tot zes fluittonen. Roep Roep lijkt op één fluittoon uit de tweede zang, meestal enkelvoudig. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Fluiter\" → lijstrij sp058 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Vrij schaarse broedvogel met 1500–2600 paren (2018–2020), vooral op de hoge gronden van Oost-, Midden- en Zuid-Nederland. Voorkomen Sinds 1990 significante afname; in de laatste twaalf jaar geen significante verandering.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Trek Lange-afstandstrekker die overwintert in West-Afrika ten zuiden van de Sahara; aankomst half april tot half mei, vertrek rond half september.",
+   "broeden_periode": "mei–jun",
+   "broeden_tegels": "Eieren 5–7 Broedduur 12–14 dagen Jongen in nest 11–13 dagen Broedsels per jaar 1"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · april, mei, juni, juli, augustus Gebruikelijke broedperiode · mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast Hoe vaak Schaars Broeden Broedt hier BROEDEN mei–jun Eieren 5–7 Broedduur 12–14 dagen Jongen in nest 11–13 dagen Broedsels per jaar 1 Bolnest op de grond tussen bladeren Voedsel Insecten en rupsen uit de kruinen Gedrag Leeft in beukenbos met weinig ondergroei; zingt in de ruimte onder de kruinen Trek Zomergast (apr–aug); overwintert in tropisch Afrika KENNISPROFIEL Status en trend Voorkomen Vrij schaarse broedvogel met 1500–2600 paren (2018–2020), vooral op de hoge gronden van Oost-, Midden- en Zuid-Nederland. Voorkomen Sinds 1990 significante afname; in de laatste twaalf jaar geen significante verandering. Voedsel, broeden en trek Trek Lange-afstandstrekker die overwintert in West-Afrika ten zuiden van de Sahara; aankomst half april tot half mei, vertrek rond half september.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Fluiter\" → lijstrij sp058 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Loofbossen op de Veluwe, Utrecht en Brabant; afnemend Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Hoog opgaand loofbos met open bosbodem, in Nederland vooral beukenbos, ook eiken- en gemengd bos."
+  },
+  "panel_text": "Fluiter Phylloscopus sibilatrix Zomergast VERSPREIDING Kaartgegevens zijn nog niet beschikbaar. Leefgebied Bos Loofbossen op de Veluwe, Utrecht en Brabant; afnemend Leefgebied in detail In Nederland Hoog opgaand loofbos met open bosbodem, in Nederland vooral beukenbos, ook eiken- en gemengd bos. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

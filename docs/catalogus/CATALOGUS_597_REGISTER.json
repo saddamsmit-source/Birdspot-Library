@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 53,
+  "behandeld": 58,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 53,
-  "technisch_getoetst": 53,
+  "behandeld_met_open_inhoudspunten": 58,
+  "technisch_getoetst": 58,
   "eigenaar_geaccepteerd": 53,
-  "volgende_id": "sp054"
+  "volgende_id": "sp059"
  },
  "batches": [
   {
@@ -818,6 +818,19 @@
    "wijziging": "B33-13: meten na stabiele kaart, zelfde grens 2 px; B27-8: offline met service worker en controle op echt geladen thumbnail; geen app-code of catalogusdata",
    "open": "TH-1 (late laadfout wist eigen thumbnail): aparte appfout, voorstel niet uitgevoerd, besluit Kevin",
    "ci": "64/64 op 082a027e79335a07f7eb6c842020894db91c593a: alle 51 workflows gestart, geen herstart, geen uitzondering; species-data PASS met alle stappen uitgevoerd https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51450665773/job/158991013880; r2b PASS https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51450666153/job/158991013940"
+  },
+  {
+   "id": "B36",
+   "bereik": "sp054–sp058",
+   "datum": "2026-12-24",
+   "dossier": "docs/catalogus/CATALOGUS_B36_SP054-SP058_2026-12-24_DRAFT.md",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B36)",
+   "release": "HOLD",
+   "basis": "7de7ca450f930c79f4969ef31950f7446cba6975",
+   "ci_basis": "64/64 op 7de7ca450f930c79f4969ef31950f7446cba6975; species-data PASS https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51460999228/job/159026035814; r2b PASS https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51460999418/job/159026037342",
+   "bewijs": "docs/catalogus/b36/ (PNG's in schermbewijs-b36.zip + manifest; veldbewijzen en diffs leesbaar)",
+   "besluit_gevraagd": "B36-1 (lengte Fluiter en twee testverwachtingen)",
+   "ci": "zie PR-rij B36"
   }
  ],
  "soorten": {
@@ -2365,6 +2378,123 @@
     "kandidaat_f3c8c1f": "https://github.com/saddamsmit-source/Birdspot-Library/actions/runs/51396646111/job/158804874223",
     "uitzondering": "CI 63/64 eenmalig toegestaan uitsluitend voor de catalogusacceptatie van f3c8c1fa2e2ad4b31594772e04b044f388e8357d (eigenaar 23-12-2026); testherstel afgerond op 082a027 (eigenaar 24-12-2026)"
    }
+  },
+  "sp054": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD; verspreiding aangevuld",
+    "maten": "lengte ca. 13–15 cm bevestigd; spanwijdte en gewicht verborgen, niet getoetst (B36-12)",
+    "leefwijze": "periode Sovon-eileg (apr-jun); nestjongen 11–13; nest, trek",
+    "kennisprofiel": "geslacht, habitat, aantal + trend, broeden, trek, open",
+    "status": "175.000–225.000 paren (2018–2020)",
+    "identiteit": "naam gelijk aan VB en Sovon; GBIF NOT TESTED (B36-13)",
+    "vergelijkingen": "bestaande trajecten in beide richtingen vóór = ná (0 fouten); vergelijkingsdata ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B36-2",
+    "B36-3",
+    "B36-12",
+    "B36-13",
+    "B36-15",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B36 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp055": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD; verspreiding aangevuld",
+    "maten": "lengte ca. 9–10 cm bevestigd; spanwijdte en gewicht verborgen, niet getoetst (B36-12)",
+    "leefwijze": "periode Sovon-eileg (apr-jul); broedduur 13–15, nestjongen 15–19; nest, voedsel, gedrag, trek, roep",
+    "kennisprofiel": "roep, habitat, aantal + trend, broeden, trek, open",
+    "status": "410.000–630.000 paren (2018–2020)",
+    "identiteit": "Sovon gebruikt Nannus troglodytes (B36-6); GBIF NOT TESTED (B36-13)",
+    "vergelijkingen": "bestaande trajecten in beide richtingen vóór = ná (0 fouten); vergelijkingsdata ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B36-4",
+    "B36-5",
+    "B36-6",
+    "B36-12",
+    "B36-14",
+    "B36-13",
+    "B36-15",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B36 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp056": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD",
+    "maten": "lengte ca. 11–12 cm (VB + BZH); spanwijdte en gewicht verborgen, niet getoetst (B36-12)",
+    "leefwijze": "eieren 4–6; trek",
+    "kennisprofiel": "geslacht, lengte, habitat, aantal + trend, broeden, trek, open",
+    "status": "310.000–500.000 paren (2018–2020)",
+    "identiteit": "naam gelijk aan VB en Sovon; GBIF NOT TESTED (B36-13)",
+    "vergelijkingen": "bestaande trajecten in beide richtingen vóór = ná (0 fouten); vergelijkingsdata ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B36-7",
+    "B36-11",
+    "B36-12",
+    "B36-13",
+    "B36-15",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B36 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp057": {
+   "uitkomst": {
+    "herkenning": "AANGEVULD (eerste najaar geel; geslachten gelijk)",
+    "maten": "lengte ca. 11–12 cm (VB + BZH); spanwijdte en gewicht verborgen, niet getoetst (B36-12)",
+    "leefwijze": "periode Sovon-eileg (mei-jun); trek",
+    "kennisprofiel": "lengte, leeftijd, geslacht, habitat, aantal + trend, broeden, trek, open",
+    "status": "130.000–220.000 paren (2018–2020)",
+    "identiteit": "naam gelijk aan VB en Sovon; GBIF NOT TESTED (B36-13)",
+    "vergelijkingen": "bestaande trajecten in beide richtingen vóór = ná (0 fouten); vergelijkingsdata ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B36-8",
+    "B36-12",
+    "B36-13",
+    "B36-15",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B36 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp058": {
+   "uitkomst": {
+    "herkenning": "GECORRIGEERD (wenkbrauw, verspreiding)",
+    "maten": "lengte 11–13 cm ongewijzigd, §1.1 geeft ca. 12–13 cm (B36-1, besluit Kevin); spanwijdte en gewicht VERBORGEN, alleen MME (B36-10)",
+    "leefwijze": "periode VB (mei-jul); eieren 5–8, broedduur 12–13, nestjongen 11–12; nest, voedsel, gedrag, trek, geluid",
+    "kennisprofiel": "geslacht, leeftijd, roep, lengte, aantal + trend, voedsel, broeden, open",
+    "status": "1.500–2.600 paren (2018–2020)",
+    "identiteit": "naam gelijk aan VB en Sovon; GBIF NOT TESTED (B36-13)",
+    "vergelijkingen": "bestaande trajecten in beide richtingen vóór = ná (0 fouten); vergelijkingsdata ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen document- of paneeloverflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B36-1",
+    "B36-9",
+    "B36-10",
+    "B36-11",
+    "B36-13",
+    "B36-15",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B36 (wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [
@@ -2638,6 +2768,11 @@
    "datum": "2026-12-24",
    "punt": "Testherstel-afronding",
    "besluit": "Testherstel geaccepteerd: B33-13 (maandkaart) en B27-8 (persoonlijke gids) hersteld op exact 082a027e79335a07f7eb6c842020894db91c593a na onafhankelijke eindcontrole. CI 64/64 zonder uitzondering; beide tests en alle eerder overgeslagen vervolgstappen uitgevoerd en geslaagd. TH-1 blijft open als aparte appfout. Teller 53/597. B36 begint bij sp054 na Kevins startopdracht; #511, appintegratie en uitrol HOLD"
+  },
+  {
+   "datum": "2026-12-24",
+   "punt": "B36-start",
+   "besluit": "B36 sp054–sp058 goedgekeurd om te starten op 7de7ca4, uitsluitend catalogusverificatie; kandidaat tot onafhankelijke eindcontrole en acceptatie. Geen CI-uitzondering. TH-1 blijft een aparte appfout; #511, APP_VERSION, appintegratie, merge, deployment, vaste alias en publieke vrijgave HOLD"
   }
  ],
  "vast_testadres": {

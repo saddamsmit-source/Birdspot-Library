@@ -1,0 +1,454 @@
+{
+ "sp056>sp057-320": {
+  "route": "soortkaart Tjiftjaf: knop \"Foto ontbreekt Vergelijk met Fitis Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp057",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Fitis Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "TjiftjafPhylloscopus collybita",
+   "FitisPhylloscopus trochilus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Tjiftjaf Fitis Zang Steeds herhaald tjif-tjaf Melodieus en duidelijk aflopend riedeltje Vleugelpunt Doorgaans korter; verschil vraagt goed zijaanzicht Doorgaans langer voorbij de gevouwen vleugelveren Poten Vaak donker; geen sluitend kenmerk Vaak bruinroze of licht Deze rustfoto’s zijn voor herkennen, niet voor het vergelijken van lichaamsgrootte. Zang is hier veel betrouwbaarder dan pootkleur of één stilstaande foto. Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Tjiftjaf Fitis Zang Steeds herhaald tjif-tjaf Melodieus en duidelijk aflopend riedeltje Vleugelpunt Doorgaans korter; verschil vraagt goed zijaanzicht Doorgaans langer voorbij de gevouwen vleugelveren Poten Vaak donker; geen sluitend kenmerk Vaak bruinroze of licht Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Tjiftjaf Fitis Zang Steeds herhaald tjif-tjaf Melodieus en duidelijk aflopend riedeltje Vleugelpunt Doorgaans korter; verschil vraagt goed zijaanzicht Doorgaans langer voorbij de gevouwen vleugelveren Poten Vaak donker; geen sluitend kenmerk Vaak bruinroze of licht Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Rustbeeld en zang Kenmerk Tjiftjaf Fitis Zang Steeds herhaald tjif-tjaf Melodieus en duidelijk aflopend riedeltje Vleugelpunt Doorgaans korter; verschil vraagt goed zijaanzicht Doorgaans langer voorbij de gevouwen vleugelveren Poten Vaak donker; geen sluitend kenmerk Vaak bruinroze of licht Deze rustfoto’s zijn voor herkennen, niet voor het vergelijken van lichaamsgrootte. Zang is hier veel betrouwbaarder dan pootkleur of één stilstaande foto. Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Rustbeeld en zang Kenmerk Tjiftjaf Fitis Zang Steeds herhaald tjif-tjaf Melodieus en duidelijk aflopend riedeltje Vleugelpunt Doorgaans korter; verschil vraagt goed zijaanzicht Doorgaans langer voorbij de gevouwen vleugelveren Poten Vaak donker; geen sluitend kenmerk Vaak bruinroze of licht Deze rustfoto’s zijn voor herkennen, niet voor het vergelijken van lichaamsgrootte. Zang is hier veel betrouwbaarder dan pootkleur of één stilstaande foto. Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Tjiftjaf Phylloscopus collybita i Fitis Phylloscopus trochilus Wijzig soort Open soortkaart Snel verschil Kenmerk Tjiftjaf Fitis Zang Steeds herhaald tjif-tjaf Melodieus en duidelijk aflopend riedeltje Vleugelpunt Doorgaans korter; verschil vraagt goed zijaanzicht Doorgaans langer voorbij de gevouwen vleugelveren Poten Vaak donker; geen sluitend kenmerk Vaak bruinroze of licht Deze rustfoto’s zijn voor herkennen, niet voor het vergelijken van lichaamsgrootte. Zang is hier veel betrouwbaarder dan pootkleur of één stilstaande foto. Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp057>sp056-320": {
+  "route": "soortkaart Fitis: knop \"Foto ontbreekt Vergelijk met Tjiftjaf Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp056",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Tjiftjaf Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "FitisPhylloscopus trochilus",
+   "TjiftjafPhylloscopus collybita"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Fitis Tjiftjaf Zang Melodieus en duidelijk aflopend riedeltje Steeds herhaald tjif-tjaf Vleugelpunt Doorgaans langer voorbij de gevouwen vleugelveren Doorgaans korter; verschil vraagt goed zijaanzicht Poten Vaak bruinroze of licht Vaak donker; geen sluitend kenmerk Deze rustfoto’s zijn voor herkennen, niet voor het vergelijken van lichaamsgrootte. Zang is hier veel betrouwbaarder dan pootkleur of één stilstaande foto. Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Fitis Tjiftjaf Zang Melodieus en duidelijk aflopend riedeltje Steeds herhaald tjif-tjaf Vleugelpunt Doorgaans langer voorbij de gevouwen vleugelveren Doorgaans korter; verschil vraagt goed zijaanzicht Poten Vaak bruinroze of licht Vaak donker; geen sluitend kenmerk Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Fitis Tjiftjaf Zang Melodieus en duidelijk aflopend riedeltje Steeds herhaald tjif-tjaf Vleugelpunt Doorgaans langer voorbij de gevouwen vleugelveren Doorgaans korter; verschil vraagt goed zijaanzicht Poten Vaak bruinroze of licht Vaak donker; geen sluitend kenmerk Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Rustbeeld en zang Kenmerk Fitis Tjiftjaf Zang Melodieus en duidelijk aflopend riedeltje Steeds herhaald tjif-tjaf Vleugelpunt Doorgaans langer voorbij de gevouwen vleugelveren Doorgaans korter; verschil vraagt goed zijaanzicht Poten Vaak bruinroze of licht Vaak donker; geen sluitend kenmerk Deze rustfoto’s zijn voor herkennen, niet voor het vergelijken van lichaamsgrootte. Zang is hier veel betrouwbaarder dan pootkleur of één stilstaande foto. Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Rustbeeld en zang Kenmerk Fitis Tjiftjaf Zang Melodieus en duidelijk aflopend riedeltje Steeds herhaald tjif-tjaf Vleugelpunt Doorgaans langer voorbij de gevouwen vleugelveren Doorgaans korter; verschil vraagt goed zijaanzicht Poten Vaak bruinroze of licht Vaak donker; geen sluitend kenmerk Deze rustfoto’s zijn voor herkennen, niet voor het vergelijken van lichaamsgrootte. Zang is hier veel betrouwbaarder dan pootkleur of één stilstaande foto. Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Fitis Phylloscopus trochilus i Tjiftjaf Phylloscopus collybita Wijzig soort Open soortkaart Snel verschil Kenmerk Fitis Tjiftjaf Zang Melodieus en duidelijk aflopend riedeltje Steeds herhaald tjif-tjaf Vleugelpunt Doorgaans langer voorbij de gevouwen vleugelveren Doorgaans korter; verschil vraagt goed zijaanzicht Poten Vaak bruinroze of licht Vaak donker; geen sluitend kenmerk Deze rustfoto’s zijn voor herkennen, niet voor het vergelijken van lichaamsgrootte. Zang is hier veel betrouwbaarder dan pootkleur of één stilstaande foto. Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp056>sp058-320": {
+  "route": "soortkaart Tjiftjaf: knop \"Foto ontbreekt Vergelijk met Fitis Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Fluiter",
+  "eerste_suggestie_id": "sp057",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Fitis Foto’s en geluid",
+  "kiezer_top8": [
+   "sp058",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "TjiftjafPhylloscopus collybita",
+   "FluiterPhylloscopus sibilatrix"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Tjiftjaf Fluiter Zang Gelijkmatig herhaald tjif-tjaf Versnellende ratel en afzonderlijke fluittonen Borst en buik Vaalgrijzig tot geelachtig, subtiele overgang Citroengele bovenborst naast helderwitte buik Kop en bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Gele wenkbrauw en gemiddeld langgerektere bouw Een zingende vogel biedt het meeste houvast. Bij een stille vogel helpen kleurverdeling en vleugelprojectie alleen samen met het volledige beeld. Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Tjiftjaf Fluiter Zang Gelijkmatig herhaald tjif-tjaf Versnellende ratel en afzonderlijke fluittonen Borst en buik Vaalgrijzig tot geelachtig, subtiele overgang Citroengele bovenborst naast helderwitte buik Kop en bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Gele wenkbrauw en gemiddeld langgerektere bouw Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Tjiftjaf Fluiter Zang Gelijkmatig herhaald tjif-tjaf Versnellende ratel en afzonderlijke fluittonen Borst en buik Vaalgrijzig tot geelachtig, subtiele overgang Citroengele bovenborst naast helderwitte buik Kop en bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Gele wenkbrauw en gemiddeld langgerektere bouw Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Tjiftjaf Fluiter Zang Gelijkmatig herhaald tjif-tjaf Versnellende ratel en afzonderlijke fluittonen Borst en buik Vaalgrijzig tot geelachtig, subtiele overgang Citroengele bovenborst naast helderwitte buik Kop en bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Gele wenkbrauw en gemiddeld langgerektere bouw Een zingende vogel biedt het meeste houvast. Bij een stille vogel helpen kleurverdeling en vleugelprojectie alleen samen met het volledige beeld. Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Tjiftjaf Fluiter Zang Gelijkmatig herhaald tjif-tjaf Versnellende ratel en afzonderlijke fluittonen Borst en buik Vaalgrijzig tot geelachtig, subtiele overgang Citroengele bovenborst naast helderwitte buik Kop en bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Gele wenkbrauw en gemiddeld langgerektere bouw Een zingende vogel biedt het meeste houvast. Bij een stille vogel helpen kleurverdeling en vleugelprojectie alleen samen met het volledige beeld. Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Tjiftjaf Phylloscopus collybita i Fluiter Phylloscopus sibilatrix Wijzig soort Open soortkaart Snel verschil Kenmerk Tjiftjaf Fluiter Zang Gelijkmatig herhaald tjif-tjaf Versnellende ratel en afzonderlijke fluittonen Borst en buik Vaalgrijzig tot geelachtig, subtiele overgang Citroengele bovenborst naast helderwitte buik Kop en bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Gele wenkbrauw en gemiddeld langgerektere bouw Een zingende vogel biedt het meeste houvast. Bij een stille vogel helpen kleurverdeling en vleugelprojectie alleen samen met het volledige beeld. Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp058>sp056-320": {
+  "route": "soortkaart Fluiter: knop \"Foto ontbreekt Vergelijk met Fitis Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Tjiftjaf",
+  "eerste_suggestie_id": "sp057",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Fitis Foto’s",
+  "kiezer_top8": [
+   "sp056",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "FluiterPhylloscopus sibilatrix",
+   "TjiftjafPhylloscopus collybita"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Fluiter Tjiftjaf Zang Versnellende ratel en afzonderlijke fluittonen Gelijkmatig herhaald tjif-tjaf Borst en buik Citroengele bovenborst naast helderwitte buik Vaalgrijzig tot geelachtig, subtiele overgang Kop en bouw Gele wenkbrauw en gemiddeld langgerektere bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Een zingende vogel biedt het meeste houvast. Bij een stille vogel helpen kleurverdeling en vleugelprojectie alleen samen met het volledige beeld. Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Fluiter Tjiftjaf Zang Versnellende ratel en afzonderlijke fluittonen Gelijkmatig herhaald tjif-tjaf Borst en buik Citroengele bovenborst naast helderwitte buik Vaalgrijzig tot geelachtig, subtiele overgang Kop en bouw Gele wenkbrauw en gemiddeld langgerektere bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Fluiter Tjiftjaf Zang Versnellende ratel en afzonderlijke fluittonen Gelijkmatig herhaald tjif-tjaf Borst en buik Citroengele bovenborst naast helderwitte buik Vaalgrijzig tot geelachtig, subtiele overgang Kop en bouw Gele wenkbrauw en gemiddeld langgerektere bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Fluiter Tjiftjaf Zang Versnellende ratel en afzonderlijke fluittonen Gelijkmatig herhaald tjif-tjaf Borst en buik Citroengele bovenborst naast helderwitte buik Vaalgrijzig tot geelachtig, subtiele overgang Kop en bouw Gele wenkbrauw en gemiddeld langgerektere bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Een zingende vogel biedt het meeste houvast. Bij een stille vogel helpen kleurverdeling en vleugelprojectie alleen samen met het volledige beeld. Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Fluiter Tjiftjaf Zang Versnellende ratel en afzonderlijke fluittonen Gelijkmatig herhaald tjif-tjaf Borst en buik Citroengele bovenborst naast helderwitte buik Vaalgrijzig tot geelachtig, subtiele overgang Kop en bouw Gele wenkbrauw en gemiddeld langgerektere bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Een zingende vogel biedt het meeste houvast. Bij een stille vogel helpen kleurverdeling en vleugelprojectie alleen samen met het volledige beeld. Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Fluiter Phylloscopus sibilatrix i Tjiftjaf Phylloscopus collybita Wijzig soort Open soortkaart Snel verschil Kenmerk Fluiter Tjiftjaf Zang Versnellende ratel en afzonderlijke fluittonen Gelijkmatig herhaald tjif-tjaf Borst en buik Citroengele bovenborst naast helderwitte buik Vaalgrijzig tot geelachtig, subtiele overgang Kop en bouw Gele wenkbrauw en gemiddeld langgerektere bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Een zingende vogel biedt het meeste houvast. Bij een stille vogel helpen kleurverdeling en vleugelprojectie alleen samen met het volledige beeld. Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp056>sp057-390": {
+  "route": "soortkaart Tjiftjaf: knop \"Foto ontbreekt Vergelijk met Fitis Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp057",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Fitis Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "TjiftjafPhylloscopus collybita",
+   "FitisPhylloscopus trochilus"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Tjiftjaf Fitis Zang Steeds herhaald tjif-tjaf Melodieus en duidelijk aflopend riedeltje Vleugelpunt Doorgaans korter; verschil vraagt goed zijaanzicht Doorgaans langer voorbij de gevouwen vleugelveren Poten Vaak donker; geen sluitend kenmerk Vaak bruinroze of licht Deze rustfoto’s zijn voor herkennen, niet voor het vergelijken van lichaamsgrootte. Zang is hier veel betrouwbaarder dan pootkleur of één stilstaande foto. Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Tjiftjaf Fitis Zang Steeds herhaald tjif-tjaf Melodieus en duidelijk aflopend riedeltje Vleugelpunt Doorgaans korter; verschil vraagt goed zijaanzicht Doorgaans langer voorbij de gevouwen vleugelveren Poten Vaak donker; geen sluitend kenmerk Vaak bruinroze of licht Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Tjiftjaf Fitis Zang Steeds herhaald tjif-tjaf Melodieus en duidelijk aflopend riedeltje Vleugelpunt Doorgaans korter; verschil vraagt goed zijaanzicht Doorgaans langer voorbij de gevouwen vleugelveren Poten Vaak donker; geen sluitend kenmerk Vaak bruinroze of licht Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Rustbeeld en zang Kenmerk Tjiftjaf Fitis Zang Steeds herhaald tjif-tjaf Melodieus en duidelijk aflopend riedeltje Vleugelpunt Doorgaans korter; verschil vraagt goed zijaanzicht Doorgaans langer voorbij de gevouwen vleugelveren Poten Vaak donker; geen sluitend kenmerk Vaak bruinroze of licht Deze rustfoto’s zijn voor herkennen, niet voor het vergelijken van lichaamsgrootte. Zang is hier veel betrouwbaarder dan pootkleur of één stilstaande foto. Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Rustbeeld en zang Kenmerk Tjiftjaf Fitis Zang Steeds herhaald tjif-tjaf Melodieus en duidelijk aflopend riedeltje Vleugelpunt Doorgaans korter; verschil vraagt goed zijaanzicht Doorgaans langer voorbij de gevouwen vleugelveren Poten Vaak donker; geen sluitend kenmerk Vaak bruinroze of licht Deze rustfoto’s zijn voor herkennen, niet voor het vergelijken van lichaamsgrootte. Zang is hier veel betrouwbaarder dan pootkleur of één stilstaande foto. Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Tjiftjaf Phylloscopus collybita i Fitis Phylloscopus trochilus Wijzig soort Open soortkaart Snel verschil Kenmerk Tjiftjaf Fitis Zang Steeds herhaald tjif-tjaf Melodieus en duidelijk aflopend riedeltje Vleugelpunt Doorgaans korter; verschil vraagt goed zijaanzicht Doorgaans langer voorbij de gevouwen vleugelveren Poten Vaak donker; geen sluitend kenmerk Vaak bruinroze of licht Deze rustfoto’s zijn voor herkennen, niet voor het vergelijken van lichaamsgrootte. Zang is hier veel betrouwbaarder dan pootkleur of één stilstaande foto. Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp057>sp056-390": {
+  "route": "soortkaart Fitis: knop \"Foto ontbreekt Vergelijk met Tjiftjaf Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp056",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Tjiftjaf Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "FitisPhylloscopus trochilus",
+   "TjiftjafPhylloscopus collybita"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Fitis Tjiftjaf Zang Melodieus en duidelijk aflopend riedeltje Steeds herhaald tjif-tjaf Vleugelpunt Doorgaans langer voorbij de gevouwen vleugelveren Doorgaans korter; verschil vraagt goed zijaanzicht Poten Vaak bruinroze of licht Vaak donker; geen sluitend kenmerk Deze rustfoto’s zijn voor herkennen, niet voor het vergelijken van lichaamsgrootte. Zang is hier veel betrouwbaarder dan pootkleur of één stilstaande foto. Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Fitis Tjiftjaf Zang Melodieus en duidelijk aflopend riedeltje Steeds herhaald tjif-tjaf Vleugelpunt Doorgaans langer voorbij de gevouwen vleugelveren Doorgaans korter; verschil vraagt goed zijaanzicht Poten Vaak bruinroze of licht Vaak donker; geen sluitend kenmerk Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Fitis Tjiftjaf Zang Melodieus en duidelijk aflopend riedeltje Steeds herhaald tjif-tjaf Vleugelpunt Doorgaans langer voorbij de gevouwen vleugelveren Doorgaans korter; verschil vraagt goed zijaanzicht Poten Vaak bruinroze of licht Vaak donker; geen sluitend kenmerk Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Rustbeeld en zang Kenmerk Fitis Tjiftjaf Zang Melodieus en duidelijk aflopend riedeltje Steeds herhaald tjif-tjaf Vleugelpunt Doorgaans langer voorbij de gevouwen vleugelveren Doorgaans korter; verschil vraagt goed zijaanzicht Poten Vaak bruinroze of licht Vaak donker; geen sluitend kenmerk Deze rustfoto’s zijn voor herkennen, niet voor het vergelijken van lichaamsgrootte. Zang is hier veel betrouwbaarder dan pootkleur of één stilstaande foto. Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Rustbeeld en zang Kenmerk Fitis Tjiftjaf Zang Melodieus en duidelijk aflopend riedeltje Steeds herhaald tjif-tjaf Vleugelpunt Doorgaans langer voorbij de gevouwen vleugelveren Doorgaans korter; verschil vraagt goed zijaanzicht Poten Vaak bruinroze of licht Vaak donker; geen sluitend kenmerk Deze rustfoto’s zijn voor herkennen, niet voor het vergelijken van lichaamsgrootte. Zang is hier veel betrouwbaarder dan pootkleur of één stilstaande foto. Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Fitis Phylloscopus trochilus i Tjiftjaf Phylloscopus collybita Wijzig soort Open soortkaart Snel verschil Kenmerk Fitis Tjiftjaf Zang Melodieus en duidelijk aflopend riedeltje Steeds herhaald tjif-tjaf Vleugelpunt Doorgaans langer voorbij de gevouwen vleugelveren Doorgaans korter; verschil vraagt goed zijaanzicht Poten Vaak bruinroze of licht Vaak donker; geen sluitend kenmerk Deze rustfoto’s zijn voor herkennen, niet voor het vergelijken van lichaamsgrootte. Zang is hier veel betrouwbaarder dan pootkleur of één stilstaande foto. Vrijwel gelijk uiterlijk; zang en vleugel geven de doorslag",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp056>sp058-390": {
+  "route": "soortkaart Tjiftjaf: knop \"Foto ontbreekt Vergelijk met Fitis Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Fluiter",
+  "eerste_suggestie_id": "sp057",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Fitis Foto’s en geluid",
+  "kiezer_top8": [
+   "sp058",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "TjiftjafPhylloscopus collybita",
+   "FluiterPhylloscopus sibilatrix"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Tjiftjaf Fluiter Zang Gelijkmatig herhaald tjif-tjaf Versnellende ratel en afzonderlijke fluittonen Borst en buik Vaalgrijzig tot geelachtig, subtiele overgang Citroengele bovenborst naast helderwitte buik Kop en bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Gele wenkbrauw en gemiddeld langgerektere bouw Een zingende vogel biedt het meeste houvast. Bij een stille vogel helpen kleurverdeling en vleugelprojectie alleen samen met het volledige beeld. Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Tjiftjaf Fluiter Zang Gelijkmatig herhaald tjif-tjaf Versnellende ratel en afzonderlijke fluittonen Borst en buik Vaalgrijzig tot geelachtig, subtiele overgang Citroengele bovenborst naast helderwitte buik Kop en bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Gele wenkbrauw en gemiddeld langgerektere bouw Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Tjiftjaf Fluiter Zang Gelijkmatig herhaald tjif-tjaf Versnellende ratel en afzonderlijke fluittonen Borst en buik Vaalgrijzig tot geelachtig, subtiele overgang Citroengele bovenborst naast helderwitte buik Kop en bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Gele wenkbrauw en gemiddeld langgerektere bouw Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Tjiftjaf Fluiter Zang Gelijkmatig herhaald tjif-tjaf Versnellende ratel en afzonderlijke fluittonen Borst en buik Vaalgrijzig tot geelachtig, subtiele overgang Citroengele bovenborst naast helderwitte buik Kop en bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Gele wenkbrauw en gemiddeld langgerektere bouw Een zingende vogel biedt het meeste houvast. Bij een stille vogel helpen kleurverdeling en vleugelprojectie alleen samen met het volledige beeld. Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Tjiftjaf Fluiter Zang Gelijkmatig herhaald tjif-tjaf Versnellende ratel en afzonderlijke fluittonen Borst en buik Vaalgrijzig tot geelachtig, subtiele overgang Citroengele bovenborst naast helderwitte buik Kop en bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Gele wenkbrauw en gemiddeld langgerektere bouw Een zingende vogel biedt het meeste houvast. Bij een stille vogel helpen kleurverdeling en vleugelprojectie alleen samen met het volledige beeld. Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Tjiftjaf Phylloscopus collybita i Fluiter Phylloscopus sibilatrix Wijzig soort Open soortkaart Snel verschil Kenmerk Tjiftjaf Fluiter Zang Gelijkmatig herhaald tjif-tjaf Versnellende ratel en afzonderlijke fluittonen Borst en buik Vaalgrijzig tot geelachtig, subtiele overgang Citroengele bovenborst naast helderwitte buik Kop en bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Gele wenkbrauw en gemiddeld langgerektere bouw Een zingende vogel biedt het meeste houvast. Bij een stille vogel helpen kleurverdeling en vleugelprojectie alleen samen met het volledige beeld. Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp058>sp056-390": {
+  "route": "soortkaart Fluiter: knop \"Foto ontbreekt Vergelijk met Fitis Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Tjiftjaf",
+  "eerste_suggestie_id": "sp057",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Fitis Foto’s",
+  "kiezer_top8": [
+   "sp056",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "FluiterPhylloscopus sibilatrix",
+   "TjiftjafPhylloscopus collybita"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Fluiter Tjiftjaf Zang Versnellende ratel en afzonderlijke fluittonen Gelijkmatig herhaald tjif-tjaf Borst en buik Citroengele bovenborst naast helderwitte buik Vaalgrijzig tot geelachtig, subtiele overgang Kop en bouw Gele wenkbrauw en gemiddeld langgerektere bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Een zingende vogel biedt het meeste houvast. Bij een stille vogel helpen kleurverdeling en vleugelprojectie alleen samen met het volledige beeld. Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Fluiter Tjiftjaf Zang Versnellende ratel en afzonderlijke fluittonen Gelijkmatig herhaald tjif-tjaf Borst en buik Citroengele bovenborst naast helderwitte buik Vaalgrijzig tot geelachtig, subtiele overgang Kop en bouw Gele wenkbrauw en gemiddeld langgerektere bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Fluiter Tjiftjaf Zang Versnellende ratel en afzonderlijke fluittonen Gelijkmatig herhaald tjif-tjaf Borst en buik Citroengele bovenborst naast helderwitte buik Vaalgrijzig tot geelachtig, subtiele overgang Kop en bouw Gele wenkbrauw en gemiddeld langgerektere bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Fluiter Tjiftjaf Zang Versnellende ratel en afzonderlijke fluittonen Gelijkmatig herhaald tjif-tjaf Borst en buik Citroengele bovenborst naast helderwitte buik Vaalgrijzig tot geelachtig, subtiele overgang Kop en bouw Gele wenkbrauw en gemiddeld langgerektere bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Een zingende vogel biedt het meeste houvast. Bij een stille vogel helpen kleurverdeling en vleugelprojectie alleen samen met het volledige beeld. Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Fluiter Tjiftjaf Zang Versnellende ratel en afzonderlijke fluittonen Gelijkmatig herhaald tjif-tjaf Borst en buik Citroengele bovenborst naast helderwitte buik Vaalgrijzig tot geelachtig, subtiele overgang Kop en bouw Gele wenkbrauw en gemiddeld langgerektere bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Een zingende vogel biedt het meeste houvast. Bij een stille vogel helpen kleurverdeling en vleugelprojectie alleen samen met het volledige beeld. Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Fluiter Phylloscopus sibilatrix i Tjiftjaf Phylloscopus collybita Wijzig soort Open soortkaart Snel verschil Kenmerk Fluiter Tjiftjaf Zang Versnellende ratel en afzonderlijke fluittonen Gelijkmatig herhaald tjif-tjaf Borst en buik Citroengele bovenborst naast helderwitte buik Vaalgrijzig tot geelachtig, subtiele overgang Kop en bouw Gele wenkbrauw en gemiddeld langgerektere bouw Minder uitgesproken wenkbrauw en relatief korte vleugelpunt Een zingende vogel biedt het meeste houvast. Bij een stille vogel helpen kleurverdeling en vleugelprojectie alleen samen met het volledige beeld. Tjiftjaf is valer, met weinig kleurcontrast en een herhaald tjif-tjaf.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Winterkoning\" → lijstrij sp055 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 9–10 cm Broedperiode apr – jul",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 9–10 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jul",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Winterkoning Troglodytes troglodytes · Eurasian Wren Standvogel Broedvogel 1 / 2 WINTERKONINGEN Portret Juveniel Portret Winterkoning in natuurlijke omgeving — Klein bruin vogeltje met opgerichte korte staart en lichte wenkbrauw; volledig op hout. Meer kenmerken Foto ontbreekt Vergelijk met Boomkruiper Foto’s Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Zeer klein en bruin, met korte opgerichte staart en lichte wenkbrauw. Opvallend luide zang. Herkenningskenmerken Lengte ca. 9–10 cm Broedperiode apr – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Winterkoning\" → lijstrij sp055 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Warmbruin met fijne dwarsstreping en lichte wenkbrauw. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Lijkt sterk op volwassen vogels. Dekveren kunnen minder contrastrijk zijn. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "meer_kenmerken": "Meer kenmerken Zeer kleine bruine vogel met een korte, vaak opgerichte staart en een lichte wenkbrauw. Korte staart en compacte, ronde bouw. Fijne lichte wenkbrauw en een spitse snavel. De bruine vleugels en staart tonen een fijne dwarsstreping. Let op Jonge vogels lijken sterk op volwassen vogels. Leeftijd vraagt een goed zichtbaar kleed of aanvullende broninformatie. Kritische determinatieverschillen 1 Staart en houding Helpt Waar kijken Zijaanzicht bij struiken of op een stam Deze soort Korte staart die vaak omhoog wijst. Boomkruiper Langere staart als steun tegen de stam, met omlaaggebogen snavel. Bruikbaar als Bekijk de hele vogel en de houding. Uitzonderingen Een Winterkoning houdt zijn staart soms omlaag. Maakt sterker Een Boomkruiper zoekt vaak voedsel terwijl hij langs een stam omhoog klimt. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde zichtbare kleed. Leeftijd Bij een juveniel kunnen dekveren minder contrastrijk zijn. Een gewone veldfoto laat die details niet altijd zien.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Luide zang met heldere tonen en snelle trillers. Roep Luid, herhaald \"tik\"."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Warmbruin met fijne dwarsstreping en lichte wenkbrauw. Portret · Naar foto + Eigen foto · Volwassen Juveniel Lijkt sterk op volwassen vogels. Dekveren kunnen minder contrastrijk zijn. Juveniel · Naar foto + Eigen foto · Juveniel Eigen gidsfoto’s Meer kenmerken Zeer kleine bruine vogel met een korte, vaak opgerichte staart en een lichte wenkbrauw. Korte staart en compacte, ronde bouw. Fijne lichte wenkbrauw en een spitse snavel. De bruine vleugels en staart tonen een fijne dwarsstreping. Let op Jonge vogels lijken sterk op volwassen vogels. Leeftijd vraagt een goed zichtbaar kleed of aanvullende broninformatie. Kritische determinatieverschillen 1 Staart en houding Helpt Waar kijken Zijaanzicht bij struiken of op een stam Deze soort Korte staart die vaak omhoog wijst. Boomkruiper Langere staart als steun tegen de stam, met omlaaggebogen snavel. Bruikbaar als Bekijk de hele vogel en de houding. Uitzonderingen Een Winterkoning houdt zijn staart soms omlaag. Maakt sterker Een Boomkruiper zoekt vaak voedsel terwijl hij langs een stam omhoog klimt. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde zichtbare kleed. Leeftijd Bij een juveniel kunnen dekveren minder contrastrijk zijn. Een gewone veldfoto laat die details niet altijd zien. Zang en roep ZANG EN ROEP Zang Luide zang met heldere tonen en snelle trillers. Roep Luid, herhaald \"tik\". Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Winterkoning\" → lijstrij sp055 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Algemene broedvogel die het hele jaar te zien is. Er trekken ook vogels uit Scandinavië en het Oostzeegebied door. Aantal 410.000–630.000 broedparen (2018–2020); in de winter 1.000.000–2.000.000 vogels (2012/13–2014/15). Niet op de Rode Lijst. Trend Broedvogels: sinds 1990 een toename, in de laatste twaalf jaar een afname. Wintervogels nemen sinds 1980 af, ook in de laatste twaalf jaar. Steeds minder dan 5% per jaar.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Zoekt insecten, spinnen, rupsen en larven in dichte begroeiing en eet ook zaden. Broeden Het mannetje bouwt meerdere bolvormige mosnesten met een zijopening. De eileg loopt van begin april tot begin juli, met pieken rond eind april en in juni. Twee broedsels. Trek Standvogel. Doortrek valt vooral eind oktober op.",
+   "broeden_periode": "Begin april tot begin juli",
+   "broeden_tegels": "Eieren 5–7 Broedduur 13–15 dagen Jongen in nest 15–19 dagen Broedsels per jaar 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel Hoe vaak Algemeen Broeden Broedt hier BROEDEN Begin april tot begin juli Eieren 5–7 Broedduur 13–15 dagen Jongen in nest 15–19 dagen Broedsels per jaar 2 Bolvormig mosnest met zijopening. Het mannetje bouwt er meerdere. Voedsel Insecten, spinnen, rupsen en larven, en ook zaden. Gedrag Blijft vaak in dichte begroeiing, met de staart omhoog. Trek Standvogel. Er trekken ook vogels uit Scandinavië en het Oostzeegebied door, vooral eind oktober. KENNISPROFIEL Status en trend Voorkomen Algemene broedvogel die het hele jaar te zien is. Er trekken ook vogels uit Scandinavië en het Oostzeegebied door. Aantal 410.000–630.000 broedparen (2018–2020); in de winter 1.000.000–2.000.000 vogels (2012/13–2014/15). Niet op de Rode Lijst. Trend Broedvogels: sinds 1990 een toename, in de laatste twaalf jaar een afname. Wintervogels nemen sinds 1980 af, ook in de laatste twaalf jaar. Steeds minder dan 5% per jaar. Voedsel, broeden en trek Voedsel Zoekt insecten, spinnen, rupsen en larven in dichte begroeiing en eet ook zaden. Broeden Het mannetje bouwt meerdere bolvormige mosnesten met een zijopening. De eileg loopt van begin april tot begin juli, met pieken rond eind april en in juni. Twee broedsels. Trek Standvogel. Doortrek valt vooral eind oktober op.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Winterkoning\" → lijstrij sp055 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Struweel Moeras Stad en dorp Heel Nederland op plekken met dekking: bossen, tuinen, boomrijke woonwijken, moerassen en struweel Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Plekken met dekking: bossen op zandgrond, boomrijke woonwijken, moerassen en duinen met struweel. De dichtheid is het hoogst in loofbos met veel structuur."
+  },
+  "panel_text": "Winterkoning Troglodytes troglodytes Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Struweel Moeras Stad en dorp Heel Nederland op plekken met dekking: bossen, tuinen, boomrijke woonwijken, moerassen en struweel Leefgebied in detail In Nederland Plekken met dekking: bossen op zandgrond, boomrijke woonwijken, moerassen en duinen met struweel. De dichtheid is het hoogst in loofbos met veel structuur. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Winterkoning\" → lijstrij sp055 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 9–10 cm Broedperiode apr – jul",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 9–10 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jul",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Winterkoning Troglodytes troglodytes · Eurasian Wren Standvogel Broedvogel 1 / 2 WINTERKONINGEN Portret Juveniel Portret Winterkoning in natuurlijke omgeving — Klein bruin vogeltje met opgerichte korte staart en lichte wenkbrauw; volledig op hout. Meer kenmerken Foto ontbreekt Vergelijk met Boomkruiper Foto’s Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Zeer klein en bruin, met korte opgerichte staart en lichte wenkbrauw. Opvallend luide zang. Herkenningskenmerken Lengte ca. 9–10 cm Broedperiode apr – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Winterkoning\" → lijstrij sp055 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Warmbruin met fijne dwarsstreping en lichte wenkbrauw. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Lijkt sterk op volwassen vogels. Dekveren kunnen minder contrastrijk zijn. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "meer_kenmerken": "Meer kenmerken Zeer kleine bruine vogel met een korte, vaak opgerichte staart en een lichte wenkbrauw. Korte staart en compacte, ronde bouw. Fijne lichte wenkbrauw en een spitse snavel. De bruine vleugels en staart tonen een fijne dwarsstreping. Let op Jonge vogels lijken sterk op volwassen vogels. Leeftijd vraagt een goed zichtbaar kleed of aanvullende broninformatie. Kritische determinatieverschillen 1 Staart en houding Helpt Waar kijken Zijaanzicht bij struiken of op een stam Deze soort Korte staart die vaak omhoog wijst. Boomkruiper Langere staart als steun tegen de stam, met omlaaggebogen snavel. Bruikbaar als Bekijk de hele vogel en de houding. Uitzonderingen Een Winterkoning houdt zijn staart soms omlaag. Maakt sterker Een Boomkruiper zoekt vaak voedsel terwijl hij langs een stam omhoog klimt. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde zichtbare kleed. Leeftijd Bij een juveniel kunnen dekveren minder contrastrijk zijn. Een gewone veldfoto laat die details niet altijd zien.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Luide zang met heldere tonen en snelle trillers. Roep Luid, herhaald \"tik\"."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Warmbruin met fijne dwarsstreping en lichte wenkbrauw. Portret · Naar foto + Eigen foto · Volwassen Juveniel Lijkt sterk op volwassen vogels. Dekveren kunnen minder contrastrijk zijn. Juveniel · Naar foto + Eigen foto · Juveniel Eigen gidsfoto’s Meer kenmerken Zeer kleine bruine vogel met een korte, vaak opgerichte staart en een lichte wenkbrauw. Korte staart en compacte, ronde bouw. Fijne lichte wenkbrauw en een spitse snavel. De bruine vleugels en staart tonen een fijne dwarsstreping. Let op Jonge vogels lijken sterk op volwassen vogels. Leeftijd vraagt een goed zichtbaar kleed of aanvullende broninformatie. Kritische determinatieverschillen 1 Staart en houding Helpt Waar kijken Zijaanzicht bij struiken of op een stam Deze soort Korte staart die vaak omhoog wijst. Boomkruiper Langere staart als steun tegen de stam, met omlaaggebogen snavel. Bruikbaar als Bekijk de hele vogel en de houding. Uitzonderingen Een Winterkoning houdt zijn staart soms omlaag. Maakt sterker Een Boomkruiper zoekt vaak voedsel terwijl hij langs een stam omhoog klimt. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde zichtbare kleed. Leeftijd Bij een juveniel kunnen dekveren minder contrastrijk zijn. Een gewone veldfoto laat die details niet altijd zien. Zang en roep ZANG EN ROEP Zang Luide zang met heldere tonen en snelle trillers. Roep Luid, herhaald \"tik\". Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Winterkoning\" → lijstrij sp055 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Algemene broedvogel die het hele jaar te zien is. Er trekken ook vogels uit Scandinavië en het Oostzeegebied door. Aantal 410.000–630.000 broedparen (2018–2020); in de winter 1.000.000–2.000.000 vogels (2012/13–2014/15). Niet op de Rode Lijst. Trend Broedvogels: sinds 1990 een toename, in de laatste twaalf jaar een afname. Wintervogels nemen sinds 1980 af, ook in de laatste twaalf jaar. Steeds minder dan 5% per jaar.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Zoekt insecten, spinnen, rupsen en larven in dichte begroeiing en eet ook zaden. Broeden Het mannetje bouwt meerdere bolvormige mosnesten met een zijopening. De eileg loopt van begin april tot begin juli, met pieken rond eind april en in juni. Twee broedsels. Trek Standvogel. Doortrek valt vooral eind oktober op.",
+   "broeden_periode": "Begin april tot begin juli",
+   "broeden_tegels": "Eieren 5–7 Broedduur 13–15 dagen Jongen in nest 15–19 dagen Broedsels per jaar 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel Hoe vaak Algemeen Broeden Broedt hier BROEDEN Begin april tot begin juli Eieren 5–7 Broedduur 13–15 dagen Jongen in nest 15–19 dagen Broedsels per jaar 2 Bolvormig mosnest met zijopening. Het mannetje bouwt er meerdere. Voedsel Insecten, spinnen, rupsen en larven, en ook zaden. Gedrag Blijft vaak in dichte begroeiing, met de staart omhoog. Trek Standvogel. Er trekken ook vogels uit Scandinavië en het Oostzeegebied door, vooral eind oktober. KENNISPROFIEL Status en trend Voorkomen Algemene broedvogel die het hele jaar te zien is. Er trekken ook vogels uit Scandinavië en het Oostzeegebied door. Aantal 410.000–630.000 broedparen (2018–2020); in de winter 1.000.000–2.000.000 vogels (2012/13–2014/15). Niet op de Rode Lijst. Trend Broedvogels: sinds 1990 een toename, in de laatste twaalf jaar een afname. Wintervogels nemen sinds 1980 af, ook in de laatste twaalf jaar. Steeds minder dan 5% per jaar. Voedsel, broeden en trek Voedsel Zoekt insecten, spinnen, rupsen en larven in dichte begroeiing en eet ook zaden. Broeden Het mannetje bouwt meerdere bolvormige mosnesten met een zijopening. De eileg loopt van begin april tot begin juli, met pieken rond eind april en in juni. Twee broedsels. Trek Standvogel. Doortrek valt vooral eind oktober op.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Winterkoning\" → lijstrij sp055 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Struweel Moeras Stad en dorp Heel Nederland op plekken met dekking: bossen, tuinen, boomrijke woonwijken, moerassen en struweel Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Plekken met dekking: bossen op zandgrond, boomrijke woonwijken, moerassen en duinen met struweel. De dichtheid is het hoogst in loofbos met veel structuur."
+  },
+  "panel_text": "Winterkoning Troglodytes troglodytes Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Struweel Moeras Stad en dorp Heel Nederland op plekken met dekking: bossen, tuinen, boomrijke woonwijken, moerassen en struweel Leefgebied in detail In Nederland Plekken met dekking: bossen op zandgrond, boomrijke woonwijken, moerassen en duinen met struweel. De dichtheid is het hoogst in loofbos met veel structuur. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

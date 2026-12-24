@@ -1,0 +1,942 @@
+{
+ "sp054>sp043-320": {
+  "route": "soortkaart Heggenmus: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s\"",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "HeggenmusPrunella modularis",
+   "HuismusPasser domesticus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen in rust Mannetje Geen foto voor mannetje Heggenmus Prunella modularis i Huismus Passer domesticus Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp043>sp054-320": {
+  "route": "soortkaart Huismus: knop \"Foto ontbreekt Vergelijk met Ringmus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Heggenmus",
+  "eerste_suggestie_id": "sp044",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Ringmus Foto’s",
+  "kiezer_top8": [
+   "sp035",
+   "sp054",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "HuismusPasser domesticus",
+   "HeggenmusPrunella modularis"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Vrouwtje · paar 2 Mannetje i Huismus Passer domesticus Geen foto voor mannetje Heggenmus Prunella modularis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp054>sp044-320": {
+  "route": "soortkaart Heggenmus: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Ringmus",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s",
+  "kiezer_top8": [
+   "sp044",
+   "sp055",
+   "sp050",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "HeggenmusPrunella modularis",
+   "RingmusPasser montanus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Ringmus Kop Blauwgrijs, zonder wangvlek Roodbruine kruin, lichte wang met donkere vlek Keel Grijs, zonder zwarte vlek Klein zwart befje Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Ringmus Kop Blauwgrijs, zonder wangvlek Roodbruine kruin, lichte wang met donkere vlek Keel Grijs, zonder zwarte vlek Klein zwart befje Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Ringmus Kop Blauwgrijs, zonder wangvlek Roodbruine kruin, lichte wang met donkere vlek Keel Grijs, zonder zwarte vlek Klein zwart befje Een bruine rug hebben beide. Kijk naar kop en keel; bij de Ringmus zijn man en vrouw gelijk. Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Ringmus Kop Blauwgrijs, zonder wangvlek Roodbruine kruin, lichte wang met donkere vlek Keel Grijs, zonder zwarte vlek Klein zwart befje Een bruine rug hebben beide. Kijk naar kop en keel; bij de Ringmus zijn man en vrouw gelijk. Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   },
+   {
+    "rol": "Volwassen in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Heggenmus Ringmus Kop Blauwgrijs, zonder wangvlek Roodbruine kruin, lichte wang met donkere vlek Keel Grijs, zonder zwarte vlek Klein zwart befje Een bruine rug hebben beide. Kijk naar kop en keel; bij de Ringmus zijn man en vrouw gelijk. Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen in rust Mannetje Geen foto voor mannetje Heggenmus Prunella modularis Geen foto voor mannetje Ringmus Passer montanus Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Ringmus Kop Blauwgrijs, zonder wangvlek Roodbruine kruin, lichte wang met donkere vlek Keel Grijs, zonder zwarte vlek Klein zwart befje Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp044>sp054-320": {
+  "route": "soortkaart Ringmus: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Heggenmus",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s",
+  "kiezer_top8": [
+   "sp054",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "RingmusPasser montanus",
+   "HeggenmusPrunella modularis"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Ringmus Heggenmus Kop Roodbruine kruin, lichte wang met donkere vlek Blauwgrijs, zonder wangvlek Keel Klein zwart befje Grijs, zonder zwarte vlek Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Ringmus Heggenmus Kop Roodbruine kruin, lichte wang met donkere vlek Blauwgrijs, zonder wangvlek Keel Klein zwart befje Grijs, zonder zwarte vlek Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Ringmus Heggenmus Kop Roodbruine kruin, lichte wang met donkere vlek Blauwgrijs, zonder wangvlek Keel Klein zwart befje Grijs, zonder zwarte vlek Een bruine rug hebben beide. Kijk naar kop en keel; bij de Ringmus zijn man en vrouw gelijk. Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Ringmus Heggenmus Kop Roodbruine kruin, lichte wang met donkere vlek Blauwgrijs, zonder wangvlek Keel Klein zwart befje Grijs, zonder zwarte vlek Een bruine rug hebben beide. Kijk naar kop en keel; bij de Ringmus zijn man en vrouw gelijk. Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   },
+   {
+    "rol": "Volwassen in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Ringmus Heggenmus Kop Roodbruine kruin, lichte wang met donkere vlek Blauwgrijs, zonder wangvlek Keel Klein zwart befje Grijs, zonder zwarte vlek Een bruine rug hebben beide. Kijk naar kop en keel; bij de Ringmus zijn man en vrouw gelijk. Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen in rust Mannetje Geen foto voor mannetje Ringmus Passer montanus Geen foto voor mannetje Heggenmus Prunella modularis Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Ringmus Heggenmus Kop Roodbruine kruin, lichte wang met donkere vlek Blauwgrijs, zonder wangvlek Keel Klein zwart befje Grijs, zonder zwarte vlek Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp054>sp055-320": {
+  "route": "soortkaart Heggenmus: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Winterkoning",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s",
+  "kiezer_top8": [
+   "sp044",
+   "sp055",
+   "sp050",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "HeggenmusPrunella modularis",
+   "WinterkoningTroglodytes troglodytes"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   },
+   {
+    "rol": "In rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel In rust Mannetje Geen foto voor mannetje Heggenmus Prunella modularis Geen foto voor mannetje Winterkoning Troglodytes troglodytes Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp055>sp054-320": {
+  "route": "soortkaart Winterkoning: knop \"Foto ontbreekt Vergelijk met Boomkruiper Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Heggenmus",
+  "eerste_suggestie_id": "sp066",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Boomkruiper Foto’s",
+  "kiezer_top8": [
+   "sp054",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "WinterkoningTroglodytes troglodytes",
+   "HeggenmusPrunella modularis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Winterkoning Troglodytes troglodytes i Heggenmus Prunella modularis Wijzig soort Open soortkaart Snel verschil Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp054>sp050-320": {
+  "route": "soortkaart Heggenmus: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Roodborst",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s",
+  "kiezer_top8": [
+   "sp044",
+   "sp055",
+   "sp050",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "HeggenmusPrunella modularis",
+   "RoodborstErithacus rubecula"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Roodborst Kenmerk Blauwgrijze kop en borst, met bruin gestreepte rug. Oranjerood gezicht en borst, met een overwegend effen bruine rug. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Roodborst Kenmerk Blauwgrijze kop en borst, met bruin gestreepte rug. Oranjerood gezicht en borst, met een overwegend effen bruine rug. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Heggenmus Roodborst Kenmerk Blauwgrijze kop en borst, met bruin gestreepte rug. Oranjerood gezicht en borst, met een overwegend effen bruine rug. Bekijk borst en rug samen. Een juveniele Roodborst heeft nog geen oranjerode borst. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Heggenmus Roodborst Kenmerk Blauwgrijze kop en borst, met bruin gestreepte rug. Oranjerood gezicht en borst, met een overwegend effen bruine rug. Bekijk borst en rug samen. Een juveniele Roodborst heeft nog geen oranjerode borst. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Heggenmus Roodborst Kenmerk Blauwgrijze kop en borst, met bruin gestreepte rug. Oranjerood gezicht en borst, met een overwegend effen bruine rug. Bekijk borst en rug samen. Een juveniele Roodborst heeft nog geen oranjerode borst. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen Mannetje Geen foto voor mannetje Heggenmus Prunella modularis Geen foto voor mannetje Roodborst Erithacus rubecula Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Roodborst Kenmerk Blauwgrijze kop en borst, met bruin gestreepte rug. Oranjerood gezicht en borst, met een overwegend effen bruine rug. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp050>sp054-320": {
+  "route": "soortkaart Roodborst: knop \"Foto ontbreekt Vergelijk met Heggenmus Foto’s\"",
+  "eerste_suggestie_id": "sp054",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Heggenmus Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "RoodborstErithacus rubecula",
+   "HeggenmusPrunella modularis"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodborst Heggenmus Kenmerk Oranjerood gezicht en borst, met een overwegend effen bruine rug. Blauwgrijze kop en borst, met bruin gestreepte rug. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodborst Heggenmus Kenmerk Oranjerood gezicht en borst, met een overwegend effen bruine rug. Blauwgrijze kop en borst, met bruin gestreepte rug. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Roodborst Heggenmus Kenmerk Oranjerood gezicht en borst, met een overwegend effen bruine rug. Blauwgrijze kop en borst, met bruin gestreepte rug. Bekijk borst en rug samen. Een juveniele Roodborst heeft nog geen oranjerode borst. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Roodborst Heggenmus Kenmerk Oranjerood gezicht en borst, met een overwegend effen bruine rug. Blauwgrijze kop en borst, met bruin gestreepte rug. Bekijk borst en rug samen. Een juveniele Roodborst heeft nog geen oranjerode borst. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Roodborst Heggenmus Kenmerk Oranjerood gezicht en borst, met een overwegend effen bruine rug. Blauwgrijze kop en borst, met bruin gestreepte rug. Bekijk borst en rug samen. Een juveniele Roodborst heeft nog geen oranjerode borst. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen Mannetje Geen foto voor mannetje Roodborst Erithacus rubecula Geen foto voor mannetje Heggenmus Prunella modularis Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodborst Heggenmus Kenmerk Oranjerood gezicht en borst, met een overwegend effen bruine rug. Blauwgrijze kop en borst, met bruin gestreepte rug. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp054>sp043-390": {
+  "route": "soortkaart Heggenmus: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s\"",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "HeggenmusPrunella modularis",
+   "HuismusPasser domesticus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Volwassen in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen in rust Mannetje Geen foto voor mannetje Heggenmus Prunella modularis i Huismus Passer domesticus Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Huismus Snavel Smalle, puntige insecteneterssnavel Stevige, korte kegelvormige zaadeterssnavel Kop Blauwgrijs bij volwassen vogels Lichtbruin met lichte wenkbrauwstreep Rug Bruin gestreept Ook bruin gestreept: niet doorslaggevend Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp043>sp054-390": {
+  "route": "soortkaart Huismus: knop \"Foto ontbreekt Vergelijk met Ringmus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Heggenmus",
+  "eerste_suggestie_id": "sp044",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Ringmus Foto’s",
+  "kiezer_top8": [
+   "sp035",
+   "sp054",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "HuismusPasser domesticus",
+   "HeggenmusPrunella modularis"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Vrouwtje · paar 2 Mannetje i Huismus Passer domesticus Geen foto voor mannetje Heggenmus Prunella modularis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Huismus Heggenmus Snavel Stevige, korte kegelvormige zaadeterssnavel Smalle, puntige insecteneterssnavel Kop Lichtbruin met lichte wenkbrauwstreep Blauwgrijs bij volwassen vogels Rug Ook bruin gestreept: niet doorslaggevend Bruin gestreept Vergelijk vooral de snavel van opzij. De twee rustfoto’s mogen niet op afbeeldingsschaal worden vergeleken. De rug kan op Huismus lijken. Controleer vooral de snavelvorm.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp054>sp044-390": {
+  "route": "soortkaart Heggenmus: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Ringmus",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s",
+  "kiezer_top8": [
+   "sp044",
+   "sp055",
+   "sp050",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "HeggenmusPrunella modularis",
+   "RingmusPasser montanus"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Ringmus Kop Blauwgrijs, zonder wangvlek Roodbruine kruin, lichte wang met donkere vlek Keel Grijs, zonder zwarte vlek Klein zwart befje Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Ringmus Kop Blauwgrijs, zonder wangvlek Roodbruine kruin, lichte wang met donkere vlek Keel Grijs, zonder zwarte vlek Klein zwart befje Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Ringmus Kop Blauwgrijs, zonder wangvlek Roodbruine kruin, lichte wang met donkere vlek Keel Grijs, zonder zwarte vlek Klein zwart befje Een bruine rug hebben beide. Kijk naar kop en keel; bij de Ringmus zijn man en vrouw gelijk. Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Heggenmus Ringmus Kop Blauwgrijs, zonder wangvlek Roodbruine kruin, lichte wang met donkere vlek Keel Grijs, zonder zwarte vlek Klein zwart befje Een bruine rug hebben beide. Kijk naar kop en keel; bij de Ringmus zijn man en vrouw gelijk. Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   },
+   {
+    "rol": "Volwassen in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Heggenmus Ringmus Kop Blauwgrijs, zonder wangvlek Roodbruine kruin, lichte wang met donkere vlek Keel Grijs, zonder zwarte vlek Klein zwart befje Een bruine rug hebben beide. Kijk naar kop en keel; bij de Ringmus zijn man en vrouw gelijk. Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen in rust Mannetje Geen foto voor mannetje Heggenmus Prunella modularis Geen foto voor mannetje Ringmus Passer montanus Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Ringmus Kop Blauwgrijs, zonder wangvlek Roodbruine kruin, lichte wang met donkere vlek Keel Grijs, zonder zwarte vlek Klein zwart befje Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp044>sp054-390": {
+  "route": "soortkaart Ringmus: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Heggenmus",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s",
+  "kiezer_top8": [
+   "sp054",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "RingmusPasser montanus",
+   "HeggenmusPrunella modularis"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Ringmus Heggenmus Kop Roodbruine kruin, lichte wang met donkere vlek Blauwgrijs, zonder wangvlek Keel Klein zwart befje Grijs, zonder zwarte vlek Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Ringmus Heggenmus Kop Roodbruine kruin, lichte wang met donkere vlek Blauwgrijs, zonder wangvlek Keel Klein zwart befje Grijs, zonder zwarte vlek Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Ringmus Heggenmus Kop Roodbruine kruin, lichte wang met donkere vlek Blauwgrijs, zonder wangvlek Keel Klein zwart befje Grijs, zonder zwarte vlek Een bruine rug hebben beide. Kijk naar kop en keel; bij de Ringmus zijn man en vrouw gelijk. Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen in rust Kenmerk Ringmus Heggenmus Kop Roodbruine kruin, lichte wang met donkere vlek Blauwgrijs, zonder wangvlek Keel Klein zwart befje Grijs, zonder zwarte vlek Een bruine rug hebben beide. Kijk naar kop en keel; bij de Ringmus zijn man en vrouw gelijk. Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   },
+   {
+    "rol": "Volwassen in rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Ringmus Heggenmus Kop Roodbruine kruin, lichte wang met donkere vlek Blauwgrijs, zonder wangvlek Keel Klein zwart befje Grijs, zonder zwarte vlek Een bruine rug hebben beide. Kijk naar kop en keel; bij de Ringmus zijn man en vrouw gelijk. Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen in rust Mannetje Geen foto voor mannetje Ringmus Passer montanus Geen foto voor mannetje Heggenmus Prunella modularis Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Ringmus Heggenmus Kop Roodbruine kruin, lichte wang met donkere vlek Blauwgrijs, zonder wangvlek Keel Klein zwart befje Grijs, zonder zwarte vlek Ook een kleine bruine vogel van struiken en tuinen. Kop en keel geven het verschil.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp054>sp055-390": {
+  "route": "soortkaart Heggenmus: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Winterkoning",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s",
+  "kiezer_top8": [
+   "sp044",
+   "sp055",
+   "sp050",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "HeggenmusPrunella modularis",
+   "WinterkoningTroglodytes troglodytes"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   },
+   {
+    "rol": "In rust",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel In rust Mannetje Geen foto voor mannetje Heggenmus Prunella modularis Geen foto voor mannetje Winterkoning Troglodytes troglodytes Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Winterkoning Staart Relatief langer, meestal niet recht omhoog Kort, vaak opvallend opgericht Kop en borst Overwegend grijzige kop en borst Warmbruin, lichte wenkbrauw Bouw Slanker en groter Rond en zeer compact Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp055>sp054-390": {
+  "route": "soortkaart Winterkoning: knop \"Foto ontbreekt Vergelijk met Boomkruiper Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Heggenmus",
+  "eerste_suggestie_id": "sp066",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Boomkruiper Foto’s",
+  "kiezer_top8": [
+   "sp054",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "WinterkoningTroglodytes troglodytes",
+   "HeggenmusPrunella modularis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Winterkoning Troglodytes troglodytes i Heggenmus Prunella modularis Wijzig soort Open soortkaart Snel verschil Kenmerk Winterkoning Heggenmus Staart Kort, vaak opvallend opgericht Relatief langer, meestal niet recht omhoog Kop en borst Warmbruin, lichte wenkbrauw Overwegend grijzige kop en borst Bouw Rond en zeer compact Slanker en groter Beoordeel een vogel aan houding, kop en staart; foto-uitsnedes zijn geen betrouwbare maatvergelijking. Beide klein en bruin in lage begroeiing. De Heggenmus is groter, met grijze kop en borst en een langere staart. Klein en bruin in dezelfde lage begroeiing. Let op staart, bouw en de grijze kop.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp054>sp050-390": {
+  "route": "soortkaart Heggenmus: knop \"Foto ontbreekt Vergelijk met Huismus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Roodborst",
+  "eerste_suggestie_id": "sp043",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Huismus Foto’s",
+  "kiezer_top8": [
+   "sp044",
+   "sp055",
+   "sp050",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "HeggenmusPrunella modularis",
+   "RoodborstErithacus rubecula"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Roodborst Kenmerk Blauwgrijze kop en borst, met bruin gestreepte rug. Oranjerood gezicht en borst, met een overwegend effen bruine rug. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Roodborst Kenmerk Blauwgrijze kop en borst, met bruin gestreepte rug. Oranjerood gezicht en borst, met een overwegend effen bruine rug. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Heggenmus Roodborst Kenmerk Blauwgrijze kop en borst, met bruin gestreepte rug. Oranjerood gezicht en borst, met een overwegend effen bruine rug. Bekijk borst en rug samen. Een juveniele Roodborst heeft nog geen oranjerode borst. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Heggenmus Roodborst Kenmerk Blauwgrijze kop en borst, met bruin gestreepte rug. Oranjerood gezicht en borst, met een overwegend effen bruine rug. Bekijk borst en rug samen. Een juveniele Roodborst heeft nog geen oranjerode borst. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Heggenmus Roodborst Kenmerk Blauwgrijze kop en borst, met bruin gestreepte rug. Oranjerood gezicht en borst, met een overwegend effen bruine rug. Bekijk borst en rug samen. Een juveniele Roodborst heeft nog geen oranjerode borst. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen Mannetje Geen foto voor mannetje Heggenmus Prunella modularis Geen foto voor mannetje Roodborst Erithacus rubecula Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Heggenmus Roodborst Kenmerk Blauwgrijze kop en borst, met bruin gestreepte rug. Oranjerood gezicht en borst, met een overwegend effen bruine rug. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp050>sp054-390": {
+  "route": "soortkaart Roodborst: knop \"Foto ontbreekt Vergelijk met Heggenmus Foto’s\"",
+  "eerste_suggestie_id": "sp054",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Heggenmus Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "RoodborstErithacus rubecula",
+   "HeggenmusPrunella modularis"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodborst Heggenmus Kenmerk Oranjerood gezicht en borst, met een overwegend effen bruine rug. Blauwgrijze kop en borst, met bruin gestreepte rug. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodborst Heggenmus Kenmerk Oranjerood gezicht en borst, met een overwegend effen bruine rug. Blauwgrijze kop en borst, met bruin gestreepte rug. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Roodborst Heggenmus Kenmerk Oranjerood gezicht en borst, met een overwegend effen bruine rug. Blauwgrijze kop en borst, met bruin gestreepte rug. Bekijk borst en rug samen. Een juveniele Roodborst heeft nog geen oranjerode borst. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Volwassen Kenmerk Roodborst Heggenmus Kenmerk Oranjerood gezicht en borst, met een overwegend effen bruine rug. Blauwgrijze kop en borst, met bruin gestreepte rug. Bekijk borst en rug samen. Een juveniele Roodborst heeft nog geen oranjerode borst. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   },
+   {
+    "rol": "Volwassen",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Roodborst Heggenmus Kenmerk Oranjerood gezicht en borst, met een overwegend effen bruine rug. Blauwgrijze kop en borst, met bruin gestreepte rug. Bekijk borst en rug samen. Een juveniele Roodborst heeft nog geen oranjerode borst. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+    "rijen": 2
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Volwassen Mannetje Geen foto voor mannetje Roodborst Erithacus rubecula Geen foto voor mannetje Heggenmus Prunella modularis Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roodborst Heggenmus Kenmerk Oranjerood gezicht en borst, met een overwegend effen bruine rug. Blauwgrijze kop en borst, met bruin gestreepte rug. Beide zoeken vaak laag bij begroeiing. Bij volwassen vogels helpt de kleur van kop en borst.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Tjiftjaf\" → lijstrij sp056 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 11–12 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 11–12 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Tjiftjaf Phylloscopus collybita · Common Chiffchaff Zomergast Broedvogel BOSZANGERS Portret Tjiftjaf — Tjiftjaf op een dunne tak. Donkere poten, korte vleugels en grijsgroene bovenzijde. Meer kenmerken Foto ontbreekt Vergelijk met Fitis Foto’s en geluid Zang en roep Zang Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Kleine grijsgroene vogel, meestal donkere poten. De herhaalde zang is de beste aanwijzing. Herkenningskenmerken Lengte ca. 11–12 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Tjiftjaf\" → lijstrij sp056 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Grijsgroen en kortvleugelig. Lijkt sterk op de fitis. Portret · Naar foto + Eigen foto · Volwassen",
+   "meer_kenmerken": "Meer kenmerken Klein bruingroen zangertje dat bijna identiek is aan de Fitis. Het herhaalde 'tjif-tjaf' is het zekerste kenmerk; in zit helpen de korte vleugelpunten, de oogring en het staartdippen. Zang: steeds herhaald 'tjif-tjaf'. Korte handpenprojectie: ongeveer de helft tot twee derde van de tertials. Opvallende oogring, zwakkere wenkbrauw en olijfgrijs getinte oorstreek. Beweegt bij het foerageren steeds met de staart. Meestal donkere poten. Let op Pootkleur en staartbeweging zijn niet sluitend. De Iberische Tjiftjaf kan op beide soorten lijken en is alleen op zang of roep te bevestigen. Kritische determinatieverschillen 5 Zang Doorslaggevend Waar kijken Geluid Deze soort Ritmisch herhaald 'tjif-tjaf' Fitis melodieus riedeltje dat in toon afloopt Bruikbaar als Alleen bij een zingende vogel met een typisch, volledig lied (vooral voorjaar en zomer) Uitzonderingen Iberische Tjiftjaf heeft een afwijkende zang Maakt sterker Roep, handpenprojectie Handpenprojectie Helpt Waar kijken Gevouwen vleugel: de handpenpunten die voorbij de tertials uitsteken Deze soort Kort: ongeveer de helft tot twee derde van de tertials Fitis lang, minstens even lang als de tertials Bruikbaar als Vogel in zit, scherp zijaanzicht of foto Uitzonderingen Moeilijk bij bewegende vogels of vogels in rui Maakt sterker Oogring, staartdippen Staartbeweging Helpt Waar kijken Staart tijdens het foerageren Deze soort Dipt de staart steeds opnieuw Fitis zelden (BirdGuides) of nooit (Vogelbescherming) Bruikbaar als Actief foeragerende vogel, enige tijd volgen Uitzonderingen De bronnen verschillen over de fitis Maakt sterker Zang, handpenprojectie Poten Niet alleen op vertrouwen Waar kijken Poten Deze soort Meestal donker Fitis meestal licht bruinroze tot oranjeachtig Bruikbaar als Goed licht Uitzonderingen Donkerpotige fitissen komen voor Maakt sterker Zang, handpenprojectie Seizoen Helpt Waar kijken Datum van de waarneming Deze soort Kleine aantallen overwinteren in Nederland Fitis Fitis overwintert ten zuiden van de Sahel Bruikbaar als Winterhalfjaar Uitzonderingen Geen Maakt sterker Roep DETERMINATIE IN DETAIL Uitgebreide herkenning Kleed Meestal doffer dan de Fitis: minder fel groen van boven en vuiler van onderen, vooral op de flanken. Gedrag Beweegt rusteloos door de begroeiing en zit vaker in hoger bos dan de Fitis. Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde verenkleed.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Zang Roep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Grijsgroen en kortvleugelig. Lijkt sterk op de fitis. Portret · Naar foto + Eigen foto · Volwassen Eigen gidsfoto’s Meer kenmerken Klein bruingroen zangertje dat bijna identiek is aan de Fitis. Het herhaalde 'tjif-tjaf' is het zekerste kenmerk; in zit helpen de korte vleugelpunten, de oogring en het staartdippen. Zang: steeds herhaald 'tjif-tjaf'. Korte handpenprojectie: ongeveer de helft tot twee derde van de tertials. Opvallende oogring, zwakkere wenkbrauw en olijfgrijs getinte oorstreek. Beweegt bij het foerageren steeds met de staart. Meestal donkere poten. Let op Pootkleur en staartbeweging zijn niet sluitend. De Iberische Tjiftjaf kan op beide soorten lijken en is alleen op zang of roep te bevestigen. Kritische determinatieverschillen 5 Zang Doorslaggevend Waar kijken Geluid Deze soort Ritmisch herhaald 'tjif-tjaf' Fitis melodieus riedeltje dat in toon afloopt Bruikbaar als Alleen bij een zingende vogel met een typisch, volledig lied (vooral voorjaar en zomer) Uitzonderingen Iberische Tjiftjaf heeft een afwijkende zang Maakt sterker Roep, handpenprojectie Handpenprojectie Helpt Waar kijken Gevouwen vleugel: de handpenpunten die voorbij de tertials uitsteken Deze soort Kort: ongeveer de helft tot twee derde van de tertials Fitis lang, minstens even lang als de tertials Bruikbaar als Vogel in zit, scherp zijaanzicht of foto Uitzonderingen Moeilijk bij bewegende vogels of vogels in rui Maakt sterker Oogring, staartdippen Staartbeweging Helpt Waar kijken Staart tijdens het foerageren Deze soort Dipt de staart steeds opnieuw Fitis zelden (BirdGuides) of nooit (Vogelbescherming) Bruikbaar als Actief foeragerende vogel, enige tijd volgen Uitzonderingen De bronnen verschillen over de fitis Maakt sterker Zang, handpenprojectie Poten Niet alleen op vertrouwen Waar kijken Poten Deze soort Meestal donker Fitis meestal licht bruinroze tot oranjeachtig Bruikbaar als Goed licht Uitzonderingen Donkerpotige fitissen komen voor Maakt sterker Zang, handpenprojectie Seizoen Helpt Waar kijken Datum van de waarneming Deze soort Kleine aantallen overwinteren in Nederland Fitis Fitis overwintert ten zuiden van de Sahel Bruikbaar als Winterhalfjaar Uitzonderingen Geen Maakt sterker Roep DETERMINATIE IN DETAIL Uitgebreide herkenning Kleed Meestal doffer dan de Fitis: minder fel groen van boven en vuiler van onderen, vooral op de flanken. Gedrag Beweegt rusteloos door de begroeiing en zit vaker in hoger bos dan de Fitis. Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde verenkleed. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Zang Roep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Tjiftjaf\" → lijstrij sp056 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Uiterst talrijke broedvogel en doortrekker; een klein aantal overwintert. Aantal 310.000–500.000 broedparen (2018–2020); 50.000–200.000 doortrekkers (2007/08–2011/12); in de winter 1.000–2.000 vogels (2012/13–2014/15). Niet op de Rode Lijst. Trend Broedvogels nemen sinds 1990 toe, ook in de laatste twaalf jaar, met minder dan 5% per jaar. In de winter is er sinds 1981 geen aantoonbare trend.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Broeden Eileg van half april tot eind juni, met een piek van eind april tot half mei. Twee broedsels van meestal 4–6 eieren; broedduur 13–15 dagen, jongen 14–16 dagen in het nest. Nest Ovenvormig nest met zij-ingang, goed verstopt in dichte begroeiing of vlak boven de grond. Trek Vertrekt grotendeels tussen begin augustus en half oktober naar Spanje, Portugal en Noord-Afrika. De eerste vogels keren in maart terug; langs de kust gaat de trek door tot half mei.",
+   "broeden_periode": "Half april tot eind juni",
+   "broeden_tegels": "Eieren 4–6 Broedduur 13–15 dagen Jongen in nest 14–16 dagen Broedsels per jaar 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast ook wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN Half april tot eind juni Eieren 4–6 Broedduur 13–15 dagen Jongen in nest 14–16 dagen Broedsels per jaar 2 Bolvormig nest met zijingang, laag in dichte begroeiing. Voedsel Insecten en larven, in het najaar ook bessen en zaden. Gedrag Zoekt rusteloos tussen bladeren en beweegt geregeld zijn staart. Trek Het merendeel trekt tussen begin augustus en half oktober naar Spanje, Portugal en Noord-Afrika. Een kleine groep overwintert in Nederland. Terug vanaf maart. KENNISPROFIEL Status en trend Voorkomen Uiterst talrijke broedvogel en doortrekker; een klein aantal overwintert. Aantal 310.000–500.000 broedparen (2018–2020); 50.000–200.000 doortrekkers (2007/08–2011/12); in de winter 1.000–2.000 vogels (2012/13–2014/15). Niet op de Rode Lijst. Trend Broedvogels nemen sinds 1990 toe, ook in de laatste twaalf jaar, met minder dan 5% per jaar. In de winter is er sinds 1981 geen aantoonbare trend. Voedsel, broeden en trek Broeden Eileg van half april tot eind juni, met een piek van eind april tot half mei. Twee broedsels van meestal 4–6 eieren; broedduur 13–15 dagen, jongen 14–16 dagen in het nest. Nest Ovenvormig nest met zij-ingang, goed verstopt in dichte begroeiing of vlak boven de grond. Trek Vertrekt grotendeels tussen begin augustus en half oktober naar Spanje, Portugal en Noord-Afrika. De eerste vogels keren in maart terug; langs de kust gaat de trek door tot half mei.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Tjiftjaf\" → lijstrij sp056 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Stad en dorp Struweel Bossen met dichte ondergroei, ook in parken en tuinen. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail Voorkeur Vooral ouder loof- en gemengd bos met dichte bodembegroeiing; vaker in hoger bos dan de Fitis. In Nederland Ook in halfopen landschap en stedelijk groen. Overwinteraars zitten vooral in het westen, het zuiden en het rivierengebied."
+  },
+  "panel_text": "Tjiftjaf Phylloscopus collybita Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Stad en dorp Struweel Bossen met dichte ondergroei, ook in parken en tuinen. Leefgebied in detail Voorkeur Vooral ouder loof- en gemengd bos met dichte bodembegroeiing; vaker in hoger bos dan de Fitis. In Nederland Ook in halfopen landschap en stedelijk groen. Overwinteraars zitten vooral in het westen, het zuiden en het rivierengebied. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Tjiftjaf\" → lijstrij sp056 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 11–12 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 11–12 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Tjiftjaf Phylloscopus collybita · Common Chiffchaff Zomergast Broedvogel BOSZANGERS Portret Tjiftjaf — Tjiftjaf op een dunne tak. Donkere poten, korte vleugels en grijsgroene bovenzijde. Meer kenmerken Foto ontbreekt Vergelijk met Fitis Foto’s en geluid Zang en roep Zang Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Kleine grijsgroene vogel, meestal donkere poten. De herhaalde zang is de beste aanwijzing. Herkenningskenmerken Lengte ca. 11–12 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Tjiftjaf\" → lijstrij sp056 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Grijsgroen en kortvleugelig. Lijkt sterk op de fitis. Portret · Naar foto + Eigen foto · Volwassen",
+   "meer_kenmerken": "Meer kenmerken Klein bruingroen zangertje dat bijna identiek is aan de Fitis. Het herhaalde 'tjif-tjaf' is het zekerste kenmerk; in zit helpen de korte vleugelpunten, de oogring en het staartdippen. Zang: steeds herhaald 'tjif-tjaf'. Korte handpenprojectie: ongeveer de helft tot twee derde van de tertials. Opvallende oogring, zwakkere wenkbrauw en olijfgrijs getinte oorstreek. Beweegt bij het foerageren steeds met de staart. Meestal donkere poten. Let op Pootkleur en staartbeweging zijn niet sluitend. De Iberische Tjiftjaf kan op beide soorten lijken en is alleen op zang of roep te bevestigen. Kritische determinatieverschillen 5 Zang Doorslaggevend Waar kijken Geluid Deze soort Ritmisch herhaald 'tjif-tjaf' Fitis melodieus riedeltje dat in toon afloopt Bruikbaar als Alleen bij een zingende vogel met een typisch, volledig lied (vooral voorjaar en zomer) Uitzonderingen Iberische Tjiftjaf heeft een afwijkende zang Maakt sterker Roep, handpenprojectie Handpenprojectie Helpt Waar kijken Gevouwen vleugel: de handpenpunten die voorbij de tertials uitsteken Deze soort Kort: ongeveer de helft tot twee derde van de tertials Fitis lang, minstens even lang als de tertials Bruikbaar als Vogel in zit, scherp zijaanzicht of foto Uitzonderingen Moeilijk bij bewegende vogels of vogels in rui Maakt sterker Oogring, staartdippen Staartbeweging Helpt Waar kijken Staart tijdens het foerageren Deze soort Dipt de staart steeds opnieuw Fitis zelden (BirdGuides) of nooit (Vogelbescherming) Bruikbaar als Actief foeragerende vogel, enige tijd volgen Uitzonderingen De bronnen verschillen over de fitis Maakt sterker Zang, handpenprojectie Poten Niet alleen op vertrouwen Waar kijken Poten Deze soort Meestal donker Fitis meestal licht bruinroze tot oranjeachtig Bruikbaar als Goed licht Uitzonderingen Donkerpotige fitissen komen voor Maakt sterker Zang, handpenprojectie Seizoen Helpt Waar kijken Datum van de waarneming Deze soort Kleine aantallen overwinteren in Nederland Fitis Fitis overwintert ten zuiden van de Sahel Bruikbaar als Winterhalfjaar Uitzonderingen Geen Maakt sterker Roep DETERMINATIE IN DETAIL Uitgebreide herkenning Kleed Meestal doffer dan de Fitis: minder fel groen van boven en vuiler van onderen, vooral op de flanken. Gedrag Beweegt rusteloos door de begroeiing en zit vaker in hoger bos dan de Fitis. Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde verenkleed.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Zang Roep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Grijsgroen en kortvleugelig. Lijkt sterk op de fitis. Portret · Naar foto + Eigen foto · Volwassen Eigen gidsfoto’s Meer kenmerken Klein bruingroen zangertje dat bijna identiek is aan de Fitis. Het herhaalde 'tjif-tjaf' is het zekerste kenmerk; in zit helpen de korte vleugelpunten, de oogring en het staartdippen. Zang: steeds herhaald 'tjif-tjaf'. Korte handpenprojectie: ongeveer de helft tot twee derde van de tertials. Opvallende oogring, zwakkere wenkbrauw en olijfgrijs getinte oorstreek. Beweegt bij het foerageren steeds met de staart. Meestal donkere poten. Let op Pootkleur en staartbeweging zijn niet sluitend. De Iberische Tjiftjaf kan op beide soorten lijken en is alleen op zang of roep te bevestigen. Kritische determinatieverschillen 5 Zang Doorslaggevend Waar kijken Geluid Deze soort Ritmisch herhaald 'tjif-tjaf' Fitis melodieus riedeltje dat in toon afloopt Bruikbaar als Alleen bij een zingende vogel met een typisch, volledig lied (vooral voorjaar en zomer) Uitzonderingen Iberische Tjiftjaf heeft een afwijkende zang Maakt sterker Roep, handpenprojectie Handpenprojectie Helpt Waar kijken Gevouwen vleugel: de handpenpunten die voorbij de tertials uitsteken Deze soort Kort: ongeveer de helft tot twee derde van de tertials Fitis lang, minstens even lang als de tertials Bruikbaar als Vogel in zit, scherp zijaanzicht of foto Uitzonderingen Moeilijk bij bewegende vogels of vogels in rui Maakt sterker Oogring, staartdippen Staartbeweging Helpt Waar kijken Staart tijdens het foerageren Deze soort Dipt de staart steeds opnieuw Fitis zelden (BirdGuides) of nooit (Vogelbescherming) Bruikbaar als Actief foeragerende vogel, enige tijd volgen Uitzonderingen De bronnen verschillen over de fitis Maakt sterker Zang, handpenprojectie Poten Niet alleen op vertrouwen Waar kijken Poten Deze soort Meestal donker Fitis meestal licht bruinroze tot oranjeachtig Bruikbaar als Goed licht Uitzonderingen Donkerpotige fitissen komen voor Maakt sterker Zang, handpenprojectie Seizoen Helpt Waar kijken Datum van de waarneming Deze soort Kleine aantallen overwinteren in Nederland Fitis Fitis overwintert ten zuiden van de Sahel Bruikbaar als Winterhalfjaar Uitzonderingen Geen Maakt sterker Roep DETERMINATIE IN DETAIL Uitgebreide herkenning Kleed Meestal doffer dan de Fitis: minder fel groen van boven en vuiler van onderen, vooral op de flanken. Gedrag Beweegt rusteloos door de begroeiing en zit vaker in hoger bos dan de Fitis. Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde verenkleed. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Zang Roep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Tjiftjaf\" → lijstrij sp056 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Uiterst talrijke broedvogel en doortrekker; een klein aantal overwintert. Aantal 310.000–500.000 broedparen (2018–2020); 50.000–200.000 doortrekkers (2007/08–2011/12); in de winter 1.000–2.000 vogels (2012/13–2014/15). Niet op de Rode Lijst. Trend Broedvogels nemen sinds 1990 toe, ook in de laatste twaalf jaar, met minder dan 5% per jaar. In de winter is er sinds 1981 geen aantoonbare trend.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Broeden Eileg van half april tot eind juni, met een piek van eind april tot half mei. Twee broedsels van meestal 4–6 eieren; broedduur 13–15 dagen, jongen 14–16 dagen in het nest. Nest Ovenvormig nest met zij-ingang, goed verstopt in dichte begroeiing of vlak boven de grond. Trek Vertrekt grotendeels tussen begin augustus en half oktober naar Spanje, Portugal en Noord-Afrika. De eerste vogels keren in maart terug; langs de kust gaat de trek door tot half mei.",
+   "broeden_periode": "Half april tot eind juni",
+   "broeden_tegels": "Eieren 4–6 Broedduur 13–15 dagen Jongen in nest 14–16 dagen Broedsels per jaar 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast ook wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN Half april tot eind juni Eieren 4–6 Broedduur 13–15 dagen Jongen in nest 14–16 dagen Broedsels per jaar 2 Bolvormig nest met zijingang, laag in dichte begroeiing. Voedsel Insecten en larven, in het najaar ook bessen en zaden. Gedrag Zoekt rusteloos tussen bladeren en beweegt geregeld zijn staart. Trek Het merendeel trekt tussen begin augustus en half oktober naar Spanje, Portugal en Noord-Afrika. Een kleine groep overwintert in Nederland. Terug vanaf maart. KENNISPROFIEL Status en trend Voorkomen Uiterst talrijke broedvogel en doortrekker; een klein aantal overwintert. Aantal 310.000–500.000 broedparen (2018–2020); 50.000–200.000 doortrekkers (2007/08–2011/12); in de winter 1.000–2.000 vogels (2012/13–2014/15). Niet op de Rode Lijst. Trend Broedvogels nemen sinds 1990 toe, ook in de laatste twaalf jaar, met minder dan 5% per jaar. In de winter is er sinds 1981 geen aantoonbare trend. Voedsel, broeden en trek Broeden Eileg van half april tot eind juni, met een piek van eind april tot half mei. Twee broedsels van meestal 4–6 eieren; broedduur 13–15 dagen, jongen 14–16 dagen in het nest. Nest Ovenvormig nest met zij-ingang, goed verstopt in dichte begroeiing of vlak boven de grond. Trek Vertrekt grotendeels tussen begin augustus en half oktober naar Spanje, Portugal en Noord-Afrika. De eerste vogels keren in maart terug; langs de kust gaat de trek door tot half mei.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Tjiftjaf\" → lijstrij sp056 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Stad en dorp Struweel Bossen met dichte ondergroei, ook in parken en tuinen. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail Voorkeur Vooral ouder loof- en gemengd bos met dichte bodembegroeiing; vaker in hoger bos dan de Fitis. In Nederland Ook in halfopen landschap en stedelijk groen. Overwinteraars zitten vooral in het westen, het zuiden en het rivierengebied."
+  },
+  "panel_text": "Tjiftjaf Phylloscopus collybita Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Stad en dorp Struweel Bossen met dichte ondergroei, ook in parken en tuinen. Leefgebied in detail Voorkeur Vooral ouder loof- en gemengd bos met dichte bodembegroeiing; vaker in hoger bos dan de Fitis. In Nederland Ook in halfopen landschap en stedelijk groen. Overwinteraars zitten vooral in het westen, het zuiden en het rivierengebied. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

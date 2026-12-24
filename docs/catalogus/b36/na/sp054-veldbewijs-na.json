@@ -1,0 +1,197 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Heggenmus\" → lijstrij sp054 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 13–15 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 13–15 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Heggenmus Prunella modularis · Dunnock Standvogel Broedvogel 1 / 2 HEGGENMUSSEN Portret Juveniel Portret Heggenmus in natuurlijke omgeving — Dunne spitse snavel, grijze kop en borst, bruin gestreepte rug; volledig tussen struiktakken. Meer kenmerken Foto ontbreekt Vergelijk met Huismus Foto’s Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Spitse snavel, bruine gestreepte rug en grijzige kop en borst bij volwassen vogels. Herkenningskenmerken Lengte ca. 13–15 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Heggenmus\" → lijstrij sp054 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Grijzige kop en borst, bruine gestreepte rug en een fijne, spitse snavel Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Minder grijs dan een volwassen vogel, met gestreepte kop en borst. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "meer_kenmerken": "Meer kenmerken Kleine bruingrijze vogel met een fijn gepunte snavel. Bij volwassen vogels vallen de grijzige kop en borst op naast de bruin gestreepte rug. Fijne, spitse snavel. Grijzige kop en borst bij volwassen vogels. Bruine rug met donkere strepen. Kritische determinatieverschillen 1 Snavel en kop Helpt Waar kijken Snavel, kop en borst Deze soort Fijne snavel en bij volwassen vogels een grijzige kop en borst. Huismus Huismus heeft een stevigere, dikkere snavel. Bruikbaar als Goed zicht op de snavel, bij voorkeur in zijaanzicht. Uitzonderingen Juveniele Heggenmussen tonen minder grijs. Maakt sterker Bekijk ook de gestreepte rug en het gedrag bij lage begroeiing. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Juvenielen zijn minder grijs dan volwassen vogels en hebben een gestreepte kop en borst. Geslacht Man en vrouw lijken sterk op elkaar. Het mannetje heeft vaak een meer loodgrijze kop en borst, maar door overlap is dat niet genoeg om het geslacht te bepalen.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Helder, metaalachtig liedje."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Grijzige kop en borst, bruine gestreepte rug en een fijne, spitse snavel Portret · Naar foto + Eigen foto · Volwassen Juveniel Minder grijs dan een volwassen vogel, met gestreepte kop en borst. Juveniel · Naar foto + Eigen foto · Juveniel Eigen gidsfoto’s Meer kenmerken Kleine bruingrijze vogel met een fijn gepunte snavel. Bij volwassen vogels vallen de grijzige kop en borst op naast de bruin gestreepte rug. Fijne, spitse snavel. Grijzige kop en borst bij volwassen vogels. Bruine rug met donkere strepen. Kritische determinatieverschillen 1 Snavel en kop Helpt Waar kijken Snavel, kop en borst Deze soort Fijne snavel en bij volwassen vogels een grijzige kop en borst. Huismus Huismus heeft een stevigere, dikkere snavel. Bruikbaar als Goed zicht op de snavel, bij voorkeur in zijaanzicht. Uitzonderingen Juveniele Heggenmussen tonen minder grijs. Maakt sterker Bekijk ook de gestreepte rug en het gedrag bij lage begroeiing. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Juvenielen zijn minder grijs dan volwassen vogels en hebben een gestreepte kop en borst. Geslacht Man en vrouw lijken sterk op elkaar. Het mannetje heeft vaak een meer loodgrijze kop en borst, maar door overlap is dat niet genoeg om het geslacht te bepalen. Zang en roep ZANG EN ROEP Zang Helder, metaalachtig liedje. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Heggenmus\" → lijstrij sp054 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Jaarrond aanwezig. In de winter komen er vogels uit Scandinavië en Noord-Duitsland bij; een deel trekt door. Aantal 175.000–225.000 broedparen (2018–2020); in de winter 300.000–600.000 vogels (2012/13–2014/15); 200.000–1.000.000 doortrekkers (2007/08–2011/12). Niet op de Rode Lijst. Trend Broedvogels nemen sinds 1990 af en wintervogels sinds 1980, ook in de laatste twaalf jaar: steeds minder dan 5% per jaar.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Broeden Het nest ligt laag in dichte begroeiing. De eileg loopt van begin april tot eind juni, met een piek in de tweede helft van april en in mei. Twee tot drie broedsels. Zoekt vaak onopvallend op de grond onder struiken naar voedsel. Trek De voorjaarstrek loopt van maart tot half april, de najaarstrek door september en oktober met een piek van eind september tot half oktober.",
+   "broeden_periode": "Begin april tot eind juni, vooral vanaf half april",
+   "broeden_tegels": "Eieren 3–6 Broedduur 11–13 dagen Jongen in nest 11–13 dagen Broedsels per jaar 2–3"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel ook doortrekker Hoe vaak Algemeen Broeden Broedt hier BROEDEN Begin april tot eind juni, vooral vanaf half april Eieren 3–6 Broedduur 11–13 dagen Jongen in nest 11–13 dagen Broedsels per jaar 2–3 Nest laag in dichte begroeiing, meestal lager dan 2 meter. Voedsel Insecten, spinnen en andere kleine bodemdiertjes. In de winter ook kleine zaden. Gedrag Schuifelt onopvallend over de grond Trek Overwegend standvogel. In de winter komen er vogels uit Scandinavië en Noord-Duitsland bij; een deel trekt door richting Frankrijk. KENNISPROFIEL Status en trend Voorkomen Jaarrond aanwezig. In de winter komen er vogels uit Scandinavië en Noord-Duitsland bij; een deel trekt door. Aantal 175.000–225.000 broedparen (2018–2020); in de winter 300.000–600.000 vogels (2012/13–2014/15); 200.000–1.000.000 doortrekkers (2007/08–2011/12). Niet op de Rode Lijst. Trend Broedvogels nemen sinds 1990 af en wintervogels sinds 1980, ook in de laatste twaalf jaar: steeds minder dan 5% per jaar. Voedsel, broeden en trek Broeden Het nest ligt laag in dichte begroeiing. De eileg loopt van begin april tot eind juni, met een piek in de tweede helft van april en in mei. Twee tot drie broedsels. Zoekt vaak onopvallend op de grond onder struiken naar voedsel. Trek De voorjaarstrek loopt van maart tot half april, de najaarstrek door september en oktober met een piek van eind september tot half oktober.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Heggenmus\" → lijstrij sp054 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Stad en dorp Struweel Vrijwel heel Nederland in heggen, tuinen, bosranden en struweel; het talrijkst in bebouwing met groen, schaarser in het noordoosten en in grote open landbouwgebieden in Groningen en Friesland Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Struiken, heggen en lage begroeiing in bos, houtwallen, tuinen, parken en kleinschalig boerenland. Het talrijkst in bebouwing met groen; schaarser in het noordoosten en in grote open landbouwgebieden."
+  },
+  "panel_text": "Heggenmus Prunella modularis Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Stad en dorp Struweel Vrijwel heel Nederland in heggen, tuinen, bosranden en struweel; het talrijkst in bebouwing met groen, schaarser in het noordoosten en in grote open landbouwgebieden in Groningen en Friesland Leefgebied in detail In Nederland Struiken, heggen en lage begroeiing in bos, houtwallen, tuinen, parken en kleinschalig boerenland. Het talrijkst in bebouwing met groen; schaarser in het noordoosten en in grote open landbouwgebieden. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Heggenmus\" → lijstrij sp054 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 13–15 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 13–15 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Heggenmus Prunella modularis · Dunnock Standvogel Broedvogel 1 / 2 HEGGENMUSSEN Portret Juveniel Portret Heggenmus in natuurlijke omgeving — Dunne spitse snavel, grijze kop en borst, bruin gestreepte rug; volledig tussen struiktakken. Meer kenmerken Foto ontbreekt Vergelijk met Huismus Foto’s Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Spitse snavel, bruine gestreepte rug en grijzige kop en borst bij volwassen vogels. Herkenningskenmerken Lengte ca. 13–15 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Heggenmus\" → lijstrij sp054 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Grijzige kop en borst, bruine gestreepte rug en een fijne, spitse snavel Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Minder grijs dan een volwassen vogel, met gestreepte kop en borst. Juveniel · Naar foto + Eigen foto · Juveniel",
+   "meer_kenmerken": "Meer kenmerken Kleine bruingrijze vogel met een fijn gepunte snavel. Bij volwassen vogels vallen de grijzige kop en borst op naast de bruin gestreepte rug. Fijne, spitse snavel. Grijzige kop en borst bij volwassen vogels. Bruine rug met donkere strepen. Kritische determinatieverschillen 1 Snavel en kop Helpt Waar kijken Snavel, kop en borst Deze soort Fijne snavel en bij volwassen vogels een grijzige kop en borst. Huismus Huismus heeft een stevigere, dikkere snavel. Bruikbaar als Goed zicht op de snavel, bij voorkeur in zijaanzicht. Uitzonderingen Juveniele Heggenmussen tonen minder grijs. Maakt sterker Bekijk ook de gestreepte rug en het gedrag bij lage begroeiing. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Juvenielen zijn minder grijs dan volwassen vogels en hebben een gestreepte kop en borst. Geslacht Man en vrouw lijken sterk op elkaar. Het mannetje heeft vaak een meer loodgrijze kop en borst, maar door overlap is dat niet genoeg om het geslacht te bepalen.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Helder, metaalachtig liedje."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Grijzige kop en borst, bruine gestreepte rug en een fijne, spitse snavel Portret · Naar foto + Eigen foto · Volwassen Juveniel Minder grijs dan een volwassen vogel, met gestreepte kop en borst. Juveniel · Naar foto + Eigen foto · Juveniel Eigen gidsfoto’s Meer kenmerken Kleine bruingrijze vogel met een fijn gepunte snavel. Bij volwassen vogels vallen de grijzige kop en borst op naast de bruin gestreepte rug. Fijne, spitse snavel. Grijzige kop en borst bij volwassen vogels. Bruine rug met donkere strepen. Kritische determinatieverschillen 1 Snavel en kop Helpt Waar kijken Snavel, kop en borst Deze soort Fijne snavel en bij volwassen vogels een grijzige kop en borst. Huismus Huismus heeft een stevigere, dikkere snavel. Bruikbaar als Goed zicht op de snavel, bij voorkeur in zijaanzicht. Uitzonderingen Juveniele Heggenmussen tonen minder grijs. Maakt sterker Bekijk ook de gestreepte rug en het gedrag bij lage begroeiing. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Juvenielen zijn minder grijs dan volwassen vogels en hebben een gestreepte kop en borst. Geslacht Man en vrouw lijken sterk op elkaar. Het mannetje heeft vaak een meer loodgrijze kop en borst, maar door overlap is dat niet genoeg om het geslacht te bepalen. Zang en roep ZANG EN ROEP Zang Helder, metaalachtig liedje. Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Heggenmus\" → lijstrij sp054 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Jaarrond aanwezig. In de winter komen er vogels uit Scandinavië en Noord-Duitsland bij; een deel trekt door. Aantal 175.000–225.000 broedparen (2018–2020); in de winter 300.000–600.000 vogels (2012/13–2014/15); 200.000–1.000.000 doortrekkers (2007/08–2011/12). Niet op de Rode Lijst. Trend Broedvogels nemen sinds 1990 af en wintervogels sinds 1980, ook in de laatste twaalf jaar: steeds minder dan 5% per jaar.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Broeden Het nest ligt laag in dichte begroeiing. De eileg loopt van begin april tot eind juni, met een piek in de tweede helft van april en in mei. Twee tot drie broedsels. Zoekt vaak onopvallend op de grond onder struiken naar voedsel. Trek De voorjaarstrek loopt van maart tot half april, de najaarstrek door september en oktober met een piek van eind september tot half oktober.",
+   "broeden_periode": "Begin april tot eind juni, vooral vanaf half april",
+   "broeden_tegels": "Eieren 3–6 Broedduur 11–13 dagen Jongen in nest 11–13 dagen Broedsels per jaar 2–3"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel ook doortrekker Hoe vaak Algemeen Broeden Broedt hier BROEDEN Begin april tot eind juni, vooral vanaf half april Eieren 3–6 Broedduur 11–13 dagen Jongen in nest 11–13 dagen Broedsels per jaar 2–3 Nest laag in dichte begroeiing, meestal lager dan 2 meter. Voedsel Insecten, spinnen en andere kleine bodemdiertjes. In de winter ook kleine zaden. Gedrag Schuifelt onopvallend over de grond Trek Overwegend standvogel. In de winter komen er vogels uit Scandinavië en Noord-Duitsland bij; een deel trekt door richting Frankrijk. KENNISPROFIEL Status en trend Voorkomen Jaarrond aanwezig. In de winter komen er vogels uit Scandinavië en Noord-Duitsland bij; een deel trekt door. Aantal 175.000–225.000 broedparen (2018–2020); in de winter 300.000–600.000 vogels (2012/13–2014/15); 200.000–1.000.000 doortrekkers (2007/08–2011/12). Niet op de Rode Lijst. Trend Broedvogels nemen sinds 1990 af en wintervogels sinds 1980, ook in de laatste twaalf jaar: steeds minder dan 5% per jaar. Voedsel, broeden en trek Broeden Het nest ligt laag in dichte begroeiing. De eileg loopt van begin april tot eind juni, met een piek in de tweede helft van april en in mei. Twee tot drie broedsels. Zoekt vaak onopvallend op de grond onder struiken naar voedsel. Trek De voorjaarstrek loopt van maart tot half april, de najaarstrek door september en oktober met een piek van eind september tot half oktober.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Heggenmus\" → lijstrij sp054 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Stad en dorp Struweel Vrijwel heel Nederland in heggen, tuinen, bosranden en struweel; het talrijkst in bebouwing met groen, schaarser in het noordoosten en in grote open landbouwgebieden in Groningen en Friesland Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Struiken, heggen en lage begroeiing in bos, houtwallen, tuinen, parken en kleinschalig boerenland. Het talrijkst in bebouwing met groen; schaarser in het noordoosten en in grote open landbouwgebieden."
+  },
+  "panel_text": "Heggenmus Prunella modularis Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Stad en dorp Struweel Vrijwel heel Nederland in heggen, tuinen, bosranden en struweel; het talrijkst in bebouwing met groen, schaarser in het noordoosten en in grote open landbouwgebieden in Groningen en Friesland Leefgebied in detail In Nederland Struiken, heggen en lage begroeiing in bos, houtwallen, tuinen, parken en kleinschalig boerenland. Het talrijkst in bebouwing met groen; schaarser in het noordoosten en in grote open landbouwgebieden. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

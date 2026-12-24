@@ -16,10 +16,10 @@
       "register": "NL07",
       "label": "Vogelbescherming — Fitis",
       "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/fitis",
-      "edition": "online soortpagina, geraadpleegd 10-11-2026",
+      "edition": "online bron, opgeslagen kopie van 23-12-2026, geraadpleegd 24-12-2026 (B36)",
       "scope": "Nederland",
-      "confirms": "zang, roep, poten, vleugellengte, leefgebied, aantallen 2018–2020, trend sinds 1990, broedgegevens, trek",
-      "checked": "2026-11-16",
+      "confirms": "zang, roep, poten, vleugellengte, leefgebied, aantallen 2018–2020, trend sinds 1990, broedgegevens, trek, lengte 11–12,5 cm",
+      "checked": "2026-12-24",
       "certainty": "hoog",
       "publisher": "Vogelbescherming Nederland"
     },
@@ -27,10 +27,10 @@
       "register": "NL07",
       "label": "Vogelbescherming — Tjiftjaf",
       "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/tjiftjaf",
-      "edition": "online soortpagina, geraadpleegd 10-11-2026",
+      "edition": "online bron, opgeslagen kopie van 23-12-2026, geraadpleegd 24-12-2026 (B36)",
       "scope": "Nederland",
-      "confirms": "zang, roep, poten, staartbeweging, leefgebied, aantallen, overwintering, broedgegevens, trek",
-      "checked": "2026-11-16",
+      "confirms": "zang, roep, poten, staartbeweging, leefgebied, aantallen, overwintering, broedgegevens, trek, lengte 11–12 cm",
+      "checked": "2026-12-24",
       "certainty": "hoog",
       "publisher": "Vogelbescherming Nederland"
     },
@@ -588,10 +588,10 @@
       "register": "NL07",
       "label": "Vogelbescherming Nederland — Heggenmus",
       "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/heggenmus",
-      "edition": "Online geraadpleegd 11-11-2026",
+      "edition": "online bron, opgeslagen kopie van 23-12-2026, geraadpleegd 24-12-2026 (B36)",
       "scope": "Nederland",
-      "confirms": "kleed, snavel, zang, lengte, broeden, leefgebied en trek",
-      "checked": "2026-11-16",
+      "confirms": "kleed, snavel, zang, lengte 13–14,5 cm, broeden, leefgebied, trek, aantallen",
+      "checked": "2026-12-24",
       "certainty": "hoog",
       "publisher": "Vogelbescherming Nederland"
     },
@@ -1777,10 +1777,10 @@
       "register": "NL07",
       "label": "Vogelbescherming — Winterkoning",
       "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/winterkoning",
-      "edition": "Online bron",
+      "edition": "online bron, opgeslagen kopie van 23-12-2026, geraadpleegd 24-12-2026 (B36)",
       "scope": "Nederland",
-      "confirms": "Bouw, staart, zang, lengte, Nederlands voorkomen en habitat",
-      "checked": "2026-11-16",
+      "confirms": "bouw, staart, zang, lengte 9–10,5 cm, broeden, voedsel, leefgebied, trek, aantallen",
+      "checked": "2026-12-24",
       "certainty": "hoog",
       "publisher": "Vogelbescherming Nederland"
     },
@@ -1843,10 +1843,10 @@
       "register": "BIO05",
       "label": "Blasco-Zumeta & Heinze — Wren",
       "url": "https://www.blascozumeta.com/specie_files/10660_ENG_Troglodytes_troglodytes_aranzadi.pdf",
-      "edition": "Online bron",
+      "edition": "online bron, geraadpleegd 24-12-2026 (B36)",
       "scope": "Iberisch referentiemateriaal",
-      "confirms": "Lengte, juveniele vleugeltekening en gelijkend kleed van beide geslachten",
-      "checked": "2026-11-16",
+      "confirms": "lengte 9–10 cm, geslacht, leeftijd, rui",
+      "checked": "2026-12-24",
       "certainty": "hoog",
       "publisher": "Blasco-Zumeta & Heinze"
     },
@@ -4736,10 +4736,10 @@
       "register": "EU07",
       "label": "Blasco-Zumeta & Heinze — Heggenmus",
       "url": "https://www.blascozumeta.com/specie_files/10840_ENG_Prunella_modularis_aranzadi.pdf",
-      "edition": "Online bron",
+      "edition": "online bron, opgeslagen kopie van 19-12-2026, geraadpleegd 24-12-2026 (B36)",
       "scope": "Europa",
-      "confirms": "Lengte en gestreepte kop en borst bij juvenielen",
-      "checked": "2026-11-16",
+      "confirms": "lengte 13–15 cm, geslacht (overlap), leeftijd, rui",
+      "checked": "2026-12-24",
       "certainty": "hoog",
       "publisher": "Blasco-Zumeta & Heinze"
     },
@@ -4747,10 +4747,10 @@
       "register": "NL01",
       "label": "Sovon — Heggenmus",
       "url": "https://stats.sovon.nl/stats/soort/10840",
-      "edition": "Online geraadpleegd 16-11-2026",
+      "edition": "online bron, opgeslagen kopie van 09-10-2026, geraadpleegd 24-12-2026 (B36)",
       "scope": "Nederland",
-      "confirms": "Broedpopulatie, trend en wintervoorkomen",
-      "checked": "2026-11-16",
+      "confirms": "aantallen, broedvogel- en wintertrend, broedbiologie, verspreiding, trek",
+      "checked": "2026-12-24",
       "certainty": "hoog",
       "publisher": "Sovon Vogelonderzoek Nederland"
     },
@@ -4758,10 +4758,10 @@
       "register": "NL01",
       "label": "Sovon — Winterkoning",
       "url": "https://stats.sovon.nl/stats/soort/10660",
-      "edition": "Online geraadpleegd 16-11-2026",
+      "edition": "online bron, geraadpleegd 24-12-2026 (B36)",
       "scope": "Nederland",
-      "confirms": "Broedpopulatie, trend en wintervoorkomen",
-      "checked": "2026-11-16",
+      "confirms": "aantallen, broedvogel- en wintertrend, broedbiologie, verspreiding, trek",
+      "checked": "2026-12-24",
       "certainty": "hoog",
       "publisher": "Sovon Vogelonderzoek Nederland"
     },
@@ -4769,10 +4769,10 @@
       "register": "NL07",
       "label": "Vogelbescherming — Fluiter",
       "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/fluiter",
-      "edition": "Online geraadpleegd 16-11-2026",
+      "edition": "online bron, geraadpleegd 24-12-2026 (B36)",
       "scope": "Nederland",
-      "confirms": "Kleed, zang, leefgebied, aantallen en trek",
-      "checked": "2026-11-16",
+      "confirms": "kleed, zang, lengte 12 cm, leefgebied, broeden, aantallen, trek",
+      "checked": "2026-12-24",
       "certainty": "hoog",
       "publisher": "Vogelbescherming Nederland"
     },
@@ -4780,10 +4780,10 @@
       "register": "NL01",
       "label": "Sovon — Fluiter",
       "url": "https://stats.sovon.nl/stats/soort/13080",
-      "edition": "Online geraadpleegd 16-11-2026",
+      "edition": "online bron, geraadpleegd 24-12-2026 (B36)",
       "scope": "Nederland",
-      "confirms": "Broedpopulatie, trend en verspreiding",
-      "checked": "2026-11-16",
+      "confirms": "aantallen, trend, verspreiding, broedbiologie, trek",
+      "checked": "2026-12-24",
       "certainty": "hoog",
       "publisher": "Sovon Vogelonderzoek Nederland"
     },
@@ -4791,10 +4791,10 @@
       "register": "NL01",
       "label": "Sovon — Tjiftjaf",
       "url": "https://stats.sovon.nl/stats/soort/13110",
-      "edition": "Online geraadpleegd 16-11-2026",
+      "edition": "online bron, geraadpleegd 24-12-2026 (B36)",
       "scope": "Nederland",
-      "confirms": "Broedpopulatie, broed- en wintertrend",
-      "checked": "2026-11-16",
+      "confirms": "aantallen, broed- en wintertrend, broedbiologie, trek",
+      "checked": "2026-12-24",
       "certainty": "hoog",
       "publisher": "Sovon Vogelonderzoek Nederland"
     },
@@ -4802,10 +4802,10 @@
       "register": "NL01",
       "label": "Sovon — Fitis",
       "url": "https://stats.sovon.nl/stats/soort/13120",
-      "edition": "Online geraadpleegd 16-11-2026",
+      "edition": "online bron, opgeslagen kopie van 16-10-2026, geraadpleegd 24-12-2026 (B36)",
       "scope": "Nederland",
-      "confirms": "Broedpopulatie en trend",
-      "checked": "2026-11-16",
+      "confirms": "aantallen, trend, broedbiologie, trek",
+      "checked": "2026-12-24",
       "certainty": "hoog",
       "publisher": "Sovon Vogelonderzoek Nederland"
     },
@@ -6304,6 +6304,61 @@
       "checked": "2026-12-23",
       "certainty": "middel",
       "publisher": "RSPB"
+    },
+    "BZH_TJIF": {
+      "register": "EU07",
+      "label": "Blasco-Zumeta & Heinze — Tjiftjaf",
+      "url": "https://www.blascozumeta.com/specie_files/13110_ENG_Phylloscopus_collybita_aranzadi.pdf",
+      "edition": "online bron, opgeslagen kopie van 23-12-2026, geraadpleegd 24-12-2026 (B36)",
+      "scope": "Europa",
+      "confirms": "lengte 11–12 cm, geslacht, leeftijd, rui, onderscheid met Fitis en Fluiter",
+      "checked": "2026-12-24",
+      "certainty": "hoog",
+      "publisher": "Blasco-Zumeta & Heinze"
+    },
+    "BZH_FITIS": {
+      "register": "EU07",
+      "label": "Blasco-Zumeta & Heinze — Fitis",
+      "url": "https://www.blascozumeta.com/specie_files/13120_ENG_Phylloscopus_trochilus_aranzadi.pdf",
+      "edition": "online bron, geraadpleegd 24-12-2026 (B36)",
+      "scope": "Europa",
+      "confirms": "lengte 10–12 cm, geslacht, leeftijd (eerstejaars in het najaar geel van onderen), rui",
+      "checked": "2026-12-24",
+      "certainty": "hoog",
+      "publisher": "Blasco-Zumeta & Heinze"
+    },
+    "BZH_FLUITER": {
+      "register": "EU07",
+      "label": "Blasco-Zumeta & Heinze — Fluiter",
+      "url": "https://www.blascozumeta.com/specie_files/13080_ENG_Phylloscopus_sibilatrix_aranzadi.pdf",
+      "edition": "online bron, opgeslagen kopie van 20-12-2026, geraadpleegd 24-12-2026 (B36)",
+      "scope": "Europa",
+      "confirms": "lengte 12–13 cm, geslacht, leeftijd, rui",
+      "checked": "2026-12-24",
+      "certainty": "hoog",
+      "publisher": "Blasco-Zumeta & Heinze"
+    },
+    "NABU_FLUITER": {
+      "register": "EU",
+      "label": "NABU — Waldlaubsänger (Fluiter)",
+      "url": "https://www.nabu.de/natur-und-artenwissen/voegel/vogelportraets/waldlaubsaenger",
+      "edition": "online bron, geraadpleegd 24-12-2026 (B36)",
+      "scope": "Duitsland",
+      "confirms": "lengte 11–12,5 cm, kleed, zang, roep, leefgebied",
+      "checked": "2026-12-24",
+      "certainty": "hoog",
+      "publisher": "Naturschutzbund Deutschland"
+    },
+    "RSPB_WINTERKONING": {
+      "register": "UK · RSPB",
+      "label": "RSPB — Wren",
+      "url": "https://www.rspb.org.uk/birds-and-wildlife/wren",
+      "edition": "online bron, geraadpleegd 24-12-2026 (B36)",
+      "scope": "Verenigd Koninkrijk",
+      "confirms": "roep; één Brits geval van samen slapen in een nestkast",
+      "checked": "2026-12-24",
+      "certainty": "middel",
+      "publisher": "RSPB"
     }
   },
   "sp021": {
@@ -6802,11 +6857,19 @@
         ]
       },
       {
-        "topic": "leeftijd",
-        "text": "Jonge fitissen zijn in het najaar vaak opvallend geel van onderen.",
+        "text": "Jonge fitissen zijn in hun eerste najaar vaak egaal geel van onderen; volwassen vogels zijn dan wit met enkele gele strepen. Door overlap is de kleur niet altijd genoeg.",
         "sources": [
+          "BZH_FITIS",
           "BG_CHIFF"
-        ]
+        ],
+        "topic": "leeftijd"
+      },
+      {
+        "text": "Mannetje en vrouwtje hebben hetzelfde verenkleed.",
+        "sources": [
+          "BZH_FITIS"
+        ],
+        "topic": "geslacht"
       },
       {
         "topic": "gedrag",
@@ -6834,27 +6897,41 @@
       }
     ],
     "basis": {
-      "size": {
-        "text": "Lengte 11–12,5 cm.",
-        "sources": [
-          "VB_FITIS"
-        ]
-      }
+      "biometrics": [
+        {
+          "field": "length",
+          "unit": "cm",
+          "display": "ca. 11–12 cm",
+          "values": [
+            {
+              "source": "VB_FITIS",
+              "min": 11,
+              "max": 12.5
+            },
+            {
+              "source": "BZH_FITIS",
+              "min": 10,
+              "max": 12
+            }
+          ],
+          "note": "Gemiddelde ondergrens 10,5, gemiddelde bovengrens 12,25; afgerond op 1 cm."
+        }
+      ]
     },
     "habitat": [
       {
-        "kind": "voorkeur",
-        "text": "Halfopen landschap met struweel: heide, bosranden, moeras en agrarisch gebied.",
+        "text": "Droog tot vochtig halfopen landschap met struiken en jonge bomen.",
         "sources": [
           "VB_FITIS"
-        ]
+        ],
+        "kind": "voorkeur"
       },
       {
-        "kind": "nederland",
-        "text": "Schaars in open boerenland; vooral in duinen, op heide en in hoogveen met opslag.",
+        "text": "Vooral in duinen, op heide, in hoogveen met opslag en in jonge bosaanplant; schaars in open boerenland.",
         "sources": [
           "VB_FITIS"
-        ]
+        ],
+        "kind": "nederland"
       }
     ],
     "status": [
@@ -6866,19 +6943,20 @@
         ]
       },
       {
-        "kind": "aantal",
-        "text": "130.000–220.000 broedparen (2018–2020).",
-        "sources": [
-          "VB_FITIS"
-        ]
-      },
-      {
-        "kind": "trend",
-        "text": "Landelijke afname sinds 1990.",
+        "text": "130.000–220.000 broedparen (2018–2020); 50.000–200.000 doortrekkers (2007/08–2011/12).",
         "sources": [
           "VB_FITIS",
           "SOV_FITIS"
-        ]
+        ],
+        "kind": "aantal"
+      },
+      {
+        "text": "Neemt sinds 1990 af, ook in de laatste twaalf jaar, met minder dan 5% per jaar.",
+        "sources": [
+          "SOV_FITIS",
+          "VB_FITIS"
+        ],
+        "kind": "trend"
       }
     ],
     "life": [
@@ -6890,25 +6968,28 @@
         ]
       },
       {
-        "kind": "broeden",
-        "text": "Vanaf eind april één broedsel van 4–8 eieren; broedduur 12–14 dagen, jongen 12–16 dagen in het nest. Het vrouwtje voert tot ongeveer twee weken na het uitvliegen.",
+        "text": "Eileg van begin mei tot in juni; één broedsel van 4–8 eieren, meestal 5–7. Broedduur 12–14 dagen, jongen 12–16 dagen in het nest. Het vrouwtje voert tot ongeveer twee weken na het uitvliegen.",
         "sources": [
+          "SOV_FITIS",
           "VB_FITIS"
-        ]
+        ],
+        "kind": "broeden"
       },
       {
-        "kind": "trek",
-        "text": "Vertrekt juli–september naar Afrika ten zuiden van de Sahel, grotendeels 's nachts; keert maart–eind mei terug, enkele weken later dan de Tjiftjaf.",
+        "text": "Vertrekt juli–september naar Afrika ten zuiden van de Sahel, grotendeels 's nachts. De eerste vogels keren eind maart terug, de meeste in april.",
         "sources": [
-          "VB_FITIS"
-        ]
+          "VB_FITIS",
+          "SOV_FITIS"
+        ],
+        "kind": "trek"
       }
     ],
     "discrepancies": [],
     "open": [
-      "Spanwijdte en gewicht niet opnieuw gecontroleerd.",
+      "Spanwijdte en gewicht niet opnieuw gecontroleerd; niet zichtbaar.",
       "Verschil met Iberische Tjiftjaf alleen als waarschuwing opgenomen.",
-      "Gemengde zang (vogels die elementen van beide soorten zingen) is in de geraadpleegde bronnen niet uitgewerkt; zang blijft doorslaggevend alleen bij een typisch, volledig lied."
+      "Gemengde zang (vogels die elementen van beide soorten zingen) is in de geraadpleegde bronnen niet uitgewerkt; zang blijft doorslaggevend alleen bij een typisch, volledig lied.",
+      "Start van de broedperiode: Vogelbescherming eind april, Sovon eileg vanaf begin mei; de app volgt Sovon."
     ]
   },
   "sp056": {
@@ -7079,6 +7160,13 @@
         "sources": [
           "VB_TJIF"
         ]
+      },
+      {
+        "text": "Mannetje en vrouwtje hebben hetzelfde verenkleed.",
+        "sources": [
+          "BZH_TJIF"
+        ],
+        "topic": "geslacht"
       }
     ],
     "voice": [
@@ -7099,53 +7187,77 @@
       }
     ],
     "basis": {
-      "size": {
-        "text": "Lengte 11–12 cm.",
-        "sources": [
-          "VB_TJIF"
-        ]
-      }
+      "biometrics": [
+        {
+          "field": "length",
+          "unit": "cm",
+          "display": "ca. 11–12 cm",
+          "values": [
+            {
+              "source": "VB_TJIF",
+              "min": 11,
+              "max": 12
+            },
+            {
+              "source": "BZH_TJIF",
+              "min": 11,
+              "max": 12
+            }
+          ],
+          "note": "Beide uitgevers geven 11–12 cm."
+        }
+      ]
     },
     "habitat": [
       {
-        "kind": "voorkeur",
-        "text": "Bos met dichte ondergroei; vaker in hoger bos dan de Fitis.",
+        "text": "Vooral ouder loof- en gemengd bos met dichte bodembegroeiing; vaker in hoger bos dan de Fitis.",
         "sources": [
           "VB_TJIF"
-        ]
+        ],
+        "kind": "voorkeur"
+      },
+      {
+        "text": "Ook in halfopen landschap en stedelijk groen. Overwinteraars zitten vooral in het westen, het zuiden en het rivierengebied.",
+        "sources": [
+          "VB_TJIF",
+          "SOV_TJIF"
+        ],
+        "kind": "nederland"
       }
     ],
     "status": [
       {
-        "kind": "voorkomen",
-        "text": "Uiterst talrijke broedvogel en doortrekker; in zachte winters blijven er enkele achter.",
+        "text": "Uiterst talrijke broedvogel en doortrekker; een klein aantal overwintert.",
         "sources": [
           "VB_TJIF"
-        ]
+        ],
+        "kind": "voorkomen"
       },
       {
-        "kind": "aantal",
-        "text": "310.000–500.000 broedparen (2018–2020); 50.000–200.000 doortrekkers (2007/08–2011/12); maximaal 1.000–2.000 overwinteraars (2012/13–2014/15).",
-        "sources": [
-          "VB_TJIF"
-        ]
-      },
-      {
-        "kind": "trend",
-        "text": "Tientallen jaren toename, met tijdelijke dips.",
+        "text": "310.000–500.000 broedparen (2018–2020); 50.000–200.000 doortrekkers (2007/08–2011/12); in de winter 1.000–2.000 vogels (2012/13–2014/15). Niet op de Rode Lijst.",
         "sources": [
           "VB_TJIF",
           "SOV_TJIF"
-        ]
+        ],
+        "kind": "aantal"
+      },
+      {
+        "text": "Broedvogels nemen sinds 1990 toe, ook in de laatste twaalf jaar, met minder dan 5% per jaar. In de winter is er sinds 1981 geen aantoonbare trend.",
+        "sources": [
+          "SOV_TJIF",
+          "VB_TJIF"
+        ],
+        "kind": "trend"
       }
     ],
     "life": [
       {
-        "kind": "broeden",
-        "text": "Half april tot eind juni, twee broedsels van 5–6 eieren; broedduur 13–15 dagen.",
+        "text": "Eileg van half april tot eind juni, met een piek van eind april tot half mei. Twee broedsels van meestal 4–6 eieren; broedduur 13–15 dagen, jongen 14–16 dagen in het nest.",
         "sources": [
+          "SOV_TJIF",
           "VB_TJIF"
-        ]
+        ],
+        "kind": "broeden"
       },
       {
         "kind": "nest",
@@ -7155,18 +7267,21 @@
         ]
       },
       {
-        "kind": "trek",
-        "text": "Vertrekt grotendeels tussen begin augustus en half oktober, vooral naar Spanje, Portugal en Marokko.",
+        "text": "Vertrekt grotendeels tussen begin augustus en half oktober naar Spanje, Portugal en Noord-Afrika. De eerste vogels keren in maart terug; langs de kust gaat de trek door tot half mei.",
         "sources": [
-          "VB_TJIF"
-        ]
+          "VB_TJIF",
+          "SOV_TJIF"
+        ],
+        "kind": "trek"
       }
     ],
     "discrepancies": [],
     "open": [
-      "Spanwijdte en gewicht niet opnieuw gecontroleerd.",
+      "Spanwijdte en gewicht niet opnieuw gecontroleerd; niet zichtbaar.",
       "Iberische Tjiftjaf heeft nog geen eigen vergelijking.",
-      "Gemengde zang (vogels die elementen van beide soorten zingen) is in de geraadpleegde bronnen niet uitgewerkt; zang blijft doorslaggevend alleen bij een typisch, volledig lied."
+      "Gemengde zang (vogels die elementen van beide soorten zingen) is in de geraadpleegde bronnen niet uitgewerkt; zang blijft doorslaggevend alleen bij een typisch, volledig lied.",
+      "Eieren: Vogelbescherming 5–6, Sovon meestal 4–6; de app volgt Sovon. Broedduur: Sovon 14–15 dagen, Vogelbescherming 13–15; de app toont 13–15.",
+      "Een in het veld zichtbaar jeugdkleed is in de geraadpleegde bronnen niet beschreven; daarom geen eigen kleedkaart."
     ]
   },
   "sp066": {
@@ -13663,9 +13778,10 @@
         "topic": "leeftijd"
       },
       {
-        "text": "De geslachten zijn uiterlijk gelijkend.",
+        "text": "Man en vrouw lijken sterk op elkaar. Het mannetje heeft vaak een meer loodgrijze kop en borst, maar door overlap is dat niet genoeg om het geslacht te bepalen.",
         "sources": [
-          "RSPB_HEGM"
+          "RSPB_HEGM",
+          "BZH_HEGM"
         ],
         "topic": "geslacht"
       }
@@ -13703,33 +13819,43 @@
     },
     "habitat": [
       {
-        "text": "Heggen, struiken en lage begroeiing in onder meer tuinen, parken, houtwallen en bosranden.",
+        "text": "Struiken, heggen en lage begroeiing in bos, houtwallen, tuinen, parken en kleinschalig boerenland. Het talrijkst in bebouwing met groen; schaarser in het noordoosten en in grote open landbouwgebieden.",
         "sources": [
-          "VB_HEGM"
+          "VB_HEGM",
+          "SOV_HEGM"
         ],
         "kind": "nederland"
       }
     ],
     "status": [
       {
-        "text": "Jaarrond aanwezig. Een deel van de noordelijke vogels overwintert in Nederland of trekt door.",
+        "text": "Jaarrond aanwezig. In de winter komen er vogels uit Scandinavië en Noord-Duitsland bij; een deel trekt door.",
         "sources": [
           "VB_HEGM"
         ],
         "kind": "voorkomen"
       },
       {
-        "text": "Zeer talrijke broedvogel met 175.000–225.000 paren (2018–2020). Sinds 1990 neemt het aantal broedparen licht maar significant af.",
+        "text": "175.000–225.000 broedparen (2018–2020); in de winter 300.000–600.000 vogels (2012/13–2014/15); 200.000–1.000.000 doortrekkers (2007/08–2011/12). Niet op de Rode Lijst.",
+        "sources": [
+          "SOV_HEGM",
+          "VB_HEGM"
+        ],
+        "kind": "aantal"
+      },
+      {
+        "text": "Broedvogels nemen sinds 1990 af en wintervogels sinds 1980, ook in de laatste twaalf jaar: steeds minder dan 5% per jaar.",
         "sources": [
           "SOV_HEGM"
         ],
-        "kind": "voorkomen"
+        "kind": "trend"
       }
     ],
     "life": [
       {
-        "text": "Het nest ligt doorgaans laag in dichte begroeiing. Vogelbescherming geeft eind april tot in augustus als broedperiode.",
+        "text": "Het nest ligt laag in dichte begroeiing. De eileg loopt van begin april tot eind juni, met een piek in de tweede helft van april en in mei. Twee tot drie broedsels.",
         "sources": [
+          "SOV_HEGM",
           "VB_HEGM"
         ],
         "kind": "broeden"
@@ -13740,6 +13866,13 @@
           "VB_HEGM"
         ],
         "kind": "gedrag"
+      },
+      {
+        "text": "De voorjaarstrek loopt van maart tot half april, de najaarstrek door september en oktober met een piek van eind september tot half oktober.",
+        "sources": [
+          "SOV_HEGM"
+        ],
+        "kind": "trek"
       }
     ],
     "discrepancies": [
@@ -13754,7 +13887,9 @@
       }
     ],
     "open": [
-      "Een vrije-vluchtfoto en een eigen geluidsopname voor de gids ontbreken."
+      "Een vrije-vluchtfoto en een eigen geluidsopname voor de gids ontbreken.",
+      "Broedperiode: Vogelbescherming eind april tot in augustus, Sovon eileg van begin april tot eind juni; de app volgt Sovon.",
+      "Eieren: Vogelbescherming 3–6, Sovon meestal 4–6; de app toont 3–6."
     ]
   },
   "sp063": {
@@ -18386,6 +18521,13 @@
           "VB_WINTERKONING"
         ],
         "kind": "zang"
+      },
+      {
+        "text": "Luid, herhaald \"tik\".",
+        "sources": [
+          "RSPB_WINTERKONING"
+        ],
+        "kind": "roep"
       }
     ],
     "basis": {
@@ -18412,36 +18554,61 @@
     },
     "habitat": [
       {
-        "text": "Begroeide plekken met dekking, zoals struweel, tuinen en bosondergroei.",
+        "text": "Plekken met dekking: bossen op zandgrond, boomrijke woonwijken, moerassen en duinen met struweel. De dichtheid is het hoogst in loofbos met veel structuur.",
         "sources": [
-          "VB_WINTERKONING"
+          "VB_WINTERKONING",
+          "SOV_WINTERKONING"
         ],
         "kind": "nederland"
       }
     ],
     "status": [
       {
-        "text": "Algemene Nederlandse broedvogel die het hele jaar te zien is.",
+        "text": "Algemene broedvogel die het hele jaar te zien is. Er trekken ook vogels uit Scandinavië en het Oostzeegebied door.",
         "sources": [
           "VB_WINTERKONING"
         ],
         "kind": "voorkomen"
       },
       {
-        "text": "Uiterst talrijke broedvogel met 410.000–630.000 paren (2018–2020). Sinds 1990 is het aantal toegenomen, in de laatste twaalf jaar licht afgenomen.",
+        "text": "410.000–630.000 broedparen (2018–2020); in de winter 1.000.000–2.000.000 vogels (2012/13–2014/15). Niet op de Rode Lijst.",
+        "sources": [
+          "SOV_WINTERKONING",
+          "VB_WINTERKONING"
+        ],
+        "kind": "aantal"
+      },
+      {
+        "text": "Broedvogels: sinds 1990 een toename, in de laatste twaalf jaar een afname. Wintervogels nemen sinds 1980 af, ook in de laatste twaalf jaar. Steeds minder dan 5% per jaar.",
         "sources": [
           "SOV_WINTERKONING"
         ],
-        "kind": "voorkomen"
+        "kind": "trend"
       }
     ],
     "life": [
       {
-        "text": "Zoekt insecten en andere kleine ongewervelden in dichte begroeiing.",
+        "text": "Zoekt insecten, spinnen, rupsen en larven in dichte begroeiing en eet ook zaden.",
         "sources": [
           "VB_WINTERKONING"
         ],
         "kind": "voedsel"
+      },
+      {
+        "text": "Het mannetje bouwt meerdere bolvormige mosnesten met een zijopening. De eileg loopt van begin april tot begin juli, met pieken rond eind april en in juni. Twee broedsels.",
+        "sources": [
+          "VB_WINTERKONING",
+          "SOV_WINTERKONING"
+        ],
+        "kind": "broeden"
+      },
+      {
+        "text": "Standvogel. Doortrek valt vooral eind oktober op.",
+        "sources": [
+          "SOV_WINTERKONING",
+          "VB_WINTERKONING"
+        ],
+        "kind": "trek"
       }
     ],
     "discrepancies": [
@@ -18455,7 +18622,12 @@
         ]
       }
     ],
-    "open": []
+    "open": [
+      "Start van de broedperiode: Vogelbescherming half april, Sovon eileg vanaf begin april; de app volgt Sovon.",
+      "Samen slapen in koude winters: alleen één Brits geval bij de RSPB (meer dan 60 vogels in een nestkast). Voor Nederland niet teruggevonden en niet meer zichtbaar.",
+      "De roep is alleen bij de RSPB (Britse context) beschreven.",
+      "Sovon gebruikt de naam Nannus troglodytes; de app houdt Troglodytes troglodytes tot een besluit over de naamlijst."
+    ]
   },
   "sp098": {
     "summary": {
@@ -28426,9 +28598,17 @@
       {
         "text": "Mannetje en vrouwtje hebben hetzelfde verenkleed.",
         "sources": [
-          "VB_FLUITER"
+          "VB_FLUITER",
+          "BZH_FLUITER"
         ],
         "topic": "geslacht"
+      },
+      {
+        "text": "Eerstejaars vogels hebben in het najaar verse veren, volwassen vogels versleten vleugel- en staartveren. In het voorjaar is de leeftijd niet meer aan het kleed te zien.",
+        "sources": [
+          "BZH_FLUITER"
+        ],
+        "topic": "leeftijd"
       }
     ],
     "voice": [
@@ -28447,8 +28627,9 @@
         "kind": "zang"
       },
       {
-        "text": "Roep lijkt op één fluittoon uit de tweede zang, meestal enkelvoudig.",
+        "text": "Klagend \"djuu\", als één fluittoon uit de tweede zang en meestal enkelvoudig.",
         "sources": [
+          "NABU_FLUITER",
           "VB_FLUITER"
         ],
         "kind": "roep"
@@ -28456,8 +28637,10 @@
     ],
     "basis": {
       "size": {
-        "text": "Vogelbescherming noemt een lengte van 12 cm.",
+        "text": "Lengte 11–13 cm: NABU geeft 11–12,5 cm, Blasco-Zumeta & Heinze 12–13 cm en Vogelbescherming 12 cm.",
         "sources": [
+          "NABU_FLUITER",
+          "BZH_FLUITER",
           "VB_FLUITER"
         ]
       }
@@ -28474,7 +28657,7 @@
     ],
     "status": [
       {
-        "text": "Vrij schaarse broedvogel met 1500–2600 paren (2018–2020), vooral op de hoge gronden van Oost-, Midden- en Zuid-Nederland.",
+        "text": "Vrij schaarse broedvogel, vooral op de hogere gronden van Oost-, Midden- en Zuid-Nederland.",
         "sources": [
           "VB_FLUITER",
           "SOV_FLUITER"
@@ -28482,14 +28665,37 @@
         "kind": "voorkomen"
       },
       {
-        "text": "Sinds 1990 significante afname; in de laatste twaalf jaar geen significante verandering.",
+        "text": "1.500–2.600 broedparen (2018–2020); 100–500 doortrekkers (2007/08–2011/12). Niet op de Rode Lijst.",
+        "sources": [
+          "SOV_FLUITER",
+          "VB_FLUITER"
+        ],
+        "kind": "aantal"
+      },
+      {
+        "text": "Neemt sinds 1990 af met minder dan 5% per jaar. In de laatste twaalf jaar is er geen significante verandering; de aantallen schommelen sterk.",
         "sources": [
           "SOV_FLUITER"
         ],
-        "kind": "voorkomen"
+        "kind": "trend"
       }
     ],
     "life": [
+      {
+        "text": "Zoekt vooral gevleugelde insecten in de boomkruinen.",
+        "sources": [
+          "VB_FLUITER"
+        ],
+        "kind": "voedsel"
+      },
+      {
+        "text": "Nest op de grond, een bal van gras en bladeren. Broedt van mei tot en met juli, meestal met één broedsel van 5–8 eieren; broedduur 12–13 dagen, jongen 11–12 dagen in het nest.",
+        "sources": [
+          "VB_FLUITER",
+          "SOV_FLUITER"
+        ],
+        "kind": "broeden"
+      },
       {
         "text": "Lange-afstandstrekker die overwintert in West-Afrika ten zuiden van de Sahara; aankomst half april tot half mei, vertrek rond half september.",
         "sources": [
@@ -28502,8 +28708,10 @@
       {
         "field": "lengte",
         "app": "11–13 cm",
-        "source": "Vogelbescherming noemt 12 cm. Een tweede uitgever met een bereik ontbreekt nog; de bestaande band blijft staan.",
+        "source": "Twee uitgevers met een bereik: Blasco-Zumeta & Heinze 12–13 cm en NABU 11–12,5 cm. Volgens kwaliteitsnorm §1.1 wordt dat ca. 12–13 cm. De huidige band omvat beide bronnen en blijft staan tot een besluit, omdat een bestaande test deze waarde vastlegt.",
         "sources": [
+          "BZH_FLUITER",
+          "NABU_FLUITER",
           "VB_FLUITER"
         ]
       },
@@ -28517,8 +28725,8 @@
       },
       {
         "field": "verspreiding",
-        "app": "'afnemend'",
-        "source": "Sovon: significante afname sinds 1990, maar geen significante verandering in de laatste twaalf jaar.",
+        "app": "Hogere gronden van Oost-, Midden- en Zuid-Nederland; noemt geen trend",
+        "source": "Sovon: afname sinds 1990, geen significante verandering in de laatste twaalf jaar. De trend staat bij de aantallen en niet meer in de verspreidingstekst.",
         "sources": [
           "SOV_FLUITER"
         ]
@@ -28528,7 +28736,11 @@
       "Juvenielenfoto en vrije-vluchtfoto ontbreken (Commons-kandidaten waren nestfoto's of neerstrijken).",
       "Geen eigen geluidsopname.",
       "Spotvogel als verwarringssoort nog niet uitgewerkt.",
-      "Lengte, spanwijdte en gewicht zonder tweede uitgever."
+      "Spanwijdte (19–24 cm) en gewicht (8–12 g) alleen bij MME BirdLife Hungary; geen tweede uitgever, daarom niet zichtbaar.",
+      "Eieren: Vogelbescherming meestal 5–7, Sovon meestal 5–8; de app volgt Sovon.",
+      "Sovon geeft geen legdata; de broedperiode volgt Vogelbescherming.",
+      "Vertrek: Vogelbescherming alle vogels weg rond half september, Sovon waarschijnlijk juli tot half augustus.",
+      "Een in het veld zichtbaar jeugdkleed is in de geraadpleegde bronnen niet beschreven; daarom geen eigen kleedkaart."
     ],
     "critical": [
       {
