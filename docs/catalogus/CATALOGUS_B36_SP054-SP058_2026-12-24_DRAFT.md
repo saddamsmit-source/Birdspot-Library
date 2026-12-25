@@ -180,3 +180,34 @@ Graag titel, editie, paginanummer en de exacte tekst of een foto van:
 1. **Winterkoning**: roep, en gedrag in koude winters zoals samen slapen (B36-4, B36-14).
 2. **Tjiftjaf en Fluiter**: jeugdkleed of eerste najaarskleed (B36-11).
 3. **Fluiter**: lengte, spanwijdte en gewicht als die er staan (B36-1, B36-10).
+
+## 9. ANWB-broncontrole (25-12-2026) · kandidaat, KLAAR VOOR CONTROLE
+
+Aangeleverd door Kevin; Claude heeft de gids niet zelf gezien. Editie en ISBN ontbreken overal, paginanummers bij Winterkoning en Fluiter. Deze aanvulling gaat voor op de regels over ANWB in §1, §2, §7 en §8.
+
+| Soort | Veld | Toegevoegd | Zichtbaar op 320 en 390 px |
+|---|---|---|---|
+| sp055 | profiel `voice` (alarm), `life.voice` | Bij onraad een harde ratel en een harde, herhaalde klik, soms in dezelfde reeks. | ja: Herkenning → Zang en roep |
+| sp056 | profiel `voice` (roep), `life.voice` | Jonge vogels roepen in de late zomer en het najaar soms 'hiep'. Dat kan lijken op de roep van de Siberische Tjiftjaf. | **afgeschermd door de bestaande opnames**: pas na een tik op **i** in Zang en roep |
+| sp058 | profiel `detail` (kleed) | De eerste-wintervogel op een gidsplaat heeft lichte tertialranden en een donkere oogstreep met een hoekig uiteinde. Dit beschrijft de afgebeelde vogel; bepaal de leeftijd er niet mee. | ja: Herkenning → Meer kenmerken → Uitgebreide herkenning |
+
+De app toont `life.voice` niet als er een profieltekst is; die is gelijk bijgewerkt. Bronnen, open punten en bronverschillen in het profiel zijn niet zichtbaar in de app.
+
+**Bronadres.** De bestaande controle KB-02 eist voor elke profielbron een https-adres. Een papieren gids heeft dat niet. De drie ANWB-bronnen verwijzen daarom naar `ANWB_GIDSVRAGEN_2026-12-25.md`, met de vermelding dat het een bronverslag is. De controle is niet aangepast.
+
+### 9.1 Besluit B36-1 · lengte Fluiter volgens §1.1
+
+Bereiken: BZH 12–13, NABU 11–12,5, ANWB 11–12,5 cm. Vogelbescherming geeft alleen 12 cm en telt niet mee.
+
+| Keuze | Gemiddelde | Uitkomst |
+|---|---|---|
+| A. ANWB telt zelfstandig mee | 11,33–12,67 | **ca. 11–13 cm** |
+| B. ANWB en NABU tellen als één herkomst | 11,5–12,75 | **ca. 12–13 cm** |
+
+ANWB is formeel een andere uitgever dan NABU en telt volgens KV-13 mee. De bereiken zijn wel identiek. Zonder colofon is niet uit te sluiten dat ze dezelfde herkomst hebben. **Advies: A**, voorlopig; het colofon bevestigt of weerlegt dit. Beide keuzes wijken af van de vastgelegde waarde "11–13 cm" en vragen akkoord voor `tests/test_lookalike_r16.mjs` r. 39; r. 37 alleen als het bronverschil lengte uit het profiel verdwijnt. Tot het besluit blijven lengte, test, spanwijdte en gewicht ongewijzigd.
+
+### 9.2 Punten
+
+- Inhoudelijk bevestigd: B36-14.
+- Open: B36-1 (besluit), B36-4 (samen slapen), B36-10, B36-11 (Tjiftjaf: jeugdkleed en eerste najaarskleed; Fluiter: juveniel kleed en leeftijdskenmerken).
+- Bewijs: `anwb-r1/`.

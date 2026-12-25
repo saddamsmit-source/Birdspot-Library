@@ -2,10 +2,21 @@
 
 Stand 25-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **titel, editie en ISBN**, en per antwoord het **paginanummer** en de **exacte tekst of een foto** van de passage.
 
-- De ANWB-passage is voor alle 58 soorten nog **NOT TESTED**. Alleen van de Bosuil is een fragment uit een andere ANWB-uitgave gelezen.
+- Van vier soorten is een ANWB-passage verwerkt: Blauwborst, Winterkoning, Tjiftjaf en Fluiter (zie "Verwerkt"). Kevin las de gids en leverde de bevindingen aan; Claude heeft de pagina's niet zelf gezien. Voor de andere 54 soorten is de passage **NOT TESTED**. Van de Bosuil is alleen een fragment uit een andere ANWB-uitgave gelezen.
 - Hieronder staan alleen vragen waar de geraadpleegde bronnen een gat laten. Staat iets niet in de gids, noteer dan "niet vermeld"; dat sluit de vraag ook.
 - Een antwoord uit de gids is één uitgever. Maten hebben volgens §1.1 en KV-13 twee uitgevers met een bereik nodig.
 - **Eerst:** sectie A. Die vragen gaan over kenmerken waarmee je de soort herkent.
+
+**Teller: 75 open codes** (was 78). Gesloten als gidsvraag: B35-12, B36-14 en de lengtevraag van B36-1. B36-11 blijft open voor beide soorten, met een kleinere vraag.
+
+## Verwerkt op 25-12-2026
+
+| Soort | Code | Bevestigd in de gids | Resterende vraag | Ontbrekende brongegevens |
+|---|---|---|---|---|
+| sp052 Blauwborst | B35-12 **inhoudelijk bevestigd** | p. 290–291: jeugdkleed fijngevlekt, te verwarren met een jonge Roodborst; staartpatroon is de aanwijzing. Plaat: roodbruine staartbasis, gevlekte en gestreepte borst. Lengte 13–14 cm | Spanwijdte en gewicht (B35-10) | editie, ISBN |
+| sp055 Winterkoning * | B36-14 **inhoudelijk bevestigd** | Bij onraad een harde ratel en een harde, herhaalde klik, soms in dezelfde reeks | Samen slapen in koude winters (B36-4) | editie, ISBN, paginanummer |
+| sp056 Tjiftjaf * | B36-11 deels | p. 342: jonge vogels laten in late zomer en najaar soms 'hiep' horen, dat kan lijken op de Siberische Tjiftjaf. Plaat van *collybita*: variabel geel op de onderzijde, neerwaartse staartbeweging. Dit zijn **geen** leeftijdskenmerken | Jeugdkleed en eerste najaarskleed (B36-11) | editie, ISBN |
+| sp058 Fluiter * | B36-11 deels; B36-1 lengtevraag beantwoord | Plaat van een eerste-wintervogel: lichte tertialranden, donkere oogstreep met hoekig uiteinde. Lengte 11–12,5 cm | Juveniel kleed en betrouwbare leeftijdskenmerken (B36-11); spanwijdte en gewicht (B36-10). **B36-1 is nu een besluit**, geen gidsvraag | editie, ISBN, paginanummers |
 
 ## A. Herkenning, kleed en geluid
 
@@ -40,9 +51,8 @@ Stand 25-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **ti
 | sp038 Sijs | juveniel | Geel in vleugel en staart? Is het geslacht bij jonge vogels te zien? | B32-3, B32-4 |
 | sp039 Kneu | roep | Hoe wordt de roep geschreven ("tjet-tjet" of "knut")? | B33-3 |
 | sp040 Goudvink | geslacht, leeftijd | Kenmerken per geslacht en leeftijd | B33-4 |
-| **sp052 Blauwborst** | **juveniel** | **Hoe ziet het jeugdkleed eruit?** | **B35-12** |
-| sp055 Winterkoning * | roep | Hoe wordt de roep beschreven? | B36-14 |
-| sp056 Tjiftjaf *, sp058 Fluiter * | juveniel | Jeugdkleed of eerste najaarskleed | B36-11 |
+| sp056 Tjiftjaf * | juveniel | Hoe zien het jeugdkleed en het eerste najaarskleed eruit? (roep van jonge vogels is verwerkt) | B36-11 |
+| sp058 Fluiter * | juveniel, leeftijd | Hoe ziet het juveniele kleed eruit? Welke leeftijdskenmerken zijn betrouwbaar? (plaat van een eerste-wintervogel is verwerkt) | B36-11 |
 
 ## B. Gedrag en voedsel
 
@@ -57,7 +67,7 @@ Stand 25-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **ti
 
 | Maat | Soorten | Codes |
 |---|---|---|
-| Lengte | sp013 Bosuil, sp016 Grote Bonte Specht, sp024 Roek, sp026 Gaai, sp047 Kramsvogel, sp058 Fluiter * | B07-1, B10-2, B18-1, B20-1, B34-11, B36-1 |
+| Lengte | sp013 Bosuil, sp016 Grote Bonte Specht, sp024 Roek, sp026 Gaai, sp047 Kramsvogel | B07-1, B10-2, B18-1, B20-1, B34-11 |
 | Spanwijdte | sp013 Bosuil, sp015 Ransuil, sp026 Gaai, sp027 Raaf, sp028 Notenkraker, sp035 Vink, sp036 Groenling | B07-1, B09-1, B20-2, B21-2, B22-2, B29-2, B30-2 |
 | Gewicht | sp003 Holenduif, sp011 Zwarte Wouw (vrouw), sp012 Kerkuil, sp013 Bosuil, sp014 Steenuil, sp016–sp020 spechten, sp022 Zwarte Kraai, sp035 Vink, sp036 Groenling, sp045 Merel | B01-6, B05-4, B06-1, B07-2, B08-1, B10-1, B11-3, B12-2, B13-2, B14-4, B16-1, B29-1, B30-1 |
 | Spanwijdte en gewicht | sp029–sp034 mezen, sp038 Sijs, sp044 Ringmus, sp046 Zanglijster, sp047 Kramsvogel, sp048 Koperwiek, sp049 Grote Lijster, sp050 Roodborst, sp051 Zwarte Roodstaart, **sp052 Blauwborst**, sp053 Roodborsttapuit, sp054–sp058 * | B20-1, B32-1, B32-2, B34-1, B34-8, B34-12, B34-15, B35-10, B35-16, B36-10, B36-12 |

@@ -6362,6 +6362,39 @@ const DATA = {
    "checked": "2026-12-24",
    "certainty": "middel",
    "publisher": "RSPB"
+  },
+  "ANWB_WINTERKONING": {
+   "register": "ANWB",
+   "label": "ANWB Vogelgids — Winterkoning",
+   "url": "https://github.com/saddamsmit-source/Birdspot-Library/blob/claude/aviandra-catalogus-b01-20261207/docs/catalogus/ANWB_GIDSVRAGEN_2026-12-25.md",
+   "edition": "fysieke gids, editie en ISBN ONTBREKEN tot het colofon beschikbaar is; paginanummer ONTBREEKT. Het adres verwijst naar het bronverslag, niet naar de gids",
+   "scope": "Europa",
+   "confirms": "bij onraad een harde ratel en een harde, herhaalde klik, die in dezelfde reeks kunnen voorkomen; passage aangeleverd door Kevin",
+   "checked": "2026-12-25",
+   "certainty": "middel",
+   "publisher": "ANWB Vogelgids (uitgever volgens colofon nog vast te leggen)"
+  },
+  "ANWB_TJIF": {
+   "register": "ANWB",
+   "label": "ANWB Vogelgids — Tjiftjaf, p. 342",
+   "url": "https://github.com/saddamsmit-source/Birdspot-Library/blob/claude/aviandra-catalogus-b01-20261207/docs/catalogus/ANWB_GIDSVRAGEN_2026-12-25.md",
+   "edition": "fysieke gids, editie en ISBN ONTBREKEN tot het colofon beschikbaar is. Het adres verwijst naar het bronverslag, niet naar de gids",
+   "scope": "Europa",
+   "confirms": "jonge vogels in late zomer en najaar soms met 'hiep'-roep, die kan lijken op de roep van de Siberische Tjiftjaf; plaat van collybita: variabel geel op de onderzijde, neerwaartse staartbeweging (algemeen, geen leeftijdskenmerk); passage aangeleverd door Kevin",
+   "checked": "2026-12-25",
+   "certainty": "middel",
+   "publisher": "ANWB Vogelgids (uitgever volgens colofon nog vast te leggen)"
+  },
+  "ANWB_FLUITER": {
+   "register": "ANWB",
+   "label": "ANWB Vogelgids — Fluiter",
+   "url": "https://github.com/saddamsmit-source/Birdspot-Library/blob/claude/aviandra-catalogus-b01-20261207/docs/catalogus/ANWB_GIDSVRAGEN_2026-12-25.md",
+   "edition": "fysieke gids, editie en ISBN ONTBREKEN tot het colofon beschikbaar is; paginanummer ONTBREEKT. Het adres verwijst naar het bronverslag, niet naar de gids",
+   "scope": "Europa",
+   "confirms": "lengte 11–12,5 cm; plaat van een eerste-wintervogel met lichte tertialranden en een donkere oogstreep met een hoekig uiteinde; passage aangeleverd door Kevin",
+   "checked": "2026-12-25",
+   "certainty": "middel",
+   "publisher": "ANWB Vogelgids (uitgever volgens colofon nog vast te leggen)"
   }
  },
  "profiles": {
@@ -7188,6 +7221,13 @@ const DATA = {
       "VB_TJIF",
       "BG_CHIFF"
      ]
+    },
+    {
+     "kind": "roep",
+     "text": "Jonge vogels roepen in de late zomer en het najaar soms 'hiep'. Dat kan lijken op de roep van de Siberische Tjiftjaf.",
+     "sources": [
+      "ANWB_TJIF"
+     ]
     }
    ],
    "basis": {
@@ -7285,7 +7325,7 @@ const DATA = {
     "Iberische Tjiftjaf heeft nog geen eigen vergelijking.",
     "Gemengde zang (vogels die elementen van beide soorten zingen) is in de geraadpleegde bronnen niet uitgewerkt; zang blijft doorslaggevend alleen bij een typisch, volledig lied.",
     "Eieren: Vogelbescherming 5–6, Sovon meestal 4–6; de app volgt Sovon. Broedduur: Sovon 14–15 dagen, Vogelbescherming 13–15; de app toont 13–15.",
-    "Een in het veld zichtbaar jeugdkleed is in de geraadpleegde bronnen niet beschreven; daarom geen eigen kleedkaart."
+    "Jeugdkleed en eerste najaarskleed: in de geraadpleegde bronnen geen in het veld zichtbaar kenmerk; daarom geen eigen kleedkaart. De ANWB-plaat (p. 342) toont algemene kenmerken van collybita, geen leeftijdskenmerken. Editie ontbreekt nog."
    ]
   },
   "sp066": {
@@ -18532,6 +18572,13 @@ const DATA = {
       "RSPB_WINTERKONING"
      ],
      "kind": "roep"
+    },
+    {
+     "text": "Bij onraad een harde ratel en een harde, herhaalde klik, soms in dezelfde reeks.",
+     "sources": [
+      "ANWB_WINTERKONING"
+     ],
+     "kind": "alarm"
     }
    ],
    "basis": {
@@ -18629,7 +18676,7 @@ const DATA = {
    "open": [
     "Start van de broedperiode: Vogelbescherming half april, Sovon eileg vanaf begin april; de app volgt Sovon.",
     "Samen slapen in koude winters: alleen één Brits geval bij de RSPB (meer dan 60 vogels in een nestkast). Voor Nederland niet teruggevonden en niet meer zichtbaar.",
-    "De roep is alleen bij de RSPB (Britse context) beschreven.",
+    "ANWB Vogelgids over de alarmroep: editie en paginanummer ontbreken nog.",
     "Sovon gebruikt de naam Nannus troglodytes; de app houdt Troglodytes troglodytes tot een besluit over de naamlijst."
    ]
   },
@@ -28613,6 +28660,13 @@ const DATA = {
       "BZH_FLUITER"
      ],
      "topic": "leeftijd"
+    },
+    {
+     "text": "De eerste-wintervogel op een gidsplaat heeft lichte tertialranden en een donkere oogstreep met een hoekig uiteinde. Dit beschrijft de afgebeelde vogel; bepaal de leeftijd er niet mee.",
+     "sources": [
+      "ANWB_FLUITER"
+     ],
+     "topic": "kleed"
     }
    ],
    "voice": [
@@ -28641,9 +28695,10 @@ const DATA = {
    ],
    "basis": {
     "size": {
-     "text": "Lengte 11–13 cm: NABU geeft 11–12,5 cm, Blasco-Zumeta & Heinze 12–13 cm en Vogelbescherming 12 cm.",
+     "text": "Lengte 11–13 cm: NABU en ANWB Vogelgids geven 11–12,5 cm, Blasco-Zumeta & Heinze 12–13 cm en Vogelbescherming 12 cm.",
      "sources": [
       "NABU_FLUITER",
+      "ANWB_FLUITER",
       "BZH_FLUITER",
       "VB_FLUITER"
      ]
@@ -28712,10 +28767,11 @@ const DATA = {
     {
      "field": "lengte",
      "app": "11–13 cm",
-     "source": "Twee uitgevers met een bereik: Blasco-Zumeta & Heinze 12–13 cm en NABU 11–12,5 cm. Volgens kwaliteitsnorm §1.1 wordt dat ca. 12–13 cm. De huidige band omvat beide bronnen en blijft staan tot een besluit, omdat een bestaande test deze waarde vastlegt.",
+     "source": "Drie bronnen met een bereik: Blasco-Zumeta & Heinze 12–13 cm, NABU 11–12,5 cm en ANWB Vogelgids 11–12,5 cm. Volgens kwaliteitsnorm §1.1 wordt dat ca. 11–13 cm als ANWB zelfstandig meetelt, en ca. 12–13 cm als ANWB en NABU als één herkomst tellen. De huidige waarde blijft staan tot het besluit over B36-1, omdat een bestaande test deze waarde vastlegt.",
      "sources": [
       "BZH_FLUITER",
       "NABU_FLUITER",
+      "ANWB_FLUITER",
       "VB_FLUITER"
      ]
     },
@@ -28744,7 +28800,7 @@ const DATA = {
     "Eieren: Vogelbescherming meestal 5–7, Sovon meestal 5–8; de app volgt Sovon.",
     "Sovon geeft geen legdata; de broedperiode volgt Vogelbescherming.",
     "Vertrek: Vogelbescherming alle vogels weg rond half september, Sovon waarschijnlijk juli tot half augustus.",
-    "Een in het veld zichtbaar jeugdkleed is in de geraadpleegde bronnen niet beschreven; daarom geen eigen kleedkaart."
+    "Juveniel kleed en betrouwbare leeftijdskenmerken: niet beschreven in de geraadpleegde bronnen; daarom geen eigen kleedkaart. De ANWB-plaat toont een eerste-wintervogel, geen juveniel. Editie en paginanummer ontbreken nog."
    ],
    "critical": [
     {

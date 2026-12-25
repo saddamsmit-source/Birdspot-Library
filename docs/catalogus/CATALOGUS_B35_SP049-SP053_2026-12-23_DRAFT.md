@@ -291,3 +291,17 @@ Basis en herstelpunt: `b094b9cb6098603b06f4cd07f2ed1eddbc362b08`. Kevin geeft ak
 | Release | B36, #511, APP_VERSION, appintegratie, merge, deployment en vaste alias HOLD |
 
 De B27-8-run op `9ff9c70` stond sinds B35-R1 al bij ronde B34 in het register en is nu ook bij sp044–sp048 vastgelegd. CI op de afrondings-SHA staat in de PR-rij "B35-afronding".
+
+## 12. ANWB-broncontrole Blauwborst (25-12-2026) · KLAAR VOOR CONTROLE
+
+Bron: ANWB Vogelgids, p. 290–291. Aangeleverd door Kevin; Claude heeft de pagina's niet zelf gezien. **Editie en ISBN ontbreken** tot het colofon beschikbaar is.
+
+| Veld | Oud | Nieuw |
+|---|---|---|
+| `plumage.juv` | Lijkt op een jonge Roodborst, maar is veel donkerder en heeft een roodbruine staartbasis. | Fijngevlekt en daardoor gemakkelijk te verwarren met een jonge Roodborst. Let op de roodbruine basis van de staart. |
+| `guideReview.sources`, `note` | zes bronnen | ANWB toegevoegd, met ontbrekende editie |
+
+- **B35-12 is inhoudelijk bevestigd.** "Veel donkerder" stond alleen bij Naturalis en is niet meer zichtbaar.
+- De plaat toont ook een gevlekte en gestreepte borst; alleen in dit dossier.
+- Lengte ca. 13–14 cm ongewijzigd; ANWB ondersteunt 13–14 cm. Spanwijdte en gewicht blijven verborgen (B35-10). Geen kennisprofiel (KB-01).
+- Bewijs: `anwb-r1/`. Dezelfde velden staan in #517.

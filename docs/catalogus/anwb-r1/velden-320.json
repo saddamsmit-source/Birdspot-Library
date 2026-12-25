@@ -1,0 +1,126 @@
+{
+ "sp052": {
+  "naam": "Blauwborst",
+  "velden": {
+   "plumage.juv": {
+    "tekst": "Fijngevlekt en daardoor gemakkelijk te verwarren met een jonge Roodborst. Let op de roodbruine basis van de staart.",
+    "aantal": 1,
+    "direct_zichtbaar": [
+     false
+    ],
+    "na_tikken": [
+     {
+      "tab": "sdPanel-herkenning",
+      "pad": [
+       {
+        "kop": "Juveniel",
+        "open": true
+       }
+      ],
+      "zichtbaar": true,
+      "overloop": false,
+      "opname": false
+     }
+    ]
+   }
+  },
+  "paginafouten": [],
+  "paginaoverflow": false,
+  "spanwijdte_of_gewicht_zichtbaar": false
+ },
+ "sp055": {
+  "naam": "Winterkoning",
+  "velden": {
+   "voice.alarm": {
+    "tekst": "Bij onraad een harde ratel en een harde, herhaalde klik, soms in dezelfde reeks.",
+    "aantal": 1,
+    "direct_zichtbaar": [
+     false
+    ],
+    "na_tikken": [
+     {
+      "tab": "sdPanel-herkenning",
+      "pad": [
+       {
+        "kop": "Zang en roep",
+        "open": true
+       }
+      ],
+      "zichtbaar": true,
+      "overloop": false,
+      "opname": false
+     }
+    ]
+   }
+  },
+  "paginafouten": [],
+  "paginaoverflow": false,
+  "spanwijdte_of_gewicht_zichtbaar": null
+ },
+ "sp056": {
+  "naam": "Tjiftjaf",
+  "velden": {
+   "voice.roep": {
+    "tekst": "Jonge vogels roepen in de late zomer en het najaar soms 'hiep'. Dat kan lijken op de roep van de Siberische Tjiftjaf.",
+    "aantal": 1,
+    "direct_zichtbaar": [
+     false
+    ],
+    "na_tikken": [
+     {
+      "tab": "sdPanel-herkenning",
+      "pad": [
+       {
+        "kop": "Zang en roep",
+        "open": true
+       },
+       {
+        "kop": "i",
+        "open": true
+       }
+      ],
+      "zichtbaar": true,
+      "overloop": false,
+      "opname": true
+     }
+    ]
+   }
+  },
+  "paginafouten": [],
+  "paginaoverflow": false,
+  "spanwijdte_of_gewicht_zichtbaar": null
+ },
+ "sp058": {
+  "naam": "Fluiter",
+  "velden": {
+   "detail.kleed": {
+    "tekst": "De eerste-wintervogel op een gidsplaat heeft lichte tertialranden en een donkere oogstreep met een hoekig uiteinde. Dit beschrijft de afgebeelde vogel; bepaal de leeftijd er niet mee.",
+    "aantal": 1,
+    "direct_zichtbaar": [
+     false
+    ],
+    "na_tikken": [
+     {
+      "tab": "sdPanel-herkenning",
+      "pad": [
+       {
+        "kop": "Meer kenmerken",
+        "open": true
+       },
+       {
+        "kop": "Uitgebreide herkenning",
+        "open": true
+       }
+      ],
+      "zichtbaar": true,
+      "overloop": false,
+      "opname": false
+     }
+    ]
+   }
+  },
+  "paginafouten": [],
+  "paginaoverflow": false,
+  "spanwijdte_of_gewicht_zichtbaar": null
+ }
+}

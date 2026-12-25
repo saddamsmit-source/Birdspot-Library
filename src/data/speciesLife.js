@@ -794,7 +794,7 @@ export const LIFE = Object.freeze({
   "diet": "Insecten, spinnen, rupsen en larven, en ook zaden.",
   "behaviour": "Blijft vaak in dichte begroeiing, met de staart omhoog.",
   "migration": "Standvogel. Er trekken ook vogels uit Scandinavië en het Oostzeegebied door, vooral eind oktober.",
-  "voice": "Luide, explosieve zang met heldere tonen en trillers. Roep: een luid, herhaald \"tik\"."
+  "voice": "Luide, explosieve zang met heldere tonen en trillers. Roep: een luid, herhaald \"tik\". Bij onraad een harde ratel en een harde, herhaalde klik, soms in dezelfde reeks."
  },
  "sp056": {
   "breeding": {
@@ -809,7 +809,7 @@ export const LIFE = Object.freeze({
   "diet": "Insecten en larven, in het najaar ook bessen en zaden.",
   "behaviour": "Zoekt rusteloos tussen bladeren en beweegt geregeld zijn staart.",
   "migration": "Het merendeel trekt tussen begin augustus en half oktober naar Spanje, Portugal en Noord-Afrika. Een kleine groep overwintert in Nederland. Terug vanaf maart.",
-  "voice": "Herhaald tjif-tjaf. De contactroep klinkt vaak stijgend."
+  "voice": "Herhaald tjif-tjaf. De contactroep klinkt vaak stijgend. Jonge vogels roepen in de late zomer en het najaar soms 'hiep'; dat kan lijken op de roep van de Siberische Tjiftjaf."
  },
  "sp057": {
   "breeding": {
