@@ -29,8 +29,8 @@ for (const id of ['sp059', 'sp061']) assert.match(rec(id).checks.plumageAndTrueF
 // 3. Tuinfluiter profile: sourced, nothing decisive, neutral sexes, discrepancies open.
 const k = KNOWLEDGE.sp060;
 assert.ok(k && k.keyMarks.every(m => m.reliability === 'ondersteunend') && k.critical.every(c => c.reliability === 'ondersteunend'));
-assert.deepEqual(k.discrepancies.map(d => d.field).sort(), ['lengte', 'trend']);
-assert.equal(byId.get('sp060').size.length, '13–15 cm', 'single publisher: existing band stays');
+assert.deepEqual(k.discrepancies.map(d => d.field).sort(), ['trend'], 'B37-1: lengteverschil vervallen');
+assert.equal(byId.get('sp060').size.length, 'ca. 13–14 cm', 'B37-1: BZH 13–14 en NABU 13–14 (norm §1.1); VB 14 is broncontext');
 // 4. Lookalikes: registered, both directions where both photos are source-matched.
 for (const id of ['LK-033', 'LK-034', 'LK-035', 'LK-036']) assert.ok(registry.pairs.some(p => p.id === id), id);
 for (const [a, b] of [['sp059', 'sp060'], ['sp061', 'sp060'], ['sp061', 'sp062']]) {

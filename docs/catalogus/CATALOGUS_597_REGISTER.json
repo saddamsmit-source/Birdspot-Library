@@ -856,6 +856,17 @@
    "bewijs": "docs/catalogus/b37/",
    "besluit_gevraagd": "B37-1 (lengte Tuinfluiter), B37-2 (telt één maat mee als bereik)",
    "ci": "zie PR-rij B37"
+  },
+  {
+   "id": "B37-R1",
+   "bereik": "sp060 (lengte), kwaliteitsnorm §1.1",
+   "datum": "2026-12-25",
+   "dossier": "docs/catalogus/CATALOGUS_B37_SP059-SP062_2026-12-25_DRAFT.md#9",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B37-R1)",
+   "release": "HOLD",
+   "basis": "a65b3b2ebf08d7653ba84500956aee984f16bf44",
+   "bewijs": "docs/catalogus/b37/r1/",
+   "ci": "zie PR-rij B37-R1"
   }
  ],
  "soorten": {
@@ -1234,7 +1245,8 @@
     "B10-10",
     "B10-11",
     "B06-11",
-    "B01-8"
+    "B01-8",
+    "B37-15"
    ],
    "fotoDossier": "B10 §7"
   },
@@ -1268,7 +1280,8 @@
     "B11-13",
     "B10-7",
     "B06-11",
-    "B01-8"
+    "B01-8",
+    "B37-15"
    ],
    "fotoDossier": "B11 §7"
   },
@@ -1704,7 +1717,8 @@
     "B25-5",
     "B25-6",
     "B25-8",
-    "B01-8"
+    "B01-8",
+    "B37-15"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B25, eigenaar 18-12-2026)"
   },
@@ -2013,7 +2027,8 @@
     "B33-5",
     "B33-14",
     "B33-12",
-    "B01-8"
+    "B01-8",
+    "B37-15"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B33-R2 op 2bb1acd15d7548761778281d619d325065928e06, eigenaar 23-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
@@ -2044,7 +2059,8 @@
     "B33-18",
     "B33-14",
     "B33-12",
-    "B01-8"
+    "B01-8",
+    "B37-15"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B33-R2 op 2bb1acd15d7548761778281d619d325065928e06, eigenaar 23-12-2026; CI-uitzondering 63/64 alleen voor deze commit)",
    "ci_b27_8": {
@@ -2534,7 +2550,6 @@
     "anwb": "NOT TESTED"
    },
    "open": [
-    "B37-2",
     "B37-3",
     "B37-4",
     "B37-12",
@@ -2546,7 +2561,7 @@
   "sp060": {
    "uitkomst": {
     "herkenning": "BEVESTIGD",
-    "maten": "lengte 13–15 cm ongewijzigd, §1.1 geeft ca. 13–14 cm (B37-1, besluit Kevin); spanwijdte en gewicht VERBORGEN, geen bronbereik (B37-4)",
+    "maten": "lengte ca. 13–14 cm (BZH + NABU; VB 14 broncontext); spanwijdte en gewicht VERBORGEN, geen bronbereik (B37-4)",
     "leefwijze": "GECORRIGEERD: periode Sovon-eileg, broedgegevens, nest, voedsel, trek, geluid",
     "kennisprofiel": "AANGEVULD: detail, habitat, aantal, trend, broeden, trek, open",
     "status": "80.000–140.000 paren (2018–2020); statusveld ongewijzigd",
@@ -2557,7 +2572,6 @@
     "anwb": "NOT TESTED"
    },
    "open": [
-    "B37-1",
     "B37-4",
     "B37-5",
     "B37-9",
@@ -2565,7 +2579,7 @@
     "B37-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B37 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B37-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp061": {
    "uitkomst": {
@@ -2641,7 +2655,9 @@
   "B27-8 (persoonlijke-gidstest r.149 kon offline zonder service worker geen gidsfoto laden; draait nu met worker en eist een echt geladen thumbnail; hersteld op 082a027e79335a07f7eb6c842020894db91c593a, eigenaar 24-12-2026)",
   "IP-3 (sp039 Kneu, sp041 Appelvink, sp043 Huismus: drie profielzinnen hadden onderwerp \"seizoen\", dat de app niet toont. Alleen het label gewijzigd: Kneu en Huismus kleed, Appelvink bouw; tekst en bronnen gelijk. Gelijk aan #516 (68bdb6a). Elke tekst 1x zichtbaar op 320 en 390 px)",
   "B35-12 (sp052: juveniel kleed inhoudelijk bevestigd met ANWB Vogelgids p. 290–291; editie ontbreekt; 25-12-2026)",
-  "B36-14 (sp055: alarmroep inhoudelijk bevestigd met ANWB Vogelgids; editie en pagina ontbreken; kandidaat B36; 25-12-2026)"
+  "B36-14 (sp055: alarmroep inhoudelijk bevestigd met ANWB Vogelgids; editie en pagina ontbreken; kandidaat B36; 25-12-2026)",
+  "B37-1 (sp060: lengte ca. 13–14 cm uit BZH en NABU; lengteverschil vervallen; twee testverwachtingen in test_lookalike_r17.mjs bijgewerkt; B37-R1, 25-12-2026)",
+  "B37-2 (maatnorm: losse maat is broncontext en telt niet mee; kwaliteitsnorm v1.12 §1.1; B37-R1, 25-12-2026)"
  ],
  "eigenaarbesluiten": [
   {
@@ -2898,6 +2914,11 @@
    "datum": "2026-12-25",
    "punt": "IP-3",
    "besluit": "Labelwijziging op de catalogustak akkoord: Kneu en Huismus onder Kleed, Appelvink onder Bouw. B36 (sp054–sp058), ANWB-vragen en onbevestigde Blauwborst-maten blijven apart. Geaccepteerde soorten sp001–sp053 voorbereiden in de app op een aparte integratietak; preview, merge en uitrol volgen later"
+  },
+  {
+   "datum": "2026-12-25",
+   "punt": "B37-1 en B37-2",
+   "besluit": "Akkoord: Tuinfluiter ca. 13–14 cm met aanpassing van de lengteverwachting en toelichting in test_lookalike_r17.mjs; een losse maat is broncontext, een band komt alleen uit bronnen met onder- en bovengrens; Zwartkop blijft ca. 13–15 cm; eerder geaccepteerde afwijkingen apart controleren (B37-15). B36 en B36-1 blijven open; #517 en uitrol ongemoeid"
   }
  ],
  "vast_testadres": {

@@ -1,0 +1,144 @@
+{
+ "voor-320": {
+  "tegels": {
+   "vak": {
+    "breedte": 294,
+    "hoogte": 64
+   },
+   "tegels": [
+    {
+     "tekst": "Lengte 13–15 cm",
+     "x": 0,
+     "y": 6,
+     "breedte": 145,
+     "hoogte": 52,
+     "overloop": false
+    },
+    {
+     "tekst": "Broedperiode mei – jul",
+     "x": 150,
+     "y": 6,
+     "breedte": 145,
+     "hoogte": 52,
+     "overloop": false
+    }
+   ]
+  },
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "fouten": 0
+ },
+ "voor-390": {
+  "tegels": {
+   "vak": {
+    "breedte": 359,
+    "hoogte": 64
+   },
+   "tegels": [
+    {
+     "tekst": "Lengte 13–15 cm",
+     "x": 0,
+     "y": 6,
+     "breedte": 177,
+     "hoogte": 52,
+     "overloop": false
+    },
+    {
+     "tekst": "Broedperiode mei – jul",
+     "x": 182,
+     "y": 6,
+     "breedte": 177,
+     "hoogte": 52,
+     "overloop": false
+    }
+   ]
+  },
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "fouten": 0
+ },
+ "na-320": {
+  "tegels": {
+   "vak": {
+    "breedte": 294,
+    "hoogte": 64
+   },
+   "tegels": [
+    {
+     "tekst": "Lengte ca. 13–14 cm",
+     "x": 0,
+     "y": 6,
+     "breedte": 145,
+     "hoogte": 52,
+     "overloop": false
+    },
+    {
+     "tekst": "Broedperiode mei – jul",
+     "x": 150,
+     "y": 6,
+     "breedte": 145,
+     "hoogte": 52,
+     "overloop": false
+    }
+   ]
+  },
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "fouten": 0
+ },
+ "na-390": {
+  "tegels": {
+   "vak": {
+    "breedte": 359,
+    "hoogte": 64
+   },
+   "tegels": [
+    {
+     "tekst": "Lengte ca. 13–14 cm",
+     "x": 0,
+     "y": 6,
+     "breedte": 177,
+     "hoogte": 52,
+     "overloop": false
+    },
+    {
+     "tekst": "Broedperiode mei – jul",
+     "x": 182,
+     "y": 6,
+     "breedte": 177,
+     "hoogte": 52,
+     "overloop": false
+    }
+   ]
+  },
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "fouten": 0
+ }
+}

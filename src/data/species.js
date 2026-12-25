@@ -451,7 +451,7 @@ export const SPECIES = [
     statusExtra:'wintergast', months:'jan-dec', frequency:'algemeen', breeding:'ja', redList:null },
   { id:'sp060', nameNL:'Tuinfluiter',         nameEN:'Garden Warbler',            nameSci:'Sylvia borin',               family:'Zangers',         category:'zomergast', icon:'🐦', regions:['bos','struweel'],
     fieldmarks:'Egaal bruingrijs zonder afgetekend petje, grijswitte buik en korte, stompe snavel. Snelle, vloeiende zang zonder de heldere eindfluitjes van de Zwartkop.',
-    size:{ length:'13–15 cm', wingspan:'20–24 cm', weight:'16–22 g' },
+    size:{ length:'ca. 13–14 cm', wingspan:'20–24 cm', weight:'16–22 g' },
     plumage:{ adult_m:'Volwassen man en vrouw lijken sterk op elkaar: bruingrijs boven, grijswit onder, zonder opvallende koptekening.', adult_f:null, juv:null, jaarling:null, breeding:null, winter:null, eclipse:null },
     guideReview:{"date":"2026-12-25","dimensions":["length"],"similarSexes":true,"sources":[{"label":"Vogelbescherming — Tuinfluiter","url":"https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/tuinfluiter","accessed":"2026-12-25"},{"label":"Sovon — Tuinfluiter","url":"https://stats.sovon.nl/stats/soort/12760","accessed":"2026-12-25"},{"label":"Blasco-Zumeta & Heinze — Tuinfluiter","url":"https://www.blascozumeta.com/specie_files/12760_ENG_Sylvia_borin_aranzadi.pdf","accessed":"2026-12-25"},{"label":"NABU — Gartengrasmücke","url":"https://www.nabu.de/natur-und-artenwissen/voegel/vogelportraets/gartengrasmuecke","accessed":"2026-12-25"}]},
     distribution:'Hele land, in bosranden, moerasbos, jonge aanplant, struweelrijke duinen en hoge heggen; in steden vooral in parken en tuinen met dichte ondergroei', status:'Zomergast · april–september',

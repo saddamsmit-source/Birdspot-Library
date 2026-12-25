@@ -29067,14 +29067,34 @@ const DATA = {
     }
    ],
    "basis": {
-    "size": {
-     "text": "Lengte 13–15 cm: Blasco-Zumeta & Heinze en NABU geven 13–14 cm, Vogelbescherming 14 cm.",
-     "sources": [
-      "BZH_TUINFLUITER",
-      "NABU_TUINFLUITER",
-      "VB_TUINFLUITER"
-     ]
-    }
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 13–14 cm",
+      "values": [
+       {
+        "source": "BZH_TUINFLUITER",
+        "min": 13,
+        "max": 14
+       },
+       {
+        "source": "NABU_TUINFLUITER",
+        "min": 13,
+        "max": 14
+       }
+      ],
+      "excluded": [
+       {
+        "source": "VB_TUINFLUITER",
+        "min": 14,
+        "max": 14,
+        "reason": "Losse maat zonder bereik; dient als broncontext (kwaliteitsnorm §1.1) en ligt binnen de band."
+       }
+      ],
+      "note": "Twee uitgevers met hetzelfde bereik. Vogelbescherming geeft alleen 14 cm."
+     }
+    ]
    },
    "habitat": [
     {
@@ -29137,16 +29157,6 @@ const DATA = {
     }
    ],
    "discrepancies": [
-    {
-     "field": "lengte",
-     "app": "13–15 cm",
-     "source": "Twee uitgevers met een bereik: Blasco-Zumeta & Heinze 13–14 cm en NABU 13–14 cm. Volgens kwaliteitsnorm §1.1 wordt dat ca. 13–14 cm. De huidige waarde blijft staan tot een besluit (B37-1), omdat een bestaande test deze vastlegt.",
-     "sources": [
-      "BZH_TUINFLUITER",
-      "NABU_TUINFLUITER",
-      "VB_TUINFLUITER"
-     ]
-    },
     {
      "field": "trend",
      "app": "Toont de Sovon-trend",

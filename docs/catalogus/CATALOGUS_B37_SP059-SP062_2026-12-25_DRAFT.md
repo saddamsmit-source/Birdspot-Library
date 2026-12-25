@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE** · kandidaat |
+| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B37-R1** · kandidaat; §9 gaat voor op §2.2, §5, §7 en §8 waar ze verschillen |
 | Datum | 25-12-2026 |
 | Basis en herstelpunt | `4cc373841bb8aca3ce920cf882c3056efe3f9c3e` (#490) |
 | Release | HOLD. B36, ANWB-R1 en B36-1 (lengte Fluiter) ongewijzigd. #517 niet aangeraakt |
@@ -141,8 +141,8 @@ Script `b37/script/capture.py`; vóór op `4cc3738`, ná op de kandidaat. PNG's:
 
 | Code | Soort | Punt |
 |---|---|---|
-| **B37-1** | Tuinfluiter | **Besluit Kevin.** Lengte 13–15 → ca. 13–14 cm volgens §1.1 (BZH en NABU 13–14). `tests/test_lookalike_r17.mjs` r. 33 legt 13–15 cm vast, met als reden "één uitgever"; die reden geldt niet meer. r. 32 alleen als het bronverschil lengte vervalt. Zelfde soort besluit als B36-1 |
-| B37-2 | Zwartkop | Alleen bronnen met een bereik zijn meegeteld, zoals in B36. De oude band telde VB 14 cm als ondergrens én bovengrens. Met VB erbij blijft het ca. 14–15 cm. Eerder geaccepteerde soorten tellen één maat soms wél mee: sp016 en sp017 (spanwijdte), sp031, sp040 en sp041 (lengte), en het nog niet behandelde sp177. **Eén vaste regel vraagt een besluit van Kevin.** Niet gewijzigd |
+| B37-1 | Tuinfluiter | **Gesloten in B37-R1 (§9).** **Besluit Kevin.** Lengte 13–15 → ca. 13–14 cm volgens §1.1 (BZH en NABU 13–14). `tests/test_lookalike_r17.mjs` r. 33 legt 13–15 cm vast, met als reden "één uitgever"; die reden geldt niet meer. r. 32 alleen als het bronverschil lengte vervalt. Zelfde soort besluit als B36-1 |
+| B37-2 | Zwartkop | **Besloten in B37-R1 (§9).** Alleen bronnen met een bereik zijn meegeteld, zoals in B36. De oude band telde VB 14 cm als ondergrens én bovengrens. Met VB erbij blijft het ca. 14–15 cm. Eerder geaccepteerde soorten tellen één maat soms wél mee: sp016 en sp017 (spanwijdte), sp031, sp040 en sp041 (lengte), en het nog niet behandelde sp177. **Eén vaste regel vraagt een besluit van Kevin.** Niet gewijzigd |
 | B37-3 | Zwartkop | Start: VB half april, Sovon eind april (app). Eieren: VB 4–6, Sovon 4–5 (app) |
 | B37-4 | alle vier | Spanwijdte en gewicht: geen bereik in de gelezen bronnen; verborgen. ANWB-vraag |
 | B37-5 | Tuinfluiter | Eieren VB 4–5, Sovon 3–5 (app); broedduur VB 11–12, Sovon 11–15 (app). Trend: VB lichte afname sinds 2000, Sovon toename laatste 12 jaar (app) |
@@ -166,3 +166,48 @@ Script `b37/script/capture.py`; vóór op `4cc3738`, ná op de kandidaat. PNG's:
 5. **Alle vier**: spanwijdte en gewicht, als die er staan (B37-4)
 
 De vragen staan ook in `ANWB_GIDSVRAGEN_2026-12-25.md`.
+
+## 9. B37-R1 · akkoord Kevin op B37-1 en B37-2 (25-12-2026)
+
+Basis en herstelpunt: `a65b3b2ebf08d7653ba84500956aee984f16bf44`. B36 en B36-1 (lengte Fluiter) blijven open.
+
+### 9.1 B37-1 · lengte Tuinfluiter
+
+| Onderdeel | Oud | Nieuw |
+|---|---|---|
+| `size.length` (zichtbaar) | 13–15 cm | **ca. 13–14 cm** |
+| Profiel `basis` | tekst | rekenregel: BZH 13–14, NABU 13–14; VB 14 cm als broncontext |
+| Profiel bronverschil "lengte" | aanwezig | **vervallen**: de band is gelijk aan beide bronnen en omvat VB 14 cm |
+| `tests/test_lookalike_r17.mjs` r. 32 | `['lengte', 'trend']` | `['trend']`, omdat het verschil echt vervalt |
+| `tests/test_lookalike_r17.mjs` r. 33 | 13–15 cm, "single publisher: existing band stays" | ca. 13–14 cm, met de twee bronnen als toelichting |
+
+### 9.2 B37-2 · maatnorm
+
+Vastgelegd in `docs/BIRDSPOT_KWALITEITSNORM.md` §1.1 punt 3 (v1.12): een losse maat is broncontext; alleen bronnen met een onder- én bovengrens tellen mee. De Zwartkop blijft ca. 13–15 cm.
+
+### 9.3 Afwijkingen voor aparte controle (B37-15)
+
+Niet gewijzigd. Gevonden door alle rekenregels in `knowledge.json` te toetsen, en de bronnotities in soortkaarten en dossiers te lezen waar een rekenregel ontbreekt.
+
+| Soort | Maat in de app | Bereik | Losse maat die meetelt | Zonder losse maat |
+|---|---|---|---|---|
+| sp016 Grote Bonte Specht | spanwijdte ca. 35–40 cm | DK_GBS 34–39 | WT 36 | zelfde band, één uitgever |
+| sp017 Kleine Bonte Specht | spanwijdte ca. 25–27 cm | ZTL 24–28 | VB 26 | 24–28, één uitgever |
+| sp031 Matkop | lengte ca. 12–13 cm | VB 12–13 | WT 12 | zelfde band, één uitgever |
+| sp040 Goudvink | lengte ca. 15–16 cm | VB 14,5–16 | WT 16 | zelfde band, één uitgever |
+| sp041 Appelvink | lengte ca. 17–18 cm | VB 16–18 | NAT 18 | 16–18, één uitgever |
+
+- Alle vijf missen een tweede uitgever met een bereik. Alleen bij sp017 en sp041 verandert de band zonder de losse maat.
+- sp047 Kramsvogel (lengte ca. 22–27 cm) heeft één bereik (VB) en een losse maat van Naturalis; dat staat al open als B34-11.
+- sp177 Bonte Vliegenvanger telt ook een losse maat mee, maar houdt twee uitgevers en dezelfde band. Nog niet behandeld; meenemen in de eigen ronde.
+
+### 9.4 Controles
+
+| Controle | Uitkomst |
+|---|---|
+| 597-diff tegen `a65b3b2` (`b37/r1/diff597.json`) | alleen sp060: `size`, profiel `basis` en `discrepancies`. Leefwijze, vergelijkingen, suggesties, kaart en bronregister gelijk |
+| Tegel op 320 en 390 px (`b37/r1/`) | 13–15 cm → ca. 13–14 cm; past in de tegel, geen overflow, 0 paginafouten; spanwijdte en gewicht nergens zichtbaar |
+| Vergelijkingen met sp060 | 12 trajecten, tekst en rollen vóór = ná |
+| Node | 76/76 PASS |
+| Browser en norm: kennisbaseline, species_detail, F3-R16, F3-R17, m19, m20, m21 | 7/7 PASS |
+| CI | zie PR-rij B37-R1 |

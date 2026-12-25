@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Versie | **1.11 · 02-12-2026** · eigenaarbesluit 3D-generatiekwaliteit |
+| Versie | **1.12 · 25-12-2026** · eigenaarbesluit losse maten (§1.1); 1.11 · 02-12-2026 · 3D-generatiekwaliteit |
 | Status | Eigenaarbesluit over nieuwe 3D-generaties opgenomen in §3.6. Vorige documentuitgave en herstelpunt v1.10 FINAL van 22-11-2026, met Final QA en volledige historie. GitHub-merge, hostactivering, inhoudelijke soort-PASS en apprelease hebben eigen bewijs. |
 | Herkomst | Eigenaaropdracht "Nieuwe eigenaarbesluiten, livegang en batch M3" (10-11-2026) en het vastgelegde besluit op PR #127 ([comment 6779875047](https://github.com/saddamsmit-source/Birdspot-Library/pull/127#issuecomment-6779875047)) |
 | Geldt voor | Alle soortkaarten van Aviandra: soortdata (`src/data/species.js`), kennisprofielen (`tools/kennisbaseline/knowledge.json`), gidsfoto's, soortaudit en nieuwe AI-vogelmodellen in 3D |
@@ -23,6 +23,9 @@ Vogels verschillen van nature in grootte. Bronnen noemen daarom vaak net andere 
 1. **Bronnen verzamelen.** Neem twee of meer passende, betrouwbare bronnen van **verschillende uitgevers**. Twee websites die hetzelfde overnemen tellen als één bron.
 2. **Vergelijkbaarheid controleren.** Controleer dat de bronnen dezelfde soort, eenheid, populatie of ondersoort en meetdefinitie beschrijven. Voorbeelden van verschillende meetdefinities: lichaamslengte tegen vleugellengte, of spanwijdte tegen vleugellengte.
 3. **Berekenen.** Neem het gemiddelde van de ondergrenzen en het gemiddelde van de bovengrenzen.
+   - **Alleen bronnen met een onder- én bovengrens tellen mee** (eigenaarbesluit 25-12-2026, B37-2). Een losse maat, zoals "14 cm", is broncontext: leg haar vast, maar reken er niet mee en gebruik haar niet als onder- en bovengrens.
+   - Er zijn dus twee uitgevers met een bereik nodig. Zijn die er niet, dan geldt de regel voor één bron onder deze lijst.
+   - Eerder geaccepteerde maten die hiervan afwijken, blijven staan tot een aparte controle.
 4. **Afronden** naar de dichtstbijzijnde stap. Een half rondt naar boven af.
 
    | Grootheid | Stap |
@@ -311,7 +314,8 @@ De goedgekeurde Matkop en Glanskop uit Aviandra 1.27.121 zijn de minimumreferent
 | 1.10 FINAL | 22-11-2026 | Eigenaarbesluit: leidende daadwerkelijk gelezen ANWB/Vogelbescherming, foto als snelle check, precieze tekst bij beeldgebrek, eigenaar beslist per materiële lacune, F3 eerst alle 140 inhoudelijk en daarna tweede onafhankelijke/eigenaar-fotoreview. Geen gate-/mediarechtenversoepeling. |
 
 | 1.11 | 02-12-2026 | Eigenaarbesluit: hyperrealistische 3D-generaties, 4K-beeldmateriaal, brongetrouwe soort-, leeftijds- en geslachtskenmerken, reproduceerbare model- en appcontrole (§3.6). |
+| 1.12 | 25-12-2026 | Eigenaarbesluit B37-2: een losse maat is broncontext en telt niet mee in de berekening van een band (§1.1 punt 3). Overige regels ongewijzigd. |
 
 **Naamupdate 26 november 2026.** Aviandra is de nieuwe naam van App 002. Versie v1.10 en de kwaliteitscriteria blijven van kracht.
 
-**EINDMARKERING — AVIANDRA KWALITEITSNORM v1.11 · BRONVERIFICATIE EN 3D-GENERATIES**
+**EINDMARKERING — AVIANDRA KWALITEITSNORM v1.12 · BRONVERIFICATIE EN 3D-GENERATIES**
