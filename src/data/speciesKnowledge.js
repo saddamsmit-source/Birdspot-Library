@@ -437,10 +437,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Boomklever",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/boomklever",
-   "edition": "online soortpagina, geraadpleegd 10-11-2026",
+   "edition": "online bron, opgeslagen kopie, geraadpleegd 25-12-2026 (B38)",
    "scope": "Nederland",
    "confirms": "lengte, kleed, geluid, leefgebied, voedsel, langs de stam kruipen, invlieggat verkleinen met modder, legsels, standvogel, aantallen, trend",
-   "checked": "2026-11-10",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -690,10 +690,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming Nederland — Goudhaan",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/goudhaan",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B38)",
    "scope": "Nederland",
-   "confirms": "bouw, kleed, roep, lengte, leefgebied, broeden en voorkomen",
-   "checked": "2026-11-11",
+   "confirms": "kleed, zang, roep, lengte 8,5–9,5 cm, voedsel, nest, broeden, leefgebied, aantallen, trek",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -1813,10 +1813,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Boomkruiper",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/boomkruiper",
-   "edition": "Online bron",
+   "edition": "online bron, opgeslagen kopie, geraadpleegd 25-12-2026 (B38)",
    "scope": "Nederland",
-   "confirms": "Snavel, klimhouding en kleed",
-   "checked": "2026-11-16",
+   "confirms": "kleed, snavel, klimhouding, zang, roep, lengte 12–13,5 cm, nest, broeden, leefgebied, aantallen, standvogel",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -2275,10 +2275,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Vuurgoudhaan",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/vuurgoudhaan",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B38)",
    "scope": "Nederland",
-   "confirms": "Herkenning, habitat, leefwijze en voorkomen",
-   "checked": "2026-11-17",
+   "confirms": "kleed, zang, roep, lengte 9–10 cm, voedsel, nest, broeden, leefgebied, aantallen, trek, trend",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -2286,10 +2286,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Goudhaantje",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/goudhaan",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B38)",
    "scope": "Nederland",
-   "confirms": "Herkenning, habitat, leefwijze en voorkomen",
-   "checked": "2026-11-17",
+   "confirms": "kleed, zang, roep, lengte 8,5–9,5 cm, broeden, leefgebied, aantallen, trek, trend",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -2319,10 +2319,10 @@ const DATA = {
    "register": "nieuw",
    "label": "Sovon — Vuurgoudhaan",
    "url": "https://stats.sovon.nl/stats/soort/13150/",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B38)",
    "scope": "Nederland",
-   "confirms": "Nederlandse verspreiding en broedvogelmonitoring",
-   "checked": "2026-11-17",
+   "confirms": "aantallen, trend, winterverspreiding, broedbiologie, trek",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -2352,10 +2352,10 @@ const DATA = {
    "register": "BIO05",
    "label": "Blasco-Zumeta & Heinze — Common Firecrest",
    "url": "https://blascozumeta.com/specie_files/13150_ENG_Regulus_ignicapilla_aranzadi.pdf",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B38)",
    "scope": "Iberisch referentiemateriaal",
-   "confirms": "Lengte, veldkenmerken, leeftijd en geslacht",
-   "checked": "2026-11-12",
+   "confirms": "lengte 9–10 cm, geslacht, leeftijd, rui, onderscheid met Goudhaantje",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Blasco-Zumeta & Heinze"
   },
@@ -4354,10 +4354,10 @@ const DATA = {
    "register": "NL07",
    "label": "Sovon — Boomkruiper",
    "url": "https://stats.sovon.nl/stats/soort/14870",
-   "edition": "Online geraadpleegd 17-11-2026",
+   "edition": "online bron, opgeslagen kopie van 07-10-2026, geraadpleegd 25-12-2026 (B38)",
    "scope": "Nederland",
-   "confirms": "broedpopulatie 2018–2020, trend sinds 1990 en laatste twaalf jaar, winteraantallen",
-   "checked": "2026-11-17",
+   "confirms": "aantallen, trend, verspreiding, broedbiologie, standvogel",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -4838,10 +4838,10 @@ const DATA = {
    "register": "NL01",
    "label": "Sovon — Goudhaan",
    "url": "https://stats.sovon.nl/stats/soort/13140",
-   "edition": "Online geraadpleegd 17-11-2026",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B38)",
    "scope": "Nederland",
-   "confirms": "Broedpopulatie, trend en winteraantallen",
-   "checked": "2026-11-17",
+   "confirms": "aantallen, broed- en wintertrend, verspreiding, broedbiologie, trek",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -4849,10 +4849,10 @@ const DATA = {
    "register": "NL07",
    "label": "Sovon — Boomklever",
    "url": "https://stats.sovon.nl/stats/soort/14790",
-   "edition": "Online geraadpleegd 17-11-2026",
+   "edition": "online bron, opgeslagen kopie, geraadpleegd 25-12-2026 (B38)",
    "scope": "Nederland",
-   "confirms": "Broedpopulatie, trend en winteraantallen",
-   "checked": "2026-11-17",
+   "confirms": "trend, verspreiding, broedbiologie, zwerven; aantallen niet in de gelezen kopie",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -6450,6 +6450,83 @@ const DATA = {
    "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Naturschutzbund Deutschland"
+  },
+  "BZH_GOUDHAAN": {
+   "register": "EU07",
+   "label": "Blasco-Zumeta & Heinze — Goudhaantje",
+   "url": "https://www.blascozumeta.com/specie_files/13140_ENG_Regulus_regulus_aranzadi.pdf",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B38)",
+   "scope": "Europa",
+   "confirms": "lengte 8–10 cm, geslacht, leeftijd, rui, onderscheid met Vuurgoudhaan",
+   "checked": "2026-12-25",
+   "certainty": "hoog",
+   "publisher": "Blasco-Zumeta & Heinze"
+  },
+  "BZH_KLEVER": {
+   "register": "EU07",
+   "label": "Blasco-Zumeta & Heinze — Boomklever",
+   "url": "https://www.blascozumeta.com/specie_files/14790_ENG_Sitta_europaea_aranzadi.pdf",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B38)",
+   "scope": "Europa",
+   "confirms": "lengte 13–14 cm, geslacht, leeftijd, rui",
+   "checked": "2026-12-25",
+   "certainty": "hoog",
+   "publisher": "Blasco-Zumeta & Heinze"
+  },
+  "BZH_STT": {
+   "register": "EU07",
+   "label": "Blasco-Zumeta & Heinze — Boomkruiper",
+   "url": "https://www.blascozumeta.com/specie_files/14870_ENG_Certhia_brachydactyla_aranzadi.pdf",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B38)",
+   "scope": "Europa",
+   "confirms": "lengte 11–13 cm, geslachten gelijk, leeftijd, onderscheid met Taigaboomkruiper",
+   "checked": "2026-12-25",
+   "certainty": "hoog",
+   "publisher": "Blasco-Zumeta & Heinze"
+  },
+  "NABU_GOUDHAAN": {
+   "register": "EU",
+   "label": "NABU — Wintergoldhähnchen (Goudhaantje)",
+   "url": "https://www.nabu.de/natur-und-artenwissen/voegel/vogelportraets/wintergoldhaehnchen",
+   "edition": "online bron, opgeslagen kopie, geraadpleegd 25-12-2026 (B38)",
+   "scope": "Duitsland",
+   "confirms": "lengte 8–9 cm, kleed, zang, roep",
+   "checked": "2026-12-25",
+   "certainty": "hoog",
+   "publisher": "Naturschutzbund Deutschland"
+  },
+  "NABU_VUURGOUDHAAN": {
+   "register": "EU",
+   "label": "NABU — Sommergoldhähnchen (Vuurgoudhaan)",
+   "url": "https://www.nabu.de/natur-und-artenwissen/voegel/vogelportraets/sommergoldhaehnchen",
+   "edition": "online bron, opgeslagen kopie, geraadpleegd 25-12-2026 (B38)",
+   "scope": "Duitsland",
+   "confirms": "lengte 9–10 cm, kleed, zang",
+   "checked": "2026-12-25",
+   "certainty": "hoog",
+   "publisher": "Naturschutzbund Deutschland"
+  },
+  "NABU_KLEVER": {
+   "register": "EU",
+   "label": "NABU — Kleiber (Boomklever)",
+   "url": "https://www.nabu.de/natur-und-artenwissen/voegel/vogelportraets/kleiber",
+   "edition": "online bron, opgeslagen kopie, geraadpleegd 25-12-2026 (B38)",
+   "scope": "Duitsland",
+   "confirms": "lengte 12–14,5 cm, kleed, zang, roep, voedsel",
+   "checked": "2026-12-25",
+   "certainty": "hoog",
+   "publisher": "Naturschutzbund Deutschland"
+  },
+  "NABU_STT": {
+   "register": "EU",
+   "label": "NABU — Gartenbaumläufer (Boomkruiper)",
+   "url": "https://www.nabu.de/natur-und-artenwissen/voegel/vogelportraets/gartenbaumlaeufer",
+   "edition": "online bron, opgeslagen kopie, geraadpleegd 25-12-2026 (B38)",
+   "scope": "Duitsland",
+   "confirms": "lengte 12–13 cm, kleed, vleugelveld, roep",
+   "checked": "2026-12-25",
+   "certainty": "hoog",
+   "publisher": "Naturschutzbund Deutschland"
   }
  },
  "profiles": {
@@ -7518,7 +7595,8 @@ const DATA = {
      "supporting": "Vleugelband, roep",
      "sources": [
       "NAT_STT",
-      "EB_STT"
+      "EB_STT",
+      "BZH_STT"
      ]
     },
     {
@@ -7536,7 +7614,8 @@ const DATA = {
      "sources": [
       "NAT_STT",
       "EB_STT",
-      "BG_STT"
+      "BG_STT",
+      "BZH_STT"
      ]
     }
    ],
@@ -7566,10 +7645,9 @@ const DATA = {
     },
     {
      "topic": "geslacht",
-     "text": "In de geraadpleegde bronnen wordt geen veldverschil tussen mannetje en vrouwtje beschreven.",
+     "text": "Mannetje en vrouwtje hebben hetzelfde verenkleed. Mannetjes hebben gemiddeld een langere vleugel en snavel, maar dat overlapt sterk.",
      "sources": [
-      "NAT_STT",
-      "EB_STT"
+      "BZH_STT"
      ]
     },
     {
@@ -7578,6 +7656,13 @@ const DATA = {
      "sources": [
       "STT_JEUGDFOTO"
      ]
+    },
+    {
+     "text": "Een jonge vogel is van boven gevlekt, een volwassen vogel meer gestreept. Na de rui is de leeftijd aan het kleed heel moeilijk te zien.",
+     "sources": [
+      "BZH_STT"
+     ],
+     "topic": "leeftijd"
     }
    ],
    "voice": [
@@ -7595,18 +7680,58 @@ const DATA = {
      "sources": [
       "NAT_STT"
      ]
+    },
+    {
+     "text": "Hoog en versnellend, met een triller aan het eind.",
+     "sources": [
+      "VB_BOOMKRUIPER"
+     ],
+     "kind": "zang"
+    },
+    {
+     "text": "Kort, explosief \"tsieet\".",
+     "sources": [
+      "VB_BOOMKRUIPER"
+     ],
+     "kind": "roep"
     }
    ],
    "basis": {
-    "size": {
-     "text": "Vogelbescherming noemt 12–13,5 cm lichaamslengte. MME geeft 12 cm en 17–21 cm spanwijdte.",
-     "sources": [
-      "VB_BOOMKRUIPER",
-      "MME_STT"
-     ]
-    }
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 12–13 cm",
+      "values": [
+       {
+        "source": "VB_BOOMKRUIPER",
+        "min": 12,
+        "max": 13.5
+       },
+       {
+        "source": "BZH_STT",
+        "min": 11,
+        "max": 13
+       },
+       {
+        "source": "NABU_STT",
+        "min": 12,
+        "max": 13
+       }
+      ],
+      "note": "Drie uitgevers met een bereik; gemiddeld 11,67–13,17 cm. MME geeft alleen 12 cm: broncontext."
+     }
+    ]
    },
    "habitat": [
+    {
+     "text": "Bossen, parken en tuinen met oudere bomen; het talrijkst op zandgronden. In de lage delen van het land de afgelopen vijftig jaar sterk uitgebreid.",
+     "sources": [
+      "VB_BOOMKRUIPER",
+      "SOV_STT"
+     ],
+     "kind": "nederland"
+    },
     {
      "kind": "voorkeur",
      "text": "Volgens eBird vaker in loofbos op lagere hoogte, en in boerenland en parken.",
@@ -7617,26 +7742,56 @@ const DATA = {
    ],
    "status": [
     {
-     "kind": "Nederland",
-     "text": "Nederlandse standvogel. Sovon schat 135.000–180.000 broedparen voor 2018–2020.",
+     "text": "Standvogel zonder doortrek. 135.000–180.000 broedparen (2018–2020); in de winter 300.000–500.000 vogels (2012/13–2014/15).",
      "sources": [
-      "VB_BOOMKRUIPER",
-      "SOV_STT"
-     ]
+      "SOV_STT",
+      "VB_BOOMKRUIPER"
+     ],
+     "kind": "aantal"
     },
     {
-     "kind": "trend",
-     "text": "Sinds 1990 en in de laatste twaalf jaar een significante toename (minder dan 5% per jaar). In de winter maximaal 300.000–500.000 vogels.",
+     "text": "Neemt sinds 1990 toe, ook in de laatste twaalf jaar: minder dan 5% per jaar.",
      "sources": [
       "SOV_STT"
+     ],
+     "kind": "trend"
+    }
+   ],
+   "life": [
+    {
+     "text": "Peutert insecten, larven en spinnen uit schorsspleten.",
+     "sources": [
+      "VB_BOOMKRUIPER",
+      "NABU_STT"
+     ],
+     "kind": "voedsel"
+    },
+    {
+     "text": "Nestelt achter losse schors, in spleten en holten of in een speciale nestkast. De eileg loopt van eind maart tot eind juni, met twee broedsels van meestal 5–6 eieren.",
+     "sources": [
+      "SOV_STT",
+      "VB_BOOMKRUIPER"
+     ],
+     "kind": "broeden"
+    }
+   ],
+   "discrepancies": [
+    {
+     "field": "zang",
+     "app": "Toont beide beschrijvingen",
+     "source": "Naturalis beschrijft een korte, stijgende frase; Vogelbescherming een hoge, versnellende zang met een triller aan het eind. De klankbeschrijvingen verschillen, maar sluiten elkaar niet uit.",
+     "sources": [
+      "NAT_STT",
+      "VB_BOOMKRUIPER"
      ]
     }
    ],
-   "life": [],
-   "discrepancies": [],
    "open": [
     "Een bronbevestigde vrije-vluchtfoto ontbreekt. De soortkaart gebruikt een aanvullend scherp vleugelbeeld in Lijkt op.",
-    "De volledige tekst van de aangehaalde British Birds-studie is nog niet beoordeeld."
+    "De volledige tekst van de aangehaalde British Birds-studie is nog niet beoordeeld.",
+    "Eieren: Vogelbescherming 5–7, Sovon meestal 5–6; de app volgt Sovon.",
+    "De eerder getoonde broedduur van 13–15 dagen is in de gelezen bronnen niet teruggevonden; Vogelbescherming en Sovon geven 17–18 dagen.",
+    "Spanwijdte en gewicht: geen bereik in de voor B38 gelezen bronnen; niet zichtbaar."
    ]
   },
   "sp008": {
@@ -11528,89 +11683,125 @@ const DATA = {
    ],
    "detail": [
     {
-     "topic": "geslacht",
-     "text": "Mannetje in de broedtijd feller gekleurd; geen verdere uitwerking in de bron. Aviandra toont geen geslachtslabels.",
+     "text": "Het mannetje heeft kastanjebruine flanken en onderstaart, scherp begrensd. Bij het vrouwtje zijn ze lichter en lopen ze over in de onderzijde. Sommige mannetjes hebben maar weinig kastanjebruin.",
      "sources": [
-      "VB_KLEVER"
-     ]
+      "BZH_KLEVER",
+      "NABU_KLEVER"
+     ],
+     "topic": "geslacht"
+    },
+    {
+     "text": "Een jonge vogel is valer, met minder blauw en kastanjebruin en een doffere oogstreep.",
+     "sources": [
+      "BZH_KLEVER"
+     ],
+     "topic": "leeftijd"
     }
    ],
    "voice": [
     {
-     "kind": "roep",
-     "text": "Luide fluittonen, trillers, stuiterende roepjes en hoge piepjes.",
+     "text": "Het mannetje zingt een trillend \"wiuwiuwiu\".",
      "sources": [
-      "VB_KLEVER"
-     ]
+      "NABU_KLEVER"
+     ],
+     "kind": "zang"
+    },
+    {
+     "text": "Luide fluittonen, trillers, stuiterende roepjes en hoge piepjes; vaak een snel, herhaald \"twett\".",
+     "sources": [
+      "VB_KLEVER",
+      "NABU_KLEVER"
+     ],
+     "kind": "roep"
     }
    ],
    "basis": {
-    "size": {
-     "text": "Vogelbescherming noemt 12–14,5 cm lichaamslengte. The Wildlife Trusts geeft 14 cm en een spanwijdte van 24 cm als typische veldwaarden.",
-     "sources": [
-      "VB_KLEVER",
-      "WT_KLEVER"
-     ]
-    }
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 12–14 cm",
+      "values": [
+       {
+        "source": "VB_KLEVER",
+        "min": 12,
+        "max": 14.5
+       },
+       {
+        "source": "BZH_KLEVER",
+        "min": 13,
+        "max": 14
+       },
+       {
+        "source": "NABU_KLEVER",
+        "min": 12,
+        "max": 14.5
+       }
+      ],
+      "note": "Drie uitgevers met een bereik; gemiddeld 12,33–14,33 cm. The Wildlife Trusts geeft alleen 14 cm: broncontext."
+     }
+    ]
    },
    "habitat": [
     {
-     "kind": "voorkeur",
-     "text": "Oudere, soortenrijke loofbossen; ook parken en tuinen.",
+     "text": "Oudere, soortenrijke loofbossen met dikke stammen; ook parken, lanen en grote tuinen.",
      "sources": [
-      "VB_KLEVER"
-     ]
+      "VB_KLEVER",
+      "NABU_KLEVER",
+      "SOV_KLEVER"
+     ],
+     "kind": "voorkeur"
     }
    ],
    "status": [
     {
-     "kind": "aantal",
-     "text": "34.000–42.000 broedparen (2018–2020).",
+     "text": "34.000–42.000 broedparen (2018–2020); in de winter 90.000–110.000 vogels (2012/13–2014/15). Doortrek komt bijna niet voor.",
      "sources": [
-      "VB_KLEVER"
-     ]
+      "VB_KLEVER",
+      "SOV_KLEVER"
+     ],
+     "kind": "aantal"
     },
     {
-     "kind": "trend",
-     "text": "Broedpopulatie ruim verdubbeld in het laatste kwart van de twintigste eeuw.",
-     "sources": [
-      "VB_KLEVER"
-     ]
-    },
-    {
-     "kind": "trend",
-     "text": "Sovon: sinds 1990 en in de laatste twaalf jaar een significante toename (minder dan 5% per jaar). In de winter maximaal 90.000–110.000 vogels.",
+     "text": "Broedvogels: sinds 1990 en in de laatste twaalf jaar een toename van minder dan 5% per jaar. De soort breidt zich langzaam uit naar lage gebieden.",
      "sources": [
       "SOV_KLEVER"
-     ]
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "kind": "voedsel",
-     "text": "Insecten, zaden en noten; klemt noten in de schors om ze open te pikken.",
+     "text": "Eet insecten, zaden en noten; klemt noten in de schors om ze open te hakken.",
      "sources": [
-      "VB_KLEVER"
-     ]
+      "VB_KLEVER",
+      "NABU_KLEVER"
+     ],
+     "kind": "voedsel"
     },
     {
-     "kind": "nest",
-     "text": "Verkleint het invlieggat met modder; vaak in oude spechtenholen en nestkasten. Eén of twee legsels van meestal 6–9 eieren.",
+     "text": "Nestelt vaak in een oud spechtenhol of nestkast en maakt de ingang kleiner met modder.",
      "sources": [
-      "VB_KLEVER"
-     ]
+      "VB_KLEVER",
+      "SOV_KLEVER"
+     ],
+     "kind": "nest"
     },
     {
-     "kind": "broeden",
-     "text": "In de Britse nestgegevens van BTO duurt het broeden doorgaans 16–17 dagen en vliegen de jongen doorgaans na circa 24–25 dagen uit.",
+     "text": "De eileg loopt van begin april tot half mei. Meestal één broedsel van 6–7 eieren; broedduur 15–19 dagen, jongen 23–26 dagen in het nest.",
      "sources": [
-      "BTO_KLEVER"
-     ]
+      "SOV_KLEVER"
+     ],
+     "kind": "broeden"
     }
    ],
    "discrepancies": [],
    "open": [
-    "Een bronbevestigde gidsfoto van een juveniel ontbreekt."
+    "Een bronbevestigde gidsfoto van een juveniel ontbreekt.",
+    "Eieren: Vogelbescherming meestal 6–9, Sovon meestal 6–7; broedsels: een of twee en één. De app volgt Sovon en toont \"meestal 1, soms 2\".",
+    "Lengte: Vogelbescherming en NABU geven hetzelfde bereik (12–14,5 cm). Tellen ze als één herkomst, dan wordt de band ca. 13–14 cm.",
+    "Vogelbescherming noemt het mannetje in de broedtijd kleurrijker; een seizoensverschil staat niet bij de andere bronnen.",
+    "Spanwijdte en gewicht: geen bereik in de voor B38 gelezen bronnen; niet zichtbaar."
    ]
   },
   "sp067": {
@@ -14082,13 +14273,21 @@ const DATA = {
       "GH_VROUWTJE",
       "RSPB_GH"
      ]
+    },
+    {
+     "text": "Ook een vrouwtje kan wat oranje in de gele kruin hebben. Een jonge vogel zonder kruinstreep is niet op geslacht te brengen.",
+     "sources": [
+      "BZH_GOUDHAAN"
+     ],
+     "topic": "geslacht"
     }
    ],
    "voice": [
     {
-     "text": "Zeer hoge, dunne roep.",
+     "text": "IJl, hoog \"zrie-zrie-zrie\".",
      "sources": [
-      "VB_GH"
+      "VB_GH",
+      "NABU_GOUDHAAN"
      ],
      "kind": "roep"
     },
@@ -14101,19 +14300,38 @@ const DATA = {
     }
    ],
    "basis": {
-    "size": {
-     "text": "Vogelbescherming noemt 8,5–9,5 cm lichaamslengte. The Wildlife Trusts geeft 9 cm lengte en 14 cm spanwijdte als typische waarden.",
-     "sources": [
-      "VB_GH",
-      "WT_GH"
-     ]
-    }
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 8–10 cm",
+      "values": [
+       {
+        "source": "VB_GH",
+        "min": 8.5,
+        "max": 9.5
+       },
+       {
+        "source": "BZH_GOUDHAAN",
+        "min": 8,
+        "max": 10
+       },
+       {
+        "source": "NABU_GOUDHAAN",
+        "min": 8,
+        "max": 9
+       }
+      ],
+      "note": "Drie uitgevers met een bereik; gemiddeld 8,17–9,5 cm. The Wildlife Trusts geeft alleen 9 cm: broncontext."
+     }
+    ]
    },
    "habitat": [
     {
-     "text": "Broedt vooral in naaldbos, met een voorkeur voor sparren.",
+     "text": "Broedt vooral in naaldbos, met een voorkeur voor sparren; het talrijkst op de Veluwe, de Utrechtse Heuvelrug en in Drenthe. Buiten de broedtijd ook in kleine bosjes, parken en tuinen.",
      "sources": [
-      "VB_GH"
+      "VB_GH",
+      "SOV_GOUDHAAN"
      ],
      "kind": "nederland"
     }
@@ -14127,20 +14345,44 @@ const DATA = {
      "kind": "voorkomen"
     },
     {
-     "text": "Talrijke broedvogel met 44.000–74.000 paren (2018–2020). Sinds 1990 geen significante verandering, maar in de laatste twaalf jaar een sterke afname van meer dan 5% per jaar.",
+     "text": "44.000–74.000 broedparen (2018–2020); in de winter 100.000–400.000 vogels (2012/13–2014/15); 50.000–200.000 doortrekkers (2007/08–2011/12).",
+     "sources": [
+      "SOV_GOUDHAAN",
+      "VB_GH"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1990 geen significante verandering, in de laatste twaalf jaar een sterke afname van meer dan 5% per jaar. Wintervogels nemen sinds 1980 af, ook in de laatste twaalf jaar: minder dan 5% per jaar.",
      "sources": [
       "SOV_GOUDHAAN"
      ],
-     "kind": "voorkomen"
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "text": "Bouwt een klein komnest tussen takken van naaldbomen.",
+     "text": "Eet kleine geleedpotigen, zoals springstaarten, bladluizen, motjes en spinnen.",
      "sources": [
       "VB_GH"
      ],
+     "kind": "voedsel"
+    },
+    {
+     "text": "Klein komvormig nest, vooral in sparren. De eileg loopt van eind maart tot in juli, met twee broedsels.",
+     "sources": [
+      "SOV_GOUDHAAN",
+      "VB_GH"
+     ],
      "kind": "broeden"
+    },
+    {
+     "text": "Trekt vooral ’s nachts. De najaarstrek loopt van september tot november met de meeste vogels in oktober, de voorjaarstrek van maart tot april.",
+     "sources": [
+      "VB_GH",
+      "SOV_GOUDHAAN"
+     ],
+     "kind": "trek"
     }
    ],
    "discrepancies": [
@@ -14155,7 +14397,10 @@ const DATA = {
     }
    ],
    "open": [
-    "Een bronbevestigde mannetjesfoto en een scherpe Europese vluchtfoto ontbreken. De aanwezige Japanse vluchtfoto is voorlopig."
+    "Een bronbevestigde mannetjesfoto en een scherpe Europese vluchtfoto ontbreken. De aanwezige Japanse vluchtfoto is voorlopig.",
+    "Broedperiode: Vogelbescherming april–juni, Sovon eileg van eind maart tot in juli; de app volgt Sovon.",
+    "Eieren: Vogelbescherming 7–13, Sovon meestal 5–13; nestjongen 17–22 en 18–22 dagen. De app volgt Sovon.",
+    "Spanwijdte en gewicht: geen bereik in de voor B38 gelezen bronnen; niet zichtbaar."
    ]
   },
   "sp068": {
@@ -20427,11 +20672,11 @@ const DATA = {
    ],
    "detail": [
     {
-     "text": "De middenkruin is meestal oranje bij een volwassen mannetje en geel bij een vrouwtje. De leeftijd en een goed zicht op de kruin zijn belangrijk.",
+     "text": "De middenkruin is oranje bij een volwassen mannetje en geel bij een vrouwtje, soms met wat oranje. De leeftijd en een goed zicht op de kruin zijn belangrijk.",
      "sources": [
       "VB_VUURGOUDHAAN",
       "BZH_VUURGOUDHAAN",
-      "RSPB_VUURGOUDHAAN"
+      "NABU_VUURGOUDHAAN"
      ],
      "topic": "geslacht"
     },
@@ -20469,25 +20714,29 @@ const DATA = {
         "source": "BZH_VUURGOUDHAAN",
         "min": 9,
         "max": 10
+       },
+       {
+        "source": "NABU_VUURGOUDHAAN",
+        "min": 9,
+        "max": 10
        }
       ],
-      "note": "Afgeronde onder- en bovengrens op basis van de twee bronwaarden. Een bron met één maat telt als gelijke onder- en bovengrens."
+      "note": "Drie uitgevers geven hetzelfde bereik."
      }
     ]
    },
    "habitat": [
     {
-     "text": "Vooral naald- en gemengd bos. Soms in parken of tuinen met geschikte bomen.",
+     "text": "Naald- en gemengd bos, vooral in de oostelijke helft van het land. Ook in parken en tuinen met geschikte naaldbomen.",
      "sources": [
-      "VB_VUURGOUDHAAN",
-      "SOV_VUURGOUDHAAN"
+      "VB_VUURGOUDHAAN"
      ],
      "kind": "nederland"
     }
    ],
    "status": [
     {
-     "text": "Nederlandse broedvogel, doortrekker en wintergast. Broedt vooral in het oosten van het land.",
+     "text": "Nederlandse broedvogel, doortrekker en wintergast. Broedt vooral in het oosten; in de winter ook ruim verspreid in het westen.",
      "sources": [
       "VB_VUURGOUDHAAN",
       "SOV_VUURGOUDHAAN"
@@ -20495,40 +20744,62 @@ const DATA = {
      "kind": "voorkomen"
     },
     {
-     "text": "Vrij schaarse broedvogel met 6500–8500 paren (2018–2020); sinds 1990 en in de laatste twaalf jaar significante toename.",
+     "text": "6.500–8.500 broedparen (2018–2020); in de winter 2.500–5.000 vogels (2012/13–2014/15); 2.000–10.000 doortrekkers (2007/08–2011/12).",
      "sources": [
-      "VB_VUURGOUDHAAN",
+      "SOV_VUURGOUDHAAN",
+      "VB_VUURGOUDHAAN"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Neemt sinds 1990 toe, ook in de laatste twaalf jaar: minder dan 5% per jaar.",
+     "sources": [
       "SOV_VUURGOUDHAAN"
      ],
-     "kind": "voorkomen"
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "text": "Zoekt kleine insecten, spinnen en andere ongewervelden tussen bladeren en takken.",
+     "text": "Eet kleine insecten en spinnen, die hij van takken en bladeren pikt of uit spinnenwebben haalt.",
      "sources": [
       "VB_VUURGOUDHAAN"
      ],
      "kind": "voedsel"
     },
     {
-     "text": "Bouwt het nest vaak in een conifeer, soms ook in andere dichte begroeiing.",
+     "text": "Nest van veren, mos en twijgjes, meestal hoog aan een sparrentak. De eileg loopt van half april tot eind juni. Een of twee broedsels.",
      "sources": [
-      "VB_VUURGOUDHAAN",
-      "SOV_VUURGOUDHAAN"
+      "SOV_VUURGOUDHAAN",
+      "VB_VUURGOUDHAAN"
      ],
      "kind": "broeden"
     },
     {
-     "text": "Trekt over kortere afstanden. De precieze herkomst van veel doortrekkers in Nederland is onzeker.",
+     "text": "Trekt over kortere afstanden, in het najaar vooral van half september tot half oktober en in het voorjaar vooral van eind maart tot half april. De herkomst van veel doortrekkers is onzeker.",
      "sources": [
+      "SOV_VUURGOUDHAAN",
       "VB_VUURGOUDHAAN"
      ],
      "kind": "trek"
     }
    ],
-   "discrepancies": [],
-   "open": []
+   "discrepancies": [
+    {
+     "field": "trend",
+     "app": "Toont de Sovon-trend",
+     "source": "Vogelbescherming noemt iets minder broedparen dan in 1979–1985; Sovon meldt sinds 1990 en in de laatste twaalf jaar een toename. Sovon is leidend.",
+     "sources": [
+      "VB_VUURGOUDHAAN",
+      "SOV_VUURGOUDHAAN"
+     ]
+    }
+   ],
+   "open": [
+    "Eieren: Vogelbescherming 7–11, soms 12, Sovon meestal 8–10; broedsels: twee en één tot twee. De app volgt Sovon.",
+    "Najaarstrek: Vogelbescherming eind augustus en september, Sovon vooral half september tot half oktober.",
+    "Spanwijdte en gewicht: geen bereik in de voor B38 gelezen bronnen; niet zichtbaar."
+   ]
   },
   "sp069": {
    "summary": {

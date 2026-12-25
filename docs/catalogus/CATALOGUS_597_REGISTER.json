@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 62,
+  "behandeld": 66,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 62,
-  "technisch_getoetst": 62,
+  "behandeld_met_open_inhoudspunten": 66,
+  "technisch_getoetst": 66,
   "eigenaar_geaccepteerd": 57,
-  "volgende_id": "sp063"
+  "volgende_id": "sp067"
  },
  "batches": [
   {
@@ -866,6 +866,17 @@
    "basis": "a65b3b2ebf08d7653ba84500956aee984f16bf44",
    "bewijs": "docs/catalogus/b37/r1/",
    "ci": "64/64 op f9ca2f093d231987f4abaf7408129aecf1550f5a"
+  },
+  {
+   "id": "B38",
+   "bereik": "sp063–sp066",
+   "datum": "2026-12-25",
+   "dossier": "docs/catalogus/CATALOGUS_B38_SP063-SP066_2026-12-25_DRAFT.md",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B38)",
+   "release": "HOLD",
+   "basis": "bf37638f09ed7f964f106a695fcc2966678a04c8",
+   "bewijs": "docs/catalogus/b38/",
+   "ci": "zie PR-rij B38"
   }
  ],
  "soorten": {
@@ -2625,6 +2636,96 @@
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B37 inclusief R1 op f9ca2f093d231987f4abaf7408129aecf1550f5a, eigenaar 25-12-2026)"
+  },
+  "sp063": {
+   "uitkomst": {
+    "herkenning": "AANGEVULD: vrouwtje soms met wat oranje",
+    "maten": "lengte ca. 8–10 cm (VB, BZH, NABU); norm v1.12; spanwijdte en gewicht VERBORGEN (B38-7)",
+    "leefwijze": "GECORRIGEERD: periode Sovon-eileg, broedgegevens, nest, trek, geluid",
+    "kennisprofiel": "AANGEVULD: detail, geluid, habitat, aantal, trend, voedsel, broeden, open",
+    "status": "44.000–74.000 paren (2018–2020); statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B38-10)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B38-1",
+    "B38-7",
+    "B38-8",
+    "B38-10",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B38 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp064": {
+   "uitkomst": {
+    "herkenning": "AANGEVULD: vrouwtje soms met wat oranje",
+    "maten": "lengte ca. 9–10 cm bevestigd (VB, BZH, NABU); norm v1.12; spanwijdte en gewicht VERBORGEN (B38-7)",
+    "leefwijze": "GECORRIGEERD: periode Sovon-eileg, broedgegevens, nest, trek, geluid",
+    "kennisprofiel": "AANGEVULD: detail, geluid, habitat, aantal, trend, voedsel, broeden, open",
+    "status": "6.500–8.500 paren (2018–2020); statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B38-10)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B38-2",
+    "B38-7",
+    "B38-8",
+    "B38-10",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B38 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp065": {
+   "uitkomst": {
+    "herkenning": "GECORRIGEERD: flanken man en vrouw, juveniel",
+    "maten": "lengte ca. 12–14 cm (VB, BZH, NABU; B38-3); norm v1.12; spanwijdte en gewicht VERBORGEN (B38-7)",
+    "leefwijze": "GECORRIGEERD: periode Sovon-eileg, broedgegevens, nest, trek, geluid",
+    "kennisprofiel": "AANGEVULD: detail, geluid, habitat, aantal, trend, voedsel, broeden, open",
+    "status": "34.000–42.000 paren (2018–2020, via VB); statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B38-10)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B38-3",
+    "B38-4",
+    "B38-7",
+    "B38-9",
+    "B38-10",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B38 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp066": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD; zangbeschrijving verschilt (B38-6)",
+    "maten": "lengte ca. 12–13 cm (VB, BZH, NABU); norm v1.12; spanwijdte en gewicht VERBORGEN (B38-7)",
+    "leefwijze": "GECORRIGEERD: periode Sovon-eileg, broedgegevens, nest, trek, geluid",
+    "kennisprofiel": "AANGEVULD: detail, geluid, habitat, aantal, trend, voedsel, broeden, open",
+    "status": "135.000–180.000 paren (2018–2020); statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B38-10)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B38-5",
+    "B38-6",
+    "B38-7",
+    "B38-9",
+    "B38-10",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B38 (wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [

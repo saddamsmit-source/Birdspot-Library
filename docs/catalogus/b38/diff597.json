@@ -1,0 +1,143 @@
+{
+ "aantal_voor": 597,
+ "aantal_na": 597,
+ "soortrecords_gewijzigd": [
+  "sp063",
+  "sp064",
+  "sp065",
+  "sp066"
+ ],
+ "leefwijze_gelijk": false,
+ "leefwijze_gewijzigd": [
+  "sp063",
+  "sp064",
+  "sp065",
+  "sp066"
+ ],
+ "kennisprofielen_gelijk": false,
+ "kennisprofielen_gewijzigd": [
+  "sp066",
+  "sp065",
+  "sp063",
+  "sp064"
+ ],
+ "profielvelden_per_soort": {
+  "sp066": [
+   "critical",
+   "detail",
+   "voice",
+   "basis",
+   "habitat",
+   "status",
+   "life",
+   "discrepancies",
+   "open"
+  ],
+  "sp065": [
+   "detail",
+   "voice",
+   "basis",
+   "habitat",
+   "status",
+   "life",
+   "open"
+  ],
+  "sp063": [
+   "detail",
+   "voice",
+   "basis",
+   "habitat",
+   "status",
+   "life",
+   "open"
+  ],
+  "sp064": [
+   "detail",
+   "basis",
+   "habitat",
+   "status",
+   "life",
+   "discrepancies",
+   "open"
+  ]
+ },
+ "vergelijkingsdata_gelijk": true,
+ "suggesties_gewijzigd": [],
+ "suggesties_fout": null,
+ "kaart_gelijk": true,
+ "sp022_suggesties": [
+  "sp024",
+  "sp025",
+  "sp027"
+ ],
+ "sp024_suggesties": [
+  "sp022"
+ ],
+ "sp025_suggesties": [
+  "sp022"
+ ],
+ "sp032_suggesties_voor": [
+  "sp031",
+  "sp033"
+ ],
+ "sp032_suggesties": [
+  "sp031",
+  "sp033"
+ ],
+ "sp031_suggesties": [
+  "sp032",
+  "sp033"
+ ],
+ "sp031_suggesties_voor": [
+  "sp032",
+  "sp033"
+ ],
+ "bronregister_gewijzigd": [
+  "VB_KLEVER",
+  "VB_GH",
+  "VB_BOOMKRUIPER",
+  "VB_VUURGOUDHAAN",
+  "VB_GOUDHAAN",
+  "SOV_VUURGOUDHAAN",
+  "BZH_VUURGOUDHAAN",
+  "SOV_STT",
+  "SOV_GOUDHAAN",
+  "SOV_KLEVER",
+  "BZH_GOUDHAAN",
+  "BZH_KLEVER",
+  "BZH_STT",
+  "NABU_GOUDHAAN",
+  "NABU_VUURGOUDHAAN",
+  "NABU_KLEVER",
+  "NABU_STT"
+ ],
+ "velden_per_soort": {
+  "sp063": [
+   "size",
+   "plumage.adult_f",
+   "guideReview.date",
+   "guideReview.sources",
+   "distribution"
+  ],
+  "sp064": [
+   "plumage.adult_f",
+   "guideReview.date",
+   "guideReview.sources"
+  ],
+  "sp065": [
+   "size",
+   "plumage.adult_m",
+   "plumage.adult_f",
+   "plumage.juv",
+   "guideReview.date",
+   "guideReview.sources",
+   "distribution"
+  ],
+  "sp066": [
+   "size",
+   "guideReview.date",
+   "guideReview.sources",
+   "distribution"
+  ]
+ }
+}

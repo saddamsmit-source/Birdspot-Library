@@ -903,61 +903,63 @@ export const LIFE = Object.freeze({
  },
  "sp063": {
   "breeding": {
-   "period": "apr–jun (broeden; jongen later in de zomer mogelijk)",
-   "nest": "Klein komnest tussen naaldboomtakken, gevoerd met haren en veren.",
-   "eggs": "7–13",
+   "period": "Eind maart tot in juli; tweede broedsel vanaf half juni",
+   "nest": "Klein komvormig nest, gevoerd met haren en veertjes, vooral in sparren.",
+   "eggs": "5–13",
    "incubation": "14–17 dagen",
-   "fledging": "17–22 dagen",
+   "fledging": "18–22 dagen",
    "broods": "2",
-   "months": "apr-jun"
+   "months": "mrt-jul"
   },
   "diet": "Kleine insecten en andere geleedpotigen, waaronder bladluizen, springstaarten en spinnen.",
   "behaviour": "Zoekt rusteloos voedsel in twijgen en bladeren; kan kort fladderend stilhangen. Buiten de broedtijd vaak in gemengde groepjes.",
-  "migration": "Veel vogels trekken: vooral september–november en maart–april, meestal ’s nachts. Noordelijke vogels komen hier overwinteren; jaarrond voorkomen betekent niet dat elke vogel blijft.",
-  "voice": "Zeer dunne, hoge roepjes. De zang herhaalt een op-en-neergaand motief en sluit vaak af met een korte triller."
+  "migration": "Veel vogels trekken: vooral september–november, met de meeste in oktober, en maart–april. Noordelijke vogels komen hier overwinteren; jaarrond voorkomen betekent niet dat elke vogel blijft.",
+  "voice": "IJle, hoge roep \"zrie-zrie-zrie\". De zang herhaalt een op-en-neergaand motief en sluit vaak af met een korte triller."
  },
  "sp064": {
   "breeding": {
-   "period": "vanaf half april; twee broedsels",
-   "nest": "Gelaagd nest van onder meer mos, twijgjes en veren, vaak in een conifeer; ook klimop of jeneverbes.",
-   "eggs": "7–11, soms 12",
-   "incubation": "14–15 dagen",
-   "fledging": "ongeveer 20 dagen",
-   "broods": "2"
+   "period": "Half april tot eind juni",
+   "nest": "Nest van veren, mos en twijgjes, meestal hoog aan het uiteinde van een sparrentak; soms in klimop of jeneverbes.",
+   "eggs": "8–10",
+   "incubation": "14–16 dagen",
+   "fledging": "20–22 dagen",
+   "broods": "1–2",
+   "months": "apr-jun"
   },
   "diet": "Kleine insecten en spinnen.",
   "behaviour": "Speurt langs takken en bladeren en hangt soms fladderend stil. Kan ook voedsel uit spinnenwebben halen.",
-  "migration": "Korteafstandstrekker; najaarstrek vaak al eind augustus en september. In milde winters blijven meer vogels in Nederland. De herkomst van doortrekkers is niet goed bekend.",
+  "migration": "Korteafstandstrekker. Najaarstrek vanaf eind augustus, vooral van half september tot half oktober; voorjaarstrek vooral van eind maart tot half april. In milde winters blijven er meer vogels.",
   "voice": "Zeer hoge zang die versnelt en sterker wordt, zonder het duidelijke herhaalde motief van Goudhaantje. Roep wat rauwer; vergelijk een volledige zangstrofe met Goudhaantje."
  },
  "sp065": {
   "breeding": {
-   "period": "vanaf april",
-   "nest": "Boomholte, oud spechtenhol of nestkast. Verkleint de ingang met modder; onderin liggen onder meer schorsschilfers en bladeren.",
-   "eggs": "meestal 6–9",
-   "incubation": "doorgaans 16–17 dagen",
-   "fledging": "ongeveer 24–25 dagen",
-   "broods": "meestal 1, soms 2"
+   "period": "Begin april tot half mei, vooral vanaf half april",
+   "nest": "Oud spechtenhol, rotte plek of nestkast. Het vrouwtje metselt de ingang kleiner met modder; onderin liggen schorsschilfers en droge bladeren.",
+   "eggs": "6–7",
+   "incubation": "15–19 dagen",
+   "fledging": "23–26 dagen",
+   "broods": "meestal 1, soms 2",
+   "months": "apr-mei"
   },
   "diet": "Insecten, zaden en noten; klemt harde vruchten in schorsspleten om ze open te hakken.",
   "behaviour": "Beweegt omhoog, zijwaarts én kop omlaag over stammen en takken. Gebruikt de staart daarbij niet als steun.",
   "migration": "Sterk aan het territorium gebonden. Vooral jonge vogels zwerven voordat ze zich ergens vestigen.",
-  "voice": "Opvallend luide fluittonen, snelle trillers en stuiterende roepjes. Een roepende vogel is vaak eerder te horen dan te zien."
+  "voice": "Luide fluittonen, trillers en stuiterende roepjes, zoals een snel \"twett\"."
  },
  "sp066": {
   "breeding": {
-   "period": "apr–jun (eileg)",
-   "nest": "Achter losse schors of in een smalle spleet; soms in een speciale nestkast.",
-   "eggs": "meestal 5–7",
-   "incubation": "Bronnen verschillen: 13–15 of 17–18 dagen",
-   "fledging": "ongeveer 15–18 dagen",
-   "broods": "meestal 2",
-   "months": "apr-jun"
+   "period": "Eind maart tot eind juni; tweede broedsel vanaf eind mei",
+   "nest": "Achter losse schors, in een spleet of holte, tussen klimop of in een speciale nestkast; zelden in een spechtengat.",
+   "eggs": "5–6",
+   "incubation": "17–18 dagen",
+   "fledging": "16–18 dagen",
+   "broods": "2",
+   "months": "mrt-jun"
   },
   "diet": "Insecten en spinnen uit schorsspleten.",
   "behaviour": "Zoekt voedsel spiraalsgewijs omhoog tegen een stam; vliegt vervolgens naar de voet van een volgende boom. De stijve staart geeft steun.",
-  "migration": "Hoofdzakelijk standvogel; buiten de broedtijd ook zwervend en soms bij mezengroepen.",
-  "voice": "De krachtige herhaalde roep en het korte, oplopende zangmotief helpen bij het onderscheid met Taigaboomkruiper. Beluister liefst een volledige zangstrofe."
+  "migration": "Standvogel die ook buiten de broedtijd zelden ver van de broedplaats komt.",
+  "voice": "Hoge, versnellende zang met een triller aan het eind. Roep: doordringend, herhaald \"tuut\" en een kort, explosief \"tsieet\"."
  },
  "sp067": {
   "breeding": {

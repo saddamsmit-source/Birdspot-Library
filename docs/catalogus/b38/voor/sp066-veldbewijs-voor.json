@@ -1,0 +1,197 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Boomkruiper\" → lijstrij sp066 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 12–13,5 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 12–13,5 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Boomkruiper Certhia brachydactyla · Short-toed Treecreeper Standvogel Broedvogel 1 / 2 BOOMKRUIPERS Portret Vleugelband op de stam Portret Boomkruiper — Vogel tegen een boomstam. Bruin gestreepte rug, slanke gebogen snavel en lange steunstaart. Meer kenmerken Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid Zang en roep Zang Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Bruin met lichte vlekjes bovenop, een lichte onderzijde, lange kromme snavel en stijve puntstaart. Klimt langs schors omhoog. Onderscheid met Taigaboomkruiper vraagt meerdere kenmerken én liefst geluid. Herkenningskenmerken Lengte 12–13,5 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Overige herkenningsfoto’s Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Boomkruiper\" → lijstrij sp066 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Bovendelen bruin en licht gevlekt; de flanken en achterbuik hebben vaak een warmbruine tint. Wenkbrauw gemiddeld minder uitgesproken dan bij Taigaboomkruiper. Mannetje en vrouwtje zijn op kleur in het veld niet betrouwbaar te onderscheiden. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Leeftijd is op een gewone veldfoto vaak niet veilig vast te stellen. Behoud bij jonge boomkruipers ook onzekerheid over de soort wanneer kenmerken en geluid ontbreken. + Eigen foto · Juveniel",
+   "other": "Overige herkenningsfoto’s Vleugelband op de stam · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Kleine bruine stamklimmer met kromme snavel, in het veld bijna niet te onderscheiden van de Taigaboomkruiper. Roep, vleugelbandpatroon en bruinere flanken helpen; zekerheid is lang niet altijd te krijgen. Roep: doordringend, herhaald 'tuut' of 'tie tie tie'; volgens eBird het beste veldkenmerk. Lichte vleugelband met tandvormige randen en gelijkmatige trapjes, niet recht afgesneden. Bruinere flanken dan de Taigaboomkruiper. Kortere, smallere en minder contrastrijke wenkbrauw. Let op Snavel- en nagellengte verschillen gemiddeld, maar zijn in het veld nauwelijks te beoordelen. Ook zang is niet sluitend: menggezang tussen de soorten is beschreven. Combineer altijd meerdere kenmerken. Kritische determinatieverschillen 6 Roep Helpt Waar kijken Geluid Deze soort Doordringend 'tuut', vaak herhaald als 'tie tie tie' Taigaboomkruiper Taigaboomkruiper geeft doorgaans een dunnere, ijlere roep. Bruikbaar als Roepende vogel; jaarrond te horen Uitzonderingen Klankweergaven verschillen tussen bronnen Maakt sterker Vleugelband, flanken Zang Helpt Waar kijken Geluid Deze soort Korte, stijgende frase Taigaboomkruiper De typische zang van Taigaboomkruiper begint hoog en daalt daarna twee keer. Bruikbaar als Zingende vogel, vooral voorjaar Uitzonderingen Menggezang en imitatie komen voor; zang alleen is daarom niet sluitend Maakt sterker Roep, vleugelband Vleugelbandpatroon Helpt Waar kijken Lichte band over de handpennen van de gevouwen vleugel Deze soort Lichte randen tandvormig of driehoekig, zwarte trapjes lopen geleidelijk op Taigaboomkruiper lichte randen recht afgesneden, blokvormig Bruikbaar als Scherpe foto of goed zijaanzicht van de vleugel Uitzonderingen Sleet of rui kan het patroon vervagen Maakt sterker Alularand, roep Alula Helpt Waar kijken Grootste alulaveer bij de vleugelboeg Deze soort Lichte rand rond de buitenrand Taigaboomkruiper zeer ongebruikelijk Bruikbaar als Scherpe foto nodig Uitzonderingen Gebaseerd op één determinatieverslag Maakt sterker Vleugelband Flanken en wenkbrauw Helpt Waar kijken Zijkant van de onderzijde; streep boven het oog Deze soort Bruinere flanken; kortere, smallere, minder contrastrijke wenkbrauw Taigaboomkruiper minder bruine flanken en een langere, duidelijkere wenkbrauw Bruikbaar als Goed licht Uitzonderingen Bruine tint verschilt met licht en sleet Maakt sterker Vleugelband, roep Snavel en achternagel Niet alleen op vertrouwen Waar kijken Snavel; achterteen Deze soort Iets langere, krommere snavel; kortere achternagel Taigaboomkruiper iets kortere snavel, langere achternagel Bruikbaar als Vrijwel alleen in de hand of op een zeer scherpe foto Uitzonderingen Overlap; relatieve verschillen Maakt sterker Alle andere kenmerken DETERMINATIE IN DETAIL Uitgebreide herkenning Bouw Dunne, kromme snavel; gespikkeld bruin van boven en grotendeels wit van onderen. Mannetje, vrouwtje en juveniel Geslacht In de geraadpleegde bronnen wordt geen veldverschil tussen mannetje en vrouwtje beschreven. Leeftijd Op de stamfoto zit het jong links. De gele snavelhoeken zijn zichtbaar terwijl de ouder voedsel aanreikt.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Zang Roep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Bovendelen bruin en licht gevlekt; de flanken en achterbuik hebben vaak een warmbruine tint. Wenkbrauw gemiddeld minder uitgesproken dan bij Taigaboomkruiper. Mannetje en vrouwtje zijn op kleur in het veld niet betrouwbaar te onderscheiden. Portret · Naar foto + Eigen foto · Volwassen Juveniel Leeftijd is op een gewone veldfoto vaak niet veilig vast te stellen. Behoud bij jonge boomkruipers ook onzekerheid over de soort wanneer kenmerken en geluid ontbreken. + Eigen foto · Juveniel Overige herkenningsfoto’s Vleugelband op de stam · Naar foto Eigen gidsfoto’s Meer kenmerken Kleine bruine stamklimmer met kromme snavel, in het veld bijna niet te onderscheiden van de Taigaboomkruiper. Roep, vleugelbandpatroon en bruinere flanken helpen; zekerheid is lang niet altijd te krijgen. Roep: doordringend, herhaald 'tuut' of 'tie tie tie'; volgens eBird het beste veldkenmerk. Lichte vleugelband met tandvormige randen en gelijkmatige trapjes, niet recht afgesneden. Bruinere flanken dan de Taigaboomkruiper. Kortere, smallere en minder contrastrijke wenkbrauw. Let op Snavel- en nagellengte verschillen gemiddeld, maar zijn in het veld nauwelijks te beoordelen. Ook zang is niet sluitend: menggezang tussen de soorten is beschreven. Combineer altijd meerdere kenmerken. Kritische determinatieverschillen 6 Roep Helpt Waar kijken Geluid Deze soort Doordringend 'tuut', vaak herhaald als 'tie tie tie' Taigaboomkruiper Taigaboomkruiper geeft doorgaans een dunnere, ijlere roep. Bruikbaar als Roepende vogel; jaarrond te horen Uitzonderingen Klankweergaven verschillen tussen bronnen Maakt sterker Vleugelband, flanken Zang Helpt Waar kijken Geluid Deze soort Korte, stijgende frase Taigaboomkruiper De typische zang van Taigaboomkruiper begint hoog en daalt daarna twee keer. Bruikbaar als Zingende vogel, vooral voorjaar Uitzonderingen Menggezang en imitatie komen voor; zang alleen is daarom niet sluitend Maakt sterker Roep, vleugelband Vleugelbandpatroon Helpt Waar kijken Lichte band over de handpennen van de gevouwen vleugel Deze soort Lichte randen tandvormig of driehoekig, zwarte trapjes lopen geleidelijk op Taigaboomkruiper lichte randen recht afgesneden, blokvormig Bruikbaar als Scherpe foto of goed zijaanzicht van de vleugel Uitzonderingen Sleet of rui kan het patroon vervagen Maakt sterker Alularand, roep Alula Helpt Waar kijken Grootste alulaveer bij de vleugelboeg Deze soort Lichte rand rond de buitenrand Taigaboomkruiper zeer ongebruikelijk Bruikbaar als Scherpe foto nodig Uitzonderingen Gebaseerd op één determinatieverslag Maakt sterker Vleugelband Flanken en wenkbrauw Helpt Waar kijken Zijkant van de onderzijde; streep boven het oog Deze soort Bruinere flanken; kortere, smallere, minder contrastrijke wenkbrauw Taigaboomkruiper minder bruine flanken en een langere, duidelijkere wenkbrauw Bruikbaar als Goed licht Uitzonderingen Bruine tint verschilt met licht en sleet Maakt sterker Vleugelband, roep Snavel en achternagel Niet alleen op vertrouwen Waar kijken Snavel; achterteen Deze soort Iets langere, krommere snavel; kortere achternagel Taigaboomkruiper iets kortere snavel, langere achternagel Bruikbaar als Vrijwel alleen in de hand of op een zeer scherpe foto Uitzonderingen Overlap; relatieve verschillen Maakt sterker Alle andere kenmerken DETERMINATIE IN DETAIL Uitgebreide herkenning Bouw Dunne, kromme snavel; gespikkeld bruin van boven en grotendeels wit van onderen. Mannetje, vrouwtje en juveniel Geslacht In de geraadpleegde bronnen wordt geen veldverschil tussen mannetje en vrouwtje beschreven. Leeftijd Op de stamfoto zit het jong links. De gele snavelhoeken zijn zichtbaar terwijl de ouder voedsel aanreikt. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Zang Roep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Boomkruiper\" → lijstrij sp066 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Nederlandse standvogel. Sovon schat 135.000–180.000 broedparen voor 2018–2020. Trend Sinds 1990 en in de laatste twaalf jaar een significante toename (minder dan 5% per jaar). In de winter maximaal 300.000–500.000 vogels.",
+   "broeden_periode": "apr–jun (eileg)",
+   "broeden_tegels": "Eieren meestal 5–7 Broedduur Bronnen verschillen: 13–15 of 17–18 dagen Jongen in nest ongeveer 15–18 dagen Broedsels per jaar meestal 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel Hoe vaak Algemeen Broeden Broedt hier BROEDEN apr–jun (eileg) Eieren meestal 5–7 Broedduur Bronnen verschillen: 13–15 of 17–18 dagen Jongen in nest ongeveer 15–18 dagen Broedsels per jaar meestal 2 Achter losse schors of in een smalle spleet; soms in een speciale nestkast. Voedsel Insecten en spinnen uit schorsspleten. Gedrag Zoekt voedsel spiraalsgewijs omhoog tegen een stam; vliegt vervolgens naar de voet van een volgende boom. De stijve staart geeft steun. Trek Hoofdzakelijk standvogel; buiten de broedtijd ook zwervend en soms bij mezengroepen. KENNISPROFIEL Status en trend Nederlandse standvogel. Sovon schat 135.000–180.000 broedparen voor 2018–2020. Trend Sinds 1990 en in de laatste twaalf jaar een significante toename (minder dan 5% per jaar). In de winter maximaal 300.000–500.000 vogels.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Boomkruiper\" → lijstrij sp066 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Stad en dorp Wijd verspreid in Nederland, in bos, parken en tuinen met oudere bomen. Ook in boomgaarden; ruwe schors levert veel plekken om naar voedsel te zoeken. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail Voorkeur Volgens eBird vaker in loofbos op lagere hoogte, en in boerenland en parken."
+  },
+  "panel_text": "Boomkruiper Certhia brachydactyla Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Stad en dorp Wijd verspreid in Nederland, in bos, parken en tuinen met oudere bomen. Ook in boomgaarden; ruwe schors levert veel plekken om naar voedsel te zoeken. Leefgebied in detail Voorkeur Volgens eBird vaker in loofbos op lagere hoogte, en in boerenland en parken. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Boomkruiper\" → lijstrij sp066 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 12–13,5 cm Broedperiode apr – jun",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 12–13,5 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode apr – jun",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode apr – jun"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Boomkruiper Certhia brachydactyla · Short-toed Treecreeper Standvogel Broedvogel 1 / 2 BOOMKRUIPERS Portret Vleugelband op de stam Portret Boomkruiper — Vogel tegen een boomstam. Bruin gestreepte rug, slanke gebogen snavel en lange steunstaart. Meer kenmerken Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid Zang en roep Zang Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Bruin met lichte vlekjes bovenop, een lichte onderzijde, lange kromme snavel en stijve puntstaart. Klimt langs schors omhoog. Onderscheid met Taigaboomkruiper vraagt meerdere kenmerken én liefst geluid. Herkenningskenmerken Lengte 12–13,5 cm Broedperiode apr – jun Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel Overige herkenningsfoto’s Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Boomkruiper\" → lijstrij sp066 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Bovendelen bruin en licht gevlekt; de flanken en achterbuik hebben vaak een warmbruine tint. Wenkbrauw gemiddeld minder uitgesproken dan bij Taigaboomkruiper. Mannetje en vrouwtje zijn op kleur in het veld niet betrouwbaar te onderscheiden. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Leeftijd is op een gewone veldfoto vaak niet veilig vast te stellen. Behoud bij jonge boomkruipers ook onzekerheid over de soort wanneer kenmerken en geluid ontbreken. + Eigen foto · Juveniel",
+   "other": "Overige herkenningsfoto’s Vleugelband op de stam · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Kleine bruine stamklimmer met kromme snavel, in het veld bijna niet te onderscheiden van de Taigaboomkruiper. Roep, vleugelbandpatroon en bruinere flanken helpen; zekerheid is lang niet altijd te krijgen. Roep: doordringend, herhaald 'tuut' of 'tie tie tie'; volgens eBird het beste veldkenmerk. Lichte vleugelband met tandvormige randen en gelijkmatige trapjes, niet recht afgesneden. Bruinere flanken dan de Taigaboomkruiper. Kortere, smallere en minder contrastrijke wenkbrauw. Let op Snavel- en nagellengte verschillen gemiddeld, maar zijn in het veld nauwelijks te beoordelen. Ook zang is niet sluitend: menggezang tussen de soorten is beschreven. Combineer altijd meerdere kenmerken. Kritische determinatieverschillen 6 Roep Helpt Waar kijken Geluid Deze soort Doordringend 'tuut', vaak herhaald als 'tie tie tie' Taigaboomkruiper Taigaboomkruiper geeft doorgaans een dunnere, ijlere roep. Bruikbaar als Roepende vogel; jaarrond te horen Uitzonderingen Klankweergaven verschillen tussen bronnen Maakt sterker Vleugelband, flanken Zang Helpt Waar kijken Geluid Deze soort Korte, stijgende frase Taigaboomkruiper De typische zang van Taigaboomkruiper begint hoog en daalt daarna twee keer. Bruikbaar als Zingende vogel, vooral voorjaar Uitzonderingen Menggezang en imitatie komen voor; zang alleen is daarom niet sluitend Maakt sterker Roep, vleugelband Vleugelbandpatroon Helpt Waar kijken Lichte band over de handpennen van de gevouwen vleugel Deze soort Lichte randen tandvormig of driehoekig, zwarte trapjes lopen geleidelijk op Taigaboomkruiper lichte randen recht afgesneden, blokvormig Bruikbaar als Scherpe foto of goed zijaanzicht van de vleugel Uitzonderingen Sleet of rui kan het patroon vervagen Maakt sterker Alularand, roep Alula Helpt Waar kijken Grootste alulaveer bij de vleugelboeg Deze soort Lichte rand rond de buitenrand Taigaboomkruiper zeer ongebruikelijk Bruikbaar als Scherpe foto nodig Uitzonderingen Gebaseerd op één determinatieverslag Maakt sterker Vleugelband Flanken en wenkbrauw Helpt Waar kijken Zijkant van de onderzijde; streep boven het oog Deze soort Bruinere flanken; kortere, smallere, minder contrastrijke wenkbrauw Taigaboomkruiper minder bruine flanken en een langere, duidelijkere wenkbrauw Bruikbaar als Goed licht Uitzonderingen Bruine tint verschilt met licht en sleet Maakt sterker Vleugelband, roep Snavel en achternagel Niet alleen op vertrouwen Waar kijken Snavel; achterteen Deze soort Iets langere, krommere snavel; kortere achternagel Taigaboomkruiper iets kortere snavel, langere achternagel Bruikbaar als Vrijwel alleen in de hand of op een zeer scherpe foto Uitzonderingen Overlap; relatieve verschillen Maakt sterker Alle andere kenmerken DETERMINATIE IN DETAIL Uitgebreide herkenning Bouw Dunne, kromme snavel; gespikkeld bruin van boven en grotendeels wit van onderen. Mannetje, vrouwtje en juveniel Geslacht In de geraadpleegde bronnen wordt geen veldverschil tussen mannetje en vrouwtje beschreven. Leeftijd Op de stamfoto zit het jong links. De gele snavelhoeken zijn zichtbaar terwijl de ouder voedsel aanreikt.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Zang Roep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Bovendelen bruin en licht gevlekt; de flanken en achterbuik hebben vaak een warmbruine tint. Wenkbrauw gemiddeld minder uitgesproken dan bij Taigaboomkruiper. Mannetje en vrouwtje zijn op kleur in het veld niet betrouwbaar te onderscheiden. Portret · Naar foto + Eigen foto · Volwassen Juveniel Leeftijd is op een gewone veldfoto vaak niet veilig vast te stellen. Behoud bij jonge boomkruipers ook onzekerheid over de soort wanneer kenmerken en geluid ontbreken. + Eigen foto · Juveniel Overige herkenningsfoto’s Vleugelband op de stam · Naar foto Eigen gidsfoto’s Meer kenmerken Kleine bruine stamklimmer met kromme snavel, in het veld bijna niet te onderscheiden van de Taigaboomkruiper. Roep, vleugelbandpatroon en bruinere flanken helpen; zekerheid is lang niet altijd te krijgen. Roep: doordringend, herhaald 'tuut' of 'tie tie tie'; volgens eBird het beste veldkenmerk. Lichte vleugelband met tandvormige randen en gelijkmatige trapjes, niet recht afgesneden. Bruinere flanken dan de Taigaboomkruiper. Kortere, smallere en minder contrastrijke wenkbrauw. Let op Snavel- en nagellengte verschillen gemiddeld, maar zijn in het veld nauwelijks te beoordelen. Ook zang is niet sluitend: menggezang tussen de soorten is beschreven. Combineer altijd meerdere kenmerken. Kritische determinatieverschillen 6 Roep Helpt Waar kijken Geluid Deze soort Doordringend 'tuut', vaak herhaald als 'tie tie tie' Taigaboomkruiper Taigaboomkruiper geeft doorgaans een dunnere, ijlere roep. Bruikbaar als Roepende vogel; jaarrond te horen Uitzonderingen Klankweergaven verschillen tussen bronnen Maakt sterker Vleugelband, flanken Zang Helpt Waar kijken Geluid Deze soort Korte, stijgende frase Taigaboomkruiper De typische zang van Taigaboomkruiper begint hoog en daalt daarna twee keer. Bruikbaar als Zingende vogel, vooral voorjaar Uitzonderingen Menggezang en imitatie komen voor; zang alleen is daarom niet sluitend Maakt sterker Roep, vleugelband Vleugelbandpatroon Helpt Waar kijken Lichte band over de handpennen van de gevouwen vleugel Deze soort Lichte randen tandvormig of driehoekig, zwarte trapjes lopen geleidelijk op Taigaboomkruiper lichte randen recht afgesneden, blokvormig Bruikbaar als Scherpe foto of goed zijaanzicht van de vleugel Uitzonderingen Sleet of rui kan het patroon vervagen Maakt sterker Alularand, roep Alula Helpt Waar kijken Grootste alulaveer bij de vleugelboeg Deze soort Lichte rand rond de buitenrand Taigaboomkruiper zeer ongebruikelijk Bruikbaar als Scherpe foto nodig Uitzonderingen Gebaseerd op één determinatieverslag Maakt sterker Vleugelband Flanken en wenkbrauw Helpt Waar kijken Zijkant van de onderzijde; streep boven het oog Deze soort Bruinere flanken; kortere, smallere, minder contrastrijke wenkbrauw Taigaboomkruiper minder bruine flanken en een langere, duidelijkere wenkbrauw Bruikbaar als Goed licht Uitzonderingen Bruine tint verschilt met licht en sleet Maakt sterker Vleugelband, roep Snavel en achternagel Niet alleen op vertrouwen Waar kijken Snavel; achterteen Deze soort Iets langere, krommere snavel; kortere achternagel Taigaboomkruiper iets kortere snavel, langere achternagel Bruikbaar als Vrijwel alleen in de hand of op een zeer scherpe foto Uitzonderingen Overlap; relatieve verschillen Maakt sterker Alle andere kenmerken DETERMINATIE IN DETAIL Uitgebreide herkenning Bouw Dunne, kromme snavel; gespikkeld bruin van boven en grotendeels wit van onderen. Mannetje, vrouwtje en juveniel Geslacht In de geraadpleegde bronnen wordt geen veldverschil tussen mannetje en vrouwtje beschreven. Leeftijd Op de stamfoto zit het jong links. De gele snavelhoeken zijn zichtbaar terwijl de ouder voedsel aanreikt. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Zang Roep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Boomkruiper\" → lijstrij sp066 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Nederlandse standvogel. Sovon schat 135.000–180.000 broedparen voor 2018–2020. Trend Sinds 1990 en in de laatste twaalf jaar een significante toename (minder dan 5% per jaar). In de winter maximaal 300.000–500.000 vogels.",
+   "broeden_periode": "apr–jun (eileg)",
+   "broeden_tegels": "Eieren meestal 5–7 Broedduur Bronnen verschillen: 13–15 of 17–18 dagen Jongen in nest ongeveer 15–18 dagen Broedsels per jaar meestal 2"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · april, mei, juni Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel Hoe vaak Algemeen Broeden Broedt hier BROEDEN apr–jun (eileg) Eieren meestal 5–7 Broedduur Bronnen verschillen: 13–15 of 17–18 dagen Jongen in nest ongeveer 15–18 dagen Broedsels per jaar meestal 2 Achter losse schors of in een smalle spleet; soms in een speciale nestkast. Voedsel Insecten en spinnen uit schorsspleten. Gedrag Zoekt voedsel spiraalsgewijs omhoog tegen een stam; vliegt vervolgens naar de voet van een volgende boom. De stijve staart geeft steun. Trek Hoofdzakelijk standvogel; buiten de broedtijd ook zwervend en soms bij mezengroepen. KENNISPROFIEL Status en trend Nederlandse standvogel. Sovon schat 135.000–180.000 broedparen voor 2018–2020. Trend Sinds 1990 en in de laatste twaalf jaar een significante toename (minder dan 5% per jaar). In de winter maximaal 300.000–500.000 vogels.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Boomkruiper\" → lijstrij sp066 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Stad en dorp Wijd verspreid in Nederland, in bos, parken en tuinen met oudere bomen. Ook in boomgaarden; ruwe schors levert veel plekken om naar voedsel te zoeken. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail Voorkeur Volgens eBird vaker in loofbos op lagere hoogte, en in boerenland en parken."
+  },
+  "panel_text": "Boomkruiper Certhia brachydactyla Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Stad en dorp Wijd verspreid in Nederland, in bos, parken en tuinen met oudere bomen. Ook in boomgaarden; ruwe schors levert veel plekken om naar voedsel te zoeken. Leefgebied in detail Voorkeur Volgens eBird vaker in loofbos op lagere hoogte, en in boerenland en parken. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}
