@@ -977,9 +977,9 @@ export const GUIDE_COMPARISONS = [
     rows: [
       {label: 'Vleugelband', values: ['Lichte punten met een geleidelijk verloop.', 'Lichte baan met een inkeping en een steilere sprong.']},
       {label: 'Flank', values: ['Vaak warmer bruin.', 'Op deze foto lichter. De tint verschilt per ondersoort.']},
-      {label: 'Geluid', values: ['Typische zang stijgt. De roep is vaak doordringend.', 'Typische zang begint hoog en daalt. De roep is vaak dunner.']},
+      {label: 'Geluid', values: ['Zang doorgaans 1–2 seconden, ongeveer gelijk van toon of stijgend. De roep is vaak doordringend.', 'Zang doorgaans 2–3 seconden, dalend en met een triller aan het eind. De roep is vaak dunner.']},
     ],
-    "tip": "Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor."
+    "tip": "Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Vogels kunnen elkaars zang overnemen of mengen; bepaal de soort niet op zang alleen."
   },
   {
     "label": "Meerkoet en Waterhoen · volwassen",

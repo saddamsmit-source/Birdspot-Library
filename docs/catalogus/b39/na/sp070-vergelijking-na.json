@@ -1,0 +1,906 @@
+{
+ "sp070>sp071-320": {
+  "route": "soortkaart Veldleeuwerik: knop \"Vergelijk met Boomleeuwerik Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp071",
+  "eerste_suggestie": "Vergelijk met Boomleeuwerik Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "VeldleeuwerikAlauda arvensis",
+   "BoomleeuwerikLullula arborea"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Veldleeuwerik Alauda arvensis Geen foto voor portret Boomleeuwerik Lullula arborea Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp071>sp070-320": {
+  "route": "soortkaart Boomleeuwerik: knop \"Foto ontbreekt Vergelijk met Veldleeuwerik Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp070",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Veldleeuwerik Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BoomleeuwerikLullula arborea",
+   "VeldleeuwerikAlauda arvensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Boomleeuwerik Lullula arborea i Veldleeuwerik Alauda arvensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp070>sp072-320": {
+  "route": "soortkaart Veldleeuwerik: knop \"Vergelijk met Boomleeuwerik Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Graspieper",
+  "eerste_suggestie_id": "sp071",
+  "eerste_suggestie": "Vergelijk met Boomleeuwerik Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp072",
+   "sp267",
+   "sp291",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "VeldleeuwerikAlauda arvensis",
+   "GraspieperAnthus pratensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Veldleeuwerik Graspieper Zangvlucht Langdurig, hoog en zeer gevarieerd Kortere zangvlucht met een reeks hoge, aflopende tonen Vleugel Relatief brede vleugel en smalle lichte vleugelachterrand Slanker vliegbeeld met zichtbare vleugelstrepen Staart Witte buitenste staartpennen bij goed zicht Ook witte buitenste staartpennen; dus niet op dit kenmerk alleen determineren Beide beelden tonen bewezen vrije vlucht. Bepaal de soort vooral via vluchtpatroon, geluid en meerdere kenmerken; niet via de schijnbare grootte van de foto’s.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Veldleeuwerik Alauda arvensis i Graspieper Anthus pratensis Wijzig soort Open soortkaart Snel verschil Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp072>sp070-320": {
+  "route": "soortkaart Graspieper: knop \"Vergelijk met Boompieper Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Veldleeuwerik",
+  "eerste_suggestie_id": "sp073",
+  "eerste_suggestie": "Vergelijk met Boompieper Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp070",
+   "sp074",
+   "sp294",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "GraspieperAnthus pratensis",
+   "VeldleeuwerikAlauda arvensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Graspieper Veldleeuwerik Zangvlucht Kortere zangvlucht met een reeks hoge, aflopende tonen Langdurig, hoog en zeer gevarieerd Vleugel Slanker vliegbeeld met zichtbare vleugelstrepen Relatief brede vleugel en smalle lichte vleugelachterrand Staart Ook witte buitenste staartpennen; dus niet op dit kenmerk alleen determineren Witte buitenste staartpennen bij goed zicht Beide beelden tonen bewezen vrije vlucht. Bepaal de soort vooral via vluchtpatroon, geluid en meerdere kenmerken; niet via de schijnbare grootte van de foto’s.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Graspieper Anthus pratensis i Veldleeuwerik Alauda arvensis Wijzig soort Open soortkaart Snel verschil Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp070>sp267-320": {
+  "route": "soortkaart Veldleeuwerik: knop \"Vergelijk met Boomleeuwerik Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kuifleeuwerik",
+  "eerste_suggestie_id": "sp071",
+  "eerste_suggestie": "Vergelijk met Boomleeuwerik Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp072",
+   "sp267",
+   "sp291",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "VeldleeuwerikAlauda arvensis",
+   "KuifleeuwerikGalerida cristata"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Kuifleeuwerik Kuif Kort en stomp, vaak plat Lang en spits Vleugelachterrand Wit Geen witte rand Buitenste staartpennen Wit Geelbruin Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Kuifleeuwerik Kuif Kort en stomp, vaak plat Lang en spits Vleugelachterrand Wit Geen witte rand Buitenste staartpennen Wit Geelbruin Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Kuifleeuwerik Kuif Kort en stomp, vaak plat Lang en spits Vleugelachterrand Wit Geen witte rand Buitenste staartpennen Wit Geelbruin Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Veldleeuwerik Kuifleeuwerik Kuif Kort en stomp, vaak plat Lang en spits Vleugelachterrand Wit Geen witte rand Buitenste staartpennen Wit Geelbruin Let in vlucht op de witte vleugelachterrand: die heeft alleen de Veldleeuwerik.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Veldleeuwerik Kuifleeuwerik Kuif Kort en stomp, vaak plat Lang en spits Vleugelachterrand Wit Geen witte rand Buitenste staartpennen Wit Geelbruin Let in vlucht op de witte vleugelachterrand: die heeft alleen de Veldleeuwerik.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Veldleeuwerik Alauda arvensis Geen foto voor portret Kuifleeuwerik Galerida cristata Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Kuifleeuwerik Kuif Kort en stomp, vaak plat Lang en spits Vleugelachterrand Wit Geen witte rand Buitenste staartpennen Wit Geelbruin Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp267>sp070-320": {
+  "route": "soortkaart Kuifleeuwerik: knop \"Foto ontbreekt Vergelijk met Veldleeuwerik Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp070",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Veldleeuwerik Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KuifleeuwerikGalerida cristata",
+   "VeldleeuwerikAlauda arvensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kuifleeuwerik Veldleeuwerik Kuif Lang en spits Kort en stomp, vaak plat Vleugelachterrand Geen witte rand Wit Buitenste staartpennen Geelbruin Wit Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kuifleeuwerik Veldleeuwerik Kuif Lang en spits Kort en stomp, vaak plat Vleugelachterrand Geen witte rand Wit Buitenste staartpennen Geelbruin Wit Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kuifleeuwerik Veldleeuwerik Kuif Lang en spits Kort en stomp, vaak plat Vleugelachterrand Geen witte rand Wit Buitenste staartpennen Geelbruin Wit Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Kuifleeuwerik Veldleeuwerik Kuif Lang en spits Kort en stomp, vaak plat Vleugelachterrand Geen witte rand Wit Buitenste staartpennen Geelbruin Wit Let in vlucht op de witte vleugelachterrand: die heeft alleen de Veldleeuwerik.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Kuifleeuwerik Veldleeuwerik Kuif Lang en spits Kort en stomp, vaak plat Vleugelachterrand Geen witte rand Wit Buitenste staartpennen Geelbruin Wit Let in vlucht op de witte vleugelachterrand: die heeft alleen de Veldleeuwerik.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Kuifleeuwerik Galerida cristata i Veldleeuwerik Alauda arvensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kuifleeuwerik Veldleeuwerik Kuif Lang en spits Kort en stomp, vaak plat Vleugelachterrand Geen witte rand Wit Buitenste staartpennen Geelbruin Wit Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp070>sp291-320": {
+  "route": "soortkaart Veldleeuwerik: knop \"Vergelijk met Boomleeuwerik Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Grote Pieper",
+  "eerste_suggestie_id": "sp071",
+  "eerste_suggestie": "Vergelijk met Boomleeuwerik Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp072",
+   "sp267",
+   "sp291",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "VeldleeuwerikAlauda arvensis",
+   "Grote PieperAnthus richardi"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Grote Pieper Houding en poten Gedrongen, korte poten Rechtop, lange poten Kop Stompe kuif, korte forse snavel Geen kuif, lange snavel, lichte teugel Geluid Langdurige zang in zangvlucht Explosieve, musachtige roep die wegsterft Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Grote Pieper Houding en poten Gedrongen, korte poten Rechtop, lange poten Kop Stompe kuif, korte forse snavel Geen kuif, lange snavel, lichte teugel Geluid Langdurige zang in zangvlucht Explosieve, musachtige roep die wegsterft Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Grote Pieper Houding en poten Gedrongen, korte poten Rechtop, lange poten Kop Stompe kuif, korte forse snavel Geen kuif, lange snavel, lichte teugel Geluid Langdurige zang in zangvlucht Explosieve, musachtige roep die wegsterft Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Veldleeuwerik Grote Pieper Houding en poten Gedrongen, korte poten Rechtop, lange poten Kop Stompe kuif, korte forse snavel Geen kuif, lange snavel, lichte teugel Geluid Langdurige zang in zangvlucht Explosieve, musachtige roep die wegsterft De Grote Pieper hoor je vaak eerder dan je hem ziet; buiten de najaarstrek is hij zeer onwaarschijnlijk.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Veldleeuwerik Grote Pieper Houding en poten Gedrongen, korte poten Rechtop, lange poten Kop Stompe kuif, korte forse snavel Geen kuif, lange snavel, lichte teugel Geluid Langdurige zang in zangvlucht Explosieve, musachtige roep die wegsterft De Grote Pieper hoor je vaak eerder dan je hem ziet; buiten de najaarstrek is hij zeer onwaarschijnlijk.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Veldleeuwerik Alauda arvensis Geen foto voor portret Grote Pieper Anthus richardi Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Grote Pieper Houding en poten Gedrongen, korte poten Rechtop, lange poten Kop Stompe kuif, korte forse snavel Geen kuif, lange snavel, lichte teugel Geluid Langdurige zang in zangvlucht Explosieve, musachtige roep die wegsterft Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp291>sp070-320": {
+  "route": "soortkaart Grote Pieper: knop \"Foto ontbreekt Vergelijk met Veldleeuwerik Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp070",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Veldleeuwerik Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Grote PieperAnthus richardi",
+   "VeldleeuwerikAlauda arvensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Pieper Veldleeuwerik Houding en poten Rechtop, lange poten Gedrongen, korte poten Kop Geen kuif, lange snavel, lichte teugel Stompe kuif, korte forse snavel Geluid Explosieve, musachtige roep die wegsterft Langdurige zang in zangvlucht Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Pieper Veldleeuwerik Houding en poten Rechtop, lange poten Gedrongen, korte poten Kop Geen kuif, lange snavel, lichte teugel Stompe kuif, korte forse snavel Geluid Explosieve, musachtige roep die wegsterft Langdurige zang in zangvlucht Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Pieper Veldleeuwerik Houding en poten Rechtop, lange poten Gedrongen, korte poten Kop Geen kuif, lange snavel, lichte teugel Stompe kuif, korte forse snavel Geluid Explosieve, musachtige roep die wegsterft Langdurige zang in zangvlucht Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Grote Pieper Veldleeuwerik Houding en poten Rechtop, lange poten Gedrongen, korte poten Kop Geen kuif, lange snavel, lichte teugel Stompe kuif, korte forse snavel Geluid Explosieve, musachtige roep die wegsterft Langdurige zang in zangvlucht De Grote Pieper hoor je vaak eerder dan je hem ziet; buiten de najaarstrek is hij zeer onwaarschijnlijk.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Grote Pieper Veldleeuwerik Houding en poten Rechtop, lange poten Gedrongen, korte poten Kop Geen kuif, lange snavel, lichte teugel Stompe kuif, korte forse snavel Geluid Explosieve, musachtige roep die wegsterft Langdurige zang in zangvlucht De Grote Pieper hoor je vaak eerder dan je hem ziet; buiten de najaarstrek is hij zeer onwaarschijnlijk.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Grote Pieper Anthus richardi i Veldleeuwerik Alauda arvensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Pieper Veldleeuwerik Houding en poten Rechtop, lange poten Gedrongen, korte poten Kop Geen kuif, lange snavel, lichte teugel Stompe kuif, korte forse snavel Geluid Explosieve, musachtige roep die wegsterft Langdurige zang in zangvlucht Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp070>sp071-390": {
+  "route": "soortkaart Veldleeuwerik: knop \"Vergelijk met Boomleeuwerik Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp071",
+  "eerste_suggestie": "Vergelijk met Boomleeuwerik Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "VeldleeuwerikAlauda arvensis",
+   "BoomleeuwerikLullula arborea"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Veldleeuwerik Alauda arvensis Geen foto voor portret Boomleeuwerik Lullula arborea Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp071>sp070-390": {
+  "route": "soortkaart Boomleeuwerik: knop \"Foto ontbreekt Vergelijk met Veldleeuwerik Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp070",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Veldleeuwerik Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BoomleeuwerikLullula arborea",
+   "VeldleeuwerikAlauda arvensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+    "rijen": 0
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Boomleeuwerik Lullula arborea i Veldleeuwerik Alauda arvensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Boomleeuwerik heeft een kortere staart en lichte wenkbrauwstrepen die achter op de kop samenkomen.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp070>sp072-390": {
+  "route": "soortkaart Veldleeuwerik: knop \"Vergelijk met Boomleeuwerik Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Graspieper",
+  "eerste_suggestie_id": "sp071",
+  "eerste_suggestie": "Vergelijk met Boomleeuwerik Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp072",
+   "sp267",
+   "sp291",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "VeldleeuwerikAlauda arvensis",
+   "GraspieperAnthus pratensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Veldleeuwerik Graspieper Zangvlucht Langdurig, hoog en zeer gevarieerd Kortere zangvlucht met een reeks hoge, aflopende tonen Vleugel Relatief brede vleugel en smalle lichte vleugelachterrand Slanker vliegbeeld met zichtbare vleugelstrepen Staart Witte buitenste staartpennen bij goed zicht Ook witte buitenste staartpennen; dus niet op dit kenmerk alleen determineren Beide beelden tonen bewezen vrije vlucht. Bepaal de soort vooral via vluchtpatroon, geluid en meerdere kenmerken; niet via de schijnbare grootte van de foto’s.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Veldleeuwerik Alauda arvensis i Graspieper Anthus pratensis Wijzig soort Open soortkaart Snel verschil Kenmerk Veldleeuwerik Graspieper Kop en snavel Soms korte, stompe kuif en relatief forse snavel Geen kuif, fijne snavel en lichte oogring Borst en flanken Bruine borststrepen boven een overwegend lichte buik Donkere strepen lopen nadrukkelijk door over de flanken Geluid Zeer gevarieerde, lang aangehouden zangvlucht Korter, hoog aflopend zangriedeltje en hoge psiep-roep Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp072>sp070-390": {
+  "route": "soortkaart Graspieper: knop \"Vergelijk met Boompieper Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Veldleeuwerik",
+  "eerste_suggestie_id": "sp073",
+  "eerste_suggestie": "Vergelijk met Boompieper Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp070",
+   "sp074",
+   "sp294",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "GraspieperAnthus pratensis",
+   "VeldleeuwerikAlauda arvensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Graspieper Veldleeuwerik Zangvlucht Kortere zangvlucht met een reeks hoge, aflopende tonen Langdurig, hoog en zeer gevarieerd Vleugel Slanker vliegbeeld met zichtbare vleugelstrepen Relatief brede vleugel en smalle lichte vleugelachterrand Staart Ook witte buitenste staartpennen; dus niet op dit kenmerk alleen determineren Witte buitenste staartpennen bij goed zicht Beide beelden tonen bewezen vrije vlucht. Bepaal de soort vooral via vluchtpatroon, geluid en meerdere kenmerken; niet via de schijnbare grootte van de foto’s.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. In rust Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Graspieper Anthus pratensis i Veldleeuwerik Alauda arvensis Wijzig soort Open soortkaart Snel verschil Kenmerk Graspieper Veldleeuwerik Kop en snavel Geen kuif, fijne snavel en lichte oogring Soms korte, stompe kuif en relatief forse snavel Borst en flanken Donkere strepen lopen nadrukkelijk door over de flanken Bruine borststrepen boven een overwegend lichte buik Geluid Korter, hoog aflopend zangriedeltje en hoge psiep-roep Zeer gevarieerde, lang aangehouden zangvlucht Twee echte rustfoto’s. Vergelijk oogring, kuif en flankstreping; foto-uitsnedes zijn geen betrouwbare maatvergelijking.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp070>sp267-390": {
+  "route": "soortkaart Veldleeuwerik: knop \"Vergelijk met Boomleeuwerik Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kuifleeuwerik",
+  "eerste_suggestie_id": "sp071",
+  "eerste_suggestie": "Vergelijk met Boomleeuwerik Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp072",
+   "sp267",
+   "sp291",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "VeldleeuwerikAlauda arvensis",
+   "KuifleeuwerikGalerida cristata"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Kuifleeuwerik Kuif Kort en stomp, vaak plat Lang en spits Vleugelachterrand Wit Geen witte rand Buitenste staartpennen Wit Geelbruin Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Kuifleeuwerik Kuif Kort en stomp, vaak plat Lang en spits Vleugelachterrand Wit Geen witte rand Buitenste staartpennen Wit Geelbruin Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Kuifleeuwerik Kuif Kort en stomp, vaak plat Lang en spits Vleugelachterrand Wit Geen witte rand Buitenste staartpennen Wit Geelbruin Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Veldleeuwerik Kuifleeuwerik Kuif Kort en stomp, vaak plat Lang en spits Vleugelachterrand Wit Geen witte rand Buitenste staartpennen Wit Geelbruin Let in vlucht op de witte vleugelachterrand: die heeft alleen de Veldleeuwerik.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Veldleeuwerik Kuifleeuwerik Kuif Kort en stomp, vaak plat Lang en spits Vleugelachterrand Wit Geen witte rand Buitenste staartpennen Wit Geelbruin Let in vlucht op de witte vleugelachterrand: die heeft alleen de Veldleeuwerik.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Veldleeuwerik Alauda arvensis Geen foto voor portret Kuifleeuwerik Galerida cristata Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Kuifleeuwerik Kuif Kort en stomp, vaak plat Lang en spits Vleugelachterrand Wit Geen witte rand Buitenste staartpennen Wit Geelbruin Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp267>sp070-390": {
+  "route": "soortkaart Kuifleeuwerik: knop \"Foto ontbreekt Vergelijk met Veldleeuwerik Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp070",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Veldleeuwerik Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KuifleeuwerikGalerida cristata",
+   "VeldleeuwerikAlauda arvensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kuifleeuwerik Veldleeuwerik Kuif Lang en spits Kort en stomp, vaak plat Vleugelachterrand Geen witte rand Wit Buitenste staartpennen Geelbruin Wit Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kuifleeuwerik Veldleeuwerik Kuif Lang en spits Kort en stomp, vaak plat Vleugelachterrand Geen witte rand Wit Buitenste staartpennen Geelbruin Wit Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kuifleeuwerik Veldleeuwerik Kuif Lang en spits Kort en stomp, vaak plat Vleugelachterrand Geen witte rand Wit Buitenste staartpennen Geelbruin Wit Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Kuifleeuwerik Veldleeuwerik Kuif Lang en spits Kort en stomp, vaak plat Vleugelachterrand Geen witte rand Wit Buitenste staartpennen Geelbruin Wit Let in vlucht op de witte vleugelachterrand: die heeft alleen de Veldleeuwerik.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Kuifleeuwerik Veldleeuwerik Kuif Lang en spits Kort en stomp, vaak plat Vleugelachterrand Geen witte rand Wit Buitenste staartpennen Geelbruin Wit Let in vlucht op de witte vleugelachterrand: die heeft alleen de Veldleeuwerik.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Kuifleeuwerik Galerida cristata i Veldleeuwerik Alauda arvensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kuifleeuwerik Veldleeuwerik Kuif Lang en spits Kort en stomp, vaak plat Vleugelachterrand Geen witte rand Wit Buitenste staartpennen Geelbruin Wit Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp070>sp291-390": {
+  "route": "soortkaart Veldleeuwerik: knop \"Vergelijk met Boomleeuwerik Herkenningskenmerken\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Grote Pieper",
+  "eerste_suggestie_id": "sp071",
+  "eerste_suggestie": "Vergelijk met Boomleeuwerik Herkenningskenmerken",
+  "kiezer_top8": [
+   "sp072",
+   "sp267",
+   "sp291",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222"
+  ],
+  "getoonde_soorten": [
+   "VeldleeuwerikAlauda arvensis",
+   "Grote PieperAnthus richardi"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Grote Pieper Houding en poten Gedrongen, korte poten Rechtop, lange poten Kop Stompe kuif, korte forse snavel Geen kuif, lange snavel, lichte teugel Geluid Langdurige zang in zangvlucht Explosieve, musachtige roep die wegsterft Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Grote Pieper Houding en poten Gedrongen, korte poten Rechtop, lange poten Kop Stompe kuif, korte forse snavel Geen kuif, lange snavel, lichte teugel Geluid Langdurige zang in zangvlucht Explosieve, musachtige roep die wegsterft Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Grote Pieper Houding en poten Gedrongen, korte poten Rechtop, lange poten Kop Stompe kuif, korte forse snavel Geen kuif, lange snavel, lichte teugel Geluid Langdurige zang in zangvlucht Explosieve, musachtige roep die wegsterft Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Veldleeuwerik Grote Pieper Houding en poten Gedrongen, korte poten Rechtop, lange poten Kop Stompe kuif, korte forse snavel Geen kuif, lange snavel, lichte teugel Geluid Langdurige zang in zangvlucht Explosieve, musachtige roep die wegsterft De Grote Pieper hoor je vaak eerder dan je hem ziet; buiten de najaarstrek is hij zeer onwaarschijnlijk.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Veldleeuwerik Grote Pieper Houding en poten Gedrongen, korte poten Rechtop, lange poten Kop Stompe kuif, korte forse snavel Geen kuif, lange snavel, lichte teugel Geluid Langdurige zang in zangvlucht Explosieve, musachtige roep die wegsterft De Grote Pieper hoor je vaak eerder dan je hem ziet; buiten de najaarstrek is hij zeer onwaarschijnlijk.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Veldleeuwerik Alauda arvensis Geen foto voor portret Grote Pieper Anthus richardi Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Veldleeuwerik Grote Pieper Houding en poten Gedrongen, korte poten Rechtop, lange poten Kop Stompe kuif, korte forse snavel Geen kuif, lange snavel, lichte teugel Geluid Langdurige zang in zangvlucht Explosieve, musachtige roep die wegsterft Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp291>sp070-390": {
+  "route": "soortkaart Grote Pieper: knop \"Foto ontbreekt Vergelijk met Veldleeuwerik Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp070",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Veldleeuwerik Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Grote PieperAnthus richardi",
+   "VeldleeuwerikAlauda arvensis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Pieper Veldleeuwerik Houding en poten Rechtop, lange poten Gedrongen, korte poten Kop Geen kuif, lange snavel, lichte teugel Stompe kuif, korte forse snavel Geluid Explosieve, musachtige roep die wegsterft Langdurige zang in zangvlucht Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Pieper Veldleeuwerik Houding en poten Rechtop, lange poten Gedrongen, korte poten Kop Geen kuif, lange snavel, lichte teugel Stompe kuif, korte forse snavel Geluid Explosieve, musachtige roep die wegsterft Langdurige zang in zangvlucht Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Pieper Veldleeuwerik Houding en poten Rechtop, lange poten Gedrongen, korte poten Kop Geen kuif, lange snavel, lichte teugel Stompe kuif, korte forse snavel Geluid Explosieve, musachtige roep die wegsterft Langdurige zang in zangvlucht Meer gecontroleerde kenmerken",
+    "rijen": 8
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Grote Pieper Veldleeuwerik Houding en poten Rechtop, lange poten Gedrongen, korte poten Kop Geen kuif, lange snavel, lichte teugel Stompe kuif, korte forse snavel Geluid Explosieve, musachtige roep die wegsterft Langdurige zang in zangvlucht De Grote Pieper hoor je vaak eerder dan je hem ziet; buiten de najaarstrek is hij zeer onwaarschijnlijk.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Veldkenmerken Kenmerk Grote Pieper Veldleeuwerik Houding en poten Rechtop, lange poten Gedrongen, korte poten Kop Geen kuif, lange snavel, lichte teugel Stompe kuif, korte forse snavel Geluid Explosieve, musachtige roep die wegsterft Langdurige zang in zangvlucht De Grote Pieper hoor je vaak eerder dan je hem ziet; buiten de najaarstrek is hij zeer onwaarschijnlijk.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Grote Pieper Anthus richardi i Veldleeuwerik Alauda arvensis Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grote Pieper Veldleeuwerik Houding en poten Rechtop, lange poten Gedrongen, korte poten Kop Geen kuif, lange snavel, lichte teugel Stompe kuif, korte forse snavel Geluid Explosieve, musachtige roep die wegsterft Langdurige zang in zangvlucht Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

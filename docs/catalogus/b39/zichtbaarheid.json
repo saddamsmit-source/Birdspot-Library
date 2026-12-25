@@ -1,0 +1,90 @@
+{
+ "sp067-320": {
+  "getoetst": 28,
+  "niet_zichtbaar": [
+   "life.voice",
+   "profiel.voice.0",
+   "profiel.voice.1"
+  ],
+  "onterecht_zichtbaar": []
+ },
+ "sp068-320": {
+  "getoetst": 32,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": []
+ },
+ "sp069-320": {
+  "getoetst": 28,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": []
+ },
+ "sp070-320": {
+  "getoetst": 28,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": []
+ },
+ "sp071-320": {
+  "getoetst": 16,
+  "niet_zichtbaar": [
+   "status"
+  ],
+  "onterecht_zichtbaar": []
+ },
+ "sp072-320": {
+  "getoetst": 27,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": []
+ },
+ "sp067-390": {
+  "getoetst": 28,
+  "niet_zichtbaar": [
+   "life.voice",
+   "profiel.voice.0",
+   "profiel.voice.1"
+  ],
+  "onterecht_zichtbaar": []
+ },
+ "sp068-390": {
+  "getoetst": 32,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": []
+ },
+ "sp069-390": {
+  "getoetst": 28,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": []
+ },
+ "sp070-390": {
+  "getoetst": 28,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": []
+ },
+ "sp071-390": {
+  "getoetst": 16,
+  "niet_zichtbaar": [
+   "status"
+  ],
+  "onterecht_zichtbaar": []
+ },
+ "sp072-390": {
+  "getoetst": 27,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": []
+ }
+}

@@ -448,10 +448,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Taigaboomkruiper",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/taigaboomkruiper",
-   "edition": "online soortpagina, geraadpleegd 10-11-2026",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B39)",
    "scope": "Nederland",
    "confirms": "lengte, vleugelpatroon (bakje, steiler oplopend), witte wenkbrauw en onderdelen bij de nominaat, korte snavel bij kortsnavelvorm, roep 'sriee', zang dalend, leefgebied, broedgegevens, trek en status in Nederland",
-   "checked": "2026-11-10",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -701,10 +701,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming Nederland — Witte Kwikstaart",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/witte-kwikstaart",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B39)",
    "scope": "Nederland",
-   "confirms": "kleed, vlucht, roep, lengte, broeden, voedsel en voorkomen",
-   "checked": "2026-11-11",
+   "confirms": "kleed, vlucht, zang, roep, lengte 16,5–19 cm, nest, broeden, voedsel, aantallen, trek, trend",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -712,10 +712,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming Nederland — Veldleeuwerik",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/veldleeuwerik",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B39)",
    "scope": "Nederland",
-   "confirms": "kleed, vlucht, zang, maten, broeden en trek",
-   "checked": "2026-11-11",
+   "confirms": "kleed, vlucht, zang, lengte 16–18 cm, spanwijdte 30–36 cm, voedsel, broeden, leefgebied, aantallen, trek, trend",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -723,10 +723,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming Nederland — Boomleeuwerik",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/boomleeuwerik",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B39)",
    "scope": "Nederland",
-   "confirms": "korte staart, lichte wenkbrauwen, roep en zang",
-   "checked": "2026-11-11",
+   "confirms": "lengte 13,5–15 cm, korte staart, wenkbrauw, wang, vleugelvlekje, zang, roep, broeden, leefgebied, aantallen, trek",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -822,10 +822,10 @@ const DATA = {
    "register": "nieuwe soortreferentie",
    "label": "Sovon Vogelonderzoek Nederland — Veldleeuwerik",
    "url": "https://stats.sovon.nl/stats/soort/9760",
-   "edition": "Online geraadpleegd 17-11-2026",
+   "edition": "online bron, opgeslagen kopie van 20-10-2026, geraadpleegd 25-12-2026 (B39)",
    "scope": "Nederland, nestonderzoek",
-   "confirms": "eileg, broedduur, nestjongenperiode en broedsels",
-   "checked": "2026-11-17",
+   "confirms": "aantallen, broed- en wintertrend, Rode Lijst, verspreiding, broedbiologie, trek",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -1427,10 +1427,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming Nederland — Graspieper",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/graspieper",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B39)",
    "scope": "Nederland",
-   "confirms": "herkenning, vluchtroep, lengte, leefgebied en trek",
-   "checked": "2026-11-19",
+   "confirms": "herkenning, zang, roep, lengte 14–15 cm, voedsel, broeden, leefgebied, aantallen, trek, trend",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -1448,11 +1448,11 @@ const DATA = {
   "BZH_GRAS": {
    "register": "nieuwe soortreferentie",
    "label": "Blasco-Zumeta & Heinze — Meadow Pipit",
-   "url": "https://www.blascozumeta.com/specie_files/10110_Anthus_pratensis_E.pdf",
-   "edition": "Online PDF, 4 pagina’s; R21 hercontrole 19-11-2026",
+   "url": "https://www.blascozumeta.com/specie_files/10110_ENG_Anthus_pratensis_aranzadi.pdf",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B39)",
    "scope": "Europa",
-   "confirms": "geslacht, lengte, leeftijddetails en vergelijking met Boompieper",
-   "checked": "2026-11-19",
+   "confirms": "lengte 14–15 cm, geslachten gelijk, leeftijd, rui, onderscheid met Boompieper",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Javier Blasco-Zumeta & Gerd-Michael Heinze",
    "previousURL": "https://blascozumeta.wimbitek.com/specie_files/10110_ENG_Anthus_pratensis_aranzadi.pdf"
@@ -1472,10 +1472,10 @@ const DATA = {
    "register": "nieuwe soortreferentie",
    "label": "Sovon — Graspieper",
    "url": "https://stats.sovon.nl/stats/soort/10110",
-   "edition": "Online geraadpleegd 11-11-2026",
+   "edition": "online bron, opgeslagen kopie van 21-10-2026, geraadpleegd 25-12-2026 (B39)",
    "scope": "Nederland",
-   "confirms": "broedvogel, wintergast, doortrekker en Rode Lijst",
-   "checked": "2026-11-19",
+   "confirms": "aantallen, broed- en wintertrend, Rode Lijst, verspreiding, broedbiologie, trek",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -2374,10 +2374,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Gele Kwikstaart",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/gele-kwikstaart",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B39)",
    "scope": "Nederland",
-   "confirms": "Herkenning, habitat, leefwijze en voorkomen",
-   "checked": "2026-11-12",
+   "confirms": "kleed, zang, roep, lengte 15–16 cm, voedsel, broeden, leefgebied, aantallen, trek, trend",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -2429,10 +2429,10 @@ const DATA = {
    "register": "nieuw",
    "label": "Sovon — Gele Kwikstaart",
    "url": "https://stats.sovon.nl/stats/soort/10171/",
-   "edition": "Online geraadpleegd 17-11-2026",
+   "edition": "online bron, opgeslagen kopie van 23-10-2026, geraadpleegd 25-12-2026 (B39)",
    "scope": "Nederland",
-   "confirms": "Broedpopulatie 2018–2020, trend sinds 1990 en laatste twaalf jaar, Rode Lijst",
-   "checked": "2026-11-17",
+   "confirms": "aantallen, trend, Rode Lijst, verspreiding, broedbiologie, trek",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -2462,10 +2462,10 @@ const DATA = {
    "register": "BIO05",
    "label": "Blasco-Zumeta & Heinze — Western Yellow Wagtail",
    "url": "https://blascozumeta.com/specie_files/10170_ENG_Motacilla_flava_aranzadi.pdf",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B39)",
    "scope": "Iberisch referentiemateriaal",
-   "confirms": "Lengte, veldkenmerken, leeftijd en geslacht",
-   "checked": "2026-11-12",
+   "confirms": "lengte 16–17 cm, geslacht per seizoen, leeftijd, rui (ondersoort iberiae)",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Blasco-Zumeta & Heinze"
   },
@@ -4860,10 +4860,10 @@ const DATA = {
    "register": "NL07",
    "label": "Sovon — Taigaboomkruiper",
    "url": "https://stats.sovon.nl/stats/soort/14860",
-   "edition": "Online geraadpleegd 17-11-2026",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B39)",
    "scope": "Nederland",
-   "confirms": "Geen landelijke aantallen of trend (onvoldoende gegevens); broedt sinds 1993 in het uiterste zuidoosten",
-   "checked": "2026-11-17",
+   "confirms": "geen landelijke aantallen of trend (onvoldoende gegevens); broedt sinds 1993 in het uiterste zuidoosten; zang, roep en imitatie; broedbiologie",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -4871,10 +4871,10 @@ const DATA = {
    "register": "NL07",
    "label": "Sovon — Witte Kwikstaart",
    "url": "https://stats.sovon.nl/stats/soort/10201",
-   "edition": "Online geraadpleegd 17-11-2026",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B39)",
    "scope": "Nederland",
-   "confirms": "Trend broedvogel sinds 1990 en winteraanwezigheid",
-   "checked": "2026-11-17",
+   "confirms": "aantallen, trend, verspreiding, broedbiologie, trek en overwintering",
+   "checked": "2026-12-25",
    "certainty": "middel",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -6571,6 +6571,50 @@ const DATA = {
    "checked": "2026-12-25",
    "certainty": "middel",
    "publisher": "ANWB Vogelgids (uitgever volgens colofon nog vast te leggen)"
+  },
+  "BZH_TAIGA": {
+   "register": "EU07",
+   "label": "Blasco-Zumeta & Heinze — Taigaboomkruiper",
+   "url": "https://www.blascozumeta.com/specie_files/14860_ENG_Certhia_familiaris_aranzadi.pdf",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B39)",
+   "scope": "Europa",
+   "confirms": "lengte 11–13 cm, geslachten gelijk, leeftijd, onderscheid met Boomkruiper",
+   "checked": "2026-12-25",
+   "certainty": "hoog",
+   "publisher": "Blasco-Zumeta & Heinze"
+  },
+  "BZH_WKW": {
+   "register": "EU07",
+   "label": "Blasco-Zumeta & Heinze — Witte Kwikstaart",
+   "url": "https://www.blascozumeta.com/specie_files/10200_ENG_Motacilla_alba_aranzadi.pdf",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B39)",
+   "scope": "Europa",
+   "confirms": "lengte 16–19 cm, geslacht per seizoen, leeftijd, winterkleed, rui",
+   "checked": "2026-12-25",
+   "certainty": "hoog",
+   "publisher": "Blasco-Zumeta & Heinze"
+  },
+  "BZH_VLL": {
+   "register": "EU07",
+   "label": "Blasco-Zumeta & Heinze — Veldleeuwerik",
+   "url": "https://www.blascozumeta.com/specie_files/09760_ENG_Alauda_arvensis_aranzadi.pdf",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B39)",
+   "scope": "Europa",
+   "confirms": "lengte 16–18 cm, geslachten gelijk, leeftijd, kuif en staart",
+   "checked": "2026-12-25",
+   "certainty": "hoog",
+   "publisher": "Blasco-Zumeta & Heinze"
+  },
+  "NABU_TAIGA": {
+   "register": "EU",
+   "label": "NABU — Waldbaumläufer (Taigaboomkruiper)",
+   "url": "https://www.nabu.de/natur-und-artenwissen/voegel/vogelportraets/waldbaumlaeufer",
+   "edition": "online bron, opgeslagen kopie van 15-12-2026, geraadpleegd 25-12-2026 (B39)",
+   "scope": "Duitsland",
+   "confirms": "lengte 12–13 cm, wenkbrauw, snavel, achterteen, vleugelveld, zang, roep",
+   "checked": "2026-12-25",
+   "certainty": "hoog",
+   "publisher": "Naturschutzbund Deutschland"
   }
  },
  "profiles": {
@@ -11918,10 +11962,12 @@ const DATA = {
     }
    ],
    "caution": {
-    "text": "Boomkruiper en Taigaboomkruiper zijn in het veld zeer lastig; gemengde zangers komen voor. Gebruik een combinatie van vleugelpatroon, geluid en kleed.",
+    "text": "Boomkruiper en Taigaboomkruiper zijn in het veld zeer lastig. Uiterlijk, zang en roep samen geven houvast; één kenmerk alleen is riskant. Gemengde zangers en imitatie komen voor.",
     "sources": [
+     "SOV_TAIGA",
      "EB_STT",
-     "BB_STT"
+     "BB_STT",
+     "ANWB_STT"
     ]
    },
    "critical": [
@@ -11940,23 +11986,27 @@ const DATA = {
      "sources": [
       "VB_TAIGA",
       "BG_STT",
-      "EB_STT"
+      "EB_STT",
+      "BZH_TAIGA",
+      "NABU_TAIGA"
      ]
     },
     {
      "feature": "Zang en roep",
      "where": "Geluid",
-     "this": "Roep dun en ijl 'sriee'; zang begint hoog en daalt twee keer",
-     "other": "Boomkruiper: doordringend 'tuut'; zang stijgend",
+     "this": "Roep dun en ijl 'sriee'. Zang doorgaans 2–3 seconden, hoog beginnend, dalend en met een triller aan het eind",
+     "other": "Boomkruiper: doordringend 'tuut'. Zang doorgaans 1–2 seconden met een regelmatig ritme, ongeveer gelijk of stijgend van toon",
      "vs": [
       "sp066"
      ],
      "reliability": "ondersteunend",
-     "conditions": "Typisch, volledig geluid",
-     "exceptions": "Gemengde zang en geleerde zang van de andere soort komen voor",
-     "supporting": "Vleugelpatroon",
+     "conditions": "Een volledige, typische strofe; liefst meerdere",
+     "exceptions": "Vogels kunnen elkaars zang overnemen of mengen. Zang of roep alleen is daarom nooit genoeg",
+     "supporting": "Vleugelpatroon en wenkbrauw op een scherpe foto",
      "sources": [
+      "ANWB_STT",
       "VB_TAIGA",
+      "SOV_TAIGA",
       "NAT_STT",
       "BB_STT"
      ]
@@ -11964,19 +12014,21 @@ const DATA = {
     {
      "feature": "Flanken en wenkbrauw",
      "where": "Onderzijde en kop",
-     "this": "Witte flanken; lange, spierwitte wenkbrauw",
+     "this": "Vaak wittere onderzijde; lange, duidelijke witte wenkbrauw tot in de nek",
      "other": "Boomkruiper: bruinere flanken, kortere en minder contrastrijke wenkbrauw",
      "vs": [
       "sp066"
      ],
      "reliability": "ondersteunend",
      "conditions": "Goed licht",
-     "exceptions": "Vooral de nominaat; de kortsnavelvorm is minder wit",
+     "exceptions": "Vooral de nominaat is spierwit; de kortsnavelvorm is minder wit en lichtbruine flanken zijn ook beschreven",
      "supporting": "Vleugelpatroon",
      "sources": [
       "VB_TAIGA",
       "NAT_STT",
-      "EB_STT"
+      "EB_STT",
+      "BZH_TAIGA",
+      "NABU_TAIGA"
      ]
     }
    ],
@@ -12001,36 +12053,77 @@ const DATA = {
     },
     {
      "topic": "geslacht",
-     "text": "Geslachten gelijk; Aviandra toont geen geslachtslabels.",
+     "text": "Mannetje en vrouwtje hebben hetzelfde verenkleed.",
      "sources": [
-      "VB_TAIGA"
+      "BZH_TAIGA"
      ]
+    },
+    {
+     "text": "De snavel is korter, de achternagel langer en de handpenprojectie langer dan bij Boomkruiper. Dat is vrijwel alleen op een zeer scherpe foto te beoordelen.",
+     "sources": [
+      "BZH_TAIGA",
+      "NABU_TAIGA"
+     ],
+     "topic": "bouw"
+    },
+    {
+     "text": "Een jonge vogel is boven meer gevlekt en heeft een wittere borst. Na de rui is de leeftijd aan het kleed heel moeilijk te zien.",
+     "sources": [
+      "BZH_TAIGA"
+     ],
+     "topic": "leeftijd"
     }
    ],
    "voice": [
     {
-     "kind": "roep",
-     "text": "Dun en ijl 'sriee'.",
+     "text": "Dun, hoog en langgerekt 'sriee'.",
      "sources": [
-      "VB_TAIGA"
-     ]
+      "VB_TAIGA",
+      "SOV_TAIGA",
+      "NABU_TAIGA"
+     ],
+     "kind": "roep"
     },
     {
-     "kind": "zang",
-     "text": "Begint hoog en daalt twee keer.",
+     "text": "Doorgaans 2–3 seconden, hoog beginnend en dalend, met een triller aan het eind. Vrij zacht.",
      "sources": [
-      "VB_TAIGA"
-     ]
+      "ANWB_STT",
+      "VB_TAIGA",
+      "SOV_TAIGA",
+      "NABU_TAIGA"
+     ],
+     "kind": "zang"
     }
    ],
    "basis": {
-    "size": {
-     "text": "Vogelbescherming noemt een lichaamslengte van 12,5 cm. MME noemt 12–13 cm lengte en 17–21 cm spanwijdte.",
-     "sources": [
-      "VB_TAIGA",
-      "MME_TAIGA"
-     ]
-    }
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 12–13 cm",
+      "values": [
+       {
+        "source": "BZH_TAIGA",
+        "min": 11,
+        "max": 13
+       },
+       {
+        "source": "NABU_TAIGA",
+        "min": 12,
+        "max": 13
+       }
+      ],
+      "excluded": [
+       {
+        "source": "VB_TAIGA",
+        "min": 12.5,
+        "max": 12.5,
+        "reason": "Losse maat zonder bereik; dient als broncontext (kwaliteitsnorm §1.1) en ligt binnen de band."
+       }
+      ],
+      "note": "Twee uitgevers met een bereik; gemiddeld 11,5–13 cm. Vogelbescherming geeft alleen 12,5 cm."
+     }
+    ]
    },
    "habitat": [
     {
@@ -12073,17 +12166,40 @@ const DATA = {
      ]
     },
     {
-     "kind": "broeden",
-     "text": "Eileg april–juni, meestal 5–6 eieren; broedduur 13–15 dagen, jongen vliegvlug na 17–18 dagen.",
+     "text": "De eileg loopt van begin april tot eind juni, vooral van half april tot begin mei; een of twee broedsels van meestal 5–6 eieren. Broedduur 13–15 dagen, jongen 17–18 dagen in het nest.",
      "sources": [
-      "VB_TAIGA"
+      "VB_TAIGA",
+      "SOV_TAIGA"
+     ],
+     "kind": "broeden"
+    }
+   ],
+   "discrepancies": [
+    {
+     "field": "imitatie van zang",
+     "app": "Noemt imitatie en menging zonder richting",
+     "source": "Sovon: Taigaboomkruiper imiteert soms de zang van Boomkruiper, niet andersom. ANWB Vogelgids: beide soorten kunnen elkaars zang imiteren. British Birds beschrijft mengzangers en imitatoren onder Boomkruipers.",
+     "sources": [
+      "SOV_TAIGA",
+      "ANWB_STT",
+      "BB_STT"
+     ]
+    },
+    {
+     "field": "flanken",
+     "app": "Vaak wittere onderzijde",
+     "source": "Vogelbescherming beschrijft bij de nominaat spierwitte onderdelen tot achter de poten; Blasco-Zumeta & Heinze noemt lichtbruine flanken. Ondersoort en licht kunnen dit verschil verklaren.",
+     "sources": [
+      "VB_TAIGA",
+      "BZH_TAIGA"
      ]
     }
    ],
-   "discrepancies": [],
    "open": [
     "De hoofdfoto en het aanvullende zijaanzicht hebben een bronbevestigde soortnaam. Welke ondersoort zij tonen staat open.",
-    "Afzonderlijke bronbevestigde foto’s van een juveniel en een vogel in vrije vlucht ontbreken."
+    "Afzonderlijke bronbevestigde foto’s van een juveniel en een vogel in vrije vlucht ontbreken.",
+    "ANWB Vogelgids: alleen de zang is via de passage over Boomkruiper vastgelegd; de eigen soortpagina is nog niet gelezen.",
+    "Spanwijdte en gewicht: geen bereik in de voor B39 gelezen bronnen; niet zichtbaar."
    ]
   },
   "sp095": {
@@ -14557,15 +14673,17 @@ const DATA = {
    ],
    "detail": [
     {
-     "text": "Jonge vogels ogen valer en hebben veel wit op de kop.",
+     "text": "Jonge vogels zijn valer, met veel wit op de kop, een lichte keel en een grijsbruine borstband. Aan dit kleed is het geslacht niet te zien.",
      "sources": [
-      "VB_WKW"
+      "VB_WKW",
+      "BZH_WKW"
      ],
      "topic": "leeftijd"
     },
     {
-     "text": "Bij vrouwtjes in prachtkleed is de koptekening vaak minder scherp begrensd.",
+     "text": "In prachtkleed loopt het zwart op de kruin bij het mannetje door tot in de nek. Het vrouwtje heeft minder zwart op de kruin en soms lichte veren in de keel.",
      "sources": [
+      "BZH_WKW",
       "VB_WKW_RKW"
      ],
      "topic": "geslacht"
@@ -14576,70 +14694,129 @@ const DATA = {
       "VB_WKW"
      ],
      "topic": "vlucht"
+    },
+    {
+     "text": "In winterkleed is de kruin grijzer en de keel wit, met alleen een donkere borstband.",
+     "sources": [
+      "BZH_WKW"
+     ],
+     "topic": "kleed"
     }
    ],
    "voice": [
     {
-     "text": "De gebruikelijke roep is kort en scherp.",
+     "text": "Schel \"tsi-tsick\"; in het territorium een vloeiend \"tsji-liét\".",
      "sources": [
       "VB_WKW"
      ],
      "kind": "roep"
+    },
+    {
+     "text": "Kan langdurig en gevarieerd zingen.",
+     "sources": [
+      "VB_WKW"
+     ],
+     "kind": "zang"
     }
    ],
    "basis": {
-    "size": {
-     "text": "Vogelbescherming noemt 16,5–19 cm lengte.",
-     "sources": [
-      "VB_WKW"
-     ]
-    }
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 16–19 cm",
+      "values": [
+       {
+        "source": "VB_WKW",
+        "min": 16.5,
+        "max": 19
+       },
+       {
+        "source": "BZH_WKW",
+        "min": 16,
+        "max": 19
+       }
+      ],
+      "note": "Twee uitgevers met een bereik; gemiddeld 16,25–19 cm."
+     }
+    ]
    },
    "habitat": [
     {
-     "text": "Open terreinen, onder meer erven, oevers, graslanden en plekken in bebouwd gebied.",
+     "text": "Open land met insecten, vooral op het platteland: erven, akkers, grasland en oevers, maar ook parken, dorpen en industrieterreinen.",
      "sources": [
-      "VB_WKW"
+      "VB_WKW",
+      "SOV_WKW"
      ],
      "kind": "nederland"
     }
    ],
    "status": [
     {
-     "text": "Broedvogel en doortrekker in Nederland. Een klein aantal vogels overwintert hier.",
+     "text": "Een van de meest verspreide broedvogels, ook doortrekker. In zachte winters overwinteren kleine aantallen, vooral in de zuidelijke helft.",
      "sources": [
-      "VB_WKW_RKW"
+      "SOV_WKW",
+      "VB_WKW"
      ],
      "kind": "voorkomen"
     },
     {
-     "kind": "trend",
-     "text": "Vogelbescherming: 70.000–110.000 broedparen (2018–2020). Sovon: sinds 1990 een significante afname met grote regionale verschillen; in de winter kleine aantallen, vooral in zachte winters.",
+     "text": "70.000–110.000 broedparen (2018–2020); in de winter 2.000–8.000 vogels (2012/13–2014/15); 10.000–50.000 doortrekkers (2007/08–2011/12).",
      "sources": [
-      "VB_WKW",
+      "SOV_WKW",
+      "VB_WKW"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Neemt als broedvogel sinds 1990 af, ook in de laatste twaalf jaar: minder dan 5% per jaar, met grote regionale verschillen.",
+     "sources": [
       "SOV_WKW"
-     ]
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "text": "Zoekt vooral lopend op de grond naar insecten.",
+     "text": "Zoekt lopend op de grond naar muggen, vliegen, libellen, vlinders en hun larven, ook achter de ploeg en tussen vee.",
      "sources": [
       "VB_WKW"
      ],
      "kind": "voedsel"
     },
     {
-     "text": "Broedt onder meer bij gebouwen en onder bruggen.",
+     "text": "Nestelt vaak op of in gebouwen en onder bruggen. De eileg loopt van begin april tot half juli; meestal 4–6 eieren, twee tot drie broedsels.",
      "sources": [
+      "SOV_WKW",
       "VB_WKW"
      ],
      "kind": "broeden"
+    },
+    {
+     "text": "Trekt vooral van half september tot half oktober weg, via het Iberisch schiereiland naar Marokko. Terug vanaf eind februari of maart.",
+     "sources": [
+      "SOV_WKW",
+      "VB_WKW"
+     ],
+     "kind": "trek"
     }
    ],
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "field": "trend",
+     "app": "Toont de Sovon-trend",
+     "source": "Vogelbescherming noemt een lichte afname sinds 1990 en de laatste jaren stabiel; Sovon meldt ook in de laatste twaalf jaar een significante afname. Sovon is leidend.",
+     "sources": [
+      "VB_WKW",
+      "SOV_WKW"
+     ]
+    }
+   ],
    "open": [
-    "Afzonderlijke mannetjes-, vrouwtjes- en juvenielenfoto’s en lokale gidsaudio ontbreken. De bestaande foto’s krijgen geen nieuw leeftijds- of geslachtslabel."
+    "Afzonderlijke mannetjes-, vrouwtjes- en juvenielenfoto’s en lokale gidsaudio ontbreken. De bestaande foto’s krijgen geen nieuw leeftijds- of geslachtslabel.",
+    "Broedsels: Vogelbescherming één tot twee, Sovon twee tot drie; broedperiode: april–augustus en eileg begin april–half juli. De app volgt Sovon.",
+    "Juveniele kop: Vogelbescherming veel wit, Blasco-Zumeta & Heinze dof grijs.",
+    "Spanwijdte en gewicht: geen bereik in de voor B39 gelezen bronnen; niet zichtbaar."
    ]
   },
   "sp070": {
@@ -14710,6 +14887,20 @@ const DATA = {
       "VB_VLL"
      ],
      "topic": "vlucht"
+    },
+    {
+     "text": "Mannetje en vrouwtje hebben hetzelfde verenkleed.",
+     "sources": [
+      "BZH_VLL"
+     ],
+     "topic": "geslacht"
+    },
+    {
+     "text": "Een jonge vogel heeft duidelijke lichte randen aan de vleugeldekveren. Na de rui is de leeftijd niet meer aan het kleed te zien.",
+     "sources": [
+      "BZH_VLL"
+     ],
+     "topic": "leeftijd"
     }
    ],
    "voice": [
@@ -14722,18 +14913,33 @@ const DATA = {
     }
    ],
    "basis": {
-    "size": {
-     "text": "Vogelbescherming noemt 16–18 cm lengte en 30–36 cm spanwijdte.",
-     "sources": [
-      "VB_VLL"
-     ]
-    }
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 16–18 cm",
+      "values": [
+       {
+        "source": "VB_VLL",
+        "min": 16,
+        "max": 18
+       },
+       {
+        "source": "BZH_VLL",
+        "min": 16,
+        "max": 18
+       }
+      ],
+      "note": "Twee uitgevers met hetzelfde bereik."
+     }
+    ]
    },
    "habitat": [
     {
-     "text": "Open landschappen zoals grasland, akkers, duinen en heide.",
+     "text": "Open landschappen zoals akkers, grasland, duinen en heide; de heide in Noord-Nederland is een bolwerk. Buiten de broedtijd vooral op stoppelvelden.",
      "sources": [
-      "VB_VLL"
+      "VB_VLL",
+      "SV_VLL"
      ],
      "kind": "nederland"
     }
@@ -14747,17 +14953,25 @@ const DATA = {
      "kind": "voorkomen"
     },
     {
-     "kind": "trend",
-     "text": "Sovon: 34.000–44.000 broedparen (2018–2020); sinds 1990 een significante afname, in de laatste twaalf jaar geen significante verandering; Rode Lijst: gevoelig. Vogelbescherming: ongeveer 95% afname sinds de jaren zeventig.",
+     "text": "34.000–44.000 broedparen (2018–2020); in de winter 10.000–40.000 vogels (2012/13–2014/15); 50.000–200.000 doortrekkers (2007/08–2011/12). Rode Lijst: gevoelig.",
      "sources": [
       "SV_VLL",
       "VB_VLL"
-     ]
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1990 een afname van minder dan 5% per jaar, in de laatste twaalf jaar geen significante verandering. Sinds de jaren zeventig is ongeveer 95% verdwenen. Wintervogels nemen sinds 1980 af.",
+     "sources": [
+      "SV_VLL",
+      "VB_VLL"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "text": "Nestelt op de grond. Sovon noemt 12–13 dagen broedduur en 11 dagen nestjongenperiode. Uit het nest stappen en kunnen vliegen zijn verschillende momenten.",
+     "text": "Nestelt op de grond, meestal met twee broedsels. De eileg loopt van half april tot begin juli. Broedduur 12–13 dagen; de jongen verlaten het nest al voordat ze kunnen vliegen.",
      "sources": [
       "SV_VLL",
       "VB_VLL"
@@ -14770,13 +14984,21 @@ const DATA = {
       "VB_VLL"
      ],
      "kind": "voedsel"
+    },
+    {
+     "text": "De najaarstrek valt vooral in oktober, de voorjaarstrek van eind januari tot eind maart.",
+     "sources": [
+      "SV_VLL",
+      "VB_VLL"
+     ],
+     "kind": "trek"
     }
    ],
    "discrepancies": [
     {
      "field": "broedduur en nestjongenperiode",
      "app": "Sovon: 12–13 dagen broedduur en 11 dagen in het nest",
-     "source": "Vogelbescherming noemt ongeveer twee weken broeden en ongeveer acht dagen in het nest. De kaart volgt Sovon voor de Nederlandse nestgegevens.",
+     "source": "Vogelbescherming noemt ongeveer twee weken broeden en acht dagen in het nest. Sovon geeft 12–13 dagen broeden en 11 dagen in het nest, maar noemt elders op dezelfde pagina 8–9 dagen in het nest. De kaart volgt het Sovon-overzicht.",
      "sources": [
       "SV_VLL",
       "VB_VLL"
@@ -14784,7 +15006,9 @@ const DATA = {
     }
    ],
    "open": [
-    "Een afzonderlijke juvenielenfoto en lokale gidsaudio ontbreken. De bestaande foto’s bevestigen geen geslacht."
+    "Een afzonderlijke juvenielenfoto en lokale gidsaudio ontbreken. De bestaande foto’s bevestigen geen geslacht.",
+    "Start: Vogelbescherming vanaf eind maart, Sovon eileg vanaf half april; broedsels: twee tot drie en meestal twee. De app volgt Sovon.",
+    "Spanwijdte 30–36 cm: alleen Vogelbescherming; blijft zichtbaar volgens kwaliteitsnorm §1.1. Gewicht: geen bereik; niet zichtbaar."
    ]
   },
   "sp077": {
@@ -17273,17 +17497,30 @@ const DATA = {
     }
    ],
    "basis": {
-    "size": {
-     "text": "Lichaamslengte 14–15 cm.",
-     "sources": [
-      "VB_GRAS",
-      "BZH_GRAS"
-     ]
-    }
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 14–15 cm",
+      "values": [
+       {
+        "source": "VB_GRAS",
+        "min": 14,
+        "max": 15
+       },
+       {
+        "source": "BZH_GRAS",
+        "min": 14,
+        "max": 15
+       }
+      ],
+      "note": "Twee uitgevers met hetzelfde bereik."
+     }
+    ]
    },
    "habitat": [
     {
-     "text": "Open terrein met korte begroeiing, onder meer duin, heide en kwelders. Buiten de broedtijd ook op vochtige graslanden en akkers.",
+     "text": "Open terrein met korte begroeiing. Het talrijkst in de duinen; ook op heide, kwelders, hoogveen en in boerenland met sloten en dijken. Buiten de broedtijd ook op vochtig grasland en akkers.",
      "sources": [
       "VB_GRAS"
      ],
@@ -17292,7 +17529,7 @@ const DATA = {
    ],
    "status": [
     {
-     "text": "Broedvogel, doortrekker en wintergast. Een groot deel van de Nederlandse broedvogels trekt na het broedseizoen weg. Op de Nederlandse Rode Lijst van broedvogels: Gevoelig.",
+     "text": "Broedvogel, doortrekker en wintergast. Een groot deel van de Nederlandse broedvogels trekt na het broedseizoen weg; wintervogels komen vermoedelijk vooral uit Scandinavië. Rode Lijst: gevoelig.",
      "sources": [
       "SOV_GRAS",
       "VB_GRAS"
@@ -17300,7 +17537,15 @@ const DATA = {
      "kind": "voorkomen"
     },
     {
-     "text": "De Nederlandse broedpopulatie nam in de laatste twaalf jaar volgens Sovon af. Over de periode vanaf 1990 is geen significante verandering vastgesteld.",
+     "text": "62.000–90.000 broedparen (2018–2020); in de winter 20.000–50.000 vogels (2012/13–2014/15); 50.000–200.000 doortrekkers (2007/08–2011/12).",
+     "sources": [
+      "SOV_GRAS",
+      "VB_GRAS"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Broedvogels: sinds 1990 geen significante verandering, in de laatste twaalf jaar een afname van minder dan 5% per jaar. Bij wintervogels is geen significante verandering vastgesteld.",
      "sources": [
       "SOV_GRAS"
      ],
@@ -17309,15 +17554,47 @@ const DATA = {
    ],
    "life": [
     {
-     "text": "Zoekt lopend naar insecten en andere kleine ongewervelden. Buiten de broedtijd eet de soort ook zaden.",
+     "text": "Zoekt lopend naar insecten en spinnen, vooral langpootmuggen en vliegen. Buiten de broedtijd ook zaden.",
      "sources": [
       "VB_GRAS"
      ],
      "kind": "voedsel"
+    },
+    {
+     "text": "Nestelt goed verborgen op de grond. De eileg loopt van half april tot eind juli, vooral in mei; meestal 4–6 eieren.",
+     "sources": [
+      "SOV_GRAS",
+      "VB_GRAS"
+     ],
+     "kind": "broeden"
+    },
+    {
+     "text": "De najaarstrek piekt van eind september tot half oktober, de voorjaarstrek half april.",
+     "sources": [
+      "SOV_GRAS",
+      "VB_GRAS"
+     ],
+     "kind": "trek"
     }
    ],
-   "discrepancies": [],
-   "open": []
+   "discrepancies": [
+    {
+     "field": "trend",
+     "app": "Toont de Sovon-trend",
+     "source": "Vogelbescherming noemt een afname over tientallen jaren; Sovon ziet sinds 1990 geen significante verandering en alleen in de laatste twaalf jaar een afname. Sovon is leidend.",
+     "sources": [
+      "VB_GRAS",
+      "SOV_GRAS"
+     ]
+    }
+   ],
+   "open": [
+    "Eieren: Vogelbescherming 4–5, Sovon meestal 4–6; broedduur ongeveer 13 en 11–15 dagen. De app volgt Sovon.",
+    "Broedsels: Vogelbescherming twee; Sovon noemt op dezelfde pagina één tot drie én twee. De app toont twee.",
+    "Broedperiode: Vogelbescherming eind maart tot augustus, Sovon eileg half april tot eind juli; de app volgt Sovon.",
+    "Het juveniele kleed is in de voor B39 gelezen bronnen niet apart beschreven.",
+    "Spanwijdte en gewicht: geen bereik in de voor B39 gelezen bronnen; niet zichtbaar."
+   ]
   },
   "sp078": {
    "summary": {
@@ -20978,17 +21255,16 @@ const DATA = {
    ],
    "detail": [
     {
-     "text": "Een volwassen vrouwtje is doorgaans valer dan een mannetje in broedkleed. Intensiteit en koptekening variëren per vorm en individu; vrouwtjes van Gele, Noordse en Engelse Kwikstaart zijn vaak niet met zekerheid te scheiden.",
+     "text": "Een volwassen vrouwtje is doffer dan een mannetje in broedkleed, met een grijsbruine kruin en een vuilwitte wenkbrauw. Kleur en koptekening variëren per vorm; vrouwtjes van Gele, Noordse en Engelse Kwikstaart zijn vaak niet met zekerheid te scheiden.",
      "sources": [
       "BZH_GELE_KWIKSTAART",
       "VB_ENGELSE_KWIK",
-      "VB_GELE_KWIKSTAART",
       "VB_NOORDSE_KWIK"
      ],
      "topic": "geslacht"
     },
     {
-     "text": "Vers juveniel kleed kan lichte vleugelstrepen en donkere vlekken op de bovenborst tonen.",
+     "text": "Vers juveniel kleed kan lichte vleugelstrepen en een smalle donkere band hoog op de borst tonen. Eerstejaars vogels kunnen in het najaar vrijwel zonder geel zijn.",
      "sources": [
       "BZH_GELE_KWIKSTAART"
      ],
@@ -20997,11 +21273,18 @@ const DATA = {
    ],
    "voice": [
     {
-     "text": "Laat onder meer een korte, scherpe roep horen bij het overvliegen.",
+     "text": "Hoog, oplopend \"tswie\", vaak in vlucht.",
      "sources": [
       "VB_GELE_KWIKSTAART"
      ],
      "kind": "roep"
+    },
+    {
+     "text": "Een triller.",
+     "sources": [
+      "VB_GELE_KWIKSTAART"
+     ],
+     "kind": "zang"
     }
    ],
    "basis": {
@@ -21022,16 +21305,16 @@ const DATA = {
         "max": 17
        }
       ],
-      "note": "Afgeronde onder- en bovengrens op basis van de twee bronwaarden. Een bron met één maat telt als gelijke onder- en bovengrens."
+      "note": "Twee uitgevers met een bereik; gemiddeld 15,5–16,5 cm."
      }
     ]
    },
    "habitat": [
     {
-     "text": "Open grasland en akkers. Foerageert ook op kort gras en in de buurt van grazend vee.",
+     "text": "Het talrijkst in open akkerland op klei, ook in bollenvelden. Uit graslanden als broedvogel grotendeels verdwenen; zoekt daar nog wel voedsel tussen vee.",
      "sources": [
-      "VB_GELE_KWIKSTAART",
-      "SOV_GELE_KWIKSTAART"
+      "SOV_GELE_KWIKSTAART",
+      "VB_GELE_KWIKSTAART"
      ],
      "kind": "nederland"
     }
@@ -21046,32 +21329,42 @@ const DATA = {
      "kind": "voorkomen"
     },
     {
-     "kind": "trend",
-     "text": "Sovon: 42.000–74.000 broedparen (2018–2020), sinds 1990 en in de laatste twaalf jaar een significante toename; Rode Lijst: gevoelig. Vogelbescherming noemt een afname van 50–75% sinds de jaren zestig.",
+     "text": "42.000–74.000 broedparen (2018–2020); 10.000–50.000 doortrekkers (2007/08–2011/12); in de winter hooguit enkele vogels. Rode Lijst: gevoelig.",
      "sources": [
       "SOV_GELE_KWIKSTAART",
       "VB_GELE_KWIKSTAART"
-     ]
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Neemt sinds 1990 toe, ook in de laatste twaalf jaar: minder dan 5% per jaar. Sinds de jaren zestig is de soort wel met 50–75% afgenomen.",
+     "sources": [
+      "SOV_GELE_KWIKSTAART",
+      "VB_GELE_KWIKSTAART"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "text": "Zoekt vooral insecten en andere kleine ongewervelden op of vlak boven de grond.",
+     "text": "Zoekt lopend en rennend naar kevers, vliegen, muggen, wantsen, cicaden en spinnen.",
      "sources": [
       "VB_GELE_KWIKSTAART"
      ],
      "kind": "voedsel"
     },
     {
-     "text": "Maakt een nest op de grond in dichte lage begroeiing, ook in landbouwgewassen.",
+     "text": "Nestelt goed verstopt op de grond, vaak op een kleine verhoging. De eileg loopt van eind april tot in juli, vooral in mei en begin juni; een of twee broedsels.",
      "sources": [
+      "SOV_GELE_KWIKSTAART",
       "VB_GELE_KWIKSTAART"
      ],
      "kind": "broeden"
     },
     {
-     "text": "Nederlandse vogels trekken in de nazomer en herfst naar Afrika ten zuiden van de Sahara, onder meer naar de Sahel.",
+     "text": "De meeste vogels komen in april aan. De najaarstrek loopt vooral van half augustus tot eind september. Overwintert in de Sahel.",
      "sources": [
+      "SOV_GELE_KWIKSTAART",
       "VB_GELE_KWIKSTAART"
      ],
      "kind": "trek"
@@ -21088,7 +21381,11 @@ const DATA = {
      ]
     }
    ],
-   "open": []
+   "open": [
+    "Eieren: Vogelbescherming 4–6, Sovon meestal 5–6; de app volgt Sovon.",
+    "Geslacht en leeftijd steunen op Blasco-Zumeta & Heinze, dat de Iberische ondersoort beschrijft.",
+    "Spanwijdte en gewicht: geen bereik in de voor B39 gelezen bronnen; niet zichtbaar."
+   ]
   },
   "sp075": {
    "summary": {

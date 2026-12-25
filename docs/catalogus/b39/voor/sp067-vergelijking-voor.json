@@ -1,0 +1,210 @@
+{
+ "sp067>sp066-320": {
+  "route": "soortkaart Taigaboomkruiper: knop \"Foto ontbreekt Vergelijk met Boomkruiper Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp066",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Boomkruiper Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "TaigaboomkruiperCerthia familiaris",
+   "BoomkruiperCerthia brachydactyla"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Op een stam Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Op een stam Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Taigaboomkruiper Certhia familiaris i Boomkruiper Certhia brachydactyla Wijzig soort Open soortkaart Snel verschil Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp066>sp067-320": {
+  "route": "soortkaart Boomkruiper: knop \"Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp067",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BoomkruiperCerthia brachydactyla",
+   "TaigaboomkruiperCerthia familiaris"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Op een stam Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Op een stam Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Boomkruiper Certhia brachydactyla i Taigaboomkruiper Certhia familiaris Wijzig soort Open soortkaart Snel verschil Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp067>sp066-390": {
+  "route": "soortkaart Taigaboomkruiper: knop \"Foto ontbreekt Vergelijk met Boomkruiper Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp066",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Boomkruiper Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "TaigaboomkruiperCerthia familiaris",
+   "BoomkruiperCerthia brachydactyla"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Op een stam Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Op een stam Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Taigaboomkruiper Certhia familiaris i Boomkruiper Certhia brachydactyla Wijzig soort Open soortkaart Snel verschil Kenmerk Taigaboomkruiper Boomkruiper Vleugelband Lichte baan met een inkeping en een steilere sprong. Lichte punten met een geleidelijk verloop. Flank Op deze foto lichter. De tint verschilt per ondersoort. Vaak warmer bruin. Geluid Typische zang begint hoog en daalt. De roep is vaak dunner. Typische zang stijgt. De roep is vaak doordringend. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zeer gelijkend; combinatie van kenmerken nodig Zustersoort; in het veld een van de lastigste paren",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp066>sp067-390": {
+  "route": "soortkaart Boomkruiper: knop \"Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp067",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Taigaboomkruiper Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BoomkruiperCerthia brachydactyla",
+   "TaigaboomkruiperCerthia familiaris"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Op een stam Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Op een stam Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Boomkruiper Certhia brachydactyla i Taigaboomkruiper Certhia familiaris Wijzig soort Open soortkaart Snel verschil Kenmerk Boomkruiper Taigaboomkruiper Vleugelband Lichte punten met een geleidelijk verloop. Lichte baan met een inkeping en een steilere sprong. Flank Vaak warmer bruin. Op deze foto lichter. De tint verschilt per ondersoort. Geluid Typische zang stijgt. De roep is vaak doordringend. Typische zang begint hoog en daalt. De roep is vaak dunner. Luister via Geluid op beide kaarten naar een hele zangstrofe. Vergelijk daarna de gevouwen vleugel op een scherp zijaanzicht. Mengzang komt voor. Zustersoort; in het veld een van de lastigste paren Zeer gelijkend; combinatie van kenmerken nodig",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

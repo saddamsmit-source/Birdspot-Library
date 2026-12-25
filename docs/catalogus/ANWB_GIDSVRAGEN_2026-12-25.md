@@ -1,13 +1,13 @@
-# Open vragen voor de fysieke ANWB-gids · sp001–sp066
+# Open vragen voor de fysieke ANWB-gids · sp001–sp072
 
 Stand 25-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **titel, editie en ISBN**, en per antwoord het **paginanummer** en de **exacte tekst of een foto** van de passage.
 
-- Van acht soorten is een ANWB-passage verwerkt: Blauwborst, Winterkoning, Tjiftjaf, Fluiter, Goudhaantje, Vuurgoudhaan, Boomklever en Boomkruiper (zie "Verwerkt"). Kevin las de gids en leverde de bevindingen aan; Claude heeft de pagina's niet zelf gezien. Voor de andere 58 soorten is de passage **NOT TESTED**. Van de Bosuil is alleen een fragment uit een andere ANWB-uitgave gelezen.
+- Van acht soorten is een ANWB-passage verwerkt: Blauwborst, Winterkoning, Tjiftjaf, Fluiter, Goudhaantje, Vuurgoudhaan, Boomklever en Boomkruiper (zie "Verwerkt"). Kevin las de gids en leverde de bevindingen aan; Claude heeft de pagina's niet zelf gezien. Voor de andere 64 soorten is de passage **NOT TESTED**. Van de Bosuil is alleen een fragment uit een andere ANWB-uitgave gelezen.
 - Hieronder staan alleen vragen waar de geraadpleegde bronnen een gat laten. Staat iets niet in de gids, noteer dan "niet vermeld"; dat sluit de vraag ook.
 - Een antwoord uit de gids is één uitgever. Maten hebben volgens §1.1 en KV-13 twee uitgevers met een bereik nodig.
 - **Eerst:** sectie A. Die vragen gaan over kenmerken waarmee je de soort herkent.
 
-**Teller: 83 open codes** (75 na de eerste ANWB-broncontrole, plus 5 uit B37 en 3 uit B38 na R1; B38-6 is als gidsvraag beantwoord; de lengtevraag van B37-1 is in B37-R1 vervallen). Gesloten als gidsvraag: B35-12, B36-14 en de lengtevraag van B36-1. B36-11 blijft open voor beide soorten, met een kleinere vraag.
+**Teller: 91 open codes** (75 na de eerste ANWB-broncontrole, plus 5 uit B37, 3 uit B38 na R1 en 8 uit B39; B38-6 is als gidsvraag beantwoord; de lengtevraag van B37-1 is in B37-R1 vervallen). Gesloten als gidsvraag: B35-12, B36-14 en de lengtevraag van B36-1. B36-11 blijft open voor beide soorten, met een kleinere vraag.
 
 ## Verwerkt op 25-12-2026
 
@@ -64,6 +64,12 @@ Stand 25-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **ti
 | sp064 Vuurgoudhaan *** | juveniel | Hoe duidelijk is de zwarte oogstreep bij een jonge vogel? | B38-8 |
 | sp065 Boomklever *** | juveniel | Hoe herken je een jonge vogel? | B38-9 |
 | sp066 Boomkruiper *** | juveniel | Hoe ziet een jonge vogel eruit? | B38-9 |
+| sp067 Taigaboomkruiper **** | eigen pagina, juveniel | Welke kenmerken staan er naast zang? Hoe ziet een jonge vogel eruit? | B39-2 |
+| sp068 Witte Kwikstaart **** | juveniel | Is de kop van een jonge vogel wit, grijs of gelig? | B39-3 |
+| sp069 Gele Kwikstaart **** | vrouwtje, juveniel | Hoe worden ze bij de Nederlandse vorm beschreven? | B39-6 |
+| sp070 Veldleeuwerik **** | juveniel | Hoe herken je een jonge vogel? | B39-8 |
+| sp071 Boomleeuwerik **** | juveniel | Hoe ziet een jonge vogel eruit? | B39-9 |
+| sp072 Graspieper **** | juveniel | Verschilt een jonge vogel zichtbaar van een volwassen vogel? | B39-10 |
 
 ## B. Gedrag en voedsel
 
@@ -78,16 +84,18 @@ Stand 25-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **ti
 
 | Maat | Soorten | Codes |
 |---|---|---|
-| Lengte | sp013 Bosuil, sp016 Grote Bonte Specht, sp024 Roek, sp026 Gaai, sp047 Kramsvogel | B07-1, B10-2, B18-1, B20-1, B34-11 |
+| Lengte | sp013 Bosuil, sp016 Grote Bonte Specht, sp024 Roek, sp026 Gaai, sp047 Kramsvogel, sp071 Boomleeuwerik **** | B07-1, B10-2, B18-1, B20-1, B34-11, B39-13 |
 | Spanwijdte | sp013 Bosuil, sp015 Ransuil, sp026 Gaai, sp027 Raaf, sp028 Notenkraker, sp035 Vink, sp036 Groenling | B07-1, B09-1, B20-2, B21-2, B22-2, B29-2, B30-2 |
 | Gewicht | sp003 Holenduif, sp011 Zwarte Wouw (vrouw), sp012 Kerkuil, sp013 Bosuil, sp014 Steenuil, sp016–sp020 spechten, sp022 Zwarte Kraai, sp035 Vink, sp036 Groenling, sp045 Merel | B01-6, B05-4, B06-1, B07-2, B08-1, B10-1, B11-3, B12-2, B13-2, B14-4, B16-1, B29-1, B30-1 |
-| Spanwijdte en gewicht | sp029–sp034 mezen, sp038 Sijs, sp044 Ringmus, sp046 Zanglijster, sp047 Kramsvogel, sp048 Koperwiek, sp049 Grote Lijster, sp050 Roodborst, sp051 Zwarte Roodstaart, **sp052 Blauwborst**, sp053 Roodborsttapuit, sp054–sp058 *, sp059–sp062 **, sp063–sp066 *** | B20-1, B32-1, B32-2, B34-1, B34-8, B34-12, B34-15, B35-10, B35-16, B36-10, B36-12, B37-4, B38-7 |
+| Spanwijdte en gewicht | sp029–sp034 mezen, sp038 Sijs, sp044 Ringmus, sp046 Zanglijster, sp047 Kramsvogel, sp048 Koperwiek, sp049 Grote Lijster, sp050 Roodborst, sp051 Zwarte Roodstaart, **sp052 Blauwborst**, sp053 Roodborsttapuit, sp054–sp058 *, sp059–sp062 **, sp063–sp066 ***, sp067–sp072 **** | B20-1, B32-1, B32-2, B34-1, B34-8, B34-12, B34-15, B35-10, B35-16, B36-10, B36-12, B37-4, B38-7, B39-7 |
 
 \* Kandidaat B36, nog niet geaccepteerd. Antwoorden worden pas verwerkt na een apart besluit.
 
 \*\* B37, geaccepteerd op 25-12-2026; de bronvragen blijven open.
 
 \*\*\* Kandidaat B38, wacht op onafhankelijke eindcontrole.
+
+\*\*\*\* Kandidaat B39, wacht op onafhankelijke eindcontrole.
 
 ## Geen gerichte gidsvraag
 

@@ -1,0 +1,23 @@
+{
+ "blokken_voor": 211,
+ "blokken_na": 211,
+ "labels_gelijk": true,
+ "wijzigingen": [
+  {
+   "blok": "Boomkruiper en Taigaboomkruiper · op een stam",
+   "veld": "overig"
+  },
+  {
+   "blok": "Boomkruiper en Taigaboomkruiper · op een stam",
+   "veld": "rows[2] 'Geluid' kolom 0 (sp066)",
+   "voor": "Typische zang stijgt. De roep is vaak doordringend.",
+   "na": "Zang doorgaans 1–2 seconden, ongeveer gelijk van toon of stijgend. De roep is vaak doordringend."
+  },
+  {
+   "blok": "Boomkruiper en Taigaboomkruiper · op een stam",
+   "veld": "rows[2] 'Geluid' kolom 1 (sp067)",
+   "voor": "Typische zang begint hoog en daalt. De roep is vaak dunner.",
+   "na": "Zang doorgaans 2–3 seconden, dalend en met een triller aan het eind. De roep is vaak dunner."
+  }
+ ]
+}

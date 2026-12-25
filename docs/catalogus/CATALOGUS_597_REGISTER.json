@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 66,
+  "behandeld": 72,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 66,
-  "technisch_getoetst": 66,
+  "behandeld_met_open_inhoudspunten": 72,
+  "technisch_getoetst": 72,
   "eigenaar_geaccepteerd": 57,
-  "volgende_id": "sp067"
+  "volgende_id": "sp073"
  },
  "batches": [
   {
@@ -888,6 +888,17 @@
    "basis": "75221179dc5f5cad3d829fe14dd42fbbe49140cf",
    "bewijs": "docs/catalogus/b38/r1/",
    "ci": "zie PR-rij B38-R1"
+  },
+  {
+   "id": "B39",
+   "bereik": "sp067–sp072",
+   "datum": "2026-12-25",
+   "dossier": "docs/catalogus/CATALOGUS_B39_SP067-SP072_2026-12-25_DRAFT.md",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B39)",
+   "release": "HOLD",
+   "basis": "ce31de3f86fd64597286c8b76f3e92e56026c4d2",
+   "bewijs": "docs/catalogus/b39/",
+   "ci": "zie PR-rij B39"
   }
  ],
  "soorten": {
@@ -2736,6 +2747,144 @@
     "B01-8"
    ],
    "status_catalogus": "KANDIDAAT B38-R1 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp067": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD of AANGEVULD, zie dossier §3.2",
+    "maten": "lengte ca. 12–13 cm (BZH, NABU; VB 12,5 context); norm v1.12; overige maten VERBORGEN (B39-7)",
+    "leefwijze": "GECORRIGEERD/AANGEVULD volgens Sovon-eileg en VB, zie dossier §3.4",
+    "kennisprofiel": "AANGEVULD",
+    "status": "geen landelijke aantallen; trend onvoldoende gegevens; statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B39-14)",
+    "vergelijkingen": "rij Geluid en tip met Boomkruiper GECORRIGEERD",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "alleen zangpassage verwerkt (B38-R1); eigen pagina NOT TESTED"
+   },
+   "open": [
+    "B39-1",
+    "B39-2",
+    "B39-7",
+    "B39-12",
+    "B39-14",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B39 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp068": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD of AANGEVULD, zie dossier §3.2",
+    "maten": "lengte ca. 16–19 cm (VB, BZH); norm v1.12; overige maten VERBORGEN (B39-7)",
+    "leefwijze": "GECORRIGEERD/AANGEVULD volgens Sovon-eileg en VB, zie dossier §3.4",
+    "kennisprofiel": "AANGEVULD",
+    "status": "70.000–110.000 paren (2018–2020); statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B39-14)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B39-3",
+    "B39-4",
+    "B39-5",
+    "B39-7",
+    "B39-14",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B39 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp069": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD of AANGEVULD, zie dossier §3.2",
+    "maten": "lengte ca. 16–17 cm (VB, BZH), ongewijzigd; norm v1.12; overige maten VERBORGEN (B39-7)",
+    "leefwijze": "GECORRIGEERD/AANGEVULD volgens Sovon-eileg en VB, zie dossier §3.4",
+    "kennisprofiel": "AANGEVULD",
+    "status": "42.000–74.000 paren (2018–2020); Rode Lijst gevoelig; statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B39-14)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B39-4",
+    "B39-5",
+    "B39-6",
+    "B39-7",
+    "B39-14",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B39 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp070": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD of AANGEVULD, zie dossier §3.2",
+    "maten": "lengte ca. 16–18 cm (VB, BZH); spanwijdte 30–36 cm behouden (alleen VB); norm v1.12; overige maten VERBORGEN (B39-7)",
+    "leefwijze": "GECORRIGEERD/AANGEVULD volgens Sovon-eileg en VB, zie dossier §3.4",
+    "kennisprofiel": "AANGEVULD",
+    "status": "34.000–44.000 paren (2018–2020); Rode Lijst gevoelig; statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B39-14)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B39-4",
+    "B39-7",
+    "B39-8",
+    "B39-14",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B39 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp071": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD of AANGEVULD, zie dossier §3.2",
+    "maten": "lengte ca. 14–15 cm (VB, NABU); norm v1.12; overige maten VERBORGEN (B39-7)",
+    "leefwijze": "GECORRIGEERD/AANGEVULD volgens Sovon-eileg en VB, zie dossier §3.4",
+    "kennisprofiel": "GEEN (KB-01, geen gidsfoto)",
+    "status": "5.200–6.600 paren (2018–2020), alleen in dossier; statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B39-14)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B39-4",
+    "B39-7",
+    "B39-9",
+    "B39-11",
+    "B39-13",
+    "B39-14",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B39 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp072": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD of AANGEVULD, zie dossier §3.2",
+    "maten": "lengte ca. 14–15 cm (VB, BZH); norm v1.12; overige maten VERBORGEN (B39-7)",
+    "leefwijze": "GECORRIGEERD/AANGEVULD volgens Sovon-eileg en VB, zie dossier §3.4",
+    "kennisprofiel": "AANGEVULD",
+    "status": "62.000–90.000 paren (2018–2020); Rode Lijst gevoelig; statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B39-14)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B39-4",
+    "B39-5",
+    "B39-7",
+    "B39-10",
+    "B39-14",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B39 (wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [
