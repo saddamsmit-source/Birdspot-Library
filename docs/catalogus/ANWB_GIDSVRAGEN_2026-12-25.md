@@ -78,7 +78,7 @@ Stand 25-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **ti
 
 \* Kandidaat B36, nog niet geaccepteerd. Antwoorden worden pas verwerkt na een apart besluit.
 
-\*\* Kandidaat B37, wacht op onafhankelijke eindcontrole.
+\*\* B37, geaccepteerd op 25-12-2026; de bronvragen blijven open.
 
 ## Geen gerichte gidsvraag
 

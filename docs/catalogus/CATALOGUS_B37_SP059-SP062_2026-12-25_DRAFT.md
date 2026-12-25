@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B37-R1** · kandidaat; §9 gaat voor op §2.2, §5, §7 en §8 waar ze verschillen |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** op `f9ca2f093d231987f4abaf7408129aecf1550f5a` (Kevin, 25-12-2026, §10). §9 gaat voor op §2.2, §5, §7 en §8 waar ze verschillen |
 | Datum | 25-12-2026 |
 | Basis en herstelpunt | `4cc373841bb8aca3ce920cf882c3056efe3f9c3e` (#490) |
 | Release | HOLD. B36, ANWB-R1 en B36-1 (lengte Fluiter) ongewijzigd. #517 niet aangeraakt |
@@ -211,3 +211,12 @@ Niet gewijzigd. Gevonden door alle rekenregels in `knowledge.json` te toetsen, e
 | Node | 76/76 PASS |
 | Browser en norm: kennisbaseline, species_detail, F3-R16, F3-R17, m19, m20, m21 | 7/7 PASS |
 | CI | zie PR-rij B37-R1 |
+
+## 10. Eigenaarakkoord B37 inclusief R1 (25-12-2026)
+
+Kevin accepteert sp059 Zwartkop, sp060 Tuinfluiter, sp061 Grasmus en sp062 Braamsluiper als cataloguscheckpoint op `f9ca2f093d231987f4abaf7408129aecf1550f5a`. CI op die SHA: 64/64, zonder uitzondering.
+
+- Eigenaar-geaccepteerd: 53 → **57 van 597**. Behandeld: 62.
+- B37-3 t/m B37-15 blijven open voor zover niet gesloten in §9. Het akkoord sluit geen bronvragen.
+- B36 (sp054–sp058) en B36-1 (lengte Fluiter) blijven open.
+- Release HOLD: #517, preview, merge en uitrol ongemoeid.

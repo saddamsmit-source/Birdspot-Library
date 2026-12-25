@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 62,
   "technisch_getoetst": 62,
-  "eigenaar_geaccepteerd": 53,
+  "eigenaar_geaccepteerd": 57,
   "volgende_id": "sp063"
  },
  "batches": [
@@ -850,23 +850,22 @@
    "bereik": "sp059–sp062",
    "datum": "2026-12-25",
    "dossier": "docs/catalogus/CATALOGUS_B37_SP059-SP062_2026-12-25_DRAFT.md",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B37)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B37 inclusief R1 op f9ca2f093d231987f4abaf7408129aecf1550f5a, eigenaar 25-12-2026)",
    "release": "HOLD",
    "basis": "4cc373841bb8aca3ce920cf882c3056efe3f9c3e",
    "bewijs": "docs/catalogus/b37/",
-   "besluit_gevraagd": "B37-1 (lengte Tuinfluiter), B37-2 (telt één maat mee als bereik)",
-   "ci": "zie PR-rij B37"
+   "ci": "64/64 op a65b3b2ebf08d7653ba84500956aee984f16bf44"
   },
   {
    "id": "B37-R1",
    "bereik": "sp060 (lengte), kwaliteitsnorm §1.1",
    "datum": "2026-12-25",
    "dossier": "docs/catalogus/CATALOGUS_B37_SP059-SP062_2026-12-25_DRAFT.md#9",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B37-R1)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B37 inclusief R1 op f9ca2f093d231987f4abaf7408129aecf1550f5a, eigenaar 25-12-2026)",
    "release": "HOLD",
    "basis": "a65b3b2ebf08d7653ba84500956aee984f16bf44",
    "bewijs": "docs/catalogus/b37/r1/",
-   "ci": "zie PR-rij B37-R1"
+   "ci": "64/64 op f9ca2f093d231987f4abaf7408129aecf1550f5a"
   }
  ],
  "soorten": {
@@ -2556,7 +2555,7 @@
     "B37-13",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B37 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B37 inclusief R1 op f9ca2f093d231987f4abaf7408129aecf1550f5a, eigenaar 25-12-2026)"
   },
   "sp060": {
    "uitkomst": {
@@ -2579,7 +2578,7 @@
     "B37-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B37-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B37 inclusief R1 op f9ca2f093d231987f4abaf7408129aecf1550f5a, eigenaar 25-12-2026)"
   },
   "sp061": {
    "uitkomst": {
@@ -2602,7 +2601,7 @@
     "B37-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B37 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B37 inclusief R1 op f9ca2f093d231987f4abaf7408129aecf1550f5a, eigenaar 25-12-2026)"
   },
   "sp062": {
    "uitkomst": {
@@ -2625,7 +2624,7 @@
     "B37-12",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B37 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B37 inclusief R1 op f9ca2f093d231987f4abaf7408129aecf1550f5a, eigenaar 25-12-2026)"
   }
  },
  "opgeloste_punten": [
@@ -2919,6 +2918,11 @@
    "datum": "2026-12-25",
    "punt": "B37-1 en B37-2",
    "besluit": "Akkoord: Tuinfluiter ca. 13–14 cm met aanpassing van de lengteverwachting en toelichting in test_lookalike_r17.mjs; een losse maat is broncontext, een band komt alleen uit bronnen met onder- en bovengrens; Zwartkop blijft ca. 13–15 cm; eerder geaccepteerde afwijkingen apart controleren (B37-15). B36 en B36-1 blijven open; #517 en uitrol ongemoeid"
+  },
+  {
+   "datum": "2026-12-25",
+   "punt": "B37-akkoord",
+   "besluit": "B37 inclusief R1 (sp059–sp062) geaccepteerd als cataloguscheckpoint op f9ca2f093d231987f4abaf7408129aecf1550f5a; CI 64/64. B37-15 en overige bronvragen blijven open. B36 en B36-1 blijven open. B38 start vanaf de afrondingscommit. #517, preview, merge en uitrol ongemoeid"
   }
  ],
  "vast_testadres": {
