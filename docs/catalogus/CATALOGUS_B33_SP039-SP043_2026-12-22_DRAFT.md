@@ -475,3 +475,15 @@ B33-17 afgehandeld. Open blijven: B33-15, B33-16, B33-18 (op eigenaarbesluit), e
 ## 16. Bundeling schermbewijs B33 (23-12-2026, bij de B34-afronding)
 
 De 208 PNG's uit `b33/voor` en `b33/na` staan verliesvrij in `b33/schermbewijs-b33.zip` (manifest: `b33/schermbewijs-b33-manifest.json`; controle: `b33/zipcontrole.json`, 208 van 208 identiek aan `1f2fbe47c62ef36415cf6bfe5ee49a8eb766136e`). Veldbewijzen, vergelijkingen en diffs blijven direct leesbaar. De losse PNG's blijven terug te halen op die SHA. Inhoud en akkoord van B33 zijn ongewijzigd. Aanleiding: B34-19 (dossier B34 §9.3).
+
+## IP-3 · Label van drie profielzinnen (25-12-2026)
+
+Akkoord Kevin 25-12-2026. Alleen het onderwerplabel in `knowledge.json` is gewijzigd; tekst en bronnen zijn gelijk. De app toont het onderwerp `seizoen` niet.
+
+| Soort | Label | Zichtbaar onder |
+|---|---|---|
+| sp039 Kneu | `seizoen` → `kleed` | Herkenning, Uitgebreide herkenning, Kleed |
+| sp041 Appelvink | `seizoen` → `bouw` | Herkenning, Uitgebreide herkenning, Bouw |
+| sp043 Huismus | `seizoen` → `kleed` | Herkenning, Uitgebreide herkenning, Kleed |
+
+Elke tekst staat op 320 en 390 px precies één keer in de soortkaart (`b33/ip3-320.json`, `b33/ip3-390.json`). De profielen sp001–sp053 zijn hiermee gelijk aan app-pakket #516 (`68bdb6a`). De B36-gegevens zijn niet gewijzigd.

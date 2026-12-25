@@ -2521,7 +2521,8 @@
   "B35-2 (sp049: hulst of lijsterbes verdedigen in de winter volgens RSPB, Britse context; maretak niet zichtbaar; B35-R1, 23-12-2026)",
   "B35-15 (sp053 ↔ sp286: wenkbrauw en witte staartbasis van Paapje, apart van de witte stuitvlek van het mannetje Roodborsttapuit; B35-R1, 23-12-2026)",
   "B33-13 (maandkaarttest r.106 mat vóór het scrollherstel klaar was; wacht nu op een stabiele kaart, zelfde grens 2 px; hersteld op 082a027e79335a07f7eb6c842020894db91c593a, eigenaar 24-12-2026)",
-  "B27-8 (persoonlijke-gidstest r.149 kon offline zonder service worker geen gidsfoto laden; draait nu met worker en eist een echt geladen thumbnail; hersteld op 082a027e79335a07f7eb6c842020894db91c593a, eigenaar 24-12-2026)"
+  "B27-8 (persoonlijke-gidstest r.149 kon offline zonder service worker geen gidsfoto laden; draait nu met worker en eist een echt geladen thumbnail; hersteld op 082a027e79335a07f7eb6c842020894db91c593a, eigenaar 24-12-2026)",
+  "IP-3 (sp039 Kneu, sp041 Appelvink, sp043 Huismus: drie profielzinnen hadden onderwerp \"seizoen\", dat de app niet toont. Alleen het label gewijzigd: Kneu en Huismus kleed, Appelvink bouw; tekst en bronnen gelijk. Gelijk aan #516 (68bdb6a). Elke tekst 1x zichtbaar op 320 en 390 px)"
  ],
  "eigenaarbesluiten": [
   {
@@ -2773,6 +2774,11 @@
    "datum": "2026-12-24",
    "punt": "B36-start",
    "besluit": "B36 sp054–sp058 goedgekeurd om te starten op 7de7ca4, uitsluitend catalogusverificatie; kandidaat tot onafhankelijke eindcontrole en acceptatie. Geen CI-uitzondering. TH-1 blijft een aparte appfout; #511, APP_VERSION, appintegratie, merge, deployment, vaste alias en publieke vrijgave HOLD"
+  },
+  {
+   "datum": "2026-12-25",
+   "punt": "IP-3",
+   "besluit": "Labelwijziging op de catalogustak akkoord: Kneu en Huismus onder Kleed, Appelvink onder Bouw. B36 (sp054–sp058), ANWB-vragen en onbevestigde Blauwborst-maten blijven apart. Geaccepteerde soorten sp001–sp053 voorbereiden in de app op een aparte integratietak; preview, merge en uitrol volgen later"
   }
  ],
  "vast_testadres": {
@@ -2816,5 +2822,6 @@
   "sp052",
   "sp053"
  ],
- "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032, sp033 t/m sp053 geaccepteerd en wachten op de volgende geautoriseerde appintegratie"
+ "appintegratie_wachtrij_toelichting": "sp001–sp022 staan op de vaste afgeschermde app 1.27.225 (33b5195, dpl_BDfQ8Aju8Nh3QvWtdypampNip6ej); sp023, sp024, sp025, sp026, sp027, sp028, sp029, sp030, sp031, sp032, sp033 t/m sp053 geaccepteerd en wachten op de volgende geautoriseerde appintegratie",
+ "anwb_gidsvragen": "docs/catalogus/ANWB_GIDSVRAGEN_2026-12-25.md"
 }

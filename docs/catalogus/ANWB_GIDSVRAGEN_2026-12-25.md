@@ -1,0 +1,69 @@
+# Open vragen voor de fysieke ANWB-gids · sp001–sp058
+
+Stand 25-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **titel, editie en ISBN**, en per antwoord het **paginanummer** en de **exacte tekst of een foto** van de passage.
+
+- De ANWB-passage is voor alle 58 soorten nog **NOT TESTED**. Alleen van de Bosuil is een fragment uit een andere ANWB-uitgave gelezen.
+- Hieronder staan alleen vragen waar de geraadpleegde bronnen een gat laten. Staat iets niet in de gids, noteer dan "niet vermeld"; dat sluit de vraag ook.
+- Een antwoord uit de gids is één uitgever. Maten hebben volgens §1.1 en KV-13 twee uitgevers met een bereik nodig.
+- **Eerst:** sectie A. Die vragen gaan over kenmerken waarmee je de soort herkent.
+
+## A. Herkenning, kleed en geluid
+
+| Soort | Kenmerk | Vraag | Code |
+|---|---|---|---|
+| sp001 Stadsduif | poten, geslacht | Welke pootkleur? Is er een verschil tussen man en vrouw? | B01-4 |
+| sp004 Turkse Tortel | juveniel; Zomertortel | Hoe wijkt een jonge vogel af? Hoe breed is de witte staartrand van de Zomertortel? | B01-9 |
+| sp005 Buizerd | kleurvormen, vlucht | Kleurvormen en leeftijden; verschil met Ruigpootbuizerd en Wespendief in vlucht | B02-1 |
+| sp006 Sperwer, sp007 Havik | zittende vogel | Verschil tussen sperwervrouw en havikman, zoals de onderstaartdekveren | B02-1, B02-4 |
+| sp008 Torenvalk | geslacht, leeftijd, vlucht | Verschil met Boomvalk, Smelleken en Sperwer | B03-1 |
+| sp009 Slechtvalk | leeftijd, vlucht | Verschil met Havik, Boomvalk en Torenvalk | B03-1 |
+| sp010 Rode Wouw | leeftijd, vlucht | Verschil met Zwarte Wouw, Bruine en Blauwe Kiekendief | B04-1 |
+| sp011 Zwarte Wouw | leeftijd, vlucht | Kleed per leeftijd; verschil met Rode Wouw | B05-1 |
+| sp013 Bosuil | verwarringssoort | Verschil met Velduil: borst, ondervleugel, vlucht | B07-4 |
+| sp014 Steenuil | roep; Ruigpootuil | Hoe wordt de roep geschreven? Verschil met Ruigpootuil | B08-5, B08-6 |
+| sp015 Ransuil | geslacht | Is de kleur van de ondervleugel een verschil tussen man en vrouw? | B09-7 |
+| sp017 Kleine Bonte Specht | kruin vrouwtje | Is de kruin licht, zwart of een combinatie? | B11-1 |
+| sp018 Zwarte Specht | oog, snavel | Iriskleur jong en volwassen; is de snavelpunt donker? | B12-5a, B12-5b |
+| sp019 Groene Specht | juveniel | Is het geslacht al te zien aan de baardstreep? | B13-1 |
+| sp020 Middelste Bonte Specht | geslacht | Verschil in het rood van de kruin | B14-1 |
+| sp022 Zwarte Kraai | hybride | Kenmerken van een kruising met Bonte Kraai | B16-5 |
+| sp023 Bonte Kraai | juveniel | Hoe wijkt een jonge vogel af? | B17-6 |
+| sp024 Roek | roep, juveniel | Klinkt de roep hoger of lager dan die van Zwarte Kraai? Hoe herken je een losse jonge Roek? | B18-3, B18-4 |
+| sp025 Kauw | oogkleur | Iriskleur per leeftijd | B19-1 |
+| sp026 Gaai | leeftijd | Zijn tweedejaarsvogels in het veld herkenbaar? | B20-3 |
+| sp027 Raaf | staart, jaarling | Omschrijving van de staartvorm; jaarling in het veld | B21-1, B21-6 |
+| sp028 Notenkraker | jaarling | Is een jaarling in het veld herkenbaar? | B22-7 |
+| sp029 Koolmees, sp030 Pimpelmees | geslacht | Welke verschillen zijn in het veld bruikbaar? | B23-5, B24-5 |
+| sp031 Matkop | jaarling | Is een eerstejaars vogel herkenbaar? | B25-3 |
+| sp035 Vink | snavel | Snavelkleur in broedtijd en winter | B29-4 |
+| sp036 Groenling | snavel, juveniel, roep | Is de snavel roze? Kleur en streping van een jonge vogel; roep en alarmroep | B30-4, B30-13, B30-8 |
+| sp038 Sijs | juveniel | Geel in vleugel en staart? Is het geslacht bij jonge vogels te zien? | B32-3, B32-4 |
+| sp039 Kneu | roep | Hoe wordt de roep geschreven ("tjet-tjet" of "knut")? | B33-3 |
+| sp040 Goudvink | geslacht, leeftijd | Kenmerken per geslacht en leeftijd | B33-4 |
+| **sp052 Blauwborst** | **juveniel** | **Hoe ziet het jeugdkleed eruit?** | **B35-12** |
+| sp055 Winterkoning * | roep | Hoe wordt de roep beschreven? | B36-14 |
+| sp056 Tjiftjaf *, sp058 Fluiter * | juveniel | Jeugdkleed of eerste najaarskleed | B36-11 |
+
+## B. Gedrag en voedsel
+
+| Soort | Kenmerk | Vraag | Code |
+|---|---|---|---|
+| sp037 Putter | voedsel, gedrag | Worden kaardebollen, berken of acrobatisch eten genoemd? | B31-4 |
+| sp042 Roodmus | voedsel | Worden knoppen en insecten genoemd? | B33-8 |
+| sp043 Huismus | gedrag | Wordt stofbaden genoemd? | B33-9 |
+| sp055 Winterkoning * | gedrag | Slapen vogels in koude winters samen? | B36-4 |
+
+## C. Maten (alleen het bereik overnemen, met geslacht als dat erbij staat)
+
+| Maat | Soorten | Codes |
+|---|---|---|
+| Lengte | sp013 Bosuil, sp016 Grote Bonte Specht, sp024 Roek, sp026 Gaai, sp047 Kramsvogel, sp058 Fluiter * | B07-1, B10-2, B18-1, B20-1, B34-11, B36-1 |
+| Spanwijdte | sp013 Bosuil, sp015 Ransuil, sp026 Gaai, sp027 Raaf, sp028 Notenkraker, sp035 Vink, sp036 Groenling | B07-1, B09-1, B20-2, B21-2, B22-2, B29-2, B30-2 |
+| Gewicht | sp003 Holenduif, sp011 Zwarte Wouw (vrouw), sp012 Kerkuil, sp013 Bosuil, sp014 Steenuil, sp016–sp020 spechten, sp022 Zwarte Kraai, sp035 Vink, sp036 Groenling, sp045 Merel | B01-6, B05-4, B06-1, B07-2, B08-1, B10-1, B11-3, B12-2, B13-2, B14-4, B16-1, B29-1, B30-1 |
+| Spanwijdte en gewicht | sp029–sp034 mezen, sp038 Sijs, sp044 Ringmus, sp046 Zanglijster, sp047 Kramsvogel, sp048 Koperwiek, sp049 Grote Lijster, sp050 Roodborst, sp051 Zwarte Roodstaart, **sp052 Blauwborst**, sp053 Roodborsttapuit, sp054–sp058 * | B20-1, B32-1, B32-2, B34-1, B34-8, B34-12, B34-15, B35-10, B35-16, B36-10, B36-12 |
+
+\* Kandidaat B36, nog niet geaccepteerd. Antwoorden worden pas verwerkt na een apart besluit.
+
+## Geen gerichte gidsvraag
+
+sp002 Houtduif, sp021 Ekster en sp041 Appelvink: geen open punt gevonden dat de gids gericht kan sluiten. Hun ANWB-passage blijft wel NOT TESTED.
