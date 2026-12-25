@@ -1,0 +1,50 @@
+{
+ "sp039": {
+  "aantal_in_kaart": 1,
+  "kop": "uitgebreide herkenning",
+  "item": "kleed buiten de broedtijd is het rood van het mannetje doffer en meer roodbruin, doordat bruine veerranden het grotendeels bedekken.",
+  "zichtbaar": true,
+  "per_tab": [
+   1,
+   1,
+   0,
+   0,
+   0
+  ],
+  "paginafouten": [],
+  "overflow": false,
+  "label": "kleed"
+ },
+ "sp041": {
+  "aantal_in_kaart": 1,
+  "kop": "uitgebreide herkenning",
+  "item": "bouw de snavel is in de broedtijd staalblauw en in de winter hoornkleurig.",
+  "zichtbaar": true,
+  "per_tab": [
+   1,
+   1,
+   0,
+   0,
+   0
+  ],
+  "paginafouten": [],
+  "overflow": false,
+  "label": "bouw"
+ },
+ "sp043": {
+  "aantal_in_kaart": 1,
+  "kop": "uitgebreide herkenning",
+  "item": "kleed in de winter is het mannetje valer, maar de zwarte bef blijft het hele jaar aanwezig.",
+  "zichtbaar": true,
+  "per_tab": [
+   1,
+   1,
+   0,
+   0,
+   0
+  ],
+  "paginafouten": [],
+  "overflow": false,
+  "label": "kleed"
+ }
+}

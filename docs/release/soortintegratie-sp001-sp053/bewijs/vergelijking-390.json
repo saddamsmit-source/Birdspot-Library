@@ -1,0 +1,947 @@
+{
+ "sp029-sp030": {
+  "soorten": [
+   "Koolmees",
+   "Pimpelmees"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 12,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp030-sp029": {
+  "soorten": [
+   "Pimpelmees",
+   "Koolmees"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 12,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp029-sp174": {
+  "soorten": [
+   "Koolmees",
+   "Zwarte Mees"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 6,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp174-sp029": {
+  "soorten": [
+   "Zwarte Mees",
+   "Koolmees"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 6,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp031-sp032": {
+  "soorten": [
+   "Matkop",
+   "Glanskop"
+  ],
+  "rollen": [
+   "portrait",
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv"
+  ],
+  "waarden": 10,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp032-sp031": {
+  "soorten": [
+   "Glanskop",
+   "Matkop"
+  ],
+  "rollen": [
+   "portrait",
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv"
+  ],
+  "waarden": 10,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp031-sp033": {
+  "soorten": [
+   "Matkop",
+   "Kuifmees"
+  ],
+  "rollen": [
+   "portrait",
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv"
+  ],
+  "waarden": 4,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp033-sp031": {
+  "soorten": [
+   "Kuifmees",
+   "Matkop"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 4,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp032-sp033": {
+  "soorten": [
+   "Glanskop",
+   "Kuifmees"
+  ],
+  "rollen": [
+   "portrait",
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv"
+  ],
+  "waarden": 4,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp033-sp032": {
+  "soorten": [
+   "Kuifmees",
+   "Glanskop"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 4,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp034-sp174": {
+  "soorten": [
+   "Staartmees",
+   "Zwarte Mees"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 4,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp174-sp034": {
+  "soorten": [
+   "Zwarte Mees",
+   "Staartmees"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 4,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp035-sp036": {
+  "soorten": [
+   "Vink",
+   "Groenling"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 6,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp036-sp035": {
+  "soorten": [
+   "Groenling",
+   "Vink"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 6,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp035-sp040": {
+  "soorten": [
+   "Vink",
+   "Goudvink"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0",
+   "checked-1"
+  ],
+  "waarden": 10,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp040-sp035": {
+  "soorten": [
+   "Goudvink",
+   "Vink"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0",
+   "checked-1"
+  ],
+  "waarden": 10,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp035-sp041": {
+  "soorten": [
+   "Vink",
+   "Appelvink"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0",
+   "checked-1"
+  ],
+  "waarden": 16,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": false,
+  "verschil": [
+   {
+    "oud": "lichte band",
+    "nieuw": "witte vleugelband"
+   }
+  ]
+ },
+ "sp041-sp035": {
+  "soorten": [
+   "Appelvink",
+   "Vink"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0",
+   "checked-1"
+  ],
+  "waarden": 16,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": false,
+  "verschil": [
+   {
+    "oud": "lichte band",
+    "nieuw": "witte vleugelband"
+   }
+  ]
+ },
+ "sp035-sp043": {
+  "soorten": [
+   "Vink",
+   "Huismus"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 6,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": false,
+  "verschil": [
+   {
+    "oud": "Geen vergelijkbare twee witte banden",
+    "nieuw": "Lichte vleugelstreep, vaak weinig opvallend"
+   }
+  ]
+ },
+ "sp043-sp035": {
+  "soorten": [
+   "Huismus",
+   "Vink"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 6,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": false,
+  "verschil": [
+   {
+    "oud": "Geen vergelijkbare twee witte banden",
+    "nieuw": "Lichte vleugelstreep, vaak weinig opvallend"
+   }
+  ]
+ },
+ "sp036-sp038": {
+  "soorten": [
+   "Groenling",
+   "Sijs"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv"
+  ],
+  "waarden": 10,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp038-sp036": {
+  "soorten": [
+   "Sijs",
+   "Groenling"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv"
+  ],
+  "waarden": 10,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp037-sp038": {
+  "soorten": [
+   "Putter",
+   "Sijs"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv"
+  ],
+  "waarden": 12,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": false,
+  "verschil": [
+   {
+    "oud": "band",
+    "nieuw": "vleugelband"
+   },
+   {
+    "oud": "rode",
+    "nieuw": "rood"
+   }
+  ]
+ },
+ "sp038-sp037": {
+  "soorten": [
+   "Sijs",
+   "Putter"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv"
+  ],
+  "waarden": 12,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": false,
+  "verschil": [
+   {
+    "oud": "band",
+    "nieuw": "vleugelband"
+   },
+   {
+    "oud": "rode",
+    "nieuw": "rood"
+   }
+  ]
+ },
+ "sp039-sp042": {
+  "soorten": [
+   "Kneu",
+   "Roodmus"
+  ],
+  "rollen": [
+   "portrait",
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv"
+  ],
+  "waarden": 6,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp042-sp039": {
+  "soorten": [
+   "Roodmus",
+   "Kneu"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv"
+  ],
+  "waarden": 6,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp043-sp044": {
+  "soorten": [
+   "Huismus",
+   "Ringmus"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0",
+   "checked-1"
+  ],
+  "waarden": 16,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp044-sp043": {
+  "soorten": [
+   "Ringmus",
+   "Huismus"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0",
+   "checked-1"
+  ],
+  "waarden": 16,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp043-sp054": {
+  "soorten": [
+   "Huismus",
+   "Heggenmus"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 6,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp054-sp043": {
+  "soorten": [
+   "Heggenmus",
+   "Huismus"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 6,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp044-sp054": {
+  "soorten": [
+   "Ringmus",
+   "Heggenmus"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 4,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp054-sp044": {
+  "soorten": [
+   "Heggenmus",
+   "Ringmus"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 4,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp045-sp046": {
+  "soorten": [
+   "Merel",
+   "Zanglijster"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 10,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp046-sp045": {
+  "soorten": [
+   "Zanglijster",
+   "Merel"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 10,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp045-sp112": {
+  "soorten": [
+   "Merel",
+   "Spreeuw"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 0,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp112-sp045": {
+  "soorten": [
+   "Spreeuw",
+   "Merel"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 0,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp046-sp047": {
+  "soorten": [
+   "Zanglijster",
+   "Kramsvogel"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 12,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp047-sp046": {
+  "soorten": [
+   "Kramsvogel",
+   "Zanglijster"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 12,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp046-sp048": {
+  "soorten": [
+   "Zanglijster",
+   "Koperwiek"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 6,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp048-sp046": {
+  "soorten": [
+   "Koperwiek",
+   "Zanglijster"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 6,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp046-sp049": {
+  "soorten": [
+   "Zanglijster",
+   "Grote Lijster"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 12,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp049-sp046": {
+  "soorten": [
+   "Grote Lijster",
+   "Zanglijster"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 12,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp047-sp048": {
+  "soorten": [
+   "Kramsvogel",
+   "Koperwiek"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 6,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp048-sp047": {
+  "soorten": [
+   "Koperwiek",
+   "Kramsvogel"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 6,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp050-sp053": {
+  "soorten": [
+   "Roodborst",
+   "Roodborsttapuit"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0",
+   "checked-1"
+  ],
+  "waarden": 14,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp053-sp050": {
+  "soorten": [
+   "Roodborsttapuit",
+   "Roodborst"
+  ],
+  "rollen": [
+   "portrait",
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 14,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp050-sp054": {
+  "soorten": [
+   "Roodborst",
+   "Heggenmus"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 0,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp054-sp050": {
+  "soorten": [
+   "Heggenmus",
+   "Roodborst"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv",
+   "checked-0"
+  ],
+  "waarden": 0,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp051-sp178": {
+  "soorten": [
+   "Zwarte Roodstaart",
+   "Gekraagde Roodstaart"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv"
+  ],
+  "waarden": 12,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ },
+ "sp178-sp051": {
+  "soorten": [
+   "Gekraagde Roodstaart",
+   "Zwarte Roodstaart"
+  ],
+  "rollen": [
+   "adult_m",
+   "adult_f",
+   "flight",
+   "juv"
+  ],
+  "waarden": 12,
+  "niet_zichtbaar": [],
+  "fouten": [],
+  "overflow": false,
+  "tekst_gelijk_aan_1.27.226": true
+ }
+}

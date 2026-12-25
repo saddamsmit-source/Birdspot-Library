@@ -1,0 +1,280 @@
+{
+ "sp027": {
+  "naam": "Raaf",
+  "controles": 18,
+  "niet_zichtbaar": [],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp028": {
+  "naam": "Notenkraker",
+  "controles": 12,
+  "niet_zichtbaar": [],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp029": {
+  "naam": "Koolmees",
+  "controles": 25,
+  "niet_zichtbaar": [
+   "status",
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp030": {
+  "naam": "Pimpelmees",
+  "controles": 24,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp031": {
+  "naam": "Matkop",
+  "controles": 24,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp032": {
+  "naam": "Glanskop",
+  "controles": 24,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp033": {
+  "naam": "Kuifmees",
+  "controles": 24,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp034": {
+  "naam": "Staartmees",
+  "controles": 25,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp035": {
+  "naam": "Vink",
+  "controles": 27,
+  "niet_zichtbaar": [
+   "status",
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp036": {
+  "naam": "Groenling",
+  "controles": 25,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp037": {
+  "naam": "Putter",
+  "controles": 25,
+  "niet_zichtbaar": [
+   "status",
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp038": {
+  "naam": "Sijs",
+  "controles": 26,
+  "niet_zichtbaar": [
+   "status",
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp039": {
+  "naam": "Kneu",
+  "controles": 31,
+  "niet_zichtbaar": [
+   "status",
+   "life.voice",
+   "profiel.detail.2"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp040": {
+  "naam": "Goudvink",
+  "controles": 26,
+  "niet_zichtbaar": [
+   "status",
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp041": {
+  "naam": "Appelvink",
+  "controles": 26,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp042": {
+  "naam": "Roodmus",
+  "controles": 25,
+  "niet_zichtbaar": [
+   "status",
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp043": {
+  "naam": "Huismus",
+  "controles": 26,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp044": {
+  "naam": "Ringmus",
+  "controles": 24,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp045": {
+  "naam": "Merel",
+  "controles": 23,
+  "niet_zichtbaar": [
+   "status",
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp046": {
+  "naam": "Zanglijster",
+  "controles": 24,
+  "niet_zichtbaar": [
+   "status",
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp047": {
+  "naam": "Kramsvogel",
+  "controles": 24,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp048": {
+  "naam": "Koperwiek",
+  "controles": 19,
+  "niet_zichtbaar": [
+   "status",
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp049": {
+  "naam": "Grote Lijster",
+  "controles": 24,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp050": {
+  "naam": "Roodborst",
+  "controles": 22,
+  "niet_zichtbaar": [
+   "status",
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp051": {
+  "naam": "Zwarte Roodstaart",
+  "controles": 26,
+  "niet_zichtbaar": [
+   "status",
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp052": {
+  "naam": "Blauwborst",
+  "controles": 19,
+  "niet_zichtbaar": [],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ },
+ "sp053": {
+  "naam": "Roodborsttapuit",
+  "controles": 26,
+  "niet_zichtbaar": [
+   "status",
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": [],
+  "paginafouten": [],
+  "overflow": false
+ }
+}
