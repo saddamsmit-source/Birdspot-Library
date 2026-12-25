@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B38** · kandidaat |
+| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B38-R1** · kandidaat; §9 gaat voor op §2, §3, §7 en §8 waar ze verschillen |
 | Datum | 25-12-2026 |
 | Basis en herstelpunt | `bf37638f09ed7f964f106a695fcc2966678a04c8` (B37-afronding, #490) |
 | Maatnorm | kwaliteitsnorm v1.12 §1.1: alleen bronnen met een onder- én bovengrens tellen mee |
@@ -161,3 +161,53 @@ De app schrijft maart als "maa". Dat is bestaande weergave en niet gewijzigd.
 5. **Alle vier**: spanwijdte en gewicht, als die er staan (B38-7)
 
 De vragen staan ook in `ANWB_GIDSVRAGEN_2026-12-25.md`.
+
+## 9. B38-R1 · ANWB-aanvullingen (25-12-2026)
+
+Basis en herstelpunt: `75221179dc5f5cad3d829fe14dd42fbbe49140cf`. Bron: ANWB Vogelgids, aangeleverd door Kevin; Claude heeft de pagina's niet zelf gezien. **Editie en ISBN ontbreken**, net als de paginanummers, behalve p. 363 voor de plaat van de Boomklever.
+
+### 9.1 Wijzigingen
+
+| Soort | Veld | Nieuw |
+|---|---|---|
+| sp063 | `adult_f`, profiel geslacht | meestal zonder oranje; soms een beetje in het midden, in het veld lastig te zien |
+| sp063 | `juv`, profiel leeftijd | in de eerste weken egalere kruin en opvallend lichte snavel |
+| sp064 | `adult_f`, profiel geslacht | geen of weinig zichtbaar oranje |
+| sp064 | `juv`, profiel leeftijd | al een vage lichte wenkbrauwstreep; kruintekening pas met de najaarsrui |
+| sp065 | `adult_m`, `adult_f`, profiel geslacht | man en vrouw lijken op elkaar; mannetje met intenser roodbruine achterflanken |
+| sp066 | profiel zang, verschil met Taigaboomkruiper, waarschuwing | strofe van 1–2 seconden, regelmatig ritme, ongeveer gelijke toonhoogte; Taigaboomkruiper 2–3 seconden, dalend, triller aan het eind; imitatie over en weer |
+
+Bij de Boomklever is de scherpe flankgrens (BZH, Iberisch materiaal) van de kaart gehaald. De plaat op p. 363 toont ondersoortvariatie; BZH staat nu bij de open punten.
+
+### 9.2 Lengte volgens norm v1.12 §1.1
+
+| Soort | VB | BZH | NABU | ANWB | Gemiddelde | Uitkomst |
+|---|---|---|---|---|---|---|
+| sp063 | 8,5–9,5 | 8–10 | 8–9 | 8,5–9,5 | 8,25–9,5 | ca. 8–10 cm, **ongewijzigd** |
+| sp064 | 9–10 | 9–10 | 9–10 | 9–10 | 9–10 | ca. 9–10 cm, **ongewijzigd** |
+| sp065 | 12–14,5 | 13–14 | 12–14,5 | 12–14,5 | 12,25–14,38 | ca. 12–14 cm, **ongewijzigd** |
+| sp066 | 12–13,5 | 11–13 | 12–13 | 12–13,5 | 11,75–13,25 | ca. 12–13 cm, **ongewijzigd** |
+
+Er is dus geen maatbesluit nodig. **Let op:** de ANWB-bereiken zijn bij alle vier gelijk aan die van Vogelbescherming. Een gedeelde herkomst is niet aangetoond en niet uitgesloten. Tellen ze als één bron, dan verandert alleen bij de Boomklever iets, en alleen als ook NABU dezelfde herkomst heeft: ca. 13–14 cm (B38-3). Het colofon kan hierbij helpen.
+
+### 9.3 Punten na R1
+
+| Code | Stand |
+|---|---|
+| B38-3 | open: mogelijke gedeelde herkomst van VB, NABU en ANWB |
+| B38-5 | open: VB en Sovon 17–18 dagen broedduur (app), Sovon 16–18 dagen in het nest. De Sovon-handleiding van 2020 noemt gemiddeld 13 dagen voor de eifase (aangeleverd door Kevin). Of "eifase" dezelfde periode is als "broedduur", staat niet vast |
+| B38-6 | gidsvraag beantwoord; **bronverschil open**. ANWB: ongeveer gelijke toonhoogte; Naturalis: stijgend; VB: versnellend met triller |
+| B38-7 | open: spanwijdte en gewicht |
+| B38-8 | Goudhaantje beantwoord. Vuurgoudhaan **deels**: hoe duidelijk de zwarte oogstreep bij juvenielen is, blijft open |
+| B38-9 | flanken Boomklever beantwoord; jeugdkleed van Boomklever en Boomkruiper open |
+
+### 9.4 Controles
+
+| Controle | Uitkomst |
+|---|---|
+| 597-diff tegen `7522117` (`b38/r1/diff597.json`) | kaarten sp063–sp065, profielen sp063–sp066; Leefwijze, vergelijkingen, suggesties en kaart gelijk |
+| 320 en 390 px, vóór en ná | 32 schermen en 24 trajecten per stand: 0 paginafouten, geen overflow, vergelijkingen gelijk |
+| Zichtbaarheid (`b38/r1/zichtbaarheid.json`) | kleed- en profielteksten zichtbaar; geluidsteksten achter **i** door de bestaande opnames. De zang van de Boomkruiper staat ook zichtbaar bij Kritische determinatieverschillen |
+| Node | 76/76 PASS |
+| Browser: kennisbaseline, species_detail, shared_species_detail, F3-R17, F3-R18, guide_photo_features, goudhanen_models | 7/7 PASS |
+| CI | zie PR-rij B38-R1 |

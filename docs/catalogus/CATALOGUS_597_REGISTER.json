@@ -877,6 +877,17 @@
    "basis": "bf37638f09ed7f964f106a695fcc2966678a04c8",
    "bewijs": "docs/catalogus/b38/",
    "ci": "zie PR-rij B38"
+  },
+  {
+   "id": "B38-R1",
+   "bereik": "sp063–sp066 (ANWB-aanvullingen)",
+   "datum": "2026-12-25",
+   "dossier": "docs/catalogus/CATALOGUS_B38_SP063-SP066_2026-12-25_DRAFT.md#9",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B38-R1)",
+   "release": "HOLD",
+   "basis": "75221179dc5f5cad3d829fe14dd42fbbe49140cf",
+   "bewijs": "docs/catalogus/b38/r1/",
+   "ci": "zie PR-rij B38-R1"
   }
  ],
  "soorten": {
@@ -2648,16 +2659,15 @@
     "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
     "kaart": "ongewijzigd",
     "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
-    "anwb": "NOT TESTED"
+    "anwb": "BEVESTIGD voor vrouwtje, juveniel en lengte (aangeleverd door Kevin 25-12-2026); editie, ISBN en paginanummer ONTBREKEN"
    },
    "open": [
     "B38-1",
     "B38-7",
-    "B38-8",
     "B38-10",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B38 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B38-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp064": {
    "uitkomst": {
@@ -2670,7 +2680,7 @@
     "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
     "kaart": "ongewijzigd",
     "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
-    "anwb": "NOT TESTED"
+    "anwb": "BEVESTIGD voor vrouwtje, wenkbrauw juveniel en lengte; oogstreep juveniel open (aangeleverd door Kevin 25-12-2026); editie, ISBN en paginanummer ONTBREKEN"
    },
    "open": [
     "B38-2",
@@ -2679,7 +2689,7 @@
     "B38-10",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B38 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B38-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp065": {
    "uitkomst": {
@@ -2692,7 +2702,7 @@
     "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
     "kaart": "ongewijzigd",
     "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
-    "anwb": "NOT TESTED"
+    "anwb": "BEVESTIGD voor geslacht en lengte; jeugdkleed open (aangeleverd door Kevin 25-12-2026); editie, ISBN en paginanummer ONTBREKEN"
    },
    "open": [
     "B38-3",
@@ -2702,7 +2712,7 @@
     "B38-10",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B38 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B38-R1 (wacht op onafhankelijke eindcontrole)"
   },
   "sp066": {
    "uitkomst": {
@@ -2715,7 +2725,7 @@
     "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
     "kaart": "ongewijzigd",
     "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
-    "anwb": "NOT TESTED"
+    "anwb": "zang en lengte vastgelegd; bronverschil B38-6 en jeugdkleed open (aangeleverd door Kevin 25-12-2026); editie, ISBN en paginanummer ONTBREKEN"
    },
    "open": [
     "B38-5",
@@ -2725,7 +2735,7 @@
     "B38-10",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B38 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B38-R1 (wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [
@@ -2757,7 +2767,8 @@
   "B35-12 (sp052: juveniel kleed inhoudelijk bevestigd met ANWB Vogelgids p. 290–291; editie ontbreekt; 25-12-2026)",
   "B36-14 (sp055: alarmroep inhoudelijk bevestigd met ANWB Vogelgids; editie en pagina ontbreken; kandidaat B36; 25-12-2026)",
   "B37-1 (sp060: lengte ca. 13–14 cm uit BZH en NABU; lengteverschil vervallen; twee testverwachtingen in test_lookalike_r17.mjs bijgewerkt; B37-R1, 25-12-2026)",
-  "B37-2 (maatnorm: losse maat is broncontext en telt niet mee; kwaliteitsnorm v1.12 §1.1; B37-R1, 25-12-2026)"
+  "B37-2 (maatnorm: losse maat is broncontext en telt niet mee; kwaliteitsnorm v1.12 §1.1; B37-R1, 25-12-2026)",
+  "B38-8 voor sp063 (vrouwtje en juveniel bevestigd met ANWB Vogelgids; editie en pagina ontbreken; sp064 blijft deels open; B38-R1, 25-12-2026)"
  ],
  "eigenaarbesluiten": [
   {

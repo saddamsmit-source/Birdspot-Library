@@ -2,12 +2,12 @@
 
 Stand 25-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **titel, editie en ISBN**, en per antwoord het **paginanummer** en de **exacte tekst of een foto** van de passage.
 
-- Van vier soorten is een ANWB-passage verwerkt: Blauwborst, Winterkoning, Tjiftjaf en Fluiter (zie "Verwerkt"). Kevin las de gids en leverde de bevindingen aan; Claude heeft de pagina's niet zelf gezien. Voor de andere 62 soorten is de passage **NOT TESTED**. Van de Bosuil is alleen een fragment uit een andere ANWB-uitgave gelezen.
+- Van acht soorten is een ANWB-passage verwerkt: Blauwborst, Winterkoning, Tjiftjaf, Fluiter, Goudhaantje, Vuurgoudhaan, Boomklever en Boomkruiper (zie "Verwerkt"). Kevin las de gids en leverde de bevindingen aan; Claude heeft de pagina's niet zelf gezien. Voor de andere 58 soorten is de passage **NOT TESTED**. Van de Bosuil is alleen een fragment uit een andere ANWB-uitgave gelezen.
 - Hieronder staan alleen vragen waar de geraadpleegde bronnen een gat laten. Staat iets niet in de gids, noteer dan "niet vermeld"; dat sluit de vraag ook.
 - Een antwoord uit de gids is één uitgever. Maten hebben volgens §1.1 en KV-13 twee uitgevers met een bereik nodig.
 - **Eerst:** sectie A. Die vragen gaan over kenmerken waarmee je de soort herkent.
 
-**Teller: 84 open codes** (75 na de ANWB-broncontrole, plus 5 uit B37 en 4 uit B38; de lengtevraag van B37-1 is in B37-R1 vervallen). Gesloten als gidsvraag: B35-12, B36-14 en de lengtevraag van B36-1. B36-11 blijft open voor beide soorten, met een kleinere vraag.
+**Teller: 83 open codes** (75 na de eerste ANWB-broncontrole, plus 5 uit B37 en 3 uit B38 na R1; B38-6 is als gidsvraag beantwoord; de lengtevraag van B37-1 is in B37-R1 vervallen). Gesloten als gidsvraag: B35-12, B36-14 en de lengtevraag van B36-1. B36-11 blijft open voor beide soorten, met een kleinere vraag.
 
 ## Verwerkt op 25-12-2026
 
@@ -17,6 +17,10 @@ Stand 25-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **ti
 | sp055 Winterkoning * | B36-14 **inhoudelijk bevestigd** | Bij onraad een harde ratel en een harde, herhaalde klik, soms in dezelfde reeks | Samen slapen in koude winters (B36-4) | editie, ISBN, paginanummer |
 | sp056 Tjiftjaf * | B36-11 deels | p. 342: jonge vogels laten in late zomer en najaar soms 'hiep' horen, dat kan lijken op de Siberische Tjiftjaf. Plaat van *collybita*: variabel geel op de onderzijde, neerwaartse staartbeweging. Dit zijn **geen** leeftijdskenmerken | Jeugdkleed en eerste najaarskleed (B36-11) | editie, ISBN |
 | sp058 Fluiter * | B36-11 deels; B36-1 lengtevraag beantwoord | Plaat van een eerste-wintervogel: lichte tertialranden, donkere oogstreep met hoekig uiteinde. Lengte 11–12,5 cm | Juveniel kleed en betrouwbare leeftijdskenmerken (B36-11); spanwijdte en gewicht (B36-10). **B36-1 is nu een besluit**, geen gidsvraag | editie, ISBN, paginanummers |
+| sp063 Goudhaantje *** | B38-8 **inhoudelijk bevestigd** | Vrouwtje meestal zonder oranje, soms een beetje; juveniel met egalere kruin en lichte snavel. Lengte 8,5–9,5 cm | Spanwijdte en gewicht (B38-7) | editie, ISBN, paginanummer |
+| sp064 Vuurgoudhaan *** | B38-8 deels | Juveniel met vage lichte wenkbrauwstreep; kruintekening pas na de najaarsrui. Vrouwtje met geen of weinig oranje. Lengte 9–10 cm | Hoe duidelijk is de zwarte oogstreep bij een juveniel? (B38-8); spanwijdte en gewicht (B38-7) | editie, ISBN, paginanummer |
+| sp065 Boomklever *** | B38-9 deels | Man en vrouw lijken op elkaar; mannetje met intenser roodbruine achterflanken; plaat p. 363 met ondersoorten. Lengte 12–14,5 cm | Jeugdkleed (B38-9); spanwijdte en gewicht (B38-7) | editie, ISBN, paginanummer soorttekst |
+| sp066 Boomkruiper *** | B38-6 gidsvraag beantwoord, bevestigd; B38-9 open | Zang 1–2 seconden, regelmatig, ongeveer gelijke toonhoogte; Taigaboomkruiper 2–3 seconden, dalend met triller; imitatie. Lengte 12–13,5 cm | Jeugdkleed (B38-9); spanwijdte en gewicht (B38-7) | editie, ISBN, paginanummer |
 
 ## A. Herkenning, kleed en geluid
 
@@ -57,10 +61,9 @@ Stand 25-12-2026. Voor de aparte gidscontrole door Kevin. Noteer één keer **ti
 | sp060 Tuinfluiter ** | oogring, juveniel | Heeft hij een lichte oogring? Hoe ziet een jonge vogel eruit? | B37-9, B37-10 |
 | sp061 Grasmus ** | poten, staart | Zijn de poten oranje of lichtgrijs? Is de staart opvallend lang? | B37-6, B37-9 |
 | sp062 Braamsluiper ** | juveniel | Hoe ziet een jonge vogel eruit? | B37-10 |
-| sp063 Goudhaantje *** | vrouwtje, juveniel | Kan een vrouwtje oranje in de kruin hebben? Hoe ziet de kop van een jonge vogel eruit? | B38-8 |
-| sp064 Vuurgoudhaan *** | juveniel | Heeft een jonge vogel al een lichte wenkbrauw en een donkere oogstreep? | B38-8 |
-| sp065 Boomklever *** | geslacht, juveniel | Hoe worden de flanken van man en vrouw beschreven? Hoe herken je een jonge vogel? | B38-9 |
-| sp066 Boomkruiper *** | zang, juveniel | Hoe wordt de zang beschreven, en waarin verschilt die van de Taigaboomkruiper? Hoe ziet een jonge vogel eruit? | B38-6, B38-9 |
+| sp064 Vuurgoudhaan *** | juveniel | Hoe duidelijk is de zwarte oogstreep bij een jonge vogel? | B38-8 |
+| sp065 Boomklever *** | juveniel | Hoe herken je een jonge vogel? | B38-9 |
+| sp066 Boomkruiper *** | juveniel | Hoe ziet een jonge vogel eruit? | B38-9 |
 
 ## B. Gedrag en voedsel
 

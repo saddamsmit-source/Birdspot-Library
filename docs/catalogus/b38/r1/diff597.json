@@ -1,0 +1,94 @@
+{
+ "aantal_voor": 597,
+ "aantal_na": 597,
+ "soortrecords_gewijzigd": [
+  "sp063",
+  "sp064",
+  "sp065"
+ ],
+ "leefwijze_gelijk": true,
+ "leefwijze_gewijzigd": [],
+ "kennisprofielen_gelijk": false,
+ "kennisprofielen_gewijzigd": [
+  "sp066",
+  "sp065",
+  "sp063",
+  "sp064"
+ ],
+ "profielvelden_per_soort": {
+  "sp066": [
+   "caution",
+   "critical",
+   "voice",
+   "basis",
+   "discrepancies",
+   "open"
+  ],
+  "sp065": [
+   "detail",
+   "basis",
+   "open"
+  ],
+  "sp063": [
+   "detail",
+   "basis",
+   "open"
+  ],
+  "sp064": [
+   "detail",
+   "basis",
+   "open"
+  ]
+ },
+ "vergelijkingsdata_gelijk": true,
+ "suggesties_gewijzigd": [],
+ "suggesties_fout": null,
+ "kaart_gelijk": true,
+ "sp022_suggesties": [
+  "sp024",
+  "sp025",
+  "sp027"
+ ],
+ "sp024_suggesties": [
+  "sp022"
+ ],
+ "sp025_suggesties": [
+  "sp022"
+ ],
+ "sp032_suggesties_voor": [
+  "sp031",
+  "sp033"
+ ],
+ "sp032_suggesties": [
+  "sp031",
+  "sp033"
+ ],
+ "sp031_suggesties": [
+  "sp032",
+  "sp033"
+ ],
+ "sp031_suggesties_voor": [
+  "sp032",
+  "sp033"
+ ],
+ "bronregister_gewijzigd": [
+  "ANWB_GOUDHAAN",
+  "ANWB_VUURGOUDHAAN",
+  "ANWB_KLEVER",
+  "ANWB_STT"
+ ],
+ "velden_per_soort": {
+  "sp063": [
+   "plumage.adult_f",
+   "plumage.juv"
+  ],
+  "sp064": [
+   "plumage.adult_f",
+   "plumage.juv"
+  ],
+  "sp065": [
+   "plumage.adult_m",
+   "plumage.adult_f"
+  ]
+ }
+}

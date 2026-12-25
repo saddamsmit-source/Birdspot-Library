@@ -6524,6 +6524,50 @@
       "checked": "2026-12-25",
       "certainty": "hoog",
       "publisher": "Naturschutzbund Deutschland"
+    },
+    "ANWB_GOUDHAAN": {
+      "register": "ANWB",
+      "label": "ANWB Vogelgids — Goudhaantje",
+      "url": "https://github.com/saddamsmit-source/Birdspot-Library/blob/claude/aviandra-catalogus-b01-20261207/docs/catalogus/ANWB_GIDSVRAGEN_2026-12-25.md",
+      "edition": "fysieke gids, editie en ISBN ONTBREKEN tot het colofon beschikbaar is; paginanummer ONTBREEKT. Het adres verwijst naar het bronverslag, niet naar de gids",
+      "scope": "Europa",
+      "confirms": "lengte 8,5–9,5 cm; vrouwtje meestal zonder oranje, soms een beetje; juveniel met egalere kruin en lichte snavel; passage aangeleverd door Kevin",
+      "checked": "2026-12-25",
+      "certainty": "middel",
+      "publisher": "ANWB Vogelgids (uitgever volgens colofon nog vast te leggen)"
+    },
+    "ANWB_VUURGOUDHAAN": {
+      "register": "ANWB",
+      "label": "ANWB Vogelgids — Vuurgoudhaan",
+      "url": "https://github.com/saddamsmit-source/Birdspot-Library/blob/claude/aviandra-catalogus-b01-20261207/docs/catalogus/ANWB_GIDSVRAGEN_2026-12-25.md",
+      "edition": "fysieke gids, editie en ISBN ONTBREKEN tot het colofon beschikbaar is; paginanummer ONTBREEKT. Het adres verwijst naar het bronverslag, niet naar de gids",
+      "scope": "Europa",
+      "confirms": "lengte 9–10 cm; vrouwtje met geen of weinig zichtbaar oranje; juveniel met vage lichte wenkbrauwstreep, zonder opvallende kruintekening tot de najaarsrui; zwarte oogstreep in de algemene herkenning; passage aangeleverd door Kevin",
+      "checked": "2026-12-25",
+      "certainty": "middel",
+      "publisher": "ANWB Vogelgids (uitgever volgens colofon nog vast te leggen)"
+    },
+    "ANWB_KLEVER": {
+      "register": "ANWB",
+      "label": "ANWB Vogelgids — Boomklever",
+      "url": "https://github.com/saddamsmit-source/Birdspot-Library/blob/claude/aviandra-catalogus-b01-20261207/docs/catalogus/ANWB_GIDSVRAGEN_2026-12-25.md",
+      "edition": "fysieke gids, editie en ISBN ONTBREKEN tot het colofon beschikbaar is; paginanummer ONTBREEKT. Het adres verwijst naar het bronverslag, niet naar de gids",
+      "scope": "Europa",
+      "confirms": "lengte 12–14,5 cm; man en vrouw lijken op elkaar, mannetje met intenser roodbruine achterflanken; plaat p. 363 toont ondersoortvariatie; passage aangeleverd door Kevin",
+      "checked": "2026-12-25",
+      "certainty": "middel",
+      "publisher": "ANWB Vogelgids (uitgever volgens colofon nog vast te leggen)"
+    },
+    "ANWB_STT": {
+      "register": "ANWB",
+      "label": "ANWB Vogelgids — Boomkruiper",
+      "url": "https://github.com/saddamsmit-source/Birdspot-Library/blob/claude/aviandra-catalogus-b01-20261207/docs/catalogus/ANWB_GIDSVRAGEN_2026-12-25.md",
+      "edition": "fysieke gids, editie en ISBN ONTBREKEN tot het colofon beschikbaar is; paginanummer ONTBREEKT. Het adres verwijst naar het bronverslag, niet naar de gids",
+      "scope": "Europa",
+      "confirms": "lengte 12–13,5 cm; typische zangstrofe 1–2 seconden, regelmatig ritme, ongeveer gelijke toonhoogte; Taigaboomkruiper doorgaans 2–3 seconden, dalend met triller aan het eind; imitatie van elkaars zang; passage aangeleverd door Kevin",
+      "checked": "2026-12-25",
+      "certainty": "middel",
+      "publisher": "ANWB Vogelgids (uitgever volgens colofon nog vast te leggen)"
     }
   },
   "sp021": {
@@ -7499,11 +7543,12 @@
       }
     ],
     "caution": {
-      "text": "Snavel- en nagellengte verschillen gemiddeld, maar zijn in het veld nauwelijks te beoordelen. Ook zang is niet sluitend: menggezang tussen de soorten is beschreven. Combineer altijd meerdere kenmerken.",
+      "text": "Snavel- en nagellengte verschillen gemiddeld, maar zijn in het veld nauwelijks te beoordelen. Ook zang is niet sluitend: beide soorten kunnen elkaars zang imiteren en menggezang is beschreven. Combineer altijd meerdere kenmerken.",
       "sources": [
         "NAT_STT",
         "EB_STT",
-        "BB_STT"
+        "BB_STT",
+        "ANWB_STT"
       ]
     },
     "critical": [
@@ -7528,16 +7573,17 @@
       {
         "feature": "Zang",
         "where": "Geluid",
-        "this": "Korte, stijgende frase",
-        "other": "De typische zang van Taigaboomkruiper begint hoog en daalt daarna twee keer.",
+        "this": "Doorgaans een strofe van 1–2 seconden met een regelmatig ritme en ongeveer gelijke toonhoogte; ook beschreven als een korte, stijgende frase",
+        "other": "Taigaboomkruiper: doorgaans 2–3 seconden, dalend en met een triller aan het eind.",
         "vs": [
           "sp067"
         ],
         "reliability": "ondersteunend",
         "conditions": "Zingende vogel, vooral voorjaar",
-        "exceptions": "Menggezang en imitatie komen voor; zang alleen is daarom niet sluitend",
+        "exceptions": "Beide soorten kunnen elkaars zang imiteren en een triller wordt bij allebei beschreven; zang alleen is daarom niet sluitend",
         "supporting": "Roep, vleugelband",
         "sources": [
+          "ANWB_STT",
           "NAT_STT",
           "RSPB_STT",
           "BB_STT",
@@ -7671,6 +7717,13 @@
         ]
       },
       {
+        "text": "Een strofe van 1–2 seconden, met een regelmatig ritme en ongeveer gelijke toonhoogte.",
+        "sources": [
+          "ANWB_STT"
+        ],
+        "kind": "zang"
+      },
+      {
         "kind": "zang",
         "text": "Korte, stijgende frase.",
         "sources": [
@@ -7713,9 +7766,14 @@
               "source": "NABU_STT",
               "min": 12,
               "max": 13
+            },
+            {
+              "source": "ANWB_STT",
+              "min": 12,
+              "max": 13.5
             }
           ],
-          "note": "Drie uitgevers met een bereik; gemiddeld 11,67–13,17 cm. MME geeft alleen 12 cm: broncontext."
+          "note": "Vier bronnen met een bereik; gemiddeld 11,75–13,25 cm. MME geeft alleen 12 cm: broncontext."
         }
       ]
     },
@@ -7774,9 +7832,10 @@
     "discrepancies": [
       {
         "field": "zang",
-        "app": "Toont beide beschrijvingen",
-        "source": "Naturalis beschrijft een korte, stijgende frase; Vogelbescherming een hoge, versnellende zang met een triller aan het eind. De klankbeschrijvingen verschillen, maar sluiten elkaar niet uit.",
+        "app": "Toont de drie beschrijvingen",
+        "source": "ANWB Vogelgids: 1–2 seconden, regelmatig ritme en ongeveer gelijke toonhoogte. Naturalis: een korte, stijgende frase. Vogelbescherming: hoog en versnellend met een triller aan het eind. De bronnen zijn het niet eens over toonhoogte en triller.",
         "sources": [
+          "ANWB_STT",
           "NAT_STT",
           "VB_BOOMKRUIPER"
         ]
@@ -7786,8 +7845,10 @@
       "Een bronbevestigde vrije-vluchtfoto ontbreekt. De soortkaart gebruikt een aanvullend scherp vleugelbeeld in Lijkt op.",
       "De volledige tekst van de aangehaalde British Birds-studie is nog niet beoordeeld.",
       "Eieren: Vogelbescherming 5–7, Sovon meestal 5–6; de app volgt Sovon.",
-      "De eerder getoonde broedduur van 13–15 dagen is in de gelezen bronnen niet teruggevonden; Vogelbescherming en Sovon geven 17–18 dagen.",
-      "Spanwijdte en gewicht: geen bereik in de voor B38 gelezen bronnen; niet zichtbaar."
+      "Broedduur: Vogelbescherming en Sovon geven 17–18 dagen (app) en Sovon 16–18 dagen in het nest. De Sovon-handleiding van 2020 noemt gemiddeld 13 dagen voor de eifase; of dat dezelfde periode is, staat niet vast.",
+      "Spanwijdte en gewicht: geen bereik in de voor B38 gelezen bronnen; niet zichtbaar.",
+      "Jeugdkleed: alleen bij Blasco-Zumeta & Heinze beschreven.",
+      "ANWB Vogelgids: editie, ISBN en paginanummer ontbreken nog."
     ]
   },
   "sp008": {
@@ -11679,8 +11740,9 @@
     ],
     "detail": [
       {
-        "text": "Het mannetje heeft kastanjebruine flanken en onderstaart, scherp begrensd. Bij het vrouwtje zijn ze lichter en lopen ze over in de onderzijde. Sommige mannetjes hebben maar weinig kastanjebruin.",
+        "text": "Man en vrouw lijken op elkaar. Het mannetje heeft intenser roodbruine achterflanken.",
         "sources": [
+          "ANWB_KLEVER",
           "BZH_KLEVER",
           "NABU_KLEVER"
         ],
@@ -11732,9 +11794,14 @@
               "source": "NABU_KLEVER",
               "min": 12,
               "max": 14.5
+            },
+            {
+              "source": "ANWB_KLEVER",
+              "min": 12,
+              "max": 14.5
             }
           ],
-          "note": "Drie uitgevers met een bereik; gemiddeld 12,33–14,33 cm. The Wildlife Trusts geeft alleen 14 cm: broncontext."
+          "note": "Vier bronnen met een bereik; gemiddeld 12,25–14,38 cm. The Wildlife Trusts geeft alleen 14 cm: broncontext."
         }
       ]
     },
@@ -11795,9 +11862,12 @@
     "open": [
       "Een bronbevestigde gidsfoto van een juveniel ontbreekt.",
       "Eieren: Vogelbescherming meestal 6–9, Sovon meestal 6–7; broedsels: een of twee en één. De app volgt Sovon en toont \"meestal 1, soms 2\".",
-      "Lengte: Vogelbescherming en NABU geven hetzelfde bereik (12–14,5 cm). Tellen ze als één herkomst, dan wordt de band ca. 13–14 cm.",
+      "Lengte: Vogelbescherming, NABU en ANWB Vogelgids geven hetzelfde bereik (12–14,5 cm). Tellen ze als één herkomst, dan wordt de band ca. 13–14 cm.",
       "Vogelbescherming noemt het mannetje in de broedtijd kleurrijker; een seizoensverschil staat niet bij de andere bronnen.",
-      "Spanwijdte en gewicht: geen bereik in de voor B38 gelezen bronnen; niet zichtbaar."
+      "Spanwijdte en gewicht: geen bereik in de voor B38 gelezen bronnen; niet zichtbaar.",
+      "Flanken: Blasco-Zumeta & Heinze (Iberisch materiaal) beschrijft bij het mannetje ook een scherpe grens en kastanjebruin op de onderstaart. De plaat in de ANWB Vogelgids (p. 363) toont ondersoortvariatie; de scherpe grens staat daarom niet op de kaart.",
+      "Jeugdkleed: alleen bij Blasco-Zumeta & Heinze beschreven.",
+      "ANWB Vogelgids: editie, ISBN en het paginanummer van de soorttekst ontbreken nog."
     ]
   },
   "sp067": {
@@ -14271,11 +14341,19 @@
         ]
       },
       {
-        "text": "Ook een vrouwtje kan wat oranje in de gele kruin hebben. Een jonge vogel zonder kruinstreep is niet op geslacht te brengen.",
+        "text": "Een vrouwtje heeft meestal een gele kruinstreep zonder oranje. Soms zit er een beetje oranje in het midden, maar dat is in het veld lastig te zien. Een jonge vogel zonder kruinstreep is niet op geslacht te brengen.",
         "sources": [
+          "ANWB_GOUDHAAN",
           "BZH_GOUDHAAN"
         ],
         "topic": "geslacht"
+      },
+      {
+        "text": "In de eerste weken heeft een jonge vogel een egalere kruin en een opvallend lichte snavel.",
+        "sources": [
+          "ANWB_GOUDHAAN"
+        ],
+        "topic": "leeftijd"
       }
     ],
     "voice": [
@@ -14316,9 +14394,14 @@
               "source": "NABU_GOUDHAAN",
               "min": 8,
               "max": 9
+            },
+            {
+              "source": "ANWB_GOUDHAAN",
+              "min": 8.5,
+              "max": 9.5
             }
           ],
-          "note": "Drie uitgevers met een bereik; gemiddeld 8,17–9,5 cm. The Wildlife Trusts geeft alleen 9 cm: broncontext."
+          "note": "Vier bronnen met een bereik; gemiddeld 8,25–9,5 cm. The Wildlife Trusts geeft alleen 9 cm: broncontext."
         }
       ]
     },
@@ -14396,7 +14479,8 @@
       "Een bronbevestigde mannetjesfoto en een scherpe Europese vluchtfoto ontbreken. De aanwezige Japanse vluchtfoto is voorlopig.",
       "Broedperiode: Vogelbescherming april–juni, Sovon eileg van eind maart tot in juli; de app volgt Sovon.",
       "Eieren: Vogelbescherming 7–13, Sovon meestal 5–13; nestjongen 17–22 en 18–22 dagen. De app volgt Sovon.",
-      "Spanwijdte en gewicht: geen bereik in de voor B38 gelezen bronnen; niet zichtbaar."
+      "Spanwijdte en gewicht: geen bereik in de voor B38 gelezen bronnen; niet zichtbaar.",
+      "ANWB Vogelgids: editie, ISBN en paginanummer ontbreken nog."
     ]
   },
   "sp068": {
@@ -20668,17 +20752,26 @@
     ],
     "detail": [
       {
-        "text": "De middenkruin is oranje bij een volwassen mannetje en geel bij een vrouwtje, soms met wat oranje. De leeftijd en een goed zicht op de kruin zijn belangrijk.",
+        "text": "De middenkruin is oranje bij een volwassen mannetje en geel bij een vrouwtje, met geen of weinig zichtbaar oranje. De leeftijd en een goed zicht op de kruin zijn belangrijk.",
         "sources": [
           "VB_VUURGOUDHAAN",
           "BZH_VUURGOUDHAAN",
-          "NABU_VUURGOUDHAAN"
+          "NABU_VUURGOUDHAAN",
+          "ANWB_VUURGOUDHAAN"
         ],
         "topic": "geslacht"
       },
       {
         "text": "Een jonge vogel mist in vers juveniel kleed de gekleurde kruinstreep. Bepaal het geslacht van een juveniel niet aan de hand van het kleed.",
         "sources": [
+          "BZH_VUURGOUDHAAN"
+        ],
+        "topic": "leeftijd"
+      },
+      {
+        "text": "Een jonge vogel heeft al een vage lichte wenkbrauwstreep. De opvallende kruintekening komt pas met de najaarsrui.",
+        "sources": [
+          "ANWB_VUURGOUDHAAN",
           "BZH_VUURGOUDHAAN"
         ],
         "topic": "leeftijd"
@@ -20715,9 +20808,14 @@
               "source": "NABU_VUURGOUDHAAN",
               "min": 9,
               "max": 10
+            },
+            {
+              "source": "ANWB_VUURGOUDHAAN",
+              "min": 9,
+              "max": 10
             }
           ],
-          "note": "Drie uitgevers geven hetzelfde bereik."
+          "note": "Vier bronnen geven hetzelfde bereik."
         }
       ]
     },
@@ -20794,7 +20892,9 @@
     "open": [
       "Eieren: Vogelbescherming 7–11, soms 12, Sovon meestal 8–10; broedsels: twee en één tot twee. De app volgt Sovon.",
       "Najaarstrek: Vogelbescherming eind augustus en september, Sovon vooral half september tot half oktober.",
-      "Spanwijdte en gewicht: geen bereik in de voor B38 gelezen bronnen; niet zichtbaar."
+      "Spanwijdte en gewicht: geen bereik in de voor B38 gelezen bronnen; niet zichtbaar.",
+      "Hoe duidelijk de zwarte oogstreep bij juvenielen is, staat niet vast: de ANWB Vogelgids noemt hem alleen bij de algemene herkenning.",
+      "ANWB Vogelgids: editie, ISBN en paginanummer ontbreken nog."
     ]
   },
   "sp069": {
