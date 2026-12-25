@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B38-R1** · kandidaat; §9 gaat voor op §2, §3, §7 en §8 waar ze verschillen |
+| Status | **GEACCEPTEERD ALS CATALOGUSCHECKPOINT** (B38 inclusief R1, Kevin, 26-12-2026, §10); §9 gaat voor op §2, §3, §7 en §8 waar ze verschillen |
 | Datum | 25-12-2026 |
 | Basis en herstelpunt | `bf37638f09ed7f964f106a695fcc2966678a04c8` (B37-afronding, #490) |
 | Maatnorm | kwaliteitsnorm v1.12 §1.1: alleen bronnen met een onder- én bovengrens tellen mee |
@@ -211,3 +211,12 @@ Er is dus geen maatbesluit nodig. **Let op:** de ANWB-bereiken zijn bij alle vie
 | Node | 76/76 PASS |
 | Browser: kennisbaseline, species_detail, shared_species_detail, F3-R17, F3-R18, guide_photo_features, goudhanen_models | 7/7 PASS |
 | CI | zie PR-rij B38-R1 |
+
+## 10. Eigenaarakkoord B38 inclusief R1 (26-12-2026)
+
+Kevin accepteert sp063 Goudhaantje, sp064 Vuurgoudhaan, sp065 Boomklever en sp066 Boomkruiper als cataloguscheckpoint op `ce31de3f86fd64597286c8b76f3e92e56026c4d2`. CI op die SHA: 64/64, zonder uitzondering.
+
+- Eigenaar-geaccepteerd: 57 → **61 van 597**. Behandeld: 72.
+- De punten in §9.3 en de overige open punten in §7 blijven open. Het akkoord sluit geen bronvragen.
+- B36 (sp054–sp058), B36-1 (lengte Fluiter) en B39 blijven kandidaat.
+- Release HOLD: #517, preview, merge en uitrol ongemoeid.
