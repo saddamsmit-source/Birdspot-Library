@@ -11,7 +11,7 @@
   "inhoudelijk_geverifieerd": 0,
   "behandeld_met_open_inhoudspunten": 72,
   "technisch_getoetst": 72,
-  "eigenaar_geaccepteerd": 57,
+  "eigenaar_geaccepteerd": 61,
   "volgende_id": "sp073"
  },
  "batches": [
@@ -872,22 +872,22 @@
    "bereik": "sp063–sp066",
    "datum": "2026-12-25",
    "dossier": "docs/catalogus/CATALOGUS_B38_SP063-SP066_2026-12-25_DRAFT.md",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B38)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B38 inclusief R1 op ce31de3f86fd64597286c8b76f3e92e56026c4d2, eigenaar 26-12-2026)",
    "release": "HOLD",
    "basis": "bf37638f09ed7f964f106a695fcc2966678a04c8",
    "bewijs": "docs/catalogus/b38/",
-   "ci": "zie PR-rij B38"
+   "ci": "64/64 op 75221179dc5f5cad3d829fe14dd42fbbe49140cf"
   },
   {
    "id": "B38-R1",
    "bereik": "sp063–sp066 (ANWB-aanvullingen)",
    "datum": "2026-12-25",
    "dossier": "docs/catalogus/CATALOGUS_B38_SP063-SP066_2026-12-25_DRAFT.md#9",
-   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B38-R1)",
+   "status": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B38 inclusief R1 op ce31de3f86fd64597286c8b76f3e92e56026c4d2, eigenaar 26-12-2026)",
    "release": "HOLD",
    "basis": "75221179dc5f5cad3d829fe14dd42fbbe49140cf",
    "bewijs": "docs/catalogus/b38/r1/",
-   "ci": "zie PR-rij B38-R1"
+   "ci": "64/64 op ce31de3f86fd64597286c8b76f3e92e56026c4d2"
   },
   {
    "id": "B39",
@@ -2678,7 +2678,7 @@
     "B38-10",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B38-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B38 inclusief R1 op ce31de3f86fd64597286c8b76f3e92e56026c4d2, eigenaar 26-12-2026)"
   },
   "sp064": {
    "uitkomst": {
@@ -2700,7 +2700,7 @@
     "B38-10",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B38-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B38 inclusief R1 op ce31de3f86fd64597286c8b76f3e92e56026c4d2, eigenaar 26-12-2026)"
   },
   "sp065": {
    "uitkomst": {
@@ -2723,7 +2723,7 @@
     "B38-10",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B38-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B38 inclusief R1 op ce31de3f86fd64597286c8b76f3e92e56026c4d2, eigenaar 26-12-2026)"
   },
   "sp066": {
    "uitkomst": {
@@ -2746,7 +2746,7 @@
     "B38-10",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B38-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B38 inclusief R1 op ce31de3f86fd64597286c8b76f3e92e56026c4d2, eigenaar 26-12-2026)"
   },
   "sp067": {
    "uitkomst": {
@@ -3184,6 +3184,11 @@
    "datum": "2026-12-25",
    "punt": "B37-akkoord",
    "besluit": "B37 inclusief R1 (sp059–sp062) geaccepteerd als cataloguscheckpoint op f9ca2f093d231987f4abaf7408129aecf1550f5a; CI 64/64. B37-15 en overige bronvragen blijven open. B36 en B36-1 blijven open. B38 start vanaf de afrondingscommit. #517, preview, merge en uitrol ongemoeid"
+  },
+  {
+   "datum": "2026-12-26",
+   "punt": "B38-akkoord",
+   "besluit": "B38 inclusief R1 (sp063–sp066) geaccepteerd als cataloguscheckpoint op ce31de3f86fd64597286c8b76f3e92e56026c4d2; CI 64/64. Open bronvragen blijven open. B36, B36-1 en B39 blijven kandidaat. #517, preview, merge en uitrol ongemoeid"
   }
  ],
  "vast_testadres": {
