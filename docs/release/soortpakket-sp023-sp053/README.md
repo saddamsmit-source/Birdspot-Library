@@ -1,5 +1,7 @@
 # Soortpakket sp023–sp053 voor de vaste privé-app
 
+> **Aanvulling op #517 (25-12-2026):** sp052 `plumage.juv` en `guideReview` bijgewerkt (B35-12). `toepassen.py` past dit toe bovenop de catalogusbron. De tekst hieronder beschrijft #516.
+
 **Geen releasekandidaat.** Dit is het overdraagbare datapakket voor de App Builder. De tak staat op 1.27.226, de nieuwste appbron in GitHub. De vaste app draait 1.27.233, waarvan de bron niet in GitHub staat. `APP_VERSION`, appcode, media, tests en vaste ingang zijn niet gewijzigd.
 
 ## 1. Teruggelezen stand (24-12-2026, alleen-lezen via Vercel)

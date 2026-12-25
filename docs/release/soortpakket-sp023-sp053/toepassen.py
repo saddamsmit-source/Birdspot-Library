@@ -20,6 +20,9 @@ def label(b, regels):
 for f, r in p['vervangen'].items():
     nieuw = subprocess.check_output(['git', '-C', repo, 'show', f"{p['catalogus_sha']}:{f}"])
     if f in p.get('labels', {}): nieuw = label(nieuw, p['labels'][f])
+    for a in p.get('aanvulling', {}).get(f, []):  # B35-12: exacte regels, geaccepteerd na catalogus_sha
+        if nieuw.count(a['oud'].encode('utf-8')) != 1: raise SystemExit(f"STOP, niets geschreven: aanvulling niet eenduidig bij {a['soort']}")
+        nieuw = nieuw.replace(a['oud'].encode('utf-8'), a['nieuw'].encode('utf-8'))
     if sha(nieuw) != r['na_sha1']: fout.append(f'{f}: catalogusbron wijkt af')
     if not (app / f).exists(): fout.append(f'{f}: ontbreekt in de appboom'); continue
     h = sha((app / f).read_bytes())

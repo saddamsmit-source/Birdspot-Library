@@ -3,10 +3,11 @@
  "live_catalogusstand": "a916e24cf6c09e014280bb23cfe32a190a3d430a",
  "vervangen": {
   "src/data/species.js": {
-   "na_sha1": "7b1dadbc3cf890bbbbbb72fa4f386f23bc2327d1",
+   "na_sha1": "8adbb4ea452ad0022691156f28145489e8350d30",
    "toegestaan_voor": {
     "live 1.27.233 / catalogus a916e24": "d91e0e7e5b17adaedf8a021692379464ff10633c",
-    "app 1.27.225 en 1.27.226": "e8d147681f3c6a0fd3e4eea705714b9b6b4c5b03"
+    "app 1.27.225 en 1.27.226": "e8d147681f3c6a0fd3e4eea705714b9b6b4c5b03",
+    "pakket #516 en #517 op 4543629, vóór B35-12": "7b1dadbc3cf890bbbbbb72fa4f386f23bc2327d1"
    }
   },
   "src/data/speciesLife.js": {
@@ -129,6 +130,20 @@
     "tekst": "In de winter is het mannetje valer, maar de zwarte bef blijft het hele jaar aanwezig.",
     "van": "seizoen",
     "naar": "kleed"
+   }
+  ]
+ },
+ "aanvulling": {
+  "src/data/species.js": [
+   {
+    "soort": "sp052",
+    "oud": "    plumage:{ adult_m:'Broedkleed met diepblauwe keel en borst, daaronder een zwarte, een smalle witte en een roestbruine band. Nederlandse broedvogels hebben een witte middenvlek; zeldzame doortrekkers uit Scandinavië een roestrode. In het najaar is de keel meestal witachtig met wat blauw. Bovenzijde bruin, staartbasis roestrood met een brede donkere eindband.', adult_f:'Witachtige keel met een donkere borstband, soms met wat blauw of roestbruin. Lichte wenkbrauwstreep en roestrode staartbasis.', juv:'Lijkt op een jonge Roodborst, maar is veel donkerder en heeft een roodbruine staartbasis.', jaarling:null, breeding:null, winter:null, eclipse:null },",
+    "nieuw": "    plumage:{ adult_m:'Broedkleed met diepblauwe keel en borst, daaronder een zwarte, een smalle witte en een roestbruine band. Nederlandse broedvogels hebben een witte middenvlek; zeldzame doortrekkers uit Scandinavië een roestrode. In het najaar is de keel meestal witachtig met wat blauw. Bovenzijde bruin, staartbasis roestrood met een brede donkere eindband.', adult_f:'Witachtige keel met een donkere borstband, soms met wat blauw of roestbruin. Lichte wenkbrauwstreep en roestrode staartbasis.', juv:'Fijngevlekt en daardoor gemakkelijk te verwarren met een jonge Roodborst. Let op de roodbruine basis van de staart.', jaarling:null, breeding:null, winter:null, eclipse:null },"
+   },
+   {
+    "soort": "sp052",
+    "oud": "    guideReview:{ date:'2026-12-23', similarSexes:false, dimensions:['length'], sources:[{ label:'Vogelbescherming — Blauwborst', url:'https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/blauwborst', accessed:'2026-12-23' }, { label:'Sovon — Blauwborst', url:'https://stats.sovon.nl/stats/soort/11060', accessed:'2026-12-23' }, { label:'Blasco-Zumeta & Heinze — Blauwborst', url:'https://www.blascozumeta.com/specie_files/11060_ENG_Luscinia_svecica_aranzadi.pdf', accessed:'2026-12-23' }, { label:'Naturalis — Blauwborst (Birds of Europe)', url:'https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130851', accessed:'2026-12-23' }, { label:'MME BirdLife Hungary — Kékbegy', url:'https://mme.hu/en/magyarorszagmadarai/madaradatbazis-lussve', accessed:'2026-12-23' }, { label:'BTO BirdFacts — Bluethroat', url:'https://www.bto.org/learn/about-birds/birdfacts/bluethroat', accessed:'2026-12-23' }], note:'Herkenning, verspreiding en leefwijze getoetst aan genoemde bronnen (catalogus B35). Lengte ca. 13–14 cm volgens kwaliteitsnorm §1.1 uit Vogelbescherming en Blasco-Zumeta & Heinze (beide 13–14 cm). Spanwijdte (20–22 cm) en gewicht (14–22 g) niet getoond: KV-13 niet gehaald, bronstatus open onder B35-10 (eigenaarbesluit 23-12-2026).' },",
+    "nieuw": "    guideReview:{ date:'2026-12-23', similarSexes:false, dimensions:['length'], sources:[{ label:'Vogelbescherming — Blauwborst', url:'https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/blauwborst', accessed:'2026-12-23' }, { label:'Sovon — Blauwborst', url:'https://stats.sovon.nl/stats/soort/11060', accessed:'2026-12-23' }, { label:'Blasco-Zumeta & Heinze — Blauwborst', url:'https://www.blascozumeta.com/specie_files/11060_ENG_Luscinia_svecica_aranzadi.pdf', accessed:'2026-12-23' }, { label:'Naturalis — Blauwborst (Birds of Europe)', url:'https://birds-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=130851', accessed:'2026-12-23' }, { label:'MME BirdLife Hungary — Kékbegy', url:'https://mme.hu/en/magyarorszagmadarai/madaradatbazis-lussve', accessed:'2026-12-23' }, { label:'BTO BirdFacts — Bluethroat', url:'https://www.bto.org/learn/about-birds/birdfacts/bluethroat', accessed:'2026-12-23' }, { label:'ANWB Vogelgids — Blauwborst, p. 290–291 (editie ontbreekt)', accessed:'2026-12-25' }], note:'Herkenning, verspreiding en leefwijze getoetst aan genoemde bronnen (catalogus B35). Lengte ca. 13–14 cm volgens kwaliteitsnorm §1.1 uit Vogelbescherming en Blasco-Zumeta & Heinze (beide 13–14 cm). Spanwijdte (20–22 cm) en gewicht (14–22 g) niet getoond: KV-13 niet gehaald, bronstatus open onder B35-10 (eigenaarbesluit 23-12-2026). Juveniel kleed (B35-12) bevestigd met ANWB Vogelgids p. 290–291, passage aangeleverd door Kevin op 25-12-2026; editie ontbreekt tot het colofon beschikbaar is. De gids ondersteunt ook 13–14 cm.' },"
    }
   ]
  }

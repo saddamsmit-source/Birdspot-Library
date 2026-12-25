@@ -1,0 +1,31 @@
+{
+ "sp052": {
+  "naam": "Blauwborst",
+  "velden": {
+   "plumage.juv": {
+    "tekst": "Fijngevlekt en daardoor gemakkelijk te verwarren met een jonge Roodborst. Let op de roodbruine basis van de staart.",
+    "aantal": 1,
+    "direct_zichtbaar": [
+     false
+    ],
+    "na_tikken": [
+     {
+      "tab": "sdPanel-herkenning",
+      "pad": [
+       {
+        "kop": "Juveniel",
+        "open": true
+       }
+      ],
+      "zichtbaar": true,
+      "overloop": false,
+      "opname": false
+     }
+    ]
+   }
+  },
+  "paginafouten": [],
+  "paginaoverflow": false,
+  "spanwijdte_of_gewicht_zichtbaar": false
+ }
+}

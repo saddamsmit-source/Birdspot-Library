@@ -6,10 +6,10 @@ Stand 25-12-2026. Klaar voor overdracht aan de App Builder. **Geen releasekandid
 |---|---|
 | Integratietak | `claude/aviandra-integratie-sp001-sp053-20261225` |
 | Basis | #516 `68bdb6a08785da21e032e85bf95cdd6630e47b40`, op appbron 1.27.226 (`feacbeee4b3169b9f60d519dbef6c6e4db7622cc`) |
-| Catalogus | geaccepteerd `7de7ca450f930c79f4969ef31950f7446cba6975`, plus IP-3 op #490 (`66b2a6c270f9fc4650fbb3daf1fc22f5a82d42e0`) |
+| Catalogus | geaccepteerd `7de7ca450f930c79f4969ef31950f7446cba6975`, plus IP-3 en B35-12 op #490 |
 | Uitkomst | Alle geaccepteerde gegevens van sp001–sp053 staan bij de juiste soort: 53 soorten, 85 vergelijkingsblokken, 186 regels, **0 afwijkingen** |
 
-De app leest de soortdata uit vier bestanden: `src/data/species.js`, `speciesLife.js`, `speciesKnowledge.js` en `src/features/species/guideComparisons.js`. De appdata zijn gelijk aan #516; deze tak voegt de controle, het bewijs en dit overzicht toe.
+De app leest de soortdata uit vier bestanden: `src/data/species.js`, `speciesLife.js`, `speciesKnowledge.js` en `src/features/species/guideComparisons.js`. De appdata zijn gelijk aan #516, **behalve sp052 Blauwborst**: het juveniele kleed is op 25-12-2026 bijgewerkt na de ANWB-broncontrole (B35-12). Deze tak voegt verder de controle, het bewijs en dit overzicht toe.
 
 ## 1. Al aanwezig in de vaste app (1.27.233)
 
@@ -57,10 +57,18 @@ De app leest de soortdata uit vier bestanden: `src/data/species.js`, `speciesLif
 |---|---|
 | sp054 Heggenmus t/m sp058 Fluiter | B36 is nog niet geaccepteerd |
 | Blauwborst: spanwijdte en gewicht | B35-10 niet bevestigd; blijven verborgen |
-| Blauwborst: juveniel kleed volgens ANWB | B35-12 open |
 | Overige verborgen maten | geen tweede uitgever; zie de gidsvragen |
 
-Alle ANWB-vragen per soort en kenmerk: `docs/catalogus/ANWB_GIDSVRAGEN_2026-12-25.md` op #490.
+Alle resterende ANWB-vragen per soort en kenmerk: `docs/catalogus/ANWB_GIDSVRAGEN_2026-12-25.md` op #490.
+
+### Aanvulling 25-12-2026 · Blauwborst (B35-12)
+
+| Veld | Nieuw |
+|---|---|
+| `plumage.juv` | Fijngevlekt en daardoor gemakkelijk te verwarren met een jonge Roodborst. Let op de roodbruine basis van de staart. |
+| `guideReview` | bron ANWB Vogelgids p. 290–291 toegevoegd; **editie ontbreekt** |
+
+Gelijk aan #490. Zichtbaar op 320 en 390 px onder Herkenning → Juveniel; geen opname in de weg. Spanwijdte en gewicht blijven verborgen. `toepassen.py`, `pakket.json` en `velden.json` op **deze tak** bevatten de nieuwe tekst; de versie op #516 nog niet. Gebruik dus het pakket van #517.
 
 ## 4. Nog te controleren tegen de actuele appbron
 
