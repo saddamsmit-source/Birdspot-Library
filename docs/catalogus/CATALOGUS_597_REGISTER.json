@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 58,
+  "behandeld": 62,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 58,
-  "technisch_getoetst": 58,
+  "behandeld_met_open_inhoudspunten": 62,
+  "technisch_getoetst": 62,
   "eigenaar_geaccepteerd": 53,
-  "volgende_id": "sp059"
+  "volgende_id": "sp063"
  },
  "batches": [
   {
@@ -844,6 +844,18 @@
    "wijziging": "juvenieltekst Blauwborst; alarmroep Winterkoning; hiep-roep Tjiftjaf; plaatkenmerken en bronbewijs lengte Fluiter",
    "besluit_gevraagd": "B36-1 (ANWB zelfstandig: ca. 11–13 cm; één herkomst met NABU: ca. 12–13 cm)",
    "ci": "zie PR-rij ANWB-R1"
+  },
+  {
+   "id": "B37",
+   "bereik": "sp059–sp062",
+   "datum": "2026-12-25",
+   "dossier": "docs/catalogus/CATALOGUS_B37_SP059-SP062_2026-12-25_DRAFT.md",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B37)",
+   "release": "HOLD",
+   "basis": "4cc373841bb8aca3ce920cf882c3056efe3f9c3e",
+   "bewijs": "docs/catalogus/b37/",
+   "besluit_gevraagd": "B37-1 (lengte Tuinfluiter), B37-2 (telt één maat mee als bereik)",
+   "ci": "zie PR-rij B37"
   }
  ],
  "soorten": {
@@ -2507,6 +2519,99 @@
     "B01-8"
    ],
    "status_catalogus": "KANDIDAAT B36 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp059": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD",
+    "maten": "lengte ca. 13–15 cm (BZH + NABU); spanwijdte en gewicht VERBORGEN, geen bronbereik (B37-4)",
+    "leefwijze": "GECORRIGEERD: periode Sovon-eileg, broedgegevens, nest, voedsel, trek, geluid",
+    "kennisprofiel": "AANGEVULD: detail, habitat, aantal, trend, broeden, trek, open",
+    "status": "370.000–620.000 paren (2018–2020); statusveld ongewijzigd",
+    "identiteit": "naam gelijk aan Sovon; GBIF NOT TESTED (B37-12)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B37-2",
+    "B37-3",
+    "B37-4",
+    "B37-12",
+    "B37-13",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B37 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp060": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD",
+    "maten": "lengte 13–15 cm ongewijzigd, §1.1 geeft ca. 13–14 cm (B37-1, besluit Kevin); spanwijdte en gewicht VERBORGEN, geen bronbereik (B37-4)",
+    "leefwijze": "GECORRIGEERD: periode Sovon-eileg, broedgegevens, nest, voedsel, trek, geluid",
+    "kennisprofiel": "AANGEVULD: detail, habitat, aantal, trend, broeden, trek, open",
+    "status": "80.000–140.000 paren (2018–2020); statusveld ongewijzigd",
+    "identiteit": "naam gelijk aan Sovon; GBIF NOT TESTED (B37-12)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B37-1",
+    "B37-4",
+    "B37-5",
+    "B37-9",
+    "B37-10",
+    "B37-12",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B37 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp061": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD; pootkleur bronverschil (B37-6)",
+    "maten": "lengte ca. 13–15 cm (BZH + NABU); spanwijdte en gewicht VERBORGEN, geen bronbereik (B37-4)",
+    "leefwijze": "GECORRIGEERD: periode Sovon-eileg, broedgegevens, nest, voedsel, trek, geluid",
+    "kennisprofiel": "AANGEVULD: detail, habitat, aantal, trend, broeden, trek, open",
+    "status": "130.000–225.000 paren (2018–2020); statusveld ongewijzigd",
+    "identiteit": "naam gelijk aan Sovon; GBIF NOT TESTED (B37-12)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B37-4",
+    "B37-6",
+    "B37-7",
+    "B37-9",
+    "B37-12",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B37 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp062": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD",
+    "maten": "lengte ca. 12–13 cm (VB + NABU); spanwijdte en gewicht VERBORGEN, geen bronbereik (B37-4)",
+    "leefwijze": "GECORRIGEERD: periode Sovon-eileg, broedgegevens, nest, voedsel, trek, geluid",
+    "kennisprofiel": "AANGEVULD: detail, habitat, aantal, trend, broeden, trek, open",
+    "status": "20.000–25.000 paren (2018–2020); statusveld ongewijzigd",
+    "identiteit": "naam ongewijzigd; VB gebruikt Sylvia curruca; GBIF NOT TESTED (B37-12)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B37-4",
+    "B37-8",
+    "B37-10",
+    "B37-11",
+    "B37-12",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B37 (wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [

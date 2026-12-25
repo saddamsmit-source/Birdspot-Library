@@ -1,0 +1,454 @@
+{
+ "sp062>sp061-320": {
+  "route": "soortkaart Braamsluiper: knop \"Foto ontbreekt Vergelijk met Grasmus Foto’s\"",
+  "eerste_suggestie_id": "sp061",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grasmus Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BraamsluiperCurruca curruca",
+   "GrasmusCurruca communis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Braamsluiper Grasmus Vleugel Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Warme roestbruine veerranden Kop en keel Donkerdere grijze oorstreek met witte keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Zang Korte snelle klepperende ratel Variabel en wat krassend Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Braamsluiper Grasmus Vleugel Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Warme roestbruine veerranden Kop en keel Donkerdere grijze oorstreek met witte keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Zang Korte snelle klepperende ratel Variabel en wat krassend Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vleugel en zang Kenmerk Braamsluiper Grasmus Vleugel Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Warme roestbruine veerranden Kop en keel Donkerdere grijze oorstreek met witte keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Zang Korte snelle klepperende ratel Variabel en wat krassend Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vleugel en zang Kenmerk Braamsluiper Grasmus Vleugel Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Warme roestbruine veerranden Kop en keel Donkerdere grijze oorstreek met witte keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Zang Korte snelle klepperende ratel Variabel en wat krassend Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vleugel en zang Kenmerk Braamsluiper Grasmus Vleugel Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Warme roestbruine veerranden Kop en keel Donkerdere grijze oorstreek met witte keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Zang Korte snelle klepperende ratel Variabel en wat krassend Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Braamsluiper Curruca curruca i Grasmus Curruca communis Wijzig soort Open soortkaart Snel verschil Kenmerk Braamsluiper Grasmus Vleugel Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Warme roestbruine veerranden Kop en keel Donkerdere grijze oorstreek met witte keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Zang Korte snelle klepperende ratel Variabel en wat krassend Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp061>sp062-320": {
+  "route": "soortkaart Grasmus: knop \"Foto ontbreekt Vergelijk met Braamsluiper Foto’s\"",
+  "eerste_suggestie_id": "sp062",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Braamsluiper Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GrasmusCurruca communis",
+   "BraamsluiperCurruca curruca"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Grasmus Braamsluiper Vleugel Warme roestbruine veerranden Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Kop en keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Donkerdere grijze oorstreek met witte keel Zang Variabel en wat krassend Korte snelle klepperende ratel Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grasmus Braamsluiper Vleugel Warme roestbruine veerranden Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Kop en keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Donkerdere grijze oorstreek met witte keel Zang Variabel en wat krassend Korte snelle klepperende ratel Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Grasmus Braamsluiper Vleugel Warme roestbruine veerranden Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Kop en keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Donkerdere grijze oorstreek met witte keel Zang Variabel en wat krassend Korte snelle klepperende ratel Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Grasmus Braamsluiper Vleugel Warme roestbruine veerranden Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Kop en keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Donkerdere grijze oorstreek met witte keel Zang Variabel en wat krassend Korte snelle klepperende ratel Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Grasmus Braamsluiper Vleugel Warme roestbruine veerranden Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Kop en keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Donkerdere grijze oorstreek met witte keel Zang Variabel en wat krassend Korte snelle klepperende ratel Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Grasmus Curruca communis i Braamsluiper Curruca curruca Wijzig soort Open soortkaart Snel verschil Kenmerk Grasmus Braamsluiper Vleugel Warme roestbruine veerranden Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Kop en keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Donkerdere grijze oorstreek met witte keel Zang Variabel en wat krassend Korte snelle klepperende ratel Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp062>sp060-320": {
+  "route": "soortkaart Braamsluiper: knop \"Foto ontbreekt Vergelijk met Grasmus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Tuinfluiter",
+  "eerste_suggestie_id": "sp061",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grasmus Foto’s",
+  "kiezer_top8": [
+   "sp060",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "BraamsluiperCurruca curruca",
+   "TuinfluiterSylvia borin"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Braamsluiper Tuinfluiter Oorstreek Donkergrijze oorzone tegen witte keel Geen vergelijkbaar donker oorveld Kop en rug Grijze kopkap, grijsbruine rug Vrij egaal bruingrijs, weinig kleurcontrast Zang Klepperende ratel, soms na een brabbelend begin Snelle, melodieuze, doorlopende strofe Bekijk de kop in zijaanzicht en beluister bij twijfel de volledige zang. Geslacht is op deze foto’s niet betrouwbaar aan het verenkleed af te lezen. Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Braamsluiper Tuinfluiter Oorstreek Donkergrijze oorzone tegen witte keel Geen vergelijkbaar donker oorveld Kop en rug Grijze kopkap, grijsbruine rug Vrij egaal bruingrijs, weinig kleurcontrast Zang Klepperende ratel, soms na een brabbelend begin Snelle, melodieuze, doorlopende strofe Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Braamsluiper Tuinfluiter Oorstreek Donkergrijze oorzone tegen witte keel Geen vergelijkbaar donker oorveld Kop en rug Grijze kopkap, grijsbruine rug Vrij egaal bruingrijs, weinig kleurcontrast Zang Klepperende ratel, soms na een brabbelend begin Snelle, melodieuze, doorlopende strofe Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kop en zang in rust Kenmerk Braamsluiper Tuinfluiter Oorstreek Donkergrijze oorzone tegen witte keel Geen vergelijkbaar donker oorveld Kop en rug Grijze kopkap, grijsbruine rug Vrij egaal bruingrijs, weinig kleurcontrast Zang Klepperende ratel, soms na een brabbelend begin Snelle, melodieuze, doorlopende strofe Bekijk de kop in zijaanzicht en beluister bij twijfel de volledige zang. Geslacht is op deze foto’s niet betrouwbaar aan het verenkleed af te lezen. Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kop en zang in rust Kenmerk Braamsluiper Tuinfluiter Oorstreek Donkergrijze oorzone tegen witte keel Geen vergelijkbaar donker oorveld Kop en rug Grijze kopkap, grijsbruine rug Vrij egaal bruingrijs, weinig kleurcontrast Zang Klepperende ratel, soms na een brabbelend begin Snelle, melodieuze, doorlopende strofe Bekijk de kop in zijaanzicht en beluister bij twijfel de volledige zang. Geslacht is op deze foto’s niet betrouwbaar aan het verenkleed af te lezen. Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Braamsluiper Curruca curruca i Tuinfluiter Sylvia borin Wijzig soort Open soortkaart Snel verschil Kenmerk Braamsluiper Tuinfluiter Oorstreek Donkergrijze oorzone tegen witte keel Geen vergelijkbaar donker oorveld Kop en rug Grijze kopkap, grijsbruine rug Vrij egaal bruingrijs, weinig kleurcontrast Zang Klepperende ratel, soms na een brabbelend begin Snelle, melodieuze, doorlopende strofe Bekijk de kop in zijaanzicht en beluister bij twijfel de volledige zang. Geslacht is op deze foto’s niet betrouwbaar aan het verenkleed af te lezen. Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp060>sp062-320": {
+  "route": "soortkaart Tuinfluiter: knop \"Foto ontbreekt Vergelijk met Zwartkop Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Braamsluiper",
+  "eerste_suggestie_id": "sp059",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zwartkop Foto’s",
+  "kiezer_top8": [
+   "sp061",
+   "sp062",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "TuinfluiterSylvia borin",
+   "BraamsluiperCurruca curruca"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Tuinfluiter Braamsluiper Oorstreek Geen vergelijkbaar donker oorveld Donkergrijze oorzone tegen witte keel Kop en rug Vrij egaal bruingrijs, weinig kleurcontrast Grijze kopkap, grijsbruine rug Zang Snelle, melodieuze, doorlopende strofe Klepperende ratel, soms na een brabbelend begin Bekijk de kop in zijaanzicht en beluister bij twijfel de volledige zang. Geslacht is op deze foto’s niet betrouwbaar aan het verenkleed af te lezen. Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Tuinfluiter Braamsluiper Oorstreek Geen vergelijkbaar donker oorveld Donkergrijze oorzone tegen witte keel Kop en rug Vrij egaal bruingrijs, weinig kleurcontrast Grijze kopkap, grijsbruine rug Zang Snelle, melodieuze, doorlopende strofe Klepperende ratel, soms na een brabbelend begin Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Tuinfluiter Braamsluiper Oorstreek Geen vergelijkbaar donker oorveld Donkergrijze oorzone tegen witte keel Kop en rug Vrij egaal bruingrijs, weinig kleurcontrast Grijze kopkap, grijsbruine rug Zang Snelle, melodieuze, doorlopende strofe Klepperende ratel, soms na een brabbelend begin Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kop en zang in rust Kenmerk Tuinfluiter Braamsluiper Oorstreek Geen vergelijkbaar donker oorveld Donkergrijze oorzone tegen witte keel Kop en rug Vrij egaal bruingrijs, weinig kleurcontrast Grijze kopkap, grijsbruine rug Zang Snelle, melodieuze, doorlopende strofe Klepperende ratel, soms na een brabbelend begin Bekijk de kop in zijaanzicht en beluister bij twijfel de volledige zang. Geslacht is op deze foto’s niet betrouwbaar aan het verenkleed af te lezen. Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kop en zang in rust Kenmerk Tuinfluiter Braamsluiper Oorstreek Geen vergelijkbaar donker oorveld Donkergrijze oorzone tegen witte keel Kop en rug Vrij egaal bruingrijs, weinig kleurcontrast Grijze kopkap, grijsbruine rug Zang Snelle, melodieuze, doorlopende strofe Klepperende ratel, soms na een brabbelend begin Bekijk de kop in zijaanzicht en beluister bij twijfel de volledige zang. Geslacht is op deze foto’s niet betrouwbaar aan het verenkleed af te lezen. Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Tuinfluiter Sylvia borin i Braamsluiper Curruca curruca Wijzig soort Open soortkaart Snel verschil Kenmerk Tuinfluiter Braamsluiper Oorstreek Geen vergelijkbaar donker oorveld Donkergrijze oorzone tegen witte keel Kop en rug Vrij egaal bruingrijs, weinig kleurcontrast Grijze kopkap, grijsbruine rug Zang Snelle, melodieuze, doorlopende strofe Klepperende ratel, soms na een brabbelend begin Bekijk de kop in zijaanzicht en beluister bij twijfel de volledige zang. Geslacht is op deze foto’s niet betrouwbaar aan het verenkleed af te lezen. Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp062>sp061-390": {
+  "route": "soortkaart Braamsluiper: knop \"Foto ontbreekt Vergelijk met Grasmus Foto’s\"",
+  "eerste_suggestie_id": "sp061",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grasmus Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "BraamsluiperCurruca curruca",
+   "GrasmusCurruca communis"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Braamsluiper Grasmus Vleugel Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Warme roestbruine veerranden Kop en keel Donkerdere grijze oorstreek met witte keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Zang Korte snelle klepperende ratel Variabel en wat krassend Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Braamsluiper Grasmus Vleugel Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Warme roestbruine veerranden Kop en keel Donkerdere grijze oorstreek met witte keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Zang Korte snelle klepperende ratel Variabel en wat krassend Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vleugel en zang Kenmerk Braamsluiper Grasmus Vleugel Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Warme roestbruine veerranden Kop en keel Donkerdere grijze oorstreek met witte keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Zang Korte snelle klepperende ratel Variabel en wat krassend Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vleugel en zang Kenmerk Braamsluiper Grasmus Vleugel Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Warme roestbruine veerranden Kop en keel Donkerdere grijze oorstreek met witte keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Zang Korte snelle klepperende ratel Variabel en wat krassend Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vleugel en zang Kenmerk Braamsluiper Grasmus Vleugel Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Warme roestbruine veerranden Kop en keel Donkerdere grijze oorstreek met witte keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Zang Korte snelle klepperende ratel Variabel en wat krassend Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Braamsluiper Curruca curruca i Grasmus Curruca communis Wijzig soort Open soortkaart Snel verschil Kenmerk Braamsluiper Grasmus Vleugel Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Warme roestbruine veerranden Kop en keel Donkerdere grijze oorstreek met witte keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Zang Korte snelle klepperende ratel Variabel en wat krassend Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp061>sp062-390": {
+  "route": "soortkaart Grasmus: knop \"Foto ontbreekt Vergelijk met Braamsluiper Foto’s\"",
+  "eerste_suggestie_id": "sp062",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Braamsluiper Foto’s",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "GrasmusCurruca communis",
+   "BraamsluiperCurruca curruca"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Grasmus Braamsluiper Vleugel Warme roestbruine veerranden Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Kop en keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Donkerdere grijze oorstreek met witte keel Zang Variabel en wat krassend Korte snelle klepperende ratel Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Grasmus Braamsluiper Vleugel Warme roestbruine veerranden Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Kop en keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Donkerdere grijze oorstreek met witte keel Zang Variabel en wat krassend Korte snelle klepperende ratel Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Grasmus Braamsluiper Vleugel Warme roestbruine veerranden Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Kop en keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Donkerdere grijze oorstreek met witte keel Zang Variabel en wat krassend Korte snelle klepperende ratel Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Grasmus Braamsluiper Vleugel Warme roestbruine veerranden Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Kop en keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Donkerdere grijze oorstreek met witte keel Zang Variabel en wat krassend Korte snelle klepperende ratel Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Mannetje Kenmerk Grasmus Braamsluiper Vleugel Warme roestbruine veerranden Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Kop en keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Donkerdere grijze oorstreek met witte keel Zang Variabel en wat krassend Korte snelle klepperende ratel Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Grasmus Curruca communis i Braamsluiper Curruca curruca Wijzig soort Open soortkaart Snel verschil Kenmerk Grasmus Braamsluiper Vleugel Warme roestbruine veerranden Gelijkmatiger grijsbruin, zonder vergelijkbaar roest Kop en keel Lichtere grijze kruin en witte keel; bij man vaak roze borst Donkerdere grijze oorstreek met witte keel Zang Variabel en wat krassend Korte snelle klepperende ratel Beide soorten hebben een lichte keel, dus kijk vooral naar de vleugelranden. Hier staat een eerder geregistreerd Grasmus-mannetje naast een sekseneutrale Braamsluiperfoto. Beide hebben een lichte keel. Vleugelranden, wang en zang helpen ze uit elkaar te houden. Beide hebben een witte keel; de Grasmus heeft een roestoranje vleugel en oranje poten.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp062>sp060-390": {
+  "route": "soortkaart Braamsluiper: knop \"Foto ontbreekt Vergelijk met Grasmus Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Tuinfluiter",
+  "eerste_suggestie_id": "sp061",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Grasmus Foto’s",
+  "kiezer_top8": [
+   "sp060",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "BraamsluiperCurruca curruca",
+   "TuinfluiterSylvia borin"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Braamsluiper Tuinfluiter Oorstreek Donkergrijze oorzone tegen witte keel Geen vergelijkbaar donker oorveld Kop en rug Grijze kopkap, grijsbruine rug Vrij egaal bruingrijs, weinig kleurcontrast Zang Klepperende ratel, soms na een brabbelend begin Snelle, melodieuze, doorlopende strofe Bekijk de kop in zijaanzicht en beluister bij twijfel de volledige zang. Geslacht is op deze foto’s niet betrouwbaar aan het verenkleed af te lezen. Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Braamsluiper Tuinfluiter Oorstreek Donkergrijze oorzone tegen witte keel Geen vergelijkbaar donker oorveld Kop en rug Grijze kopkap, grijsbruine rug Vrij egaal bruingrijs, weinig kleurcontrast Zang Klepperende ratel, soms na een brabbelend begin Snelle, melodieuze, doorlopende strofe Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Braamsluiper Tuinfluiter Oorstreek Donkergrijze oorzone tegen witte keel Geen vergelijkbaar donker oorveld Kop en rug Grijze kopkap, grijsbruine rug Vrij egaal bruingrijs, weinig kleurcontrast Zang Klepperende ratel, soms na een brabbelend begin Snelle, melodieuze, doorlopende strofe Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kop en zang in rust Kenmerk Braamsluiper Tuinfluiter Oorstreek Donkergrijze oorzone tegen witte keel Geen vergelijkbaar donker oorveld Kop en rug Grijze kopkap, grijsbruine rug Vrij egaal bruingrijs, weinig kleurcontrast Zang Klepperende ratel, soms na een brabbelend begin Snelle, melodieuze, doorlopende strofe Bekijk de kop in zijaanzicht en beluister bij twijfel de volledige zang. Geslacht is op deze foto’s niet betrouwbaar aan het verenkleed af te lezen. Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kop en zang in rust Kenmerk Braamsluiper Tuinfluiter Oorstreek Donkergrijze oorzone tegen witte keel Geen vergelijkbaar donker oorveld Kop en rug Grijze kopkap, grijsbruine rug Vrij egaal bruingrijs, weinig kleurcontrast Zang Klepperende ratel, soms na een brabbelend begin Snelle, melodieuze, doorlopende strofe Bekijk de kop in zijaanzicht en beluister bij twijfel de volledige zang. Geslacht is op deze foto’s niet betrouwbaar aan het verenkleed af te lezen. Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Braamsluiper Curruca curruca i Tuinfluiter Sylvia borin Wijzig soort Open soortkaart Snel verschil Kenmerk Braamsluiper Tuinfluiter Oorstreek Donkergrijze oorzone tegen witte keel Geen vergelijkbaar donker oorveld Kop en rug Grijze kopkap, grijsbruine rug Vrij egaal bruingrijs, weinig kleurcontrast Zang Klepperende ratel, soms na een brabbelend begin Snelle, melodieuze, doorlopende strofe Bekijk de kop in zijaanzicht en beluister bij twijfel de volledige zang. Geslacht is op deze foto’s niet betrouwbaar aan het verenkleed af te lezen. Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp060>sp062-390": {
+  "route": "soortkaart Tuinfluiter: knop \"Foto ontbreekt Vergelijk met Zwartkop Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Braamsluiper",
+  "eerste_suggestie_id": "sp059",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Zwartkop Foto’s",
+  "kiezer_top8": [
+   "sp061",
+   "sp062",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "TuinfluiterSylvia borin",
+   "BraamsluiperCurruca curruca"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Tuinfluiter Braamsluiper Oorstreek Geen vergelijkbaar donker oorveld Donkergrijze oorzone tegen witte keel Kop en rug Vrij egaal bruingrijs, weinig kleurcontrast Grijze kopkap, grijsbruine rug Zang Snelle, melodieuze, doorlopende strofe Klepperende ratel, soms na een brabbelend begin Bekijk de kop in zijaanzicht en beluister bij twijfel de volledige zang. Geslacht is op deze foto’s niet betrouwbaar aan het verenkleed af te lezen. Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Tuinfluiter Braamsluiper Oorstreek Geen vergelijkbaar donker oorveld Donkergrijze oorzone tegen witte keel Kop en rug Vrij egaal bruingrijs, weinig kleurcontrast Grijze kopkap, grijsbruine rug Zang Snelle, melodieuze, doorlopende strofe Klepperende ratel, soms na een brabbelend begin Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Tuinfluiter Braamsluiper Oorstreek Geen vergelijkbaar donker oorveld Donkergrijze oorzone tegen witte keel Kop en rug Vrij egaal bruingrijs, weinig kleurcontrast Grijze kopkap, grijsbruine rug Zang Snelle, melodieuze, doorlopende strofe Klepperende ratel, soms na een brabbelend begin Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kop en zang in rust Kenmerk Tuinfluiter Braamsluiper Oorstreek Geen vergelijkbaar donker oorveld Donkergrijze oorzone tegen witte keel Kop en rug Vrij egaal bruingrijs, weinig kleurcontrast Grijze kopkap, grijsbruine rug Zang Snelle, melodieuze, doorlopende strofe Klepperende ratel, soms na een brabbelend begin Bekijk de kop in zijaanzicht en beluister bij twijfel de volledige zang. Geslacht is op deze foto’s niet betrouwbaar aan het verenkleed af te lezen. Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kop en zang in rust Kenmerk Tuinfluiter Braamsluiper Oorstreek Geen vergelijkbaar donker oorveld Donkergrijze oorzone tegen witte keel Kop en rug Vrij egaal bruingrijs, weinig kleurcontrast Grijze kopkap, grijsbruine rug Zang Snelle, melodieuze, doorlopende strofe Klepperende ratel, soms na een brabbelend begin Bekijk de kop in zijaanzicht en beluister bij twijfel de volledige zang. Geslacht is op deze foto’s niet betrouwbaar aan het verenkleed af te lezen. Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Tuinfluiter Sylvia borin i Braamsluiper Curruca curruca Wijzig soort Open soortkaart Snel verschil Kenmerk Tuinfluiter Braamsluiper Oorstreek Geen vergelijkbaar donker oorveld Donkergrijze oorzone tegen witte keel Kop en rug Vrij egaal bruingrijs, weinig kleurcontrast Grijze kopkap, grijsbruine rug Zang Snelle, melodieuze, doorlopende strofe Klepperende ratel, soms na een brabbelend begin Bekijk de kop in zijaanzicht en beluister bij twijfel de volledige zang. Geslacht is op deze foto’s niet betrouwbaar aan het verenkleed af te lezen. Tuinfluiter is egaler bruingrijs zonder grijze kap en donkere oorstreek.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

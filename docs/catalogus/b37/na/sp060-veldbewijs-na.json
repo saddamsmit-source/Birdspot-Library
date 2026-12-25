@@ -1,0 +1,195 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Tuinfluiter\" → lijstrij sp060 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 13–15 cm Broedperiode mei – jul",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 13–15 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode mei – jul",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode mei – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Tuinfluiter Sylvia borin · Garden Warbler Zomergast Broedvogel ZANGERS Portret Tuinfluiter — Volledige vogel in een bloeiende struik, met egaal bruingrijze bovendelen, lichte onderzijde en een korte stompe snavel. Meer kenmerken Foto ontbreekt Vergelijk met Zwartkop Foto’s Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Egaal bruingrijs zonder afgetekend petje, grijswitte buik en korte, stompe snavel. Snelle, vloeiende zang zonder de heldere eindfluitjes van de Zwartkop. Herkenningskenmerken Lengte 13–15 cm Broedperiode mei – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Tuinfluiter\" → lijstrij sp060 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Volwassen man en vrouw lijken sterk op elkaar: bruingrijs boven, grijswit onder, zonder opvallende koptekening. Portret · Naar foto + Eigen foto · Volwassen",
+   "meer_kenmerken": "Meer kenmerken Onopvallende, effen bruingrijze zanger met grijswitte onderzijde en een korte, stompe snavel. Vaak eerder gehoord dan gezien. Effen bruingrijze bovendelen en grijswitte onderzijde, zonder opvallende tekening. Korte, stompe snavel. Grijze vlek op de halszijde; grijze poten. Let op Juist het ontbreken van kenmerken is typerend. Een vrouwtje of jonge Zwartkop heeft wél een afgetekend bruin petje. Kritische determinatieverschillen 1 Kruin Helpt Waar kijken Kop van opzij Deze soort Egaal bruingrijs, zonder afgetekend petje. Zwartkop zwart petje (man) of roestbruin petje (vrouw). Bruikbaar als Vrij zicht op de kruin. Uitzonderingen In schaduw of tegenlicht kan een bruin petje minder opvallen. Maakt sterker De zang van de Tuinfluiter mist de heldere, luide eindtonen van de Zwartkop. DETERMINATIE IN DETAIL Uitgebreide herkenning Kleed Grijze poten en een grijze vlek op de halszijde zijn bij goed zicht te zien; verder ontbreekt opvallende tekening. Gedrag Vaak eerder gehoord dan gezien: hij zit verscholen in de struiklaag. Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde verenkleed. Leeftijd In het najaar heeft een jonge vogel verse veren, een volwassen vogel versleten veren. In het voorjaar is de leeftijd niet meer aan het kleed te zien.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Zachte, snelle en doorlopende zang, vaak vergeleken met een versnelde Merel, zonder de heldere fluittonen van de Zwartkop. Roep Een smakkend \"tsjek\"."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Volwassen man en vrouw lijken sterk op elkaar: bruingrijs boven, grijswit onder, zonder opvallende koptekening. Portret · Naar foto + Eigen foto · Volwassen Eigen gidsfoto’s Meer kenmerken Onopvallende, effen bruingrijze zanger met grijswitte onderzijde en een korte, stompe snavel. Vaak eerder gehoord dan gezien. Effen bruingrijze bovendelen en grijswitte onderzijde, zonder opvallende tekening. Korte, stompe snavel. Grijze vlek op de halszijde; grijze poten. Let op Juist het ontbreken van kenmerken is typerend. Een vrouwtje of jonge Zwartkop heeft wél een afgetekend bruin petje. Kritische determinatieverschillen 1 Kruin Helpt Waar kijken Kop van opzij Deze soort Egaal bruingrijs, zonder afgetekend petje. Zwartkop zwart petje (man) of roestbruin petje (vrouw). Bruikbaar als Vrij zicht op de kruin. Uitzonderingen In schaduw of tegenlicht kan een bruin petje minder opvallen. Maakt sterker De zang van de Tuinfluiter mist de heldere, luide eindtonen van de Zwartkop. DETERMINATIE IN DETAIL Uitgebreide herkenning Kleed Grijze poten en een grijze vlek op de halszijde zijn bij goed zicht te zien; verder ontbreekt opvallende tekening. Gedrag Vaak eerder gehoord dan gezien: hij zit verscholen in de struiklaag. Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde verenkleed. Leeftijd In het najaar heeft een jonge vogel verse veren, een volwassen vogel versleten veren. In het voorjaar is de leeftijd niet meer aan het kleed te zien. Zang en roep ZANG EN ROEP Zang Zachte, snelle en doorlopende zang, vaak vergeleken met een versnelde Merel, zonder de heldere fluittonen van de Zwartkop. Roep Een smakkend \"tsjek\". Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Tuinfluiter\" → lijstrij sp060 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Broedvogel in het hele land en doortrekker. Winterwaarnemingen zijn zeldzaam. Aantal 80.000–140.000 broedparen (2018–2020); 2.000–10.000 doortrekkers (2007/08–2011/12). Trend Neemt sinds 1990 af, maar in de laatste twaalf jaar toe: beide minder dan 5% per jaar.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Eet in de broedtijd vooral insecten, zoals bladluizen, en larven; daarna ook vruchten. Broeden Komvormig nest, goed verborgen in dichte struiken. De eileg loopt van begin mei tot in juli, met een piek van half mei tot half juni. Eén broedsel. Trek Trekt van juli tot begin oktober weg, vooral tussen half augustus en half september, naar Afrika ten zuiden van de Sahara. Keert eind april terug.",
+   "broeden_periode": "Begin mei tot in juli, vooral van half mei tot half juni",
+   "broeden_tegels": "Eieren 3–5 Broedduur 11–15 dagen Jongen in nest 9–14 dagen Broedsels per jaar 1"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · april, mei, juni, juli, augustus, september Gebruikelijke broedperiode · mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast Hoe vaak Vrij algemeen Broeden Broedt hier BROEDEN Begin mei tot in juli, vooral van half mei tot half juni Eieren 3–5 Broedduur 11–15 dagen Jongen in nest 9–14 dagen Broedsels per jaar 1 Komvormig nest, goed verborgen in dichte struiken. Voedsel In de broedtijd vooral insecten, zoals bladluizen, en larven; daarna ook vruchten. Gedrag Leeft verscholen in de struiklaag en wordt vaker gehoord dan gezien. Trek Zomergast, terug vanaf eind april. Vertrekt vooral tussen half augustus en half september. Overwintert in Afrika ten zuiden van de Sahara. KENNISPROFIEL Status en trend Voorkomen Broedvogel in het hele land en doortrekker. Winterwaarnemingen zijn zeldzaam. Aantal 80.000–140.000 broedparen (2018–2020); 2.000–10.000 doortrekkers (2007/08–2011/12). Trend Neemt sinds 1990 af, maar in de laatste twaalf jaar toe: beide minder dan 5% per jaar. Voedsel, broeden en trek Voedsel Eet in de broedtijd vooral insecten, zoals bladluizen, en larven; daarna ook vruchten. Broeden Komvormig nest, goed verborgen in dichte struiken. De eileg loopt van begin mei tot in juli, met een piek van half mei tot half juni. Eén broedsel. Trek Trekt van juli tot begin oktober weg, vooral tussen half augustus en half september, naar Afrika ten zuiden van de Sahara. Keert eind april terug.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Tuinfluiter\" → lijstrij sp060 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Struweel Hele land, in bosranden, moerasbos, jonge aanplant, struweelrijke duinen en hoge heggen; in steden vooral in parken en tuinen met dichte ondergroei Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Bosranden, open plekken, houtwallen, jonge aanplant, moerasbos en struweelrijke duinen; in de stad in parken en tuinen met dichte ondergroei."
+  },
+  "panel_text": "Tuinfluiter Sylvia borin Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Geen getoonde meldingen in december. Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Struweel Hele land, in bosranden, moerasbos, jonge aanplant, struweelrijke duinen en hoge heggen; in steden vooral in parken en tuinen met dichte ondergroei Leefgebied in detail In Nederland Bosranden, open plekken, houtwallen, jonge aanplant, moerasbos en struweelrijke duinen; in de stad in parken en tuinen met dichte ondergroei. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Tuinfluiter\" → lijstrij sp060 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte 13–15 cm Broedperiode mei – jul",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 64
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte 13–15 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode mei – jul",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode mei – jul"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Tuinfluiter Sylvia borin · Garden Warbler Zomergast Broedvogel ZANGERS Portret Tuinfluiter — Volledige vogel in een bloeiende struik, met egaal bruingrijze bovendelen, lichte onderzijde en een korte stompe snavel. Meer kenmerken Foto ontbreekt Vergelijk met Zwartkop Foto’s Zang en roep Nog geen opname 3D bekijken Nog geen 3D-model Snel herkennen Egaal bruingrijs zonder afgetekend petje, grijswitte buik en korte, stompe snavel. Snelle, vloeiende zang zonder de heldere eindfluitjes van de Zwartkop. Herkenningskenmerken Lengte 13–15 cm Broedperiode mei – jul Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Eigen gidsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Tuinfluiter\" → lijstrij sp060 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Volwassen man en vrouw lijken sterk op elkaar: bruingrijs boven, grijswit onder, zonder opvallende koptekening. Portret · Naar foto + Eigen foto · Volwassen",
+   "meer_kenmerken": "Meer kenmerken Onopvallende, effen bruingrijze zanger met grijswitte onderzijde en een korte, stompe snavel. Vaak eerder gehoord dan gezien. Effen bruingrijze bovendelen en grijswitte onderzijde, zonder opvallende tekening. Korte, stompe snavel. Grijze vlek op de halszijde; grijze poten. Let op Juist het ontbreken van kenmerken is typerend. Een vrouwtje of jonge Zwartkop heeft wél een afgetekend bruin petje. Kritische determinatieverschillen 1 Kruin Helpt Waar kijken Kop van opzij Deze soort Egaal bruingrijs, zonder afgetekend petje. Zwartkop zwart petje (man) of roestbruin petje (vrouw). Bruikbaar als Vrij zicht op de kruin. Uitzonderingen In schaduw of tegenlicht kan een bruin petje minder opvallen. Maakt sterker De zang van de Tuinfluiter mist de heldere, luide eindtonen van de Zwartkop. DETERMINATIE IN DETAIL Uitgebreide herkenning Kleed Grijze poten en een grijze vlek op de halszijde zijn bij goed zicht te zien; verder ontbreekt opvallende tekening. Gedrag Vaak eerder gehoord dan gezien: hij zit verscholen in de struiklaag. Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde verenkleed. Leeftijd In het najaar heeft een jonge vogel verse veren, een volwassen vogel versleten veren. In het voorjaar is de leeftijd niet meer aan het kleed te zien.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Zang Zachte, snelle en doorlopende zang, vaak vergeleken met een versnelde Merel, zonder de heldere fluittonen van de Zwartkop. Roep Een smakkend \"tsjek\"."
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Volwassen man en vrouw lijken sterk op elkaar: bruingrijs boven, grijswit onder, zonder opvallende koptekening. Portret · Naar foto + Eigen foto · Volwassen Eigen gidsfoto’s Meer kenmerken Onopvallende, effen bruingrijze zanger met grijswitte onderzijde en een korte, stompe snavel. Vaak eerder gehoord dan gezien. Effen bruingrijze bovendelen en grijswitte onderzijde, zonder opvallende tekening. Korte, stompe snavel. Grijze vlek op de halszijde; grijze poten. Let op Juist het ontbreken van kenmerken is typerend. Een vrouwtje of jonge Zwartkop heeft wél een afgetekend bruin petje. Kritische determinatieverschillen 1 Kruin Helpt Waar kijken Kop van opzij Deze soort Egaal bruingrijs, zonder afgetekend petje. Zwartkop zwart petje (man) of roestbruin petje (vrouw). Bruikbaar als Vrij zicht op de kruin. Uitzonderingen In schaduw of tegenlicht kan een bruin petje minder opvallen. Maakt sterker De zang van de Tuinfluiter mist de heldere, luide eindtonen van de Zwartkop. DETERMINATIE IN DETAIL Uitgebreide herkenning Kleed Grijze poten en een grijze vlek op de halszijde zijn bij goed zicht te zien; verder ontbreekt opvallende tekening. Gedrag Vaak eerder gehoord dan gezien: hij zit verscholen in de struiklaag. Mannetje, vrouwtje en juveniel Geslacht Mannetje en vrouwtje hebben hetzelfde verenkleed. Leeftijd In het najaar heeft een jonge vogel verse veren, een volwassen vogel versleten veren. In het voorjaar is de leeftijd niet meer aan het kleed te zien. Zang en roep ZANG EN ROEP Zang Zachte, snelle en doorlopende zang, vaak vergeleken met een versnelde Merel, zonder de heldere fluittonen van de Zwartkop. Roep Een smakkend \"tsjek\". Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Tuinfluiter\" → lijstrij sp060 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Broedvogel in het hele land en doortrekker. Winterwaarnemingen zijn zeldzaam. Aantal 80.000–140.000 broedparen (2018–2020); 2.000–10.000 doortrekkers (2007/08–2011/12). Trend Neemt sinds 1990 af, maar in de laatste twaalf jaar toe: beide minder dan 5% per jaar.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Eet in de broedtijd vooral insecten, zoals bladluizen, en larven; daarna ook vruchten. Broeden Komvormig nest, goed verborgen in dichte struiken. De eileg loopt van begin mei tot in juli, met een piek van half mei tot half juni. Eén broedsel. Trek Trekt van juli tot begin oktober weg, vooral tussen half augustus en half september, naar Afrika ten zuiden van de Sahara. Keert eind april terug.",
+   "broeden_periode": "Begin mei tot in juli, vooral van half mei tot half juni",
+   "broeden_tegels": "Eieren 3–5 Broedduur 11–15 dagen Jongen in nest 9–14 dagen Broedsels per jaar 1"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Gebruikelijke periode · april, mei, juni, juli, augustus, september Gebruikelijke broedperiode · mei, juni, juli Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Zomergast Hoe vaak Vrij algemeen Broeden Broedt hier BROEDEN Begin mei tot in juli, vooral van half mei tot half juni Eieren 3–5 Broedduur 11–15 dagen Jongen in nest 9–14 dagen Broedsels per jaar 1 Komvormig nest, goed verborgen in dichte struiken. Voedsel In de broedtijd vooral insecten, zoals bladluizen, en larven; daarna ook vruchten. Gedrag Leeft verscholen in de struiklaag en wordt vaker gehoord dan gezien. Trek Zomergast, terug vanaf eind april. Vertrekt vooral tussen half augustus en half september. Overwintert in Afrika ten zuiden van de Sahara. KENNISPROFIEL Status en trend Voorkomen Broedvogel in het hele land en doortrekker. Winterwaarnemingen zijn zeldzaam. Aantal 80.000–140.000 broedparen (2018–2020); 2.000–10.000 doortrekkers (2007/08–2011/12). Trend Neemt sinds 1990 af, maar in de laatste twaalf jaar toe: beide minder dan 5% per jaar. Voedsel, broeden en trek Voedsel Eet in de broedtijd vooral insecten, zoals bladluizen, en larven; daarna ook vruchten. Broeden Komvormig nest, goed verborgen in dichte struiken. De eileg loopt van begin mei tot in juli, met een piek van half mei tot half juni. Eén broedsel. Trek Trekt van juli tot begin oktober weg, vooral tussen half augustus en half september, naar Afrika ten zuiden van de Sahara. Keert eind april terug.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Tuinfluiter\" → lijstrij sp060 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Bos Struweel Hele land, in bosranden, moerasbos, jonge aanplant, struweelrijke duinen en hoge heggen; in steden vooral in parken en tuinen met dichte ondergroei Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Bosranden, open plekken, houtwallen, jonge aanplant, moerasbos en struweelrijke duinen; in de stad in parken en tuinen met dichte ondergroei."
+  },
+  "panel_text": "Tuinfluiter Sylvia borin Zomergast Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Geen getoonde meldingen in december. Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Bos Struweel Hele land, in bosranden, moerasbos, jonge aanplant, struweelrijke duinen en hoge heggen; in steden vooral in parken en tuinen met dichte ondergroei Leefgebied in detail In Nederland Bosranden, open plekken, houtwallen, jonge aanplant, moerasbos en struweelrijke duinen; in de stad in parken en tuinen met dichte ondergroei. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}

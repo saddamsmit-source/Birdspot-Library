@@ -2231,10 +2231,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Zwartkop",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/zwartkop",
-   "edition": "Online bron",
+   "edition": "online bron, opgeslagen kopie, geraadpleegd 25-12-2026 (B37)",
    "scope": "Nederland",
-   "confirms": "Herkenning, habitat, leefwijze en voorkomen",
-   "checked": "2026-11-17",
+   "confirms": "kleed, zang, alarm, lengte 14 cm, voedsel, nest, broeden, leefgebied, aantallen, trek, overwintering",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -2242,10 +2242,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Tuinfluiter",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/tuinfluiter",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B37)",
    "scope": "Nederland",
-   "confirms": "Herkenning, habitat, leefwijze en voorkomen",
-   "checked": "2026-11-17",
+   "confirms": "kleed, zang, lengte 14 cm, voedsel, broeden, leefgebied, aantallen, trek, trend",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -2253,10 +2253,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Grasmus",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/grasmus",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B37)",
    "scope": "Nederland",
-   "confirms": "Herkenning, habitat, leefwijze en voorkomen",
-   "checked": "2026-11-17",
+   "confirms": "kleed, pootkleur, zang, roep, lengte 14 cm, voedsel, broeden, leefgebied, aantallen, trek, trend",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -2264,10 +2264,10 @@ const DATA = {
    "register": "NL07",
    "label": "Vogelbescherming — Braamsluiper",
    "url": "https://www.vogelbescherming.nl/ontdek-vogels/kennis-over-vogels/vogelgids/vogel/braamsluiper",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B37)",
    "scope": "Nederland",
-   "confirms": "Herkenning, habitat, leefwijze en voorkomen",
-   "checked": "2026-11-17",
+   "confirms": "kleed, zang, roep, lengte 12–13 cm, voedsel, broeden, leefgebied, aantallen, trek, trend",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Vogelbescherming Nederland"
   },
@@ -2297,10 +2297,10 @@ const DATA = {
    "register": "nieuw",
    "label": "Sovon — Zwartkop",
    "url": "https://stats.sovon.nl/stats/soort/12770/",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B37)",
    "scope": "Nederland",
-   "confirms": "Nederlandse verspreiding en broedvogelmonitoring",
-   "checked": "2026-11-17",
+   "confirms": "aantallen, trend, winter, verspreiding, broedbiologie, trek",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -2308,10 +2308,10 @@ const DATA = {
    "register": "nieuw",
    "label": "Sovon — Grasmus",
    "url": "https://stats.sovon.nl/stats/soort/12750/",
-   "edition": "Online bron",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B37)",
    "scope": "Nederland",
-   "confirms": "Nederlandse verspreiding en broedvogelmonitoring",
-   "checked": "2026-11-17",
+   "confirms": "aantallen, trend, verspreiding, broedbiologie, trek",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -2329,22 +2329,22 @@ const DATA = {
   "BZH_ZWARTKOP": {
    "register": "BIO05",
    "label": "Blasco-Zumeta & Heinze — Blackcap",
-   "url": "https://www.blascozumeta.com/specie_files/12770_Sylvia_atricapilla_E.pdf",
-   "edition": "Online bron",
+   "url": "https://www.blascozumeta.com/specie_files/12770_ENG_Sylvia_atricapilla_aranzadi.pdf",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B37)",
    "scope": "Iberisch referentiemateriaal",
-   "confirms": "Lengte, veldkenmerken, leeftijd en geslacht",
-   "checked": "2026-11-12",
+   "confirms": "lengte 13–15 cm, geslacht, leeftijd, rui",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Blasco-Zumeta & Heinze"
   },
   "BZH_GRASMUS": {
    "register": "BIO05",
    "label": "Blasco-Zumeta & Heinze — Common Whitethroat",
-   "url": "https://blascozumeta.wimbitek.com/specie_files/12750_ENG_Curruca_communis_aranzadi.pdf",
-   "edition": "Online bron",
+   "url": "https://www.blascozumeta.com/specie_files/12750_ENG_Curruca_communis_aranzadi.pdf",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B37)",
    "scope": "Iberisch referentiemateriaal",
-   "confirms": "Lengte, veldkenmerken, leeftijd en geslacht",
-   "checked": "2026-11-12",
+   "confirms": "lengte 13–15 cm, geslacht met overlap, leeftijd, rui, pootkleur",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Blasco-Zumeta & Heinze"
   },
@@ -4816,10 +4816,10 @@ const DATA = {
    "register": "NL01",
    "label": "Sovon — Tuinfluiter",
    "url": "https://stats.sovon.nl/stats/soort/12760",
-   "edition": "Online geraadpleegd 17-11-2026",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B37)",
    "scope": "Nederland",
-   "confirms": "Broedpopulatie, trend en verspreiding",
-   "checked": "2026-11-17",
+   "confirms": "aantallen, trend, verspreiding, broedbiologie, trek",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -4827,10 +4827,10 @@ const DATA = {
    "register": "NL01",
    "label": "Sovon — Braamsluiper",
    "url": "https://stats.sovon.nl/stats/soort/12740",
-   "edition": "Online geraadpleegd 17-11-2026",
+   "edition": "online bron, opgeslagen kopie, geraadpleegd 25-12-2026 (B37)",
    "scope": "Nederland",
-   "confirms": "Broedpopulatie, trend en verspreiding",
-   "checked": "2026-11-17",
+   "confirms": "aantallen, trend, verspreiding, broedbiologie, trek, winterwaarnemingen",
+   "checked": "2026-12-25",
    "certainty": "hoog",
    "publisher": "Sovon Vogelonderzoek Nederland"
   },
@@ -6395,6 +6395,61 @@ const DATA = {
    "checked": "2026-12-25",
    "certainty": "middel",
    "publisher": "ANWB Vogelgids (uitgever volgens colofon nog vast te leggen)"
+  },
+  "BZH_TUINFLUITER": {
+   "register": "EU07",
+   "label": "Blasco-Zumeta & Heinze — Tuinfluiter",
+   "url": "https://www.blascozumeta.com/specie_files/12760_ENG_Sylvia_borin_aranzadi.pdf",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B37)",
+   "scope": "Europa",
+   "confirms": "lengte 13–14 cm, geslachten gelijk, leeftijd, rui",
+   "checked": "2026-12-25",
+   "certainty": "hoog",
+   "publisher": "Blasco-Zumeta & Heinze"
+  },
+  "NABU_ZWARTKOP": {
+   "register": "EU",
+   "label": "NABU — Mönchsgrasmücke (Zwartkop)",
+   "url": "https://www.nabu.de/natur-und-artenwissen/voegel/vogelportraets/moenchsgrasmuecke",
+   "edition": "online bron, opgeslagen kopie, geraadpleegd 25-12-2026 (B37)",
+   "scope": "Duitsland",
+   "confirms": "lengte 13,5–15 cm, kleed, zang, roep",
+   "checked": "2026-12-25",
+   "certainty": "hoog",
+   "publisher": "Naturschutzbund Deutschland"
+  },
+  "NABU_TUINFLUITER": {
+   "register": "EU",
+   "label": "NABU — Gartengrasmücke (Tuinfluiter)",
+   "url": "https://www.nabu.de/natur-und-artenwissen/voegel/vogelportraets/gartengrasmuecke",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B37)",
+   "scope": "Duitsland",
+   "confirms": "lengte 13–14 cm, kleed, zang, roep",
+   "checked": "2026-12-25",
+   "certainty": "hoog",
+   "publisher": "Naturschutzbund Deutschland"
+  },
+  "NABU_GRASMUS": {
+   "register": "EU",
+   "label": "NABU — Dorngrasmücke (Grasmus)",
+   "url": "https://www.nabu.de/natur-und-artenwissen/voegel/vogelportraets/dorngrasmuecke",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B37)",
+   "scope": "Duitsland",
+   "confirms": "lengte 13–15 cm, kleed, zang, roep",
+   "checked": "2026-12-25",
+   "certainty": "hoog",
+   "publisher": "Naturschutzbund Deutschland"
+  },
+  "NABU_BRAAMSLUIPER": {
+   "register": "EU",
+   "label": "NABU — Klappergrasmücke (Braamsluiper)",
+   "url": "https://www.nabu.de/natur-und-artenwissen/voegel/vogelportraets/klappergrasmuecke",
+   "edition": "online bron, geraadpleegd 25-12-2026 (B37)",
+   "scope": "Duitsland",
+   "confirms": "lengte 11,5–13,5 cm, bouw, kleed, zang, roep",
+   "checked": "2026-12-25",
+   "certainty": "hoog",
+   "publisher": "Naturschutzbund Deutschland"
   }
  },
  "profiles": {
@@ -19934,6 +19989,21 @@ const DATA = {
       "BZH_ZWARTKOP"
      ],
      "topic": "leeftijd"
+    },
+    {
+     "text": "Een jonge vogel met een bruin petje is niet aan het kleed op geslacht te brengen.",
+     "sources": [
+      "BZH_ZWARTKOP"
+     ],
+     "topic": "geslacht"
+    },
+    {
+     "text": "Een jong mannetje kan in de eerste winter een zwarte kruin met bruine vlekken hebben. Sommige hebben dan al een helemaal zwarte kruin.",
+     "sources": [
+      "VB_ZWARTKOP",
+      "BZH_ZWARTKOP"
+     ],
+     "topic": "leeftijd"
     }
    ],
    "voice": [
@@ -19945,9 +20015,10 @@ const DATA = {
      "kind": "zang"
     },
     {
-     "text": "Korte, herhaalde tikkende alarmroep.",
+     "text": "Kort, hard en herhaald \"tek-tek\", ook als alarm.",
      "sources": [
-      "VB_ZWARTKOP"
+      "VB_ZWARTKOP",
+      "NABU_ZWARTKOP"
      ],
      "kind": "roep"
     }
@@ -19957,26 +20028,34 @@ const DATA = {
      {
       "field": "length",
       "unit": "cm",
-      "display": "ca. 14–15 cm",
+      "display": "ca. 13–15 cm",
       "values": [
-       {
-        "source": "VB_ZWARTKOP",
-        "min": 14,
-        "max": 14
-       },
        {
         "source": "BZH_ZWARTKOP",
         "min": 13,
         "max": 15
+       },
+       {
+        "source": "NABU_ZWARTKOP",
+        "min": 13.5,
+        "max": 15
        }
       ],
-      "note": "Afgeronde onder- en bovengrens op basis van de twee bronwaarden. Een bron met één maat telt als gelijke onder- en bovengrens."
+      "excluded": [
+       {
+        "source": "VB_ZWARTKOP",
+        "min": 14,
+        "max": 14,
+        "reason": "Eén maat zonder bereik; ligt binnen de band."
+       }
+      ],
+      "note": "Twee uitgevers met een bereik. Vogelbescherming geeft alleen 14 cm."
      }
     ]
    },
    "habitat": [
     {
-     "text": "Loof- en gemengd bos met struiken, ook in parken en tuinen met dichte begroeiing.",
+     "text": "Gevarieerd loof- en gemengd bos met een ondergroei van struiken en bramen, vooral op de hogere gronden. Ook in parken en grote, oude tuinen.",
      "sources": [
       "VB_ZWARTKOP",
       "SOV_ZWARTKOP"
@@ -19986,40 +20065,60 @@ const DATA = {
    ],
    "status": [
     {
-     "text": "Talrijke Nederlandse broedvogel en doortrekker. Overwintering in Nederland is schaars en vooral te zien bij voederplaatsen in tuinen.",
+     "text": "Zeer talrijke broedvogel en doortrekker. Overwintering in Nederland is schaars en vooral te zien bij voederplaatsen in tuinen.",
      "sources": [
       "VB_ZWARTKOP",
       "SOV_ZWARTKOP"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "370.000–620.000 broedparen (2018–2020); in de winter 100–300 vogels (2012/13–2014/15); 50.000–200.000 doortrekkers (2007/08–2011/12).",
+     "sources": [
+      "SOV_ZWARTKOP",
+      "VB_ZWARTKOP"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Neemt als broedvogel sinds 1990 toe, ook in de laatste twaalf jaar: minder dan 5% per jaar.",
+     "sources": [
+      "SOV_ZWARTKOP"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "text": "Zoekt in de broedtijd veel insecten en eet daarnaast bessen en vruchten.",
+     "text": "Eet in de broedtijd vooral insecten en daarna vooral bessen en vruchten.",
      "sources": [
       "VB_ZWARTKOP"
      ],
      "kind": "voedsel"
     },
     {
-     "text": "Maakt een komnest, vaak laag in dicht struweel.",
+     "text": "Komvormig nest, vaak laag in dicht struikgewas. De eileg loopt van eind april tot eind juni, met een piek in mei en begin juni. Een of twee broedsels.",
      "sources": [
-      "VB_ZWARTKOP",
-      "SOV_ZWARTKOP"
+      "SOV_ZWARTKOP",
+      "VB_ZWARTKOP"
      ],
      "kind": "broeden"
     },
     {
-     "text": "Veel vogels trekken in de nazomer en herfst weg. Overwinteringsgebieden zijn onder meer Zuid-Engeland en het westelijke Middellandse Zeegebied.",
+     "text": "Vertrekt van half augustus tot eind oktober en keert vanaf eind maart of begin april terug. Overwintert vooral in Spanje, Marokko, Algerije en Zuid-Engeland.",
      "sources": [
-      "VB_ZWARTKOP"
+      "VB_ZWARTKOP",
+      "SOV_ZWARTKOP"
      ],
      "kind": "trek"
     }
    ],
    "discrepancies": [],
-   "open": []
+   "open": [
+    "Broedperiode: Vogelbescherming vanaf half april, Sovon eileg vanaf eind april; de app volgt Sovon.",
+    "Eieren: Vogelbescherming meestal 4–6, Sovon meestal 4–5; de app volgt Sovon.",
+    "Spanwijdte en gewicht: geen bereik in de gelezen bronnen; niet zichtbaar."
+   ]
   },
   "sp061": {
    "summary": {
@@ -20109,6 +20208,13 @@ const DATA = {
       "BZH_GRASMUS"
      ],
      "topic": "leeftijd"
+    },
+    {
+     "text": "In het najaar lijken mannetje en vrouwtje sterk op elkaar; alleen sommige uitgesproken mannetjes zijn dan te herkennen.",
+     "sources": [
+      "BZH_GRASMUS"
+     ],
+     "topic": "geslacht"
     }
    ],
    "voice": [
@@ -20120,9 +20226,10 @@ const DATA = {
      "kind": "zang"
     },
     {
-     "text": "Onder meer een hees, raspend roepje.",
+     "text": "Hees \"tsjèrrr\".",
      "sources": [
-      "VB_GRASMUS"
+      "VB_GRASMUS",
+      "NABU_GRASMUS"
      ],
      "kind": "roep"
     }
@@ -20132,69 +20239,116 @@ const DATA = {
      {
       "field": "length",
       "unit": "cm",
-      "display": "ca. 14–15 cm",
+      "display": "ca. 13–15 cm",
       "values": [
-       {
-        "source": "VB_GRASMUS",
-        "min": 14,
-        "max": 14
-       },
        {
         "source": "BZH_GRASMUS",
         "min": 13,
         "max": 15
+       },
+       {
+        "source": "NABU_GRASMUS",
+        "min": 13,
+        "max": 15
        }
       ],
-      "note": "Afgeronde onder- en bovengrens op basis van de twee bronwaarden. Een bron met één maat telt als gelijke onder- en bovengrens."
+      "excluded": [
+       {
+        "source": "VB_GRASMUS",
+        "min": 14,
+        "max": 14,
+        "reason": "Eén maat zonder bereik; ligt binnen de band."
+       }
+      ],
+      "note": "Twee uitgevers met hetzelfde bereik. Vogelbescherming geeft alleen 14 cm."
      }
     ]
    },
    "habitat": [
     {
-     "text": "Lage struiken en ruige vegetatie, onder meer in duinen, op heide en langs landbouwranden.",
+     "text": "Doornstruiken en ruigte. Het talrijkst in struweelrijke duinen en kleinschalig boerenland met heggen; ook op heide, in jonge aanplant, langs bermen en aan bosranden.",
      "sources": [
-      "VB_GRASMUS",
-      "SOV_GRASMUS"
+      "SOV_GRASMUS",
+      "VB_GRASMUS"
      ],
      "kind": "nederland"
     }
    ],
    "status": [
     {
-     "text": "Nederlandse broedvogel en zomergast. Vanaf half april keren de vogels terug.",
+     "text": "Zeer talrijke broedvogel en zomergast. Vanaf half april keren de vogels terug.",
      "sources": [
       "VB_GRASMUS",
       "SOV_GRASMUS"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "130.000–225.000 broedparen (2018–2020); 2.000–10.000 doortrekkers (2007/08–2011/12).",
+     "sources": [
+      "SOV_GRASMUS",
+      "VB_GRASMUS"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Neemt sinds 1990 toe met minder dan 5% per jaar. In de laatste twaalf jaar is er geen significante verandering.",
+     "sources": [
+      "SOV_GRASMUS"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "text": "Eet insecten en andere kleine ongewervelden. Tijdens de trek eet hij meer vruchten.",
+     "text": "Eet vooral insecten, zoals rupsen, en spinnen. Tijdens de trek eet hij meer vruchten.",
      "sources": [
       "VB_GRASMUS"
      ],
      "kind": "voedsel"
     },
     {
-     "text": "Broedt laag in dicht struweel of tussen stevige kruiden.",
+     "text": "Broedt laag in doornstruiken of ruigte. De eileg loopt van eind april tot eind juni.",
      "sources": [
-      "VB_GRASMUS",
-      "SOV_GRASMUS"
+      "SOV_GRASMUS",
+      "NABU_GRASMUS"
      ],
      "kind": "broeden"
     },
     {
-     "text": "Nederlandse Grasmussen overwinteren vooral in het westelijke deel van de Sahel. De najaarstrek valt vooral in augustus en september.",
+     "text": "De najaarstrek valt vooral in augustus en begin september, met laatkomers tot in oktober. Nederlandse Grasmussen overwinteren vooral in het westelijke deel van de Sahel.",
      "sources": [
+      "SOV_GRASMUS",
       "VB_GRASMUS"
      ],
      "kind": "trek"
     }
    ],
-   "discrepancies": [],
-   "open": []
+   "discrepancies": [
+    {
+     "field": "pootkleur Grasmus",
+     "app": "oranje poten",
+     "source": "Vogelbescherming noemt oranje poten, Blasco-Zumeta & Heinze lichtgrijze. Vogelbescherming is leidend; het kenmerk blijft ondersteunend.",
+     "sources": [
+      "VB_GRASMUS",
+      "BZH_GRASMUS"
+     ]
+    },
+    {
+     "field": "trend",
+     "app": "Toont de Sovon-trend",
+     "source": "Vogelbescherming noemt herstel in de duinen en een lichte toename in het landelijk gebied; Sovon ziet in de laatste twaalf jaar geen significante verandering. Sovon is leidend.",
+     "sources": [
+      "VB_GRASMUS",
+      "SOV_GRASMUS"
+     ]
+    }
+   ],
+   "open": [
+    "Broedsels: Vogelbescherming vaak twee, Sovon één per jaar; de app toont 1–2.",
+    "Broedduur: Vogelbescherming 9–14 dagen, Sovon 10–13; nestjongen 10–12 en 10–14 dagen. De app volgt Sovon.",
+    "Spanwijdte en gewicht: geen bereik in de gelezen bronnen; niet zichtbaar."
+   ]
   },
   "sp064": {
    "summary": {
@@ -28903,47 +29057,80 @@ const DATA = {
       "VB_TUINFLUITER"
      ],
      "kind": "zang"
+    },
+    {
+     "text": "Een smakkend \"tsjek\".",
+     "sources": [
+      "NABU_TUINFLUITER"
+     ],
+     "kind": "roep"
     }
    ],
    "basis": {
     "size": {
-     "text": "Vogelbescherming noemt een lengte van 14 cm.",
+     "text": "Lengte 13–15 cm: Blasco-Zumeta & Heinze en NABU geven 13–14 cm, Vogelbescherming 14 cm.",
      "sources": [
+      "BZH_TUINFLUITER",
+      "NABU_TUINFLUITER",
       "VB_TUINFLUITER"
      ]
     }
    },
    "habitat": [
     {
-     "text": "Struiklaag van bossen, bosranden en houtwallen, vaak bij open plekken; in de stad in parken en tuinen met dichte ondergroei.",
+     "text": "Bosranden, open plekken, houtwallen, jonge aanplant, moerasbos en struweelrijke duinen; in de stad in parken en tuinen met dichte ondergroei.",
      "sources": [
-      "VB_TUINFLUITER",
-      "SOV_TUINFLUITER"
+      "SOV_TUINFLUITER",
+      "VB_TUINFLUITER"
      ],
      "kind": "nederland"
     }
    ],
    "status": [
     {
-     "text": "Zeer talrijke broedvogel met 80.000–140.000 paren (2018–2020).",
+     "text": "Broedvogel in het hele land en doortrekker. Winterwaarnemingen zijn zeldzaam.",
      "sources": [
-      "VB_TUINFLUITER",
-      "SOV_TUINFLUITER"
+      "SOV_TUINFLUITER",
+      "VB_TUINFLUITER"
      ],
      "kind": "voorkomen"
     },
     {
-     "text": "Sinds 1990 significante afname; in de laatste twaalf jaar significante toename.",
+     "text": "80.000–140.000 broedparen (2018–2020); 2.000–10.000 doortrekkers (2007/08–2011/12).",
+     "sources": [
+      "SOV_TUINFLUITER",
+      "VB_TUINFLUITER"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Neemt sinds 1990 af, maar in de laatste twaalf jaar toe: beide minder dan 5% per jaar.",
      "sources": [
       "SOV_TUINFLUITER"
      ],
-     "kind": "voorkomen"
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "text": "Trekt van juli tot oktober naar Afrika ten zuiden van de Sahara en keert eind april terug.",
+     "text": "Eet in de broedtijd vooral insecten, zoals bladluizen, en larven; daarna ook vruchten.",
      "sources": [
+      "VB_TUINFLUITER"
+     ],
+     "kind": "voedsel"
+    },
+    {
+     "text": "Komvormig nest, goed verborgen in dichte struiken. De eileg loopt van begin mei tot in juli, met een piek van half mei tot half juni. Eén broedsel.",
+     "sources": [
+      "SOV_TUINFLUITER",
+      "VB_TUINFLUITER"
+     ],
+     "kind": "broeden"
+    },
+    {
+     "text": "Trekt van juli tot begin oktober weg, vooral tussen half augustus en half september, naar Afrika ten zuiden van de Sahara. Keert eind april terug.",
+     "sources": [
+      "SOV_TUINFLUITER",
       "VB_TUINFLUITER"
      ],
      "kind": "trek"
@@ -28953,8 +29140,10 @@ const DATA = {
     {
      "field": "lengte",
      "app": "13–15 cm",
-     "source": "Vogelbescherming noemt 14 cm. Een tweede uitgever met een bereik ontbreekt nog; de bestaande band blijft staan.",
+     "source": "Twee uitgevers met een bereik: Blasco-Zumeta & Heinze 13–14 cm en NABU 13–14 cm. Volgens kwaliteitsnorm §1.1 wordt dat ca. 13–14 cm. De huidige waarde blijft staan tot een besluit (B37-1), omdat een bestaande test deze vastlegt.",
      "sources": [
+      "BZH_TUINFLUITER",
+      "NABU_TUINFLUITER",
       "VB_TUINFLUITER"
      ]
     },
@@ -28971,7 +29160,9 @@ const DATA = {
    "open": [
     "Geslachten zijn niet betrouwbaar te onderscheiden: alleen een neutrale foto 'Volwassen'.",
     "Geen eigen geluidsopname.",
-    "Lengte, spanwijdte en gewicht zonder tweede uitgever."
+    "Spanwijdte en gewicht: geen bereik in de gelezen bronnen; niet zichtbaar.",
+    "Eieren: Vogelbescherming 4–5, Sovon meestal 3–5; broedduur: Vogelbescherming 11–12 dagen, Sovon 11–15. De app volgt Sovon.",
+    "Een in het veld zichtbaar jeugdkleed is in de gelezen bronnen niet beschreven; daarom geen eigen kleedkaart."
    ],
    "detail": [
     {
@@ -28987,6 +29178,21 @@ const DATA = {
       "VB_TUINFLUITER"
      ],
      "topic": "gedrag"
+    },
+    {
+     "text": "Mannetje en vrouwtje hebben hetzelfde verenkleed.",
+     "sources": [
+      "BZH_TUINFLUITER",
+      "NABU_TUINFLUITER"
+     ],
+     "topic": "geslacht"
+    },
+    {
+     "text": "In het najaar heeft een jonge vogel verse veren, een volwassen vogel versleten veren. In het voorjaar is de leeftijd niet meer aan het kleed te zien.",
+     "sources": [
+      "BZH_TUINFLUITER"
+     ],
+     "topic": "leeftijd"
     }
    ]
   },
@@ -29067,9 +29273,17 @@ const DATA = {
    ],
    "detail": [
     {
+     "text": "Oogt gedrongen en kortstaartig, met een effen grijsbruine rug.",
+     "sources": [
+      "NABU_BRAAMSLUIPER"
+     ],
+     "topic": "bouw"
+    },
+    {
      "text": "Mannetje en vrouwtje zien er hetzelfde uit.",
      "sources": [
-      "VB_BRAAMSLUIPER"
+      "VB_BRAAMSLUIPER",
+      "NABU_BRAAMSLUIPER"
      ],
      "topic": "geslacht"
     },
@@ -29098,38 +29312,82 @@ const DATA = {
     }
    ],
    "basis": {
-    "size": {
-     "text": "Vogelbescherming noemt 12–13 cm.",
-     "sources": [
-      "VB_BRAAMSLUIPER"
-     ]
-    }
+    "biometrics": [
+     {
+      "field": "length",
+      "unit": "cm",
+      "display": "ca. 12–13 cm",
+      "values": [
+       {
+        "source": "VB_BRAAMSLUIPER",
+        "min": 12,
+        "max": 13
+       },
+       {
+        "source": "NABU_BRAAMSLUIPER",
+        "min": 11.5,
+        "max": 13.5
+       }
+      ],
+      "note": "Gemiddelde van twee uitgevers: 11,75–13,25 cm."
+     }
+    ]
    },
    "habitat": [
     {
-     "text": "Duinen met doornstruweel en kleinschalig boerenland met veel heggen op klei; mijdt grote bossen.",
+     "text": "Het talrijkst in duinen met doornstruweel en kleinschalig boerenland met veel heggen op klei. Ook in parken, tuinen en bermbeplanting; mijdt grote bossen.",
      "sources": [
-      "VB_BRAAMSLUIPER",
-      "SOV_BRAAMSLUIPER"
+      "SOV_BRAAMSLUIPER",
+      "VB_BRAAMSLUIPER"
      ],
      "kind": "nederland"
     }
    ],
    "status": [
     {
-     "text": "Vrij talrijke broedvogel met 20.000–25.000 paren (2018–2020). Sinds 1990 geen significante verandering; in de laatste twaalf jaar significante toename.",
+     "text": "Vrij talrijke broedvogel en zomergast.",
      "sources": [
-      "VB_BRAAMSLUIPER",
-      "SOV_BRAAMSLUIPER"
+      "VB_BRAAMSLUIPER"
      ],
      "kind": "voorkomen"
+    },
+    {
+     "text": "20.000–25.000 broedparen (2018–2020); 2.000–10.000 doortrekkers (2007/08–2011/12).",
+     "sources": [
+      "SOV_BRAAMSLUIPER",
+      "VB_BRAAMSLUIPER"
+     ],
+     "kind": "aantal"
+    },
+    {
+     "text": "Sinds 1990 geen significante verandering; in de laatste twaalf jaar een toename van minder dan 5% per jaar.",
+     "sources": [
+      "SOV_BRAAMSLUIPER"
+     ],
+     "kind": "trend"
     }
    ],
    "life": [
     {
-     "text": "Lange-afstandstrekker via de Balkan naar Oost-Afrika; aankomst vooral half april tot half mei.",
+     "text": "Eet vooral insecten, spinnen, duizendpoten en kleine slakjes; in de herfst ook bessen.",
      "sources": [
       "VB_BRAAMSLUIPER"
+     ],
+     "kind": "voedsel"
+    },
+    {
+     "text": "Diepe kom van grassen, laag in een boom of struik. De eileg loopt van eind april tot half juni, met een piek in mei.",
+     "sources": [
+      "SOV_BRAAMSLUIPER",
+      "VB_BRAAMSLUIPER"
+     ],
+     "kind": "broeden"
+    },
+    {
+     "text": "Komt vooral van half april tot half mei aan. Vertrekt vanaf eind juli; half september is de trek bijna voorbij. Trekt via de Balkan, Israël en Egypte naar Oost-Afrika.",
+     "sources": [
+      "VB_BRAAMSLUIPER",
+      "SOV_BRAAMSLUIPER"
      ],
      "kind": "trek"
     }
@@ -29143,12 +29401,25 @@ const DATA = {
       "VB_BRAAMSLUIPER",
       "SOV_BRAAMSLUIPER"
      ]
+    },
+    {
+     "field": "pootkleur Grasmus",
+     "app": "oranje poten",
+     "source": "Vogelbescherming noemt oranje poten, Blasco-Zumeta & Heinze lichtgrijze. Vogelbescherming is leidend; het kenmerk blijft ondersteunend.",
+     "sources": [
+      "VB_GRASMUS",
+      "BZH_GRASMUS"
+     ]
     }
    ],
    "open": [
     "Geslachten gelijk: alleen een neutrale volwassen foto.",
     "Geen eigen geluidsopname.",
-    "Lengte, spanwijdte en gewicht zonder tweede uitgever."
+    "Spanwijdte en gewicht: geen bereik in de gelezen bronnen; niet zichtbaar.",
+    "Broedsels: Vogelbescherming een of twee, Sovon één; de app toont 1–2. Eieren: Vogelbescherming 3–7, Sovon meestal 4–5; de app volgt Sovon.",
+    "Verspreiding: Vogelbescherming noemt een hogere dichtheid in Noordoost-Nederland, Sovon de duinen en kleigronden; de app volgt Sovon.",
+    "Sovon: enkele winterwaarnemingen, zeer waarschijnlijk van oostelijke ondersoorten.",
+    "Een in het veld zichtbaar jeugdkleed is in de gelezen bronnen niet beschreven; daarom geen eigen kleedkaart."
    ]
   },
   "sp085": {
