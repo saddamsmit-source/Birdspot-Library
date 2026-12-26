@@ -20,7 +20,7 @@
 | Vergelijken | Wat er stond:<br>- Grote ↔ Middelste (jong en volwassen) en het vluchtpaar waren in B10 al bijgewerkt en kloppen met Vogelbescherming;<br>- Kleine ↔ Middelste: Middelste "Rode kruin bij beide geslachten", zonder leeftijd;<br>- de tip noemde geen kijkhoek |
 | Fotografie | "Leg de hele kopzijde, borst en onderstaart vast …" zonder hals of vleugel |
 
-Vóór-bewijs: `b14/voor/` (sp020, sp016, sp017; Overzicht, Herkenning, Leefwijze, Waar op 320 en 390; `sp020-fotografie-voor-*`), paren `b14/paar/voor/`.
+Vóór-bewijs: `b14/voor/` (sp020, sp016, sp017; Overzicht, Herkenning, Leefwijze, Waar op 320 en 390; `sp020-fotografie-voor-*`), paren `b14/paar/voor/`. De PNG's staan sinds 26-12-2026 met dezelfde paden in `b14/schermbewijs-b14.zip` (§15); de JSON's staan los.
 
 ## 2. Bronnen (raadpleging 10-12-2026 tenzij anders)
 
@@ -182,7 +182,7 @@ Bewijs: `b14/vast_testadres_2026-12-10.json`.
 | `test_lookalike_r31_browser` | FAIL r. 105 `check_oriole` (Wielewaal–Groene, B13-4). Op basis `b2c302a` dezelfde FAIL. Bestaand |
 | `test_aviandra_month_map` | Eerste run FAIL r. 106 (fotopositie sp114). Herhaling FAIL r. 106. Op basis `b2c302a` dezelfde FAIL. Bestaand lokaal; in CI eerder wisselend |
 | Weergave 320/390 | Wat er te zien is:<br>- Overzicht: nieuwe kenmerktekst; tegels ongewijzigd (ca. 21–23 cm, 33–34 cm, apr–jun);<br>- Herkenning: Volwassen met geslachtsvoorbehoud, Juveniel, nieuwe kaart Jaarling, roep en roffel;<br>- Leefwijze: eileg, nest, gedrag, dispersie, wintertrend;<br>- Waar: Sovon-omschrijving en verspreiding;<br>- Fotografie: nieuwe tip;<br>- 0 paginafouten, geen overloop.<br>Bewijs:<br>- `b14/na/sp020-*-na-{320,390}.png`, `b14/na/sp020-na.json`;<br>- `b14/na/sp020-fotografie-na-{320,390}.png`;<br>- vóór-bestanden in `b14/voor/` |
-| Paren | `b14/paar/{voor,na}/` en `b14/rolcontrole.json` |
+| Paren | `b14/paar/{voor,na}/` (PNG's in `b14/schermbewijs-b14.zip`, §15) en `b14/rolcontrole.json` |
 | Testartefacten | `tests/screenshots` en `docs/fotokwaliteit/soortaudit/browser.json` teruggezet vóór de commit |
 
 ## 13. Revisie B14-R1 (10-12-2026)
@@ -192,7 +192,7 @@ Bewijs: `b14/vast_testadres_2026-12-10.json`.
 | Basis en herstelpunt | `8bcdaaa6e693ecb5e4725f770288c4b76076c0dd` (B14). CI 64/64 na drie herhalingen; de browserinstallatie op de runner faalde vóór de tests |
 | Kop vóór de eerste wijziging | lokaal = remote = PR-head = `8bcdaaa`; writerclaim Claude actief; werkboom schoon |
 | Omvang | sp020:<br>- `plumage.adult_m` (kaart Volwassen) en `plumage.jaarling`;<br>- `photoTip` en `guideReview`;<br>- Leefwijze `behaviour`;<br>- frequentie via de statusroute;<br>- kennisprofiel (`detail`, `basis`, `discrepancies`) en bronnen.<br><br>Geen vergelijkingsdata, kaartdata, media, tests of APP_VERSION |
-| Bewijs | `docs/catalogus/b14/r1/` (`voor/` op `8bcdaaa`, `na/` op de werkboom; Overzicht, Herkenning, Leefwijze, Waar, Fotografie en tegel Hoe vaak op 320 en 390) |
+| Bewijs | `docs/catalogus/b14/r1/`, PNG's in `b14/schermbewijs-b14.zip` (§15) (`voor/` op `8bcdaaa`, `na/` op de werkboom; Overzicht, Herkenning, Leefwijze, Waar, Fotografie en tegel Hoe vaak op 320 en 390) |
 
 ### 13.1 Bronnen
 
@@ -258,3 +258,11 @@ Bewijs: `b14/vast_testadres_2026-12-10.json`.
 | Open bewijsstatus (bewaard) | Wat open blijft:<br>- B14-4: gewicht 50–85 g onbevestigd en verborgen;<br>- B14-8: ANWB NOT TESTED en vertalingen EN/DE NOT TESTED;<br>- B14-6: vergelijkingsrollen Juveniel/Vrouwtje (appspoor);<br>- B14-7: kaartvakken 1295, 1168, 1102 (kaartspoor, B01-8);<br>- B14-1: eigen lezing van Jenni door Claude (PARTIALLY VERIFIED) |
 | Data | Geen datawijziging in deze afronding |
 | Volgende basis | De afrondingscommit is de basis voor B15 (sp021 Ekster) |
+
+## 15. Bundeling schermbewijs (26-12-2026)
+
+De 164 PNG's uit `b14/voor`, `b14/na`, `b14/paar/{voor,na}` en `b14/r1/{voor,na}` staan verliesvrij in `b14/schermbewijs-b14.zip`. Het manifest `b14/schermbewijs-b14-manifest.json` geeft per afbeelding pad, grootte en SHA-256. Na uitpakken waren 164 van 164 bestanden bytegelijk aan de originelen op `75415043e5775d95a4ff1e36fb60b73ad634a81e` (`b14/zipcontrole.json`); pas daarna zijn de losse exemplaren verwijderd.
+
+- Paden in de zip zijn relatief aan `docs/catalogus/b14/`. Bestandsnamen in de JSON's, zoals `shot` in `paren.json`, verwijzen naar die paden.
+- De 19 JSON's met veldbewijs en controles staan ongewijzigd los.
+- Alleen verpakking: geen wijziging in data, inhoud of status van B14.
