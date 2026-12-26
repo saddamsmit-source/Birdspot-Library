@@ -1,0 +1,454 @@
+{
+ "sp089>sp129-320": {
+  "route": "soortkaart Wilde Eend: knop \"Foto ontbreekt Vergelijk met Krakeend Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp129",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Krakeend Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Wilde EendAnas platyrhynchos",
+   "KrakeendMareca strepera"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Wilde Eend Krakeend Snavelpatroon Oranjeachtig met donkere vlekken. Donker middendeel met oranje zijkanten. Spiegel bij geopende vleugel Blauwviolet met lichte randen. Wit. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Wilde Eend Krakeend Snavelpatroon Oranjeachtig met donkere vlekken. Donker middendeel met oranje zijkanten. Spiegel bij geopende vleugel Blauwviolet met lichte randen. Wit. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Wilde Eend Krakeend Snavelpatroon Oranjeachtig met donkere vlekken. Donker middendeel met oranje zijkanten. Spiegel bij geopende vleugel Blauwviolet met lichte randen. Wit. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Wilde Eend Krakeend Snavelpatroon Oranjeachtig met donkere vlekken. Donker middendeel met oranje zijkanten. Spiegel bij geopende vleugel Blauwviolet met lichte randen. Wit. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Wilde Eend Krakeend Snavelpatroon Oranjeachtig met donkere vlekken. Donker middendeel met oranje zijkanten. Spiegel bij geopende vleugel Blauwviolet met lichte randen. Wit. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Vrouwtje · paar 2 Mannetje i Wilde Eend Anas platyrhynchos i Krakeend Mareca strepera Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Wilde Eend Krakeend Snavelpatroon Oranjeachtig met donkere vlekken. Donker middendeel met oranje zijkanten. Spiegel bij geopende vleugel Blauwviolet met lichte randen. Wit. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp129>sp089-320": {
+  "route": "soortkaart Krakeend: knop \"Foto ontbreekt Vergelijk met Smient Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Wilde Eend",
+  "eerste_suggestie_id": "sp130",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Smient Foto’s",
+  "kiezer_top8": [
+   "sp089",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "KrakeendMareca strepera",
+   "Wilde EendAnas platyrhynchos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Krakeend Wilde Eend Snavelpatroon Donker middendeel met oranje zijkanten. Oranjeachtig met donkere vlekken. Spiegel bij geopende vleugel Wit. Blauwviolet met lichte randen. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Krakeend Wilde Eend Snavelpatroon Donker middendeel met oranje zijkanten. Oranjeachtig met donkere vlekken. Spiegel bij geopende vleugel Wit. Blauwviolet met lichte randen. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Krakeend Wilde Eend Snavelpatroon Donker middendeel met oranje zijkanten. Oranjeachtig met donkere vlekken. Spiegel bij geopende vleugel Wit. Blauwviolet met lichte randen. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Krakeend Wilde Eend Snavelpatroon Donker middendeel met oranje zijkanten. Oranjeachtig met donkere vlekken. Spiegel bij geopende vleugel Wit. Blauwviolet met lichte randen. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Krakeend Wilde Eend Snavelpatroon Donker middendeel met oranje zijkanten. Oranjeachtig met donkere vlekken. Spiegel bij geopende vleugel Wit. Blauwviolet met lichte randen. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Vrouwtje · paar 2 Mannetje i Krakeend Mareca strepera i Wilde Eend Anas platyrhynchos Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Krakeend Wilde Eend Snavelpatroon Donker middendeel met oranje zijkanten. Oranjeachtig met donkere vlekken. Spiegel bij geopende vleugel Wit. Blauwviolet met lichte randen. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp089>sp090-320": {
+  "route": "soortkaart Wilde Eend: knop \"Foto ontbreekt Vergelijk met Krakeend Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Slobeend",
+  "eerste_suggestie_id": "sp129",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Krakeend Foto’s en geluid",
+  "kiezer_top8": [
+   "sp090",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "Wilde EendAnas platyrhynchos",
+   "SlobeendSpatula clypeata"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Wilde Eend Slobeend Snavelvorm Relatief smal en minder breed uitlopend Lang, breed en lepelvormig Vleugelspiegel Blauwpaars met witte randen als de vleugel opengaat Groen zonder brede witte achterrand als de vleugel opengaat Begin met de snavelvorm. De spiegel kan onder de gevouwen vleugel verborgen zijn. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Wilde Eend Slobeend Snavelvorm Relatief smal en minder breed uitlopend Lang, breed en lepelvormig Vleugelspiegel Blauwpaars met witte randen als de vleugel opengaat Groen zonder brede witte achterrand als de vleugel opengaat Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Wilde Eend Slobeend Snavel Geel en gelijkmatiger van breedte Donker, lang en aan de punt lepelvormig Borst Donkere borst onder een smalle witte halsring Opvallend witte borst Flank Lichtgrijs Kastanjebruin Beide mannetjes hebben een groene kop. Begin met de snavel en borst. Bij Slobeend zie je op deze foto ook de lichtblauwe voorvleugel. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Wilde Eend Slobeend Snavelvorm Relatief smal en minder breed uitlopend Lang, breed en lepelvormig Vleugelspiegel Blauwpaars met witte randen als de vleugel opengaat Groen zonder brede witte achterrand als de vleugel opengaat Begin met de snavelvorm. De spiegel kan onder de gevouwen vleugel verborgen zijn. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Wilde Eend Slobeend Snavelvorm Relatief smal en minder breed uitlopend Lang, breed en lepelvormig Vleugelspiegel Blauwpaars met witte randen als de vleugel opengaat Groen zonder brede witte achterrand als de vleugel opengaat Begin met de snavelvorm. De spiegel kan onder de gevouwen vleugel verborgen zijn. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Vrouwtje · paar 2 Mannetje i Wilde Eend Anas platyrhynchos i Slobeend Spatula clypeata Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Wilde Eend Slobeend Snavelvorm Relatief smal en minder breed uitlopend Lang, breed en lepelvormig Vleugelspiegel Blauwpaars met witte randen als de vleugel opengaat Groen zonder brede witte achterrand als de vleugel opengaat Begin met de snavelvorm. De spiegel kan onder de gevouwen vleugel verborgen zijn. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp090>sp089-320": {
+  "route": "soortkaart Slobeend: knop \"Foto ontbreekt Vergelijk met Wilde Eend Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp089",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Wilde Eend Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "SlobeendSpatula clypeata",
+   "Wilde EendAnas platyrhynchos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Slobeend Wilde Eend Snavelvorm Lang, breed en lepelvormig Relatief smal en minder breed uitlopend Vleugelspiegel Groen zonder brede witte achterrand als de vleugel opengaat Blauwpaars met witte randen als de vleugel opengaat Begin met de snavelvorm. De spiegel kan onder de gevouwen vleugel verborgen zijn. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Slobeend Wilde Eend Snavelvorm Lang, breed en lepelvormig Relatief smal en minder breed uitlopend Vleugelspiegel Groen zonder brede witte achterrand als de vleugel opengaat Blauwpaars met witte randen als de vleugel opengaat Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Slobeend Wilde Eend Snavel Donker, lang en aan de punt lepelvormig Geel en gelijkmatiger van breedte Borst Opvallend witte borst Donkere borst onder een smalle witte halsring Flank Kastanjebruin Lichtgrijs Beide mannetjes hebben een groene kop. Begin met de snavel en borst. Bij Slobeend zie je op deze foto ook de lichtblauwe voorvleugel. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Slobeend Wilde Eend Snavelvorm Lang, breed en lepelvormig Relatief smal en minder breed uitlopend Vleugelspiegel Groen zonder brede witte achterrand als de vleugel opengaat Blauwpaars met witte randen als de vleugel opengaat Begin met de snavelvorm. De spiegel kan onder de gevouwen vleugel verborgen zijn. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Slobeend Wilde Eend Snavelvorm Lang, breed en lepelvormig Relatief smal en minder breed uitlopend Vleugelspiegel Groen zonder brede witte achterrand als de vleugel opengaat Blauwpaars met witte randen als de vleugel opengaat Begin met de snavelvorm. De spiegel kan onder de gevouwen vleugel verborgen zijn. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Vrouwtje · paar 2 Mannetje i Slobeend Spatula clypeata i Wilde Eend Anas platyrhynchos Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Slobeend Wilde Eend Snavelvorm Lang, breed en lepelvormig Relatief smal en minder breed uitlopend Vleugelspiegel Groen zonder brede witte achterrand als de vleugel opengaat Blauwpaars met witte randen als de vleugel opengaat Begin met de snavelvorm. De spiegel kan onder de gevouwen vleugel verborgen zijn. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp089>sp129-390": {
+  "route": "soortkaart Wilde Eend: knop \"Foto ontbreekt Vergelijk met Krakeend Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp129",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Krakeend Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "Wilde EendAnas platyrhynchos",
+   "KrakeendMareca strepera"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Wilde Eend Krakeend Snavelpatroon Oranjeachtig met donkere vlekken. Donker middendeel met oranje zijkanten. Spiegel bij geopende vleugel Blauwviolet met lichte randen. Wit. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Wilde Eend Krakeend Snavelpatroon Oranjeachtig met donkere vlekken. Donker middendeel met oranje zijkanten. Spiegel bij geopende vleugel Blauwviolet met lichte randen. Wit. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Wilde Eend Krakeend Snavelpatroon Oranjeachtig met donkere vlekken. Donker middendeel met oranje zijkanten. Spiegel bij geopende vleugel Blauwviolet met lichte randen. Wit. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Wilde Eend Krakeend Snavelpatroon Oranjeachtig met donkere vlekken. Donker middendeel met oranje zijkanten. Spiegel bij geopende vleugel Blauwviolet met lichte randen. Wit. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Wilde Eend Krakeend Snavelpatroon Oranjeachtig met donkere vlekken. Donker middendeel met oranje zijkanten. Spiegel bij geopende vleugel Blauwviolet met lichte randen. Wit. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Vrouwtje · paar 2 Mannetje i Wilde Eend Anas platyrhynchos i Krakeend Mareca strepera Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Wilde Eend Krakeend Snavelpatroon Oranjeachtig met donkere vlekken. Donker middendeel met oranje zijkanten. Spiegel bij geopende vleugel Blauwviolet met lichte randen. Wit. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp129>sp089-390": {
+  "route": "soortkaart Krakeend: knop \"Foto ontbreekt Vergelijk met Smient Foto’s\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Wilde Eend",
+  "eerste_suggestie_id": "sp130",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Smient Foto’s",
+  "kiezer_top8": [
+   "sp089",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "KrakeendMareca strepera",
+   "Wilde EendAnas platyrhynchos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Krakeend Wilde Eend Snavelpatroon Donker middendeel met oranje zijkanten. Oranjeachtig met donkere vlekken. Spiegel bij geopende vleugel Wit. Blauwviolet met lichte randen. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Krakeend Wilde Eend Snavelpatroon Donker middendeel met oranje zijkanten. Oranjeachtig met donkere vlekken. Spiegel bij geopende vleugel Wit. Blauwviolet met lichte randen. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Krakeend Wilde Eend Snavelpatroon Donker middendeel met oranje zijkanten. Oranjeachtig met donkere vlekken. Spiegel bij geopende vleugel Wit. Blauwviolet met lichte randen. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Krakeend Wilde Eend Snavelpatroon Donker middendeel met oranje zijkanten. Oranjeachtig met donkere vlekken. Spiegel bij geopende vleugel Wit. Blauwviolet met lichte randen. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Krakeend Wilde Eend Snavelpatroon Donker middendeel met oranje zijkanten. Oranjeachtig met donkere vlekken. Spiegel bij geopende vleugel Wit. Blauwviolet met lichte randen. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Vrouwtje · paar 2 Mannetje i Krakeend Mareca strepera i Wilde Eend Anas platyrhynchos Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Krakeend Wilde Eend Snavelpatroon Donker middendeel met oranje zijkanten. Oranjeachtig met donkere vlekken. Spiegel bij geopende vleugel Wit. Blauwviolet met lichte randen. De snavelpatronen kunnen overlappen. De spiegel is op deze gesloten vleugels niet volledig zichtbaar. Controleer de spiegel zodra een vogel de vleugel opent. Bij bruine vogels helpt de kleur van de zichtbare vleugelspiegel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp089>sp090-390": {
+  "route": "soortkaart Wilde Eend: knop \"Foto ontbreekt Vergelijk met Krakeend Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Slobeend",
+  "eerste_suggestie_id": "sp129",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Krakeend Foto’s en geluid",
+  "kiezer_top8": [
+   "sp090",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427",
+   "sp223"
+  ],
+  "getoonde_soorten": [
+   "Wilde EendAnas platyrhynchos",
+   "SlobeendSpatula clypeata"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Wilde Eend Slobeend Snavelvorm Relatief smal en minder breed uitlopend Lang, breed en lepelvormig Vleugelspiegel Blauwpaars met witte randen als de vleugel opengaat Groen zonder brede witte achterrand als de vleugel opengaat Begin met de snavelvorm. De spiegel kan onder de gevouwen vleugel verborgen zijn. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Wilde Eend Slobeend Snavelvorm Relatief smal en minder breed uitlopend Lang, breed en lepelvormig Vleugelspiegel Blauwpaars met witte randen als de vleugel opengaat Groen zonder brede witte achterrand als de vleugel opengaat Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Wilde Eend Slobeend Snavel Geel en gelijkmatiger van breedte Donker, lang en aan de punt lepelvormig Borst Donkere borst onder een smalle witte halsring Opvallend witte borst Flank Lichtgrijs Kastanjebruin Beide mannetjes hebben een groene kop. Begin met de snavel en borst. Bij Slobeend zie je op deze foto ook de lichtblauwe voorvleugel. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Wilde Eend Slobeend Snavelvorm Relatief smal en minder breed uitlopend Lang, breed en lepelvormig Vleugelspiegel Blauwpaars met witte randen als de vleugel opengaat Groen zonder brede witte achterrand als de vleugel opengaat Begin met de snavelvorm. De spiegel kan onder de gevouwen vleugel verborgen zijn. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Wilde Eend Slobeend Snavelvorm Relatief smal en minder breed uitlopend Lang, breed en lepelvormig Vleugelspiegel Blauwpaars met witte randen als de vleugel opengaat Groen zonder brede witte achterrand als de vleugel opengaat Begin met de snavelvorm. De spiegel kan onder de gevouwen vleugel verborgen zijn. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Vrouwtje · paar 2 Mannetje i Wilde Eend Anas platyrhynchos i Slobeend Spatula clypeata Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Wilde Eend Slobeend Snavelvorm Relatief smal en minder breed uitlopend Lang, breed en lepelvormig Vleugelspiegel Blauwpaars met witte randen als de vleugel opengaat Groen zonder brede witte achterrand als de vleugel opengaat Begin met de snavelvorm. De spiegel kan onder de gevouwen vleugel verborgen zijn. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp090>sp089-390": {
+  "route": "soortkaart Slobeend: knop \"Foto ontbreekt Vergelijk met Wilde Eend Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp089",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Wilde Eend Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "SlobeendSpatula clypeata",
+   "Wilde EendAnas platyrhynchos"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Slobeend Wilde Eend Snavelvorm Lang, breed en lepelvormig Relatief smal en minder breed uitlopend Vleugelspiegel Groen zonder brede witte achterrand als de vleugel opengaat Blauwpaars met witte randen als de vleugel opengaat Begin met de snavelvorm. De spiegel kan onder de gevouwen vleugel verborgen zijn. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Slobeend Wilde Eend Snavelvorm Lang, breed en lepelvormig Relatief smal en minder breed uitlopend Vleugelspiegel Groen zonder brede witte achterrand als de vleugel opengaat Blauwpaars met witte randen als de vleugel opengaat Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Slobeend Wilde Eend Snavel Donker, lang en aan de punt lepelvormig Geel en gelijkmatiger van breedte Borst Opvallend witte borst Donkere borst onder een smalle witte halsring Flank Kastanjebruin Lichtgrijs Beide mannetjes hebben een groene kop. Begin met de snavel en borst. Bij Slobeend zie je op deze foto ook de lichtblauwe voorvleugel. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Slobeend Wilde Eend Snavelvorm Lang, breed en lepelvormig Relatief smal en minder breed uitlopend Vleugelspiegel Groen zonder brede witte achterrand als de vleugel opengaat Blauwpaars met witte randen als de vleugel opengaat Begin met de snavelvorm. De spiegel kan onder de gevouwen vleugel verborgen zijn. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 3
+   },
+   {
+    "rol": "Vrouwtje · paar 2",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Slobeend Wilde Eend Snavelvorm Lang, breed en lepelvormig Relatief smal en minder breed uitlopend Vleugelspiegel Groen zonder brede witte achterrand als de vleugel opengaat Blauwpaars met witte randen als de vleugel opengaat Begin met de snavelvorm. De spiegel kan onder de gevouwen vleugel verborgen zijn. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Vrouwtje · paar 2 Mannetje i Slobeend Spatula clypeata i Wilde Eend Anas platyrhynchos Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Vrouwtje Kenmerk Slobeend Wilde Eend Snavelvorm Lang, breed en lepelvormig Relatief smal en minder breed uitlopend Vleugelspiegel Groen zonder brede witte achterrand als de vleugel opengaat Blauwpaars met witte randen als de vleugel opengaat Begin met de snavelvorm. De spiegel kan onder de gevouwen vleugel verborgen zijn. Bruine vogels kunnen op elkaar lijken. De brede snavel geeft bij Slobeend het beste zichtbare onderscheid.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

@@ -1,0 +1,650 @@
+{
+ "sp085>sp081-320": {
+  "route": "soortkaart Kwak: knop \"Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp081",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KwakNycticorax nycticorax",
+   "Blauwe ReigerArdea cinerea"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Blauwe Reiger Vleugel Bruin, met losse lichte druppelvlekken. Overwegend grijs, zonder die losse druppelvlekken. Kruin Bruin, met lichte streepjes. Overwegend grijs. Bouw Compact. Langere hals, op deze foto ingetrokken. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Blauwe Reiger Vleugel Bruin, met losse lichte druppelvlekken. Overwegend grijs, zonder die losse druppelvlekken. Kruin Bruin, met lichte streepjes. Overwegend grijs. Bouw Compact. Langere hals, op deze foto ingetrokken. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kwak Blauwe Reiger Hals Korte hals dicht tegen het lichaam. Langere, lichte hals; op deze foto relatief gestrekt. Snavel Op deze foto donker. Op deze foto lang en geeloranje. Poten Steken op deze foto kort uit achter de staart. Steken duidelijk achter het lichaam uit. Vergelijk het silhouet en de uitstekende poten. De foto’s zijn niet op dezelfde schaal. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kwak Blauwe Reiger Vleugel Bruin, met losse lichte druppelvlekken. Overwegend grijs, zonder die losse druppelvlekken. Kruin Bruin, met lichte streepjes. Overwegend grijs. Bouw Compact. Langere hals, op deze foto ingetrokken. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Mannetje Geen foto voor mannetje Kwak Nycticorax nycticorax Geen foto voor mannetje Blauwe Reiger Ardea cinerea Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Blauwe Reiger Vleugel Bruin, met losse lichte druppelvlekken. Overwegend grijs, zonder die losse druppelvlekken. Kruin Bruin, met lichte streepjes. Overwegend grijs. Bouw Compact. Langere hals, op deze foto ingetrokken. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp081>sp085-320": {
+  "route": "soortkaart Blauwe Reiger: knop \"Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kwak",
+  "eerste_suggestie_id": "sp084",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid",
+  "kiezer_top8": [
+   "sp085",
+   "sp083",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "Blauwe ReigerArdea cinerea",
+   "KwakNycticorax nycticorax"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Blauwe Reiger Kwak Vleugel Overwegend grijs, zonder die losse druppelvlekken. Bruin, met losse lichte druppelvlekken. Kruin Overwegend grijs. Bruin, met lichte streepjes. Bouw Langere hals, op deze foto ingetrokken. Compact. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Blauwe Reiger Kwak Vleugel Overwegend grijs, zonder die losse druppelvlekken. Bruin, met losse lichte druppelvlekken. Kruin Overwegend grijs. Bruin, met lichte streepjes. Bouw Langere hals, op deze foto ingetrokken. Compact. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Blauwe Reiger Kwak Hals Langere, lichte hals; op deze foto relatief gestrekt. Korte hals dicht tegen het lichaam. Snavel Op deze foto lang en geeloranje. Op deze foto donker. Poten Steken duidelijk achter het lichaam uit. Steken op deze foto kort uit achter de staart. Vergelijk het silhouet en de uitstekende poten. De foto’s zijn niet op dezelfde schaal. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Blauwe Reiger Kwak Vleugel Overwegend grijs, zonder die losse druppelvlekken. Bruin, met losse lichte druppelvlekken. Kruin Overwegend grijs. Bruin, met lichte streepjes. Bouw Langere hals, op deze foto ingetrokken. Compact. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Mannetje Geen foto voor mannetje Blauwe Reiger Ardea cinerea Geen foto voor mannetje Kwak Nycticorax nycticorax Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Blauwe Reiger Kwak Vleugel Overwegend grijs, zonder die losse druppelvlekken. Bruin, met losse lichte druppelvlekken. Kruin Overwegend grijs. Bruin, met lichte streepjes. Bouw Langere hals, op deze foto ingetrokken. Compact. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp085>sp084-320": {
+  "route": "soortkaart Kwak: knop \"Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Purperreiger",
+  "eerste_suggestie_id": "sp081",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid",
+  "kiezer_top8": [
+   "sp084",
+   "sp243",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "KwakNycticorax nycticorax",
+   "PurperreigerArdea purpurea"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Purperreiger Vleugel Losse lichte druppelvlekken. Lichte randen rondom de afzonderlijke veren. Hals Kort en op deze foto ingetrokken. Lang en slank. Snavel Relatief kort en stevig. Lang en fijn gepunt. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Purperreiger Vleugel Losse lichte druppelvlekken. Lichte randen rondom de afzonderlijke veren. Hals Kort en op deze foto ingetrokken. Lang en slank. Snavel Relatief kort en stevig. Lang en fijn gepunt. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Purperreiger Vleugel Losse lichte druppelvlekken. Lichte randen rondom de afzonderlijke veren. Hals Kort en op deze foto ingetrokken. Lang en slank. Snavel Relatief kort en stevig. Lang en fijn gepunt. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kwak Purperreiger Vleugel Losse lichte druppelvlekken. Lichte randen rondom de afzonderlijke veren. Hals Kort en op deze foto ingetrokken. Lang en slank. Snavel Relatief kort en stevig. Lang en fijn gepunt. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Mannetje Geen foto voor mannetje Kwak Nycticorax nycticorax Geen foto voor mannetje Purperreiger Ardea purpurea Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Purperreiger Vleugel Losse lichte druppelvlekken. Lichte randen rondom de afzonderlijke veren. Hals Kort en op deze foto ingetrokken. Lang en slank. Snavel Relatief kort en stevig. Lang en fijn gepunt. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp084>sp085-320": {
+  "route": "soortkaart Purperreiger: knop \"Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kwak",
+  "eerste_suggestie_id": "sp081",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid",
+  "kiezer_top8": [
+   "sp085",
+   "sp243",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "PurperreigerArdea purpurea",
+   "KwakNycticorax nycticorax"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Purperreiger Kwak Vleugel Lichte randen rondom de afzonderlijke veren. Losse lichte druppelvlekken. Hals Lang en slank. Kort en op deze foto ingetrokken. Snavel Lang en fijn gepunt. Relatief kort en stevig. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Purperreiger Kwak Vleugel Lichte randen rondom de afzonderlijke veren. Losse lichte druppelvlekken. Hals Lang en slank. Kort en op deze foto ingetrokken. Snavel Lang en fijn gepunt. Relatief kort en stevig. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Purperreiger Kwak Vleugel Lichte randen rondom de afzonderlijke veren. Losse lichte druppelvlekken. Hals Lang en slank. Kort en op deze foto ingetrokken. Snavel Lang en fijn gepunt. Relatief kort en stevig. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Purperreiger Kwak Vleugel Lichte randen rondom de afzonderlijke veren. Losse lichte druppelvlekken. Hals Lang en slank. Kort en op deze foto ingetrokken. Snavel Lang en fijn gepunt. Relatief kort en stevig. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Mannetje Geen foto voor mannetje Purperreiger Ardea purpurea Geen foto voor mannetje Kwak Nycticorax nycticorax Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Purperreiger Kwak Vleugel Lichte randen rondom de afzonderlijke veren. Losse lichte druppelvlekken. Hals Lang en slank. Kort en op deze foto ingetrokken. Snavel Lang en fijn gepunt. Relatief kort en stevig. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp085>sp243-320": {
+  "route": "soortkaart Kwak: knop \"Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Roerdomp",
+  "eerste_suggestie_id": "sp081",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid",
+  "kiezer_top8": [
+   "sp084",
+   "sp243",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "KwakNycticorax nycticorax",
+   "RoerdompBotaurus stellaris"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kwak Roerdomp Kleed Lichte druppelvlekken op bruine rug en vleugels Donkere strepen en banden op geelbruine ondergrond Houding Gedrongen met korte hals In riet soms rechtop met uitgestrekte hals en snavel omhoog Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kwak Roerdomp Kleed Lichte druppelvlekken op bruine rug en vleugels Donkere strepen en banden op geelbruine ondergrond Houding Gedrongen met korte hals In riet soms rechtop met uitgestrekte hals en snavel omhoog Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kwak Roerdomp Kleed Lichte druppelvlekken op bruine rug en vleugels Donkere strepen en banden op geelbruine ondergrond Houding Gedrongen met korte hals In riet soms rechtop met uitgestrekte hals en snavel omhoog Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Kwak Roerdomp Kleed Lichte druppelvlekken op bruine rug en vleugels Donkere strepen en banden op geelbruine ondergrond Houding Gedrongen met korte hals In riet soms rechtop met uitgestrekte hals en snavel omhoog Bekijk de rugtekening samen met de houding. De snavelkleur van een jonge Kwak geeft extra steun.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Kwak Roerdomp Kleed Lichte druppelvlekken op bruine rug en vleugels Donkere strepen en banden op geelbruine ondergrond Houding Gedrongen met korte hals In riet soms rechtop met uitgestrekte hals en snavel omhoog Bekijk de rugtekening samen met de houding. De snavelkleur van een jonge Kwak geeft extra steun.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Kwak Nycticorax nycticorax Geen foto voor portret Roerdomp Botaurus stellaris Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kwak Roerdomp Kleed Lichte druppelvlekken op bruine rug en vleugels Donkere strepen en banden op geelbruine ondergrond Houding Gedrongen met korte hals In riet soms rechtop met uitgestrekte hals en snavel omhoog Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp243>sp085-320": {
+  "route": "soortkaart Roerdomp: knop \"Foto ontbreekt Vergelijk met Kwak Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp085",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Kwak Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "RoerdompBotaurus stellaris",
+   "KwakNycticorax nycticorax"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roerdomp Kwak Kleed Donkere strepen en banden op geelbruine ondergrond Lichte druppelvlekken op bruine rug en vleugels Houding In riet soms rechtop met uitgestrekte hals en snavel omhoog Gedrongen met korte hals Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roerdomp Kwak Kleed Donkere strepen en banden op geelbruine ondergrond Lichte druppelvlekken op bruine rug en vleugels Houding In riet soms rechtop met uitgestrekte hals en snavel omhoog Gedrongen met korte hals Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roerdomp Kwak Kleed Donkere strepen en banden op geelbruine ondergrond Lichte druppelvlekken op bruine rug en vleugels Houding In riet soms rechtop met uitgestrekte hals en snavel omhoog Gedrongen met korte hals Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Roerdomp Kwak Kleed Donkere strepen en banden op geelbruine ondergrond Lichte druppelvlekken op bruine rug en vleugels Houding In riet soms rechtop met uitgestrekte hals en snavel omhoog Gedrongen met korte hals Bekijk de rugtekening samen met de houding. De snavelkleur van een jonge Kwak geeft extra steun.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Roerdomp Kwak Kleed Donkere strepen en banden op geelbruine ondergrond Lichte druppelvlekken op bruine rug en vleugels Houding In riet soms rechtop met uitgestrekte hals en snavel omhoog Gedrongen met korte hals Bekijk de rugtekening samen met de houding. De snavelkleur van een jonge Kwak geeft extra steun.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Roerdomp Botaurus stellaris i Kwak Nycticorax nycticorax Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roerdomp Kwak Kleed Donkere strepen en banden op geelbruine ondergrond Lichte druppelvlekken op bruine rug en vleugels Houding In riet soms rechtop met uitgestrekte hals en snavel omhoog Gedrongen met korte hals Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp085>sp081-390": {
+  "route": "soortkaart Kwak: knop \"Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid\"",
+  "eerste_suggestie_id": "sp081",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "KwakNycticorax nycticorax",
+   "Blauwe ReigerArdea cinerea"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Blauwe Reiger Vleugel Bruin, met losse lichte druppelvlekken. Overwegend grijs, zonder die losse druppelvlekken. Kruin Bruin, met lichte streepjes. Overwegend grijs. Bouw Compact. Langere hals, op deze foto ingetrokken. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Blauwe Reiger Vleugel Bruin, met losse lichte druppelvlekken. Overwegend grijs, zonder die losse druppelvlekken. Kruin Bruin, met lichte streepjes. Overwegend grijs. Bouw Compact. Langere hals, op deze foto ingetrokken. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kwak Blauwe Reiger Hals Korte hals dicht tegen het lichaam. Langere, lichte hals; op deze foto relatief gestrekt. Snavel Op deze foto donker. Op deze foto lang en geeloranje. Poten Steken op deze foto kort uit achter de staart. Steken duidelijk achter het lichaam uit. Vergelijk het silhouet en de uitstekende poten. De foto’s zijn niet op dezelfde schaal. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kwak Blauwe Reiger Vleugel Bruin, met losse lichte druppelvlekken. Overwegend grijs, zonder die losse druppelvlekken. Kruin Bruin, met lichte streepjes. Overwegend grijs. Bouw Compact. Langere hals, op deze foto ingetrokken. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Mannetje Geen foto voor mannetje Kwak Nycticorax nycticorax Geen foto voor mannetje Blauwe Reiger Ardea cinerea Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Blauwe Reiger Vleugel Bruin, met losse lichte druppelvlekken. Overwegend grijs, zonder die losse druppelvlekken. Kruin Bruin, met lichte streepjes. Overwegend grijs. Bouw Compact. Langere hals, op deze foto ingetrokken. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp081>sp085-390": {
+  "route": "soortkaart Blauwe Reiger: knop \"Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kwak",
+  "eerste_suggestie_id": "sp084",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Purperreiger Foto’s en geluid",
+  "kiezer_top8": [
+   "sp085",
+   "sp083",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "Blauwe ReigerArdea cinerea",
+   "KwakNycticorax nycticorax"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Blauwe Reiger Kwak Vleugel Overwegend grijs, zonder die losse druppelvlekken. Bruin, met losse lichte druppelvlekken. Kruin Overwegend grijs. Bruin, met lichte streepjes. Bouw Langere hals, op deze foto ingetrokken. Compact. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Blauwe Reiger Kwak Vleugel Overwegend grijs, zonder die losse druppelvlekken. Bruin, met losse lichte druppelvlekken. Kruin Overwegend grijs. Bruin, met lichte streepjes. Bouw Langere hals, op deze foto ingetrokken. Compact. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Blauwe Reiger Kwak Hals Langere, lichte hals; op deze foto relatief gestrekt. Korte hals dicht tegen het lichaam. Snavel Op deze foto lang en geeloranje. Op deze foto donker. Poten Steken duidelijk achter het lichaam uit. Steken op deze foto kort uit achter de staart. Vergelijk het silhouet en de uitstekende poten. De foto’s zijn niet op dezelfde schaal. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Blauwe Reiger Kwak Vleugel Overwegend grijs, zonder die losse druppelvlekken. Bruin, met losse lichte druppelvlekken. Kruin Overwegend grijs. Bruin, met lichte streepjes. Bouw Langere hals, op deze foto ingetrokken. Compact. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Mannetje Geen foto voor mannetje Blauwe Reiger Ardea cinerea Geen foto voor mannetje Kwak Nycticorax nycticorax Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Blauwe Reiger Kwak Vleugel Overwegend grijs, zonder die losse druppelvlekken. Bruin, met losse lichte druppelvlekken. Kruin Overwegend grijs. Bruin, met lichte streepjes. Bouw Langere hals, op deze foto ingetrokken. Compact. Een ingetrokken hals maakt ook een Blauwe Reiger compact. Kijk daarom eerst naar het vleugelpatroon. Jonge reigers kunnen op elkaar lijken; kijk naar vleugelpatroon en snavel.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp085>sp084-390": {
+  "route": "soortkaart Kwak: knop \"Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Purperreiger",
+  "eerste_suggestie_id": "sp081",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid",
+  "kiezer_top8": [
+   "sp084",
+   "sp243",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "KwakNycticorax nycticorax",
+   "PurperreigerArdea purpurea"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Purperreiger Vleugel Losse lichte druppelvlekken. Lichte randen rondom de afzonderlijke veren. Hals Kort en op deze foto ingetrokken. Lang en slank. Snavel Relatief kort en stevig. Lang en fijn gepunt. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Purperreiger Vleugel Losse lichte druppelvlekken. Lichte randen rondom de afzonderlijke veren. Hals Kort en op deze foto ingetrokken. Lang en slank. Snavel Relatief kort en stevig. Lang en fijn gepunt. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Purperreiger Vleugel Losse lichte druppelvlekken. Lichte randen rondom de afzonderlijke veren. Hals Kort en op deze foto ingetrokken. Lang en slank. Snavel Relatief kort en stevig. Lang en fijn gepunt. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Kwak Purperreiger Vleugel Losse lichte druppelvlekken. Lichte randen rondom de afzonderlijke veren. Hals Kort en op deze foto ingetrokken. Lang en slank. Snavel Relatief kort en stevig. Lang en fijn gepunt. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Mannetje Geen foto voor mannetje Kwak Nycticorax nycticorax Geen foto voor mannetje Purperreiger Ardea purpurea Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Kwak Purperreiger Vleugel Losse lichte druppelvlekken. Lichte randen rondom de afzonderlijke veren. Hals Kort en op deze foto ingetrokken. Lang en slank. Snavel Relatief kort en stevig. Lang en fijn gepunt. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp084>sp085-390": {
+  "route": "soortkaart Purperreiger: knop \"Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Kwak",
+  "eerste_suggestie_id": "sp081",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid",
+  "kiezer_top8": [
+   "sp085",
+   "sp243",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "PurperreigerArdea purpurea",
+   "KwakNycticorax nycticorax"
+  ],
+  "rollen": [
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Purperreiger Kwak Vleugel Lichte randen rondom de afzonderlijke veren. Losse lichte druppelvlekken. Hals Lang en slank. Kort en op deze foto ingetrokken. Snavel Lang en fijn gepunt. Relatief kort en stevig. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+    "rijen": 4
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Purperreiger Kwak Vleugel Lichte randen rondom de afzonderlijke veren. Losse lichte druppelvlekken. Hals Lang en slank. Kort en op deze foto ingetrokken. Snavel Lang en fijn gepunt. Relatief kort en stevig. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+    "rijen": 4
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Purperreiger Kwak Vleugel Lichte randen rondom de afzonderlijke veren. Losse lichte druppelvlekken. Hals Lang en slank. Kort en op deze foto ingetrokken. Snavel Lang en fijn gepunt. Relatief kort en stevig. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+    "rijen": 4
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Kenmerk Purperreiger Kwak Vleugel Lichte randen rondom de afzonderlijke veren. Losse lichte druppelvlekken. Hals Lang en slank. Kort en op deze foto ingetrokken. Snavel Lang en fijn gepunt. Relatief kort en stevig. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+    "rijen": 4
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "adult_m"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Mannetje Vrouwtje In vlucht Juveniel Mannetje Geen foto voor mannetje Purperreiger Ardea purpurea Geen foto voor mannetje Kwak Nycticorax nycticorax Wijzig soort Open soortkaart Snel verschil Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Juveniel Kenmerk Purperreiger Kwak Vleugel Lichte randen rondom de afzonderlijke veren. Losse lichte druppelvlekken. Hals Lang en slank. Kort en op deze foto ingetrokken. Snavel Lang en fijn gepunt. Relatief kort en stevig. Beide jonge vogels zijn bruin. Begin bij het verschil tussen druppelvlekken en lichte veerranden. Beide jonge vogels zijn bruin, maar de veren tekenen anders en Purperreiger is slanker.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp085>sp243-390": {
+  "route": "soortkaart Kwak: knop \"Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid\" → vergelijking met eerste suggestie; \"Wijzig soort\" → kiezer: Roerdomp",
+  "eerste_suggestie_id": "sp081",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Blauwe Reiger Foto’s en geluid",
+  "kiezer_top8": [
+   "sp084",
+   "sp243",
+   "sp104",
+   "sp455",
+   "sp242",
+   "sp161",
+   "sp222",
+   "sp427"
+  ],
+  "getoonde_soorten": [
+   "KwakNycticorax nycticorax",
+   "RoerdompBotaurus stellaris"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kwak Roerdomp Kleed Lichte druppelvlekken op bruine rug en vleugels Donkere strepen en banden op geelbruine ondergrond Houding Gedrongen met korte hals In riet soms rechtop met uitgestrekte hals en snavel omhoog Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kwak Roerdomp Kleed Lichte druppelvlekken op bruine rug en vleugels Donkere strepen en banden op geelbruine ondergrond Houding Gedrongen met korte hals In riet soms rechtop met uitgestrekte hals en snavel omhoog Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kwak Roerdomp Kleed Lichte druppelvlekken op bruine rug en vleugels Donkere strepen en banden op geelbruine ondergrond Houding Gedrongen met korte hals In riet soms rechtop met uitgestrekte hals en snavel omhoog Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Kwak Roerdomp Kleed Lichte druppelvlekken op bruine rug en vleugels Donkere strepen en banden op geelbruine ondergrond Houding Gedrongen met korte hals In riet soms rechtop met uitgestrekte hals en snavel omhoog Bekijk de rugtekening samen met de houding. De snavelkleur van een jonge Kwak geeft extra steun.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Kwak Roerdomp Kleed Lichte druppelvlekken op bruine rug en vleugels Donkere strepen en banden op geelbruine ondergrond Houding Gedrongen met korte hals In riet soms rechtop met uitgestrekte hals en snavel omhoog Bekijk de rugtekening samen met de houding. De snavelkleur van een jonge Kwak geeft extra steun.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret i Kwak Nycticorax nycticorax Geen foto voor portret Roerdomp Botaurus stellaris Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Kwak Roerdomp Kleed Lichte druppelvlekken op bruine rug en vleugels Donkere strepen en banden op geelbruine ondergrond Houding Gedrongen met korte hals In riet soms rechtop met uitgestrekte hals en snavel omhoog Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "sp243>sp085-390": {
+  "route": "soortkaart Roerdomp: knop \"Foto ontbreekt Vergelijk met Kwak Herkenningskenmerken\"",
+  "eerste_suggestie_id": "sp085",
+  "eerste_suggestie": "Foto ontbreekt Vergelijk met Kwak Herkenningskenmerken",
+  "kiezer_top8": null,
+  "getoonde_soorten": [
+   "RoerdompBotaurus stellaris",
+   "KwakNycticorax nycticorax"
+  ],
+  "rollen": [
+   {
+    "rol": "Portret",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roerdomp Kwak Kleed Donkere strepen en banden op geelbruine ondergrond Lichte druppelvlekken op bruine rug en vleugels Houding In riet soms rechtop met uitgestrekte hals en snavel omhoog Gedrongen met korte hals Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Mannetje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roerdomp Kwak Kleed Donkere strepen en banden op geelbruine ondergrond Lichte druppelvlekken op bruine rug en vleugels Houding In riet soms rechtop met uitgestrekte hals en snavel omhoog Gedrongen met korte hals Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "Vrouwtje",
+    "pressed": "true",
+    "snel_verschil": "Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roerdomp Kwak Kleed Donkere strepen en banden op geelbruine ondergrond Lichte druppelvlekken op bruine rug en vleugels Houding In riet soms rechtop met uitgestrekte hals en snavel omhoog Gedrongen met korte hals Meer gecontroleerde kenmerken",
+    "rijen": 6
+   },
+   {
+    "rol": "In vlucht",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Roerdomp Kwak Kleed Donkere strepen en banden op geelbruine ondergrond Lichte druppelvlekken op bruine rug en vleugels Houding In riet soms rechtop met uitgestrekte hals en snavel omhoog Gedrongen met korte hals Bekijk de rugtekening samen met de houding. De snavelkleur van een jonge Kwak geeft extra steun.",
+    "rijen": 3
+   },
+   {
+    "rol": "Juveniel",
+    "pressed": "true",
+    "snel_verschil": "Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Herkenning Kenmerk Roerdomp Kwak Kleed Donkere strepen en banden op geelbruine ondergrond Lichte druppelvlekken op bruine rug en vleugels Houding In riet soms rechtop met uitgestrekte hals en snavel omhoog Gedrongen met korte hals Bekijk de rugtekening samen met de houding. De snavelkleur van een jonge Kwak geeft extra steun.",
+    "rijen": 3
+   }
+  ],
+  "actieve_rol_bij_opname": [
+   "portrait"
+  ],
+  "paneel_tekst": "Aviandra Vergelijk soorten Foto’s Geluid 3D Portret Mannetje Vrouwtje In vlucht Juveniel Portret Geen foto voor portret Roerdomp Botaurus stellaris i Kwak Nycticorax nycticorax Wijzig soort Open soortkaart Snel verschil Losse gidsbeelden. Voor deze weergave is geen gecontroleerd fotopaar beschikbaar. Kenmerk Roerdomp Kwak Kleed Donkere strepen en banden op geelbruine ondergrond Lichte druppelvlekken op bruine rug en vleugels Houding In riet soms rechtop met uitgestrekte hals en snavel omhoog Gedrongen met korte hals Meer gecontroleerde kenmerken",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ }
+}

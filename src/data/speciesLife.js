@@ -1235,22 +1235,23 @@ export const LIFE = Object.freeze({
  },
  "sp085": {
   "breeding": {
-   "period": "apr–jun",
+   "period": "April tot in juni",
    "nest": "Vaak gemengde kolonies bij water.",
-   "eggs": "Meestal 3–5",
-   "incubation": "21–24 dagen",
-   "fledging": "40–50 dagen; nest wordt eerder verlaten.",
-   "broods": "1 (Sovon)",
+   "eggs": "Meestal 5",
+   "incubation": "21–22 dagen",
+   "fledging": "40–50 dagen",
+   "broods": "1",
+   "fledgingLabel": "Vliegvlug na",
    "months": "apr-jun"
   },
   "diet": "Vis, amfibieën en uiteenlopende kleine waterdieren.",
-  "behaviour": "Vangt prooi stilstaand of wadend met een snelle uitval.",
+  "behaviour": "Zoekt vooral in de schemering en nacht voedsel. Vangt prooi stilstaand of wadend met een snelle uitval. Jongen verlaten het nest na ongeveer 20 tot 25 dagen en kunnen dan nog niet vliegen.",
   "migration": "Europese vogels trekken naar Afrika; vrij vliegende dierentuinvogels bemoeilijken het patroon.",
   "voice": "Hard, krakend kro-aak en zachtere korte roepen."
  },
  "sp086": {
   "breeding": {
-   "period": "feb–mei",
+   "period": "Eind februari tot in mei, met een piek in maart",
    "nest": "Bij water, vaak met meerdere paren in de omgeving.",
    "eggs": "Meestal 4–9",
    "incubation": "27–29 dagen",
@@ -1266,14 +1267,14 @@ export const LIFE = Object.freeze({
  },
  "sp089": {
   "breeding": {
-   "period": "feb–aug",
+   "period": "Eind februari tot eind juli, met een piek in april",
    "nest": "Beschut kuiltje bij water, soms in een holte.",
    "eggs": "Meestal 7–11",
    "incubation": "24–32 dagen",
-   "fledging": "52–70 dagen",
+   "fledging": "50–60 dagen",
    "broods": "1",
    "fledgingLabel": "Vliegvlug na",
-   "months": "feb-aug"
+   "months": "feb-jul"
   },
   "diet": "Waterplanten, gras en kleine waterdieren.",
   "behaviour": "Grondelt in ondiep water en graast op land.",
@@ -1282,11 +1283,11 @@ export const LIFE = Object.freeze({
  },
  "sp090": {
   "breeding": {
-   "period": "apr–jun",
+   "period": "Begin april tot eind juni, met een piek in mei",
    "nest": "In dichte vegetatie, ook midden in grasland.",
-   "eggs": "Doorgaans 9–11 (BTO)",
-   "incubation": "22–23 dagen (BTO)",
-   "fledging": "40–45 dagen (BTO)",
+   "eggs": "Meestal 8–12",
+   "incubation": "21–25 dagen",
+   "fledging": "40–45 dagen",
    "broods": "1; vervangend legsel mogelijk",
    "fledgingLabel": "Vliegvlug na",
    "months": "apr-jun"

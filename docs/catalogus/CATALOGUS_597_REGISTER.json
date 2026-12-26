@@ -6,13 +6,13 @@
   "referentie": "PR #478 · 1.27.168 · b7d3fce07eae5bcdb3d71eb0c5de17bd9cb4803c (soortdata identiek)"
  },
  "tellers": {
-  "behandeld": 84,
+  "behandeld": 90,
   "totaal": 597,
   "inhoudelijk_geverifieerd": 0,
-  "behandeld_met_open_inhoudspunten": 84,
-  "technisch_getoetst": 84,
+  "behandeld_met_open_inhoudspunten": 90,
+  "technisch_getoetst": 90,
   "eigenaar_geaccepteerd": 79,
-  "volgende_id": "sp085"
+  "volgende_id": "sp091"
  },
  "batches": [
   {
@@ -986,7 +986,18 @@
    "release": "HOLD",
    "basis": "550900f57cd6970a084858875b3571d30eaf638c",
    "bewijs": "docs/catalogus/b41/b41-14/",
-   "ci": "zie PR-rij B41-14"
+   "ci": "64/64 op 579061e8bc597395ecf55200038f04e72779194c"
+  },
+  {
+   "id": "B42",
+   "bereik": "sp085–sp090",
+   "datum": "2026-12-26",
+   "dossier": "docs/catalogus/CATALOGUS_B42_SP085-SP090_2026-12-26_DRAFT.md",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B42)",
+   "release": "HOLD",
+   "basis": "579061e8bc597395ecf55200038f04e72779194c",
+   "bewijs": "docs/catalogus/b42/",
+   "ci": "zie PR-rij B42"
   }
  ],
  "soorten": {
@@ -3248,6 +3259,142 @@
     "B01-8"
    ],
    "status_catalogus": "GEACCEPTEERD ALS CATALOGUSCHECKPOINT (B41 inclusief R1 op efb92d277003039de3f79a2d884cb23e5b5eadca, eigenaar 26-12-2026)"
+  },
+  "sp085": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD, zie dossier §2.2",
+    "maten": "lengte ca. 55–65 cm (VB, BZH), ongewijzigd; spanwijdte 90–100 cm behouden (alleen VB); norm v1.12",
+    "leefwijze": "GECORRIGEERD/AANGEVULD volgens Sovon en VB, zie dossier §2.4",
+    "kennisprofiel": "AANGEVULD",
+    "status": "60–65 paren (2025); statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B42-10)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B42-8",
+    "B42-9",
+    "B42-10",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B42 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp086": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD, zie dossier §2.2",
+    "maten": "lengte ca. 75–90 cm (VB, BZH), ongewijzigd; spanwijdte 147–180 cm behouden (alleen VB); norm v1.12",
+    "leefwijze": "GECORRIGEERD/AANGEVULD volgens Sovon en VB, zie dossier §2.4",
+    "kennisprofiel": "AANGEVULD",
+    "status": "100.000–165.000 paren (2018–2020); statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B42-10)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B42-9",
+    "B42-10",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B42 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp087": {
+   "uitkomst": {
+    "herkenning": "AANGEVULD, zie dossier §2.2",
+    "maten": "lengte ca. 80–105 en spanwijdte ca. 155–180 cm (NABU, NLWKN; BESLUIT B42-1); gewicht verborgen; norm v1.12",
+    "leefwijze": "NIET IN APP (exoot, H3-01); voorstel in dossier §2.5",
+    "kennisprofiel": "GEEN (KB-01, geen gidsfoto)",
+    "status": "12.000–16.000 paren (2018–2020), alleen in dossier; statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B42-10)",
+    "vergelijkingen": "geen blok (B42-5)",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B42-1",
+    "B42-3",
+    "B42-4",
+    "B42-5",
+    "B42-6",
+    "B42-8",
+    "B42-9",
+    "B42-10",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B42 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp088": {
+   "uitkomst": {
+    "herkenning": "AANGEVULD, zie dossier §2.2",
+    "maten": "lengte ca. 65–75 cm (brongemiddelde 63–73, VB en NABU; B42-2); spanwijdte 134–154 cm behouden; gewicht verborgen; norm v1.12",
+    "leefwijze": "NIET IN APP (exoot, H3-01); voorstel in dossier §2.5",
+    "kennisprofiel": "GEEN (KB-01, geen gidsfoto)",
+    "status": "7.700–13.000 paren (2018–2020), alleen in dossier; statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B42-10)",
+    "vergelijkingen": "geen blok (B42-5)",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B42-2",
+    "B42-4",
+    "B42-5",
+    "B42-8",
+    "B42-9",
+    "B42-10",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B42 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp089": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD, zie dossier §2.2",
+    "maten": "lengte ca. 50–65 cm (VB, BZH; herkomst B42-2), ongewijzigd; spanwijdte 75–100 cm behouden (alleen VB); norm v1.12",
+    "leefwijze": "GECORRIGEERD/AANGEVULD volgens Sovon en VB, zie dossier §2.4",
+    "kennisprofiel": "AANGEVULD",
+    "status": "180.000–280.000 paren (2018–2020); statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B42-10)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B42-2",
+    "B42-8",
+    "B42-9",
+    "B42-10",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B42 (wacht op onafhankelijke eindcontrole)"
+  },
+  "sp090": {
+   "uitkomst": {
+    "herkenning": "BEVESTIGD, zie dossier §2.2",
+    "maten": "lengte ca. 45–50 cm (VB, BZH; herkomst B42-2), ongewijzigd; spanwijdte 70–85 cm behouden (alleen VB); norm v1.12",
+    "leefwijze": "GECORRIGEERD/AANGEVULD volgens Sovon en VB, zie dossier §2.4",
+    "kennisprofiel": "AANGEVULD",
+    "status": "5.900–7.200 paren (2018–2020); statusveld ongewijzigd",
+    "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B42-10)",
+    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "kaart": "ongewijzigd",
+    "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
+    "anwb": "NOT TESTED"
+   },
+   "open": [
+    "B42-2",
+    "B42-7",
+    "B42-8",
+    "B42-9",
+    "B42-10",
+    "B01-8"
+   ],
+   "status_catalogus": "KANDIDAAT B42 (wacht op onafhankelijke eindcontrole)"
   }
  },
  "opgeloste_punten": [

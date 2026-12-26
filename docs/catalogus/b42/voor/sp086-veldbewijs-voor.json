@@ -1,0 +1,217 @@
+{
+ "overzicht-320": {
+  "route": "Soorten → zoeken \"Grauwe Gans\" → lijstrij sp086 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 75–90 cm Spanwijdte 147–180 cm Broedperiode feb – mei",
+   "tegelposities": {
+    "vak": {
+     "breedte": 294,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 75–90 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 147–180 cm",
+      "x": 150,
+      "y": 6,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode feb – mei",
+      "x": 0,
+      "y": 63,
+      "breedte": 145,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode feb – mei"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Grauwe Gans Anser anser · Greylag Goose Standvogel Broedvogel 1 / 3 GANZEN Portret In vlucht Donsjong Portret Grauwe Gans — Volledige vogel op gras. Grijsbruin verenkleed, oranje snavel en roze poten. Meer kenmerken Vergelijk met Kolgans Herkenningskenmerken Zang en roep Vluchtroep Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Forse bruingrijze gans met stevige oranje tot roze snavel. In vlucht contrasteert de lichtgrijze voorvleugel met donkere slagpennen. Herkenningskenmerken Lengte ca. 75–90 cm Spanwijdte 147–180 cm Broedperiode feb – mei Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel In vlucht Overige herkenningsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "sd-tab is-active",
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-320": {
+  "route": "Soorten → zoeken \"Grauwe Gans\" → lijstrij sp086 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Grijsbruin, met lichtere kop en hals. Geslacht is aan het kleed niet betrouwbaar te bepalen. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Bij oudere jonge vogels kunnen de vleugeldekveren beige topjes hebben en ontbreekt doorgaans zwarte buikstreping. Beoordeel beide kenmerken samen. Het donsjong staat bij Overige herkenningsfoto’s. + Eigen foto · Juveniel",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "other": "Overige herkenningsfoto’s Donsjong · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Forse grijsbruine gans met een stevige oranje tot roze snavel. In vlucht valt de lichte voorvleugel op naast de donkere slagpennen. Forse bouw en stevige snavel. Doorgaans rozeachtige poten. Lichtgrijze voorvleugel naast donkere slagpennen. Let op Jonge Kolganzen missen vaak de witte kol en zwarte buikstrepen van volwassen vogels. Het ontbreken daarvan sluit Kolgans niet uit; combineer snavelvorm, poten en bouw. Kritische determinatieverschillen 1 Snavel, kol en buik Helpt Waar kijken Kop en onderzijde in zijaanzicht Deze soort Forse oranje tot roze snavel. De combinatie van bouw en lichte voorvleugel helpt. Kolgans Volwassen Kolgans heeft wit rond de snavelbasis en vaak zwarte buikstrepen. Bruikbaar als Goed zicht op snavelbasis, buik en zo mogelijk vleugel. Uitzonderingen Jonge Kolganzen missen de duidelijke witte kol en zwarte buikstrepen van volwassen vogels. Maakt sterker Combineer kop- en buikpatroon met bouw en vleugeltekening. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Bij oudere jonge vogels helpen smalle dekveren met beige toppen en het ontbreken van buikstreepjes samen; een donsjong is een ander kleed. Vluchtkenmerken De lichte voorvleugel contrasteert in vlucht met de donkere slagpennen.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Vluchtroep Nachtelijke vluchtroep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Grijsbruin, met lichtere kop en hals. Geslacht is aan het kleed niet betrouwbaar te bepalen. Portret · Naar foto + Eigen foto · Volwassen Juveniel Bij oudere jonge vogels kunnen de vleugeldekveren beige topjes hebben en ontbreekt doorgaans zwarte buikstreping. Beoordeel beide kenmerken samen. Het donsjong staat bij Overige herkenningsfoto’s. + Eigen foto · Juveniel In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Overige herkenningsfoto’s Donsjong · Naar foto Meer kenmerken Forse grijsbruine gans met een stevige oranje tot roze snavel. In vlucht valt de lichte voorvleugel op naast de donkere slagpennen. Forse bouw en stevige snavel. Doorgaans rozeachtige poten. Lichtgrijze voorvleugel naast donkere slagpennen. Let op Jonge Kolganzen missen vaak de witte kol en zwarte buikstrepen van volwassen vogels. Het ontbreken daarvan sluit Kolgans niet uit; combineer snavelvorm, poten en bouw. Kritische determinatieverschillen 1 Snavel, kol en buik Helpt Waar kijken Kop en onderzijde in zijaanzicht Deze soort Forse oranje tot roze snavel. De combinatie van bouw en lichte voorvleugel helpt. Kolgans Volwassen Kolgans heeft wit rond de snavelbasis en vaak zwarte buikstrepen. Bruikbaar als Goed zicht op snavelbasis, buik en zo mogelijk vleugel. Uitzonderingen Jonge Kolganzen missen de duidelijke witte kol en zwarte buikstrepen van volwassen vogels. Maakt sterker Combineer kop- en buikpatroon met bouw en vleugeltekening. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Bij oudere jonge vogels helpen smalle dekveren met beige toppen en het ontbreken van buikstreepjes samen; een donsjong is een ander kleed. Vluchtkenmerken De lichte voorvleugel contrasteert in vlucht met de donkere slagpennen. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Vluchtroep Nachtelijke vluchtroep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-320": {
+  "route": "Soorten → zoeken \"Grauwe Gans\" → lijstrij sp086 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Broedvogel en jaarrond aanwezig. In de winter zijn er ook vogels uit noordelijker gebieden. Trend De broedpopulatie nam vanaf 1990 sterk toe en nam ook over de laatste twaalf jaar toe. De watervogeltellingen namen zowel vanaf 1980 als over de laatste twaalf jaar toe; dit is een andere telreeks.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Eet plantaardig voedsel, waaronder gras.",
+   "broeden_periode": "feb–mei",
+   "broeden_tegels": "Eieren Meestal 4–9 Broedduur 27–29 dagen Vliegvlug na 45–60 dagen Broedsels per jaar 1"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · februari, maart, april, mei Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel, ook doortrekker en wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN feb–mei Eieren Meestal 4–9 Broedduur 27–29 dagen Vliegvlug na 45–60 dagen Broedsels per jaar 1 Bij water, vaak met meerdere paren in de omgeving. Voedsel Gras, wortels, zaden, rietscheuten en oogstresten. Gedrag Grazende groepen; familieverband vaak tot in de winter. Trek Veel Nederlandse vogels blijven; extra wintergasten uit noordelijk Europa. KENNISPROFIEL Status en trend Voorkomen Broedvogel en jaarrond aanwezig. In de winter zijn er ook vogels uit noordelijker gebieden. Trend De broedpopulatie nam vanaf 1990 sterk toe en nam ook over de laatste twaalf jaar toe. De watervogeltellingen namen zowel vanaf 1980 als over de laatste twaalf jaar toe; dit is een andere telreeks. Voedsel, broeden en trek Voedsel Eet plantaardig voedsel, waaronder gras.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-320": {
+  "route": "Soorten → zoeken \"Grauwe Gans\" → lijstrij sp086 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Polder Moeras Boerenland Open graslanden bij water, moerassen en uiterwaarden. Wintergroepen grazen ook op akkers. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Open grasland bij water, moeras en uiterwaarden."
+  },
+  "panel_text": "Grauwe Gans Anser anser Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Polder Moeras Boerenland Open graslanden bij water, moerassen en uiterwaarden. Wintergroepen grazen ook op akkers. Leefgebied in detail In Nederland Open grasland bij water, moeras en uiterwaarden. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ },
+ "overzicht-390": {
+  "route": "Soorten → zoeken \"Grauwe Gans\" → lijstrij sp086 → soortkaart (Overzicht)",
+  "lijstrij": 1,
+  "kaarten": {
+   "feitentegels": "Lengte ca. 75–90 cm Spanwijdte 147–180 cm Broedperiode feb – mei",
+   "tegelposities": {
+    "vak": {
+     "breedte": 359,
+     "hoogte": 121
+    },
+    "tegels": [
+     {
+      "tekst": "Lengte ca. 75–90 cm",
+      "x": 0,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Spanwijdte 147–180 cm",
+      "x": 182,
+      "y": 6,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     },
+     {
+      "tekst": "Broedperiode feb – mei",
+      "x": 0,
+      "y": 63,
+      "breedte": 177,
+      "hoogte": 52,
+      "overloop": false
+     }
+    ]
+   },
+   "broedperiode_tegel": "Broedperiode feb – mei"
+  },
+  "panel_text": "Aviandra Herkenning Leefwijze Waar Mijn waarnemingen i + Eigen foto · Hoofdfoto Grauwe Gans Anser anser · Greylag Goose Standvogel Broedvogel 1 / 3 GANZEN Portret In vlucht Donsjong Portret Grauwe Gans — Volledige vogel op gras. Grijsbruin verenkleed, oranje snavel en roze poten. Meer kenmerken Vergelijk met Kolgans Herkenningskenmerken Zang en roep Vluchtroep Positie in opname 3D bekijken Nog geen 3D-model Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Snel herkennen Forse bruingrijze gans met stevige oranje tot roze snavel. In vlucht contrasteert de lichtgrijze voorvleugel met donkere slagpennen. Herkenningskenmerken Lengte ca. 75–90 cm Spanwijdte 147–180 cm Broedperiode feb – mei Habitat Leefgebied Geluid Zang en roep Verspreiding Open de kaart Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Juveniel In vlucht Overige herkenningsfoto’s Meer kenmerken Zang en roep Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-detail-overview",
+    "guide-detail-media"
+   ]
+  },
+  "errors": []
+ },
+ "herkenning-390": {
+  "route": "Soorten → zoeken \"Grauwe Gans\" → lijstrij sp086 → soortkaart → tab herkenning → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "adult": "Volwassen Man en vrouw lijken op elkaar Grijsbruin, met lichtere kop en hals. Geslacht is aan het kleed niet betrouwbaar te bepalen. Portret · Naar foto + Eigen foto · Volwassen",
+   "juv": "Juveniel Bij oudere jonge vogels kunnen de vleugeldekveren beige topjes hebben en ontbreekt doorgaans zwarte buikstreping. Beoordeel beide kenmerken samen. Het donsjong staat bij Overige herkenningsfoto’s. + Eigen foto · Juveniel",
+   "flight": "In vlucht In vlucht · Naar foto + Eigen foto · In vlucht",
+   "other": "Overige herkenningsfoto’s Donsjong · Naar foto",
+   "meer_kenmerken": "Meer kenmerken Forse grijsbruine gans met een stevige oranje tot roze snavel. In vlucht valt de lichte voorvleugel op naast de donkere slagpennen. Forse bouw en stevige snavel. Doorgaans rozeachtige poten. Lichtgrijze voorvleugel naast donkere slagpennen. Let op Jonge Kolganzen missen vaak de witte kol en zwarte buikstrepen van volwassen vogels. Het ontbreken daarvan sluit Kolgans niet uit; combineer snavelvorm, poten en bouw. Kritische determinatieverschillen 1 Snavel, kol en buik Helpt Waar kijken Kop en onderzijde in zijaanzicht Deze soort Forse oranje tot roze snavel. De combinatie van bouw en lichte voorvleugel helpt. Kolgans Volwassen Kolgans heeft wit rond de snavelbasis en vaak zwarte buikstrepen. Bruikbaar als Goed zicht op snavelbasis, buik en zo mogelijk vleugel. Uitzonderingen Jonge Kolganzen missen de duidelijke witte kol en zwarte buikstrepen van volwassen vogels. Maakt sterker Combineer kop- en buikpatroon met bouw en vleugeltekening. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Bij oudere jonge vogels helpen smalle dekveren met beige toppen en het ontbreken van buikstreepjes samen; een donsjong is een ander kleed. Vluchtkenmerken De lichte voorvleugel contrasteert in vlucht met de donkere slagpennen.",
+   "zang_en_roep": "Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Vluchtroep Nachtelijke vluchtroep i"
+  },
+  "panel_text": "Verenkleed en vlucht Volwassen Man en vrouw lijken op elkaar Grijsbruin, met lichtere kop en hals. Geslacht is aan het kleed niet betrouwbaar te bepalen. Portret · Naar foto + Eigen foto · Volwassen Juveniel Bij oudere jonge vogels kunnen de vleugeldekveren beige topjes hebben en ontbreekt doorgaans zwarte buikstreping. Beoordeel beide kenmerken samen. Het donsjong staat bij Overige herkenningsfoto’s. + Eigen foto · Juveniel In vlucht In vlucht · Naar foto + Eigen foto · In vlucht Overige herkenningsfoto’s Donsjong · Naar foto Meer kenmerken Forse grijsbruine gans met een stevige oranje tot roze snavel. In vlucht valt de lichte voorvleugel op naast de donkere slagpennen. Forse bouw en stevige snavel. Doorgaans rozeachtige poten. Lichtgrijze voorvleugel naast donkere slagpennen. Let op Jonge Kolganzen missen vaak de witte kol en zwarte buikstrepen van volwassen vogels. Het ontbreken daarvan sluit Kolgans niet uit; combineer snavelvorm, poten en bouw. Kritische determinatieverschillen 1 Snavel, kol en buik Helpt Waar kijken Kop en onderzijde in zijaanzicht Deze soort Forse oranje tot roze snavel. De combinatie van bouw en lichte voorvleugel helpt. Kolgans Volwassen Kolgans heeft wit rond de snavelbasis en vaak zwarte buikstrepen. Bruikbaar als Goed zicht op snavelbasis, buik en zo mogelijk vleugel. Uitzonderingen Jonge Kolganzen missen de duidelijke witte kol en zwarte buikstrepen van volwassen vogels. Maakt sterker Combineer kop- en buikpatroon met bouw en vleugeltekening. DETERMINATIE IN DETAIL Mannetje, vrouwtje en juveniel Leeftijd Bij oudere jonge vogels helpen smalle dekveren met beige toppen en het ontbreken van buikstreepjes samen; een donsjong is een ander kleed. Vluchtkenmerken De lichte voorvleugel contrasteert in vlucht met de donkere slagpennen. Zang en roep ZANG EN ROEP Soort en geluidstype van deze opnamen zijn nog niet onafhankelijk bevestigd. Vluchtroep Nachtelijke vluchtroep i Fotograferen bij dit weer Gebruik het locatie-icoon op Kaart om locatie toe te staan, of kies zelf een plek. Weer niet beschikbaar Kies het licht zelf. Vogelfotografie Leer vogels fotograferen",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "leefwijze-390": {
+  "route": "Soorten → zoeken \"Grauwe Gans\" → lijstrij sp086 → soortkaart → tab status → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "Status en trend": "Status en trend Voorkomen Broedvogel en jaarrond aanwezig. In de winter zijn er ook vogels uit noordelijker gebieden. Trend De broedpopulatie nam vanaf 1990 sterk toe en nam ook over de laatste twaalf jaar toe. De watervogeltellingen namen zowel vanaf 1980 als over de laatste twaalf jaar toe; dit is een andere telreeks.",
+   "Voedsel, broeden en trek": "Voedsel, broeden en trek Voedsel Eet plantaardig voedsel, waaronder gras.",
+   "broeden_periode": "feb–mei",
+   "broeden_tegels": "Eieren Meestal 4–9 Broedduur 27–29 dagen Vliegvlug na 45–60 dagen Broedsels per jaar 1"
+  },
+  "panel_text": "WANNEER IN NEDERLAND J F M A M J J A S O N D Jaarrond in Nederland Gebruikelijke broedperiode · februari, maart, april, mei Zomergast Wintergast Standvogel Doortrekker Schaarse gast / dwaalgast Broedperiode Status Standvogel, ook doortrekker en wintergast Hoe vaak Algemeen Broeden Broedt hier BROEDEN feb–mei Eieren Meestal 4–9 Broedduur 27–29 dagen Vliegvlug na 45–60 dagen Broedsels per jaar 1 Bij water, vaak met meerdere paren in de omgeving. Voedsel Gras, wortels, zaden, rietscheuten en oogstresten. Gedrag Grazende groepen; familieverband vaak tot in de winter. Trek Veel Nederlandse vogels blijven; extra wintergasten uit noordelijk Europa. KENNISPROFIEL Status en trend Voorkomen Broedvogel en jaarrond aanwezig. In de winter zijn er ook vogels uit noordelijker gebieden. Trend De broedpopulatie nam vanaf 1990 sterk toe en nam ook over de laatste twaalf jaar toe. De watervogeltellingen namen zowel vanaf 1980 als over de laatste twaalf jaar toe; dit is een andere telreeks. Voedsel, broeden en trek Voedsel Eet plantaardig voedsel, waaronder gras.",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": []
+  },
+  "errors": []
+ },
+ "waar-390": {
+  "route": "Soorten → zoeken \"Grauwe Gans\" → lijstrij sp086 → soortkaart → tab waar → alle kaarten open",
+  "lijstrij": 1,
+  "kaarten": {
+   "leefgebied": "Leefgebied Polder Moeras Boerenland Open graslanden bij water, moerassen en uiterwaarden. Wintergroepen grazen ook op akkers. Leefgebied in detail",
+   "Leefgebied in detail": "Leefgebied in detail In Nederland Open grasland bij water, moeras en uiterwaarden."
+  },
+  "panel_text": "Grauwe Gans Anser anser Standvogel Verspreiding Waarnemingen Jaarrondkaart Maand selecteren December Seizoen jan feb mrt apr mei jun jul aug sep okt nov dec Nederland · december Noordzee Duitsland België eBird via GBIF · Natural Earth + − Minder meldingen Meer meldingen Openbare, historische meldingen. Vaak bezochte plekken kunnen meer meldingen hebben. De kaart toont geen exacte locaties, aantallen vogels of trefkans. Bron en kaartdekking Leefgebied Polder Moeras Boerenland Open graslanden bij water, moerassen en uiterwaarden. Wintergroepen grazen ook op akkers. Leefgebied in detail In Nederland Open grasland bij water, moeras en uiterwaarden. Toon op de kaart",
+  "overflow": {
+   "doc": false,
+   "panel": false,
+   "children": [
+    "guide-month-seasons",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON"
+   ]
+  },
+  "errors": []
+ }
+}
