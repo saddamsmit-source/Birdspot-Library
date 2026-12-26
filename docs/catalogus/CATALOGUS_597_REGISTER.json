@@ -976,6 +976,17 @@
    "basis": "1554122a9d57b3c6ef64ad7e94139dee7cb79e23",
    "bewijs": "docs/catalogus/b41/r1/",
    "ci": "64/64 op efb92d277003039de3f79a2d884cb23e5b5eadca"
+  },
+  {
+   "id": "B41-14",
+   "bereik": "sp084",
+   "datum": "2026-12-26",
+   "dossier": "docs/catalogus/CATALOGUS_B41_SP079-SP084_2026-12-26_DRAFT.md#10",
+   "status": "UITGEVOERD volgens eigenaarbesluit 26-12-2026",
+   "release": "HOLD",
+   "basis": "550900f57cd6970a084858875b3571d30eaf638c",
+   "bewijs": "docs/catalogus/b41/b41-14/",
+   "ci": "zie PR-rij B41-14"
   }
  ],
  "soorten": {
@@ -3221,7 +3232,7 @@
    "uitkomst": {
     "herkenning": "BEVESTIGD, zie dossier §2.2",
     "maten": "lengte ca. 75–90 cm, ongewijzigd; spanwijdte 120–150 cm behouden (alleen VB); norm v1.12",
-    "leefwijze": "GECORRIGEERD/AANGEVULD of BEVESTIGD volgens Sovon en VB, zie dossier §2.4; label \"Vliegvlug na\" (B41-R1, §8.1)",
+    "leefwijze": "GECORRIGEERD/AANGEVULD of BEVESTIGD volgens Sovon en VB, zie dossier §2.4; label \"Vliegvlug na\" (B41-R1, §8.1); eierentegel Meestal 4–5 (besluit B41-14)",
     "kennisprofiel": "AANGEVULD",
     "status": "1.400–1.475 paren (2025); statusveld ongewijzigd",
     "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B41-12)",
@@ -3231,7 +3242,6 @@
     "anwb": "NOT TESTED"
    },
    "open": [
-    "B41-14",
     "B41-5",
     "B41-8",
     "B41-12",

@@ -209,3 +209,21 @@ Kevin accepteert sp079 Waterhoen, sp080 Waterral, sp081 Blauwe Reiger, sp082 Kle
 - De ANWB-foto's voor B41 volgen apart; de gidsvragen blijven beschikbaar in `ANWB_GIDSVRAGEN_2026-12-25.md`.
 - B36 (sp054–sp058) blijft kandidaat; B36-1 blijft een apart maatbesluit.
 - Release HOLD: #517, preview, merge en uitrol ongemoeid.
+
+## 10. B41-14 · eierentegel Purperreiger (26-12-2026)
+
+Basis en herstelpunt: `550900f57cd6970a084858875b3571d30eaf638c` (B41-akkoord). Eigenaarbesluit van Kevin op 26-12-2026.
+
+| | Oud | Nieuw |
+|---|---|---|
+| Eierentegel sp084 | Meestal 4–5 (Sovon); bereik 2–8 (Vogelbescherming) | **Meestal 4–5** |
+
+Het bereik **2–8 eieren van Vogelbescherming** staat met bronvermelding in het kennisprofiel (`discrepancies`, veld eieren, bronnen `VB_PURPERREIGER` en `SOV_PURPERREIGER`) en hier. Sovon noemt meestal 4–5. "Vliegvlug na 45–50 dagen" is behouden. B41-14 is hiermee **afgesloten**; B41-15 blijft open.
+
+| Controle | Uitkomst |
+|---|---|
+| 597-diff (`b41/b41-14/diff597.json`) | alleen Leefwijze en interne profielvelden van sp084 |
+| 320 en 390 px, vóór en ná | tegel "Meestal 4–5" en "Vliegvlug na 45–50 dagen" bevestigd; 0 fouten, geen overflow; 56 PNG's in `b41/b41-14/` |
+| Node | 76/76 PASS |
+| Browser en validator | 21 tests volledig opnieuw: 13 PASS, 8 FAIL; dezelfde acht bekende basisfouten op dezelfde plek (§8.5) |
+| CI | zie PR-rij B41-14 |

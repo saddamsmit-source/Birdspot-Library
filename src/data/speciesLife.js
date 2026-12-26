@@ -1221,7 +1221,7 @@ export const LIFE = Object.freeze({
   "breeding": {
    "period": "Eind april tot in juni",
    "nest": "Kolonies in oud riet en wilgenstruweel.",
-   "eggs": "Meestal 4–5 (Sovon); bereik 2–8 (Vogelbescherming)",
+   "eggs": "Meestal 4–5",
    "incubation": "25–30 dagen",
    "fledging": "45–50 dagen",
    "broods": "1 (Sovon)",

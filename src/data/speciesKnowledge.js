@@ -26476,9 +26476,18 @@ const DATA = {
      "kind": "trek"
     }
    ],
-   "discrepancies": [],
+   "discrepancies": [
+    {
+     "field": "eieren",
+     "app": "Toont Meestal 4–5",
+     "source": "Vogelbescherming noemt een bereik van 2–8 eieren; Sovon meestal 4–5. De tegel volgt Sovon (eigenaarbesluit B41-14, 26-12-2026).",
+     "sources": [
+      "VB_PURPERREIGER",
+      "SOV_PURPERREIGER"
+     ]
+    }
+   ],
    "open": [
-    "Eieren: Vogelbescherming 2–8, Sovon meestal 4–5; de app noemt beide.",
     "Jongen: Sovon noemt ongeveer 20 dagen als nestjongperiode en 45–50 dagen tot vliegvlug. De app toont 45–50 dagen als \"Vliegvlug na\"."
    ]
   },
