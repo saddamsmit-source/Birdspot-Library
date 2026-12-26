@@ -1486,12 +1486,12 @@ export const GUIDE_COMPARISONS = [
     label: 'Witte en Gele Kwikstaart · jonge vogels',
     birds: [
       {id: 'sp068', source: 'witte-kwikstaart', photoMissing: true, marks: 'Jonge Witte Kwikstaart: valer grijs kleed, relatief lichte kop en doorgaans een smallere borstband.'},
-      {id: 'sp069', source: 'gele-kwikstaart', photoMissing: true, marks: 'Jonge Gele Kwikstaart: vaak weinig geel, lichte vleugelstrepen en onregelmatige donkere bovenborsttekening.'},
+      {id: 'sp069', source: 'gele-kwikstaart', photoMissing: true, marks: 'Jonge Gele Kwikstaart: lichte vleugelstrepen en onregelmatige donkere bovenborsttekening. Onvolwassen vogels in het najaar kunnen weinig of geen geel tonen.'},
     ],
     rows: [
       {label: 'Borst', values: ['Smalle donkere borstband boven een lichte buik', 'Bleek met vaak wat donkere bovenborststreping']},
       {label: 'Kop', values: ['Grijs, relatief veel wit', 'Overwegend bleek met lichte wenkbrauw']},
-      {label: 'Zekerheid', values: ['Gebruik borstband én staartvorm', 'Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit']},
+      {label: 'Zekerheid', values: ['Gebruik borstband én staartvorm', 'Gebruik vleugelstrepen én roep; weinig of geen geel past ook bij onvolwassen vogels in het najaar']},
     ],
     tip: 'Er is nog géén gecontroleerd juvenielen-fotopaar. De volwassen foto’s van deze soorten mogen daarom niet als juvenielen worden getoond.',
   },

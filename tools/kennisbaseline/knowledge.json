@@ -21321,10 +21321,15 @@
         {
           "field": "length",
           "unit": "cm",
-          "display": "ca. 16–17 cm",
+          "display": "ca. 15–16 cm",
           "values": [
             {
               "source": "VB_GELE_KWIKSTAART",
+              "min": 15,
+              "max": 16
+            },
+            {
+              "source": "ANWB_GELE_KWIK",
               "min": 15,
               "max": 16
             },
@@ -21334,14 +21339,8 @@
               "max": 17
             }
           ],
-          "note": "Twee uitgevers met een bereik; gemiddeld 15,5–16,5 cm.",
+          "note": "Drie uitgevers met een bereik; gemiddeld 15,33–16,33 cm. ANWB telt als afzonderlijke bron (eigenaarbesluit 26-12-2026). De herkomst van de gelijke bereiken van Vogelbescherming en ANWB is onbekend.",
           "excluded": [
-            {
-              "source": "ANWB_GELE_KWIK",
-              "min": 15,
-              "max": 16,
-              "reason": "Extra bron, nog niet meegerekend: het bereik is gelijk aan dat van Vogelbescherming (mogelijk gedeelde herkomst) en meerekenen geeft ca. 15–16 cm. Wacht op eigenaarbesluit B39-16."
-            },
             {
               "source": "NAT_GELE_KWIK",
               "min": 16.5,
@@ -21427,7 +21426,7 @@
     "open": [
       "Eieren: Vogelbescherming 4–6, Sovon meestal 5–6; de app volgt Sovon.",
       "Spanwijdte en gewicht: geen bereik in de voor B39 gelezen bronnen; niet zichtbaar.",
-      "Lengte: de huidige band combineert Vogelbescherming met een Iberische bron. Met ANWB erbij, of zonder de Iberische bron, wordt het ca. 15–16 cm; besluit B39-16.",
+      "Lengte: Vogelbescherming en ANWB geven hetzelfde bereik; een gedeelde herkomst is niet aangetoond en niet uitgesloten. Blasco-Zumeta & Heinze beschrijft de Iberische ondersoort.",
       "De lichte vleugelstrepen bij een juveniel staan alleen in een Iberische bron. Naturalis beschrijft het vrouwtje algemeen, niet per ondersoort."
     ]
   },

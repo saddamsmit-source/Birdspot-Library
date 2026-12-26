@@ -1,0 +1,44 @@
+{
+ "sp068-320": {
+  "getoetst": 32,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": []
+ },
+ "sp069-320": {
+  "getoetst": 29,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": []
+ },
+ "sp071-320": {
+  "getoetst": 16,
+  "niet_zichtbaar": [
+   "status"
+  ],
+  "onterecht_zichtbaar": []
+ },
+ "sp068-390": {
+  "getoetst": 32,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": []
+ },
+ "sp069-390": {
+  "getoetst": 29,
+  "niet_zichtbaar": [
+   "life.voice"
+  ],
+  "onterecht_zichtbaar": []
+ },
+ "sp071-390": {
+  "getoetst": 16,
+  "niet_zichtbaar": [
+   "status"
+  ],
+  "onterecht_zichtbaar": []
+ }
+}

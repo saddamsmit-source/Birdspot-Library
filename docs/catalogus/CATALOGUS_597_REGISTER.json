@@ -909,7 +909,18 @@
    "release": "HOLD",
    "basis": "592d62614865a112e7641bc3f6aec1c2cc4e5948",
    "bewijs": "docs/catalogus/b39/r1/",
-   "ci": "zie PR-rij B39-R1"
+   "ci": "64/64 op ac106b99b24b998e3f6171b9b983b69eb71e340e"
+  },
+  {
+   "id": "B39-R2",
+   "bereik": "sp069 en sp071",
+   "datum": "2026-12-26",
+   "dossier": "docs/catalogus/CATALOGUS_B39_SP067-SP072_2026-12-25_DRAFT.md#10",
+   "status": "KANDIDAAT (wacht op onafhankelijke eindcontrole B39-R2)",
+   "release": "HOLD",
+   "basis": "ac106b99b24b998e3f6171b9b983b69eb71e340e",
+   "bewijs": "docs/catalogus/b39/r2/",
+   "ci": "zie PR-rij B39-R2"
   }
  ],
  "soorten": {
@@ -2802,19 +2813,19 @@
     "B39-7",
     "B39-14",
     "B01-8",
-    "B39-17"
+    "B39-18"
    ],
    "status_catalogus": "KANDIDAAT B39 (wacht op onafhankelijke eindcontrole)"
   },
   "sp069": {
    "uitkomst": {
     "herkenning": "BEVESTIGD of AANGEVULD, zie dossier §3.2",
-    "maten": "lengte ca. 16–17 cm ongewijzigd; BESLUIT B39-16 (advies ca. 15–16 cm); norm v1.12; overige maten VERBORGEN (B39-7)",
+    "maten": "lengte ca. 15–16 cm (VB, ANWB, BZH; eigenaarbesluit B39-16); herkomst gelijke bereiken VB en ANWB onbekend; norm v1.12; overige maten VERBORGEN (B39-7)",
     "leefwijze": "GECORRIGEERD/AANGEVULD volgens Sovon-eileg en VB, zie dossier §3.4",
     "kennisprofiel": "AANGEVULD",
     "status": "42.000–74.000 paren (2018–2020); Rode Lijst gevoelig; statusveld ongewijzigd",
     "identiteit": "wetenschappelijke naam ongewijzigd; GBIF NOT TESTED (B39-14)",
-    "vergelijkingen": "beide richtingen vóór = ná; data ongewijzigd",
+    "vergelijkingen": "blok Witte en Gele Kwikstaart · jonge vogels: alleen tekst Gele Kwikstaart GECORRIGEERD (B39-17); overige gelijk",
     "kaart": "ongewijzigd",
     "schermcheck": "lokaal 320/390 vóór en ná, 0 fouten, geen overflow",
     "anwb": "p. 280–281 verwerkt (aangeleverd door Kevin 26-12-2026); editie en ISBN ONTBREKEN"
@@ -2826,10 +2837,9 @@
     "B39-7",
     "B39-14",
     "B01-8",
-    "B39-16",
-    "B39-17"
+    "B39-18"
    ],
-   "status_catalogus": "KANDIDAAT B39-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B39-R2 (wacht op onafhankelijke eindcontrole)"
   },
   "sp070": {
    "uitkomst": {
@@ -2874,7 +2884,7 @@
     "B39-14",
     "B01-8"
    ],
-   "status_catalogus": "KANDIDAAT B39-R1 (wacht op onafhankelijke eindcontrole)"
+   "status_catalogus": "KANDIDAAT B39-R2 (wacht op onafhankelijke eindcontrole)"
   },
   "sp072": {
    "uitkomst": {
@@ -2931,7 +2941,9 @@
   "B37-1 (sp060: lengte ca. 13–14 cm uit BZH en NABU; lengteverschil vervallen; twee testverwachtingen in test_lookalike_r17.mjs bijgewerkt; B37-R1, 25-12-2026)",
   "B37-2 (maatnorm: losse maat is broncontext en telt niet mee; kwaliteitsnorm v1.12 §1.1; B37-R1, 25-12-2026)",
   "B38-8 voor sp063 (vrouwtje en juveniel bevestigd met ANWB Vogelgids; editie en pagina ontbreken; sp064 blijft deels open; B38-R1, 25-12-2026)",
-  "B39-9 (jeugdkleed Boomleeuwerik met BZH 09740 p. 1; B39-R1, 26-12-2026)"
+  "B39-9 (jeugdkleed Boomleeuwerik met BZH 09740 p. 1; B39-R1, 26-12-2026)",
+  "B39-16 (lengte Gele Kwikstaart ca. 15–16 cm, eigenaarbesluit; B39-R2, 26-12-2026)",
+  "B39-17 (weinig of geen geel gekoppeld aan onvolwassen vogels in het najaar; B39-R2, 26-12-2026)"
  ],
  "eigenaarbesluiten": [
   {
@@ -3203,6 +3215,11 @@
    "datum": "2026-12-26",
    "punt": "B38-akkoord",
    "besluit": "B38 inclusief R1 (sp063–sp066) geaccepteerd als cataloguscheckpoint op ce31de3f86fd64597286c8b76f3e92e56026c4d2; CI 64/64. Open bronvragen blijven open. B36, B36-1 en B39 blijven kandidaat. #517, preview, merge en uitrol ongemoeid"
+  },
+  {
+   "datum": "2026-12-26",
+   "punt": "B39-16",
+   "besluit": "Lengte sp069 Gele Kwikstaart ca. 16–17 → ca. 15–16 cm volgens norm v1.12 §1.1; ANWB telt als afzonderlijke bron (gemiddeld 15,33–16,33 cm). Herkomst van de gelijke bereiken VB en ANWB onbekend. sp071 Boomleeuwerik blijft ca. 14–15 cm; B39-13 blijft open"
   }
  ],
  "vast_testadres": {

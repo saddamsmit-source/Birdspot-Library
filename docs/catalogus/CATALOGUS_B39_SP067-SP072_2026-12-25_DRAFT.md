@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B39-R1** · kandidaat; §9 gaat voor op §1, §3, §7 en §8 waar ze verschillen |
+| Status | **WACHT OP ONAFHANKELIJKE EINDCONTROLE B39-R2** · kandidaat; §10 gaat voor op §9, en §9 op §1, §3, §7 en §8, waar ze verschillen |
 | Datum | 25-12-2026 |
 | Basis en herstelpunt | `ce31de3f86fd64597286c8b76f3e92e56026c4d2` (B38-R1, #490) |
 | Maatnorm | kwaliteitsnorm v1.12 §1.1 |
@@ -139,7 +139,7 @@ Voedsel, gedrag, trek en geluid zijn aangevuld uit VB en Sovon. Weggehaald: zing
 | B39-10 | Graspieper | Juveniel kleed niet teruggevonden in de gelezen bronnen. ANWB-vraag |
 | B39-11 | Boomleeuwerik | Geen gidsfoto, dus geen profiel; geen vergelijkingsblok met Veldleeuwerik. Aparte foto- en vergelijkingsronde |
 | B39-12 | Taigaboomkruiper | De Sovon-kerngegevens tonen "Exoot", terwijl de tekst een inheemse vestiging sinds 1993 beschrijft. Niet overgenomen |
-| B39-13 | Boomleeuwerik | VB en NABU geven een identiek bereik. Als één herkomst blijft de oude waarde 13–15 cm staan. ANWB-vraag naar de lengte |
+| B39-13 | Boomleeuwerik | VB en NABU geven een identiek bereik. Gecorrigeerd in B39-R2: tellen VB, NABU en ANWB als één herkomst, dan geeft de berekening mét BZH ca. 14–16 cm (§9.2) |
 | B39-14 | alle zes | GBIF en audio NOT TESTED |
 | B39-15 | tests | feature_reconciliation (F06, F07), lookalike_r21 en r22 falen ook op de basis |
 | Overgeërfd | — | B38-3, B38-5 t/m B38-9, B37-15, B36-1, B36-4, B36-10, B36-11, IP-4, TH-1, B35-10, B34-21, B01-8 |
@@ -197,11 +197,11 @@ Basis en herstelpunt: `592d62614865a112e7641bc3f6aec1c2cc4e5948` (B38-akkoord). 
 
 | Code | Stand |
 |---|---|
-| **B39-16** | **besluit gevraagd:** lengte Gele Kwikstaart naar ca. 15–16 cm, of ca. 16–17 cm houden |
+| B39-16 | besloten in B39-R2: ca. 15–16 cm (§10) |
 | B39-13 | open: gedeelde herkomst van VB, NABU en ANWB. Bij één herkomst wordt de Boomleeuwerik ca. 14–16 cm |
 | B39-9 | opgelost: jeugdkleed heeft een gelezen bron |
 | B39-6 | gidsvraag beantwoord. Rest: lichte vleugelstrepen bij juvenielen alleen uit Iberische bron |
-| B39-17 | open: de vergelijking "Witte en Gele Kwikstaart · jonge vogels" noemt "vaak weinig geel" zonder juveniel en eerste winter te scheiden. Niet gewijzigd, valt buiten deze opdracht |
+| B39-17 | opgelost in B39-R2 (§10) |
 | B39-1 | open: richting van imitatie bij de boomkruipers. De veldtip om uiterlijk, zang en roep samen te beoordelen blijft staan |
 
 ### 9.4 Controles
@@ -216,3 +216,54 @@ Basis en herstelpunt: `592d62614865a112e7641bc3f6aec1c2cc4e5948` (B38-akkoord). 
 | Node | 76/76 PASS, tests ongewijzigd |
 | Browser en validator: kennisbaseline_validator, kennisbaseline, species_detail, shared_species_detail, lookalike_r20, lookalike_r47, species_data, species_approved_designs, guide_photo_features, soortaudit | 10/10 PASS |
 | CI | zie PR-rij B39-R1 |
+
+## 10. B39-R2 · Gele Kwikstaart en Boomleeuwerik (26-12-2026)
+
+Basis en herstelpunt: `ac106b99b24b998e3f6171b9b983b69eb71e340e` (B39-R1).
+
+### 10.1 B39-16 · lengte Gele Kwikstaart: eigenaarbesluit, afgesloten
+
+Kevin besluit op 26-12-2026: **ca. 16–17 cm → ca. 15–16 cm**.
+
+| Bron | Bereik |
+|---|---|
+| Vogelbescherming | 15–16 cm |
+| ANWB Vogelgids p. 280 | 15–16 cm |
+| BZH | 16–17 cm |
+| **Gemiddelde (§1.1)** | **15,33–16,33 → ca. 15–16 cm** |
+
+ANWB telt als afzonderlijke bron. De herkomst van de twee gelijke bereiken is **onbekend**: een gedeelde herkomst is niet aangetoond en niet uitgesloten. BZH beschrijft de Iberische ondersoort; zonder die bron is de uitkomst ook ca. 15–16 cm. Bijgewerkt: soortkaart, kennisprofiel en bronvermelding.
+
+### 10.2 B39-17 · vergelijking Witte en Gele Kwikstaart, jonge vogels: opgelost
+
+| Veld (alleen Gele Kwikstaart) | Oud | Nieuw | Zichtbaar |
+|---|---|---|---|
+| Rij Zekerheid | Gebruik vleugelstrepen én roep; ontbrekend geel sluit niet uit | Gebruik vleugelstrepen én roep; weinig of geen geel past ook bij onvolwassen vogels in het najaar | **ja** |
+| `marks` | vaak weinig geel, lichte vleugelstrepen en onregelmatige donkere bovenborsttekening | lichte vleugelstrepen en onregelmatige donkere bovenborsttekening. Onvolwassen vogels in het najaar kunnen weinig of geen geel tonen. | nee: de app toont `marks` niet als een blok eigen rijen heeft |
+
+De oorspronkelijke formulering stond in `marks`. Alleen die aanpassen had op het scherm niets veranderd; daarom is ook de zichtbare cel over hetzelfde punt gecorrigeerd. Kolom Witte Kwikstaart, rollen, rijen Borst en Kop en de tip zijn gelijk gebleven. De rijen van dit blok verschijnen ook bij andere rollen zonder eigen fotopaar; dat was al zo.
+
+### 10.3 B39-13 · Boomleeuwerik
+
+De soortkaart blijft **ca. 14–15 cm** en de juvenieltekst uit B39-R1 blijft staan. De verouderde regel in §7 is gecorrigeerd: tellen VB, NABU en ANWB als één herkomst, dan geeft de berekening mét BZH 13,75–15,5 → ca. 14–16 cm. De herkomst blijft open.
+
+### 10.4 Resterend
+
+| Code | Stand |
+|---|---|
+| B39-13 | open: gedeelde herkomst van VB, NABU en ANWB |
+| **B39-18** | nieuw, open: de tip bij "Witte en Gele Kwikstaart · volwassen in rust" zegt "Jonge Gele Kwikstaarten kunnen vrijwel geen geel tonen", zonder najaar te noemen. Niet gewijzigd, ander blok dan de opdracht |
+| B39-1 t/m B39-8, B39-10 t/m B39-12, B39-14, B39-15 | ongewijzigd |
+
+### 10.5 Controles
+
+| Controle | Uitkomst |
+|---|---|
+| 597-diff (`b39/r2/diff597.json`) | alleen sp069: lengte, bronnotitie en profiel (maat en open punten). sp071, Leefwijze, suggesties en kaart gelijk |
+| Vergelijkingen (`b39/r2/vergelijkingsdiff.json`) | 211 = 211 blokken; 1 blok, 2 teksten, beide alleen Gele Kwikstaart |
+| Rol Juveniel, beide richtingen, 320 en 390 px | 4 trajecten per stand: nieuwe tekst zichtbaar, oude weg, kolom Witte Kwikstaart gelijk |
+| Overige schermen | 24 soortkaartschermen en 28 trajecten per stand: 0 paginafouten, geen overflow; tegel ca. 15–16 cm op beide breedtes |
+| Schermbewijs | 152 PNG's in `b39/r2/schermbewijs-b39-r2.zip`, uitpakcontrole akkoord |
+| Node | 76/76 PASS, tests ongewijzigd |
+| Browser en validator (zelfde tien als §9.4) | 10/10 PASS |
+| CI | zie PR-rij B39-R2 |
